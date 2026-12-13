@@ -32,7 +32,11 @@ const TILES: Tile[] = [
                   <b>
                     {{ t.name }}
                     @if (t.knob) {
-                      <i class="knob" rubyShape rubyLayer="1" rubyPaint="control"></i>
+                      <i
+                        class="knob"
+                        rubyShape
+                        rubyLayer="1"
+                        rubyPaint="control"></i>
                     }
                   </b>
                   <span>{{ t.label }}</span>
@@ -42,12 +46,20 @@ const TILES: Tile[] = [
             <div class="nest">
               <div class="tray" rubyShape rubyLayer="-1">
                 @for (b of ['Cut', 'Copy', 'Paste']; track b) {
-                  <span class="chip" rubyShape rubyLayer="1" rubyPaint="control">{{ b }}</span>
+                  <span
+                    class="chip"
+                    rubyShape
+                    rubyLayer="1"
+                    rubyPaint="control">{{ b }}</span>
                 }
               </div>
               <div class="card" rubyShape rubyLayer="-1">
                 <div class="field" rubyShape rubyLayer="-1">Search</div>
-                <span class="chip primary" rubyShape rubyLayer="1" rubyPaint="primary">Go</span>
+                <span
+                  class="chip primary"
+                  rubyShape
+                  rubyLayer="1"
+                  rubyPaint="primary">Go</span>
               </div>
             </div>
           </div>

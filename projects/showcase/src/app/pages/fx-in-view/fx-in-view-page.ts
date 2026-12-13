@@ -12,7 +12,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       <sc-section title="Default">
         <div class="scroller" tabindex="0" aria-label="Entrance demo">
           <p class="hint fx-muted">Scroll</p>
-          <div class="fx-card hero" rubyShape rubyLayer="-1" rubyInView>
+          <div
+            class="fx-card hero"
+            rubyShape
+            rubyLayer="-1"
+            rubyInView>
             <b>Release 0.4</b>
             <span class="fx-muted">Shape engine, tokens and motion.</span>
           </div>
@@ -27,7 +31,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       <sc-section title="Fast stagger">
         <div class="scroller" tabindex="0" aria-label="Entrance demo">
           <p class="hint fx-muted">Scroll</p>
-          <div class="fx-card hero" rubyShape rubyLayer="-1" rubyInView>
+          <div
+            class="fx-card hero"
+            rubyShape
+            rubyLayer="-1"
+            rubyInView>
             <b>Release 0.4</b>
             <span class="fx-muted">Shape engine, tokens and motion.</span>
           </div>
@@ -42,7 +50,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       <sc-section title="Slow stagger">
         <div class="scroller" tabindex="0" aria-label="Entrance demo">
           <p class="hint fx-muted">Scroll</p>
-          <div class="fx-card hero" rubyShape rubyLayer="-1" rubyInView>
+          <div
+            class="fx-card hero"
+            rubyShape
+            rubyLayer="-1"
+            rubyInView>
             <b>Release 0.4</b>
             <span class="fx-muted">Shape engine, tokens and motion.</span>
           </div>
@@ -56,12 +68,20 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 
       <sc-section title="Playground" [values]="{ step: step() }">
         <div class="controls">
-          <label class="ctrl">Step <ruby-select [options]="stepOptions" [value]="step()" (valueChange)="step.set($event ?? 50)" aria-label="Stagger step" /></label>
+          <label class="ctrl">Step <ruby-select
+            [options]="stepOptions"
+            [value]="step()"
+            (valueChange)="step.set($event ?? 50)"
+            aria-label="Stagger step" /></label>
         </div>
         @for (s of [step()]; track s) {
           <div class="scroller" tabindex="0" aria-label="Entrance demo">
             <p class="hint fx-muted">Scroll</p>
-            <div class="fx-card hero" rubyShape rubyLayer="-1" rubyInView>
+            <div
+              class="fx-card hero"
+              rubyShape
+              rubyLayer="-1"
+              rubyInView>
               <b>Release 0.4</b>
               <span class="fx-muted">Shape engine, tokens and motion.</span>
             </div>

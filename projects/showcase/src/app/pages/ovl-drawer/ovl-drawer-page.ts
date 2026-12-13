@@ -41,8 +41,16 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
 
       <sc-section title="Playground" [values]="{ side: side(), snapPoints: snapPoints() }">
         <div class="controls">
-          <label class="ctrl">Side <ruby-select [options]="sideOptions" [value]="side()" (valueChange)="side.set($event ?? 'bottom')" aria-label="Side" /></label>
-          <label class="ctrl">Snap points <ruby-select [options]="snapOptions" [value]="snaps()" (valueChange)="snaps.set($event ?? 'full')" aria-label="Snap points" /></label>
+          <label class="ctrl">Side <ruby-select
+            [options]="sideOptions"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Snap points <ruby-select
+            [options]="snapOptions"
+            [value]="snaps()"
+            (valueChange)="snaps.set($event ?? 'full')"
+            aria-label="Snap points" /></label>
         </div>
         <button rubyButton [rubyDialogTrigger]="live">Open</button>
         <ng-template #live>

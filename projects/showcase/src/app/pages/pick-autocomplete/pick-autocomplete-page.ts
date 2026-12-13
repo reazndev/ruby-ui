@@ -75,13 +75,21 @@ const COMMANDS: RubyPickOption<string>[] = [
 
       <sc-section title="Loading">
         <div class="row">
-          <ruby-autocomplete loading [options]="commands" placeholder="Enter a command" aria-label="Script command" />
+          <ruby-autocomplete
+            loading
+            [options]="commands"
+            placeholder="Enter a command"
+            aria-label="Script command" />
         </div>
       </sc-section>
 
       <sc-section title="Disabled">
         <div class="row">
-          <ruby-autocomplete disabled [options]="commands" placeholder="Enter a command" aria-label="Script command" />
+          <ruby-autocomplete
+            disabled
+            [options]="commands"
+            placeholder="Enter a command"
+            aria-label="Script command" />
         </div>
       </sc-section>
 

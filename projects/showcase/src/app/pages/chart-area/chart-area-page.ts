@@ -16,29 +16,51 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       <sc-section title="Three series">
         <ruby-card class="card wide">
           <span class="title">Tokens by model</span>
-          <ruby-area-chart [labels]="labels" [series]="series" [format]="compact" aria-label="Tokens per day by model" />
+          <ruby-area-chart
+            [labels]="labels"
+            [series]="series"
+            [format]="compact"
+            aria-label="Tokens per day by model" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="One series">
         <ruby-card class="card wide">
           <span class="title">Tokens</span>
-          <ruby-area-chart [labels]="labels" [series]="single" [format]="compact" aria-label="Tokens per day" />
+          <ruby-area-chart
+            [labels]="labels"
+            [series]="single"
+            [format]="compact"
+            aria-label="Tokens per day" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Mini">
-        <ruby-area-chart mini [labels]="labels" [series]="single" aria-label="Tokens trend" />
+        <ruby-area-chart
+          mini
+          [labels]="labels"
+          [series]="single"
+          aria-label="Tokens trend" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ state: state(), mini: mini() }">
         <div class="controls">
-          <label class="ctrl">State <ruby-select [options]="stateOptions" [value]="state()" (valueChange)="state.set($event ?? 'ready')" aria-label="State" /></label>
+          <label class="ctrl">State <ruby-select
+            [options]="stateOptions"
+            [value]="state()"
+            (valueChange)="state.set($event ?? 'ready')"
+            aria-label="State" /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
         <ruby-card class="card wide">
           <span class="title">Tokens by model</span>
-          <ruby-area-chart [state]="state()" [mini]="mini()" [labels]="labels" [series]="series" [format]="compact" aria-label="Tokens per day by model" />
+          <ruby-area-chart
+            [state]="state()"
+            [mini]="mini()"
+            [labels]="labels"
+            [series]="series"
+            [format]="compact"
+            aria-label="Tokens per day by model" />
         </ruby-card>
       </sc-section>
     </sc-page>

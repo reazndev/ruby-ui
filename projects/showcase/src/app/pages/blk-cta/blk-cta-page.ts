@@ -15,36 +15,91 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       <sc-versions class="stack">
         <sc-version name="well" label="Recessed band, default">
           <ruby-cta-band class="wide" heading="Start building today" lede="Free while you try it. No card needed.">
-            <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+            <a
+              rubyButton
+              variant="primary"
+              size="lg"
+              href="#"
+              [iconEnd]="arrow">Get started</a>
           </ruby-cta-band>
         </sc-version>
         <sc-version name="ruby" label="Ruby band">
-          <ruby-cta-band class="wide" look="ruby" heading="Start building today" lede="Free while you try it. No card needed.">
-            <a rubyButton variant="secondary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+          <ruby-cta-band
+            class="wide"
+            look="ruby"
+            heading="Start building today"
+            lede="Free while you try it. No card needed.">
+            <a
+              rubyButton
+              variant="secondary"
+              size="lg"
+              href="#"
+              [iconEnd]="arrow">Get started</a>
           </ruby-cta-band>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Aside">
-        <ruby-cta-band class="wide" layout="aside" heading="Start building today" lede="Free while you try it. No card needed.">
-          <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+        <ruby-cta-band
+          class="wide"
+          layout="aside"
+          heading="Start building today"
+          lede="Free while you try it. No card needed.">
+          <a
+            rubyButton
+            variant="primary"
+            size="lg"
+            href="#"
+            [iconEnd]="arrow">Get started</a>
         </ruby-cta-band>
       </sc-section>
 
       <sc-section title="Start aligned">
-        <ruby-cta-band class="wide" align="start" heading="Start building today" lede="Free while you try it. No card needed.">
-          <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+        <ruby-cta-band
+          class="wide"
+          align="start"
+          heading="Start building today"
+          lede="Free while you try it. No card needed.">
+          <a
+            rubyButton
+            variant="primary"
+            size="lg"
+            href="#"
+            [iconEnd]="arrow">Get started</a>
         </ruby-cta-band>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), layout: layout(), align: align() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'well')" aria-label="Look" /></label>
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Layout" /></label>
-          <label class="ctrl">Align <ruby-select [options]="alignOptions" [value]="align()" (valueChange)="align.set($event ?? 'center')" aria-label="Align" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'well')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'stacked')"
+            aria-label="Layout" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="alignOptions"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'center')"
+            aria-label="Align" /></label>
         </div>
-        <ruby-cta-band class="wide" [look]="look()" [layout]="layout()" [align]="align()" heading="Start building today" lede="Free while you try it. No card needed.">
-          <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+        <ruby-cta-band
+          class="wide"
+          [look]="look()"
+          [layout]="layout()"
+          [align]="align()"
+          heading="Start building today"
+          lede="Free while you try it. No card needed.">
+          <a
+            rubyButton
+            variant="primary"
+            size="lg"
+            href="#"
+            [iconEnd]="arrow">Get started</a>
         </ruby-cta-band>
       </sc-section>
     </sc-page>

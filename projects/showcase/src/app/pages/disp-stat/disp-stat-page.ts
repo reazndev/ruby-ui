@@ -17,19 +17,31 @@ type GoodWhen = 'up' | 'down';
     <sc-page title="Stat card" lede="A metric with its trend. Values roll.">
       <sc-section title="Card">
         <ruby-card class="demo">
-          <app-stat label="Revenue" [value]="18420" [format]="eur" [trend]="0.124" />
+          <app-stat
+            label="Revenue"
+            [value]="18420"
+            [format]="eur"
+            [trend]="0.124" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Ground with goal">
         <ruby-card class="demo" layer="0">
-          <app-stat label="Signups" [value]="312" [trend]="0.124" [goal]="500" />
+          <app-stat
+            label="Signups"
+            [value]="312"
+            [trend]="0.124"
+            [goal]="500" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Good when down">
         <ruby-card class="demo">
-          <app-stat label="Churn" [value]="2.4" [trend]="-0.18" goodWhen="down" />
+          <app-stat
+            label="Churn"
+            [value]="2.4"
+            [trend]="-0.18"
+            goodWhen="down" />
         </ruby-card>
       </sc-section>
 
@@ -41,11 +53,23 @@ type GoodWhen = 'up' | 'down';
 
       <sc-section title="Playground" [values]="{ trend: trend(), goodWhen: goodWhen() }">
         <div class="controls">
-          <label class="ctrl">Trend <ruby-select [options]="trendOptions" [value]="trend()" (valueChange)="trend.set($event ?? 0.124)" aria-label="Trend" /></label>
-          <label class="ctrl">Good when <ruby-select [options]="goodWhenOptions" [value]="goodWhen()" (valueChange)="goodWhen.set($event ?? 'up')" aria-label="Good when" /></label>
+          <label class="ctrl">Trend <ruby-select
+            [options]="trendOptions"
+            [value]="trend()"
+            (valueChange)="trend.set($event ?? 0.124)"
+            aria-label="Trend" /></label>
+          <label class="ctrl">Good when <ruby-select
+            [options]="goodWhenOptions"
+            [value]="goodWhen()"
+            (valueChange)="goodWhen.set($event ?? 'up')"
+            aria-label="Good when" /></label>
         </div>
         <ruby-card class="demo">
-          <app-stat label="Revenue" [value]="18420" [trend]="trend()" [goodWhen]="goodWhen()" />
+          <app-stat
+            label="Revenue"
+            [value]="18420"
+            [trend]="trend()"
+            [goodWhen]="goodWhen()" />
         </ruby-card>
       </sc-section>
     </sc-page>

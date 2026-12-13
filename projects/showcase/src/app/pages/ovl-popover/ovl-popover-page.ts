@@ -17,25 +17,46 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       <sc-section title="Popover">
         <div class="row">
           <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
-          <button rubyIconButton variant="secondary" [icon]="settings" aria-label="Invite settings" [rubyPopoverTrigger]="invitePanel"></button>
-          <button rubyButton disabled [icon]="invite" [rubyPopoverTrigger]="invitePanel">Invite</button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Invite settings"
+            [rubyPopoverTrigger]="invitePanel"></button>
+          <button
+            rubyButton
+            disabled
+            [icon]="invite"
+            [rubyPopoverTrigger]="invitePanel">Invite</button>
         </div>
       </sc-section>
 
       <sc-section title="Placements">
         <div class="row">
           @for (side of sides; track side) {
-            <button rubyButton variant="ghost" [rubyPopoverTrigger]="sidePanel" [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
+            <button
+              rubyButton
+              variant="ghost"
+              [rubyPopoverTrigger]="sidePanel"
+              [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
           }
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'bottom')" aria-label="Placement" /></label>
+          <label class="ctrl">Placement <ruby-select
+            [options]="placementOptions"
+            [value]="placement()"
+            (valueChange)="placement.set($event ?? 'bottom')"
+            aria-label="Placement" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button rubyButton [rubyPopoverTrigger]="playPanel" [rubyPopoverTriggerPlacement]="placement()" [rubyPopoverTriggerDisabled]="disabled()">Share</button>
+        <button
+          rubyButton
+          [rubyPopoverTrigger]="playPanel"
+          [rubyPopoverTriggerPlacement]="placement()"
+          [rubyPopoverTriggerDisabled]="disabled()">Share</button>
         <ng-template #playPanel>
           <ruby-popover>
             <div class="stack">
@@ -56,7 +77,11 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
           </div>
           <div class="row link">
             <span class="url">ruby.design/p/pesto</span>
-            <button rubyIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
+            <button
+              rubyIconButton
+              [icon]="copy"
+              aria-label="Copy link"
+              variant="secondary"></button>
           </div>
         </div>
       </ruby-popover>

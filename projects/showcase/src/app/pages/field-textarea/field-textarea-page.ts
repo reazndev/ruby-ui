@@ -26,12 +26,33 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           <ruby-form-field class="col">
             <label rubyLabel class="sr">Comment</label>
             <ruby-field>
-              <textarea rubyTextarea rows="2" placeholder="Leave a comment" (input)="comment.set($any($event.target).value)"></textarea>
+              <textarea
+                rubyTextarea
+                rows="2"
+                placeholder="Leave a comment"
+                (input)="comment.set($any($event.target).value)"></textarea>
               <div class="ruby-field-footer">
-                <button rubyIconButton size="sm" round [icon]="rubyPaperclip" aria-label="Attach file"></button>
-                <button rubyIconButton size="sm" round [icon]="rubyAtSign" aria-label="Mention someone"></button>
+                <button
+                  rubyIconButton
+                  size="sm"
+                  round
+                  [icon]="rubyPaperclip"
+                  aria-label="Attach file"></button>
+                <button
+                  rubyIconButton
+                  size="sm"
+                  round
+                  [icon]="rubyAtSign"
+                  aria-label="Mention someone"></button>
                 <span class="count" [class.over]="comment().length > max">{{ max - comment().length }}</span>
-                <button rubyIconButton variant="primary" size="sm" round [icon]="rubyArrowUp" aria-label="Send" [disabled]="!comment().trim()"></button>
+                <button
+                  rubyIconButton
+                  variant="primary"
+                  size="sm"
+                  round
+                  [icon]="rubyArrowUp"
+                  aria-label="Send"
+                  [disabled]="!comment().trim()"></button>
               </div>
             </ruby-field>
           </ruby-form-field>
@@ -42,7 +63,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <div class="states">
           <div class="state">
             <span class="cap">Empty</span>
-            <ruby-field><textarea rubyTextarea rows="3" placeholder="Write something" aria-label="Empty"></textarea></ruby-field>
+            <ruby-field><textarea
+              rubyTextarea
+              rows="3"
+              placeholder="Write something"
+              aria-label="Empty"></textarea></ruby-field>
           </div>
           <div class="state">
             <span class="cap">Capped at 5 lines</span>
@@ -52,19 +77,31 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           </div>
           <div class="state">
             <span class="cap">Disabled</span>
-            <ruby-field><textarea rubyTextarea rows="2" disabled aria-label="Disabled">Locked while the review runs.</textarea></ruby-field>
+            <ruby-field><textarea
+              rubyTextarea
+              rows="2"
+              disabled
+              aria-label="Disabled">Locked while the review runs.</textarea></ruby-field>
           </div>
         </div>
       </sc-section>
       <sc-section title="Playground" [values]="{ rows: rows(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Rows <ruby-select [options]="rowOptions" [value]="rows()" (valueChange)="rows.set($event ?? 2)" aria-label="Minimum rows" /></label>
+          <label class="ctrl">Rows <ruby-select
+            [options]="rowOptions"
+            [value]="rows()"
+            (valueChange)="rows.set($event ?? 2)"
+            aria-label="Minimum rows" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-form-field class="col">
           <label rubyLabel>Notes</label>
           <ruby-field>
-            <textarea rubyTextarea [rows]="rows()" [disabled]="disabled()" placeholder="Type, then press Enter for a new line"></textarea>
+            <textarea
+              rubyTextarea
+              [rows]="rows()"
+              [disabled]="disabled()"
+              placeholder="Type, then press Enter for a new line"></textarea>
           </ruby-field>
         </ruby-form-field>
       </sc-section>

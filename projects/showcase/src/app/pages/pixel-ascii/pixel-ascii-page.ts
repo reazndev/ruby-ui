@@ -14,24 +14,57 @@ const BLOCKS = ' .·:░▒▓█';
         <sc-version name="Color ripple" label="default">
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyAscii>
-              <img [src]="demo.ring" alt="A ring around a red sphere" width="800" height="800" />
+              <img
+                [src]="demo.ring"
+                alt="A ring around a red sphere"
+                width="800"
+                height="800" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Scramble in" label='trigger="view" color="--fg"'>
           <ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
-            <figure class="px-media" rubyAscii trigger="view" color="--fg" cell="10" [pointer]="false" #scramble="rubyAscii">
-              <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
+            <figure
+              class="px-media"
+              rubyAscii
+              trigger="view"
+              color="--fg"
+              cell="10"
+              [pointer]="false"
+              #scramble="rubyAscii">
+              <img
+                [src]="demo.dunes"
+                alt="Dunes under a low sun"
+                width="960"
+                height="640" />
             </figure>
             <span #replayButton rubyFrameAction class="px-replay">
-              <button rubyIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="scramble.replay()"></button>
+              <button
+                rubyIconButton
+                round
+                variant="float"
+                [icon]="replayIcon"
+                aria-label="Replay"
+                (click)="scramble.replay()"></button>
             </span>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Ruby video" label='trigger="hover" color="--ruby-900"'>
           <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" [rubyAscii]="blocks" trigger="hover" color="--ruby-900" cell="8" [pointer]="false">
-              <video [src]="demo.loop" autoplay [muted]="true" loop playsinline aria-label="Drifting light blobs"></video>
+            <figure
+              class="px-media"
+              [rubyAscii]="blocks"
+              trigger="hover"
+              color="--ruby-900"
+              cell="8"
+              [pointer]="false">
+              <video
+                [src]="demo.loop"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-label="Drifting light blobs"></video>
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -42,8 +75,16 @@ const BLOCKS = ' .·:░▒▓█';
           @for (c of colors; track c.value) {
             <div>
               <ruby-aspect-frame ratio="3/2">
-                <figure class="px-media" rubyAscii [color]="c.value" trigger="none">
-                  <img [src]="demo.ring" alt="" width="800" height="800" />
+                <figure
+                  class="px-media"
+                  rubyAscii
+                  [color]="c.value"
+                  trigger="none">
+                  <img
+                    [src]="demo.ring"
+                    alt=""
+                    width="800"
+                    height="800" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ c.label }}</div>
@@ -57,8 +98,17 @@ const BLOCKS = ' .·:░▒▓█';
           @for (size of cellSizes; track size) {
             <div>
               <ruby-aspect-frame ratio="3/2">
-                <figure class="px-media" rubyAscii [cell]="size" trigger="none" [pointer]="false">
-                  <img [src]="demo.ring" alt="" width="800" height="800" />
+                <figure
+                  class="px-media"
+                  rubyAscii
+                  [cell]="size"
+                  trigger="none"
+                  [pointer]="false">
+                  <img
+                    [src]="demo.ring"
+                    alt=""
+                    width="800"
+                    height="800" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ size }}</div>
@@ -69,14 +119,36 @@ const BLOCKS = ' .·:░▒▓█';
 
       <sc-section title="Playground" [values]="{ color: color(), trigger: trigger(), cell: cell(), pointer: pointer() }">
         <div class="controls">
-          <label class="ctrl">Color <ruby-select [options]="colorOptions" [value]="color()" (valueChange)="color.set($event ?? 'sampled')" aria-label="Color" /></label>
-          <label class="ctrl">Trigger <ruby-select [options]="triggerOptions" [value]="trigger()" (valueChange)="trigger.set($event ?? 'none')" aria-label="Trigger" /></label>
-          <label class="ctrl">Cell <ruby-select [options]="cellOptions" [value]="cell()" (valueChange)="cell.set($event ?? '9')" aria-label="Cell" /></label>
+          <label class="ctrl">Color <ruby-select
+            [options]="colorOptions"
+            [value]="color()"
+            (valueChange)="color.set($event ?? 'sampled')"
+            aria-label="Color" /></label>
+          <label class="ctrl">Trigger <ruby-select
+            [options]="triggerOptions"
+            [value]="trigger()"
+            (valueChange)="trigger.set($event ?? 'none')"
+            aria-label="Trigger" /></label>
+          <label class="ctrl">Cell <ruby-select
+            [options]="cellOptions"
+            [value]="cell()"
+            (valueChange)="cell.set($event ?? '9')"
+            aria-label="Cell" /></label>
           <ruby-switch [(checked)]="pointer">Pointer ripple</ruby-switch>
         </div>
         <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyAscii [color]="color()" [trigger]="trigger()" [cell]="cell()" [pointer]="pointer()">
-            <img [src]="demo.ring" alt="A ring around a red sphere" width="800" height="800" />
+          <figure
+            class="px-media"
+            rubyAscii
+            [color]="color()"
+            [trigger]="trigger()"
+            [cell]="cell()"
+            [pointer]="pointer()">
+            <img
+              [src]="demo.ring"
+              alt="A ring around a red sphere"
+              width="800"
+              height="800" />
           </figure>
         </ruby-aspect-frame>
       </sc-section>

@@ -111,10 +111,21 @@ export type RubySelectLook = 'field' | 'quiet';
         @if (search()) {
           <ruby-field class="ruby-pick-search" rubySearch>
             <ruby-icon [icon]="searchIcon" />
-            <input rubyInput ngpSelectInput [id]="searchId" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
+            <input
+              rubyInput
+              ngpSelectInput
+              [id]="searchId"
+              [placeholder]="searchPlaceholder()"
+              [value]="query()"
+              (input)="filter($event)" />
             <button rubySearchClear></button>
           </ruby-field>
-          <ruby-option-list ngpSelectList [rubySkeleton]="loading()" [attr.aria-label]="host.getAttribute('aria-label')" [active]="state.activeDescendantManager.id()" (activate)="activate($event)">
+          <ruby-option-list
+            ngpSelectList
+            [rubySkeleton]="loading()"
+            [attr.aria-label]="host.getAttribute('aria-label')"
+            [active]="state.activeDescendantManager.id()"
+            (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ruby-option-list>
         } @else {
@@ -124,7 +135,11 @@ export type RubySelectLook = 'field' | 'quiet';
         }
         <ng-template #optionRows>
           @for (o of rows(); track o.value) {
-            <div class="ruby-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
+            <div
+              class="ruby-option"
+              ngpSelectOption
+              [ngpSelectOptionValue]="o.value"
+              [ngpSelectOptionDisabled]="!!o.disabled">
               <ruby-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
             </div>
           } @empty {

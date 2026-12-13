@@ -23,7 +23,11 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
         <div class="scroller">
           <ruby-settings-section heading="Workspace">
             <ruby-settings-row label="Name">
-              <ruby-field class="text"><input rubyInput aria-label="Name" [value]="draft().name" (input)="set('name', $any($event.target).value)" /></ruby-field>
+              <ruby-field class="text"><input
+                rubyInput
+                aria-label="Name"
+                [value]="draft().name"
+                (input)="set('name', $any($event.target).value)" /></ruby-field>
             </ruby-settings-row>
             <ruby-settings-row label="Daily digest" description="Usage and spend, every morning.">
               <ruby-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
@@ -32,7 +36,11 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
               <ruby-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
             </ruby-settings-row>
           </ruby-settings-section>
-          <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
+          <ruby-save-bar
+            [dirty]="dirty()"
+            [saving]="saving()"
+            (save)="save()"
+            (discard)="draft.set(saved())" />
         </div>
       </sc-section>
 
@@ -43,7 +51,12 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
           <ruby-switch [(checked)]="barConfirm">Ask before discarding</ruby-switch>
         </div>
         <div class="scroller short">
-          <ruby-save-bar [dirty]="barDirty()" [saving]="barSaving()" [confirmDiscard]="barConfirm()" (save)="barDirty.set(false)" (discard)="barDirty.set(false)" />
+          <ruby-save-bar
+            [dirty]="barDirty()"
+            [saving]="barSaving()"
+            [confirmDiscard]="barConfirm()"
+            (save)="barDirty.set(false)"
+            (discard)="barDirty.set(false)" />
         </div>
       </sc-section>
     </sc-page>

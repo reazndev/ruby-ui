@@ -27,7 +27,13 @@ const KEY_ICONS: Record<string, RubyIconData> = { backspace: rubyDelete };
   template: `
     <span class="ruby-kbd-spoken">{{ spoken() }}</span>
     @for (key of keys(); track $index) {
-      <kbd class="ruby-kbd-key" rubyShape rubyLayer="1" rubyPaint="quiet" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">
+      <kbd
+        class="ruby-kbd-key"
+        rubyShape
+        rubyLayer="1"
+        rubyPaint="quiet"
+        aria-hidden="true"
+        [attr.data-press]="held().includes(key.name) ? '' : null">
         @if (key.icon; as icon) {
           <ruby-icon [icon]="icon" />
         } @else {

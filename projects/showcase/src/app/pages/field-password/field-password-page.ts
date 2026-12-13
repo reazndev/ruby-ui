@@ -24,7 +24,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <ruby-form-field class="col">
           <label rubyLabel>Password</label>
           <ruby-field rubyPassword>
-            <input rubyPasswordInput type="password" value="Ruby2026" disabled />
+            <input
+              rubyPasswordInput
+              type="password"
+              value="Ruby2026"
+              disabled />
             <button rubyPasswordToggle></button>
           </ruby-field>
         </ruby-form-field>
@@ -34,7 +38,13 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <ruby-form-field class="col">
           <label rubyLabel>New password</label>
           <ruby-field rubyPassword>
-            <input rubyPasswordInput type="password" autocomplete="new-password" placeholder="12 characters or more" [value]="example()" (input)="example.set($any($event.target).value)" />
+            <input
+              rubyPasswordInput
+              type="password"
+              autocomplete="new-password"
+              placeholder="12 characters or more"
+              [value]="example()"
+              (input)="example.set($any($event.target).value)" />
             <button rubyPasswordToggle></button>
           </ruby-field>
           <ruby-password-strength [value]="example()" />
@@ -54,7 +64,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
       <sc-section title="Playground" [values]="{ minLength: minLength(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Minimum length <ruby-select [options]="lengthOptions" [value]="minLength()" (valueChange)="minLength.set($event ?? 12)" aria-label="Minimum length" /></label>
+          <label class="ctrl">Minimum length <ruby-select
+            [options]="lengthOptions"
+            [value]="minLength()"
+            (valueChange)="minLength.set($event ?? 12)"
+            aria-label="Minimum length" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-form-field class="col">

@@ -22,7 +22,11 @@ export interface RubyStepTrackStep {
   host: { class: 'ruby-step-track', role: 'list' },
   template: `
     @for (step of steps(); track $index) {
-      <span class="ruby-step-seg" role="listitem" [attr.data-state]="step.state" [attr.aria-label]="step.label ?? null"></span>
+      <span
+        class="ruby-step-seg"
+        role="listitem"
+        [attr.data-state]="step.state"
+        [attr.aria-label]="step.label ?? null"></span>
     }
   `,
   styleUrl: './step-track.scss',

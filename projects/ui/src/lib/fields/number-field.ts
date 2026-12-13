@@ -64,9 +64,20 @@ const REPEAT_DELAY = 400;
     '(document:pointercancel)': 'release()',
   },
   template: `
-    <div class="ruby-nf" rubyShape rubyLayer="-1" (pointerdown)="focusInput($event)">
+    <div
+      class="ruby-nf"
+      rubyShape
+      rubyLayer="-1"
+      (pointerdown)="focusInput($event)">
       @if (buttons() === 'split') {
-        <button ngpNumberFieldDecrement (pointerdown)="hold()" class="ruby-nf-btn ruby-nf-round ruby-interactive" rubyShape rubyLayer="1" rubyPaint="control" [attr.aria-label]="decreaseLabel()">
+        <button
+          ngpNumberFieldDecrement
+          (pointerdown)="hold()"
+          class="ruby-nf-btn ruby-nf-round ruby-interactive"
+          rubyShape
+          rubyLayer="1"
+          rubyPaint="control"
+          [attr.aria-label]="decreaseLabel()">
           <ruby-icon [icon]="minus" />
         </button>
       }
@@ -84,21 +95,43 @@ const REPEAT_DELAY = 400;
           (keydown.enter)="typing.set(false)"
         />
         @if (rolling()) {
-          <ruby-sliding-number class="ruby-nf-roll" aria-hidden="true" [value]="value() ?? 0" [format]="displayFormat()" [direction]="repeating() ? 0 : undefined" />
+          <ruby-sliding-number
+            class="ruby-nf-roll"
+            aria-hidden="true"
+            [value]="value() ?? 0"
+            [format]="displayFormat()"
+            [direction]="repeating() ? 0 : undefined" />
         }
       </span>
       <ng-content />
       @if (buttons() === 'split') {
-        <button ngpNumberFieldIncrement (pointerdown)="hold()" class="ruby-nf-btn ruby-nf-round ruby-interactive" rubyShape rubyLayer="1" rubyPaint="control" [attr.aria-label]="increaseLabel()">
+        <button
+          ngpNumberFieldIncrement
+          (pointerdown)="hold()"
+          class="ruby-nf-btn ruby-nf-round ruby-interactive"
+          rubyShape
+          rubyLayer="1"
+          rubyPaint="control"
+          [attr.aria-label]="increaseLabel()">
           <ruby-icon [icon]="plus" />
         </button>
       } @else {
         <span class="ruby-nf-pair">
           <ruby-fuse [items]="[dec, inc]" seam />
-          <button #dec ngpNumberFieldDecrement (pointerdown)="hold()" class="ruby-nf-btn ruby-nf-seg" [attr.aria-label]="decreaseLabel()">
+          <button
+            #dec
+            ngpNumberFieldDecrement
+            (pointerdown)="hold()"
+            class="ruby-nf-btn ruby-nf-seg"
+            [attr.aria-label]="decreaseLabel()">
             <ruby-icon [icon]="minus" />
           </button>
-          <button #inc ngpNumberFieldIncrement (pointerdown)="hold()" class="ruby-nf-btn ruby-nf-seg" [attr.aria-label]="increaseLabel()">
+          <button
+            #inc
+            ngpNumberFieldIncrement
+            (pointerdown)="hold()"
+            class="ruby-nf-btn ruby-nf-seg"
+            [attr.aria-label]="increaseLabel()">
             <ruby-icon [icon]="plus" />
           </button>
         </span>

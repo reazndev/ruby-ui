@@ -18,17 +18,35 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Sizes and disabled">
         <button rubyHoldButton size="sm" (confirm)="done('Removed')">Remove</button>
-        <button rubyHoldButton size="lg" [icon]="trash" (confirm)="done('Deleted')">Delete</button>
+        <button
+          rubyHoldButton
+          size="lg"
+          [icon]="trash"
+          (confirm)="done('Deleted')">Delete</button>
         <button rubyHoldButton disabled>Delete</button>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ duration: duration(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Duration <ruby-select [options]="durationOptions" [value]="duration()" (valueChange)="duration.set($event ?? 1200)" aria-label="Duration" /></label>
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
+          <label class="ctrl">Duration <ruby-select
+            [options]="durationOptions"
+            [value]="duration()"
+            (valueChange)="duration.set($event ?? 1200)"
+            aria-label="Duration" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button rubyHoldButton [duration]="duration()" [size]="size()" [disabled]="disabled()" [icon]="trash" (confirm)="done('Confirmed')">Delete project</button>
+        <button
+          rubyHoldButton
+          [duration]="duration()"
+          [size]="size()"
+          [disabled]="disabled()"
+          [icon]="trash"
+          (confirm)="done('Confirmed')">Delete project</button>
       </sc-section>
 
       <p class="log" aria-live="polite">{{ log() }}</p>

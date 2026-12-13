@@ -36,7 +36,11 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Playground" [values]="{ status: status(), dismissible: dismissible(), open: open() }">
         <div class="controls">
-          <label class="ctrl">Status <ruby-select [options]="statusOptions" [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Status" /></label>
+          <label class="ctrl">Status <ruby-select
+            [options]="statusOptions"
+            [value]="status()"
+            (valueChange)="status.set($event ?? 'warning')"
+            aria-label="Status" /></label>
           <ruby-switch [(checked)]="dismissible">Dismissible</ruby-switch>
           <ruby-switch [(checked)]="open">Open</ruby-switch>
         </div>

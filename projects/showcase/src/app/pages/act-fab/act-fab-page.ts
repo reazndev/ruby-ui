@@ -23,13 +23,21 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Icon only">
         <div class="inline-stage">
-          <button rubyFab class="static-fab" [icon]="plus" aria-label="New"></button>
+          <button
+            rubyFab
+            class="static-fab"
+            [icon]="plus"
+            aria-label="New"></button>
         </div>
       </sc-section>
 
       <sc-section title="Disabled">
         <div class="inline-stage">
-          <button rubyFab class="static-fab" [icon]="pencil" disabled>Compose</button>
+          <button
+            rubyFab
+            class="static-fab"
+            [icon]="pencil"
+            disabled>Compose</button>
         </div>
       </sc-section>
 
@@ -39,7 +47,13 @@ import { SC_KIT } from '../../kit/kit';
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <div class="inline-stage" #stage>
-          <button rubyFab class="static-fab" [icon]="pencil" [scrollTarget]="stage" [(tucked)]="tucked" [disabled]="disabled()">Compose</button>
+          <button
+            rubyFab
+            class="static-fab"
+            [icon]="pencil"
+            [scrollTarget]="stage"
+            [(tucked)]="tucked"
+            [disabled]="disabled()">Compose</button>
         </div>
       </sc-section>
     </sc-page>

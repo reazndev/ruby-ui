@@ -18,10 +18,19 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
     <sc-page title="Avatar" lede="Picture or initials; the status dot sits in a cut-out.">
       <sc-section title="Avatar">
         @for (p of people; track p.name) {
-          <ruby-avatar [name]="p.name" [src]="p.src" [status]="p.status" [size]="44" />
+          <ruby-avatar
+            [name]="p.name"
+            [src]="p.src"
+            [status]="p.status"
+            [size]="44" />
         }
         @for (p of people.slice(0, 3); track p.name) {
-          <ruby-avatar [name]="p.name" [src]="p.src" [status]="p.status" shape="square" [size]="44" />
+          <ruby-avatar
+            [name]="p.name"
+            [src]="p.src"
+            [status]="p.status"
+            shape="square"
+            [size]="44" />
         }
       </sc-section>
 
@@ -52,8 +61,16 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
 
       <sc-section title="Playground" [values]="{ size: size(), shape: shape() }">
         <div class="controls">
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 36)" aria-label="Size" /></label>
-          <label class="ctrl">Shape <ruby-select [options]="shapeOptions" [value]="shape()" (valueChange)="shape.set($event ?? 'circle')" aria-label="Shape" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 36)"
+            aria-label="Size" /></label>
+          <label class="ctrl">Shape <ruby-select
+            [options]="shapeOptions"
+            [value]="shape()"
+            (valueChange)="shape.set($event ?? 'circle')"
+            aria-label="Shape" /></label>
         </div>
         <ruby-avatar name="Toni Ruby" [size]="size()" [shape]="shape()" />
       </sc-section>

@@ -27,14 +27,27 @@ const SPEND = [412, 268, 97, 74, 21];
       <sc-section title="Ranked bars">
         <ruby-card class="card">
           <span class="title">Spend by model</span>
-          <ruby-bar-chart orientation="horizontal" [labels]="models" [series]="spend" [format]="eur" style="--chart-h: 200px" aria-label="Spend by model" />
+          <ruby-bar-chart
+            orientation="horizontal"
+            [labels]="models"
+            [series]="spend"
+            [format]="eur"
+            style="--chart-h: 200px"
+            aria-label="Spend by model" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Focused bar">
         <ruby-card class="card">
           <span class="title">Spend by model</span>
-          <ruby-bar-chart orientation="horizontal" [labels]="models" [series]="spend" [focus]="models.length - 1" [format]="eur" style="--chart-h: 200px" aria-label="Spend by model" />
+          <ruby-bar-chart
+            orientation="horizontal"
+            [labels]="models"
+            [series]="spend"
+            [focus]="models.length - 1"
+            [format]="eur"
+            style="--chart-h: 200px"
+            aria-label="Spend by model" />
         </ruby-card>
       </sc-section>
 
@@ -48,31 +61,65 @@ const SPEND = [412, 268, 97, 74, 21];
       <sc-section title="Stacked">
         <ruby-card class="card">
           <span class="title">Sessions by client</span>
-          <ruby-bar-chart layout="stacked" [labels]="weekdays" [series]="byClient" aria-label="Sessions per weekday by client, stacked" />
+          <ruby-bar-chart
+            layout="stacked"
+            [labels]="weekdays"
+            [series]="byClient"
+            aria-label="Sessions per weekday by client, stacked" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Stacked and horizontal">
         <ruby-card class="card">
           <span class="title">Spend by model and month</span>
-          <ruby-bar-chart layout="stacked" orientation="horizontal" [labels]="models" [series]="spendByMonth" [format]="eur" style="--chart-h: 220px" aria-label="Spend by model and month" />
+          <ruby-bar-chart
+            layout="stacked"
+            orientation="horizontal"
+            [labels]="models"
+            [series]="spendByMonth"
+            [format]="eur"
+            style="--chart-h: 220px"
+            aria-label="Spend by model and month" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Mini">
-        <ruby-bar-chart mini [labels]="weekdays" [series]="sessions" aria-label="Sessions trend" />
+        <ruby-bar-chart
+          mini
+          [labels]="weekdays"
+          [series]="sessions"
+          aria-label="Sessions trend" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), layout: layout(), state: state(), mini: mini() }">
         <div class="controls">
-          <label class="ctrl">Orientation <ruby-select [options]="orientationOptions" [value]="orientation()" (valueChange)="orientation.set($event ?? 'vertical')" aria-label="Orientation" /></label>
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'grouped')" aria-label="Layout" /></label>
-          <label class="ctrl">State <ruby-select [options]="stateOptions" [value]="state()" (valueChange)="state.set($event ?? 'ready')" aria-label="State" /></label>
+          <label class="ctrl">Orientation <ruby-select
+            [options]="orientationOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'vertical')"
+            aria-label="Orientation" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'grouped')"
+            aria-label="Layout" /></label>
+          <label class="ctrl">State <ruby-select
+            [options]="stateOptions"
+            [value]="state()"
+            (valueChange)="state.set($event ?? 'ready')"
+            aria-label="State" /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
         <ruby-card class="card">
           <span class="title">Sessions by client</span>
-          <ruby-bar-chart [orientation]="orientation()" [layout]="layout()" [state]="state()" [mini]="mini()" [labels]="weekdays" [series]="byClient" aria-label="Sessions per weekday by client" />
+          <ruby-bar-chart
+            [orientation]="orientation()"
+            [layout]="layout()"
+            [state]="state()"
+            [mini]="mini()"
+            [labels]="weekdays"
+            [series]="byClient"
+            aria-label="Sessions per weekday by client" />
         </ruby-card>
       </sc-section>
     </sc-page>

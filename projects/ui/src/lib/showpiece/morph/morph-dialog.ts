@@ -116,7 +116,14 @@ interface Flight {
               </div>
             </div>
           </div>
-          <button rubyIconButton round variant="float" class="ruby-md-close" [icon]="rubyX" [aria-label]="labels.close" (click)="open.set(false)"></button>
+          <button
+            rubyIconButton
+            round
+            variant="float"
+            class="ruby-md-close"
+            [icon]="rubyX"
+            [aria-label]="labels.close"
+            (click)="open.set(false)"></button>
         </div>
       </div>
     </ng-template>

@@ -39,13 +39,25 @@ const today = new Date();
       </sc-versions>
 
       <sc-section title="Week starts on Sunday">
-        <ruby-date-picker [firstDayOfWeek]="7" [(date)]="sunday" placeholder="Due date" aria-label="Due date" />
+        <ruby-date-picker
+          [firstDayOfWeek]="7"
+          [(date)]="sunday"
+          placeholder="Due date"
+          aria-label="Due date" />
       </sc-section>
 
       <sc-section title="Disabled">
         <ruby-date-picker disabled [date]="b()" aria-label="Due date" />
-        <ruby-date-picker look="field" disabled [date]="b()" aria-label="Due date" />
-        <ruby-date-picker look="segments" disabled [date]="c()" aria-label="Due date" />
+        <ruby-date-picker
+          look="field"
+          disabled
+          [date]="b()"
+          aria-label="Due date" />
+        <ruby-date-picker
+          look="segments"
+          disabled
+          [date]="c()"
+          aria-label="Due date" />
       </sc-section>
 
       <sc-section title="Form control">
@@ -58,11 +70,25 @@ const today = new Date();
 
       <sc-section title="Playground" [values]="{ look: look(), firstDay: firstDay(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'presets')" aria-label="Look" /></label>
-          <label class="ctrl">First day <ruby-select [options]="dayOptions" [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'presets')"
+            aria-label="Look" /></label>
+          <label class="ctrl">First day <ruby-select
+            [options]="dayOptions"
+            [value]="firstDay()"
+            (valueChange)="firstDay.set($event ?? 1)"
+            aria-label="Week starts on" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-date-picker [look]="look()" [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(date)]="tweaked" placeholder="Due date" aria-label="Due date" />
+        <ruby-date-picker
+          [look]="look()"
+          [firstDayOfWeek]="firstDay()"
+          [disabled]="disabled()"
+          [(date)]="tweaked"
+          placeholder="Due date"
+          aria-label="Due date" />
       </sc-section>
     </sc-page>
   `,

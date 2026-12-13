@@ -51,7 +51,11 @@ export class FieldsetDemo {
       </sc-section>
       <sc-section title="Playground" [values]="{ legend: legend(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Legend <ruby-select [options]="legendOptions" [value]="legend()" (valueChange)="legend.set($event ?? 'Billing')" aria-label="Legend" /></label>
+          <label class="ctrl">Legend <ruby-select
+            [options]="legendOptions"
+            [value]="legend()"
+            (valueChange)="legend.set($event ?? 'Billing')"
+            aria-label="Legend" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <div class="col">

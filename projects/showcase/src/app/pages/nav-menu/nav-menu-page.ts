@@ -92,7 +92,11 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ variant: variant(), disableCompany: disableCompany() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'slide')" aria-label="Variant" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'slide')"
+            aria-label="Variant" /></label>
           <ruby-switch [(checked)]="disableCompany">Disable Company</ruby-switch>
         </div>
           <div class="bar">

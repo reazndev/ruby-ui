@@ -18,7 +18,11 @@ import { SC_KIT } from '../../kit/kit';
               <ruby-alert [variant]="v.variant" [status]="s.status" [heading]="s.heading">
                 {{ s.text }}
                 @if (v.variant === 'compact' && s.status === 'warning') {
-                  <button rubyButton size="sm" variant="ghost" rubyAlertAction>Review</button>
+                  <button
+                    rubyButton
+                    size="sm"
+                    variant="ghost"
+                    rubyAlertAction>Review</button>
                 }
               </ruby-alert>
             }
@@ -28,13 +32,25 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Playground" [values]="{ variant: variant(), status: status() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'block')" aria-label="Variant" /></label>
-          <label class="ctrl">Status <ruby-select [options]="statusOptions" [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Status" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'block')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Status <ruby-select
+            [options]="statusOptions"
+            [value]="status()"
+            (valueChange)="status.set($event ?? 'warning')"
+            aria-label="Status" /></label>
         </div>
         <div class="live-box">
           <ruby-alert [variant]="variant()" [status]="status()" heading="Unsaved changes">
             Leaving now discards edits made since the last publish.
-            <button rubyButton size="sm" variant="ghost" rubyAlertAction>Review</button>
+            <button
+              rubyButton
+              size="sm"
+              variant="ghost"
+              rubyAlertAction>Review</button>
           </ruby-alert>
         </div>
       </sc-section>

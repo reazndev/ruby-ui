@@ -38,18 +38,35 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="34" loading>
+        <ruby-virtual-list
+          class="demo try"
+          [items]="logs"
+          [itemSize]="34"
+          loading>
           <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
         </ruby-virtual-list>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), itemSize: itemSize(), loading: loading() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'well')" aria-label="Look" /></label>
-          <label class="ctrl">Row height <ruby-select [options]="sizeOptions" [value]="itemSize()" (valueChange)="itemSize.set($event ?? 34)" aria-label="Row height" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'well')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Row height <ruby-select
+            [options]="sizeOptions"
+            [value]="itemSize()"
+            (valueChange)="itemSize.set($event ?? 34)"
+            aria-label="Row height" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-virtual-list class="demo try" [items]="logs" [look]="look()" [itemSize]="itemSize()" [loading]="loading()">
+        <ruby-virtual-list
+          class="demo try"
+          [items]="logs"
+          [look]="look()"
+          [itemSize]="itemSize()"
+          [loading]="loading()">
           <ng-template rubyVirtualItem let-log>
             <span class="no">{{ log.id }}</span>
             <span class="at">{{ log.at }}</span>
@@ -61,7 +78,11 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
     </sc-page>
 
     <ng-template #list let-look="look">
-      <ruby-virtual-list class="demo" [look]="look" [items]="logs" [itemSize]="34">
+      <ruby-virtual-list
+        class="demo"
+        [look]="look"
+        [items]="logs"
+        [itemSize]="34">
         <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
       </ruby-virtual-list>
     </ng-template>

@@ -21,27 +21,56 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Sizes">
-        <button rubyCopyButton size="sm" value="sm" aria-label="Copy"></button>
+        <button
+          rubyCopyButton
+          size="sm"
+          value="sm"
+          aria-label="Copy"></button>
         <button rubyCopyButton value="md" aria-label="Copy"></button>
-        <button rubyCopyButton size="lg" value="lg" aria-label="Copy"></button>
+        <button
+          rubyCopyButton
+          size="lg"
+          value="lg"
+          aria-label="Copy"></button>
         <button rubyCopyButton size="sm" value="sm">Copy</button>
         <button rubyCopyButton size="lg" value="lg">Copy</button>
       </sc-section>
 
       <sc-section title="Variants and disabled">
-        <button rubyCopyButton variant="secondary" value="secondary" aria-label="Copy quiet"></button>
+        <button
+          rubyCopyButton
+          variant="secondary"
+          value="secondary"
+          aria-label="Copy quiet"></button>
         <button rubyCopyButton variant="secondary" value="token">Copy token</button>
-        <button rubyCopyButton value="off" aria-label="Copy" disabled></button>
+        <button
+          rubyCopyButton
+          value="off"
+          aria-label="Copy"
+          disabled></button>
         <button rubyCopyButton value="off" disabled>Copy link</button>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant" /></label>
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'secondary')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button rubyCopyButton [variant]="variant()" [size]="size()" [disabled]="disabled()" value="https://ruby.dev/r/8f2a">Copy link</button>
+        <button
+          rubyCopyButton
+          [variant]="variant()"
+          [size]="size()"
+          [disabled]="disabled()"
+          value="https://ruby.dev/r/8f2a">Copy link</button>
       </sc-section>
     </sc-page>
   `,

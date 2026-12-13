@@ -46,7 +46,11 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Horizontal, template form (ngModel)">
         <div class="col">
-          <ruby-radio-group orientation="horizontal" [(ngModel)]="size" name="size" aria-label="Size">
+          <ruby-radio-group
+            orientation="horizontal"
+            [(ngModel)]="size"
+            name="size"
+            aria-label="Size">
             <ruby-radio value="s">Small</ruby-radio>
             <ruby-radio value="m">Medium</ruby-radio>
             <ruby-radio value="l">Large</ruby-radio>
@@ -57,10 +61,18 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), off: off() }">
         <div class="controls">
-          <label class="ctrl">Orientation <ruby-select [options]="orientationOptions" [value]="orientation()" (valueChange)="orientation.set($event ?? 'vertical')" aria-label="Orientation" /></label>
+          <label class="ctrl">Orientation <ruby-select
+            [options]="orientationOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'vertical')"
+            aria-label="Orientation" /></label>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
-        <ruby-radio-group value="week" [orientation]="orientation()" [disabled]="off()" aria-label="Digest">
+        <ruby-radio-group
+          value="week"
+          [orientation]="orientation()"
+          [disabled]="off()"
+          aria-label="Digest">
           <ruby-radio value="day">Daily</ruby-radio>
           <ruby-radio value="week">Weekly</ruby-radio>
           <ruby-radio value="month">Monthly</ruby-radio>

@@ -27,10 +27,18 @@ import { SC_KIT } from '../../kit/kit';
         <div class="controls">
           <label class="ctrl">Keys
             <ruby-field class="keys-field">
-            <input rubyInput aria-label="Shortcut" [value]="keys()" (input)="keys.set($any($event.target).value)" />
+            <input
+              rubyInput
+              aria-label="Shortcut"
+              [value]="keys()"
+              (input)="keys.set($any($event.target).value)" />
             </ruby-field>
           </label>
-          <label class="ctrl">Platform <ruby-select [options]="platformOptions" [value]="platform()" (valueChange)="platform.set($event ?? 'auto')" aria-label="Platform" /></label>
+          <label class="ctrl">Platform <ruby-select
+            [options]="platformOptions"
+            [value]="platform()"
+            (valueChange)="platform.set($event ?? 'auto')"
+            aria-label="Platform" /></label>
         </div>
         <ruby-kbd [keys]="keys()" [platform]="platform()" />
       </sc-section>

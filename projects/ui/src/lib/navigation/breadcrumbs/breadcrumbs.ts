@@ -84,28 +84,49 @@ const crumbKey = (crumb: RubyCrumb, i: number) => `${i}:${crumb.href ?? crumb.la
   styleUrl: './breadcrumbs.scss',
   template: `
     <nav ngpBreadcrumbs [attr.aria-label]="label()">
-      <ol #list class="ruby-crumbs" ngpBreadcrumbList rubyShape>
+      <ol
+        #list
+        class="ruby-crumbs"
+        ngpBreadcrumbList
+        rubyShape>
         <span class="ruby-crumbs-hover" [rubyIndicator]="hot()"></span>
         <span #thumb class="ruby-crumbs-thumb" [rubyIndicator]="currentEl()"></span>
         @for (e of visible(); track e.key; let first = $first) {
           @if (!first) {
-            <li class="ruby-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true" [animate.enter]="enterClass(e.key)" (animate.leave)="leave($event, e.key)">
+            <li
+              class="ruby-crumb-sep"
+              ngpBreadcrumbSeparator
+              aria-hidden="true"
+              [animate.enter]="enterClass(e.key)"
+              (animate.leave)="leave($event, e.key)">
               <ruby-icon [icon]="chevronRight" />
             </li>
           }
-          <li ngpBreadcrumbItem class="ruby-crumb" [animate.enter]="enterClass(e.key)" (animate.leave)="leave($event, e.key)">
+          <li
+            ngpBreadcrumbItem
+            class="ruby-crumb"
+            [animate.enter]="enterClass(e.key)"
+            (animate.leave)="leave($event, e.key)">
             @if (e.crumb; as c) {
               @if (e.page) {
                 <span #page class="ruby-crumb-link ruby-crumb-page" ngpBreadcrumbPage>{{ c.label }}</span>
               } @else if (c.href) {
-                <a class="ruby-crumb-link" ngpBreadcrumbLink [href]="c.href" (click)="navigate.emit(c)">
+                <a
+                  class="ruby-crumb-link"
+                  ngpBreadcrumbLink
+                  [href]="c.href"
+                  (click)="navigate.emit(c)">
                   @if (e.icon) {
                     <ruby-icon [icon]="e.icon" />
                   }
                   <span>{{ c.label }}</span>
                 </a>
               } @else {
-                <button type="button" class="ruby-crumb-link" ngpBreadcrumbLink (click)="navigate.emit(c)">
+                <button
+                  type="button"
+                  class="ruby-crumb-link"
+                  ngpBreadcrumbLink
+                  (click)="navigate.emit(c)">
                   @if (e.icon) {
                     <ruby-icon [icon]="e.icon" />
                   }
@@ -113,7 +134,11 @@ const crumbKey = (crumb: RubyCrumb, i: number) => `${i}:${crumb.href ?? crumb.la
                 </button>
               }
             } @else {
-              <button type="button" class="ruby-crumb-link ruby-crumb-more" [rubyMenuTrigger]="menu" [attr.aria-label]="labels.breadcrumbsMore(hidden().length)">
+              <button
+                type="button"
+                class="ruby-crumb-link ruby-crumb-more"
+                [rubyMenuTrigger]="menu"
+                [attr.aria-label]="labels.breadcrumbsMore(hidden().length)">
                 <ruby-icon [icon]="ellipsis" />
               </button>
             }
@@ -125,7 +150,11 @@ const crumbKey = (crumb: RubyCrumb, i: number) => `${i}:${crumb.href ?? crumb.la
       <ruby-menu>
         @for (c of hidden(); track c.label + $index) {
           @if (c.href) {
-            <a class="ruby-crumb-menu-item" rubyMenuItem [href]="c.href" (click)="navigate.emit(c)">{{ c.label }}</a>
+            <a
+              class="ruby-crumb-menu-item"
+              rubyMenuItem
+              [href]="c.href"
+              (click)="navigate.emit(c)">{{ c.label }}</a>
           } @else {
             <button type="button" rubyMenuItem (click)="navigate.emit(c)">{{ c.label }}</button>
           }

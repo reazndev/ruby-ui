@@ -27,7 +27,12 @@ export type RubyCtaLook = 'well' | 'ruby';
   hostDirectives: [RUBY_BLOCK_OPTIONS],
   host: { class: 'ruby-cta-band', '[attr.data-look]': 'look()' },
   template: `
-    <div class="ruby-cta-surface" rubyShape [rubyLayer]="ruby() ? 1 : -1" [rubyPaint]="'primary'" rubyInView>
+    <div
+      class="ruby-cta-surface"
+      rubyShape
+      [rubyLayer]="ruby() ? 1 : -1"
+      [rubyPaint]="'primary'"
+      rubyInView>
       <ruby-block class="ruby-cta-block" [options]="options">
         <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
         <div class="ruby-cta-actions"><ng-content /></div>

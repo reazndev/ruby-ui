@@ -75,7 +75,12 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
           </ol>
         }
         @case ('code') {
-          <ruby-code-block class="ruby-stream-block" [code]="b.code" [lang]="b.lang" [lineNumbers]="false" [copyable]="!b.open" />
+          <ruby-code-block
+            class="ruby-stream-block"
+            [code]="b.code"
+            [lang]="b.lang"
+            [lineNumbers]="false"
+            [copyable]="!b.open" />
         }
       }
     }

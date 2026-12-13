@@ -55,11 +55,23 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
       <sc-section title="Playground" [values]="{ view: view(), firstDay: firstDay(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">View <ruby-select [options]="viewOptions" [value]="view()" (valueChange)="view.set($event ?? 'month')" aria-label="View" /></label>
-          <label class="ctrl">First day <ruby-select [options]="dayOptions" [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on" /></label>
+          <label class="ctrl">View <ruby-select
+            [options]="viewOptions"
+            [value]="view()"
+            (valueChange)="view.set($event ?? 'month')"
+            aria-label="View" /></label>
+          <label class="ctrl">First day <ruby-select
+            [options]="dayOptions"
+            [value]="firstDay()"
+            (valueChange)="firstDay.set($event ?? 1)"
+            aria-label="Week starts on" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-calendar [view]="view()" [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(date)]="tweaked" />
+        <ruby-calendar
+          [view]="view()"
+          [firstDayOfWeek]="firstDay()"
+          [disabled]="disabled()"
+          [(date)]="tweaked" />
       </sc-section>
     </sc-page>
   `,

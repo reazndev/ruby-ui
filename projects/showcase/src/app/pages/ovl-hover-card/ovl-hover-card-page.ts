@@ -16,27 +16,48 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     <sc-page title="Hover card" lede="A preview that grows from a link or avatar while the pointer rests on it.">
       <sc-versions>
         <sc-version name="Arrow" label="arrow, default">
-          <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
+          <p class="line">Reviewed by <a
+            href="#"
+            class="mention"
+            (click)="$event.preventDefault()"
+            [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
         </sc-version>
         <sc-version name="Plain" label='[arrow]="false"'>
-          <p class="line">Read the <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
+          <p class="line">Read the <a
+            href="#"
+            class="mention"
+            (click)="$event.preventDefault()"
+            [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Placements">
         <div class="row">
           @for (side of sides; track side) {
-            <button class="avatar" [attr.aria-label]="reviewer.name + ', ' + side" [rubyHoverCardTrigger]="profile" [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
+            <button
+              class="avatar"
+              [attr.aria-label]="reviewer.name + ', ' + side"
+              [rubyHoverCardTrigger]="profile"
+              [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
           }
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), arrow: arrow() }">
         <div class="controls">
-          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'bottom')" aria-label="Placement" /></label>
+          <label class="ctrl">Placement <ruby-select
+            [options]="placementOptions"
+            [value]="placement()"
+            (valueChange)="placement.set($event ?? 'bottom')"
+            aria-label="Placement" /></label>
           <ruby-switch [(checked)]="arrow">Arrow</ruby-switch>
         </div>
-        <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="card" [rubyHoverCardTriggerPlacement]="placement()">&#64;{{ reviewer.id }}</a> today.</p>
+        <p class="line">Reviewed by <a
+          href="#"
+          class="mention"
+          (click)="$event.preventDefault()"
+          [rubyHoverCardTrigger]="card"
+          [rubyHoverCardTriggerPlacement]="placement()">&#64;{{ reviewer.id }}</a> today.</p>
         <ng-template #card>
           <ruby-hover-card [arrow]="arrow()">
             <p class="title">{{ reviewer.name }}</p>

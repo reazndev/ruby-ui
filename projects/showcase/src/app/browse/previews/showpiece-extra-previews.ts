@@ -42,7 +42,11 @@ function pointAt(el: HTMLElement, fx: number, fy: number): void {
   template: `
     <div #pad class="pad">
       <ruby-icon class="hint" [icon]="move" />
-      <ruby-cursor-trail [variant]="variant()" [images]="covers" [icons]="icons" [max]="6" />
+      <ruby-cursor-trail
+        [variant]="variant()"
+        [images]="covers"
+        [icons]="icons"
+        [max]="6" />
     </div>
   `,
   styles: `
@@ -154,7 +158,11 @@ export class DockPreview {
       @if (variant() === 'stack') {
         <ruby-morph-dialog src="sig/cover-2.jpg" title="Dunes" meta="Pixel study · 2026"><button rubyButton>Open</button></ruby-morph-dialog>
       } @else {
-        <ruby-morph-dialog variant="split" src="sig/cover-5.jpg" title="Night drive" meta="Album · 12 tracks"><button rubyButton>Listen</button></ruby-morph-dialog>
+        <ruby-morph-dialog
+          variant="split"
+          src="sig/cover-5.jpg"
+          title="Night drive"
+          meta="Album · 12 tracks"><button rubyButton>Listen</button></ruby-morph-dialog>
       }
     </ruby-content-swap>
   `,

@@ -18,7 +18,12 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-section>
 
       <sc-section title="Logo strip, aside">
-        <ruby-logo-strip class="wide" eyebrow="Trusted by teams at" layout="aside" align="start" [logos]="logos" />
+        <ruby-logo-strip
+          class="wide"
+          eyebrow="Trusted by teams at"
+          layout="aside"
+          align="start"
+          [logos]="logos" />
       </sc-section>
 
       <sc-section title="Quotes">
@@ -26,7 +31,12 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-section>
 
       <sc-section title="Quotes, aside">
-        <ruby-quotes class="wide" heading="Teams ship with it" layout="aside" align="start" [quotes]="quotes" />
+        <ruby-quotes
+          class="wide"
+          heading="Teams ship with it"
+          layout="aside"
+          align="start"
+          [quotes]="quotes" />
       </sc-section>
 
       <sc-versions>
@@ -34,12 +44,26 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
           <div class="rows">
             <ruby-marquee class="wide" look="rail" [speed]="28">
               @for (c of covers; track c.src) {
-                <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
+                <ruby-image
+                  class="card"
+                  [lazy]="false"
+                  [src]="c.src"
+                  [alt]="c.alt"
+                  ratio="4/3" />
               }
             </ruby-marquee>
-            <ruby-marquee class="wide" look="rail" [speed]="28" reverse>
+            <ruby-marquee
+              class="wide"
+              look="rail"
+              [speed]="28"
+              reverse>
               @for (c of covers.slice().reverse(); track c.src) {
-                <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
+                <ruby-image
+                  class="card"
+                  [lazy]="false"
+                  [src]="c.src"
+                  [alt]="c.alt"
+                  ratio="4/3" />
               }
             </ruby-marquee>
           </div>
@@ -79,11 +103,23 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
       <sc-section title="Playground" [values]="{ look: look(), speed: speed(), reverse: reverse() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'strip')" aria-label="Look" /></label>
-          <label class="ctrl">Speed <ruby-select [options]="speedOptions" [value]="speed()" (valueChange)="speed.set($event ?? 40)" aria-label="Speed" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'strip')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Speed <ruby-select
+            [options]="speedOptions"
+            [value]="speed()"
+            (valueChange)="speed.set($event ?? 40)"
+            aria-label="Speed" /></label>
           <ruby-switch [(checked)]="reverse">Reverse</ruby-switch>
         </div>
-        <ruby-marquee class="wide" [look]="look()" [speed]="speed()" [reverse]="reverse()">
+        <ruby-marquee
+          class="wide"
+          [look]="look()"
+          [speed]="speed()"
+          [reverse]="reverse()">
           @for (t of ticks; track t.label) {
             <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
           }

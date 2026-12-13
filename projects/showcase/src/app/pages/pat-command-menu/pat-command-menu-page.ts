@@ -17,12 +17,24 @@ import { demoCommands } from './demo-commands';
     <sc-page title="Command menu" lede="Search actions and pages. ⌘K on an item lists its actions.">
       <sc-section title="Palette">
         <button rubyButton [icon]="search" [rubyCommandTrigger]="menu">Search<ruby-kbd keys="mod+k" /></button>
-        <ruby-command-menu #menu [commands]="commands" shortcut="mod+k" storageKey="sc-cmd" />
+        <ruby-command-menu
+          #menu
+          [commands]="commands"
+          shortcut="mod+k"
+          storageKey="sc-cmd" />
       </sc-section>
 
       <sc-section title="No recents">
-        <button rubyButton variant="ghost" [icon]="search" [rubyCommandTrigger]="plain">Search</button>
-        <ruby-command-menu #plain [commands]="commands" [recents]="0" storageKey="sc-cmd-plain" />
+        <button
+          rubyButton
+          variant="ghost"
+          [icon]="search"
+          [rubyCommandTrigger]="plain">Search</button>
+        <ruby-command-menu
+          #plain
+          [commands]="commands"
+          [recents]="0"
+          storageKey="sc-cmd-plain" />
       </sc-section>
 
       <sc-section title="Hotkeys in reach">
@@ -36,11 +48,24 @@ import { demoCommands } from './demo-commands';
 
       <sc-section title="Playground" [values]="{ recents: recents(), placeholder: placeholder() }">
         <div class="controls">
-          <label class="ctrl">Recents <ruby-select [options]="recentsOptions" [value]="recents()" (valueChange)="recents.set($event ?? 4)" aria-label="Recents" /></label>
-          <label class="ctrl">Placeholder <ruby-select [options]="placeholderOptions" [value]="placeholder()" (valueChange)="placeholder.set($event ?? 'Search')" aria-label="Placeholder" /></label>
+          <label class="ctrl">Recents <ruby-select
+            [options]="recentsOptions"
+            [value]="recents()"
+            (valueChange)="recents.set($event ?? 4)"
+            aria-label="Recents" /></label>
+          <label class="ctrl">Placeholder <ruby-select
+            [options]="placeholderOptions"
+            [value]="placeholder()"
+            (valueChange)="placeholder.set($event ?? 'Search')"
+            aria-label="Placeholder" /></label>
         </div>
         <button rubyButton [icon]="search" [rubyCommandTrigger]="playMenu">Search</button>
-        <ruby-command-menu #playMenu [commands]="commands" [recents]="recents()" [placeholder]="placeholder()" storageKey="sc-cmd-play" />
+        <ruby-command-menu
+          #playMenu
+          [commands]="commands"
+          [recents]="recents()"
+          [placeholder]="placeholder()"
+          storageKey="sc-cmd-play" />
       </sc-section>
     </sc-page>
   `,

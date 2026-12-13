@@ -46,7 +46,11 @@ const STOPS = [25, 50, 75];
 
       <sc-section title="Stacked">
         <div class="frame tall" rubyShape data-layer="-1">
-          <ruby-split-pane [(size)]="stacked" orientation="vertical" [min]="72" [snaps]="stops">
+          <ruby-split-pane
+            [(size)]="stacked"
+            orientation="vertical"
+            [min]="72"
+            [snaps]="stops">
             <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
             <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
           </ruby-split-pane>
@@ -64,7 +68,11 @@ const STOPS = [25, 50, 75];
 
       <sc-section title="Ticks at the start">
         <div class="frame" rubyShape data-layer="-1">
-          <ruby-split-pane [(size)]="startTicks" [min]="96" [snaps]="stops" ticks="start">
+          <ruby-split-pane
+            [(size)]="startTicks"
+            [min]="96"
+            [snaps]="stops"
+            ticks="start">
             <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
             <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
           </ruby-split-pane>
@@ -75,7 +83,12 @@ const STOPS = [25, 50, 75];
         <div class="frame tall" rubyShape data-layer="-1">
           <ruby-split-pane [(size)]="outer" [min]="96" [snaps]="stops">
             <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <ruby-split-pane rubyEnd orientation="vertical" [(size)]="inner" [min]="72" [snaps]="[30, 50, 70]">
+            <ruby-split-pane
+              rubyEnd
+              orientation="vertical"
+              [(size)]="inner"
+              [min]="72"
+              [snaps]="[30, 50, 70]">
               <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
               <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
             </ruby-split-pane>
@@ -85,12 +98,29 @@ const STOPS = [25, 50, 75];
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), ticks: ticks(), min: min() }">
         <div class="controls">
-          <label class="ctrl">Orientation <ruby-select [options]="orientationOptions" [value]="orientation()" (valueChange)="orientation.set($event ?? 'horizontal')" aria-label="Orientation" /></label>
-          <label class="ctrl">Ticks <ruby-select [options]="tickOptions" [value]="ticks()" (valueChange)="ticks.set($event ?? 'end')" aria-label="Ticks" /></label>
-          <label class="ctrl">Min <ruby-select [options]="minOptions" [value]="min()" (valueChange)="min.set($event ?? 96)" aria-label="Min" /></label>
+          <label class="ctrl">Orientation <ruby-select
+            [options]="orientationOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'horizontal')"
+            aria-label="Orientation" /></label>
+          <label class="ctrl">Ticks <ruby-select
+            [options]="tickOptions"
+            [value]="ticks()"
+            (valueChange)="ticks.set($event ?? 'end')"
+            aria-label="Ticks" /></label>
+          <label class="ctrl">Min <ruby-select
+            [options]="minOptions"
+            [value]="min()"
+            (valueChange)="min.set($event ?? 96)"
+            aria-label="Min" /></label>
         </div>
         <div class="frame playground" rubyShape data-layer="-1">
-          <ruby-split-pane [(size)]="size" [orientation]="orientation()" [min]="min()" [snaps]="stops" [ticks]="ticks()">
+          <ruby-split-pane
+            [(size)]="size"
+            [orientation]="orientation()"
+            [min]="min()"
+            [snaps]="stops"
+            [ticks]="ticks()">
             <div rubyStart class="pane">
               <ruby-scroll-area class="fill">
                 <ul class="files">

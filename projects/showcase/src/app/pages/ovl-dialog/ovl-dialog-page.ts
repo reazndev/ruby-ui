@@ -17,7 +17,12 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       <sc-section title="Dialog">
         <div class="row spread">
           <button rubyButton [icon]="pencil" [rubyDialogTrigger]="dialog">Rename</button>
-          <button rubyIconButton variant="secondary" [icon]="settings" aria-label="Rename" [rubyDialogTrigger]="dialog"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Rename"
+            [rubyDialogTrigger]="dialog"></button>
           <button rubyButton variant="ghost" [rubyDialogTrigger]="dialog">Rename from here</button>
         </div>
       </sc-section>
@@ -31,18 +36,31 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       </sc-section>
 
       <sc-section title="Outside click stays open">
-        <button rubyButton variant="ghost" [rubyDialogTrigger]="dialog" [rubyDialogTriggerCloseOnOutsideClick]="false">Rename</button>
+        <button
+          rubyButton
+          variant="ghost"
+          [rubyDialogTrigger]="dialog"
+          [rubyDialogTriggerCloseOnOutsideClick]="false">Rename</button>
       </sc-section>
 
       <sc-section title="Alert dialog">
         <div class="row">
-          <button rubyButton variant="danger" [icon]="trash" [rubyDialogTrigger]="confirm" [rubyDialogTriggerCloseOnOutsideClick]="false">Delete project</button>
+          <button
+            rubyButton
+            variant="danger"
+            [icon]="trash"
+            [rubyDialogTrigger]="confirm"
+            [rubyDialogTriggerCloseOnOutsideClick]="false">Delete project</button>
           <button rubyButton variant="ghost" (click)="openAlert()">From code</button>
         </div>
       </sc-section>
 
       <sc-section title="Neutral alert dialog">
-        <button rubyButton variant="ghost" [rubyDialogTrigger]="discard" [rubyDialogTriggerCloseOnOutsideClick]="false">Discard draft</button>
+        <button
+          rubyButton
+          variant="ghost"
+          [rubyDialogTrigger]="discard"
+          [rubyDialogTriggerCloseOnOutsideClick]="false">Discard draft</button>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ closeOnOutside: closeOnOutside() }">
@@ -69,12 +87,22 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
         <p rubyDialogDescription>The new name lasts until you leave this example.</p>
         <form id="rename-project" (submit)="$event.preventDefault(); projectName.set(name.value.trim()); close()">
           <ruby-field>
-            <input #name rubyInput aria-label="Project name" [value]="projectName()" required pattern=".*\\S.*" />
+            <input
+              #name
+              rubyInput
+              aria-label="Project name"
+              [value]="projectName()"
+              required
+              pattern=".*\\S.*" />
           </ruby-field>
         </form>
         <footer rubyDialogActions>
           <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
-          <button rubyButton variant="primary" type="submit" form="rename-project">Save</button>
+          <button
+            rubyButton
+            variant="primary"
+            type="submit"
+            form="rename-project">Save</button>
         </footer>
       </ruby-dialog>
     </ng-template>

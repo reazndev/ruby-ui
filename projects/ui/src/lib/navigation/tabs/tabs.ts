@@ -151,7 +151,11 @@ export class RubyTabPanel {
     <div #scroll class="ruby-tab-scroll" rubyScrollFade>
       <div #track class="ruby-tab-track">
         <span class="ruby-tabs-hover" [rubyIndicator]="hot()"></span>
-        <span #thumb class="ruby-tabs-thumb" rubyShape [rubyIndicator]="tabs.activeTab()"></span>
+        <span
+          #thumb
+          class="ruby-tabs-thumb"
+          rubyShape
+          [rubyIndicator]="tabs.activeTab()"></span>
         <ng-content />
       </div>
     </div>

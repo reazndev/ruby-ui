@@ -13,37 +13,80 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
     <sc-page title="Multi-select" lede="Pick several; chips come and go with motion.">
       <sc-versions>
         <sc-version name="chips" label="Chips inside, default">
-          <ruby-multi-select [options]="labels" [(value)]="chips" placeholder="Labels" aria-label="Labels" />
+          <ruby-multi-select
+            [options]="labels"
+            [(value)]="chips"
+            placeholder="Labels"
+            aria-label="Labels" />
         </sc-version>
         <sc-version name="count" label="Rolling count">
-          <ruby-multi-select look="count" [options]="labels" [(value)]="count" placeholder="Labels" aria-label="Labels" />
+          <ruby-multi-select
+            look="count"
+            [options]="labels"
+            [(value)]="count"
+            placeholder="Labels"
+            aria-label="Labels" />
         </sc-version>
       </sc-versions>
 
       <sc-section title="Many picked">
-        <ruby-multi-select [options]="labels" [(value)]="many" placeholder="Labels" aria-label="Labels" />
+        <ruby-multi-select
+          [options]="labels"
+          [(value)]="many"
+          placeholder="Labels"
+          aria-label="Labels" />
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-multi-select loading [options]="labels" placeholder="Labels" aria-label="Labels" />
+        <ruby-multi-select
+          loading
+          [options]="labels"
+          placeholder="Labels"
+          aria-label="Labels" />
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-multi-select disabled [options]="labels" [value]="chips()" placeholder="Labels" aria-label="Labels" />
-        <ruby-multi-select look="count" disabled [options]="labels" [value]="count()" placeholder="Labels" aria-label="Labels" />
+        <ruby-multi-select
+          disabled
+          [options]="labels"
+          [value]="chips()"
+          placeholder="Labels"
+          aria-label="Labels" />
+        <ruby-multi-select
+          look="count"
+          disabled
+          [options]="labels"
+          [value]="count()"
+          placeholder="Labels"
+          aria-label="Labels" />
       </sc-section>
 
       <sc-section title="Long list">
-        <ruby-multi-select [options]="people" [(value)]="owners" placeholder="Owners" aria-label="Owners" />
+        <ruby-multi-select
+          [options]="people"
+          [(value)]="owners"
+          placeholder="Owners"
+          aria-label="Owners" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), loading: loading(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'chips')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'chips')"
+            aria-label="Look" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-multi-select [look]="look()" [options]="labels" [(value)]="tweaked" [loading]="loading()" [disabled]="disabled()" placeholder="Add" aria-label="Labels" />
+        <ruby-multi-select
+          [look]="look()"
+          [options]="labels"
+          [(value)]="tweaked"
+          [loading]="loading()"
+          [disabled]="disabled()"
+          placeholder="Add"
+          aria-label="Labels" />
       </sc-section>
     </sc-page>
   `,

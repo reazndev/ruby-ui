@@ -30,7 +30,11 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
 
       <sc-section title="Playground" [values]="{ look: look() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'popover')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'popover')"
+            aria-label="Look" /></label>
         </div>
         <ruby-color-picker [look]="look()" [(value)]="tweaked" />
       </sc-section>

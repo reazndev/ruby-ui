@@ -12,15 +12,29 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
   template: `
     <sc-page title="Video player" lede="Minimal controls on a floating pill; they fade while the video plays and the pointer rests.">
       <sc-section title="Player">
-        <ruby-video class="demo wide" src="demo/pixel-loop.webm" poster="demo/pixel-ring.jpg" label="Glass ring loop" ratio="16/10" />
+        <ruby-video
+          class="demo wide"
+          src="demo/pixel-loop.webm"
+          poster="demo/pixel-ring.jpg"
+          label="Glass ring loop"
+          ratio="16/10" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ loop: loop(), ratio: ratio() }">
         <div class="controls">
           <ruby-switch [(checked)]="loop">Loop</ruby-switch>
-          <label class="ctrl">Ratio <ruby-select [options]="ratioOptions" [value]="ratio()" (valueChange)="ratio.set($event ?? '16/9')" aria-label="Ratio" /></label>
+          <label class="ctrl">Ratio <ruby-select
+            [options]="ratioOptions"
+            [value]="ratio()"
+            (valueChange)="ratio.set($event ?? '16/9')"
+            aria-label="Ratio" /></label>
         </div>
-        <ruby-video class="demo wide" src="demo/pixel-loop.webm" label="Glass ring loop" [ratio]="ratio()" [loop]="loop()" />
+        <ruby-video
+          class="demo wide"
+          src="demo/pixel-loop.webm"
+          label="Glass ring loop"
+          [ratio]="ratio()"
+          [loop]="loop()" />
       </sc-section>
     </sc-page>
   `,

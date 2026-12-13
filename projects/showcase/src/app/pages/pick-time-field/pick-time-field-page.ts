@@ -51,7 +51,11 @@ import { ScReadout } from '../choice-shared/readout';
           <ruby-switch [(checked)]="hour12">12 hours</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-time-field [hour12]="hour12()" [disabled]="disabled()" [(value)]="tweaked" aria-label="Start" />
+        <ruby-time-field
+          [hour12]="hour12()"
+          [disabled]="disabled()"
+          [(value)]="tweaked"
+          aria-label="Start" />
       </sc-section>
     </sc-page>
   `,

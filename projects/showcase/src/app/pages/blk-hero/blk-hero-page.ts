@@ -23,15 +23,27 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ align: align() }">
         <div class="controls">
-          <label class="ctrl">Align <ruby-select [options]="alignOptions" [value]="align()" (valueChange)="align.set($event ?? 'center')" aria-label="Align" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="alignOptions"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'center')"
+            aria-label="Align" /></label>
         </div>
         <ruby-hero class="wide" [align]="align()">
-          <ruby-ascii-art rubyHeroArt pattern="noise" cell="12" label="Drifting noise" />
+          <ruby-ascii-art
+            rubyHeroArt
+            pattern="noise"
+            cell="12"
+            label="Drifting noise" />
           <p rubyHeroEyebrow>Ruby UI</p>
           <h1 rubyHeroTitle>Interfaces that feel tactile</h1>
           <p rubyHeroLede>Angular components with G2 corners, soft depth and one global speed.</p>
           <div rubyHeroActions>
-            <a rubyButton variant="primary" size="lg" href="#">Get started</a>
+            <a
+              rubyButton
+              variant="primary"
+              size="lg"
+              href="#">Get started</a>
           </div>
         </ruby-hero>
       </sc-section>

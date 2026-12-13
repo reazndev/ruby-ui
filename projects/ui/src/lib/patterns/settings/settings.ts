@@ -25,7 +25,11 @@ export type RubySettingsLayout = 'stacked' | 'aside';
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-settings' },
   template: `
-    <ruby-section size="sm" [heading]="heading()" [description]="description()" [layout]="layout()">
+    <ruby-section
+      size="sm"
+      [heading]="heading()"
+      [description]="description()"
+      [layout]="layout()">
       <div class="ruby-settings-card" rubySurface="-1" [rubySkeleton]="loading()"><ng-content /></div>
     </ruby-section>
   `,

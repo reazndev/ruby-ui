@@ -19,10 +19,19 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Notched action" label="shape + rubyFrameAction">
-          <ruby-aspect-frame class="demo" ratio="7/5" [shape]="notch" [shapeTarget]="open">
+          <ruby-aspect-frame
+            class="demo"
+            ratio="7/5"
+            [shape]="notch"
+            [shapeTarget]="open">
             <img src="demo/pixel-orbs.jpg" alt="Orbs" />
             <span #open rubyFrameAction class="act">
-              <button rubyIconButton round variant="float" [icon]="rubyExpand" aria-label="Open"></button>
+              <button
+                rubyIconButton
+                round
+                variant="float"
+                [icon]="rubyExpand"
+                aria-label="Open"></button>
             </span>
           </ruby-aspect-frame>
         </sc-version>
@@ -38,7 +47,11 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
       <sc-section title="Playground" [values]="{ ratio: ratio() }">
         <div class="controls">
-          <label class="ctrl">Ratio <ruby-select [options]="ratioOptions" [value]="ratio()" (valueChange)="ratio.set($event ?? '7/5')" aria-label="Ratio" /></label>
+          <label class="ctrl">Ratio <ruby-select
+            [options]="ratioOptions"
+            [value]="ratio()"
+            (valueChange)="ratio.set($event ?? '7/5')"
+            aria-label="Ratio" /></label>
         </div>
         <ruby-aspect-frame class="demo" [ratio]="ratio()"><img src="demo/pixel-ring.jpg" alt="" /></ruby-aspect-frame>
       </sc-section>

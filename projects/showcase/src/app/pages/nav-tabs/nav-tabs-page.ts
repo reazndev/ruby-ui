@@ -91,12 +91,20 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
 
       <sc-section title="Playground" [values]="{ variant: variant(), fill: fill(), activateOnFocus: activateOnFocus() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Variant" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'well')"
+            aria-label="Variant" /></label>
           <ruby-switch [(checked)]="fill">Fill height</ruby-switch>
           <ruby-switch [(checked)]="activateOnFocus">Activate on focus</ruby-switch>
         </div>
         <div class="box" [class.tall]="fill()">
-          <ruby-tabs [variant]="variant()" [fill]="fill()" [activateOnFocus]="activateOnFocus()" [(value)]="scrollTab">
+          <ruby-tabs
+            [variant]="variant()"
+            [fill]="fill()"
+            [activateOnFocus]="activateOnFocus()"
+            [(value)]="scrollTab">
             <ruby-tab-list aria-label="Workspace files">
               @for (t of manyTabs; track t.value) {
                 <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>

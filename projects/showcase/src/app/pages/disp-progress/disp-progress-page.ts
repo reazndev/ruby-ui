@@ -19,8 +19,17 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Ring">
-        <ruby-progress variant="ring" [value]="45" [size]="72" showValue aria-label="Upload" />
-        <ruby-progress variant="ring" [value]="45" [size]="28" aria-label="Upload" />
+        <ruby-progress
+          variant="ring"
+          [value]="45"
+          [size]="72"
+          showValue
+          aria-label="Upload" />
+        <ruby-progress
+          variant="ring"
+          [value]="45"
+          [size]="28"
+          aria-label="Upload" />
       </sc-section>
 
       <sc-section title="Indeterminate">
@@ -32,12 +41,24 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ value: value(), variant: variant(), showValue: showValue() }">
         <div class="controls">
-          <label class="ctrl">Value <ruby-select [options]="valueOptions" [value]="value()" (valueChange)="value.set($event ?? 45)" aria-label="Value" /></label>
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'bar')" aria-label="Variant" /></label>
+          <label class="ctrl">Value <ruby-select
+            [options]="valueOptions"
+            [value]="value()"
+            (valueChange)="value.set($event ?? 45)"
+            aria-label="Value" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'bar')"
+            aria-label="Variant" /></label>
           <ruby-switch [(checked)]="showValue">Show value</ruby-switch>
         </div>
         <div class="col">
-          <ruby-progress [value]="value()" [variant]="variant()" [showValue]="showValue()" aria-label="Upload" />
+          <ruby-progress
+            [value]="value()"
+            [variant]="variant()"
+            [showValue]="showValue()"
+            aria-label="Upload" />
         </div>
       </sc-section>
     </sc-page>

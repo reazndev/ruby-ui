@@ -65,13 +65,27 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       <sc-section title="Icons">
         <button rubyButton variant="primary" [icon]="upload">Upload</button>
         <button rubyButton [iconEnd]="arrow">Continue</button>
-        <a rubyButton variant="ghost" href="#" [iconEnd]="arrow" (click)="$event.preventDefault()">Docs</a>
+        <a
+          rubyButton
+          variant="ghost"
+          href="#"
+          [iconEnd]="arrow"
+          (click)="$event.preventDefault()">Docs</a>
       </sc-section>
 
       <sc-section title="Loading" description="Click any button to see how the loading state blocks a second submission.">
-        <button rubyButton variant="primary" [loading]="loading()" (click)="load()">Publish</button>
+        <button
+          rubyButton
+          variant="primary"
+          [loading]="loading()"
+          (click)="load()">Publish</button>
         <button rubyButton [loading]="loading()" (click)="load()">Save changes</button>
-        <button rubyButton variant="danger" size="sm" [loading]="loading()" (click)="load()">Remove</button>
+        <button
+          rubyButton
+          variant="danger"
+          size="sm"
+          [loading]="loading()"
+          (click)="load()">Remove</button>
       </sc-section>
 
       <sc-section title="Disabled">
@@ -83,12 +97,25 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), loading: loading(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant" /></label>
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'secondary')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button rubyButton [variant]="variant()" [size]="size()" [loading]="loading()" [disabled]="disabled()">Deploy</button>
+        <button
+          rubyButton
+          [variant]="variant()"
+          [size]="size()"
+          [loading]="loading()"
+          [disabled]="disabled()">Deploy</button>
       </sc-section>
     </sc-page>
   `,

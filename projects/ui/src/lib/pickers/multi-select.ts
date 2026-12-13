@@ -55,7 +55,14 @@ export type RubyMultiSelectLook = 'chips' | 'count';
     >
       @if (look() === 'chips') {
         @for (o of chosen(); track o.value) {
-          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="labels.removeItem(o.label)" (removed)="drop(o.value)" animate.enter="ruby-chip-in" (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
+          <ruby-chip
+            rubyLayout
+            variant="sunken"
+            [removable]="!isDisabled()"
+            [removeLabel]="labels.removeItem(o.label)"
+            (removed)="drop(o.value)"
+            animate.enter="ruby-chip-in"
+            (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
         }
       } @else {
         <ruby-icon [icon]="searchIcon" />
@@ -74,13 +81,26 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       @if (look() === 'count' && value().length) {
         <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number [value]="value().length" /></span>
       }
-      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" [attr.aria-label]="labels.showOptions">
+      <button
+        ngpComboboxButton
+        type="button"
+        class="ruby-combo-button"
+        rubyInteractive
+        tabindex="-1"
+        [attr.aria-label]="labels.showOptions">
         <ruby-icon [icon]="chevrons" />
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
-        <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="rows()" [loading]="loading()"
-          [selection]="value()" multiple>
+        <div
+          rubyComboPanel
+          [rubyShape]="cup"
+          rubyLayer="-2"
+          [combo]="cb"
+          [rows]="rows()"
+          [loading]="loading()"
+          [selection]="value()"
+          multiple>
         </div>
       </div>
     </ruby-field>

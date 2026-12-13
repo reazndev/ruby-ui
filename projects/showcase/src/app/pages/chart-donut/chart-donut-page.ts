@@ -19,36 +19,62 @@ const slicesOf = (count: number): RubyChartSlice[] => NAMES.slice(0, count).map(
       <sc-section title="Ring">
         <ruby-card class="card">
           <span class="title">Tokens by model</span>
-          <ruby-donut-chart [slices]="slices" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+          <ruby-donut-chart
+            [slices]="slices"
+            [format]="compact"
+            label="Tokens"
+            aria-label="Tokens by model" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="One slice">
         <ruby-card class="card">
           <span class="title">Tokens by model</span>
-          <ruby-donut-chart [slices]="single" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+          <ruby-donut-chart
+            [slices]="single"
+            [format]="compact"
+            label="Tokens"
+            aria-label="Tokens by model" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Six slices">
         <ruby-card class="card">
           <span class="title">Tokens by model</span>
-          <ruby-donut-chart [slices]="all" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+          <ruby-donut-chart
+            [slices]="all"
+            [format]="compact"
+            label="Tokens"
+            aria-label="Tokens by model" />
         </ruby-card>
       </sc-section>
 
       <sc-section title="Mini">
-        <ruby-donut-chart mini [slices]="slices" style="width: 32px" aria-label="Tokens by model" />
+        <ruby-donut-chart
+          mini
+          [slices]="slices"
+          style="width: 32px"
+          aria-label="Tokens by model" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ state: state(), mini: mini() }">
         <div class="controls">
-          <label class="ctrl">State <ruby-select [options]="stateOptions" [value]="state()" (valueChange)="state.set($event ?? 'ready')" aria-label="State" /></label>
+          <label class="ctrl">State <ruby-select
+            [options]="stateOptions"
+            [value]="state()"
+            (valueChange)="state.set($event ?? 'ready')"
+            aria-label="State" /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
         <ruby-card class="card">
           <span class="title">Tokens by model</span>
-          <ruby-donut-chart [state]="state()" [mini]="mini()" [slices]="slices" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+          <ruby-donut-chart
+            [state]="state()"
+            [mini]="mini()"
+            [slices]="slices"
+            [format]="compact"
+            label="Tokens"
+            aria-label="Tokens by model" />
         </ruby-card>
       </sc-section>
     </sc-page>

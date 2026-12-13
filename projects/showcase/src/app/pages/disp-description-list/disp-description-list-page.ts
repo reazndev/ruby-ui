@@ -73,11 +73,23 @@ const PAIRS: Pair[] = [
 
       <sc-section title="Playground" [values]="{ layout: layout(), surface: surface(), loading: loading() }">
         <div class="controls">
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'rows')" aria-label="Layout" /></label>
-          <label class="ctrl">Surface <ruby-select [options]="surfaceOptions" [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'rows')"
+            aria-label="Layout" /></label>
+          <label class="ctrl">Surface <ruby-select
+            [options]="surfaceOptions"
+            [value]="surface()"
+            (valueChange)="surface.set($event ?? 'well')"
+            aria-label="Surface" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-description-list class="demo" [layout]="layout()" [surface]="surface()" [rubySkeleton]="loading()">
+        <ruby-description-list
+          class="demo"
+          [layout]="layout()"
+          [surface]="surface()"
+          [rubySkeleton]="loading()">
           <div><dt>Plan</dt><dd>Pro, yearly</dd></div>
           <div><dt>Seats</dt><dd>18 of 25</dd></div>
           <div><dt>Region</dt><dd>Frankfurt</dd></div>

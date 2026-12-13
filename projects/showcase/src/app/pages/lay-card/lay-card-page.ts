@@ -39,7 +39,12 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-versions>
 
       <sc-section title="Clickable">
-        <a rubyCard class="link" href="#" interactive (click)="$event.preventDefault()">
+        <a
+          rubyCard
+          class="link"
+          href="#"
+          interactive
+          (click)="$event.preventDefault()">
           <div rubyCardHeader>Deploy <ruby-icon class="push" [icon]="rubyArrowUpRight" /></div>
           <span class="t">main → production</span>
           <span class="m">Build passed in 48s. 3 checks green.</span>
@@ -61,7 +66,15 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
               <div rubyCardHeader>{{ c }}</div>
               <ruby-sliding-number class="num" [value]="credits()" />
               <span class="s">Resets in 9 days</span>
-              <button rubyCardAction rubyIconButton round variant="secondary" size="lg" [icon]="rubyPlus" aria-label="Add 250 credits" (click)="addCredits()"></button>
+              <button
+                rubyCardAction
+                rubyIconButton
+                round
+                variant="secondary"
+                size="lg"
+                [icon]="rubyPlus"
+                aria-label="Add 250 credits"
+                (click)="addCredits()"></button>
             </ruby-card>
           }
         </div>
@@ -71,23 +84,51 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         @for (s of sizes; track s.w) {
           <ruby-card [style.width.px]="s.w" [style.height.px]="s.h">
             <div rubyCardHeader>{{ s.w }} × {{ s.h }}</div>
-            <button rubyCardAction rubyIconButton round variant="secondary" [size]="s.btn" [icon]="rubyPlus" aria-label="Add"></button>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              [size]="s.btn"
+              [icon]="rubyPlus"
+              aria-label="Add"></button>
           </ruby-card>
         }
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layer: layer(), interactive: interactive(), loading: loading(), corner: corner() }">
         <div class="controls">
-          <label class="ctrl">Layer <ruby-select [options]="layerOptions" [value]="layer()" (valueChange)="layer.set($event ?? -1)" aria-label="Layer" /></label>
-          <label class="ctrl">Notch <ruby-select [options]="cornerOptions" [value]="corner()" (valueChange)="corner.set($event ?? 'top-right')" aria-label="Notch" /></label>
+          <label class="ctrl">Layer <ruby-select
+            [options]="layerOptions"
+            [value]="layer()"
+            (valueChange)="layer.set($event ?? -1)"
+            aria-label="Layer" /></label>
+          <label class="ctrl">Notch <ruby-select
+            [options]="cornerOptions"
+            [value]="corner()"
+            (valueChange)="corner.set($event ?? 'top-right')"
+            aria-label="Notch" /></label>
           <ruby-switch [(checked)]="interactive">Interactive</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-card class="live" [layer]="layer()" [interactive]="interactive()" [notch]="corner()" [rubySkeleton]="loading()">
+        <ruby-card
+          class="live"
+          [layer]="layer()"
+          [interactive]="interactive()"
+          [notch]="corner()"
+          [rubySkeleton]="loading()">
           <div rubyCardHeader>Credits</div>
           <ruby-sliding-number class="num" [value]="credits()" />
           <span class="s">Resets in 9 days</span>
-          <button rubyCardAction rubyIconButton round variant="secondary" size="lg" [icon]="rubyPlus" aria-label="Add 250 credits" (click)="addCredits()"></button>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
         </ruby-card>
       </sc-section>
     </sc-page>

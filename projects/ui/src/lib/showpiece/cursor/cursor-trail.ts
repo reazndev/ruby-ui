@@ -45,14 +45,27 @@ const SPEC: Record<RubyCursorTrailVariant, { every: number; w: number; h: number
   styleUrl: './cursor-trail.scss',
   template: `
     @for (slot of slots(); track $index) {
-      <span #item class="item" [style.width.px]="spec().w" [style.height.px]="spec().h">
+      <span
+        #item
+        class="item"
+        [style.width.px]="spec().w"
+        [style.height.px]="spec().h">
         @switch (variant()) {
           @case ('photo') {
-            <img [src]="slot.image" alt="" draggable="false" [style.clip-path]="clip()" />
+            <img
+              [src]="slot.image"
+              alt=""
+              draggable="false"
+              [style.clip-path]="clip()" />
             <svg class="edge" [attr.viewBox]="'0 0 ' + spec().w + ' ' + spec().h"><path transform="translate(.75 .75)" [attr.d]="edge()" /></svg>
           }
           @default {
-            <span class="chip" rubyShape rubyLayer="1" rubyPaint="control" [class.ruby]="$index % 3 === 0">
+            <span
+              class="chip"
+              rubyShape
+              rubyLayer="1"
+              rubyPaint="control"
+              [class.ruby]="$index % 3 === 0">
               @if (slot.icon) {
                 <ruby-icon [icon]="slot.icon" />
               }

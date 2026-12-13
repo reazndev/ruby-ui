@@ -53,7 +53,11 @@ export class HeroPreview {
       <ruby-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
       <ruby-pricing eyebrow="Pricing" heading="Pick a plan" [tiers]="tiers" />
       <ruby-cta-band heading="Start building today" lede="Free while you try it.">
-        <button rubyButton variant="primary" size="lg" [iconEnd]="arrow">Get started</button>
+        <button
+          rubyButton
+          variant="primary"
+          size="lg"
+          [iconEnd]="arrow">Get started</button>
       </ruby-cta-band>
       <ruby-site-footer [columns]="footer" note="© 2026 Ruby Labs" />
     </div>
@@ -101,7 +105,12 @@ export class ProjectsPreview {
   selector: 'sc-pricing-preview',
   imports: [RubyPricing],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-pricing heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [period]="period()" yearlyNote="−20%" />`,
+  template: `<ruby-pricing
+  heading="Pick a plan"
+  lede="Change or cancel any time."
+  [tiers]="tiers"
+  [period]="period()"
+  yearlyNote="−20%" />`,
   styles: ':host { align-self: start; }',
 })
 export class PricingPreview {
@@ -121,7 +130,11 @@ export class PricingPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed." [look]="look()">
-      <button rubyButton [variant]="look() === 'ruby' ? 'secondary' : 'primary'" size="lg" [iconEnd]="arrow">Get started</button>
+      <button
+        rubyButton
+        [variant]="look() === 'ruby' ? 'secondary' : 'primary'"
+        size="lg"
+        [iconEnd]="arrow">Get started</button>
     </ruby-cta-band>
   `,
   styles: ':host { align-self: center; }',

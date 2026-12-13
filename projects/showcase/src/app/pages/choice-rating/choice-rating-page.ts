@@ -42,11 +42,20 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Playground" [values]="{ score: score(), count: count(), readonly: readonly(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Count <ruby-select [options]="countOptions" [value]="count()" (valueChange)="count.set($event ?? 5)" aria-label="Count" /></label>
+          <label class="ctrl">Count <ruby-select
+            [options]="countOptions"
+            [value]="count()"
+            (valueChange)="count.set($event ?? 5)"
+            aria-label="Count" /></label>
           <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-rating [(value)]="score" [count]="count()" [readonly]="readonly()" [disabled]="disabled()" aria-label="Rating" />
+        <ruby-rating
+          [(value)]="score"
+          [count]="count()"
+          [readonly]="readonly()"
+          [disabled]="disabled()"
+          aria-label="Rating" />
       </sc-section>
     </sc-page>
   `,

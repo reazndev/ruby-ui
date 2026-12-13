@@ -21,7 +21,11 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-section>
 
       <sc-section title="Square">
-        <ruby-compare class="demo" label="Focus" ratio="1" [value]="30">
+        <ruby-compare
+          class="demo"
+          label="Focus"
+          ratio="1"
+          [value]="30">
           <img rubyBefore src="media/orbs-before.jpg" alt="Before: soft" />
           <img rubyAfter src="demo/pixel-orbs.jpg" alt="After: sharp" />
         </ruby-compare>
@@ -29,10 +33,22 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
       <sc-section title="Playground" [values]="{ value: value(), ratio: ratio() }">
         <div class="controls">
-          <label class="ctrl">Value <ruby-select [options]="valueOptions" [value]="value()" (valueChange)="value.set($event ?? 50)" aria-label="Value" /></label>
-          <label class="ctrl">Ratio <ruby-select [options]="ratioOptions" [value]="ratio()" (valueChange)="ratio.set($event ?? '3/2')" aria-label="Ratio" /></label>
+          <label class="ctrl">Value <ruby-select
+            [options]="valueOptions"
+            [value]="value()"
+            (valueChange)="value.set($event ?? 50)"
+            aria-label="Value" /></label>
+          <label class="ctrl">Ratio <ruby-select
+            [options]="ratioOptions"
+            [value]="ratio()"
+            (valueChange)="ratio.set($event ?? '3/2')"
+            aria-label="Ratio" /></label>
         </div>
-        <ruby-compare class="demo" label="Colour grade" [ratio]="ratio()" [(value)]="value">
+        <ruby-compare
+          class="demo"
+          label="Colour grade"
+          [ratio]="ratio()"
+          [(value)]="value">
           <img rubyBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
           <img rubyAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
         </ruby-compare>

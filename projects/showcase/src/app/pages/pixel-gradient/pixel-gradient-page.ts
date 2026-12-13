@@ -33,30 +33,54 @@ const STOPS: Record<string, readonly string[]> = {
       <sc-section title="Dither">
         <ruby-aspect-frame ratio="16/9">
           <div class="px-media" rubyDither [palette]="ditherPalette">
-            <canvas rubyGradient [colors]="stopSets['5']" [grain]="0" [resolution]="0.5"></canvas>
+            <canvas
+              rubyGradient
+              [colors]="stopSets['5']"
+              [grain]="0"
+              [resolution]="0.5"></canvas>
           </div>
         </ruby-aspect-frame>
       </sc-section>
 
       <sc-section title="ASCII">
         <ruby-aspect-frame ratio="16/9">
-          <div class="px-media" rubyAscii color="sampled"><canvas rubyGradient [colors]="stopSets['5']" [grain]="0" [resolution]="0.5"></canvas></div>
+          <div class="px-media" rubyAscii color="sampled"><canvas
+            rubyGradient
+            [colors]="stopSets['5']"
+            [grain]="0"
+            [resolution]="0.5"></canvas></div>
         </ruby-aspect-frame>
       </sc-section>
 
       <sc-section title="Halftone">
         <ruby-aspect-frame ratio="16/9">
-          <div class="px-media" rubyPixelFx="halftone"><canvas rubyGradient [colors]="stopSets['5']" [grain]="0" [resolution]="0.5"></canvas></div>
+          <div class="px-media" rubyPixelFx="halftone"><canvas
+            rubyGradient
+            [colors]="stopSets['5']"
+            [grain]="0"
+            [resolution]="0.5"></canvas></div>
         </ruby-aspect-frame>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ grain: grain(), resolution: resolution() }">
         <div class="controls">
-          <label class="ctrl">Grain <ruby-select [options]="grainOptions" [value]="grain()" (valueChange)="grain.set($event ?? '0.16')" aria-label="Grain" /></label>
-          <label class="ctrl">Resolution <ruby-select [options]="resolutionOptions" [value]="resolution()" (valueChange)="resolution.set($event ?? '')" aria-label="Resolution" /></label>
+          <label class="ctrl">Grain <ruby-select
+            [options]="grainOptions"
+            [value]="grain()"
+            (valueChange)="grain.set($event ?? '0.16')"
+            aria-label="Grain" /></label>
+          <label class="ctrl">Resolution <ruby-select
+            [options]="resolutionOptions"
+            [value]="resolution()"
+            (valueChange)="resolution.set($event ?? '')"
+            aria-label="Resolution" /></label>
         </div>
         <ruby-aspect-frame ratio="16/9">
-          <div class="px-media"><canvas rubyGradient [colors]="stopSets['5']" [grain]="grain()" [resolution]="resolution()"></canvas></div>
+          <div class="px-media"><canvas
+            rubyGradient
+            [colors]="stopSets['5']"
+            [grain]="grain()"
+            [resolution]="resolution()"></canvas></div>
         </ruby-aspect-frame>
       </sc-section>
     </sc-page>

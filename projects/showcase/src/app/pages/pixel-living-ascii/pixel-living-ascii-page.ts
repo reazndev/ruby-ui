@@ -23,21 +23,37 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
         <sc-version name="Grass" label="default">
           <ruby-aspect-frame ratio="4/5">
             <figure class="px-media" rubyLivingAscii>
-              <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
+              <img
+                [src]="demo.grass"
+                alt="A meadow of tall grass"
+                width="640"
+                height="1050" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Strands" label='rubyLivingAscii="strands"'>
           <ruby-aspect-frame ratio="4/5">
             <figure class="px-media" rubyLivingAscii="strands">
-              <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
+              <img
+                [src]="demo.grass"
+                alt="A meadow of tall grass"
+                width="640"
+                height="1050" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Dunes" label='wind="20" sway="0.6"'>
           <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyLivingAscii wind="20" sway="0.6">
-              <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
+            <figure
+              class="px-media"
+              rubyLivingAscii
+              wind="20"
+              sway="0.6">
+              <img
+                [src]="demo.dunes"
+                alt="Dunes under a low sun"
+                width="960"
+                height="640" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -48,8 +64,16 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
           @for (w of winds; track w) {
             <div>
               <ruby-aspect-frame ratio="3/2">
-                <figure class="px-media" rubyLivingAscii [wind]="w" [pointer]="false">
-                  <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
+                <figure
+                  class="px-media"
+                  rubyLivingAscii
+                  [wind]="w"
+                  [pointer]="false">
+                  <img
+                    [src]="demo.grass"
+                    alt="A meadow of tall grass"
+                    width="640"
+                    height="1050" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ windLabels[w] }}</div>
@@ -63,8 +87,16 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
           @for (amount of swayAmounts; track amount) {
             <div>
               <ruby-aspect-frame ratio="3/2">
-                <figure class="px-media" rubyLivingAscii [sway]="amount" [pointer]="false">
-                  <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
+                <figure
+                  class="px-media"
+                  rubyLivingAscii
+                  [sway]="amount"
+                  [pointer]="false">
+                  <img
+                    [src]="demo.grass"
+                    alt="A meadow of tall grass"
+                    width="640"
+                    height="1050" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ amount }}</div>
@@ -75,13 +107,30 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
 
       <sc-section title="Playground" [values]="{ sway: sway(), wind: wind(), pointer: pointer() }">
         <div class="controls">
-          <label class="ctrl">Sway <ruby-select [options]="swayOptions" [value]="sway()" (valueChange)="sway.set($event ?? '1')" aria-label="Sway" /></label>
-          <label class="ctrl">Wind <ruby-select [options]="windOptions" [value]="wind()" (valueChange)="wind.set($event ?? 'auto')" aria-label="Wind" /></label>
+          <label class="ctrl">Sway <ruby-select
+            [options]="swayOptions"
+            [value]="sway()"
+            (valueChange)="sway.set($event ?? '1')"
+            aria-label="Sway" /></label>
+          <label class="ctrl">Wind <ruby-select
+            [options]="windOptions"
+            [value]="wind()"
+            (valueChange)="wind.set($event ?? 'auto')"
+            aria-label="Wind" /></label>
           <ruby-switch [(checked)]="pointer">Pointer brushes</ruby-switch>
         </div>
         <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyLivingAscii [sway]="sway()" [wind]="wind()" [pointer]="pointer()">
-            <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
+          <figure
+            class="px-media"
+            rubyLivingAscii
+            [sway]="sway()"
+            [wind]="wind()"
+            [pointer]="pointer()">
+            <img
+              [src]="demo.grass"
+              alt="A meadow of tall grass"
+              width="640"
+              height="1050" />
           </figure>
         </ruby-aspect-frame>
       </sc-section>

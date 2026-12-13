@@ -58,7 +58,11 @@ function toCardLayer(value: unknown): -1 | 0 {
   selector: 'ruby-card, [rubyCard]',
   imports: [RubyShape, RubyLayer],
   template: `
-    <div class="ruby-card-surface" [rubyShape]="kind()" [rubyShapeTarget]="target()" [rubyLayer]="layer()">
+    <div
+      class="ruby-card-surface"
+      [rubyShape]="kind()"
+      [rubyShapeTarget]="target()"
+      [rubyLayer]="layer()">
       <ng-content select="[rubyCardHeader]" />
       <ng-content />
       <ng-content select="[rubyCardFooter]" />

@@ -16,7 +16,11 @@ import { ScReadout } from '../choice-shared/readout';
       <sc-section>
         <div class="stack">
           <ruby-slider [value]="60" label="Volume" />
-          <ruby-slider [value]="4" min="0" max="10" label="Level" />
+          <ruby-slider
+            [value]="4"
+            min="0"
+            max="10"
+            label="Level" />
         </div>
       </sc-section>
 
@@ -29,7 +33,11 @@ import { ScReadout } from '../choice-shared/readout';
       <sc-section title="Steps">
         <div class="stack">
           <ruby-slider [value]="50" step="25" label="Quality" />
-          <ruby-range-slider [value]="[100, 300]" max="500" step="50" label="Budget" />
+          <ruby-range-slider
+            [value]="[100, 300]"
+            max="500"
+            step="50"
+            label="Budget" />
         </div>
       </sc-section>
 
@@ -42,19 +50,41 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Reactive form">
         <form class="stack" [formGroup]="form">
-          <ruby-slider formControlName="level" min="0" max="10" label="Level" />
-          <ruby-range-slider formControlName="price" min="0" max="500" step="10" label="Price" />
+          <ruby-slider
+            formControlName="level"
+            min="0"
+            max="10"
+            label="Level" />
+          <ruby-range-slider
+            formControlName="price"
+            min="0"
+            max="500"
+            step="10"
+            label="Price" />
           <sc-readout [value]="value()" />
         </form>
       </sc-section>
       <sc-section title="Playground" [values]="{ max: max(), step: step(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Max <ruby-select [options]="maxes" [value]="max()" (valueChange)="setMax($event ?? 100)" aria-label="Max" /></label>
-          <label class="ctrl">Step <ruby-select [options]="steps" [value]="step()" (valueChange)="step.set($event ?? 1)" aria-label="Step" /></label>
+          <label class="ctrl">Max <ruby-select
+            [options]="maxes"
+            [value]="max()"
+            (valueChange)="setMax($event ?? 100)"
+            aria-label="Max" /></label>
+          <label class="ctrl">Step <ruby-select
+            [options]="steps"
+            [value]="step()"
+            (valueChange)="step.set($event ?? 1)"
+            aria-label="Step" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <div class="stack">
-          <ruby-slider [(value)]="one" [max]="max()" [step]="step()" [disabled]="disabled()" label="Amount" />
+          <ruby-slider
+            [(value)]="one"
+            [max]="max()"
+            [step]="step()"
+            [disabled]="disabled()"
+            label="Amount" />
         </div>
       </sc-section>
     </sc-page>

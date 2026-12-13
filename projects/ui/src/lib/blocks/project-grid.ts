@@ -101,13 +101,24 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
           <ruby-expand-gallery [items]="galleryItems()" [(active)]="active" />
           @if (current(); as p) {
             <ruby-content-swap class="ruby-pg-current" [key]="p.title" [direction]="direction()">
-              <ruby-morph-dialog variant="split" rubySpotlight [src]="p.cover" [title]="p.title" [meta]="p.meta">
+              <ruby-morph-dialog
+                variant="split"
+                rubySpotlight
+                [src]="p.cover"
+                [title]="p.title"
+                [meta]="p.meta">
                 <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ $implicit: p }" />
               </ruby-morph-dialog>
             </ruby-content-swap>
           }
         } @else {
-          <ruby-grid #grid class="ruby-pg-grid" role="list" [min]="width()" rubyStagger [rubyStaggerStep]="60">
+          <ruby-grid
+            #grid
+            class="ruby-pg-grid"
+            role="list"
+            [min]="width()"
+            rubyStagger
+            [rubyStaggerStep]="60">
             @for (p of shown(); track p.title) {
               <ruby-morph-dialog
                 role="listitem"
@@ -140,7 +151,11 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
           }
         </ruby-cluster>
         @if (p.href) {
-          <a rubyButton variant="primary" [href]="p.href" [iconEnd]="arrow">{{ linkLabel() }}</a>
+          <a
+            rubyButton
+            variant="primary"
+            [href]="p.href"
+            [iconEnd]="arrow">{{ linkLabel() }}</a>
         }
       </ruby-stack>
     </ng-template>

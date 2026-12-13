@@ -9,7 +9,12 @@ import { previewLoop } from '../preview';
   selector: 'sc-area-chart-preview',
   imports: [RubyAreaChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-area-chart class="chart" [labels]="labels()" [series]="series()" [format]="compact" aria-label="Tokens per day by model" />`,
+  template: `<ruby-area-chart
+  class="chart"
+  [labels]="labels()"
+  [series]="series()"
+  [format]="compact"
+  aria-label="Tokens per day by model" />`,
   styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class AreaChartPreview {
@@ -30,7 +35,12 @@ const SESSIONS = [312, 348, 371, 402, 356, 188, 142];
   selector: 'sc-bar-chart-preview',
   imports: [RubyBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-bar-chart class="chart" [labels]="weekdays" [series]="series()" [active]="active()" aria-label="Sessions per weekday" />`,
+  template: `<ruby-bar-chart
+  class="chart"
+  [labels]="weekdays"
+  [series]="series()"
+  [active]="active()"
+  aria-label="Sessions per weekday" />`,
   styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class BarChartPreview {
@@ -56,7 +66,12 @@ const TOKENS = [4_210_000, 2_870_000, 1_140_000, 560_000];
   selector: 'sc-donut-chart-preview',
   imports: [RubyDonutChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-donut-chart [slices]="slices()" [active]="active()" [format]="compact" label="Tokens" aria-label="Tokens by model" />`,
+  template: `<ruby-donut-chart
+  [slices]="slices()"
+  [active]="active()"
+  [format]="compact"
+  label="Tokens"
+  aria-label="Tokens by model" />`,
   styles: ':host { width: 100%; --chart-h: 104px; font-size: 13px; }',
 })
 export class DonutChartPreview {
@@ -82,7 +97,12 @@ export class DonutChartPreview {
   selector: 'sc-chart-states-preview',
   imports: [RubyLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-line-chart class="chart" [state]="state()" [labels]="days" [series]="state() === 'empty' ? [] : line" aria-label="Requests per day" />`,
+  template: `<ruby-line-chart
+  class="chart"
+  [state]="state()"
+  [labels]="days"
+  [series]="state() === 'empty' ? [] : line"
+  aria-label="Requests per day" />`,
   styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class ChartStatesPreview {

@@ -18,4 +18,11 @@ describe('Playground code', () => {
     expect(playgroundCode(template, { open: true, disabled: true, size: 'lg' }, defaults))
       .toBe('<div rubyCollapsible [open]="true" [disabled]="true" size="lg" [icon]="rubyChevronDown">');
   });
+
+  it('puts a wrapped tag back on one line once it is down to three attributes', () => {
+    const wrapped = '<div\n  rubyCollapsible\n  class="demo"\n  [(open)]="open"\n  [disabled]="disabled()">\n  <p>Body</p>\n</div>';
+    expect(playgroundCode(wrapped, defaults, defaults)).toBe('<div rubyCollapsible class="demo">\n  <p>Body</p>\n</div>');
+    expect(playgroundCode(wrapped, { ...defaults, open: true, disabled: true }, defaults))
+      .toBe('<div\n  rubyCollapsible\n  class="demo"\n  [open]="true"\n  [disabled]="true">\n  <p>Body</p>\n</div>');
+  });
 });

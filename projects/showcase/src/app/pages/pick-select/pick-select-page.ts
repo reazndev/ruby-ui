@@ -20,36 +20,75 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="With search">
         <div class="col">
-          <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
+          <ruby-select
+            search
+            [options]="people"
+            [(value)]="owner"
+            placeholder="Owner"
+            aria-label="Owner" />
           <p class="note">{{ owner() ?? '—' }}</p>
         </div>
       </sc-section>
 
       <sc-section title="Long list">
-        <ruby-select [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
+        <ruby-select
+          [options]="people"
+          [(value)]="owner"
+          placeholder="Owner"
+          aria-label="Owner" />
       </sc-section>
 
       <sc-section title="Quiet, for toolbars and dense rows">
-        <ruby-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
+        <ruby-select
+          look="quiet"
+          [options]="statuses"
+          [(value)]="status"
+          aria-label="Status" />
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-select loading [options]="statuses" placeholder="Status" aria-label="Status" />
+        <ruby-select
+          loading
+          [options]="statuses"
+          placeholder="Status"
+          aria-label="Status" />
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-select disabled [options]="statuses" [value]="status()" aria-label="Status" />
-        <ruby-select search disabled [options]="people" [value]="owner()" placeholder="Owner" aria-label="Owner" />
+        <ruby-select
+          disabled
+          [options]="statuses"
+          [value]="status()"
+          aria-label="Status" />
+        <ruby-select
+          search
+          disabled
+          [options]="people"
+          [value]="owner()"
+          placeholder="Owner"
+          aria-label="Owner" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), search: search(), loading: loading(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'field')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'field')"
+            aria-label="Look" /></label>
           <ruby-switch [(checked)]="search">Search</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-select [look]="look()" [search]="search()" [loading]="loading()" [disabled]="disabled()" [options]="statuses" [(value)]="tweaked" placeholder="Pick one" aria-label="Status" />
+        <ruby-select
+          [look]="look()"
+          [search]="search()"
+          [loading]="loading()"
+          [disabled]="disabled()"
+          [options]="statuses"
+          [(value)]="tweaked"
+          placeholder="Pick one"
+          aria-label="Status" />
       </sc-section>
     </sc-page>
   `,

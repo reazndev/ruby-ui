@@ -25,7 +25,11 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Playground" [values]="{ size: size() }">
         <div class="controls">
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 16)" aria-label="Size" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 16)"
+            aria-label="Size" /></label>
         </div>
         <ruby-spinner [size]="size()" />
       </sc-section>

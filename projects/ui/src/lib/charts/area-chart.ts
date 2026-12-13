@@ -25,20 +25,37 @@ let uid = 0;
       <svg:g rubyChartMarks class="ruby-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
         <svg:defs>
           <svg:clipPath [attr.id]="id + '-clip'">
-            <svg:rect [attr.x]="drawIn().x" y="0" [attr.width]="drawIn().w" [attr.height]="drawIn().h" />
+            <svg:rect
+              [attr.x]="drawIn().x"
+              y="0"
+              [attr.width]="drawIn().w"
+              [attr.height]="drawIn().h" />
           </svg:clipPath>
           @for (s of bands(); track s.name) {
-            <svg:linearGradient [attr.id]="id + '-fill-' + s.slot" x1="0" y1="0" x2="0" y2="1">
+            <svg:linearGradient
+              [attr.id]="id + '-fill-' + s.slot"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1">
               <svg:stop offset="0" [style.stop-color]="s.color" stop-opacity="0.22" />
               <svg:stop offset="1" [style.stop-color]="s.color" stop-opacity="0.02" />
             </svg:linearGradient>
           }
         </svg:defs>
         @for (s of bands(); track s.name) {
-          <svg:path class="ruby-chart-band-fill" [attr.d]="s.area" [attr.fill]="'url(#' + id + '-fill-' + s.slot + ')'" [style.opacity]="s.alpha" />
+          <svg:path
+            class="ruby-chart-band-fill"
+            [attr.d]="s.area"
+            [attr.fill]="'url(#' + id + '-fill-' + s.slot + ')'"
+            [style.opacity]="s.alpha" />
         }
         @for (s of bands(); track s.name) {
-          <svg:path class="ruby-chart-line" [attr.d]="s.line" [style.--c]="s.color" [style.opacity]="s.alpha" />
+          <svg:path
+            class="ruby-chart-line"
+            [attr.d]="s.line"
+            [style.--c]="s.color"
+            [style.opacity]="s.alpha" />
         }
       </svg:g>
       <ng-content />

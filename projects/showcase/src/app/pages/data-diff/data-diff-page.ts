@@ -26,7 +26,11 @@ const PATCH = `
         <ruby-diff class="demo" filename="clamp.ts" [diff]="patch" />
       </sc-section>
       <sc-section title="Split">
-        <ruby-diff class="demo" filename="clamp.ts" view="split" [diff]="patch" />
+        <ruby-diff
+          class="demo"
+          filename="clamp.ts"
+          view="split"
+          [diff]="patch" />
       </sc-section>
       <sc-section title="Without a file name">
         <ruby-diff class="demo" [diff]="patch" />
@@ -38,7 +42,11 @@ const PATCH = `
             <button rubyToggle="split">Split</button>
           </ruby-segmented>
         </div>
-        <ruby-diff class="demo" filename="clamp.ts" [view]="view()" [diff]="patch" />
+        <ruby-diff
+          class="demo"
+          filename="clamp.ts"
+          [view]="view()"
+          [diff]="patch" />
       </sc-section>
     </sc-page>
   `,

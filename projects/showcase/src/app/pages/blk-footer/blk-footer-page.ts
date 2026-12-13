@@ -18,16 +18,28 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Stacked">
-        <ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs" layout="stacked">
+        <ruby-site-footer
+          class="wide"
+          [columns]="columns"
+          note="© 2026 Ruby Labs"
+          layout="stacked">
           <span rubyFooterBrand class="brand"><i></i>Ruby</span>
         </ruby-site-footer>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layout: layout() }">
         <div class="controls">
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'aside')" aria-label="Layout" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'aside')"
+            aria-label="Layout" /></label>
         </div>
-        <ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
+        <ruby-site-footer
+          class="wide"
+          [columns]="columns"
+          note="© 2026 Ruby Labs"
+          [layout]="layout()">
           <span rubyFooterBrand class="brand"><i></i>Ruby</span>
         </ruby-site-footer>
       </sc-section>

@@ -28,17 +28,30 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Mini">
-        <ruby-line-chart mini [labels]="labels" [series]="single" aria-label="Requests trend" />
+        <ruby-line-chart
+          mini
+          [labels]="labels"
+          [series]="single"
+          aria-label="Requests trend" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ state: state(), mini: mini() }">
         <div class="controls">
-          <label class="ctrl">State <ruby-select [options]="stateOptions" [value]="state()" (valueChange)="state.set($event ?? 'ready')" aria-label="State" /></label>
+          <label class="ctrl">State <ruby-select
+            [options]="stateOptions"
+            [value]="state()"
+            (valueChange)="state.set($event ?? 'ready')"
+            aria-label="State" /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
         <ruby-card class="card wide">
           <span class="title">Requests</span>
-          <ruby-line-chart [state]="state()" [mini]="mini()" [labels]="labels" [series]="series" aria-label="Requests per day" />
+          <ruby-line-chart
+            [state]="state()"
+            [mini]="mini()"
+            [labels]="labels"
+            [series]="series"
+            aria-label="Requests per day" />
         </ruby-card>
       </sc-section>
     </sc-page>

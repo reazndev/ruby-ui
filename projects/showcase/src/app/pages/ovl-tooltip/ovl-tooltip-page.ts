@@ -36,7 +36,12 @@ interface Tool {
         <sc-version name="Label" label="rubyTooltip, default">
           <div class="tray" rubyShape rubyLayer="-1">
             @for (t of mail; track t.label) {
-              <button rubyIconButton [icon]="t.icon" [aria-label]="t.label" [rubyTooltip]="t.label" [rubyTooltipKbd]="t.kbd"></button>
+              <button
+                rubyIconButton
+                [icon]="t.icon"
+                [aria-label]="t.label"
+                [rubyTooltip]="t.label"
+                [rubyTooltipKbd]="t.kbd"></button>
             }
           </div>
         </sc-version>
@@ -87,9 +92,21 @@ interface Tool {
 
       <sc-section title="Playground" [values]="{ placement: placement(), kbd: kbd(), description: description(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'top')" aria-label="Placement" /></label>
-          <label class="ctrl">Key hint <ruby-select [options]="kbdOptions" [value]="kbd()" (valueChange)="kbd.set($event ?? 'f')" aria-label="Key hint" /></label>
-          <label class="ctrl">Description <ruby-select [options]="descriptionOptions" [value]="description()" (valueChange)="description.set($event ?? '')" aria-label="Description" /></label>
+          <label class="ctrl">Placement <ruby-select
+            [options]="placementOptions"
+            [value]="placement()"
+            (valueChange)="placement.set($event ?? 'top')"
+            aria-label="Placement" /></label>
+          <label class="ctrl">Key hint <ruby-select
+            [options]="kbdOptions"
+            [value]="kbd()"
+            (valueChange)="kbd.set($event ?? 'f')"
+            aria-label="Key hint" /></label>
+          <label class="ctrl">Description <ruby-select
+            [options]="descriptionOptions"
+            [value]="description()"
+            (valueChange)="description.set($event ?? '')"
+            aria-label="Description" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <div class="tray" rubyShape rubyLayer="-1">

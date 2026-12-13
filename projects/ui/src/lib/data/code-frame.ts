@@ -21,15 +21,28 @@ import { injectRubyLabels } from '../services/labels';
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-code-frame' },
   template: `
-    <div class="ruby-code-well" [rubyShape]="kind()" [rubyShapeTarget]="name()" rubyLayer="-1">
+    <div
+      class="ruby-code-well"
+      [rubyShape]="kind()"
+      [rubyShapeTarget]="name()"
+      rubyLayer="-1">
       @if (filename()) {
         <span class="ruby-code-name" #name><ruby-icon [icon]="fileIcon" />{{ filename() }}</span>
       }
       @if (copy() !== undefined) {
-        <button rubyCopyButton class="ruby-code-copy" size="sm" [value]="copy()!" [attr.aria-label]="labels.copyCode"></button>
+        <button
+          rubyCopyButton
+          class="ruby-code-copy"
+          size="sm"
+          [value]="copy()!"
+          [attr.aria-label]="labels.copyCode"></button>
       }
       <!-- Chrome makes an overflowing body a Tab stop; the group name tells what that stop is. -->
-      <div class="ruby-code-body" rubyScrollFade role="group" [attr.aria-label]="filename() || labels.code"><ng-content /></div>
+      <div
+        class="ruby-code-body"
+        rubyScrollFade
+        role="group"
+        [attr.aria-label]="filename() || labels.code"><ng-content /></div>
     </div>
   `,
   styleUrl: './code.scss',

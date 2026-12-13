@@ -21,7 +21,11 @@ import { injectRubyLabels } from '../services/labels';
   host: { class: 'ruby-split' },
   template: `
     <ruby-button-group [variant]="variant()">
-      <button rubyButton [size]="size()" [disabled]="disabled()" (click)="action.emit()"><ng-content /></button>
+      <button
+        rubyButton
+        [size]="size()"
+        [disabled]="disabled()"
+        (click)="action.emit()"><ng-content /></button>
       <button
         rubyButton
         class="ruby-split-toggle"

@@ -31,7 +31,11 @@ import { RubyFormControl, provideValueAccessor } from './form-control';
   host: { class: 'ruby-rating' },
   template: `
     <span *ngpRatingItem class="item"><span #pill class="pill"></span></span>
-    <ruby-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
+    <ruby-fuse
+      [items]="pills()"
+      [on]="filled()"
+      paint="primary"
+      origin="start" />
   `,
   styleUrl: './rating.scss',
 })

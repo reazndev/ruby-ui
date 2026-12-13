@@ -13,7 +13,11 @@ import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '
       <sc-section title="Streaming">
         <div class="lane grows">
           <ruby-streaming-text [text]="text()" [streaming]="streaming()" />
-          <div><button rubyButton variant="primary" [icon]="replay" (click)="play()">Replay</button></div>
+          <div><button
+            rubyButton
+            variant="primary"
+            [icon]="replay"
+            (click)="play()">Replay</button></div>
         </div>
       </sc-section>
 

@@ -25,7 +25,11 @@ const METAS = ['0.9s', '4 results', '12.4s'];
             <ruby-streaming-text [text]="allThoughts" />
           </ruby-reasoning>
         </div>
-        <div><button rubyButton variant="primary" [icon]="replay" (click)="play()">Replay</button></div>
+        <div><button
+          rubyButton
+          variant="primary"
+          [icon]="replay"
+          (click)="play()">Replay</button></div>
       </sc-section>
 
       <sc-section title="Tool calls">
@@ -40,7 +44,11 @@ const METAS = ['0.9s', '4 results', '12.4s'];
         <div class="controls">
           <ruby-switch [(checked)]="running">Running</ruby-switch>
           <ruby-switch [(checked)]="open">Open</ruby-switch>
-          <label class="ctrl">Seconds <ruby-select [options]="secondOptions" [value]="seconds()" (valueChange)="seconds.set($event ?? 4)" aria-label="Seconds" /></label>
+          <label class="ctrl">Seconds <ruby-select
+            [options]="secondOptions"
+            [value]="seconds()"
+            (valueChange)="seconds.set($event ?? 4)"
+            aria-label="Seconds" /></label>
         </div>
         <div class="lane">
           <ruby-reasoning [running]="running()" [(open)]="open" [seconds]="seconds()">

@@ -12,7 +12,11 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/med
         <div class="grid" rubyLightboxGroup>
           @for (c of covers; track c.src) {
             <button class="thumb" rubyLightbox [attr.aria-label]="'Open ' + c.alt">
-              <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+              <ruby-image
+                [src]="c.src"
+                [alt]="c.alt"
+                ratio="4/5"
+                [lazy]="false" />
             </button>
           }
         </div>
@@ -20,7 +24,11 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/med
 
       <sc-section title="One photo">
         <button class="thumb demo" [rubyLightbox]="scenes[0].src" [attr.aria-label]="'Open ' + scenes[0].alt">
-          <ruby-image [src]="scenes[0].src" [alt]="scenes[0].alt" ratio="3/2" [lazy]="false" />
+          <ruby-image
+            [src]="scenes[0].src"
+            [alt]="scenes[0].alt"
+            ratio="3/2"
+            [lazy]="false" />
         </button>
       </sc-section>
     </sc-page>

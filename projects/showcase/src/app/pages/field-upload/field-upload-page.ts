@@ -26,10 +26,19 @@ const seed = (): DemoFile[] => [
   imports: [RubyDropzone, RubyFileItem, RubyFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-dropzone [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" (selected)="add($event)" />
+    <ruby-dropzone
+      [variant]="variant()"
+      [multiple]="multiple()"
+      [disabled]="disabled()"
+      (selected)="add($event)" />
     <ruby-file-list>
       @for (f of files(); track f.id) {
-        <ruby-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" [error]="f.error" (remove)="remove(f.id)" />
+        <ruby-file-item
+          [name]="f.name"
+          [size]="f.size"
+          [progress]="f.progress"
+          [error]="f.error"
+          (remove)="remove(f.id)" />
       }
     </ruby-file-list>
   `,
@@ -90,11 +99,19 @@ export class UploadDemo {
 
       <sc-section title="Playground" [values]="{ variant: variant(), multiple: multiple(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'well')"
+            aria-label="Look" /></label>
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-dropzone class="col" [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" />
+        <ruby-dropzone
+          class="col"
+          [variant]="variant()"
+          [multiple]="multiple()"
+          [disabled]="disabled()" />
       </sc-section>
     </sc-page>
   `,

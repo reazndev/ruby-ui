@@ -16,7 +16,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             <span class="cap">Empty</span>
             <ruby-field rubySearch>
               <ruby-icon [icon]="rubySearch" />
-              <input rubyInput type="search" placeholder="Search" aria-label="Search" />
+              <input
+                rubyInput
+                type="search"
+                placeholder="Search"
+                aria-label="Search" />
               <button rubySearchClear></button>
               <ruby-kbd keys="mod+k" />
             </ruby-field>
@@ -25,7 +29,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             <span class="cap">Filled</span>
             <ruby-field rubySearch>
               <ruby-icon [icon]="rubySearch" />
-              <input rubyInput type="search" value="segmented" aria-label="Search" />
+              <input
+                rubyInput
+                type="search"
+                value="segmented"
+                aria-label="Search" />
               <button rubySearchClear></button>
               <ruby-kbd keys="mod+k" />
             </ruby-field>
@@ -34,7 +42,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             <span class="cap">No shortcut</span>
             <ruby-field rubySearch>
               <ruby-icon [icon]="rubySearch" />
-              <input rubyInput type="search" value="tabs" aria-label="Search" />
+              <input
+                rubyInput
+                type="search"
+                value="tabs"
+                aria-label="Search" />
               <button rubySearchClear></button>
             </ruby-field>
           </div>
@@ -42,7 +54,12 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             <span class="cap">Disabled</span>
             <ruby-field rubySearch>
               <ruby-icon [icon]="rubySearch" />
-              <input rubyInput type="search" placeholder="Search" aria-label="Search" disabled />
+              <input
+                rubyInput
+                type="search"
+                placeholder="Search"
+                aria-label="Search"
+                disabled />
               <ruby-kbd keys="mod+k" />
             </ruby-field>
           </div>
@@ -56,7 +73,12 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <div class="col">
           <ruby-field rubySearch="mod+k">
             <ruby-icon [icon]="rubySearch" />
-            <input rubyInput type="search" placeholder="Find a component" aria-label="Find a component" [disabled]="disabled()" />
+            <input
+              rubyInput
+              type="search"
+              placeholder="Find a component"
+              aria-label="Find a component"
+              [disabled]="disabled()" />
             <button rubySearchClear></button>
             <ruby-kbd keys="mod+k" />
           </ruby-field>

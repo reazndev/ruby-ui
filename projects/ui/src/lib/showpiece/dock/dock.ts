@@ -71,7 +71,11 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
     '(pointerleave)': 'track(null)',
   },
   template: `
-    <div #tray class="ruby-dock-tray" rubyShape rubyLayer="1">
+    <div
+      #tray
+      class="ruby-dock-tray"
+      rubyShape
+      rubyLayer="1">
       @for (item of items(); track item.id) {
         <button
           type="button"
@@ -82,10 +86,19 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
           [attr.data-running]="item.running ? '' : null"
           (click)="activate.emit(item)"
         >
-          <span class="ruby-dock-icon" rubyShape rubyLayer="1" rubyPaint="control"><ruby-icon [icon]="item.icon" /></span>
+          <span
+            class="ruby-dock-icon"
+            rubyShape
+            rubyLayer="1"
+            rubyPaint="control"><ruby-icon [icon]="item.icon" /></span>
         </button>
       }
-      <span #tipBox class="ruby-dock-tip" rubyShape aria-hidden="true" [class.on]="tipOn()">
+      <span
+        #tipBox
+        class="ruby-dock-tip"
+        rubyShape
+        aria-hidden="true"
+        [class.on]="tipOn()">
         @for (s of [tipSession()]; track 'run:' + s) {
           @if (tip()) {
             <ruby-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ruby-content-swap>

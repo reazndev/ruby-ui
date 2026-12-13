@@ -15,30 +15,62 @@ import { SC_KIT } from '../../kit/kit';
     <sc-page title="Empty state" lede="One icon, one line, one action.">
       @for (v of variants; track v.variant) {
         <sc-section [title]="v.title">
-          <ruby-empty-state class="demo" [variant]="v.variant" [icon]="inbox" text="No issues yet">
-            <button rubyButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">New issue</button>
+          <ruby-empty-state
+            class="demo"
+            [variant]="v.variant"
+            [icon]="inbox"
+            text="No issues yet">
+            <button
+              rubyButton
+              size="sm"
+              [variant]="v.variant === 'row' ? 'secondary' : 'primary'"
+              [icon]="plus">New issue</button>
           </ruby-empty-state>
         </sc-section>
       }
 
       <sc-section title="Inside card">
         <ruby-card class="demo">
-          <ruby-empty-state class="demo" variant="row" [icon]="inbox" text="No deployments match this filter yet">
-            <button rubyButton size="sm" variant="secondary" [icon]="plus">New deploy</button>
+          <ruby-empty-state
+            class="demo"
+            variant="row"
+            [icon]="inbox"
+            text="No deployments match this filter yet">
+            <button
+              rubyButton
+              size="sm"
+              variant="secondary"
+              [icon]="plus">New deploy</button>
           </ruby-empty-state>
         </ruby-card>
       </sc-section>
 
       <sc-section title="Without action">
-        <ruby-empty-state class="demo" variant="row" [icon]="inbox" text="No issues yet" />
+        <ruby-empty-state
+          class="demo"
+          variant="row"
+          [icon]="inbox"
+          text="No issues yet" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Variant" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'well')"
+            aria-label="Variant" /></label>
         </div>
-        <ruby-empty-state class="demo" [variant]="variant()" [icon]="inbox" text="No issues yet">
-          <button rubyButton size="sm" variant="primary" [icon]="plus">New issue</button>
+        <ruby-empty-state
+          class="demo"
+          [variant]="variant()"
+          [icon]="inbox"
+          text="No issues yet">
+          <button
+            rubyButton
+            size="sm"
+            variant="primary"
+            [icon]="plus">New issue</button>
         </ruby-empty-state>
       </sc-section>
     </sc-page>

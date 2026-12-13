@@ -26,7 +26,11 @@ import { nameFromWrappingLabel } from './wrapping-label';
   template: `
     <span class="label"><ng-content /></span>
     <span class="track" rubyShape rubyLayer="-1">
-      <span class="knob" rubyShape rubyLayer="1" rubyPaint="control">
+      <span
+        class="knob"
+        rubyShape
+        rubyLayer="1"
+        rubyPaint="control">
         <ruby-icon class="glyph" [icon]="checked() ? check : cross" morph="spring" />
       </span>
     </span>

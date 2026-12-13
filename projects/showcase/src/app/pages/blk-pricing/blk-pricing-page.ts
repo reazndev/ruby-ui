@@ -12,23 +12,59 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
   template: `
     <sc-page title="Pricing" lede="Tiers with a monthly or yearly switch; the picked tier sits in a card cut around its badge.">
       <sc-section title="Edge badge">
-        <ruby-pricing class="wide" heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [(period)]="shown" yearlyNote="−20%" />
+        <ruby-pricing
+          class="wide"
+          heading="Pick a plan"
+          lede="Change or cancel any time."
+          [tiers]="tiers"
+          [(period)]="shown"
+          yearlyNote="−20%" />
       </sc-section>
 
       <sc-section title="Aside">
-        <ruby-pricing class="wide" heading="Pick a plan" lede="Change or cancel any time." layout="aside" [tiers]="tiers" [(period)]="shown" yearlyNote="−20%" />
+        <ruby-pricing
+          class="wide"
+          heading="Pick a plan"
+          lede="Change or cancel any time."
+          layout="aside"
+          [tiers]="tiers"
+          [(period)]="shown"
+          yearlyNote="−20%" />
       </sc-section>
 
       <sc-section title="Start aligned">
-        <ruby-pricing class="wide" heading="Pick a plan" lede="Change or cancel any time." align="start" [tiers]="tiers" [(period)]="shown" yearlyNote="−20%" />
+        <ruby-pricing
+          class="wide"
+          heading="Pick a plan"
+          lede="Change or cancel any time."
+          align="start"
+          [tiers]="tiers"
+          [(period)]="shown"
+          yearlyNote="−20%" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layout: layout(), align: align() }">
         <div class="controls">
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Layout" /></label>
-          <label class="ctrl">Align <ruby-select [options]="alignOptions" [value]="align()" (valueChange)="align.set($event ?? 'center')" aria-label="Align" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'stacked')"
+            aria-label="Layout" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="alignOptions"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'center')"
+            aria-label="Align" /></label>
         </div>
-        <ruby-pricing class="wide" heading="Pick a plan" lede="Change or cancel any time." [layout]="layout()" [align]="align()" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
+        <ruby-pricing
+          class="wide"
+          heading="Pick a plan"
+          lede="Change or cancel any time."
+          [layout]="layout()"
+          [align]="align()"
+          [tiers]="tiers"
+          [(period)]="period"
+          yearlyNote="−20%" />
       </sc-section>
     </sc-page>
   `,

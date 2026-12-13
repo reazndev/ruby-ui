@@ -66,7 +66,11 @@ export class SaveBarPreview {
   imports: [ScAuthForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-auth-form surface="bare" [(step)]="step" (requestCode)="step.set('code')" (verify)="step.set('details')" />
+    <app-auth-form
+      surface="bare"
+      [(step)]="step"
+      (requestCode)="step.set('code')"
+      (verify)="step.set('details')" />
   `,
 })
 export class AuthPreview {

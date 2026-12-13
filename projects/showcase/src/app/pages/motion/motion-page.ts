@@ -103,14 +103,22 @@ const CURVES = [
       <sc-section title="2 · Direction">
         <div class="rule-demo">
           <div class="row">
-            <button rubyIconButton [icon]="prevIcon" aria-label="Previous" (click)="step(-1)"></button>
+            <button
+              rubyIconButton
+              [icon]="prevIcon"
+              aria-label="Previous"
+              (click)="step(-1)"></button>
             <span class="step-read">
               <ruby-sliding-number [value]="stepIndex() + 1" [direction]="stepDir()" />
               <ruby-content-swap class="step-label" [key]="stepIndex()" [direction]="stepDir()">
                 {{ steps[stepIndex()] }}
               </ruby-content-swap>
             </span>
-            <button rubyIconButton [icon]="nextIcon" aria-label="Next" (click)="step(1)"></button>
+            <button
+              rubyIconButton
+              [icon]="nextIcon"
+              aria-label="Next"
+              (click)="step(1)"></button>
           </div>
         </div>
       </sc-section>
@@ -128,7 +136,11 @@ const CURVES = [
       <sc-section title="4 · Easing">
         <div class="rule-demo ease-demo">
           <div class="ease-head">
-            <button rubyButton size="sm" [icon]="replayIcon" (click)="raced.set(!raced())">Play</button>
+            <button
+              rubyButton
+              size="sm"
+              [icon]="replayIcon"
+              (click)="raced.set(!raced())">Play</button>
           </div>
           <div class="tracks" [class.end]="raced()">
             @for (c of curves; track c.name) {
@@ -154,7 +166,11 @@ const CURVES = [
         <div class="rule-demo">
           <ruby-toolbar aria-label="Format">
             @for (tool of tools; track tool.label) {
-              <button rubyIconButton rubyToolbarItem [icon]="tool.icon" [aria-label]="tool.label"></button>
+              <button
+                rubyIconButton
+                rubyToolbarItem
+                [icon]="tool.icon"
+                [aria-label]="tool.label"></button>
             }
           </ruby-toolbar>
         </div>

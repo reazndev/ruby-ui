@@ -277,7 +277,11 @@ const FETCH_MS = 1600;
           </ruby-description-list>
 
           <ruby-card class="media-card" [rubySkeleton]="loading()">
-            <ruby-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />
+            <ruby-image
+              [src]="cover"
+              alt="Abstract ruby landscape"
+              ratio="16/9"
+              [lazy]="false" />
             <div class="media-meta">
               <b>Release 2.4</b>
               <small>Auto skeleton and ring-cut bones</small>
@@ -288,7 +292,11 @@ const FETCH_MS = 1600;
         <div class="grid wide">
           <ruby-card class="chart-card" [rubySkeleton]="loading()">
             <span class="title" rubySkeletonSkip>Requests</span>
-            <ruby-line-chart class="chart" [labels]="chartLabels" [series]="chartSeries" aria-label="Requests per day" />
+            <ruby-line-chart
+              class="chart"
+              [labels]="chartLabels"
+              [series]="chartSeries"
+              aria-label="Requests per day" />
           </ruby-card>
 
           <ruby-card class="options-card">
@@ -311,7 +319,11 @@ const FETCH_MS = 1600;
           </ruby-card>
         </div>
 
-        <ruby-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()">
+        <ruby-table
+          class="deploys"
+          [data]="deploys()"
+          [columns]="columns"
+          [loading]="loading()">
           <ng-template rubyCell="status" let-row>
             <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
           </ng-template>
@@ -323,7 +335,11 @@ const FETCH_MS = 1600;
           @for (u of usage; track u.title) {
             <div class="usage-item">
               <h3>{{ u.title }}</h3>
-              <ruby-code-block [lang]="u.lang" [filename]="u.filename" [code]="u.code" [lineNumbers]="false" />
+              <ruby-code-block
+                [lang]="u.lang"
+                [filename]="u.filename"
+                [code]="u.code"
+                [lineNumbers]="false" />
             </div>
           }
         </div>
@@ -345,11 +361,28 @@ const FETCH_MS = 1600;
       <sc-section title="Playground" [values]="{ held: held(), delay: delay(), minDuration: minDuration(), from: from() }">
         <div class="controls">
           <ruby-switch [(checked)]="held">Loading</ruby-switch>
-          <label class="ctrl">Delay <ruby-select [options]="delayOptions" [value]="delay()" (valueChange)="delay.set($event ?? 150)" aria-label="Delay" /></label>
-          <label class="ctrl">Min duration <ruby-select [options]="minOptions" [value]="minDuration()" (valueChange)="minDuration.set($event ?? 400)" aria-label="Minimum duration" /></label>
-          <label class="ctrl">From <ruby-select [options]="fromOptions" [value]="from()" (valueChange)="from.set($event ?? 'top')" aria-label="Reveal direction" /></label>
+          <label class="ctrl">Delay <ruby-select
+            [options]="delayOptions"
+            [value]="delay()"
+            (valueChange)="delay.set($event ?? 150)"
+            aria-label="Delay" /></label>
+          <label class="ctrl">Min duration <ruby-select
+            [options]="minOptions"
+            [value]="minDuration()"
+            (valueChange)="minDuration.set($event ?? 400)"
+            aria-label="Minimum duration" /></label>
+          <label class="ctrl">From <ruby-select
+            [options]="fromOptions"
+            [value]="from()"
+            (valueChange)="from.set($event ?? 'top')"
+            aria-label="Reveal direction" /></label>
         </div>
-        <ruby-card class="blocks" [rubySkeleton]="held()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+        <ruby-card
+          class="blocks"
+          [rubySkeleton]="held()"
+          [rubySkeletonDelay]="delay()"
+          [rubySkeletonMinDuration]="minDuration()"
+          [rubySkeletonFrom]="from()">
           <div class="head">
             <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
             <div class="who">

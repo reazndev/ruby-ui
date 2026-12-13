@@ -14,7 +14,11 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
   template: `
     <sc-page title="Text scramble and reveal" lede="Text that arrives instead of appearing.">
       <sc-section title="Scramble">
-        <button rubyButton variant="secondary" [icon]="rubyRotateCcw" (click)="next()">Next</button>
+        <button
+          rubyButton
+          variant="secondary"
+          [icon]="rubyRotateCcw"
+          (click)="next()">Next</button>
         <ruby-text-scramble class="line" [text]="line()" />
       </sc-section>
 
@@ -28,8 +32,16 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
 
       <sc-section title="Playground" [values]="{ text: text(), step: step() }">
         <div class="controls">
-          <label class="ctrl">Text <ruby-select [options]="textOptions" [value]="text()" (valueChange)="text.set($event ?? quote)" aria-label="Text" /></label>
-          <label class="ctrl">Step <ruby-select [options]="stepOptions" [value]="step()" (valueChange)="step.set($event ?? 60)" aria-label="Step" /></label>
+          <label class="ctrl">Text <ruby-select
+            [options]="textOptions"
+            [value]="text()"
+            (valueChange)="text.set($event ?? quote)"
+            aria-label="Text" /></label>
+          <label class="ctrl">Step <ruby-select
+            [options]="stepOptions"
+            [value]="step()"
+            (valueChange)="step.set($event ?? 60)"
+            aria-label="Step" /></label>
         </div>
         <ruby-text-reveal class="quote" [text]="text()" [step]="step()" />
       </sc-section>

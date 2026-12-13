@@ -17,15 +17,36 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
     <sc-page title="Image" lede="G2-clipped photos. A skeleton holds the frame while they load, then the photo settles in.">
       <sc-section title="Loading to loaded">
         <div class="col">
-          <ruby-image class="demo" [src]="shown()" [alt]="photo.alt" ratio="3/2" />
-          <button rubyButton variant="ghost" size="sm" [icon]="replay" (click)="reload()">Reload</button>
+          <ruby-image
+            class="demo"
+            [src]="shown()"
+            [alt]="photo.alt"
+            ratio="3/2" />
+          <button
+            rubyButton
+            variant="ghost"
+            size="sm"
+            [icon]="replay"
+            (click)="reload()">Reload</button>
         </div>
       </sc-section>
 
       <sc-section title="Ratios">
-        <ruby-image class="tile" [src]="photo.src" [alt]="photo.alt" ratio="1" />
-        <ruby-image class="tile" [src]="photo.src" [alt]="photo.alt" ratio="4/5" />
-        <ruby-image class="tile" [src]="photo.src" [alt]="photo.alt" ratio="3/2" />
+        <ruby-image
+          class="tile"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          ratio="1" />
+        <ruby-image
+          class="tile"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          ratio="4/5" />
+        <ruby-image
+          class="tile"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          ratio="3/2" />
       </sc-section>
 
       <sc-section title="Grid">
@@ -38,16 +59,30 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
               </figure>
             }
           </div>
-          <button rubyButton variant="ghost" size="sm" [icon]="replay" (click)="reloadGrid()">Reload</button>
+          <button
+            rubyButton
+            variant="ghost"
+            size="sm"
+            [icon]="replay"
+            (click)="reloadGrid()">Reload</button>
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ ratio: ratio(), lazy: lazy() }">
         <div class="controls">
           <ruby-switch [(checked)]="lazy">Lazy</ruby-switch>
-          <label class="ctrl">Ratio <ruby-select [options]="ratioOptions" [value]="ratio()" (valueChange)="ratio.set($event ?? '7/5')" aria-label="Ratio" /></label>
+          <label class="ctrl">Ratio <ruby-select
+            [options]="ratioOptions"
+            [value]="ratio()"
+            (valueChange)="ratio.set($event ?? '7/5')"
+            aria-label="Ratio" /></label>
         </div>
-        <ruby-image class="demo" src="demo/pixel-ring.jpg" alt="Glass ring" [ratio]="ratio()" [lazy]="lazy()" />
+        <ruby-image
+          class="demo"
+          src="demo/pixel-ring.jpg"
+          alt="Glass ring"
+          [ratio]="ratio()"
+          [lazy]="lazy()" />
       </sc-section>
     </sc-page>
   `,

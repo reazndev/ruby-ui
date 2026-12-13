@@ -10,23 +10,61 @@ import { NotchDemo } from '../shape/shape-page';
   template: `
     <sc-page title="Interactions" lede="Hover and press push the control in, focus follows the outline.">
       <sc-section title="Hover, press, focus">
-        <button class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</button>
-        <button class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="primary">Publish</button>
-        <button class="pill" rubyShape rubyInteractive rubyLayer="-1">Field</button>
-        <div class="card" tabindex="0" rubyShape rubyInteractive rubyLayer="-1">Card</div>
-        <button class="pill" rubyShape rubyInteractive rubyInteractiveDisabled rubyLayer="1" rubyPaint="control" disabled>Off</button>
+        <button
+          class="pill"
+          rubyShape
+          rubyInteractive
+          rubyLayer="1"
+          rubyPaint="control">Save</button>
+        <button
+          class="pill"
+          rubyShape
+          rubyInteractive
+          rubyLayer="1"
+          rubyPaint="primary">Publish</button>
+        <button
+          class="pill"
+          rubyShape
+          rubyInteractive
+          rubyLayer="-1">Field</button>
+        <div
+          class="card"
+          tabindex="0"
+          rubyShape
+          rubyInteractive
+          rubyLayer="-1">Card</div>
+        <button
+          class="pill"
+          rubyShape
+          rubyInteractive
+          rubyInteractiveDisabled
+          rubyLayer="1"
+          rubyPaint="control"
+          disabled>Off</button>
       </sc-section>
 
       <sc-section title="Focus ring">
-        <span class="pill ring" rubyShape rubyLayer="1" rubyPaint="control">Pill</span>
+        <span
+          class="pill ring"
+          rubyShape
+          rubyLayer="1"
+          rubyPaint="control">Pill</span>
         <span class="pill ring" rubyShape rubyLayer="-1">Field</span>
         <sc-notch-demo class="ring" [width]="240" />
       </sc-section>
 
       <sc-section title="No dead zones">
-        <div class="tray" rubyShape rubyLayer="-1" rubyHoverZone="button">
+        <div
+          class="tray"
+          rubyShape
+          rubyLayer="-1"
+          rubyHoverZone="button">
           @for (b of ['B', 'I', 'U', 'S']; track b) {
-            <button class="ghost" rubyShape rubyInteractive [attr.aria-label]="b">{{ b }}</button>
+            <button
+              class="ghost"
+              rubyShape
+              rubyInteractive
+              [attr.aria-label]="b">{{ b }}</button>
           }
         </div>
       </sc-section>

@@ -27,11 +27,24 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'primary')" aria-label="Variant" /></label>
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'primary')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-split-button [variant]="variant()" [size]="size()" [disabled]="disabled()" [menu]="menu" (action)="last.set('Deploy')">Deploy</ruby-split-button>
+        <ruby-split-button
+          [variant]="variant()"
+          [size]="size()"
+          [disabled]="disabled()"
+          [menu]="menu"
+          (action)="last.set('Deploy')">Deploy</ruby-split-button>
       </sc-section>
 
       <p class="last" aria-live="polite">{{ last() }}</p>

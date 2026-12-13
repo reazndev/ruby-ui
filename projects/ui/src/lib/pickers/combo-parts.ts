@@ -73,7 +73,12 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     >
       <!-- Ranking can move a row without changing its identity. Keep keyboard order in sync. -->
       @for (o of rows(); track o.value) {
-        <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionIndex]="$index" [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
+        <div
+          class="ruby-option"
+          ngpComboboxOption
+          [ngpComboboxOptionIndex]="$index"
+          [ngpComboboxOptionValue]="o.value"
+          [ngpComboboxOptionDisabled]="!!o.disabled">
           <ruby-option-content [option]="o" [selected]="selection().includes(o.value)" [query]="query()" />
         </div>
       } @empty {

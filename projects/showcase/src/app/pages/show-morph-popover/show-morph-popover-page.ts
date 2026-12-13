@@ -26,13 +26,32 @@ import { SC_KIT } from '../../kit/kit';
             <ruby-morph-popover label="Share" [icon]="rubyShare">
               <div class="share">
                 <div class="targets">
-                  <button rubyIconButton round variant="secondary" [icon]="rubyMail" aria-label="Email"></button>
-                  <button rubyIconButton round variant="secondary" [icon]="rubyMessageCircle" aria-label="Message"></button>
-                  <button rubyIconButton round variant="secondary" [icon]="rubyLink" aria-label="Link"></button>
+                  <button
+                    rubyIconButton
+                    round
+                    variant="secondary"
+                    [icon]="rubyMail"
+                    aria-label="Email"></button>
+                  <button
+                    rubyIconButton
+                    round
+                    variant="secondary"
+                    [icon]="rubyMessageCircle"
+                    aria-label="Message"></button>
+                  <button
+                    rubyIconButton
+                    round
+                    variant="secondary"
+                    [icon]="rubyLink"
+                    aria-label="Link"></button>
                 </div>
                 <div class="link">
                   <span>ruby.dev/p/dunes</span>
-                  <button rubyButton size="sm" variant="primary" [icon]="rubyCopy">Copy</button>
+                  <button
+                    rubyButton
+                    size="sm"
+                    variant="primary"
+                    [icon]="rubyCopy">Copy</button>
                 </div>
               </div>
             </ruby-morph-popover>

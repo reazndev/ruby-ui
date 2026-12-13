@@ -71,7 +71,11 @@ const ROWS = [
 
       <sc-section title="Playground" [values]="{ edge: edge(), focusable: focusable() }">
         <div class="controls">
-          <label class="ctrl">Edge <ruby-select [options]="edgeOptions" [value]="edge()" (valueChange)="edge.set($event ?? 'fade')" aria-label="Edge" /></label>
+          <label class="ctrl">Edge <ruby-select
+            [options]="edgeOptions"
+            [value]="edge()"
+            (valueChange)="edge.set($event ?? 'fade')"
+            aria-label="Edge" /></label>
           <ruby-switch [(checked)]="focusable">Focusable</ruby-switch>
         </div>
         <ruby-card class="demo box">

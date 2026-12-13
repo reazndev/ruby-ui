@@ -34,11 +34,23 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
 
       <sc-section title="Playground" [values]="{ pageCount: pageCount(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Pages <ruby-select [options]="countOptions" [value]="pageCount()" (valueChange)="pageCount.set($event ?? 12)" aria-label="Pages" /></label>
-          <label class="ctrl">Slots <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 7)" aria-label="Slots" /></label>
+          <label class="ctrl">Pages <ruby-select
+            [options]="countOptions"
+            [value]="pageCount()"
+            (valueChange)="pageCount.set($event ?? 12)"
+            aria-label="Pages" /></label>
+          <label class="ctrl">Slots <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 7)"
+            aria-label="Slots" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-pagination [pageCount]="pageCount()" [size]="size()" [disabled]="disabled()" [(page)]="page" />
+        <ruby-pagination
+          [pageCount]="pageCount()"
+          [size]="size()"
+          [disabled]="disabled()"
+          [(page)]="page" />
       </sc-section>
     </sc-page>
   `,

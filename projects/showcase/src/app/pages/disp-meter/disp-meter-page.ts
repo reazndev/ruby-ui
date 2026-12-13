@@ -14,25 +14,63 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         <sc-version name="bar" label="Bar with ticks · default">
           <div class="demo quota">
             <div class="row between"><span class="m">Storage</span><span class="s">12 of 20 GB</span></div>
-            <ruby-meter [value]="12" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+            <ruby-meter
+              [value]="12"
+              [max]="20"
+              [warn]="15"
+              [danger]="18"
+              aria-label="Storage" />
           </div>
         </sc-version>
         <sc-version name="gauge" label="Half gauge">
-          <ruby-meter variant="gauge" [value]="12" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+          <ruby-meter
+            variant="gauge"
+            [value]="12"
+            [max]="20"
+            [warn]="15"
+            [danger]="18"
+            aria-label="Storage" />
         </sc-version>
       </sc-versions>
 
       <sc-section title="Warning and danger">
-        <ruby-meter class="demo" [value]="16" [max]="20" [warn]="15" [danger]="18" aria-label="Storage almost full" />
-        <ruby-meter class="demo" [value]="19" [max]="20" [warn]="15" [danger]="18" aria-label="Storage full" />
+        <ruby-meter
+          class="demo"
+          [value]="16"
+          [max]="20"
+          [warn]="15"
+          [danger]="18"
+          aria-label="Storage almost full" />
+        <ruby-meter
+          class="demo"
+          [value]="19"
+          [max]="20"
+          [warn]="15"
+          [danger]="18"
+          aria-label="Storage full" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), value: value() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'bar')" aria-label="Variant" /></label>
-          <label class="ctrl">Value <ruby-select [options]="valueOptions" [value]="value()" (valueChange)="value.set($event ?? 12)" aria-label="Value" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'bar')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Value <ruby-select
+            [options]="valueOptions"
+            [value]="value()"
+            (valueChange)="value.set($event ?? 12)"
+            aria-label="Value" /></label>
         </div>
-        <ruby-meter class="demo" [variant]="variant()" [value]="value()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+        <ruby-meter
+          class="demo"
+          [variant]="variant()"
+          [value]="value()"
+          [max]="20"
+          [warn]="15"
+          [danger]="18"
+          aria-label="Storage" />
       </sc-section>
     </sc-page>
   `,

@@ -19,33 +19,72 @@ type Look = 'gallery' | 'covers' | 'index';
       </sc-section>
 
       <sc-section title="Tilt covers">
-        <ruby-project-grid class="wide" heading="Selected work" [projects]="projects" look="covers" />
+        <ruby-project-grid
+          class="wide"
+          heading="Selected work"
+          [projects]="projects"
+          look="covers" />
       </sc-section>
 
       <sc-section title="Index rows">
-        <ruby-project-grid class="wide" heading="Selected work" [projects]="projects" look="index" />
+        <ruby-project-grid
+          class="wide"
+          heading="Selected work"
+          [projects]="projects"
+          look="index" />
       </sc-section>
 
       <sc-section title="Aside heading">
-        <ruby-project-grid class="wide" heading="Selected work" [projects]="projects" layout="aside" />
+        <ruby-project-grid
+          class="wide"
+          heading="Selected work"
+          [projects]="projects"
+          layout="aside" />
       </sc-section>
 
       <sc-section title="Start aligned">
-        <ruby-project-grid class="wide" heading="Selected work" [projects]="projects" align="start" />
+        <ruby-project-grid
+          class="wide"
+          heading="Selected work"
+          [projects]="projects"
+          align="start" />
       </sc-section>
 
       <sc-section title="Without filters">
-        <ruby-project-grid class="wide" heading="Selected work" [projects]="projects" [filters]="false" />
+        <ruby-project-grid
+          class="wide"
+          heading="Selected work"
+          [projects]="projects"
+          [filters]="false" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), layout: layout(), align: align(), filters: filters() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'gallery')" aria-label="Look" /></label>
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Layout" /></label>
-          <label class="ctrl">Align <ruby-select [options]="alignOptions" [value]="align()" (valueChange)="align.set($event ?? 'center')" aria-label="Align" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'gallery')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'stacked')"
+            aria-label="Layout" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="alignOptions"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'center')"
+            aria-label="Align" /></label>
           <ruby-switch [(checked)]="filters">Filters</ruby-switch>
         </div>
-        <ruby-project-grid class="wide" heading="Selected work" [projects]="projects" [look]="look()" [layout]="layout()" [align]="align()" [filters]="filters()" />
+        <ruby-project-grid
+          class="wide"
+          heading="Selected work"
+          [projects]="projects"
+          [look]="look()"
+          [layout]="layout()"
+          [align]="align()"
+          [filters]="filters()" />
       </sc-section>
     </sc-page>
   `,

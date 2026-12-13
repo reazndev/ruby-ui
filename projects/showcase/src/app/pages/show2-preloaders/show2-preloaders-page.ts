@@ -14,7 +14,13 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       <span class="cover" rubyShape><img rubyShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
       <div class="foot">
         <b>Ruby Labs</b>
-        <button rubyIconButton round size="sm" [icon]="replayIcon" aria-label="Replay" (click)="replay(pre)"></button>
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          [icon]="replayIcon"
+          aria-label="Replay"
+          (click)="replay(pre)"></button>
       </div>
     </ng-template>
 

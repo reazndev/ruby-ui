@@ -140,7 +140,11 @@ const SOURCES: readonly { key: RubyIconSource; label: string; short: string }[] 
               </button>
             }
             @for (icon of reacts; track icon.name) {
-              <button class="demo" rubyInteractive [attr.aria-label]="icon.name" (click)="glyph.play()">
+              <button
+                class="demo"
+                rubyInteractive
+                [attr.aria-label]="icon.name"
+                (click)="glyph.play()">
                 <ruby-icon-state #glyph [icon]="icon" />
               </button>
             }
@@ -207,10 +211,18 @@ const SOURCES: readonly { key: RubyIconSource; label: string; short: string }[] 
           }
         </div>
 
-        <aside class="detail" rubyShape rubyLayer="-1" aria-live="polite">
+        <aside
+          class="detail"
+          rubyShape
+          rubyLayer="-1"
+          aria-live="polite">
           @if (selected(); as icon) {
             <div class="stage" rubyShape rubyLayer="-1">
-              <ruby-icon class="hero" [icon]="icon" [set]="shownSet()" [morph]="morph()" />
+              <ruby-icon
+                class="hero"
+                [icon]="icon"
+                [set]="shownSet()"
+                [morph]="morph()" />
             </div>
             <ruby-segmented aria-label="Icon set" [value]="shownSet()" (valueChange)="setSet($event)">
               @for (s of sources; track s.key) {
@@ -219,7 +231,12 @@ const SOURCES: readonly { key: RubyIconSource; label: string; short: string }[] 
             </ruby-segmented>
             <div class="settings">
               <span aria-hidden="true">Stroke</span>
-              <ruby-slider [(value)]="stroke" [min]="0.5" [max]="3" [step]="0.25" label="Stroke" />
+              <ruby-slider
+                [(value)]="stroke"
+                [min]="0.5"
+                [max]="3"
+                [step]="0.25"
+                label="Stroke" />
               <span aria-hidden="true">Morph</span>
               <ruby-segmented aria-label="Morph style" [value]="morph()" (valueChange)="$event && morph.set($any($event))">
                 <button rubyToggle="ease">Ease in and out</button>

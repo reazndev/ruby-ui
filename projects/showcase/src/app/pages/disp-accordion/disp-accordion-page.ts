@@ -83,8 +83,16 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ look: look(), type: type(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'stack')" aria-label="Look" /></label>
-          <label class="ctrl">Type <ruby-select [options]="typeOptions" [value]="type()" (valueChange)="type.set($event ?? 'single')" aria-label="Type" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'stack')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Type <ruby-select
+            [options]="typeOptions"
+            [value]="type()"
+            (valueChange)="type.set($event ?? 'single')"
+            aria-label="Type" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-accordion [look]="look()" [type]="type()" [disabled]="disabled()">

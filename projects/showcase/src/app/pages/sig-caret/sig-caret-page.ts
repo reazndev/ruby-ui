@@ -11,7 +11,11 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
     <sc-page title="Smooth caret" lede="The caret smears to where it goes and keeps up with typing.">
       <sc-section title="Sizes">
         @for (size of sizes; track size) {
-          <label class="sig-field sized" rubyShape rubyLayer="-1" [style.--size.px]="size">
+          <label
+            class="sig-field sized"
+            rubyShape
+            rubyLayer="-1"
+            [style.--size.px]="size">
             <ruby-icon [icon]="rubyAtSign" />
             <input rubySmoothCaret value="smooth caret" [attr.aria-label]="'Size ' + size" />
           </label>
@@ -19,7 +23,11 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       </sc-section>
 
       <sc-section title="Accent caret">
-        <label class="sig-field sized" rubyShape rubyLayer="-1" style="--size: 15px; --caret: var(--accent)">
+        <label
+          class="sig-field sized"
+          rubyShape
+          rubyLayer="-1"
+          style="--size: 15px; --caret: var(--accent)">
           <ruby-icon [icon]="rubyAtSign" />
           <input rubySmoothCaret value="smooth caret" aria-label="Accent caret" />
         </label>
@@ -28,14 +36,22 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       <sc-section title="Disabled">
         <label class="sig-field" rubyShape rubyLayer="-1">
           <ruby-icon [icon]="rubyAtSign" />
-          <input rubySmoothCaret value="smooth caret" aria-label="Disabled" disabled />
+          <input
+            rubySmoothCaret
+            value="smooth caret"
+            aria-label="Disabled"
+            disabled />
         </label>
       </sc-section>
 
       <sc-section title="Read only">
         <label class="sig-field" rubyShape rubyLayer="-1">
           <ruby-icon [icon]="rubyAtSign" />
-          <input rubySmoothCaret value="smooth caret" aria-label="Read only" readonly />
+          <input
+            rubySmoothCaret
+            value="smooth caret"
+            aria-label="Read only"
+            readonly />
         </label>
       </sc-section>
 
@@ -46,7 +62,11 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
         </label>
         <label class="sig-field" rubyShape rubyLayer="-1">
           <ruby-icon [icon]="rubyLock" />
-          <input rubySmoothCaret type="password" value="hunter22" aria-label="Password" />
+          <input
+            rubySmoothCaret
+            type="password"
+            value="hunter22"
+            aria-label="Password" />
         </label>
       </sc-section>
 
@@ -57,7 +77,12 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
         </div>
         <label class="sig-field" rubyShape rubyLayer="-1">
           <ruby-icon [icon]="rubyAtSign" />
-          <input rubySmoothCaret value="smooth caret" aria-label="Smooth caret" [disabled]="disabled()" [readOnly]="readOnly()" />
+          <input
+            rubySmoothCaret
+            value="smooth caret"
+            aria-label="Smooth caret"
+            [disabled]="disabled()"
+            [readOnly]="readOnly()" />
         </label>
       </sc-section>
     </sc-page>

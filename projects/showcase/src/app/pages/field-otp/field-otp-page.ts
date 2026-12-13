@@ -24,7 +24,12 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
           </div>
           <div class="state">
             <span class="cap">Four letters</span>
-            <ruby-otp [length]="4" [group]="0" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
+            <ruby-otp
+              [length]="4"
+              [group]="0"
+              pattern="[A-Za-z0-9]"
+              placeholder="·"
+              aria-label="Room code" />
           </div>
           <div class="state">
             <span class="cap">Disabled</span>
@@ -35,12 +40,25 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
 
       <sc-section title="Playground" [values]="{ length: length(), group: group(), invalid: invalid(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Length <ruby-select [options]="lengthOptions" [value]="length()" (valueChange)="length.set($event ?? 6)" aria-label="Length" /></label>
-          <label class="ctrl">Group <ruby-select [options]="groupOptions" [value]="group()" (valueChange)="group.set($event ?? 3)" aria-label="Group" /></label>
+          <label class="ctrl">Length <ruby-select
+            [options]="lengthOptions"
+            [value]="length()"
+            (valueChange)="length.set($event ?? 6)"
+            aria-label="Length" /></label>
+          <label class="ctrl">Group <ruby-select
+            [options]="groupOptions"
+            [value]="group()"
+            (valueChange)="group.set($event ?? 3)"
+            aria-label="Group" /></label>
           <ruby-switch [(checked)]="invalid">Invalid</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-otp [(value)]="code" [length]="length()" [group]="group()" [invalid]="invalid()" [disabled]="disabled()" />
+        <ruby-otp
+          [(value)]="code"
+          [length]="length()"
+          [group]="group()"
+          [invalid]="invalid()"
+          [disabled]="disabled()" />
       </sc-section>
     </sc-page>
   `,

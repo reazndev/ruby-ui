@@ -39,26 +39,60 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-table class="demo" [data]="rows" [columns]="columns" loading />
+        <ruby-table
+          class="demo"
+          [data]="rows"
+          [columns]="columns"
+          loading />
       </sc-section>
 
       <sc-section title="Sticky header">
-        <ruby-table class="demo tall" look="panel" [data]="many" [columns]="columns" selectable>
+        <ruby-table
+          class="demo tall"
+          look="panel"
+          [data]="many"
+          [columns]="columns"
+          selectable>
           <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
         </ruby-table>
       </sc-section>
       <sc-section title="Playground" [values]="{ look: look(), density: density(), narrow: narrow(), selectable: selectable() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="looks" [value]="look()" (valueChange)="look.set($event ?? 'lines')" aria-label="Look" /></label>
-          <label class="ctrl">Density <ruby-select [options]="densities" [value]="density()" (valueChange)="density.set($event ?? 'regular')" aria-label="Density" /></label>
-          <label class="ctrl">Narrow <ruby-select [options]="narrows" [value]="narrow()" (valueChange)="narrow.set($event ?? 'scroll')" aria-label="Narrow" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="looks"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'lines')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Density <ruby-select
+            [options]="densities"
+            [value]="density()"
+            (valueChange)="density.set($event ?? 'regular')"
+            aria-label="Density" /></label>
+          <label class="ctrl">Narrow <ruby-select
+            [options]="narrows"
+            [value]="narrow()"
+            (valueChange)="narrow.set($event ?? 'scroll')"
+            aria-label="Narrow" /></label>
           <ruby-switch [(checked)]="selectable">Selectable</ruby-switch>
         </div>
-        <ruby-table class="demo" [look]="look()" [density]="density()" [narrow]="narrow()" [selectable]="selectable()" [data]="rows" [columns]="columns" />
+        <ruby-table
+          class="demo"
+          [look]="look()"
+          [density]="density()"
+          [narrow]="narrow()"
+          [selectable]="selectable()"
+          [data]="rows"
+          [columns]="columns" />
       </sc-section>
     </sc-page>
 
-    <ng-template #lookTable let-look="look" let-density="density" let-narrow="narrow" let-sel="sel" let-sort="sort">
+    <ng-template
+      #lookTable
+      let-look="look"
+      let-density="density"
+      let-narrow="narrow"
+      let-sel="sel"
+      let-sort="sort">
       <ruby-table
         class="demo"
         [look]="look"

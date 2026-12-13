@@ -14,14 +14,22 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
         <sc-version class="row" name="peek" label="Peek cards (default)">
           <ruby-carousel class="wide" label="Covers">
             @for (c of covers; track c.src) {
-              <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
+              <ruby-image
+                rubySlide
+                [src]="c.src"
+                [alt]="c.alt"
+                ratio="4/5" />
             }
           </ruby-carousel>
         </sc-version>
         <sc-version name="deck" label="Fanning deck">
           <ruby-carousel class="wide" look="deck" label="Covers">
             @for (c of covers; track c.src) {
-              <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
+              <ruby-image
+                rubySlide
+                [src]="c.src"
+                [alt]="c.alt"
+                ratio="4/5" />
             }
           </ruby-carousel>
         </sc-version>
@@ -29,12 +37,28 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
       <sc-section title="Playground" [values]="{ look: look(), index: index() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'peek')" aria-label="Look" /></label>
-          <label class="ctrl">Slide <ruby-select [options]="indexOptions" [value]="index()" (valueChange)="index.set($event ?? 0)" aria-label="Slide" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'peek')"
+            aria-label="Look" /></label>
+          <label class="ctrl">Slide <ruby-select
+            [options]="indexOptions"
+            [value]="index()"
+            (valueChange)="index.set($event ?? 0)"
+            aria-label="Slide" /></label>
         </div>
-        <ruby-carousel class="wide" label="Covers" [look]="look()" [(index)]="index">
+        <ruby-carousel
+          class="wide"
+          label="Covers"
+          [look]="look()"
+          [(index)]="index">
           @for (c of covers; track c.src) {
-            <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
+            <ruby-image
+              rubySlide
+              [src]="c.src"
+              [alt]="c.alt"
+              ratio="4/5" />
           }
         </ruby-carousel>
       </sc-section>

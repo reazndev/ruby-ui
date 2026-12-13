@@ -27,34 +27,86 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
       <sc-section title="Month pager">
         <div class="pager">
-          <button rubyIconButton variant="secondary" round [icon]="rubyChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
-          <ruby-content-swap class="month" [key]="month()" [direction]="dir()" axis="x">
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyChevronLeft"
+            aria-label="Previous month"
+            (click)="step(-1)"></button>
+          <ruby-content-swap
+            class="month"
+            [key]="month()"
+            [direction]="dir()"
+            axis="x">
             {{ months[month()] }}
           </ruby-content-swap>
-          <button rubyIconButton variant="secondary" round [icon]="rubyChevronRight" aria-label="Next month" (click)="step(1)"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyChevronRight"
+            aria-label="Next month"
+            (click)="step(1)"></button>
         </div>
       </sc-section>
 
       <sc-section title="Vertical">
         <div class="pager">
-          <button rubyIconButton variant="secondary" round [icon]="rubyChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
-          <ruby-content-swap class="month" [key]="month()" [direction]="dir()" axis="y">
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyChevronLeft"
+            aria-label="Previous month"
+            (click)="step(-1)"></button>
+          <ruby-content-swap
+            class="month"
+            [key]="month()"
+            [direction]="dir()"
+            axis="y">
             {{ months[month()] }}
           </ruby-content-swap>
-          <button rubyIconButton variant="secondary" round [icon]="rubyChevronRight" aria-label="Next month" (click)="step(1)"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyChevronRight"
+            aria-label="Next month"
+            (click)="step(1)"></button>
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ axis: axis() }">
         <div class="controls">
-          <label class="ctrl">Axis <ruby-select [options]="axisOptions" [value]="axis()" (valueChange)="axis.set($event ?? 'x')" aria-label="Axis" /></label>
+          <label class="ctrl">Axis <ruby-select
+            [options]="axisOptions"
+            [value]="axis()"
+            (valueChange)="axis.set($event ?? 'x')"
+            aria-label="Axis" /></label>
         </div>
         <div class="pager">
-          <button rubyIconButton variant="secondary" round [icon]="rubyChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
-          <ruby-content-swap class="month" [key]="month()" [direction]="dir()" [axis]="axis()">
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyChevronLeft"
+            aria-label="Previous month"
+            (click)="step(-1)"></button>
+          <ruby-content-swap
+            class="month"
+            [key]="month()"
+            [direction]="dir()"
+            [axis]="axis()">
             {{ months[month()] }}
           </ruby-content-swap>
-          <button rubyIconButton variant="secondary" round [icon]="rubyChevronRight" aria-label="Next month" (click)="step(1)"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyChevronRight"
+            aria-label="Next month"
+            (click)="step(1)"></button>
         </div>
       </sc-section>
     </sc-page>

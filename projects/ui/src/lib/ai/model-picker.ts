@@ -47,7 +47,14 @@ import { injectRubyLabels } from '../services/labels';
     </button>
     <ng-template #panel>
       <ruby-popover class="ruby-model-panel">
-        <ruby-listbox autofocus bare look="pill" [options]="models()" [value]="[model()]" (valueChange)="pick($event)" [attr.aria-label]="label()" />
+        <ruby-listbox
+          autofocus
+          bare
+          look="pill"
+          [options]="models()"
+          [value]="[model()]"
+          (valueChange)="pick($event)"
+          [attr.aria-label]="label()" />
         @if (efforts().length) {
           <div class="ruby-model-effort">
             <span class="ruby-model-effort-label" [id]="effortId">{{ labels.effort }}</span>

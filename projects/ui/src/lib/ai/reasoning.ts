@@ -39,8 +39,16 @@ import { injectRubyLabels } from '../services/labels';
   host: { class: 'ruby-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
     <div rubyCollapsible [(open)]="open">
-      <button type="button" class="ruby-reasoning-trigger ruby-touch" rubyCollapsibleTrigger rubyInteractive>
-        <ruby-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
+      <button
+        type="button"
+        class="ruby-reasoning-trigger ruby-touch"
+        rubyCollapsibleTrigger
+        rubyInteractive>
+        <ruby-content-swap
+          [key]="running()"
+          [direction]="running() ? -1 : 1"
+          axis="y"
+          distance="8px">
           @if (running()) {
             <span rubyTextShimmer>{{ labels.thinking }}</span>
           } @else {

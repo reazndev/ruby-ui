@@ -102,7 +102,11 @@ export class BadgePreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (t of tags(); track t.label) {
-      <ruby-chip [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(t.label)">{{ t.label }}</ruby-chip>
+      <ruby-chip
+        [tone]="t.tone"
+        removable
+        [removeLabel]="'Remove ' + t.label"
+        (removed)="drop(t.label)">{{ t.label }}</ruby-chip>
     }
   `,
   styles: ':host { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; width: min(100%, 230px); min-height: 72px; }',
@@ -135,7 +139,11 @@ export class ChipPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-card>
-      <app-stat label="Revenue" [value]="now().value" [format]="eur" [trend]="now().trend" />
+      <app-stat
+        label="Revenue"
+        [value]="now().value"
+        [format]="eur"
+        [trend]="now().trend" />
     </ruby-card>
   `,
   styles: ':host { width: min(100%, 230px); }',
@@ -162,9 +170,20 @@ export class StatPreview {
   template: `
     <div class="quota">
       <div class="head"><span>Storage</span><span class="s">{{ used() }} of 20 GB</span></div>
-      <ruby-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+      <ruby-meter
+        [value]="used()"
+        [max]="20"
+        [warn]="15"
+        [danger]="18"
+        aria-label="Storage" />
     </div>
-    <ruby-meter variant="gauge" [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage gauge" />
+    <ruby-meter
+      variant="gauge"
+      [value]="used()"
+      [max]="20"
+      [warn]="15"
+      [danger]="18"
+      aria-label="Storage gauge" />
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 16px; width: min(100%, 230px); font-size: 13px; }
@@ -193,7 +212,13 @@ interface Job {
   imports: [RubyTable, RubyCell, RubyStatusDot],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-table [data]="rows" [columns]="columns" density="compact" selectable [(selection)]="picked" [(sort)]="sort">
+    <ruby-table
+      [data]="rows"
+      [columns]="columns"
+      density="compact"
+      selectable
+      [(selection)]="picked"
+      [(sort)]="sort">
       <ng-template rubyCell="status" let-row><span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
     </ruby-table>
   `,

@@ -29,7 +29,11 @@ const TASKS: Task[] = [
           </ruby-sortable-list>
         </sc-version>
         <sc-version name="Tray rows" label='look="rows"'>
-          <ruby-sortable-list class="demo" look="rows" [(items)]="b" [label]="title">
+          <ruby-sortable-list
+            class="demo"
+            look="rows"
+            [(items)]="b"
+            [label]="title">
             <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
           </ruby-sortable-list>
         </sc-version>
@@ -54,7 +58,11 @@ const TASKS: Task[] = [
             <button rubyToggle="rows">Rows</button>
           </ruby-segmented>
         </div>
-        <ruby-sortable-list class="demo" [look]="look()" [(items)]="c" [label]="title">
+        <ruby-sortable-list
+          class="demo"
+          [look]="look()"
+          [(items)]="c"
+          [label]="title">
           <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
         </ruby-sortable-list>
       </sc-section>

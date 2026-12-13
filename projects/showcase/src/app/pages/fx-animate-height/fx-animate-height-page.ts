@@ -14,10 +14,28 @@ const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine do
       <sc-section title="List">
         <div class="demo">
           <div class="actions">
-            <button rubyIconButton variant="secondary" round [icon]="rubyMinus" aria-label="Remove row" (click)="count.set(count() - 1)" [disabled]="count() === 0"></button>
-            <button rubyIconButton variant="secondary" round [icon]="rubyPlus" aria-label="Add row" (click)="count.set(count() + 1)" [disabled]="count() === rows.length"></button>
+            <button
+              rubyIconButton
+              variant="secondary"
+              round
+              [icon]="rubyMinus"
+              aria-label="Remove row"
+              (click)="count.set(count() - 1)"
+              [disabled]="count() === 0"></button>
+            <button
+              rubyIconButton
+              variant="secondary"
+              round
+              [icon]="rubyPlus"
+              aria-label="Add row"
+              (click)="count.set(count() + 1)"
+              [disabled]="count() === rows.length"></button>
           </div>
-          <div class="fx-card" rubyShape rubyLayer="-1" rubyAnimateHeight>
+          <div
+            class="fx-card"
+            rubyShape
+            rubyLayer="-1"
+            rubyAnimateHeight>
             @for (row of rows.slice(0, count()); track row) {
               <div class="row">{{ row }}</div>
             } @empty {

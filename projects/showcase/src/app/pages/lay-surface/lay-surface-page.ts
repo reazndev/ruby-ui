@@ -39,7 +39,11 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
       <sc-section title="Playground" [values]="{ paint: paint() }">
         <div class="controls">
-          <label class="ctrl">Paint <ruby-select [options]="paintOptions" [value]="paint()" (valueChange)="paint.set($event ?? 'float')" aria-label="Paint" /></label>
+          <label class="ctrl">Paint <ruby-select
+            [options]="paintOptions"
+            [value]="paint()"
+            (valueChange)="paint.set($event ?? 'float')"
+            aria-label="Paint" /></label>
         </div>
         <div class="tile" rubySurface="1" [paint]="paint()">
           <b>+1</b>

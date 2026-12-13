@@ -56,7 +56,11 @@ const EVENTS = [
 
       <sc-section title="Playground" [values]="{ look: look(), loading: loading() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'badges')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'badges')"
+            aria-label="Look" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ruby-timeline class="demo" [look]="look()" [loading]="loading()">

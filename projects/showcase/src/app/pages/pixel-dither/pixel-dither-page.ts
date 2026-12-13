@@ -19,24 +19,54 @@ const PALETTES = [
         <sc-version name="Atkinson hover" label="default">
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyDither>
-              <img [src]="demo.ring" alt="A ring around a red sphere" width="800" height="800" />
+              <img
+                [src]="demo.ring"
+                alt="A ring around a red sphere"
+                width="800"
+                height="800" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Bayer dissolve" label='rubyDither="bayer4" trigger="view"'>
           <ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
-            <figure class="px-media" rubyDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #bayer="rubyDither">
-              <img [src]="demo.orbs" alt="Three spheres on a floor" width="960" height="640" />
+            <figure
+              class="px-media"
+              rubyDither="bayer4"
+              trigger="view"
+              pixel="3"
+              [palette]="threeTone"
+              #bayer="rubyDither">
+              <img
+                [src]="demo.orbs"
+                alt="Three spheres on a floor"
+                width="960"
+                height="640" />
             </figure>
             <span #replayButton rubyFrameAction class="px-replay">
-              <button rubyIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="bayer.replay()"></button>
+              <button
+                rubyIconButton
+                round
+                variant="float"
+                [icon]="replayIcon"
+                aria-label="Replay"
+                (click)="bayer.replay()"></button>
             </span>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Blue-noise video" label='rubyDither="blue-noise" trigger="none"'>
           <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyDither="blue-noise" trigger="none" [palette]="twoTone">
-              <video [src]="demo.loop" autoplay [muted]="true" loop playsinline aria-label="Drifting light blobs"></video>
+            <figure
+              class="px-media"
+              rubyDither="blue-noise"
+              trigger="none"
+              [palette]="twoTone">
+              <video
+                [src]="demo.loop"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-label="Drifting light blobs"></video>
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -48,7 +78,11 @@ const PALETTES = [
             <div>
               <ruby-aspect-frame ratio="3/2">
             <figure class="px-media" [rubyDither]="a" trigger="none">
-              <img [src]="demo.dunes" alt="" width="960" height="640" />
+              <img
+                [src]="demo.dunes"
+                alt=""
+                width="960"
+                height="640" />
             </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ a }}</div>
@@ -62,8 +96,16 @@ const PALETTES = [
           @for (p of palettes; track p.label) {
             <div>
               <ruby-aspect-frame ratio="3/2">
-                <figure class="px-media" rubyDither trigger="none" [palette]="p.value">
-                  <img [src]="demo.orbs" alt="" width="960" height="640" />
+                <figure
+                  class="px-media"
+                  rubyDither
+                  trigger="none"
+                  [palette]="p.value">
+                  <img
+                    [src]="demo.orbs"
+                    alt=""
+                    width="960"
+                    height="640" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ p.label }}</div>
@@ -77,8 +119,16 @@ const PALETTES = [
           @for (size of pixelSizes; track size) {
             <div>
               <ruby-aspect-frame ratio="3/2">
-                <figure class="px-media" rubyDither trigger="none" [pixel]="size">
-                  <img [src]="demo.orbs" alt="" width="960" height="640" />
+                <figure
+                  class="px-media"
+                  rubyDither
+                  trigger="none"
+                  [pixel]="size">
+                  <img
+                    [src]="demo.orbs"
+                    alt=""
+                    width="960"
+                    height="640" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ size }}</div>
@@ -89,20 +139,45 @@ const PALETTES = [
 
       <sc-section title="On scroll">
         <ruby-aspect-frame ratio="16/7">
-            <figure class="px-media" rubyDither="bayer8" trigger="scroll" pixel="3" [palette]="threeTone">
-              <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
+            <figure
+              class="px-media"
+              rubyDither="bayer8"
+              trigger="scroll"
+              pixel="3"
+              [palette]="threeTone">
+              <img
+                [src]="demo.dunes"
+                alt="Dunes under a low sun"
+                width="960"
+                height="640" />
             </figure>
         </ruby-aspect-frame>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ trigger: trigger(), pixel: pixel() }">
         <div class="controls">
-          <label class="ctrl">Trigger <ruby-select [options]="triggerOptions" [value]="trigger()" (valueChange)="trigger.set($event ?? 'hover')" aria-label="Trigger" /></label>
-          <label class="ctrl">Pixel <ruby-select [options]="pixelOptions" [value]="pixel()" (valueChange)="pixel.set($event ?? '2')" aria-label="Pixel" /></label>
+          <label class="ctrl">Trigger <ruby-select
+            [options]="triggerOptions"
+            [value]="trigger()"
+            (valueChange)="trigger.set($event ?? 'hover')"
+            aria-label="Trigger" /></label>
+          <label class="ctrl">Pixel <ruby-select
+            [options]="pixelOptions"
+            [value]="pixel()"
+            (valueChange)="pixel.set($event ?? '2')"
+            aria-label="Pixel" /></label>
         </div>
         <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyDither [trigger]="trigger()" [pixel]="pixel()">
-            <img [src]="demo.orbs" alt="Three spheres on a floor" width="960" height="640" />
+          <figure
+            class="px-media"
+            rubyDither
+            [trigger]="trigger()"
+            [pixel]="pixel()">
+            <img
+              [src]="demo.orbs"
+              alt="Three spheres on a floor"
+              width="960"
+              height="640" />
           </figure>
         </ruby-aspect-frame>
       </sc-section>

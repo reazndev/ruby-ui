@@ -23,7 +23,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 
       <sc-section title="Playground" [values]="{ interval: interval() }">
         <div class="controls">
-          <label class="ctrl">Interval <ruby-select [options]="intervalOptions" [value]="interval()" (valueChange)="interval.set($event ?? 2600)" aria-label="Interval" /></label>
+          <label class="ctrl">Interval <ruby-select
+            [options]="intervalOptions"
+            [value]="interval()"
+            (valueChange)="interval.set($event ?? 2600)"
+            aria-label="Interval" /></label>
         </div>
         <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="interval()" /></p>
       </sc-section>

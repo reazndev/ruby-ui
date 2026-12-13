@@ -46,7 +46,12 @@ const squareNotch = cornerNotchShape('bottom-right');
   selector: 'ruby-avatar',
   imports: [RubyShape, RubyShapeClip, NgpAvatarImage, NgpAvatarFallback],
   template: `
-    <span #body class="ruby-avatar-body" [rubyShape]="kind()" [rubyShapeTarget]="target()" aria-hidden="true">
+    <span
+      #body
+      class="ruby-avatar-body"
+      [rubyShape]="kind()"
+      [rubyShapeTarget]="target()"
+      aria-hidden="true">
       <span class="ruby-avatar-face" rubyShapeClip>
         @if (src()) {
           <img ngpAvatarImage [src]="src()" alt="" />
@@ -55,7 +60,11 @@ const squareNotch = cornerNotchShape('bottom-right');
       </span>
     </span>
     @if (status()) {
-      <span #dot class="ruby-avatar-status" [attr.data-status]="status()" aria-hidden="true"></span>
+      <span
+        #dot
+        class="ruby-avatar-status"
+        [attr.data-status]="status()"
+        aria-hidden="true"></span>
     }
   `,
   hostDirectives: [NgpAvatar],

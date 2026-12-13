@@ -33,21 +33,39 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Labels, radio rows and a disabled row">
-        <button rubyIconButton variant="secondary" [icon]="more" aria-label="More" [rubyMenuTrigger]="issue"></button>
+        <button
+          rubyIconButton
+          variant="secondary"
+          [icon]="more"
+          aria-label="More"
+          [rubyMenuTrigger]="issue"></button>
       </sc-section>
 
       <sc-section title="Submenu on the left, nested submenu">
         <div class="end">
-          <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="leftward" rubyMenuTriggerPlacement="bottom-end">Move</button>
+          <button
+            rubyButton
+            [iconEnd]="chevronDown"
+            [rubyMenuTrigger]="leftward"
+            rubyMenuTriggerPlacement="bottom-end">Move</button>
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'bottom-start')" aria-label="Placement" /></label>
+          <label class="ctrl">Placement <ruby-select
+            [options]="placementOptions"
+            [value]="placement()"
+            (valueChange)="placement.set($event ?? 'bottom-start')"
+            aria-label="Placement" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="playMenu" [rubyMenuTriggerPlacement]="placement()" [rubyMenuTriggerDisabled]="disabled()">Actions</button>
+        <button
+          rubyButton
+          [iconEnd]="chevronDown"
+          [rubyMenuTrigger]="playMenu"
+          [rubyMenuTriggerPlacement]="placement()"
+          [rubyMenuTriggerDisabled]="disabled()">Actions</button>
         <ng-template #playMenu>
           <ruby-menu>
             <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>

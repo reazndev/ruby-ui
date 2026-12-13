@@ -38,17 +38,41 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Icons only, small and disabled">
         <ruby-button-group aria-label="Align icons">
-          <button rubyIconButton variant="secondary" [icon]="left" aria-label="Left"></button>
-          <button rubyIconButton variant="secondary" [icon]="center" aria-label="Center"></button>
-          <button rubyIconButton variant="secondary" [icon]="right" aria-label="Right"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="left"
+            aria-label="Left"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="center"
+            aria-label="Center"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="right"
+            aria-label="Right"></button>
         </ruby-button-group>
         <ruby-button-group aria-label="Partial disabled">
           <button rubyButton size="sm" [icon]="prev">Back</button>
-          <button rubyButton size="sm" disabled [iconEnd]="next">Next</button>
+          <button
+            rubyButton
+            size="sm"
+            disabled
+            [iconEnd]="next">Next</button>
         </ruby-button-group>
         <ruby-button-group aria-label="All disabled">
-          <button rubyButton size="sm" disabled [icon]="prev">Back</button>
-          <button rubyButton size="sm" disabled [iconEnd]="next">Next</button>
+          <button
+            rubyButton
+            size="sm"
+            disabled
+            [icon]="prev">Back</button>
+          <button
+            rubyButton
+            size="sm"
+            disabled
+            [iconEnd]="next">Next</button>
         </ruby-button-group>
       </sc-section>
 
@@ -72,14 +96,34 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant" /></label>
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'secondary')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-button-group [variant]="variant()" aria-label="Align">
-          <button rubyButton [size]="size()" [disabled]="disabled()" [icon]="left">Left</button>
-          <button rubyButton [size]="size()" [disabled]="disabled()" [icon]="center">Center</button>
-          <button rubyButton [size]="size()" [disabled]="disabled()" [icon]="right">Right</button>
+          <button
+            rubyButton
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="left">Left</button>
+          <button
+            rubyButton
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="center">Center</button>
+          <button
+            rubyButton
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="right">Right</button>
         </ruby-button-group>
       </sc-section>
     </sc-page>

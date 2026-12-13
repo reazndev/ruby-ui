@@ -19,7 +19,11 @@ import { SC_KIT } from '../../kit/kit';
           </ruby-morph-dialog>
         </sc-version>
         <sc-version name="split" label="Row to split">
-          <ruby-morph-dialog variant="split" src="sig/cover-5.jpg" title="Night drive" meta="Album · 12 tracks">
+          <ruby-morph-dialog
+            variant="split"
+            src="sig/cover-5.jpg"
+            title="Night drive"
+            meta="Album · 12 tracks">
             <p>Late-night synth tracks recorded on the road between two cities.</p>
             <p>Each cover is a frame from the drive, pixelated to match the sound.</p>
             <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Listen</button>

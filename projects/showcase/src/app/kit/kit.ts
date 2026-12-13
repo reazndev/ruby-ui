@@ -38,6 +38,8 @@ function sectionId(title: string): string {
 
 @Component({
   selector: 'sc-page',
+  // The title input would otherwise stay as a native title attribute: a tooltip over the whole page.
+  host: { '[attr.title]': 'null' },
   imports: [ScDocApi, RubyToc, ScPageChanges],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -187,7 +189,7 @@ export class ScPage {
   selector: 'sc-section',
   imports: [ScDocExample, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.id]': 'id()' },
+  host: { '[attr.id]': 'id()', '[attr.title]': 'null' },
   template: `
     @if (title()) {
       <header>
@@ -266,7 +268,7 @@ export class ScSection {
   selector: 'sc-versions',
   imports: [ScDocExample, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.id]': 'id()' },
+  host: { '[attr.id]': 'id()', '[attr.title]': 'null' },
   template: `
     <ng-template #grid><div class="grid"><ng-content /></div></ng-template>
     @if (nested) {

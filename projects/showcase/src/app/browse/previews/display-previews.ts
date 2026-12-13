@@ -100,7 +100,12 @@ export class AvatarPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-progress [value]="value()" aria-label="Upload" />
-    <ruby-progress variant="ring" [value]="value()" [size]="56" showValue aria-label="Upload" />
+    <ruby-progress
+      variant="ring"
+      [value]="value()"
+      [size]="56"
+      showValue
+      aria-label="Upload" />
   `,
   styles: ':host { display: grid; justify-items: center; gap: 18px; width: min(100%, 240px); } ruby-progress:first-child { width: 100%; }',
 })
@@ -137,7 +142,15 @@ export class SlidingNumberPreview {
     <ruby-card>
       <div rubyCardHeader>Credits</div>
       <ruby-sliding-number class="num" [value]="credits()" />
-      <button rubyCardAction rubyIconButton round variant="secondary" size="lg" [icon]="plus" aria-label="Add credits" (click)="credits.update(addCredits)"></button>
+      <button
+        rubyCardAction
+        rubyIconButton
+        round
+        variant="secondary"
+        size="lg"
+        [icon]="plus"
+        aria-label="Add credits"
+        (click)="credits.update(addCredits)"></button>
     </ruby-card>
   `,
   styles: ':host { width: min(100%, 220px); } .num { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }',

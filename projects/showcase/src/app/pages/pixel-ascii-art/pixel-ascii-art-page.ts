@@ -15,13 +15,33 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
           <ruby-ascii-art class="art" label="Drifting noise" />
         </sc-version>
         <sc-version name="Spinning torus" label='pattern="torus"'>
-          <ruby-ascii-art class="art" pattern="torus" cell="11" [color]="heat" label="A spinning ring" />
+          <ruby-ascii-art
+            class="art"
+            pattern="torus"
+            cell="11"
+            [color]="heat"
+            label="A spinning ring" />
         </sc-version>
         <sc-version name="Wave loader" label='pattern="wave"'>
           <div class="loaders">
-            <ruby-ascii-art class="wave lg" pattern="wave" cell="14" color="--ruby-900" label="Loading" />
-            <ruby-ascii-art class="wave md" pattern="wave" cell="12" color="--fg-2" label="Loading" />
-            <span class="inline"><ruby-ascii-art class="wave sm" pattern="wave" cell="10" color="--fg-3" label="Loading" />Syncing</span>
+            <ruby-ascii-art
+              class="wave lg"
+              pattern="wave"
+              cell="14"
+              color="--ruby-900"
+              label="Loading" />
+            <ruby-ascii-art
+              class="wave md"
+              pattern="wave"
+              cell="12"
+              color="--fg-2"
+              label="Loading" />
+            <span class="inline"><ruby-ascii-art
+              class="wave sm"
+              pattern="wave"
+              cell="10"
+              color="--fg-3"
+              label="Loading" />Syncing</span>
           </div>
         </sc-version>
       </sc-versions>
@@ -30,7 +50,11 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
         <div class="px-grid">
           @for (c of colors; track c.label) {
             <div>
-              <ruby-ascii-art class="art" pattern="torus" [color]="c.value" [label]="c.label" />
+              <ruby-ascii-art
+                class="art"
+                pattern="torus"
+                [color]="c.value"
+                [label]="c.label" />
               <div class="px-cap">{{ c.label }}</div>
             </div>
           }
@@ -41,7 +65,11 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
         <div class="px-grid">
           @for (size of cellSizes; track size) {
             <div>
-              <ruby-ascii-art class="art" pattern="torus" [cell]="size" label="A spinning ring" />
+              <ruby-ascii-art
+                class="art"
+                pattern="torus"
+                [cell]="size"
+                label="A spinning ring" />
               <div class="px-cap">{{ size }}</div>
             </div>
           }
@@ -50,10 +78,22 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
 
       <sc-section title="Playground" [values]="{ pattern: pattern(), cell: cell() }">
         <div class="controls">
-          <label class="ctrl">Pattern <ruby-select [options]="patternOptions" [value]="pattern()" (valueChange)="pattern.set($event ?? 'noise')" aria-label="Pattern" /></label>
-          <label class="ctrl">Cell <ruby-select [options]="cellOptions" [value]="cell()" (valueChange)="cell.set($event ?? '10')" aria-label="Cell" /></label>
+          <label class="ctrl">Pattern <ruby-select
+            [options]="patternOptions"
+            [value]="pattern()"
+            (valueChange)="pattern.set($event ?? 'noise')"
+            aria-label="Pattern" /></label>
+          <label class="ctrl">Cell <ruby-select
+            [options]="cellOptions"
+            [value]="cell()"
+            (valueChange)="cell.set($event ?? '10')"
+            aria-label="Cell" /></label>
         </div>
-        <ruby-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" label="Drifting noise" />
+        <ruby-ascii-art
+          class="art"
+          [pattern]="pattern()"
+          [cell]="cell()"
+          label="Drifting noise" />
       </sc-section>
     </sc-page>
   `,

@@ -20,7 +20,11 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
-            <ruby-selectable-list class="demo" [look]="v.look" [(value)]="v.picked" aria-label="Files">
+            <ruby-selectable-list
+              class="demo"
+              [look]="v.look"
+              [(value)]="v.picked"
+              aria-label="Files">
               @for (f of files; track f.id) {
                 <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
               }
@@ -36,7 +40,11 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
         </ruby-selectable-list>
       </sc-section>
       <sc-section title="Single pick, two lines">
-        <ruby-selectable-list class="demo" [multiple]="false" [(value)]="person" aria-label="Owner">
+        <ruby-selectable-list
+          class="demo"
+          [multiple]="false"
+          [(value)]="person"
+          aria-label="Owner">
           @for (p of people; track p.id) {
             <div rubyOption [value]="p.id">
               <ruby-avatar rubyOptionLead [name]="p.name" [size]="28" />
@@ -49,9 +57,18 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
       <sc-section title="Playground" [values]="{ multiple: multiple(), look: look() }">
         <div class="controls">
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
-          <label class="ctrl">Look <ruby-select [options]="looks" [value]="look()" (valueChange)="look.set($event ?? 'tint')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="looks"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'tint')"
+            aria-label="Look" /></label>
         </div>
-        <ruby-selectable-list class="demo" [multiple]="multiple()" [look]="look()" [(value)]="played" aria-label="Playground files">
+        <ruby-selectable-list
+          class="demo"
+          [multiple]="multiple()"
+          [look]="look()"
+          [(value)]="played"
+          aria-label="Playground files">
           @for (f of files; track f.id) {
             <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
           }

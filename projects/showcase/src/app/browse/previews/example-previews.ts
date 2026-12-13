@@ -25,8 +25,17 @@ import { MUTED } from './muted';
     </ruby-segmented>
     <div class="row">
       <div class="stats">
-        <ruby-card><app-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" /></ruby-card>
-        <ruby-card><app-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" /></ruby-card>
+        <ruby-card><app-stat
+          label="Tokens"
+          [value]="totals().tokens"
+          [format]="compact"
+          [trend]="totals().trend" /></ruby-card>
+        <ruby-card><app-stat
+          label="Spend"
+          [value]="totals().cost"
+          [format]="eur"
+          [trend]="totals().trend / 2"
+          goodWhen="down" /></ruby-card>
       </div>
       <ruby-card class="chart">
         <ruby-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" aria-label="Requests per day" />
@@ -66,10 +75,18 @@ export class DashboardPreview {
   imports: [RubySelectableList, RubyOption, RubyAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-selectable-list look="thumb" [multiple]="false" [(value)]="picked" aria-label="Conversations">
+    <ruby-selectable-list
+      look="thumb"
+      [multiple]="false"
+      [(value)]="picked"
+      aria-label="Conversations">
       @for (c of conversations; track c.id) {
         <div rubyOption [value]="c.id">
-          <ruby-avatar rubyOptionLead [name]="c.name" [size]="28" [status]="c.status" />
+          <ruby-avatar
+            rubyOptionLead
+            [name]="c.name"
+            [size]="28"
+            [status]="c.status" />
           <span rubyOptionLabel [class.unread]="c.unread">{{ c.name }}</span>
           <span rubyOptionHint>{{ c.preview }}</span>
         </div>
@@ -102,7 +119,13 @@ export class InboxPreview {
         </ruby-segmented>
       </ruby-settings-row>
       <ruby-settings-row label="Monthly limit" [description]="limit() + ' €'">
-        <ruby-slider class="limit" [min]="20" [max]="500" [step]="10" label="Monthly limit" [(value)]="limit" />
+        <ruby-slider
+          class="limit"
+          [min]="20"
+          [max]="500"
+          [step]="10"
+          label="Monthly limit"
+          [(value)]="limit" />
       </ruby-settings-row>
       <ruby-settings-row label="Daily digest">
         <ruby-switch aria-label="Daily digest" [(checked)]="digest" />

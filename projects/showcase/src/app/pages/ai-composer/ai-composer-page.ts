@@ -33,11 +33,23 @@ import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
       <sc-section title="Dictating">
         <div class="states">
           <ruby-prompt-composer look="tray" class="dictating">
-            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
-            <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+            <button
+              rubyIconButton
+              round
+              [icon]="rubyPaperclip"
+              aria-label="Attach a file"></button>
+            <ruby-model-picker
+              [models]="models"
+              [(model)]="model"
+              [efforts]="efforts"
+              [(effort)]="effort" />
           </ruby-prompt-composer>
           <ruby-prompt-composer look="pill" class="dictating">
-            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
+            <button
+              rubyIconButton
+              round
+              [icon]="rubyPaperclip"
+              aria-label="Attach a file"></button>
           </ruby-prompt-composer>
         </div>
       </sc-section>
@@ -48,24 +60,49 @@ import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
             @for (f of files(); track f) {
               <ruby-attachment [name]="f" (removed)="drop(f)" />
             }
-            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file" (click)="add()"></button>
-            <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+            <button
+              rubyIconButton
+              round
+              [icon]="rubyPaperclip"
+              aria-label="Attach a file"
+              (click)="add()"></button>
+            <ruby-model-picker
+              [models]="models"
+              [(model)]="model"
+              [efforts]="efforts"
+              [(effort)]="effort" />
           </ruby-prompt-composer>
           <ruby-prompt-composer look="pill" streaming>
             <ruby-attachment name="screenshot.png" />
-            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
+            <button
+              rubyIconButton
+              round
+              [icon]="rubyPaperclip"
+              aria-label="Attach a file"></button>
           </ruby-prompt-composer>
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), streaming: streaming(), dictation: dictation() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'auto')" aria-label="Look" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'auto')"
+            aria-label="Look" /></label>
           <ruby-switch [(checked)]="streaming">Streaming</ruby-switch>
           <ruby-switch [(checked)]="dictation">Dictation</ruby-switch>
         </div>
-        <ruby-prompt-composer class="wide" [look]="look()" [streaming]="streaming()" [dictation]="dictation()">
-          <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
+        <ruby-prompt-composer
+          class="wide"
+          [look]="look()"
+          [streaming]="streaming()"
+          [dictation]="dictation()">
+          <button
+            rubyIconButton
+            round
+            [icon]="rubyPaperclip"
+            aria-label="Attach a file"></button>
         </ruby-prompt-composer>
       </sc-section>
     </sc-page>

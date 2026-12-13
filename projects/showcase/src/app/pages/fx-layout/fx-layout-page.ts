@@ -14,11 +14,19 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
       <sc-section title="Reorder">
         <div class="demo">
           <div class="actions">
-            <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+            <button
+              rubyButton
+              variant="secondary"
+              [icon]="rubyShuffle"
+              (click)="shuffle()">Shuffle</button>
           </div>
           <div class="chips">
             @for (chip of chips(); track chip) {
-              <span class="chip" rubyShape rubyLayer="-1" rubyLayout>{{ chip }}</span>
+              <span
+                class="chip"
+                rubyShape
+                rubyLayer="-1"
+                rubyLayout>{{ chip }}</span>
             }
           </div>
         </div>
@@ -27,10 +35,18 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
       <sc-section title="Resize">
         <div class="demo">
           <div class="actions">
-            <button rubyButton variant="secondary" [icon]="rubyBell" (click)="open.set(!open())">Expand</button>
+            <button
+              rubyButton
+              variant="secondary"
+              [icon]="rubyBell"
+              (click)="open.set(!open())">Expand</button>
           </div>
           <div class="dock" [class.open]="open()">
-            <div class="note" rubyShape rubyLayer="-1" rubyLayout>
+            <div
+              class="note"
+              rubyShape
+              rubyLayer="-1"
+              rubyLayout>
               <ruby-icon [icon]="rubyBell" />
               @if (open()) {
                 <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>

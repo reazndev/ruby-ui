@@ -162,21 +162,53 @@ export class FuseDemo {
       <sc-section title="Static pair with seam">
         <div class="pair">
           <ruby-fuse [items]="[first, second]" seam />
-          <button #first type="button" class="seg" rubyInteractive>Prev</button>
-          <button #second type="button" class="seg" rubyInteractive>Next</button>
+          <button
+            #first
+            type="button"
+            class="seg"
+            rubyInteractive>Prev</button>
+          <button
+            #second
+            type="button"
+            class="seg"
+            rubyInteractive>Next</button>
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ paint: paint(), orientation: orientation(), seam: seam() }">
         <div class="controls">
-          <label class="ctrl">Paint <ruby-select [options]="paintOptions" [value]="paint()" (valueChange)="paint.set($event ?? 'control')" aria-label="Paint" /></label>
-          <label class="ctrl">Axis <ruby-select [options]="axisOptions" [value]="orientation()" (valueChange)="orientation.set($event ?? 'horizontal')" aria-label="Axis" /></label>
+          <label class="ctrl">Paint <ruby-select
+            [options]="paintOptions"
+            [value]="paint()"
+            (valueChange)="paint.set($event ?? 'control')"
+            aria-label="Paint" /></label>
+          <label class="ctrl">Axis <ruby-select
+            [options]="axisOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'horizontal')"
+            aria-label="Axis" /></label>
           <ruby-switch [(checked)]="seam">Seam</ruby-switch>
         </div>
-        <div class="tray" [class.vertical]="orientation() === 'vertical'" rubyShape rubyLayer="-1">
-          <ruby-fuse [items]="boxEls()" [on]="boxOn()" [paint]="paint()" [orientation]="orientation()" [seam]="seam()" />
+        <div
+          class="tray"
+          [class.vertical]="orientation() === 'vertical'"
+          rubyShape
+          rubyLayer="-1">
+          <ruby-fuse
+            [items]="boxEls()"
+            [on]="boxOn()"
+            [paint]="paint()"
+            [orientation]="orientation()"
+            [seam]="seam()" />
           @for (item of boxes(); track item.id) {
-            <button #box type="button" class="box" rubyInteractive [class.primary]="paint() === 'primary' && item.on" [attr.aria-pressed]="item.on" (click)="toggle(item.id)">
+            <button
+              #box
+              type="button"
+              class="box"
+              rubyInteractive
+              [class.primary]="paint() === 'primary' && item.on"
+              [attr.aria-pressed]="item.on"
+              (click)="toggle(item.id)">
               {{ item.label }}
             </button>
           }

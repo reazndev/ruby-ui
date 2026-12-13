@@ -69,14 +69,26 @@ const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
       <sc-section title="With action and dismiss">
         <div class="grid">
           <ruby-toast-card heading="Block deleted" actionLabel="Undo" closable />
-          <ruby-toast-card status="danger" heading="Can’t save while offline" actionLabel="Retry" closable />
-          <ruby-toast-card status="success" heading="Your CV is live" actionLabel="Open" closable />
+          <ruby-toast-card
+            status="danger"
+            heading="Can’t save while offline"
+            actionLabel="Retry"
+            closable />
+          <ruby-toast-card
+            status="success"
+            heading="Your CV is live"
+            actionLabel="Open"
+            closable />
         </div>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ status: status(), closable: closable() }">
         <div class="controls">
-          <label class="ctrl">Status <ruby-select [options]="statusOptions" [value]="status()" (valueChange)="status.set($event ?? 'neutral')" aria-label="Status" /></label>
+          <label class="ctrl">Status <ruby-select
+            [options]="statusOptions"
+            [value]="status()"
+            (valueChange)="status.set($event ?? 'neutral')"
+            aria-label="Status" /></label>
           <ruby-switch [(checked)]="closable">Closable</ruby-switch>
         </div>
         <ruby-toast-card [status]="status()" [closable]="closable()" heading="Block deleted" />

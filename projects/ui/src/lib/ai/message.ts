@@ -150,13 +150,30 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
   template: `
     @let a = owner.actions();
     @if (a.includes('copy')) {
-      <button rubyCopyButton rubyToolbarItem [size]="size()" [value]="owner.text()" [attr.aria-label]="labels.copy"></button>
+      <button
+        rubyCopyButton
+        rubyToolbarItem
+        [size]="size()"
+        [value]="owner.text()"
+        [attr.aria-label]="labels.copy"></button>
     }
     @if (a.includes('edit')) {
-      <button rubyIconButton rubyToolbarItem [size]="size()" [icon]="icons.edit" [aria-label]="labels.edit" (click)="owner.edit.emit()"></button>
+      <button
+        rubyIconButton
+        rubyToolbarItem
+        [size]="size()"
+        [icon]="icons.edit"
+        [aria-label]="labels.edit"
+        (click)="owner.edit.emit()"></button>
     }
     @if (a.includes('retry')) {
-      <button rubyIconButton rubyToolbarItem [size]="size()" [icon]="icons.retry" [aria-label]="labels.retry" (click)="owner.retry.emit()"></button>
+      <button
+        rubyIconButton
+        rubyToolbarItem
+        [size]="size()"
+        [icon]="icons.retry"
+        [aria-label]="labels.retry"
+        (click)="owner.retry.emit()"></button>
     }
     @if (a.includes('rate')) {
       <button

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
   rubyAtSign,
@@ -23,7 +23,7 @@ const badEmail = () => {
 
 @Component({
   selector: 'sc-field-input-page',
-  imports: [FIELD_IMPORTS, RubyIconButton, RubyKbd, RubySegmented, RubySwitch, RubyToggle],
+  imports: [FIELD_IMPORTS, RubyIconButton, RubyKbd, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text input" lede="A −1 pill with a leading icon and a trailing slot.">
@@ -66,9 +66,20 @@ const badEmail = () => {
                     @if (v.variant === 'floating') {
                       <label rubyLabel>{{ s.label }}</label>
                     }
-                    <input rubyInput [value]="s.value ?? ''" [placeholder]="s.placeholder ?? ''" [readOnly]="!!s.readonly" [disabled]="!!s.disabled" />
+                    <input
+                      rubyInput
+                      [value]="s.value ?? ''"
+                      [placeholder]="s.placeholder ?? ''"
+                      [readOnly]="!!s.readonly"
+                      [disabled]="!!s.disabled" />
                     @if (s.button) {
-                      <button rubyIconButton size="sm" round variant="ghost" [icon]="s.button" [aria-label]="'Clear ' + s.label"></button>
+                      <button
+                        rubyIconButton
+                        size="sm"
+                        round
+                        variant="ghost"
+                        [icon]="s.button"
+                        [aria-label]="'Clear ' + s.label"></button>
                     }
                   </ruby-field>
                 </ruby-form-field>
@@ -97,7 +108,11 @@ const badEmail = () => {
       <sc-section title="Trailing slot">
         <div class="states">
           <ruby-field>
-            <input rubyInput value="72" aria-label="Weight" inputmode="decimal" />
+            <input
+              rubyInput
+              value="72"
+              aria-label="Weight"
+              inputmode="decimal" />
             <span class="unit">kg</span>
           </ruby-field>
           <ruby-field>
@@ -106,8 +121,17 @@ const badEmail = () => {
           </ruby-field>
           <ruby-field>
             <ruby-icon [icon]="rubyLink" />
-            <input rubyInput value="ruby.design/s/k3f9" aria-label="Share link" readonly />
-            <button rubyIconButton size="sm" round [icon]="rubyCopy" aria-label="Copy link"></button>
+            <input
+              rubyInput
+              value="ruby.design/s/k3f9"
+              aria-label="Share link"
+              readonly />
+            <button
+              rubyIconButton
+              size="sm"
+              round
+              [icon]="rubyCopy"
+              aria-label="Copy link"></button>
           </ruby-field>
         </div>
       </sc-section>
@@ -120,7 +144,11 @@ const badEmail = () => {
           <label rubyLabel>Email</label>
           <ruby-field>
             <ruby-icon [icon]="rubyMail" />
-            <input rubyInput type="email" placeholder="you@company.com" [disabled]="disabled()" />
+            <input
+              rubyInput
+              type="email"
+              placeholder="you@company.com"
+              [disabled]="disabled()" />
           </ruby-field>
         </ruby-form-field>
       </sc-section>

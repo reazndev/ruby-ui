@@ -22,22 +22,43 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
         </sc-version>
         <sc-version name="field" label="Field">
           <div class="col">
-            <ruby-date-range-picker look="field" [(start)]="b1" [(end)]="b2" aria-label="Dates" />
+            <ruby-date-range-picker
+              look="field"
+              [(start)]="b1"
+              [(end)]="b2"
+              aria-label="Dates" />
             <p class="note">{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p>
           </div>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Week starts on Sunday">
-        <ruby-date-range-picker [firstDayOfWeek]="7" [(start)]="d1" [(end)]="d2" aria-label="Dates" />
+        <ruby-date-range-picker
+          [firstDayOfWeek]="7"
+          [(start)]="d1"
+          [(end)]="d2"
+          aria-label="Dates" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), firstDay: firstDay() }">
         <div class="controls">
-          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'presets')" aria-label="Look" /></label>
-          <label class="ctrl">First day <ruby-select [options]="dayOptions" [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'presets')"
+            aria-label="Look" /></label>
+          <label class="ctrl">First day <ruby-select
+            [options]="dayOptions"
+            [value]="firstDay()"
+            (valueChange)="firstDay.set($event ?? 1)"
+            aria-label="Week starts on" /></label>
         </div>
-        <ruby-date-range-picker [look]="look()" [firstDayOfWeek]="firstDay()" [(start)]="c1" [(end)]="c2" aria-label="Dates" />
+        <ruby-date-range-picker
+          [look]="look()"
+          [firstDayOfWeek]="firstDay()"
+          [(start)]="c1"
+          [(end)]="c2"
+          aria-label="Dates" />
       </sc-section>
     </sc-page>
   `,

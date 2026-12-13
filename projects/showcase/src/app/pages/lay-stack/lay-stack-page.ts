@@ -62,8 +62,16 @@ type StackAlign = 'stretch' | 'start' | 'center' | 'end';
 
       <sc-section title="Playground" [values]="{ gap: gap(), align: align() }">
         <div class="controls">
-          <label class="ctrl">Gap <ruby-select [options]="gapOptions" [value]="gap()" (valueChange)="gap.set($event ?? 4)" aria-label="Gap" /></label>
-          <label class="ctrl">Align <ruby-select [options]="alignOptions" [value]="align()" (valueChange)="align.set($event ?? 'stretch')" aria-label="Align" /></label>
+          <label class="ctrl">Gap <ruby-select
+            [options]="gapOptions"
+            [value]="gap()"
+            (valueChange)="gap.set($event ?? 4)"
+            aria-label="Gap" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="alignOptions"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'stretch')"
+            aria-label="Align" /></label>
         </div>
         <ruby-stack [gap]="gap()" [align]="align()" class="col">
           @for (i of [1, 2, 3]; track i) {

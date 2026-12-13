@@ -39,7 +39,11 @@ import { press, typeInto } from './sim';
   template: `
     <label class="field" rubyShape rubyLayer="-1">
       <ruby-icon [icon]="at" />
-      <input #input rubySmoothCaret="smear" value="smooth caret" aria-label="Caret" />
+      <input
+        #input
+        rubySmoothCaret="smear"
+        value="smooth caret"
+        aria-label="Caret" />
     </label>
   `,
   styles: `
@@ -111,7 +115,11 @@ export class RatingPreview {
       <label rubyLabel>Work email</label>
       <ruby-field>
         <ruby-icon [icon]="at" />
-        <input rubyInput type="email" [formControl]="email" placeholder="you@company.com" />
+        <input
+          rubyInput
+          type="email"
+          [formControl]="email"
+          placeholder="you@company.com" />
       </ruby-field>
       <p rubyDescription>We never share it.</p>
       <p rubyError="email">Not an email address.</p>
@@ -144,7 +152,13 @@ export class FormFieldPreview {
   selector: 'sc-textarea-preview',
   imports: [RubyField, RubyTextarea],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-field><textarea #area rubyTextarea rows="1" placeholder="What changed?" [value]="notes.join('\\n')" aria-label="Description"></textarea></ruby-field>`,
+  template: `<ruby-field><textarea
+  #area
+  rubyTextarea
+  rows="1"
+  placeholder="What changed?"
+  [value]="notes.join('\\n')"
+  aria-label="Description"></textarea></ruby-field>`,
   styles: ':host { min-width: 0; width: min(100%, 230px); }',
 })
 export class TextareaPreview {
@@ -169,7 +183,13 @@ export class TextareaPreview {
   template: `
     <ruby-field rubySearch>
       <ruby-icon [icon]="search" />
-      <input #input rubyInput type="search" value="segmented" placeholder="Search" aria-label="Search" />
+      <input
+        #input
+        rubyInput
+        type="search"
+        value="segmented"
+        placeholder="Search"
+        aria-label="Search" />
       <button rubySearchClear></button>
       <ruby-kbd keys="mod+k" />
     </ruby-field>
@@ -195,7 +215,12 @@ export class SearchPreview {
     <ruby-form-field>
       <label rubyLabel>New password</label>
       <ruby-field rubyPassword [visible]="shown()">
-        <input rubyPasswordInput #password type="password" [value]="pw()" (input)="pw.set(password.value)" />
+        <input
+          rubyPasswordInput
+          #password
+          type="password"
+          [value]="pw()"
+          (input)="pw.set(password.value)" />
         <button rubyPasswordToggle></button>
       </ruby-field>
       <ruby-password-strength [value]="pw()" />
@@ -221,8 +246,17 @@ export class PasswordPreview {
   imports: [RubyNumberField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-number-field [(value)]="qty" [min]="0" [max]="99" aria-label="Quantity" />
-    <ruby-number-field buttons="end" [(value)]="opacity" [min]="0" [max]="100" aria-label="Opacity" />
+    <ruby-number-field
+      [(value)]="qty"
+      [min]="0"
+      [max]="99"
+      aria-label="Quantity" />
+    <ruby-number-field
+      buttons="end"
+      [(value)]="opacity"
+      [min]="0"
+      [max]="100"
+      aria-label="Opacity" />
   `,
   styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 180px); }',
 })

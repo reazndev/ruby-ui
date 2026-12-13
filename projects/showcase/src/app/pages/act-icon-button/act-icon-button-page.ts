@@ -28,49 +28,156 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
         </sc-version>
         <sc-version name="Option" label="Secondary round">
           @for (i of icons; track i.label) {
-            <button rubyIconButton variant="secondary" round [icon]="i.icon" [aria-label]="i.label"></button>
+            <button
+              rubyIconButton
+              variant="secondary"
+              round
+              [icon]="i.icon"
+              [aria-label]="i.label"></button>
           }
-          <button rubyIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
+          <button
+            rubyIconButton
+            variant="primary"
+            round
+            [icon]="plus"
+            aria-label="New"></button>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Variants">
-        <button rubyIconButton variant="ghost" [icon]="settings" aria-label="Ghost"></button>
-        <button rubyIconButton variant="secondary" [icon]="settings" aria-label="Secondary"></button>
-        <button rubyIconButton variant="primary" round [icon]="plus" aria-label="Primary"></button>
-        <button rubyIconButton variant="danger" round [icon]="trash" aria-label="Danger"></button>
+        <button
+          rubyIconButton
+          variant="ghost"
+          [icon]="settings"
+          aria-label="Ghost"></button>
+        <button
+          rubyIconButton
+          variant="secondary"
+          [icon]="settings"
+          aria-label="Secondary"></button>
+        <button
+          rubyIconButton
+          variant="primary"
+          round
+          [icon]="plus"
+          aria-label="Primary"></button>
+        <button
+          rubyIconButton
+          variant="danger"
+          round
+          [icon]="trash"
+          aria-label="Danger"></button>
       </sc-section>
 
       <sc-section title="Sizes">
-        <button rubyIconButton size="sm" variant="secondary" [icon]="settings" aria-label="Small settings"></button>
-        <button rubyIconButton variant="secondary" [icon]="settings" aria-label="Medium settings"></button>
-        <button rubyIconButton size="lg" variant="secondary" [icon]="settings" aria-label="Large settings"></button>
-        <button rubyIconButton size="sm" variant="primary" round [icon]="plus" aria-label="Small new"></button>
-        <button rubyIconButton variant="primary" round [icon]="plus" aria-label="Medium new"></button>
-        <button rubyIconButton size="lg" variant="primary" round [icon]="plus" aria-label="Large new"></button>
+        <button
+          rubyIconButton
+          size="sm"
+          variant="secondary"
+          [icon]="settings"
+          aria-label="Small settings"></button>
+        <button
+          rubyIconButton
+          variant="secondary"
+          [icon]="settings"
+          aria-label="Medium settings"></button>
+        <button
+          rubyIconButton
+          size="lg"
+          variant="secondary"
+          [icon]="settings"
+          aria-label="Large settings"></button>
+        <button
+          rubyIconButton
+          size="sm"
+          variant="primary"
+          round
+          [icon]="plus"
+          aria-label="Small new"></button>
+        <button
+          rubyIconButton
+          variant="primary"
+          round
+          [icon]="plus"
+          aria-label="Medium new"></button>
+        <button
+          rubyIconButton
+          size="lg"
+          variant="primary"
+          round
+          [icon]="plus"
+          aria-label="Large new"></button>
       </sc-section>
 
       <sc-section title="Loading and disabled">
-        <button rubyIconButton variant="secondary" [icon]="copy" aria-label="Copy" [loading]="busy()" (click)="run()"></button>
-        <button rubyIconButton variant="danger" round [icon]="trash" aria-label="Delete" [loading]="busy()" (click)="run()"></button>
-        <button rubyIconButton [icon]="bell" aria-label="Notifications" disabled></button>
-        <button rubyIconButton variant="secondary" [icon]="bell" aria-label="Notifications" disabled></button>
+        <button
+          rubyIconButton
+          variant="secondary"
+          [icon]="copy"
+          aria-label="Copy"
+          [loading]="busy()"
+          (click)="run()"></button>
+        <button
+          rubyIconButton
+          variant="danger"
+          round
+          [icon]="trash"
+          aria-label="Delete"
+          [loading]="busy()"
+          (click)="run()"></button>
+        <button
+          rubyIconButton
+          [icon]="bell"
+          aria-label="Notifications"
+          disabled></button>
+        <button
+          rubyIconButton
+          variant="secondary"
+          [icon]="bell"
+          aria-label="Notifications"
+          disabled></button>
       </sc-section>
 
       <sc-section title="Round">
-        <button rubyIconButton round variant="secondary" [icon]="settings" aria-label="Settings"></button>
-        <button rubyIconButton round variant="primary" [icon]="plus" aria-label="New"></button>
+        <button
+          rubyIconButton
+          round
+          variant="secondary"
+          [icon]="settings"
+          aria-label="Settings"></button>
+        <button
+          rubyIconButton
+          round
+          variant="primary"
+          [icon]="plus"
+          aria-label="New"></button>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), round: round(), tweakLoading: tweakLoading(), tweakDisabled: tweakDisabled() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'ghost')" aria-label="Variant" /></label>
-          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'ghost')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="round">Round</ruby-switch>
           <ruby-switch [(checked)]="tweakLoading">Loading</ruby-switch>
           <ruby-switch [(checked)]="tweakDisabled">Disabled</ruby-switch>
         </div>
-        <button rubyIconButton [variant]="variant()" [size]="size()" [round]="round()" [loading]="tweakLoading()" [disabled]="tweakDisabled()" [icon]="settings" aria-label="Settings"></button>
+        <button
+          rubyIconButton
+          [variant]="variant()"
+          [size]="size()"
+          [round]="round()"
+          [loading]="tweakLoading()"
+          [disabled]="tweakDisabled()"
+          [icon]="settings"
+          aria-label="Settings"></button>
       </sc-section>
     </sc-page>
   `,

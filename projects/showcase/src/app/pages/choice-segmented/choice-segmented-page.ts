@@ -74,7 +74,11 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Playground" [values]="{ pick: pick(), off: off() }">
         <div class="controls">
-          <label class="ctrl">Value <ruby-select [options]="rangeOptions" [value]="pick()" (valueChange)="pick.set($event ?? 'week')" aria-label="Value" /></label>
+          <label class="ctrl">Value <ruby-select
+            [options]="rangeOptions"
+            [value]="pick()"
+            (valueChange)="pick.set($event ?? 'week')"
+            aria-label="Value" /></label>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
         <ruby-segmented [(value)]="pick" [disabled]="off()" aria-label="Range">

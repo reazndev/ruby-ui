@@ -35,7 +35,11 @@ const ALTS = ['Ruby orb', 'Teal stripes', 'Amber sun', 'Indigo dots', 'Pink and 
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), loading: loading() }">
         <div class="controls">
-          <label class="ctrl">Orientation <ruby-select [options]="orientationOptions" [value]="orientation()" (valueChange)="orientation.set($event ?? 'auto')" aria-label="Orientation" /></label>
+          <label class="ctrl">Orientation <ruby-select
+            [options]="orientationOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'auto')"
+            aria-label="Orientation" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ruby-expand-gallery [items]="covers" [orientation]="orientation()" [rubySkeleton]="loading()" />

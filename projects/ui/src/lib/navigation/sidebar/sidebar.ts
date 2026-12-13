@@ -219,7 +219,11 @@ export type RubySidebarMobile = 'drawer' | 'rail';
   template: `
     <div class="ruby-side-frame">
       @if (drawer()) {
-        <div class="ruby-side-scrim" aria-hidden="true" [style.opacity]="scrimShown()" (click)="setOpen(false)"></div>
+        <div
+          class="ruby-side-scrim"
+          aria-hidden="true"
+          [style.opacity]="scrimShown()"
+          (click)="setOpen(false)"></div>
       }
       <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- swipe-to-close gesture; Escape and the links cover the keyboard -->
       <aside
@@ -236,9 +240,24 @@ export type RubySidebarMobile = 'drawer' | 'rail';
         <div class="ruby-side-top">
           <ng-content select="[rubySidebarHeader]" />
           @if (drawer()) {
-            <button rubyIconButton round size="lg" class="ruby-side-toggle" [icon]="close" [aria-label]="labels.closeNavigation" (click)="setOpen(false)"></button>
+            <button
+              rubyIconButton
+              round
+              size="lg"
+              class="ruby-side-toggle"
+              [icon]="close"
+              [aria-label]="labels.closeNavigation"
+              (click)="setOpen(false)"></button>
           } @else if (collapsible() && !forcedRail()) {
-            <button rubyIconButton round size="sm" class="ruby-side-toggle" [icon]="panel" [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())"></button>
+            <button
+              rubyIconButton
+              round
+              size="sm"
+              class="ruby-side-toggle"
+              [icon]="panel"
+              [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar"
+              [attr.aria-expanded]="!collapsed()"
+              (click)="collapsed.set(!collapsed())"></button>
           }
         </div>
         <ng-content select="[rubySidebarTop]" />

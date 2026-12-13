@@ -17,7 +17,11 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
         <sc-versions class="one">
           @for (v of layouts; track v.layout) {
             <sc-version [name]="v.layout" [label]="v.label">
-              <ruby-settings-section class="demo" heading="Notifications" description="Where we reach you." [layout]="v.layout">
+              <ruby-settings-section
+                class="demo"
+                heading="Notifications"
+                description="Where we reach you."
+                [layout]="v.layout">
                 <ruby-settings-row label="Email" description="A daily digest of your issues.">
                   <ruby-switch [(checked)]="email" />
                 </ruby-settings-row>
@@ -40,7 +44,11 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-settings-section class="demo" heading="Notifications" description="Where we reach you." loading>
+        <ruby-settings-section
+          class="demo"
+          heading="Notifications"
+          description="Where we reach you."
+          loading>
           <ruby-settings-row label="Email" description="A daily digest of your issues.">
             <ruby-switch [(checked)]="email" />
           </ruby-settings-row>
@@ -52,10 +60,19 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
       <sc-section title="Playground" [values]="{ layout: layout(), loading: loading() }">
         <div class="controls">
-          <label class="ctrl">Layout <ruby-select [options]="layoutOptions" [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Layout" /></label>
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'stacked')"
+            aria-label="Layout" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-settings-section class="demo" heading="Notifications" description="Where we reach you." [layout]="layout()" [loading]="loading()">
+        <ruby-settings-section
+          class="demo"
+          heading="Notifications"
+          description="Where we reach you."
+          [layout]="layout()"
+          [loading]="loading()">
           <ruby-settings-row label="Email" description="A daily digest of your issues.">
             <ruby-switch [(checked)]="email" />
           </ruby-settings-row>

@@ -36,8 +36,16 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
       <sc-section title="Playground" [values]="{ tone: tone(), max: max() }">
         <div class="controls">
-          <label class="ctrl">Tone <ruby-select [options]="toneOptions" [value]="tone()" (valueChange)="tone.set($event ?? 'neutral')" aria-label="Tone" /></label>
-          <label class="ctrl">Max <ruby-select [options]="maxOptions" [value]="max()" (valueChange)="max.set($event ?? 99)" aria-label="Max" /></label>
+          <label class="ctrl">Tone <ruby-select
+            [options]="toneOptions"
+            [value]="tone()"
+            (valueChange)="tone.set($event ?? 'neutral')"
+            aria-label="Tone" /></label>
+          <label class="ctrl">Max <ruby-select
+            [options]="maxOptions"
+            [value]="max()"
+            (valueChange)="max.set($event ?? 99)"
+            aria-label="Max" /></label>
         </div>
         <ruby-badge [count]="120" [tone]="tone()" [max]="max()" />
       </sc-section>

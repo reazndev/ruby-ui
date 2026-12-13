@@ -94,13 +94,28 @@ export const EFFORTS: RubyPickOption[] = [
             <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
           </ruby-suggestions>
         }
-        <ruby-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()" (attach)="chat.attach(names($event))">
+        <ruby-prompt-composer
+          #composer
+          [look]="look()"
+          [streaming]="chat.busy()"
+          (send)="send($event)"
+          (stop)="chat.stop()"
+          (attach)="chat.attach(names($event))">
           @for (f of chat.files(); track f.id) {
             <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
           }
-          <button rubyIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
+          <button
+            rubyIconButton
+            round
+            [icon]="icons.clip"
+            aria-label="Attach a file"
+            (click)="chat.attach()"></button>
           @if (composer.layout() === 'tray') {
-            <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+            <ruby-model-picker
+              [models]="models"
+              [(model)]="model"
+              [efforts]="efforts"
+              [(effort)]="effort" />
           }
         </ruby-prompt-composer>
       </div>

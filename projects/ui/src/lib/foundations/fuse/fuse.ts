@@ -310,7 +310,12 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
     '[attr.data-fuse-paint]': 'paint()',
   },
   template: `
-    <span #surface class="ruby-fuse-surface" [rubyShape]="kind" [attr.data-layer]="layer()" [attr.data-paint]="paintAttr()"></span>
+    <span
+      #surface
+      class="ruby-fuse-surface"
+      [rubyShape]="kind"
+      [attr.data-layer]="layer()"
+      [attr.data-paint]="paintAttr()"></span>
     @if (seam()) {
       @for (s of seams(); track $index) {
         <span

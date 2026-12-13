@@ -46,8 +46,18 @@ import { previewLoop } from '../preview';
       }
     </div>
     <div class="row">
-      <button rubyIconButton variant="secondary" round [icon]="share" aria-label="Share"></button>
-      <button rubyIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
+      <button
+        rubyIconButton
+        variant="secondary"
+        round
+        [icon]="share"
+        aria-label="Share"></button>
+      <button
+        rubyIconButton
+        variant="primary"
+        round
+        [icon]="plus"
+        aria-label="New"></button>
     </div>
   `,
   styles: ':host { display: grid; justify-items: center; gap: 14px; } .row { display: flex; gap: 6px; }',
@@ -70,7 +80,12 @@ export class IconButtonPreview {
   template: `
     <ruby-button-group aria-label="Align">
       @for (option of options; track option.label; let i = $index) {
-        <button rubyButton size="sm" [icon]="option.icon" [attr.aria-pressed]="alignment() === i" (click)="alignment.set(i)">
+        <button
+          rubyButton
+          size="sm"
+          [icon]="option.icon"
+          [attr.aria-pressed]="alignment() === i"
+          (click)="alignment.set(i)">
           {{ option.label }}
         </button>
       }
@@ -108,10 +123,19 @@ export class ButtonGroupPreview {
   template: `
     <div class="row">
       @for (m of marks; track m.label; let i = $index) {
-        <button rubyToggleButton iconOnly [icon]="m.icon" [aria-label]="m.label" [selected]="on()[i]"></button>
+        <button
+          rubyToggleButton
+          iconOnly
+          [icon]="m.icon"
+          [aria-label]="m.label"
+          [selected]="on()[i]"></button>
       }
     </div>
-    <button rubyToggleButton [icon]="bell" [iconOn]="bellOff" [selected]="muted()">Mute</button>
+    <button
+      rubyToggleButton
+      [icon]="bell"
+      [iconOn]="bellOff"
+      [selected]="muted()">Mute</button>
   `,
   styles: ':host { display: grid; justify-items: center; gap: 12px; } .row { display: flex; gap: 6px; }',
 })
@@ -167,7 +191,11 @@ export class CopyButtonPreview {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p>Read the <a rubyLink routerLink="/changelog" [style.--link-line]="lit() === 0 ? 'currentColor' : null">changelog</a> first.</p>
-    <a rubyLink external href="https://angular.dev" [style.--link-line]="lit() === 1 ? 'currentColor' : null">Angular docs</a>
+    <a
+      rubyLink
+      external
+      href="https://angular.dev"
+      [style.--link-line]="lit() === 1 ? 'currentColor' : null">Angular docs</a>
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 12px; font-size: 14px; }
@@ -190,12 +218,22 @@ export class LinkPreview {
   template: `
     <ruby-toolbar aria-label="Format">
       @for (m of marks; track m.label; let i = $index) {
-        <button rubyToggleButton rubyToolbarItem iconOnly [icon]="m.icon" [aria-label]="m.label" [selected]="marked()[i]"></button>
+        <button
+          rubyToggleButton
+          rubyToolbarItem
+          iconOnly
+          [icon]="m.icon"
+          [aria-label]="m.label"
+          [selected]="marked()[i]"></button>
       }
       <ruby-separator orientation="vertical" />
       <ruby-toolbar-group type="single" [(value)]="align" aria-label="Align">
         @for (a of aligns; track a.label) {
-          <button [rubyToolbarToggle]="a.label" iconOnly [icon]="a.icon" [aria-label]="a.label"></button>
+          <button
+            [rubyToolbarToggle]="a.label"
+            iconOnly
+            [icon]="a.icon"
+            [aria-label]="a.label"></button>
         }
       </ruby-toolbar-group>
     </ruby-toolbar>
@@ -254,7 +292,11 @@ export class HoldButtonPreview {
         <span class="line" [style.width.%]="w"></span>
       }
     </div>
-    <button class="fab" rubyFab [icon]="pencil" [tucked]="tucked()">Compose</button>
+    <button
+      class="fab"
+      rubyFab
+      [icon]="pencil"
+      [tucked]="tucked()">Compose</button>
   `,
   styles: `
     :host { position: absolute; inset: 0; overflow: hidden; }

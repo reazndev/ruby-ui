@@ -27,7 +27,11 @@ const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
 
       <sc-section title="Playground" [values]="{ max: max() }">
         <div class="controls">
-          <label class="ctrl">Max <ruby-select [options]="maxOptions" [value]="max()" (valueChange)="max.set($event ?? 4)" aria-label="Max" /></label>
+          <label class="ctrl">Max <ruby-select
+            [options]="maxOptions"
+            [value]="max()"
+            (valueChange)="max.set($event ?? 4)"
+            aria-label="Max" /></label>
         </div>
         <ruby-breadcrumbs [items]="trail" [max]="max()" />
       </sc-section>

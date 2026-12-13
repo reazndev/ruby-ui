@@ -57,8 +57,16 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 
       <sc-section title="Playground" [values]="{ side: side(), blur: blur() }">
         <div class="controls">
-          <label class="ctrl">Side <ruby-select [options]="sideOptions" [value]="side()" (valueChange)="side.set($event ?? 'top')" aria-label="Side" /></label>
-          <label class="ctrl">Blur <ruby-select [options]="blurOptions" [value]="blur()" (valueChange)="blur.set($event ?? 12)" aria-label="Blur" /></label>
+          <label class="ctrl">Side <ruby-select
+            [options]="sideOptions"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'top')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Blur <ruby-select
+            [options]="blurOptions"
+            [value]="blur()"
+            (valueChange)="blur.set($event ?? 12)"
+            aria-label="Blur" /></label>
         </div>
         <div class="frame">
           <div class="scroll" tabindex="0" aria-label="Changelog">

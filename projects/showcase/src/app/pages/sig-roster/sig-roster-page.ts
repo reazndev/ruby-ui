@@ -17,11 +17,19 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       </sc-section>
 
       <sc-section title="Tray">
-        <ruby-roster [people]="people" [max]="5" variant="tray" label="Design" />
+        <ruby-roster
+          [people]="people"
+          [max]="5"
+          variant="tray"
+          label="Design" />
       </sc-section>
 
       <sc-section title="Fan stack">
-        <ruby-roster [people]="people" [max]="5" variant="stack" label="Design" />
+        <ruby-roster
+          [people]="people"
+          [max]="5"
+          variant="stack"
+          label="Design" />
       </sc-section>
 
       <sc-section title="One person">
@@ -33,16 +41,33 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-roster [people]="people" [max]="5" [rubySkeleton]="true" label="Team" />
+        <ruby-roster
+          [people]="people"
+          [max]="5"
+          [rubySkeleton]="true"
+          label="Team" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), max: max(), loading: loading() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'display')" aria-label="Variant" /></label>
-          <label class="ctrl">Max <ruby-select [options]="maxOptions" [value]="'' + max()" (valueChange)="max.set(+($event ?? 5))" aria-label="Max" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'display')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Max <ruby-select
+            [options]="maxOptions"
+            [value]="'' + max()"
+            (valueChange)="max.set(+($event ?? 5))"
+            aria-label="Max" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-roster [people]="people" [variant]="variant()" [max]="max()" [rubySkeleton]="loading()" label="Team" />
+        <ruby-roster
+          [people]="people"
+          [variant]="variant()"
+          [max]="max()"
+          [rubySkeleton]="loading()"
+          label="Team" />
       </sc-section>
     </sc-page>
   `,

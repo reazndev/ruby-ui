@@ -12,17 +12,37 @@ import { FX_IMPORTS } from '../fx-shared/fx';
     <sc-page title="Sliding number" lede="Digits roll in the direction of the change.">
       <sc-section title="Counter">
         <div class="actions">
-          <button rubyIconButton variant="secondary" round [icon]="rubyMinus" aria-label="Subtract 1" (click)="add(-1)"></button>
-          <button rubyIconButton variant="secondary" round [icon]="rubyPlus" aria-label="Add 1" (click)="add(1)"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyMinus"
+            aria-label="Subtract 1"
+            (click)="add(-1)"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            round
+            [icon]="rubyPlus"
+            aria-label="Add 1"
+            (click)="add(1)"></button>
           <button rubyButton variant="secondary" (click)="add(25)">+25</button>
           <button rubyButton variant="secondary" (click)="add(-480)">−480</button>
-          <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+          <button
+            rubyButton
+            variant="secondary"
+            [icon]="rubyShuffle"
+            (click)="shuffle()">Shuffle</button>
         </div>
         <ruby-sliding-number class="big" [value]="value()" />
       </sc-section>
 
       <sc-section title="Formats">
-        <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+        <button
+          rubyButton
+          variant="secondary"
+          [icon]="rubyShuffle"
+          (click)="shuffle()">Shuffle</button>
         <div class="fx-card formats" rubyShape rubyLayer="-1">
           <ruby-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
           <ruby-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
@@ -34,12 +54,20 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       </sc-section>
 
       <sc-section title="Locales">
-        <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+        <button
+          rubyButton
+          variant="secondary"
+          [icon]="rubyShuffle"
+          (click)="shuffle()">Shuffle</button>
         <div class="locales">
           @for (l of locales; track l.locale) {
             <div class="locale" rubyShape rubyLayer="-1">
               <span>{{ l.locale }}</span>
-              <ruby-sliding-number [value]="value() * l.rate" [locale]="l.locale" [format]="l.format" [announce]="false" />
+              <ruby-sliding-number
+                [value]="value() * l.rate"
+                [locale]="l.locale"
+                [format]="l.format"
+                [announce]="false" />
             </div>
           }
         </div>

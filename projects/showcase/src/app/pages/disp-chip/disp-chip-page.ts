@@ -24,7 +24,12 @@ const TAGS: { label: string; tone: RubyTone }[] = [
           <sc-version [name]="v.name" [label]="v.label">
             <div class="chips">
               @for (t of tags()[v.name]; track t.label) {
-                <ruby-chip [variant]="v.variant" [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
+                <ruby-chip
+                  [variant]="v.variant"
+                  [tone]="t.tone"
+                  removable
+                  [removeLabel]="'Remove ' + t.label"
+                  (removed)="drop(v.name, t.label)">
                   {{ t.label }}
                 </ruby-chip>
               } @empty {
@@ -48,8 +53,16 @@ const TAGS: { label: string; tone: RubyTone }[] = [
 
       <sc-section title="Playground" [values]="{ variant: variant(), tone: tone(), removable: removable() }">
         <div class="controls">
-          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'sunken')" aria-label="Variant" /></label>
-          <label class="ctrl">Tone <ruby-select [options]="toneOptions" [value]="tone()" (valueChange)="tone.set($event ?? 'neutral')" aria-label="Tone" /></label>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'sunken')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Tone <ruby-select
+            [options]="toneOptions"
+            [value]="tone()"
+            (valueChange)="tone.set($event ?? 'neutral')"
+            aria-label="Tone" /></label>
           <ruby-switch [(checked)]="removable">Removable</ruby-switch>
         </div>
         <ruby-chip [variant]="variant()" [tone]="tone()" [removable]="removable()">Design</ruby-chip>
