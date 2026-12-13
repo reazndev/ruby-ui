@@ -3,11 +3,20 @@
 // Dock. Widths and icon sizes are written every frame by dock.ts; the tray is centred in the host,
 // so it widens evenly on both sides and the page never moves.
 
+// Registered so dock.ts reads the derived radius as px.
+@property --dock-icon-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 12px;
+}
+
 .ruby-dock {
   --dock-max: 44px;
   --dock-gap: 6px;
   --dock-pad-x: 8px;
-  --dock-icon-r: 12px;
+  --dock-pad-y: 8px;
+  // Concentric with the tray at rest; the swell scales it with the icon.
+  --dock-icon-r: max(0px, calc(var(--r-card) - var(--dock-pad-y)));
   display: flex;
   container-type: inline-size;
   justify-content: center;
@@ -23,7 +32,7 @@
   display: flex;
   align-items: flex-end;
   gap: var(--dock-gap);
-  padding: 8px var(--dock-pad-x);
+  padding: var(--dock-pad-y) var(--dock-pad-x);
   border-radius: var(--r-card);
 }
 

@@ -10,19 +10,22 @@
   @include status.vars;
 }
 
-// One line in a pill. A long line wraps instead of being cut; the 24px radius keeps the one-line
-// card a pill and turns a wrapped one into a rounded card. Every item centres on the first line's
-// row (--row), so the glyph and the buttons stay level with the first line when the text wraps.
+// One line in a pill. A long line wraps instead of being cut; the radius keeps the one-line card a
+// pill and turns a wrapped one into a rounded card. Every item centres on the first line's row
+// (--row), so the glyph and the buttons stay level with the first line when the text wraps.
 .surface {
   --row: 36px;
+  --toast-pad: 6px;
+  // The action button's inset from the top edge; the corner stays concentric with the button's.
+  --action-inset: calc(var(--toast-pad) + (var(--row) - var(--h-sm)) / 2);
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  min-height: 48px;
+  min-height: calc(var(--row) + 2 * var(--toast-pad));
   height: var(--ruby-toast-h, auto);
   box-sizing: border-box;
-  padding: 6px 8px 6px 18px;
-  border-radius: 24px;
+  padding: var(--toast-pad) 8px var(--toast-pad) 18px;
+  border-radius: calc(min(var(--r), var(--h-sm) / 2) + var(--action-inset));
   // Tucking behind the front toast and fanning out change the height with the stack's spring, so
   // the outline grows with the move instead of jumping. Browsers without size interpolation snap.
   interpolate-size: allow-keywords;

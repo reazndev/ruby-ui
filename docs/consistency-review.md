@@ -38,7 +38,7 @@ and `--accent` is for fills only. Today:
 - `--accent` as text or icon color (2.4:1 on dark layers):
   `fields/dropzone.scss:45`, `overlays/menu.scss:72` (menu check), `navigation/nav-menu/nav-menu.scss:136`,
   `navigation/stepper/stepper.scss:61`, `data/sparkline.scss:9`, `fields/file-item.scss:139`,
-  `signature/pinch-player/pinch-player.scss:102`, `ai/suggestions.ts:53`,
+  `signature/slide-out-player/slide-out-player.scss:102`, `ai/suggestions.ts:53`,
   `patterns/state/state-view.scss:74`, `patterns/onboarding/onboarding.scss:101`,
   `patterns/auth/auth-form.scss:84`, `data/tree.scss:46`, `ai/streaming-text.ts:113`.
 - `--ruby-bright`: `choice/checkbox.scss:78`, `choice/switch.scss:87`, `choice/toggles.scss:135`
@@ -257,7 +257,7 @@ same way. **Standard:** default 0.92 in `float.ts`, override only for tooltip (0
 Motion rule 4 says item-to-item moves ease in and out (or use the indicator spring). These move
 transforms with `var(--t-move) var(--ease-out)`: `navigation/tab-bar/tab-bar.scss`,
 `navigation/top-bar/top-bar.scss`, `feedback/toast/toast.scss`, `fields/password.scss`,
-`fields/file-item.scss`, `actions/hold-button.scss`, `signature/pinch-player/pinch-player.scss`.
+`fields/file-item.scss`, `actions/hold-button.scss`, `signature/slide-out-player/slide-out-player.scss`.
 Check each: a thumb or item travelling between slots → `--ease-io` or `--ease-spring`; an
 entrance or reaction → keep `--ease-out`.
 

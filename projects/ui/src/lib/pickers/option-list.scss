@@ -92,12 +92,6 @@
   }
 }
 
-
-.ruby-option-list[data-look='tint'] .ruby-option-highlight {
-  --s-top: var(--selected-fill);
-  --s-bot: var(--selected-fill);
-}
-
 // Letters that matched the query (combobox `marks`).
 .ruby-option-hit {
   color: var(--fg);

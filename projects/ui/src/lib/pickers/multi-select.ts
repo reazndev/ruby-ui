@@ -19,7 +19,7 @@ import { RubyPickOption, optionRows } from './option';
 
 /**
  * - `chips`: chips sit in the field before the text, and the field grows to fit them.
- * - `count`: no chips; a rolling count in the field (ticks in the list show which).
+ * - `count`: no chips; a rolling count in the field (picked rows in the list are tinted).
  */
 export type RubyMultiSelectLook = 'chips' | 'count';
 
@@ -75,8 +75,8 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
-        <div rubyComboPanel [combo]="cb" [rows]="rows()" [loading]="loading()"
-          [selection]="value()" mark="box" [look]="look() === 'count' ? 'tint' : 'pill'">
+        <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="rows()" [loading]="loading()"
+          [selection]="value()" multiple>
         </div>
       </div>
     </ruby-field>
@@ -115,7 +115,7 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     this.query.set('');
   }
 
-  /** A chip unticked in the list folds away like one removed with its X (which folds itself first). */
+  /** A chip unpicked in the list folds away like one removed with its X (which folds itself first). */
   protected fold(event: AnimationCallbackEvent): void {
     const chip = event.target as HTMLElement;
     if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();

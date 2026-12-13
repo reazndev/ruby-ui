@@ -1,9 +1,10 @@
 @use '../../../styles/interactions';
+@use '../../../styles/tokens';
 
 // Sortable list. The dragged item lifts to +1 on the spring; the others make room on ease-in-out.
 
 .ruby-sortable {
-  --item-h: calc(48px * var(--density));
+  --item-h: #{tokens.dense(48px)};
   --item-r: 14px;
   display: block;
   min-width: 0;
@@ -79,15 +80,16 @@
 
 // Rows: flat rows inside a recessed tray; hover fills the row.
 .ruby-sortable[data-look='rows'] {
-  --item-h: calc(42px * var(--density));
+  --item-h: #{tokens.dense(42px)};
   --item-r: 10px;
+  --tray-pad: 6px;
 
-  .ruby-sortable-list { gap: 2px; padding: 6px; }
+  .ruby-sortable-list { gap: 2px; padding: var(--tray-pad); }
   .ruby-sortable-tray {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: calc(var(--item-r) + 6px);
+    border-radius: calc(var(--item-r) + var(--tray-pad));
   }
   .ruby-sortable-list > .ruby-sortable-item {
     color: var(--fg-2);

@@ -7,7 +7,7 @@
 .ruby-menu-surface {
   min-width: 224px;
   max-width: calc(100vw - 16px);
-  padding: 4px;
+  padding: var(--float-pad);
   border-radius: var(--r-float);
   font-size: 13px;
   // Where a fused submenu steps away from the menu's edge.

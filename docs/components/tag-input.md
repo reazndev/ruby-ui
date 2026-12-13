@@ -89,7 +89,8 @@ There are no variants. Inputs and what the user can do:
   mode. The active suggestion is the one Enter takes.
 - The input needs `aria-label`. Without it, the input has no name.
 - Adding and removing are announced politely ("Added design", "Removed motion").
-- Motion: a new chip scales in and removed chips play out. Other chips glide to their new places.
+- Motion: suggestions sit in a sunken well that grows out from under the field. A new chip scales
+  in and removed chips play out. Other chips glide to their new places.
   A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
 

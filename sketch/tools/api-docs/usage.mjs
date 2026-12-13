@@ -308,13 +308,13 @@ ${menu}`,
   <button rubyButton>Copy link</button>
 </ruby-morph-popover>`,
   'show2-cursor': '<div rubyCursor>Move the pointer here</div>',
-  'show2-preloaders': '<ruby-words-preloader />',
+  'show2-preloaders': '<ruby-counter-preloader />',
   'sig-caret': '<input rubySmoothCaret aria-label="Name" />',
   'sig-gallery': `<ruby-expand-gallery [items]="[
   { src: 'sig/cover-1.jpg', alt: 'Coast' },
   { src: 'sig/cover-2.jpg', alt: 'Dunes' }
 ]" />`,
-  'sig-player': '<ruby-pinch-player />',
+  'sig-player': '<ruby-slide-out-player />',
   'sig-roster': `<ruby-roster [people]="[{ name: 'Toni Ruby' }, { name: 'Ivo Park' }]" />`,
 };
 
@@ -447,8 +447,8 @@ const variants = {
 </div>`,
   },
   'show2-cursor': { Trail: '<ruby-cursor-trail [images]="[\'sig/cover-1.jpg\', \'sig/cover-2.jpg\']" />' },
-  'show2-preloaders': { Counter: '<ruby-counter-preloader />', '@versions': '<ruby-words-preloader />' },
-  'sig-player': { 'Both paints': '<ruby-pinch-player buttonPaint="control" />' },
+  'show2-preloaders': { Counter: '<ruby-counter-preloader />', '@versions': '<ruby-counter-preloader variant="ring" />' },
+  'sig-player': { 'Both paints': '<ruby-slide-out-player buttonPaint="control" />' },
 
   'lay-card': {
     'Corner action': `<ruby-card>

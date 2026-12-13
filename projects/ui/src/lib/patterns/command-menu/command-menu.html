@@ -70,7 +70,7 @@
                           }
                         </span>
                       }
-                      <ruby-option-content [option]="{ value: hit.key, label: hit.command.label, hint: hit.command.hint }" mark="none" [query]="query()" />
+                      <ruby-option-content [option]="{ value: hit.key, label: hit.command.label, hint: hit.command.hint }" [query]="query()" />
                       @if (hit.command.shortcut) {
                         <ruby-kbd [keys]="hit.command.shortcut" />
                       }

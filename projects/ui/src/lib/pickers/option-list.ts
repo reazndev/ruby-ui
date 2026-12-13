@@ -13,9 +13,9 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RubyFuse } from '../foundations/fuse';
 import { RubyIndicator } from '../foundations/indicator';
 import { HoverZone, hoverZone } from '../foundations/interactions';
-import { RubyCheckMark } from '../choice/check-mark';
 import { RubyShape } from '../foundations/shape';
 import { RubyIcon } from '../icons/icon';
 import { RubyScrollArea } from '../layout/scroll-area';
@@ -25,11 +25,11 @@ import { RubyPickOption } from './option';
 /**
  * - `pill`: a soft fill that springs between rows (menus, popovers).
  * - `thumb`: a sunken pill that springs between rows.
- * - `tint`: a faint neutral tint, for lists that show checkboxes.
  */
-export type RubyOptionLook = 'pill' | 'thumb' | 'tint';
+export type RubyOptionLook = 'pill' | 'thumb';
 
 const OPTION = '[role="option"]';
+const PICKED = ':has(> .ruby-option-content[data-checked])';
 
 /**
  * The body of every option list: one highlight that springs to the active option and follows the
@@ -43,7 +43,7 @@ const OPTION = '[role="option"]';
  */
 @Component({
   selector: 'ruby-option-list',
-  imports: [RubyIndicator, RubyShape, RubyScrollArea],
+  imports: [RubyFuse, RubyIndicator, RubyShape, RubyScrollArea],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -56,6 +56,9 @@ const OPTION = '[role="option"]';
   template: `
     <ruby-scroll-area edge="fade" [focusable]="false">
       <div class="ruby-option-track">
+        @if (multiple()) {
+          <ruby-fuse [items]="option" [on]="picked" paint="tint" />
+        }
         <span
           class="ruby-option-highlight"
           [rubyIndicator]="highlight()"
@@ -72,6 +75,8 @@ export class RubyOptionList {
   /** Id of the primitive's active option. */
   readonly active = input<string | null | undefined>(null);
   readonly look = input<RubyOptionLook>('pill');
+  /** Several picks: picked rows share one tint, and neighbouring picked rows fuse into one shape. */
+  readonly multiple = input(false, { transform: booleanAttribute });
   /**
    * Hide the highlight unless the pointer is inside. Lists in the page pass `!focused`; lists in a
    * popup are always engaged while open.
@@ -82,6 +87,8 @@ export class RubyOptionList {
   /** Asks the primitive to activate the option with this id (the pointer is nearest to it). */
   readonly activate = output<string>();
 
+  protected readonly option = OPTION;
+  protected readonly picked = PICKED;
   protected readonly pointer = signal(false);
   protected readonly highlight = signal<HTMLElement | null>(null);
 
@@ -157,17 +164,13 @@ export class RubyOptionEmpty {
 }
 
 /**
- * - `check`: a trailing check on the selected option (single choice).
- * - `box`: a leading box that fills ruby when selected (several choices).
- */
-export type RubyOptionMark = 'check' | 'box' | 'none';
-
-/**
- * The inside of one option row: icon, label, hint and the selection mark. The row owns selection and the mark draws the check.
+ * The inside of one option row: icon, label and hint. A selected option shows no mark: its label
+ * turns bold, and a list with several picks tints the row (`ruby-option-list multiple`), so nothing
+ * appears or moves when the selection changes.
  */
 @Component({
   selector: 'ruby-option-content',
-  imports: [RubyIcon, RubyCheckMark],
+  imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -176,9 +179,6 @@ export type RubyOptionMark = 'check' | 'box' | 'none';
     '[attr.data-marked]': 'query() ? "" : null',
   },
   template: `
-    @if (mark() === 'box') {
-      <ruby-check-mark [checked]="selected()" />
-    }
     @if (option().icon; as icon) {
       <ruby-icon class="ruby-option-icon" [icon]="icon" />
     }
@@ -188,16 +188,12 @@ export type RubyOptionMark = 'check' | 'box' | 'none';
     @if (option().hint; as hint) {
       <span class="ruby-option-hint">{{ hint }}</span>
     }
-    @if (mark() === 'check') {
-      <ruby-check-mark [checked]="selected()" [bare]="true" />
-    }
   `,
   styleUrl: './option-list.scss',
 })
 export class RubyOptionContent {
   readonly option = input.required<RubyPickOption<unknown>>();
   readonly selected = input(false);
-  readonly mark = input<RubyOptionMark>('check');
   /** Bolds the letters of the label that match this query. */
   readonly query = input('');
 

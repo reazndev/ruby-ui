@@ -117,8 +117,9 @@
   top: 0;
   width: max-content;
   max-width: calc(100vw - 32px);
+  --nav-pad: 8px;
   box-sizing: border-box;
-  padding: 8px;
+  padding: var(--nav-pad);
 }
 
 .ruby-nav-content { outline: none; }
@@ -128,7 +129,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-radius: calc(var(--r-card) - 8px);
+  border-radius: calc(var(--r-card) - var(--nav-pad));
   color: var(--fg);
   font: var(--weight) 13px var(--font);
   text-decoration: none;

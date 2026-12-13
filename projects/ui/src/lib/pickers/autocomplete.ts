@@ -94,8 +94,8 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
 
       <div *ngpComboboxPortal ngpComboboxDropdown class="ruby-auto-suggestions" [inert]="!cb.open()">
         @if (visiblePanel(); as panel) {
-          <div rubyComboPanel [combo]="cb" [rows]="panel.rows" [loading]="panel.loading"
-            [selection]="[panel.selected]" [query]="panel.query" [mark]="mark()" [emptyText]="panel.emptyText">
+          <div rubyComboPanel rubyLayer="1" [combo]="cb" [rows]="panel.rows" [loading]="panel.loading"
+            [selection]="[panel.selected]" [query]="panel.query" [emptyText]="panel.emptyText">
           </div>
         }
       </div>
@@ -126,8 +126,6 @@ export class RubyAutocomplete extends RubyFormControl<string> {
    * free-text input is always valid.
    */
   readonly emptyText = input<string | null>(null);
-  /** Whether an exact match in the list shows a trailing check mark. */
-  readonly mark = input<'none' | 'check'>('none');
 
   /** Emits when the user selects a suggestion from the list. */
   readonly picked = output<RubyPickOption<string>>();
