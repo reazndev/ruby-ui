@@ -314,7 +314,7 @@ ${menu}`,
   { src: 'sig/cover-1.jpg', alt: 'Coast' },
   { src: 'sig/cover-2.jpg', alt: 'Dunes' }
 ]" />`,
-  'sig-player': '<ruby-pinch-player />',
+  'sig-player': '<ruby-slide-out-player />',
   'sig-roster': `<ruby-roster [people]="[{ name: 'Toni Ruby' }, { name: 'Ivo Park' }]" />`,
 };
 
@@ -448,7 +448,7 @@ const variants = {
   },
   'show2-cursor': { Trail: '<ruby-cursor-trail [images]="[\'sig/cover-1.jpg\', \'sig/cover-2.jpg\']" />' },
   'show2-preloaders': { Counter: '<ruby-counter-preloader />', '@versions': '<ruby-counter-preloader variant="ring" />' },
-  'sig-player': { 'Both paints': '<ruby-pinch-player buttonPaint="control" />' },
+  'sig-player': { 'Both paints': '<ruby-slide-out-player buttonPaint="control" />' },
 
   'lay-card': {
     'Corner action': `<ruby-card>

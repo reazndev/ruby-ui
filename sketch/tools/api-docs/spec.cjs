@@ -129,7 +129,7 @@ module.exports = [
  ['Compare slider', ['RubyCompare', 'RubyBefore', 'RubyAfter'], []],
  ['Marquee', ['RubyMarquee'], []],
  ['Expand gallery', ['RubyExpandGallery'], []],
- ['Pinch-off player', ['RubyPinchPlayer'], []],
+ ['Slide-out player', ['RubySlideOutPlayer'], []],
 ]],
 ['AI', [
  ['Prompt composer', ['RubyPromptComposer', 'RubyAttachment'], []],

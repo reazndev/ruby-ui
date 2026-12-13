@@ -37,7 +37,7 @@ export * from './lib/signature/shape-clip';
 export * from './lib/signature/hover-roster';
 export * from './lib/signature/expand-gallery';
 export * from './lib/signature/shared/auto-fit';
-export * from './lib/signature/pinch-player';
+export * from './lib/signature/slide-out-player';
 
 // Form controls: text entry
 export * from './lib/fields';

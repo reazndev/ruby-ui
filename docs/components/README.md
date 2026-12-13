@@ -267,7 +267,7 @@ confused with.
 | [Compare slider](compare-slider.md) | `ruby-compare`, `[rubyBefore]`, `[rubyAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
 | [Marquee](marquee.md) | `ruby-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
 | [Expand gallery](expand-gallery.md) | `ruby-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
-| [Pinch-off player](pinch-off-player.md) | `ruby-pinch-player` | A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar |
+| [Slide-out player](slide-out-player.md) | `ruby-slide-out-player` | A play button that slides a mini player bar out from under itself and draws it back in; use it for a compact clip or track player in a card, row or toolbar |
 
 ### AI
 

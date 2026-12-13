@@ -193,7 +193,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Compare slider | `ruby-compare`<br>`[rubyBefore]`<br>`[rubyAfter]` | **RubyCompare**<br>`label: string = 'Compare'`<br>`ratio: string \| number = '3/2'`<br>`[(value)]: number = 50` | `<ruby-compare [(value)]="split" label="Colour grade">` |
 | Marquee | `ruby-marquee` | `look: 'strip' \| 'rail' \| 'tray' = 'strip'`<br>`speed: number = 40`<br>`reverse: boolean = false` | `<ruby-marquee speed="40"><span>Linear</span><span>Figma</span>…</ruby-marquee>` |
 | Expand gallery | `ruby-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RubyGalleryItem` | `<ruby-expand-gallery [items]="covers" (opened)="open($event)" />` |
-| Pinch-off player | `ruby-pinch-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` | `<ruby-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />` |
+| Slide-out player | `ruby-slide-out-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` | `<ruby-slide-out-player [(playing)]="playing" [progress]="0.4" time="1:24" />` |
 
 ## AI
 

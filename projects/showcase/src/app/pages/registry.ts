@@ -143,7 +143,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'table', title: 'Table', group: 'Data display', load: () => import('./data-table/data-table-page').then((m) => m.DataTablePage) },
   { path: 'code-block', variants: ['diff-view'], title: 'Code block', group: 'Data display', load: () => import('./data-code/data-code-page').then((m) => m.DataCodePage) },
   { path: 'diff-view', title: 'Diff view', group: 'Data display', load: () => import('./data-diff/data-diff-page').then((m) => m.DataDiffPage) },
-  { path: 'player', title: 'Pinch-off player', group: 'Experimental', load: () => import('./sig-player/sig-player-page').then((m) => m.SigPlayerPage) },
+  { path: 'player', title: 'Slide-out player', group: 'Experimental', load: () => import('./sig-player/sig-player-page').then((m) => m.SigPlayerPage) },
   { path: 'autocomplete', title: 'Autocomplete', aliases: ['Free text suggestions'], group: 'Form controls', load: () => import('./pick-autocomplete/pick-autocomplete-page').then((m) => m.PickAutocompletePage) },
   { path: 'combobox', title: 'Combobox', group: 'Pickers', load: () => import('./pick-combobox/pick-combobox-page').then((m) => m.PickComboboxPage) },
   { path: 'multi-select', title: 'Multi-select', group: 'Pickers', load: () => import('./pick-multi-select/pick-multi-select-page').then((m) => m.PickMultiSelectPage) },

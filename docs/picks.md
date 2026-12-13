@@ -215,7 +215,7 @@ Each request has an id.
 | Hover roster | C Display name **default**, A, B | |
 | Expand gallery | A Notched action | |
 | Amount field | B Single well **default**, A | `R-amount-a`: in A the "Max" button moves down and back up during the animation. It must never move. `R-amount-b`: in B the value morphs to the wrong place and size, then jumps. It must land where it ends. |
-| Pinch-off player | A Pinch-off | `R-pinch-cta`: option to paint the primary button in the call-to-action colour instead of gray. |
+| Slide-out player | A Pinch-off | `R-pinch-cta`: option to paint the primary button in the call-to-action colour instead of gray. |
 
 ### AI and media
 
