@@ -3,6 +3,86 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "autocomplete": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "chip": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "code-block": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "color-picker": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "command-menu": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "date-picker": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "date-range-picker": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "input": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "number-field": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "skeleton": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "otp-input": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "segmented-control": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "select": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "suggestions": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "tag-input": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "time-field": {
+    "id": "e4accc1",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
   "toolbar": {
     "id": "1c06b94",
     "date": "2026-12-13",
@@ -13,22 +93,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Find sidebar destinations by related words and section names"
   },
-  "autocomplete": {
-    "id": "5812dc5",
-    "date": "2026-12-13",
-    "title": "Add autocomplete with an attached suggestion tray"
-  },
   "combobox": {
     "id": "5812dc5",
     "date": "2026-12-13",
     "title": "Add autocomplete with an attached suggestion tray"
   },
   "multi-select": {
-    "id": "5812dc5",
-    "date": "2026-12-13",
-    "title": "Add autocomplete with an attached suggestion tray"
-  },
-  "skeleton": {
     "id": "5812dc5",
     "date": "2026-12-13",
     "title": "Add autocomplete with an attached suggestion tray"
@@ -48,11 +118,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Keep keyboard focus outlines aligned as buttons press in"
   },
-  "input": {
-    "id": "b4e17b2",
-    "date": "2026-12-13",
-    "title": "Keep keyboard focus outlines aligned as buttons press in"
-  },
   "prompt-composer": {
     "id": "b4e17b2",
     "date": "2026-12-13",
@@ -68,32 +133,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
-  "chip": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "color-picker": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "command-menu": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
   "copy-button": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "date-picker": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "date-range-picker": {
     "id": "bdd0c2e",
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
@@ -128,11 +168,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
-  "number-field": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
   "password-field": {
     "id": "bdd0c2e",
     "date": "2026-12-12",
@@ -148,17 +183,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
-  "select": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
   "selectable-list": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "tag-input": {
     "id": "bdd0c2e",
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
@@ -249,11 +274,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "chart-states": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "code-block": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -463,11 +483,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "otp-input": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "pagination": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -534,11 +549,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "section": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "segmented-control": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -628,11 +638,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "suggestions": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "switch": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -674,11 +679,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "spotlight": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "time-field": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
