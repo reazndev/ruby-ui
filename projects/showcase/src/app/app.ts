@@ -88,7 +88,11 @@ function isEditable(target: EventTarget | null): boolean {
   },
   template: `
     <a class="skip" href="#sc-main" (click)="skipToContent($event)">Skip to content</a>
-    <ruby-sidebar class="shell" label="Pages" [collapsible]="false" [(open)]="drawerOpen">
+    <ruby-sidebar
+      class="shell"
+      label="Pages"
+      [collapsible]="false"
+      [(open)]="drawerOpen">
       <a rubySidebarHeader class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
       <ng-container rubySidebarTop>
         @if (!home() || !narrow()) {
@@ -145,7 +149,13 @@ function isEditable(target: EventTarget | null): boolean {
         <header rubySidebarBar class="bar">
           <div class="bar-inner">
             @if (narrow()) {
-              <button rubyIconButton round rubySidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
+              <button
+                rubyIconButton
+                round
+                rubySidebarTrigger
+                [icon]="menuIcon"
+                aria-label="Open navigation"
+                [attr.aria-expanded]="drawerOpen()"></button>
               <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
               @if (home()) {
                 <ng-container [ngTemplateOutlet]="search" />
@@ -156,7 +166,12 @@ function isEditable(target: EventTarget | null): boolean {
             @if (docs.canCopy()) {
               <!-- Reset the copied state when switching components. -->
               @for (page of [docs.page()]; track page?.path) {
-                <button rubyCopyButton class="copy-ai" [value]="docs.forAI()" [disabled]="!docs.forAI()" announce="Copied documentation for AI">Copy for AI</button>
+                <button
+                  rubyCopyButton
+                  class="copy-ai"
+                  [value]="docs.forAI()"
+                  [disabled]="!docs.forAI()"
+                  announce="Copied documentation for AI">Copy for AI</button>
               }
             }
           </div>
@@ -173,7 +188,11 @@ function isEditable(target: EventTarget | null): boolean {
     </ruby-sidebar>
 
     <ng-template #wordmark>
-      <img src="favicon.png" width="20" height="20" alt="" />
+      <img
+        src="favicon.png"
+        width="20"
+        height="20"
+        alt="" />
       ruby-ui
     </ng-template>
 

@@ -1,31 +1,69 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyIcon, rubyCalendar, rubyExternalLink } from '@reazndev/ruby-ui/icons';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyHoverCard, RubyHoverCardTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-hover-card-page',
-  imports: [SC_KIT, RubyHoverCard, RubyHoverCardTrigger, RubyIcon],
+  imports: [SC_KIT, RubyHoverCard, RubyHoverCardTrigger, RubyIcon, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Hover card" lede="A preview that grows from a link or avatar while the pointer rests on it.">
       <sc-versions>
         <sc-version name="Arrow" label="arrow, default">
-          <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
+          <p class="line">Reviewed by <a
+            href="#"
+            class="mention"
+            (click)="$event.preventDefault()"
+            [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
         </sc-version>
         <sc-version name="Plain" label='[arrow]="false"'>
-          <p class="line">Read the <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
+          <p class="line">Read the <a
+            href="#"
+            class="mention"
+            (click)="$event.preventDefault()"
+            [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Placements">
         <div class="row">
           @for (side of sides; track side) {
-            <button class="avatar" [attr.aria-label]="reviewer.name + ', ' + side" [rubyHoverCardTrigger]="profile" [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
+            <button
+              class="avatar"
+              [attr.aria-label]="reviewer.name + ', ' + side"
+              [rubyHoverCardTrigger]="profile"
+              [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
           }
         </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ placement: placement(), arrow: arrow() }">
+        <div class="controls">
+          <label class="ctrl">Placement <ruby-select
+            [options]="placementOptions"
+            [value]="placement()"
+            (valueChange)="placement.set($event ?? 'bottom')"
+            aria-label="Placement" /></label>
+          <ruby-switch [(checked)]="arrow">Arrow</ruby-switch>
+        </div>
+        <p class="line">Reviewed by <a
+          href="#"
+          class="mention"
+          (click)="$event.preventDefault()"
+          [rubyHoverCardTrigger]="card"
+          [rubyHoverCardTriggerPlacement]="placement()">&#64;{{ reviewer.id }}</a> today.</p>
+        <ng-template #card>
+          <ruby-hover-card [arrow]="arrow()">
+            <p class="title">{{ reviewer.name }}</p>
+            <p class="muted">Design engineer</p>
+          </ruby-hover-card>
+        </ng-template>
       </sc-section>
     </sc-page>
 
@@ -69,6 +107,9 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 export class OvlHoverCardPage {
   protected readonly reviewer = REVIEWER;
   protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
+  protected readonly placement = signal<(typeof this.sides)[number] | 'bottom'>('bottom');
+  protected readonly arrow = signal(true);
+  protected readonly placementOptions = pickOptions(['top', 'right', 'bottom', 'left'] as const);
   protected readonly calendar = rubyCalendar;
   protected readonly external = rubyExternalLink;
 }

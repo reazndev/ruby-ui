@@ -101,7 +101,11 @@ const ALERTS: { status: RubyStatus; variant: RubyAlertVariant; heading: string; 
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (a of shown(); track a.key) {
-      <ruby-alert rubyInView [status]="a.status" [variant]="a.variant" [heading]="a.variant === 'block' ? a.heading : undefined">{{ a.text }}</ruby-alert>
+      <ruby-alert
+        rubyInView
+        [status]="a.status"
+        [variant]="a.variant"
+        [heading]="a.variant === 'block' ? a.heading : undefined">{{ a.text }}</ruby-alert>
     }
   `,
   styles: ":host { display: grid; justify-items: center; width: min(100%, 280px); } ruby-alert:not([data-variant='compact']) { width: 100%; }",
@@ -215,8 +219,16 @@ export class StatusDotPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (v of shown(); track v.key) {
-      <ruby-empty-state rubyInView [variant]="v.variant" [icon]="inbox" text="No issues yet">
-        <button rubyButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button>
+      <ruby-empty-state
+        rubyInView
+        [variant]="v.variant"
+        [icon]="inbox"
+        text="No issues yet">
+        <button
+          rubyButton
+          size="sm"
+          [variant]="v.variant === 'row' ? 'secondary' : 'primary'"
+          [icon]="plus">{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button>
       </ruby-empty-state>
     }
   `,

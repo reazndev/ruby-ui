@@ -31,7 +31,11 @@ function liveRegion() {
       <sc-section title="Announcer">
         <div class="row">
           <button rubyButton [icon]="bell" (click)="say('polite')">Polite</button>
-          <button rubyButton variant="primary" [icon]="alert" (click)="say('assertive')">Assertive</button>
+          <button
+            rubyButton
+            variant="primary"
+            [icon]="alert"
+            (click)="say('assertive')">Assertive</button>
         </div>
         <p class="read">
           <span class="key">Reads</span> {{ live.text() || '—' }}

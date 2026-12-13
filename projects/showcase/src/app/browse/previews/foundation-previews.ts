@@ -79,7 +79,11 @@ export class ColorsPreview {
   template: `
     <div class="levels">
       @for (t of tiles; track t.level; let i = $index) {
-        <span class="level" rubyShape [rubyLayer]="t.level" [class.on]="at() === i">{{ t.sign }}</span>
+        <span
+          class="level"
+          rubyShape
+          [rubyLayer]="t.level"
+          [class.on]="at() === i">{{ t.sign }}</span>
       }
     </div>
     <ruby-content-swap class="caption" [key]="at()" [direction]="1">{{ tiles[at()].name }}</ruby-content-swap>
@@ -124,11 +128,20 @@ export class LayersPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.wide]': 'wide()' },
   template: `
-    <div class="card" [rubyShape]="notch" [rubyShapeTarget]="corner" rubyLayer="-1">
+    <div
+      class="card"
+      [rubyShape]="notch"
+      [rubyShapeTarget]="corner"
+      rubyLayer="-1">
       <span class="label">Credits</span>
       <ruby-sliding-number class="num" [value]="wide() ? 12480 : 96" />
     </div>
-    <span #corner class="corner" rubyShape rubyLayer="1" rubyPaint="control"><ruby-icon [icon]="plus" /></span>
+    <span
+      #corner
+      class="corner"
+      rubyShape
+      rubyLayer="1"
+      rubyPaint="control"><ruby-icon [icon]="plus" /></span>
   `,
   styles: `
     :host { position: relative; display: block; width: 150px; transition: width var(--t-morph) var(--ease-io); }
@@ -168,9 +181,23 @@ export class ShapePreview {
   imports: [RubyShape, RubyLayer, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</span>
-    <span class="pill primary" rubyShape rubyInteractive rubyLayer="1" rubyPaint="primary">Publish</span>
-    <span class="pill field" rubyShape rubyInteractive rubyLayer="-1">Field</span>
+    <span
+      class="pill"
+      rubyShape
+      rubyInteractive
+      rubyLayer="1"
+      rubyPaint="control">Save</span>
+    <span
+      class="pill primary"
+      rubyShape
+      rubyInteractive
+      rubyLayer="1"
+      rubyPaint="primary">Publish</span>
+    <span
+      class="pill field"
+      rubyShape
+      rubyInteractive
+      rubyLayer="-1">Field</span>
   `,
   styles: `
     :host { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -201,7 +228,12 @@ export class InteractionsPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="track" rubyShape rubyLayer="-1">
-      <span class="thumb" [rubyIndicator]="items()[at()]" rubyShape rubyLayer="1" rubyPaint="control"></span>
+      <span
+        class="thumb"
+        [rubyIndicator]="items()[at()]"
+        rubyShape
+        rubyLayer="1"
+        rubyPaint="control"></span>
       @for (o of options; track o; let i = $index) {
         <span #item class="item" [class.on]="at() === i">{{ o }}</span>
       }
@@ -297,7 +329,11 @@ export class MotionPreview {
   template: `
     <div class="well" rubyShape rubyLayer="-1">
       <ruby-icon class="icon" [icon]="said().urgent ? alert : bell" />
-      <ruby-content-swap class="text" [key]="at()" axis="y" [direction]="1">{{ said().text }}</ruby-content-swap>
+      <ruby-content-swap
+        class="text"
+        [key]="at()"
+        axis="y"
+        [direction]="1">{{ said().text }}</ruby-content-swap>
       <ruby-badge [tone]="said().urgent ? 'danger' : 'neutral'">{{ said().urgent ? 'Assertive' : 'Polite' }}</ruby-badge>
     </div>
   `,

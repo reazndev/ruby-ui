@@ -14,7 +14,6 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import type { NgpPlacement } from 'ng-primitives/portal';
 import {
   NgpSelectDropdown,
   NgpSelectInput,
@@ -34,7 +33,7 @@ import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
 import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
-import { PICK_OFFSET, RubyPickFloat } from './pick-float';
+import { PICK_OFFSET, RubyPickFloat, RubyPickPlacement } from './pick-float';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -111,10 +110,21 @@ export type RubySelectLook = 'field' | 'quiet';
         @if (search()) {
           <ruby-field class="ruby-pick-search" rubySearch>
             <ruby-icon [icon]="searchIcon" />
-            <input rubyInput ngpSelectInput [id]="searchId" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
+            <input
+              rubyInput
+              ngpSelectInput
+              [id]="searchId"
+              [placeholder]="searchPlaceholder()"
+              [value]="query()"
+              (input)="filter($event)" />
             <button rubySearchClear></button>
           </ruby-field>
-          <ruby-option-list ngpSelectList [rubySkeleton]="loading()" [attr.aria-label]="host.getAttribute('aria-label')" [active]="state.activeDescendantManager.id()" (activate)="activate($event)">
+          <ruby-option-list
+            ngpSelectList
+            [rubySkeleton]="loading()"
+            [attr.aria-label]="host.getAttribute('aria-label')"
+            [active]="state.activeDescendantManager.id()"
+            (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ruby-option-list>
         } @else {
@@ -124,7 +134,11 @@ export type RubySelectLook = 'field' | 'quiet';
         }
         <ng-template #optionRows>
           @for (o of rows(); track o.value) {
-            <div class="ruby-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
+            <div
+              class="ruby-option"
+              ngpSelectOption
+              [ngpSelectOptionValue]="o.value"
+              [ngpSelectOptionDisabled]="!!o.disabled">
               <ruby-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
             </div>
           } @empty {
@@ -142,7 +156,8 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   readonly value = model<T | undefined>(undefined);
   /** How two values are matched, for object values that are not the same instance. */
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
-  readonly placement = input<NgpPlacement>('bottom-start');
+  /** Above or below the trigger (see RubyPickPlacement). */
+  readonly placement = input<RubyPickPlacement>('bottom-start');
   readonly openChange = output<boolean>();
   readonly look = input<RubySelectLook>('field');
   readonly placeholder = input(this.t.selectPlaceholder);

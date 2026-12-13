@@ -25,7 +25,11 @@ export type RubyMeterVariant = 'bar' | 'gauge';
         <path class="ruby-gauge-fill" d="M8 50 A42 42 0 0 1 92 50" pathLength="100" />
       </svg>
       @if (showValue()) {
-        <ruby-sliding-number class="ruby-meter-value" [value]="fraction()" [format]="percent" aria-hidden="true" />
+        <ruby-sliding-number
+          class="ruby-meter-value"
+          [value]="fraction()"
+          [format]="percent"
+          aria-hidden="true" />
       }
     } @else {
       <span class="ruby-meter-clip"><span class="ruby-meter-fill"></span></span>

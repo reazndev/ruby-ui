@@ -1,37 +1,17 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyOtp } from '@reazndev/ruby-ui/fields';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+
+const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map((value) => ({ value, label: String(value) }));
 
 @Component({
   selector: 'sc-field-otp-page',
-  imports: [FIELD_IMPORTS, RubyOtp, RubySegmented, RubySwitch, RubyToggle],
+  imports: [FIELD_IMPORTS, RubyOtp, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="OTP input" lede="Type or paste a code. A full code runs a mock check that rejects it.">
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-segmented [(value)]="length" aria-label="Length">
-            <button [rubyToggle]="4">4</button>
-            <button [rubyToggle]="6">6</button>
-            <button [rubyToggle]="8">8</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="grouped">Groups</ruby-switch>
-          <ruby-switch [(checked)]="invalid">Error</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <ruby-otp
-          [(value)]="code"
-          [length]="length()"
-          [group]="grouped() ? length() / 2 : 0"
-          [invalid]="invalid()"
-          [busy]="checking()"
-          [disabled]="disabled()"
-          (valueChange)="invalid.set(false)"
-          (complete)="check()"
-        />
-      </sc-section>
-
       <sc-section title="States">
         <div class="states">
           <div class="state">
@@ -42,38 +22,59 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             <span class="cap">Checking</span>
             <ruby-otp value="482913" busy aria-label="Code being checked" />
           </div>
-          <div class="state">
-            <span class="cap">Four letters</span>
-            <ruby-otp [length]="4" [group]="0" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
-          </div>
-          <div class="state">
-            <span class="cap">Disabled</span>
-            <ruby-otp value="12" disabled aria-label="Disabled code" />
-          </div>
         </div>
+      </sc-section>
+
+      <sc-section title="Four letters">
+        <ruby-otp
+          [length]="4"
+          [group]="0"
+          pattern="[A-Za-z0-9]"
+          placeholder="·"
+          aria-label="Room code" />
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <ruby-otp value="12" disabled aria-label="Disabled code" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ length: length(), group: group(), invalid: invalid(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Length <ruby-select
+            [options]="lengthOptions"
+            [value]="length()"
+            (valueChange)="length.set($event ?? 6)"
+            aria-label="Length" /></label>
+          <label class="ctrl">Group <ruby-select
+            [options]="groupOptions"
+            [value]="group()"
+            (valueChange)="group.set($event ?? 3)"
+            aria-label="Group" /></label>
+          <ruby-switch [(checked)]="invalid">Invalid</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-otp
+          [(value)]="code"
+          [length]="length()"
+          [group]="group()"
+          [invalid]="invalid()"
+          [disabled]="disabled()" />
       </sc-section>
     </sc-page>
   `,
   styles: [
     FIELD_STYLES,
-    `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }`,
+    `.ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }`,
     // A column holds a full six-cell code.
     `.states { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }`,
   ],
 })
 export class FieldOtpPage {
-  protected readonly code = signal('48');
+  protected readonly code = signal('');
   protected readonly length = signal(6);
-  protected readonly grouped = signal(true);
+  protected readonly group = signal(3);
   protected readonly invalid = signal(false);
   protected readonly disabled = signal(false);
-  protected readonly checking = signal(false);
-
-  protected check(): void {
-    this.checking.set(true);
-    setTimeout(() => {
-      this.checking.set(false);
-      this.invalid.set(true);
-    }, 1400);
-  }
+  protected readonly lengthOptions = numberOptions([4, 6, 8]);
+  protected readonly groupOptions = numberOptions([0, 2, 3, 4]);
 }

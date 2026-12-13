@@ -9,10 +9,19 @@ import { rubyArrowUpDown } from '@reazndev/ruby-ui/icons';
   imports: [RubyNumberField, RubyIconButton, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-number-field [aria-label]="'Amount in ' + from()" [(value)]="amount" [min]="0" [step]="0.01"
-      [format]="sourceFormat()" buttons="end" />
+    <ruby-number-field
+      [aria-label]="'Amount in ' + from()"
+      [(value)]="amount"
+      [min]="0"
+      [step]="0.01"
+      [format]="sourceFormat()"
+      buttons="end" />
     <div>
-      <button rubyIconButton [icon]="swapIcon" aria-label="Swap currencies" (click)="swap()"></button>
+      <button
+        rubyIconButton
+        [icon]="swapIcon"
+        aria-label="Swap currencies"
+        (click)="swap()"></button>
       <output [attr.aria-label]="'Amount in ' + to()">
         @if (converted() !== null) {
           <ruby-sliding-number [value]="converted()!" [format]="targetFormat()" />

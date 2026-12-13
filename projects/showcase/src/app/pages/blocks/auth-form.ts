@@ -69,13 +69,21 @@ export interface ScAuthDetails {
 
       <div class="sc-auth-main" rubyAnimateHeight>
         @if (step() === 'details') {
-          <ruby-segmented class="sc-auth-mode" [disabled]="pending()" [(value)]="mode" aria-label="Account">
+          <ruby-segmented
+            class="sc-auth-mode"
+            [disabled]="pending()"
+            [(value)]="mode"
+            aria-label="Account">
             <button rubyToggle="sign-in">Sign in</button>
             <button rubyToggle="sign-up">Sign up</button>
           </ruby-segmented>
         }
 
-        <ruby-content-swap class="sc-auth-steps" [key]="step()" [direction]="direction()" distance="40px">
+        <ruby-content-swap
+          class="sc-auth-steps"
+          [key]="step()"
+          [direction]="direction()"
+          distance="40px">
           <h2 class="sc-auth-title">{{ title() }}</h2>
           @if (step() === 'details') {
             <form class="app-auth-form" (submit)="submitDetails($event)">
@@ -86,7 +94,12 @@ export interface ScAuthDetails {
                     <label rubyLabel>Name</label>
                     <ruby-field>
                       <ruby-icon [icon]="icons.user" />
-                      <input rubyInput autocomplete="name" [readOnly]="pending()" [value]="name()" (input)="name.set($any($event.target).value)" />
+                      <input
+                        rubyInput
+                        autocomplete="name"
+                        [readOnly]="pending()"
+                        [value]="name()"
+                        (input)="name.set($any($event.target).value)" />
                     </ruby-field>
                   </ruby-form-field>
                 }
@@ -107,17 +120,46 @@ export interface ScAuthDetails {
                   />
                 </ruby-field>
               </ruby-form-field>
-              <button rubyButton variant="primary" type="submit" [loading]="pending()" [disabled]="!canContinue()">Continue</button>
+              <button
+                rubyButton
+                variant="primary"
+                type="submit"
+                [loading]="pending()"
+                [disabled]="!canContinue()">Continue</button>
             </form>
           } @else {
             <form class="app-auth-form" (submit)="submitCode($event)">
               <p class="sc-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
-              <ruby-otp [busy]="pending()" [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
+              <ruby-otp
+                [busy]="pending()"
+                [(value)]="code"
+                [length]="codeLength()"
+                [invalid]="!!error()"
+                (complete)="submitCode()"
+                aria-label="Code" />
               <div class="sc-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ lastError() }}</p></div>
-              <button rubyButton variant="primary" type="submit" [loading]="pending()" [disabled]="code().length < codeLength()">Verify</button>
+              <button
+                rubyButton
+                variant="primary"
+                type="submit"
+                [loading]="pending()"
+                [disabled]="code().length < codeLength()">Verify</button>
               <div class="sc-auth-alt">
-                <button rubyButton variant="ghost" size="sm" type="button" [disabled]="pending()" [icon]="icons.back" (click)="step.set('details')">Use another email</button>
-                <button rubyButton variant="ghost" size="sm" type="button" [disabled]="pending()" (click)="resend()">Resend code</button>
+                <button
+                  rubyButton
+                  variant="ghost"
+                  size="sm"
+                  type="button"
+                  [disabled]="pending()"
+                  [icon]="icons.back"
+                  (click)="step.set('details')">Use another email</button>
+                <button
+                  rubyButton
+                  variant="ghost"
+                  size="sm"
+                  type="button"
+                  [disabled]="pending()"
+                  (click)="resend()">Resend code</button>
               </div>
             </form>
           }

@@ -8,49 +8,140 @@ import {
   RubyDonutChart,
   RubyLineChart,
 } from '@reazndev/ruby-ui/charts';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/chart-data';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-chart-states-page',
-  imports: [SC_KIT, RubyAreaChart, RubyBarChart, RubyButton, RubyCard, RubyDonutChart, RubyLineChart, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyAreaChart, RubyBarChart, RubyButton, RubyCard, RubyDonutChart, RubyLineChart, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Chart states and mini" lede="Loading, empty and error, and the sparkline size.">
-      <ruby-segmented class="pick" [value]="state()" (valueChange)="state.set($event ?? 'loading')" aria-label="State">
-        @for (s of states; track s.id) {
-          <button [rubyToggle]="s.id">{{ s.label }}</button>
-        }
-      </ruby-segmented>
-      <div class="grid">
-        <ruby-card class="card">
-          <span class="title">Requests</span>
-          <ruby-line-chart [state]="state()" [labels]="days" [series]="shown(line)" aria-label="Requests per day">
-            <button rubyButton size="sm" variant="secondary" [icon]="retry" (click)="state.set('ready')">Retry</button>
+      <sc-section title="Loading">
+        <div class="grid">
+          <ruby-card class="card">
+            <span class="title">Requests</span>
+          <ruby-line-chart
+            state="loading"
+            [labels]="days"
+            [series]="loadingLine"
+            aria-label="Requests per day" />
+          </ruby-card>
+          <ruby-card class="card">
+            <span class="title">Sessions</span>
+          <ruby-bar-chart
+            state="loading"
+            [labels]="weekdays"
+            [series]="loadingBars"
+            aria-label="Sessions per weekday" />
+          </ruby-card>
+          <ruby-card class="card">
+            <span class="title">Tokens by model</span>
+          <ruby-donut-chart
+            state="loading"
+            [slices]="pendingSlices"
+            label="Tokens"
+            aria-label="Tokens by model" />
+          </ruby-card>
+        </div>
+      </sc-section>
+
+      <sc-section title="Empty">
+        <div class="grid">
+          <ruby-card class="card">
+            <span class="title">Requests</span>
+          <ruby-line-chart
+            state="empty"
+            [labels]="days"
+            [series]="[]"
+            aria-label="Requests per day" />
+          </ruby-card>
+          <ruby-card class="card">
+            <span class="title">Sessions</span>
+          <ruby-bar-chart
+            state="empty"
+            [labels]="weekdays"
+            [series]="[]"
+            aria-label="Sessions per weekday" />
+          </ruby-card>
+          <ruby-card class="card">
+            <span class="title">Tokens by model</span>
+          <ruby-donut-chart
+            state="empty"
+            [slices]="[]"
+            label="Tokens"
+            aria-label="Tokens by model" />
+          </ruby-card>
+        </div>
+      </sc-section>
+
+      <sc-section title="Error">
+        <div class="grid">
+          <ruby-card class="card">
+            <span class="title">Requests</span>
+          <ruby-line-chart
+            state="error"
+            [labels]="days"
+            [series]="[]"
+            aria-label="Requests per day">
+            <button
+              rubyButton
+              size="sm"
+              variant="secondary"
+              [icon]="retry">Retry</button>
           </ruby-line-chart>
-        </ruby-card>
-        <ruby-card class="card">
-          <span class="title">Sessions</span>
-          <ruby-bar-chart [state]="state()" [labels]="weekdays" [series]="shown(bars)" aria-label="Sessions per weekday">
-            <button rubyButton size="sm" variant="secondary" [icon]="retry" (click)="state.set('ready')">Retry</button>
+          </ruby-card>
+          <ruby-card class="card">
+            <span class="title">Sessions</span>
+          <ruby-bar-chart
+            state="error"
+            [labels]="weekdays"
+            [series]="[]"
+            aria-label="Sessions per weekday">
+            <button
+              rubyButton
+              size="sm"
+              variant="secondary"
+              [icon]="retry">Retry</button>
           </ruby-bar-chart>
-        </ruby-card>
-        <ruby-card class="card">
-          <span class="title">Tokens by model</span>
-          <ruby-donut-chart [state]="state()" [slices]="state() === 'loading' ? pendingSlices : state() === 'empty' ? [] : slices" label="Tokens" aria-label="Tokens by model">
-            <button rubyButton size="sm" variant="secondary" [icon]="retry" (click)="state.set('ready')">Retry</button>
+          </ruby-card>
+          <ruby-card class="card">
+            <span class="title">Tokens by model</span>
+          <ruby-donut-chart
+            state="error"
+            [slices]="[]"
+            label="Tokens"
+            aria-label="Tokens by model">
+            <button
+              rubyButton
+              size="sm"
+              variant="secondary"
+              [icon]="retry">Retry</button>
           </ruby-donut-chart>
-        </ruby-card>
-      </div>
+          </ruby-card>
+        </div>
+      </sc-section>
 
       <sc-section title="Refetch keeps the frame">
         <ruby-card class="card wide">
           <span class="title">Tokens by model</span>
-          <ruby-area-chart [state]="refetching() ? 'loading' : 'ready'" [labels]="days" [series]="area" [format]="compact" aria-label="Tokens per day by model" />
-          <button rubyButton class="refetch" size="sm" variant="secondary" [icon]="retry" (click)="refetch()">Refetch</button>
+          <ruby-area-chart
+            [state]="refetching() ? 'loading' : 'ready'"
+            [labels]="days"
+            [series]="area"
+            [format]="compact"
+            aria-label="Tokens per day by model" />
+          <button
+            rubyButton
+            class="refetch"
+            size="sm"
+            variant="secondary"
+            [icon]="retry"
+            (click)="refetch()">Refetch</button>
         </ruby-card>
       </sc-section>
 
@@ -62,27 +153,60 @@ import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/char
               <span class="value">{{ s.value }}</span>
               @switch (s.kind) {
                 @case ('line') {
-                  <ruby-line-chart mini [labels]="days" [series]="s.series" [aria-label]="s.label + ' trend'" />
+                  <ruby-line-chart
+                    mini
+                    [labels]="days"
+                    [series]="s.series"
+                    [aria-label]="s.label + ' trend'" />
                 }
                 @case ('area') {
-                  <ruby-area-chart mini [labels]="days" [series]="s.series" [aria-label]="s.label + ' trend'" />
+                  <ruby-area-chart
+                    mini
+                    [labels]="days"
+                    [series]="s.series"
+                    [aria-label]="s.label + ' trend'" />
                 }
                 @case ('bar') {
-                  <ruby-bar-chart mini [labels]="weekdays" [series]="s.series" [aria-label]="s.label + ' per weekday'" />
+                  <ruby-bar-chart
+                    mini
+                    [labels]="weekdays"
+                    [series]="s.series"
+                    [aria-label]="s.label + ' per weekday'" />
                 }
                 @case ('donut') {
-                  <ruby-donut-chart mini [slices]="slices" style="width: 32px" [aria-label]="s.label" />
+                  <ruby-donut-chart
+                    mini
+                    [slices]="slices"
+                    style="width: 32px"
+                    [aria-label]="s.label" />
                 }
               }
             </div>
           }
         </ruby-card>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ state: state() }">
+        <div class="controls">
+          <label class="ctrl">State <ruby-select
+            [options]="stateOptions"
+            [value]="state()"
+            (valueChange)="state.set($event ?? 'ready')"
+            aria-label="State" /></label>
+        </div>
+        <ruby-card class="card wide">
+          <span class="title">Requests</span>
+          <ruby-line-chart
+            [state]="state()"
+            [labels]="days"
+            [series]="line"
+            aria-label="Requests per day" />
+        </ruby-card>
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .pick { align-self: flex-start; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+    .grid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .card { display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; min-width: 0; }
     .wide { width: 100%; max-width: 720px; }
     .title { color: var(--fg-2); font-size: 13px; }
@@ -97,21 +221,11 @@ import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/char
 export class ChartStatesPage {
   protected readonly retry = rubyRefreshCw;
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
-  protected readonly states: { id: RubyChartState; label: string }[] = [
-    { id: 'loading', label: 'Loading' },
-    { id: 'empty', label: 'Empty' },
-    { id: 'error', label: 'Error' },
-    { id: 'ready', label: 'Ready' },
-  ];
-  protected readonly state = signal<RubyChartState>('loading');
-  /**
-   * The first load knows the series' names but no values yet, so the legend draws as bones; an
-   * empty result has neither.
-   */
-  protected shown(series: RubyChartSeries[]): RubyChartSeries[] {
-    const state = this.state();
-    return state === 'empty' ? [] : state === 'loading' ? series.map((s) => ({ ...s, values: [] })) : series;
-  }
+  protected readonly state = signal<RubyChartState>('ready');
+  protected readonly stateOptions = pickOptions<RubyChartState>(['ready', 'loading', 'empty', 'error']);
+  /** The first load knows the series' names but no values yet, so the legend draws as bones. */
+  protected readonly loadingLine = requests(30).map((s) => ({ ...s, values: [] }));
+  protected readonly loadingBars: RubyChartSeries[] = [{ name: 'Sessions', values: [] }];
   protected readonly refetching = signal(false);
   protected readonly days = dayLabels(30);
   protected readonly weekdays = WEEKDAYS;

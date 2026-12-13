@@ -1,5 +1,6 @@
 export { commandScore } from './command-score';
 export { type RubyPickOption, rankOptions } from './option';
+export { type RubyPickPlacement } from './pick-float';
 export * from './option-list';
 export * from './listbox';
 export * from './select';

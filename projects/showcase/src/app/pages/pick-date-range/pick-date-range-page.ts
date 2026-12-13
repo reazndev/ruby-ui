@@ -1,15 +1,16 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyDateRangePicker, RubyDateRangePickerLook } from '@reazndev/ruby-ui/pickers';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyDateRangePicker, RubyDateRangePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 const today = new Date();
 const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
 
 @Component({
   selector: 'sc-pick-date-range-page',
-  imports: [SC_KIT, RubyDateRangePicker, DatePipe, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyDateRangePicker, DatePipe, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Date range picker" lede="Pick a start, then an end. The band follows the pointer.">
@@ -22,39 +23,74 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
         </sc-version>
         <sc-version name="field" label="Field">
           <div class="col">
-            <ruby-date-range-picker look="field" [(start)]="b1" [(end)]="b2" aria-label="Dates" />
+            <ruby-date-range-picker
+              look="field"
+              [(start)]="b1"
+              [(end)]="b2"
+              aria-label="Dates" />
             <p class="note">{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p>
           </div>
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
+      <sc-section title="Week starts on Sunday">
+        <ruby-date-range-picker
+          [firstDayOfWeek]="7"
+          [(start)]="d1"
+          [(end)]="d2"
+          aria-label="Dates" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay() }">
         <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'presets')" aria-label="Look">
-            <button rubyToggle="presets">Presets</button>
-            <button rubyToggle="field">Field</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on">
-            <button [rubyToggle]="1">Monday</button>
-            <button [rubyToggle]="7">Sunday</button>
-          </ruby-segmented>
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="aligns"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'start')"
+            aria-label="Align" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'presets')"
+            aria-label="Look" /></label>
+          <label class="ctrl">First day <ruby-select
+            [options]="dayOptions"
+            [value]="firstDay()"
+            (valueChange)="firstDay.set($event ?? 1)"
+            aria-label="Week starts on" /></label>
         </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-date-range-picker [look]="look()" [firstDayOfWeek]="firstDay()" [(start)]="c1" [(end)]="c2" aria-label="Dates" />
-          </div>
-        </div>
+        <ruby-date-range-picker
+          [placement]="placement()"
+          [look]="look()"
+          [firstDayOfWeek]="firstDay()"
+          [(start)]="c1"
+          [(end)]="c2"
+          aria-label="Dates" />
       </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickDateRangePage {
+  protected readonly sides = SIDE_OPTIONS;
+  protected readonly side = signal<ScSide>('bottom');
+  protected readonly aligns = ALIGN_OPTIONS;
+  protected readonly align = signal<ScAlign>('start');
+  protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly a1 = signal<Date | undefined>(undefined);
   protected readonly a2 = signal<Date | undefined>(undefined);
   protected readonly b1 = signal<Date | undefined>(day(-2));
   protected readonly b2 = signal<Date | undefined>(day(9));
 
+  protected readonly d1 = signal<Date | undefined>(undefined);
+  protected readonly d2 = signal<Date | undefined>(undefined);
+  protected readonly lookOptions = pickOptions<RubyDateRangePickerLook>(['presets', 'field']);
+  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
   protected readonly c1 = signal<Date | undefined>(undefined);
   protected readonly c2 = signal<Date | undefined>(undefined);
   protected readonly look = signal<RubyDateRangePickerLook>('presets');

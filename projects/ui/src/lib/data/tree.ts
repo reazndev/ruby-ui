@@ -39,7 +39,11 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-tree', '[attr.aria-label]': 'null' },
   template: `
-    <cdk-tree #tree [dataSource]="roots()" [childrenAccessor]="childrenOf" [attr.aria-label]="label()">
+    <cdk-tree
+      #tree
+      [dataSource]="roots()"
+      [childrenAccessor]="childrenOf"
+      [attr.aria-label]="label()">
       <cdk-nested-tree-node
         *cdkTreeNodeDef="let node"
         class="ruby-tree-node"
@@ -64,7 +68,11 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
           }
         </div>
         @if (expandable(node)) {
-          <div class="ruby-tree-group" role="group" [attr.data-open]="isOpen(node) ? '' : null" [attr.inert]="isOpen(node) ? null : ''">
+          <div
+            class="ruby-tree-group"
+            role="group"
+            [attr.data-open]="isOpen(node) ? '' : null"
+            [attr.inert]="isOpen(node) ? null : ''">
             <div class="ruby-tree-group-inner"><ng-container cdkTreeNodeOutlet /></div>
           </div>
         }

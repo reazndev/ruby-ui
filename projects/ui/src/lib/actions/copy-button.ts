@@ -51,7 +51,11 @@ const COPIED_MS = 1600;
   },
   template: `
     <span rubyButtonBody [icon]="copied() ? check : copyIcon" morph="spring">
-      <ruby-content-swap class="ruby-copy-label" [key]="copied()" axis="y" [direction]="copied() ? 1 : -1">
+      <ruby-content-swap
+        class="ruby-copy-label"
+        [key]="copied()"
+        axis="y"
+        [direction]="copied() ? 1 : -1">
         <span #text class="ruby-btn-label" [hidden]="copied()"><ng-content /></span>
         @if (copied()) {
           <span class="ruby-btn-label">{{ copiedLabel() }}</span>

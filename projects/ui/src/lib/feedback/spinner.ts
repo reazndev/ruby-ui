@@ -22,13 +22,26 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
     @if (motion.instant()) {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         @for (d of still; track $index) {
-          <circle [attr.cx]="d.x" [attr.cy]="d.y" r="1.9" [attr.opacity]="d.o" />
+          <circle
+            [attr.cx]="d.x"
+            [attr.cy]="d.y"
+            r="1.9"
+            [attr.opacity]="d.o" />
         }
       </svg>
     } @else {
       <svg viewBox="0 0 24 24" aria-hidden="true" class="arc">
-        <circle class="track" cx="12" cy="12" r="9" />
-        <circle class="head" cx="12" cy="12" r="9" pathLength="100" />
+        <circle
+          class="track"
+          cx="12"
+          cy="12"
+          r="9" />
+        <circle
+          class="head"
+          cx="12"
+          cy="12"
+          r="9"
+          pathLength="100" />
       </svg>
     }
   `,

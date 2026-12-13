@@ -232,7 +232,11 @@ export type RubySidebarScroll = 'panel' | 'page';
   template: `
     <div class="ruby-side-frame">
       @if (drawer()) {
-        <div class="ruby-side-scrim" aria-hidden="true" [style.opacity]="scrimShown()" (click)="setOpen(false)"></div>
+        <div
+          class="ruby-side-scrim"
+          aria-hidden="true"
+          [style.opacity]="scrimShown()"
+          (click)="setOpen(false)"></div>
       }
       <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- swipe-to-close gesture; Escape and the links cover the keyboard -->
       <aside
@@ -249,9 +253,24 @@ export type RubySidebarScroll = 'panel' | 'page';
         <div class="ruby-side-top">
           <ng-content select="[rubySidebarHeader]" />
           @if (drawer()) {
-            <button rubyIconButton round size="lg" class="ruby-side-toggle" [icon]="close" [aria-label]="labels.closeNavigation" (click)="setOpen(false)"></button>
+            <button
+              rubyIconButton
+              round
+              size="lg"
+              class="ruby-side-toggle"
+              [icon]="close"
+              [aria-label]="labels.closeNavigation"
+              (click)="setOpen(false)"></button>
           } @else if (collapsible() && !forcedRail()) {
-            <button rubyIconButton round size="sm" class="ruby-side-toggle" [icon]="panel" [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())"></button>
+            <button
+              rubyIconButton
+              round
+              size="sm"
+              class="ruby-side-toggle"
+              [icon]="panel"
+              [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar"
+              [attr.aria-expanded]="!collapsed()"
+              (click)="collapsed.set(!collapsed())"></button>
           }
         </div>
         <ng-content select="[rubySidebarTop]" />
@@ -279,7 +298,11 @@ export type RubySidebarScroll = 'panel' | 'page';
       </aside>
       <div class="ruby-side-main" rubyShape>
         <ng-content select="[rubySidebarBar]" />
-        <div #scroller class="ruby-side-scroll" rubyScrollFade="y" [rubyScrollFadeMask]="panelScroll()">
+        <div
+          #scroller
+          class="ruby-side-scroll"
+          rubyScrollFade="y"
+          [rubyScrollFadeMask]="panelScroll()">
           <ng-content select="[rubySidebarMain]" />
         </div>
       </div>

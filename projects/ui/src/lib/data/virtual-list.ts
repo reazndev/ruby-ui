@@ -43,7 +43,11 @@ export class RubyVirtualItem<T = unknown> {
   host: { class: 'ruby-vlist', '[attr.data-look]': 'look()', '[style.--row-h.px]': 'itemSize()' },
   template: `
     @if (look() === 'well') {
-      <span class="ruby-vlist-well" rubyShape rubyLayer="-1" aria-hidden="true"></span>
+      <span
+        class="ruby-vlist-well"
+        rubyShape
+        rubyLayer="-1"
+        aria-hidden="true"></span>
     }
     @if (sampling()) {
       <div class="ruby-vlist-viewport">

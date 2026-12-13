@@ -1,28 +1,22 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyIcon, rubyBox, rubyCode, rubyFileText, rubyGlobe, rubyLayers, rubyMessageCircle, rubySparkles, rubyUsers, rubyZap } from '@reazndev/ruby-ui/icons';
 import { RubyNavMenuImports, RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-nav-menu-page',
-  imports: [SC_KIT, RubyNavMenuImports, RubyIcon, RubySegmented, RubySwitch, RubyToggle],
+  imports: [SC_KIT, RubyNavMenuImports, RubyIcon, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Navigation menu" lede="One panel slides and resizes between triggers.">
-      <div class="controls">
-        <ruby-switch [(checked)]="disableCompany">Disable Company</ruby-switch>
-        <ruby-segmented [value]="open() ?? 'none'" (valueChange)="open.set($event === 'none' ? null : ($event ?? null))" aria-label="Open from code">
-          <button rubyToggle="none">Closed</button>
-          <button rubyToggle="Products">Products</button>
-          <button rubyToggle="Docs">Docs</button>
-        </ruby-segmented>
-      </div>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
             <div class="bar">
-              <ruby-nav-menu [variant]="v.variant" [value]="v.variant === 'slide' ? open() : null" (valueChange)="v.variant === 'slide' && open.set($event)" aria-label="Main">
+              <ruby-nav-menu [variant]="v.variant" aria-label="Main">
                 <ruby-nav-item label="Products">
                   <ng-template rubyNavContent>
                     <div class="grid">
@@ -44,7 +38,7 @@ import { SC_KIT } from '../../kit/kit';
                     </div>
                   </ng-template>
                 </ruby-nav-item>
-                <ruby-nav-item label="Company" [disabled]="disableCompany()">
+                <ruby-nav-item label="Company">
                   <ng-template rubyNavContent>
                     <div class="col">
                       <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
@@ -58,10 +52,92 @@ import { SC_KIT } from '../../kit/kit';
           </sc-version>
         }
       </sc-versions>
+
+      <sc-section title="Disabled item">
+          <div class="bar">
+            <ruby-nav-menu aria-label="Main">
+              <ruby-nav-item label="Products">
+                <ng-template rubyNavContent>
+                  <div class="grid">
+                    @for (p of products; track p.title) {
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()">
+                        <span class="badge"><ruby-icon [icon]="p.icon" /></span>
+                        <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                      </a>
+                    }
+                  </div>
+                </ng-template>
+              </ruby-nav-item>
+              <ruby-nav-item label="Docs">
+                <ng-template rubyNavContent>
+                  <div class="col">
+                    @for (d of docs; track d.title) {
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
+                    }
+                  </div>
+                </ng-template>
+              </ruby-nav-item>
+              <ruby-nav-item label="Company" disabled>
+                <ng-template rubyNavContent>
+                  <div class="col">
+                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
+                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
+                  </div>
+                </ng-template>
+              </ruby-nav-item>
+              <ruby-nav-item label="Pricing" href="#" />
+            </ruby-nav-menu>
+          </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ variant: variant(), disableCompany: disableCompany() }">
+        <div class="controls">
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'slide')"
+            aria-label="Variant" /></label>
+          <ruby-switch [(checked)]="disableCompany">Disable Company</ruby-switch>
+        </div>
+          <div class="bar">
+            <ruby-nav-menu [variant]="variant()" aria-label="Main">
+              <ruby-nav-item label="Products">
+                <ng-template rubyNavContent>
+                  <div class="grid">
+                    @for (p of products; track p.title) {
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()">
+                        <span class="badge"><ruby-icon [icon]="p.icon" /></span>
+                        <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                      </a>
+                    }
+                  </div>
+                </ng-template>
+              </ruby-nav-item>
+              <ruby-nav-item label="Docs">
+                <ng-template rubyNavContent>
+                  <div class="col">
+                    @for (d of docs; track d.title) {
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
+                    }
+                  </div>
+                </ng-template>
+              </ruby-nav-item>
+              <ruby-nav-item label="Company" [disabled]="disableCompany()">
+                <ng-template rubyNavContent>
+                  <div class="col">
+                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
+                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
+                  </div>
+                </ng-template>
+              </ruby-nav-item>
+              <ruby-nav-item label="Pricing" href="#" />
+            </ruby-nav-menu>
+          </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
     .bar { align-self: flex-start; display: flex; justify-content: center; width: 100%; padding-bottom: 220px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 2px; }
     .col { display: grid; gap: 2px; min-width: 180px; }
@@ -77,8 +153,8 @@ export class NavMenuPage {
   protected readonly rubyUsers = rubyUsers;
   protected readonly rubyGlobe = rubyGlobe;
   protected readonly disableCompany = signal(false);
-  /** The sliding menu's open item, also set from the control above it. */
-  protected readonly open = signal<string | null>(null);
+  protected readonly variant = signal<RubyNavMenuVariant>('slide');
+  protected readonly variantOptions = pickOptions<RubyNavMenuVariant>(['slide', 'morph']);
   protected readonly versions: { name: string; label: string; variant: RubyNavMenuVariant }[] = [
     { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
     { name: 'morph', label: 'Morphing join', variant: 'morph' },

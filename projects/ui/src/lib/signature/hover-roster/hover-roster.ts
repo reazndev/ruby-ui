@@ -88,7 +88,13 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           (focus)="focused.set(i)"
           (click)="picked.emit(p)"
         >
-          <span #face class="face" [rubyShape]="biteKind()" [rubyShapeTarget]="biteOf(i)" [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
+          <span
+            #face
+            class="face"
+            [rubyShape]="biteKind()"
+            [rubyShapeTarget]="biteOf(i)"
+            [style.--face]="'var(--' + hue(p, i) + '-700)'"
+            [style.color]="'var(--' + hue(p, i) + '-on)'">
             @if (p.image) {
               <img rubyShapeClip [src]="p.image" alt="" />
             } @else {
@@ -98,12 +104,24 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
         </button>
       }
       @if (more()) {
-        <span #item class="item more" role="img" [attr.aria-label]="moreName()" [attr.data-i]="shown().length" [attr.data-active]="active() === shown().length ? '' : null" [style.--i]="shown().length">
+        <span
+          #item
+          class="item more"
+          role="img"
+          [attr.aria-label]="moreName()"
+          [attr.data-i]="shown().length"
+          [attr.data-active]="active() === shown().length ? '' : null"
+          [style.--i]="shown().length">
           <span #face class="face" [rubyShape]="biteKind()">+{{ more() }}</span>
         </span>
       }
       @if (variant() === 'stack') {
-        <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
+        <span
+          #tip
+          class="tip-anchor"
+          aria-hidden="true"
+          [attr.data-on]="active() !== null ? '' : null"
+          [style.--at]="tipAt()">
           <span class="tip" rubyShape data-layer="1">
             <ruby-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ruby-content-swap>
           </span>
@@ -111,9 +129,21 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       }
     </div>
     @if (variant() === 'display') {
-      <ruby-letter-roll class="name" rubySkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" [rubyAutoFit]="name()" [rubyAutoFitMax]="60" />
+      <ruby-letter-roll
+        class="name"
+        rubySkeletonSkip
+        [class.idle]="active() === null"
+        [text]="name()"
+        [direction]="direction()"
+        [rubyAutoFit]="name()"
+        [rubyAutoFitMax]="60" />
     } @else if (variant() === 'tray') {
-      <ruby-letter-roll class="name" rubySkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
+      <ruby-letter-roll
+        class="name"
+        rubySkeletonSkip
+        [class.idle]="active() === null"
+        [text]="name()"
+        [direction]="direction()" />
     }
   `,
   styleUrl: './hover-roster.scss',

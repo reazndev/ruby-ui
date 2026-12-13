@@ -52,7 +52,11 @@ export type RubyChipVariant = 'sunken' | 'tint';
     <ng-content select="[rubyLead]" />
     <span class="ruby-chip-label ruby-truncate ruby-control-label"><ng-content /></span>
     @if (removable()) {
-      <button type="button" class="ruby-chip-x ruby-touch" [attr.aria-label]="removeLabel()" (click)="remove()">
+      <button
+        type="button"
+        class="ruby-chip-x ruby-touch"
+        [attr.aria-label]="removeLabel()"
+        (click)="remove()">
         <ruby-icon [icon]="x" />
       </button>
     }

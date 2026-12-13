@@ -16,7 +16,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <label rubyLabel>Email</label>
         <ruby-field>
           <ruby-icon [icon]="rubyAtSign" />
-          <input rubyInput type="email" formControlName="email" placeholder="you@company.com" />
+          <input
+            rubyInput
+            type="email"
+            formControlName="email"
+            placeholder="you@company.com" />
         </ruby-field>
         <p rubyDescription>For sign-in only.</p>
         <p rubyError="required">Enter your email.</p>
@@ -65,7 +69,11 @@ export class SignupDemo {
             <label rubyLabel>Work email</label>
             <ruby-field>
               <ruby-icon [icon]="rubyAtSign" />
-              <input rubyInput type="email" [formField]="profile.email" placeholder="you@company.com" />
+              <input
+                rubyInput
+                type="email"
+                [formField]="profile.email"
+                placeholder="you@company.com" />
             </ruby-field>
             <p rubyDescription>Signal forms bind with [formField].</p>
             <p rubyError="required">Enter your email.</p>

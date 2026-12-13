@@ -25,12 +25,21 @@ import {
   imports: [RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="stack" [rubyShape]="group" [rubyShapeTargets]="[a, b, c]" rubyLayer="-1">
+    <div
+      class="stack"
+      [rubyShape]="group"
+      [rubyShapeTargets]="[a, b, c]"
+      rubyLayer="-1">
       <div #a class="part">Wide</div>
       <div #b class="part narrow">Step</div>
       <div #c class="part split">Apart</div>
     </div>
-    <div class="row" [rubyShape]="group" [rubyShapeTargets]="[d, e, f]" rubyLayer="1" rubyPaint="control">
+    <div
+      class="row"
+      [rubyShape]="group"
+      [rubyShapeTargets]="[d, e, f]"
+      rubyLayer="1"
+      rubyPaint="control">
       <span #d class="seg">Day</span>
       <span #e class="seg">Week</span>
       <span #f class="seg">Month</span>
@@ -56,7 +65,12 @@ export class GroupDemo {
   imports: [RubyShape, RubyLayer, RubyInteractive, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="pair" [rubyShape]="bridge" [rubyShapeTargets]="[top, bottom]" rubyLayer="-1" #shape="rubyShape">
+    <div
+      class="pair"
+      [rubyShape]="bridge"
+      [rubyShapeTargets]="[top, bottom]"
+      rubyLayer="-1"
+      #shape="rubyShape">
       <div #top class="card"><span>From</span><b>1,250</b></div>
       <div #bottom class="card"><span>To</span><b>0.42</b></div>
     </div>
@@ -100,17 +114,43 @@ export class BridgeDemo {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="swap">
-      <div class="card" [rubyShape]="notch" [rubyShapeTarget]="swap" rubyLayer="-1"><span>Pay</span><b>1,250</b></div>
-      <div class="card" [rubyShape]="notch" [rubyShapeTarget]="swap" rubyLayer="-1"><span>Get</span><b>0.42</b></div>
-      <button #swap class="swap-btn" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Swap">
+      <div
+        class="card"
+        [rubyShape]="notch"
+        [rubyShapeTarget]="swap"
+        rubyLayer="-1"><span>Pay</span><b>1,250</b></div>
+      <div
+        class="card"
+        [rubyShape]="notch"
+        [rubyShapeTarget]="swap"
+        rubyLayer="-1"><span>Get</span><b>0.42</b></div>
+      <button
+        #swap
+        class="swap-btn"
+        rubyShape
+        rubyInteractive
+        rubyLayer="1"
+        rubyPaint="control"
+        aria-label="Swap">
         <ruby-icon [icon]="arrows" />
       </button>
     </div>
     <div class="dock">
-      <nav class="bar" [rubyShape]="notch" [rubyShapeTarget]="add" rubyLayer="-1">
+      <nav
+        class="bar"
+        [rubyShape]="notch"
+        [rubyShapeTarget]="add"
+        rubyLayer="-1">
         <ruby-icon [icon]="home" /><ruby-icon [icon]="search" /><span></span><ruby-icon [icon]="bell" /><ruby-icon [icon]="user" />
       </nav>
-      <button #add class="add" rubyShape rubyInteractive rubyLayer="1" rubyPaint="primary" aria-label="New">
+      <button
+        #add
+        class="add"
+        rubyShape
+        rubyInteractive
+        rubyLayer="1"
+        rubyPaint="primary"
+        aria-label="New">
         <ruby-icon [icon]="plus" />
       </button>
     </div>

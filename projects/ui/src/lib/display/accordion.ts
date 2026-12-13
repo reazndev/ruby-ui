@@ -156,7 +156,11 @@ export class RubyAccordion {
   host: { class: 'ruby-accordion-item' },
   template: `
     @if (look() === 'tray') {
-      <div #card class="ruby-accordion-card" rubyShape rubyLayer="-1"></div>
+      <div
+        #card
+        class="ruby-accordion-card"
+        rubyShape
+        rubyLayer="-1"></div>
     }
     <div class="ruby-accordion-head" role="heading" [attr.aria-level]="level()">
       <button class="ruby-accordion-trigger" ngpAccordionTrigger rubyShape>
@@ -164,7 +168,11 @@ export class RubyAccordion {
           <ruby-icon class="ruby-accordion-lead" [icon]="icon" />
         }
         <span class="ruby-accordion-title">{{ title() }}</span>
-        <ruby-icon #chevron class="ruby-accordion-chevron" [icon]="look() === 'compact' && open() ? minus : down" morph="spring" />
+        <ruby-icon
+          #chevron
+          class="ruby-accordion-chevron"
+          [icon]="look() === 'compact' && open() ? minus : down"
+          morph="spring" />
       </button>
     </div>
     <div #content class="ruby-accordion-content" ngpAccordionContent>

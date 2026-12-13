@@ -59,8 +59,16 @@ const ARM_MS = 4000;
       <span class="ruby-save-bar-note" [attr.data-armed]="armed() ? '' : null">
         <ruby-content-swap [key]="armed()" [direction]="0">{{ armed() ? labels.discardAsk : note() }}</ruby-content-swap>
       </span>
-      <button rubyButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">{{ labels.discard }}</button>
-      <button rubyButton variant="primary" [loading]="saving()" (click)="save.emit()">{{ labels.save }}</button>
+      <button
+        rubyButton
+        [variant]="armed() ? 'danger' : 'ghost'"
+        [disabled]="saving()"
+        (click)="discardNow()">{{ labels.discard }}</button>
+      <button
+        rubyButton
+        variant="primary"
+        [loading]="saving()"
+        (click)="save.emit()">{{ labels.save }}</button>
     </div>
   `,
 })

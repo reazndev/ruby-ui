@@ -1,39 +1,58 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubyExpandGallery, RubyGalleryItem, RubyGalleryOrientation } from '@reazndev/ruby-ui/signature';
 import { COVER_ALTS } from '../media-shared/media';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 @Component({
   selector: 'sc-sig-gallery-page',
-  imports: [SIG_IMPORTS, RubyExpandGallery, RubyAutoSkeleton],
+  imports: [SIG_IMPORTS, RubyExpandGallery, RubyAutoSkeleton, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Expand gallery" lede="Strips widen under the pointer; the wide one carries an open button in a corner notch.">
       <sc-section title="Gallery">
-        <div class="sig-controls">
-          <ruby-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'auto')" aria-label="Orientation">
-            <button rubyToggle="auto">Auto</button>
-            <button rubyToggle="horizontal">Horizontal</button>
-            <button rubyToggle="vertical">Vertical</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 8)" aria-label="Items">
-            <button [rubyToggle]="3">3</button>
-            <button [rubyToggle]="8">8</button>
-          </ruby-segmented>
+        <ruby-expand-gallery [items]="covers" />
+      </sc-section>
+
+      <sc-section title="Horizontal">
+        <ruby-expand-gallery [items]="covers" orientation="horizontal" />
+      </sc-section>
+
+      <sc-section title="Vertical">
+        <ruby-expand-gallery [items]="covers" orientation="vertical" />
+      </sc-section>
+
+      <sc-section title="Few items">
+        <ruby-expand-gallery [items]="few" />
+      </sc-section>
+
+      <sc-section title="Loading">
+        <ruby-expand-gallery [items]="covers" [rubySkeleton]="true" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ orientation: orientation(), loading: loading() }">
+        <div class="controls">
+          <label class="ctrl">Orientation <ruby-select
+            [options]="orientationOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'auto')"
+            aria-label="Orientation" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <div class="sig-tweak">
-          <ruby-expand-gallery id="gallery-a" [items]="covers.slice(0, count())" [orientation]="orientation()" [rubySkeleton]="loading()" />
-        </div>
+        <ruby-expand-gallery [items]="covers" [orientation]="orientation()" [rubySkeleton]="loading()" />
       </sc-section>
     </sc-page>
   `,
-  styles: [SIG_STYLES],
+  styles: [SIG_STYLES, `
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
+  `],
 })
 export class SigGalleryPage {
   protected readonly covers: RubyGalleryItem[] = COVER_ALTS.map((alt, i) => ({ src: `sig/cover-${i + 1}.jpg`, alt }));
+  protected readonly few = this.covers.slice(0, 3);
+  protected readonly orientationOptions = pickOptions<RubyGalleryOrientation>(['auto', 'horizontal', 'vertical']);
   protected readonly orientation = signal<RubyGalleryOrientation>('auto');
-  protected readonly count = signal(8);
   protected readonly loading = signal(false);
 }

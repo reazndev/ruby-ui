@@ -52,13 +52,22 @@ import { injectRubyLabels } from '../services/labels';
     '(transitioncancel)': 'onTransitionEnd($event)',
   },
   template: `
-    <input ngpInputOtpInput [readOnly]="busy()" [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
+    <input
+      ngpInputOtpInput
+      [readOnly]="busy()"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-invalid]="invalid() || null" />
     <span class="ruby-otp-bar" rubyShape rubyLayer="-1">
       @if (busy()) {
         <span class="ruby-skeleton-sweep"></span>
       }
     </span>
-    <span class="ruby-otp-thumb" [rubyIndicator]="activeCell()" rubyShape rubyLayer="1" rubyPaint="quiet"></span>
+    <span
+      class="ruby-otp-thumb"
+      [rubyIndicator]="activeCell()"
+      rubyShape
+      rubyLayer="1"
+      rubyPaint="quiet"></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
         <span class="ruby-otp-sep" aria-hidden="true"></span>

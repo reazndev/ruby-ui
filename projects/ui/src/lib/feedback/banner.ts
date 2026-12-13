@@ -58,7 +58,14 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
       <ng-container ngProjectAs="[rubyNoticeAction]"><ng-content select="[rubyBannerAction]" /></ng-container>
       <ng-container ngProjectAs="[rubyNoticeClose]">
         @if (dismissible()) {
-          <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" [aria-label]="labels.dismiss" (click)="dismiss()"></button>
+          <button
+            rubyIconButton
+            round
+            size="sm"
+            class="close"
+            [icon]="closeIcon"
+            [aria-label]="labels.dismiss"
+            (click)="dismiss()"></button>
         }
       </ng-container>
     </ruby-notice-body>

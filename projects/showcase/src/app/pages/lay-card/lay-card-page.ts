@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmentedImports, RubySlider, RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { rubyArrowUpRight, rubyGitBranch, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { RubyCardImports, RubyCorner, RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-card-page',
-  imports: [LAY_IMPORTS, RubyCardImports, RubySlider, RubySlidingNumber, RubySurface, RubySegmentedImports, RubySwitch, RubyAutoSkeleton],
+  imports: [LAY_IMPORTS, RubyCardImports, RubySlidingNumber, RubySurface, RubySwitch, RubyAutoSkeleton, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Card" lede="A 20px panel with header, body and footer.">
@@ -36,51 +38,159 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
       </sc-versions>
 
-      <sc-section title="Try it">
-        <div class="controls">
-          <ruby-segmented [value]="layer()" (valueChange)="layer.set($event ?? -1)" aria-label="layer">
-            <button [rubyToggle]="-1">Recessed</button>
-            <button [rubyToggle]="0">Ground</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="interactive">Clickable</ruby-switch>
-          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
-        </div>
-        <div class="tweak">
-          <a rubyCard class="link" href="#" [layer]="layer()" [interactive]="interactive()" [rubySkeleton]="loading()" (click)="$event.preventDefault()">
-            <div rubyCardHeader>Deploy <ruby-icon class="push" [icon]="rubyArrowUpRight" /></div>
-            <span class="t">main → production</span>
-            <span class="m">Build passed in 48s. 3 checks green.</span>
-          </a>
-        </div>
+      <sc-section title="Clickable">
+        <a
+          rubyCard
+          class="link"
+          href="#"
+          interactive
+          (click)="$event.preventDefault()">
+          <div rubyCardHeader>Deploy <ruby-icon class="push" [icon]="rubyArrowUpRight" /></div>
+          <span class="t">main → production</span>
+          <span class="m">Build passed in 48s. 3 checks green.</span>
+        </a>
+      </sc-section>
+
+      <sc-section title="Loading">
+        <ruby-card class="link" [rubySkeleton]="true">
+          <div rubyCardHeader>Deploy</div>
+          <span class="t">main → production</span>
+          <span class="m">Build passed in 48s. 3 checks green.</span>
+        </ruby-card>
       </sc-section>
 
       <sc-section title="Corner action">
-        <div class="controls">
-          <ruby-segmented [value]="corner()" (valueChange)="corner.set($event ?? 'top-right')" aria-label="notch">
-            @for (c of corners; track c) {
-              <button [rubyToggle]="c">{{ c }}</button>
-            }
-          </ruby-segmented>
-          <ruby-slider class="w" [(value)]="width" [min]="140" [max]="480" [step]="4" label="Width" />
-          <ruby-switch [(checked)]="long">Long title</ruby-switch>
-        </div>
-        <div class="tweak">
-          <ruby-card class="live" [notch]="corner()" [style.width.px]="width()">
-            <div rubyCardHeader>{{ long() ? 'Credits left on the shared workspace plan' : 'Credits' }}</div>
-            <ruby-sliding-number class="num" [value]="credits()" />
-            <span class="s">Resets in 9 days</span>
-            <button rubyCardAction rubyIconButton round variant="secondary" size="lg" [icon]="rubyPlus" aria-label="Add 250 credits" (click)="addCredits()"></button>
-          </ruby-card>
-        </div>
+        <ruby-card class="live" notch="top-right">
+          <div rubyCardHeader>top-right</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Top left corner">
+        <ruby-card class="live" notch="top-left">
+          <div rubyCardHeader>top-left</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Bottom left corner">
+        <ruby-card class="live" notch="bottom-left">
+          <div rubyCardHeader>bottom-left</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Bottom right corner">
+        <ruby-card class="live" notch="bottom-right">
+          <div rubyCardHeader>bottom-right</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
       </sc-section>
 
       <sc-section title="Notch sizes">
         @for (s of sizes; track s.w) {
           <ruby-card [style.width.px]="s.w" [style.height.px]="s.h">
             <div rubyCardHeader>{{ s.w }} × {{ s.h }}</div>
-            <button rubyCardAction rubyIconButton round variant="secondary" [size]="s.btn" [icon]="rubyPlus" aria-label="Add"></button>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              [size]="s.btn"
+              [icon]="rubyPlus"
+              aria-label="Add"></button>
           </ruby-card>
         }
+      </sc-section>
+
+      <sc-section title="Wide notch">
+        <ruby-card [style.width.px]="wide.w" [style.height.px]="wide.h">
+          <div rubyCardHeader>{{ wide.w }} × {{ wide.h }}</div>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            [size]="wide.btn"
+            [icon]="rubyPlus"
+            aria-label="Add"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ layer: layer(), interactive: interactive(), loading: loading(), corner: corner() }">
+        <div class="controls">
+          <label class="ctrl">Layer <ruby-select
+            [options]="layerOptions"
+            [value]="layer()"
+            (valueChange)="layer.set($event ?? -1)"
+            aria-label="Layer" /></label>
+          <label class="ctrl">Notch <ruby-select
+            [options]="cornerOptions"
+            [value]="corner()"
+            (valueChange)="corner.set($event ?? 'top-right')"
+            aria-label="Notch" /></label>
+          <ruby-switch [(checked)]="interactive">Interactive</ruby-switch>
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+        </div>
+        <ruby-card
+          class="live"
+          [layer]="layer()"
+          [interactive]="interactive()"
+          [notch]="corner()"
+          [rubySkeleton]="loading()">
+          <div rubyCardHeader>Credits</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
       </sc-section>
     </sc-page>
   `,
@@ -92,9 +202,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       .meta { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; color: var(--fg-2); font-size: 12px; font-variant-numeric: tabular-nums; }
       .well { display: grid; gap: 2px; padding: 14px 16px; }
       .big { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-      .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-      .live { max-width: 100%; }
-      .w { width: 200px; }
+      .live { width: 260px; max-width: 100%; }
       .num { font-size: 30px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
       .link { width: min(100%, 300px); }
       .link:not(.ruby-interactive) { cursor: default; }
@@ -107,17 +215,17 @@ export class LayCardPage {
     { w: 120, h: 80, btn: 'sm' as const },
     { w: 180, h: 110, btn: 'md' as const },
     { w: 260, h: 150, btn: 'lg' as const },
-    { w: 360, h: 96, btn: 'md' as const },
   ];
+  protected readonly wide = { w: 360, h: 96, btn: 'md' as const };
+  protected readonly cornerOptions = pickOptions<RubyCorner>(this.corners);
+  protected readonly layerOptions: RubyPickOption<-1 | 0>[] = [{ value: -1, label: 'Recessed' }, { value: 0, label: 'Ground' }];
   protected readonly corner = signal<RubyCorner>('top-right');
-  protected readonly width = signal(300);
-  protected readonly long = signal(false);
   protected readonly credits = signal(12480);
   protected readonly rubyPlus = rubyPlus;
   protected readonly rubyGitBranch = rubyGitBranch;
   protected readonly rubyArrowUpRight = rubyArrowUpRight;
   protected readonly layer = signal<-1 | 0>(-1);
-  protected readonly interactive = signal(true);
+  protected readonly interactive = signal(false);
   protected readonly loading = signal(false);
 
   protected addCredits(): void {

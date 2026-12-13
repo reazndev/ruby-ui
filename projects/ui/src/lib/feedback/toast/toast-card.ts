@@ -23,13 +23,28 @@ export type RubyToastStatus = RubyStatus | 'loading';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="surface" rubyShape rubyLayer="1">
-      <ruby-icon #glyph class="glyph" [icon]="glyphIcon()" aria-hidden="true" />
+      <ruby-icon
+        #glyph
+        class="glyph"
+        [icon]="glyphIcon()"
+        aria-hidden="true" />
       <span class="text">{{ heading() }}</span>
       @if (actionLabel(); as label) {
-        <button rubyButton size="sm" class="action" (click)="action.emit()">{{ label }}</button>
+        <button
+          rubyButton
+          size="sm"
+          class="action"
+          (click)="action.emit()">{{ label }}</button>
       }
       @if (closable()) {
-        <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" [aria-label]="labels.dismiss" (click)="dismiss.emit()"></button>
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          class="close"
+          [icon]="closeIcon"
+          [aria-label]="labels.dismiss"
+          (click)="dismiss.emit()"></button>
       }
     </div>
   `,

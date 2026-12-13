@@ -1,29 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyStatus, RubyStatusDot } from '@reazndev/ruby-ui/feedback';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-status-dot-page',
-  imports: [SC_KIT, RubyStatusDot, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyStatusDot, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Status dot" lede="A dot in a tinted ring. Work in progress runs an arc around it.">
-      <sc-section title="Live">
-        <div class="controls">
-          <ruby-segmented [value]="status()" (valueChange)="status.set($event ?? 'success')" aria-label="Status">
-            @for (s of states; track s.status) {
-              <button [rubyToggle]="s.status">{{ s.status }}</button>
-            }
-          </ruby-segmented>
-          <ruby-switch [(checked)]="pulse">Pulse</ruby-switch>
-        </div>
-        <div class="live-row">
-          <ruby-status-dot [status]="status()" [pulse]="pulse()" />
-          <span>{{ status() }}{{ pulse() ? ', running' : '' }}</span>
-        </div>
-      </sc-section>
-
       <sc-section title="States">
         <ul>
           @for (s of states; track s.text) {
@@ -36,18 +23,30 @@ import { SC_KIT } from '../../kit/kit';
         <ruby-status-dot status="success" label="Online" />
         <ruby-status-dot status="warning" pulse label="Building" />
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ status: status(), pulse: pulse() }">
+        <div class="controls">
+          <label class="ctrl">Status <ruby-select
+            [options]="statusOptions"
+            [value]="status()"
+            (valueChange)="status.set($event ?? 'success')"
+            aria-label="Status" /></label>
+          <ruby-switch [(checked)]="pulse">Pulse</ruby-switch>
+        </div>
+        <ruby-status-dot [status]="status()" [pulse]="pulse()" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; }
-    .live-row { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--fg); }
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 14px; color: var(--fg-2); }
     li { display: flex; align-items: center; gap: 10px; }
   `,
 })
 export class FbStatusDotPage {
-  protected readonly status = signal<RubyStatus>('warning');
-  protected readonly pulse = signal(true);
+  protected readonly status = signal<RubyStatus>('success');
+  protected readonly pulse = signal(false);
+  protected readonly statusOptions = pickOptions(['success', 'warning', 'info', 'danger', 'neutral'] as const);
   protected readonly states: { status: RubyStatus; text: string; pulse?: boolean }[] = [
     { status: 'success', text: 'Ready' },
     { status: 'warning', text: 'Building', pulse: true },

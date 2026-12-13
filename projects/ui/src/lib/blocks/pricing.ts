@@ -50,7 +50,11 @@ export type RubyPricingPeriod = 'month' | 'year';
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-price-tier' },
   template: `
-    <div class="ruby-price-surface" [rubyShape]="edge" [rubyShapeTarget]="badge()?.nativeElement" [rubyLayer]="tier().badge ? -1 : 0">
+    <div
+      class="ruby-price-surface"
+      [rubyShape]="edge"
+      [rubyShapeTarget]="badge()?.nativeElement"
+      [rubyLayer]="tier().badge ? -1 : 0">
       <div class="ruby-price-head">
         <h3 class="ruby-price-name">{{ tier().name }}</h3>
         @if (tier().blurb) {
@@ -61,7 +65,11 @@ export type RubyPricingPeriod = 'month' | 'year';
         <ruby-sliding-number [value]="price()" [format]="format()" [announce]="false" />
         <span class="ruby-price-per">{{ labels.perMonth }}</span>
       </p>
-      <button rubyButton class="ruby-price-cta" [variant]="tier().badge ? 'primary' : 'secondary'" (click)="choose.emit()">
+      <button
+        rubyButton
+        class="ruby-price-cta"
+        [variant]="tier().badge ? 'primary' : 'secondary'"
+        (click)="choose.emit()">
         {{ tier().cta }}
       </button>
       <ul class="ruby-price-features">
@@ -71,7 +79,12 @@ export type RubyPricingPeriod = 'month' | 'year';
       </ul>
     </div>
     @if (tier().badge) {
-      <span #badge class="ruby-price-badge" rubyShape rubyLayer="1" rubyPaint="primary">{{ tier().badge }}</span>
+      <span
+        #badge
+        class="ruby-price-badge"
+        rubyShape
+        rubyLayer="1"
+        rubyPaint="primary">{{ tier().badge }}</span>
     }
   `,
 })
@@ -122,7 +135,11 @@ export class RubyPriceTierCard {
         </ruby-segmented>
         <div class="ruby-pricing-tiers" rubyStagger [rubyStaggerStep]="70">
           @for (t of tiers(); track t.name) {
-            <ruby-price-tier [tier]="t" [period]="period()" [currency]="currency()" (choose)="choose.emit(t)" />
+            <ruby-price-tier
+              [tier]="t"
+              [period]="period()"
+              [currency]="currency()"
+              (choose)="choose.emit(t)" />
           }
         </div>
       </div>

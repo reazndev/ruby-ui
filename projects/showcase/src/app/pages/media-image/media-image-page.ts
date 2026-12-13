@@ -1,30 +1,52 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { COVERS, DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
 
 const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
 
 @Component({
   selector: 'sc-media-image-page',
-  imports: [MEDIA_IMPORTS, RubyImage, RubyAutoSkeleton, RubySegmented, RubyToggle],
+  imports: [MEDIA_IMPORTS, RubyImage, RubyAutoSkeleton, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Image" lede="G2-clipped photos. A skeleton holds the frame while they load, then the photo settles in.">
       <sc-section title="Loading to loaded">
-        <div class="row controls">
-          <ruby-segmented [value]="ratio()" (valueChange)="ratio.set($event ?? '3/2')" aria-label="Ratio">
-            <button rubyToggle="1">1:1</button>
-            <button rubyToggle="4/5">4:5</button>
-            <button rubyToggle="3/2">3:2</button>
-          </ruby-segmented>
-          <button rubyButton variant="ghost" size="sm" [icon]="replay" (click)="reload()">Reload</button>
-        </div>
         <div class="col">
-          <ruby-image class="demo" [src]="shown()" [alt]="photo.alt" [ratio]="ratio()" />
+          <ruby-image
+            class="demo"
+            [src]="shown()"
+            [alt]="photo.alt"
+            ratio="3/2" />
+          <button
+            rubyButton
+            variant="ghost"
+            size="sm"
+            [icon]="replay"
+            (click)="reload()">Reload</button>
         </div>
+      </sc-section>
+
+      <sc-section title="Ratios">
+        <ruby-image
+          class="tile"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          ratio="1" />
+        <ruby-image
+          class="tile"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          ratio="4/5" />
+        <ruby-image
+          class="tile"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          ratio="3/2" />
       </sc-section>
 
       <sc-section title="Grid">
@@ -37,15 +59,38 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
               </figure>
             }
           </div>
-          <button rubyButton variant="ghost" size="sm" [icon]="replay" (click)="reloadGrid()">Reload</button>
+          <button
+            rubyButton
+            variant="ghost"
+            size="sm"
+            [icon]="replay"
+            (click)="reloadGrid()">Reload</button>
         </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ ratio: ratio(), lazy: lazy() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="lazy">Lazy</ruby-switch>
+          <label class="ctrl">Ratio <ruby-select
+            [options]="ratioOptions"
+            [value]="ratio()"
+            (valueChange)="ratio.set($event ?? '7/5')"
+            aria-label="Ratio" /></label>
+        </div>
+        <ruby-image
+          class="demo"
+          src="demo/pixel-ring.jpg"
+          alt="Glass ring"
+          [ratio]="ratio()"
+          [lazy]="lazy()" />
       </sc-section>
     </sc-page>
   `,
   styles: [
     MEDIA_STYLES,
     `
-      .row { display: flex; align-items: center; gap: 8px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tile { width: 110px; }
       .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 360px; --r-card: 14px; }
       figure { display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
       figcaption { font-size: 12px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -56,7 +101,9 @@ export class MediaImagePage {
   protected readonly replay = rubyRotateCcw;
   protected readonly photo = SCENES[2];
   protected readonly shown = signal(this.photo.src);
-  protected readonly ratio = signal('3/2');
+  protected readonly ratio = signal('7/5');
+  protected readonly lazy = signal(true);
+  protected readonly ratioOptions = pickOptions(['7/5', '1', '4/5', '3/2', '16/9']);
   protected readonly loading = signal(true);
   protected readonly covers = computed(() => (this.loading() ? skeletonSamples(6, SAMPLE) : COVERS));
 

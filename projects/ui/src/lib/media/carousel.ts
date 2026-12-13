@@ -92,7 +92,13 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
   },
   template: `
     <div class="ruby-carousel-viewport">
-      <div #stage class="ruby-carousel-track" tabindex="0" aria-live="polite" (keydown)="onKey($event)" (dragstart)="$event.preventDefault()">
+      <div
+        #stage
+        class="ruby-carousel-track"
+        tabindex="0"
+        aria-live="polite"
+        (keydown)="onKey($event)"
+        (dragstart)="$event.preventDefault()">
         <ng-content />
       </div>
     </div>
@@ -109,8 +115,17 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
         (click)="go(index() - 1)"
       ></button>
       @if (look() === 'peek') {
-        <div #dots class="ruby-carousel-dots" rubyShape rubyLayer="-1">
-          <span class="ruby-carousel-thumb" rubyShape rubyLayer="1" rubyPaint="control" [rubyIndicator]="activeDot()"></span>
+        <div
+          #dots
+          class="ruby-carousel-dots"
+          rubyShape
+          rubyLayer="-1">
+          <span
+            class="ruby-carousel-thumb"
+            rubyShape
+            rubyLayer="1"
+            rubyPaint="control"
+            [rubyIndicator]="activeDot()"></span>
           @for (s of slides(); track s; let i = $index) {
             <button
               #dot

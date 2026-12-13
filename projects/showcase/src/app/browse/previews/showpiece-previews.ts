@@ -21,9 +21,24 @@ import { previewLoop } from '../preview';
     <ruby-morph-popover label="Share" [icon]="share" [open]="open()">
       <div class="share">
         <div class="targets">
-          <button rubyIconButton round variant="secondary" [icon]="mail" aria-label="Email"></button>
-          <button rubyIconButton round variant="secondary" [icon]="message" aria-label="Message"></button>
-          <button rubyIconButton round variant="secondary" [icon]="link" aria-label="Link"></button>
+          <button
+            rubyIconButton
+            round
+            variant="secondary"
+            [icon]="mail"
+            aria-label="Email"></button>
+          <button
+            rubyIconButton
+            round
+            variant="secondary"
+            [icon]="message"
+            aria-label="Message"></button>
+          <button
+            rubyIconButton
+            round
+            variant="secondary"
+            [icon]="link"
+            aria-label="Link"></button>
         </div>
         <button rubyCopyButton size="sm" value="https://ruby.design/p/pesto">Copy link</button>
       </div>
@@ -55,7 +70,12 @@ export class MorphPopoverPreview {
       @if (attached()) {
         <ruby-attachment name="brief.pdf" (removed)="attached.set(false)" />
       }
-      <button rubyIconButton round [icon]="clip" aria-label="Attach a file" (click)="attached.set(true)"></button>
+      <button
+        rubyIconButton
+        round
+        [icon]="clip"
+        aria-label="Attach a file"
+        (click)="attached.set(true)"></button>
     </ruby-prompt-composer>
   `,
   styles: ':host { width: min(100%, 340px); }',

@@ -43,7 +43,12 @@ import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
   ],
   host: { class: 'ruby-segmented ruby-toggles', 'data-layer': '-1' },
   template: `
-    <span class="ruby-toggles-thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="quiet"></span>
+    <span
+      class="ruby-toggles-thumb"
+      [rubyIndicator]="active()"
+      rubyShape
+      rubyLayer="1"
+      rubyPaint="quiet"></span>
     <ng-content />
   `,
   styleUrl: './toggles.scss',

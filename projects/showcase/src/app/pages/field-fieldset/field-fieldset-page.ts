@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyFieldset, RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 /** Three billing fields under one legend. */
@@ -33,25 +35,47 @@ export class FieldsetDemo {
 
 @Component({
   selector: 'sc-field-fieldset-page',
-  imports: [FIELD_IMPORTS, FieldsetDemo, RubySwitch],
+  imports: [FIELD_IMPORTS, FieldsetDemo, RubyFieldset, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [FIELD_STYLES, `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }`],
+  styles: [FIELD_STYLES, `.ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }`],
   template: `
     <sc-page title="Fieldset" lede="Groups fields with spacing and type. No border.">
-      <sc-section>
-        <div class="controls">
-          <ruby-switch [(checked)]="hint">Hint</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="col"><sc-fieldset-demo [hint]="hint()" [disabled]="disabled()" /></div>
+      <sc-section title="With hint">
+        <div class="col"><sc-fieldset-demo /></div>
+      </sc-section>
+      <sc-section title="Without hint">
+        <div class="col"><sc-fieldset-demo [hint]="false" /></div>
       </sc-section>
       <sc-section title="Disabled">
         <div class="col"><sc-fieldset-demo [disabled]="true" /></div>
+      </sc-section>
+      <sc-section title="Playground" [values]="{ legend: legend(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Legend <ruby-select
+            [options]="legendOptions"
+            [value]="legend()"
+            (valueChange)="legend.set($event ?? 'Billing')"
+            aria-label="Legend" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <div class="col">
+          <ruby-fieldset [legend]="legend()" [disabled]="disabled()">
+            <ruby-form-field>
+              <label rubyLabel>Company</label>
+              <ruby-field><input rubyInput value="Ruby Labs" /></ruby-field>
+            </ruby-form-field>
+            <ruby-form-field>
+              <label rubyLabel>VAT number</label>
+              <ruby-field><input rubyInput placeholder="CH-123.456.789" /></ruby-field>
+            </ruby-form-field>
+          </ruby-fieldset>
+        </div>
       </sc-section>
     </sc-page>
   `,
 })
 export class FieldFieldsetPage {
-  protected readonly hint = signal(true);
+  protected readonly legend = signal('Billing');
+  protected readonly legendOptions = pickOptions(['Billing', 'Shipping', 'Contact']);
   protected readonly disabled = signal(false);
 }

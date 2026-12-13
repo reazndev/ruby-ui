@@ -1,19 +1,20 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyPaint } from '@reazndev/ruby-ui';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { rubyUpload } from '@reazndev/ruby-ui/icons';
 import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-surface-page',
-  imports: [LAY_IMPORTS, RubySurface, RubySegmented, RubyToggle],
+  imports: [LAY_IMPORTS, RubySurface, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Surface and well" lede="Any box on a layer, drawn by the shape engine.">
-      <sc-section title="Surface">
+      <sc-section title="Layers">
         @for (l of layers; track l.n) {
-          <div class="tile" [rubySurface]="l.n" [paint]="l.n === 1 ? paint() : 'float'" [class.on-primary]="l.n === 1 && paint() === 'primary'">
+          <div class="tile" [rubySurface]="l.n">
             <b>{{ l.n > 0 ? '+' + l.n : l.n }}</b>
             <span class="s">{{ l.name }}</span>
           </div>
@@ -21,11 +22,12 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Raised paint">
-        <ruby-segmented [value]="paint()" (valueChange)="paint.set($event ?? 'float')" aria-label="paint">
-          <button rubyToggle="float">Float</button>
-          <button rubyToggle="control">Control</button>
-          <button rubyToggle="primary">Primary</button>
-        </ruby-segmented>
+        @for (p of paints; track p) {
+          <div class="tile" rubySurface="1" [paint]="p">
+            <b>+1</b>
+            <span class="s">{{ p }}</span>
+          </div>
+        }
       </sc-section>
 
       <sc-section title="Well">
@@ -34,14 +36,28 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <span class="m">Drop files</span>
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ paint: paint() }">
+        <div class="controls">
+          <label class="ctrl">Paint <ruby-select
+            [options]="paintOptions"
+            [value]="paint()"
+            (valueChange)="paint.set($event ?? 'float')"
+            aria-label="Paint" /></label>
+        </div>
+        <div class="tile" rubySurface="1" [paint]="paint()">
+          <b>+1</b>
+          <span class="s">Float</span>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: [
     LAY_STYLES,
     `
       .tile { display: grid; align-content: space-between; width: 120px; height: 104px; padding: 12px; box-sizing: border-box; border-radius: 14px; }
-      .on-primary { color: var(--pri-fg); }
-      .on-primary .s { color: inherit; opacity: 0.8; }
+      .tile[data-paint="primary"] { color: var(--pri-fg); }
+      .tile[data-paint="primary"] .s { color: inherit; opacity: 0.8; }
       .tile b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
       .drop { display: grid; padding: 6px; place-items: center; gap: 6px; width: min(100%, 280px); height: 140px; box-sizing: border-box; }
       .drop-icon { font-size: 22px; color: var(--fg-3); }
@@ -55,6 +71,8 @@ export class LaySurfacePage {
     { n: 0, name: 'Ground' },
     { n: 1, name: 'Float' },
   ];
+  protected readonly paints: readonly RubyPaint[] = ['float', 'control', 'quiet', 'primary'];
+  protected readonly paintOptions = pickOptions<RubyPaint>(['float', 'control', 'quiet', 'primary']);
   protected readonly rubyUpload = rubyUpload;
   protected readonly paint = signal<RubyPaint>('float');
 }

@@ -62,7 +62,12 @@ const FLICK = 0.45;
       (pointerdown)="press($event)"
     >
       @if (side() === 'bottom') {
-        <span #handle class="ruby-drawer-handle" [rubyShape]="handleKind" rubyLayer="-1" aria-hidden="true"></span>
+        <span
+          #handle
+          class="ruby-drawer-handle"
+          [rubyShape]="handleKind"
+          rubyLayer="-1"
+          aria-hidden="true"></span>
       }
       <div class="ruby-drawer-content" rubyScrollFade="y"><ng-content /></div>
     </div>

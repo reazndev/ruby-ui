@@ -15,8 +15,17 @@
     <div class="ruby-app-tiles" role="radiogroup" [attr.aria-label]="labels.theme">
       <span class="ruby-app-ring" [rubyIndicator]="pickedTile()" rubyShape></span>
       @for (t of themes; track t.mode) {
-        <label #tile class="ruby-app-tile" rubyInteractive [attr.data-mode]="t.mode">
-          <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
+        <label
+          #tile
+          class="ruby-app-tile"
+          rubyInteractive
+          [attr.data-mode]="t.mode">
+          <input
+            type="radio"
+            [name]="name"
+            [value]="t.mode"
+            [checked]="theme.mode() === t.mode"
+            (change)="theme.mode.set(t.mode)" />
           <span class="ruby-app-preview" aria-hidden="true">
             <span class="ruby-app-win" [attr.data-theme]="t.mode">
               <span class="ruby-app-bar"></span>
@@ -29,7 +38,11 @@
       }
     </div>
     <div class="ruby-app-motion">
-      <ruby-segmented class="ruby-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" [attr.aria-label]="labels.motionSpeed">
+      <ruby-segmented
+        class="ruby-app-wide"
+        [value]="motion.speed()"
+        (valueChange)="setSpeed($event)"
+        [attr.aria-label]="labels.motionSpeed">
         @for (name of speedNames; track name; let i = $index) {
           <button [rubyToggle]="i">{{ name }}</button>
         }
@@ -48,6 +61,12 @@
       }
       <ruby-content-swap class="ruby-app-speed" [key]="motion.speed()" [direction]="0">{{ speedName() }}</ruby-content-swap>
     </div>
-    <ruby-slider [min]="0" [max]="speedNames.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" [valueText]="speedText" [label]="labels.motionSpeed" />
+    <ruby-slider
+      [min]="0"
+      [max]="speedNames.length - 1"
+      [value]="motion.speed()"
+      (valueChange)="setSpeed($event)"
+      [valueText]="speedText"
+      [label]="labels.motionSpeed" />
   </div>
 </ng-template>

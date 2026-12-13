@@ -8,7 +8,12 @@ import { RubySlider } from '@reazndev/ruby-ui/choice';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="name" aria-hidden="true">{{ label() }}</span>
-    <ruby-slider [label]="label()" [min]="min()" [max]="max()" [step]="step()" [(value)]="value" />
+    <ruby-slider
+      [label]="label()"
+      [min]="min()"
+      [max]="max()"
+      [step]="step()"
+      [(value)]="value" />
   `,
   styles: `
     :host { display: inline-flex; align-items: center; gap: 10px; width: min(260px, 100%); }

@@ -28,8 +28,17 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       @switch (variant()) {
         @case ('ring') {
           <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="track" cx="60" cy="60" r="54" />
-            <circle class="arc" cx="60" cy="60" r="54" pathLength="1" />
+            <circle
+              class="track"
+              cx="60"
+              cy="60"
+              r="54" />
+            <circle
+              class="arc"
+              cx="60"
+              cy="60"
+              r="54"
+              pathLength="1" />
           </svg>
         }
         @case ('rise') {
@@ -41,10 +50,18 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       }
       <!-- A fresh count per run, so a replay starts at 0 instead of rolling down from 100. -->
       @for (run of [run()]; track 'run:' + run) {
-        <ruby-sliding-number class="count" [value]="value()" [format]="percentFormat" [announce]="false" />
+        <ruby-sliding-number
+          class="count"
+          [value]="value()"
+          [format]="percentFormat"
+          [announce]="false" />
         @if (variant() === 'rise') {
           <!-- A light copy clipped to the fill, so the digits change colour exactly where the fill passes them. -->
-          <div class="lit" aria-hidden="true"><ruby-sliding-number class="count" [value]="value()" [format]="percentFormat" [announce]="false" /></div>
+          <div class="lit" aria-hidden="true"><ruby-sliding-number
+            class="count"
+            [value]="value()"
+            [format]="percentFormat"
+            [announce]="false" /></div>
         }
       }
     </div>

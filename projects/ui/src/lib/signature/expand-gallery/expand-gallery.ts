@@ -59,11 +59,20 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           (focus)="active.set(i)"
           (click)="activate(i, item)"
         >
-          <img rubyShapeClip [src]="item.src" alt="" draggable="false" />
+          <img
+            rubyShapeClip
+            [src]="item.src"
+            alt=""
+            draggable="false" />
           <span class="scrim" rubyShapeClip></span>
           <span class="sheen" rubyShapeClip></span>
           <span class="label">{{ item.label ?? number(i) }}</span>
-          <span #badge class="badge" rubyShape rubyLayer="1" rubyPaint="control">
+          <span
+            #badge
+            class="badge"
+            rubyShape
+            rubyLayer="1"
+            rubyPaint="control">
             <ruby-icon [icon]="rubyArrowUpRight" />
           </span>
         </button>

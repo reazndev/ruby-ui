@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { AsciiPatternName } from '@reazndev/ruby-ui/pixel';
-import { PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
+import { PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
 const HEAT = ['--fg-3', '--fg', '--ruby-900'];
-const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby: '--ruby-900', heat: HEAT };
 
 @Component({
   selector: 'sc-pixel-ascii-art-page',
@@ -16,34 +15,86 @@ const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby
           <ruby-ascii-art class="art" label="Drifting noise" />
         </sc-version>
         <sc-version name="Spinning torus" label='pattern="torus"'>
-          <ruby-ascii-art class="art" pattern="torus" cell="11" [color]="heat" label="A spinning ring" />
-        </sc-version>
-        <sc-version name="Wave loader" label='pattern="wave"'>
-          <div class="loaders">
-            <ruby-ascii-art class="wave lg" pattern="wave" cell="14" color="--ruby-900" label="Loading" />
-            <ruby-ascii-art class="wave md" pattern="wave" cell="12" color="--fg-2" label="Loading" />
-            <span class="inline"><ruby-ascii-art class="wave sm" pattern="wave" cell="10" color="--fg-3" label="Loading" />Syncing</span>
-          </div>
+          <ruby-ascii-art
+            class="art"
+            pattern="torus"
+            cell="11"
+            [color]="heat"
+            label="A spinning ring" />
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
-        <div class="tweak-controls">
-          <ruby-segmented [value]="pattern()" (valueChange)="pattern.set($event ?? 'noise')" aria-label="Pattern">
-            <button rubyToggle="noise">Noise</button>
-            <button rubyToggle="torus">Torus</button>
-            <button rubyToggle="wave">Wave</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="colorName()" (valueChange)="colorName.set($event ?? 'heat')" aria-label="Color">
-            <button rubyToggle="heat">Heat</button>
-            <button rubyToggle="ink">Ink</button>
-            <button rubyToggle="ruby">Ruby</button>
-          </ruby-segmented>
-          <sc-tweak-slider label="Cell" [min]="6" [max]="18" [(value)]="cell" />
+      <sc-section title="Wave loader">
+        <div class="loaders">
+          <ruby-ascii-art
+            class="wave lg"
+            pattern="wave"
+            cell="14"
+            color="--ruby-900"
+            label="Loading" />
+          <ruby-ascii-art
+            class="wave md"
+            pattern="wave"
+            cell="12"
+            color="--fg-2"
+            label="Loading" />
+          <span class="inline"><ruby-ascii-art
+            class="wave sm"
+            pattern="wave"
+            cell="10"
+            color="--fg-3"
+            label="Loading" />Syncing</span>
         </div>
-        <div class="tweak">
-          <ruby-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
+      </sc-section>
+
+      <sc-section title="Colors">
+        <div class="px-grid">
+          @for (c of colors; track c.label) {
+            <div>
+              <ruby-ascii-art
+                class="art"
+                pattern="torus"
+                [color]="c.value"
+                [label]="c.label" />
+              <div class="px-cap">{{ c.label }}</div>
+            </div>
+          }
         </div>
+      </sc-section>
+
+      <sc-section title="Cell sizes">
+        <div class="px-grid">
+          @for (size of cellSizes; track size) {
+            <div>
+              <ruby-ascii-art
+                class="art"
+                pattern="torus"
+                [cell]="size"
+                label="A spinning ring" />
+              <div class="px-cap">{{ size }}</div>
+            </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ pattern: pattern(), cell: cell() }">
+        <div class="controls">
+          <label class="ctrl">Pattern <ruby-select
+            [options]="patternOptions"
+            [value]="pattern()"
+            (valueChange)="pattern.set($event ?? 'noise')"
+            aria-label="Pattern" /></label>
+          <label class="ctrl">Cell <ruby-select
+            [options]="cellOptions"
+            [value]="cell()"
+            (valueChange)="cell.set($event ?? '10')"
+            aria-label="Cell" /></label>
+        </div>
+        <ruby-ascii-art
+          class="art"
+          [pattern]="pattern()"
+          [cell]="cell()"
+          label="Drifting noise" />
       </sc-section>
     </sc-page>
   `,
@@ -59,8 +110,14 @@ const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby
 })
 export class PixelAsciiArtPage {
   protected readonly heat = HEAT;
+  protected readonly colors = [
+    { label: 'Heat', value: HEAT },
+    { label: 'Ink', value: '--fg-2' },
+    { label: 'Ruby', value: '--ruby-900' },
+  ];
+  protected readonly cellSizes = [6, 10, 16];
+  protected readonly patternOptions = pickOptions<AsciiPatternName>(['noise', 'torus', 'wave']);
+  protected readonly cellOptions = pickOptions(['6', '8', '10', '12', '14', '18']);
   protected readonly pattern = signal<AsciiPatternName>('noise');
-  protected readonly colorName = signal('heat');
-  protected readonly color = computed(() => COLORS[this.colorName()]);
-  protected readonly cell = signal(10);
+  protected readonly cell = signal('10');
 }

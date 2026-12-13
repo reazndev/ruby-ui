@@ -53,17 +53,30 @@ const BASH = `
   template: `
     <sc-page title="Code block" lede="Highlighted, numbered, one tap to copy.">
       <sc-section title="Joined tab">
-        <div class="controls">
-          <ruby-switch [checked]="named()" (checkedChange)="named.set($event)">File name</ruby-switch>
-          <ruby-switch [checked]="numbers()" (checkedChange)="numbers.set($event)">Line numbers</ruby-switch>
-          <ruby-switch [checked]="copyable()" (checkedChange)="copyable.set($event)">Copy button</ruby-switch>
-        </div>
-        <ruby-code-block class="demo" [filename]="named() ? 'approach.ts' : undefined" [lineNumbers]="numbers()" [copyable]="copyable()" [code]="ts" />
+        <ruby-code-block class="demo" filename="approach.ts" [code]="ts" />
+      </sc-section>
+      <sc-section title="Without line numbers">
+        <ruby-code-block
+          class="demo"
+          filename="approach.ts"
+          [lineNumbers]="false"
+          [code]="ts" />
+      </sc-section>
+      <sc-section title="Without a copy button">
+        <ruby-code-block
+          class="demo"
+          filename="approach.ts"
+          [copyable]="false"
+          [code]="ts" />
       </sc-section>
       <sc-section title="No file name, no copy">
         <div class="grid">
           <ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
-          <ruby-code-block lang="bash" [lineNumbers]="false" [copyable]="false" code="npx ng build ui" />
+          <ruby-code-block
+            lang="bash"
+            [lineNumbers]="false"
+            [copyable]="false"
+            code="npx ng build ui" />
         </div>
       </sc-section>
       <sc-section title="Languages">
@@ -73,6 +86,18 @@ const BASH = `
           <ruby-code-block filename="package.json" lang="json" [code]="json" />
           <ruby-code-block lang="bash" [lineNumbers]="false" [code]="bash" />
         </div>
+      </sc-section>
+      <sc-section title="Playground" [values]="{ lineNumbers: lineNumbers(), copyable: copyable() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="lineNumbers">Line numbers</ruby-switch>
+          <ruby-switch [(checked)]="copyable">Copy button</ruby-switch>
+        </div>
+        <ruby-code-block
+          class="demo"
+          filename="approach.ts"
+          [lineNumbers]="lineNumbers()"
+          [copyable]="copyable()"
+          [code]="ts" />
       </sc-section>
     </sc-page>
   `,
@@ -88,7 +113,6 @@ export class DataCodePage {
   protected readonly scss = SCSS;
   protected readonly json = JSON_SRC;
   protected readonly bash = BASH;
-  protected readonly named = signal(true);
-  protected readonly numbers = signal(true);
+  protected readonly lineNumbers = signal(true);
   protected readonly copyable = signal(true);
 }

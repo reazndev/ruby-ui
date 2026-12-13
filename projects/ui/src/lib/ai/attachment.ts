@@ -23,7 +23,13 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents', '(animate.leave)': 'leave($event)' },
   template: `
-    <ruby-chip #chip class="ruby-attachment" variant="sunken" removable [removeLabel]="labels.removeItem(name())" (removed)="removed.emit()">
+    <ruby-chip
+      #chip
+      class="ruby-attachment"
+      variant="sunken"
+      removable
+      [removeLabel]="labels.removeItem(name())"
+      (removed)="removed.emit()">
       <span rubyLead><ruby-icon [icon]="icon()" /></span>
       {{ name() }}
     </ruby-chip>

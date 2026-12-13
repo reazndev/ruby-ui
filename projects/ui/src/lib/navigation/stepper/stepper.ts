@@ -56,7 +56,12 @@ export class RubyStep extends CdkStep {}
   providers: [{ provide: CdkStepper, useExisting: RubyStepper }],
   template: `
     <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- roving focus on the tabs inside -->
-    <div class="ruby-steps-head" role="tablist" aria-orientation="horizontal" [attr.aria-label]="label()" (keydown)="_onKeydown($event)">
+    <div
+      class="ruby-steps-head"
+      role="tablist"
+      aria-orientation="horizontal"
+      [attr.aria-label]="label()"
+      (keydown)="_onKeydown($event)">
       @for (step of steps; track step; let i = $index) {
         <button
           cdkStepHeader
@@ -79,7 +84,11 @@ export class RubyStep extends CdkStep {}
     <div #body class="ruby-steps-body">
       @for (step of steps; track step; let i = $index) {
         @if (i === selectedIndex) {
-          <div class="ruby-step-panel" role="tabpanel" [id]="_getStepContentId(i)" [attr.aria-labelledby]="_getStepLabelId(i)">
+          <div
+            class="ruby-step-panel"
+            role="tabpanel"
+            [id]="_getStepContentId(i)"
+            [attr.aria-labelledby]="_getStepLabelId(i)">
             <ng-container [ngTemplateOutlet]="step.content" />
           </div>
         }
@@ -88,11 +97,20 @@ export class RubyStep extends CdkStep {}
     @if (controls()) {
       <div class="ruby-steps-foot">
         @if (selectedIndex > 0) {
-          <button rubyButton class="ruby-steps-back" animate.enter="ruby-steps-arrive" animate.leave="ruby-steps-leave" (click)="back($event)">
+          <button
+            rubyButton
+            class="ruby-steps-back"
+            animate.enter="ruby-steps-arrive"
+            animate.leave="ruby-steps-leave"
+            (click)="back($event)">
             {{ backLabel() }}
           </button>
         }
-        <button rubyButton variant="primary" class="ruby-steps-next" (click)="advance($event)">
+        <button
+          rubyButton
+          variant="primary"
+          class="ruby-steps-next"
+          (click)="advance($event)">
           <span class="ruby-steps-labels">
             <span [attr.data-on]="onLast() ? null : ''" [attr.aria-hidden]="onLast()">{{ nextLabel() }}</span>
             <span [attr.data-on]="onLast() ? '' : null" [attr.aria-hidden]="!onLast()">{{ finishLabel() }}</span>

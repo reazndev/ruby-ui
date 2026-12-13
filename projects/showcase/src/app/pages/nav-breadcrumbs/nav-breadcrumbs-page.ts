@@ -1,65 +1,50 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { rubyHouse } from '@reazndev/ruby-ui/icons';
 import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 
-const PATH = ['Projects', 'Ruby', 'Components', 'Navigation', 'Breadcrumbs'];
+const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
 
 @Component({
   selector: 'sc-nav-breadcrumbs-page',
-  imports: [SC_KIT, RubyBreadcrumbs, RubyButton, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyBreadcrumbs, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Breadcrumbs" lede="The path here; the middle folds into a menu.">
       <sc-section title="Trail">
-        <div class="row controls">
-          <button rubyButton size="sm" (click)="depth.set(depth() - 1)" [disabled]="depth() < 2">Up</button>
-          <button rubyButton size="sm" (click)="depth.set(depth() + 1)" [disabled]="depth() >= path.length">Deeper</button>
-          <ruby-segmented [value]="String(max())" (valueChange)="pickMax($event)" aria-label="Max items">
-            <button rubyToggle="2">Max 2</button>
-            <button rubyToggle="3">Max 3</button>
-            <button rubyToggle="4">Max 4</button>
-            <button rubyToggle="6">Max 6</button>
-          </ruby-segmented>
-        </div>
-        <div class="demo">
-          <ruby-breadcrumbs [items]="crumbs()" [max]="max()" (navigate)="go($event)" />
-        </div>
+        <ruby-breadcrumbs [items]="trail" />
       </sc-section>
       <sc-section title="Short trail">
         <ruby-breadcrumbs [items]="short" />
       </sc-section>
-      <sc-section title="Folded into a menu (max 3)">
-        <ruby-breadcrumbs [items]="crumbs()" [max]="3" (navigate)="go($event)" />
+      <sc-section title="Folded into a menu">
+        <ruby-breadcrumbs [items]="trail" [max]="3" />
+      </sc-section>
+      <sc-section title="Folded to two">
+        <ruby-breadcrumbs [items]="trail" [max]="2" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ max: max() }">
+        <div class="controls">
+          <label class="ctrl">Max <ruby-select
+            [options]="maxOptions"
+            [value]="max()"
+            (valueChange)="max.set($event ?? 4)"
+            aria-label="Max" /></label>
+        </div>
+        <ruby-breadcrumbs [items]="trail" [max]="max()" />
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .demo { display: grid; gap: 16px; justify-items: start; width: 100%; min-width: 0; }
     ruby-breadcrumbs { max-width: 100%; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
   `,
 })
 export class NavBreadcrumbsPage {
-  protected readonly String = String;
-  protected readonly path = PATH;
-  protected readonly depth = signal(PATH.length);
+  protected readonly trail: RubyCrumb[] = [HOME, ...['Projects', 'Ruby', 'Components', 'Navigation', 'Breadcrumbs'].map((label) => ({ label }))];
+  protected readonly short: RubyCrumb[] = [HOME, { label: 'Settings' }];
   protected readonly max = signal(4);
-  protected readonly crumbs = computed<RubyCrumb[]>(() => [
-    { label: 'Home', icon: rubyHouse },
-    ...PATH.slice(0, this.depth()).map((label) => ({ label })),
-  ]);
-  protected readonly short: RubyCrumb[] = [{ label: 'Home', icon: rubyHouse }, { label: 'Settings' }];
-
-  protected pickMax(value: string | null): void {
-    const n = Number(value);
-    if (n >= 2) this.max.set(n);
-  }
-
-  protected go(crumb: RubyCrumb): void {
-    const i = PATH.indexOf(crumb.label);
-    if (i >= 0) this.depth.set(i + 1);
-  }
+  protected readonly maxOptions = [2, 3, 4, 6].map((value) => ({ value, label: String(value) }));
 }

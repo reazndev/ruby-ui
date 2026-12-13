@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input, output } from '@angular/core';
-import { NgpOverlayContent } from 'ng-primitives/portal';
+import type { NgpOverlayContent, NgpPlacement } from 'ng-primitives/portal';
 import { RubyIcon, rubyChevronDown } from '../icons';
 import { RubyMenuTrigger } from '../overlays/menu';
 import { RubyButton, RubyButtonSize } from './button';
@@ -21,14 +21,18 @@ import { injectRubyLabels } from '../services/labels';
   host: { class: 'ruby-split' },
   template: `
     <ruby-button-group [variant]="variant()">
-      <button rubyButton [size]="size()" [disabled]="disabled()" (click)="action.emit()"><ng-content /></button>
+      <button
+        rubyButton
+        [size]="size()"
+        [disabled]="disabled()"
+        (click)="action.emit()"><ng-content /></button>
       <button
         rubyButton
         class="ruby-split-toggle"
         [size]="size()"
         [disabled]="disabled()"
         [rubyMenuTrigger]="menu()"
-        rubyMenuTriggerPlacement="bottom-end"
+        [rubyMenuTriggerPlacement]="placement()"
         [rubyMenuTriggerDisabled]="disabled()"
         [attr.aria-label]="menuLabel()"
       >
@@ -51,6 +55,8 @@ export class RubySplitButton {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** The menu template, a `<ruby-menu>`. */
   readonly menu = input.required<NgpOverlayContent<unknown>>();
+  /** Where the menu opens: a side, plus `-start` or `-end` to align it there (centred without). */
+  readonly placement = input<NgpPlacement>('bottom-end');
   /** Accessible name of the toggle. */
   readonly menuLabel = input(this.t.moreOptions);
   /** The main action was clicked. */

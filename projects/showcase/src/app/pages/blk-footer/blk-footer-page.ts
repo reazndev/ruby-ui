@@ -1,18 +1,45 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyBlockLayout, RubySiteFooter } from '@reazndev/ruby-ui/blocks';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { FOOTER } from '../blk-shared/blk-data';
-import { ScBlockSettings } from '../blk-shared/blk-settings';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-blk-footer-page',
-  imports: [SC_KIT, RubySiteFooter, ScBlockSettings],
+  imports: [SC_KIT, RubySiteFooter, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Footer" lede="Link columns, a note, and the theme and speed controls for the whole site.">
-      <sc-block-settings [(layout)]="layout" [alignable]="false" />
       <sc-section title="Columns">
-        <ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
+        <ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs">
+          <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+        </ruby-site-footer>
+      </sc-section>
+
+      <sc-section title="Stacked">
+        <ruby-site-footer
+          class="wide"
+          [columns]="columns"
+          note="© 2026 Ruby Labs"
+          layout="stacked">
+          <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+        </ruby-site-footer>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ layout: layout() }">
+        <div class="controls">
+          <label class="ctrl">Layout <ruby-select
+            [options]="layoutOptions"
+            [value]="layout()"
+            (valueChange)="layout.set($event ?? 'aside')"
+            aria-label="Layout" /></label>
+        </div>
+        <ruby-site-footer
+          class="wide"
+          [columns]="columns"
+          note="© 2026 Ruby Labs"
+          [layout]="layout()">
           <span rubyFooterBrand class="brand"><i></i>Ruby</span>
         </ruby-site-footer>
       </sc-section>
@@ -27,4 +54,5 @@ import { ScBlockSettings } from '../blk-shared/blk-settings';
 export class BlkFooterPage {
   protected readonly columns = FOOTER;
   protected readonly layout = signal<RubyBlockLayout>('aside');
+  protected readonly layoutOptions = pickOptions<RubyBlockLayout>(['aside', 'stacked']);
 }

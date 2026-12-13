@@ -20,7 +20,13 @@ import { gearRenderer } from './gears';
   imports: [RubyAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="gears" [rubyAscii]="ramp" color="--accent-fg" [cell]="mobile() ? 5 : 7" [pointer]="false" aria-hidden="true">
+    <div
+      class="gears"
+      [rubyAscii]="ramp"
+      color="--accent-fg"
+      [cell]="mobile() ? 5 : 7"
+      [pointer]="false"
+      aria-hidden="true">
       <canvas #source data-ruby-push></canvas>
     </div>
     <h1><span>Tactile</span> components for Angular</h1>

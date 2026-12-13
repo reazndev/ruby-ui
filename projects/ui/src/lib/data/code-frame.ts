@@ -22,21 +22,38 @@ import { injectRubyLabels } from '../services/labels';
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-code-frame' },
   template: `
-    <div class="ruby-code-well" [rubyShape]="kind()" [rubyShapeTarget]="name()" rubyLayer="-1">
+    <div
+      class="ruby-code-well"
+      [rubyShape]="kind()"
+      [rubyShapeTarget]="name()"
+      rubyLayer="-1">
       @if (filename()) {
         <span class="ruby-code-name" #name>
           @if (language(); as lang) {
-            <svg class="ruby-code-lang" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="lang.path" [style.fill]="lang.color" /></svg>
+            <svg
+              class="ruby-code-lang"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"><path [attr.d]="lang.path" [style.fill]="lang.color" /></svg>
           } @else {
             <ruby-icon [icon]="fileIcon" />
           }
           <span class="ruby-code-name-text">{{ filename() }}</span></span>
       }
       @if (copy() !== undefined) {
-        <button rubyCopyButton class="ruby-code-copy" size="sm" [value]="copy()!" [attr.aria-label]="labels.copyCode"></button>
+        <button
+          rubyCopyButton
+          class="ruby-code-copy"
+          size="sm"
+          [value]="copy()!"
+          [attr.aria-label]="labels.copyCode"></button>
       }
       <!-- Chrome makes an overflowing body a Tab stop; the group name tells what that stop is. -->
-      <div class="ruby-code-body" rubyScrollFade role="group" [attr.aria-label]="filename() || labels.code"><ng-content /></div>
+      <div
+        class="ruby-code-body"
+        rubyScrollFade
+        role="group"
+        [attr.aria-label]="filename() || labels.code"><ng-content /></div>
     </div>
   `,
   styleUrl: './code.scss',

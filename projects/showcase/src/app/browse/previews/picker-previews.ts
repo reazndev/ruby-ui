@@ -55,7 +55,12 @@ export class ListboxPreview {
   selector: 'sc-autocomplete-preview',
   imports: [RubyAutocomplete],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-autocomplete [options]="cities" [value]="city()" [icon]="search" placeholder="City" aria-label="City" />`,
+  template: `<ruby-autocomplete
+  [options]="cities"
+  [value]="city()"
+  [icon]="search"
+  placeholder="City"
+  aria-label="City" />`,
   styles: `
     /* Reserve the tray's space so centering the preview never moves the input while typing. */
     :host { min-width: 0; width: min(100%, 220px); height: calc(var(--h-md) + 4 * var(--h-row)); }
@@ -89,8 +94,17 @@ export class ComboboxPreview {
   imports: [RubyMultiSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
-    <ruby-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+    <ruby-multi-select
+      [options]="labels"
+      [(value)]="picked"
+      placeholder="Labels"
+      aria-label="Labels" />
+    <ruby-multi-select
+      look="count"
+      [options]="labels"
+      [(value)]="picked"
+      placeholder="Labels"
+      aria-label="Labels" />
   `,
   styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 240px); }',
 })

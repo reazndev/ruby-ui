@@ -81,12 +81,26 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     <sc-ex-shell active="Overview">
       <header class="app-bar">
         <div class="bar-row" rubySurface="1">
-          <button rubyIconButton rubySidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
-          <button rubyButton variant="ghost" class="find" [icon]="icons.search" [rubyCommandTrigger]="cmd">
+          <button
+            rubyIconButton
+            rubySidebarTrigger
+            [icon]="icons.menu"
+            aria-label="Open navigation"></button>
+          <button
+            rubyButton
+            variant="ghost"
+            class="find"
+            [icon]="icons.search"
+            [rubyCommandTrigger]="cmd">
             Search<ruby-kbd keys="mod+k" />
           </button>
           <span class="grow"></span>
-          <button rubyIconButton round [icon]="icons.bell" aria-label="Notifications" (click)="say('No new notifications')"></button>
+          <button
+            rubyIconButton
+            round
+            [icon]="icons.bell"
+            aria-label="Notifications"
+            (click)="say('No new notifications')"></button>
           <ruby-avatar [name]="owner.name" [size]="30" status="online" />
         </div>
       </header>
@@ -94,10 +108,20 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
       <div class="screen">
         <header class="page-heading">
           <h1>Usage</h1>
-          <button rubyButton variant="primary" class="new-key" [icon]="icons.plus" (click)="newKey()">
+          <button
+            rubyButton
+            variant="primary"
+            class="new-key"
+            [icon]="icons.plus"
+            (click)="newKey()">
             <span>New key</span>
           </button>
-          <button rubyIconButton [icon]="icons.more" aria-label="More actions" [rubyMenuTrigger]="more" rubyMenuTriggerPlacement="bottom-end"></button>
+          <button
+            rubyIconButton
+            [icon]="icons.more"
+            aria-label="More actions"
+            [rubyMenuTrigger]="more"
+            rubyMenuTriggerPlacement="bottom-end"></button>
         </header>
 
         <div class="toolbar">
@@ -106,13 +130,33 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
               <button [rubyToggle]="r.id">{{ r.label }}</button>
             }
           </ruby-segmented>
-          <button rubyIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="loading()" (click)="load()"></button>
+          <button
+            rubyIconButton
+            [icon]="icons.reload"
+            aria-label="Reload"
+            [disabled]="loading()"
+            (click)="load()"></button>
         </div>
 
         <div class="stats">
-          <ruby-card><app-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [rubySkeleton]="loading()" /></ruby-card>
-          <ruby-card><app-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [rubySkeleton]="loading()" /></ruby-card>
-          <ruby-card><app-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat
+            label="Tokens"
+            [value]="totals().tokens"
+            [format]="compact"
+            [trend]="totals().trend"
+            [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat
+            label="Spend"
+            [value]="totals().cost"
+            [format]="eur"
+            [trend]="totals().trend / 2"
+            goodWhen="down"
+            [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat
+            label="Sessions"
+            [value]="totals().sessions"
+            [trend]="-totals().trend / 3"
+            [rubySkeleton]="loading()" /></ruby-card>
         </div>
 
         <div class="charts">
@@ -125,10 +169,19 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             </div>
             @if (failed()) {
               <ruby-alert status="danger" heading="Couldn't load requests">
-                <button rubyButton size="sm" rubyAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
+                <button
+                  rubyButton
+                  size="sm"
+                  rubyAlertAction
+                  [icon]="icons.retry"
+                  (click)="retry()">Retry</button>
               </ruby-alert>
             } @else {
-              <ruby-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" [(active)]="day" aria-label="Requests per day" />
+              <ruby-bar-chart
+                [labels]="dayLabels()"
+                [series]="[{ name: 'Requests', values: days() }]"
+                [(active)]="day"
+                aria-label="Requests per day" />
             }
           </ruby-card>
           <!-- The donut keeps its own ring-shaped loading look; a bone would be a square. -->
@@ -136,10 +189,20 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             <span class="label">Tokens by model</span>
             @if (failed()) {
               <ruby-alert status="danger" heading="Couldn't load tokens">
-                <button rubyButton size="sm" rubyAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
+                <button
+                  rubyButton
+                  size="sm"
+                  rubyAlertAction
+                  [icon]="icons.retry"
+                  (click)="retry()">Retry</button>
               </ruby-alert>
             } @else {
-              <ruby-donut-chart [slices]="byModel()" [state]="loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+              <ruby-donut-chart
+                [slices]="byModel()"
+                [state]="loading() ? 'loading' : 'ready'"
+                [format]="compact"
+                label="Tokens"
+                aria-label="Tokens by model" />
             }
           </ruby-card>
         </div>
@@ -148,28 +211,54 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           <div class="keys-head">
             <h2>Keys</h2>
             @if (selection().length) {
-              <button rubyButton size="sm" [icon]="icons.pause" (click)="pause()">Pause {{ selection().length }}</button>
+              <button
+                rubyButton
+                size="sm"
+                [icon]="icons.pause"
+                (click)="pause()">Pause {{ selection().length }}</button>
             }
             <ruby-field rubySearch="/" class="filter">
-              <input rubyInput type="search" placeholder="Filter" aria-label="Filter keys" [value]="query()" (input)="query.set($any($event.target).value)" />
+              <input
+                rubyInput
+                type="search"
+                placeholder="Filter"
+                aria-label="Filter keys"
+                [value]="query()"
+                (input)="query.set($any($event.target).value)" />
               <button rubySearchClear (click)="query.set('')"></button>
             </ruby-field>
           </div>
           @if (rows().length) {
-            <ruby-table [data]="rows()" [columns]="columns" [loading]="loading()" selectable narrow="stack" [trackBy]="byId" [(selection)]="selection" [(sort)]="sort">
+            <ruby-table
+              [data]="rows()"
+              [columns]="columns"
+              [loading]="loading()"
+              selectable
+              narrow="stack"
+              [trackBy]="byId"
+              [(selection)]="selection"
+              [(sort)]="sort">
               <ng-template rubyCell="status" let-row><span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
               <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }} €</ng-template>
             </ruby-table>
           } @else {
             <ruby-empty-state [icon]="icons.search" text="No keys match">
-              <button rubyButton variant="ghost" size="sm" (click)="query.set('')">Clear filter</button>
+              <button
+                rubyButton
+                variant="ghost"
+                size="sm"
+                (click)="query.set('')">Clear filter</button>
             </ruby-empty-state>
           }
         </section>
       </div>
     </sc-ex-shell>
 
-    <ruby-command-menu #cmd [commands]="commands" shortcut="mod+k" storageKey="sc-ex-cmd" />
+    <ruby-command-menu
+      #cmd
+      [commands]="commands"
+      shortcut="mod+k"
+      storageKey="sc-ex-cmd" />
 
     <ng-template #more>
       <ruby-menu>

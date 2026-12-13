@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { LivingAsciiMode, RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
-const WINDS = ['auto', '0', '45', '90', '135', '180'] as const;
-const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
+type Wind = 'auto' | '0' | '45' | '90' | '135' | '180';
+const WIND_LABELS: Record<Wind, string> = {
   auto: 'Wind follows the texture',
   '0': 'Wind blows right',
   '45': 'Wind blows up and right',
@@ -11,6 +11,7 @@ const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
   '135': 'Wind blows up and left',
   '180': 'Wind blows left',
 };
+const WINDS = Object.keys(WIND_LABELS) as Wind[];
 
 @Component({
   selector: 'sc-pixel-living-ascii-page',
@@ -22,43 +23,117 @@ const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
         <sc-version name="Grass" label="default">
           <ruby-aspect-frame ratio="4/5">
             <figure class="px-media" rubyLivingAscii>
-              <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
+              <img
+                [src]="demo.grass"
+                alt="A meadow of tall grass"
+                width="640"
+                height="1050" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Strands" label='rubyLivingAscii="strands"'>
           <ruby-aspect-frame ratio="4/5">
             <figure class="px-media" rubyLivingAscii="strands">
-              <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
-        <sc-version name="Dunes" label='wind="20" sway="0.6"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyLivingAscii wind="20" sway="0.6">
-              <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
+              <img
+                [src]="demo.grass"
+                alt="A meadow of tall grass"
+                width="640"
+                height="1050" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
-        <div class="tweak-controls">
-          <ruby-segmented [value]="mode()" (valueChange)="mode.set($event ?? 'ascii')" aria-label="Mode">
-            <button rubyToggle="ascii">ASCII</button>
-            <button rubyToggle="strands">Strands</button>
-          </ruby-segmented>
-          <sc-tweak-slider label="Sway" [min]="0" [max]="2" [step]="0.1" [(value)]="sway" />
-          <ruby-select [options]="windOptions" [value]="windName()" (valueChange)="windName.set($event ?? 'auto')" aria-label="Wind" />
+      <sc-section title="Dunes">
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            rubyLivingAscii
+            wind="20"
+            sway="0.6">
+            <img
+              [src]="demo.dunes"
+              alt="Dunes under a low sun"
+              width="960"
+              height="640" />
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
+      <sc-section title="Wind">
+        <div class="px-grid">
+          @for (w of winds; track w) {
+            <div>
+              <ruby-aspect-frame ratio="3/2">
+                <figure
+                  class="px-media"
+                  rubyLivingAscii
+                  [wind]="w"
+                  [pointer]="false">
+                  <img
+                    [src]="demo.grass"
+                    alt="A meadow of tall grass"
+                    width="640"
+                    height="1050" />
+                </figure>
+              </ruby-aspect-frame>
+              <div class="px-cap">{{ windLabels[w] }}</div>
+            </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="Sway">
+        <div class="px-grid">
+          @for (amount of swayAmounts; track amount) {
+            <div>
+              <ruby-aspect-frame ratio="3/2">
+                <figure
+                  class="px-media"
+                  rubyLivingAscii
+                  [sway]="amount"
+                  [pointer]="false">
+                  <img
+                    [src]="demo.grass"
+                    alt="A meadow of tall grass"
+                    width="640"
+                    height="1050" />
+                </figure>
+              </ruby-aspect-frame>
+              <div class="px-cap">{{ amount }}</div>
+            </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ sway: sway(), wind: wind(), pointer: pointer() }">
+        <div class="controls">
+          <label class="ctrl">Sway <ruby-select
+            [options]="swayOptions"
+            [value]="sway()"
+            (valueChange)="sway.set($event ?? '1')"
+            aria-label="Sway" /></label>
+          <label class="ctrl">Wind <ruby-select
+            [options]="windOptions"
+            [value]="wind()"
+            (valueChange)="wind.set($event ?? 'auto')"
+            aria-label="Wind" /></label>
           <ruby-switch [(checked)]="pointer">Pointer brushes</ruby-switch>
         </div>
-        <div class="tweak">
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" [rubyLivingAscii]="mode()" [wind]="wind()" [sway]="sway()" [pointer]="pointer()">
-              <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
-            </figure>
-          </ruby-aspect-frame>
-        </div>
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            rubyLivingAscii
+            [sway]="sway()"
+            [wind]="wind()"
+            [pointer]="pointer()">
+            <img
+              [src]="demo.grass"
+              alt="A meadow of tall grass"
+              width="640"
+              height="1050" />
+          </figure>
+        </ruby-aspect-frame>
       </sc-section>
     </sc-page>
   `,
@@ -66,10 +141,12 @@ const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
 })
 export class PixelLivingAsciiPage {
   protected readonly demo = DEMO;
-  protected readonly mode = signal<LivingAsciiMode>('ascii');
-  protected readonly sway = signal(1);
+  protected readonly windLabels = WIND_LABELS;
+  protected readonly winds: Wind[] = ['0', '90', '180'];
+  protected readonly swayAmounts = [0.3, 1, 2];
   protected readonly windOptions = pickOptions(WINDS, (w) => WIND_LABELS[w]);
-  protected readonly windName = signal<(typeof WINDS)[number]>('auto');
-  protected readonly wind = computed(() => (this.windName() === 'auto' ? 'auto' : Number(this.windName())));
+  protected readonly swayOptions = pickOptions(['0', '0.5', '1', '1.5', '2']);
+  protected readonly sway = signal('1');
+  protected readonly wind = signal<Wind>('auto');
   protected readonly pointer = signal(true);
 }

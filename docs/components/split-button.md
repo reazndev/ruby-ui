@@ -49,7 +49,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-split-button` | `variant: 'primary' \| 'secondary' = 'primary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`disabled: boolean = false`<br>`menu: NgpOverlayContent<unknown> = required`<br>`menuLabel: string = 'More options'`<br>`(action): void` |
+| `ruby-split-button` | `variant: 'primary' \| 'secondary' = 'primary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`disabled: boolean = false`<br>`menu: NgpOverlayContent<unknown> = required`<br>`placement: NgpPlacement = 'bottom-end'`<br>`menuLabel: string = 'More options'`<br>`(action): void` |
 <!-- api:end -->
 
 ## Options
@@ -62,6 +62,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 - `size`: `sm`, `md` (default), `lg`. Same as Button.
 - `disabled` disables both halves.
 - `menuLabel` (default `More options`) names the toggle. Say what it opens: "More deploy options".
+- `placement` sets where the menu opens: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `bottom-end`, under the chevron.
 
 ## Patterns
 

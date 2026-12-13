@@ -20,23 +20,18 @@ import { SC_KIT } from '../../kit/kit';
         <a rubyLink href="https://angular.dev" external>Angular docs</a>
       </sc-section>
 
-      <sc-section title="Tweak">
+      <sc-section title="Playground" [values]="{ external: external() }">
         <div class="controls">
           <ruby-switch [(checked)]="external">External</ruby-switch>
         </div>
-        <div class="tweak">
-          <a rubyLink href="https://angular.dev" [external]="external()" (click)="external() ? null : $event.preventDefault()">
-            Component guide
-          </a>
-        </div>
+        <a rubyLink href="https://angular.dev" [external]="external()">Component guide</a>
       </sc-section>
     </sc-page>
   `,
   styles: `
     p { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
-    .tweak { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   `,
 })
 export class ActLinkPage {
-  protected readonly external = signal(true);
+  protected readonly external = signal(false);
 }

@@ -56,7 +56,13 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
   template: `
     <ruby-field (click)="segments.focusFirst()">
       <ruby-icon [icon]="clock" />
-      <ruby-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" look="thumb" [disabled]="isDisabled()" />
+      <ruby-segments
+        #segments
+        [specs]="specs()"
+        [values]="parts()"
+        (valuesChange)="change($event)"
+        look="thumb"
+        [disabled]="isDisabled()" />
     </ruby-field>
   `,
   styles: `

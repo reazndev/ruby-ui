@@ -27,7 +27,11 @@ import { RubyBlockAlign } from './block';
   host: { class: 'ruby-hero', '[attr.data-align]': 'align()' },
   template: `
     <div class="ruby-hero-inner">
-      <div class="ruby-hero-stage" rubyShape rubyLayer="-1" aria-hidden="true">
+      <div
+        class="ruby-hero-stage"
+        rubyShape
+        rubyLayer="-1"
+        aria-hidden="true">
         <div class="ruby-hero-art" rubyShapeClip><ng-content select="[rubyHeroArt]" /></div>
       </div>
       <div class="ruby-hero-copy" rubyStagger [rubyStaggerStep]="80">

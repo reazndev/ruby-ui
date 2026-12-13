@@ -13,13 +13,27 @@ import { HERO_WORDS } from './blk-data';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-hero [align]="align()">
-      <ruby-ascii-art rubyHeroArt pattern="noise" cell="12" [color]="mist" label="Drifting noise" />
+      <ruby-ascii-art
+        rubyHeroArt
+        pattern="noise"
+        cell="12"
+        [color]="mist"
+        label="Drifting noise" />
       <p rubyHeroEyebrow>Ruby UI</p>
       <h1 rubyHeroTitle>Interfaces that feel <ruby-text-loop class="word" [words]="words" /></h1>
       <p rubyHeroLede>Angular components with G2 corners, soft depth and one global speed.</p>
       <div rubyHeroActions>
-        <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
-        <a rubyButton variant="ghost" size="lg" href="#">Read the docs</a>
+        <a
+          rubyButton
+          variant="primary"
+          size="lg"
+          href="#"
+          [iconEnd]="arrow">Get started</a>
+        <a
+          rubyButton
+          variant="ghost"
+          size="lg"
+          href="#">Read the docs</a>
       </div>
     </ruby-hero>
   `,

@@ -19,7 +19,11 @@ import { SC_KIT } from '../../kit/kit';
           </ruby-morph-dialog>
         </sc-version>
         <sc-version name="split" label="Row to split">
-          <ruby-morph-dialog variant="split" src="sig/cover-5.jpg" title="Sea of clouds" meta="Album · 12 tracks">
+          <ruby-morph-dialog
+            variant="split"
+            src="sig/cover-5.jpg"
+            title="Sea of clouds"
+            meta="Album · 12 tracks">
             <p>Slow ambient tracks written above the tree line.</p>
             <p>The cover is the view from the hut where they were recorded.</p>
             <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Listen</button>

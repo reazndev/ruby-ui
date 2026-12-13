@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyColorPicker, RubyColorPickerLook } from '@reazndev/ruby-ui/pickers';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyColorPicker, RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 /** A short brand set, to show the `swatches` input. */
 const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
 
 @Component({
   selector: 'sc-pick-color-page',
-  imports: [SC_KIT, RubyColorPicker, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyColorPicker, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Color picker" lede="Area, hue, hex and swatches.">
@@ -19,41 +20,53 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
         <sc-version name="inline" label="Inline card">
           <ruby-color-picker look="inline" [(value)]="inline" />
         </sc-version>
-        <sc-version name="swatches" label="Swatches first">
-          <ruby-color-picker look="swatches" [(value)]="swatches" />
-        </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
+      <sc-section title="Swatches first">
+        <ruby-color-picker look="swatches" [(value)]="swatches" />
+      </sc-section>
+
+      <sc-section title="Brand swatches">
+        <ruby-color-picker [swatches]="brandSwatches" [(value)]="brand" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look() }">
         <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'popover')" aria-label="Look">
-            <button rubyToggle="popover">Popover</button>
-            <button rubyToggle="inline">Inline</button>
-            <button rubyToggle="swatches">Swatches</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="brand">Brand swatches</ruby-switch>
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="aligns"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'start')"
+            aria-label="Align" /></label>
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'popover')"
+            aria-label="Look" /></label>
         </div>
-        <div class="tweak">
-          <div class="stage">
-            @if (brand()) {
-              <ruby-color-picker [look]="look()" [swatches]="brandSwatches" [(value)]="tweaked" />
-            } @else {
-              <ruby-color-picker [look]="look()" [(value)]="tweaked" />
-            }
-          </div>
-        </div>
+        <ruby-color-picker [placement]="placement()" [look]="look()" [(value)]="tweaked" />
       </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickColorPage {
+  protected readonly sides = SIDE_OPTIONS;
+  protected readonly side = signal<ScSide>('bottom');
+  protected readonly aligns = ALIGN_OPTIONS;
+  protected readonly align = signal<ScAlign>('start');
+  protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly popover = signal('#a50f18');
   protected readonly inline = signal('#0d9488');
   protected readonly swatches = signal('#4f46e5');
 
   protected readonly tweaked = signal('#a50f18');
   protected readonly look = signal<RubyColorPickerLook>('popover');
-  protected readonly brand = signal(false);
+  protected readonly lookOptions = pickOptions<RubyColorPickerLook>(['popover', 'inline', 'swatches']);
+  protected readonly brand = signal('#a50f18');
   protected readonly brandSwatches = BRAND;
 }

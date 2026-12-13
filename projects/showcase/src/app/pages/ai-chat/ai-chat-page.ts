@@ -9,7 +9,11 @@ import { ScDemoChat } from '../ai-shared/demo-chat';
   template: `
     <sc-page title="Chat" lede="Try a conversation with a simulated response and tool calls.">
       <sc-section>
-        <sc-demo-chat class="chat" steps suggestions autoplay="And for the composer?" />
+        <sc-demo-chat
+          class="chat"
+          steps
+          suggestions
+          autoplay="And for the composer?" />
       </sc-section>
     </sc-page>
   `,

@@ -71,29 +71,55 @@ const MODELS: RubyPickOption[] = [
     <sc-ex-shell active="Settings">
       <div class="screen">
         <header class="head">
-          <button rubyIconButton rubySidebarTrigger [icon]="menu" aria-label="Open navigation"></button>
+          <button
+            rubyIconButton
+            rubySidebarTrigger
+            [icon]="menu"
+            aria-label="Open navigation"></button>
           <h1>Settings</h1>
-          <button rubyIconButton [icon]="reloadIcon" aria-label="Reload" [disabled]="loading()" (click)="load()"></button>
+          <button
+            rubyIconButton
+            [icon]="reloadIcon"
+            aria-label="Reload"
+            [disabled]="loading()"
+            (click)="load()"></button>
         </header>
 
         <ruby-settings-section heading="Profile" [loading]="loading()">
           <ruby-settings-row label="Photo">
             <div class="photo">
               <ruby-avatar [name]="draft().name" [src]="draft().photo ?? undefined" [size]="48" />
-              <ruby-dropzone variant="row" [accept]="['image/*']" label="Upload photo" (selected)="photo($event)" />
+              <ruby-dropzone
+                variant="row"
+                [accept]="['image/*']"
+                label="Upload photo"
+                (selected)="photo($event)" />
             </div>
           </ruby-settings-row>
           <ruby-settings-row label="Name">
-            <ruby-field class="text"><input rubyInput aria-label="Name" [value]="draft().name" (input)="set('name', $any($event.target).value)" /></ruby-field>
+            <ruby-field class="text"><input
+              rubyInput
+              aria-label="Name"
+              [value]="draft().name"
+              (input)="set('name', $any($event.target).value)" /></ruby-field>
           </ruby-settings-row>
           <ruby-settings-row label="Email" description="Sign-in links go here.">
-            <ruby-field class="text"><input rubyInput type="email" aria-label="Email" [value]="draft().email" (input)="set('email', $any($event.target).value)" /></ruby-field>
+            <ruby-field class="text"><input
+              rubyInput
+              type="email"
+              aria-label="Email"
+              [value]="draft().email"
+              (input)="set('email', $any($event.target).value)" /></ruby-field>
           </ruby-settings-row>
         </ruby-settings-section>
 
         <ruby-settings-section heading="Workspace" [loading]="loading()">
           <ruby-settings-row label="Default model">
-            <ruby-select [options]="models" [value]="draft().model" (valueChange)="$event && set('model', $event)" aria-label="Default model" />
+            <ruby-select
+              [options]="models"
+              [value]="draft().model"
+              (valueChange)="$event && set('model', $event)"
+              aria-label="Default model" />
           </ruby-settings-row>
           <ruby-settings-row label="Week starts on">
             <ruby-segmented [value]="draft().weekStart" (valueChange)="set('weekStart', $event ?? 'mon')" aria-label="Week starts on">
@@ -102,7 +128,14 @@ const MODELS: RubyPickOption[] = [
             </ruby-segmented>
           </ruby-settings-row>
           <ruby-settings-row label="Monthly limit" [description]="draft().limit + ' €'">
-            <ruby-slider class="limit" [min]="20" [max]="500" [step]="10" label="Monthly limit" [value]="draft().limit" (valueChange)="set('limit', $event)" />
+            <ruby-slider
+              class="limit"
+              [min]="20"
+              [max]="500"
+              [step]="10"
+              label="Monthly limit"
+              [value]="draft().limit"
+              (valueChange)="set('limit', $event)" />
           </ruby-settings-row>
         </ruby-settings-section>
 
@@ -122,12 +155,21 @@ const MODELS: RubyPickOption[] = [
 
         <ruby-settings-section heading="Danger zone">
           <ruby-settings-row label="Delete workspace" description="Removes keys, usage and members.">
-            <button rubyButton variant="danger" [icon]="trash" [rubyDialogTrigger]="confirm" [rubyDialogTriggerCloseOnOutsideClick]="false">Delete</button>
+            <button
+              rubyButton
+              variant="danger"
+              [icon]="trash"
+              [rubyDialogTrigger]="confirm"
+              [rubyDialogTriggerCloseOnOutsideClick]="false">Delete</button>
           </ruby-settings-row>
         </ruby-settings-section>
       </div>
 
-      <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
+      <ruby-save-bar
+        [dirty]="dirty()"
+        [saving]="saving()"
+        (save)="save()"
+        (discard)="discard()" />
     </sc-ex-shell>
 
     <ng-template #confirm>
@@ -136,7 +178,11 @@ const MODELS: RubyPickOption[] = [
         <p rubyDialogDescription>6 keys and 90 days of usage go with it. This can't be undone.</p>
         <footer rubyDialogActions>
           <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
-          <button rubyButton variant="danger" rubyDialogClose (click)="deleted()">Delete</button>
+          <button
+            rubyButton
+            variant="danger"
+            rubyDialogClose
+            (click)="deleted()">Delete</button>
         </footer>
       </ruby-dialog>
     </ng-template>

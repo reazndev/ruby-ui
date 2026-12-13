@@ -40,7 +40,12 @@ import { REVIEWER } from '../../pages/demo-people';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
-    <button rubyIconButton variant="secondary" [icon]="settings" aria-label="Invite settings" [rubyPopoverTrigger]="invitePanel"></button>
+    <button
+      rubyIconButton
+      variant="secondary"
+      [icon]="settings"
+      aria-label="Invite settings"
+      [rubyPopoverTrigger]="invitePanel"></button>
     <ng-template #sharePanel>
       <ruby-popover>
         <div class="stack">
@@ -79,7 +84,11 @@ export class PopoverPreview {
   imports: [RubyContextMenu, RubyContextMenuTrigger, RubyMenu, RubyMenuItem, RubySubmenuTrigger, RubyIcon, RubyKbd, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="area" rubyShape rubyLayer="-1" [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
+    <div
+      class="area"
+      rubyShape
+      rubyLayer="-1"
+      [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
     <ng-template #canvas>
       <ruby-context-menu>
         <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>

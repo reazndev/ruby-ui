@@ -51,7 +51,12 @@ export class MenuPreview {
   template: `
     <div class="tray" rubyShape rubyLayer="-1">
       @for (t of tools; track t.label) {
-        <button rubyIconButton [icon]="t.icon" [aria-label]="t.label" [rubyTooltip]="t.label" rubyTooltipPlacement="bottom"></button>
+        <button
+          rubyIconButton
+          [icon]="t.icon"
+          [aria-label]="t.label"
+          [rubyTooltip]="t.label"
+          rubyTooltipPlacement="bottom"></button>
       }
     </div>
   `,

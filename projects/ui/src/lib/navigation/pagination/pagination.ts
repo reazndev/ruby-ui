@@ -77,7 +77,13 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
         @if (slot === null) {
           <span class="ruby-page-gap" aria-hidden="true">…</span>
         } @else {
-          <button #num class="ruby-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="labels.page(slot)">
+          <button
+            #num
+            class="ruby-page"
+            ngpPaginationButton
+            [ngpPaginationButtonPage]="slot"
+            [attr.data-page]="slot"
+            [attr.aria-label]="labels.page(slot)">
             <span class="ruby-page-num">{{ slot }}</span>
           </button>
         }

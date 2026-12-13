@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyDropzone, RubyDropzoneVariant, RubyFileItem, RubyFileList } from '@reazndev/ruby-ui/fields';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 interface DemoFile {
   id: number;
@@ -24,10 +26,19 @@ const seed = (): DemoFile[] => [
   imports: [RubyDropzone, RubyFileItem, RubyFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-dropzone [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" (selected)="add($event)" />
+    <ruby-dropzone
+      [variant]="variant()"
+      [multiple]="multiple()"
+      [disabled]="disabled()"
+      (selected)="add($event)" />
     <ruby-file-list>
       @for (f of files(); track f.id) {
-        <ruby-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" [error]="f.error" (remove)="remove(f.id)" />
+        <ruby-file-item
+          [name]="f.name"
+          [size]="f.size"
+          [progress]="f.progress"
+          [error]="f.error"
+          (remove)="remove(f.id)" />
       }
     </ruby-file-list>
   `,
@@ -62,26 +73,13 @@ export class UploadDemo {
 
 @Component({
   selector: 'sc-field-upload-page',
-  imports: [SC_KIT, UploadDemo, RubyDropzone, RubySegmented, RubySwitch, RubyToggle],
+  imports: [SC_KIT, UploadDemo, RubyDropzone, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .col { width: 100%; max-width: 360px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
   `,
   template: `
     <sc-page title="File upload" lede="Drop, paste or pick. A well that marches a dashed ring while files hover it.">
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-segmented [(value)]="variant" aria-label="Look">
-            <button rubyToggle="well">Well</button>
-            <button rubyToggle="row">Row</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <sc-upload-demo [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" />
-      </sc-section>
-
       <sc-versions>
         <sc-version name="well" label="Well and rows, default">
           <sc-upload-demo variant="well" />
@@ -90,14 +88,36 @@ export class UploadDemo {
           <sc-upload-demo variant="row" />
         </sc-version>
       </sc-versions>
+      <sc-section title="Single file">
+        <ruby-dropzone class="col" [multiple]="false" />
+      </sc-section>
+
       <sc-section title="Disabled">
         <ruby-dropzone class="col" disabled />
         <ruby-dropzone class="col" variant="row" disabled />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ variant: variant(), multiple: multiple(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'well')"
+            aria-label="Look" /></label>
+          <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-dropzone
+          class="col"
+          [variant]="variant()"
+          [multiple]="multiple()"
+          [disabled]="disabled()" />
       </sc-section>
     </sc-page>
   `,
 })
 export class FieldUploadPage {
+  protected readonly variantOptions = pickOptions<RubyDropzoneVariant>(['well', 'row']);
   protected readonly variant = signal<RubyDropzoneVariant>('well');
   protected readonly multiple = signal(true);
   protected readonly disabled = signal(false);

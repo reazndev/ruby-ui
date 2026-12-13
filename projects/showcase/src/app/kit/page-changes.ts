@@ -23,7 +23,11 @@ import { ChangeEntry, Changelog } from '../pages/changelog/changelog-types';
         <ruby-icon class="ruby-chevron" [icon]="chevron" />
       </button>
       <ruby-collapsible-content>
-        <ruby-table density="compact" [data]="rows()" [columns]="columns" [loading]="!data() && !failed()">
+        <ruby-table
+          density="compact"
+          [data]="rows()"
+          [columns]="columns"
+          [loading]="!data() && !failed()">
           <ng-template rubyCell="title" let-row>
             <a class="title" routerLink="/changelog" [fragment]="row.id">{{ row.title }} <span class="out" aria-hidden="true">↗</span></a>
           </ng-template>

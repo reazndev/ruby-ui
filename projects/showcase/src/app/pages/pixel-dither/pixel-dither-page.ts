@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DitherAlgorithm, PixelTrigger } from '@reazndev/ruby-ui/pixel';
-import { DEMO, DemoSource, NOTCH, PIXEL_IMPORTS, REPLAY_ICON, pickOptions } from '../pixel-shared/pixel-shared';
+import { DEMO, NOTCH, PIXEL_IMPORTS, REPLAY_ICON, pickOptions } from '../pixel-shared/pixel-shared';
 
 const ALGORITHMS: DitherAlgorithm[] = ['atkinson', 'floyd-steinberg', 'bayer2', 'bayer4', 'bayer8', 'blue-noise'];
-const TONES: Record<string, readonly string[]> = {
-  '2': ['--page', '--fg'],
-  '3': ['--page', '--ruby-700', '--fg'],
-  '4': ['--page', '--gray-600', '--ruby-700', '--fg'],
-};
+const PALETTES = [
+  { label: '2 tones', value: ['--page', '--fg'] },
+  { label: '3 tones', value: ['--page', '--ruby-700', '--fg'] },
+  { label: '4 tones', value: ['--page', '--gray-600', '--ruby-700', '--fg'] },
+];
 
 @Component({
   selector: 'sc-pixel-dither-page',
@@ -19,36 +19,71 @@ const TONES: Record<string, readonly string[]> = {
         <sc-version name="Atkinson hover" label="default">
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyDither>
-              <img [src]="demo.ring" alt="A ring around a red sphere" width="800" height="800" />
+              <img
+                [src]="demo.ring"
+                alt="A ring around a red sphere"
+                width="800"
+                height="800" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Bayer dissolve" label='rubyDither="bayer4" trigger="view"'>
           <ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
-            <figure class="px-media" rubyDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #bayer="rubyDither">
-              <img [src]="demo.orbs" alt="Three spheres on a floor" width="960" height="640" />
+            <figure
+              class="px-media"
+              rubyDither="bayer4"
+              trigger="view"
+              pixel="3"
+              [palette]="threeTone"
+              #bayer="rubyDither">
+              <img
+                [src]="demo.orbs"
+                alt="Three spheres on a floor"
+                width="960"
+                height="640" />
             </figure>
             <span #replayButton rubyFrameAction class="px-replay">
-              <button rubyIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="bayer.replay()"></button>
+              <button
+                rubyIconButton
+                round
+                variant="float"
+                [icon]="replayIcon"
+                aria-label="Replay"
+                (click)="bayer.replay()"></button>
             </span>
-          </ruby-aspect-frame>
-        </sc-version>
-        <sc-version name="Blue-noise video" label='rubyDither="blue-noise" trigger="none"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyDither="blue-noise" trigger="none" [palette]="twoTone">
-              <video [src]="demo.loop" autoplay [muted]="true" loop playsinline aria-label="Drifting light blobs"></video>
-            </figure>
           </ruby-aspect-frame>
         </sc-version>
       </sc-versions>
 
+      <sc-section title="Blue-noise video">
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            rubyDither="blue-noise"
+            trigger="none"
+            [palette]="twoTone">
+            <video
+              [src]="demo.loop"
+              autoplay
+              [muted]="true"
+              loop
+              playsinline
+              aria-label="Drifting light blobs"></video>
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
       <sc-section title="Algorithms">
-        <div class="px-grid">
+        <div class="px-grid algorithms">
           @for (a of algorithms; track a) {
             <div>
               <ruby-aspect-frame ratio="3/2">
             <figure class="px-media" [rubyDither]="a" trigger="none">
-              <img [src]="demo.dunes" alt="" width="960" height="640" />
+              <img
+                [src]="demo.dunes"
+                alt=""
+                width="960"
+                height="640" />
             </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ a }}</div>
@@ -57,62 +92,114 @@ const TONES: Record<string, readonly string[]> = {
         </div>
       </sc-section>
 
-      <sc-section title="Tweak">
-        <div class="tweak-controls">
-          <ruby-select [options]="algorithmOptions" [(value)]="algorithm" aria-label="Algorithm" />
-          <ruby-segmented [value]="trigger()" (valueChange)="trigger.set($event ?? 'hover')" aria-label="Trigger">
-            <button rubyToggle="hover">Hover</button>
-            <button rubyToggle="view">View</button>
-            <button rubyToggle="scroll">Scroll</button>
-            <button rubyToggle="none">None</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="tones()" (valueChange)="tones.set($event ?? '4')" aria-label="Palette">
-            <button rubyToggle="2">2 tones</button>
-            <button rubyToggle="3">3 tones</button>
-            <button rubyToggle="4">4 tones</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="source()" (valueChange)="source.set($event ?? 'image')" aria-label="Source">
-            <button rubyToggle="image">Image</button>
-            <button rubyToggle="video">Video</button>
-          </ruby-segmented>
-          <sc-tweak-slider label="Pixel" [min]="1" [max]="6" [(value)]="pixel" />
+      <sc-section title="Palettes">
+        <div class="px-grid">
+          @for (p of palettes; track p.label) {
+            <div>
+              <ruby-aspect-frame ratio="3/2">
+                <figure
+                  class="px-media"
+                  rubyDither
+                  trigger="none"
+                  [palette]="p.value">
+                  <img
+                    [src]="demo.orbs"
+                    alt=""
+                    width="960"
+                    height="640" />
+                </figure>
+              </ruby-aspect-frame>
+              <div class="px-cap">{{ p.label }}</div>
+            </div>
+          }
         </div>
-        <div class="tweak">
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" [rubyDither]="algorithm() ?? 'atkinson'" [trigger]="trigger()" [pixel]="pixel()" [palette]="palette()">
-              @if (source() === 'video') {
-                <video [src]="demo.loop" autoplay [muted]="true" loop playsinline aria-label="Drifting light blobs"></video>
-              } @else {
-                <img [src]="demo.orbs" alt="Three spheres on a floor" width="960" height="640" />
-              }
-            </figure>
-          </ruby-aspect-frame>
+      </sc-section>
+
+      <sc-section title="Pixel sizes">
+        <div class="px-grid">
+          @for (size of pixelSizes; track size) {
+            <div>
+              <ruby-aspect-frame ratio="3/2">
+                <figure
+                  class="px-media"
+                  rubyDither
+                  trigger="none"
+                  [pixel]="size">
+                  <img
+                    [src]="demo.orbs"
+                    alt=""
+                    width="960"
+                    height="640" />
+                </figure>
+              </ruby-aspect-frame>
+              <div class="px-cap">{{ size }}</div>
+            </div>
+          }
         </div>
       </sc-section>
 
       <sc-section title="On scroll">
         <ruby-aspect-frame ratio="16/7">
-            <figure class="px-media" rubyDither="bayer8" trigger="scroll" pixel="3" [palette]="threeTone">
-              <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
+            <figure
+              class="px-media"
+              rubyDither="bayer8"
+              trigger="scroll"
+              pixel="3"
+              [palette]="threeTone">
+              <img
+                [src]="demo.dunes"
+                alt="Dunes under a low sun"
+                width="960"
+                height="640" />
             </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ trigger: trigger(), pixel: pixel() }">
+        <div class="controls">
+          <label class="ctrl">Trigger <ruby-select
+            [options]="triggerOptions"
+            [value]="trigger()"
+            (valueChange)="trigger.set($event ?? 'hover')"
+            aria-label="Trigger" /></label>
+          <label class="ctrl">Pixel <ruby-select
+            [options]="pixelOptions"
+            [value]="pixel()"
+            (valueChange)="pixel.set($event ?? '2')"
+            aria-label="Pixel" /></label>
+        </div>
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            rubyDither
+            [trigger]="trigger()"
+            [pixel]="pixel()">
+            <img
+              [src]="demo.orbs"
+              alt="Three spheres on a floor"
+              width="960"
+              height="640" />
+          </figure>
         </ruby-aspect-frame>
       </sc-section>
     </sc-page>
   `,
   styleUrl: '../pixel-shared/pixel.scss',
+  styles: `
+    .algorithms { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  `,
 })
 export class PixelDitherPage {
   protected readonly demo = DEMO;
   protected readonly notch = NOTCH;
   protected readonly replayIcon = REPLAY_ICON;
   protected readonly algorithms = ALGORITHMS;
-  protected readonly algorithmOptions = pickOptions(ALGORITHMS);
-  protected readonly algorithm = signal<DitherAlgorithm | undefined>('atkinson');
+  protected readonly palettes = PALETTES;
+  protected readonly pixelSizes = [1, 3, 6];
+  protected readonly triggerOptions = pickOptions<PixelTrigger>(['hover', 'view', 'scroll', 'none']);
+  protected readonly pixelOptions = pickOptions(['1', '2', '3', '4', '6']);
   protected readonly trigger = signal<PixelTrigger>('hover');
-  protected readonly tones = signal('4');
-  protected readonly palette = computed(() => TONES[this.tones()]);
-  protected readonly source = signal<DemoSource>('image');
-  protected readonly pixel = signal(2);
+  protected readonly pixel = signal('2');
   protected readonly threeTone = ['--page', '--ruby-700', '--fg'];
   protected readonly twoTone = ['--page', '--fg'];
 }

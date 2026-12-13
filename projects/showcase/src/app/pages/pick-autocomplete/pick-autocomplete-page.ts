@@ -62,21 +62,50 @@ const COMMANDS: RubyPickOption<string>[] = [
       </sc-section>
 
       <sc-section title="Commands">
-        <div class="controls">
-          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
         <div class="row">
           <ruby-autocomplete
             [options]="commands"
             [(value)]="command"
-            [loading]="loading()"
-            [disabled]="disabled()"
             emptyText="No matching commands. You can enter your own."
             placeholder="Enter a command"
             aria-label="Script command"
           />
         </div>
+      </sc-section>
+
+      <sc-section title="Loading">
+        <div class="row">
+          <ruby-autocomplete
+            loading
+            [options]="commands"
+            placeholder="Enter a command"
+            aria-label="Script command" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <div class="row">
+          <ruby-autocomplete
+            disabled
+            [options]="commands"
+            placeholder="Enter a command"
+            aria-label="Script command" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ loading: loading(), disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-autocomplete
+          [options]="commands"
+          [(value)]="playground"
+          [loading]="loading()"
+          [disabled]="disabled()"
+          placeholder="Enter a command"
+          aria-label="Script command"
+        />
       </sc-section>
     </sc-page>
   `,
@@ -89,12 +118,6 @@ const COMMANDS: RubyPickOption<string>[] = [
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;
       gap: 16px;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 12px;
     }
     .meta {
       width: 100%;
@@ -116,6 +139,7 @@ export class PickAutocompletePage {
 
   protected readonly city = signal('Lisbon');
   protected readonly command = signal('');
+  protected readonly playground = signal('');
   protected readonly picked = signal('');
   protected readonly submitted = signal('');
   protected readonly loading = signal(false);

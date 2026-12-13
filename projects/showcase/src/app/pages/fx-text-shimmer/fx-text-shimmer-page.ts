@@ -9,12 +9,13 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text shimmer" lede="For labels that are still working.">
-      <sc-section>
-        <div class="demo">
-          <span class="status"><ruby-icon class="fx-muted" [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
-          <div class="fx-card" rubyShape rubyLayer="-1">
-            <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
-          </div>
+      <sc-section title="Label">
+        <span class="status"><ruby-icon class="fx-muted" [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
+      </sc-section>
+
+      <sc-section title="In a card">
+        <div class="fx-card" rubyShape rubyLayer="-1">
+          <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
         </div>
       </sc-section>
     </sc-page>
@@ -22,7 +23,6 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   styleUrls: ['../fx-shared/fx.scss'],
   styles: [
     `
-      .demo { display: flex; flex-direction: column; align-items: center; gap: 24px; }
       .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
     `,
   ],

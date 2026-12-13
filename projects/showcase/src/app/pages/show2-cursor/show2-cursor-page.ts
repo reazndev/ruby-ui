@@ -24,15 +24,35 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
   template: `
     <sc-page title="Cursor" lede="A follower that reacts to what it is over, and trails that follow the pointer. Mouse only.">
       <sc-section title="Follower">
-              <div class="region" rubyShape rubyLayer="-1" rubyCursor>
-                <a class="work" href="#" data-cursor-label="View" (click)="$event.preventDefault()">
+              <div
+                class="region"
+                rubyShape
+                rubyLayer="-1"
+                rubyCursor>
+                <a
+                  class="work"
+                  href="#"
+                  data-cursor-label="View"
+                  (click)="$event.preventDefault()">
                   <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
                   <span>Ruby Labs <ruby-icon [icon]="arrow" /></span>
                 </a>
                 <div class="row">
-                  <button rubyButton variant="primary" size="sm" [icon]="plus">Add</button>
-                  <button rubyIconButton round [icon]="heart" aria-label="Like"></button>
-                  <button rubyIconButton round [icon]="star" aria-label="Star"></button>
+                  <button
+                    rubyButton
+                    variant="primary"
+                    size="sm"
+                    [icon]="plus">Add</button>
+                  <button
+                    rubyIconButton
+                    round
+                    [icon]="heart"
+                    aria-label="Like"></button>
+                  <button
+                    rubyIconButton
+                    round
+                    [icon]="star"
+                    aria-label="Star"></button>
                 </div>
                 <ruby-field>
                   <ruby-icon [icon]="search" />

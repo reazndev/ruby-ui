@@ -31,7 +31,13 @@ const PROJECTS = [
       <ruby-sidebar-section>
         @for (n of nav; track n.label) {
           @if (n.path) {
-            <a rubySidebarItem [routerLink]="n.path" [label]="n.label" [icon]="n.icon" [badge]="badge(n)" [active]="n.label === active()"></a>
+            <a
+              rubySidebarItem
+              [routerLink]="n.path"
+              [label]="n.label"
+              [icon]="n.icon"
+              [badge]="badge(n)"
+              [active]="n.label === active()"></a>
           } @else {
             <button rubySidebarItem [label]="n.label" [icon]="n.icon"></button>
           }
