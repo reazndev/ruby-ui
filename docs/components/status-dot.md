@@ -24,7 +24,7 @@ and it can run an arc around the ring while work is in progress.
 ## Quick start
 
 ```ts
-import { RubyStatusDot } from '@reazndev/ruby-ui';
+import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyStatusDot]
 ```
 

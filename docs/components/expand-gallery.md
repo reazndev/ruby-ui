@@ -24,7 +24,7 @@ A row of image strips: the one under the pointer or focus widens, and the wide o
 ## Quick start
 
 ```ts
-import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui';
+import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 // imports: [RubyExpandGallery]
 protected readonly covers: RubyGalleryItem[] = [
   { src: 'cover-1.jpg', alt: 'Ruby orb', label: 'Orb' },

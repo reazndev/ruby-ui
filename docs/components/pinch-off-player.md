@@ -23,7 +23,7 @@ A play button that opens into a mini player: the bar grows out of the button, an
 ## Quick start
 
 ```ts
-import { RubyPinchPlayer } from '@reazndev/ruby-ui';
+import { RubyPinchPlayer } from '@reazndev/ruby-ui/signature';
 // imports: [RubyPinchPlayer]
 protected readonly playing = signal(false);
 ```

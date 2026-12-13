@@ -27,7 +27,9 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 ## Quick start
 
 ```ts
-import { RubyDialogImports, RubyButtonImports, rubyPencil } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyPencil } from '@reazndev/ruby-ui/icons';
+import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyDialogImports, RubyButtonImports]
 ```
 

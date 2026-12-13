@@ -25,7 +25,7 @@ chips (the field grows to fit them), or as a rolling count.
 ## Quick start
 
 ```ts
-import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyMultiSelect]
 
 labels: RubyPickOption<string>[] = [

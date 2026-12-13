@@ -29,7 +29,10 @@ Menu rows are at least 40 px tall on touch screens.
 ## Quick start
 
 ```ts
-import { RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd]
 ```
 

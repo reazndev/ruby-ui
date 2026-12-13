@@ -24,7 +24,7 @@ the value is "HH:mm" in 24-hour time, or `null` while incomplete.
 ## Quick start
 
 ```ts
-import { RubyTimeField } from '@reazndev/ruby-ui';
+import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyTimeField]
 
 start = signal<string | null>(null);

@@ -27,7 +27,8 @@ that slides from row to row.
 ## Quick start
 
 ```ts
-import { RubyIcon, RubyListImports, rubyInbox, rubyStar } from '@reazndev/ruby-ui';
+import { RubyListImports } from '@reazndev/ruby-ui/display';
+import { RubyIcon, rubyInbox, rubyStar } from '@reazndev/ruby-ui/icons';
 // imports: [RubyListImports, RubyIcon]
 ```
 

@@ -24,7 +24,7 @@ The work shown before an answer: a collapsible "Thinking" block that counts its 
 ## Quick start
 
 ```ts
-import { RubyReasoning, RubyStreamingText, RubyToolCall } from '@reazndev/ruby-ui';
+import { RubyReasoning, RubyStreamingText, RubyToolCall } from '@reazndev/ruby-ui/ai';
 // imports: [RubyReasoning, RubyStreamingText, RubyToolCall]
 ```
 

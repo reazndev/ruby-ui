@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
-  RubyIcon,
   RubyMessage,
   RubyMessageActions,
   RubyMessageActionsLook,
@@ -11,13 +10,16 @@ import {
   RubyThread,
   RubyToolCall,
   RubyToolStatus,
+} from '@reazndev/ruby-ui/ai';
+import {
+  RubyIcon,
   rubyCode,
   rubyFileText,
   rubyGlobe,
   rubyLayers,
   rubyList,
   rubyPaperclip,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { PreviewStep, previewLoop } from '../preview';
 import { FIT } from './fit';
 

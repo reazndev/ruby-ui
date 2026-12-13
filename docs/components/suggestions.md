@@ -23,7 +23,8 @@ A wrapping row of starter-prompt pills that stagger in. Picking one fills the th
 ## Quick start
 
 ```ts
-import { RubyIcon, RubySuggestionsImports, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
+import { RubyIcon, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubySuggestionsImports, RubyIcon]
 ```
 

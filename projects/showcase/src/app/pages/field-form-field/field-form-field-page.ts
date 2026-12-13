@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { FormField, email, form, minLength, required } from '@angular/forms/signals';
-import { RubyButton, rubyAtSign, rubyUser } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { rubyAtSign, rubyUser } from '@reazndev/ruby-ui/icons';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 /** Sign-up fields bound to a reactive form. */

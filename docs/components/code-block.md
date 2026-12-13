@@ -27,7 +27,7 @@ Long lines scroll beside the copy button so you can read the last character with
 ## Quick start
 
 ```ts
-import { RubyCodeBlock } from '@reazndev/ruby-ui';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 // imports: [RubyCodeBlock]
 ```
 

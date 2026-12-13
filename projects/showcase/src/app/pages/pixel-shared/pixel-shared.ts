@@ -1,4 +1,9 @@
-import { RubyPickOption, RubyAscii, RubyAsciiArt, RubyAspectFrame, RubyDither, RubyIconButton, RubyPixelFx, notchShape, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { notchShape } from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyAscii, RubyAsciiArt, RubyDither, RubyPixelFx } from '@reazndev/ruby-ui/pixel';
 import { SC_KIT } from '../../kit/kit';
 import { TWEAK_IMPORTS } from '../dot-kit/dot-kit';
 

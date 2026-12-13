@@ -2,10 +2,13 @@
 
 Every public component, directive and pipe in `@reazndev/ruby-ui`, grouped like `components-v1.md`.
 Generated from the `input()`, `model()` and `output()` declarations in `projects/ui/src/lib` on
-2026-11-20, after the picks were applied. Import everything from `@reazndev/ruby-ui`.
+2026-11-20, after the picks were applied. Each folder of `projects/ui/src/lib` is an entry point:
+import a component from `@reazndev/ruby-ui/<folder>`, such as `@reazndev/ruby-ui/actions`. The root,
+`@reazndev/ruby-ui`, holds the foundations: motion speed, theme, shape engine and interactions.
 
 ```ts
-import { RubyButtonImports, RubyCardImports } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyButtonImports, RubyCardImports]
 ```
 

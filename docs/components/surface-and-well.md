@@ -24,7 +24,7 @@ A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` 
 ## Quick start
 
 ```ts
-import { RubySurface } from '@reazndev/ruby-ui';
+import { RubySurface } from '@reazndev/ruby-ui/layout';
 // imports: [RubySurface]
 ```
 

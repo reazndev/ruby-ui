@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PIXEL_FX_MODES, PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui';
+import { PIXEL_FX_MODES, PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui/pixel';
 import { DEMO, DemoSource, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
 const ACRONYMS: Partial<Record<PixelFxMode, string>> = { crt: 'CRT', vhs: 'VHS', led: 'LED', xray: 'X-ray' };

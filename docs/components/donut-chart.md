@@ -24,7 +24,8 @@ slice while the others fade back. The legend beside it lists each share and togg
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubyDonutChart } from '@reazndev/ruby-ui';
+import { RubyDonutChart } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubyDonutChart]
 
 slices = [

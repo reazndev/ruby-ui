@@ -26,7 +26,8 @@ ghost G2 square by default, or a circle with `round`.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 // in the class: protected readonly plus = rubyPlus;
 ```

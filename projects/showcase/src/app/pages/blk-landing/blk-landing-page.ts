@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { trackScrollDirection } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
 import {
-  RubyAccordionImports,
   RubyBlock,
-  RubyButton,
   RubyCtaBand,
   RubyLogoStrip,
   RubyPricing,
@@ -10,10 +10,10 @@ import {
   RubyProjectGrid,
   RubyQuotes,
   RubySiteFooter,
-  RubySurface,
-  rubyArrowRight,
-  trackScrollDirection,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/blocks';
+import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
+import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
+import { RubySurface } from '@reazndev/ruby-ui/layout';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../blk-shared/blk-data';
 import { ScHeroDemo } from '../blk-shared/blk-demos';
 

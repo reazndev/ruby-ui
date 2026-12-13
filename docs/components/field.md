@@ -25,7 +25,7 @@ A `ruby-field` holds a native input or textarea in a recessed well.
 ## Quick start
 
 ```ts
-import { RubyFieldImports } from '@reazndev/ruby-ui';
+import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyFieldImports]
 ```
 

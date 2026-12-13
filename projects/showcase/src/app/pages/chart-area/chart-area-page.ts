@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyAreaChart, RubyCard, RubySegmented, RubyToggle } from '@reazndev/ruby-ui';
+import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 import { CHART_RANGES, ChartRange, dayLabels, tokensByModel } from '../chart-data/chart-data';
 

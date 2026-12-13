@@ -26,7 +26,7 @@ On short screens the calendar scrolls inside the popover.
 ## Quick start
 
 ```ts
-import { RubyDatePicker } from '@reazndev/ruby-ui';
+import { RubyDatePicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyDatePicker]
 
 due = signal<Date | undefined>(undefined);

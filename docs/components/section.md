@@ -23,7 +23,7 @@ A titled group: an `h2` heading, an optional one-line description and the conten
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySection } from '@reazndev/ruby-ui';
+import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubySection]
 ```
 

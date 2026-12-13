@@ -25,7 +25,7 @@ and End keys to move the item, with the others sliding out of its way.
 ## Quick start
 
 ```ts
-import { RubySortableListImports } from '@reazndev/ruby-ui';
+import { RubySortableListImports } from '@reazndev/ruby-ui/data';
 // imports: [RubySortableListImports]
 ```
 

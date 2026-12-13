@@ -24,7 +24,8 @@ fading in after the shape has grown.
 ## Quick start
 
 ```ts
-import { RubyMorphPopover, rubyShare } from '@reazndev/ruby-ui';
+import { rubyShare } from '@reazndev/ruby-ui/icons';
+import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyMorphPopover]
 ```
 

@@ -24,7 +24,7 @@ status dot cut into its edge.
 ## Quick start
 
 ```ts
-import { RubyAvatar } from '@reazndev/ruby-ui';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
 // imports: [RubyAvatar]
 ```
 

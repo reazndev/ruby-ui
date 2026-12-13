@@ -24,7 +24,7 @@ messages, with the ids and ARIA links wired for screen readers.
 ## Quick start
 
 ```ts
-import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui';
+import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyFormFieldImports, RubyFieldImports]
 ```
 

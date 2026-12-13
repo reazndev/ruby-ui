@@ -1,13 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  RubyCounterPreloader,
-  RubyCounterPreloaderVariant,
-  RubyPreloader,
-  RubyShapeClip,
-  RubyWordsPreloader,
-  rubyRotateCcw,
-} from '@reazndev/ruby-ui';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { RubyCounterPreloader, RubyCounterPreloaderVariant, RubyPreloader, RubyWordsPreloader } from '@reazndev/ruby-ui/showpiece';
+import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 @Component({

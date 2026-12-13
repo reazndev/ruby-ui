@@ -24,7 +24,8 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 ## Quick start
 
 ```ts
-import { RubyAutoSkeleton, RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui/signature';
 // imports: [RubyRoster] (add RubyAutoSkeleton for [rubySkeleton])
 
 team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];

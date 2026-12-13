@@ -23,7 +23,8 @@ A directive that clips its element to the outline of the nearest `rubyShape` box
 ## Quick start
 
 ```ts
-import { RubyLayer, RubyShape, RubyShapeClip } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 // imports: [RubyLayer, RubyShape, RubyShapeClip]
 ```
 

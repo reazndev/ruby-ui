@@ -24,7 +24,7 @@ previews a value, a click sets it.
 ## Quick start
 
 ```ts
-import { RubyRating } from '@reazndev/ruby-ui';
+import { RubyRating } from '@reazndev/ruby-ui/choice';
 // imports: [RubyRating]
 protected readonly score = signal(3);
 ```

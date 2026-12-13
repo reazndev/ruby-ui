@@ -23,7 +23,9 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 ## Quick start
 
 ```ts
-import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPromptComposerImports, RubyButtonImports]
 ```
 

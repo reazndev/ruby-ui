@@ -1,5 +1,5 @@
 import { Injectable, OnDestroy, computed, signal } from '@angular/core';
-import { RubyToolStatus } from '@reazndev/ruby-ui';
+import { RubyToolStatus } from '@reazndev/ruby-ui/ai';
 import { DEMO_ANSWER, DEMO_THOUGHTS, FakeStream, fakeStream, wait } from './ai';
 
 export interface DemoTool {

@@ -1,16 +1,14 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
 import {
-  RubyButton,
   RubyFuse,
   RubyFuseOrientation,
   RubyFusePaint,
   RubyInteractive,
   RubyLayer,
-  RubySegmented,
   RubyShape,
-  RubySwitch,
-  RubyToggle,
 } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { SC_KIT } from '../../kit/kit';
 
 interface BoxItem {

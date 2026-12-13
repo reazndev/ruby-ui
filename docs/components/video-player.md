@@ -24,7 +24,7 @@ A `<video>` with a poster, a +1 control pill (play, scrubber, time, sound, full 
 ## Quick start
 
 ```ts
-import { RubyVideo } from '@reazndev/ruby-ui';
+import { RubyVideo } from '@reazndev/ruby-ui/media';
 // imports: [RubyVideo]
 ```
 

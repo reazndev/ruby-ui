@@ -25,7 +25,7 @@ value when the period changes, and one tier can carry a badge cut into its top e
 ## Quick start
 
 ```ts
-import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui';
+import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyPricingImports]
 
 tiers: RubyPriceTier[] = [

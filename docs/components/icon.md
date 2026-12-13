@@ -24,7 +24,7 @@ the strokes morph point by point into the new one.
 ## Quick start
 
 ```ts
-import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-ui';
+import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-ui/icons';
 // imports: [RubyIcon]
 ```
 

@@ -1,26 +1,26 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import {
-  RubyAfter,
-  RubyBefore,
-  RubyCarousel,
-  RubyCompare,
-  RubyExpandGallery,
-  RubyGalleryItem,
   RubyIcon,
-  RubyImage,
-  RubyLightbox,
-  RubyLightboxGroup,
-  RubyMarquee,
-  RubyPinchPlayer,
-  RubySlide,
-  RubyVideo,
   rubyBox,
   rubyLayers,
   rubyPalette,
   rubySparkles,
   rubyType,
   rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import {
+  RubyAfter,
+  RubyBefore,
+  RubyCarousel,
+  RubyCompare,
+  RubyImage,
+  RubyLightbox,
+  RubyLightboxGroup,
+  RubyMarquee,
+  RubySlide,
+  RubyVideo,
+} from '@reazndev/ruby-ui/media';
+import { RubyExpandGallery, RubyGalleryItem, RubyPinchPlayer } from '@reazndev/ruby-ui/signature';
 import { PreviewState, previewLoop } from '../preview';
 import { FIT } from './fit';
 

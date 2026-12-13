@@ -23,7 +23,7 @@ The app's appearance controls. They are wired to the theme and motion services, 
 ## Quick start
 
 ```ts
-import { RubyAppearanceSettings } from '@reazndev/ruby-ui';
+import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyAppearanceSettings]
 ```
 

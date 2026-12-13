@@ -25,7 +25,7 @@ slides along a rail to it. Clicking a link scrolls to its heading.
 ## Quick start
 
 ```ts
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
+import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyToc]
 
 readonly sections: RubyTocItem[] = [

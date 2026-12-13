@@ -6,7 +6,7 @@ and comes from one typed object, `RubyLabels`. Give your app its own words with
 `provideRubyLabels`.
 
 ```ts
-import { provideRubyLabels } from '@reazndev/ruby-ui';
+import { provideRubyLabels } from '@reazndev/ruby-ui/services';
 
 bootstrapApplication(App, {
   providers: [

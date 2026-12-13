@@ -23,7 +23,7 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 ## Quick start
 
 ```ts
-import { RubyAspectFrame } from '@reazndev/ruby-ui';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAspectFrame]
 ```
 

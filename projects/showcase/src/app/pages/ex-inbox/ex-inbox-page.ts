@@ -1,32 +1,27 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
-  RubyTabsImports,
-  RubyAvatar,
-  RubyBreakpoints,
-  RubyBadge,
-  RubyEmptyState,
-  RubyFileItem,
-  RubyFileList,
-  RubyIcon,
-  RubyIconButton,
   RubyMessage,
   RubyMessageActions,
-  RubyOption,
   RubyPromptComposer,
-  RubyRelativeTimePipe,
-  RubySelectableList,
-  RubySidebarTrigger,
   RubyStreamingText,
   RubyThread,
-  RubyAutoSkeleton,
-  skeletonSamples,
+} from '@reazndev/ruby-ui/ai';
+import { RubyOption, RubyRelativeTimePipe, RubySelectableList } from '@reazndev/ruby-ui/data';
+import { RubyAvatar, RubyBadge } from '@reazndev/ruby-ui/display';
+import { RubyEmptyState, RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
+import { RubyFileItem, RubyFileList } from '@reazndev/ruby-ui/fields';
+import {
+  RubyIcon,
   rubyRefreshCw,
   rubyArrowLeft,
   rubyFile,
   rubyMenu,
   rubyMessageSquare,
   rubyPaperclip,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyTabsImports, RubySidebarTrigger } from '@reazndev/ruby-ui/navigation';
+import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { REVIEWER } from '../demo-people';
 import { DEMO_SHORT } from '../ai-shared/ai';
 import { ChatDemo } from '../ai-shared/chat-demo';

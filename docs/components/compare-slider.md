@@ -24,7 +24,7 @@ Two images on one frame, split by a handle the user drags, clicks or moves with 
 ## Quick start
 
 ```ts
-import { RubyCompareImports } from '@reazndev/ruby-ui';
+import { RubyCompareImports } from '@reazndev/ruby-ui/media';
 // imports: [RubyCompareImports]
 // protected readonly split = signal(50);
 ```

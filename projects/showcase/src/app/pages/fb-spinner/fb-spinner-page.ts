@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton, RubySlider, RubySpinner } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySlider } from '@reazndev/ruby-ui/choice';
+import { RubySpinner } from '@reazndev/ruby-ui/feedback';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

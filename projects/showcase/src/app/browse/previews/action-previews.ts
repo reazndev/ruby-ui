@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import {
   RubyButton,
   RubyButtonGroup,
@@ -7,12 +8,11 @@ import {
   RubyFab,
   RubyHoldButton,
   RubyIconButton,
-  RubyLayer,
   RubyLink,
-  RubyShape,
   RubyToggleButton,
-  RubySeparator,
   RubyToolbarImports,
+} from '@reazndev/ruby-ui/actions';
+import {
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
@@ -31,7 +31,8 @@ import {
   rubyShare,
   rubyTrash2,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubySeparator } from '@reazndev/ruby-ui/layout';
 import { previewLoop } from '../preview';
 
 @Component({

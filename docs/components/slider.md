@@ -28,7 +28,7 @@ A disabled slider exposes its disabled state on each thumb, including both ends 
 ## Quick start
 
 ```ts
-import { RubySliderImports } from '@reazndev/ruby-ui';
+import { RubySliderImports } from '@reazndev/ruby-ui/choice';
 // imports: [RubySliderImports]
 protected readonly volume = signal(40);
 protected readonly price = signal<[number, number]>([20, 70]);

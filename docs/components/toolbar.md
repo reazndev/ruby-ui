@@ -25,7 +25,9 @@ one shape. A separator or a gap ends the run.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports, rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui';
+import { RubyButtonImports, RubyToggleButton, RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
+import { RubySeparator } from '@reazndev/ruby-ui/layout';
 // imports: [RubyToolbarImports, RubySeparator, RubyButtonImports, RubyToggleButton]
 // in the class: protected readonly bold = rubyBold; italic = rubyItalic; link = rubyLink; isBold = signal(false);
 ```

@@ -26,7 +26,9 @@ snaps to fractions of its size, or closes when dragged past the lowest point.
 ## Quick start
 
 ```ts
-import { RubyDrawerImports, RubyButtonImports, rubyMapPin } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyMapPin } from '@reazndev/ruby-ui/icons';
+import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyDrawerImports, RubyButtonImports]
 ```
 

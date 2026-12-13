@@ -26,7 +26,7 @@ ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching 
 ## Quick start
 
 ```ts
-import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyCombobox]
 
 people: RubyPickOption<string>[] = [

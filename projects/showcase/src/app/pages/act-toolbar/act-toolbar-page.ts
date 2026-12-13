@@ -3,11 +3,11 @@ import {
   RubyBarSurface,
   RubyButton,
   RubyIconButton,
-  RubySegmented,
-  RubyToggle,
   RubyToggleButton,
-  RubySeparator,
   RubyToolbarImports,
+} from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import {
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
@@ -17,7 +17,8 @@ import {
   rubyLink,
   rubyList,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubySeparator } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

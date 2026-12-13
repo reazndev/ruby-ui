@@ -1,18 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  RubyButtonGroupVariant,
-  RubyButtonSize,
-  RubyIcon,
-  RubyMenu,
-  RubyMenuItem,
-  RubySegmented,
-  RubySplitButton,
-  RubySwitch,
-  RubyToggle,
-  rubyCalendar,
-  rubyGlobe,
-  rubyZap,
-} from '@reazndev/ruby-ui';
+import { RubyButtonGroupVariant, RubyButtonSize, RubySplitButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyIcon, rubyCalendar, rubyGlobe, rubyZap } from '@reazndev/ruby-ui/icons';
+import { RubyMenu, RubyMenuItem } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

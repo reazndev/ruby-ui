@@ -25,7 +25,7 @@ drops it.
 ## Quick start
 
 ```ts
-import { RubyChip } from '@reazndev/ruby-ui';
+import { RubyChip } from '@reazndev/ruby-ui/display';
 // imports: [RubyChip]
 // drop(tag) removes the tag from your list
 ```

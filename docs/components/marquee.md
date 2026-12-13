@@ -25,7 +25,7 @@ A row of items that loops sideways forever, copied to fill the width, and stops 
 ## Quick start
 
 ```ts
-import { RubyMarquee } from '@reazndev/ruby-ui';
+import { RubyMarquee } from '@reazndev/ruby-ui/media';
 // imports: [RubyMarquee]
 ```
 

@@ -27,7 +27,7 @@ and a loading state.
 ## Quick start
 
 ```ts
-import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui';
+import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
 // imports: [RubyTableImports]
 
 protected readonly columns: RubyColumn<Usage>[] = [

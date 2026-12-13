@@ -25,7 +25,7 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 ## Quick start
 
 ```ts
-import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui';
+import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 // imports: [RubyCarouselImports, RubyImage]
 ```
 

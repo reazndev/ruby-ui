@@ -23,7 +23,7 @@ A chat's message list on the ng-primitives thread: it follows the stream, lets g
 ## Quick start
 
 ```ts
-import { RubyMessageImports, RubyPromptComposerImports, RubyThread } from '@reazndev/ruby-ui';
+import { RubyMessageImports, RubyPromptComposerImports, RubyThread } from '@reazndev/ruby-ui/ai';
 // imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
 ```
 

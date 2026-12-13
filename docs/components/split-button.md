@@ -26,7 +26,8 @@ A main action and a menu toggle joined into one pill by a hairline seam. The tog
 ## Quick start
 
 ```ts
-import { RubyMenuImports, RubySplitButton } from '@reazndev/ruby-ui';
+import { RubySplitButton } from '@reazndev/ruby-ui/actions';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubySplitButton, RubyMenuImports]
 ```
 

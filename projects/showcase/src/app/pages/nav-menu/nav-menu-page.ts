@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyNavMenuImports, RubyIcon, RubyNavMenuVariant, RubySegmented, RubySwitch, RubyToggle, rubyBox, rubyCode, rubyFileText, rubyGlobe, rubyLayers, rubyMessageCircle, rubySparkles, rubyUsers, rubyZap } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyIcon, rubyBox, rubyCode, rubyFileText, rubyGlobe, rubyLayers, rubyMessageCircle, rubySparkles, rubyUsers, rubyZap } from '@reazndev/ruby-ui/icons';
+import { RubyNavMenuImports, RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

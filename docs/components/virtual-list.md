@@ -27,7 +27,7 @@ well fades at the top and bottom edges while it scrolls.
 ## Quick start
 
 ```ts
-import { RubyVirtualListImports } from '@reazndev/ruby-ui';
+import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 // imports: [RubyVirtualListImports]
 ```
 

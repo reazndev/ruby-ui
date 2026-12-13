@@ -29,7 +29,7 @@ The combobox reports its disabled state to screen readers.
 ## Quick start
 
 ```ts
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubySelect]
 
 statuses: RubyPickOption<string>[] = [

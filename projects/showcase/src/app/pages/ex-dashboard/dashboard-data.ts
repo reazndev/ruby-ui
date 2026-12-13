@@ -1,9 +1,5 @@
+import { RUBY_SPEEDS, RubyMotion, RubyTheme, RubyThemeMode } from '@reazndev/ruby-ui';
 import {
-  RUBY_SPEEDS,
-  RubyCommand,
-  RubyMotion,
-  RubyTheme,
-  RubyThemeMode,
   rubyCalendar,
   rubyDownload,
   rubyInbox,
@@ -13,7 +9,8 @@ import {
   rubySettings,
   rubySun,
   rubyTimer,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCommand } from '@reazndev/ruby-ui/patterns';
 
 export interface Key {
   readonly id: number;

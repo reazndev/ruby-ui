@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyBreadcrumbs, RubyButton, RubyCrumb, RubySegmented, RubyToggle, rubyHouse } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyHouse } from '@reazndev/ruby-ui/icons';
+import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
 import { SC_KIT } from '../../kit/kit';
 
 const PATH = ['Projects', 'Ruby', 'Components', 'Navigation', 'Breadcrumbs'];

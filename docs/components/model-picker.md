@@ -24,7 +24,8 @@ On short screens the list and effort controls scroll inside the popover.
 ## Quick start
 
 ```ts
-import { RubyModelPicker, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyModelPicker]
 
 models: RubyPickOption[] = [

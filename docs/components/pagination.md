@@ -25,7 +25,7 @@ between numbers, and gaps mark skipped pages.
 ## Quick start
 
 ```ts
-import { RubyPagination } from '@reazndev/ruby-ui';
+import { RubyPagination } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyPagination]
 
 readonly page = signal(1);

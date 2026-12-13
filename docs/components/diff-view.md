@@ -24,7 +24,7 @@ The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--fon
 ## Quick start
 
 ```ts
-import { RubyDiffView } from '@reazndev/ruby-ui';
+import { RubyDiffView } from '@reazndev/ruby-ui/data';
 // imports: [RubyDiffView]
 ```
 

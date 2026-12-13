@@ -25,7 +25,8 @@ between them.
 ## Quick start
 
 ```ts
-import { RubyDock, RubyDockItem, rubyHouse, rubyMail, rubySettings } from '@reazndev/ruby-ui';
+import { rubyHouse, rubyMail, rubySettings } from '@reazndev/ruby-ui/icons';
+import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyDock]
 
 apps: RubyDockItem[] = [

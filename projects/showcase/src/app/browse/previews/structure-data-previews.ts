@@ -1,29 +1,28 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChildren } from '@angular/core';
 import {
-  RubyBadge,
-  RubyCard,
   RubyCell,
-  RubyChip,
   RubyCodeBlock,
   RubyColumn,
   RubyDiffLayout,
   RubyDiffView,
-  RubyIcon,
-  RubyMeter,
-  RubyRoster,
   RubySort,
   RubySparkline,
-  RubyStatusDot,
   RubyTable,
   RubyTimeline,
   RubyTimelineItem,
-  RubyTone,
+} from '@reazndev/ruby-ui/data';
+import { RubyBadge, RubyChip, RubyMeter, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
+import {
+  RubyIcon,
   rubyBell,
   rubyGitBranch,
   rubyMessageSquare,
   rubyZap,
   rubyUser,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
+import { RubyRoster } from '@reazndev/ruby-ui/signature';
 import { ScStat } from '../../pages/blocks/stat';
 import { GUEST, REVIEWER, TEAM } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';

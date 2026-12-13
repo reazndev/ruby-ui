@@ -24,7 +24,7 @@ the step is done or current. It shows progress; it does not navigate.
 ## Quick start
 
 ```ts
-import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui';
+import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyStepTrack]
 
 readonly steps: RubyStepTrackStep[] = [

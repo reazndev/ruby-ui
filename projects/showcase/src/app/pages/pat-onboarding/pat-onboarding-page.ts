@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton, RubySegmented, RubyToggle, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { ScOnboardingChecklist, ScOnboardingLook, ScOnboardingStep } from '../blocks/onboarding-checklist';
 import { SC_KIT } from '../../kit/kit';
 

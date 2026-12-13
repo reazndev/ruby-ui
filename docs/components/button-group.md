@@ -25,7 +25,8 @@ segments with their own focus rings and seams.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyButtonGroup, rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui';
+import { RubyButtonImports, RubyButtonGroup } from '@reazndev/ruby-ui/actions';
+import { rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyButtonGroup]
 // in the class: protected readonly left = rubyAlignLeft; center = rubyAlignCenter; right = rubyAlignRight;
 ```

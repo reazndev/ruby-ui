@@ -26,7 +26,9 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 ## Quick start
 
 ```ts
-import { RubySidebarImports, RubyButtonImports, rubyInbox, rubyMenu } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyInbox, rubyMenu } from '@reazndev/ruby-ui/icons';
+import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
 // imports: [RubySidebarImports, RubyButtonImports]
 
 readonly rubyInbox = rubyInbox;

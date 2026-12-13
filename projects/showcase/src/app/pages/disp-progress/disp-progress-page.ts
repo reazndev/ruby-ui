@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyProgress, rubyLoader, rubyMinus, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyProgress } from '@reazndev/ruby-ui/display';
+import { rubyLoader, rubyMinus, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

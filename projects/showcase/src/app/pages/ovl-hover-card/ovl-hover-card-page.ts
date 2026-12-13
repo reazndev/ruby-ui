@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyHoverCard, RubyHoverCardTrigger, RubyIcon, rubyCalendar, rubyExternalLink } from '@reazndev/ruby-ui';
+import { RubyIcon, rubyCalendar, rubyExternalLink } from '@reazndev/ruby-ui/icons';
+import { RubyHoverCard, RubyHoverCardTrigger } from '@reazndev/ruby-ui/overlays';
 import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';

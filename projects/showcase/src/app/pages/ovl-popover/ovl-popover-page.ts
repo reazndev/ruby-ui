@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyButton, RubyIconButton, RubyPopover, RubyPopoverTrigger, rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui/icons';
+import { RubyPopover, RubyPopoverTrigger } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

@@ -1,19 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  RubyAccordion,
-  RubyAccordionItem,
-  RubyAvatarGroup,
-  RubyCard,
-  RubyCardAction,
-  RubyIconButton,
-  RubyProgress,
-  RubySlidingNumber,
-  RubyTab,
-  RubyTabList,
-  RubyTabPanel,
-  RubyTabs,
-  rubyPlus,
-} from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyAccordion, RubyAccordionItem, RubyAvatarGroup, RubyProgress } from '@reazndev/ruby-ui/display';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyCard, RubyCardAction } from '@reazndev/ruby-ui/layout';
+import { RubyTab, RubyTabList, RubyTabPanel, RubyTabs } from '@reazndev/ruby-ui/navigation';
 import { TEAM } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
 

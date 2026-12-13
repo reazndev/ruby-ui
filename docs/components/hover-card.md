@@ -26,7 +26,7 @@ pointing at the trigger unless turned off.
 ## Quick start
 
 ```ts
-import { RubyHoverCardImports } from '@reazndev/ruby-ui';
+import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyHoverCardImports]
 ```
 

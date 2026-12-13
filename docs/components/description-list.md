@@ -25,7 +25,7 @@ a responsive grid of tiles.
 ## Quick start
 
 ```ts
-import { RubyDescriptionList } from '@reazndev/ruby-ui';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
 // imports: [RubyDescriptionList]
 ```
 

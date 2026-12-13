@@ -27,7 +27,7 @@ that slides between rows and follows the pointer.
 ## Quick start
 
 ```ts
-import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
 statuses: RubyPickOption<string>[] = [

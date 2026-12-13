@@ -25,7 +25,8 @@ rather than stack, so the shape of each series stays readable against the others
 ## Quick start
 
 ```ts
-import { RubyAreaChart, RubyCardImports } from '@reazndev/ruby-ui';
+import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAreaChart, RubyCardImports]
 ```
 

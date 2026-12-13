@@ -23,7 +23,8 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
-import { RubySettingsImports, RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui';
+import { RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySettingsImports } from '@reazndev/ruby-ui/patterns';
 // imports: [RubySettingsImports, RubySwitch, RubySegmentedImports]
 ```
 

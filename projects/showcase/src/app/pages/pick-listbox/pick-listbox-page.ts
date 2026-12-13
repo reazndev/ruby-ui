@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyListbox, RubyListboxLook, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyListbox, RubyListboxLook } from '@reazndev/ruby-ui/pickers';
 import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';

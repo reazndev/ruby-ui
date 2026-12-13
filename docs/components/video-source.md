@@ -24,7 +24,7 @@ the effect adds a pause button for it.
 ## Quick start
 
 ```ts
-import { RubyDither } from '@reazndev/ruby-ui';
+import { RubyDither } from '@reazndev/ruby-ui/pixel';
 // imports: [RubyDither]
 ```
 

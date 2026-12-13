@@ -27,7 +27,8 @@ quiet pill that stretches and splits as they change.
 ## Quick start
 
 ```ts
-import { RubyIcon, RubyToggleGroupImports, rubyBold, rubyItalic } from '@reazndev/ruby-ui';
+import { RubyToggleGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyIcon, rubyBold, rubyItalic } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleGroupImports, RubyIcon]
 protected readonly marks = signal<string[]>(['bold']);
 protected readonly rubyBold = rubyBold;

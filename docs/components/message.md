@@ -23,7 +23,7 @@ One chat turn: a recessed bubble for the user, a full-width answer on the ground
 ## Quick start
 
 ```ts
-import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui';
+import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui/ai';
 // imports: [RubyMessageImports, RubyStreamingText]
 ```
 

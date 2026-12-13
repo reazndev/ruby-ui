@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySmoothCaret, rubyAtSign, rubyLock, rubySearch } from '@reazndev/ruby-ui';
+import { rubyAtSign, rubyLock, rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 @Component({

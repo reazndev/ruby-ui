@@ -27,7 +27,7 @@ hover. `external` adds an arrow and opens a new tab safely.
 ## Quick start
 
 ```ts
-import { RubyLink } from '@reazndev/ruby-ui';
+import { RubyLink } from '@reazndev/ruby-ui/actions';
 // imports: [RubyLink]
 ```
 

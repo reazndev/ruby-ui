@@ -20,7 +20,7 @@ error states. You use it through the charts, not directly.
 - Use a chart for showing data: [line-chart](line-chart.md), [area-chart](area-chart.md),
   [bar-chart](bar-chart.md) or [donut-chart](donut-chart.md).
 - The frame is not exported. `RubyChartFrame` is not in the public API (`charts/index.ts` exports only
-  the four charts), so `import { RubyChartFrame } from '@reazndev/ruby-ui'` does not work.
+  the four charts), so `import { RubyChartFrame } from '@reazndev/ruby-ui/charts'` does not work.
 - Building a new chart kind inside the library is the only case that uses the frame directly. It reads
   its state from `RubyChartBase`, which each chart provides.
 
@@ -29,7 +29,9 @@ error states. You use it through the charts, not directly.
 There is no frame to place. The chart's `state` input drives the frame:
 
 ```ts
-import { RubyButtonImports, RubyLineChart, rubyRefreshCw } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLineChart, RubyButtonImports]
 ```
 

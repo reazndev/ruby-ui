@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { RubyPinchPlayer, RubyPinchPlayerPaint } from '@reazndev/ruby-ui';
+import { RubyPinchPlayer, RubyPinchPlayerPaint } from '@reazndev/ruby-ui/signature';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const LENGTH = 214; // seconds

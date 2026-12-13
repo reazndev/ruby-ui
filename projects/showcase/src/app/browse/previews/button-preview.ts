@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { RubyButton, rubyCheck, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { rubyCheck, rubyPlus } from '@reazndev/ruby-ui/icons';
 
 @Component({
   selector: 'sc-deploy-button',

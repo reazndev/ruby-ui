@@ -27,7 +27,7 @@ ng-primitives listbox, with neighbouring selected rows fused into one shape.
 ## Quick start
 
 ```ts
-import { RubySelectableListImports } from '@reazndev/ruby-ui';
+import { RubySelectableListImports } from '@reazndev/ruby-ui/data';
 // imports: [RubySelectableListImports]
 ```
 

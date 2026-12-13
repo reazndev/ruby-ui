@@ -1,24 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton, RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyDialogImports,
-  RubyDrawer,
-  RubyAvatar,
-  RubyButton,
-  RubyCopyButton,
-  RubyContextMenu,
-  RubyContextMenuTrigger,
-  RubyHoverCard,
-  RubyHoverCardTrigger,
   RubyIcon,
-  RubyIconButton,
-  RubyKbd,
-  RubyLayer,
-  RubyMenu,
-  RubyMenuItem,
-  RubyPopover,
-  RubyPopoverTrigger,
-  RubyShape,
-  RubySubmenuTrigger,
   rubyCalendar,
   rubyChevronRight,
   rubyClock,
@@ -31,7 +17,20 @@ import {
   rubyShare,
   rubyStar,
   rubyTrash2,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import {
+  RubyDialogImports,
+  RubyDrawer,
+  RubyContextMenu,
+  RubyContextMenuTrigger,
+  RubyHoverCard,
+  RubyHoverCardTrigger,
+  RubyMenu,
+  RubyMenuItem,
+  RubyPopover,
+  RubyPopoverTrigger,
+  RubySubmenuTrigger,
+} from '@reazndev/ruby-ui/overlays';
 import { REVIEWER } from '../../pages/demo-people';
 
 /** Each popover springs out of its own trigger: Share below its button, Invite below the gear. */

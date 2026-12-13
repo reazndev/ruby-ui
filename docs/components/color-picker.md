@@ -25,7 +25,7 @@ On short screens you can scroll from the spectrum to the last swatch inside the 
 ## Quick start
 
 ```ts
-import { RubyColorPicker } from '@reazndev/ruby-ui';
+import { RubyColorPicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyColorPicker]
 
 tint = signal('#a50f18');

@@ -23,7 +23,7 @@ digits that roll to each new value when the user is not typing.
 ## Quick start
 
 ```ts
-import { RubyNumberField } from '@reazndev/ruby-ui';
+import { RubyNumberField } from '@reazndev/ruby-ui/fields';
 // imports: [RubyNumberField]
 ```
 

@@ -24,7 +24,8 @@ time on each item.
 ## Quick start
 
 ```ts
-import { RubyTimelineImports, rubyCheck } from '@reazndev/ruby-ui';
+import { RubyTimelineImports } from '@reazndev/ruby-ui/data';
+import { rubyCheck } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTimelineImports]
 ```
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { ScAuthForm, ScAuthStep, ScAuthSurface } from '../blocks/auth-form';
 import { SC_KIT } from '../../kit/kit';
 

@@ -25,7 +25,7 @@ inside a `rubyRouteTransition` region slides in the direction of travel, and ele
 ## Quick start
 
 ```ts
-import { withRubyViewTransitions, RubyViewTransitionImports } from '@reazndev/ruby-ui';
+import { withRubyViewTransitions, RubyViewTransitionImports } from '@reazndev/ruby-ui/effects';
 
 provideRouter(routes, withRubyViewTransitions());
 // imports: [RubyViewTransitionImports]

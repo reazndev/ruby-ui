@@ -24,7 +24,7 @@ it adds no border or surface.
 ## Quick start
 
 ```ts
-import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui';
+import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyFieldset, RubyFormFieldImports, RubyFieldImports]
 ```
 

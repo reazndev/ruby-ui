@@ -24,7 +24,7 @@ the appearance controls (theme and motion speed), which apply to the whole site 
 ## Quick start
 
 ```ts
-import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui';
+import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 // imports: [RubySiteFooter]
 
 columns: RubyFooterColumn[] = [

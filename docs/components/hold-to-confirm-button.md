@@ -26,7 +26,8 @@ Release early and the fill drains without firing.
 ## Quick start
 
 ```ts
-import { RubyHoldButton, rubyTrash2 } from '@reazndev/ruby-ui';
+import { RubyHoldButton } from '@reazndev/ruby-ui/actions';
+import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 // imports: [RubyHoldButton]
 // in the class: protected readonly trash = rubyTrash2;
 ```

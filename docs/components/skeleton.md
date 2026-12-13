@@ -27,7 +27,7 @@ it. It has no size of its own: set width and height in CSS.
 ## Quick start
 
 ```ts
-import { RubySkeleton } from '@reazndev/ruby-ui';
+import { RubySkeleton } from '@reazndev/ruby-ui/feedback';
 // imports: [RubySkeleton]
 ```
 

@@ -1,17 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  RubySettingsImports,
-  RubyAvatar,
-  RubyCard,
-  RubyBarChart,
-  RubyOption,
-  RubySaveBar,
-  RubySegmented,
-  RubySelectableList,
-  RubySlider,
-  RubySwitch,
-  RubyToggle,
-} from '@reazndev/ruby-ui';
+import { RubyBarChart } from '@reazndev/ruby-ui/charts';
+import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyOption, RubySelectableList } from '@reazndev/ruby-ui/data';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
+import { RubySettingsImports, RubySaveBar } from '@reazndev/ruby-ui/patterns';
 import { ScStat } from '../../pages/blocks/stat';
 import { EX_RANGES, ExRange, KEYS } from '../../pages/ex-dashboard/dashboard-data';
 import { CONVERSATIONS } from '../../pages/ex-inbox/inbox-data';

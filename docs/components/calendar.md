@@ -24,7 +24,7 @@ range band. Use it directly on a page, or inside a popover or sheet with `bare`.
 ## Quick start
 
 ```ts
-import { RubyCalendarImports } from '@reazndev/ruby-ui';
+import { RubyCalendarImports } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyCalendarImports]
 
 due = signal<Date | undefined>(undefined);

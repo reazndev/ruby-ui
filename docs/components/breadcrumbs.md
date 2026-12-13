@@ -25,7 +25,8 @@ pill. Long trails fold their middle into a menu.
 ## Quick start
 
 ```ts
-import { RubyBreadcrumbs, RubyCrumb, rubyHouse } from '@reazndev/ruby-ui';
+import { rubyHouse } from '@reazndev/ruby-ui/icons';
+import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyBreadcrumbs]
 
 readonly crumbs: RubyCrumb[] = [

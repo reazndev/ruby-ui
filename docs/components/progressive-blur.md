@@ -24,7 +24,7 @@ of its positioned parent.
 ## Quick start
 
 ```ts
-import { RubyProgressiveBlur } from '@reazndev/ruby-ui';
+import { RubyProgressiveBlur } from '@reazndev/ruby-ui/effects';
 // imports: [RubyProgressiveBlur]
 ```
 

@@ -25,7 +25,7 @@ becomes still dots.
 ## Quick start
 
 ```ts
-import { RubySpinner } from '@reazndev/ruby-ui';
+import { RubySpinner } from '@reazndev/ruby-ui/feedback';
 // imports: [RubySpinner]
 ```
 

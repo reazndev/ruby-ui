@@ -24,7 +24,7 @@ enter one after another.
 ## Quick start
 
 ```ts
-import { RubyInViewImports } from '@reazndev/ruby-ui';
+import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
 // imports: [RubyInViewImports]
 ```
 

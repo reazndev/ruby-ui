@@ -25,7 +25,8 @@ its value, and the others stay quiet gray. Several series can sit side by side o
 ## Quick start
 
 ```ts
-import { RubyBarChart, RubyCardImports } from '@reazndev/ruby-ui';
+import { RubyBarChart } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyBarChart, RubyCardImports]
 
 weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];

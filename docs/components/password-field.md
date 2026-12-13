@@ -23,7 +23,7 @@ eye morphs to a crossed eye, and an optional three-bar strength meter.
 ## Quick start
 
 ```ts
-import { RubyPasswordImports } from '@reazndev/ruby-ui';
+import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyPasswordImports]
 ```
 

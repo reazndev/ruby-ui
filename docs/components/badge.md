@@ -25,7 +25,7 @@ roll to their new value.
 ## Quick start
 
 ```ts
-import { RubyBadge } from '@reazndev/ruby-ui';
+import { RubyBadge } from '@reazndev/ruby-ui/display';
 // imports: [RubyBadge]
 ```
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAvatar, RubyChip, RubyChipVariant, RubyTone, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { RubyAvatar, RubyChip, RubyChipVariant, RubyTone } from '@reazndev/ruby-ui/display';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { OWNER, REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 

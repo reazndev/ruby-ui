@@ -9,22 +9,13 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import {
-  RubyButton,
-  RubyCollapsible,
-  RubyCollapsibleContent,
-  RubyCollapsibleTrigger,
-  RubyProgress,
-  RubyContentSwap,
-  RubySlidingNumber,
-  RubyInteractive,
-  RubyIcon,
-  rubyCircle,
-  rubyCircleCheck,
-  RubySurface,
-  RubyStepTrack,
-  RubyStepTrackStep,
-} from '@reazndev/ruby-ui';
+import { RubyInteractive } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger, RubyProgress } from '@reazndev/ruby-ui/display';
+import { RubyContentSwap, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyIcon, rubyCircle, rubyCircleCheck } from '@reazndev/ruby-ui/icons';
+import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 
 /** One first-use step. */
 export interface ScOnboardingStep {

@@ -24,7 +24,7 @@ Ctrl elsewhere, and a key pushes in while the user holds it.
 ## Quick start
 
 ```ts
-import { RubyKbd } from '@reazndev/ruby-ui';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
 // imports: [RubyKbd]
 ```
 

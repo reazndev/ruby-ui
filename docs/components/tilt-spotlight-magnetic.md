@@ -25,7 +25,7 @@ draws a soft light that follows it. Magnetic hover was cut, so this guide covers
 ## Quick start
 
 ```ts
-import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui';
+import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui/effects';
 // imports: [RubyTilt, RubySpotlight]
 ```
 

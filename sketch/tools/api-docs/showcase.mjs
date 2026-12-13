@@ -11,6 +11,7 @@ import './extract.cjs';
 import { usageFor } from './usage.mjs';
 import { showcaseRoutes } from './guides.cjs';
 import { buildReferences } from './showcase-api.cjs';
+import { entryOf } from './entries.cjs';
 
 const root = fileURLToPath(new URL('../../../projects/showcase/', import.meta.url));
 const pages = path.join(root, 'src/app/pages');
@@ -160,7 +161,7 @@ function typescript({ html, src, component }, example, modules = new Map()) {
     modules.get(from).add(id);
   }
   add('@angular/core', 'Component');
-  for (const id of imports) add('@reazndev/ruby-ui', id);
+  for (const id of imports) add(entryOf(id), id);
   for (const [pattern, from, id] of [
     [/\[form(Control|Group)\]|formControlName/, '@angular/forms', 'ReactiveFormsModule'],
     [/\[formField\]/, '@angular/forms/signals', 'FormField'],
@@ -171,7 +172,7 @@ function typescript({ html, src, component }, example, modules = new Map()) {
     [/\|\s*json\b/, '@angular/common', 'JsonPipe'],
     [/\|\s*number\b/, '@angular/common', 'DecimalPipe'],
     [/\|\s*date\b/, '@angular/common', 'DatePipe'],
-    [/\|\s*rubyRelativeTime\b/, '@reazndev/ruby-ui', 'RubyRelativeTimePipe'],
+    [/\|\s*rubyRelativeTime\b/, entryOf('RubyRelativeTimePipe'), 'RubyRelativeTimePipe'],
   ]) {
     if (!pattern.test(html)) continue;
     imports.push(id);
@@ -201,7 +202,7 @@ function typescript({ html, src, component }, example, modules = new Map()) {
   }
   const constants = example.usage ? templateNames.filter((name) =>
     (/^ruby[A-Z]/.test(name) || name.endsWith('Shape')) && !bindings.some((m) => nameOf(m) === name)) : [];
-  for (const name of constants) add('@reazndev/ruby-ui', name);
+  for (const name of constants) add(entryOf(name), name);
   const fixtures = embedded ? [] : includeFixtures(modules, origin.getSourceFile().fileName);
   const lines = embedded ? [] : [...modules].map(([from, ids]) =>
     `import { ${[...ids].join(', ')} } from '${from}';`);

@@ -11,7 +11,7 @@ Read `docs/README.md` first. To use or compose components, start at `docs/compon
 
 | Path | What it is |
 | --- | --- |
-| `projects/ui` | The library (`@reazndev/ruby-ui`). Export every public piece from `src/public-api.ts`. |
+| `projects/ui` | The library (`@reazndev/ruby-ui`). Each folder of `src/lib` is an entry point (`@reazndev/ruby-ui/<folder>`): export every public piece from its `index.ts`. The root (`src/public-api.ts`) exports only the foundations. |
 | `projects/showcase` | App that shows the components. `npm start` serves it. |
 | `sketch/` | The HTML/CSS/JS prototype the library is ported from. See `docs/sketch.md`. |
 | `docs/` | Design rules, motion rules, references, decisions and the v1 component list. |

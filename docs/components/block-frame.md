@@ -24,7 +24,8 @@ page block (pricing, project grid, quotes, CTA band) is built on it.
 ## Quick start
 
 ```ts
-import { RubyBlock, RubyGrid } from '@reazndev/ruby-ui';
+import { RubyBlock } from '@reazndev/ruby-ui/blocks';
+import { RubyGrid } from '@reazndev/ruby-ui/layout';
 // imports: [RubyBlock, RubyGrid]
 ```
 

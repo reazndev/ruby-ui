@@ -24,7 +24,7 @@ A `ruby-dropzone` well that picks or receives files and emits them, plus a `ruby
 ## Quick start
 
 ```ts
-import { RubyFileUploadImports } from '@reazndev/ruby-ui';
+import { RubyFileUploadImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyFileUploadImports]
 ```
 

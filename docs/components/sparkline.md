@@ -24,7 +24,7 @@ itself in and takes its size and color from CSS.
 ## Quick start
 
 ```ts
-import { RubySparkline } from '@reazndev/ruby-ui';
+import { RubySparkline } from '@reazndev/ruby-ui/data';
 // imports: [RubySparkline]
 ```
 

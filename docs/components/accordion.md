@@ -27,7 +27,7 @@ splits the stack and rounds every corner it touches.
 ## Quick start
 
 ```ts
-import { RubyAccordionImports } from '@reazndev/ruby-ui';
+import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 // imports: [RubyAccordionImports]
 ```
 

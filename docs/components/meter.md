@@ -24,7 +24,7 @@ danger at `danger`.
 ## Quick start
 
 ```ts
-import { RubyMeter } from '@reazndev/ruby-ui';
+import { RubyMeter } from '@reazndev/ruby-ui/display';
 // imports: [RubyMeter]
 ```
 

@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
-  RubyAutocomplete,
-  RubyPickOption,
-  RubySwitch,
   rubyCompass,
   rubyFileText,
   rubyGlobe,
   rubySearch,
   rubySettings,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyAutocomplete, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 
 const CITIES = [

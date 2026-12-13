@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { RUBY_SPEEDS, RubyMotion, RubyRouteTransition, RubySegmented, RubyToggle } from '@reazndev/ruby-ui';
+import { RUBY_SPEEDS, RubyMotion } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyRouteTransition } from '@reazndev/ruby-ui/effects';
 import { filter, map } from 'rxjs';
 import { FX_IMPORTS } from '../fx-shared/fx';
 import { BASE } from './screens';

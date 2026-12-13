@@ -24,7 +24,7 @@ control, and its text is the label.
 ## Quick start
 
 ```ts
-import { RubyCheckbox } from '@reazndev/ruby-ui';
+import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
 // imports: [RubyCheckbox]
 ```
 

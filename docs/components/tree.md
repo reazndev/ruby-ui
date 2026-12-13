@@ -26,7 +26,8 @@ selected node.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTree, RubyTreeNode, rubyFileText } from '@reazndev/ruby-ui';
+import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyFileText } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTree]
 ```
 

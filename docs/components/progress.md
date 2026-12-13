@@ -24,7 +24,7 @@ travels the track.
 ## Quick start
 
 ```ts
-import { RubyProgress } from '@reazndev/ruby-ui';
+import { RubyProgress } from '@reazndev/ruby-ui/display';
 // imports: [RubyProgress]
 ```
 

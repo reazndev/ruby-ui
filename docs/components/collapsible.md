@@ -25,7 +25,8 @@ and the height animates through `rubyAnimateHeight`.
 ## Quick start
 
 ```ts
-import { RubyCollapsibleImports, RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 // imports: [RubyCollapsibleImports, RubyIcon]
 ```
 

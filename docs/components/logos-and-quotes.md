@@ -25,7 +25,8 @@ block heading.
 ## Quick start
 
 ```ts
-import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote, rubyHouse } from '@reazndev/ruby-ui';
+import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
+import { rubyHouse } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLogoStrip, RubyQuotes]
 
 clients: RubyLogo[] = [{ label: 'Ruby Labs' }, { label: 'Riso 13', icon: rubyHouse }];

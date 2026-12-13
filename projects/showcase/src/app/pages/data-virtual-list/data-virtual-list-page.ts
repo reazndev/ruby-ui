@@ -1,6 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton, RubySegmented, RubyToggle, RubyVirtualItem, RubyVirtualList, RubyVirtualListLook, rubyRotateCw } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyVirtualItem, RubyVirtualList, RubyVirtualListLook } from '@reazndev/ruby-ui/data';
+import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { LOGS } from '../data-shared/demo-data';
 import { demoLoad } from '../data-shared/demo-load';

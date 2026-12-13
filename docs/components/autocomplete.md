@@ -19,7 +19,8 @@ Use it for a city, job title or search term when suggestions save typing. If the
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyAutocomplete, rubySearch } from '@reazndev/ruby-ui';
+import { rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubyAutocomplete } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyAutocomplete]
 
 city = signal('Lisbon');

@@ -23,7 +23,9 @@ A ⌘K palette for the whole app: one search field, grouped commands, nested pag
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyCommand, RubyCommandMenuImports, rubySearch } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubyCommand, RubyCommandMenuImports } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyCommandMenuImports, RubyButtonImports]
 
 readonly commands: RubyCommand[] = [

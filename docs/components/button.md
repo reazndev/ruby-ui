@@ -28,7 +28,7 @@ either side and a loading state.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 // imports: [RubyButtonImports]
 ```
 

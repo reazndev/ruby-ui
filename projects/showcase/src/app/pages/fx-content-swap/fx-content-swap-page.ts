@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyContentSwap, RubySegmented, RubyToggle, rubyCheck, rubyChevronLeft, rubyChevronRight, rubyCopy } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
+import { rubyCheck, rubyChevronLeft, rubyChevronRight, rubyCopy } from '@reazndev/ruby-ui/icons';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

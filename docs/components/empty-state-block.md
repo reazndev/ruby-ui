@@ -25,7 +25,9 @@ stacked in a well or laid out in a row.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyEmptyState, rubyInbox, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyEmptyState, RubyButtonImports]
 ```
 

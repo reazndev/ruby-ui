@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
-  RubyButton,
-  RubyIconButton,
-  RubyMorphPopover,
   rubyCopy,
   rubyFileText,
   rubyFolder,
@@ -12,7 +10,8 @@ import {
   rubyMessageCircle,
   rubyPlus,
   rubyShare,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

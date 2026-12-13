@@ -28,14 +28,14 @@ changes and spins while loading.
 
 ```ts
 // app config: add once, next to provideRouter
-import { provideRubyToaster } from '@reazndev/ruby-ui';
+import { provideRubyToaster } from '@reazndev/ruby-ui/feedback';
 
 providers: [provideRubyToaster()]
 ```
 
 ```ts
 // in a component
-import { RubyToaster } from '@reazndev/ruby-ui';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 
 private readonly toaster = inject(RubyToaster);
 
