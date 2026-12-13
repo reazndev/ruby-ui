@@ -82,12 +82,22 @@
     &::before { content: none; }
   }
 
-  // Each link starts past its rail and dot, so the focus ring never crosses the rail.
+  // Each link starts past its rail and dot, so the focus ring never crosses the rail. The gutter
+  // still lights the link (hover zone), so a hit area reaches back over it to keep it clickable.
   .ruby-toc-link {
-    margin-left: 8px;
+    --gutter: 8px;
+    margin-left: var(--gutter);
     padding-left: 12px;
-    &[data-level='2'] { margin-left: 20px; padding-left: 12px; }
+    &[data-level='2'] { --gutter: 20px; }
     &[data-read] { color: var(--fg); }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      right: 100%;
+      width: var(--gutter);
+    }
   }
 }
 
