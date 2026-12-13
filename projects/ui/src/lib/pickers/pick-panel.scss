@@ -13,7 +13,7 @@
 .ruby-pick-surface {
   display: flex;
   flex-direction: column;
-  padding: 4px;
+  padding: var(--float-pad);
   border-radius: var(--r-float);
   max-height: min(340px, var(--ngp-select-available-height, 340px), var(--ngp-combobox-available-height, 340px));
 

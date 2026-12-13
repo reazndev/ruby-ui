@@ -3,9 +3,10 @@
 
 @use '../../../styles/interactions';
 @use '../../../styles/text';
+@use '../../../styles/tokens';
 
 .ruby-selectable {
-  --row-h: calc(38px * var(--density));
+  --row-h: #{tokens.dense(38px)};
   --row-r: 10px;
   --row-gap: 2px;
   // How far in from the sides a row starts growing out of its neighbour, giving concave shoulders.

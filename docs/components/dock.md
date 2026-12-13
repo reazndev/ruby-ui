@@ -54,7 +54,8 @@ apps: RubyDockItem[] = [
 - `aria-label` on `ruby-dock` names the toolbar.
 - `(activate)` emits the item that was clicked or tapped.
 - CSS: `--dock-max` (icon size at rest, 44px; the swell grows from it), `--dock-gap` (6px),
-  `--dock-pad-x` (8px), `--dock-icon-r` (icon corner radius, 12px).
+  `--dock-pad-x` (8px), `--dock-pad-y` (8px), `--dock-icon-r` (icon corner radius; defaults to
+  `--r-card` minus `--dock-pad-y`, so the icons stay concentric with the tray).
 
 ## Patterns
 

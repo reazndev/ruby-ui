@@ -2,10 +2,11 @@
 // Cells and rows use plain CSS corners; the panel and the header well go through the shape engine.
 
 @use '../../../styles/interactions';
+@use '../../../styles/tokens';
 
 .ruby-table {
-  --row-h: calc(44px * var(--density));
-  --head-h: calc(36px * var(--density));
+  --row-h: #{tokens.dense(44px)};
+  --head-h: #{tokens.dense(36px)};
   --cell-x: 12px;
   --row-r: 10px;
   --table-bg: var(--page);
@@ -17,8 +18,8 @@
   font-variant-numeric: tabular-nums;
 
   &[data-density='compact'] {
-    --row-h: calc(32px * var(--density));
-    --head-h: calc(30px * var(--density));
+    --row-h: #{tokens.dense(32px)};
+    --head-h: #{tokens.dense(30px)};
     --cell-x: 10px;
     font-size: 12px;
   }
@@ -26,7 +27,7 @@
   // Touch: rows and the header are at least 40px, the sort buttons' target fills the header.
   &, &[data-density] {
     @media (pointer: coarse) {
-      --row-h: max(40px, calc(44px * var(--density)));
+      --row-h: max(40px, #{tokens.dense(44px)});
       --head-h: 40px;
     }
   }
@@ -145,16 +146,17 @@
 // Panel: a −1 panel; the header sits in a recessed well that stays put while rows scroll under it.
 .ruby-table[data-look='panel'] {
   --table-bg: transparent;
+  --tray-pad: 6px;
 
   .ruby-table-panel {
     // Read here, so it is the panel's own fill.
     --table-row-bg: var(--surface);
-    padding: 6px;
+    padding: var(--tray-pad);
     border-radius: var(--r-card);
   }
   .ruby-table-scroll {
     max-height: var(--table-max-h, none);
-    border-radius: calc(var(--r-card) - 6px);
+    border-radius: calc(var(--r-card) - var(--tray-pad));
   }
   .ruby-table-well {
     position: sticky;
@@ -162,7 +164,7 @@
     z-index: var(--z-raised);
     height: var(--head-h);
     margin-bottom: calc(-1 * var(--head-h));
-    border-radius: calc(var(--r-card) - 6px);
+    border-radius: calc(var(--r-card) - var(--tray-pad));
   }
   .ruby-table-row > td { box-shadow: inset 0 -1px 0 var(--row-line); }
   .ruby-table-row:last-child > td { box-shadow: none; }

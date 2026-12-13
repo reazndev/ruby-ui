@@ -160,7 +160,7 @@ $hover: interactions.$hover;
 
 // Icon-only: square with G2 corners, or a circle.
 .ruby-btn-only-icon {
-  --r-btn: min(var(--r), 10px);
+  --r-btn: var(--r-icon);
   padding: 0;
   width: var(--h);
   border-radius: var(--r-btn);

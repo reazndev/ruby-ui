@@ -9,6 +9,7 @@
   --tw: 46px;
   --th: 26px;
   --pad: 3px;
+  --track-r: min(var(--r), calc(var(--th) / 2));
   --kh: calc(var(--th) - 2 * var(--pad));
   --kw: var(--kh);
   --stretch: 0px;
@@ -32,7 +33,7 @@
   flex: none;
   width: var(--tw);
   height: var(--th);
-  border-radius: min(var(--r), calc(var(--th) / 2));
+  border-radius: var(--track-r);
   @include choice.edge;
 }
 :host([data-focus-visible]) .track {
@@ -51,7 +52,8 @@
   place-items: center;
   width: calc(var(--kw) + var(--stretch));
   height: var(--kh);
-  border-radius: min(var(--r), calc(var(--kh) / 2));
+  // Concentric with the track: still a circle when the track is a pill.
+  border-radius: max(0px, calc(var(--track-r) - var(--pad)));
   transform: translateX(var(--x));
   transition:
     transform var(--t-move) var(--ease-spring),
