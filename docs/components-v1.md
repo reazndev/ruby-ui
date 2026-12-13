@@ -299,7 +299,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Preloaders | Built `/show2-preloaders`; words (lifting curtain), counter `variant` corner (default), ring, rise | Intro screens: words and counter. | `ru-words-preloader`, `ru-counter-preloader`, `ru-pixel-preloader` | |
+| Preloaders | Built `/show2-preloaders`; counter `variant` corner (default), ring, rise. The words preloader was removed. | Intro screen: counter. | `ru-counter-preloader`, `ru-pixel-preloader` | |
 | Cursor trail | Built `/show2-cursor`; options: `variant` photo (default), icon | Photos, icon chips or stamps that trail the pointer. | `ru-cursor-trail` | |
 
 ### Smaller pieces

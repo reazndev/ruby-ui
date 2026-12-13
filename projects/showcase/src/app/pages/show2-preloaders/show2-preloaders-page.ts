@@ -5,14 +5,13 @@ import {
   RuCounterPreloaderVariant,
   RuPreloader,
   RuShapeClip,
-  RuWordsPreloader,
   ruRotateCcw,
 } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 @Component({
   selector: 'sc-show2-preloaders-page',
-  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
+  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RuShapeClip, RuCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #mock let-pre let-i="i">
@@ -24,13 +23,6 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
     </ng-template>
 
     <sc-page title="Preloaders" lede="Cover a page while it loads, then reveal it. Each takes progress and emits done; Instant skips them.">
-      <sc-section title="Words">
-        <div class="page" ruShape ruLayer="-1">
-          <ng-container *ngTemplateOutlet="mock; context: { $implicit: words, i: 0 }" />
-          <ru-words-preloader #words ruShapeClip />
-        </div>
-      </sc-section>
-
       <sc-section title="Counter">
         <sc-versions id="counter">
           @for (v of counters; track v.variant; let i = $index) {

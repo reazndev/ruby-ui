@@ -180,7 +180,7 @@ module.exports = [
  ['Theme and motion settings', ['RuAppearanceSettings'], []],
 ]],
 ['Showpieces', [
- ['Preloaders', ['RuWordsPreloader', 'RuCounterPreloader'], []],
+ ['Preloaders', ['RuCounterPreloader'], []],
  ['Cursor', ['RuCursor', 'RuCursorLayer', 'RuCursorTrail'], []],
  ['Motion grid', ['RuMotionGrid'], []],
  ['Morphing popover', ['RuMorphPopover'], []],

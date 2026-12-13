@@ -1,17 +1,17 @@
 ---
 name: Preloaders
 group: Showpieces
-classes: [RuWordsPreloader, RuCounterPreloader]
-selectors: [ru-words-preloader, ru-counter-preloader]
+classes: [RuCounterPreloader]
+selectors: [ru-counter-preloader]
 showcase: /show2-preloaders
-summary: Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners
+summary: A full-cover intro screen with a count that plays while a page loads, then reveals it; use it for a first-load splash, not for inline spinners
 layer: 0 (covers the page in the page colour)
 related: [motion-grid, cursor]
 ---
 
 # Preloaders
 
-Two full-cover loading screens (words and counter) that share one lifecycle: intro, hold
+A full-cover loading screen with a count, in three looks. It runs one lifecycle: intro, hold
 until progress reaches 1, exit, then `(done)`.
 
 ## Use it when / not when
@@ -42,7 +42,6 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-words-preloader` (RuWordsPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`words: readonly string[] = HELLO` |
 | `ru-counter-preloader` (RuCounterPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` |
 <!-- api:end -->
 
@@ -50,13 +49,11 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 
 | Component | Look | Use it for |
 | --- | --- | --- |
-| `ru-words-preloader` | Words flick past, then a curtain lifts away | Brand greeting; short loads |
 | `ru-counter-preloader` `variant="corner"` (default) | Large count in the bottom corner over a bar; panel lifts | Default loading screen |
 | `ru-counter-preloader` `variant="ring"` | Count inside a ring; the panel closes like an iris | Compact or focused loads |
 | `ru-counter-preloader` `variant="rise"` | Ruby fill rises with the count riding its edge | Loads where the progress itself is the message |
 
 - `progress`: 0 to 1. Leave it unset to simulate a load over the intro.
-- `words`: the greeting sequence; the default is "Hello" in eight languages.
 
 ## Patterns
 
@@ -65,7 +62,7 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 <ru-counter-preloader style="position: fixed" [progress]="loaded() / total()" (done)="ready.set(true)" />
 
 <!-- No progress: it simulates a load over the intro, then emits done -->
-<ru-words-preloader style="position: fixed" [words]="['Hej', 'Hola', 'Ciao']" (done)="ready.set(true)" />
+<ru-counter-preloader style="position: fixed" variant="ring" (done)="ready.set(true)" />
 ```
 
 ## Design advice
@@ -79,7 +76,7 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 
 - The host is `role="progressbar"` with `aria-label="Loading"` and `aria-valuenow` from progress.
   Add a more specific label on the host if the load has a name.
-- The words are decorative (`aria-hidden`). Do not rely on them to convey state.
+- The count is decorative (`aria-hidden`); the host's `aria-valuenow` carries the value.
 - Motion: the intro and exit scale with the global speed. At Instant there is no motion: with no
   bound progress it emits `done` at once, otherwise it stays still until progress reaches 1.
 - The exit leaves a motion blur on the moving element; it is part of the look, not configurable.

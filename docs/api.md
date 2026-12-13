@@ -256,7 +256,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Preloaders | `ru-words-preloader`<br>`ru-counter-preloader` | **RuWordsPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`words: readonly string[] = HELLO`<br>**RuCounterPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` | `<ru-words-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
+| Preloaders | `ru-counter-preloader` | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` | `<ru-counter-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
 | Cursor | `[ruCursor]`<br>`ru-cursor-layer`<br>`ru-cursor-trail` | **RuCursorTrail**<br>`variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RuIconData[] = []`<br>`max: number = 8` | `<section ruCursor>` |
 | Motion grid | `ru-motion-grid` | `pattern: 'wave' \| 'ripple' \| 'twinkle' = 'ripple'`<br>`cell: 'tile' \| 'dot' \| 'plus' = 'dot'`<br>`size: number = 12`<br>`gap: number = 6` | `<ru-motion-grid style="height: 220px" />` |
 | Morphing popover | `ru-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RuIconData = required`<br>`[(open)]: boolean = false` | `<ru-morph-popover label="Share" [icon]="ruShare">…card content…</ru-morph-popover>` |

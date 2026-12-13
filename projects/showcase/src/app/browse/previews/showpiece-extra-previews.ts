@@ -3,6 +3,7 @@ import {
   RuButton,
   RuContentSwap,
   RuCounterPreloader,
+  RuCounterPreloaderVariant,
   RuCursorTrail,
   RuCursorTrailVariant,
   RuDock,
@@ -16,7 +17,6 @@ import {
   RuMotionGridPattern,
   RuShape,
   RuShapeClip,
-  RuWordsPreloader,
   ruHeart,
   ruHouse,
   ruImage,
@@ -78,26 +78,17 @@ export class CursorTrailPreview {
   }
 }
 
-type PreloaderKind = 'words' | 'counter';
-
-/** A small page loads behind each preloader in turn: words, then a counter. */
+/** A small page loads behind each counter look in turn. */
 @Component({
   selector: 'sc-preloaders-preview',
-  imports: [RuShape, RuLayer, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
+  imports: [RuShape, RuLayer, RuShapeClip, RuCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page" ruShape ruLayer="-1">
       <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="" /></span>
       <b>Ruby Labs</b>
-      @for (k of [kind()]; track 'run:' + k) {
-        @switch (k) {
-          @case ('words') {
-            <ru-words-preloader ruShapeClip />
-          }
-          @default {
-            <ru-counter-preloader ruShapeClip />
-          }
-        }
+      @for (v of [variant()]; track 'run:' + v) {
+        <ru-counter-preloader ruShapeClip [variant]="v" />
       }
     </div>
   `,
@@ -110,11 +101,11 @@ type PreloaderKind = 'words' | 'counter';
   `,
 })
 export class PreloadersPreview {
-  protected readonly kind = signal<PreloaderKind>('counter');
+  protected readonly variant = signal<RuCounterPreloaderVariant>('corner');
 
   constructor() {
     previewLoop(
-      (['counter', 'words'] as const).map((k) => () => this.kind.set(k)),
+      (['corner', 'ring', 'rise'] as const).map((v) => () => this.variant.set(v)),
       4200,
     );
   }

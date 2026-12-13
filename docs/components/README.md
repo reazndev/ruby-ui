@@ -333,7 +333,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
+| [Preloaders](preloaders.md) | `ru-counter-preloader` | A full-cover intro screen with a count that plays while a page loads, then reveals it; use it for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[ruCursor]`, `ru-cursor-layer`, `ru-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
 | [Motion grid](motion-grid.md) | `ru-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
 | [Morphing popover](morphing-popover.md) | `ru-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
