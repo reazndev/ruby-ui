@@ -56,7 +56,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 **Where ruby goes.** Ruby marks the primary action, controls that are on (checkbox, radio, switch,
 slider), position indicators (tab bar, stepper, table of contents, calendar day, progress, charts),
 and brand pieces (pricing, call to action, gradient and pixel art). Marks that
-repeat down a list stay neutral: checkmarks in menus and options, the active nav item, the tree
+repeat down a list stay neutral: checkmarks in menus, the active nav item, the tree
 icon, a focused date segment and selected rows use `--fg` and `--selected-fill`. A screen then
 shows a handful of ruby spots instead of one per row. Decided 2026-12-10.
 
@@ -79,7 +79,9 @@ palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter 
 
 ### Sizes and shared values
 
-In `_tokens.scss`. Heights multiply by `--density`.
+In `_tokens.scss`. Heights multiply by `--density` and round to an even pixel (`tokens.dense()`), so
+edges and separators beside them stay sharp and even icons centre on whole pixels. Use `tokens.dense(44px)` for a component's own
+density-scaled size.
 
 | Token | Value | Used by |
 | --- | --- | --- |
@@ -87,7 +89,15 @@ In `_tokens.scss`. Heights multiply by `--density`.
 | `--h-row` | 32px | Rows in floats: menu items, options |
 | `--r-float` | 14px | Non-modal floats: menu, pickers, popover, hover card, rich tooltip |
 | `--r-tip` | 10px | Plain tooltip |
-| `--row-r`, `--row-font` | 10px, 13px `--weight-content` | Menu, option and command rows |
+| `--r-icon` | `min(--r, 10px)` | Icon-only buttons and toggles; a toolbar tray adds its padding to it so the corners stay concentric |
+
+**Nested corners are concentric.** A rounded container that pads its children declares the pad
+once (`--tray-pad`, or a component name such as `--side-pad`) and derives the other radius from it:
+inner = outer − pad, or outer = inner + pad. Then a change to `--r`, `--r-card` or `--r-float` keeps
+the gap to the edge even all the way round. Pills stay pills: a pill inside a rounded square is left
+as it is.
+| `--float-pad` | 4px | Padding of menus, listboxes and pick panels |
+| `--row-r`, `--row-font` | `--r-float` − `--float-pad` (10px), 13px `--weight-content` | Menu, option and command rows |
 | `--disabled-opacity` | 0.5 | Every disabled control and row, with `cursor: not-allowed` |
 | `--icon-stroke-mark` | 2.25 | Button icons beside labels, checks, dashes and dots at 12–16px |
 | `--icon-stroke-status` | 2 | Status icons in banners, alerts and toasts |
@@ -152,7 +162,7 @@ shadows, highlights and rings on one screen.
 | +1 | Raised | Floats: menus, popovers, dialogs, drawers, toasts, dragged items (`rubyPaint="float"`, the default). Knobs: switch knob, slider thumb, segmented and pill-tab thumbs, selected toolbar toggles, number-field steppers, kbd keys (`control`). Primary and danger buttons (`primary`) | `--f1-*`, `--p1-*`, `--pri-*` |
 | 0 | Ground | Page, main panel | `--g0-*` |
 | −1 | Field | Cards, panels, tables, tab panels, inputs, select/date/color triggers, trays, toolbars, tracks, code blocks, drop zones | `--n1-*` |
-| −2 | Deep | A −1 cut into a −1: a field in a card, a track in a panel. Automatic | `--n1-*` (deep copies) |
+| −2 | Deep | A −1 cut into a −1: a field in a card, a track in a panel. Automatic. Set by hand on the list well of select and combobox, so it reads darker than its trigger | `--n1-*` (deep copies) |
 
 - Each bundle has `top`, `bot` (fill gradient), `ring`, `hl` (top edge highlight), `shade` (bottom
   edge), `inset` (inner shadow for wells) and `drop` (a CSS `filter` list of `drop-shadow()`s).
@@ -205,7 +215,8 @@ corners match everywhere and work in every browser.
 - **Inputs:** the element's own `border-*-radius` (so radius stays a CSS rule), `--smooth`, and
   `--s-kind` for the outline kind. Built-in kinds: `rect`, `notch` (card cut around its corner
   button: inner radius = button radius + gap), `tabs` (panel joined to the active tab). The
-  `badge-notch` kind cuts a card around an icon badge.
+  `badge-notch` kind cuts a card around an icon badge, and `cup` cuts a well around the half of a
+  pill that lies on it (`--cup-top` or `--cup-bottom` deep, `--cup-r` corners).
 - **Paint:** an `<svg class="shape">` behind the content holds a gradient fill, an inner 1px ring,
   an edge highlight/shade stroke, an inner shadow (the area around the outline, blurred by one
   filter the whole document shares and clipped back inside) and outer `drop-shadow()`s. All colors come
@@ -293,6 +304,7 @@ const stop = animator.drive((now) => {
 | Menu | An open submenu grows out of the parent menu as one surface with a concave join. |
 | Swap field, player | A round button sits in a notch in the middle of an edge (`edgeNotchShape`). |
 | Bridge | Two cards joined by a concave waist that can pinch off (`bridgeShape`). |
+| Select, combobox | The list well slides out from under the trigger; the trigger's half that lies on it is cut out, so the trigger stays on top (`cupShape`). |
 
 ## Interaction states
 

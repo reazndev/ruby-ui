@@ -14,17 +14,16 @@ import {
   viewChild,
 } from '@angular/core';
 import { ngpListbox, ngpListboxOption, provideListboxOptionState, provideListboxState } from 'ng-primitives/listbox';
-import { RubyCheckMark } from '../choice/check-mark';
 import { RubyFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 
 /**
  * Either way, neighbouring selected rows fuse into one shape and split again when a row between
  * them is deselected.
- * - `check`: a small check box leads each row; selected rows share one accent tint.
+ * - `tint`: selected rows share one tint.
  * - `thumb`: selected rows share one sunken pill.
  */
-export type RubySelectableLook = 'check' | 'thumb';
+export type RubySelectableLook = 'tint' | 'thumb';
 
 /**
  * A list with keyboard selection and multi-select, on ng-primitives' listbox.
@@ -57,7 +56,7 @@ export type RubySelectableLook = 'check' | 'thumb';
 export class RubySelectableList<T = unknown> {
   readonly value = model<T[]>([]);
   readonly multiple = input(true, { transform: booleanAttribute });
-  readonly look = input<RubySelectableLook>('check');
+  readonly look = input<RubySelectableLook>('tint');
 
   private readonly listbox = ngpListbox<T>({
     mode: computed(() => (this.multiple() ? 'multiple' : 'single')),
@@ -169,17 +168,12 @@ export class RubySelectableList<T = unknown> {
  */
 @Component({
   selector: '[rubyOption]',
-  imports: [RubyCheckMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
   host: { class: 'ruby-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
   template: `
-    @if (list.look() === 'check') {
-      <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
-      <ruby-check-mark [checked]="state.selected()" [bare]="!list.multiple()" />
-    }
     <ng-content select="[rubyOptionLead]" />
     <span #label class="ruby-option-label"><ng-content /></span>
     <ng-content select="[rubyMeta]" />
@@ -188,7 +182,6 @@ export class RubySelectableList<T = unknown> {
 export class RubyOption<T = unknown> {
   readonly value = input.required<T>();
   readonly disabled = input(false, { transform: booleanAttribute });
-  protected readonly list: RubySelectableList<T> = inject(RubySelectableList);
   private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
   /** @internal */
   readonly host: HTMLElement = inject(ElementRef).nativeElement;

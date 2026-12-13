@@ -17,6 +17,7 @@ export const STRUCTURE_PREVIEWS: Record<string, PreviewEntry> = {
   'breadcrumbs': { load: () => nav().then((m) => m.BreadcrumbsPreview) },
   'pagination': { load: () => nav().then((m) => m.PaginationPreview) },
   'stepper': { load: () => nav().then((m) => m.StepperPreview) },
+  'step-track': { load: () => nav().then((m) => m.StepTrackPreview) },
   'table-of-contents': { load: () => nav().then((m) => m.TocPreview) },
   'collapsible': { load: () => list().then((m) => m.CollapsiblePreview) },
   'list': { load: () => list().then((m) => m.ListPreview) },

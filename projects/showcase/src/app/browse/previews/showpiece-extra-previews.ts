@@ -3,6 +3,7 @@ import {
   RubyButton,
   RubyContentSwap,
   RubyCounterPreloader,
+  RubyCounterPreloaderVariant,
   RubyCursorTrail,
   RubyCursorTrailVariant,
   RubyDock,
@@ -13,7 +14,6 @@ import {
   RubyMorphDialogVariant,
   RubyShape,
   RubyShapeClip,
-  RubyWordsPreloader,
   rubyHeart,
   rubyHouse,
   rubyImage,
@@ -75,26 +75,17 @@ export class CursorTrailPreview {
   }
 }
 
-type PreloaderKind = 'words' | 'counter';
-
-/** A small page loads behind each preloader in turn: words, then a counter. */
+/** A small page loads behind each counter look in turn. */
 @Component({
   selector: 'sc-preloaders-preview',
-  imports: [RubyShape, RubyLayer, RubyShapeClip, RubyWordsPreloader, RubyCounterPreloader],
+  imports: [RubyShape, RubyLayer, RubyShapeClip, RubyCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page" rubyShape rubyLayer="-1">
       <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="" /></span>
       <b>Ruby Labs</b>
-      @for (k of [kind()]; track 'run:' + k) {
-        @switch (k) {
-          @case ('words') {
-            <ruby-words-preloader rubyShapeClip />
-          }
-          @default {
-            <ruby-counter-preloader rubyShapeClip />
-          }
-        }
+      @for (v of [variant()]; track 'run:' + v) {
+        <ruby-counter-preloader rubyShapeClip [variant]="v" />
       }
     </div>
   `,
@@ -107,11 +98,11 @@ type PreloaderKind = 'words' | 'counter';
   `,
 })
 export class PreloadersPreview {
-  protected readonly kind = signal<PreloaderKind>('counter');
+  protected readonly variant = signal<RubyCounterPreloaderVariant>('corner');
 
   constructor() {
     previewLoop(
-      (['counter', 'words'] as const).map((k) => () => this.kind.set(k)),
+      (['corner', 'ring', 'rise'] as const).map((v) => () => this.variant.set(v)),
       4200,
     );
   }

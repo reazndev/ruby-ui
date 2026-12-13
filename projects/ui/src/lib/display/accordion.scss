@@ -2,13 +2,14 @@
 
 // Accordion. At rest these rules hold the layout (gaps, heights, chevrons); while a
 // spring runs the component writes inline styles per frame and clears them when it settles.
+@use '../../../styles/tokens';
 
 .ruby-accordion {
   // --split-gap is read by both the group shape (corners) and the spring (margins).
   --split-gap: 10px;
   --r-item: var(--r-card);
   --inset: 4px;
-  --row-h: calc(44px * var(--density));
+  --row-h: #{tokens.dense(44px)};
   --lead-w: 16px;
   --title: 14px;
   display: block;
@@ -26,7 +27,7 @@
     --split-gap: 6px;
     --r-item: 14px;
     --inset: 3px;
-    --row-h: calc(38px * var(--density));
+    --row-h: #{tokens.dense(38px)};
     --title: 14px;
   }
 }

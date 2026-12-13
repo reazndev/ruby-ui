@@ -77,7 +77,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div rubyComboPanel [combo]="cb" [rows]="shown()" [query]="query()"></div>
+          <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="shown()" [query]="query()"></div>
         }
       </div>
     </ruby-field>
