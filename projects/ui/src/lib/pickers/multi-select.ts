@@ -24,7 +24,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
 
 /**
  * - `chips`: chips sit in the field before the text, and the field grows to fit them.
- * - `count`: no chips; a rolling count in the field (ticks in the list show which).
+ * - `count`: no chips; a rolling count in the field (picked rows in the list are tinted).
  */
 export type RuMultiSelectLook = 'chips' | 'count';
 
@@ -138,7 +138,7 @@ export class RuMultiSelect<T> {
     this.query.set('');
   }
 
-  /** A chip unticked in the list folds away like one removed with its X (which folds itself first). */
+  /** A chip unpicked in the list folds away like one removed with its X (which folds itself first). */
   protected fold(event: AnimationCallbackEvent): void {
     const chip = event.target as HTMLElement;
     if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
