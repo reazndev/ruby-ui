@@ -122,7 +122,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Pagination | `ruby-pagination` | `size: number = 7`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>outputs from primitive: (pageChange) | `<ruby-pagination [(page)]="page" [pageCount]="12" />` |
 | Stepper | `ruby-stepper`<br>`ruby-step` | **RubyStepper**<br>`label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void` | `<ruby-stepper (finish)="save()">` |
 | Step track | `ruby-step-track` | `steps: readonly RubyStepTrackStep[] = required` | `<ruby-step-track [steps]="[{ state: 'done' }, { state: 'current' }, { state: 'next' }]" />` |
-| Table of contents | `ruby-toc` | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'` | `<ruby-toc [items]="sections" [scrollRoot]="article" />` |
+| Table of contents | `ruby-toc` | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'`<br>`look: 'thumb' \| 'progress' = 'thumb'` | `<ruby-toc [items]="sections" [scrollRoot]="article" />` |
 
 ## Disclosure and lists
 

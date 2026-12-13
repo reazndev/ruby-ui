@@ -139,7 +139,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Pagination | Built `/pagination`; previous and next sit inside the tray | Page numbers with previous and next. | ng-primitives pagination | — | P1 | Active page uses sliding indicator. |
 | Stepper | Built `/stepper`; segment bars (`ruby-step-track`) | Steps of a multi-step flow with progress. | CDK stepper | — | P1 | Connector line fills with spring. |
 | Step track | Built `/stepper` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ruby-step-track`, used by the stepper and the onboarding checklist. |
-| Table of contents | Built `/table-of-contents` | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
+| Table of contents | Built `/table-of-contents`; options: `look` thumb (default), progress | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
 | Dock | Built `/dock` | A row of app icons that magnify near the cursor. | Custom | Cult UI dock | P2 | Magnifies by pointer distance on its own. Layer +2 tray. |
 | Instant navigation | Built; `provideRubyInstantNav()`, on in the showcase | Prefetches route code for visible links, and code plus data on hover, focus and press, so clicks render at once. | Angular router preloader (`PreloadingStrategy`) | Next.js instant navigation and prefetching | P1 | No visuals. Pairs with `[rubySkeleton]` for the instant shell. |
 

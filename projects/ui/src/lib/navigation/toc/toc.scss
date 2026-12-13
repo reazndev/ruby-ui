@@ -73,3 +73,55 @@
     box-shadow: 0 0 6px rgb(var(--pri-ink) / calc(0.4 * var(--depth)));
   }
 }
+
+// Progress look: the rail fills from the top down to the current link and jogs in around
+// subsections. Read links and the current one light up; links below stay muted.
+.ruby-toc[data-look='progress'] {
+  .ruby-toc-list {
+    padding-left: 0;
+    &::before { content: none; }
+  }
+
+  // Each link starts past its rail and dot, so the focus ring never crosses the rail.
+  .ruby-toc-link {
+    margin-left: 8px;
+    padding-left: 12px;
+    &[data-level='2'] { margin-left: 20px; padding-left: 12px; }
+    &[data-read] { color: var(--fg); }
+  }
+}
+
+.ruby-toc-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// A −1 groove like the thumb look's rail: a 1px ring around a sunken core.
+.ruby-toc-groove {
+  stroke: var(--n1-ring);
+  stroke-width: 4px;
+}
+
+.ruby-toc-track {
+  stroke: var(--n1-top);
+  stroke-width: 2px;
+}
+
+.ruby-toc-fill {
+  stroke: var(--accent-fg);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 3px rgb(var(--pri-ink) / calc(0.5 * var(--depth))));
+}
+
+.ruby-toc-dot {
+  fill: var(--accent-fg);
+  stroke: none;
+  filter: drop-shadow(0 0 3px rgb(var(--pri-ink) / calc(0.5 * var(--depth))));
+  &[data-empty] { display: none; }
+}

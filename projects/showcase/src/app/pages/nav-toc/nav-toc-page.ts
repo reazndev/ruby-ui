@@ -25,6 +25,21 @@ import { SC_KIT } from '../../kit/kit';
           </article>
         </div>
       </sc-section>
+
+      <sc-section title="Progress">
+        <div class="doc">
+          <ruby-toc look="progress" [items]="progress" [scrollRoot]="progressArticle" />
+          <article #progressArticle>
+            @for (s of progress; track s.id) {
+              <section>
+                <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
+                <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+                <p>Every surface is drawn by one shape engine with G2 corners.</p>
+              </section>
+            }
+          </article>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -50,6 +65,7 @@ export class NavTocPage {
     { id: 'toc-corners', label: 'Inverted corners', level: 2 },
     { id: 'toc-motion', label: 'Motion' },
   ];
+  protected readonly progress: RubyTocItem[] = this.sections.map((s) => ({ ...s, id: s.id.replace('toc-', 'toc-progress-') }));
   protected readonly shown = computed(() =>
     this.nested() ? this.sections : this.sections.filter((s) => s.level !== 2),
   );
