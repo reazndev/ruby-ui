@@ -260,7 +260,7 @@ export class RubyShape implements RubyDrawable {
     const smooth = Math.min(1, Math.max(0, cssNumber(cs, '--smooth', 0)));
     const result = this.resolveKind()(this.context(W, H, cs, smooth));
     const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
-    const ringOffset = cssNumber(cs, '--focus-offset', 2) + cssNumber(cs, '--focus-width', 2) / 2;
+    const ringOffset = cssNumber(cs, '--focus-offset', 1) + cssNumber(cs, '--focus-width', 2) / 2;
     const ds = outlines.map((g) => shapePath(g, smooth));
     // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
     const key = `${ringOffset} ${ds.join('')}`;

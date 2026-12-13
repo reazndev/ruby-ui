@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 @mixin frame {
   position: relative;
   display: flex;
@@ -16,7 +18,6 @@
     transition: color var(--t-hover) var(--ease-out);
   }
   &:focus-within > ruby-icon:first-of-type { color: var(--fg-2); }
-  &:focus-within { --s-focus: 1; }
   $disabled: ':has(:is(.ruby-input, .ruby-textarea, .ruby-nf-input):disabled)';
   &#{$disabled} {
     opacity: var(--disabled-opacity);
@@ -27,8 +28,14 @@
       --s-ring: var(--n1-hover-ring);
     }
   }
+  &:has(:is(input, textarea, [role='spinbutton']):focus) {
+    @include interactions.field-focus;
+  }
   &:has([aria-invalid='true']) {
     --s-ring: var(--danger-line);
     --focus: var(--danger);
+  }
+  &:has([aria-invalid='true']:focus) {
+    --s-ring: var(--danger);
   }
 }

@@ -46,8 +46,8 @@ use the same curve. Existing bounce arguments have no effect.
 5. **No dead zones.** In toolbars, menus and tab bars the nearest item is always hovered
    (`hoverZone`). Gaps stay visible; only hit detection changes.
 6. **Push in, never move.** Nothing moves up or down on hover or press. The button face, label,
-   icon, spinner and hold fill scale together on hover (`--push-hover`, 0.985) and press
-   (`--push`, 0.955). The focus ring and hit area stay fixed so the pointer can rest on the edge.
+   icon, spinner, hold fill and focus ring scale together on hover (`--push-hover`, 0.985) and press
+   (`--push`, 0.955). The hit area stays fixed so the pointer can rest on the edge.
    `interactions.push` keeps the scaling element on the same layer at rest with `will-change: scale`.
    That keeps text from snapping to a different pixel when the animation ends. Use
    `interactions.still` on a stationary host. Buttons apply the hint to the label and icon

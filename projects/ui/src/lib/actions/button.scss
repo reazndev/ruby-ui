@@ -84,15 +84,15 @@ $hover: interactions.$hover;
     color var(--t-hover) var(--ease-out),
     opacity var(--t-hover) var(--ease-out);
 
-  // Scale the face and its contents together. The hit area and focus ring stay at full size
-  // so a pointer on the edge cannot repeatedly enter and leave the button.
-  $visuals: ':is(.ruby-shape, .ruby-btn-body, .ruby-btn-spinner)';
+  // Keep the hit area steady so a pointer on the edge stays over the button.
+  $visuals: ':is(.ruby-shape, .ruby-shape-ring, .ruby-btn-body, .ruby-btn-spinner)';
   @include interactions.still;
   @include interactions.push(
     $on-hover: '#{$hover} > #{$visuals}',
     $on-press: '#{interactions.$press} > #{$visuals}'
   );
   > .ruby-shape { transition: shape.$surface-transition, interactions.$push-transition; }
+  > .ruby-shape-ring { transition: shape.$ring-transition, interactions.$push-transition; }
 
   // In a labelled button the icon's 1em box follows the text, including custom font sizes.
   &[data-size]:not(.ruby-btn-only-icon) { --icon-stroke: var(--icon-stroke-mark); }
