@@ -3,6 +3,21 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "73e9f31",
+    "date": "2026-12-13",
+    "title": "Scroll the sidebar's main panel inside a still frame"
+  },
+  "scroll-area": {
+    "id": "73e9f31",
+    "date": "2026-12-13",
+    "title": "Scroll the sidebar's main panel inside a still frame"
+  },
+  "table-of-contents": {
+    "id": "73e9f31",
+    "date": "2026-12-13",
+    "title": "Scroll the sidebar's main panel inside a still frame"
+  },
   "sortable-list": {
     "id": "37a22c4",
     "date": "2026-12-13",
@@ -58,11 +73,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
   },
-  "sidebar": {
-    "id": "79589a3",
-    "date": "2026-12-13",
-    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
-  },
   "breadcrumbs": {
     "id": "79589a3",
     "date": "2026-12-13",
@@ -92,11 +102,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "79589a3",
     "date": "2026-12-13",
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
-  },
-  "table-of-contents": {
-    "id": "17d35aa",
-    "date": "2026-12-13",
-    "title": "Let the progress table of contents take clicks beside the rail"
   },
   "button-group": {
     "id": "17823ec",
@@ -459,11 +464,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "card": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "scroll-area": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
