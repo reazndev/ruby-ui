@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { LivingAsciiMode, RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
-const WINDS = ['auto', '0', '45', '90', '135', '180'] as const;
-const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
+type Wind = 'auto' | '0' | '45' | '90' | '135' | '180';
+const WIND_LABELS: Record<Wind, string> = {
   auto: 'Wind follows the texture',
   '0': 'Wind blows right',
   '45': 'Wind blows up and right',
@@ -11,6 +11,7 @@ const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
   '135': 'Wind blows up and left',
   '180': 'Wind blows left',
 };
+const WINDS = Object.keys(WIND_LABELS) as Wind[];
 
 @Component({
   selector: 'sc-pixel-living-ascii-page',
@@ -69,7 +70,7 @@ export class PixelLivingAsciiPage {
   protected readonly mode = signal<LivingAsciiMode>('ascii');
   protected readonly sway = signal(1);
   protected readonly windOptions = pickOptions(WINDS, (w) => WIND_LABELS[w]);
-  protected readonly windName = signal<(typeof WINDS)[number]>('auto');
+  protected readonly windName = signal<Wind>('auto');
   protected readonly wind = computed(() => (this.windName() === 'auto' ? 'auto' : Number(this.windName())));
   protected readonly pointer = signal(true);
 }

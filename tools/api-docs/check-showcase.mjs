@@ -3,12 +3,14 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { exampleLintProblems } from './lint-examples.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const docs = JSON.parse(fs.readFileSync(path.join(root, 'projects/showcase/public/component-docs.json')));
 const dir = fs.mkdtempSync(path.join(root, '.docs-check-'));
 try {
   const files = [];
+  const lint = [];
   for (const [route, page] of Object.entries(docs)) {
     const folder = path.join(dir, route);
     fs.mkdirSync(folder);
@@ -18,12 +20,21 @@ try {
     }
     const sources = examples.flatMap((e) => e.full ? [e, e.full] : [e]);
     for (const [index, example] of sources.entries()) {
+      for (const lang of ['html', 'ts']) {
+        for (const problem of await exampleLintProblems(example[lang], lang)) lint.push(`${route} example ${index + 1}.${lang} ${problem}`);
+      }
+    }
+    for (const example of examples.filter((e) => e.playground)) {
+      for (const problem of await exampleLintProblems(example.playground, 'html')) lint.push(`${route} playground ${problem}`);
+    }
+    for (const [index, example] of sources.entries()) {
       const name = 'example-' + (index + 1);
       fs.writeFileSync(path.join(folder, name + '.html'), example.html);
       fs.writeFileSync(path.join(folder, name + '.ts'), example.ts.replace("'./example.html'", `'./${name}.html'`));
       files.push(path.join(route, name + '.ts'));
     }
   }
+  assert.equal(lint.length, 0, 'Shown examples break ESLint rules:\n' + lint.join('\n'));
   const config = path.join(dir, 'tsconfig.json');
   fs.writeFileSync(config, JSON.stringify({
     extends: '../tsconfig.json',

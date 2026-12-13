@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { format } from 'prettier';
+import { lintExample } from './lint-examples.mjs';
 import {
   CssSelector, ImplicitReceiver, RecursiveAstVisitor, SelectorMatcher,
   TmplAstElement, createCssSelectorFromNode, parseTemplate,
@@ -397,6 +398,14 @@ for (const [folder, page] of documents) {
   if (!route) throw new Error('Missing showcase route for ' + folder);
   const examples = await examplesFor(folder, page);
   if (!Object.keys(examples).length) continue;
+  // Shown code follows the project's ESLint rules; docs:check fails on what --fix cannot repair.
+  for (const example of Object.values(examples)) {
+    for (const files of [example, example.full].filter(Boolean)) {
+      files.html = await lintExample(files.html, 'html');
+      files.ts = await lintExample(files.ts, 'ts');
+    }
+    if (example.playground) example.playground = await lintExample(example.playground, 'html');
+  }
   const reference = references[route];
   if (reference?.api) await addMemberExamples(reference.api, Object.values(examples));
   docs[route] = { examples, ...reference };
