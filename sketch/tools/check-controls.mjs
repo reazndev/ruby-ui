@@ -273,6 +273,39 @@ try {
   await highlight.waitFor({ state: 'hidden' });
   assert.ok(await nav.evaluate((el) => el.scrollHeight === el.clientHeight));
 
+  async function checkExampleForms() {
+    const rename = await demo('dialog', 'button:has-text("Rename")');
+    const name = page.getByRole('textbox', { name: 'Project name' });
+    await rename.click();
+    await name.fill('  Recipe notebook  ');
+    await name.press('Enter');
+    await name.waitFor({ state: 'hidden' });
+    await rename.click();
+    assert.equal(await name.inputValue(), 'Recipe notebook');
+    await name.fill('Discard this edit');
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+    await name.waitFor({ state: 'hidden' });
+    await rename.click();
+    assert.equal(await name.inputValue(), 'Recipe notebook');
+
+    const auth = await demo('auth', 'app-auth-form');
+    const email = auth.locator('input[type=email]');
+    await email.fill('julie.ruby@example.com');
+    await email.press('Enter');
+    await auth.locator('input[type=email][readonly]').waitFor();
+    const code = auth.locator('ruby-otp input');
+    await code.pressSequentially('000000');
+    await auth.locator('ruby-otp[aria-busy=true]').waitFor();
+    await auth.locator('ruby-otp[data-invalid]').waitFor();
+    assert.equal(await code.inputValue(), '');
+    const thumb = await auth.locator('.ruby-otp-thumb').boundingBox();
+    const firstCell = await auth.locator('.ruby-otp-cell').first().boundingBox();
+    assert.ok(Math.abs(thumb.x + thumb.width / 2 - firstCell.x - firstCell.width / 2) < 1);
+    await page.keyboard.type('123456');
+    await email.waitFor();
+  }
+  await checkExampleForms();
+
   await page.goto(base);
   const search = page.getByRole('searchbox', { name: 'Search pages' });
   await search.waitFor();

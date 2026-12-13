@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, inject, signal, viewChild } from '@angular/core';
 import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
-import { RubyDialogImports, RubyButton, RubyIconButton, RubySegmented, RubySwitch, RubyToggle, rubyPencil, rubySettings, rubyTrash2 } from '@reazndev/ruby-ui';
+import { RubyDialogImports, RubyButton, RubyField, RubyInput, RubyIconButton, RubySegmented, RubySwitch, RubyToggle, rubyPencil, rubySettings, rubyTrash2 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-dialog-page',
-  imports: [SC_KIT, RubyDialogImports, RubyButton, RubyIconButton, RubySegmented, RubySwitch, RubyToggle],
+  imports: [SC_KIT, RubyDialogImports, RubyButton, RubyField, RubyInput, RubyIconButton, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Dialog" lede="A modal +1 panel with 20px corners over a blurred page. It grows out of its trigger and shrinks back into it.">
@@ -41,11 +41,15 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       </sc-section>
     </sc-page>
 
-    <ng-template #dialog>
+    <ng-template #dialog let-close="close">
       <ruby-dialog>
         <h2 rubyDialogTitle>Rename project</h2>
-        <p rubyDialogDescription>The new name shows up for everyone on the team.</p>
-        <div class="name">Pesto redesign</div>
+        <p rubyDialogDescription>The new name lasts until you leave this example.</p>
+        <form id="rename-project" (submit)="$event.preventDefault(); projectName.set(name.value.trim()); close()">
+          <ruby-field>
+            <input #name rubyInput aria-label="Project name" [value]="projectName()" required pattern=".*\\S.*" />
+          </ruby-field>
+        </form>
         @if (long()) {
           @for (p of notes; track $index) {
             <p class="muted">{{ p }}</p>
@@ -53,7 +57,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
         }
         <footer rubyDialogActions>
           <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
-          <button rubyButton variant="primary" rubyDialogClose>Save</button>
+          <button rubyButton variant="primary" type="submit" form="rename-project">Save</button>
         </footer>
       </ruby-dialog>
     </ng-template>
@@ -73,17 +77,10 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     ${OVL_STYLES}
     .spread { justify-content: space-between; width: 100%; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; }
-    .name {
-      margin-top: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: linear-gradient(var(--n1-top), var(--n1-bot));
-      box-shadow: inset 0 0 0 1px var(--n1-ring), inset 0 1px 2px var(--n1-inset);
-      font-size: 14px;
-    }
   `,
 })
 export class OvlDialogPage {
+  protected readonly projectName = signal('Pesto redesign');
   protected readonly trash = rubyTrash2;
   protected readonly tone = signal<'danger' | 'neutral'>('danger');
   protected readonly alertOutsideCloses = signal(false);

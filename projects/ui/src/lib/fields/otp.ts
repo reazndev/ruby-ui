@@ -121,7 +121,8 @@ export class RubyOtp implements ControlValueAccessor {
   /** Where the thumb sits: inside the cell the next character goes into, while focused. */
   protected readonly activeCell = computed(() => {
     if (!this.state.isFocused() || this.closed()) return null;
-    const index = Math.min(this.state.selectionStart(), this.length() - 1);
+    // A programmatic reset can shorten the code before the next selection event.
+    const index = Math.min(this.state.selectionStart(), this.value().length, this.length() - 1);
     return this.slots()[index]?.nativeElement ?? null;
   });
 

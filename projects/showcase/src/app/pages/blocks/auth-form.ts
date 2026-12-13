@@ -75,7 +75,7 @@ export interface ScAuthDetails {
 
       <div class="sc-auth-main" rubyAnimateHeight>
         @if (step() === 'details') {
-          <ruby-segmented class="sc-auth-mode" [(value)]="mode" aria-label="Account">
+          <ruby-segmented class="sc-auth-mode" [disabled]="pending()" [(value)]="mode" aria-label="Account">
             <button rubyToggle="sign-in">Sign in</button>
             <button rubyToggle="sign-up">Sign up</button>
           </ruby-segmented>
@@ -92,7 +92,7 @@ export interface ScAuthDetails {
                     <label rubyLabel>Name</label>
                     <ruby-field>
                       <ruby-icon [icon]="icons.user" />
-                      <input rubyInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
+                      <input rubyInput autocomplete="name" [readOnly]="pending()" [value]="name()" (input)="name.set($any($event.target).value)" />
                     </ruby-field>
                   </ruby-form-field>
                 }
@@ -107,6 +107,7 @@ export interface ScAuthDetails {
                     autocomplete="email"
                     spellcheck="false"
                     placeholder="you@company.com"
+                    [readOnly]="pending()"
                     [value]="email()"
                     (input)="email.set($any($event.target).value)"
                   />
@@ -117,11 +118,11 @@ export interface ScAuthDetails {
           } @else {
             <form class="app-auth-form" (submit)="submitCode($event)">
               <p class="sc-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
-              <ruby-otp [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
+              <ruby-otp [busy]="pending()" [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
               <div class="sc-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ lastError() }}</p></div>
               <button rubyButton variant="primary" type="submit" [loading]="pending()" [disabled]="code().length < codeLength()">Verify</button>
               <div class="sc-auth-alt">
-                <button rubyButton variant="ghost" size="sm" type="button" [icon]="icons.back" (click)="step.set('details')">Use another email</button>
+                <button rubyButton variant="ghost" size="sm" type="button" [disabled]="pending()" [icon]="icons.back" (click)="step.set('details')">Use another email</button>
                 <button rubyButton variant="ghost" size="sm" type="button" [disabled]="pending()" (click)="resend()">Resend code</button>
               </div>
             </form>
@@ -256,7 +257,10 @@ export class ScAuthForm {
   protected readonly icons = { mail: rubyMail, user: rubyUser, back: rubyArrowLeft };
   protected readonly email = signal('');
   protected readonly name = signal('');
-  protected readonly code = signal('');
+  protected readonly code = linkedSignal({
+    source: this.codeLength,
+    computation: () => '',
+  });
   /** The error, or the last one while it fades out after it clears. */
   protected readonly lastError = linkedSignal<string | null, string>({
     source: this.error,
@@ -279,6 +283,10 @@ export class ScAuthForm {
   private readonly injector = inject(Injector);
 
   constructor() {
+    effect(() => {
+      if (this.error()) this.resetCode();
+    });
+
     // A new step starts empty and takes the focus (not on first render).
     let first = true;
     effect(() => {
@@ -304,26 +312,27 @@ export class ScAuthForm {
   protected submitDetails(event: Event): void {
     event.preventDefault();
     if (!this.canContinue() || this.pending()) return;
-    this.requestCode.emit({
-      mode: this.mode(),
-      email: this.email().trim(),
-      name: this.name().trim(),
-    });
+    this.emitDetails();
   }
 
   /** Asks the parent for a new code with the same details; the old code is cleared. */
   protected resend(): void {
     if (this.pending()) return;
+    this.resetCode();
+    this.emitDetails();
+  }
+
+  private resetCode(): void {
     this.code.set('');
-    // The OTP's thumb follows the caret, which a cleared value does not move: put it back at the start.
     afterNextRender(
       () => {
-        const input = this.host.querySelector<HTMLInputElement>('.ruby-swap-body .ruby-otp input');
-        input?.focus();
-        input?.setSelectionRange(0, 0);
+        this.host.querySelector<HTMLInputElement>('.ruby-swap-body .ruby-otp input')?.focus();
       },
       { injector: this.injector },
     );
+  }
+
+  private emitDetails(): void {
     this.requestCode.emit({
       mode: this.mode(),
       email: this.email().trim(),

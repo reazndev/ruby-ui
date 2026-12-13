@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
 import { ScAuthForm, ScAuthStep, ScAuthSurface } from '../blocks/auth-form';
 import { SC_KIT } from '../../kit/kit';
@@ -23,7 +23,7 @@ function demo(surface: ScAuthSurface, label: string): Demo {
     <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
       <sc-section>
         <div class="controls">
-          <ruby-segmented [(value)]="codeLength" aria-label="Code length">
+          <ruby-segmented [disabled]="pending()" [(value)]="codeLength" aria-label="Code length">
             <button [rubyToggle]="4">4 digits</button>
             <button [rubyToggle]="6">6 digits</button>
           </ruby-segmented>
@@ -52,6 +52,8 @@ export class PatAuthPage {
   protected readonly codeLength = signal(6);
   protected readonly demos = [demo('bare', 'Bare, default'), demo('lowered', 'Lowered well')];
 
+  protected readonly pending = computed(() => this.demos.some((demo) => demo.busy()));
+
   protected send(d: Demo): void {
     const resent = d.step() === 'code';
     d.busy.set(true);
@@ -64,11 +66,11 @@ export class PatAuthPage {
   }
 
   protected check(d: Demo, code: string): void {
+    d.error.set(null);
     d.busy.set(true);
     setTimeout(() => {
       d.busy.set(false);
       if (/^0+$/.test(code)) return d.error.set('That code didn’t work.');
-      d.error.set(null);
       d.step.set('details');
       this.toaster.show({ title: 'Signed in', status: 'success' });
     }, 900);
