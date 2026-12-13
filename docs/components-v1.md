@@ -139,7 +139,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Breadcrumbs | Built `/nav-breadcrumbs` | The path to the current page with overflow menu. | ng-primitives breadcrumbs | — | P1 | Collapsed middle goes into a menu. |
 | Pagination | Built `/nav-pagination`; previous and next sit inside the tray | Page numbers with previous and next. | ng-primitives pagination | — | P1 | Active page uses sliding indicator. |
 | Stepper | Built `/nav-stepper`; segment bars (`ru-step-track`) | Steps of a multi-step flow with progress. | CDK stepper | — | P1 | Connector line fills with spring. |
-| Step track | Built `/nav-stepper` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ru-step-track`, used by the stepper and the onboarding checklist. |
+| Step track | Built `/nav-stepper` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ru-step-track`, the stepper's grooves on their own. |
 | Table of contents | Built `/nav-toc` | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
 | Dock | Built `/show-dock` | A row of app icons that magnify near the cursor. | Custom | Cult UI dock | P2 | Magnifies by pointer distance on its own. Layer +2 tray. |
 | Mobile tab bar | Built `/nav-tab-bar` | A bottom bar with 3–5 destinations. | ng-primitives tabs | X, iOS tab bar | P2 | Active pill slides. |
@@ -263,7 +263,6 @@ Directives that add motion to any element. All read the motion service and do no
 | Empty state | Built `/pat-empty-state` | A full-page or panel empty view with one action. | Custom | Linear, Notion | P1 | Uses the same state view as errors and missing pages. |
 | Error state | Built `/pat-empty-state` | A failed-load view with retry. | Custom | — | P1 | Same layout as empty state. |
 | Not found page | Built `/pat-empty-state` | The 404 page. | Custom | — | P2 | Reuses error state. |
-| Onboarding checklist | Built `/pat-onboarding`; options: `look` ring (default), list | A list of first-use steps with progress. | Custom | Linear onboarding | P2 | Ties into the Powerbar first-use flags. |
 | Auth form | Built `/pat-auth`; options: `surface` bare (default), raised, lowered | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
 | Theme and motion settings | Built `/pat-appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | sketch control bar | P1 | Dogfoods segmented control and the motion service. |
 | Save bar | Built `/pat-save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ru-save-bar`. |

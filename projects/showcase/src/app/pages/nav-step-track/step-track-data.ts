@@ -1,0 +1,8 @@
+import { RuStepTrackStep } from '@reazndev/ruby-ui';
+
+export const SETUP_STEPS = ['Create a project', 'Invite your team', 'Connect GitHub', 'Write your first issue'];
+
+/** The track's steps when `done` of them are finished: the next one is current, the rest are ahead. */
+export function trackSteps(done: number): RuStepTrackStep[] {
+  return SETUP_STEPS.map((label, i) => ({ label, state: i < done ? 'done' : i === done ? 'current' : 'next' }));
+}

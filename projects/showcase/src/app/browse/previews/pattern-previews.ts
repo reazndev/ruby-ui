@@ -10,8 +10,6 @@ import {
   RuButton,
   RuContentSwap,
   RuIcon,
-  RuOnboardingChecklist,
-  RuOnboardingStep,
   RuSaveBar,
   RuStateView,
   RuSwitch,
@@ -164,31 +162,6 @@ export class EmptyStatePreview {
 
   constructor() {
     previewLoop(EMPTY.map((_, i) => () => this.index.set(i)));
-  }
-}
-
-const STEPS: RuOnboardingStep[] = [
-  { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
-  { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
-  { id: 'github', title: 'Connect GitHub', description: 'Link pull requests to issues.', action: 'Connect', done: false },
-  { id: 'issue', title: 'Write your first issue', description: 'Press C anywhere to start one.', action: 'New issue', done: false },
-];
-
-/** Steps finish one by one: the mark pops, the ring fills and the next step comes up. */
-@Component({
-  selector: 'sc-onboarding-preview',
-  imports: [RuOnboardingChecklist],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-onboarding-checklist [steps]="steps()" />`,
-  styles: ':host { align-self: center; }',
-})
-export class OnboardingPreview {
-  private readonly done = signal(1);
-  protected readonly steps = computed(() => STEPS.map((s, i) => ({ ...s, done: i < this.done() })));
-
-  constructor() {
-    fitWidth(360, 0.66);
-    previewLoop([1, 2, 3, 4].map((n) => () => this.done.set(n)));
   }
 }
 

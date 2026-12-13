@@ -174,7 +174,6 @@ module.exports = [
  ['Settings', ['RuSettingsSection', 'RuSettingsRow'], []],
  ['Page header', ['RuPageHeader', 'RuPageAction'], []],
  ['State view (empty, error, not found)', ['RuStateView'], []],
- ['Onboarding checklist', ['RuOnboardingChecklist'], []],
  ['Auth form', ['RuAuthForm', 'RuAuthBrand'], [], '<ru-auth-form [(step)]="step" [pending]="busy()" (requestCode)="send($event)" (verify)="check($event)" />'],
  ['Save bar', ['RuSaveBar'], []],
  ['Theme and motion settings', ['RuAppearanceSettings'], []],

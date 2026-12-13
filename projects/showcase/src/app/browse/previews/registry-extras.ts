@@ -23,7 +23,6 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
   'pat-page-header': { load: () => pattern().then((m) => m.PageHeaderPreview) },
   'pat-save-bar': { load: () => pattern().then((m) => m.SaveBarPreview) },
   'pat-empty-state': { load: () => pattern().then((m) => m.EmptyStatePreview) },
-  'pat-onboarding': { load: () => pattern().then((m) => m.OnboardingPreview) },
   'pat-auth': { load: () => pattern().then((m) => m.AuthPreview) },
   'pat-appearance': { load: () => pattern().then((m) => m.AppearancePreview) },
 

@@ -10,7 +10,7 @@ export interface RuStepTrackStep {
 }
 
 /**
- * The stepper's row of grooves on its own, for progress that is not a stepper (an onboarding
+ * The stepper's row of grooves on its own, for progress that is not a stepper (a setup
  * checklist). Each step's groove fills with ruby on the spring once it is done or current.
  *
  *   <ru-step-track [steps]="[{ state: 'done' }, { state: 'current' }, { state: 'next' }]" />

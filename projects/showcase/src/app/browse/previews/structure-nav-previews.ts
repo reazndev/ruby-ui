@@ -14,6 +14,7 @@ import {
   RuSidebarSection,
   RuStep,
   RuStepper,
+  RuStepTrack,
   RuTabBar,
   RuTabBarItem,
   RuToc,
@@ -34,6 +35,7 @@ import {
   ruZap,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
+import { trackSteps } from '../../pages/nav-step-track/step-track-data';
 
 /**
  * The one panel slides and resizes from Products to Docs, swapping its content in the direction of
@@ -249,6 +251,23 @@ export class StepperPreview {
 
   constructor() {
     previewLoop([0, 1, 2, 1].map((i) => () => this.step.set(i)));
+  }
+}
+
+/** Grooves fill one by one as setup steps get done. */
+@Component({
+  selector: 'sc-step-track-preview',
+  imports: [RuStepTrack],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ru-step-track [steps]="steps()" aria-label="Setup steps" />`,
+  styles: ':host { width: min(100%, 220px); }',
+})
+export class StepTrackPreview {
+  private readonly done = signal(1);
+  protected readonly steps = computed(() => trackSteps(this.done()));
+
+  constructor() {
+    previewLoop([1, 2, 3, 4, 0].map((n) => () => this.done.set(n)));
   }
 }
 
