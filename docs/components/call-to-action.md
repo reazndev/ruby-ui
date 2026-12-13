@@ -3,16 +3,16 @@ name: Call to action
 group: Page blocks
 classes: [RubyCtaBand]
 selectors: [ruby-cta-band]
-showcase: /blk-cta
-summary: A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page
-layer: −1 (ripple well) or +1 (ruby band)
+showcase: /call-to-action
+summary: A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page
+layer: −1 (well) or +1 (ruby band)
 related: [block-frame, hero, footer]
 ---
 
 # Call to action
 
 The closing band of a page: the shared block heading and the projected actions on one band,
-either a sunken ripple field or a raised ruby surface.
+either a recessed band or a raised ruby surface.
 
 ## Use it when / not when
 
@@ -39,7 +39,7 @@ import { RubyCtaBand } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-cta-band` | `look: 'ripple' \| 'ruby' = 'ripple'` |
+| `ruby-cta-band` | `look: 'well' \| 'ruby' = 'well'` |
 <!-- api:end -->
 
 Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) and the
@@ -49,7 +49,7 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 
 | `look` | Surface | Use it for |
 | --- | --- | --- |
-| `ripple` (default) | Sunken band (−1) with a dot grid that ripples out from the pointer behind the copy | Most pages; the band stays quiet |
+| `well` (default) | Recessed band (−1) | Most pages; the band stays quiet |
 | `ruby` | Raised ruby band (+1) with light text | The one strong closing moment of a page |
 
 - `layout="aside"`: the heading takes the left and the actions sit on the right.
@@ -76,18 +76,14 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 - Use one band per page. Two closing bands in a row dilute the ask.
 - Make the lede one line that says what the visitor gets or what it costs ("No card needed").
 - Keep the action label a verb ("Get started", "Book a demo").
-- On the `ripple` band use `primary`. On the `ruby` band the showcase uses `secondary`.
+- On the `well` band use `primary`. On the `ruby` band the showcase uses `secondary`.
 
 ## Accessibility and motion
 
-- The ripple field is decorative (`aria-hidden`). Keyboard focus and the button labels carry the
-  action.
 - The ruby band's text colour is set by the component; keep action labels plain text.
-- Motion: the heading parts stagger in on scroll; the ripple field reacts to the pointer and pauses
-  when off screen. At Instant the field holds still.
+- The heading enters on scroll.
 
 ## Gotchas
 
-- The `ripple` field only draws with the `ripple` look; on `ruby` there is no grid.
 - The band paints its own surface, so do not put it inside a card; it would sit two
   layers deep.

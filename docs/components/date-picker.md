@@ -3,7 +3,7 @@ name: Date picker
 group: Pickers
 classes: [RubyDatePicker]
 selectors: [ruby-date-picker]
-showcase: /pick-date-picker
+showcase: /date-picker
 summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
 layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
 related: [calendar, date-range-picker, time-field, select]
@@ -13,6 +13,8 @@ related: [calendar, date-range-picker, time-field, select]
 
 A trigger that opens a calendar in a popover, or in a bottom sheet on narrow screens, to pick one
 date. It works in reactive and template forms.
+
+On short screens the calendar scrolls inside the popover.
 
 ## Use it when / not when
 
@@ -83,7 +85,7 @@ due = signal<Date | undefined>(undefined);
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
-- In the `field` look, the date and icon scale together on hover and press. The popover opens
+- In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 
 ## Gotchas

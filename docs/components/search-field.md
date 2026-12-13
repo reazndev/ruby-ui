@@ -3,7 +3,7 @@ name: Search field
 group: Form controls
 classes: [RubySearch, RubySearchClear]
 selectors: [ruby-field[rubySearch], button[rubySearchClear]]
-showcase: /field-search
+showcase: /search-field
 summary: A text field for finding things on the page, with a clear button and an optional keyboard shortcut
 layer: −1
 related: [field, form-field, kbd, combobox, command-menu, icon-button]

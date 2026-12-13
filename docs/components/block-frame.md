@@ -3,16 +3,16 @@ name: Block frame
 group: Page blocks
 classes: [RubyBlock]
 selectors: [ruby-block]
-showcase: /blk-landing
+showcase: /landing
 summary: The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section
 layer: none
-related: [hero, pricing, faq, call-to-action, footer]
+related: [hero, pricing, accordion, call-to-action, footer]
 ---
 
 # Block frame
 
 A page section with an optional eyebrow, display heading and lede, then its content. Every other
-page block (pricing, FAQ, project grid, quotes, CTA band) is built on it.
+page block (pricing, project grid, quotes, CTA band) is built on it.
 
 ## Use it when / not when
 
@@ -24,13 +24,13 @@ page block (pricing, FAQ, project grid, quotes, CTA band) is built on it.
 ## Quick start
 
 ```ts
-import { RubyBlock } from '@reazndev/ruby-ui';
-// imports: [RubyBlock]
+import { RubyBlock, RubyGrid } from '@reazndev/ruby-ui';
+// imports: [RubyBlock, RubyGrid]
 ```
 
 ```html
 <ruby-block id="features" eyebrow="Features" heading="Small parts you feel everywhere">
-  <ruby-bento rowHeight="210px">…</ruby-bento>
+  <ruby-grid>…</ruby-grid>
 </ruby-block>
 ```
 

@@ -14,7 +14,6 @@ import {
 import { NgpThreadMessage } from 'ng-primitives/ai';
 import { RubyShape } from '../foundations/shape';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyActionBar } from '../actions/action-bar';
 import { RubyIconButton } from '../actions/button';
 import { RubyCopyButton } from '../actions/copy-button';
 import { RubyToggleButton } from '../actions/toggle-button';
@@ -134,7 +133,7 @@ export type RubyMessageAction = 'copy' | 'retry' | 'rate' | 'edit';
 
 /**
  * How the actions sit:
- * - `tray`: the action bar's −1 tray, with one tooltip that slides between buttons.
+ * - `tray`: the toolbar's −1 tray, with one tooltip that slides between buttons.
  * - `quiet`: ghost buttons in a plain row.
  */
 export type RubyMessageActionsLook = 'tray' | 'quiet';
@@ -197,22 +196,18 @@ export class RubyMessageButtons {
  */
 @Component({
   selector: 'ruby-message-actions',
-  imports: [RubyActionBar, RubyToolbar, RubyMessageButtons],
+  imports: [RubyToolbar, RubyMessageButtons],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-message-actions', '[attr.data-look]': 'look()' },
   template: `
-    @switch (look()) {
-      @case ('tray') {
-        <ruby-action-bar aria-label="Message actions"><ruby-message-buttons /></ruby-action-bar>
-      }
-      @case ('quiet') {
-        <ruby-toolbar aria-label="Message actions" surface="none"><ruby-message-buttons /></ruby-toolbar>
-      }
-    }
+    <ruby-toolbar aria-label="Message actions" [surface]="look() === 'tray' ? 'well' : 'none'" [tooltips]="look() === 'tray'">
+      <ruby-message-buttons />
+    </ruby-toolbar>
   `,
   styles: `
     .ruby-message-actions { display: flex; }
+    .ruby-message-actions[data-look='tray'] > .ruby-toolbar { gap: 2px; }
     .ruby-message-actions[data-look='quiet'] > .ruby-toolbar { gap: 0; padding: 0; margin-left: -6px; }
     .ruby-message[data-from='user'] > .ruby-message-actions[data-look='quiet'] > .ruby-toolbar { margin: 0 -6px 0 0; }
     @media (hover: hover) {

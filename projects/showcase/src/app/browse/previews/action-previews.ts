@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  RubyActionBar,
   RubyButton,
   RubyButtonGroup,
   RubyCopyButton,
@@ -12,20 +11,17 @@ import {
   RubyLink,
   RubyShape,
   RubyToggleButton,
-  RubyToolbar,
-  RubyToolbarItem,
-  RubyToolbarSeparator,
+  RubySeparator,
+  RubyToolbarImports,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
-  rubyArchive,
   rubyBell,
   rubyBellOff,
   rubyBold,
   rubyCheck,
   rubyChevronLeft,
   rubyChevronRight,
-  rubyClock,
   rubyCopy,
   rubyHeart,
   rubyItalic,
@@ -35,7 +31,6 @@ import {
   rubyShare,
   rubyTrash2,
   rubyUnderline,
-  rubyUndo2,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
@@ -189,14 +184,14 @@ export class LinkPreview {
 /** Selected toggles that sit side by side fuse into one raised run and split again. */
 @Component({
   selector: 'sc-toolbar-preview',
-  imports: [RubyToolbar, RubyToolbarItem, RubyToolbarSeparator, RubyToggleButton],
+  imports: [RubyToolbarImports, RubySeparator, RubyToggleButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-toolbar aria-label="Format">
       @for (m of marks; track m.label; let i = $index) {
         <button rubyToggleButton rubyToolbarItem iconOnly [icon]="m.icon" [aria-label]="m.label" [selected]="marked()[i]"></button>
       }
-      <ruby-toolbar-separator />
+      <ruby-separator orientation="vertical" />
       @for (a of aligns; track a.label; let i = $index) {
         <button rubyToggleButton rubyToolbarItem iconOnly [icon]="a.icon" [aria-label]="a.label" [selected]="align() === i" (selectedChange)="align.set(i)"></button>
       }
@@ -230,28 +225,6 @@ export class ToolbarPreview {
       () => this.align.set(2),
     ]);
   }
-}
-
-/** One tooltip slides from action to action and swaps its label in the direction of travel. */
-@Component({
-  selector: 'sc-action-bar-preview',
-  imports: [RubyActionBar, RubyButton, RubyIconButton, RubyToolbarItem],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-action-bar aria-label="Message">
-      <button rubyButton rubyToolbarItem variant="ghost" [icon]="reply">Reply</button>
-      <button rubyIconButton rubyToolbarItem [icon]="archive" aria-label="Archive" aria-keyshortcuts="E"></button>
-      <button rubyIconButton rubyToolbarItem [icon]="snooze" aria-label="Snooze" aria-keyshortcuts="H"></button>
-      <button rubyIconButton rubyToolbarItem [icon]="trash" aria-label="Delete" aria-keyshortcuts="#"></button>
-    </ruby-action-bar>
-  `,
-  styles: ':host { margin-top: 36px; }',
-})
-export class ActionBarPreview {
-  protected readonly reply = rubyUndo2;
-  protected readonly archive = rubyArchive;
-  protected readonly snooze = rubyClock;
-  protected readonly trash = rubyTrash2;
 }
 
 /** Held, the fill sweeps across; let go early and it drains; held to the end, it deletes. */

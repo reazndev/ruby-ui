@@ -3,10 +3,10 @@ name: Password field
 group: Form controls
 classes: [RubyPassword, RubyPasswordInput, RubyPasswordToggle, RubyPasswordStrength]
 selectors: [ruby-field[rubyPassword], input[rubyPasswordInput], button[rubyPasswordToggle], ruby-password-strength]
-showcase: /field-password
+showcase: /password-field
 summary: A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password
 layer: −1
-related: [field, form-field, otp-input, auth-form]
+related: [field, form-field, otp-input]
 ---
 
 # Password field

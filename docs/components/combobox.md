@@ -3,10 +3,10 @@ name: Combobox
 group: Pickers
 classes: [RubyCombobox]
 selectors: [ruby-combobox]
-showcase: /pick-combobox
+showcase: /combobox
 summary: A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
 layer: −1 field, +1 suggestion panel
-related: [select, multi-select, listbox, chip]
+related: [autocomplete, select, multi-select, listbox, chip]
 ---
 
 # Combobox
@@ -18,6 +18,7 @@ ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching 
 
 - Use it to pick one value from a long list where typing is faster than scrolling: people, repos,
   accounts.
+- Free text with optional suggestions: [autocomplete](autocomplete.md).
 - A short fixed list: [select](select.md) or [listbox](listbox.md).
 - Several values: [multi-select](multi-select.md).
 - A date: [date-picker](date-picker.md).

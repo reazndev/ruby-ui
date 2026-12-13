@@ -3,7 +3,7 @@ name: Menu
 group: Overlays
 classes: [RubyMenuTrigger, RubySubmenuTrigger, RubyMenu, RubyMenuItem, RubyMenuItemCheckbox, RubyMenuItemRadioGroup, RubyMenuItemRadio]
 selectors: [[rubyMenuTrigger], [rubySubmenuTrigger], ruby-menu, [rubyMenuItem], [rubyMenuItemCheckbox], [rubyMenuItemRadioGroup], [rubyMenuItemRadio]]
-showcase: /ovl-menu
+showcase: /menu
 summary: A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions
 layer: +1
 related: [context-menu, popover, split-button, select, command-menu, button, icon-button]
@@ -13,6 +13,8 @@ related: [context-menu, popover, split-button, select, command-menu, button, ico
 
 A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
 submenus that grow out of the same surface. An `ruby-kbd` in a row shows as quiet text, not keycaps.
+
+Menu rows are at least 40 px tall on touch screens.
 
 ## Use it when / not when
 

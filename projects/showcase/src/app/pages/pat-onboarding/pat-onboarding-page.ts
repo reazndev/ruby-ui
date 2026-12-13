@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton, RubyOnboardingChecklist, RubyOnboardingLook, RubyOnboardingStep, RubySegmented, RubyToggle, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { RubyButton, RubySegmented, RubyToggle, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { ScOnboardingChecklist, ScOnboardingLook, ScOnboardingStep } from '../blocks/onboarding-checklist';
 import { SC_KIT } from '../../kit/kit';
 
-const STEPS: RubyOnboardingStep[] = [
+const STEPS: ScOnboardingStep[] = [
   { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
   { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
   { id: 'github', title: 'Connect GitHub', description: 'Link pull requests to issues.', action: 'Connect', done: false },
@@ -13,7 +14,7 @@ const STEPS: RubyOnboardingStep[] = [
 
 @Component({
   selector: 'sc-pat-onboarding-page',
-  imports: [SC_KIT, RubyOnboardingChecklist, RubyButton, RubySegmented, RubyToggle],
+  imports: [SC_KIT, ScOnboardingChecklist, RubyButton, RubySegmented, RubyToggle],
   styles: `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -30,7 +31,7 @@ const STEPS: RubyOnboardingStep[] = [
         <sc-versions>
           @for (v of looks; track v.look; let i = $index) {
             <sc-version [name]="v.look" [label]="v.label">
-              <ruby-onboarding-checklist [look]="v.look" [steps]="steps[i]()" (start)="complete(i, $event)" />
+              <app-onboarding-checklist [look]="v.look" [steps]="steps[i]()" (start)="complete(i, $event)" />
             </sc-version>
           }
         </sc-versions>
@@ -40,7 +41,7 @@ const STEPS: RubyOnboardingStep[] = [
 })
 export class PatOnboardingPage {
   protected readonly reset = rubyRotateCcw;
-  protected readonly looks: { look: RubyOnboardingLook; label: string }[] = [
+  protected readonly looks: { look: ScOnboardingLook; label: string }[] = [
     { look: 'ring', label: 'Ring and next step, default' },
     { look: 'list', label: 'Checklist card' },
   ];
@@ -49,7 +50,7 @@ export class PatOnboardingPage {
   protected readonly steps = this.looks.map(() => signal(STEPS.slice(0, 4)));
 
   /** The demo finishes a step a moment after its action is pressed. */
-  protected complete(i: number, step: RubyOnboardingStep): void {
+  protected complete(i: number, step: ScOnboardingStep): void {
     setTimeout(() => this.steps[i].update((list) => list.map((s) => (s.id === step.id ? { ...s, done: true } : s))), 500);
   }
 

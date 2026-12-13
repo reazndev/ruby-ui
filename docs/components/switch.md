@@ -3,7 +3,7 @@ name: Switch
 group: Form controls
 classes: [RubySwitch]
 selectors: [ruby-switch]
-showcase: /choice-switch
+showcase: /switch
 summary: An on/off toggle for a setting that takes effect as soon as it is flipped
 layer: −1 (the track); the knob is +1
 related: [checkbox, toggle-button, segmented-control, toggle-group, settings]

@@ -20,7 +20,6 @@ import {
   RubySegmented,
   RubySkeleton,
   RubySkeletonFrom,
-  RubyStat,
   RubyStatusDot,
   RubySwitch,
   RubyTable,
@@ -32,6 +31,7 @@ import {
   rubyZap,
   skeletonSamples,
 } from '@reazndev/ruby-ui';
+import { ScStat } from '../blocks/stat';
 import { GUEST, REVIEWER, TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
@@ -94,7 +94,7 @@ const USAGE = [
     'Stat card',
     `
       <ruby-card [rubySkeleton]="loading()">
-        <ruby-stat label="Visitors" [value]="visitors()" [trend]="trend()" />
+        <app-stat label="Visitors" [value]="visitors()" [trend]="trend()" />
       </ruby-card>
     `,
   ),
@@ -222,7 +222,7 @@ const FAST_MS = 80;
     RubyOptionList,
     RubySegmented,
     RubySkeleton,
-    RubyStat,
+    ScStat,
     RubyStatusDot,
     RubySwitch,
     RubyTable,
@@ -283,7 +283,7 @@ const FAST_MS = 80;
           <div class="stats">
             @for (s of stats; track s.label) {
               <ruby-card [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
-                <ruby-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+                <app-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
               </ruby-card>
             }
           </div>
@@ -393,7 +393,7 @@ const FAST_MS = 80;
     .profile p { margin: 14px 0; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
     .actions { display: flex; gap: 8px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-    .stats ruby-stat { --stat-size: 28px; }
+    .stats app-stat { --stat-size: 28px; }
     .title { display: block; margin: 0 0 8px 8px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
     .avatars { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--fg-2); }
     .details { width: 100%; box-sizing: border-box; }

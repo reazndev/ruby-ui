@@ -3,10 +3,10 @@ name: Sidebar
 group: Navigation
 classes: [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarTrigger]
 selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubySidebarItem], [rubySidebarTrigger]]
-showcase: /nav-sidebar
+showcase: /sidebar
 summary: App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell
-layer: "−1 (chrome), 0 (main panel), +1 (active item)"
-related: [top-bar, navigation-menu, tabs, breadcrumbs, mobile-tab-bar]
+layer: "−1 (chrome), 0 (main panel), −2 (active item)"
+related: [navigation-menu, tabs, breadcrumbs]
 ---
 
 # Sidebar
@@ -14,13 +14,14 @@ related: [top-bar, navigation-menu, tabs, breadcrumbs, mobile-tab-bar]
 A collapsible app sidebar with sections, a sunken active item that slides between items, and a
 drawer on phones, next to the main content.
 
+On touch screens, page links and section toggles each have at least 40 px of height.
+
 ## Use it when / not when
 
 - The main navigation of an app with several destinations that stay visible (Inbox, Calendar, Projects).
 - A marketing site or a short header menu: [navigation-menu](navigation-menu.md).
 - Switching views inside one page: [tabs](tabs.md).
-- A sticky header for the main content: [top-bar](top-bar.md) sits inside the main panel.
-- Phones with only three to five top-level places: [mobile-tab-bar](mobile-tab-bar.md).
+- Place a sticky `<header>` inside the main panel for page actions.
 
 ## Quick start
 
@@ -51,9 +52,9 @@ readonly collapsed = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`[(open)]: boolean = false` |
+| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
-| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false` |
+| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false` |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
 <!-- api:end -->
 
@@ -79,6 +80,37 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
   stays open. `open` (two-way, default true) folds it.
 
 ## Patterns
+
+### Search
+
+Bind the text from your search field to `query`. The sidebar matches labels, section names and
+common English terms. For example, "preferences" finds Settings and "invoices" finds Billing.
+Use `keywords` for names your team uses or translations. The search runs locally.
+
+```html
+<ruby-sidebar [query]="query()" label="Workspace">
+  <ruby-field rubySidebarTop rubySearch>
+    <input rubyInput type="search" aria-label="Search pages" [value]="query()"
+           (input)="query.set($any($event.target).value)" />
+    <button rubySearchClear (click)="query.set('')"></button>
+  </ruby-field>
+  <ruby-sidebar-section label="Account">
+    <a rubySidebarItem href="/billing" label="Billing" [keywords]="['renewal', 'VAT']"></a>
+    <a rubySidebarItem href="/settings" label="Settings"></a>
+  </ruby-sidebar-section>
+  <div rubySidebarMain>…</div>
+</ruby-sidebar>
+```
+
+Import `RubySearchImports` alongside `RubySidebarImports` and declare `readonly query = signal('')`.
+Matching sections open while you search. Clearing the field restores the sections you had open.
+Keyboard navigation skips hidden destinations.
+
+To filter a second list with the same rules, import `sidebarSearch` and call
+`const score = sidebarSearch(query)` once per query. For each destination, call
+`score(label, keywords, sectionNames)`. Keep scores above zero and sort highest first.
+
+### Layout
 
 ```html
 <!-- Start collapsed to the rail on wide screens -->
@@ -127,7 +159,8 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).
 - The nav scrolls on its own and fades its edges while more items hide there. The header, top and
   footer slots stay in place.
-- The selection marker slides between links and follows the selected row when sections above it
+- One highlight follows the pointer between links. The current page stays marked as you hover.
+- The selection marker follows the selected row as sections above it fold or expand.
 - The drawer follows a swipe. Sections can reverse direction midway through a fold. Labels fade in as the sidebar expands, and long labels fade at the edge.
 
 ## Gotchas

@@ -3,7 +3,7 @@ name: Text shimmer
 group: Effects
 classes: [RubyTextShimmer]
 selectors: [[rubyTextShimmer]]
-showcase: /fx-text-shimmer
+showcase: /text-shimmer
 summary: A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating)
 layer: none
 related: [text-loop, skeleton, reasoning-and-tool-call, spinner]

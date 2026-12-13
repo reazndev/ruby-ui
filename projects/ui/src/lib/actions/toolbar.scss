@@ -1,31 +1,23 @@
-// Toolbar and action bar share this sheet (unencapsulated, keyed on classes).
 @use '../../../styles/interactions';
 
 .ruby-toolbar {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
   padding: 4px;
   border-radius: calc(var(--r) + 4px);
   max-width: 100%;
 
   &[data-orientation='vertical'] { flex-direction: column; }
-  // Items touch, so raised neighbours fuse. A gap set here ends every run.
-  &:is(ruby-toolbar) { gap: 0; }
   &[data-surface='none'] { padding: 0; }
 }
 
-.ruby-toolbar-separator {
-  flex: none;
+.ruby-toolbar > .ruby-separator {
   align-self: center;
-  width: 1px;
-  height: 18px;
-  margin: 0 4px;
   border-radius: 1px;
-  background: var(--row-line);
 
-  [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
+  &[data-orientation='vertical'] { height: 18px; margin: 0 4px; }
+  &[data-orientation='horizontal'] { width: 18px; margin: 4px 0; }
 }
 
 // Raised items hand their paint to the fused surface (`ruby-fuse`). Their own shape keeps the focus

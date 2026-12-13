@@ -3,7 +3,7 @@ name: Segmented control
 group: Form controls
 classes: [RubySegmented]
 selectors: [ruby-segmented]
-showcase: /choice-segmented
+showcase: /segmented-control
 summary: Pick one of a few short options shown side by side, with a thumb that slides to the pick
 layer: −1 (tray), +1 (thumb)
 related: [toggle-group, toggle-button, tabs, radio-group, select]
@@ -13,6 +13,8 @@ related: [toggle-group, toggle-button, tabs, radio-group, select]
 
 A −1 tray of `rubyToggle` options with one flat quiet thumb that slides to the picked option; single
 choice, with form support.
+
+Long labels fade at the trailing edge. The label keeps room above and below for accents and descenders.
 
 ## Use it when / not when
 

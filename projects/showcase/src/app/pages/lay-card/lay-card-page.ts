@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyCardImports, RubyCorner, RubyMeta, RubySegmentedImports, RubySlider, RubySlidingNumber, RubySwitch, RubyWell, rubyArrowUpRight, rubyGitBranch, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyCardImports, RubyCorner, RubySegmentedImports, RubySlider, RubySlidingNumber, RubySwitch, RubySurface, rubyArrowUpRight, rubyGitBranch, rubyPlus } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-card-page',
-  imports: [LAY_IMPORTS, RubyCardImports, RubySlider, RubySlidingNumber, RubyWell, RubyMeta, RubySegmentedImports, RubySwitch, RubyAutoSkeleton],
+  imports: [LAY_IMPORTS, RubyCardImports, RubySlider, RubySlidingNumber, RubySurface, RubySegmentedImports, RubySwitch, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Card" lede="A 20px panel with header, body and footer.">
@@ -15,7 +15,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             <span class="t">main → production</span>
             <span class="m">Build passed in 48s. 3 checks green.</span>
             <div rubyCardFooter>
-              <ruby-meta><span>2h ago</span><span>a1f9c2e</span></ruby-meta>
+              <span class="meta"><span>2h ago</span><span>a1f9c2e</span></span>
             </div>
           </ruby-card>
         </sc-version>
@@ -23,7 +23,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         <sc-version name="Ground" label='layer="0"'>
           <ruby-card class="demo" layer="0">
             <div rubyCardHeader>Usage <span class="push s">This month</span></div>
-            <div rubyWell class="well">
+            <div rubySurface="-1" class="well">
               <span class="big">12,480</span>
               <span class="s">of 20,000 credits</span>
             </div>
@@ -85,6 +85,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
     `
       .push { margin-left: auto; }
       .t { line-height: 1.2; }
+      .meta { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; color: var(--fg-2); font-size: 12px; font-variant-numeric: tabular-nums; }
       .well { display: grid; gap: 2px; padding: 14px 16px; }
       .big { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
       .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }

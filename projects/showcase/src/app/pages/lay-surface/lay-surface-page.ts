@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyPaint, RubySegmented, RubySurface, RubyToggle, RubyWell, rubyUpload } from '@reazndev/ruby-ui';
+import { RubyPaint, RubySegmented, RubySurface, RubyToggle, rubyUpload } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-surface-page',
-  imports: [LAY_IMPORTS, RubySurface, RubyWell, RubySegmented, RubyToggle],
+  imports: [LAY_IMPORTS, RubySurface, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Surface and well" lede="Any box on a layer, drawn by the shape engine.">
@@ -26,7 +26,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Well">
-        <div rubyWell class="drop">
+        <div rubySurface="-1" class="drop">
           <ruby-icon class="drop-icon" [icon]="rubyUpload" />
           <span class="m">Drop files</span>
         </div>
@@ -40,7 +40,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       .on-primary { color: var(--pri-fg); }
       .on-primary .s { color: inherit; opacity: 0.8; }
       .tile b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
-      .drop { display: grid; place-items: center; gap: 6px; width: min(100%, 280px); height: 140px; box-sizing: border-box; }
+      .drop { display: grid; padding: 6px; place-items: center; gap: 6px; width: min(100%, 280px); height: 140px; box-sizing: border-box; }
       .drop-icon { font-size: 22px; color: var(--fg-3); }
     `,
   ],

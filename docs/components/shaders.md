@@ -3,7 +3,7 @@ name: Shaders
 group: Pixel effects
 classes: [RubyPixelFx]
 selectors: [[rubyPixelFx]]
-showcase: /pixel-shader
+showcase: /shaders
 summary: A directive that runs one of eighteen WebGL looks (pixel art, tape and film, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear
 layer: none
 related: [dither, ascii, gradient, video-source, image]

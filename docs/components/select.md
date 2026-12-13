@@ -3,7 +3,7 @@ name: Select
 group: Pickers
 classes: [RubySelect]
 selectors: [ruby-select]
-showcase: /pick-select
+showcase: /select
 summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
 layer: −1 trigger (`field`), +1 list panel
 related: [listbox, combobox, multi-select, date-picker, segmented-control]
@@ -14,13 +14,16 @@ related: [listbox, combobox, multi-select, date-picker, segmented-control]
 A −1 field with a chevron that opens a +1 list to pick one value, on the ng-primitives select, with an optional
 search field and skeleton rows while options load.
 
+The combobox reports its disabled state to screen readers.
+
 ## Use it when / not when
 
 - Use it for one value from a list the user can scan: status, priority, owner, region.
 - Few options, all visible at once, in a page or panel: [listbox](listbox.md) or
   [segmented-control](segmented-control.md).
 - The user must type to find an option in a long list: [combobox](combobox.md).
-- Several values at once: [multi-select](multi-select.md).
+- Choose several existing values with [Multi-select](multi-select.md).
+- Let people enter new values with [Tag input](tag-input.md).
 - A date: [date-picker](date-picker.md).
 
 ## Quick start
@@ -58,7 +61,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 | `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
 
 - `placeholder` defaults to "Select"; `searchPlaceholder` to "Search".
-- `icon` and `hint` on an option show in the row; the trigger shows the picked option's icon and label.
+- The trigger centres the selected label beside its icon. Each option can also show a trailing `hint` in the list.
 
 ## Patterns
 

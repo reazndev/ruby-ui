@@ -3,7 +3,7 @@ name: Checkbox
 group: Form controls
 classes: [RubyCheckbox]
 selectors: [ruby-checkbox]
-showcase: /choice-checkbox
+showcase: /checkbox
 summary: A box for independent yes/no choices, multi-select from a short list, and select-all with partial state
 layer: −1
 related: [radio-group, switch, toggle-group, fieldset, form-field]

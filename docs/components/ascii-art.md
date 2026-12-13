@@ -3,7 +3,7 @@ name: ASCII art
 group: Pixel effects
 classes: [RubyAsciiArt]
 selectors: [ruby-ascii-art]
-showcase: /pixel-ascii-art
+showcase: /ascii-art
 summary: A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration
 layer: none
 related: [ascii, spinner, preloaders, hero]

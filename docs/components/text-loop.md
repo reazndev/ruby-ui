@@ -3,7 +3,7 @@ name: Text loop
 group: Effects
 classes: [RubyTextLoop]
 selectors: [ruby-text-loop]
-showcase: /fx-text-loop
+showcase: /text-loop
 summary: Cycles through a list of words in one spot, the old word blurring out while the next one's letters rise in, for a rotating word in a headline
 layer: none
 related: [text-reveal, text-shimmer, content-swap, hero]

@@ -1,0 +1,57 @@
+@use '../../../styles/interactions';
+
+.ruby-autocomplete {
+  --pick-width: 280px;
+  border-radius: calc(var(--h-md) / 2);
+
+  > .ruby-field {
+    --s-top: var(--g0-top);
+    --s-bot: var(--g0-bot);
+    --s-drop: var(--f1-drop);
+    --s-inset: transparent;
+    z-index: 1;
+  }
+
+  > .ruby-auto-tray { overflow: clip; }
+
+  .ruby-auto-suggestions {
+    position: static;
+    outline: none;
+    transition: opacity var(--t-enter) var(--ease-out), filter var(--t-enter) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      filter: blur(2px);
+    }
+
+    // ng-primitives keeps the live panel mounted for its exit. Release its height
+    // immediately so the tray can shrink around the fading rows.
+    &[data-exit] {
+      height: 0;
+      opacity: 0;
+      filter: blur(2px);
+      pointer-events: none;
+      transition-duration: var(--t-hover);
+    }
+
+    > .ruby-pick-surface {
+      max-height: calc(5 * var(--h-row) + 12px);
+      padding-top: 7px;
+      > .ruby-shape { display: none; }
+    }
+  }
+
+  .ruby-auto-clear[data-size] {
+    --h: calc(22px * var(--density));
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      transform var(--t-hover) var(--ease-spring),
+      interactions.$push-transition;
+
+    &[data-empty] {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+  }
+}

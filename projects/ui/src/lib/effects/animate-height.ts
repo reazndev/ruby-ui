@@ -72,9 +72,13 @@ export class RubyAnimateHeight {
       // moves smoothly, so the host just follows it. Tweening over it would put the host back to
       // its old height inside this callback, resizing ancestors that other observers (the shape
       // engine) just measured: the browser reports that as a ResizeObserver loop.
+      // The first delivery includes layout changes before the first paint, such as code wrapping.
+      // Starting a tween here would resize the ancestors the browser has just measured.
+      let initial = true;
       const resize = new ResizeObserver((entries) => {
-        if (!this.running() && entries.some((e) => e.target.getAnimations({ subtree: true }).length)) this.follow();
+        if (!this.running() && (initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length))) this.follow();
         else this.update();
+        initial = false;
         this.record();
       });
       const watch = (nodes: Iterable<Node>) => {

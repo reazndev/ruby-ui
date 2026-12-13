@@ -3,7 +3,7 @@ name: Sortable list
 group: Disclosure and lists
 classes: [RubySortableList, RubySortableItem]
 selectors: [ruby-sortable-list, ng-template[rubySortableItem]]
-showcase: /data-sortable-list
+showcase: /sortable-list
 summary: A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order
 layer: +1 (cards look), −1 tray (rows look), +1 float for the item being dragged
 related: [list, selectable-list, virtual-list, accordion]

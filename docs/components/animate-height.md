@@ -3,7 +3,7 @@ name: Animate height
 group: Effects
 classes: [RubyAnimateHeight]
 selectors: [[rubyAnimateHeight]]
-showcase: /fx-animate-height
+showcase: /animate-height
 summary: Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content
 layer: none
 related: [collapsible, form-field, layout-transition, banner]
@@ -93,6 +93,7 @@ No inputs. What the directive does for each change:
 - Give the host `position: relative` when children can be removed. The fading copy is absolutely
   placed, and an unpositioned host does not clip it, so it paints over what slides up below.
 
+- The first layout sets the starting height. Later changes animate.
 - Only direct children are watched for resizing. Deeper changes still reach it through DOM
   mutations and the child's own size.
 - A child with its own CSS transition or its own `rubyAnimateHeight` moves itself; the host follows.

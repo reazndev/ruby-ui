@@ -3,7 +3,7 @@ name: Link
 group: Actions
 classes: [RubyLink]
 selectors: [a[rubyLink]]
-showcase: /act-link
+showcase: /link
 summary: An inline text link with a faint underline that darkens on hover, for navigation inside running text
 layer: none
 related: [button, breadcrumbs, navigation-menu, sidebar]

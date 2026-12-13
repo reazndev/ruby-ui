@@ -3,7 +3,7 @@ name: Scroll fade
 group: Layout and surfaces
 classes: [RubyScrollFade]
 selectors: [[rubyScrollFade]]
-showcase: /lay-scroll-area
+showcase: /scroll-area
 summary: A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area
 layer: none
 related: [scroll-area, surface-and-well]

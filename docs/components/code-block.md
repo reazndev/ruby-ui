@@ -3,7 +3,7 @@ name: Code block
 group: Data display
 classes: [RubyCodeBlock, RubyCodeFrame, RubyCodeTokens]
 selectors: [ruby-code-block, ruby-code-frame, [rubyCodeTokens]]
-showcase: /data-code
+showcase: /code-block
 summary: Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
 layer: −1 (the well; the file name tab and copy button sit on it)
 related: [diff-view, copy-button, surface-and-well]
@@ -14,6 +14,8 @@ related: [diff-view, copy-button, surface-and-well]
 Highlighted code in a −1 well, with line numbers, an optional file name tab and a copy button.
 
 The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--font-mono` to use your own typeface.
+
+Long lines scroll beside the copy button so you can read the last character without hiding it under the button.
 
 ## Use it when / not when
 

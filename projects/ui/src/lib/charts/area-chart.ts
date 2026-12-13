@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwar
 import { RubyCartesianChart, RubyChartBase, chartColor } from './chart';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyChartFrame } from './frame';
-import { areaPath, linePath } from './paths';
+import { lineMarks } from './paths';
 
 let uid = 0;
 
@@ -60,8 +60,7 @@ export class RubyAreaChart extends RubyCartesianChart {
       slot: l.slot,
       color: chartColor(l.slot),
       alpha: l.alpha,
-      area: areaPath(l.top, l.bottom),
-      line: linePath(l.top),
+      ...lineMarks(l.top, l.bottom),
     })),
   );
 }

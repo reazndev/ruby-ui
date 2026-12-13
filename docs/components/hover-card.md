@@ -3,7 +3,7 @@ name: Hover card
 group: Overlays
 classes: [RubyHoverCardTrigger, RubyHoverCard]
 selectors: [[rubyHoverCardTrigger], ruby-hover-card]
-showcase: /ovl-hover-card
+showcase: /hover-card
 summary: A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text
 layer: +1
 related: [popover, tooltip, avatar, link, avatar-group]

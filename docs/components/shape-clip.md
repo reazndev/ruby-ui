@@ -3,7 +3,7 @@ name: Shape clip
 group: Layout and surfaces
 classes: [RubyShapeClip]
 selectors: [[rubyShapeClip]]
-showcase: /show2-cursor
+showcase: /cursor
 summary: A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media
 layer: none
 related: [aspect-frame, surface-and-well, card-and-notch-card]

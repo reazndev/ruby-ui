@@ -3,7 +3,7 @@ name: Context menu
 group: Overlays
 classes: [RubyContextMenuTrigger, RubyContextMenu]
 selectors: [[rubyContextMenuTrigger], ruby-context-menu]
-showcase: /ovl-context-menu
+showcase: /context-menu
 summary: A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere
 layer: +1
 related: [menu, command-menu, dialog-and-alert-dialog, popover]

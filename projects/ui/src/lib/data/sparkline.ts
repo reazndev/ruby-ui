@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
-import { linePath } from '../charts/paths';
+import { lineMarks } from '../charts/paths';
 
 // The drawing box: 100 × 32 units, with room for the stroke at the top and bottom.
 const W = 100;
@@ -30,8 +30,8 @@ let uid = 0;
           <stop offset="1" stop-color="currentColor" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <path class="ruby-spark-area" [attr.d]="area()" [style.d]="cssPath(area())" [attr.fill]="'url(#' + fillId + ')'" />
-      <path class="ruby-spark-line" [attr.d]="line()" [style.d]="cssPath(line())" />
+      <path class="ruby-spark-area" [attr.d]="marks().area" [style.d]="cssPath(marks().area)" [attr.fill]="'url(#' + fillId + ')'" />
+      <path class="ruby-spark-line" [attr.d]="marks().line" [style.d]="cssPath(marks().line)" />
     </svg>
     @if (end(); as e) {
       <span class="ruby-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
@@ -53,8 +53,7 @@ export class RubySparkline {
     return v.map((n, i) => [v.length > 1 ? (i / (v.length - 1)) * W : W / 2, H - PAD - ((n - min) / span) * (H - 2 * PAD)] as const);
   });
 
-  protected readonly line = computed(() => linePath(this.points()));
-  protected readonly area = computed(() => (this.points().length > 1 ? `${this.line()}L${W},${H}L0,${H}Z` : ''));
+  protected readonly marks = computed(() => lineMarks(this.points(), H));
 
   /** The path as a CSS `d` value: unlike the attribute, it transitions between shapes. */
   protected cssPath(d: string): string {
@@ -62,7 +61,7 @@ export class RubySparkline {
   }
 
   protected readonly end = computed(() => {
-    const last = this.points().at(-1);
+    const last = this.marks().end;
     return last ? { x: (last[0] / W) * 100, y: (last[1] / H) * 100 } : null;
   });
 }

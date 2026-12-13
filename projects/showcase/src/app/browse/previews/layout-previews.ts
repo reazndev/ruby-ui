@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import {
   RubyAspectFrame,
-  RubyBento,
-  RubyBentoItem,
   RubyCard,
   RubyChip,
   RubyCluster,
@@ -27,7 +25,6 @@ import {
   rubyFolder,
   rubyItalic,
   rubyLink,
-  rubySparkles,
   rubyUnderline,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
@@ -192,64 +189,6 @@ export class ScrollAreaPreview {
       vp.scrollTo({ top: to === 'top' ? 0 : to === 'end' ? max : max / 2, behavior: 'smooth' });
     };
     previewLoop([scroll('top', 'fade'), scroll('middle', 'fade'), scroll('end', 'fade'), scroll('middle', 'blur'), scroll('top', 'blur'), scroll('middle', 'none')]);
-  }
-}
-
-interface Arrangement {
-  /** The hero tile's column and row span; the two small tiles fill the rest of the 2 × 2 grid. */
-  hero: [number, number];
-  /** Order of the three tiles in the grid. */
-  order: ('hero' | 'stars' | 'issues')[];
-}
-
-const ARRANGEMENTS: Arrangement[] = [
-  { hero: [1, 2], order: ['hero', 'stars', 'issues'] },
-  { hero: [2, 1], order: ['hero', 'stars', 'issues'] },
-  { hero: [1, 2], order: ['stars', 'hero', 'issues'] },
-];
-
-/** Cards trade spans and places; each glides to its new cell. */
-@Component({
-  selector: 'sc-bento-preview',
-  imports: [RubyBento, RubyBentoItem, RubyCard, RubyIcon, RubySlidingNumber, RubyLayout],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-bento [columns]="2" rowHeight="calc((100cqh - 12px) / 2)">
-      <ruby-card rubyBentoItem rubyLayout [cols]="a().hero[0]" [rows]="a().hero[1]" [style.order]="a().order.indexOf('hero')">
-        <div rubyCardHeader><ruby-icon [icon]="sparkles" /> Projects</div>
-        <span class="hero">Ruby UI</span>
-      </ruby-card>
-      <ruby-card rubyBentoItem rubyLayout [style.order]="a().order.indexOf('stars')">
-        <div rubyCardHeader>Stars</div>
-        <ruby-sliding-number class="num" [value]="stars()" />
-      </ruby-card>
-      <ruby-card rubyBentoItem rubyLayout layer="0" [style.order]="a().order.indexOf('issues')">
-        <div rubyCardHeader>Issues</div>
-        <span class="num">14</span>
-      </ruby-card>
-    </ruby-bento>
-  `,
-  styles: `
-    :host { position: absolute; inset: 14px; container-type: size; }
-    ruby-bento { height: 100%; }
-    ruby-card { --card-pad: 10px 12px; --card-gap: 2px; font-size: 13px; }
-    .hero { margin-top: auto; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
-    .num { font-size: 20px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  `,
-})
-export class BentoPreview {
-  protected readonly sparkles = rubySparkles;
-  private readonly index = signal(0);
-  protected readonly a = computed(() => ARRANGEMENTS[this.index()]);
-  protected readonly stars = signal(2481);
-
-  constructor() {
-    previewLoop(
-      ARRANGEMENTS.map((_, i) => () => {
-        this.index.set(i);
-        this.stars.set(2481 + i * 17);
-      }),
-    );
   }
 }
 

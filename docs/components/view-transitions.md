@@ -3,7 +3,7 @@ name: View transitions
 group: Effects
 classes: [RubyRouteTransition, RubyTransitionName, RubyViewTransitions]
 selectors: [[rubyRouteTransition], [rubyTransitionName]]
-showcase: /fx-view-transitions
+showcase: /view-transitions
 summary: Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages
 layer: none
 related: [instant-nav, layout-transition, morphing-dialog, content-swap, tabs]

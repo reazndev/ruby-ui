@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { RubyAutoSkeleton, RubyButton, RubyLink, RubyPickOption, RubySelect, RubyStateView, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyButton, RubyLink, RubyPickOption, RubySelect, RubyEmptyState, skeletonSamples } from '@reazndev/ruby-ui';
 import { map } from 'rxjs';
 import { SC_KIT } from '../../kit/kit';
 import { formatDate, loadChangelog } from './changelog-data';
@@ -21,7 +21,7 @@ const SAMPLE: ChangeEntry = {
 /** The changelog, built from the git history: dates on the left, entries on the right. */
 @Component({
   selector: 'sc-changelog-page',
-  imports: [SC_KIT, RouterLink, RubySelect, RubyLink, RubyAutoSkeleton, RubyStateView, RubyButton],
+  imports: [SC_KIT, RouterLink, RubySelect, RubyLink, RubyAutoSkeleton, RubyEmptyState, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './changelog-page.scss',
   template: `
@@ -38,9 +38,9 @@ const SAMPLE: ChangeEntry = {
       />
 
       @if (failed()) {
-        <ruby-state-view alert heading="Couldn’t load the changelog">
+        <ruby-empty-state variant="row" role="alert" text="Couldn’t load the changelog">
           <button rubyButton size="sm" (click)="load()">Try again</button>
-        </ruby-state-view>
+        </ruby-empty-state>
       } @else {
         <div class="days" [rubySkeleton]="!data()">
           @for (day of days(); track day.date) {

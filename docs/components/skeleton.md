@@ -3,7 +3,7 @@ name: Skeleton
 group: Feedback and status
 classes: [RubySkeleton]
 selectors: [ruby-skeleton]
-showcase: /fb-skeleton
+showcase: /skeleton
 summary: A hand-placed loading block with the corner radius of the content it stands in for; use it for placeholders with no markup yet, and auto-skeleton for real content
 layer: -1 (a field)
 related: [auto-skeleton, spinner, empty-state-block, card-and-notch-card]

@@ -3,7 +3,7 @@ name: Morphing popover
 group: Showpieces
 classes: [RubyMorphPopover]
 selectors: [ruby-morph-popover]
-showcase: /show-morph-popover
+showcase: /morphing-popover
 summary: A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list
 layer: trigger as its button, card +1
 related: [morphing-dialog, popover]

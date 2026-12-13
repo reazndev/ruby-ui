@@ -3,7 +3,7 @@ name: Auto skeleton
 group: Feedback and status
 classes: [RubyAutoSkeleton]
 selectors: [[rubySkeleton]]
-showcase: /fb-skeleton
+showcase: /skeleton
 summary: A directive that turns real loading content into its own skeleton, drawing bones over each line, image and control; use it as the default loading state for any region that loads data
 layer: -1 (the bones; the host paints nothing)
 related: [skeleton, spinner, list, table, card-and-notch-card, line-chart]

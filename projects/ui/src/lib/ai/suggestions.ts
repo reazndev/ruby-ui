@@ -60,7 +60,7 @@ export class RubySuggestions {}
   host: { class: 'ruby-suggestion ruby-touch', type: 'button', 'data-layer': '-1' },
   template: `
     <ng-content select="ruby-icon" />
-    <span class="ruby-suggestion-text ruby-truncate"><ng-content /></span>
+    <span class="ruby-suggestion-text ruby-truncate ruby-control-label"><ng-content /></span>
   `,
 })
 export class RubySuggestion {}

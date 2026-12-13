@@ -193,6 +193,7 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
 }
 
 $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-morph);
+$ring-transition: opacity var(--t-hover) var(--ease-out);
 
 @mixin engine {
   :where([data-shaped]) {
@@ -262,14 +263,13 @@ $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-m
     radialGradient stop { stop-color: #fff; }
   }
 
-  // Focus ring that follows the outline. Shown on keyboard focus, or when a component sets
-  // `--s-focus: 1` (fields on :focus-within, for example).
+  // The outline follows the shape on keyboard focus or when a component sets --s-focus.
   .ruby-shape-ring {
     fill: none;
     stroke: var(--focus);
     stroke-width: var(--focus-width);
     opacity: var(--s-focus);
-    transition: opacity var(--t-hover) var(--ease-out);
+    transition: $ring-transition;
   }
   [data-shaped]:is(:focus-visible, [data-focus-visible]) {
     --s-focus: 1;

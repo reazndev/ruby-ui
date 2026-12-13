@@ -3,7 +3,7 @@ name: Popover
 group: Overlays
 classes: [RubyPopoverTrigger, RubyPopover]
 selectors: [[rubyPopoverTrigger], ruby-popover]
-showcase: /ovl-popover
+showcase: /popover
 summary: A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker
 layer: +1
 related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialog]
@@ -13,6 +13,8 @@ related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialo
 
 A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
 opening from the trigger.
+
+When neither side of the trigger has enough room, the panel shifts into view. Tall content scrolls inside the panel.
 
 ## Use it when / not when
 

@@ -124,7 +124,7 @@ export class RubyTab {
  * The content of one tab. Inactive panels are not rendered visible.
  *
  * The tabset holds the tab list's roving focus state, and a roving group below it (a toolbar, an
- * action bar) would join that group and lose its own tab stop. The panel starts a fresh state so
+ * toolbar) would join that group and lose its own tab stop. The panel starts a fresh state so
  * groups inside it stand alone; the group's own host cannot do this, because it looks one element up.
  */
 @Directive({

@@ -3,7 +3,7 @@ name: ASCII
 group: Pixel effects
 classes: [RubyAscii]
 selectors: [[rubyAscii]]
-showcase: /pixel-ascii
+showcase: /ascii
 summary: A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel
 layer: none
 related: [dither, shaders, ascii-art, video-source, gradient]

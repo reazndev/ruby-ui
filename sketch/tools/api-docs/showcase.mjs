@@ -9,6 +9,7 @@ import {
 } from '@angular/compiler';
 import './extract.cjs';
 import { usageFor } from './usage.mjs';
+import { showcaseRoutes } from './guides.cjs';
 import { buildReferences } from './showcase-api.cjs';
 
 const root = fileURLToPath(new URL('../../../projects/showcase/', import.meta.url));
@@ -177,6 +178,13 @@ function typescript({ html, src, component }, example, modules = new Map()) {
     add(from, id);
   }
   for (const tag of selectors) {
+    const block = blocks.get(tag);
+    if (block) {
+      imports.push(block.name);
+      const file = path.relative(path.dirname(origin.getSourceFile().fileName), block.file);
+      add(file.startsWith('.') ? file : './' + file, block.name);
+      continue;
+    }
     const demo = demos.get(tag);
     if (!demo) continue;
     imports.push(demo.component.name.text);
@@ -230,6 +238,8 @@ const componentMeta = (component) => ts.getDecorators(component)?.find((d) => d.
 
 // Keep local demo components in the TypeScript example that uses them.
 const demos = new Map();
+// Copy standalone blocks and their dependencies into the example using the same traversal as fixtures.
+const blocks = new Map();
 const documents = new Map();
 for (const file of fs.readdirSync(pages, { recursive: true }).filter((file) => file.endsWith('.ts')).sort()) {
   const filename = path.join(pages, file);
@@ -243,7 +253,9 @@ for (const file of fs.readdirSync(pages, { recursive: true }).filter((file) => f
     if (!html) continue;
     const selector = prop(meta, 'selector')?.text;
     if (html.includes('<sc-page')) documents.set(path.dirname(file), { src, component, html });
-    else if (selector?.startsWith('sc-')) demos.set(selector, { src, component, html });
+    else if (selector?.startsWith('app-') && path.dirname(file) === 'blocks') {
+      blocks.set(selector, { file: filename.slice(0, -3), name: component.name.text });
+    } else if (selector?.startsWith('sc-')) demos.set(selector, { src, component, html });
   }
 }
 
@@ -362,13 +374,16 @@ async function addMemberExamples(api, examples) {
 }
 
 const docs = {};
+const routeByFolder = showcaseRoutes();
 for (const [folder, page] of documents) {
   if (['home', 'changelog', 'installation'].includes(folder)) continue;
+  const route = routeByFolder.get(folder);
+  if (!route) throw new Error('Missing showcase route for ' + folder);
   const examples = await examplesFor(folder, page);
   if (!Object.keys(examples).length) continue;
-  const reference = references[folder];
+  const reference = references[route];
   if (reference?.api) await addMemberExamples(reference.api, Object.values(examples));
-  docs[folder] = { examples, ...reference };
+  docs[route] = { examples, ...reference };
 }
 const output = path.join(root, 'public/component-docs.json');
 // Keep one page per line so a change to a single example produces a small diff.

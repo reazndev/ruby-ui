@@ -73,11 +73,12 @@
 .ruby-cmd-close.ruby-btn { display: none; }
 
 .ruby-cmd-input {
+  box-sizing: border-box;
   flex: 1;
   min-width: 0;
   height: 100%;
   margin: 0;
-  padding: 0;
+  padding: text.$cap-inset 0 0;
   border: 0;
   background: none;
   color: var(--fg);

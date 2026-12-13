@@ -1,4 +1,5 @@
 @use 'float';
+@use '../../../styles/interactions';
 
 @include float.keyframes;
 @include float.surface-rules;
@@ -120,6 +121,8 @@
   }
   // Touch screens have no keys to press, and the row needs the room.
   @media (pointer: coarse) {
+    min-height: interactions.$touch-size;
+
     > .ruby-kbd {
       display: none;
     }

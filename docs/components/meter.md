@@ -3,10 +3,10 @@ name: Meter
 group: Data display
 classes: [RubyMeter]
 selectors: [ruby-meter]
-showcase: /disp-meter
+showcase: /meter
 summary: A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress
 layer: −1 well (bar track)
-related: [progress, stat, status-dot, badge]
+related: [progress, status-dot, badge]
 ---
 
 # Meter
@@ -18,7 +18,7 @@ danger at `danger`.
 
 - A value inside a known range: storage used of 20 GB, budget spent, a score out of 100.
 - Work that finishes: [progress](progress.md).
-- A single metric with its change: [stat](stat.md).
+- A single metric with its change: [sliding number](sliding-number.md) inside a [card](card-and-notch-card.md).
 - A state marker with no range: [status-dot](status-dot.md) or [badge](badge.md).
 
 ## Quick start

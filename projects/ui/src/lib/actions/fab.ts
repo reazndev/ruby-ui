@@ -10,12 +10,10 @@ import {
   model,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
+import { trackScrollDirection } from '../foundations/interactions';
 import { RubyShape } from '../foundations/shape';
 import { RubyIconData } from '../icons';
 import { RubyButtonBody, RubyButtonFace } from './button-surface';
-
-/** Scroll distance before the button reacts, so small jitters don't toggle it. */
-const SCROLL_SLOP = 6;
 
 /**
  * A floating primary button on layer +1, fixed to the bottom right by default (position it with
@@ -58,18 +56,7 @@ export class RubyFab extends RubyButtonFace {
     super();
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     effect((onCleanup) => {
-      const el = this.scrollTarget();
-      const source: HTMLElement | Window = el ?? window;
-      const read = () => (el ? el.scrollTop : window.scrollY);
-      let last = read();
-      const onScroll = () => {
-        const y = read();
-        if (Math.abs(y - last) < SCROLL_SLOP) return;
-        this.tucked.set(y > last && y > 0);
-        last = y;
-      };
-      source.addEventListener('scroll', onScroll, { passive: true });
-      onCleanup(() => source.removeEventListener('scroll', onScroll));
+      onCleanup(trackScrollDirection(this.scrollTarget() ?? window, (down) => this.tucked.set(down)));
     });
   }
 }

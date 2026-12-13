@@ -3,7 +3,7 @@ name: Button
 group: Actions
 classes: [RubyButton]
 selectors: [button[rubyButton], a[rubyButton]]
-showcase: /act-button
+showcase: /button
 summary: A pill button with a label that runs an action; `primary` marks the one call to action in a view
 layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
 related: [icon-button, split-button, button-group, toggle-button, hold-to-confirm-button, copy-button, link]
@@ -18,7 +18,8 @@ either side and a loading state.
 
 - Use it for an action with a text label: Save, Cancel, New issue, Continue.
 - Only an icon, no text: [icon-button](icon-button.md), with a tooltip.
-- A main action plus related ones in a menu: [split-button](split-button.md).
+- For adjacent actions of equal weight, use [Button group](button-group.md).
+- For a primary action with alternatives in a menu, use [Split button](split-button.md).
 - On/off state (Bold, Mute): [toggle-button](toggle-button.md).
 - A destructive action that needs friction instead of a dialog: [hold-to-confirm-button](hold-to-confirm-button.md).
 - Going to another page inside running text: [link](link.md). A button-styled `<a rubyButton>` is fine
@@ -95,8 +96,8 @@ import { RubyButtonImports } from '@reazndev/ruby-ui';
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. Announce the result yourself (for
   example with a toast or the live announcer) if it is not visible.
 - An `<a rubyButton>` keeps link semantics; use it for navigation, `<button>` for actions.
-- The face, label and icon scale together on hover and press. The label keeps its position
-  relative to the icon when the button returns to rest. The hit area and focus ring stay fixed.
+- The face, label, icon and focus ring scale together on hover and press. The label keeps its position
+  relative to the icon when the button returns to rest. The hit area stays fixed.
   On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
   and shifts the light to the lower rim.
   The label and spinner both enter from below and exit through the top. At Instant they swap in place.

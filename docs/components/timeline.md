@@ -3,10 +3,10 @@ name: Timeline
 group: Data display
 classes: [RubyTimeline, RubyTimelineItem]
 selectors: [ruby-timeline, ruby-timeline-item]
-showcase: /data-timeline
+showcase: /timeline
 summary: A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes
 layer: +1 (the badges look only; the rail has none)
-related: [relative-time, key-value-inline, auto-skeleton, in-view-and-stagger]
+related: [relative-time, auto-skeleton, in-view-and-stagger]
 ---
 
 # Timeline
@@ -18,7 +18,7 @@ time on each item.
 
 - Use it for a history of events in order: deploys, comments, status changes, audit entries.
 - A sequence of steps the user must complete: [stepper](stepper.md).
-- Metadata for one item, such as time and branch: [key-value-inline](key-value-inline.md).
+- For a single event, put the [time](relative-time.md) and branch side by side.
 - A table of many rows with columns: [table](table.md).
 
 ## Quick start

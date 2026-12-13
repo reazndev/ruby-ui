@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { RubyButton, RubyLayer, RubyShape, RubyTransitionName, rubyArrowLeft } from '@reazndev/ruby-ui';
 
-export const BASE = '/fx-view-transitions';
+export const BASE = '/view-transitions';
 
 interface Project {
   id: string;

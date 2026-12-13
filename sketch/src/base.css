@@ -19,7 +19,7 @@
   --fg-2: var(--gray-900);
   --fg-3: var(--gray-700);
   --accent: var(--ruby-700);
-  --focus: color-mix(in oklab, var(--ruby-700), var(--ruby-900) 40%);
+  --focus: var(--gray-800);
   --page: var(--l-0-bg);
 }
 :root[data-font='figtree'] { --font: 'Figtree', ui-sans-serif, system-ui, sans-serif; }
@@ -89,7 +89,7 @@ p { margin: 0; }
 .muted { color: var(--fg-2); }
 .faint { color: var(--fg-3); }
 .ic { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 kbd {
   display: inline-grid; place-items: center;
   min-width: 18px; height: 18px; padding: 0 4px;
@@ -338,10 +338,10 @@ section { padding-block: 44px 8px; }
 .field {
   display: flex; align-items: center; gap: 8px; height: calc(36px * var(--density)); padding: 0 10px;
   border-radius: var(--r); background: var(--l-n1-bg); box-shadow: var(--l-n1);
-  outline: 2px solid transparent; outline-offset: 2px;
-  transition: outline-color var(--t-hover) var(--ease-out);
 }
-.field:focus-within { outline-color: var(--focus); }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .field:has(input:focus) { outline: 2px solid var(--focus); outline-offset: 1px; }
+}
 .field input { flex: 1; min-width: 0; border: 0; background: none; color: var(--fg); font: 400 14px var(--font); outline: none; }
 .field input::placeholder { color: var(--fg-3); }
 .field .ic { color: var(--fg-3); }

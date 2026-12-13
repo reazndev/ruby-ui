@@ -11,7 +11,7 @@ $roles: (
   'fg': 'var(--gray-1000)',
   'fg-2': 'var(--gray-900)',
   'accent': 'var(--ruby-700)',
-  'focus': 'color-mix(in oklab, var(--ruby-700), var(--ruby-900) 40%)',
+  'focus': 'var(--gray-800)',
   'page': 'var(--l-0-bg)',
 );
 
@@ -133,6 +133,7 @@ $hover-dark: (
 // selects, trays) gets the same 3:1 edge as the choice controls.
 @mixin contrast-more {
   @media (prefers-contrast: more) {
+    --focus: var(--fg);
     --n1-ring: var(--choice-ring);
     --n1-hover-ring: var(--choice-hover-ring);
   }

@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import {
   RubyCommandMenuImports,
   RubyMenuImports,
-  RubyPageHeaderImports,
   RubyAlert,
   RubyAvatar,
   RubyButton,
@@ -25,23 +24,24 @@ import {
   RubyAutoSkeleton,
   RubySidebarTrigger,
   RubySort,
-  RubyStat,
   RubyStatusDot,
   RubyTable,
   RubyTheme,
   RubyToaster,
   RubyToggle,
-  RubyTopBar,
+  RubySurface,
   rubyArchive,
   rubyBell,
   rubyDownload,
   rubyLink,
   rubyMenu,
+  rubyMoreHorizontal,
   rubyPause,
   rubyPlus,
   rubyRefreshCw,
   rubySearch,
 } from '@reazndev/ruby-ui';
+import { ScStat } from '../blocks/stat';
 import { OWNER } from '../demo-people';
 import { Router } from '@angular/router';
 import { ScExShell } from '../ex-shared/ex-shell';
@@ -55,7 +55,6 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     ScExShell,
     RubyCommandMenuImports,
     RubyMenuImports,
-    RubyPageHeaderImports,
     RubyAlert,
     RubyAvatar,
     RubyButton,
@@ -74,30 +73,36 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     RubySegmented,
     RubySidebarTrigger,
     RubyAutoSkeleton,
-    RubyStat,
+    ScStat,
     RubyStatusDot,
     RubyTable,
     RubyToggle,
-    RubyTopBar,
+    RubySurface,
     DecimalPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-ex-shell active="Overview">
-      <ruby-top-bar [hideOnScroll]="false">
-        <button rubyIconButton rubySidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
-        <button rubyButton variant="ghost" class="find" [icon]="icons.search" [rubyCommandTrigger]="cmd">
-          Search<ruby-kbd keys="mod+k" />
-        </button>
-        <span class="grow"></span>
-        <button rubyIconButton round [icon]="icons.bell" aria-label="Notifications" (click)="say('No new notifications')"></button>
-        <ruby-avatar [name]="owner.name" [size]="30" status="online" />
-      </ruby-top-bar>
+      <header class="app-bar">
+        <div class="bar-row" rubySurface="1">
+          <button rubyIconButton rubySidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
+          <button rubyButton variant="ghost" class="find" [icon]="icons.search" [rubyCommandTrigger]="cmd">
+            Search<ruby-kbd keys="mod+k" />
+          </button>
+          <span class="grow"></span>
+          <button rubyIconButton round [icon]="icons.bell" aria-label="Notifications" (click)="say('No new notifications')"></button>
+          <ruby-avatar [name]="owner.name" [size]="30" status="online" />
+        </div>
+      </header>
 
       <div class="screen">
-        <ruby-page-header heading="Usage" [menu]="more">
-          <button rubyButton variant="primary" rubyPageAction [icon]="icons.plus" (click)="newKey()">New key</button>
-        </ruby-page-header>
+        <header class="page-heading">
+          <h1>Usage</h1>
+          <button rubyButton variant="primary" class="new-key" [icon]="icons.plus" (click)="newKey()">
+            <span>New key</span>
+          </button>
+          <button rubyIconButton [icon]="icons.more" aria-label="More actions" [rubyMenuTrigger]="more" rubyMenuTriggerPlacement="bottom-end"></button>
+        </header>
 
         <div class="toolbar">
           <ruby-segmented [value]="range()" (valueChange)="pick($event)" aria-label="Range">
@@ -109,9 +114,9 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         </div>
 
         <div class="stats">
-          <ruby-card><ruby-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [rubySkeleton]="loading()" /></ruby-card>
-          <ruby-card><ruby-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [rubySkeleton]="loading()" /></ruby-card>
-          <ruby-card><ruby-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [rubySkeleton]="loading()" /></ruby-card>
         </div>
 
         <div class="charts">
@@ -179,11 +184,22 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
       </ruby-menu>
     </ng-template>
   `,
+  styleUrl: '../ex-shared/app-bar.scss',
   styles: `
     :host { display: block; }
+    .app-bar {
+      margin-top: calc(-1 * var(--ruby-panel-pad-y));
+      margin-inline: calc(-1 * var(--ruby-panel-pad-x));
+    }
     .find { color: var(--fg-3); }
     .grow { flex: 1; }
-    .screen { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+    .page-heading { display: flex; align-items: center; gap: 6px; }
+    h1 { margin: 0 auto 0 0; font: 650 26px/1.15 var(--font); letter-spacing: -0.02em; }
+    @container (max-width: 440px) {
+      .page-heading .new-key { width: var(--h); padding: 0; }
+      .new-key span { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+    }
+    .screen { container-type: inline-size; display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
     .toolbar { display: flex; align-items: center; gap: 8px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
@@ -210,6 +226,7 @@ export class ExDashboardPage {
   protected readonly icons = {
     search: rubySearch,
     menu: rubyMenu,
+    more: rubyMoreHorizontal,
     bell: rubyBell,
     plus: rubyPlus,
     pause: rubyPause,

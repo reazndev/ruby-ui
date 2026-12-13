@@ -3,10 +3,10 @@ name: OTP input
 group: Form controls
 classes: [RubyOtp]
 selectors: [ruby-otp]
-showcase: /field-otp
+showcase: /otp-input
 summary: Separate cells for a short one-time or verification code, with paste and SMS autofill
 layer: −1 (the cells); the sliding thumb is +1
-related: [field, form-field, password-field, auth-form]
+related: [field, form-field, password-field]
 ---
 
 # OTP input
@@ -71,7 +71,7 @@ import { RubyOtp } from '@reazndev/ruby-ui';
 
 ## Design advice
 
-- Use the default 6 cells in groups of 3 for a 6-digit code, so it reads as one code.
+- Each cell centres one digit. For a six-digit code, keep the default two groups of three.
 - Pair `invalid` with a message: colour alone does not say what went wrong.
 - Set `busy` and `invalid` in the same change when a check fails, so the bar opens back into
   cells in the danger colour.
@@ -83,7 +83,7 @@ import { RubyOtp } from '@reazndev/ruby-ui';
 - The hidden input has `autocomplete="one-time-code"`, so paste and SMS autofill work.
 - `aria-label` defaults to "One-time code"; give a specific name when the form has more than one.
 - `aria-invalid` is set while `invalid` is true.
-- The quiet thumb slides to the cell the next character goes in. A filled cell grows to full size.
+- The quiet thumb slides to the next cell and returns to the first when you clear the code. A filled cell grows to full size.
 - While `busy`, the cells slide toward the middle until they touch and one well replaces theirs,
   with the skeleton's light sweep across it. Transforms only, so nothing around the cells moves.
   The hidden input turns `readonly`, so it keeps focus and the next try can start at once, and

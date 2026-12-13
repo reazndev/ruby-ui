@@ -3,7 +3,7 @@ name: Thread
 group: AI
 classes: [RubyThread]
 selectors: [ruby-thread]
-showcase: /ai-message
+showcase: /message
 summary: A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
 layer: +1 (jump-to-latest button only)
 related: [message, prompt-composer, suggestions, streaming-text]

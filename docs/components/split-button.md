@@ -3,7 +3,7 @@ name: Split button
 group: Actions
 classes: [RubySplitButton]
 selectors: [ruby-split-button]
-showcase: /act-split-button
+showcase: /split-button
 summary: A main action joined to a menu toggle, for one primary action with a few related variants
 layer: one group surface the two halves share, the +1 ruby cap (primary) or a quiet fill (secondary)
 related: [button, button-group, menu, icon-button]

@@ -3,7 +3,7 @@ name: Separator
 group: Layout and surfaces
 classes: [RubySeparator]
 selectors: [ruby-separator]
-showcase: /lay-separator
+showcase: /separator
 summary: A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate
 layer: none
 related: [stack-cluster-grid, split-pane, card-and-notch-card, toolbar]
@@ -16,7 +16,7 @@ A 1px divider in the row-line color, horizontal by default, announced to assisti
 ## Use it when / not when
 
 - Two groups in a card or list that spacing alone makes look merged.
-- Groups inside a toolbar: use the toolbar's own `ruby-toolbar-separator` in [toolbar](toolbar.md).
+- Inside a [toolbar](toolbar.md), set the separator perpendicular to the controls.
 - Two areas the user resizes: [split-pane](split-pane.md).
 - Space between sections: a gap in [stack-cluster-grid](stack-cluster-grid.md), not a line.
 

@@ -191,7 +191,7 @@ export class RubyProjectGrid {
   });
 
   private readonly motion = inject(RubyMotion);
-  private readonly grid = viewChild<ElementRef<HTMLElement>>('grid');
+  private readonly grid = viewChild('grid', { read: ElementRef<HTMLElement> });
   /** Each card's box at the last render, for taking a filtered-out card out of the flow. */
   private readonly boxes = new WeakMap<Element, { left: number; top: number; width: number; height: number }>();
 

@@ -11,7 +11,7 @@ import { RubyIcon, RubyIconData } from '../icons';
 export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
 
 /**
- * What an empty list shows: one icon, one line and one action (projected).
+ * A message with an optional icon and a projected action.
  *
  *   <ruby-empty-state [icon]="rubyInbox" text="No issues yet">
  *     <button rubyButton variant="primary" [icon]="rubyPlus">New issue</button>
@@ -23,7 +23,9 @@ export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="box" rubyShape [rubyLayer]="variant() === 'well' ? -1 : 0">
-      <ruby-icon class="icon" [icon]="icon()" [badge]="variant() !== 'well'" />
+      @if (icon(); as symbol) {
+        <ruby-icon class="icon" [icon]="symbol" [badge]="variant() !== 'well'" />
+      }
       <p class="text">{{ text() }}</p>
       <span class="action"><ng-content /></span>
     </div>
@@ -32,7 +34,7 @@ export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
   host: { '[attr.data-variant]': 'variant()' },
 })
 export class RubyEmptyState {
-  readonly icon = input.required<RubyIconData>();
+  readonly icon = input<RubyIconData>();
   readonly text = input.required<string>();
   readonly variant = input<RubyEmptyStateVariant>('well');
 }

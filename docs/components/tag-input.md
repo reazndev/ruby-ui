@@ -3,7 +3,7 @@ name: Tag input
 group: Form controls
 classes: [RubyTagInput]
 selectors: [ruby-tag-input]
-showcase: /ext-tag-input
+showcase: /tag-input
 summary: Enter a list of free-text tags as removable chips, with optional suggestions while typing
 layer: −1 (field and chips)
 related: [multi-select, combobox, chip, field]
@@ -76,7 +76,7 @@ There are no variants. Inputs and what the user can do:
 
 ## Design advice
 
-- Give each tag a short label. Chips wrap into rows, and long tags make the field tall.
+- The input lines up with the chip labels. Keep tags short so more fit on each row.
 - Only pass `suggestions` from a real list. Without it, the field takes free text only.
 - Use a specific `placeholder` ("Add email") when the kind of tag is clear.
 - Don't put commas inside a tag. A comma always ends the tag.

@@ -15,9 +15,9 @@ const slugOf = (label) => label.replace(/\(.*?\)/g, '').trim().toLowerCase()
 function showcasePages() {
   const reg = fs.readFileSync(path.join(repo, 'projects/showcase/src/app/pages/registry.ts'), 'utf8');
   const pages = [];
-  for (const m of reg.matchAll(/\{ path: '([^']+)', title: '([^']+)'[^}]*?import\('\.\/([^']+)'\)/g)) {
+  for (const m of reg.matchAll(/\{ path: '([^']+)',[^}]*?title: '([^']+)'[^}]*?import\('\.\/([^']+)'\)/g)) {
     const file = path.join(repo, 'projects/showcase/src/app/pages', m[3] + '.ts');
-    pages.push({ path: m[1], title: m[2], src: fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '' });
+    pages.push({ path: m[1], title: m[2], folder: path.dirname(m[3]), file });
   }
   return pages;
 }
@@ -25,7 +25,7 @@ function routeFor(label, classes, pages) {
   const norm = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
   const byTitle = pages.find((p) => norm(p.title) === norm(label.replace(/\(.*?\)/g, '')));
   if (byTitle) return '/' + byTitle.path;
-  const uses = pages.filter((p) => new RegExp('\\b' + classes[0] + '\\b').test(p.src));
+  const uses = pages.filter((p) => new RegExp('\\b' + classes[0] + '\\b').test(fs.readFileSync(p.file, 'utf8')));
   const first = norm(label).slice(0, 4);
   const pick = uses.find((p) => norm(p.title).startsWith(first)) || uses[0];
   return pick ? '/' + pick.path : '';
@@ -150,3 +150,4 @@ ${choose}
 };
 module.exports.slugOf = slugOf;
 module.exports.parseFront = parseFront;
+module.exports.showcaseRoutes = () => new Map(showcasePages().map(({ folder, path }) => [folder, path]));

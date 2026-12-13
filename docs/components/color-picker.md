@@ -3,7 +3,7 @@ name: Color picker
 group: Pickers
 classes: [RubyColorPicker]
 selectors: [ruby-color-picker]
-showcase: /pick-color
+showcase: /color-picker
 summary: A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option
 layer: −1 trigger or card, +1 popover
 related: [select, field, button]
@@ -13,6 +13,8 @@ related: [select, field, button]
 
 A color picker on the ng-primitives color: a saturation and brightness area, a hue slider, a hex field
 and swatches. The value is a hex string.
+
+On short screens you can scroll from the spectrum to the last swatch inside the popover.
 
 ## Use it when / not when
 
@@ -67,8 +69,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 
 - Use `popover` in forms and toolbars; `inline` only where the picker is the whole panel.
 - Pass your brand palette in `swatches`, so most users never need the area.
-- The hex code on the trigger uses one width per character, so the trigger does not shift when the
-  color changes.
+- The hex code lines up with the swatch. Fixed-width characters keep the trigger steady as the color changes.
 - Do not offer both a fixed palette and a free picker in the same control. Choose one look.
 
 ## Accessibility and motion

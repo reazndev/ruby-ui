@@ -3,7 +3,7 @@ name: Calendar
 group: Pickers
 classes: [RubyCalendar, RubyRangeCalendar]
 selectors: [ruby-calendar, ruby-range-calendar]
-showcase: /pick-calendar
+showcase: /calendar
 summary: A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover
 layer: −1 card (none when `bare`)
 related: [date-picker, date-range-picker, time-field, segmented-control]

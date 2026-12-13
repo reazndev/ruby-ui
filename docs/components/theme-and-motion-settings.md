@@ -3,7 +3,7 @@ name: Theme and motion settings
 group: Page-level patterns
 classes: [RubyAppearanceSettings]
 selectors: [ruby-appearance-settings]
-showcase: /pat-appearance
+showcase: /appearance
 summary: Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
 layer: −1 panel (compact look); tiles sit on the ground
 related: [settings, segmented-control, slider, toggle-button, popover]

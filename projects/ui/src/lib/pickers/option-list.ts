@@ -150,9 +150,11 @@ export class RubyOptionList {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-option-empty', role: 'status' },
-  template: `No results`,
+  template: `{{ text() ?? 'No results' }}`,
 })
-export class RubyOptionEmpty {}
+export class RubyOptionEmpty {
+  readonly text = input<string | null>(null);
+}
 
 /**
  * - `check`: a trailing check on the selected option (single choice).

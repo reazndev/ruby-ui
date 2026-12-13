@@ -3,7 +3,7 @@ name: Spinner
 group: Feedback and status
 classes: [RubySpinner]
 selectors: [ruby-spinner]
-showcase: /fb-spinner
+showcase: /spinner
 summary: A small running arc for a short wait on one element, such as inside a field, chip or toast; use loading on buttons and a skeleton for regions
 layer: none
 related: [button, skeleton, auto-skeleton, progress, status-dot, preloaders]

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RubyColorPicker,
+  RubyAutocomplete,
   RubyCombobox,
   RubyDatePicker,
   RubyDateRangePicker,
@@ -8,6 +9,7 @@ import {
   RubyMultiSelect,
   RubyPickOption,
   RubyTimeField,
+  rubySearch,
 } from '@reazndev/ruby-ui';
 import { PEOPLE } from '../../pages/pick-shared/data';
 import { previewLoop } from '../preview';
@@ -46,6 +48,27 @@ export class ListboxPreview {
 
   constructor() {
     previewLoop(['progress', 'review', 'done', 'backlog'].map((s) => () => this.status.set([s])), 1600);
+  }
+}
+
+@Component({
+  selector: 'sc-autocomplete-preview',
+  imports: [RubyAutocomplete],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ruby-autocomplete [options]="cities" [value]="city()" [icon]="search" placeholder="City" aria-label="City" />`,
+  styles: `
+    /* Reserve the tray's space so centering the preview never moves the input while typing. */
+    :host { min-width: 0; width: min(100%, 220px); height: calc(var(--h-md) + 4 * var(--h-row)); }
+    ruby-autocomplete { width: 100%; }
+  `,
+})
+export class AutocompletePreview {
+  protected readonly cities = ['Lisbon', 'London', 'Paris', 'Tokyo'];
+  protected readonly search = rubySearch;
+  protected readonly city = signal('Lisbon');
+
+  constructor() {
+    previewLoop(['Lisbon', 'Tokyo', 'Custom city'].map((v) => () => this.city.set(v)), 1800);
   }
 }
 
