@@ -99,6 +99,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
     <div class="ruby-carousel-bar">
       <button
         rubyIconButton
+        class="ruby-carousel-prev"
         round
         size="sm"
         variant="float"
@@ -127,6 +128,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
       }
       <button
         rubyIconButton
+        class="ruby-carousel-next"
         round
         size="sm"
         variant="float"

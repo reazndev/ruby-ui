@@ -11,8 +11,8 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       <sc-section title="Colour grade">
         <div class="col">
           <ruby-compare class="demo" label="Colour grade" [(value)]="split">
-            <img rubyBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
-            <img rubyAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
+            <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
+            <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
           </ruby-compare>
           <span class="s">{{ split() }}% before</span>
         </div>
@@ -20,8 +20,8 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
       <sc-section title="Square">
         <ruby-compare class="demo" label="Focus" ratio="1" [value]="30">
-          <img rubyBefore src="media/orbs-before.jpg" alt="Before: soft" />
-          <img rubyAfter src="demo/pixel-orbs.jpg" alt="After: sharp" />
+          <img rubyBefore src="media/hills-before.jpg" alt="Before: soft" />
+          <img rubyAfter src="media/hills-after.jpg" alt="After: sharp" />
         </ruby-compare>
       </sc-section>
     </sc-page>

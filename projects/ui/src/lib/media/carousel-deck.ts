@@ -1,10 +1,10 @@
 /*
- * The deck carousel's motion: the slides stack like cards. Swipe or drag the top card away
- * (either side) and it flies out and tucks in at the back; the previous card comes back over the
- * top the same way. Hovering fans the deck out like a hand.
+ * The deck carousel's motion: the slides stack like cards. Next drops the top card down and fades
+ * it out, then fades it in at the back; previous rises the back card from below onto the top.
+ * A dragged card flies out to the side it was thrown. Hovering fans the deck out like a hand.
  */
 import { dragVelocity } from '../foundations/motion/drag';
-import { RUBY_DURATION } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import type { CarouselEngine, CarouselHost } from './carousel';
 
@@ -57,7 +57,7 @@ export class DeckStack implements CarouselEngine {
   destroy(): void {
     this.listeners.abort();
     this.host.slides().forEach((s) => {
-      ['z-index', 'opacity', 'transform'].forEach((p) => s.el.style.removeProperty(p));
+      ['z-index', 'opacity', 'transform', 'pointer-events'].forEach((p) => s.el.style.removeProperty(p));
       s.el.removeAttribute('inert');
     });
   }
@@ -67,8 +67,11 @@ export class DeckStack implements CarouselEngine {
     this.sync(this.host.index());
   }
 
-  /** Next (`1`) sends the top card to the back; previous (`-1`) brings the back card to the top. */
-  private step(dir: 1 | -1, side: 1 | -1 = dir === 1 ? -1 : 1, from?: string): void {
+  /**
+   * Next (`1`) sends the top card to the back; previous (`-1`) brings the back card to the top.
+   * The card leaves downwards, or to `side` when a drag threw it there.
+   */
+  private step(dir: 1 | -1, side?: 1 | -1, from?: string): void {
     const slides = this.host.slides();
     const n = slides.length;
     if (n < 2) return;
@@ -76,7 +79,12 @@ export class DeckStack implements CarouselEngine {
     const next = (top + dir + n) % n;
     // The card that travels: the old top going back, or the back card coming up.
     const card = slides[dir === 1 ? top : next].el;
-    const out = `translate(${side * 115}%, 4%) rotate(${side * 16}deg)`;
+    // The card changes layer at `out`, where it is clear of the deck (thrown) or faded out (dropped),
+    // so the swap never shows. A drop eases out of the deck and settles at its new place.
+    const out = side ? `translate(${side * 115}%, 4%) rotate(${side * 16}deg)` : 'translateY(36%) scale(0.92)';
+    const outOpacity = side ? 1 : 0;
+    const leave = side ? {} : { easing: RUBY_EASE.io };
+    const arrive = side ? {} : { easing: RUBY_EASE.out };
     const duration = this.host.motion.ms(RUBY_DURATION.morph * 1.15);
     const back = rest(n - 1, this.fanned);
     const backOpacity = n - 1 > VISIBLE ? 0 : 1;
@@ -84,13 +92,14 @@ export class DeckStack implements CarouselEngine {
       const keyframes: Keyframe[] =
         dir === 1
           ? [
-              { transform: from ?? rest(0, this.fanned), zIndex: n + 1, opacity: 1 },
-              { transform: out, zIndex: n + 1, opacity: 1, offset: 0.45 },
+              { transform: from ?? rest(0, this.fanned), zIndex: n + 1, opacity: 1, ...leave },
+              { transform: out, zIndex: n + 1, opacity: outOpacity, offset: 0.45 },
+              { transform: out, zIndex: 0, opacity: outOpacity, offset: 0.45, ...arrive },
               { transform: back, zIndex: 0, opacity: backOpacity },
             ]
-          : [
-              { transform: back, zIndex: 0, opacity: backOpacity },
-              { transform: out, zIndex: n + 1, opacity: 1, offset: 0.5 },
+          : // Previous starts below, so the card rises while the old top tucks back, with no wait.
+            [
+              { transform: out, zIndex: n + 1, opacity: outOpacity, ...arrive },
               { transform: rest(0, this.fanned), zIndex: n + 1, opacity: 1 },
             ];
       // A quick second step catches the card mid-flight: it leaves from where it is drawn now
@@ -100,8 +109,15 @@ export class DeckStack implements CarouselEngine {
         keyframes[0] = { ...keyframes[0], transform: now.transform, opacity: Number(now.opacity) };
         card.getAnimations().forEach((a) => a.cancel());
       }
-      card.animate(keyframes, { duration, easing: this.host.motion.spring });
-      motionBlur(card, duration * 0.7, 1.8, 'x');
+      // Previous plays only the arriving half of next's path, so it takes the same share of time.
+      const flight = card.animate(keyframes, { duration: dir === 1 ? duration : duration * 0.55, easing: side ? this.host.motion.spring : 'linear' });
+      // A card dropping past the buttons would land under the pointer and fan the deck.
+      card.style.pointerEvents = 'none';
+      flight.finished.then(
+        () => card.style.removeProperty('pointer-events'),
+        () => undefined,
+      );
+      motionBlur(card, duration * 0.7, 1.8, side ? 'x' : 'y');
     }
     this.host.settle(next);
   }

@@ -207,8 +207,8 @@ ${menu}`,
   <img rubySlide src="sig/cover-2.jpg" alt="Dunes" />
 </ruby-carousel>`,
   'media-compare': `<ruby-compare label="Colour grade">
-  <img rubyBefore src="media/dunes-before.jpg" alt="Original" />
-  <img rubyAfter src="demo/pixel-dunes.jpg" alt="Graded" />
+  <img rubyBefore src="media/lake-before.jpg" alt="Original" />
+  <img rubyAfter src="media/lake-after.jpg" alt="Graded" />
 </ruby-compare>`,
   'media-image': '<ruby-image src="demo/pixel-dunes.jpg" alt="Dunes" />',
   'media-lightbox': `<button rubyLightbox aria-label="Enlarge photo">

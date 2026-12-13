@@ -12,16 +12,16 @@ import { SC_KIT } from '../../kit/kit';
     <sc-page title="Morphing dialog" lede="A card opens into a dialog; its cover and title travel with it.">
       <sc-versions>
         <sc-version name="stack" label="Stacked card (default)">
-          <ruby-morph-dialog src="sig/cover-2.jpg" title="Dunes" meta="Pixel study · 2026">
-            <p>A dithered landscape drawn one dot at a time, then shaded with a four-tone ramp.</p>
-            <p>Built with the dither and pixel shaders from the effects set.</p>
+          <ruby-morph-dialog src="sig/cover-2.jpg" title="Above the clouds" meta="Photo series · 2026">
+            <p>A summit caught between two layers of cloud at first light.</p>
+            <p>Shot over three mornings from the same ridge.</p>
             <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Open project</button>
           </ruby-morph-dialog>
         </sc-version>
         <sc-version name="split" label="Row to split">
-          <ruby-morph-dialog variant="split" src="sig/cover-5.jpg" title="Night drive" meta="Album · 12 tracks">
-            <p>Late-night synth tracks recorded on the road between two cities.</p>
-            <p>Each cover is a frame from the drive, pixelated to match the sound.</p>
+          <ruby-morph-dialog variant="split" src="sig/cover-5.jpg" title="Sea of clouds" meta="Album · 12 tracks">
+            <p>Slow ambient tracks written above the tree line.</p>
+            <p>The cover is the view from the hut where they were recorded.</p>
             <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Listen</button>
           </ruby-morph-dialog>
         </sc-version>
