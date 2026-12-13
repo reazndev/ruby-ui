@@ -43,7 +43,6 @@
   // A press deepens the row's own fill instead.
   &#{interactions.$press}:not([data-selected]) { background-color: var(--selected-fill); }
 
-  &:has(> ruby-check-mark) { padding-left: 10px; }
   &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
 
   > [rubyOptionLead] { position: relative; flex: none; }
@@ -82,7 +81,7 @@
 }
 
 // Over the tint, a hovered selected row deepens it; the sunken pill already reads as the selected state.
-.ruby-selectable[data-look='check'] .ruby-option[data-selected]:is([data-hot], [data-active]) {
+.ruby-selectable[data-look='tint'] .ruby-option[data-selected]:is([data-hot], [data-active]) {
   background-color: var(--hover-fill);
 }
 

@@ -56,7 +56,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 **Where ruby goes.** Ruby marks the primary action, controls that are on (checkbox, radio, switch,
 slider), position indicators (tab bar, stepper, table of contents, calendar day, progress, charts),
 and brand pieces (pricing, call to action, gradient and pixel art). Marks that
-repeat down a list stay neutral: checkmarks in menus and options, the active nav item, the tree
+repeat down a list stay neutral: checkmarks in menus, the active nav item, the tree
 icon, a focused date segment and selected rows use `--fg` and `--selected-fill`. A screen then
 shows a handful of ruby spots instead of one per row. Decided 2026-12-10.
 

@@ -46,10 +46,10 @@ export type RubyListboxLook = 'thumb' | 'pill';
     '[attr.data-bare]': 'bare() ? "" : null',
   },
   template: `
-    <ruby-option-list [look]="look()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" [rest]="rest()" (activate)="activate($event)">
+    <ruby-option-list [look]="look()" [multiple]="multiple()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" [rest]="rest()" (activate)="activate($event)">
       @for (o of options(); track o.value) {
         <div class="ruby-option" ngpListboxOption [ngpListboxOptionValue]="o.value" [ngpListboxOptionDisabled]="!!o.disabled" #opt="ngpListboxOption" [attr.aria-selected]="opt.selected() ? 'true' : 'false'">
-          <ruby-option-content [option]="o" [selected]="opt.selected()" [mark]="multiple() ? 'box' : 'check'" />
+          <ruby-option-content [option]="o" [selected]="opt.selected()" />
         </div>
       }
     </ruby-option-list>
