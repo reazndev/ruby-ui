@@ -4,10 +4,10 @@
 @include float.keyframes;
 @include float.surface-rules;
 
-// Public knobs (docs/restyling.md): --ruby-menu-radius, -padding, -row-height, -row-radius (the
+// Public knobs (docs/restyling.md): --ruby-menu-min-width, -radius, -padding, -row-height, -row-radius (the
 // highlight follows it). The context menu reads them too.
 .ruby-menu-surface {
-  min-width: 224px;
+  min-width: var(--ruby-menu-min-width, 224px);
   max-width: calc(100vw - 16px);
   padding: var(--ruby-menu-padding, var(--float-pad));
   border-radius: var(--ruby-menu-radius, var(--r-float));
@@ -139,7 +139,7 @@
   }
 }
 
-// Checkbox and radio rows: a fixed slot so labels line up with or without the mark.
+// Checkbox rows: a fixed slot so labels line up with or without the mark.
 .ruby-menu-check {
   display: inline-grid;
   place-items: center;
@@ -158,22 +158,13 @@
       opacity var(--t-hover) var(--ease-out);
   }
 }
-.ruby-menu-dot::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  transform: scale(0.2);
-  opacity: 0;
-  transition:
-    transform var(--t-move) var(--ease-spring),
-    opacity var(--t-hover) var(--ease-out);
-}
-.ruby-menu-checkable[data-checked] .ruby-menu-check > ruby-icon,
-.ruby-menu-checkable[data-checked] .ruby-menu-dot::after {
+.ruby-menu-checkable[data-checked] .ruby-menu-check > ruby-icon {
   transform: none;
   opacity: 1;
+}
+// A picked radio row reads in bold, like the select's picked option; no mark.
+[rubyMenuItemRadio][data-checked] {
+  font-weight: var(--weight);
 }
 
 .ruby-menu hr {

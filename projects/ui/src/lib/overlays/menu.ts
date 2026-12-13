@@ -218,6 +218,9 @@ abstract class RubyMenuPanel {
         this.active.set(item);
         if (document.activeElement !== item) item.focus({ preventScroll: true });
       });
+      // A radio group opens with the highlight on its picked row, like the select's list.
+      const picked = host.querySelector<HTMLElement>('[rubyMenuItemRadio][data-checked]');
+      if (picked && !this.active()) this.active.set(picked);
     });
     this.destroyRef.onDestroy(() => {
       zone?.destroy();
@@ -485,13 +488,13 @@ export class RubyMenuItemCheckbox {
 })
 export class RubyMenuItemRadioGroup {}
 
-/** One choice in a `rubyMenuItemRadioGroup`. */
+/** One choice in a `rubyMenuItemRadioGroup`. The picked row shows its label in bold, and the highlight starts on it. */
 @Component({
   selector: '[rubyMenuItemRadio]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: NgpMenuItemRadio, inputs: ['ngpMenuItemRadioValue: value', 'ngpMenuItemRadioDisabled: disabled'] }],
   host: { class: 'ruby-menu-item ruby-menu-checkable' },
-  template: `<span class="ruby-menu-check ruby-menu-dot"></span><ng-content />`,
+  template: `<ng-content />`,
 })
 export class RubyMenuItemRadio {}
 
