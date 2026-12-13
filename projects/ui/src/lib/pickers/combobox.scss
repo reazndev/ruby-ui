@@ -1,5 +1,6 @@
 @use '../../../styles/interactions';
-// Combobox and multi-select fields. The field surface itself is ruby-field (a −1 pill).
+// Shared by free text, single selection and multiple selection.
+.ruby-autocomplete,
 .ruby-combobox,
 .ruby-multi-select {
   display: inline-block;

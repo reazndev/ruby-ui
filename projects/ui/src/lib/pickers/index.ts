@@ -3,6 +3,7 @@ export { type RubyPickOption, rankOptions } from './option';
 export * from './option-list';
 export * from './listbox';
 export * from './select';
+export * from './autocomplete';
 export * from './combobox';
 export * from './multi-select';
 export { type RangeSpan, rangeBandShape } from './range-band';

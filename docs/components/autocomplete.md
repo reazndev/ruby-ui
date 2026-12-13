@@ -1,0 +1,82 @@
+---
+name: Autocomplete
+group: Form controls
+classes: [RubyAutocomplete]
+selectors: [ruby-autocomplete]
+showcase: /autocomplete
+summary: Enter free text and optionally pick a suggestion. The field keeps values outside the list.
+layer: −1 tray, ground-level field
+related: [field, combobox, tag-input]
+---
+
+# Autocomplete
+
+## Use it when
+
+Use it for a city, job title or search term when suggestions save typing. If the user must pick an existing record, use [Combobox](combobox.md). For multiple free-text values, use [Tag input](tag-input.md).
+
+## Quick start
+
+```ts
+import { signal } from '@angular/core';
+import { RubyAutocomplete, rubySearch } from '@reazndev/ruby-ui';
+// imports: [RubyAutocomplete]
+
+city = signal('Lisbon');
+cities = ['Lisbon', 'London', 'Paris', 'Tokyo'];
+searchIcon = rubySearch;
+```
+
+```html
+<ruby-autocomplete
+  [options]="cities"
+  [(value)]="city"
+  [icon]="searchIcon"
+  aria-label="Destination city"
+  placeholder="City or custom destination"
+/>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ruby-autocomplete` | `disabled: boolean = false`<br>`options: readonly RubyAutocompleteOption[] = []`<br>`[(value)]: string = ''`<br>`placeholder: string = 'Type to search'`<br>`aria-label: string \| undefined = undefined`<br>`icon: RubyIconData \| null = null`<br>`loading: boolean = false`<br>`filter: boolean = true`<br>`openOnFocus: boolean = true`<br>`clearable: boolean = true`<br>`emptyText: string \| null = null`<br>`mark: 'none' \| 'check' = 'none'`<br>`(picked): RubyPickOption<string>`<br>`(submitted): string` |
+<!-- api:end -->
+
+## Suggestions
+
+Each `RubyAutocompleteOption` can be a string or a `RubyPickOption<string>`. Give each suggestion a unique value. Add an icon, hint or search keywords when they help someone find the right option.
+
+```ts
+commands = [
+  { value: 'deploy:production', label: 'deploy:production', hint: 'Release', keywords: ['ship'] },
+  { value: 'docs:generate', label: 'docs:generate', hint: 'API' },
+];
+```
+
+Typing `ship` finds `deploy:production`. Choosing it writes its value to the field and emits the full option through `(picked)`. Pressing Enter without a highlighted suggestion emits the typed string through `(submitted)`. You can bind `[(value)]` or use Angular forms.
+
+## Remote results
+
+Use `[filter]="false"` to preserve the server’s ranking. Set `loading` while you wait for results. The field stays editable.
+
+```html
+<ruby-autocomplete
+  [options]="results()"
+  [loading]="busy()"
+  [filter]="false"
+  [(value)]="query"
+  (submitted)="search($event)"
+  aria-label="Search"
+/>
+```
+
+## Accessibility and motion
+
+Give the input a label. The list opens on focus unless you set `[openOnFocus]="false"`. Use the arrow keys to highlight a suggestion and Enter to accept it. While you compose text with an input method editor, it handles these keys. Escape and Tab preserve the text. Clear empties the field and returns focus to it.
+
+Suggestions expand in a tray directly below the field. Only the tray changes height, so the input and its shadow stay in place. Leave room for up to five rows. Longer lists scroll inside the tray. When you pick a suggestion, the field updates immediately and the rows fade out at their current scroll position.
+
+The list closes when nothing matches. Set `emptyText` to show a message instead. Use `mark="check"` to identify an exact match.
