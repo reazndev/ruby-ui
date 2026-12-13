@@ -27,20 +27,16 @@ one joined to its panel, two light.
 ```ts
 import { RU_TABS } from '@reazndev/ruby-ui';
 // imports: [RU_TABS]
-
-tab = 'usage';
 ```
 
 ```html
-<ru-tabs [(value)]="tab">
+<ru-tabs value="usage">
   <ru-tab-list aria-label="Project">
     <button ruTab value="usage">Usage</button>
     <button ruTab value="readme">Readme</button>
-    <button ruTab value="diff">Changes</button>
   </ru-tab-list>
   <div ruTabPanel value="usage">…</div>
   <div ruTabPanel value="readme">…</div>
-  <div ruTabPanel value="diff">…</div>
 </ru-tabs>
 ```
 

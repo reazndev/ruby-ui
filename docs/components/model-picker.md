@@ -22,23 +22,14 @@ A quiet text trigger, "Deep" plus a small gauge that fills one bar per effort le
 ## Quick start
 
 ```ts
-import { RuModelPicker, RuPickOption } from '@reazndev/ruby-ui';
+import { RuModelPicker } from '@reazndev/ruby-ui';
 // imports: [RuModelPicker]
-
-models: RuPickOption[] = [
-  { value: 'swift', label: 'Swift', hint: 'Fast' },
-  { value: 'deep', label: 'Deep', hint: 'Balanced' },
-];
-efforts: RuPickOption[] = [
-  { value: 'low', label: 'Low' },
-  { value: 'high', label: 'High' },
-];
-model = signal('deep');
-effort = signal('high');
 ```
 
 ```html
-<ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+<ru-model-picker
+  [models]="[{ value: 'swift', label: 'Swift' }, { value: 'deep', label: 'Deep' }]"
+  [(model)]="model" />
 ```
 
 ## API

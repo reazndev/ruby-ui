@@ -28,21 +28,18 @@ buttons reads as one piece that stretches and splits with ease-out.
 ```ts
 import { RuFuse, RuLayer, RuShape } from '@reazndev/ruby-ui';
 // imports: [RuFuse, RuShape, RuLayer]
-// boxEls = viewChildren<ElementRef<HTMLElement>>('box') mapped to elements; boxOn = boolean[]
 ```
 
 ```html
 <div class="tray" ruShape ruLayer="-1">
   <ru-fuse [items]="boxEls()" [on]="boxOn()" />
-  @for (item of boxes(); track item.id) {
-    <button #box class="box" ruInteractive [attr.aria-pressed]="item.on" (click)="toggle(item.id)">
-      {{ item.label }}
-    </button>
-  }
+  <button #box class="box" ruInteractive (click)="toggle(0)">One</button>
+  <button #box class="box" ruInteractive (click)="toggle(1)">Two</button>
 </div>
 ```
 
-The tray needs `position: relative`. Each item needs `position: relative` too.
+`boxEls()` is the list of item elements and `boxOn()` says which are on. The tray needs `position: relative`.
+Each item needs `position: relative` too.
 
 ## API
 
@@ -70,6 +67,13 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 `items="tr.ru-table-row"` with `on="[data-selected]"`).
 
 ## Patterns
+
+```ts
+// The item elements and which are on, from the items' own refs
+boxes = viewChildren<ElementRef<HTMLElement>>('box');
+boxEls = computed(() => this.boxes().map((b) => b.nativeElement));
+boxOn = signal([false, false]);
+```
 
 ```html
 <!-- Toggle run, as the library toggle group uses it -->

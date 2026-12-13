@@ -25,18 +25,13 @@ trail (`ru-cursor-trail`) of photos or icon chips that drops behind the pointer.
 ## Quick start
 
 ```ts
-import { RuCursor, RuCursorTrail } from '@reazndev/ruby-ui';
-// imports: [RuCursor, RuCursorTrail]
+import { RuCursor } from '@reazndev/ruby-ui';
+// imports: [RuCursor]
 ```
 
 ```html
 <section ruCursor>
   <a href="/work" data-cursor-label="View">Ruby Labs</a>
-  <button ruButton variant="primary">Add</button>
-</section>
-
-<section class="hero" style="position: relative">
-  <ru-cursor-trail [images]="covers" />
 </section>
 ```
 

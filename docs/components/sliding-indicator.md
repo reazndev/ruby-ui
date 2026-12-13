@@ -27,21 +27,18 @@ tabs, nav rows and hover highlights.
 ```ts
 import { RuIndicator, RuLayer, RuShape } from '@reazndev/ruby-ui';
 // imports: [RuIndicator, RuShape, RuLayer]
-// in the class: buttons = viewChildren<ElementRef<HTMLElement>>('opt');
-//               active = computed(() => this.buttons()[this.selected()] ?? null);
 ```
 
 ```html
-<div class="track" ruShape ruLayer="-1" role="radiogroup">
-  <span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="control"></span>
-  @for (o of options; track o; let i = $index) {
-    <button #opt role="radio" [attr.aria-checked]="selected() === i" (click)="selected.set(i)">{{ o }}</button>
-  }
+<div class="track" ruShape ruLayer="-1">
+  <span class="thumb" [ruIndicator]="activeButton()" ruShape ruLayer="1" ruPaint="control"></span>
+  <button class="item" (click)="select(0)">One</button>
+  <button class="item" (click)="select(1)">Two</button>
 </div>
 ```
 
-The track needs `position: relative`. The items need `position: relative; z-index: 1` so they paint
-above the thumb.
+`activeButton()` is the element the thumb slides to. The track needs `position: relative`. The items need
+`position: relative; z-index: 1` so they paint above the thumb.
 
 ## API
 
@@ -66,6 +63,12 @@ Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
 | `primary` | A ruby thumb |
 
 ## Patterns
+
+```ts
+// The element the thumb slides to, from the items' own refs
+buttons = viewChildren<ElementRef<HTMLElement>>('opt');
+active = computed(() => this.buttons()[this.selected()] ?? null);
+```
 
 ```html
 <!-- Hover highlight in a tab bar: a second thumb follows the pointer -->

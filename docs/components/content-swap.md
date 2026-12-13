@@ -26,22 +26,14 @@ latest old content on screen, and it leaves from wherever it was in its own entr
 ## Quick start
 
 ```ts
-import { RuButton, RuContentSwap, RuIcon, ruCheck, ruCopy } from '@reazndev/ruby-ui';
-// imports: [RuButton, RuContentSwap, RuIcon]
-protected readonly ruCheck = ruCheck;
-protected readonly ruCopy = ruCopy;
+import { RuContentSwap } from '@reazndev/ruby-ui';
+// imports: [RuContentSwap]
 ```
 
 ```html
-<button ruButton variant="secondary" (click)="copy()">
-  <ru-content-swap [key]="copied()" [direction]="copied() ? 1 : -1">
-    @if (copied()) {
-      <ru-icon [icon]="ruCheck" /> Copied
-    } @else {
-      <ru-icon [icon]="ruCopy" /> Copy link
-    }
-  </ru-content-swap>
-</button>
+<ru-content-swap [key]="copied()">
+  @if (copied()) { Copied } @else { Copy link }
+</ru-content-swap>
 ```
 
 ## API

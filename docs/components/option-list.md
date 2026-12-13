@@ -24,30 +24,18 @@ are for a new picker.
 
 ## Quick start
 
-A custom select body. The primitive owns the keyboard and the active option; the list shows it and
-asks the primitive to activate what the pointer is over.
-
 ```ts
-import { RuOptionList, RuOptionContent, RuOptionEmpty, RuPickOption } from '@reazndev/ruby-ui';
+import { RuOptionList, RuOptionContent, RuOptionEmpty } from '@reazndev/ruby-ui';
 // imports: [RuOptionList, RuOptionContent, RuOptionEmpty]
-// plus NgpSelectOption from 'ng-primitives/select'; state = injectSelectState<T>() as in RuSelect
-
-activate(id: string) {
-  this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
-}
 ```
 
 ```html
-<ru-option-list [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
-  @for (o of options(); track o.value) {
-    <div class="ru-option" ngpSelectOption [ngpSelectOptionValue]="o.value">
-      <ru-option-content [option]="o" [selected]="o.value === value()" />
-    </div>
-  } @empty {
-    <ru-option-empty />
-  }
+<ru-option-list [active]="activeId()" (activate)="activate($event)">
+  <ru-option-content [option]="{ value: 'a', label: 'Option A' }" />
 </ru-option-list>
 ```
+
+Inside a select, the primitive owns the keyboard and the active option; see Patterns for the wiring.
 
 ## API
 
@@ -77,6 +65,14 @@ activate(id: string) {
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns
+
+```ts
+// Inside a select: the primitive owns the active option, the list asks it to move
+// plus NgpSelectOption from 'ng-primitives/select'; state = injectSelectState<T>() as in RuSelect
+activate(id: string) {
+  this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
+}
+```
 
 ```html
 <!-- A list in the page: quiet until the pointer or focus is in it -->

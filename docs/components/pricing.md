@@ -25,22 +25,14 @@ value when the period changes, and one tier can carry a badge cut into its top e
 ## Quick start
 
 ```ts
-import { RuPricing, RuPriceTier, RuPricingPeriod } from '@reazndev/ruby-ui';
+import { RuPricing } from '@reazndev/ruby-ui';
 // imports: [RuPricing]
-
-tiers: RuPriceTier[] = [
-  { name: 'Starter', monthly: 0, yearly: 0, features: ['Five projects'], cta: 'Start free' },
-  { name: 'Team', monthly: 24, yearly: 19, features: ['Unlimited projects', 'SSO'], cta: 'Start trial', badge: 'Popular' },
-];
-period = signal<RuPricingPeriod>('month');
 ```
 
 ```html
 <ru-pricing
   heading="Pick a plan"
-  [tiers]="tiers"
-  [(period)]="period"
-  yearlyNote="−20%"
+  [tiers]="[{ name: 'Team', monthly: 24, yearly: 19, features: ['Unlimited projects'], cta: 'Start trial' }]"
   (choose)="start($event)" />
 ```
 

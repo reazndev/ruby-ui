@@ -24,8 +24,8 @@ A 20px panel with header, body and footer slots. Put a `ruCardAction` button in 
 ## Quick start
 
 ```ts
-import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuCardAction, RuIconButton]
+import { RuCard } from '@reazndev/ruby-ui';
+// imports: [RuCard]
 ```
 
 ```html
@@ -33,12 +33,6 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
   <div ruCardHeader>Usage</div>
   <span>12,480 of 20,000 credits</span>
   <div ruCardFooter>Resets in 9 days</div>
-</ru-card>
-
-<ru-card>
-  <div ruCardHeader>Credits</div>
-  <span>12,480</span>
-  <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add credits"></button>
 </ru-card>
 ```
 

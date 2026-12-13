@@ -25,25 +25,13 @@ slides along a rail to it. Clicking a link scrolls to its heading.
 ## Quick start
 
 ```ts
-import { RuToc, RuTocItem } from '@reazndev/ruby-ui';
+import { RuToc } from '@reazndev/ruby-ui';
 // imports: [RuToc]
-
-readonly sections: RuTocItem[] = [
-  { id: 'intro', label: 'Introduction' },
-  { id: 'paint', label: 'Paint', level: 2 },
-];
 ```
 
 ```html
-<div class="doc">
-  <ru-toc [items]="sections" />
-  <article>
-    <h2 id="intro">Introduction</h2>
-    …
-    <h3 id="paint">Paint</h3>
-    …
-  </article>
-</div>
+<ru-toc [items]="[{ id: 'intro', label: 'Introduction' }]" />
+<h2 id="intro">Introduction</h2>
 ```
 
 ## API

@@ -25,24 +25,16 @@ drawer on phones, next to the main content.
 ## Quick start
 
 ```ts
-import { RU_SIDEBAR, RuIconButton, ruInbox, ruMenu } from '@reazndev/ruby-ui';
-// imports: [RU_SIDEBAR, RuIconButton]
-
-readonly ruInbox = ruInbox;
-readonly ruMenu = ruMenu;
-readonly collapsed = signal(false);
+import { RU_SIDEBAR } from '@reazndev/ruby-ui';
+// imports: [RU_SIDEBAR]
 ```
 
 ```html
-<ru-sidebar [(collapsed)]="collapsed" label="Workspace">
-  <span ruSidebarHeader>Acme</span>
+<ru-sidebar label="Workspace">
   <ru-sidebar-section>
-    <a ruSidebarItem href="/inbox" label="Inbox" [icon]="ruInbox" badge="4" active></a>
+    <a ruSidebarItem href="/inbox" label="Inbox" active></a>
   </ru-sidebar-section>
-  <div ruSidebarMain>
-    <button ruIconButton ruSidebarTrigger [icon]="ruMenu" aria-label="Open navigation"></button>
-    …
-  </div>
+  <div ruSidebarMain>…</div>
 </ru-sidebar>
 ```
 

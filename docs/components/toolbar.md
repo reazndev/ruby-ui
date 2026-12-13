@@ -27,23 +27,14 @@ value: pick one (alignment) or any number (marks).
 ## Quick start
 
 ```ts
-import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarGroup, RuToolbarItem, RuToolbarSeparator, RuToolbarToggle } from '@reazndev/ruby-ui';
-// imports: [RuToolbar, RuToolbarItem, RuToolbarSeparator, RuToolbarGroup, RuToolbarToggle, RuIconButton, RuToggleButton]
-// in the class: isBold = signal(false); align = signal(['left']); plus the icons (ruBold, ruAlignLeft, …)
+import { RuIconButton, RuToolbar, RuToolbarItem } from '@reazndev/ruby-ui';
+// imports: [RuToolbar, RuToolbarItem, RuIconButton]
 ```
 
 ```html
 <ru-toolbar aria-label="Format">
-  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
-  <button ruToggleButton ruToolbarItem iconOnly [icon]="italic" aria-label="Italic"></button>
-  <ru-toolbar-separator />
-  <ru-toolbar-group type="single" [(value)]="align" aria-label="Align">
-    <button ruToolbarToggle="left" iconOnly [icon]="alignLeft" aria-label="Align left"></button>
-    <button ruToolbarToggle="center" iconOnly [icon]="alignCenter" aria-label="Align center"></button>
-    <button ruToolbarToggle="right" iconOnly [icon]="alignRight" aria-label="Align right"></button>
-  </ru-toolbar-group>
-  <ru-toolbar-separator />
-  <button ruIconButton ruToolbarItem [icon]="link" aria-label="Link"></button>
+  <button ruIconButton ruToolbarItem [icon]="bold" aria-label="Bold"></button>
+  <button ruIconButton ruToolbarItem [icon]="italic" aria-label="Italic"></button>
 </ru-toolbar>
 ```
 

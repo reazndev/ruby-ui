@@ -27,26 +27,14 @@ changes and spins while loading.
 ## Quick start
 
 ```ts
-// app config: add once, next to provideRouter
-import { provideRuToaster } from '@reazndev/ruby-ui';
-
-providers: [provideRuToaster()]
-```
-
-```ts
-// in a component
 import { RuToaster } from '@reazndev/ruby-ui';
 
-private readonly toaster = inject(RuToaster);
-
-save(): void {
-  this.toaster.show({ title: 'Link copied', status: 'success' });
-}
+// once, in the app config: providers: [provideRuToaster()]
+toaster = inject(RuToaster);
 ```
 
 ```html
-<!-- static card, no stack -->
-<ru-toast-card status="success" heading="Link copied" />
+<button ruButton (click)="toaster.show({ title: 'Link copied', status: 'success' })">Copy</button>
 ```
 
 ## API

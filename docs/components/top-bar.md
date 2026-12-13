@@ -27,20 +27,14 @@ scrolls down, so the content gets the full screen.
 ## Quick start
 
 ```ts
-import { RuIconButton, RuTopBar, ruBell, ruSearch } from '@reazndev/ruby-ui';
-// imports: [RuTopBar, RuIconButton]
-
-readonly ruSearch = ruSearch;
-readonly ruBell = ruBell;
+import { RuTopBar } from '@reazndev/ruby-ui';
+// imports: [RuTopBar]
 ```
 
 ```html
 <div #scroller class="screen">
   <ru-top-bar [scrollTarget]="scroller">
     <nav aria-label="Main">…</nav>
-    <span class="grow"></span>
-    <button ruIconButton round [icon]="ruSearch" aria-label="Search"></button>
-    <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
   </ru-top-bar>
   …content…
 </div>

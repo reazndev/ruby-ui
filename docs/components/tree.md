@@ -25,23 +25,12 @@ selected node.
 ## Quick start
 
 ```ts
-import { signal } from '@angular/core';
-import { RuTree, RuTreeNode, ruFileText } from '@reazndev/ruby-ui';
+import { RuTree } from '@reazndev/ruby-ui';
 // imports: [RuTree]
 ```
 
 ```html
-<ru-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
-```
-
-```ts
-files: RuTreeNode[] = [
-  { label: 'src', open: true, children: [
-    { label: 'app.ts', meta: '2 KB' },
-    { label: 'README.md', icon: ruFileText },
-  ] },
-];
-file = signal<RuTreeNode | null>(null);
+<ru-tree [nodes]="[{ label: 'src', children: [{ label: 'app.ts' }] }]" aria-label="Files" />
 ```
 
 ## API

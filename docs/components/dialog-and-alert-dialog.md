@@ -27,19 +27,18 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 ## Quick start
 
 ```ts
-import { RU_DIALOG, RuButton, ruPencil } from '@reazndev/ruby-ui';
+import { RU_DIALOG, RuButton } from '@reazndev/ruby-ui';
 // imports: [RU_DIALOG, RuButton]
 ```
 
 ```html
-<button ruButton [icon]="pencil" [ruDialogTrigger]="rename">Rename</button>
+<button ruButton [ruDialogTrigger]="rename">Rename</button>
 
 <ng-template #rename>
   <ru-dialog>
     <h2 ruDialogTitle>Rename project</h2>
-    <p ruDialogDescription>The new name shows up for everyone on the team.</p>
     <footer ruDialogActions>
-      <button ruButton variant="ghost" ruDialogClose>Cancel</button>
+      <button ruButton ruDialogClose>Cancel</button>
       <button ruButton variant="primary" ruDialogClose>Save</button>
     </footer>
   </ru-dialog>

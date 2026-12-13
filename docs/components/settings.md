@@ -23,20 +23,14 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
-import { RuSettingsRow, RuSettingsSection, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
-// imports: [RuSettingsSection, RuSettingsRow, RuSwitch, RuSegmented, RuToggle]
+import { RuSettingsRow, RuSettingsSection, RuSwitch } from '@reazndev/ruby-ui';
+// imports: [RuSettingsSection, RuSettingsRow, RuSwitch]
 ```
 
 ```html
-<ru-settings-section heading="Notifications" description="Where we reach you.">
+<ru-settings-section heading="Notifications">
   <ru-settings-row label="Email" description="A daily digest.">
     <ru-switch [(checked)]="mail" />
-  </ru-settings-row>
-  <ru-settings-row label="Density">
-    <ru-segmented [(value)]="density" aria-label="Density">
-      <button ruToggle="compact">Compact</button>
-      <button ruToggle="comfy">Comfy</button>
-    </ru-segmented>
   </ru-settings-row>
 </ru-settings-section>
 ```

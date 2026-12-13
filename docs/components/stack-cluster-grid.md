@@ -31,16 +31,8 @@ import { RuStack, RuCluster, RuGrid } from '@reazndev/ruby-ui';
 ```
 
 ```html
-<ru-stack gap="5">
-  <h2>Account</h2>
-  <p>Plan, seats and invoices.</p>
-</ru-stack>
-
-<ru-cluster gap="2">
-  <span>Design</span>
-  <span>Motion</span>
-</ru-cluster>
-
+<ru-stack gap="5">…</ru-stack>
+<ru-cluster gap="2">…</ru-cluster>
 <ru-grid min="220px" gap="4">…</ru-grid>
 ```
 
