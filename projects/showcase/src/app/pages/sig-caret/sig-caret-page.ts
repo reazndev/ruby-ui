@@ -22,6 +22,17 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
         }
       </sc-section>
 
+      <sc-section title="Large size">
+        <label
+          class="sig-field sized"
+          rubyShape
+          rubyLayer="-1"
+          style="--size: 48px">
+          <ruby-icon [icon]="rubyAtSign" />
+          <input rubySmoothCaret value="smooth caret" aria-label="Size 48" />
+        </label>
+      </sc-section>
+
       <sc-section title="Accent caret">
         <label
           class="sig-field sized"
@@ -99,7 +110,7 @@ export class SigCaretPage {
   protected readonly rubySearch = rubySearch;
   protected readonly rubyAtSign = rubyAtSign;
   protected readonly rubyLock = rubyLock;
-  protected readonly sizes = [15, 24, 48];
+  protected readonly sizes = [15, 24];
   protected readonly disabled = signal(false);
   protected readonly readOnly = signal(false);
 }

@@ -89,7 +89,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
       </sc-section>
     </sc-page>
   `,
-  styles: [FIELD_STYLES, `.ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }`],
+  styles: [FIELD_STYLES, `.states { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }`],
 })
 export class FieldPasswordPage {
   protected readonly pw = signal('Ruby2026');

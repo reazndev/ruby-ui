@@ -4,6 +4,7 @@ import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
+  RubyIconData,
   rubyAtSign,
   rubyCopy,
   rubyFolder,
@@ -20,6 +21,17 @@ const badEmail = () => {
   control.markAsTouched();
   return control;
 };
+
+interface InputState {
+  cap: string;
+  label: string;
+  value?: string;
+  placeholder?: string;
+  icon?: RubyIconData;
+  button?: RubyIconData;
+  readonly?: boolean;
+  disabled?: boolean;
+}
 
 @Component({
   selector: 'sc-field-input-page',
@@ -50,59 +62,63 @@ const badEmail = () => {
       </sc-versions>
 
       @for (v of variants; track v.variant) {
-        <sc-section [title]="v.title">
-          <div class="states">
-            @for (s of states; track s.cap) {
-              <div class="state">
-                <span class="cap">{{ s.cap }}</span>
-                <ruby-form-field>
-                  @if (v.variant === 'well') {
-                    <label rubyLabel class="sr">{{ s.label }}</label>
-                  }
-                  <ruby-field [variant]="v.variant">
-                    @if (s.icon) {
-                      <ruby-icon [icon]="s.icon" />
+        @for (g of groups; track g.title) {
+          <sc-section [title]="v.title + ': ' + g.title">
+            <div class="states">
+              @for (s of g.states; track s.cap) {
+                <div class="state">
+                  <span class="cap">{{ s.cap }}</span>
+                  <ruby-form-field>
+                    @if (v.variant === 'well') {
+                      <label rubyLabel class="sr">{{ s.label }}</label>
                     }
-                    @if (v.variant === 'floating') {
-                      <label rubyLabel>{{ s.label }}</label>
+                    <ruby-field [variant]="v.variant">
+                      @if (s.icon) {
+                        <ruby-icon [icon]="s.icon" />
+                      }
+                      @if (v.variant === 'floating') {
+                        <label rubyLabel>{{ s.label }}</label>
+                      }
+                      <input
+                        rubyInput
+                        [value]="s.value ?? ''"
+                        [placeholder]="s.placeholder ?? ''"
+                        [readOnly]="!!s.readonly"
+                        [disabled]="!!s.disabled" />
+                      @if (s.button) {
+                        <button
+                          rubyIconButton
+                          size="sm"
+                          round
+                          variant="ghost"
+                          [icon]="s.button"
+                          [aria-label]="'Clear ' + s.label"></button>
+                      }
+                    </ruby-field>
+                  </ruby-form-field>
+                </div>
+              }
+              @if (g.error) {
+                <div class="state">
+                  <span class="cap">Error</span>
+                  <ruby-form-field>
+                    @if (v.variant === 'well') {
+                      <label rubyLabel class="sr">Email</label>
                     }
-                    <input
-                      rubyInput
-                      [value]="s.value ?? ''"
-                      [placeholder]="s.placeholder ?? ''"
-                      [readOnly]="!!s.readonly"
-                      [disabled]="!!s.disabled" />
-                    @if (s.button) {
-                      <button
-                        rubyIconButton
-                        size="sm"
-                        round
-                        variant="ghost"
-                        [icon]="s.button"
-                        [aria-label]="'Clear ' + s.label"></button>
-                    }
-                  </ruby-field>
-                </ruby-form-field>
-              </div>
-            }
-            <div class="state">
-              <span class="cap">Error</span>
-              <ruby-form-field>
-                @if (v.variant === 'well') {
-                  <label rubyLabel class="sr">Email</label>
-                }
-                <ruby-field [variant]="v.variant">
-                  <ruby-icon [icon]="rubyAtSign" />
-                  @if (v.variant === 'floating') {
-                    <label rubyLabel>Email</label>
-                  }
-                  <input rubyInput [formControl]="v.error" />
-                </ruby-field>
-                <p rubyError="email">Not an email address.</p>
-              </ruby-form-field>
+                    <ruby-field [variant]="v.variant">
+                      <ruby-icon [icon]="rubyAtSign" />
+                      @if (v.variant === 'floating') {
+                        <label rubyLabel>Email</label>
+                      }
+                      <input rubyInput [formControl]="v.error" />
+                    </ruby-field>
+                    <p rubyError="email">Not an email address.</p>
+                  </ruby-form-field>
+                </div>
+              }
             </div>
-          </div>
-        </sc-section>
+          </sc-section>
+        }
       }
 
       <sc-section title="Trailing slot">
@@ -165,18 +181,34 @@ export class FieldInputPage {
   protected readonly disabled = signal(false);
 
   protected readonly variants: { title: string; variant: RubyFieldVariant; error: FormControl<string | null> }[] = [
-    { title: 'Recessed well: states', variant: 'well', error: badEmail() },
-    { title: 'Floating label: states', variant: 'floating', error: badEmail() },
+    { title: 'Recessed well', variant: 'well', error: badEmail() },
+    { title: 'Floating label', variant: 'floating', error: badEmail() },
   ];
-  protected readonly states = [
-    { cap: 'Empty', label: 'Name', placeholder: OWNER.name },
-    { cap: 'Filled', label: 'Name', value: OWNER.name },
-    { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: rubyLink, button: rubyCopy, readonly: true },
-    { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: rubyX },
-    { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: rubyMail, button: rubyX },
-    { cap: 'Long value', label: 'Address', value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States', button: rubyX },
-    { cap: 'Read only', label: 'Workspace ID', value: 'ws_9f3k2', readonly: true },
-    { cap: 'Disabled', label: 'Workspace', value: 'ruby-labs', disabled: true },
+  protected readonly groups: { title: string; error?: boolean; states: InputState[] }[] = [
+    {
+      title: 'content',
+      states: [
+        { cap: 'Empty', label: 'Name', placeholder: OWNER.name },
+        { cap: 'Filled', label: 'Name', value: OWNER.name },
+        { cap: 'Long value', label: 'Address', value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States', button: rubyX },
+      ],
+    },
+    {
+      title: 'icon and button',
+      states: [
+        { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: rubyLink, button: rubyCopy, readonly: true },
+        { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: rubyX },
+        { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: rubyMail, button: rubyX },
+      ],
+    },
+    {
+      title: 'status',
+      error: true,
+      states: [
+        { cap: 'Read only', label: 'Workspace ID', value: 'ws_9f3k2', readonly: true },
+        { cap: 'Disabled', label: 'Workspace', value: 'ruby-labs', disabled: true },
+      ],
+    },
   ];
   protected readonly rubyFolder = rubyFolder;
   protected readonly rubyMail = rubyMail;

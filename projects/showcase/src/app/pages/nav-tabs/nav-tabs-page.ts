@@ -26,9 +26,8 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
         </ruby-tabs>
       </sc-section>
       <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ruby-tabs [variant]="v.variant" value="csv">
+        <sc-version name="Joined" label="well (default)">
+            <ruby-tabs variant="well" value="csv">
               <ruby-tab-list aria-label="Files">
                 <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
                 <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
@@ -38,9 +37,34 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
               <div rubyTabPanel value="readme"><sc-nav-readme /></div>
               <div rubyTabPanel value="csv"><sc-nav-usage /></div>
             </ruby-tabs>
-          </sc-version>
-        }
+        </sc-version>
       </sc-versions>
+
+      <sc-section title="With tray">
+        <ruby-tabs variant="pill" value="csv">
+              <ruby-tab-list aria-label="Files">
+                <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
+                <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
+                <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
+              </ruby-tab-list>
+              <div rubyTabPanel value="diff"><sc-nav-diff /></div>
+              <div rubyTabPanel value="readme"><sc-nav-readme /></div>
+              <div rubyTabPanel value="csv"><sc-nav-usage /></div>
+            </ruby-tabs>
+      </sc-section>
+
+      <sc-section title="Without tray">
+        <ruby-tabs variant="ghost" value="csv">
+              <ruby-tab-list aria-label="Files">
+                <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
+                <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
+                <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
+              </ruby-tab-list>
+              <div rubyTabPanel value="diff"><sc-nav-diff /></div>
+              <div rubyTabPanel value="readme"><sc-nav-readme /></div>
+              <div rubyTabPanel value="csv"><sc-nav-usage /></div>
+            </ruby-tabs>
+      </sc-section>
 
       <sc-section title="Scrollable tabs">
         <div class="box">
@@ -139,11 +163,6 @@ export class NavTabsPage {
   protected scrollTab = 'readme';
   protected fillTab = 'readme';
   protected readonly variantOptions = pickOptions<RubyTabsVariant>(['well', 'pill', 'ghost']);
-  protected readonly versions: { name: string; label: string; variant: RubyTabsVariant }[] = [
-    { name: 'Joined', label: 'well (default)', variant: 'well' },
-    { name: 'Pill', label: 'With tray', variant: 'pill' },
-    { name: 'Ghost', label: 'Without tray', variant: 'ghost' },
-  ];
   protected readonly manyTabs = [
     { value: 'a', label: 'A', note: 'Single-letter tab at the left edge.', disabled: false },
     { value: 'readme', label: 'README.md', note: 'Medium width tab.', disabled: false },

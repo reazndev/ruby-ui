@@ -22,29 +22,30 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
             [color]="heat"
             label="A spinning ring" />
         </sc-version>
-        <sc-version name="Wave loader" label='pattern="wave"'>
-          <div class="loaders">
-            <ruby-ascii-art
-              class="wave lg"
-              pattern="wave"
-              cell="14"
-              color="--ruby-900"
-              label="Loading" />
-            <ruby-ascii-art
-              class="wave md"
-              pattern="wave"
-              cell="12"
-              color="--fg-2"
-              label="Loading" />
-            <span class="inline"><ruby-ascii-art
-              class="wave sm"
-              pattern="wave"
-              cell="10"
-              color="--fg-3"
-              label="Loading" />Syncing</span>
-          </div>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Wave loader">
+        <div class="loaders">
+          <ruby-ascii-art
+            class="wave lg"
+            pattern="wave"
+            cell="14"
+            color="--ruby-900"
+            label="Loading" />
+          <ruby-ascii-art
+            class="wave md"
+            pattern="wave"
+            cell="12"
+            color="--fg-2"
+            label="Loading" />
+          <span class="inline"><ruby-ascii-art
+            class="wave sm"
+            pattern="wave"
+            cell="10"
+            color="--fg-3"
+            label="Loading" />Syncing</span>
+        </div>
+      </sc-section>
 
       <sc-section title="Colors">
         <div class="px-grid">

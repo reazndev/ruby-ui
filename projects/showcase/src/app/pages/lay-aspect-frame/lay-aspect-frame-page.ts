@@ -62,8 +62,8 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
     `
       .demo { max-width: 320px; }
       .act { display: grid; border-radius: 50%; }
-      .ratios { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; width: 100%; }
-      .ratios .demo { max-width: 200px; }
+      .ratios { display: flex; align-items: flex-start; gap: 16px; width: 100%; }
+      .ratios .demo { flex: 1 1 0; min-width: 0; max-width: 200px; }
     `,
   ],
 })

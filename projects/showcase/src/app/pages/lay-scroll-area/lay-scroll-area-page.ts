@@ -25,16 +25,30 @@ const ROWS = [
 
     <sc-page title="Scroll area" lede="The thumb shows while you scroll; edges fade where there is more.">
       <sc-versions>
-        @for (v of versions; track v.edge) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ruby-card class="demo box">
-              <ruby-scroll-area class="area" [edge]="v.edge">
-                <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
-              </ruby-scroll-area>
-            </ruby-card>
-          </sc-version>
-        }
+        <sc-version name="Edge fade" label="default">
+          <ruby-card class="demo box">
+            <ruby-scroll-area class="area">
+              <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+            </ruby-scroll-area>
+          </ruby-card>
+        </sc-version>
       </sc-versions>
+
+      <sc-section title="Blur edge">
+        <ruby-card class="demo box">
+          <ruby-scroll-area class="area" edge="blur">
+            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+          </ruby-scroll-area>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Plain">
+        <ruby-card class="demo box">
+          <ruby-scroll-area class="area" edge="none">
+            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+          </ruby-scroll-area>
+        </ruby-card>
+      </sc-section>
 
       <sc-section title="On every layer">
         <div class="layers">
@@ -106,11 +120,6 @@ const ROWS = [
   ],
 })
 export class LayScrollAreaPage {
-  protected readonly versions: { name: string; label: string; edge: RubyScrollEdge }[] = [
-    { name: 'Edge fade', label: 'default', edge: 'fade' },
-    { name: 'Blur edge', label: 'edge="blur"', edge: 'blur' },
-    { name: 'Plain', label: 'edge="none"', edge: 'none' },
-  ];
   protected readonly layers = [
     { n: -2, name: 'Well' },
     { n: -1, name: 'Card' },

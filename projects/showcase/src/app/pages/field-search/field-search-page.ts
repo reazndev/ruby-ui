@@ -50,19 +50,21 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
               <button rubySearchClear></button>
             </ruby-field>
           </div>
-          <div class="state">
-            <span class="cap">Disabled</span>
-            <ruby-field rubySearch>
-              <ruby-icon [icon]="rubySearch" />
-              <input
-                rubyInput
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-                disabled />
-              <ruby-kbd keys="mod+k" />
-            </ruby-field>
-          </div>
+        </div>
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <div class="col">
+          <ruby-field rubySearch>
+            <ruby-icon [icon]="rubySearch" />
+            <input
+              rubyInput
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+              disabled />
+            <ruby-kbd keys="mod+k" />
+          </ruby-field>
         </div>
       </sc-section>
 

@@ -60,24 +60,71 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Corner action">
-        <div class="corner-cards">
-          @for (c of corners; track c) {
-            <ruby-card class="live" [notch]="c">
-              <div rubyCardHeader>{{ c }}</div>
-              <ruby-sliding-number class="num" [value]="credits()" />
-              <span class="s">Resets in 9 days</span>
-              <button
-                rubyCardAction
-                rubyIconButton
-                round
-                variant="secondary"
-                size="lg"
-                [icon]="rubyPlus"
-                aria-label="Add 250 credits"
-                (click)="addCredits()"></button>
-            </ruby-card>
-          }
-        </div>
+        <ruby-card class="live" notch="top-right">
+          <div rubyCardHeader>top-right</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Top left corner">
+        <ruby-card class="live" notch="top-left">
+          <div rubyCardHeader>top-left</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Bottom left corner">
+        <ruby-card class="live" notch="bottom-left">
+          <div rubyCardHeader>bottom-left</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Bottom right corner">
+        <ruby-card class="live" notch="bottom-right">
+          <div rubyCardHeader>bottom-right</div>
+          <ruby-sliding-number class="num" [value]="credits()" />
+          <span class="s">Resets in 9 days</span>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            size="lg"
+            [icon]="rubyPlus"
+            aria-label="Add 250 credits"
+            (click)="addCredits()"></button>
+        </ruby-card>
       </sc-section>
 
       <sc-section title="Notch sizes">
@@ -94,6 +141,20 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
               aria-label="Add"></button>
           </ruby-card>
         }
+      </sc-section>
+
+      <sc-section title="Wide notch">
+        <ruby-card [style.width.px]="wide.w" [style.height.px]="wide.h">
+          <div rubyCardHeader>{{ wide.w }} × {{ wide.h }}</div>
+          <button
+            rubyCardAction
+            rubyIconButton
+            round
+            variant="secondary"
+            [size]="wide.btn"
+            [icon]="rubyPlus"
+            aria-label="Add"></button>
+        </ruby-card>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layer: layer(), interactive: interactive(), loading: loading(), corner: corner() }">
@@ -141,7 +202,6 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       .meta { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; color: var(--fg-2); font-size: 12px; font-variant-numeric: tabular-nums; }
       .well { display: grid; gap: 2px; padding: 14px 16px; }
       .big { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-      .corner-cards { display: flex; flex-wrap: wrap; gap: 16px; width: 100%; }
       .live { width: 260px; max-width: 100%; }
       .num { font-size: 30px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
       .link { width: min(100%, 300px); }
@@ -155,8 +215,8 @@ export class LayCardPage {
     { w: 120, h: 80, btn: 'sm' as const },
     { w: 180, h: 110, btn: 'md' as const },
     { w: 260, h: 150, btn: 'lg' as const },
-    { w: 360, h: 96, btn: 'md' as const },
   ];
+  protected readonly wide = { w: 360, h: 96, btn: 'md' as const };
   protected readonly cornerOptions = pickOptions<RubyCorner>(this.corners);
   protected readonly layerOptions: RubyPickOption<-1 | 0>[] = [{ value: -1, label: 'Recessed' }, { value: 0, label: 'Ground' }];
   protected readonly corner = signal<RubyCorner>('top-right');

@@ -22,17 +22,19 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table" lede="Sort, select, scroll.">
-      <sc-versions class="wide">
+      <sc-versions>
         <sc-version name="Lines on ground" label='look="lines", default'>
           <ng-container *ngTemplateOutlet="lookTable; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
         </sc-version>
-        <sc-version name="Panel" label='look="panel"'>
-          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
-        </sc-version>
-        <sc-version name="Dense pills" label='look="pills"'>
-          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'pills', density: 'compact', narrow: 'scroll', sel: pickedC, sort: sortC }" />
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Panel">
+        <ng-container *ngTemplateOutlet="lookTable; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
+      </sc-section>
+
+      <sc-section title="Dense pills">
+        <ng-container *ngTemplateOutlet="lookTable; context: { look: 'pills', density: 'compact', narrow: 'scroll', sel: pickedC, sort: sortC }" />
+      </sc-section>
 
       <sc-section title="Empty">
         <ruby-table class="demo" [data]="[]" [columns]="columns" />
@@ -117,7 +119,6 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     </ng-template>
   `,
   styles: `
-    sc-versions.wide { grid-template-columns: 1fr; }
     .demo { width: 100%; }
     .tall { --table-max-h: 300px; }
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); }

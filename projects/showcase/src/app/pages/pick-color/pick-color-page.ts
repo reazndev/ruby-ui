@@ -20,10 +20,11 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
         <sc-version name="inline" label="Inline card">
           <ruby-color-picker look="inline" [(value)]="inline" />
         </sc-version>
-        <sc-version name="swatches" label="Swatches first">
-          <ruby-color-picker look="swatches" [(value)]="swatches" />
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Swatches first">
+        <ruby-color-picker look="swatches" [(value)]="swatches" />
+      </sc-section>
 
       <sc-section title="Brand swatches">
         <ruby-color-picker [swatches]="brandSwatches" [(value)]="brand" />

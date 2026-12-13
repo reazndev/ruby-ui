@@ -31,13 +31,14 @@ const today = new Date();
             <p class="note">{{ b() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
-        <sc-version name="segments" label="Typed segments">
-          <div class="col">
-            <ruby-date-picker look="segments" [(date)]="c" aria-label="Due date" />
-            <p class="note">{{ (c() | date: 'mediumDate') ?? '—' }}</p>
-          </div>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Typed segments">
+        <div class="col">
+          <ruby-date-picker look="segments" [(date)]="c" aria-label="Due date" />
+          <p class="note">{{ (c() | date: 'mediumDate') ?? '—' }}</p>
+        </div>
+      </sc-section>
 
       <sc-section title="Week starts on Sunday">
         <ruby-date-picker

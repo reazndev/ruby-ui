@@ -53,27 +53,28 @@ const PALETTES = [
             </span>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Blue-noise video" label='rubyDither="blue-noise" trigger="none"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure
-              class="px-media"
-              rubyDither="blue-noise"
-              trigger="none"
-              [palette]="twoTone">
-              <video
-                [src]="demo.loop"
-                autoplay
-                [muted]="true"
-                loop
-                playsinline
-                aria-label="Drifting light blobs"></video>
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
       </sc-versions>
 
+      <sc-section title="Blue-noise video">
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            rubyDither="blue-noise"
+            trigger="none"
+            [palette]="twoTone">
+            <video
+              [src]="demo.loop"
+              autoplay
+              [muted]="true"
+              loop
+              playsinline
+              aria-label="Drifting light blobs"></video>
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
       <sc-section title="Algorithms">
-        <div class="px-grid">
+        <div class="px-grid algorithms">
           @for (a of algorithms; track a) {
             <div>
               <ruby-aspect-frame ratio="3/2">
@@ -184,6 +185,9 @@ const PALETTES = [
     </sc-page>
   `,
   styleUrl: '../pixel-shared/pixel.scss',
+  styles: `
+    .algorithms { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  `,
 })
 export class PixelDitherPage {
   protected readonly demo = DEMO;

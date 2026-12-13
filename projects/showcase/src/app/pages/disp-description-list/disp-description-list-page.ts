@@ -33,25 +33,27 @@ const PAIRS: Pair[] = [
             }
           </ruby-description-list>
         </sc-version>
-        <sc-version name="none" label="Rows in card">
-          <ruby-card class="demo">
-            <ruby-description-list surface="none">
-              @for (p of pairs; track p.k) {
-                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
-              }
-            </ruby-description-list>
-          </ruby-card>
-        </sc-version>
-        <sc-version name="tiles" label="Tiles">
-          <ruby-card class="demo">
-            <ruby-description-list layout="tiles" surface="none">
-              @for (p of pairs; track p.k) {
-                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
-              }
-            </ruby-description-list>
-          </ruby-card>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Rows in card">
+        <ruby-card class="demo">
+          <ruby-description-list surface="none">
+            @for (p of pairs; track p.k) {
+              <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+            }
+          </ruby-description-list>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Tiles">
+        <ruby-card class="demo">
+          <ruby-description-list layout="tiles" surface="none">
+            @for (p of pairs; track p.k) {
+              <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+            }
+          </ruby-description-list>
+        </ruby-card>
+      </sc-section>
 
       <sc-section title="Loading">
         <ruby-description-list class="demo" [rubySkeleton]="true">

@@ -206,7 +206,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
     </sc-page>
   `,
   styles: `
-    .grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+    .grid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .card { display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; min-width: 0; }
     .wide { width: 100%; max-width: 720px; }
     .title { color: var(--fg-2); font-size: 13px; }

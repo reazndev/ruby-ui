@@ -49,26 +49,27 @@ const BLOCKS = ' .·:░▒▓█';
             </span>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Ruby video" label='trigger="hover" color="--ruby-900"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure
-              class="px-media"
-              [rubyAscii]="blocks"
-              trigger="hover"
-              color="--ruby-900"
-              cell="8"
-              [pointer]="false">
-              <video
-                [src]="demo.loop"
-                autoplay
-                [muted]="true"
-                loop
-                playsinline
-                aria-label="Drifting light blobs"></video>
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Ruby video">
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            [rubyAscii]="blocks"
+            trigger="hover"
+            color="--ruby-900"
+            cell="8"
+            [pointer]="false">
+            <video
+              [src]="demo.loop"
+              autoplay
+              [muted]="true"
+              loop
+              playsinline
+              aria-label="Drifting light blobs"></video>
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
 
       <sc-section title="Colors">
         <div class="px-grid">

@@ -60,10 +60,31 @@ const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
 
       <sc-section title="Statuses">
         <div class="grid">
-          @for (s of statuses; track s.title) {
-            <ruby-toast-card [status]="s.status!" [heading]="s.title" />
-          }
+          <ruby-toast-card status="success" heading="Link copied" />
+          <ruby-toast-card status="warning" heading="Credits are running low" />
         </div>
+      </sc-section>
+
+      <sc-section title="Info">
+        <ruby-toast-card status="info" heading="Pulled 3 changes from origin" />
+      </sc-section>
+
+      <sc-section title="Danger">
+        <ruby-toast-card status="danger" heading="Can’t save while offline" />
+      </sc-section>
+
+      <sc-section title="Loading">
+        <ruby-toast-card status="loading" heading="Publishing" />
+      </sc-section>
+
+      <sc-section title="Neutral">
+        <ruby-toast-card status="neutral" heading="Block deleted" />
+      </sc-section>
+
+      <sc-section title="Long title">
+        <ruby-toast-card
+          status="warning"
+          heading="Export finished, but 3 of 1,204 rows were skipped because their dates could not be read" />
       </sc-section>
 
       <sc-section title="With action and dismiss">
@@ -74,12 +95,15 @@ const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
             heading="Can’t save while offline"
             actionLabel="Retry"
             closable />
-          <ruby-toast-card
-            status="success"
-            heading="Your CV is live"
-            actionLabel="Open"
-            closable />
         </div>
+      </sc-section>
+
+      <sc-section title="Success with action">
+        <ruby-toast-card
+          status="success"
+          heading="Your CV is live"
+          actionLabel="Open"
+          closable />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ status: status(), closable: closable() }">
@@ -112,15 +136,6 @@ export class FbToastPage {
   protected readonly statusOptions = pickOptions(['success', 'warning', 'info', 'danger', 'loading', 'neutral'] as const);
   protected readonly durations = [2000, 4000, 10000];
   protected readonly statusOrder: RubyToastStatus[] = ['success', 'warning', 'info', 'danger', 'neutral'];
-  protected readonly statuses: RubyToastData[] = [
-    SAMPLES.success,
-    SAMPLES.warning,
-    SAMPLES.info,
-    SAMPLES.danger,
-    SAMPLES.loading,
-    SAMPLES.neutral,
-    { title: 'Export finished, but 3 of 1,204 rows were skipped because their dates could not be read', status: 'warning' },
-  ];
 
   protected show(withAction = false, duration = 4000, placement: RubyToastPlacement = 'bottom-end'): void {
     const pick = this.statusOrder[this.count++ % this.statusOrder.length];

@@ -12,7 +12,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Call to action" lede="The closing band of a page: one heading, one line, one primary action.">
-      <sc-versions class="stack">
+      <sc-versions>
         <sc-version name="well" label="Recessed band, default">
           <ruby-cta-band class="wide" heading="Start building today" lede="Free while you try it. No card needed.">
             <a
@@ -23,21 +23,22 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
               [iconEnd]="arrow">Get started</a>
           </ruby-cta-band>
         </sc-version>
-        <sc-version name="ruby" label="Ruby band">
-          <ruby-cta-band
-            class="wide"
-            look="ruby"
-            heading="Start building today"
-            lede="Free while you try it. No card needed.">
-            <a
-              rubyButton
-              variant="secondary"
-              size="lg"
-              href="#"
-              [iconEnd]="arrow">Get started</a>
-          </ruby-cta-band>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Ruby band">
+        <ruby-cta-band
+          class="wide"
+          look="ruby"
+          heading="Start building today"
+          lede="Free while you try it. No card needed.">
+          <a
+            rubyButton
+            variant="secondary"
+            size="lg"
+            href="#"
+            [iconEnd]="arrow">Get started</a>
+        </ruby-cta-band>
+      </sc-section>
 
       <sc-section title="Aside">
         <ruby-cta-band
@@ -105,7 +106,6 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
     </sc-page>
   `,
   styles: `
-    .stack { grid-template-columns: minmax(0, 1fr); }
     .wide { width: 100%; }
   `,
 })

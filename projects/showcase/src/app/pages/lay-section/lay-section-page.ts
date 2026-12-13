@@ -12,22 +12,23 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Section" lede="Heading, one line and content. Type and spacing only.">
-      <sc-versions class="wide">
+      <sc-versions>
         <sc-version name="Stacked" label="default">
           <ruby-section class="demo-wide" heading="Billing" description="Plan, seats and invoices.">
             <ng-container *ngTemplateOutlet="body" />
           </ruby-section>
         </sc-version>
-        <sc-version name="Aside" label='layout="aside"'>
-          <ruby-section
-            class="demo-wide"
-            layout="aside"
-            heading="Billing"
-            description="Plan, seats and invoices.">
-            <ng-container *ngTemplateOutlet="body" />
-          </ruby-section>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Aside">
+        <ruby-section
+          class="demo-wide"
+          layout="aside"
+          heading="Billing"
+          description="Plan, seats and invoices.">
+          <ng-container *ngTemplateOutlet="body" />
+        </ruby-section>
+      </sc-section>
 
       <sc-section title="Group size">
         <ruby-section
@@ -78,7 +79,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </ruby-card>
     </ng-template>
   `,
-  styles: [LAY_STYLES, `.wide { grid-template-columns: minmax(0, 1fr); }`],
+  styles: [LAY_STYLES],
 })
 export class LaySectionPage {
   protected readonly layout = signal<'stacked' | 'aside'>('stacked');

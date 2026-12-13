@@ -42,22 +42,23 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
             </figure>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Dunes" label='wind="20" sway="0.6"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure
-              class="px-media"
-              rubyLivingAscii
-              wind="20"
-              sway="0.6">
-              <img
-                [src]="demo.dunes"
-                alt="Dunes under a low sun"
-                width="960"
-                height="640" />
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Dunes">
+        <ruby-aspect-frame ratio="3/2">
+          <figure
+            class="px-media"
+            rubyLivingAscii
+            wind="20"
+            sway="0.6">
+            <img
+              [src]="demo.dunes"
+              alt="Dunes under a low sun"
+              width="960"
+              height="640" />
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
 
       <sc-section title="Wind">
         <div class="px-grid">

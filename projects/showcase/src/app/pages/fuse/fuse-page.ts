@@ -138,8 +138,17 @@ export class FuseDemo {
     <sc-page title="Fuse" lede="Adjacent selections join into one shape.">
       <sc-section title="Paints">
         <sc-fuse-demo paint="control" />
+      </sc-section>
+
+      <sc-section title="Float paint">
         <sc-fuse-demo paint="float" />
+      </sc-section>
+
+      <sc-section title="Primary paint">
         <sc-fuse-demo paint="primary" />
+      </sc-section>
+
+      <sc-section title="Tint paint">
         <sc-fuse-demo paint="tint" />
       </sc-section>
 

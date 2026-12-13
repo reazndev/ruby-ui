@@ -32,25 +32,26 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             </ruby-number-field>
           </ruby-form-field>
         </sc-version>
-        <sc-version name="end" label="Fused at the end">
-          <ruby-form-field class="col">
-            <label rubyLabel>Opacity</label>
-            <ruby-number-field
-              buttons="end"
-              [(value)]="opacity"
-              [min]="0"
-              [max]="100">
-              <span class="unit">%</span>
-            </ruby-number-field>
-          </ruby-form-field>
-        </sc-version>
       </sc-versions>
 
-      @for (b of placements; track b) {
-        <sc-section [title]="'States, buttons=' + b">
-          <div class="states">
+      <sc-section title="Fused at the end">
+        <ruby-form-field class="col">
+          <label rubyLabel>Opacity</label>
+          <ruby-number-field
+            buttons="end"
+            [(value)]="opacity"
+            [min]="0"
+            [max]="100">
+            <span class="unit">%</span>
+          </ruby-number-field>
+        </ruby-form-field>
+      </sc-section>
+
+      <sc-section title="Currency, step 0.5">
+        <div class="states">
+          @for (b of placements; track b) {
             <div class="state">
-              <span class="cap">Currency, step 0.5</span>
+              <span class="cap">{{ b }}</span>
               <ruby-number-field
                 [buttons]="b"
                 [value]="12.5"
@@ -59,37 +60,65 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
                 [format]="eur"
                 aria-label="Price" />
             </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="Empty">
+        <div class="states">
+          @for (b of placements; track b) {
             <div class="state">
-              <span class="cap">Empty</span>
+              <span class="cap">{{ b }}</span>
               <ruby-number-field [buttons]="b" placeholder="Any amount" aria-label="Amount" />
             </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="At the minimum">
+        <div class="states">
+          @for (b of placements; track b) {
             <div class="state">
-              <span class="cap">At the minimum</span>
+              <span class="cap">{{ b }}</span>
               <ruby-number-field
                 [buttons]="b"
                 [value]="0"
                 [min]="0"
                 aria-label="Guests" />
             </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="Error (form)">
+        <div class="states">
+          @for (b of placements; track b) {
             <div class="state">
-              <span class="cap">Error (form)</span>
+              <span class="cap">{{ b }}</span>
               <ruby-form-field>
                 <label rubyLabel class="sr">Days</label>
                 <ruby-number-field [buttons]="b" [formControl]="days" />
                 <p rubyError="max">Up to 30 days.</p>
               </ruby-form-field>
             </div>
+          }
+        </div>
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <div class="states">
+          @for (b of placements; track b) {
             <div class="state">
-              <span class="cap">Disabled</span>
+              <span class="cap">{{ b }}</span>
               <ruby-number-field
                 [buttons]="b"
                 [value]="4"
                 disabled
                 aria-label="Disabled" />
             </div>
-          </div>
-        </sc-section>
-      }
+          }
+        </div>
+      </sc-section>
 
       <sc-section title="Playground" [values]="{ buttons: buttons(), step: step(), disabled: disabled() }">
         <div class="controls">

@@ -43,55 +43,59 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
             </figure>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="CRT bulge" label='rubyPixelFx="crt"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyPixelFx="crt" cell="4">
-              <video
-                [src]="demo.loop"
-                autoplay
-                [muted]="true"
-                loop
-                playsinline
-                aria-label="Drifting light blobs"></video>
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
-        <sc-version name="VHS tape" label='rubyPixelFx="vhs"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyPixelFx="vhs" cell="4">
-              <video
-                [src]="demo.loop"
-                autoplay
-                [muted]="true"
-                loop
-                playsinline
-                aria-label="Drifting light blobs"></video>
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
-        <sc-version name="Glitch" label='rubyPixelFx="glitch"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyPixelFx="glitch" cell="5">
-              <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
-                width="960"
-                height="640" />
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
-        <sc-version name="Liquid ripple" label='rubyPixelFx="liquid"'>
-          <ruby-aspect-frame ratio="1">
-            <figure class="px-media" rubyPixelFx="liquid">
-              <img
-                [src]="demo.ring"
-                alt="A ring around a red sphere"
-                width="800"
-                height="800" />
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="CRT bulge">
+        <ruby-aspect-frame ratio="3/2">
+          <figure class="px-media" rubyPixelFx="crt" cell="4">
+            <video
+              [src]="demo.loop"
+              autoplay
+              [muted]="true"
+              loop
+              playsinline
+              aria-label="Drifting light blobs"></video>
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
+      <sc-section title="VHS tape">
+        <ruby-aspect-frame ratio="3/2">
+          <figure class="px-media" rubyPixelFx="vhs" cell="4">
+            <video
+              [src]="demo.loop"
+              autoplay
+              [muted]="true"
+              loop
+              playsinline
+              aria-label="Drifting light blobs"></video>
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
+      <sc-section title="Glitch">
+        <ruby-aspect-frame ratio="3/2">
+          <figure class="px-media" rubyPixelFx="glitch" cell="5">
+            <img
+              [src]="demo.orbs"
+              alt="Three spheres on a floor"
+              width="960"
+              height="640" />
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
+
+      <sc-section title="Liquid ripple">
+        <ruby-aspect-frame ratio="1">
+          <figure class="px-media" rubyPixelFx="liquid">
+            <img
+              [src]="demo.ring"
+              alt="A ring around a red sphere"
+              width="800"
+              height="800" />
+          </figure>
+        </ruby-aspect-frame>
+      </sc-section>
 
       <sc-section title="More looks">
         <div class="px-grid">

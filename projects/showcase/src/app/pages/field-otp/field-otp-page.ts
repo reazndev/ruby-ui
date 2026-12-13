@@ -22,20 +22,20 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
             <span class="cap">Checking</span>
             <ruby-otp value="482913" busy aria-label="Code being checked" />
           </div>
-          <div class="state">
-            <span class="cap">Four letters</span>
-            <ruby-otp
-              [length]="4"
-              [group]="0"
-              pattern="[A-Za-z0-9]"
-              placeholder="·"
-              aria-label="Room code" />
-          </div>
-          <div class="state">
-            <span class="cap">Disabled</span>
-            <ruby-otp value="12" disabled aria-label="Disabled code" />
-          </div>
         </div>
+      </sc-section>
+
+      <sc-section title="Four letters">
+        <ruby-otp
+          [length]="4"
+          [group]="0"
+          pattern="[A-Za-z0-9]"
+          placeholder="·"
+          aria-label="Room code" />
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <ruby-otp value="12" disabled aria-label="Disabled code" />
       </sc-section>
 
       <sc-section title="Playground" [values]="{ length: length(), group: group(), invalid: invalid(), disabled: disabled() }">

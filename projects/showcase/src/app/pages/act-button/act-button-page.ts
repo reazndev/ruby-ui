@@ -120,7 +120,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
     </sc-page>
   `,
   styles: `
-    .surfaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; width: 100%; }
+    .surfaces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; }
     .surface { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-card); }
     .tag { font-size: 12px; font-weight: 500; color: var(--fg-3); }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
