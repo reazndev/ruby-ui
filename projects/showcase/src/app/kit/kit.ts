@@ -67,7 +67,7 @@ function sectionId(title: string): string {
         <sc-doc-api *rubyLazy="0; key: 'api'" [groups]="api" />
       </section>
     }
-    @if (reference.error()) {
+    @if (content.needsReference() && reference.error()) {
       <p role="status">The examples are still interactive. <button (click)="reference.reload()">Retry loading code and API</button></p>
     }
     @if (change; as c) {
@@ -104,9 +104,10 @@ export class ScPage {
   readonly title = input.required<string>();
   readonly lede = input<string>();
   protected readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
-  private readonly content = inject(DocContent);
+  protected readonly content = inject(DocContent);
   readonly reference = this.content.reference;
-  readonly doc = this.content.doc;
+  // Kept views belong to their own route, not to the URL currently in the address bar.
+  readonly doc = computed(() => this.reference.hasValue() ? this.reference.value()[this.path] : undefined);
 
   protected readonly apiTitle = 'API reference';
   protected readonly apiId = sectionId(this.apiTitle);

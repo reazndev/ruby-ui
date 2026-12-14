@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Injectable, computed, inject, resource } from '@angular/core';
+import { Injectable, computed, inject, linkedSignal, resource } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -53,16 +53,23 @@ export class DocContent {
   private readonly route = computed(() => this.current().split('/')[0]);
   readonly page = computed(() => PAGES.find((page) => page.path === this.route()));
 
-  // Keep the index cached across pages, but only load the guides for the current route.
+  readonly needsReference = computed(() => !!this.route() && !['changelog', 'installation'].includes(this.route()));
+  // Don't fetch on a landing page. Once requested, keep the static index alive across those
+  // pages too: setting resource params back to undefined discards the parsed index, making
+  // retained routes tear down their examples and API before the same JSON arrives again.
+  private readonly indexRequested = linkedSignal<boolean, true | undefined>({
+    source: this.needsReference,
+    computation: (needed, previous) => needed ? true : previous?.value,
+  });
   readonly reference = resource({
-    params: () => this.route() && !['changelog', 'installation'].includes(this.route()) ? true : undefined,
+    params: this.indexRequested,
     loader: async ({ abortSignal }) => {
       const response = await fetch(new URL('component-docs.json', document.baseURI), { signal: abortSignal });
       if (!response.ok) throw new Error('Unable to load component docs');
       return response.json() as Promise<Record<string, ComponentDoc>>;
     },
   });
-  readonly doc = computed(() => this.reference.hasValue() ? this.reference.value()[this.route()] : undefined);
+  readonly doc = computed(() => this.needsReference() && this.reference.hasValue() ? this.reference.value()[this.route()] : undefined);
   private readonly guides = resource({
     params: () => this.doc()?.guides,
     loader: ({ params, abortSignal }) => Promise.all(params.map(async (file) => {
