@@ -29,37 +29,47 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
       </sc-versions>
 
       <sc-section title="Panel">
-        <ng-container *ngTemplateOutlet="lookTable; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
+        <ng-container *rubyLazy>
+          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Dense pills">
-        <ng-container *ngTemplateOutlet="lookTable; context: { look: 'pills', density: 'compact', narrow: 'scroll', sel: pickedC, sort: sortC }" />
+        <ng-container *rubyLazy>
+          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'pills', density: 'compact', narrow: 'scroll', sel: pickedC, sort: sortC }" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Empty">
-        <ruby-table class="demo" [data]="[]" [columns]="columns" />
+        <ng-container *rubyLazy>
+          <ruby-table class="demo" [data]="[]" [columns]="columns" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-table
-          class="demo"
-          [data]="rows"
-          [columns]="columns"
-          loading />
+        <ng-container *rubyLazy>
+          <ruby-table
+            class="demo"
+            [data]="rows"
+            [columns]="columns"
+            loading />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Sticky header">
-        <ruby-table
-          class="demo tall"
-          look="panel"
-          [data]="many"
-          [columns]="columns"
-          selectable>
-          <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-        </ruby-table>
+        <ng-container *rubyLazy>
+          <ruby-table
+            class="demo tall"
+            look="panel"
+            [data]="many"
+            [columns]="columns"
+            selectable>
+            <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+          </ruby-table>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ look: look(), density: density(), narrow: narrow(), selectable: selectable() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="looks"
             [value]="look()"
@@ -77,14 +87,16 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             aria-label="Narrow" /></label>
           <ruby-switch [(checked)]="selectable">Selectable</ruby-switch>
         </div>
-        <ruby-table
-          class="demo"
-          [look]="look()"
-          [density]="density()"
-          [narrow]="narrow()"
-          [selectable]="selectable()"
-          [data]="rows"
-          [columns]="columns" />
+        <ng-container *rubyLazy>
+          <ruby-table
+            class="demo"
+            [look]="look()"
+            [density]="density()"
+            [narrow]="narrow()"
+            [selectable]="selectable()"
+            [data]="rows"
+            [columns]="columns" />
+        </ng-container>
       </sc-section>
     </sc-page>
 

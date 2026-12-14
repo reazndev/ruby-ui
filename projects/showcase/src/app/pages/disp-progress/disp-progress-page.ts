@@ -19,28 +19,32 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Ring">
-        <ruby-progress
-          variant="ring"
-          [value]="45"
-          [size]="72"
-          showValue
-          aria-label="Upload" />
-        <ruby-progress
-          variant="ring"
-          [value]="45"
-          [size]="28"
-          aria-label="Upload" />
+        <ng-container *rubyLazy>
+          <ruby-progress
+            variant="ring"
+            [value]="45"
+            [size]="72"
+            showValue
+            aria-label="Upload" />
+          <ruby-progress
+            variant="ring"
+            [value]="45"
+            [size]="28"
+            aria-label="Upload" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Indeterminate">
-        <div class="col">
-          <ruby-progress aria-label="Upload" />
-        </div>
-        <ruby-progress variant="ring" [size]="28" aria-label="Upload" />
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-progress aria-label="Upload" />
+          </div>
+          <ruby-progress variant="ring" [size]="28" aria-label="Upload" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ value: value(), variant: variant(), showValue: showValue() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Value <ruby-select
             [options]="valueOptions"
             [value]="value()"
@@ -53,13 +57,15 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Variant" /></label>
           <ruby-switch [(checked)]="showValue">Show value</ruby-switch>
         </div>
-        <div class="col">
-          <ruby-progress
-            [value]="value()"
-            [variant]="variant()"
-            [showValue]="showValue()"
-            aria-label="Upload" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-progress
+              [value]="value()"
+              [variant]="variant()"
+              [showValue]="showValue()"
+              aria-label="Upload" />
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

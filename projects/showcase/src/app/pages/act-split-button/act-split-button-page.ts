@@ -20,14 +20,16 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Sizes and disabled">
-        <ruby-split-button size="sm" [menu]="menu" (action)="last.set('Save')">Save</ruby-split-button>
-        <ruby-split-button size="lg" [menu]="menu" (action)="last.set('Publish')">Publish</ruby-split-button>
-        <ruby-split-button disabled [menu]="menu">Deploy</ruby-split-button>
-        <ruby-split-button variant="secondary" disabled [menu]="menu">Share</ruby-split-button>
+        <ng-container *rubyLazy>
+          <ruby-split-button size="sm" [menu]="menu" (action)="last.set('Save')">Save</ruby-split-button>
+          <ruby-split-button size="lg" [menu]="menu" (action)="last.set('Publish')">Publish</ruby-split-button>
+          <ruby-split-button disabled [menu]="menu">Deploy</ruby-split-button>
+          <ruby-split-button variant="secondary" disabled [menu]="menu">Share</ruby-split-button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), variant: variant(), size: size(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -50,13 +52,15 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-split-button
-          [placement]="placement()"
-          [variant]="variant()"
-          [size]="size()"
-          [disabled]="disabled()"
-          [menu]="menu"
-          (action)="last.set('Deploy')">Deploy</ruby-split-button>
+        <ng-container *rubyLazy>
+          <ruby-split-button
+            [placement]="placement()"
+            [variant]="variant()"
+            [size]="size()"
+            [disabled]="disabled()"
+            [menu]="menu"
+            (action)="last.set('Deploy')">Deploy</ruby-split-button>
+        </ng-container>
       </sc-section>
 
       <p class="last" aria-live="polite">{{ last() }}</p>

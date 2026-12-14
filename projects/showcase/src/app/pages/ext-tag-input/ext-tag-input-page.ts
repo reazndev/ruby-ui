@@ -18,17 +18,23 @@ const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape'
         <ruby-tag-input [(value)]="tags" [suggestions]="known" aria-label="Tags" />
       </sc-section>
       <sc-section title="Many tags">
-        <ruby-tag-input [(value)]="many" placeholder="Add email" aria-label="Recipients" />
+        <ng-container *rubyLazy>
+          <ruby-tag-input [(value)]="many" placeholder="Add email" aria-label="Recipients" />
+        </ng-container>
       </sc-section>
       <sc-section title="Empty">
-        <ruby-tag-input [(value)]="empty" aria-label="Tags" />
+        <ng-container *rubyLazy>
+          <ruby-tag-input [(value)]="empty" aria-label="Tags" />
+        </ng-container>
       </sc-section>
       <sc-section title="Disabled">
-        <ruby-tag-input [value]="tags()" disabled aria-label="Tags" />
+        <ng-container *rubyLazy>
+          <ruby-tag-input [value]="tags()" disabled aria-label="Tags" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -36,11 +42,13 @@ const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape'
             aria-label="Side" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-tag-input
-          [placement]="placement()"
-          [(value)]="tags"
-          [disabled]="disabled()"
-          aria-label="Tags" />
+        <ng-container *rubyLazy>
+          <ruby-tag-input
+            [placement]="placement()"
+            [(value)]="tags"
+            [disabled]="disabled()"
+            aria-label="Tags" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

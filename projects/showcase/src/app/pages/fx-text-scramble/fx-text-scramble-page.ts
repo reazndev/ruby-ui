@@ -23,15 +23,19 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
       </sc-section>
 
       <sc-section title="Reveal">
-        <ruby-text-reveal class="quote" [text]="quote" />
+        <ng-container *rubyLazy>
+          <ruby-text-reveal class="quote" [text]="quote" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Slow reveal">
-        <ruby-text-reveal class="quote" [text]="quote" [step]="110" />
+        <ng-container *rubyLazy>
+          <ruby-text-reveal class="quote" [text]="quote" [step]="110" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ text: text(), step: step() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Text <ruby-select
             [options]="textOptions"
             [value]="text()"
@@ -43,7 +47,9 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
             (valueChange)="step.set($event ?? 60)"
             aria-label="Step" /></label>
         </div>
-        <ruby-text-reveal class="quote" [text]="text()" [step]="step()" />
+        <ng-container *rubyLazy>
+          <ruby-text-reveal class="quote" [text]="text()" [step]="step()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

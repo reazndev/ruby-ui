@@ -21,7 +21,9 @@ const LONG = [
       </sc-versions>
 
       <sc-section title="Jump to latest">
-        <sc-demo-chat class="demo fill" [history]="long" />
+        <ng-container *rubyLazy>
+          <sc-demo-chat class="demo fill" [history]="long" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

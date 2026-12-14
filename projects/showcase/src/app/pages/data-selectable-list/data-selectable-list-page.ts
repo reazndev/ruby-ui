@@ -33,29 +33,33 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
         }
       </sc-versions>
             <sc-section title="Disabled row">
-        <ruby-selectable-list class="demo" [(value)]="withDisabled" aria-label="Files with a locked one">
-          @for (f of files.slice(0, 4); track f.id) {
-            <div rubyOption [value]="f.id" [disabled]="f.id === 'b'">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
-          }
-        </ruby-selectable-list>
+        <ng-container *rubyLazy>
+          <ruby-selectable-list class="demo" [(value)]="withDisabled" aria-label="Files with a locked one">
+            @for (f of files.slice(0, 4); track f.id) {
+              <div rubyOption [value]="f.id" [disabled]="f.id === 'b'">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
+            }
+          </ruby-selectable-list>
+        </ng-container>
       </sc-section>
       <sc-section title="Single pick, two lines">
-        <ruby-selectable-list
-          class="demo"
-          [multiple]="false"
-          [(value)]="person"
-          aria-label="Owner">
-          @for (p of people; track p.id) {
-            <div rubyOption [value]="p.id">
-              <ruby-avatar rubyOptionLead [name]="p.name" [size]="28" />
-              <span rubyOptionLabel>{{ p.name }}</span>
-              <span rubyOptionHint>{{ p.role }}</span>
-            </div>
-          }
-        </ruby-selectable-list>
+        <ng-container *rubyLazy>
+          <ruby-selectable-list
+            class="demo"
+            [multiple]="false"
+            [(value)]="person"
+            aria-label="Owner">
+            @for (p of people; track p.id) {
+              <div rubyOption [value]="p.id">
+                <ruby-avatar rubyOptionLead [name]="p.name" [size]="28" />
+                <span rubyOptionLabel>{{ p.name }}</span>
+                <span rubyOptionHint>{{ p.role }}</span>
+              </div>
+            }
+          </ruby-selectable-list>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ multiple: multiple(), look: look() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
           <label class="ctrl">Look <ruby-select
             [options]="looks"
@@ -63,16 +67,18 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
             (valueChange)="look.set($event ?? 'tint')"
             aria-label="Look" /></label>
         </div>
-        <ruby-selectable-list
-          class="demo"
-          [multiple]="multiple()"
-          [look]="look()"
-          [(value)]="played"
-          aria-label="Playground files">
-          @for (f of files; track f.id) {
-            <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
-          }
-        </ruby-selectable-list>
+        <ng-container *rubyLazy>
+          <ruby-selectable-list
+            class="demo"
+            [multiple]="multiple()"
+            [look]="look()"
+            [(value)]="played"
+            aria-label="Playground files">
+            @for (f of files; track f.id) {
+              <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
+            }
+          </ruby-selectable-list>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

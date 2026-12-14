@@ -22,33 +22,39 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Raised paint">
-        @for (p of paints; track p) {
-          <div class="tile" rubySurface="1" [paint]="p">
-            <b>+1</b>
-            <span class="s">{{ p }}</span>
-          </div>
-        }
+        <ng-container *rubyLazy>
+          @for (p of paints; track p) {
+            <div class="tile" rubySurface="1" [paint]="p">
+              <b>+1</b>
+              <span class="s">{{ p }}</span>
+            </div>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Well">
-        <div rubySurface="-1" class="drop">
-          <ruby-icon class="drop-icon" [icon]="rubyUpload" />
-          <span class="m">Drop files</span>
-        </div>
+        <ng-container *rubyLazy>
+          <div rubySurface="-1" class="drop">
+            <ruby-icon class="drop-icon" [icon]="rubyUpload" />
+            <span class="m">Drop files</span>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ paint: paint() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Paint <ruby-select
             [options]="paintOptions"
             [value]="paint()"
             (valueChange)="paint.set($event ?? 'float')"
             aria-label="Paint" /></label>
         </div>
-        <div class="tile" rubySurface="1" [paint]="paint()">
-          <b>+1</b>
-          <span class="s">Float</span>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="tile" rubySurface="1" [paint]="paint()">
+            <b>+1</b>
+            <span class="s">Float</span>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

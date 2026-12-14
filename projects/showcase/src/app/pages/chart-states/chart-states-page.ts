@@ -51,157 +51,167 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Empty">
-        <div class="grid">
-          <ruby-card class="card">
-            <span class="title">Requests</span>
-          <ruby-line-chart
-            state="empty"
-            [labels]="days"
-            [series]="[]"
-            aria-label="Requests per day" />
-          </ruby-card>
-          <ruby-card class="card">
-            <span class="title">Sessions</span>
-          <ruby-bar-chart
-            state="empty"
-            [labels]="weekdays"
-            [series]="[]"
-            aria-label="Sessions per weekday" />
-          </ruby-card>
-          <ruby-card class="card">
-            <span class="title">Tokens by model</span>
-          <ruby-donut-chart
-            state="empty"
-            [slices]="[]"
-            label="Tokens"
-            aria-label="Tokens by model" />
-          </ruby-card>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="grid">
+            <ruby-card class="card">
+              <span class="title">Requests</span>
+            <ruby-line-chart
+              state="empty"
+              [labels]="days"
+              [series]="[]"
+              aria-label="Requests per day" />
+            </ruby-card>
+            <ruby-card class="card">
+              <span class="title">Sessions</span>
+            <ruby-bar-chart
+              state="empty"
+              [labels]="weekdays"
+              [series]="[]"
+              aria-label="Sessions per weekday" />
+            </ruby-card>
+            <ruby-card class="card">
+              <span class="title">Tokens by model</span>
+            <ruby-donut-chart
+              state="empty"
+              [slices]="[]"
+              label="Tokens"
+              aria-label="Tokens by model" />
+            </ruby-card>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Error">
-        <div class="grid">
-          <ruby-card class="card">
-            <span class="title">Requests</span>
-          <ruby-line-chart
-            state="error"
-            [labels]="days"
-            [series]="[]"
-            aria-label="Requests per day">
-            <button
-              rubyButton
-              size="sm"
-              variant="secondary"
-              [icon]="retry">Retry</button>
-          </ruby-line-chart>
-          </ruby-card>
-          <ruby-card class="card">
-            <span class="title">Sessions</span>
-          <ruby-bar-chart
-            state="error"
-            [labels]="weekdays"
-            [series]="[]"
-            aria-label="Sessions per weekday">
-            <button
-              rubyButton
-              size="sm"
-              variant="secondary"
-              [icon]="retry">Retry</button>
-          </ruby-bar-chart>
-          </ruby-card>
-          <ruby-card class="card">
-            <span class="title">Tokens by model</span>
-          <ruby-donut-chart
-            state="error"
-            [slices]="[]"
-            label="Tokens"
-            aria-label="Tokens by model">
-            <button
-              rubyButton
-              size="sm"
-              variant="secondary"
-              [icon]="retry">Retry</button>
-          </ruby-donut-chart>
-          </ruby-card>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="grid">
+            <ruby-card class="card">
+              <span class="title">Requests</span>
+            <ruby-line-chart
+              state="error"
+              [labels]="days"
+              [series]="[]"
+              aria-label="Requests per day">
+              <button
+                rubyButton
+                size="sm"
+                variant="secondary"
+                [icon]="retry">Retry</button>
+            </ruby-line-chart>
+            </ruby-card>
+            <ruby-card class="card">
+              <span class="title">Sessions</span>
+            <ruby-bar-chart
+              state="error"
+              [labels]="weekdays"
+              [series]="[]"
+              aria-label="Sessions per weekday">
+              <button
+                rubyButton
+                size="sm"
+                variant="secondary"
+                [icon]="retry">Retry</button>
+            </ruby-bar-chart>
+            </ruby-card>
+            <ruby-card class="card">
+              <span class="title">Tokens by model</span>
+            <ruby-donut-chart
+              state="error"
+              [slices]="[]"
+              label="Tokens"
+              aria-label="Tokens by model">
+              <button
+                rubyButton
+                size="sm"
+                variant="secondary"
+                [icon]="retry">Retry</button>
+            </ruby-donut-chart>
+            </ruby-card>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Refetch keeps the frame">
-        <ruby-card class="card wide">
-          <span class="title">Tokens by model</span>
-          <ruby-area-chart
-            [state]="refetching() ? 'loading' : 'ready'"
-            [labels]="days"
-            [series]="area"
-            [format]="compact"
-            aria-label="Tokens per day by model" />
-          <button
-            rubyButton
-            class="refetch"
-            size="sm"
-            variant="secondary"
-            [icon]="retry"
-            (click)="refetch()">Refetch</button>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card wide">
+            <span class="title">Tokens by model</span>
+            <ruby-area-chart
+              [state]="refetching() ? 'loading' : 'ready'"
+              [labels]="days"
+              [series]="area"
+              [format]="compact"
+              aria-label="Tokens per day by model" />
+            <button
+              rubyButton
+              class="refetch"
+              size="sm"
+              variant="secondary"
+              [icon]="retry"
+              (click)="refetch()">Refetch</button>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Mini">
-        <ruby-card class="card stats">
-          @for (s of minis; track s.label) {
-            <div class="stat">
-              <span class="label">{{ s.label }}</span>
-              <span class="value">{{ s.value }}</span>
-              @switch (s.kind) {
-                @case ('line') {
-                  <ruby-line-chart
-                    mini
-                    [labels]="days"
-                    [series]="s.series"
-                    [aria-label]="s.label + ' trend'" />
+        <ng-container *rubyLazy>
+          <ruby-card class="card stats">
+            @for (s of minis; track s.label) {
+              <div class="stat">
+                <span class="label">{{ s.label }}</span>
+                <span class="value">{{ s.value }}</span>
+                @switch (s.kind) {
+                  @case ('line') {
+                    <ruby-line-chart
+                      mini
+                      [labels]="days"
+                      [series]="s.series"
+                      [aria-label]="s.label + ' trend'" />
+                  }
+                  @case ('area') {
+                    <ruby-area-chart
+                      mini
+                      [labels]="days"
+                      [series]="s.series"
+                      [aria-label]="s.label + ' trend'" />
+                  }
+                  @case ('bar') {
+                    <ruby-bar-chart
+                      mini
+                      [labels]="weekdays"
+                      [series]="s.series"
+                      [aria-label]="s.label + ' per weekday'" />
+                  }
+                  @case ('donut') {
+                    <ruby-donut-chart
+                      mini
+                      [slices]="slices"
+                      style="width: 32px"
+                      [aria-label]="s.label" />
+                  }
                 }
-                @case ('area') {
-                  <ruby-area-chart
-                    mini
-                    [labels]="days"
-                    [series]="s.series"
-                    [aria-label]="s.label + ' trend'" />
-                }
-                @case ('bar') {
-                  <ruby-bar-chart
-                    mini
-                    [labels]="weekdays"
-                    [series]="s.series"
-                    [aria-label]="s.label + ' per weekday'" />
-                }
-                @case ('donut') {
-                  <ruby-donut-chart
-                    mini
-                    [slices]="slices"
-                    style="width: 32px"
-                    [aria-label]="s.label" />
-                }
-              }
-            </div>
-          }
-        </ruby-card>
+              </div>
+            }
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ state: state() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">State <ruby-select
             [options]="stateOptions"
             [value]="state()"
             (valueChange)="state.set($event ?? 'ready')"
             aria-label="State" /></label>
         </div>
-        <ruby-card class="card wide">
-          <span class="title">Requests</span>
-          <ruby-line-chart
-            [state]="state()"
-            [labels]="days"
-            [series]="line"
-            aria-label="Requests per day" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card wide">
+            <span class="title">Requests</span>
+            <ruby-line-chart
+              [state]="state()"
+              [labels]="days"
+              [series]="line"
+              aria-label="Requests per day" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

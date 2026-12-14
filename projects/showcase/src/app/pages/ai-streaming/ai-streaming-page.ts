@@ -22,16 +22,20 @@ import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '
       </sc-section>
 
       <sc-section title="Already there">
-        <div class="lane">
-          <ruby-streaming-text [text]="answer" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="lane">
+            <ruby-streaming-text [text]="answer" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ running: running() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="running">Streaming</ruby-switch>
         </div>
-        <ruby-streaming-text text="New words come in from a soft blur, one by one." [streaming]="running()" />
+        <ng-container *rubyLazy>
+          <ruby-streaming-text text="New words come in from a soft blur, one by one." [streaming]="running()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

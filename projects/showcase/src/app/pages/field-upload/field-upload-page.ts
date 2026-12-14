@@ -89,16 +89,20 @@ export class UploadDemo {
         </sc-version>
       </sc-versions>
       <sc-section title="Single file">
-        <ruby-dropzone class="col" [multiple]="false" />
+        <ng-container *rubyLazy>
+          <ruby-dropzone class="col" [multiple]="false" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-dropzone class="col" disabled />
-        <ruby-dropzone class="col" variant="row" disabled />
+        <ng-container *rubyLazy>
+          <ruby-dropzone class="col" disabled />
+          <ruby-dropzone class="col" variant="row" disabled />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), multiple: multiple(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -107,11 +111,13 @@ export class UploadDemo {
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-dropzone
-          class="col"
-          [variant]="variant()"
-          [multiple]="multiple()"
-          [disabled]="disabled()" />
+        <ng-container *rubyLazy>
+          <ruby-dropzone
+            class="col"
+            [variant]="variant()"
+            [multiple]="multiple()"
+            [disabled]="disabled()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

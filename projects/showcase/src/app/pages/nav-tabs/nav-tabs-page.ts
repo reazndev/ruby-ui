@@ -26,95 +26,107 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
         </ruby-tabs>
       </sc-section>
       <sc-versions>
-        <sc-version name="Joined" label="well (default)">
-            <ruby-tabs variant="well" value="csv">
-              <ruby-tab-list aria-label="Files">
-                <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
-                <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
-                <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
-              </ruby-tab-list>
-              <div rubyTabPanel value="diff"><sc-nav-diff /></div>
-              <div rubyTabPanel value="readme"><sc-nav-readme /></div>
-              <div rubyTabPanel value="csv"><sc-nav-usage /></div>
-            </ruby-tabs>
-        </sc-version>
+        <ng-container *rubyLazy>
+          <sc-version name="Joined" label="well (default)">
+              <ruby-tabs variant="well" value="csv">
+                <ruby-tab-list aria-label="Files">
+                  <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
+                  <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
+                  <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
+                </ruby-tab-list>
+                <div rubyTabPanel value="diff"><sc-nav-diff /></div>
+                <div rubyTabPanel value="readme"><sc-nav-readme /></div>
+                <div rubyTabPanel value="csv"><sc-nav-usage /></div>
+              </ruby-tabs>
+          </sc-version>
+        </ng-container>
       </sc-versions>
 
       <sc-section title="With tray">
-        <ruby-tabs variant="pill" value="csv">
-              <ruby-tab-list aria-label="Files">
-                <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
-                <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
-                <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
-              </ruby-tab-list>
-              <div rubyTabPanel value="diff"><sc-nav-diff /></div>
-              <div rubyTabPanel value="readme"><sc-nav-readme /></div>
-              <div rubyTabPanel value="csv"><sc-nav-usage /></div>
-            </ruby-tabs>
+        <ng-container *rubyLazy>
+          <ruby-tabs variant="pill" value="csv">
+                <ruby-tab-list aria-label="Files">
+                  <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
+                  <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
+                  <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
+                </ruby-tab-list>
+                <div rubyTabPanel value="diff"><sc-nav-diff /></div>
+                <div rubyTabPanel value="readme"><sc-nav-readme /></div>
+                <div rubyTabPanel value="csv"><sc-nav-usage /></div>
+              </ruby-tabs>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Without tray">
-        <ruby-tabs variant="ghost" value="csv">
-              <ruby-tab-list aria-label="Files">
-                <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
-                <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
-                <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
-              </ruby-tab-list>
-              <div rubyTabPanel value="diff"><sc-nav-diff /></div>
-              <div rubyTabPanel value="readme"><sc-nav-readme /></div>
-              <div rubyTabPanel value="csv"><sc-nav-usage /></div>
-            </ruby-tabs>
+        <ng-container *rubyLazy>
+          <ruby-tabs variant="ghost" value="csv">
+                <ruby-tab-list aria-label="Files">
+                  <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
+                  <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
+                  <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
+                </ruby-tab-list>
+                <div rubyTabPanel value="diff"><sc-nav-diff /></div>
+                <div rubyTabPanel value="readme"><sc-nav-readme /></div>
+                <div rubyTabPanel value="csv"><sc-nav-usage /></div>
+              </ruby-tabs>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Scrollable tabs">
-        <div class="box">
-          <ruby-tabs id="scroll-tabs" [(value)]="scrollTab">
-            <ruby-tab-list aria-label="Workspace files">
+        <ng-container *rubyLazy>
+          <div class="box">
+            <ruby-tabs id="scroll-tabs" [(value)]="scrollTab">
+              <ruby-tab-list aria-label="Workspace files">
+                @for (t of manyTabs; track t.value) {
+                  <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                }
+              </ruby-tab-list>
               @for (t of manyTabs; track t.value) {
-                <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                <div rubyTabPanel [value]="t.value">
+                  <p class="note">{{ t.note }}</p>
+                </div>
               }
-            </ruby-tab-list>
-            @for (t of manyTabs; track t.value) {
-              <div rubyTabPanel [value]="t.value">
-                <p class="note">{{ t.note }}</p>
-              </div>
-            }
-          </ruby-tabs>
-        </div>
+            </ruby-tabs>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Fill height">
-        <div class="box tall">
-          <ruby-tabs fill [(value)]="fillTab">
-            <ruby-tab-list aria-label="Workspace files">
+        <ng-container *rubyLazy>
+          <div class="box tall">
+            <ruby-tabs fill [(value)]="fillTab">
+              <ruby-tab-list aria-label="Workspace files">
+                @for (t of manyTabs; track t.value) {
+                  <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                }
+              </ruby-tab-list>
               @for (t of manyTabs; track t.value) {
-                <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                <div rubyTabPanel [value]="t.value">
+                  <p class="note">{{ t.note }}</p>
+                </div>
               }
-            </ruby-tab-list>
-            @for (t of manyTabs; track t.value) {
-              <div rubyTabPanel [value]="t.value">
-                <p class="note">{{ t.note }}</p>
-              </div>
-            }
-          </ruby-tabs>
-        </div>
+            </ruby-tabs>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Activate on click">
-        <ruby-tabs [activateOnFocus]="false" value="overview" aria-label="Project">
-          <ruby-tab-list aria-label="Project views">
-            <button rubyTab value="overview">Overview</button>
-            <button rubyTab value="activity">Activity</button>
-            <button rubyTab value="settings">Settings</button>
-          </ruby-tab-list>
-          <div rubyTabPanel value="overview">Three projects are live.</div>
-          <div rubyTabPanel value="activity">The last build passed 12 minutes ago.</div>
-          <div rubyTabPanel value="settings">Only owners can change project settings.</div>
-        </ruby-tabs>
+        <ng-container *rubyLazy>
+          <ruby-tabs [activateOnFocus]="false" value="overview" aria-label="Project">
+            <ruby-tab-list aria-label="Project views">
+              <button rubyTab value="overview">Overview</button>
+              <button rubyTab value="activity">Activity</button>
+              <button rubyTab value="settings">Settings</button>
+            </ruby-tab-list>
+            <div rubyTabPanel value="overview">Three projects are live.</div>
+            <div rubyTabPanel value="activity">The last build passed 12 minutes ago.</div>
+            <div rubyTabPanel value="settings">Only owners can change project settings.</div>
+          </ruby-tabs>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), fill: fill(), activateOnFocus: activateOnFocus() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -123,24 +135,26 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
           <ruby-switch [(checked)]="fill">Fill height</ruby-switch>
           <ruby-switch [(checked)]="activateOnFocus">Activate on focus</ruby-switch>
         </div>
-        <div class="box" [class.tall]="fill()">
-          <ruby-tabs
-            [variant]="variant()"
-            [fill]="fill()"
-            [activateOnFocus]="activateOnFocus()"
-            [(value)]="scrollTab">
-            <ruby-tab-list aria-label="Workspace files">
+        <ng-container *rubyLazy>
+          <div class="box" [class.tall]="fill()">
+            <ruby-tabs
+              [variant]="variant()"
+              [fill]="fill()"
+              [activateOnFocus]="activateOnFocus()"
+              [(value)]="scrollTab">
+              <ruby-tab-list aria-label="Workspace files">
+                @for (t of manyTabs; track t.value) {
+                  <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                }
+              </ruby-tab-list>
               @for (t of manyTabs; track t.value) {
-                <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                <div rubyTabPanel [value]="t.value">
+                  <p class="note">{{ t.note }}</p>
+                </div>
               }
-            </ruby-tab-list>
-            @for (t of manyTabs; track t.value) {
-              <div rubyTabPanel [value]="t.value">
-                <p class="note">{{ t.note }}</p>
-              </div>
-            }
-          </ruby-tabs>
-        </div>
+            </ruby-tabs>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

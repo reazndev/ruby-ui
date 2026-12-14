@@ -54,44 +54,46 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-versions>
 
       <sc-section title="Disabled item">
-          <div class="bar">
-            <ruby-nav-menu aria-label="Main">
-              <ruby-nav-item label="Products">
-                <ng-template rubyNavContent>
-                  <div class="grid">
-                    @for (p of products; track p.title) {
-                      <a rubyNavLink href="#" (click)="$event.preventDefault()">
-                        <span class="badge"><ruby-icon [icon]="p.icon" /></span>
-                        <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
-                      </a>
-                    }
-                  </div>
-                </ng-template>
-              </ruby-nav-item>
-              <ruby-nav-item label="Docs">
-                <ng-template rubyNavContent>
-                  <div class="col">
-                    @for (d of docs; track d.title) {
-                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
-                    }
-                  </div>
-                </ng-template>
-              </ruby-nav-item>
-              <ruby-nav-item label="Company" disabled>
-                <ng-template rubyNavContent>
-                  <div class="col">
-                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
-                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
-                  </div>
-                </ng-template>
-              </ruby-nav-item>
-              <ruby-nav-item label="Pricing" href="#" />
-            </ruby-nav-menu>
-          </div>
+          <ng-container *rubyLazy>
+            <div class="bar">
+              <ruby-nav-menu aria-label="Main">
+                <ruby-nav-item label="Products">
+                  <ng-template rubyNavContent>
+                    <div class="grid">
+                      @for (p of products; track p.title) {
+                        <a rubyNavLink href="#" (click)="$event.preventDefault()">
+                          <span class="badge"><ruby-icon [icon]="p.icon" /></span>
+                          <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                        </a>
+                      }
+                    </div>
+                  </ng-template>
+                </ruby-nav-item>
+                <ruby-nav-item label="Docs">
+                  <ng-template rubyNavContent>
+                    <div class="col">
+                      @for (d of docs; track d.title) {
+                        <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
+                      }
+                    </div>
+                  </ng-template>
+                </ruby-nav-item>
+                <ruby-nav-item label="Company" disabled>
+                  <ng-template rubyNavContent>
+                    <div class="col">
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
+                    </div>
+                  </ng-template>
+                </ruby-nav-item>
+                <ruby-nav-item label="Pricing" href="#" />
+              </ruby-nav-menu>
+            </div>
+          </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), disableCompany: disableCompany() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -99,40 +101,42 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Variant" /></label>
           <ruby-switch [(checked)]="disableCompany">Disable Company</ruby-switch>
         </div>
-          <div class="bar">
-            <ruby-nav-menu [variant]="variant()" aria-label="Main">
-              <ruby-nav-item label="Products">
-                <ng-template rubyNavContent>
-                  <div class="grid">
-                    @for (p of products; track p.title) {
-                      <a rubyNavLink href="#" (click)="$event.preventDefault()">
-                        <span class="badge"><ruby-icon [icon]="p.icon" /></span>
-                        <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
-                      </a>
-                    }
-                  </div>
-                </ng-template>
-              </ruby-nav-item>
-              <ruby-nav-item label="Docs">
-                <ng-template rubyNavContent>
-                  <div class="col">
-                    @for (d of docs; track d.title) {
-                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
-                    }
-                  </div>
-                </ng-template>
-              </ruby-nav-item>
-              <ruby-nav-item label="Company" [disabled]="disableCompany()">
-                <ng-template rubyNavContent>
-                  <div class="col">
-                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
-                    <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
-                  </div>
-                </ng-template>
-              </ruby-nav-item>
-              <ruby-nav-item label="Pricing" href="#" />
-            </ruby-nav-menu>
-          </div>
+          <ng-container *rubyLazy>
+            <div class="bar">
+              <ruby-nav-menu [variant]="variant()" aria-label="Main">
+                <ruby-nav-item label="Products">
+                  <ng-template rubyNavContent>
+                    <div class="grid">
+                      @for (p of products; track p.title) {
+                        <a rubyNavLink href="#" (click)="$event.preventDefault()">
+                          <span class="badge"><ruby-icon [icon]="p.icon" /></span>
+                          <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                        </a>
+                      }
+                    </div>
+                  </ng-template>
+                </ruby-nav-item>
+                <ruby-nav-item label="Docs">
+                  <ng-template rubyNavContent>
+                    <div class="col">
+                      @for (d of docs; track d.title) {
+                        <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
+                      }
+                    </div>
+                  </ng-template>
+                </ruby-nav-item>
+                <ruby-nav-item label="Company" [disabled]="disableCompany()">
+                  <ng-template rubyNavContent>
+                    <div class="col">
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
+                      <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
+                    </div>
+                  </ng-template>
+                </ruby-nav-item>
+                <ruby-nav-item label="Pricing" href="#" />
+              </ruby-nav-menu>
+            </div>
+          </ng-container>
       </sc-section>
     </sc-page>
   `,

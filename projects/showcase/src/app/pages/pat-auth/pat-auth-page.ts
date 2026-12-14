@@ -40,21 +40,23 @@ function demo(surface: ScAuthSurface, label: string): Demo {
       </sc-section>
 
       <sc-section title="Four-digit code">
-        <sc-versions>
-          @for (d of shortDemos; track d.surface) {
-            <sc-version [name]="d.surface" [label]="d.label">
-              <app-auth-form
-                [surface]="d.surface"
-                [codeLength]="4"
-                [(step)]="d.step"
-                [pending]="d.busy()"
-                [error]="d.error()"
-                (requestCode)="send(d)"
-                (verify)="check(d, $event.code)"
-              />
-            </sc-version>
-          }
-        </sc-versions>
+        <ng-container *rubyLazy>
+          <sc-versions>
+            @for (d of shortDemos; track d.surface) {
+              <sc-version [name]="d.surface" [label]="d.label">
+                <app-auth-form
+                  [surface]="d.surface"
+                  [codeLength]="4"
+                  [(step)]="d.step"
+                  [pending]="d.busy()"
+                  [error]="d.error()"
+                  (requestCode)="send(d)"
+                  (verify)="check(d, $event.code)"
+                />
+              </sc-version>
+            }
+          </sc-versions>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

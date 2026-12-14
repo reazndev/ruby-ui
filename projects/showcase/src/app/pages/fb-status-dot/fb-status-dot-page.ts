@@ -20,12 +20,14 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
 
       <sc-section title="Standalone, with a label">
-        <ruby-status-dot status="success" label="Online" />
-        <ruby-status-dot status="warning" pulse label="Building" />
+        <ng-container *rubyLazy>
+          <ruby-status-dot status="success" label="Online" />
+          <ruby-status-dot status="warning" pulse label="Building" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ status: status(), pulse: pulse() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Status <ruby-select
             [options]="statusOptions"
             [value]="status()"
@@ -33,7 +35,9 @@ import { SC_KIT } from '../../kit/kit';
             aria-label="Status" /></label>
           <ruby-switch [(checked)]="pulse">Pulse</ruby-switch>
         </div>
-        <ruby-status-dot [status]="status()" [pulse]="pulse()" />
+        <ng-container *rubyLazy>
+          <ruby-status-dot [status]="status()" [pulse]="pulse()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

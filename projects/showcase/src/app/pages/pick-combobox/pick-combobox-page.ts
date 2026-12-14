@@ -24,32 +24,38 @@ import { PEOPLE } from '../pick-shared/data';
       </sc-section>
 
       <sc-section title="No value">
-        <ruby-combobox
-          [options]="people"
-          [(value)]="empty"
-          placeholder="Assign to"
-          aria-label="Owner" />
+        <ng-container *rubyLazy>
+          <ruby-combobox
+            [options]="people"
+            [(value)]="empty"
+            placeholder="Assign to"
+            aria-label="Owner" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-combobox
-          loading
-          [options]="people"
-          placeholder="Assign to"
-          aria-label="Owner" />
+        <ng-container *rubyLazy>
+          <ruby-combobox
+            loading
+            [options]="people"
+            placeholder="Assign to"
+            aria-label="Owner" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-combobox
-          disabled
-          [options]="people"
-          [value]="owner()"
-          placeholder="Assign to"
-          aria-label="Owner" />
+        <ng-container *rubyLazy>
+          <ruby-combobox
+            disabled
+            [options]="people"
+            [value]="owner()"
+            placeholder="Assign to"
+            aria-label="Owner" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), loading: loading(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -58,14 +64,16 @@ import { PEOPLE } from '../pick-shared/data';
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-combobox
-          [placement]="placement()"
-          [options]="people"
-          [(value)]="chosen"
-          [loading]="loading()"
-          [disabled]="disabled()"
-          placeholder="Assign to"
-          aria-label="Owner" />
+        <ng-container *rubyLazy>
+          <ruby-combobox
+            [placement]="placement()"
+            [options]="people"
+            [(value)]="chosen"
+            [loading]="loading()"
+            [disabled]="disabled()"
+            placeholder="Assign to"
+            aria-label="Owner" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

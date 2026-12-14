@@ -23,57 +23,67 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Icons">
-        <ruby-segmented value="list" aria-label="View">
-          @for (v of views; track v.value) {
-            <button [rubyToggle]="v.value" [attr.aria-label]="v.label"><ruby-icon [icon]="v.icon" /></button>
-          }
-        </ruby-segmented>
+        <ng-container *rubyLazy>
+          <ruby-segmented value="list" aria-label="View">
+            @for (v of views; track v.value) {
+              <button [rubyToggle]="v.value" [attr.aria-label]="v.label"><ruby-icon [icon]="v.icon" /></button>
+            }
+          </ruby-segmented>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Two options">
-        <ruby-segmented value="1" aria-label="Options">
-          @for (o of options.slice(0, 2); track o) {
-            <button [rubyToggle]="o">Option {{ o }}</button>
-          }
-        </ruby-segmented>
+        <ng-container *rubyLazy>
+          <ruby-segmented value="1" aria-label="Options">
+            @for (o of options.slice(0, 2); track o) {
+              <button [rubyToggle]="o">Option {{ o }}</button>
+            }
+          </ruby-segmented>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Five options">
-        <ruby-segmented value="1" aria-label="Options">
-          @for (o of options; track o) {
-            <button [rubyToggle]="o">Option {{ o }}</button>
-          }
-        </ruby-segmented>
+        <ng-container *rubyLazy>
+          <ruby-segmented value="1" aria-label="Options">
+            @for (o of options; track o) {
+              <button [rubyToggle]="o">Option {{ o }}</button>
+            }
+          </ruby-segmented>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="col">
-          <ruby-segmented value="day" aria-label="Range">
-            <button rubyToggle="day">Day</button>
-            <button rubyToggle="week" disabled>Week</button>
-            <button rubyToggle="month">Month</button>
-          </ruby-segmented>
-          <ruby-segmented value="month" disabled aria-label="Range">
-            @for (r of ranges; track r) {
-              <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
-            }
-          </ruby-segmented>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-segmented value="day" aria-label="Range">
+              <button rubyToggle="day">Day</button>
+              <button rubyToggle="week" disabled>Week</button>
+              <button rubyToggle="month">Month</button>
+            </ruby-segmented>
+            <ruby-segmented value="month" disabled aria-label="Range">
+              @for (r of ranges; track r) {
+                <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
+              }
+            </ruby-segmented>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
-        <div class="col">
-          <ruby-segmented [formControl]="range" aria-label="Range">
-            @for (r of ranges; track r) {
-              <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
-            }
-          </ruby-segmented>
-          <sc-readout [value]="value()" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-segmented [formControl]="range" aria-label="Range">
+              @for (r of ranges; track r) {
+                <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
+              }
+            </ruby-segmented>
+            <sc-readout [value]="value()" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ pick: pick(), off: off() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Value <ruby-select
             [options]="rangeOptions"
             [value]="pick()"
@@ -81,12 +91,14 @@ import { ScReadout } from '../choice-shared/readout';
             aria-label="Value" /></label>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
-        <ruby-segmented [(value)]="pick" [disabled]="off()" aria-label="Range">
-          <button rubyToggle="day">Day</button>
-          <button rubyToggle="week">Week</button>
-          <button rubyToggle="month">Month</button>
-          <button rubyToggle="year">Year</button>
-        </ruby-segmented>
+        <ng-container *rubyLazy>
+          <ruby-segmented [(value)]="pick" [disabled]="off()" aria-label="Range">
+            <button rubyToggle="day">Day</button>
+            <button rubyToggle="week">Week</button>
+            <button rubyToggle="month">Month</button>
+            <button rubyToggle="year">Year</button>
+          </ruby-segmented>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

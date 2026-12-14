@@ -34,15 +34,17 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
       </sc-versions>
 
       <sc-section title="Week starts on Sunday">
-        <ruby-date-range-picker
-          [firstDayOfWeek]="7"
-          [(start)]="d1"
-          [(end)]="d2"
-          aria-label="Dates" />
+        <ng-container *rubyLazy>
+          <ruby-date-range-picker
+            [firstDayOfWeek]="7"
+            [(start)]="d1"
+            [(end)]="d2"
+            aria-label="Dates" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -64,13 +66,15 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
             (valueChange)="firstDay.set($event ?? 1)"
             aria-label="Week starts on" /></label>
         </div>
-        <ruby-date-range-picker
-          [placement]="placement()"
-          [look]="look()"
-          [firstDayOfWeek]="firstDay()"
-          [(start)]="c1"
-          [(end)]="c2"
-          aria-label="Dates" />
+        <ng-container *rubyLazy>
+          <ruby-date-range-picker
+            [placement]="placement()"
+            [look]="look()"
+            [firstDayOfWeek]="firstDay()"
+            [(start)]="c1"
+            [(end)]="c2"
+            aria-label="Dates" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

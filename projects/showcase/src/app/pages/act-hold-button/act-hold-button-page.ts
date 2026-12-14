@@ -17,17 +17,19 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Sizes and disabled">
-        <button rubyHoldButton size="sm" (confirm)="done('Removed')">Remove</button>
-        <button
-          rubyHoldButton
-          size="lg"
-          [icon]="trash"
-          (confirm)="done('Deleted')">Delete</button>
-        <button rubyHoldButton disabled>Delete</button>
+        <ng-container *rubyLazy>
+          <button rubyHoldButton size="sm" (confirm)="done('Removed')">Remove</button>
+          <button
+            rubyHoldButton
+            size="lg"
+            [icon]="trash"
+            (confirm)="done('Deleted')">Delete</button>
+          <button rubyHoldButton disabled>Delete</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ duration: duration(), size: size(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Duration <ruby-select
             [options]="durationOptions"
             [value]="duration()"
@@ -40,13 +42,15 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyHoldButton
-          [duration]="duration()"
-          [size]="size()"
-          [disabled]="disabled()"
-          [icon]="trash"
-          (confirm)="done('Confirmed')">Delete project</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyHoldButton
+            [duration]="duration()"
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="trash"
+            (confirm)="done('Confirmed')">Delete project</button>
+        </ng-container>
       </sc-section>
 
       <p class="log" aria-live="polite">{{ log() }}</p>

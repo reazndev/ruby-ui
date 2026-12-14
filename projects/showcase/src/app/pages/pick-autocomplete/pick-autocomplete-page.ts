@@ -62,50 +62,58 @@ const COMMANDS: RubyPickOption<string>[] = [
       </sc-section>
 
       <sc-section title="Commands">
-        <div class="row">
-          <ruby-autocomplete
-            [options]="commands"
-            [(value)]="command"
-            emptyText="No matching commands. You can enter your own."
-            placeholder="Enter a command"
-            aria-label="Script command"
-          />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            <ruby-autocomplete
+              [options]="commands"
+              [(value)]="command"
+              emptyText="No matching commands. You can enter your own."
+              placeholder="Enter a command"
+              aria-label="Script command"
+            />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <div class="row">
-          <ruby-autocomplete
-            loading
-            [options]="commands"
-            placeholder="Enter a command"
-            aria-label="Script command" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            <ruby-autocomplete
+              loading
+              [options]="commands"
+              placeholder="Enter a command"
+              aria-label="Script command" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="row">
-          <ruby-autocomplete
-            disabled
-            [options]="commands"
-            placeholder="Enter a command"
-            aria-label="Script command" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            <ruby-autocomplete
+              disabled
+              [options]="commands"
+              placeholder="Enter a command"
+              aria-label="Script command" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ loading: loading(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-autocomplete
-          [options]="commands"
-          [(value)]="playground"
-          [loading]="loading()"
-          [disabled]="disabled()"
-          placeholder="Enter a command"
-          aria-label="Script command"
-        />
+        <ng-container *rubyLazy>
+          <ruby-autocomplete
+            [options]="commands"
+            [(value)]="playground"
+            [loading]="loading()"
+            [disabled]="disabled()"
+            placeholder="Enter a command"
+            aria-label="Script command"
+          />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

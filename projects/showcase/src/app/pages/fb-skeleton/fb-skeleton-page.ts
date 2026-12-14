@@ -331,35 +331,39 @@ const FETCH_MS = 1600;
       </sc-section>
 
       <sc-section title="Usage">
-        <div class="usage">
-          @for (u of usage; track u.title) {
-            <div class="usage-item">
-              <h3>{{ u.title }}</h3>
-              <ruby-code-block
-                [lang]="u.lang"
-                [filename]="u.filename"
-                [code]="u.code"
-                [lineNumbers]="false" />
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="usage">
+            @for (u of usage; track u.title) {
+              <div class="usage-item">
+                <h3>{{ u.title }}</h3>
+                <ruby-code-block
+                  [lang]="u.lang"
+                  [filename]="u.filename"
+                  [code]="u.code"
+                  [lineNumbers]="false" />
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Blocks placed by hand">
-        <ruby-card class="blocks">
-          <div class="head">
-            <ruby-skeleton shape="circle" />
-            <div class="who">
-              <ruby-skeleton style="width: 55%" />
-              <ruby-skeleton style="width: 80%; height: 10px" />
+        <ng-container *rubyLazy>
+          <ruby-card class="blocks">
+            <div class="head">
+              <ruby-skeleton shape="circle" />
+              <div class="who">
+                <ruby-skeleton style="width: 55%" />
+                <ruby-skeleton style="width: 80%; height: 10px" />
+              </div>
             </div>
-          </div>
-          <ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
-          <ruby-skeleton shape="pill" />
-        </ruby-card>
+            <ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
+            <ruby-skeleton shape="pill" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ held: held(), delay: delay(), minDuration: minDuration(), from: from() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="held">Loading</ruby-switch>
           <label class="ctrl">Delay <ruby-select
             [options]="delayOptions"
@@ -377,22 +381,24 @@ const FETCH_MS = 1600;
             (valueChange)="from.set($event ?? 'top')"
             aria-label="Reveal direction" /></label>
         </div>
-        <ruby-card
-          class="blocks"
-          [rubySkeleton]="held()"
-          [rubySkeletonDelay]="delay()"
-          [rubySkeletonMinDuration]="minDuration()"
-          [rubySkeletonFrom]="from()">
-          <div class="head">
-            <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
-            <div class="who">
-              <b>{{ reviewer.name }}</b>
-              <small>Design engineer, Ruby Labs</small>
+        <ng-container *rubyLazy>
+          <ruby-card
+            class="blocks"
+            [rubySkeleton]="held()"
+            [rubySkeletonDelay]="delay()"
+            [rubySkeletonMinDuration]="minDuration()"
+            [rubySkeletonFrom]="from()">
+            <div class="head">
+              <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+              <div class="who">
+                <b>{{ reviewer.name }}</b>
+                <small>Design engineer, Ruby Labs</small>
+              </div>
             </div>
-          </div>
-          <p class="bio">Ships the shape engine and keeps the motion rules honest.</p>
-          <button rubyButton size="sm" variant="primary">Follow</button>
-        </ruby-card>
+            <p class="bio">Ships the shape engine and keeps the motion rules honest.</p>
+            <button rubyButton size="sm" variant="primary">Follow</button>
+          </ruby-card>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

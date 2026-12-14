@@ -21,46 +21,54 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Horizontal">
-        <ruby-radio-group value="week" orientation="horizontal" aria-label="Digest">
-          @for (o of digests; track o.value) {
-            <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
-          }
-        </ruby-radio-group>
+        <ng-container *rubyLazy>
+          <ruby-radio-group value="week" orientation="horizontal" aria-label="Digest">
+            @for (o of digests; track o.value) {
+              <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
+            }
+          </ruby-radio-group>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long labels">
-        <ruby-radio-group value="week" aria-label="Digest">
-          @for (o of digests; track o.value) {
-            <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}, sent at 9:00 in your time zone</ruby-radio>
-          }
-        </ruby-radio-group>
+        <ng-container *rubyLazy>
+          <ruby-radio-group value="week" aria-label="Digest">
+            @for (o of digests; track o.value) {
+              <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}, sent at 9:00 in your time zone</ruby-radio>
+            }
+          </ruby-radio-group>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled group">
-        <ruby-radio-group value="day" disabled aria-label="Digest">
-          @for (o of digests; track o.value) {
-            <ruby-radio [value]="o.value">{{ o.label }}</ruby-radio>
-          }
-        </ruby-radio-group>
+        <ng-container *rubyLazy>
+          <ruby-radio-group value="day" disabled aria-label="Digest">
+            @for (o of digests; track o.value) {
+              <ruby-radio [value]="o.value">{{ o.label }}</ruby-radio>
+            }
+          </ruby-radio-group>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Horizontal, template form (ngModel)">
-        <div class="col">
-          <ruby-radio-group
-            orientation="horizontal"
-            [(ngModel)]="size"
-            name="size"
-            aria-label="Size">
-            <ruby-radio value="s">Small</ruby-radio>
-            <ruby-radio value="m">Medium</ruby-radio>
-            <ruby-radio value="l">Large</ruby-radio>
-          </ruby-radio-group>
-          <sc-readout [value]="size()" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-radio-group
+              orientation="horizontal"
+              [(ngModel)]="size"
+              name="size"
+              aria-label="Size">
+              <ruby-radio value="s">Small</ruby-radio>
+              <ruby-radio value="m">Medium</ruby-radio>
+              <ruby-radio value="l">Large</ruby-radio>
+            </ruby-radio-group>
+            <sc-readout [value]="size()" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), off: off() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Orientation <ruby-select
             [options]="orientationOptions"
             [value]="orientation()"
@@ -68,15 +76,17 @@ import { ScReadout } from '../choice-shared/readout';
             aria-label="Orientation" /></label>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
-        <ruby-radio-group
-          value="week"
-          [orientation]="orientation()"
-          [disabled]="off()"
-          aria-label="Digest">
-          <ruby-radio value="day">Daily</ruby-radio>
-          <ruby-radio value="week">Weekly</ruby-radio>
-          <ruby-radio value="month">Monthly</ruby-radio>
-        </ruby-radio-group>
+        <ng-container *rubyLazy>
+          <ruby-radio-group
+            value="week"
+            [orientation]="orientation()"
+            [disabled]="off()"
+            aria-label="Digest">
+            <ruby-radio value="day">Daily</ruby-radio>
+            <ruby-radio value="week">Weekly</ruby-radio>
+            <ruby-radio value="month">Monthly</ruby-radio>
+          </ruby-radio-group>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

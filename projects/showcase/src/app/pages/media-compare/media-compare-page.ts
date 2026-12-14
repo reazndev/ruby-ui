@@ -21,18 +21,20 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-section>
 
       <sc-section title="Square">
-        <ruby-compare
-          class="demo"
-          label="Focus"
-          ratio="1"
-          [value]="30">
-          <img rubyBefore src="media/hills-before.jpg" alt="Before: soft" />
-          <img rubyAfter src="media/hills-after.jpg" alt="After: sharp" />
-        </ruby-compare>
+        <ng-container *rubyLazy>
+          <ruby-compare
+            class="demo"
+            label="Focus"
+            ratio="1"
+            [value]="30">
+            <img rubyBefore src="media/hills-before.jpg" alt="Before: soft" />
+            <img rubyAfter src="media/hills-after.jpg" alt="After: sharp" />
+          </ruby-compare>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ value: value(), ratio: ratio() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Value <ruby-select
             [options]="valueOptions"
             [value]="value()"
@@ -44,14 +46,16 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
             (valueChange)="ratio.set($event ?? '3/2')"
             aria-label="Ratio" /></label>
         </div>
-        <ruby-compare
-          class="demo"
-          label="Colour grade"
-          [ratio]="ratio()"
-          [(value)]="value">
-          <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
-          <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
-        </ruby-compare>
+        <ng-container *rubyLazy>
+          <ruby-compare
+            class="demo"
+            label="Colour grade"
+            [ratio]="ratio()"
+            [(value)]="value">
+            <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
+            <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
+          </ruby-compare>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

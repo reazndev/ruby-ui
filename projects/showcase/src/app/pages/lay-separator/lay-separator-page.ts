@@ -18,13 +18,15 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Vertical">
-        <div class="tools">
-          <button rubyIconButton [icon]="rubyBold" aria-label="Bold"></button>
-          <button rubyIconButton [icon]="rubyItalic" aria-label="Italic"></button>
-          <ruby-separator orientation="vertical" />
-          <button rubyIconButton [icon]="rubyUnderline" aria-label="Underline"></button>
-          <button rubyIconButton [icon]="rubyLink" aria-label="Link"></button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="tools">
+            <button rubyIconButton [icon]="rubyBold" aria-label="Bold"></button>
+            <button rubyIconButton [icon]="rubyItalic" aria-label="Italic"></button>
+            <ruby-separator orientation="vertical" />
+            <button rubyIconButton [icon]="rubyUnderline" aria-label="Underline"></button>
+            <button rubyIconButton [icon]="rubyLink" aria-label="Link"></button>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

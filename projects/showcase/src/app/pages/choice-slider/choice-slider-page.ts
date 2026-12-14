@@ -25,47 +25,55 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Range">
-        <div class="stack">
-          <ruby-range-slider [value]="[20, 70]" label="Price" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="stack">
+            <ruby-range-slider [value]="[20, 70]" label="Price" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Steps">
-        <div class="stack">
-          <ruby-slider [value]="50" step="25" label="Quality" />
-          <ruby-range-slider
-            [value]="[100, 300]"
-            max="500"
-            step="50"
-            label="Budget" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="stack">
+            <ruby-slider [value]="50" step="25" label="Quality" />
+            <ruby-range-slider
+              [value]="[100, 300]"
+              max="500"
+              step="50"
+              label="Budget" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="stack">
-          <ruby-slider [value]="40" disabled label="Locked" />
-          <ruby-range-slider [value]="[30, 60]" disabled label="Locked range" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="stack">
+            <ruby-slider [value]="40" disabled label="Locked" />
+            <ruby-range-slider [value]="[30, 60]" disabled label="Locked range" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Reactive form">
-        <form class="stack" [formGroup]="form">
-          <ruby-slider
-            formControlName="level"
-            min="0"
-            max="10"
-            label="Level" />
-          <ruby-range-slider
-            formControlName="price"
-            min="0"
-            max="500"
-            step="10"
-            label="Price" />
-          <sc-readout [value]="value()" />
-        </form>
+        <ng-container *rubyLazy>
+          <form class="stack" [formGroup]="form">
+            <ruby-slider
+              formControlName="level"
+              min="0"
+              max="10"
+              label="Level" />
+            <ruby-range-slider
+              formControlName="price"
+              min="0"
+              max="500"
+              step="10"
+              label="Price" />
+            <sc-readout [value]="value()" />
+          </form>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ max: max(), step: step(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Max <ruby-select
             [options]="maxes"
             [value]="max()"
@@ -78,14 +86,16 @@ import { ScReadout } from '../choice-shared/readout';
             aria-label="Step" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="stack">
-          <ruby-slider
-            [(value)]="one"
-            [max]="max()"
-            [step]="step()"
-            [disabled]="disabled()"
-            label="Amount" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="stack">
+            <ruby-slider
+              [(value)]="one"
+              [max]="max()"
+              [step]="step()"
+              [disabled]="disabled()"
+              label="Amount" />
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

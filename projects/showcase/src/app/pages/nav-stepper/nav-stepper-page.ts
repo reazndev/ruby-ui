@@ -23,37 +23,45 @@ import { SC_KIT } from '../../kit/kit';
         </ruby-stepper>
       </sc-section>
       <sc-section title="Without controls">
-        <ruby-stepper controls="false">
-          @for (step of steps; track step.label) {
-            <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
-          }
-        </ruby-stepper>
+        <ng-container *rubyLazy>
+          <ruby-stepper controls="false">
+            @for (step of steps; track step.label) {
+              <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
+            }
+          </ruby-stepper>
+        </ng-container>
       </sc-section>
       <sc-section title="Linear">
-        <ruby-stepper linear>
-          @for (step of steps; track step.label) {
-            <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
-          }
-        </ruby-stepper>
+        <ng-container *rubyLazy>
+          <ruby-stepper linear>
+            @for (step of steps; track step.label) {
+              <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
+            }
+          </ruby-stepper>
+        </ng-container>
       </sc-section>
       <sc-section title="Custom labels">
-        <ruby-stepper backLabel="Previous" nextLabel="Next" finishLabel="Deploy">
-          @for (step of steps; track step.label) {
-            <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
-          }
-        </ruby-stepper>
+        <ng-container *rubyLazy>
+          <ruby-stepper backLabel="Previous" nextLabel="Next" finishLabel="Deploy">
+            @for (step of steps; track step.label) {
+              <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
+            }
+          </ruby-stepper>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ showControls: showControls(), linear: linear() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="showControls">Controls</ruby-switch>
           <ruby-switch [(checked)]="linear">Linear</ruby-switch>
         </div>
-        <ruby-stepper [controls]="showControls()" [linear]="linear()">
-          @for (step of steps; track step.label) {
-            <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
-          }
-        </ruby-stepper>
+        <ng-container *rubyLazy>
+          <ruby-stepper [controls]="showControls()" [linear]="linear()">
+            @for (step of steps; track step.label) {
+              <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
+            }
+          </ruby-stepper>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,
