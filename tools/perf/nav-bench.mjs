@@ -46,19 +46,19 @@ if (CPU > 1) {
 /** Clicks the sidebar link to `path` and resolves with timings in ms from the click. */
 async function visit(path) {
   const link = page.locator(`a[rubySidebarItem][href="/${path}"]`).first();
-  await link.scrollIntoViewIfNeeded();
-  await link.hover();
+  await link.scrollIntoViewIfNeeded({ timeout: 5000 });
+  await link.hover({ timeout: 5000 });
   await page.waitForTimeout(250);
   const armed = page.evaluate((path) => new Promise((done) => {
-    const old = document.querySelector('sc-page');
+    const old = document.querySelector('#sc-main h1');
     let t0 = 0;
     const r = {};
     addEventListener('pointerdown', () => { t0 = performance.now(); }, { once: true, capture: true });
     const tick = () => {
       if (t0) {
         const now = performance.now();
-        const fresh = document.querySelector('sc-page');
-        if (r.dom === undefined && fresh && fresh !== old && fresh.querySelector('h1')) r.dom = now - t0;
+        const fresh = document.querySelector('#sc-main h1');
+        if (r.dom === undefined && fresh && fresh !== old && location.pathname === '/' + path) r.dom = now - t0;
         else if (r.dom !== undefined && r.paint === undefined) {
           // This frame starts after the one that drew the new page.
           r.paint = now - t0;
@@ -72,7 +72,7 @@ async function visit(path) {
   }), path);
   await page.mouse.down({ button: 'left' });
   await page.mouse.up({ button: 'left' });
-  const r = await armed;
+  const r = await Promise.race([armed, new Promise((done) => setTimeout(() => done({}), 8000))]);
   await page.waitForTimeout(500);
   return r;
 }
@@ -82,7 +82,8 @@ for (let run = 0; run < RUNS; run++) {
   for (const p of pages) {
     // Bounce through a neutral page so every target is a fresh build, as on a first visit.
     await visit(p === 'installation' ? 'button' : 'installation').catch(() => {});
-    const r = await visit(p);
+    const r = await visit(p).catch((e) => ({ error: String(e).split('\n')[0] }));
+    if (process.env.VERBOSE) console.error(run, p, JSON.stringify(r));
     (results[p] ??= []).push(r);
   }
 }
