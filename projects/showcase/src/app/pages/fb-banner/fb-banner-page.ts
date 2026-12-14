@@ -21,21 +21,25 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
 
       <sc-section title="Dismiss">
-        <div class="panel">
-          <ruby-banner status="warning" dismissible>
-            Billing fails in 3 days.
-            <button rubyButton size="sm" rubyBannerAction>Update</button>
-          </ruby-banner>
-          <div class="lines"><i></i><i></i><i></i></div>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="panel">
+            <ruby-banner status="warning" dismissible>
+              Billing fails in 3 days.
+              <button rubyButton size="sm" rubyBannerAction>Update</button>
+            </ruby-banner>
+            <div class="lines"><i></i><i></i><i></i></div>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Not dismissible">
-        <ruby-banner status="info">Maintenance on Sunday, 02:00 to 03:00 UTC.</ruby-banner>
+        <ng-container *rubyLazy>
+          <ruby-banner status="info">Maintenance on Sunday, 02:00 to 03:00 UTC.</ruby-banner>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ status: status(), dismissible: dismissible(), open: open() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Status <ruby-select
             [options]="statusOptions"
             [value]="status()"
@@ -44,13 +48,15 @@ import { SC_KIT } from '../../kit/kit';
           <ruby-switch [(checked)]="dismissible">Dismissible</ruby-switch>
           <ruby-switch [(checked)]="open">Open</ruby-switch>
         </div>
-        <div class="panel">
-          <ruby-banner [status]="status()" [dismissible]="dismissible()" [(open)]="open">
-            Billing fails in 3 days.
-            <button rubyButton size="sm" rubyBannerAction>Update</button>
-          </ruby-banner>
-          <div class="lines"><i></i><i></i><i></i></div>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="panel">
+            <ruby-banner [status]="status()" [dismissible]="dismissible()" [(open)]="open">
+              Billing fails in 3 days.
+              <button rubyButton size="sm" rubyBannerAction>Update</button>
+            </ruby-banner>
+            <div class="lines"><i></i><i></i><i></i></div>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -26,37 +26,41 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       </sc-section>
 
       <sc-section title="Left and right">
-        <div class="frame-h">
-          <div class="scroll-h" tabindex="0" aria-label="Features">
-            @for (item of items; track $index) {
-              <div class="fx-card tile" rubyShape rubyLayer="-1">
-                <b>{{ item[0] }}</b>
-                <span class="fx-muted">{{ item[1] }}</span>
-              </div>
-            }
-          </div>
-          <ruby-progressive-blur side="left" [blur]="12" />
-          <ruby-progressive-blur side="right" [blur]="12" />
-        </div>
-      </sc-section>
-      <sc-section title="Strength">
-        @for (px of strengths; track px) {
-          <div class="frame small">
-            <div class="scroll" tabindex="0" [attr.aria-label]="px + ' px'">
-              @for (item of items.slice(0, 4); track $index) {
-                <div class="fx-card row" rubyShape rubyLayer="-1">
+        <ng-container *rubyLazy>
+          <div class="frame-h">
+            <div class="scroll-h" tabindex="0" aria-label="Features">
+              @for (item of items; track $index) {
+                <div class="fx-card tile" rubyShape rubyLayer="-1">
                   <b>{{ item[0] }}</b>
+                  <span class="fx-muted">{{ item[1] }}</span>
                 </div>
               }
             </div>
-            <ruby-progressive-blur side="top" [blur]="px" />
-            <ruby-progressive-blur side="bottom" [blur]="px" />
+            <ruby-progressive-blur side="left" [blur]="12" />
+            <ruby-progressive-blur side="right" [blur]="12" />
           </div>
-        }
+        </ng-container>
+      </sc-section>
+      <sc-section title="Strength">
+        <ng-container *rubyLazy>
+          @for (px of strengths; track px) {
+            <div class="frame small">
+              <div class="scroll" tabindex="0" [attr.aria-label]="px + ' px'">
+                @for (item of items.slice(0, 4); track $index) {
+                  <div class="fx-card row" rubyShape rubyLayer="-1">
+                    <b>{{ item[0] }}</b>
+                  </div>
+                }
+              </div>
+              <ruby-progressive-blur side="top" [blur]="px" />
+              <ruby-progressive-blur side="bottom" [blur]="px" />
+            </div>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ side: side(), blur: blur() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sideOptions"
             [value]="side()"
@@ -68,17 +72,19 @@ import { FX_IMPORTS } from '../fx-shared/fx';
             (valueChange)="blur.set($event ?? 12)"
             aria-label="Blur" /></label>
         </div>
-        <div class="frame">
-          <div class="scroll" tabindex="0" aria-label="Changelog">
-            @for (item of items; track $index) {
-              <div class="fx-card row" rubyShape rubyLayer="-1">
-                <b>{{ item[0] }}</b>
-                <span class="fx-muted">{{ item[1] }}</span>
-              </div>
-            }
+        <ng-container *rubyLazy>
+          <div class="frame">
+            <div class="scroll" tabindex="0" aria-label="Changelog">
+              @for (item of items; track $index) {
+                <div class="fx-card row" rubyShape rubyLayer="-1">
+                  <b>{{ item[0] }}</b>
+                  <span class="fx-muted">{{ item[1] }}</span>
+                </div>
+              }
+            </div>
+            <ruby-progressive-blur [side]="side()" [blur]="blur()" />
           </div>
-          <ruby-progressive-blur [side]="side()" [blur]="blur()" />
-        </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

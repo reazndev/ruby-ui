@@ -23,32 +23,38 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-versions>
 
       <sc-section title="Row heights">
-        <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="28">
-          <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
-        </ruby-virtual-list>
-        <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="44">
-          <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
-        </ruby-virtual-list>
+        <ng-container *rubyLazy>
+          <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="28">
+            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          </ruby-virtual-list>
+          <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="44">
+            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          </ruby-virtual-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Empty">
-        <ruby-virtual-list class="demo try" [items]="[]" [itemSize]="34">
-          <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
-        </ruby-virtual-list>
+        <ng-container *rubyLazy>
+          <ruby-virtual-list class="demo try" [items]="[]" [itemSize]="34">
+            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          </ruby-virtual-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-virtual-list
-          class="demo try"
-          [items]="logs"
-          [itemSize]="34"
-          loading>
-          <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
-        </ruby-virtual-list>
+        <ng-container *rubyLazy>
+          <ruby-virtual-list
+            class="demo try"
+            [items]="logs"
+            [itemSize]="34"
+            loading>
+            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          </ruby-virtual-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), itemSize: itemSize(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -61,19 +67,21 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Row height" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-virtual-list
-          class="demo try"
-          [items]="logs"
-          [look]="look()"
-          [itemSize]="itemSize()"
-          [loading]="loading()">
-          <ng-template rubyVirtualItem let-log>
-            <span class="no">{{ log.id }}</span>
-            <span class="at">{{ log.at }}</span>
-            <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-            <span class="msg">{{ log.message }}</span>
-          </ng-template>
-        </ruby-virtual-list>
+        <ng-container *rubyLazy>
+          <ruby-virtual-list
+            class="demo try"
+            [items]="logs"
+            [look]="look()"
+            [itemSize]="itemSize()"
+            [loading]="loading()">
+            <ng-template rubyVirtualItem let-log>
+              <span class="no">{{ log.id }}</span>
+              <span class="at">{{ log.at }}</span>
+              <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
+              <span class="msg">{{ log.message }}</span>
+            </ng-template>
+          </ruby-virtual-list>
+        </ng-container>
       </sc-section>
     </sc-page>
 

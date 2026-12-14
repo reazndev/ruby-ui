@@ -64,28 +64,30 @@ export class SignupDemo {
       </sc-section>
 
       <sc-section title="Signal forms">
-        <form class="col" (submit)="$event.preventDefault(); touchAll()">
-          <ruby-form-field>
-            <label rubyLabel>Work email</label>
-            <ruby-field>
-              <ruby-icon [icon]="rubyAtSign" />
-              <input
-                rubyInput
-                type="email"
-                [formField]="profile.email"
-                placeholder="you@company.com" />
-            </ruby-field>
-            <p rubyDescription>Signal forms bind with [formField].</p>
-            <p rubyError="required">Enter your email.</p>
-            <p rubyError="email">Not an email address.</p>
-          </ruby-form-field>
-          <ruby-form-field>
-            <label rubyLabel>Display name</label>
-            <ruby-field><input rubyInput [formField]="profile.name" /></ruby-field>
-            <p rubyError="minLength">Use 2 characters or more.</p>
-          </ruby-form-field>
-          <button rubyButton type="submit">Check</button>
-        </form>
+        <ng-container *rubyLazy>
+          <form class="col" (submit)="$event.preventDefault(); touchAll()">
+            <ruby-form-field>
+              <label rubyLabel>Work email</label>
+              <ruby-field>
+                <ruby-icon [icon]="rubyAtSign" />
+                <input
+                  rubyInput
+                  type="email"
+                  [formField]="profile.email"
+                  placeholder="you@company.com" />
+              </ruby-field>
+              <p rubyDescription>Signal forms bind with [formField].</p>
+              <p rubyError="required">Enter your email.</p>
+              <p rubyError="email">Not an email address.</p>
+            </ruby-form-field>
+            <ruby-form-field>
+              <label rubyLabel>Display name</label>
+              <ruby-field><input rubyInput [formField]="profile.name" /></ruby-field>
+              <p rubyError="minLength">Use 2 characters or more.</p>
+            </ruby-form-field>
+            <button rubyButton type="submit">Check</button>
+          </form>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

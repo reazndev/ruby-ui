@@ -35,56 +35,66 @@ const ROWS = [
       </sc-versions>
 
       <sc-section title="Blur edge">
-        <ruby-card class="demo box">
-          <ruby-scroll-area class="area" edge="blur">
-            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
-          </ruby-scroll-area>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo box">
+            <ruby-scroll-area class="area" edge="blur">
+              <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+            </ruby-scroll-area>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Plain">
-        <ruby-card class="demo box">
-          <ruby-scroll-area class="area" edge="none">
-            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
-          </ruby-scroll-area>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo box">
+            <ruby-scroll-area class="area" edge="none">
+              <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+            </ruby-scroll-area>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="On every layer">
-        <div class="layers">
-          @for (l of layers; track l.n) {
-            <figure>
-              <div class="layer" [rubySurface]="l.n">
-                <ruby-scroll-area class="small">
-                  <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
-                </ruby-scroll-area>
-              </div>
-              <figcaption class="s">{{ l.name }}</figcaption>
-            </figure>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="layers">
+            @for (l of layers; track l.n) {
+              <figure>
+                <div class="layer" [rubySurface]="l.n">
+                  <ruby-scroll-area class="small">
+                    <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+                  </ruby-scroll-area>
+                </div>
+                <figcaption class="s">{{ l.name }}</figcaption>
+              </figure>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Horizontal">
-        <ruby-scroll-area orientation="horizontal" class="h">
-          <div class="chips">
-            @for (r of rows; track r.n) {
-              <ruby-chip variant="sunken">{{ r.title }}</ruby-chip>
-            }
-          </div>
-        </ruby-scroll-area>
+        <ng-container *rubyLazy>
+          <ruby-scroll-area orientation="horizontal" class="h">
+            <div class="chips">
+              @for (r of rows; track r.n) {
+                <ruby-chip variant="sunken">{{ r.title }}</ruby-chip>
+              }
+            </div>
+          </ruby-scroll-area>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Fits, no fade">
-        <ruby-card class="demo box">
-          <ruby-scroll-area class="fit">
-            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows.slice(0, 3) }" />
-          </ruby-scroll-area>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo box">
+            <ruby-scroll-area class="fit">
+              <ng-container *ngTemplateOutlet="list; context: { $implicit: rows.slice(0, 3) }" />
+            </ruby-scroll-area>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ edge: edge(), focusable: focusable() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Edge <ruby-select
             [options]="edgeOptions"
             [value]="edge()"
@@ -92,13 +102,15 @@ const ROWS = [
             aria-label="Edge" /></label>
           <ruby-switch [(checked)]="focusable">Focusable</ruby-switch>
         </div>
-        <ruby-card class="demo box">
-          <ruby-scroll-area class="area" [edge]="edge()" [focusable]="focusable()">
-            @for (r of rows; track r.n) {
-              <div class="r"><span>{{ r.title }}</span><span class="s">{{ r.n }}</span></div>
-            }
-          </ruby-scroll-area>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo box">
+            <ruby-scroll-area class="area" [edge]="edge()" [focusable]="focusable()">
+              @for (r of rows; track r.n) {
+                <div class="r"><span>{{ r.title }}</span><span class="s">{{ r.n }}</span></div>
+              }
+            </ruby-scroll-area>
+          </ruby-card>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

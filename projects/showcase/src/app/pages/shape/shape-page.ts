@@ -74,54 +74,66 @@ export class NotchDemo {
       </sc-section>
 
       <sc-section title="Notch">
-        <sc-notch-demo [width]="300" />
-        <sc-notch-demo [width]="200" />
+        <ng-container *rubyLazy>
+          <sc-notch-demo [width]="300" />
+          <sc-notch-demo [width]="200" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Badge notch">
-        @for (size of [40, 32]; track size) {
-          <div
-            class="toast"
-            [style.--s.px]="size"
-            [rubyShape]="badge"
-            [rubyShapeTarget]="ic"
-            rubyLayer="1">
-            <span
-              #ic
-              class="badge"
-              rubyShape
-              rubyLayer="1"
-              rubyPaint="primary">!</span>
-            <b>Low credits</b>
-            <span class="body">96 left this month</span>
-          </div>
-        }
+        <ng-container *rubyLazy>
+          @for (size of [40, 32]; track size) {
+            <div
+              class="toast"
+              [style.--s.px]="size"
+              [rubyShape]="badge"
+              [rubyShapeTarget]="ic"
+              rubyLayer="1">
+              <span
+                #ic
+                class="badge"
+                rubyShape
+                rubyLayer="1"
+                rubyPaint="primary">!</span>
+              <b>Low credits</b>
+              <span class="body">96 left this month</span>
+            </div>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Joined group">
-        <sc-group-demo />
+        <ng-container *rubyLazy>
+          <sc-group-demo />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Bridge">
-        <sc-bridge-demo />
+        <ng-container *rubyLazy>
+          <sc-bridge-demo />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Edge notch">
-        <sc-edge-notch-demo />
+        <ng-container *rubyLazy>
+          <sc-edge-notch-demo />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Smoothing">
-        @for (s of [0, 0.6, 1]; track s) {
-          <figure>
-            <div
-              class="sq"
-              rubyShape
-              rubyLayer="1"
-              rubyPaint="control"
-              [style.--smooth]="s"></div>
-            <figcaption>{{ s }}</figcaption>
-          </figure>
-        }
+        <ng-container *rubyLazy>
+          @for (s of [0, 0.6, 1]; track s) {
+            <figure>
+              <div
+                class="sq"
+                rubyShape
+                rubyLayer="1"
+                rubyPaint="control"
+                [style.--smooth]="s"></div>
+              <figcaption>{{ s }}</figcaption>
+            </figure>
+          }
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

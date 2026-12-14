@@ -7,3 +7,4 @@ export * from './scroll-area';
 export * from './scroll-fade';
 export * from './aspect-frame';
 export * from './section';
+export * from './lazy';

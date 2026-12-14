@@ -36,45 +36,53 @@ const PAIRS: Pair[] = [
       </sc-versions>
 
       <sc-section title="Rows in card">
-        <ruby-card class="demo">
-          <ruby-description-list surface="none">
-            @for (p of pairs; track p.k) {
-              <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
-            }
-          </ruby-description-list>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo">
+            <ruby-description-list surface="none">
+              @for (p of pairs; track p.k) {
+                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+              }
+            </ruby-description-list>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Tiles">
-        <ruby-card class="demo">
-          <ruby-description-list layout="tiles" surface="none">
+        <ng-container *rubyLazy>
+          <ruby-card class="demo">
+            <ruby-description-list layout="tiles" surface="none">
+              @for (p of pairs; track p.k) {
+                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+              }
+            </ruby-description-list>
+          </ruby-card>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Loading">
+        <ng-container *rubyLazy>
+          <ruby-description-list class="demo" [rubySkeleton]="true">
             @for (p of pairs; track p.k) {
               <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
             }
           </ruby-description-list>
-        </ruby-card>
-      </sc-section>
-
-      <sc-section title="Loading">
-        <ruby-description-list class="demo" [rubySkeleton]="true">
-          @for (p of pairs; track p.k) {
-            <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
-          }
-        </ruby-description-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long values and one pair">
-        <ruby-description-list class="demo">
-          <div><dt>Webhook</dt><dd>https://hooks.example.com/workspaces/ruby-labs/deployments/production</dd></div>
-          <div><dt>Owner</dt><dd>{{ reviewer.name }}, Design engineering, Lisbon office</dd></div>
-        </ruby-description-list>
-        <ruby-description-list class="demo">
-          <div><dt>Status</dt><dd>Active</dd></div>
-        </ruby-description-list>
+        <ng-container *rubyLazy>
+          <ruby-description-list class="demo">
+            <div><dt>Webhook</dt><dd>https://hooks.example.com/workspaces/ruby-labs/deployments/production</dd></div>
+            <div><dt>Owner</dt><dd>{{ reviewer.name }}, Design engineering, Lisbon office</dd></div>
+          </ruby-description-list>
+          <ruby-description-list class="demo">
+            <div><dt>Status</dt><dd>Active</dd></div>
+          </ruby-description-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layout: layout(), surface: surface(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Layout <ruby-select
             [options]="layoutOptions"
             [value]="layout()"
@@ -87,15 +95,17 @@ const PAIRS: Pair[] = [
             aria-label="Surface" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-description-list
-          class="demo"
-          [layout]="layout()"
-          [surface]="surface()"
-          [rubySkeleton]="loading()">
-          <div><dt>Plan</dt><dd>Pro, yearly</dd></div>
-          <div><dt>Seats</dt><dd>18 of 25</dd></div>
-          <div><dt>Region</dt><dd>Frankfurt</dd></div>
-        </ruby-description-list>
+        <ng-container *rubyLazy>
+          <ruby-description-list
+            class="demo"
+            [layout]="layout()"
+            [surface]="surface()"
+            [rubySkeleton]="loading()">
+            <div><dt>Plan</dt><dd>Pro, yearly</dd></div>
+            <div><dt>Seats</dt><dd>18 of 25</dd></div>
+            <div><dt>Region</dt><dd>Frankfurt</dd></div>
+          </ruby-description-list>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -21,38 +21,42 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Sizes">
-        <button
-          rubyCopyButton
-          size="sm"
-          value="sm"
-          aria-label="Copy"></button>
-        <button rubyCopyButton value="md" aria-label="Copy"></button>
-        <button
-          rubyCopyButton
-          size="lg"
-          value="lg"
-          aria-label="Copy"></button>
-        <button rubyCopyButton size="sm" value="sm">Copy</button>
-        <button rubyCopyButton size="lg" value="lg">Copy</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyCopyButton
+            size="sm"
+            value="sm"
+            aria-label="Copy"></button>
+          <button rubyCopyButton value="md" aria-label="Copy"></button>
+          <button
+            rubyCopyButton
+            size="lg"
+            value="lg"
+            aria-label="Copy"></button>
+          <button rubyCopyButton size="sm" value="sm">Copy</button>
+          <button rubyCopyButton size="lg" value="lg">Copy</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Variants and disabled">
-        <button
-          rubyCopyButton
-          variant="secondary"
-          value="secondary"
-          aria-label="Copy quiet"></button>
-        <button rubyCopyButton variant="secondary" value="token">Copy token</button>
-        <button
-          rubyCopyButton
-          value="off"
-          aria-label="Copy"
-          disabled></button>
-        <button rubyCopyButton value="off" disabled>Copy link</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyCopyButton
+            variant="secondary"
+            value="secondary"
+            aria-label="Copy quiet"></button>
+          <button rubyCopyButton variant="secondary" value="token">Copy token</button>
+          <button
+            rubyCopyButton
+            value="off"
+            aria-label="Copy"
+            disabled></button>
+          <button rubyCopyButton value="off" disabled>Copy link</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -65,12 +69,14 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyCopyButton
-          [variant]="variant()"
-          [size]="size()"
-          [disabled]="disabled()"
-          value="https://ruby.dev/r/8f2a">Copy link</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyCopyButton
+            [variant]="variant()"
+            [size]="size()"
+            [disabled]="disabled()"
+            value="https://ruby.dev/r/8f2a">Copy link</button>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

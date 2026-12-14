@@ -43,71 +43,93 @@ const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
       </sc-section>
 
       <sc-section title="With action">
-        <button rubyButton (click)="show(true)">Show with action</button>
+        <ng-container *rubyLazy>
+          <button rubyButton (click)="show(true)">Show with action</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Duration">
-        @for (d of durations; track d) {
-          <button rubyButton (click)="show(false, d)">{{ d / 1000 }} s</button>
-        }
+        <ng-container *rubyLazy>
+          @for (d of durations; track d) {
+            <button rubyButton (click)="show(false, d)">{{ d / 1000 }} s</button>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Placement">
-        @for (p of placements; track p.value) {
-          <button rubyButton (click)="show(false, 4000, p.value)">{{ p.label }}</button>
-        }
+        <ng-container *rubyLazy>
+          @for (p of placements; track p.value) {
+            <button rubyButton (click)="show(false, 4000, p.value)">{{ p.label }}</button>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Statuses">
-        <div class="grid">
-          <ruby-toast-card status="success" heading="Link copied" />
-          <ruby-toast-card status="warning" heading="Credits are running low" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="grid">
+            <ruby-toast-card status="success" heading="Link copied" />
+            <ruby-toast-card status="warning" heading="Credits are running low" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Info">
-        <ruby-toast-card status="info" heading="Pulled 3 changes from origin" />
+        <ng-container *rubyLazy>
+          <ruby-toast-card status="info" heading="Pulled 3 changes from origin" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Danger">
-        <ruby-toast-card status="danger" heading="Can’t save while offline" />
+        <ng-container *rubyLazy>
+          <ruby-toast-card status="danger" heading="Can’t save while offline" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-toast-card status="loading" heading="Publishing" />
+        <ng-container *rubyLazy>
+          <ruby-toast-card status="loading" heading="Publishing" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Neutral">
-        <ruby-toast-card status="neutral" heading="Block deleted" />
+        <ng-container *rubyLazy>
+          <ruby-toast-card status="neutral" heading="Block deleted" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long title">
-        <ruby-toast-card
-          status="warning"
-          heading="Export finished, but 3 of 1,204 rows were skipped because their dates could not be read" />
+        <ng-container *rubyLazy>
+          <ruby-toast-card
+            status="warning"
+            heading="Export finished, but 3 of 1,204 rows were skipped because their dates could not be read" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="With action and dismiss">
-        <div class="grid">
-          <ruby-toast-card heading="Block deleted" actionLabel="Undo" closable />
-          <ruby-toast-card
-            status="danger"
-            heading="Can’t save while offline"
-            actionLabel="Retry"
-            closable />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="grid">
+            <ruby-toast-card heading="Block deleted" actionLabel="Undo" closable />
+            <ruby-toast-card
+              status="danger"
+              heading="Can’t save while offline"
+              actionLabel="Retry"
+              closable />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Success with action">
-        <ruby-toast-card
-          status="success"
-          heading="Your CV is live"
-          actionLabel="Open"
-          closable />
+        <ng-container *rubyLazy>
+          <ruby-toast-card
+            status="success"
+            heading="Your CV is live"
+            actionLabel="Open"
+            closable />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ status: status(), closable: closable() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Status <ruby-select
             [options]="statusOptions"
             [value]="status()"
@@ -115,7 +137,9 @@ const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
             aria-label="Status" /></label>
           <ruby-switch [(checked)]="closable">Closable</ruby-switch>
         </div>
-        <ruby-toast-card [status]="status()" [closable]="closable()" heading="Block deleted" />
+        <ng-container *rubyLazy>
+          <ruby-toast-card [status]="status()" [closable]="closable()" heading="Block deleted" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

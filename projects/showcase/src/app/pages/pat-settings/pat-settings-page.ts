@@ -41,46 +41,50 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Aside">
-        <ruby-settings-section
-          class="demo"
-          heading="Notifications"
-          description="Where we reach you."
-          layout="aside">
-          <ruby-settings-row label="Email" description="A daily digest of your issues.">
-            <ruby-switch [(checked)]="email" />
-          </ruby-settings-row>
-          <ruby-settings-row label="Desktop" description="Mentions and assignments.">
-            <ruby-switch [(checked)]="desktop" />
-          </ruby-settings-row>
-          <ruby-settings-row label="Density">
-            <ruby-segmented [(value)]="density" aria-label="Density">
-              <button rubyToggle="compact">Compact</button>
-              <button rubyToggle="comfy">Comfy</button>
-            </ruby-segmented>
-          </ruby-settings-row>
-          <ruby-settings-row label="Export" description="Every issue as CSV.">
-            <button rubyButton size="sm">Export</button>
-          </ruby-settings-row>
-        </ruby-settings-section>
+        <ng-container *rubyLazy>
+          <ruby-settings-section
+            class="demo"
+            heading="Notifications"
+            description="Where we reach you."
+            layout="aside">
+            <ruby-settings-row label="Email" description="A daily digest of your issues.">
+              <ruby-switch [(checked)]="email" />
+            </ruby-settings-row>
+            <ruby-settings-row label="Desktop" description="Mentions and assignments.">
+              <ruby-switch [(checked)]="desktop" />
+            </ruby-settings-row>
+            <ruby-settings-row label="Density">
+              <ruby-segmented [(value)]="density" aria-label="Density">
+                <button rubyToggle="compact">Compact</button>
+                <button rubyToggle="comfy">Comfy</button>
+              </ruby-segmented>
+            </ruby-settings-row>
+            <ruby-settings-row label="Export" description="Every issue as CSV.">
+              <button rubyButton size="sm">Export</button>
+            </ruby-settings-row>
+          </ruby-settings-section>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-settings-section
-          class="demo"
-          heading="Notifications"
-          description="Where we reach you."
-          loading>
-          <ruby-settings-row label="Email" description="A daily digest of your issues.">
-            <ruby-switch [(checked)]="email" />
-          </ruby-settings-row>
-          <ruby-settings-row label="Desktop" description="Mentions and assignments.">
-            <ruby-switch [(checked)]="desktop" />
-          </ruby-settings-row>
-        </ruby-settings-section>
+        <ng-container *rubyLazy>
+          <ruby-settings-section
+            class="demo"
+            heading="Notifications"
+            description="Where we reach you."
+            loading>
+            <ruby-settings-row label="Email" description="A daily digest of your issues.">
+              <ruby-switch [(checked)]="email" />
+            </ruby-settings-row>
+            <ruby-settings-row label="Desktop" description="Mentions and assignments.">
+              <ruby-switch [(checked)]="desktop" />
+            </ruby-settings-row>
+          </ruby-settings-section>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layout: layout(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Layout <ruby-select
             [options]="layoutOptions"
             [value]="layout()"
@@ -88,19 +92,21 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Layout" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-settings-section
-          class="demo"
-          heading="Notifications"
-          description="Where we reach you."
-          [layout]="layout()"
-          [loading]="loading()">
-          <ruby-settings-row label="Email" description="A daily digest of your issues.">
-            <ruby-switch [(checked)]="email" />
-          </ruby-settings-row>
-          <ruby-settings-row label="Desktop" description="Mentions and assignments.">
-            <ruby-switch [(checked)]="desktop" />
-          </ruby-settings-row>
-        </ruby-settings-section>
+        <ng-container *rubyLazy>
+          <ruby-settings-section
+            class="demo"
+            heading="Notifications"
+            description="Where we reach you."
+            [layout]="layout()"
+            [loading]="loading()">
+            <ruby-settings-row label="Email" description="A daily digest of your issues.">
+              <ruby-switch [(checked)]="email" />
+            </ruby-settings-row>
+            <ruby-settings-row label="Desktop" description="Mentions and assignments.">
+              <ruby-switch [(checked)]="desktop" />
+            </ruby-settings-row>
+          </ruby-settings-section>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -35,93 +35,105 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
       </sc-versions>
 
       <sc-section title="Fused at the end">
-        <ruby-form-field class="col">
-          <label rubyLabel>Opacity</label>
-          <ruby-number-field
-            buttons="end"
-            [(value)]="opacity"
-            [min]="0"
-            [max]="100">
-            <span class="unit">%</span>
-          </ruby-number-field>
-        </ruby-form-field>
+        <ng-container *rubyLazy>
+          <ruby-form-field class="col">
+            <label rubyLabel>Opacity</label>
+            <ruby-number-field
+              buttons="end"
+              [(value)]="opacity"
+              [min]="0"
+              [max]="100">
+              <span class="unit">%</span>
+            </ruby-number-field>
+          </ruby-form-field>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Currency, step 0.5">
-        <div class="states">
-          @for (b of placements; track b) {
-            <div class="state">
-              <span class="cap">{{ b }}</span>
-              <ruby-number-field
-                [buttons]="b"
-                [value]="12.5"
-                [step]="0.5"
-                [min]="0"
-                [format]="eur"
-                aria-label="Price" />
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            @for (b of placements; track b) {
+              <div class="state">
+                <span class="cap">{{ b }}</span>
+                <ruby-number-field
+                  [buttons]="b"
+                  [value]="12.5"
+                  [step]="0.5"
+                  [min]="0"
+                  [format]="eur"
+                  aria-label="Price" />
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Empty">
-        <div class="states">
-          @for (b of placements; track b) {
-            <div class="state">
-              <span class="cap">{{ b }}</span>
-              <ruby-number-field [buttons]="b" placeholder="Any amount" aria-label="Amount" />
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            @for (b of placements; track b) {
+              <div class="state">
+                <span class="cap">{{ b }}</span>
+                <ruby-number-field [buttons]="b" placeholder="Any amount" aria-label="Amount" />
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="At the minimum">
-        <div class="states">
-          @for (b of placements; track b) {
-            <div class="state">
-              <span class="cap">{{ b }}</span>
-              <ruby-number-field
-                [buttons]="b"
-                [value]="0"
-                [min]="0"
-                aria-label="Guests" />
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            @for (b of placements; track b) {
+              <div class="state">
+                <span class="cap">{{ b }}</span>
+                <ruby-number-field
+                  [buttons]="b"
+                  [value]="0"
+                  [min]="0"
+                  aria-label="Guests" />
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Error (form)">
-        <div class="states">
-          @for (b of placements; track b) {
-            <div class="state">
-              <span class="cap">{{ b }}</span>
-              <ruby-form-field>
-                <label rubyLabel class="sr">Days</label>
-                <ruby-number-field [buttons]="b" [formControl]="days" />
-                <p rubyError="max">Up to 30 days.</p>
-              </ruby-form-field>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            @for (b of placements; track b) {
+              <div class="state">
+                <span class="cap">{{ b }}</span>
+                <ruby-form-field>
+                  <label rubyLabel class="sr">Days</label>
+                  <ruby-number-field [buttons]="b" [formControl]="days" />
+                  <p rubyError="max">Up to 30 days.</p>
+                </ruby-form-field>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="states">
-          @for (b of placements; track b) {
-            <div class="state">
-              <span class="cap">{{ b }}</span>
-              <ruby-number-field
-                [buttons]="b"
-                [value]="4"
-                disabled
-                aria-label="Disabled" />
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            @for (b of placements; track b) {
+              <div class="state">
+                <span class="cap">{{ b }}</span>
+                <ruby-number-field
+                  [buttons]="b"
+                  [value]="4"
+                  disabled
+                  aria-label="Disabled" />
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ buttons: buttons(), step: step(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Buttons <ruby-select
             [options]="buttonOptions"
             [value]="buttons()"
@@ -134,13 +146,15 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             aria-label="Step" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-number-field
-          [buttons]="buttons()"
-          [step]="step()"
-          [disabled]="disabled()"
-          [(value)]="amount"
-          [min]="0"
-          aria-label="Amount" />
+        <ng-container *rubyLazy>
+          <ruby-number-field
+            [buttons]="buttons()"
+            [step]="step()"
+            [disabled]="disabled()"
+            [(value)]="amount"
+            [min]="0"
+            aria-label="Amount" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

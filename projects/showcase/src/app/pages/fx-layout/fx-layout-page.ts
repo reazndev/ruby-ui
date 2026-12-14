@@ -33,29 +33,31 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
       </sc-section>
 
       <sc-section title="Resize">
-        <div class="demo">
-          <div class="actions">
-            <button
-              rubyButton
-              variant="secondary"
-              [icon]="rubyBell"
-              (click)="open.set(!open())">Expand</button>
-          </div>
-          <div class="dock" [class.open]="open()">
-            <div
-              class="note"
-              rubyShape
-              rubyLayer="-1"
-              rubyLayout>
-              <ruby-icon [icon]="rubyBell" />
-              @if (open()) {
-                <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>
-              } @else {
-                <b>3</b>
-              }
+        <ng-container *rubyLazy>
+          <div class="demo">
+            <div class="actions">
+              <button
+                rubyButton
+                variant="secondary"
+                [icon]="rubyBell"
+                (click)="open.set(!open())">Expand</button>
+            </div>
+            <div class="dock" [class.open]="open()">
+              <div
+                class="note"
+                rubyShape
+                rubyLayer="-1"
+                rubyLayout>
+                <ruby-icon [icon]="rubyBell" />
+                @if (open()) {
+                  <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>
+                } @else {
+                  <b>3</b>
+                }
+              </div>
             </div>
           </div>
-        </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

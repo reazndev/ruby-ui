@@ -45,69 +45,75 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
       </sc-versions>
 
       <sc-section title="Dunes">
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            rubyLivingAscii
-            wind="20"
-            sway="0.6">
-            <img
-              [src]="demo.dunes"
-              alt="Dunes under a low sun"
-              width="960"
-              height="640" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              rubyLivingAscii
+              wind="20"
+              sway="0.6">
+              <img
+                [src]="demo.dunes"
+                alt="Dunes under a low sun"
+                width="960"
+                height="640" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Wind">
-        <div class="px-grid">
-          @for (w of winds; track w) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyLivingAscii
-                  [wind]="w"
-                  [pointer]="false">
-                  <img
-                    [src]="demo.grass"
-                    alt="A meadow of tall grass"
-                    width="640"
-                    height="1050" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ windLabels[w] }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (w of winds; track w) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyLivingAscii
+                    [wind]="w"
+                    [pointer]="false">
+                    <img
+                      [src]="demo.grass"
+                      alt="A meadow of tall grass"
+                      width="640"
+                      height="1050" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ windLabels[w] }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Sway">
-        <div class="px-grid">
-          @for (amount of swayAmounts; track amount) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyLivingAscii
-                  [sway]="amount"
-                  [pointer]="false">
-                  <img
-                    [src]="demo.grass"
-                    alt="A meadow of tall grass"
-                    width="640"
-                    height="1050" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ amount }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (amount of swayAmounts; track amount) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyLivingAscii
+                    [sway]="amount"
+                    [pointer]="false">
+                    <img
+                      [src]="demo.grass"
+                      alt="A meadow of tall grass"
+                      width="640"
+                      height="1050" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ amount }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ sway: sway(), wind: wind(), pointer: pointer() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Sway <ruby-select
             [options]="swayOptions"
             [value]="sway()"
@@ -120,20 +126,22 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
             aria-label="Wind" /></label>
           <ruby-switch [(checked)]="pointer">Pointer brushes</ruby-switch>
         </div>
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            rubyLivingAscii
-            [sway]="sway()"
-            [wind]="wind()"
-            [pointer]="pointer()">
-            <img
-              [src]="demo.grass"
-              alt="A meadow of tall grass"
-              width="640"
-              height="1050" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              rubyLivingAscii
+              [sway]="sway()"
+              [wind]="wind()"
+              [pointer]="pointer()">
+              <img
+                [src]="demo.grass"
+                alt="A meadow of tall grass"
+                width="640"
+                height="1050" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -32,19 +32,21 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       </sc-versions>
 
       <sc-section title="Placements">
-        <div class="row">
-          @for (side of sides; track side) {
-            <button
-              class="avatar"
-              [attr.aria-label]="reviewer.name + ', ' + side"
-              [rubyHoverCardTrigger]="profile"
-              [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            @for (side of sides; track side) {
+              <button
+                class="avatar"
+                [attr.aria-label]="reviewer.name + ', ' + side"
+                [rubyHoverCardTrigger]="profile"
+                [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), arrow: arrow() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Placement <ruby-select
             [options]="placementOptions"
             [value]="placement()"
@@ -52,18 +54,20 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
             aria-label="Placement" /></label>
           <ruby-switch [(checked)]="arrow">Arrow</ruby-switch>
         </div>
-        <p class="line">Reviewed by <a
-          href="#"
-          class="mention"
-          (click)="$event.preventDefault()"
-          [rubyHoverCardTrigger]="card"
-          [rubyHoverCardTriggerPlacement]="placement()">&#64;{{ reviewer.id }}</a> today.</p>
-        <ng-template #card>
-          <ruby-hover-card [arrow]="arrow()">
-            <p class="title">{{ reviewer.name }}</p>
-            <p class="muted">Design engineer</p>
-          </ruby-hover-card>
-        </ng-template>
+        <ng-container *rubyLazy>
+          <p class="line">Reviewed by <a
+            href="#"
+            class="mention"
+            (click)="$event.preventDefault()"
+            [rubyHoverCardTrigger]="card"
+            [rubyHoverCardTriggerPlacement]="placement()">&#64;{{ reviewer.id }}</a> today.</p>
+          <ng-template #card>
+            <ruby-hover-card [arrow]="arrow()">
+              <p class="title">{{ reviewer.name }}</p>
+              <p class="muted">Design engineer</p>
+            </ruby-hover-card>
+          </ng-template>
+        </ng-container>
       </sc-section>
     </sc-page>
 

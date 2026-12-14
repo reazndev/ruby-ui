@@ -41,27 +41,29 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Sizes and disabled">
-        <button
-          rubyToggleButton
-          size="sm"
-          [icon]="eye"
-          [iconOn]="eyeOff">Hide</button>
-        <button
-          rubyToggleButton
-          size="lg"
-          [icon]="eye"
-          [iconOn]="eyeOff"
-          [selected]="true">Hide</button>
-        <button rubyToggleButton disabled [icon]="eye">Hide</button>
-        <button
-          rubyToggleButton
-          disabled
-          [selected]="true"
-          [icon]="eye">Hide</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyToggleButton
+            size="sm"
+            [icon]="eye"
+            [iconOn]="eyeOff">Hide</button>
+          <button
+            rubyToggleButton
+            size="lg"
+            [icon]="eye"
+            [iconOn]="eyeOff"
+            [selected]="true">Hide</button>
+          <button rubyToggleButton disabled [icon]="eye">Hide</button>
+          <button
+            rubyToggleButton
+            disabled
+            [selected]="true"
+            [icon]="eye">Hide</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ selected: selected(), size: size(), iconOnly: iconOnly(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Size <ruby-select
             [options]="sizeOptions"
             [value]="size()"
@@ -71,15 +73,17 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="iconOnly">Icon only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyToggleButton
-          [(selected)]="selected"
-          [size]="size()"
-          [iconOnly]="iconOnly()"
-          [disabled]="disabled()"
-          [icon]="bell"
-          [iconOn]="bellOff"
-          aria-label="Mute notifications">Mute</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyToggleButton
+            [(selected)]="selected"
+            [size]="size()"
+            [iconOnly]="iconOnly()"
+            [disabled]="disabled()"
+            [icon]="bell"
+            [iconOn]="bellOff"
+            aria-label="Mute notifications">Mute</button>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,
