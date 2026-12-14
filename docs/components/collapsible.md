@@ -101,7 +101,8 @@ import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
   reach it before then.
 - Motion: height animates with `rubyAnimateHeight`, the content fades and unblurs on open and
   blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
-  is instant at speed 0.
+  is instant at speed 0. An initially open or closed disclosure has no enter or exit marker to
+  settle; the library only checks for finished animations when a state change sets one.
 
 ## Restyling
 
