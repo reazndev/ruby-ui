@@ -3,13 +3,17 @@
  * Run against a production showcase, e.g. node tools/perf/serve.mjs dist/showcase/browser 4290
  *   node tools/perf/nav-bench.mjs --base http://127.0.0.1:4290 [--pages table,button | --all]
  *     [--runs 3] [--speed 0] [--cpu 4] [--mode hover|cold|revisit] [--trace] [--json out.json]
+ *     [--ready-selector "ruby-table tbody tr"]
  *
  * hover: same 250 ms intent window as the original harness. The app may prefetch and reuse.
  * cold: fresh context for each target, prefetch disabled via Ruby's public opt-out, no dwell.
  * revisit: target → neutral → measured target, with no intentional hover on the measured visit.
  * 'presentation' is the browser's soft-navigation presentation time minus the click timestamp.
  * Missing entries stay null, never replaced with an earlier pressed-link Event Timing entry.
- * 'paint' is click → rAF after a new heading (a frame PROXY). Use --trace separately to count
+ * 'paint' is click → rAF after a new heading (a frame PROXY). --ready-selector also gates
+ * that proxy on content intersecting the viewport, for example the first real table row.
+ * Native soft-navigation presentation remains a separate metric; it can precede the content.
+ * Use --trace separately to count
  * synchronous layout events with JS stacks: collecting trace data adds overhead.
  */
 import { writeFileSync } from 'node:fs';
@@ -26,6 +30,10 @@ const CPU = Number(arg('cpu', 1));
 const SPEED = arg('speed', null);
 const MODE = arg('mode', 'hover');
 const TRACE = process.argv.includes('--trace');
+const READY_SELECTOR = arg('ready-selector', null);
+if (READY_SELECTOR !== null && (typeof READY_SELECTOR !== 'string' || !READY_SELECTOR.trim())) {
+  throw new Error('--ready-selector requires a CSS selector');
+}
 const ALL = process.argv.includes('--all');
 if (!['hover', 'cold', 'revisit'].includes(MODE)) throw new Error('Invalid --mode');
 if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(CPU) || CPU < 1) throw new Error('Invalid --runs or --cpu');
@@ -84,7 +92,7 @@ async function traceLayouts() {
 
 // Runs in Chromium. Install and acknowledge listeners before dispatching input. Never force
 // layout by reading styles or rects here; the arriving route may coexist with a leaving layer.
-function arm(path) {
+function arm({ path, readySelector }) {
   const heading = () => document.querySelector('#sc-main router-outlet + * h1');
   const old = heading();
   if (!old) throw new Error('No active heading before click');
@@ -105,8 +113,30 @@ function arm(path) {
   let frame;
   let raf;
   let timeout;
+  let tracked = null;
+  let visible = false;
+  let contentObserver;
+  if (readySelector) {
+    // Validate before arming. No geometry reads: observing the real row doesn't force a layout.
+    document.createDocumentFragment().querySelector(readySelector);
+    contentObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.target === tracked) visible = entry.isIntersecting && entry.intersectionRatio > 0;
+    });
+  }
+  const readyContent = (fresh) => {
+    if (!contentObserver) return true;
+    const el = fresh.closest('#sc-main router-outlet + *')?.querySelector(readySelector) ?? null;
+    if (el !== tracked) {
+      if (tracked) contentObserver.unobserve(tracked);
+      tracked = el;
+      visible = false;
+      if (tracked) contentObserver.observe(tracked);
+    }
+    return !!tracked && visible;
+  };
   const stop = () => {
     abort.abort();
+    contentObserver?.disconnect();
     clearTimeout(timeout);
     cancelAnimationFrame(raf);
   };
@@ -124,7 +154,7 @@ function arm(path) {
       function tick() {
         const fresh = heading();
         if (location.pathname === '/' + path && fresh && fresh !== old &&
-            !fresh.closest('[inert], [hidden], [data-ruby-route-leaving]')) {
+            !fresh.closest('[inert], [hidden], [data-ruby-route-leaving]') && readyContent(fresh)) {
           if (dom === undefined) dom = performance.now();
           else {
             frame = performance.now();
@@ -186,7 +216,7 @@ async function visit(path, measured = false) {
   let forcedLayouts = null;
   let error;
   try {
-    await page.evaluate(arm, path);
+    await page.evaluate(arm, { path, readySelector: measured ? READY_SELECTOR : null });
     if (MODE === 'hover') {
       await page.mouse.down();
       await page.mouse.up();
@@ -252,7 +282,8 @@ for (const row of rows) console.log(row.page.padEnd(22), 'dom', ms(row.dom), 'fr
 const summary = {
   mode: MODE, cpu: CPU, trace: TRACE, speed: SPEED, runs: RUNS, pages: rows.length,
   chromium: browser.version(),
-  metric: 'click-to-heading-next-frame-proxy-ms',
+  metric: READY_SELECTOR ? 'click-to-visible-content-next-frame-proxy-ms' : 'click-to-heading-next-frame-proxy-ms',
+  readySelector: READY_SELECTOR,
   ...summarize(rows.flatMap((row) => row.samples)),
   presentation: presented(rows.flatMap((row) => row.samples)),
   pagesPresentedUnder50: rows.filter((r) => !r.presentation.missed && r.presentation.p90 < 50).length,
