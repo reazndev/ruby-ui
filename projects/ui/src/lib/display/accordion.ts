@@ -25,6 +25,7 @@ import { RubyHoverZone } from '../foundations/interactions/hover-zone';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { groupShape } from '../foundations/shape/joins';
 import { rectShape } from '../foundations/shape/kinds';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -202,21 +203,18 @@ export class RubyAccordionItem {
   private readonly content = viewChild.required('content', { read: ElementRef<HTMLElement> });
   private readonly body = viewChild.required('body', { read: ElementRef<HTMLElement> });
   private readonly chevronEl = viewChild.required('chevron', { read: ElementRef<HTMLElement> });
-  /** The body's natural height, kept by a ResizeObserver so frames never read layout. */
+  /** The body's natural height, kept by the shared ResizeObserver so frames never read layout. */
   private natural = 0;
+  private readonly measured: RubyMeasure = ([entry]) => {
+    const size = entry?.borderBoxSize?.[0]?.blockSize ?? entry?.contentRect.height;
+    if (size) this.natural = size;
+  };
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const body = this.body().nativeElement;
-      this.natural = body.offsetHeight;
-      const observer = new ResizeObserver(([entry]) => {
-        const size = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
-        if (size) this.natural = size;
-      });
-      observer.observe(body);
-      destroyRef.onDestroy(() => observer.disconnect());
-    });
+    // The first delivery, before the first paint, brings the size the body was born with.
+    let body: HTMLElement | undefined;
+    afterNextRender({ write: () => rubySizes.observe((body = this.body().nativeElement), this.measured) });
+    inject(DestroyRef).onDestroy(() => body && rubySizes.unobserve(body, this.measured));
   }
 
   /** Retargets the spring; returns whether the target changed. */

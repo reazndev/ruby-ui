@@ -1,5 +1,6 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 
 /**
  * Held for the whole tween. Only the height moves, so only y clips, and the clip edge sits a focus
@@ -12,11 +13,18 @@ function heightTween(el: HTMLElement): Keyframe {
   return { boxSizing: 'border-box', overflowY: 'clip', overflowClipMargin: `${ring}px` };
 }
 
-/** The shape engine redraws its own SVG; that never changes the layout. */
-const isShapeAttr = (r: MutationRecord) =>
+/**
+ * Attributes that never change the size of the element they sit on: the shape engine's and the
+ * indicator's bookkeeping, scroll fades, and interaction states, which only scale (motion rule 6).
+ */
+const SIZELESS_ATTRS = new Set(['data-shaped', 'data-still', 'data-empty', 'data-fade-start', 'data-fade-end', 'data-hover', 'data-hot', 'data-press', 'data-focus', 'data-focus-visible', 'tabindex']);
+const isSizelessAttr = (r: MutationRecord) =>
   r.type === 'attributes' &&
-  r.target instanceof SVGElement &&
-  (r.target.tagName.toLowerCase() !== 'svg' || !!r.target.closest('.ruby-shape, .ruby-shape-ring'));
+  (SIZELESS_ATTRS.has(r.attributeName!) || (r.target as Element).classList?.contains('ruby-indicator'));
+
+/** Shape layers are drawn behind their host's content and take no room. */
+const LAYER = '.ruby-shape, .ruby-shape-ring';
+const isLayer = (n: Node) => n instanceof Element && n.matches(LAYER);
 
 /**
  * An attribute that ended the batch with the value it started with. ng-primitives rewrites its size
@@ -31,8 +39,8 @@ const isUndone = (r: MutationRecord, batch: MutationRecord[]) =>
 /** A removed child, cloned so it can fade out where it was while the space closes. */
 const GHOST = 'ruby-leave-ghost';
 const isGhost = (n: Node) => n instanceof Element && n.classList.contains(GHOST);
-const onlyGhosts = (r: MutationRecord) =>
-  r.type === 'childList' && [...r.addedNodes, ...r.removedNodes].every((n) => isGhost(n));
+const onlyGhostsOrLayers = (r: MutationRecord) =>
+  r.type === 'childList' && [...r.addedNodes, ...r.removedNodes].every((n) => isGhost(n) || isLayer(n));
 
 interface Box {
   left: number;
@@ -58,67 +66,109 @@ export class RubyAnimateHeight {
   private anim?: Animation;
   /** The last layout box of each direct child, for the ghost of a child that gets removed. */
   private boxes = new WeakMap<Element, Box>();
+  /** Until the shared observer's first delivery has taken the resting size. */
+  private booted = false;
+  /** The first resize batch of the children, which only reports the sizes they were born with. */
+  private initial = true;
+  /** The elements on the shared observer: direct children, and children of `display: contents` ones. */
+  private readonly watched = new Set<Element>();
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    // Only reads and observer setup: in the early read phase every instance measures on the
-    // same layout, before any component writes and makes the next read lay out again.
-    afterNextRender({ earlyRead: () => {
-      this.follow();
-      // DOM changes (children, text, attributes like data-open/data-closed/hidden/class/style)
-      // start the animation in a microtask, before paint. Size changes from anything else (an image
-      // loading, a font resolving, a resized child) arrive through the ResizeObserver, which also
-      // runs before paint; only direct content children are observed so animating the host does
-      // not feed back into the observer.
-      // Content that animates its own size (a CSS transition, a nested animate-height) already
-      // moves smoothly, so the host just follows it. Tweening over it would put the host back to
-      // its old height inside this callback, resizing ancestors that other observers (the shape
-      // engine) just measured: the browser reports that as a ResizeObserver loop.
-      // The first delivery includes layout changes before the first paint, such as code wrapping.
-      // Starting a tween here would resize the ancestors the browser has just measured.
-      let initial = true;
-      const resize = new ResizeObserver((entries) => {
-        if (!this.running() && (initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length))) this.follow();
-        else this.update();
-        initial = false;
-        this.record();
-      });
-      const watch = (nodes: Iterable<Node>) => {
-        for (const n of nodes) {
-          if (!(n instanceof Element) || n.matches('.ruby-shape, .ruby-shape-ring')) continue;
-          if (getComputedStyle(n).display === 'contents') watch(n.children);
-          else resize.observe(n);
-        }
-      };
-      watch(this.host.children);
-      const mutations = new MutationObserver((records) => {
-        if (records.every((r) => isShapeAttr(r) || isUndone(r, records) || onlyGhosts(r))) return;
-        const added = records.flatMap((r) => [...r.addedNodes]).filter((n) => !isGhost(n));
-        const removed = records.flatMap((r) => [...r.removedNodes]).filter((n) => !isGhost(n));
-        this.fadeOut(records.filter((r) => r.target === this.host).flatMap((r) => [...r.removedNodes]));
-        removed.forEach((n) => n instanceof Element && resize.unobserve(n));
-        watch(
-          added.filter(
-            (n): n is Element =>
-              n instanceof Element &&
-              (n.parentElement === this.host || (!!n.parentElement && getComputedStyle(n.parentElement).display === 'contents')),
-          ),
-        );
-        this.fadeIn(added);
-        this.update();
-        this.record();
-      });
-      mutations.observe(this.host, { childList: true, characterData: true, attributes: true, attributeOldValue: true, subtree: true });
-      this.record();
-      destroyRef.onDestroy(() => {
-        this.anim?.cancel();
-        resize.disconnect();
-        mutations.disconnect();
-      });
-    } });
+    // DOM changes (children and text anywhere inside, attributes like data-open/data-closed/hidden/
+    // class/style on the host and its direct children) start the animation in a microtask, before
+    // layout and paint. Size changes from anything else (an image loading, a font resolving, a
+    // resized child) arrive through the shared ResizeObserver, which also runs before paint; only
+    // direct content children are observed so animating the host does not feed back into it.
+    const mutations = new MutationObserver((records) => this.mutated(records));
+    afterNextRender({
+      write: () => {
+        // Nothing is read here: during a page build that would lay the page out before the browser
+        // does. The resting size comes from the shared observer's first delivery, which every
+        // element gets, hidden ones included, before the first paint.
+        rubySizes.observe(this.host, this.boot);
+        mutations.observe(this.host, { childList: true, characterData: true, attributes: true, attributeOldValue: true, subtree: true });
+      },
+    });
+    destroyRef.onDestroy(() => {
+      this.anim?.cancel();
+      mutations.disconnect();
+      rubySizes.unobserve(this.host, this.boot);
+      this.watched.forEach((el) => this.forget(el));
+    });
   }
 
-  private update(): void {
+  /**
+   * Layout is clean in the observer's delivery, so the size and styles cost nothing to read. The
+   * children's first delivery, right after, records their boxes.
+   */
+  private readonly boot: RubyMeasure = () => {
+    rubySizes.unobserve(this.host, this.boot);
+    this.booted = true;
+    this.follow();
+    this.watch(this.host.children);
+  };
+
+  /**
+   * Content that animates its own size (a CSS transition, a nested animate-height) already moves
+   * smoothly, so the host just follows it. Tweening over it would put the host back to its old
+   * height inside this delivery, resizing ancestors that other observers (the shape engine) just
+   * measured: the browser reports that as a ResizeObserver loop. The first batch includes layout
+   * changes before the first paint, such as code wrapping, for the same reason.
+   */
+  private readonly resized: RubyMeasure = (entries) => {
+    let tween: (() => void) | void = undefined;
+    if (!this.running() && (this.initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length))) this.follow();
+    else tween = this.update();
+    this.initial = false;
+    this.record();
+    return tween;
+  };
+
+  private mutated(records: MutationRecord[]): void {
+    if (!this.booted) return;
+    // An attribute deeper down can only change the height by resizing a direct child, which the
+    // shared observer reports; measuring for each one would lay out a page mid-build (a sidebar
+    // link turning current during a navigation).
+    const deep = (r: MutationRecord) => r.type === 'attributes' && r.target !== this.host && !this.watched.has(r.target as Element);
+    if (records.every((r) => deep(r) || isSizelessAttr(r) || isUndone(r, records) || onlyGhostsOrLayers(r))) return;
+    const added = records.flatMap((r) => [...r.addedNodes]).filter((n) => !isGhost(n) && !isLayer(n));
+    const removed = records.flatMap((r) => [...r.removedNodes]).filter((n) => !isGhost(n) && !isLayer(n));
+    if (removed.length) this.watched.forEach((el) => this.host.contains(el) || this.forget(el));
+    // Reads first, on the one layout the change needs; the writes below add only things that take
+    // no room (ghosts are absolutely placed, entering children only fade and rise).
+    this.watch(
+      added.filter(
+        (n): n is Element =>
+          n instanceof Element &&
+          (n.parentElement === this.host || (!!n.parentElement && getComputedStyle(n.parentElement).display === 'contents')),
+      ),
+    );
+    const tween = this.update();
+    this.record();
+    this.fadeOut(records.filter((r) => r.target === this.host).flatMap((r) => [...r.removedNodes]));
+    this.fadeIn(added);
+    tween?.();
+  }
+
+  private watch(nodes: Iterable<Node>): void {
+    for (const n of nodes) {
+      if (!(n instanceof Element) || n.matches(LAYER) || isGhost(n)) continue;
+      if (getComputedStyle(n).display === 'contents') this.watch(n.children);
+      else {
+        this.watched.add(n);
+        rubySizes.observe(n, this.resized);
+      }
+    }
+  }
+
+  private forget(el: Element): void {
+    this.watched.delete(el);
+    rubySizes.unobserve(el, this.resized);
+  }
+
+  /** Reads the new height; the returned call starts the tween to it. */
+  private update(): (() => void) | void {
     const running = this.running();
     const current = this.host.getBoundingClientRect().height;
     const start = running?.startTime ?? null;
@@ -143,13 +193,16 @@ export class RubyAnimateHeight {
     if (Math.abs(from - height) < 1 || widthChanged || this.motion.instant()) return;
 
     const hold = heightTween(this.host);
-    this.anim = this.host.animate(
-      [
-        { height: `${from}px`, ...hold },
-        { height: `${height}px`, ...hold },
-      ],
-      { duration: this.motion.ms(RUBY_DURATION.move), easing: RUBY_EASE.out },
-    );
+    const duration = this.motion.ms(RUBY_DURATION.move);
+    return () => {
+      this.anim = this.host.animate(
+        [
+          { height: `${from}px`, ...hold },
+          { height: `${height}px`, ...hold },
+        ],
+        { duration, easing: RUBY_EASE.out },
+      );
+    };
   }
 
   /** Takes the current size as the resting one. */
