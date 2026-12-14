@@ -120,15 +120,36 @@ export class RubyCollapsibleContent {
     const motion = inject(RubyMotion);
     // Content that starts closed is hidden (until-found) before it is ever drawn, so its CSS
     // transition has no closed style to start from on the first open: fade it in from code.
+    let frame = 0;
     const watch = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => settled(host));
       const inner = host.firstElementChild;
       const duration = motion.ms(RUBY_DURATION.enter);
       if (host.hasAttribute('data-closed') || !inner || !duration) return;
       inner.animate([{ opacity: 0, filter: 'blur(1.2px)' }, {}], { duration, easing: RUBY_EASE.out });
     });
     watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
-    inject(DestroyRef).onDestroy(() => watch.disconnect());
+    inject(DestroyRef).onDestroy(() => {
+      cancelAnimationFrame(frame);
+      watch.disconnect();
+    });
   }
+}
+
+/**
+ * ng-primitives keeps data-enter and data-exit on the content until a CSS animation ends on it, but
+ * the height moves through Web Animations (rubyAnimateHeight), which fire no such event. Once the
+ * content's height and its inner box's fade have finished, send that event, so styles that wait
+ * for an open or close to finish see it end.
+ */
+function settled(host: HTMLElement): void {
+  // Only the height and the inner fade: looping animations inside the content never finish.
+  const motion = () => [host, host.firstElementChild].flatMap((el) => el?.getAnimations() ?? []);
+  void Promise.allSettled(motion().map((animation) => animation.finished)).then(() => {
+    if (motion().some((animation) => animation.playState === 'running')) return;
+    host.dispatchEvent(new AnimationEvent('animationend'));
+  });
 }
 
 export const RubyCollapsibleImports = [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent] as const;
