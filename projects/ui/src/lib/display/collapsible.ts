@@ -177,10 +177,14 @@ export class RubyCollapsibleContent {
  * for an open or close to finish see it end.
  */
 function settled(host: HTMLElement): void {
+  // ng-primitives doesn't set a motion marker on initial render. Without one there is nothing
+  // for an animationend event to clear, and getAnimations() can force the new page to lay out.
+  const pending = () => host.hasAttribute('data-enter') || host.hasAttribute('data-exit');
+  if (!pending()) return;
   // Only the height and the inner fade: looping animations inside the content never finish.
   const motion = () => [host, host.firstElementChild].flatMap((el) => el?.getAnimations() ?? []);
   void Promise.allSettled(motion().map((animation) => animation.finished)).then(() => {
-    if (motion().some((animation) => animation.playState === 'running')) return;
+    if (!pending() || motion().some((animation) => animation.playState === 'running')) return;
     host.dispatchEvent(new AnimationEvent('animationend'));
   });
 }
