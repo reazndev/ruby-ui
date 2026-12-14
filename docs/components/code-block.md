@@ -118,7 +118,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Lines past `maxLines` are not in the page at all, so find in page cannot reach them until you
   unfold. Count lines after dedenting (`dedent(code).split('\n').length`) to decide whether to
   offer "Show more".
-- The highlighter is a small built-in one, not a full parser. Unusual syntax can be colored loosely.
+- The built-in highlighter scans for tokens in one pass and leaves plain text alone. It is not a full parser, so unusual syntax can be colored loosely.
 - Language logos cover common types: TypeScript, JavaScript, HTML, CSS, Sass, JSON, Bash, Python,
   Markdown, YAML, Go, Rust, Java, Ruby, PHP, Swift, Kotlin, C, C++, Svelte, Vue, GraphQL and
   Dockerfile. They come from Simple Icons (CC0) and are trademarks of their owners. The logo follows
