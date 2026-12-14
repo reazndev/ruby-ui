@@ -118,6 +118,7 @@ function arm({ path, readySelector }) {
   let tracked = null;
   let visible = false;
   let contentObserver;
+  let readyAudit = null;
   if (readySelector) {
     // Validate before arming. No geometry reads: observing the real row doesn't force a layout.
     document.createDocumentFragment().querySelector(readySelector);
@@ -161,6 +162,13 @@ function arm({ path, readySelector }) {
           else {
             frame = performance.now();
             performance.mark('ruby-nav-frame');
+            // The element that ended the timer must hold real content, not a skeleton or the leaving page.
+            readyAudit = !readySelector ? null : {
+              filled: !!tracked && tracked.textContent.trim().length > 0,
+              busy: !!tracked?.closest('[aria-busy="true"], [data-ruby-skeleton="loading"], [data-ruby-skeleton="cover"], [data-ruby-skeleton="pending"]'),
+              leaving: !!tracked?.closest('[inert], [hidden], [data-ruby-route-leaving]'),
+              text: tracked?.textContent.trim().slice(0, 40) ?? null,
+            };
             return finish();
           }
         } else {
@@ -198,6 +206,7 @@ function arm({ path, readySelector }) {
         pointerDownToFrame: down === undefined ? null : frame - down,
         eventDuration: event?.duration ?? null,
         inputDelay: event ? event.processingStart - click : null,
+        readyAudit,
         longTasks: supported.includes('longtask') ? relevant('longtask').length : null,
         longFrameForcedStyleAndLayoutMs: supported.includes('long-animation-frame')
           ? scripts.reduce((sum, s) => sum + s.forcedStyleAndLayoutDuration, 0) : null,
@@ -233,6 +242,8 @@ async function visit(path, measured = false) {
   // Observer callbacks are asynchronous. Let the route finish leaving before the next click.
   await page.waitForTimeout(500);
   const sample = await page.evaluate(() => window.__rubyNav.read());
+  const audit = sample.readyAudit;
+  if (audit && (!audit.filled || audit.busy || audit.leaving)) return { ...sample, forcedLayouts, error: 'Ready element was not real content' };
   return { ...sample, forcedLayouts };
 }
 
