@@ -69,8 +69,9 @@ protected readonly sort = signal<RubySort | null>(null);
   button or field inside the row, or at the end of a text selection.
 - `sort`: `{ key, dir }`. A header click cycles ascending, descending, none. Only columns with
   `sortable: true` respond.
-- `loading`: draws skeleton bones over the rows. The `--table-max-h` CSS variable caps the height and
-  scrolls the body under a sticky header.
+- `loading`: draws skeleton bones over the rows. Bind `[loading]` to the request state when you
+  import the table from `@reazndev/ruby-ui/data`; no separate skeleton import is needed. The
+  `--table-max-h` CSS variable caps the height and scrolls the body under a sticky header.
 
 ## Patterns
 

@@ -18,7 +18,7 @@ import {
   model,
 } from '@angular/core';
 import { RubyCheckbox } from '../choice/checkbox';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { RubyFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
