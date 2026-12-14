@@ -60,33 +60,35 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
       </sc-versions>
 
       <sc-section title="States">
-        <div class="states">
-          <div class="state">
-            <span class="cap">Empty</span>
-            <ruby-field><textarea
-              rubyTextarea
-              rows="3"
-              placeholder="Write something"
-              aria-label="Empty"></textarea></ruby-field>
+        <ng-container *rubyLazy>
+          <div class="states">
+            <div class="state">
+              <span class="cap">Empty</span>
+              <ruby-field><textarea
+                rubyTextarea
+                rows="3"
+                placeholder="Write something"
+                aria-label="Empty"></textarea></ruby-field>
+            </div>
+            <div class="state">
+              <span class="cap">Capped at 5 lines</span>
+              <ruby-field>
+                <textarea rubyTextarea class="capped" aria-label="Capped">{{ long }}</textarea>
+              </ruby-field>
+            </div>
+            <div class="state">
+              <span class="cap">Disabled</span>
+              <ruby-field><textarea
+                rubyTextarea
+                rows="2"
+                disabled
+                aria-label="Disabled">Locked while the review runs.</textarea></ruby-field>
+            </div>
           </div>
-          <div class="state">
-            <span class="cap">Capped at 5 lines</span>
-            <ruby-field>
-              <textarea rubyTextarea class="capped" aria-label="Capped">{{ long }}</textarea>
-            </ruby-field>
-          </div>
-          <div class="state">
-            <span class="cap">Disabled</span>
-            <ruby-field><textarea
-              rubyTextarea
-              rows="2"
-              disabled
-              aria-label="Disabled">Locked while the review runs.</textarea></ruby-field>
-          </div>
-        </div>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ rows: rows(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Rows <ruby-select
             [options]="rowOptions"
             [value]="rows()"
@@ -94,16 +96,18 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             aria-label="Minimum rows" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-form-field class="col">
-          <label rubyLabel>Notes</label>
-          <ruby-field>
-            <textarea
-              rubyTextarea
-              [rows]="rows()"
-              [disabled]="disabled()"
-              placeholder="Type, then press Enter for a new line"></textarea>
-          </ruby-field>
-        </ruby-form-field>
+        <ng-container *rubyLazy>
+          <ruby-form-field class="col">
+            <label rubyLabel>Notes</label>
+            <ruby-field>
+              <textarea
+                rubyTextarea
+                [rows]="rows()"
+                [disabled]="disabled()"
+                placeholder="Type, then press Enter for a new line"></textarea>
+            </ruby-field>
+          </ruby-form-field>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

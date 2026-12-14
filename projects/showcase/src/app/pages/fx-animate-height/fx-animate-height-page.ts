@@ -46,17 +46,19 @@ const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine do
       </sc-section>
 
       <sc-section title="Error message">
-        <div class="demo">
-          <div class="actions">
-            <button rubyButton variant="secondary" (click)="error.set(!error())">Toggle error</button>
+        <ng-container *rubyLazy>
+          <div class="demo">
+            <div class="actions">
+              <button rubyButton variant="secondary" (click)="error.set(!error())">Toggle error</button>
+            </div>
+            <div class="field-wrap" rubyAnimateHeight>
+              <div class="field" rubyShape rubyLayer="-1">name@ruby.dev</div>
+              @if (error()) {
+                <p class="error"><ruby-icon [icon]="rubyCircleAlert" /> That address is taken</p>
+              }
+            </div>
           </div>
-          <div class="field-wrap" rubyAnimateHeight>
-            <div class="field" rubyShape rubyLayer="-1">name@ruby.dev</div>
-            @if (error()) {
-              <p class="error"><ruby-icon [icon]="rubyCircleAlert" /> That address is taken</p>
-            }
-          </div>
-        </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

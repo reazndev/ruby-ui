@@ -141,51 +141,67 @@ export class FuseDemo {
       </sc-section>
 
       <sc-section title="Float paint">
-        <sc-fuse-demo paint="float" />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo paint="float" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Primary paint">
-        <sc-fuse-demo paint="primary" />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo paint="primary" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Tint paint">
-        <sc-fuse-demo paint="tint" />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo paint="tint" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Column">
-        <sc-fuse-demo orientation="vertical" />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo orientation="vertical" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Seam">
-        <sc-fuse-demo seam />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo seam />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Concave inset">
-        <sc-fuse-demo concave />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo concave />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Touch only">
-        <sc-fuse-demo touchOnly />
+        <ng-container *rubyLazy>
+          <sc-fuse-demo touchOnly />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Static pair with seam">
-        <div class="pair">
-          <ruby-fuse [items]="[first, second]" seam />
-          <button
-            #first
-            type="button"
-            class="seg"
-            rubyInteractive>Prev</button>
-          <button
-            #second
-            type="button"
-            class="seg"
-            rubyInteractive>Next</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="pair">
+            <ruby-fuse [items]="[first, second]" seam />
+            <button
+              #first
+              type="button"
+              class="seg"
+              rubyInteractive>Prev</button>
+            <button
+              #second
+              type="button"
+              class="seg"
+              rubyInteractive>Next</button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ paint: paint(), orientation: orientation(), seam: seam() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Paint <ruby-select
             [options]="paintOptions"
             [value]="paint()"
@@ -198,30 +214,32 @@ export class FuseDemo {
             aria-label="Axis" /></label>
           <ruby-switch [(checked)]="seam">Seam</ruby-switch>
         </div>
-        <div
-          class="tray"
-          [class.vertical]="orientation() === 'vertical'"
-          rubyShape
-          rubyLayer="-1">
-          <ruby-fuse
-            [items]="boxEls()"
-            [on]="boxOn()"
-            [paint]="paint()"
-            [orientation]="orientation()"
-            [seam]="seam()" />
-          @for (item of boxes(); track item.id) {
-            <button
-              #box
-              type="button"
-              class="box"
-              rubyInteractive
-              [class.primary]="paint() === 'primary' && item.on"
-              [attr.aria-pressed]="item.on"
-              (click)="toggle(item.id)">
-              {{ item.label }}
-            </button>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div
+            class="tray"
+            [class.vertical]="orientation() === 'vertical'"
+            rubyShape
+            rubyLayer="-1">
+            <ruby-fuse
+              [items]="boxEls()"
+              [on]="boxOn()"
+              [paint]="paint()"
+              [orientation]="orientation()"
+              [seam]="seam()" />
+            @for (item of boxes(); track item.id) {
+              <button
+                #box
+                type="button"
+                class="box"
+                rubyInteractive
+                [class.primary]="paint() === 'primary' && item.on"
+                [attr.aria-pressed]="item.on"
+                (click)="toggle(item.id)">
+                {{ item.label }}
+              </button>
+            }
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

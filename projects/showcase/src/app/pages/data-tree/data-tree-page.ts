@@ -46,11 +46,13 @@ const FILES: RubyTreeNode[] = [
           aria-label="Files" />
       </sc-section>
       <sc-section title="Nothing selected, folders closed">
-        <ruby-tree
-          class="demo"
-          [nodes]="closed"
-          [(selected)]="b"
-          aria-label="Closed files" />
+        <ng-container *rubyLazy>
+          <ruby-tree
+            class="demo"
+            [nodes]="closed"
+            [(selected)]="b"
+            aria-label="Closed files" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

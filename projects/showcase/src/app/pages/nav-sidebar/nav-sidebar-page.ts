@@ -51,44 +51,46 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Collapsed to a rail">
-        <ruby-sidebar
-          class="demo"
-          [collapsed]="true"
-          mobile="rail"
-          label="Workspace rail">
-          <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
-          <ruby-sidebar-section>
-            @for (i of top; track i.label) {
-              <a
-                rubySidebarItem
-                href="#"
-                [label]="i.label"
-                [icon]="i.icon"
-                [badge]="i.badge"
-                [active]="active() === i.label"
-                (click)="go($event, i.label)"></a>
-            }
-          </ruby-sidebar-section>
-          <ruby-sidebar-section label="Projects">
-            @for (i of projects; track i.label) {
-              <a
-                rubySidebarItem
-                href="#"
-                [label]="i.label"
-                [icon]="i.icon"
-                [active]="active() === i.label"
-                (click)="go($event, i.label)"></a>
-            }
-          </ruby-sidebar-section>
-          <div rubySidebarMain class="main">
-            <header><h3>{{ active() }}</h3></header>
-            <p>Nothing new here.</p>
-          </div>
-        </ruby-sidebar>
+        <ng-container *rubyLazy>
+          <ruby-sidebar
+            class="demo"
+            [collapsed]="true"
+            mobile="rail"
+            label="Workspace rail">
+            <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
+            <ruby-sidebar-section>
+              @for (i of top; track i.label) {
+                <a
+                  rubySidebarItem
+                  href="#"
+                  [label]="i.label"
+                  [icon]="i.icon"
+                  [badge]="i.badge"
+                  [active]="active() === i.label"
+                  (click)="go($event, i.label)"></a>
+              }
+            </ruby-sidebar-section>
+            <ruby-sidebar-section label="Projects">
+              @for (i of projects; track i.label) {
+                <a
+                  rubySidebarItem
+                  href="#"
+                  [label]="i.label"
+                  [icon]="i.icon"
+                  [active]="active() === i.label"
+                  (click)="go($event, i.label)"></a>
+              }
+            </ruby-sidebar-section>
+            <div rubySidebarMain class="main">
+              <header><h3>{{ active() }}</h3></header>
+              <p>Nothing new here.</p>
+            </div>
+          </ruby-sidebar>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ collapsed: collapsed(), mobile: mobile() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="collapsed">Collapsed</ruby-switch>
           <label class="ctrl">Phone <ruby-select
             [options]="mobileOptions"
@@ -96,44 +98,46 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             (valueChange)="mobile.set($event ?? 'drawer')"
             aria-label="Phone mode" /></label>
         </div>
-        <ruby-sidebar
-          class="demo"
-          [(collapsed)]="collapsed"
-          [mobile]="mobile()"
-          label="Workspace">
-          <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
-          <ruby-sidebar-section>
-            @for (i of top; track i.label) {
-              <a
-                rubySidebarItem
-                href="#"
-                [label]="i.label"
-                [icon]="i.icon"
-                [badge]="i.badge"
-                [active]="active() === i.label"
-                (click)="go($event, i.label)"></a>
-            }
-          </ruby-sidebar-section>
-          <ruby-sidebar-section label="Projects" [(open)]="projectsOpen">
-            @for (i of projects; track i.label) {
-              <a
-                rubySidebarItem
-                href="#"
-                [label]="i.label"
-                [icon]="i.icon"
-                [active]="active() === i.label"
-                (click)="go($event, i.label)"></a>
-            }
-          </ruby-sidebar-section>
-          <div rubySidebarMain class="main">
-            <header><button
-              rubyIconButton
-              rubySidebarTrigger
-              [icon]="menu"
-              aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
-            <p>Nothing new here.</p>
-          </div>
-        </ruby-sidebar>
+        <ng-container *rubyLazy>
+          <ruby-sidebar
+            class="demo"
+            [(collapsed)]="collapsed"
+            [mobile]="mobile()"
+            label="Workspace">
+            <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
+            <ruby-sidebar-section>
+              @for (i of top; track i.label) {
+                <a
+                  rubySidebarItem
+                  href="#"
+                  [label]="i.label"
+                  [icon]="i.icon"
+                  [badge]="i.badge"
+                  [active]="active() === i.label"
+                  (click)="go($event, i.label)"></a>
+              }
+            </ruby-sidebar-section>
+            <ruby-sidebar-section label="Projects" [(open)]="projectsOpen">
+              @for (i of projects; track i.label) {
+                <a
+                  rubySidebarItem
+                  href="#"
+                  [label]="i.label"
+                  [icon]="i.icon"
+                  [active]="active() === i.label"
+                  (click)="go($event, i.label)"></a>
+              }
+            </ruby-sidebar-section>
+            <div rubySidebarMain class="main">
+              <header><button
+                rubyIconButton
+                rubySidebarTrigger
+                [icon]="menu"
+                aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
+              <p>Nothing new here.</p>
+            </div>
+          </ruby-sidebar>
+        </ng-container>
       </sc-section>
 
     </sc-page>

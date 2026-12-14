@@ -39,14 +39,16 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       </sc-section>
 
       <sc-section title="Rising fill">
-        <sc-versions>
-          <sc-version name="rise" label="Rising fill">
-            <div class="page" rubyShape rubyLayer="-1">
-              <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i: 2 }" />
-              <ruby-counter-preloader #pre rubyShapeClip variant="rise" />
-            </div>
-          </sc-version>
-        </sc-versions>
+        <ng-container *rubyLazy>
+          <sc-versions>
+            <sc-version name="rise" label="Rising fill">
+              <div class="page" rubyShape rubyLayer="-1">
+                <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i: 2 }" />
+                <ruby-counter-preloader #pre rubyShapeClip variant="rise" />
+              </div>
+            </sc-version>
+          </sc-versions>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

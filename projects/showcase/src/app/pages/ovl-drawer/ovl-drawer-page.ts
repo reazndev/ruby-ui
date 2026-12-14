@@ -32,15 +32,19 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
       </sc-versions>
 
       <sc-section title="Long content">
-        <button rubyButton [icon]="mapPin" [rubyDialogTrigger]="longSheet">Rooms</button>
+        <ng-container *rubyLazy>
+          <button rubyButton [icon]="mapPin" [rubyDialogTrigger]="longSheet">Rooms</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="From a dialog">
-        <button rubyButton variant="ghost" [rubyDialogTrigger]="host">Book a slot</button>
+        <ng-container *rubyLazy>
+          <button rubyButton variant="ghost" [rubyDialogTrigger]="host">Book a slot</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ side: side(), snapPoints: snapPoints() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sideOptions"
             [value]="side()"
@@ -52,14 +56,16 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
             (valueChange)="snaps.set($event ?? 'full')"
             aria-label="Snap points" /></label>
         </div>
-        <button rubyButton [rubyDialogTrigger]="live">Open</button>
-        <ng-template #live>
-          <ruby-drawer [side]="side()" [snapPoints]="snapPoints()" label="Studio Pesto">
-            <p class="title">Studio Pesto</p>
-            <p class="muted">Drag up for the full sheet, down to close.</p>
-            <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
-          </ruby-drawer>
-        </ng-template>
+        <ng-container *rubyLazy>
+          <button rubyButton [rubyDialogTrigger]="live">Open</button>
+          <ng-template #live>
+            <ruby-drawer [side]="side()" [snapPoints]="snapPoints()" label="Studio Pesto">
+              <p class="title">Studio Pesto</p>
+              <p class="muted">Drag up for the full sheet, down to close.</p>
+              <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
+            </ruby-drawer>
+          </ng-template>
+        </ng-container>
       </sc-section>
     </sc-page>
 

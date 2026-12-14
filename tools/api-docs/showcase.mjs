@@ -13,6 +13,7 @@ import { usageFor } from './usage.mjs';
 import { showcaseRoutes } from './guides.cjs';
 import { buildReferences } from './showcase-api.cjs';
 import { entryOf } from './entries.cjs';
+import { withoutLazy } from './lazy.mjs';
 
 const root = fileURLToPath(new URL('../../projects/showcase/', import.meta.url));
 const pages = path.join(root, 'src/app/pages');
@@ -251,8 +252,9 @@ for (const file of fs.readdirSync(pages, { recursive: true }).filter((file) => f
   for (const component of src.statements.filter(ts.isClassDeclaration)) {
     const meta = componentMeta(component);
     if (!meta) continue;
-    const html = prop(meta, 'template')?.text;
-    if (!html) continue;
+    const template = prop(meta, 'template')?.text;
+    if (!template) continue;
+    const html = withoutLazy(template);
     const selector = prop(meta, 'selector')?.text;
     if (html.includes('<sc-page')) documents.set(path.dirname(file), { src, component, html });
     else if (selector?.startsWith('app-') && path.dirname(file) === 'blocks') {

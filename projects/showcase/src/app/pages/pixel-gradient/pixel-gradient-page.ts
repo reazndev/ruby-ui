@@ -31,39 +31,45 @@ const STOPS: Record<string, readonly string[]> = {
       </sc-section>
 
       <sc-section title="Dither">
-        <ruby-aspect-frame ratio="16/9">
-          <div class="px-media" rubyDither [palette]="ditherPalette">
-            <canvas
-              rubyGradient
-              [colors]="stopSets['5']"
-              [grain]="0"
-              [resolution]="0.5"></canvas>
-          </div>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="16/9">
+            <div class="px-media" rubyDither [palette]="ditherPalette">
+              <canvas
+                rubyGradient
+                [colors]="stopSets['5']"
+                [grain]="0"
+                [resolution]="0.5"></canvas>
+            </div>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="ASCII">
-        <ruby-aspect-frame ratio="16/9">
-          <div class="px-media" rubyAscii color="sampled"><canvas
-            rubyGradient
-            [colors]="stopSets['5']"
-            [grain]="0"
-            [resolution]="0.5"></canvas></div>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="16/9">
+            <div class="px-media" rubyAscii color="sampled"><canvas
+              rubyGradient
+              [colors]="stopSets['5']"
+              [grain]="0"
+              [resolution]="0.5"></canvas></div>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Halftone">
-        <ruby-aspect-frame ratio="16/9">
-          <div class="px-media" rubyPixelFx="halftone"><canvas
-            rubyGradient
-            [colors]="stopSets['5']"
-            [grain]="0"
-            [resolution]="0.5"></canvas></div>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="16/9">
+            <div class="px-media" rubyPixelFx="halftone"><canvas
+              rubyGradient
+              [colors]="stopSets['5']"
+              [grain]="0"
+              [resolution]="0.5"></canvas></div>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ grain: grain(), resolution: resolution() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Grain <ruby-select
             [options]="grainOptions"
             [value]="grain()"
@@ -75,13 +81,15 @@ const STOPS: Record<string, readonly string[]> = {
             (valueChange)="resolution.set($event ?? '')"
             aria-label="Resolution" /></label>
         </div>
-        <ruby-aspect-frame ratio="16/9">
-          <div class="px-media"><canvas
-            rubyGradient
-            [colors]="stopSets['5']"
-            [grain]="grain()"
-            [resolution]="resolution()"></canvas></div>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="16/9">
+            <div class="px-media"><canvas
+              rubyGradient
+              [colors]="stopSets['5']"
+              [grain]="grain()"
+              [resolution]="resolution()"></canvas></div>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

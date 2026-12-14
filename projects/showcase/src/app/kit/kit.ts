@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+import { RubyLazy } from '@reazndev/ruby-ui/layout';
 import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
 import { map } from 'rxjs';
 import { LATEST_CHANGES } from '../pages/changelog/latest';
@@ -28,6 +29,11 @@ import { PlaygroundValues, playgroundCode } from './playground';
 const WIDE = '(min-width: 1600px)';
 /** Space between the TOC and the playground controls parked under it. */
 const TOC_GAP = 40;
+/**
+ * The median height of an example frame with its code, in px. Frames below the first screen
+ * render after the first paint and hold this much room until they have been measured once.
+ */
+const FRAME_HEIGHT = 470;
 
 /** The anchor id of a section, from its title. */
 function sectionId(title: string): string {
@@ -41,7 +47,7 @@ function sectionId(title: string): string {
   selector: 'sc-page',
   // The title input would otherwise stay as a native title attribute: a tooltip over the whole page.
   host: { '[attr.title]': 'null', '[style.--toc-space.px]': 'tocSpace()' },
-  imports: [ScDocApi, RubyToc, ScPageChanges],
+  imports: [ScDocApi, RubyToc, ScPageChanges, RubyLazy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (wide() && tocItems().length >= 2) {
@@ -58,14 +64,14 @@ function sectionId(title: string): string {
     @if (api && api.length) {
       <section class="api" [id]="apiId">
         <h2>{{ apiTitle }}</h2>
-        <sc-doc-api [groups]="api" />
+        <sc-doc-api *rubyLazy="0; key: 'api'" [groups]="api" />
       </section>
     }
     @if (reference.error()) {
       <p role="status">The examples are still interactive. <button (click)="reference.reload()">Retry loading code and API</button></p>
     }
     @if (change; as c) {
-      <sc-page-changes [path]="path" [date]="c.date" />
+      <sc-page-changes *rubyLazy="0; key: 'changes'" [path]="path" [date]="c.date" />
     }
   `,
   styles: `
@@ -138,7 +144,7 @@ export class ScPage {
  */
 @Component({
   selector: 'sc-section',
-  imports: [ScDocExample, NgTemplateOutlet],
+  imports: [ScDocExample, NgTemplateOutlet, RubyLazy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.id]': 'id()', '[attr.title]': 'null' },
   template: `
@@ -151,7 +157,7 @@ export class ScPage {
     <ng-template #controls><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" /></ng-template>
     @if (!values()) { <ng-container [ngTemplateOutlet]="controls" /> }
     <div class="layout" [class.playground]="values()">
-      <sc-doc-example [source]="source()">
+      <sc-doc-example *rubyLazy="frameHeight; key: 'frame ' + (id() ?? '')" [source]="source()">
         <div class="body"><ng-content /></div>
       </sc-doc-example>
       @if (values()) { <div class="aside"><ng-container [ngTemplateOutlet]="controls" /></div> }
@@ -214,6 +220,7 @@ export class ScSection {
   });
   private readonly page = inject(ScPage, { optional: true });
   private defaults?: PlaygroundValues;
+  protected readonly frameHeight = FRAME_HEIGHT;
 
   protected readonly source = computed(() => {
     const examples = this.page?.doc()?.examples;
@@ -228,7 +235,7 @@ export class ScSection {
 
 @Component({
   selector: 'sc-versions',
-  imports: [ScDocExample, NgTemplateOutlet],
+  imports: [ScDocExample, NgTemplateOutlet, RubyLazy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.id]': 'id()', '[attr.title]': 'null' },
   template: `
@@ -236,7 +243,7 @@ export class ScSection {
     @if (nested) {
       <ng-container [ngTemplateOutlet]="grid" />
     } @else {
-      <sc-doc-example [source]="page?.doc()?.examples?.['@versions']">
+      <sc-doc-example *rubyLazy="frameHeight; key: 'versions ' + (id() ?? '')" [source]="page?.doc()?.examples?.['@versions']">
         <ng-container [ngTemplateOutlet]="grid" />
       </sc-doc-example>
     }
@@ -251,6 +258,7 @@ export class ScVersions {
   readonly id = input<string>();
   protected readonly nested = inject(ScSection, { optional: true });
   protected readonly page = inject(ScPage, { optional: true });
+  protected readonly frameHeight = FRAME_HEIGHT;
 }
 
 @Component({
@@ -272,4 +280,5 @@ export class ScVersion {
   readonly label = input.required<string>();
 }
 
-export const SC_KIT = [ScPage, ScSection, ScVersions, ScVersion] as const;
+/** Pages wrap the section bodies after the first in RubyLazy; the docs build strips it from the shown code. */
+export const SC_KIT = [ScPage, ScSection, ScVersions, ScVersion, RubyLazy] as const;

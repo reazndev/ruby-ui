@@ -21,41 +21,51 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="12 hours">
-        <div class="col">
-          <ruby-time-field hour12 [(value)]="b" aria-label="Start" />
-          <p class="note">{{ b() ?? '—' }}</p>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-time-field hour12 [(value)]="b" aria-label="Start" />
+            <p class="note">{{ b() ?? '—' }}</p>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Empty">
-        <div class="col">
-          <ruby-time-field [(value)]="c" aria-label="Start" />
-          <p class="note">{{ c() ?? '—' }}</p>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-time-field [(value)]="c" aria-label="Start" />
+            <p class="note">{{ c() ?? '—' }}</p>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-time-field disabled [value]="'09:59'" aria-label="Start" />
+        <ng-container *rubyLazy>
+          <ruby-time-field disabled [value]="'09:59'" aria-label="Start" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
-        <div class="col">
-          <ruby-time-field [formControl]="start" aria-label="Start" />
-          <sc-readout [value]="value()" />
-          <button rubyButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-time-field [formControl]="start" aria-label="Start" />
+            <sc-readout [value]="value()" />
+            <button rubyButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ hour12: hour12(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="hour12">12 hours</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-time-field
-          [hour12]="hour12()"
-          [disabled]="disabled()"
-          [(value)]="tweaked"
-          aria-label="Start" />
+        <ng-container *rubyLazy>
+          <ruby-time-field
+            [hour12]="hour12()"
+            [disabled]="disabled()"
+            [(value)]="tweaked"
+            aria-label="Start" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

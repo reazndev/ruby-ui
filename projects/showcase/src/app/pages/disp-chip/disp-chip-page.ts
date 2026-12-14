@@ -41,18 +41,22 @@ const TAGS: { label: string; tone: RubyTone }[] = [
       </sc-versions>
 
       <sc-section title="Not removable">
-        @for (t of allTags; track t.label) {
-          <ruby-chip [tone]="t.tone">{{ t.label }}</ruby-chip>
-        }
+        <ng-container *rubyLazy>
+          @for (t of allTags; track t.label) {
+            <ruby-chip [tone]="t.tone">{{ t.label }}</ruby-chip>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="With avatar">
-        <ruby-chip><ruby-avatar rubyLead [name]="owner.name" [size]="20" />{{ owner.first }}</ruby-chip>
-        <ruby-chip variant="tint"><ruby-avatar rubyLead [name]="reviewer.name" [size]="20" />{{ reviewer.first }}</ruby-chip>
+        <ng-container *rubyLazy>
+          <ruby-chip><ruby-avatar rubyLead [name]="owner.name" [size]="20" />{{ owner.first }}</ruby-chip>
+          <ruby-chip variant="tint"><ruby-avatar rubyLead [name]="reviewer.name" [size]="20" />{{ reviewer.first }}</ruby-chip>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), tone: tone(), removable: removable() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -65,7 +69,9 @@ const TAGS: { label: string; tone: RubyTone }[] = [
             aria-label="Tone" /></label>
           <ruby-switch [(checked)]="removable">Removable</ruby-switch>
         </div>
-        <ruby-chip [variant]="variant()" [tone]="tone()" [removable]="removable()">Design</ruby-chip>
+        <ng-container *rubyLazy>
+          <ruby-chip [variant]="variant()" [tone]="tone()" [removable]="removable()">Design</ruby-chip>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

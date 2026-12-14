@@ -52,74 +52,80 @@ const BLOCKS = ' .·:░▒▓█';
       </sc-versions>
 
       <sc-section title="Ruby video">
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            [rubyAscii]="blocks"
-            trigger="hover"
-            color="--ruby-900"
-            cell="8"
-            [pointer]="false">
-            <video
-              [src]="demo.loop"
-              autoplay
-              [muted]="true"
-              loop
-              playsinline
-              aria-label="Drifting light blobs"></video>
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              [rubyAscii]="blocks"
+              trigger="hover"
+              color="--ruby-900"
+              cell="8"
+              [pointer]="false">
+              <video
+                [src]="demo.loop"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-label="Drifting light blobs"></video>
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Colors">
-        <div class="px-grid">
-          @for (c of colors; track c.value) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyAscii
-                  [color]="c.value"
-                  trigger="none">
-                  <img
-                    [src]="demo.ring"
-                    alt=""
-                    width="800"
-                    height="800" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ c.label }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (c of colors; track c.value) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyAscii
+                    [color]="c.value"
+                    trigger="none">
+                    <img
+                      [src]="demo.ring"
+                      alt=""
+                      width="800"
+                      height="800" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ c.label }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Cell sizes">
-        <div class="px-grid">
-          @for (size of cellSizes; track size) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyAscii
-                  [cell]="size"
-                  trigger="none"
-                  [pointer]="false">
-                  <img
-                    [src]="demo.ring"
-                    alt=""
-                    width="800"
-                    height="800" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ size }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (size of cellSizes; track size) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyAscii
+                    [cell]="size"
+                    trigger="none"
+                    [pointer]="false">
+                    <img
+                      [src]="demo.ring"
+                      alt=""
+                      width="800"
+                      height="800" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ size }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ color: color(), trigger: trigger(), cell: cell(), pointer: pointer() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Color <ruby-select
             [options]="colorOptions"
             [value]="color()"
@@ -137,21 +143,23 @@ const BLOCKS = ' .·:░▒▓█';
             aria-label="Cell" /></label>
           <ruby-switch [(checked)]="pointer">Pointer ripple</ruby-switch>
         </div>
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            rubyAscii
-            [color]="color()"
-            [trigger]="trigger()"
-            [cell]="cell()"
-            [pointer]="pointer()">
-            <img
-              [src]="demo.ring"
-              alt="A ring around a red sphere"
-              width="800"
-              height="800" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              rubyAscii
+              [color]="color()"
+              [trigger]="trigger()"
+              [cell]="cell()"
+              [pointer]="pointer()">
+              <img
+                [src]="demo.ring"
+                alt="A ring around a red sphere"
+                width="800"
+                height="800" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -31,30 +31,38 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
       </sc-versions>
 
       <sc-section title="Week starts on Sunday">
-        <ruby-calendar [firstDayOfWeek]="7" [(date)]="sunday" />
+        <ng-container *rubyLazy>
+          <ruby-calendar [firstDayOfWeek]="7" [(date)]="sunday" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Range">
-        <div class="col">
-          <ruby-range-calendar [(startDate)]="from" [(endDate)]="to" />
-          <p class="note">{{ from() | date: 'MMM d' }} → {{ to() | date: 'MMM d' }}</p>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-range-calendar [(startDate)]="from" [(endDate)]="to" />
+            <p class="note">{{ from() | date: 'MMM d' }} → {{ to() | date: 'MMM d' }}</p>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled days">
-        <div class="col">
-          <ruby-calendar [dateDisabled]="weekend" [min]="min" [(date)]="workday" />
-          <p class="note">Weekdays from yesterday on</p>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-calendar [dateDisabled]="weekend" [min]="min" [(date)]="workday" />
+            <p class="note">Weekdays from yesterday on</p>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-calendar disabled [date]="month()" />
-        <ruby-range-calendar disabled [startDate]="from()" [endDate]="to()" />
+        <ng-container *rubyLazy>
+          <ruby-calendar disabled [date]="month()" />
+          <ruby-range-calendar disabled [startDate]="from()" [endDate]="to()" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ view: view(), firstDay: firstDay(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">View <ruby-select
             [options]="viewOptions"
             [value]="view()"
@@ -67,11 +75,13 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
             aria-label="Week starts on" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-calendar
-          [view]="view()"
-          [firstDayOfWeek]="firstDay()"
-          [disabled]="disabled()"
-          [(date)]="tweaked" />
+        <ng-container *rubyLazy>
+          <ruby-calendar
+            [view]="view()"
+            [firstDayOfWeek]="firstDay()"
+            [disabled]="disabled()"
+            [(date)]="tweaked" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

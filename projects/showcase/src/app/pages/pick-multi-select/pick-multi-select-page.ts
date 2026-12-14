@@ -31,47 +31,55 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-versions>
 
       <sc-section title="Many picked">
-        <ruby-multi-select
-          [options]="labels"
-          [(value)]="many"
-          placeholder="Labels"
-          aria-label="Labels" />
+        <ng-container *rubyLazy>
+          <ruby-multi-select
+            [options]="labels"
+            [(value)]="many"
+            placeholder="Labels"
+            aria-label="Labels" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-multi-select
-          loading
-          [options]="labels"
-          placeholder="Labels"
-          aria-label="Labels" />
+        <ng-container *rubyLazy>
+          <ruby-multi-select
+            loading
+            [options]="labels"
+            placeholder="Labels"
+            aria-label="Labels" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-multi-select
-          disabled
-          [options]="labels"
-          [value]="chips()"
-          placeholder="Labels"
-          aria-label="Labels" />
-        <ruby-multi-select
-          look="count"
-          disabled
-          [options]="labels"
-          [value]="count()"
-          placeholder="Labels"
-          aria-label="Labels" />
+        <ng-container *rubyLazy>
+          <ruby-multi-select
+            disabled
+            [options]="labels"
+            [value]="chips()"
+            placeholder="Labels"
+            aria-label="Labels" />
+          <ruby-multi-select
+            look="count"
+            disabled
+            [options]="labels"
+            [value]="count()"
+            placeholder="Labels"
+            aria-label="Labels" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long list">
-        <ruby-multi-select
-          [options]="people"
-          [(value)]="owners"
-          placeholder="Owners"
-          aria-label="Owners" />
+        <ng-container *rubyLazy>
+          <ruby-multi-select
+            [options]="people"
+            [(value)]="owners"
+            placeholder="Owners"
+            aria-label="Owners" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), look: look(), loading: loading(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -85,15 +93,17 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-multi-select
-          [placement]="placement()"
-          [look]="look()"
-          [options]="labels"
-          [(value)]="tweaked"
-          [loading]="loading()"
-          [disabled]="disabled()"
-          placeholder="Add"
-          aria-label="Labels" />
+        <ng-container *rubyLazy>
+          <ruby-multi-select
+            [placement]="placement()"
+            [look]="look()"
+            [options]="labels"
+            [(value)]="tweaked"
+            [loading]="loading()"
+            [disabled]="disabled()"
+            placeholder="Add"
+            aria-label="Labels" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

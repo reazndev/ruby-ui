@@ -17,31 +17,37 @@ const LENGTH = 214; // seconds
       </sc-section>
 
       <sc-section title="Neutral button">
-        <ruby-slide-out-player
-          buttonPaint="control"
-          [(playing)]="b"
-          [progress]="progress()"
-          [time]="time()" />
+        <ng-container *rubyLazy>
+          <ruby-slide-out-player
+            buttonPaint="control"
+            [(playing)]="b"
+            [progress]="progress()"
+            [time]="time()" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Short bar">
-        <ruby-slide-out-player
-          [(playing)]="c"
-          [progress]="progress()"
-          [time]="time()"
-          [style.--bar.px]="160" />
+        <ng-container *rubyLazy>
+          <ruby-slide-out-player
+            [(playing)]="c"
+            [progress]="progress()"
+            [time]="time()"
+            [style.--bar.px]="160" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long bar">
-        <ruby-slide-out-player
-          [(playing)]="d"
-          [progress]="progress()"
-          [time]="time()"
-          [style.--bar.px]="300" />
+        <ng-container *rubyLazy>
+          <ruby-slide-out-player
+            [(playing)]="d"
+            [progress]="progress()"
+            [time]="time()"
+            [style.--bar.px]="300" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ buttonPaint: buttonPaint(), playing: playing() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Button paint <ruby-select
             [options]="paintOptions"
             [value]="buttonPaint()"
@@ -49,11 +55,13 @@ const LENGTH = 214; // seconds
             aria-label="Button paint" /></label>
           <ruby-switch [(checked)]="playing">Playing</ruby-switch>
         </div>
-        <ruby-slide-out-player
-          [buttonPaint]="buttonPaint()"
-          [(playing)]="playing"
-          [progress]="progress()"
-          [time]="time()" />
+        <ng-container *rubyLazy>
+          <ruby-slide-out-player
+            [buttonPaint]="buttonPaint()"
+            [(playing)]="playing"
+            [progress]="progress()"
+            [time]="time()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

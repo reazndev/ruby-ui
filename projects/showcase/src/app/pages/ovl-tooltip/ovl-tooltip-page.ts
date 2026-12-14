@@ -62,36 +62,40 @@ interface Tool {
       </sc-versions>
 
       <sc-section title="Placements and a disabled trigger">
-        <div class="tray" rubyShape rubyLayer="-1">
-          @for (t of format; track t.label; let i = $index) {
-            <button
-              rubyIconButton
-              [icon]="t.icon"
-              [aria-label]="t.label"
-              [rubyTooltip]="t.label"
-              [rubyTooltipKbd]="t.kbd"
-              [rubyTooltipPlacement]="i % 2 ? 'bottom' : 'top'"
-              [disabled]="i === format.length - 1 ? 'soft' : false"
-            ></button>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="tray" rubyShape rubyLayer="-1">
+            @for (t of format; track t.label; let i = $index) {
+              <button
+                rubyIconButton
+                [icon]="t.icon"
+                [aria-label]="t.label"
+                [rubyTooltip]="t.label"
+                [rubyTooltipKbd]="t.kbd"
+                [rubyTooltipPlacement]="i % 2 ? 'bottom' : 'top'"
+                [disabled]="i === format.length - 1 ? 'soft' : false"
+              ></button>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long text">
-        <div class="tray" rubyShape rubyLayer="-1">
-          <button
-            rubyIconButton
-            [icon]="send"
-            aria-label="Forward"
-            rubyTooltip="Forward to everyone on the thread, including people added later"
-            rubyTooltipKbd="f"
-            [rubyTooltipDescription]="longDescription"
-          ></button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="tray" rubyShape rubyLayer="-1">
+            <button
+              rubyIconButton
+              [icon]="send"
+              aria-label="Forward"
+              rubyTooltip="Forward to everyone on the thread, including people added later"
+              rubyTooltipKbd="f"
+              [rubyTooltipDescription]="longDescription"
+            ></button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), kbd: kbd(), description: description(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Placement <ruby-select
             [options]="placementOptions"
             [value]="placement()"
@@ -109,18 +113,20 @@ interface Tool {
             aria-label="Description" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="tray" rubyShape rubyLayer="-1">
-          <button
-            rubyIconButton
-            [icon]="send"
-            aria-label="Forward"
-            rubyTooltip="Forward"
-            [rubyTooltipPlacement]="placement()"
-            [rubyTooltipKbd]="kbd()"
-            [rubyTooltipDescription]="description()"
-            [rubyTooltipDisabled]="disabled()"
-          ></button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="tray" rubyShape rubyLayer="-1">
+            <button
+              rubyIconButton
+              [icon]="send"
+              aria-label="Forward"
+              rubyTooltip="Forward"
+              [rubyTooltipPlacement]="placement()"
+              [rubyTooltipKbd]="kbd()"
+              [rubyTooltipDescription]="description()"
+              [rubyTooltipDisabled]="disabled()"
+            ></button>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

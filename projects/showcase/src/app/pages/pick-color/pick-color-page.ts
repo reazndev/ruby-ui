@@ -23,15 +23,19 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
       </sc-versions>
 
       <sc-section title="Swatches first">
-        <ruby-color-picker look="swatches" [(value)]="swatches" />
+        <ng-container *rubyLazy>
+          <ruby-color-picker look="swatches" [(value)]="swatches" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Brand swatches">
-        <ruby-color-picker [swatches]="brandSwatches" [(value)]="brand" />
+        <ng-container *rubyLazy>
+          <ruby-color-picker [swatches]="brandSwatches" [(value)]="brand" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), look: look() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -48,7 +52,9 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
             (valueChange)="look.set($event ?? 'popover')"
             aria-label="Look" /></label>
         </div>
-        <ruby-color-picker [placement]="placement()" [look]="look()" [(value)]="tweaked" />
+        <ng-container *rubyLazy>
+          <ruby-color-picker [placement]="placement()" [look]="look()" [(value)]="tweaked" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,
