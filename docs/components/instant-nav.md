@@ -106,8 +106,7 @@ or `prefetch on hover`. Instant navigation handles routes; `@defer` handles bloc
 
 `provideRubyKeepAlive()` keeps the last pages you left built. Going back to one re-attaches its DOM
 instead of rendering it again, with its state intact: open tabs, typed text, expanded rows. It skips
-the component code, not the browser's work: the page is styled and laid out again. In the showcase a
-return visit paints in about 150 to 190ms instead of about 300ms.
+creating the component again, not the browser's work: the page is still styled and laid out again.
 
 ```ts
 import { provideRubyInstantNav, provideRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
@@ -124,7 +123,8 @@ It provides the router's `RouteReuseStrategy` (`RubyRouteReuse`), the same one
 [view transitions](view-transitions.md) use, so don't provide another. It keeps a page per URL path:
 `/projects/a` and `/projects/b` are kept apart, and a kept page gets new query params through its
 `ActivatedRoute`. Only pages rendered straight into the app's outlet and without child routes are
-kept; nested routes are rebuilt as before.
+kept; nested routes are rebuilt as before. The bootstrapped app shell is not a routed parent and
+does not disqualify its top-level pages.
 
 A kept page is paused, not destroyed:
 
