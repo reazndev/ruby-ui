@@ -3,7 +3,7 @@ import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { motionBlur } from '../motion/effects';
 import { layoutSize } from '../shape/box';
 import { lastModality, trackModality } from '../interactions/modality';
-import { rubySizes } from '../layout/sizes';
+import { RubyMeasure, rubySizes } from '../layout/sizes';
 
 /**
  * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
@@ -31,41 +31,53 @@ export class RubyIndicator {
   private readonly thumb: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
   private readonly motion = inject(RubyMotion);
   private observed: HTMLElement | null = null;
+  /** The element whose resizes move the thumb: its offset parent, or its parent until that is known. */
   private track: Element | null = null;
+  /** Set by the first measure, which the shared observer's first delivery takes. */
+  private mounted = false;
   private at: { x: number; y: number; w: number; h: number } | null = null;
-  private frame = 0;
   private stillFrame = 0;
   /** A folding section moves later rows on every frame: follow the track before paint. */
-  private readonly trackMoved = () => this.measure(false);
-  /** Defer the item's own size changes, to avoid a loop with rubyShape's observer. */
-  private readonly itemResized = () => () => {
-    if (this.frame) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = 0;
-      this.place(false);
-    });
+  private readonly trackMoved: RubyMeasure = () => {
+    this.mounted = true;
+    // Observing an ancestor of the reporting element inside the delivery is a ResizeObserver loop.
+    const track = this.thumb.offsetParent;
+    if (track && track !== this.track) rubySizes.schedule(this.rewatch);
+    return this.measure(false);
   };
+  /** Hidden, the thumb has no offset parent: keep watching the old track until it shows again. */
+  private readonly rewatch: RubyMeasure = () => this.watchTrack(this.thumb.offsetParent ?? this.track);
+  /** The item's own size changes are deferred a frame: the thumb is its sibling, so writing it here would be a loop. */
+  private readonly itemResized: RubyMeasure = ([entry]) => {
+    const first = this.freshItem;
+    this.freshItem = false;
+    const size = entry?.borderBoxSize?.[0];
+    const at = this.at;
+    // The first delivery after observing an item usually reports the size the thumb already has.
+    if (first && size && at && Math.abs(size.inlineSize - at.w) < 0.01 && Math.abs(size.blockSize - at.h) < 0.01) return;
+    rubySizes.schedule(this.settle);
+  };
+  /** Until the observed item's first delivery. */
+  private freshItem = false;
+  private readonly settle: RubyMeasure = () => this.measure(false);
+  private readonly follow: RubyMeasure = () => this.measure(this.at !== null);
 
   constructor() {
     trackModality();
-    // Read in the early read phase and write in the write phase, so every indicator on a new page
-    // measures on the same layout instead of laying the page out again after each one writes.
-    afterNextRender({
-      earlyRead: () => {
-        this.track = this.thumb.offsetParent;
-        if (this.track) rubySizes.observe(this.track, this.trackMoved);
-        return this.measure(false);
-      },
-      write: (move) => move(),
-    });
-    afterRenderEffect({
-      earlyRead: () => this.measure(this.at !== null),
-      write: (move) => move()(),
+    // No measuring in a render hook: during a page build the first read would lay the page out,
+    // and the next write would make the browser do it again. The shared observer's first delivery
+    // comes after the browser's own layout, where reading is free.
+    afterNextRender({ write: () => this.watchTrack(this.thumb.parentElement) });
+    // A new item is measured after the browser's layout too: on a navigation the sidebar's marker
+    // would otherwise lay the new page out early.
+    afterRenderEffect(() => {
+      this.item();
+      if (this.mounted) rubySizes.afterLayout(this.follow);
     });
     inject(DestroyRef).onDestroy(() => {
-      cancelAnimationFrame(this.frame);
       cancelAnimationFrame(this.stillFrame);
-      if (this.track) rubySizes.unobserve(this.track, this.trackMoved);
+      [this.settle, this.follow, this.rewatch].forEach((job) => rubySizes.cancel(job));
+      this.watchTrack(null);
       this.observeItem(null);
     });
   }
@@ -77,8 +89,7 @@ export class RubyIndicator {
 
   /** Reads where the item is; the returned call moves the thumb there. */
   private measure(animate: boolean): () => void {
-    const raw = this.item();
-    const item = raw instanceof ElementRef ? raw.nativeElement : (raw ?? null);
+    const item = unwrap(this.item());
     this.observeItem(item);
     const track = this.thumb.offsetParent as HTMLElement | null;
     if (!item || !track || !item.isConnected) {
@@ -129,10 +140,19 @@ export class RubyIndicator {
     this.at = to;
   }
 
+  private watchTrack(track: Element | null): void {
+    if (this.track) rubySizes.unobserve(this.track, this.trackMoved);
+    if (track) rubySizes.observe(track, this.trackMoved);
+    this.track = track;
+  }
+
   private observeItem(item: HTMLElement | null): void {
     if (item === this.observed) return;
     if (this.observed) rubySizes.unobserve(this.observed, this.itemResized);
     if (item) rubySizes.observe(item, this.itemResized);
     this.observed = item;
+    this.freshItem = !!item;
   }
 }
+
+const unwrap = (item: HTMLElement | ElementRef<HTMLElement> | null | undefined) => (item instanceof ElementRef ? item.nativeElement : (item ?? null));

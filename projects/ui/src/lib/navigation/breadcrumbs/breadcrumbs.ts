@@ -33,6 +33,7 @@ import { rubyChevronRight, rubyEllipsis } from '../../icons/icons';
 import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { foldChip } from '../../display/chip';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { injectRubyLabels } from '../../services/labels';
 
 export interface RubyCrumb {
@@ -223,12 +224,15 @@ export class RubyBreadcrumbs {
       list.addEventListener('animationend', landed, true);
       const zone = hoverZone(list, 'a.ruby-crumb-link, button.ruby-crumb-link', (item) => this.hot.set(item));
       // The container, not the host: the host may shrink to fit the crumbs it shows.
-      const resize = new ResizeObserver(() => requestAnimationFrame(() => this.refit()));
-      resize.observe(this.host.parentElement ?? this.host);
+      const container = this.host.parentElement ?? this.host;
+      const refit: RubyMeasure = () => this.refit();
+      const resized: RubyMeasure = () => rubySizes.schedule(refit);
+      rubySizes.observe(container, resized);
       destroyRef.onDestroy(() => {
         list.removeEventListener('animationend', landed, true);
         zone.destroy();
-        resize.disconnect();
+        rubySizes.unobserve(container, resized);
+        rubySizes.cancel(refit);
       });
     });
     afterRenderEffect(() => {

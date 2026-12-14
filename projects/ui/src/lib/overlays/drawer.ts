@@ -17,6 +17,7 @@ import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dial
 import { RubyLayer, RubyShape, handleShape } from '../foundations/shape';
 import { RubyDialogActions, RubyDialogClose, RubyDialogDescription, RubyDialogTitle, RubyDialogTrigger } from './dialog';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { NO_DRAG } from '../foundations/motion/drag';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
@@ -106,14 +107,14 @@ export class RubyDrawer {
   private readonly atTop = computed(() => this.snapIndex() >= this.snapPoints().length - 1);
 
   constructor() {
-    let observer: ResizeObserver | null = null;
+    let panel: HTMLElement | undefined;
+    const resized: RubyMeasure = () => this.measure();
     afterNextRender(() => {
-      observer = new ResizeObserver(() => this.measure());
-      observer.observe(this.panel().nativeElement);
+      rubySizes.observe((panel = this.panel().nativeElement), resized);
       this.measure();
     });
     inject(DestroyRef).onDestroy(() => {
-      observer?.disconnect();
+      if (panel) rubySizes.unobserve(panel, resized);
       this.endPress?.();
     });
     // The bump appears as the drawer opens and springs when the snap point changes.

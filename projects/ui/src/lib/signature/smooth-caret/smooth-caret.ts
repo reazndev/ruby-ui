@@ -14,6 +14,7 @@ import {
   inject,
   untracked,
 } from '@angular/core';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 
 /**
@@ -112,7 +113,6 @@ export class RubySmoothCaret {
   private queued = 0;
   private blink: Animation | null = null;
   private blinkTimer?: ReturnType<typeof setTimeout>;
-  private resize: ResizeObserver | null = null;
 
   constructor() {
     inject(RubySmoothCaretStyleLoader).load();
@@ -124,6 +124,7 @@ export class RubySmoothCaret {
         this.update();
       });
     };
+    const resized: RubyMeasure = () => schedule();
     const onSelection = () => this.doc.activeElement === this.input && schedule();
     const onPointer = () => (this.pointer = true);
     const onKey = () => (this.pointer = false);
@@ -163,8 +164,7 @@ export class RubySmoothCaret {
       this.input.addEventListener('transitionend', unfollow);
       this.input.addEventListener('transitioncancel', unfollow);
       this.doc.addEventListener('selectionchange', onSelection);
-      this.resize = new ResizeObserver(schedule);
-      this.resize.observe(this.input);
+      rubySizes.observe(this.input, resized);
       schedule();
     });
 
@@ -179,7 +179,7 @@ export class RubySmoothCaret {
       this.input.removeEventListener('pointerdown', onPointer);
       this.input.removeEventListener('keydown', onKey);
       this.doc.removeEventListener('selectionchange', onSelection);
-      this.resize?.disconnect();
+      rubySizes.unobserve(this.input, resized);
       win.cancelAnimationFrame(this.frame);
       win.cancelAnimationFrame(this.queued);
       win.cancelAnimationFrame(following);
