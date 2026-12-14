@@ -1,0 +1,40 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { RubyMotion } from '../foundations/motion/motion';
+import { decodeStrokes } from './format';
+import { RubyIcon } from './icon';
+import { rubyCheck, rubyEyeOff } from './icons';
+import { RubyIconData } from './format';
+
+@Component({
+  imports: [RubyIcon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ruby-icon [icon]="icon()" set="lucide" />`,
+})
+class Host {
+  readonly icon = signal<RubyIconData>(rubyCheck);
+}
+
+const strokes = (icon: RubyIconData) => decodeStrokes(icon.lucide!.data).length;
+
+describe('RubyIcon', () => {
+  it('draws one path per stroke of the icon at rest', () => {
+    // At Instant the icon swaps without a morph.
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const paths = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('ruby-icon path')];
+
+    expect(paths()).toHaveLength(strokes(rubyCheck));
+    expect(paths().every((p) => p.getAttribute('d') && p.getAttribute('pathLength') === '1')).toBe(true);
+
+    fixture.componentInstance.icon.set(rubyEyeOff);
+    fixture.detectChanges();
+    expect(paths()).toHaveLength(strokes(rubyEyeOff));
+
+    fixture.componentInstance.icon.set(rubyCheck);
+    fixture.detectChanges();
+    expect(paths()).toHaveLength(strokes(rubyCheck));
+  });
+});

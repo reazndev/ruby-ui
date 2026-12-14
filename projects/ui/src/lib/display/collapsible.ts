@@ -1,5 +1,17 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, ViewEncapsulation, inject } from '@angular/core';
-import { NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger } from 'ng-primitives/collapsible';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  TemplateRef,
+  ViewEncapsulation,
+  contentChild,
+  inject,
+  linkedSignal,
+} from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger, injectCollapsibleState } from 'ng-primitives/collapsible';
 import { RubyAnimateHeight } from '../effects/animate-height';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 
@@ -104,10 +116,23 @@ export const RUBY_DISCLOSURE_STYLES = `
   }
 `;
 
+/**
+ * Content that `ruby-collapsible-content` builds on its first open and keeps after. Use it for
+ * heavy content in long lists of closed sections. Until then the browser's find in page cannot
+ * reach it.
+ *
+ *   <ruby-collapsible-content><ng-template rubyCollapsibleLazy>…</ng-template></ruby-collapsible-content>
+ */
+@Directive({ selector: 'ng-template[rubyCollapsibleLazy]' })
+export class RubyCollapsibleLazy {
+  readonly template = inject(TemplateRef);
+}
+
 /** The part that opens. Its height follows `rubyAnimateHeight`. */
 @Component({
   selector: 'ruby-collapsible-content, [rubyCollapsibleContent]',
-  template: '<div class="ruby-disclosure-inner"><ng-content /></div>',
+  imports: [NgTemplateOutlet],
+  template: `<div class="ruby-disclosure-inner"><ng-content />@if (opened() && lazy(); as lazy) {<ng-container [ngTemplateOutlet]="lazy.template" />}</div>`,
   hostDirectives: [NgpCollapsibleContent, RubyAnimateHeight],
   host: { class: 'ruby-disclosure-content' },
   styles: RUBY_DISCLOSURE_STYLES,
@@ -115,6 +140,14 @@ export const RUBY_DISCLOSURE_STYLES = `
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyCollapsibleContent {
+  protected readonly lazy = contentChild(RubyCollapsibleLazy);
+  private readonly state = injectCollapsibleState();
+  /** Latches on the first open, so lazy content is built once and kept. */
+  protected readonly opened = linkedSignal<boolean, boolean>({
+    source: () => this.state().open(),
+    computation: (open, previous) => open || !!previous?.value,
+  });
+
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const motion = inject(RubyMotion);
@@ -152,4 +185,4 @@ function settled(host: HTMLElement): void {
   });
 }
 
-export const RubyCollapsibleImports = [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent] as const;
+export const RubyCollapsibleImports = [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyCollapsibleLazy] as const;

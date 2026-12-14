@@ -91,21 +91,18 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
   &::-webkit-scrollbar { display: none; }
 }
 
-// Count source lines after the code block normalizes indentation and blank edges.
-$preview-lines: 12;
-:host ::ng-deep .source ruby-code-block {
-  &.folded .ruby-code-line:nth-child(n + #{$preview-lines + 1}) { display: none; }
-  &:has(.ruby-code-line:nth-child(#{$preview-lines + 1})) {
-    & + .more { display: flex; }
-    &.folded .ruby-code > code {
-      mask-image: linear-gradient(black calc(100% - 2lh), transparent);
-    }
-    &:not(.folded) .ruby-code-line:last-child { padding-inline-end: 128px; }
+:host ::ng-deep .source ruby-code-block.long {
+  &.folded .ruby-code > code {
+    mask-image: linear-gradient(black calc(100% - 2lh), transparent);
   }
+  &:not(.folded) .ruby-code-line:last-child { padding-inline-end: 128px; }
 }
 
+// Not a child of the animate-height area, so the button appears without its enter fade.
+.more-slot { display: contents; }
+
 .more {
-  display: none;
+  display: flex;
   position: absolute;
   inset-inline-end: 16px;
   bottom: 12px;

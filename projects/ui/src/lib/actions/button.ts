@@ -10,6 +10,7 @@ import {
   booleanAttribute,
   inject,
   input,
+  linkedSignal,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { motionBlur } from '../foundations/motion/effects';
@@ -63,6 +64,11 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
   protected readonly faceVariant = () => this.variant();
   protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
+  /** The spinner mounts on the first `loading` and stays, so idle buttons carry no spinner. */
+  protected readonly hasSpinner = linkedSignal<boolean, boolean>({
+    source: () => this.ngp.pending(),
+    computation: (pending, previous) => pending || !!previous?.value,
+  });
 
   constructor() {
     super();
@@ -127,7 +133,9 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
   },
   template: `
     <span rubyButtonBody [icon]="icon()" [iconEnd]="iconEnd()"><ng-content /></span>
-    <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
+    @if (hasSpinner()) {
+      <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
+    }
   `,
 })
 export class RubyButton extends RubyButtonBase {
@@ -159,7 +167,9 @@ export class RubyButton extends RubyButtonBase {
   },
   template: `
     <span rubyButtonBody [icon]="icon()"></span>
-    <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
+    @if (hasSpinner()) {
+      <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
+    }
   `,
 })
 export class RubyIconButton extends RubyButtonBase {
