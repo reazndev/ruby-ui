@@ -1,11 +1,14 @@
-import { DOCUMENT, DestroyRef, Directive, ElementRef, Injectable, OnInit, inject, input } from '@angular/core';
+import { DOCUMENT, DestroyRef, Directive, ElementRef, Injectable, Injector, OnInit, ValueProvider, inject, input } from '@angular/core';
 import {
   ActivatedRoute,
   ActivatedRouteSnapshot,
+  NavigationCancel,
   NavigationEnd,
+  NavigationError,
   NavigationStart,
   PRIMARY_OUTLET,
   Route,
+  RouteReuseStrategy,
   Router,
   ViewTransitionInfo,
   ViewTransitionsFeature,
@@ -13,6 +16,8 @@ import {
 } from '@angular/router';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlurFilter } from '../foundations/motion/effects';
+import { RubyRouteReuse, hasComponent } from '../navigation/instant-nav/keep-alive';
+import { RouteSwap } from './route-swap';
 import { loadEffectStyles } from './styles';
 
 /** Which way swapped route content travels (motion rule 2). `none` cross-fades in place. */
@@ -63,6 +68,21 @@ function childrenOf(route: Route | null | undefined, root: Route[]): Route[] | u
 
 const nameOf = (key: string) => `ruby-vt-${key.replace(/[^\w-]/g, '_')}`;
 
+/** First level of the primary chain whose route or URL differs: where the swap happens. */
+function changedLevel(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[]): number {
+  let level = 1;
+  while (level < Math.max(before.length, after.length) && sameLevel(before[level], after[level])) level++;
+  return level;
+}
+
+/** Angular's hook that runs right before the router activates new routes (internal to the router). */
+type CreateViewTransition = (
+  injector: Injector,
+  from: ActivatedRouteSnapshot,
+  to: ActivatedRouteSnapshot,
+  uaTransition?: boolean,
+) => Promise<void> | undefined;
+
 /**
  * Runs the library's view transitions for router navigations (`withRubyViewTransitions()`): picks
  * the direction, names the swapping region and the shared elements, and starts the motion blur.
@@ -73,11 +93,15 @@ export class RubyViewTransitions {
   private readonly doc = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly motion = inject(RubyMotion);
+  private readonly reuse = ((s) => (s instanceof RubyRouteReuse ? s : undefined))(inject(RouteReuseStrategy));
   private readonly regions = new Set<Region>();
   private readonly holders = new Set<Holder>();
   /** The shared element the user clicked, until the navigation it starts picks it up. */
   private armed?: { holder: Holder; at: number };
   private origin?: Holder;
+  /** The shared element the next view transition morphs from. */
+  private morph?: Holder;
+  private swap?: RouteSwap;
   /** The last morph, so going back from where it landed morphs the same pair in reverse. */
   private last?: { key: string; from: string; to: string };
   private run?: Run;
@@ -93,6 +117,11 @@ export class RubyViewTransitions {
         this.armed = undefined;
       } else if (e instanceof NavigationEnd) {
         this.entry = this.historyIndex();
+        this.reuse?.unhold();
+        this.swap?.play();
+      } else if (e instanceof NavigationCancel || e instanceof NavigationError) {
+        this.reuse?.unhold();
+        this.swap?.finish();
       }
     });
   }
@@ -125,6 +154,74 @@ export class RubyViewTransitions {
     this.armed = { holder, at: performance.now() };
   }
 
+  /**
+   * @internal Runs right before the router activates the new routes. Ordinary route changes swap
+   * at once and animate with Web Animations: no capture of the old page, no wait for the next
+   * frame. Only a shared-element morph, or a change the swap cannot show, runs a real view
+   * transition (`viewTransition`), whose callback the router waits for.
+   */
+  beforeActivate(
+    from: ActivatedRouteSnapshot,
+    to: ActivatedRouteSnapshot,
+    uaTransition: boolean,
+    viewTransition: () => Promise<void> | undefined,
+  ): Promise<void> | undefined {
+    this.swap?.finish();
+    this.swap = undefined;
+    this.reuse?.unhold();
+    const before = chain(from);
+    const after = chain(to);
+    // The first page, the browser's own swipe animation and Instant show the new page at once.
+    if (before.length < 2 || uaTransition || this.motion.instant()) {
+      this.origin = undefined;
+      return undefined;
+    }
+    const level = changedLevel(before, after);
+    this.morph = this.sharedOrigin(before, after);
+    const swap = this.morph ? undefined : this.prepareSwap(before, after, level);
+    if (!swap) return viewTransition();
+    this.swap = swap;
+    return undefined;
+  }
+
+  /**
+   * The swap needs the old page's own host to stay on screen while it leaves, so it covers a page
+   * the router detaches whole: a new component (not a reused one with new params), whose child
+   * routes would otherwise be torn out of it.
+   */
+  private prepareSwap(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[], level: number): RouteSwap | undefined {
+    const reuse = this.reuse;
+    const leaving = before.slice(level).find((r) => r.component);
+    if (!reuse || !leaving || leaving.children.some(hasComponent) || before[level]?.routeConfig === after[level]?.routeConfig) return undefined;
+    const region = this.regionFor(level);
+    const direction = this.direction(before, after, level);
+    const sign = { forward: 1, back: -1, none: 0 }[direction];
+    const depth = before.slice(1, before.indexOf(leaving) + 1).filter((r) => r.component).length;
+    const swap = RouteSwap.measure(this.doc, depth, {
+      slide: region && { axis: region.axis(), sign },
+      move: this.motion.ms(RUBY_DURATION.move),
+      morph: this.motion.ms(RUBY_DURATION.morph),
+    });
+    if (swap) reuse.hold(leaving, (handle) => swap.take(handle, () => reuse.release(leaving, handle)));
+    return swap ?? undefined;
+  }
+
+  /** The element the user clicked, or the twin of the last morph when going back to where it started. */
+  private sharedOrigin(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[]): Holder | undefined {
+    const fromPath = pathOf(before);
+    const toPath = pathOf(after);
+    const back = this.last && this.last.to === fromPath && this.last.from === toPath ? this.last.key : undefined;
+    const old = this.origin?.el.isConnected ? this.origin : [...this.holders].find((h) => h.key() === back && h.el.isConnected);
+    this.origin = undefined;
+    if (old) this.last = { key: old.key(), from: fromPath, to: toPath };
+    return old;
+  }
+
+  /** The live region nearest the route that changed. */
+  private regionFor(level: number): Region | undefined {
+    return [...this.regions].filter((r) => r.level <= level && r.el.isConnected).sort((a, b) => b.level - a.level)[0];
+  }
+
   /** @internal Called by the router feature for every view transition it starts. */
   start({ transition, from, to }: ViewTransitionInfo): void {
     if (this.motion.instant()) {
@@ -134,28 +231,21 @@ export class RubyViewTransitions {
     const html = this.doc.documentElement;
     const before = chain(from);
     const after = chain(to);
-    let level = 1;
-    while (level < Math.max(before.length, after.length) && sameLevel(before[level], after[level])) level++;
+    const level = changedLevel(before, after);
     const direction = this.direction(before, after, level);
 
-    const region = [...this.regions].filter((r) => r.level <= level).sort((a, b) => b.level - a.level)[0];
+    const region = this.regionFor(level);
     const run: Run = { keys: new Set(), named: new Set(), from: new Map() };
     this.run = run;
     if (region) this.name(region.el, ROUTE_NAME, run);
 
-    // Shared elements on the old page: the one the user clicked, or the twin of the last morph
-    // when going back to where it started.
-    const fromPath = pathOf(before);
-    const toPath = pathOf(after);
-    const back = this.last && this.last.to === fromPath && this.last.from === toPath ? this.last.key : undefined;
-    const old = this.origin?.el.isConnected ? this.origin : [...this.holders].find((h) => h.key() === back && h.el.isConnected);
-    this.origin = undefined;
+    const old = this.morph;
+    this.morph = undefined;
     if (old) {
       const key = old.key();
       run.keys.add(key);
       run.from.set(key, old.el.getBoundingClientRect());
       this.name(old.el, nameOf(key), run);
-      this.last = { key, from: fromPath, to: toPath };
     }
 
     html.dataset['rubyVt'] = direction;
@@ -236,18 +326,37 @@ export class RubyViewTransitions {
 }
 
 /**
- * Router feature: Angular's `withViewTransitions()` with the library's motion. Route content slides
- * in the direction of travel inside the `rubyRouteTransition` region, `rubyTransitionName` elements
- * morph between pages, durations follow the global speed, and Instant (or reduced motion) skips
- * the transition. Browsers without view transitions swap as before.
+ * Router feature: route changes animate with the library's motion. Route content slides in the
+ * direction of travel inside the `rubyRouteTransition` region (or cross-fades without one),
+ * `rubyTransitionName` elements morph between pages, durations follow the global speed, and
+ * Instant (or reduced motion) swaps at once.
+ *
+ * The new page is built the moment the router has it: an ordinary swap keeps the old page on
+ * screen as an inert layer and animates both with Web Animations. Only a shared-element morph uses
+ * the browser's view transition, whose capture of the old page delays the new one by a frame or
+ * more. The feature provides the router's `RouteReuseStrategy` (`RubyRouteReuse`); with another
+ * strategy every navigation falls back to view transitions.
  *
  *   provideRouter(routes, withRubyViewTransitions())
  */
 export function withRubyViewTransitions(): ViewTransitionsFeature {
-  return withViewTransitions({
-    skipInitialTransition: true,
+  const feature = withViewTransitions({
     onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info),
   });
+  // Angular's hook that creates the view transition is the one function-valued provider.
+  const create = feature.ɵproviders.find((p): p is ValueProvider => typeof (p as ValueProvider).useValue === 'function');
+  if (!create) return withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info) });
+  const viewTransition = create.useValue as CreateViewTransition;
+  const beforeActivate: CreateViewTransition = (injector, from, to, uaTransition) =>
+    injector.get(RubyViewTransitions).beforeActivate(from, to, !!uaTransition, () => viewTransition(injector, from, to, uaTransition));
+  return {
+    ...feature,
+    ɵproviders: [
+      ...feature.ɵproviders.filter((p) => p !== create),
+      { provide: create.provide, useValue: beforeActivate },
+      { provide: RouteReuseStrategy, useExisting: RubyRouteReuse },
+    ],
+  };
 }
 
 /**

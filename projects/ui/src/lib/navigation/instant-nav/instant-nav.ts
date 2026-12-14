@@ -442,3 +442,6 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
     }),
   ]);
 }
+
+export { RUBY_KEEP_ALIVE, RubyRouteReuse, provideRubyKeepAlive } from './keep-alive';
+export type { RubyKeepAliveOptions } from './keep-alive';
