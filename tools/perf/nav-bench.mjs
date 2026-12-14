@@ -2,10 +2,11 @@
 /**
  * Run against a production showcase, e.g. node tools/perf/serve.mjs dist/showcase/browser 4290
  *   node tools/perf/nav-bench.mjs --base http://127.0.0.1:4290 [--pages table,button | --all]
- *     [--runs 3] [--speed 0] [--cpu 4] [--mode hover|cold|revisit] [--trace] [--json out.json]
+ *     [--runs 3] [--speed 0] [--cpu 4] [--mode hover|first-hover|cold|revisit] [--trace] [--json out.json]
  *     [--ready-selector "ruby-table tbody tr"]
  *
  * hover: same 250 ms intent window as the original harness. The app may prefetch and reuse.
+ * first-hover: fresh context for each target with a 250 ms hover and normal prefetch.
  * cold: fresh context for each target, prefetch disabled via Ruby's public opt-out, no dwell.
  * revisit: target → neutral → measured target, with no intentional hover on the measured visit.
  * 'presentation' is the browser's soft-navigation presentation time minus the click timestamp.
@@ -29,13 +30,14 @@ const RUNS = Number(arg('runs', 3));
 const CPU = Number(arg('cpu', 1));
 const SPEED = arg('speed', null);
 const MODE = arg('mode', 'hover');
+const HOVER = MODE === 'hover' || MODE === 'first-hover';
 const TRACE = process.argv.includes('--trace');
 const READY_SELECTOR = arg('ready-selector', null);
 if (READY_SELECTOR !== null && (typeof READY_SELECTOR !== 'string' || !READY_SELECTOR.trim())) {
   throw new Error('--ready-selector requires a CSS selector');
 }
 const ALL = process.argv.includes('--all');
-if (!['hover', 'cold', 'revisit'].includes(MODE)) throw new Error('Invalid --mode');
+if (!['hover', 'first-hover', 'cold', 'revisit'].includes(MODE)) throw new Error('Invalid --mode');
 if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(CPU) || CPU < 1) throw new Error('Invalid --runs or --cpu');
 export const SAMPLE = [
   'button', 'tabs', 'accordion', 'carousel', 'input', 'select', 'table', 'menu', 'dialog',
@@ -208,7 +210,7 @@ async function visit(path, measured = false) {
   if (new URL(page.url()).pathname === '/' + path) throw new Error('Already on /' + path);
   const link = page.locator(sidebar + '[href="/' + path + '"]').first();
   await link.scrollIntoViewIfNeeded({ timeout: 5000 });
-  if (MODE === 'hover') {
+  if (HOVER) {
     await link.hover({ timeout: 5000 });
     await page.waitForTimeout(250);
   }
@@ -217,7 +219,7 @@ async function visit(path, measured = false) {
   let error;
   try {
     await page.evaluate(arm, { path, readySelector: measured ? READY_SELECTOR : null });
-    if (MODE === 'hover') {
+    if (HOVER) {
       await page.mouse.down();
       await page.mouse.up();
     } else {
@@ -246,7 +248,7 @@ try {
     for (const [path, samples] of results) {
       const neutral = path === 'installation' ? 'button' : 'installation';
       try {
-        if (MODE === 'cold' || !page || page.isClosed()) await start(neutral);
+        if (MODE === 'cold' || MODE === 'first-hover' || !page || page.isClosed()) await start(neutral);
         else if (new URL(page.url()).pathname !== '/' + neutral) await visit(neutral);
         if (MODE === 'revisit') {
           await visit(path);
@@ -285,6 +287,9 @@ const summary = {
   metric: READY_SELECTOR ? 'click-to-visible-content-next-frame-proxy-ms' : 'click-to-heading-next-frame-proxy-ms',
   readySelector: READY_SELECTOR,
   ...summarize(rows.flatMap((row) => row.samples)),
+  pointerDownToFrame: summarize(rows.flatMap((row) => row.samples.map((sample) => ({
+    ...sample, paint: sample.pointerDownToFrame,
+  })))),
   presentation: presented(rows.flatMap((row) => row.samples)),
   pagesPresentedUnder50: rows.filter((r) => !r.presentation.missed && r.presentation.p90 < 50).length,
   worstP90Page: rows[0].page,
