@@ -90,9 +90,13 @@ for (let run = 0; run < RUNS; run++) {
 await browser.close();
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
-const rows = Object.entries(results).map(([p, rs]) => ({ page: p, dom: median(rs.map((r) => r.dom ?? 9999)), paint: median(rs.map((r) => r.paint ?? 9999)) }));
+// Runs that never saw the page (a missed click) are left out and counted.
+const rows = Object.entries(results).map(([p, rs]) => {
+  const ok = rs.filter((r) => r.paint !== undefined);
+  return { page: p, dom: ok.length ? median(ok.map((r) => r.dom)) : 9999, paint: ok.length ? median(ok.map((r) => r.paint)) : 9999, missed: rs.length - ok.length };
+});
 rows.sort((a, b) => b.paint - a.paint);
-for (const r of rows) console.log(r.page.padEnd(22), 'dom', String(Math.round(r.dom)).padStart(5), 'paint', String(Math.round(r.paint)).padStart(5));
+for (const r of rows) console.log(r.page.padEnd(22), 'dom', String(Math.round(r.dom)).padStart(5), 'paint', String(Math.round(r.paint)).padStart(5), r.missed ? `(${r.missed} missed)` : '');
 const all = rows.map((r) => r.paint).sort((a, b) => a - b);
 const summary = { pages: rows.length, median: Math.round(median(all)), p90: Math.round(all[Math.floor(all.length * 0.9)] ?? 0), max: Math.round(all.at(-1) ?? 0), under100: rows.filter((r) => r.paint < 100).length };
 console.log(JSON.stringify(summary));
