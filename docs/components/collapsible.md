@@ -1,8 +1,8 @@
 ---
 name: Collapsible
 group: Disclosure and lists
-classes: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent]
-selectors: [[rubyCollapsible], ruby-collapsible, [rubyCollapsibleTrigger], ruby-collapsible-content, [rubyCollapsibleContent]]
+classes: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyCollapsibleLazy]
+selectors: [[rubyCollapsible], ruby-collapsible, [rubyCollapsibleTrigger], ruby-collapsible-content, [rubyCollapsibleContent], ng-template[rubyCollapsibleLazy]]
 showcase: /collapsible
 summary: One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced"
 layer: none (the trigger is an inline row with a hover fill)
@@ -54,6 +54,8 @@ import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 - `disabled`: the trigger dims and stops toggling.
 - `.ruby-chevron`: give an icon inside the trigger this class and it turns over with ease-out
   when open. It is a class, not an input.
+- `<ng-template rubyCollapsibleLazy>` inside the content: builds that part on the first open and
+  keeps it. Use it for heavy content in long lists of closed sections, such as an API reference.
 
 ## Patterns
 
@@ -63,6 +65,14 @@ import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
   <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
   <ruby-collapsible-content>
     <p>Retries, timeouts and the region used for new deploys.</p>
+  </ruby-collapsible-content>
+</div>
+
+<!-- Heavy content, built on the first open -->
+<div rubyCollapsible>
+  <button rubyCollapsibleTrigger>Example <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+  <ruby-collapsible-content>
+    <ng-template rubyCollapsibleLazy><ruby-code-block [code]="example" /></ng-template>
   </ruby-collapsible-content>
 </div>
 
@@ -86,7 +96,9 @@ import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 
 - `aria-expanded`, `aria-controls`, keyboard (Enter and Space) and the closed state come from
   ng-primitives. Use a real `<button>` as the trigger.
-- Closed content is hidden with `until-found`, so browser find-in-page can still open it.
+- Closed content is hidden with `until-found`, so browser find-in-page can still open it. Lazy
+  content (`rubyCollapsibleLazy`) is not in the page until the first open, so find-in-page cannot
+  reach it before then.
 - Motion: height animates with `rubyAnimateHeight`, the content fades and unblurs on open and
   blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
   is instant at speed 0.

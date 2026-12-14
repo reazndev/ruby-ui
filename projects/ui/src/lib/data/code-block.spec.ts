@@ -1,0 +1,61 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyCodeBlock } from './code-block';
+
+@Component({
+  imports: [RubyCodeBlock],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ruby-code-block lang="html" [code]="code()" [maxLines]="maxLines()" />`,
+})
+class Host {
+  readonly code = signal('<b>one</b>\ntwo\nthree');
+  readonly maxLines = signal<number | undefined>(undefined);
+}
+
+function render() {
+  // jsdom has no Web Animations; at Instant nothing animates.
+  TestBed.inject(RubyMotion).setSpeed(0);
+  const fixture = TestBed.createComponent(Host);
+  fixture.detectChanges();
+  const el = fixture.nativeElement as HTMLElement;
+  const lines = () => [...el.querySelectorAll<HTMLElement>('.ruby-code-line')];
+  const update = (change: (host: Host) => void) => {
+    change(fixture.componentInstance);
+    fixture.detectChanges();
+  };
+  return { lines, update };
+}
+
+const text = (line: HTMLElement) => line.querySelector('.ruby-code-text')!.textContent;
+
+describe('RubyCodeBlock', () => {
+  it('renders each line with its number and highlighted tokens as text', () => {
+    const { lines } = render();
+    expect(lines().map(text)).toEqual(['<b>one</b>', 'two', 'three']);
+    expect(lines().map((l) => l.querySelector('.ruby-code-no')!.textContent)).toEqual(['1', '2', '3']);
+    const first = lines()[0];
+    expect(first.querySelector('b')).toBeNull();
+    expect(first.querySelector('.t-tag')!.textContent).toBe('<b');
+  });
+
+  it('renders only the first maxLines and adds the rest when unfolded', () => {
+    const { lines, update } = render();
+    update((host) => host.maxLines.set(2));
+    const kept = lines();
+    expect(kept.map(text)).toEqual(['<b>one</b>', 'two']);
+    update((host) => host.maxLines.set(undefined));
+    expect(lines().map(text)).toEqual(['<b>one</b>', 'two', 'three']);
+    expect(lines().slice(0, 2)).toEqual(kept);
+  });
+
+  it('keeps the lines that did not change when the code changes', () => {
+    const { lines, update } = render();
+    const [first, second] = lines();
+    update((host) => host.code.set('<b>one</b>\ntwo!\nthree\nfour'));
+    expect(lines().map(text)).toEqual(['<b>one</b>', 'two!', 'three', 'four']);
+    expect(lines()[0]).toBe(first);
+    expect(lines()[1]).not.toBe(second);
+  });
+});

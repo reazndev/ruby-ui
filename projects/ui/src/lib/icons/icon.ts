@@ -8,19 +8,17 @@ import {
   effect,
   inject,
   input,
-  signal,
   untracked,
-  viewChildren,
+  viewChild,
 } from '@angular/core';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { easeIo, easeOut } from '../foundations/motion/easing';
-import { RUBY_ICON_STROKES, RubyIconData, RubyIconDrawing, RubyIconSource } from './format';
+import { RubyIconData, RubyIconDrawing, RubyIconSource } from './format';
 import { hintFor } from './hints';
 import { RubyIconSet, iconDrawing } from './icon-set';
 import { MorphStyle, Shape, iconShape, morphFrame, pathData, planMorph } from './morph';
 
-/** Path elements: a morph can split strokes (eye to eye-off), so it may draw more than an icon has. */
-const SLOTS = Array.from({ length: RUBY_ICON_STROKES * 2 }, (_, i) => i);
+const SVG_NS = 'http://www.w3.org/2000/svg';
 /** The stagger style runs a little longer, so the delayed strokes still finish their motion. */
 const STAGGER_STRETCH = 1.25;
 
@@ -40,13 +38,7 @@ const STAGGER_STRETCH = 1.25;
 @Component({
   selector: 'ruby-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <svg viewBox="0 0 24 24" focusable="false">
-      @for (i of slots; track i) {
-        <path #stroke pathLength="1" [attr.d]="paths()[i]" />
-      }
-    </svg>
-  `,
+  template: `<svg #svg viewBox="0 0 24 24" focusable="false"></svg>`,
   styles: `
     :host {
       display: inline-block;
@@ -103,15 +95,7 @@ export class RubyIcon {
   );
 
   private readonly motion = inject(RubyMotion);
-  private readonly strokes = viewChildren<ElementRef<SVGPathElement>>('stroke');
-  protected readonly slots = SLOTS;
-
-  /** The icon at rest. It changes only when a morph ends, so bindings never fight the animation. */
-  private readonly shown = signal<RubyIconDrawing | undefined>(undefined);
-  protected readonly paths = computed(() => {
-    const icon = this.shown();
-    return icon ? iconShape(icon).map((s) => (s.alpha ? pathData(s.pts) : null)) : [];
-  });
+  private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
 
   /** What is on screen right now: the resting icon or the latest morph frame. */
   private current: Shape | undefined;
@@ -165,19 +149,29 @@ export class RubyIcon {
   private settle(icon: RubyIconData, drawing: RubyIconDrawing): void {
     this.resting = { icon, drawing };
     this.current = iconShape(drawing);
-    this.draw(this.current);
-    this.shown.set(drawing);
+    // At rest only the used strokes get a path; they come first in an icon's shape.
+    this.draw(this.current, this.current.reduce((n, stroke, i) => (stroke.alpha ? i + 1 : n), 0));
   }
 
-  private draw(shape: Shape): void {
-    this.strokes().forEach(({ nativeElement: el }, i) => {
-      const stroke = shape[i];
-      if (stroke?.alpha) el.setAttribute('d', pathData(stroke.pts));
+  /**
+   * Draws a shape into one path per stroke. A morph can split strokes (eye to eye-off), so it may
+   * need more paths than either icon has; they exist only while it runs.
+   */
+  private draw(shape: Shape, count = shape.length): void {
+    const svg = this.svg().nativeElement;
+    while (svg.childElementCount > count) svg.lastElementChild!.remove();
+    while (svg.childElementCount < count) {
+      const path = svg.ownerDocument.createElementNS(SVG_NS, 'path');
+      path.setAttribute('pathLength', '1');
+      svg.appendChild(path);
+    }
+    [...(svg.children as HTMLCollectionOf<SVGPathElement>)].forEach((el, i) => {
+      const { alpha, pts, trim } = shape[i];
+      if (alpha) el.setAttribute('d', pathData(pts));
       else el.removeAttribute('d');
-      const alpha = stroke?.alpha ?? 0;
       el.style.opacity = alpha > 0 && alpha < 1 ? String(alpha) : '';
       // A drawn part is a dash on a path of length 1 (pathLength), offset to where the part starts.
-      const [a, b] = stroke?.trim ?? [0, 1];
+      const [a, b] = trim;
       const whole = a <= 0 && b >= 1;
       el.style.strokeDasharray = whole ? '' : `${b - a} 2`;
       el.style.strokeDashoffset = whole ? '' : String(-a);

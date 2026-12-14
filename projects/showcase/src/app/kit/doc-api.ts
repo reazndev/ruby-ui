@@ -53,28 +53,30 @@ function formatMember(member: DocMember) {
                   <ruby-icon class="ruby-chevron" [icon]="chevron" aria-hidden="true" />
                 </button>
                 <ruby-collapsible-content>
-                  <div class="details">
-                    @if (member.description) {
-                      <p>
-                        @for (part of member.description.split('\`'); track $index) {
-                          @if ($odd) { <code>{{ part }}</code> } @else { {{ part }} }
+                  <ng-template rubyCollapsibleLazy>
+                    <div class="details">
+                      @if (member.description) {
+                        <p>
+                          @for (part of member.description.split('\`'); track $index) {
+                            @if ($odd) { <code>{{ part }}</code> } @else { {{ part }} }
+                          }
+                        </p>
+                      }
+                      @if (member.example) {
+                        <ruby-code-block lang="html" [lineNumbers]="false" [code]="member.example" />
+                      }
+                      <dl>
+                        <div><dt>Type</dt><dd><code [rubyCodeTokens]="member.typeTokens"></code></dd></div>
+                        @if (member.defaultTokens) {
+                          <div><dt>Default</dt><dd><code [rubyCodeTokens]="member.defaultTokens"></code></dd></div>
                         }
-                      </p>
-                    }
-                    @if (member.example) {
-                      <ruby-code-block lang="html" [lineNumbers]="false" [code]="member.example" />
-                    }
-                    <dl>
-                      <div><dt>Type</dt><dd><code [rubyCodeTokens]="member.typeTokens"></code></dd></div>
-                      @if (member.defaultTokens) {
-                        <div><dt>Default</dt><dd><code [rubyCodeTokens]="member.defaultTokens"></code></dd></div>
-                      }
-                      @if (member.required) {
-                        <div><dt>Required</dt><dd>Yes</dd></div>
-                      }
-                      <div><dt>Kind</dt><dd>{{ member.kind }}</dd></div>
-                    </dl>
-                  </div>
+                        @if (member.required) {
+                          <div><dt>Required</dt><dd>Yes</dd></div>
+                        }
+                        <div><dt>Kind</dt><dd>{{ member.kind }}</dd></div>
+                      </dl>
+                    </div>
+                  </ng-template>
                 </ruby-collapsible-content>
               </div>
             }
