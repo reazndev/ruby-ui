@@ -86,13 +86,15 @@ export class RubyScrollFade {
     };
     if (el instanceof HTMLInputElement) {
       // Values set by forms or bindings, and a revealed password's wider letters, move the cut edge
-      // without a resize or scroll. Only a change is measured, so idle renders cost no layout.
-      let seen = '';
+      // without a resize or scroll. Only a change is measured, so idle renders cost no layout, and
+      // it is measured after the browser's own layout, so a page full of fields lays out once. The
+      // first value needs nothing: the shared observer's first delivery measures it.
+      let seen: string | null = null;
       afterEveryRender(() => {
         const value = `${el.type}\u0000${el.value}`;
         if (value === seen) return;
+        if (seen !== null) rubySizes.afterLayout(readFades);
         seen = value;
-        update();
       });
     }
     // Measured on resize only: reading styles on every scroll would cost a layout per frame.
@@ -143,6 +145,7 @@ export class RubyScrollFade {
         el.removeEventListener('scroll', update);
         for (const type of ['input', 'focus', 'blur']) el.removeEventListener(type, later);
         cancelAnimationFrame(frame);
+        rubySizes.cancel(readFades);
       });
     });
   }

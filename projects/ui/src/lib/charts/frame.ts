@@ -21,6 +21,7 @@ import { RubyIcon, rubyCircleAlert, rubyInbox } from '../icons';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { ChartRect, RubyChartBase, chartColor } from './chart';
 import { textWidth } from './scale';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
 
 let uid = 0;
@@ -328,14 +329,14 @@ export class RubyChartFrame {
 
     afterNextRender(() => {
       const body = this.body().nativeElement;
-      const ro = new ResizeObserver(([entry]) => {
+      const resized: RubyMeasure = ([entry]) => {
         const { width, height } = entry.contentRect;
         this.size.set({ w: Math.round(width), h: Math.round(height) });
-      });
-      ro.observe(body);
+      };
+      rubySizes.observe(body, resized);
       const smooth = parseFloat(getComputedStyle(body).getPropertyValue('--smooth'));
       if (Number.isFinite(smooth)) this.chart.smooth.set(smooth);
-      destroy.onDestroy(() => ro.disconnect());
+      destroy.onDestroy(() => rubySizes.unobserve(body, resized));
 
       if (motion.instant() || typeof IntersectionObserver === 'undefined') {
         this.chart.seen.set(true);

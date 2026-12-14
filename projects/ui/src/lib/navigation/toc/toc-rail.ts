@@ -2,6 +2,7 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, 
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { easeIo } from '../../foundations/motion/easing';
 import { tween } from '../../foundations/motion/drag';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
 
 /** One link as the rail sees it: its box in the list and its depth. */
@@ -93,38 +94,49 @@ export class RubyTocRail {
   constructor() {
     trackModality();
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const list = this.svg.parentElement;
-      if (!list) return;
-      const observer = new ResizeObserver(() => this.draw(false));
-      observer.observe(list);
-      destroyRef.onDestroy(() => observer.disconnect());
+    let list: Element | null = null;
+    // The first drawing comes from the shared observer's first delivery, after the browser's own
+    // layout, where reading the links costs nothing.
+    const resized: RubyMeasure = () => this.draw(false);
+    afterNextRender({
+      write: () => {
+        list = this.svg.parentElement;
+        if (list) rubySizes.observe(list, resized);
+      },
     });
-    afterRenderEffect(() => {
-      this.links();
-      this.current();
-      this.draw(this.shown !== null && lastModality() !== 'keyboard');
+    afterRenderEffect({
+      earlyRead: () => {
+        this.links();
+        this.current();
+        return this.shown === null ? null : this.draw(lastModality() !== 'keyboard');
+      },
+      write: (draw) => draw()?.(),
     });
-    destroyRef.onDestroy(() => this.stop?.());
+    destroyRef.onDestroy(() => {
+      if (list) rubySizes.unobserve(list, resized);
+      this.stop?.();
+    });
   }
 
-  private draw(animate: boolean): void {
+  /** Reads where the links are; the returned call draws the rail and moves the fill. */
+  private draw(animate: boolean): () => void {
     const links = this.links();
-    const { d, ends } = tocRailPath(
-      links.map(({ el, level }) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, level })),
-    );
-    this.ends = ends;
-    const height = links.length ? Math.max(...links.map(({ el }) => el.offsetTop + el.offsetHeight)) : 0;
-    this.svg.setAttribute('height', String(height));
-    this.svg.querySelectorAll('path').forEach((path) => path.setAttribute('d', d));
-    const target = this.ends[this.current()] ?? 0;
-    this.stop?.();
-    const from = this.shown ?? target;
-    if (!animate || from === target) {
-      this.paint(target);
-      return;
-    }
-    this.stop = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) => this.paint(from + (target - from) * p));
+    const boxes = links.map(({ el, level }) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, level }));
+    return () => {
+      const { d, ends } = tocRailPath(boxes);
+      this.ends = ends;
+      const height = boxes.length ? Math.max(...boxes.map((b) => b.bottom)) : 0;
+      this.svg.setAttribute('height', String(height));
+      this.svg.querySelectorAll('path').forEach((path) => path.setAttribute('d', d));
+      const target = this.ends[this.current()] ?? 0;
+      this.stop?.();
+      const from = this.shown ?? target;
+      if (!animate || from === target) {
+        this.paint(target);
+        return;
+      }
+      this.stop = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) => this.paint(from + (target - from) * p));
+    };
   }
 
   private paint(length: number): void {
