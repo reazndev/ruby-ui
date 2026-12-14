@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, input,
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock, dedent } from '@reazndev/ruby-ui/data';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { rubyChevronDown } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
@@ -10,6 +10,8 @@ import { NgTemplateOutlet } from '@angular/common';
 import { STAGE_SURFACES, ScStageSurface } from './stage-surface';
 
 const REPEAT_RADIUS = 6;
+/** Lines a folded example shows. */
+const PREVIEW_LINES = 12;
 
 interface ExampleFiles {
   html: string;
@@ -94,16 +96,22 @@ export interface DocSource extends ExampleFiles {
           <div #codeArea rubyAnimateHeight>
             <ruby-code-block
               [class.folded]="!expanded()"
+              [class.long]="long()"
               [code]="code()"
               [lang]="lang()"
+              [maxLines]="expanded() ? undefined : previewLines"
               [copyable]="false" />
-            <div class="more">
-              <button
-                rubyButton
-                size="sm"
-                [iconEnd]="chevron"
-                [attr.aria-expanded]="expanded()"
-                (click)="toggle($event, codeArea)">{{ expanded() ? 'Show less' : 'Show more' }}</button>
+            <div class="more-slot">
+              @if (long()) {
+                <div class="more">
+                  <button
+                    rubyButton
+                    size="sm"
+                    [iconEnd]="chevron"
+                    [attr.aria-expanded]="expanded()"
+                    (click)="toggle($event, codeArea)">{{ expanded() ? 'Show less' : 'Show more' }}</button>
+                </div>
+              }
             </div>
           </div>
         </div>
@@ -120,6 +128,9 @@ export class ScDocExample implements OnDestroy {
     const example = this.source();
     return (example?.full ?? example)?.[this.lang()] ?? '';
   });
+  /** Counted after the code block drops blank edges and shared indent. */
+  protected readonly long = computed(() => dedent(this.code()).split('\n').length > PREVIEW_LINES);
+  protected readonly previewLines = PREVIEW_LINES;
   protected readonly chevron = rubyChevronDown;
   protected readonly surface = inject(ScStageSurface);
   protected readonly surfaces = STAGE_SURFACES;
