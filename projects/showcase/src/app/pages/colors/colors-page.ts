@@ -43,26 +43,30 @@ const STATUS = [
       </sc-section>
 
       <sc-section title="Scales">
-        <div class="scales">
-          <span></span>
-          @for (step of steps; track step) {
-            <span class="step">{{ step }}</span>
-          }
-          @for (hue of hues; track hue) {
-            <span class="hue">{{ hue }}</span>
+        <ng-container *rubyLazy>
+          <div class="scales">
+            <span></span>
             @for (step of steps; track step) {
-              <i class="sw" [style.background]="'var(--' + hue + '-' + step + ')'" [title]="'--' + hue + '-' + step"></i>
+              <span class="step">{{ step }}</span>
             }
-          }
-        </div>
+            @for (hue of hues; track hue) {
+              <span class="hue">{{ hue }}</span>
+              @for (step of steps; track step) {
+                <i class="sw" [style.background]="'var(--' + hue + '-' + step + ')'" [title]="'--' + hue + '-' + step"></i>
+              }
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Roles">
-        <div class="roles">
-          @for (role of roles; track role) {
-            <div class="role"><i class="sw" [style.background]="'var(--' + role + ')'"></i><code>--{{ role }}</code></div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="roles">
+            @for (role of roles; track role) {
+              <div class="role"><i class="sw" [style.background]="'var(--' + role + ')'"></i><code>--{{ role }}</code></div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

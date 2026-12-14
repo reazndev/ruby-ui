@@ -44,24 +44,28 @@ function liveRegion() {
       </sc-section>
 
       <sc-section title="Breakpoints">
-        <dl class="facts">
-          @for (f of facts(); track f.name) {
-            <div [class.on]="f.on">
-              <dt>{{ f.name }}</dt>
-              <dd>{{ f.value }}</dd>
-            </div>
-          }
-        </dl>
+        <ng-container *rubyLazy>
+          <dl class="facts">
+            @for (f of facts(); track f.name) {
+              <div [class.on]="f.on">
+                <dt>{{ f.name }}</dt>
+                <dd>{{ f.value }}</dd>
+              </div>
+            }
+          </dl>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Scroll lock">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="lock"><ruby-switch [checked]="!!first()" (checkedChange)="hold(first, $event)" /> Sheet</label>
           <label class="lock"><ruby-switch [checked]="!!second()" (checkedChange)="hold(second, $event)" /> Dialog</label>
         </div>
-        <div class="row">
-          <span class="state" [class.on]="lock.locked()">{{ lock.locked() ? 'Page locked' : 'Page scrolls' }}</span>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            <span class="state" [class.on]="lock.locked()">{{ lock.locked() ? 'Page locked' : 'Page scrolls' }}</span>
+          </div>
+        </ng-container>
       </sc-section>
       <div class="tall" aria-hidden="true"></div>
     </sc-page>

@@ -170,6 +170,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Scroll fade | `[rubyScrollFade]` as rubyScrollFade | `rubyScrollFade: 'x' \| 'y' = 'x'`<br>`rubyScrollFadeMask: boolean = true` | `<div class="scroller" rubyScrollFade="y">…</div>` |
 | Aspect frame | `ruby-aspect-frame` | `ratio: string \| number = '7/5'`<br>from primitive: shape, shapeTarget | `<ruby-aspect-frame ratio="7/5"><img src="…" alt="…" /></ruby-aspect-frame>` |
 | Section | `ruby-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` | `<ruby-section heading="Billing" description="Plan, seats and invoices.">…</ruby-section>` |
+| Lazy | `[rubyLazy]` | `rubyLazy: number = 0`<br>`rubyLazyKey: string = ''` | `<ng-container *rubyLazy>…</ng-container>` |
 | Split pane | `ruby-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` | `<ruby-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]">` |
 | Shape clip | `[rubyShapeClip]` | – | `<figure rubyShape rubyLayer="1"><img rubyShapeClip src="…" alt="…" /></figure>` |
 

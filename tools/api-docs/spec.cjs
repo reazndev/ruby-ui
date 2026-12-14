@@ -109,6 +109,7 @@ module.exports = [
  ['Scroll fade', ['RubyScrollFade'], [], '<div class="scroller" rubyScrollFade="y">…</div>'],
  ['Aspect frame', ['RubyAspectFrame'], []],
  ['Section', ['RubySection'], []],
+ ['Lazy', ['RubyLazy'], [], '<ng-container *rubyLazy>…</ng-container>'],
  ['Split pane', ['RubySplitPane'], []],
  ['Shape clip', ['RubyShapeClip'], [], '<figure rubyShape rubyLayer="1"><img rubyShapeClip src="…" alt="…" /></figure>'],
 ]],

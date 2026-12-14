@@ -21,7 +21,7 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-section>
 
       <sc-section title="Playground" [values]="{ loop: loop(), ratio: ratio() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="loop">Loop</ruby-switch>
           <label class="ctrl">Ratio <ruby-select
             [options]="ratioOptions"
@@ -29,12 +29,14 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
             (valueChange)="ratio.set($event ?? '16/9')"
             aria-label="Ratio" /></label>
         </div>
-        <ruby-video
-          class="demo wide"
-          src="media/fog-loop.webm"
-          label="Peaks in drifting fog"
-          [ratio]="ratio()"
-          [loop]="loop()" />
+        <ng-container *rubyLazy>
+          <ruby-video
+            class="demo wide"
+            src="media/fog-loop.webm"
+            label="Peaks in drifting fog"
+            [ratio]="ratio()"
+            [loop]="loop()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

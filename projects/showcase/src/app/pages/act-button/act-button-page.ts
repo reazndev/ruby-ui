@@ -21,82 +21,92 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Buttons on different surfaces">
-        <div class="surfaces">
-          <div class="surface" rubyShape rubyLayer="0">
-            <span class="tag">Ground (0)</span>
-            <div class="row">
-              <button rubyButton>Cancel</button>
-              <button rubyButton variant="primary">Save</button>
+        <ng-container *rubyLazy>
+          <div class="surfaces">
+            <div class="surface" rubyShape rubyLayer="0">
+              <span class="tag">Ground (0)</span>
+              <div class="row">
+                <button rubyButton>Cancel</button>
+                <button rubyButton variant="primary">Save</button>
+              </div>
+            </div>
+            <div class="surface" rubyShape rubyLayer="-1">
+              <span class="tag">Card (−1)</span>
+              <div class="row">
+                <button rubyButton>Cancel</button>
+                <button rubyButton variant="primary">Save</button>
+              </div>
+            </div>
+            <div class="surface" rubyShape rubyLayer="-2">
+              <span class="tag">Well (−2)</span>
+              <div class="row">
+                <button rubyButton>Cancel</button>
+                <button rubyButton variant="primary">Save</button>
+              </div>
+            </div>
+            <div class="surface" rubyShape rubyLayer="1">
+              <span class="tag">Dialog (+1)</span>
+              <div class="row">
+                <button rubyButton>Cancel</button>
+                <button rubyButton variant="primary">Save</button>
+              </div>
             </div>
           </div>
-          <div class="surface" rubyShape rubyLayer="-1">
-            <span class="tag">Card (−1)</span>
-            <div class="row">
-              <button rubyButton>Cancel</button>
-              <button rubyButton variant="primary">Save</button>
-            </div>
-          </div>
-          <div class="surface" rubyShape rubyLayer="-2">
-            <span class="tag">Well (−2)</span>
-            <div class="row">
-              <button rubyButton>Cancel</button>
-              <button rubyButton variant="primary">Save</button>
-            </div>
-          </div>
-          <div class="surface" rubyShape rubyLayer="1">
-            <span class="tag">Dialog (+1)</span>
-            <div class="row">
-              <button rubyButton>Cancel</button>
-              <button rubyButton variant="primary">Save</button>
-            </div>
-          </div>
-        </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Sizes">
-        <button rubyButton variant="primary" size="sm">Small</button>
-        <button rubyButton variant="primary">Medium</button>
-        <button rubyButton variant="primary" size="lg">Large</button>
-        <button rubyButton size="sm">Small</button>
-        <button rubyButton>Medium</button>
-        <button rubyButton size="lg">Large</button>
+        <ng-container *rubyLazy>
+          <button rubyButton variant="primary" size="sm">Small</button>
+          <button rubyButton variant="primary">Medium</button>
+          <button rubyButton variant="primary" size="lg">Large</button>
+          <button rubyButton size="sm">Small</button>
+          <button rubyButton>Medium</button>
+          <button rubyButton size="lg">Large</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Icons">
-        <button rubyButton variant="primary" [icon]="upload">Upload</button>
-        <button rubyButton [iconEnd]="arrow">Continue</button>
-        <a
-          rubyButton
-          variant="ghost"
-          href="#"
-          [iconEnd]="arrow"
-          (click)="$event.preventDefault()">Docs</a>
+        <ng-container *rubyLazy>
+          <button rubyButton variant="primary" [icon]="upload">Upload</button>
+          <button rubyButton [iconEnd]="arrow">Continue</button>
+          <a
+            rubyButton
+            variant="ghost"
+            href="#"
+            [iconEnd]="arrow"
+            (click)="$event.preventDefault()">Docs</a>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading" description="Click any button to see how the loading state blocks a second submission.">
-        <button
-          rubyButton
-          variant="primary"
-          [loading]="loading()"
-          (click)="load()">Publish</button>
-        <button rubyButton [loading]="loading()" (click)="load()">Save changes</button>
-        <button
-          rubyButton
-          variant="danger"
-          size="sm"
-          [loading]="loading()"
-          (click)="load()">Remove</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            variant="primary"
+            [loading]="loading()"
+            (click)="load()">Publish</button>
+          <button rubyButton [loading]="loading()" (click)="load()">Save changes</button>
+          <button
+            rubyButton
+            variant="danger"
+            size="sm"
+            [loading]="loading()"
+            (click)="load()">Remove</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <button rubyButton variant="primary" disabled>New</button>
-        <button rubyButton disabled>Cancel</button>
-        <button rubyButton variant="ghost" disabled>Skip</button>
-        <button rubyButton variant="danger" disabled="soft">Delete</button>
+        <ng-container *rubyLazy>
+          <button rubyButton variant="primary" disabled>New</button>
+          <button rubyButton disabled>Cancel</button>
+          <button rubyButton variant="ghost" disabled>Skip</button>
+          <button rubyButton variant="danger" disabled="soft">Delete</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), loading: loading(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -110,12 +120,14 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyButton
-          [variant]="variant()"
-          [size]="size()"
-          [loading]="loading()"
-          [disabled]="disabled()">Deploy</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            [variant]="variant()"
+            [size]="size()"
+            [loading]="loading()"
+            [disabled]="disabled()">Deploy</button>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

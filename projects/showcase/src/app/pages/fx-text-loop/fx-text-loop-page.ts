@@ -14,22 +14,28 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       </sc-section>
 
       <sc-section title="Fast">
-        <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="1400" /></p>
+        <ng-container *rubyLazy>
+          <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="1400" /></p>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Slow">
-        <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="4000" /></p>
+        <ng-container *rubyLazy>
+          <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="4000" /></p>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ interval: interval() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Interval <ruby-select
             [options]="intervalOptions"
             [value]="interval()"
             (valueChange)="interval.set($event ?? 2600)"
             aria-label="Interval" /></label>
         </div>
-        <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="interval()" /></p>
+        <ng-container *rubyLazy>
+          <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="interval()" /></p>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -17,14 +17,18 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
 
       <sc-section title="External">
-        <a rubyLink href="https://angular.dev" external>Angular docs</a>
+        <ng-container *rubyLazy>
+          <a rubyLink href="https://angular.dev" external>Angular docs</a>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ external: external() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="external">External</ruby-switch>
         </div>
-        <a rubyLink href="https://angular.dev" [external]="external()">Component guide</a>
+        <ng-container *rubyLazy>
+          <a rubyLink href="https://angular.dev" [external]="external()">Component guide</a>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

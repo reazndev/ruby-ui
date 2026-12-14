@@ -41,21 +41,25 @@ const EVENTS = [
       </sc-versions>
 
       <sc-section title="Single event">
-        <ruby-timeline class="demo">
-          <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">{{ events[0].text }}</ruby-timeline-item>
-        </ruby-timeline>
+        <ng-container *rubyLazy>
+          <ruby-timeline class="demo">
+            <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">{{ events[0].text }}</ruby-timeline-item>
+          </ruby-timeline>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-timeline class="demo" loading>
-          @for (e of events; track e.text) {
-            <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
-          }
-        </ruby-timeline>
+        <ng-container *rubyLazy>
+          <ruby-timeline class="demo" loading>
+            @for (e of events; track e.text) {
+              <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+            }
+          </ruby-timeline>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -63,11 +67,13 @@ const EVENTS = [
             aria-label="Look" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-timeline class="demo" [look]="look()" [loading]="loading()">
-          <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">Deployed to production</ruby-timeline-item>
-          <ruby-timeline-item [time]="events[1].at" [icon]="events[1].icon">Review comment on the table</ruby-timeline-item>
-          <ruby-timeline-item [time]="events[2].at" [icon]="events[2].icon">Tagged v0.4.0</ruby-timeline-item>
-        </ruby-timeline>
+        <ng-container *rubyLazy>
+          <ruby-timeline class="demo" [look]="look()" [loading]="loading()">
+            <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">Deployed to production</ruby-timeline-item>
+            <ruby-timeline-item [time]="events[1].at" [icon]="events[1].icon">Review comment on the table</ruby-timeline-item>
+            <ruby-timeline-item [time]="events[2].at" [icon]="events[2].icon">Tagged v0.4.0</ruby-timeline-item>
+          </ruby-timeline>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

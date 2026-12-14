@@ -21,28 +21,36 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Long label">
-        <div class="rows">
-          <ruby-switch [checked]="true">{{ longLabel }}</ruby-switch>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="rows">
+            <ruby-switch [checked]="true">{{ longLabel }}</ruby-switch>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Without a label">
-        <ruby-switch [checked]="true" aria-label="Sync" />
+        <ng-container *rubyLazy>
+          <ruby-switch [checked]="true" aria-label="Sync" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
-        <div class="col">
-          <ruby-switch [formControl]="sync">Sync</ruby-switch>
-          <sc-readout [value]="value()" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-switch [formControl]="sync">Sync</ruby-switch>
+            <sc-readout [value]="value()" />
+          </div>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="rows">
-          <ruby-switch [(checked)]="checked" [disabled]="disabled()">Auto-deploy</ruby-switch>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="rows">
+            <ruby-switch [(checked)]="checked" [disabled]="disabled()">Auto-deploy</ruby-switch>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

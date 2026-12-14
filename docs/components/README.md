@@ -243,6 +243,7 @@ confused with.
 | [Scroll fade](scroll-fade.md) | `[rubyScrollFade]` | A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area |
 | [Aspect frame](aspect-frame.md) | `ruby-aspect-frame` | A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video |
 | [Section](section.md) | `ruby-section` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
+| [Lazy](lazy.md) | `[rubyLazy]` | A structural directive that builds content below the first screen after the page paints; reach for it on long pages that open slowly |
 | [Split pane](split-pane.md) | `ruby-split-pane` | Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors |
 | [Shape clip](shape-clip.md) | `[rubyShapeClip]` | A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media |
 

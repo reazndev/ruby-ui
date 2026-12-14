@@ -40,25 +40,29 @@ const NAV: Row[] = [
       </sc-versions>
 
       <sc-section title="Loading">
-        <ruby-list class="demo" [rubySkeleton]="true">
-          @for (n of nav; track n.title) {
-            <button rubyListItem>
-              <ruby-icon rubyLead [icon]="n.icon" />{{ n.title }}<span rubyMeta>{{ n.count }}</span>
-            </button>
-          }
-        </ruby-list>
+        <ng-container *rubyLazy>
+          <ruby-list class="demo" [rubySkeleton]="true">
+            @for (n of nav; track n.title) {
+              <button rubyListItem>
+                <ruby-icon rubyLead [icon]="n.icon" />{{ n.title }}<span rubyMeta>{{ n.count }}</span>
+              </button>
+            }
+          </ruby-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long text and one row">
-        <ruby-list class="demo" look="tray">
-          <button rubyListItem selected>
-            <ruby-icon rubyLead [icon]="nav[0].icon" />Quarterly planning notes for the design systems team<span rubyMeta>128</span>
-          </button>
-        </ruby-list>
+        <ng-container *rubyLazy>
+          <ruby-list class="demo" look="tray">
+            <button rubyListItem selected>
+              <ruby-icon rubyLead [icon]="nav[0].icon" />Quarterly planning notes for the design systems team<span rubyMeta>128</span>
+            </button>
+          </ruby-list>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -66,11 +70,13 @@ const NAV: Row[] = [
             aria-label="Look" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-list class="demo" [look]="look()" [rubySkeleton]="loading()">
-          <button rubyListItem selected><ruby-icon rubyLead [icon]="nav[0].icon" />Inbox<span rubyMeta>12</span></button>
-          <button rubyListItem><ruby-icon rubyLead [icon]="nav[1].icon" />My issues<span rubyMeta>4</span></button>
-          <button rubyListItem><ruby-icon rubyLead [icon]="nav[2].icon" />Starred<span rubyMeta>7</span></button>
-        </ruby-list>
+        <ng-container *rubyLazy>
+          <ruby-list class="demo" [look]="look()" [rubySkeleton]="loading()">
+            <button rubyListItem selected><ruby-icon rubyLead [icon]="nav[0].icon" />Inbox<span rubyMeta>12</span></button>
+            <button rubyListItem><ruby-icon rubyLead [icon]="nav[1].icon" />My issues<span rubyMeta>4</span></button>
+            <button rubyListItem><ruby-icon rubyLead [icon]="nav[2].icon" />Starred<span rubyMeta>7</span></button>
+          </ruby-list>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

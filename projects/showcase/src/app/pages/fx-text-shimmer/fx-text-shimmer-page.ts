@@ -14,9 +14,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       </sc-section>
 
       <sc-section title="In a card">
-        <div class="fx-card" rubyShape rubyLayer="-1">
-          <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="fx-card" rubyShape rubyLayer="-1">
+            <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

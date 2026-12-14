@@ -39,53 +39,59 @@ type ListboxMode = 'single' | 'multiple';
       </sc-versions>
 
       <sc-section title="Several choices">
-        <ruby-listbox
-          class="wide"
-          mode="multiple"
-          [options]="labels"
-          [(value)]="picked"
-          aria-label="Labels" />
-        <ruby-listbox
-          class="wide"
-          look="pill"
-          mode="multiple"
-          [options]="labels"
-          [(value)]="picked"
-          aria-label="Labels" />
+        <ng-container *rubyLazy>
+          <ruby-listbox
+            class="wide"
+            mode="multiple"
+            [options]="labels"
+            [(value)]="picked"
+            aria-label="Labels" />
+          <ruby-listbox
+            class="wide"
+            look="pill"
+            mode="multiple"
+            [options]="labels"
+            [(value)]="picked"
+            aria-label="Labels" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long list">
-        <ruby-listbox
-          class="wide"
-          [options]="people"
-          [(value)]="person"
-          aria-label="Owner" />
-        <ruby-listbox
-          class="wide"
-          look="pill"
-          [options]="people"
-          [(value)]="person"
-          aria-label="Owner" />
+        <ng-container *rubyLazy>
+          <ruby-listbox
+            class="wide"
+            [options]="people"
+            [(value)]="person"
+            aria-label="Owner" />
+          <ruby-listbox
+            class="wide"
+            look="pill"
+            [options]="people"
+            [(value)]="person"
+            aria-label="Owner" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-listbox
-          class="wide"
-          disabled
-          [options]="statuses"
-          [value]="status()"
-          aria-label="Status" />
-        <ruby-listbox
-          class="wide"
-          look="pill"
-          disabled
-          [options]="statuses"
-          [value]="status2()"
-          aria-label="Status" />
+        <ng-container *rubyLazy>
+          <ruby-listbox
+            class="wide"
+            disabled
+            [options]="statuses"
+            [value]="status()"
+            aria-label="Status" />
+          <ruby-listbox
+            class="wide"
+            look="pill"
+            disabled
+            [options]="statuses"
+            [value]="status2()"
+            aria-label="Status" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), mode: mode(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -98,14 +104,16 @@ type ListboxMode = 'single' | 'multiple';
             aria-label="Mode" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-listbox
-          class="wide"
-          [look]="look()"
-          [mode]="mode()"
-          [disabled]="disabled()"
-          [options]="labels"
-          [(value)]="tweaked"
-          aria-label="Labels" />
+        <ng-container *rubyLazy>
+          <ruby-listbox
+            class="wide"
+            [look]="look()"
+            [mode]="mode()"
+            [disabled]="disabled()"
+            [options]="labels"
+            [(value)]="tweaked"
+            aria-label="Labels" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

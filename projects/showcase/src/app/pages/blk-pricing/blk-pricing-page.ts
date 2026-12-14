@@ -22,29 +22,33 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Aside">
-        <ruby-pricing
-          class="wide"
-          heading="Pick a plan"
-          lede="Change or cancel any time."
-          layout="aside"
-          [tiers]="tiers"
-          [(period)]="shown"
-          yearlyNote="−20%" />
+        <ng-container *rubyLazy>
+          <ruby-pricing
+            class="wide"
+            heading="Pick a plan"
+            lede="Change or cancel any time."
+            layout="aside"
+            [tiers]="tiers"
+            [(period)]="shown"
+            yearlyNote="−20%" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Start aligned">
-        <ruby-pricing
-          class="wide"
-          heading="Pick a plan"
-          lede="Change or cancel any time."
-          align="start"
-          [tiers]="tiers"
-          [(period)]="shown"
-          yearlyNote="−20%" />
+        <ng-container *rubyLazy>
+          <ruby-pricing
+            class="wide"
+            heading="Pick a plan"
+            lede="Change or cancel any time."
+            align="start"
+            [tiers]="tiers"
+            [(period)]="shown"
+            yearlyNote="−20%" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layout: layout(), align: align() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Layout <ruby-select
             [options]="layoutOptions"
             [value]="layout()"
@@ -56,15 +60,17 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             (valueChange)="align.set($event ?? 'center')"
             aria-label="Align" /></label>
         </div>
-        <ruby-pricing
-          class="wide"
-          heading="Pick a plan"
-          lede="Change or cancel any time."
-          [layout]="layout()"
-          [align]="align()"
-          [tiers]="tiers"
-          [(period)]="period"
-          yearlyNote="−20%" />
+        <ng-container *rubyLazy>
+          <ruby-pricing
+            class="wide"
+            heading="Pick a plan"
+            lede="Change or cancel any time."
+            [layout]="layout()"
+            [align]="align()"
+            [tiers]="tiers"
+            [(period)]="period"
+            yearlyNote="−20%" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -26,27 +26,33 @@ const PATCH = `
         <ruby-diff class="demo" filename="clamp.ts" [diff]="patch" />
       </sc-section>
       <sc-section title="Split">
-        <ruby-diff
-          class="demo"
-          filename="clamp.ts"
-          view="split"
-          [diff]="patch" />
+        <ng-container *rubyLazy>
+          <ruby-diff
+            class="demo"
+            filename="clamp.ts"
+            view="split"
+            [diff]="patch" />
+        </ng-container>
       </sc-section>
       <sc-section title="Without a file name">
-        <ruby-diff class="demo" [diff]="patch" />
+        <ng-container *rubyLazy>
+          <ruby-diff class="demo" [diff]="patch" />
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ view: view() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-segmented [value]="view()" (valueChange)="view.set($event ?? 'unified')" aria-label="View">
             <button rubyToggle="unified">Unified</button>
             <button rubyToggle="split">Split</button>
           </ruby-segmented>
         </div>
-        <ruby-diff
-          class="demo"
-          filename="clamp.ts"
-          [view]="view()"
-          [diff]="patch" />
+        <ng-container *rubyLazy>
+          <ruby-diff
+            class="demo"
+            filename="clamp.ts"
+            [view]="view()"
+            [diff]="patch" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

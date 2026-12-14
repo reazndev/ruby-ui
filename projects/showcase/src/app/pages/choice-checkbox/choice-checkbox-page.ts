@@ -23,40 +23,50 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Long label">
-        <ruby-checkbox>{{ longLabel }}</ruby-checkbox>
+        <ng-container *rubyLazy>
+          <ruby-checkbox>{{ longLabel }}</ruby-checkbox>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Select all">
-        <div class="col">
-          <ruby-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ruby-checkbox>
-          @for (f of files; track f; let i = $index) {
-            <ruby-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ruby-checkbox>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ruby-checkbox>
+            @for (f of files; track f; let i = $index) {
+              <ruby-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ruby-checkbox>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Reactive form">
-        <form class="col" [formGroup]="form">
-          <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
-          <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
-          <sc-readout [value]="value()" />
-        </form>
+        <ng-container *rubyLazy>
+          <form class="col" [formGroup]="form">
+            <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
+            <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
+            <sc-readout [value]="value()" />
+          </form>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled form">
-        <form class="col" [formGroup]="locked">
-          <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
-          <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
-        </form>
+        <ng-container *rubyLazy>
+          <form class="col" [formGroup]="locked">
+            <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
+            <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
+          </form>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ on: on(), mixed: mixed(), off: off() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="on">Checked</ruby-switch>
           <ruby-switch [(checked)]="mixed">Indeterminate</ruby-switch>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
-        <ruby-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">Email</ruby-checkbox>
+        <ng-container *rubyLazy>
+          <ruby-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">Email</ruby-checkbox>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,
