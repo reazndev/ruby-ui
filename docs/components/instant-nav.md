@@ -1,7 +1,7 @@
 ---
 name: Instant navigation
 group: Navigation
-classes: [RubyInstantNav, RubyNavCache]
+classes: [RubyInstantNav, RubyNavCache, RubyRouteReuse]
 selectors: []
 showcase:
 summary: Prefetches a route's code when its link is visible and its code and data on hover, focus or press, so clicks render at once; the Angular take on Next.js instant navigation
@@ -102,6 +102,42 @@ user = resource({ params: () => this.id(), loader: ({ params }) => this.users.lo
 **Inside a page.** For heavy parts of a page, use Angular's `@defer (on viewport; prefetch on idle)`
 or `prefetch on hover`. Instant navigation handles routes; `@defer` handles blocks.
 
+## Keep-alive
+
+`provideRubyKeepAlive()` keeps the last pages you left built. Going back to one re-attaches its DOM
+instead of rendering it again, with its state intact: open tabs, typed text, expanded rows. It skips
+the component code, not the browser's work: the page is styled and laid out again. In the showcase a
+return visit paints in about 150 to 190ms instead of about 300ms.
+
+```ts
+import { provideRubyInstantNav, provideRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
+
+providers: [provideRouter(routes), provideRubyInstantNav(), provideRubyKeepAlive()];
+```
+
+| Option or key | Default | What it does |
+|---|---|---|
+| `max` | `5` | Pages kept at most. The page left longest ago is destroyed first, in idle time |
+| `data: { rubyKeepAlive: false }` | | Rebuild this route on every visit |
+
+It provides the router's `RouteReuseStrategy` (`RubyRouteReuse`), the same one
+[view transitions](view-transitions.md) use, so don't provide another. It keeps a page per URL path:
+`/projects/a` and `/projects/b` are kept apart, and a kept page gets new query params through its
+`ActivatedRoute`. Only pages rendered straight into the app's outlet and without child routes are
+kept; nested routes are rebuilt as before.
+
+A kept page is paused, not destroyed:
+
+- Its view is out of change detection, and `ngOnDestroy` has not run. Signals it reads update it
+  when it comes back.
+- Timers, intervals and subscriptions it started keep running. Stop polling in a page you keep, or
+  mark its route `rubyKeepAlive: false`.
+- Listeners on `window` or a scroll container keep firing, against a page that is not in the
+  document. Library components only do harmless work there; check your own.
+- Loops that pause off screen (canvases, marquees) pause, because the page is not in the document.
+- The router restores the scroll position on back and forward, and scrolls to the top on a link, as
+  for any page. The page title comes from the route, as before.
+
 ## How close to Next.js
 
 | Next.js | Here |
@@ -128,5 +164,7 @@ No visuals and no motion of its own. Focusing a link with the keyboard prefetche
   router-internal field; if a future Angular renames it, prefetching stops at that boundary
   instead of breaking.
 - `rubyPrefetch` runs with the root injector; providers declared on the route are not visible to it.
+- Keep-alive needs to be the app's only `RouteReuseStrategy`. A strategy provided after it wins, and
+  keep-alive stays off.
 - Viewport loading on a page with hundreds of links (a long sidebar) fetches many chunks in idle
   time. Mark such lists `data-ruby-prefetch="intent"` if bandwidth matters.
