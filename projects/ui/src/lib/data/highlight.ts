@@ -76,42 +76,39 @@ const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
   ],
 };
 
-/** One sticky regex per rule, compiled once per language. */
-const compiled = new Map<RubyCodeLang, readonly (readonly [RegExp, RubyTokenKind])[]>();
-function rulesFor(lang: Exclude<RubyCodeLang, 'text'>) {
-  if (!compiled.has(lang)) compiled.set(lang, RULES[lang].map(([re, kind]) => [new RegExp(re.source, 'ym'), kind] as const));
-  return compiled.get(lang)!;
-}
-
-/** The first rule that matches at `i`, or null. */
-function matchAt(rules: readonly (readonly [RegExp, RubyTokenKind])[], code: string, i: number): RubyToken | null {
-  for (const [re, kind] of rules) {
-    re.lastIndex = i;
-    const text = re.exec(code)?.[0];
-    if (text) return { text, kind };
+/** The alternatives keep rule priority at a shared start position. Search skips plain text
+ * in the regex engine, instead of calling every rule from JavaScript at each character. */
+const compiled = new Map<Exclude<RubyCodeLang, 'text'>, RegExp>();
+function matcherFor(lang: Exclude<RubyCodeLang, 'text'>): RegExp {
+  let matcher = compiled.get(lang);
+  if (!matcher) {
+    matcher = new RegExp(RULES[lang].map(([re]) => `(${re.source})`).join('|'), 'gm');
+    compiled.set(lang, matcher);
   }
-  return null;
+  matcher.lastIndex = 0;
+  return matcher;
 }
 
 /** Splits code into tokens, scanning left to right; the first rule that matches wins. */
 function tokenize(code: string, lang: RubyCodeLang): RubyToken[] {
   if (lang === 'text') return [{ text: code, kind: '' }];
-  const rules = rulesFor(lang);
+  const matcher = matcherFor(lang);
+  const rules = RULES[lang];
   const out: RubyToken[] = [];
-  let plain = '';
-  let i = 0;
-  while (i < code.length) {
-    const hit = matchAt(rules, code, i);
-    if (!hit) {
-      plain += code[i++];
-      continue;
+  let end = 0;
+  let hit: RegExpExecArray | null;
+  while ((hit = matcher.exec(code))) {
+    if (hit.index > end) out.push({ text: code.slice(end, hit.index), kind: '' });
+    // The rules contain no capturing groups of their own.
+    for (let i = 0; i < rules.length; i++) {
+      if (hit[i + 1] !== undefined) {
+        out.push({ text: hit[0], kind: rules[i][1] });
+        break;
+      }
     }
-    if (plain) out.push({ text: plain, kind: '' });
-    plain = '';
-    out.push(hit);
-    i += hit.text.length;
+    end = matcher.lastIndex;
   }
-  if (plain) out.push({ text: plain, kind: '' });
+  if (end < code.length) out.push({ text: code.slice(end), kind: '' });
   return out;
 }
 
