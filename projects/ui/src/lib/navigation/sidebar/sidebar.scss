@@ -232,9 +232,13 @@
 }
 .ruby-side-thumb { @include shape.paint('n1'); }
 
-// The thumb sits outside the folding body, so wait until its row is fully visible.
+// The thumb sits outside the folding body, so it can't be clipped with its row. It fades in with
+// the row instead, a quarter of the fold later, when the row is uncovered.
 .ruby-side-track:has(.ruby-side-body[data-enter] .ruby-side-item[data-active]) > .ruby-side-thumb {
-  opacity: 0;
+  animation: ruby-side-thumb-in var(--t-enter) var(--ease-out) calc(var(--t-move) / 4) both;
+}
+@keyframes ruby-side-thumb-in {
+  from { opacity: 0; }
 }
 
 .ruby-side-main {

@@ -61,7 +61,9 @@ export class RubyAnimateHeight {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
+    // Only reads and observer setup: in the early read phase every instance measures on the
+    // same layout, before any component writes and makes the next read lay out again.
+    afterNextRender({ earlyRead: () => {
       this.follow();
       // DOM changes (children, text, attributes like data-open/data-closed/hidden/class/style)
       // start the animation in a microtask, before paint. Size changes from anything else (an image
@@ -113,7 +115,7 @@ export class RubyAnimateHeight {
         resize.disconnect();
         mutations.disconnect();
       });
-    });
+    } });
   }
 
   private update(): void {
