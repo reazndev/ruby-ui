@@ -4,7 +4,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyVirtualItem, RubyVirtualList, RubyVirtualListLook } from '@reazndev/ruby-ui/data';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
-import { LOGS } from '../data-shared/demo-data';
+import { LOGS } from './demo-logs';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
