@@ -29,6 +29,7 @@ import { rubyChevronLeft, rubyChevronRight } from '../../icons/icons';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { injectRubyLabels } from '../../services/labels';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
@@ -135,7 +136,7 @@ export class RubyPagination {
       const parent = this.host.parentElement ?? this.host;
       const tray = this.pages().nativeElement;
       // Fits as many page slots as the parent has room for, measured from the rendered slots.
-      const checkWidth = () => {
+      const checkWidth: RubyMeasure = () => {
         const num = tray.querySelector<HTMLElement>('.ruby-page:not(.ruby-page-step)');
         const step = tray.querySelector<HTMLElement>('.ruby-page-step');
         const avail = parent.clientWidth;
@@ -146,13 +147,15 @@ export class RubyPagination {
         const fit = Math.floor((room + gap) / (num.offsetWidth + gap));
         this.fitSize.set(fit % 2 ? fit : fit - 1);
       };
-      const resize = new ResizeObserver(() => requestAnimationFrame(checkWidth));
-      resize.observe(parent);
-      resize.observe(tray);
-      checkWidth();
+      const resized: RubyMeasure = () => rubySizes.schedule(checkWidth);
+      rubySizes.observe(parent, resized);
+      rubySizes.observe(tray, resized);
+      checkWidth([]);
       destroyRef.onDestroy(() => {
         zone?.destroy();
-        resize.disconnect();
+        rubySizes.unobserve(parent, resized);
+        rubySizes.unobserve(tray, resized);
+        rubySizes.cancel(checkWidth);
       });
     });
     // Reaching the first or last page disables the arrow under the pointer; it stops being hovered.

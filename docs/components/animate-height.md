@@ -94,7 +94,8 @@ No inputs. What the directive does for each change:
   placed, and an unpositioned host does not clip it, so it paints over what slides up below.
 
 - The first layout sets the starting height. Later changes animate.
-- Only direct children are watched for resizing. Deeper changes still reach it through DOM
-  mutations and the child's own size.
+- Only direct children are watched for resizing. Children and text added or removed anywhere
+  inside, and attribute changes on the host or a direct child, start the tween before the frame is
+  drawn. An attribute change deeper down reaches it through the size of the direct child it changes.
 - A child with its own CSS transition or its own `rubyAnimateHeight` moves itself; the host follows.
 - Set no `height` in CSS on the host.

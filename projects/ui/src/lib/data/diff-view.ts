@@ -15,6 +15,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RubyCodeFrame } from './code-frame';
 import { RubyCodeTokens, dedent } from './code-block';
 import { RubyCodeLang, RubyToken, highlightLines } from './highlight';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
 
 export type RubyDiffKind = 'add' | 'del' | 'ctx' | 'hunk';
@@ -155,10 +156,8 @@ export class RubyDiffView {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const ro = new ResizeObserver(([entry]) => this.wide.set(entry.contentRect.width >= SPLIT_MIN));
-      ro.observe(host);
-      destroyRef.onDestroy(() => ro.disconnect());
-    });
+    const resized: RubyMeasure = ([entry]) => this.wide.set(entry.contentRect.width >= SPLIT_MIN);
+    afterNextRender({ write: () => rubySizes.observe(host, resized) });
+    destroyRef.onDestroy(() => rubySizes.unobserve(host, resized));
   }
 }
