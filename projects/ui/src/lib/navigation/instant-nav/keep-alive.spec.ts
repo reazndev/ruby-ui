@@ -50,6 +50,20 @@ describe('RubyRouteReuse keep-alive', () => {
     expect(reuse.shouldAttach(visit(a, 'a'))).toBe(false);
   });
 
+  it('ignores the bootstrapped app but not a routed parent when keeping a page', () => {
+    const route = visit(a, 'a');
+    const root = route.pathFromRoot[0];
+    Object.assign(root, { component: Page });
+    const h = handle();
+    expect(reuse.shouldDetach(route)).toBe(true);
+    reuse.release(route, h as unknown as DetachedRouteHandle);
+    expect(reuse.retrieve(visit(a, 'a'))).toBe(h);
+
+    const child = visit(b, 'b');
+    Object.assign(child, { pathFromRoot: [root, route, child] });
+    expect(reuse.shouldDetach(child)).toBe(false);
+  });
+
   it('destroys the page left longest ago beyond max, in idle time', () => {
     const [ha, hb, hc] = [handle(), handle(), handle()];
     reuse.store(visit(a, 'a'), ha as unknown as DetachedRouteHandle);

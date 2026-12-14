@@ -114,7 +114,9 @@ export class RubyRouteReuse implements RouteReuseStrategy {
       !!route.component &&
       route.data[RUBY_KEEP_ALIVE] !== false &&
       !route.children.some(hasComponent) &&
-      !route.pathFromRoot.slice(0, -1).some((r) => r.component)
+      // Angular puts the bootstrapped app on the root snapshot after initial navigation.
+      // It owns the outlet, but is not a routed parent that can be detached.
+      !route.pathFromRoot.slice(1, -1).some((r) => r.component)
     );
   }
 
