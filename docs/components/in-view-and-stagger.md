@@ -53,7 +53,7 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
 |---|---|
 | `rubyInView` | Attribute only. One entrance for the host. |
 | `rubyStagger` | Attribute. The items are the host's element children. SVG shape layers are skipped. |
-| `rubyStaggerStep` | Milliseconds between items at the default speed. Default 50. The block and pricing use 70, the project grid 60. |
+| `rubyStaggerStep` | Milliseconds between items at the default speed. Default 50. The block and pricing use 70. |
 | `rubyStaggerTarget` | A selector for the items when they sit deeper, for example `.card`. |
 
 ## Patterns

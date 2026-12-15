@@ -225,14 +225,12 @@ export interface RubyLabels {
   toolDone: (tool: string) => string;
   toolFailed: (tool: string) => string;
 
-  // Blocks: pricing, footer, project grid
+  // Blocks: pricing, footer
   billingPeriod: string;
   monthly: string;
   yearly: string;
   perMonth: string;
   footer: string;
-  filterProjects: string;
-  openProject: string;
 }
 
 export const RUBY_LABELS_EN: RubyLabels = {
@@ -436,8 +434,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   yearly: 'Yearly',
   perMonth: '/ mo',
   footer: 'Footer',
-  filterProjects: 'Filter projects',
-  openProject: 'Open project',
 };
 
 /** The labels in effect. English unless an injector up the tree provides others. */

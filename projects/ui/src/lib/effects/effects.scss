@@ -177,36 +177,6 @@
   display: inline-block;
 }
 
-// ── Spotlight ────────────────────────────────────────────────────────────
-
-.ruby-spotlight {
-  --ruby-spot-size: 220px;
-  // Ink at a low share, not --hover-fill: on a white card the hover tint and the white highlight
-  // both vanish, while ink reads as a soft sheen in light and a glow in dark.
-  --ruby-spot: color-mix(in oklab, var(--fg) 8%, transparent);
-  position: relative;
-  isolation: isolate;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    // Above the surface paint (the shape SVG is also at -1, earlier in the DOM), under the content.
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background:
-      radial-gradient(circle calc(var(--ruby-spot-size) * 0.35) at var(--ruby-spot-x, 50%) var(--ruby-spot-y, 50%), var(--s-hl, transparent), transparent),
-      radial-gradient(circle var(--ruby-spot-size) at var(--ruby-spot-x, 50%) var(--ruby-spot-y, 50%), var(--ruby-spot), transparent);
-    transition: opacity var(--t-hover, 150ms) var(--ease-out, ease-out);
-  }
-
-  &[data-spot]::after {
-    opacity: 1;
-  }
-}
-
 // ── Progressive blur ─────────────────────────────────────────────────────
 
 .ruby-progressive-blur {

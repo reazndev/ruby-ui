@@ -12,7 +12,7 @@ related: [hero, pricing, accordion, call-to-action, footer]
 # Block frame
 
 A page section with an optional eyebrow, display heading and lede, then its content. Every other
-page block (pricing, project grid, quotes, CTA band) is built on it.
+page block (pricing, quotes, CTA band) is built on it.
 
 ## Use it when / not when
 
@@ -63,7 +63,7 @@ same options and pass them to their inner `ruby-block`.
 <!-- Aside layout: heading left, content right, with a button under the heading -->
 <ruby-block layout="aside" eyebrow="Work" heading="Selected projects" lede="Recent launches.">
   <a rubyBlockHead rubyButton variant="ghost" href="/work">All projects</a>
-  <ruby-project-grid [projects]="projects" look="covers" />
+  <ruby-expand-gallery [items]="projects" />
 </ruby-block>
 
 ```

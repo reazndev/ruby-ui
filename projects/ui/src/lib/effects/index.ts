@@ -7,6 +7,5 @@ export * from './in-view';
 export * from './layout';
 export * from './text-scramble';
 export * from './text-reveal';
-export * from './pointer';
 export * from './progressive-blur';
 export * from './view-transitions';

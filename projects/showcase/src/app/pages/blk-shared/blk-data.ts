@@ -2,7 +2,6 @@ import {
   RubyFooterColumn,
   RubyLogo,
   RubyPriceTier,
-  RubyProject,
   RubyQuote,
 } from '@reazndev/ruby-ui/blocks';
 import {
@@ -18,15 +17,6 @@ import {
 /** Demo content shared by the block pages and the landing page. */
 
 export const HERO_WORDS = ['tactile', 'quick', 'calm', 'yours'] as const;
-
-export const PROJECTS: readonly RubyProject[] = [
-  { title: 'Dunes', meta: 'Pixel study · 2026', cover: 'demo/pixel-dunes.jpg', tags: ['Motion', 'Web'], text: 'A dithered dusk that reacts to scroll. Built to test the pixel renderer at full screen.', href: '#' },
-  { title: 'Ruby line', meta: 'Brand · 2026', cover: 'sig/cover-8.jpg', tags: ['Brand'], text: 'One stroke, one colour: the identity behind this library.', href: '#' },
-  { title: 'Orbs', meta: 'Product site · 2025', cover: 'demo/pixel-orbs.jpg', tags: ['Web'], text: 'A launch page for a small audio tool, with three orbs that follow the pointer.', href: '#' },
-  { title: 'Rings', meta: 'iOS app · 2025', cover: 'sig/cover-6.jpg', tags: ['App', 'Motion'], text: 'A habit tracker whose rings fill as you make progress.', href: '#' },
-  { title: 'Glass ring', meta: 'Render · 2025', cover: 'demo/pixel-ring.jpg', tags: ['Motion'], text: 'A study in refraction for a product reveal.', href: '#' },
-  { title: 'Sunset disc', meta: 'Album art · 2024', cover: 'sig/cover-3.jpg', tags: ['Brand'], text: 'Cover art and a matching visualiser.', href: '#' },
-];
 
 export const TIERS: readonly RubyPriceTier[] = [
   { name: 'Starter', blurb: 'For side projects.', monthly: 0, yearly: 0, cta: 'Start free', features: ['All components', 'Light and dark', 'Community help'] },
