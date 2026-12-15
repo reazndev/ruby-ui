@@ -3,10 +3,80 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "select": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "combobox": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "multi-select": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "tag-input": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "skeleton": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "badge": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "slider": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "split-pane": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
   "carousel": {
-    "id": "8e0cb59",
-    "date": "2026-12-13",
-    "title": "Drop deck cards down instead of throwing them aside"
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "sliding-number": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "appearance": {
+    "id": "0179d65",
+    "date": "2026-12-15",
+    "title": "Add a theme toggle that flips light and dark in one click"
+  },
+  "surface": {
+    "id": "afa36e6",
+    "date": "2026-12-15",
+    "title": "Soften the bottom highlight on recessed surfaces"
+  },
+  "otp-input": {
+    "id": "fec3e65",
+    "date": "2026-12-15",
+    "title": "Split OTP codes into groups only when the length suits it"
+  },
+  "view-transitions": {
+    "id": "6d8304a",
+    "date": "2026-12-15",
+    "title": "Add a morph mode to route transitions"
+  },
+  "accordion": {
+    "id": "a9fd89d",
+    "date": "2026-12-15",
+    "title": "Remove the compact accordion look"
   },
   "menu": {
     "id": "9455838",
@@ -39,26 +109,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Choose where pickers and menus open"
   },
   "prompt-composer": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "select": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "combobox": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "multi-select": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "tag-input": {
     "id": "5f40017",
     "date": "2026-12-13",
     "title": "Choose where pickers and menus open"
@@ -208,11 +258,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "slider": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "switch": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -253,17 +298,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "accordion": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "avatar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "badge": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -293,11 +328,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "split-pane": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "inline-alert": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -309,11 +339,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "empty-state": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "skeleton": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -349,11 +374,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "number-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "otp-input": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -403,11 +423,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "sliding-number": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "text-loop": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -419,11 +434,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "text-shimmer": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "view-transitions": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -444,11 +454,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "stack": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "surface": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -628,17 +633,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Add a playground to the Collapsible docs"
   },
-  "landing": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "tree": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "inbox": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -669,11 +664,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "context-menu": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "appearance": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -713,12 +703,22 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"
   },
+  "block-frame": {
+    "id": "012022b",
+    "date": "2026-12-12",
+    "title": "Switch to the ruby prefix and import component families together"
+  },
   "interactions": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "layers": {
+    "id": "012022b",
+    "date": "2026-12-12",
+    "title": "Switch to the ruby prefix and import component families together"
+  },
+  "relative-time": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"

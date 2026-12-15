@@ -44,7 +44,7 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Dunes">
+      <sc-section title="Photo">
         <ruby-aspect-frame ratio="3/2">
           <figure
             class="px-media"
@@ -52,8 +52,8 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
             wind="20"
             sway="0.6">
             <img
-              [src]="demo.dunes"
-              alt="Dunes under a low sun"
+              [src]="demo.valley"
+              alt="Valley in evening light"
               width="960"
               height="640" />
           </figure>

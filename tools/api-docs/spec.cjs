@@ -167,6 +167,7 @@ module.exports = [
  ['Settings', ['RubySettingsSection', 'RubySettingsRow'], []],
  ['Save bar', ['RubySaveBar'], []],
  ['Theme and motion settings', ['RubyAppearanceSettings'], []],
+ ['Theme toggle', ['RubyThemeToggle'], []],
 ]],
 ['Showpieces', [
  ['Preloaders', ['RubyCounterPreloader'], []],

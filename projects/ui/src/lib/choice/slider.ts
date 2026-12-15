@@ -163,7 +163,11 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
         ngpSliderTrack
         (pointerdown)="pressTrack($event)">
         <span class="readout" data-measure aria-hidden="true">
-          <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          <ruby-sliding-number
+            centered
+            [value]="value()"
+            [direction]="scrubbing() ? 0 : undefined"
+            [announce]="false" />
         </span>
         <div
           class="fill"
@@ -172,7 +176,11 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
           rubyLayer="1"
           rubyPaint="primary">
           <span class="readout" aria-hidden="true">
-            <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+            <ruby-sliding-number
+              centered
+              [value]="value()"
+              [direction]="scrubbing() ? 0 : undefined"
+              [announce]="false" />
           </span>
         </div>
         <span

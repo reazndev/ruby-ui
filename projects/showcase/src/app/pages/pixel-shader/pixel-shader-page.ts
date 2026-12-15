@@ -20,10 +20,10 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyPixelFx>
               <img
-                [src]="demo.ring"
-                alt="A ring around a red sphere"
-                width="800"
-                height="800" />
+                [src]="demo.peak"
+                alt="Snow peak at dusk"
+                width="720"
+                height="900" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -36,8 +36,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
               trigger="hover"
               [pointer]="false">
               <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
                 width="960"
                 height="640" />
             </figure>
@@ -77,8 +77,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
         <ruby-aspect-frame ratio="3/2">
           <figure class="px-media" rubyPixelFx="glitch" cell="5">
             <img
-              [src]="demo.orbs"
-              alt="Three spheres on a floor"
+              [src]="demo.lake"
+              alt="Boat on a glacier lake"
               width="960"
               height="640" />
           </figure>
@@ -89,10 +89,10 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
         <ruby-aspect-frame ratio="1">
           <figure class="px-media" rubyPixelFx="liquid">
             <img
-              [src]="demo.ring"
-              alt="A ring around a red sphere"
-              width="800"
-              height="800" />
+              [src]="demo.peak"
+              alt="Snow peak at dusk"
+              width="720"
+              height="900" />
           </figure>
         </ruby-aspect-frame>
       </sc-section>
@@ -108,7 +108,7 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
                   [cell]="look.cell"
                   [pointer]="false">
                   <img
-                    [src]="demo.orbs"
+                    [src]="demo.lake"
                     alt=""
                     width="960"
                     height="640" />
@@ -131,7 +131,7 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
                   [color]="ink.value"
                   [pointer]="false">
                   <img
-                    [src]="demo.orbs"
+                    [src]="demo.lake"
                     alt=""
                     width="960"
                     height="640" />
@@ -153,8 +153,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
               trigger="scroll"
               [pointer]="false">
               <img
-                [src]="demo.dunes"
-                alt="Dunes under a low sun"
+                [src]="demo.valley"
+                alt="Valley in evening light"
                 width="960"
                 height="640" />
             </figure>
@@ -168,8 +168,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
               trigger="scroll"
               [pointer]="false">
               <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
                 width="960"
                 height="640" />
             </figure>
@@ -205,8 +205,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
             [cell]="cell()"
             [pointer]="pointer()">
             <img
-              [src]="demo.orbs"
-              alt="Three spheres on a floor"
+              [src]="demo.lake"
+              alt="Boat on a glacier lake"
               width="960"
               height="640" />
           </figure>

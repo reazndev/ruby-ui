@@ -39,6 +39,14 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           aria-label="Owner" />
       </sc-section>
 
+      <sc-section title="With a label inside">
+        <ruby-select
+          label="Status"
+          [options]="statuses"
+          [(value)]="status"
+          aria-label="Status" />
+      </sc-section>
+
       <sc-section title="Quiet, for toolbars and dense rows">
         <ruby-select
           look="quiet"

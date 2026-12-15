@@ -14,9 +14,9 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       <sc-section title="Player">
         <ruby-video
           class="demo wide"
-          src="demo/pixel-loop.webm"
-          poster="demo/pixel-ring.jpg"
-          label="Glass ring loop"
+          src="media/fog-loop.webm"
+          poster="media/wide-1.jpg"
+          label="Peaks in drifting fog"
           ratio="16/10" />
       </sc-section>
 
@@ -31,8 +31,8 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
         </div>
         <ruby-video
           class="demo wide"
-          src="demo/pixel-loop.webm"
-          label="Glass ring loop"
+          src="media/fog-loop.webm"
+          label="Peaks in drifting fog"
           [ratio]="ratio()"
           [loop]="loop()" />
       </sc-section>

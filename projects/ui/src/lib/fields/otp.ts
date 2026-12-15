@@ -86,8 +86,14 @@ export class RubyOtp implements ControlValueAccessor {
   readonly value = model('');
   /** Number of characters. */
   readonly length = input(6, { transform: numberAttribute });
-  /** Characters per group; a gap separates groups. 0 for no groups. */
-  readonly group = input(3, { transform: numberAttribute });
+  /**
+   * Characters per group; a separator sits between groups. `0` for one unbroken row. Left out,
+   * the code splits in half when both halves hold at least three cells (6 is 3 + 3, 8 is 4 + 4)
+   * and stays one row otherwise.
+   */
+  readonly group = input<number | undefined, unknown>(undefined, {
+    transform: (v) => (v == null ? undefined : numberAttribute(v, 0)),
+  });
   /** A one-character regex each character must match. */
   readonly pattern = input('[0-9]');
   /** Shown in empty cells. */
@@ -102,6 +108,10 @@ export class RubyOtp implements ControlValueAccessor {
   readonly complete = output<string>();
 
   protected readonly cells = computed(() => Array.from({ length: this.length() }, (_, i) => i));
+  private readonly groupSize = computed(() => {
+    const length = this.length();
+    return this.group() ?? (length % 2 === 0 && length >= 6 ? length / 2 : 0);
+  });
   protected readonly separators = computed(() => this.separatorsBefore(this.length() - 1));
   private readonly slots = viewChildren<ElementRef<HTMLElement>>('slot');
   private readonly formDisabled = signal(false);
@@ -153,7 +163,7 @@ export class RubyOtp implements ControlValueAccessor {
   protected onTouched: () => void = () => {};
 
   protected separatorBefore(i: number): boolean {
-    const group = this.group();
+    const group = this.groupSize();
     return group > 0 && i > 0 && i % group === 0;
   }
 
@@ -162,7 +172,7 @@ export class RubyOtp implements ControlValueAccessor {
   }
 
   protected separatorsBefore(i: number): number {
-    const group = this.group();
+    const group = this.groupSize();
     return group > 0 ? Math.floor(i / group) : 0;
   }
 

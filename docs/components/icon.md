@@ -20,6 +20,7 @@ the strokes morph point by point into the new one.
 - An action that shows busy, done or error: [icon-state](icon-state.md).
 - An icon-only control: [icon-button](icon-button.md), which needs a label and a tooltip.
 - To find an icon name, open the Icons page (`/icons`).
+- A brand logo (GitHub, npm, Figma): the set has no filled marks. Use [Simple Icons](#brand-logos).
 
 ## Quick start
 
@@ -72,6 +73,31 @@ screen into the other set.
 <!-- One icon from the other set -->
 <ruby-icon [icon]="rubyHouse" set="hugeicons" />
 ```
+
+## Brand logos
+
+The set holds stroke icons that morph, so it has no filled brand marks. For a logo, take its
+path from [Simple Icons](https://simpleicons.org) (CC0, no attribution needed) and draw it inline.
+Read the path from `simple-icons/icons/<slug>.svg` and the color from `data/simple-icons.json`.
+Don't add the package to the library.
+
+```html
+<svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" [style.color]="link.color">
+  <path [attr.d]="link.path" />
+</svg>
+```
+
+```scss
+.brand-icon { width: 1em; height: 1em; fill: currentColor; }
+```
+
+- Use the brand's own hex. A brand color that is near-black or near-white (GitHub `#181717`)
+  vanishes on one theme: use `var(--fg)` for it instead.
+- Size it like `ruby-icon`, next to the same text. Keep the logo decorative; the link or button
+  carries the name.
+- Keep each logo's path and color next to its label and link in one list, not in the template.
+- The showcase sidebar's GitHub and npm links are the reference
+  (`projects/showcase/src/app/app.ts`).
 
 ## Design advice
 

@@ -2,11 +2,18 @@
 
 The showcase's covers, gallery images and compare pairs are free Unsplash photos under the
 [Unsplash License](https://unsplash.com/license). The license needs no credit; this list records
-where each file came from so it can be traced or replaced. The pixel effect inputs in
-`public/demo/` are generated renders, see [pixel-effects.md](pixel-effects.md).
+where each file came from so it can be traced or replaced. The pixel effect pages use the same
+photos.
 
 Each file is cropped from `https://images.unsplash.com/photo-<id>` and saved as JPEG.
 The `-before` files are edited copies: `lake-before` desaturated, `hills-before` blurred.
+`media/fog-loop.webm` is a seamless 8-second zoom over `media/wide-1.jpg`, made with ffmpeg:
+
+```bash
+ffmpeg -loop 1 -framerate 30 -t 8 -i media/wide-1.jpg -vf "scale=3840:2400:flags=lanczos,\
+zoompan=z='1+0.12*(1-cos(2*PI*on/240))/2':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=960x600:fps=30,\
+format=yuv420p" -c:v libvpx-vp9 -b:v 0 -crf 36 -an media/fog-loop.webm
+```
 
 | File | Unsplash photo id |
 | --- | --- |

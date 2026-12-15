@@ -6,7 +6,7 @@ import { TEAM } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 
-const PHOTOS: Record<number, string> = { 1: 'demo/pixel-orbs.jpg', 3: 'demo/pixel-dunes.jpg' };
+const PHOTOS: Record<number, string> = { 1: 'media/hills-after.jpg', 3: 'media/wide-1.jpg' };
 const CREW: RubyAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));
 const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'online'];
 

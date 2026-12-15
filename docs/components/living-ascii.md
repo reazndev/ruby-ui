@@ -63,7 +63,7 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 ```html
 <!-- Calm hero: lighter sway, wind set by hand -->
 <figure rubyLivingAscii wind="20" sway="0.6" [pointer]="false" class="fill">
-  <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
+  <img src="valley.jpg" alt="Valley in evening light" width="960" height="640" />
 </figure>
 
 <!-- The strands without the glyph layer -->

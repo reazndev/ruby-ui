@@ -30,37 +30,46 @@ $bar-height: 56px;
 .none { margin: 0; padding: 6px 10px; color: var(--fg-3); font-size: 13px; }
 
 .footer { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; font-size: 13px; }
-.side-links { display: flex; gap: 16px; padding: 0 10px; }
-.side-links a { color: var(--fg-3); }
 
 .side-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 
-  ruby-segmented { display: flex; width: 100%; box-sizing: border-box; }
-  ruby-segmented button { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; }
+  .side-speed {
+    --ruby-select-font-size: 13px;
+    width: 100%;
+    color: var(--fg-2);
+    font-weight: 500;
+    &[data-hover] { color: var(--fg); }
+  }
 }
 
-.palette-field {
+.side-row,
+.side-links { display: flex; gap: 8px; width: 100%; }
+.side-row .side-field { flex: 1; min-width: 0; }
+
+.side-field {
   position: relative;
   display: inline-flex;
   justify-content: center;
   width: 100%;
   align-items: center;
   gap: 8px;
-  height: var(--h-sm);
+  height: var(--h-md);
   padding: 0 14px 0 10px;
   border: 0;
   border-radius: var(--r);
   background: none;
   color: var(--fg-3);
   font: 500 13px/1 var(--font);
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
 
   ruby-icon { font-size: 16px; }
+  .brand-icon { width: 16px; height: 16px; fill: currentColor; }
   &[data-hover] { color: var(--fg-2); --s-ring: var(--n1-hover-ring); }
   &[aria-expanded='true'] { color: var(--fg); }
 }

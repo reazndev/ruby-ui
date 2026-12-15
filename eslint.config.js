@@ -66,7 +66,7 @@ module.exports = defineConfig([
       // These render their own icon and accessible name.
       '@angular-eslint/template/elements-content': [
         'error',
-        { allowList: ['rubySearchClear', 'rubyPasswordToggle', 'rubySidebarItem', 'ngpColorSwatchPickerItem'] },
+        { allowList: ['rubySearchClear', 'rubyPasswordToggle', 'rubyThemeToggle', 'rubySidebarItem', 'ngpColorSwatchPickerItem'] },
       ],
     },
   },

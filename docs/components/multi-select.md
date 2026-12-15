@@ -57,6 +57,7 @@ picked = signal<string[]>(['bug']);
 - `placeholder` defaults to "Add", and hides once chips are shown.
 - `loading` shows skeleton rows in the open list.
 - `placement` opens the list below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
+  When you zoom in and pan, the list stays aligned with the field.
 
 ## Patterns
 

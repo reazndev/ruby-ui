@@ -36,7 +36,7 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number = 3`<br>`pattern: string = '[0-9]'`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
+| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number \| undefined = undefined`<br>`pattern: string = '[0-9]'`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
 <!-- api:end -->
 
 ## Options
@@ -44,7 +44,7 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 | Input | Default | Use |
 |---|---|---|
 | `length` | 6 | Number of cells |
-| `group` | 3 | Characters per group, with a gap between groups. `0` for one unbroken row |
+| `group` | auto | Characters per group, with a separator between groups. `0` for one unbroken row. Left out, the code splits in half when each half has at least three cells (6 → 3 + 3, 8 → 4 + 4) and stays one row otherwise (4, 5) |
 | `pattern` | `[0-9]` | A regex that one character must match. Numeric pattern gives a numeric keypad; any other gives text |
 | `placeholder` | empty | Shown in the empty cells |
 | `invalid` | false | Shows the cells in the danger colour for a rejected code |
@@ -66,12 +66,12 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 <p class="hint">That code did not match. Try again.</p>
 
 <!-- Letters, four cells, no groups -->
-<ruby-otp [length]="4" [group]="0" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
+<ruby-otp [length]="4" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
 ```
 
 ## Design advice
 
-- Each cell centres one digit. For a six-digit code, keep the default two groups of three.
+- Each cell centres one digit. Leave `group` out for the usual split: six digits read as 3 + 3, four digits as one row.
 - Pair `invalid` with a message: colour alone does not say what went wrong.
 - Set `busy` and `invalid` in the same change when a check fails, so the bar opens back into
   cells in the danger colour.
@@ -107,4 +107,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - `pattern` tests one character at a time, not the whole string.
 - `invalid` only changes the colour. It does not mark a form control invalid; use a form field's
   `rubyError` for that.
-- `group="0"` draws no gaps; any other value draws a gap before every that many cells.
+- `group="0"` draws no separators; any other value draws one before every that many cells, for example `group="2"` for a 2 + 2 code.

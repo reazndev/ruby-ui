@@ -15,6 +15,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { FormField, email, form, readonly, required } from '@angular/forms/signals';
 import { RubyShape, RubyLayerLevel } from '@reazndev/ruby-ui';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
@@ -22,6 +23,7 @@ import { RubyAnimateHeight, RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import {
   RubyField,
   RubyInput,
+  RubyError,
   RubyFormField,
   RubyLabel,
   RubyOtp,
@@ -54,6 +56,8 @@ export interface ScAuthDetails {
     RubyField,
     RubyInput,
     RubyFormField,
+    RubyError,
+    FormField,
     RubyLabel,
     RubyOtp,
     RubySegmented,
@@ -86,7 +90,7 @@ export interface ScAuthDetails {
           distance="40px">
           <h2 class="sc-auth-title">{{ title() }}</h2>
           @if (step() === 'details') {
-            <form class="app-auth-form" (submit)="submitDetails($event)">
+            <form class="app-auth-form" novalidate (submit)="submitDetails($event)">
               <!-- Its own height tween, so the fields below slide as the name field opens and closes. -->
               <div class="sc-auth-name" rubyAnimateHeight>
                 @if (mode() === 'sign-up') {
@@ -114,11 +118,11 @@ export interface ScAuthDetails {
                     autocomplete="email"
                     spellcheck="false"
                     placeholder="you@company.com"
-                    [readOnly]="pending()"
-                    [value]="email()"
-                    (input)="email.set($any($event.target).value)"
+                    [formField]="emailField"
                   />
                 </ruby-field>
+                <p rubyError="required">Enter your email.</p>
+                <p rubyError="email">Check the email address.</p>
               </ruby-form-field>
               <button
                 rubyButton
@@ -292,6 +296,11 @@ export class ScAuthForm {
 
   protected readonly icons = { mail: rubyMail, user: rubyUser, back: rubyArrowLeft };
   protected readonly email = signal('');
+  protected readonly emailField = form(this.email, (path) => {
+    required(path);
+    email(path);
+    readonly(path, () => this.pending());
+  });
   protected readonly name = signal('');
   protected readonly code = linkedSignal({
     source: this.codeLength,
@@ -311,8 +320,9 @@ export class ScAuthForm {
         ? 'Sign in'
         : 'Create your account',
   );
+  /** Continue stays on once both fields hold text; a bad address shows its error on submit. */
   protected readonly canContinue = computed(
-    () => /\S+@\S+\.\S+/.test(this.email()) && (this.mode() === 'sign-in' || !!this.name().trim()),
+    () => !!this.email().trim() && (this.mode() === 'sign-in' || !!this.name().trim()),
   );
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -348,6 +358,10 @@ export class ScAuthForm {
   protected submitDetails(event: Event): void {
     event.preventDefault();
     if (!this.canContinue() || this.pending()) return;
+    if (this.emailField().invalid()) {
+      this.emailField().markAsTouched();
+      return;
+    }
     this.emitDetails();
   }
 

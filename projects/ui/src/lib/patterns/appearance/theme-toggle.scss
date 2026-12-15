@@ -1,0 +1,35 @@
+@use '../../../../styles/interactions';
+
+// Theme toggle: a −1 square that flips light and dark.
+//
+// Public knobs (docs/restyling.md): --ruby-theme-toggle-size, -radius, -icon-size. Each is only
+// read, with today's value as the fallback, so an unset knob changes nothing.
+.ruby-theme-toggle {
+  @include interactions.touch-target;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ruby-theme-toggle-size, var(--h-md));
+  height: var(--ruby-theme-toggle-size, var(--h-md));
+  padding: 0;
+  border: 0;
+  border-radius: var(--ruby-theme-toggle-radius, var(--r));
+  color: var(--fg-3);
+  font-size: var(--ruby-theme-toggle-icon-size, 16px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
+
+  &#{interactions.$hover} { color: var(--fg-2); }
+  &:is(:focus-visible, [data-focus-visible]) {
+    --s-focus: 1;
+    outline: none;
+  }
+  &:is(:disabled, [data-disabled]) {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}

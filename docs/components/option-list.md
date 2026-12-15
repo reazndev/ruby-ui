@@ -133,7 +133,10 @@ in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md
 - `rubyPickFloat` turns a picker's dropdown into the well that slides out from under its trigger.
   It needs `cupShape` and `rubyLayer="-2"` on the `.ruby-pick-surface` inside, and the picker's
   primitive must use `PICK_OFFSET` (select config) or `RUBY_COMBO_PROVIDERS` (combobox config), so
-  the well's edge sits on the trigger's centre line.
+  the well's edge sits on the trigger's centre line. Reserve the overlap and row padding before
+  the overlay measures the list, even before the shape SVGs appear.
+  The list can flip above or below the field. When you zoom in and pan, the list moves
+  with the field, even if part of it goes off screen.
 - Not exported from the package index: `rubyPickFloat` (`RubyPickFloat`) and `ruby-range-band`. Use them
   only inside the library.
 
