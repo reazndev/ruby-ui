@@ -20,7 +20,7 @@ the theme tokens.
   backdrop with a [gradient](gradient.md) behind it.
 - A picture people must read in detail (a product photo, a face, a document scan): use the picture
   as it is with [image](image.md).
-- Characters instead of dots: [ascii](ascii.md). Halftone, pixelate or CRT: [shaders](shaders.md).
+- Characters instead of dots: [ascii](ascii.md). A hex mosaic, duotone or glitch: [shaders](shaders.md).
 - Generated character art with no picture: [ascii-art](ascii-art.md).
 
 ## Quick start

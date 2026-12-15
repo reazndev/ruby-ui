@@ -6,20 +6,12 @@
  */
 
 export type PixelFxMode =
-  | 'pixelate'
-  | 'halftone'
-  | 'crt'
   | 'glitch'
-  | 'vhs'
-  | 'film'
   | 'chromatic'
   | 'bloom'
   | 'duotone'
   | 'thermal'
   | 'xray'
-  | 'sketch'
-  | 'paint'
-  | 'led'
   | 'hex'
   | 'zoom'
   | 'liquid'
@@ -48,7 +40,6 @@ uniform float uTime;
 uniform vec3 uInk;
 uniform vec3 uPaper;
 uniform float uSampled;
-uniform float uPaperLight;
 in vec2 vUv;
 out vec4 outColor;
 
@@ -115,55 +106,6 @@ void main() {
 const REVEAL = 'a *= 1.0 - lens(p, uReach);';
 
 export const FX_LOOKS: Record<PixelFxMode, PixelFxLook> = {
-  pixelate: {
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  if (a < 0.001) return clean;
-  float c = mix(1.0, uCell, a * (1.0 - lens(p, uReach)));
-  return tex((floor(p / c) + 0.5) * c, c);
-}`,
-  },
-
-  halftone: {
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  const float ang = 0.4636;
-  mat2 rot = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
-  vec2 rp = rot * p;
-  vec2 centre = (floor(rp / uCell) + 0.5) * uCell;
-  vec3 sc = tex(transpose(rot) * centre, uCell);
-  float cover = smoothstep(0.1, 0.92, uPaperLight > 0.5 ? 1.0 - luma(sc) : luma(sc));
-  float r = sqrt(cover) * uCell * 0.6 * (1.0 + 0.9 * lens(p, uReach));
-  float dotMask = 1.0 - smoothstep(r - 0.8, r + 0.8, length(rp - centre));
-  vec3 ink = uSampled > 0.5 ? sc : uInk;
-  return mix(clean, mix(uPaper, ink, dotMask), a);
-}`,
-  },
-
-  crt: {
-    animated: true,
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  vec2 uv = p / uRes;
-  vec2 cc = uv - 0.5;
-  float l = lens(p, uReach * 1.3) * a;
-  vec2 warped = uv + cc * dot(cc, cc) * 0.12 * a - (p - uPointer.xy) / uRes * l * 0.2;
-  if (warped.x < 0.0 || warped.y < 0.0 || warped.x > 1.0 || warped.y > 1.0) return mix(clean, vec3(0.015), a);
-  vec2 wp = warped * uRes;
-  float row = floor(wp.y / uCell);
-  vec2 sp = vec2(wp.x, (row + 0.5) * uCell);
-  float ab = (1.0 + 4.0 * l) * a * uCell / 6.0;
-  vec3 c3 = vec3(tex(sp + vec2(ab, 0.0), 2.0).r, tex(sp, 2.0).g, tex(sp - vec2(ab, 0.0), 2.0).b);
-  float scan = 0.42 + 0.58 * sin(fract(wp.y / uCell) * 3.14159);
-  float sub = mod(floor(wp.x / max(1.0, uCell / 3.0)), 3.0);
-  vec3 grille = vec3(sub == 0.0, sub == 1.0, sub == 2.0) * 0.5 + 0.62;
-  float band = 1.0 + 0.09 * smoothstep(0.06, 0.0, abs(fract(warped.y - uTime * 0.11) - 0.5));
-  float flicker = 1.0 + 0.012 * sin(uTime * 61.0);
-  vec3 tube = c3 * scan * grille * 1.32 * band * flicker * (1.0 - 0.9 * dot(cc, cc));
-  return mix(clean, tube, a);
-}`,
-  },
-
   // Digital corruption: torn rows, RGB split and blocky macroblocks, in bursts.
   glitch: {
     animated: true,
@@ -183,49 +125,6 @@ vec3 effect(vec2 p, float a, vec3 clean) {
   vec3 smear = tex((block + vec2(0.5, hash(block) * 3.0)) * blockSize, blockSize);
   c = mix(c, smear, corrupt);
   c += (hash(vec2(floor(p.y / 2.0), tick)) - 0.5) * 0.07;
-  return mix(clean, c, a);
-}`,
-  },
-
-  // Worn tape: wobbling lines, chroma that bleeds sideways, a rolling tracking band and snow.
-  vhs: {
-    animated: true,
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  vec2 uv = p / uRes;
-  float frame = floor(uTime * 30.0);
-  float wobble = (noise(vec2(p.y * 0.015, uTime * 3.0)) - 0.5) * uCell * 0.7;
-  float band = smoothstep(0.06, 0.0, abs(uv.y - fract(uTime * 0.06 + 0.3)));
-  float tear = (band + lens(p, uReach)) * (hash(vec2(floor(p.y / 2.0), frame)) - 0.5) * uCell * 5.0;
-  vec2 q = p + vec2(wobble + tear, 0.0);
-  vec3 sharp = tex(q, 1.0);
-  vec3 bleed = (tex(q + vec2(uCell, 0.0), uCell * 2.0) + tex(q + vec2(uCell * 2.5, 0.0), uCell * 3.0) + tex(q, uCell)) / 3.0;
-  vec3 c = bleed + (luma(sharp) - luma(bleed));
-  c = mix(vec3(luma(c)), c, 1.25) * vec3(1.03, 0.97, 1.06);
-  c *= 0.94 + 0.06 * sin(p.y * 1.7);
-  c += (hash(p + frame * 1.3) - 0.5) * 0.1 + band * 0.18 * hash(vec2(p.x * 0.02, p.y + frame));
-  c *= vignette(p, 1.1);
-  return mix(clean, c, a);
-}`,
-  },
-
-  // Analog film: gate weave, grain sized by the cell, warm toe, a drifting light leak and scratches.
-  film: {
-    animated: true,
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  vec2 uv = p / uRes;
-  float frame = floor(uTime * 24.0);
-  vec2 weave = vec2(noise(vec2(frame * 0.35, 1.0)), noise(vec2(frame * 0.35, 9.0))) - 0.5;
-  vec3 c = tex(p + weave * uCell * 0.6, 1.0);
-  c = pow(c * 0.9 + 0.035, vec3(0.94, 1.0, 1.1));
-  float grain = hash(floor(p / max(1.0, uCell * 0.3)) + frame * 13.1) - 0.5;
-  c += grain * 0.16 * (1.0 - 0.6 * luma(c));
-  vec2 leakAt = vec2(1.05 + 0.12 * sin(uTime * 0.37), 0.15 + 0.35 * sin(uTime * 0.21));
-  c += smoothstep(0.8, 0.0, length((uv - leakAt) * vec2(uRes.x / uRes.y, 1.0))) * vec3(1.0, 0.36, 0.12) * 0.5;
-  float scratch = step(0.996, hash(vec2(floor(p.x / 2.0), frame))) * step(0.6, hash(vec2(frame, 3.0)));
-  c = mix(c, vec3(0.92), scratch * 0.4);
-  c *= vignette(p, 1.4);
   return mix(clean, c, a);
 }`,
   },
@@ -300,64 +199,7 @@ vec3 effect(vec2 p, float a, vec3 clean) {
 }`,
   },
 
-  // Pen drawing: outlines plus cross-hatching that thickens with tone, ink on paper.
-  sketch: {
-    glsl: `
-float stripe(float v) { return 1.0 - smoothstep(0.35, 1.25, abs(fract(v / uCell) - 0.5) * uCell); }
-vec3 effect(vec2 p, float a, vec3 clean) {
-  ${REVEAL}
-  vec3 sc = tex(p, uCell);
-  float tone = uPaperLight > 0.5 ? 1.0 - luma(sc) : luma(sc);
-  float outline = smoothstep(0.1, 0.4, edge(p, max(1.0, uCell * 0.2)));
-  float hatch = max(stripe(p.x + p.y) * smoothstep(0.35, 0.5, tone), stripe(p.x - p.y) * smoothstep(0.6, 0.75, tone));
-  vec3 ink = uSampled > 0.5 ? sc : uInk;
-  return mix(clean, mix(uPaper, ink, max(outline, hatch * 0.85)), a);
-}`,
-  },
-
-  // Oil paint (Kuwahara): each pixel takes the mean of its calmest quadrant, so edges stay and
-  // texture flattens into strokes.
-  paint: {
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  float s = max(0.5, uCell * 0.25) * a * (1.0 - lens(p, uReach));
-  if (s < 0.6) return clean;
-  vec3 best = clean;
-  float bestVar = 1e9;
-  for (int q = 0; q < 4; q++) {
-    vec2 dir = vec2(q == 1 || q == 3 ? 1.0 : -1.0, q >= 2 ? 1.0 : -1.0);
-    vec3 m = vec3(0.0);
-    vec3 m2 = vec3(0.0);
-    for (int j = 0; j <= 4; j++)
-      for (int i = 0; i <= 4; i++) {
-        vec3 c = tex(p + vec2(i, j) * dir * s, s);
-        m += c;
-        m2 += c * c;
-      }
-    m /= 25.0;
-    vec3 v = m2 / 25.0 - m * m;
-    float var = v.r + v.g + v.b;
-    if (var < bestVar) { bestVar = var; best = m; }
-  }
-  return best;
-}`,
-  },
-
-  // LED wall: round diodes in the picture's colours on a dark panel, with a little glow.
-  led: {
-    glsl: `
-vec3 effect(vec2 p, float a, vec3 clean) {
-  vec2 centre = (floor(p / uCell) + 0.5) * uCell;
-  vec3 sc = tex(centre, uCell);
-  float d = length(p - centre) / (uCell * 0.5);
-  float r = 0.74 + 0.22 * lens(p, uReach);
-  float diode = 1.0 - smoothstep(r - 0.18, r, d);
-  vec3 c = vec3(0.012) + sc * 1.25 * (diode + exp(-d * d * 2.2) * 0.3);
-  return mix(clean, c, a);
-}`,
-  },
-
-  // Hexagon mosaic, cleared around the pointer like pixelate.
+  // Hexagon mosaic; the pointer clears a lens of the clean picture.
   hex: {
     glsl: `
 vec3 effect(vec2 p, float a, vec3 clean) {

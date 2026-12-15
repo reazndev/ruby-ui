@@ -16,7 +16,7 @@ const DEFAULTS = {
   'ASCII_DEFAULTS.color': "'sampled'",
   'ASCII_ART_DEFAULTS.ramp': 'built-in ramp',
   'ASCII_ART_DEFAULTS.pattern': "'noise'",
-  'PIXEL_FX_DEFAULTS.mode': "'halftone'",
+  'PIXEL_FX_DEFAULTS.mode': "'duotone'",
   'PIXEL_FX_DEFAULTS.color': "'--fg'",
   'GRADIENT_DEFAULTS.colors': 'page to ruby tokens',
   'GRADIENT_DEFAULTS.grain': '0.16',

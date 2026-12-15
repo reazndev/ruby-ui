@@ -52,9 +52,9 @@ const STOPS: Record<string, readonly string[]> = {
         </ruby-aspect-frame>
       </sc-section>
 
-      <sc-section title="Halftone">
+      <sc-section title="Hex">
         <ruby-aspect-frame ratio="16/9">
-          <div class="px-media" rubyPixelFx="halftone"><canvas
+          <div class="px-media" rubyPixelFx="hex" cell="14"><canvas
             rubyGradient
             [colors]="stopSets['5']"
             [grain]="0"

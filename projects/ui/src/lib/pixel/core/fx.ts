@@ -1,24 +1,24 @@
 /*
- * Image shaders over an image, video or canvas: pixel art, film and tape looks, colour maps and
- * distortions (see fx-modes.ts).
+ * Image shaders over an image, video or canvas: a hex mosaic, glitch, colour maps and distortions
+ * (see fx-modes.ts).
  * WebGL2 when available, Canvas 2D otherwise. Framework-free.
  */
 import { RUBY_DURATION } from '../../foundations/motion/motion';
 import { FX_LOOKS, PixelFxMode, fxSource } from './fx-modes';
 import { GlProgram, glDraw, glProgram } from './gl';
 import { blueNoise } from './noise';
-import { Rgb, luma, resolveColor } from './palette';
-import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
-import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourceFailed, sourcePolled, sourceReady, sourceSize } from './source';
+import { Rgb, resolveColor } from './palette';
+import { PixelTrigger, RevealMask } from './reveal';
+import { PixelSource, coverCrop, findSource, onSourceChange, sourceFailed, sourcePolled, sourceReady, sourceSize } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type { PixelFxMode } from './fx-modes';
 
 export interface PixelFxOptions {
   mode: PixelFxMode;
-  /** Pixel, dot or scanline size in CSS pixels. */
+  /** The look's scale in CSS pixels: a hexagon, a row, a blur or a glow. Kaleidoscope: the slice count. */
   cell: number;
-  /** Ink for halftone, duotone and sketch: a token, a CSS color, or `sampled` for the picture's own colors. */
+  /** Ink for duotone: a token, a CSS color, or `sampled` for the picture's own colors. */
   color: string;
   /** Lets the pointer act on the look: a lens, a bulge, a ripple or a new centre, per mode. */
   pointer: boolean;
@@ -29,12 +29,9 @@ export interface PixelFxOptions {
   trigger: Exclude<PixelTrigger, 'view'>;
 }
 
-export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'halftone', cell: 7, color: '--fg', pointer: true, trigger: 'none' };
+export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'duotone', cell: 7, color: '--fg', pointer: true, trigger: 'none' };
 
-const UNIFORMS = ['uTex', 'uMask', 'uRes', 'uCrop', 'uSrcScale', 'uCell', 'uUseMask', 'uScroll', 'uView', 'uPointer', 'uReach', 'uTime', 'uInk', 'uPaper', 'uSampled', 'uPaperLight'];
-
-/** Looks the Canvas 2D fallback can draw; the others show the clean picture there. */
-const FALLBACK_LOOKS: ReadonlySet<PixelFxMode> = new Set(['pixelate', 'halftone', 'crt']);
+const UNIFORMS = ['uTex', 'uMask', 'uRes', 'uCrop', 'uSrcScale', 'uCell', 'uUseMask', 'uScroll', 'uView', 'uPointer', 'uReach', 'uTime', 'uInk', 'uPaper', 'uSampled'];
 
 /** The source and mask textures, shared by every look, and each look's program, compiled on first use. */
 class GlState {
@@ -70,8 +67,6 @@ export class PixelFx {
   private options = PIXEL_FX_DEFAULTS;
   private gl: GlState | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
-  private readonly sampler = new Sampler();
-  private small = document.createElement('canvas');
   private src: PixelSource | null = null;
   private unlisten = () => {};
   private dirty = true;
@@ -135,7 +130,7 @@ export class PixelFx {
     const failed = !!src && sourceFailed(src);
     this.surface.hide(failed);
     if (!src || failed || !sourceReady(src) || !f.width) return false;
-    const { mode, cell: cellCss, color, trigger, pointer } = this.options;
+    const { mode, cell: cellCss, color, pointer } = this.options;
     const cell = Math.max(2, Math.round(cellCss * f.dpr));
     const cols = Math.ceil(f.width / cell);
     const rows = Math.ceil(f.height / cell);
@@ -144,8 +139,7 @@ export class PixelFx {
       this.mask = null;
     }
     const mask = (this.mask ??= new RevealMask(cols, rows, blueNoise(), 1));
-    if (trigger === 'scroll' && !this.gl) mask.scrub(edgeAmount(f), null);
-    else mask.step(f.dt);
+    mask.step(f.dt);
 
     if (f.theme !== this.theme) {
       const host = this.surface.host;
@@ -160,7 +154,7 @@ export class PixelFx {
 
     const polled = sourcePolled(src);
     if (this.gl) this.drawGl(this.gl, f, src, polled, cell, mask);
-    else this.draw2d(this.ctx2d!, f, src, cell, mask);
+    else this.draw2d(this.ctx2d!, f, src);
     this.dirty = false;
     const easing = Math.abs(target - this.lensStrength) > 0.002;
     return polled || mask.busy || easing || (!!FX_LOOKS[mode].animated && !!this.gl && f.speed > 0);
@@ -207,51 +201,14 @@ export class PixelFx {
     gl.uniform3f(loc['uInk'], ...norm(this.ink));
     gl.uniform3f(loc['uPaper'], ...norm(this.paper));
     gl.uniform1f(loc['uSampled'], color === 'sampled' ? 1 : 0);
-    gl.uniform1f(loc['uPaperLight'], luma(this.paper) > 0.5 ? 1 : 0);
     glDraw(prog);
   }
 
-  /** Fallback: pixelate, halftone and CRT per cell, without the pointer lens and the barrel bend. Other looks show the picture. */
-  private draw2d(ctx: CanvasRenderingContext2D, f: PixelFrame, src: PixelSource, cell: number, mask: RevealMask): void {
-    const { mode, color } = this.options;
-    const { cols, rows, state } = mask;
+  /** Fallback without WebGL2: the clean picture, cropped to cover. */
+  private draw2d(ctx: CanvasRenderingContext2D, f: PixelFrame, src: PixelSource): void {
     const [sw, sh] = sourceSize(src);
     const [sx, sy, cw, ch] = coverCrop(sw, sh, f.width, f.height);
-    ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(src, sx, sy, cw, ch, 0, 0, f.width, f.height);
-    if (!FALLBACK_LOOKS.has(mode)) return;
-    const rgba = this.sampler.sample(src, cols, rows, cols * cell, rows * cell);
-    const paperIsLight = luma(this.paper) > 0.5;
-    if (mode === 'halftone') {
-      const [pr, pg, pb] = this.paper;
-      for (let y = 0, i = 0; y < rows; y++)
-        for (let x = 0; x < cols; x++, i++) {
-          if (!state[i]) continue;
-          const p = i * 4;
-          const l = (0.2126 * rgba[p] + 0.7152 * rgba[p + 1] + 0.0722 * rgba[p + 2]) / 255;
-          const v = Math.min(1, Math.max(0, ((paperIsLight ? 1 - l : l) - 0.1) / 0.82));
-          const cover = v * v * (3 - 2 * v);
-          ctx.fillStyle = `rgb(${pr} ${pg} ${pb})`;
-          ctx.fillRect(x * cell, y * cell, cell, cell);
-          ctx.fillStyle = color === 'sampled' ? `rgb(${rgba[p]} ${rgba[p + 1]} ${rgba[p + 2]})` : `rgb(${this.ink.join(' ')})`;
-          ctx.beginPath();
-          ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, Math.sqrt(cover) * cell * 0.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      return;
-    }
-    const pixels = new Uint8ClampedArray(rgba);
-    for (let i = 0; i < state.length; i++) pixels[i * 4 + 3] = state[i] ? 255 : 0;
-    if (this.small.width !== cols || this.small.height !== rows) Object.assign(this.small, { width: cols, height: rows });
-    const smallCtx = this.small.getContext('2d')!;
-    smallCtx.putImageData(new ImageData(pixels, cols, rows), 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(this.small, 0, 0, cols * cell, rows * cell);
-    if (mode === 'crt') {
-      ctx.fillStyle = 'rgb(0 0 0 / 0.38)';
-      for (let y = 0, i = 0; y < rows; y++)
-        for (let x = 0; x < cols; x++, i++) if (state[i]) ctx.fillRect(x * cell, y * cell + cell * 0.62, cell, cell * 0.38);
-    }
   }
 
   private source(): PixelSource | null {

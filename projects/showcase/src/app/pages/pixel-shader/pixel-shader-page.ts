@@ -1,22 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui/pixel';
+import { PixelFxOptions } from '@reazndev/ruby-ui/pixel';
 import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
-
-const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
-  { mode: 'led', label: 'LED', cell: 8 },
-  { mode: 'sketch', label: 'Sketch', cell: 6 },
-  { mode: 'film', label: 'Film', cell: 6 },
-  { mode: 'paint', label: 'Paint', cell: 10 },
-];
 
 @Component({
   selector: 'sc-pixel-shader-page',
   imports: [PIXEL_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Shaders" lede="Eighteen looks over any image, video or canvas: pixel art, tape and film, colour maps and distortions.">
+    <sc-page title="Shaders" lede="Ten looks over any image, video or canvas: a hex mosaic, glitch, colour maps and distortions.">
       <sc-versions>
-        <sc-version name="Halftone lens" label="default">
+        <sc-version name="Duotone lens" label="default">
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyPixelFx>
               <img
@@ -27,51 +20,7 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
             </figure>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Pixelate hover" label='rubyPixelFx="pixelate" trigger="hover"'>
-          <ruby-aspect-frame ratio="3/2">
-            <figure
-              class="px-media"
-              rubyPixelFx="pixelate"
-              cell="14"
-              trigger="hover"
-              [pointer]="false">
-              <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
-                width="960"
-                height="640" />
-            </figure>
-          </ruby-aspect-frame>
-        </sc-version>
       </sc-versions>
-
-      <sc-section title="CRT bulge">
-        <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyPixelFx="crt" cell="4">
-            <video
-              [src]="demo.loop"
-              autoplay
-              [muted]="true"
-              loop
-              playsinline
-              aria-label="Drifting light blobs"></video>
-          </figure>
-        </ruby-aspect-frame>
-      </sc-section>
-
-      <sc-section title="VHS tape">
-        <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyPixelFx="vhs" cell="4">
-            <video
-              [src]="demo.loop"
-              autoplay
-              [muted]="true"
-              loop
-              playsinline
-              aria-label="Drifting light blobs"></video>
-          </figure>
-        </ruby-aspect-frame>
-      </sc-section>
 
       <sc-section title="Glitch">
         <ruby-aspect-frame ratio="3/2">
@@ -95,29 +44,6 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
               height="800" />
           </figure>
         </ruby-aspect-frame>
-      </sc-section>
-
-      <sc-section title="More looks">
-        <div class="px-grid">
-          @for (look of looks; track look.mode) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  [rubyPixelFx]="look.mode"
-                  [cell]="look.cell"
-                  [pointer]="false">
-                  <img
-                    [src]="demo.orbs"
-                    alt=""
-                    width="960"
-                    height="640" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ look.label }}</div>
-            </div>
-          }
-        </div>
       </sc-section>
 
       <sc-section title="Inks">
@@ -148,8 +74,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
           <ruby-aspect-frame ratio="3/2">
             <figure
               class="px-media"
-              rubyPixelFx="pixelate"
-              cell="16"
+              rubyPixelFx="hex"
+              cell="14"
               trigger="scroll"
               [pointer]="false">
               <img
@@ -218,10 +144,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
 })
 export class PixelShaderPage {
   protected readonly demo = DEMO;
-  protected readonly looks = LOOKS;
   protected readonly inks = [
     { value: '--fg', label: 'Ink' },
-    { value: '--ruby-700', label: 'Ruby' },
     { value: 'sampled', label: 'Sampled' },
   ];
   protected readonly inkOptions = pickOptions(this.inks.map((i) => i.value), (v) => this.inks.find((i) => i.value === v)!.label);

@@ -3,11 +3,11 @@ import { PIXEL_FX_DEFAULTS, PixelFx, PixelFxMode, PixelFxOptions } from './core/
 import { hostPixelEffect } from './effect';
 
 /**
- * A shader look over the image, video or canvas inside the host: pixel art (pixelate, halftone, hex,
- * LED), tape and film (CRT, VHS, film, glitch), colour maps (duotone, thermal, X-ray, sketch, paint)
- * and distortions (chromatic, bloom, zoom, liquid, kaleidoscope). WebGL2, with a Canvas 2D fallback.
+ * A shader look over the image, video or canvas inside the host: a hex mosaic, glitch, colour maps
+ * (duotone, thermal, X-ray) and distortions (chromatic, bloom, zoom, liquid, kaleidoscope). WebGL2;
+ * without it the picture shows clean.
  *
- *   <figure rubyPixelFx="halftone" trigger="scroll" pointer><img src="…" alt="…" /></figure>
+ *   <figure rubyPixelFx="duotone" trigger="scroll" pointer><img src="…" alt="…" /></figure>
  */
 @Directive({ selector: '[rubyPixelFx]' })
 export class RubyPixelFx {
@@ -15,9 +15,9 @@ export class RubyPixelFx {
     alias: 'rubyPixelFx',
     transform: (v: PixelFxMode | '') => v || PIXEL_FX_DEFAULTS.mode,
   });
-  /** The look's scale in CSS pixels: a pixel, dot, scanline, grain or brush. Kaleidoscope: the slice count. */
+  /** The look's scale in CSS pixels: a hexagon, a row, a blur or a glow. Kaleidoscope: the slice count. */
   readonly cell = input(PIXEL_FX_DEFAULTS.cell, { transform: numberAttribute });
-  /** Ink for halftone, duotone and sketch: a token, a CSS color or `sampled`. */
+  /** Ink for duotone: a token, a CSS color or `sampled`. */
   readonly color = input(PIXEL_FX_DEFAULTS.color);
   readonly pointer = input(PIXEL_FX_DEFAULTS.pointer, { transform: booleanAttribute });
   readonly trigger = input<PixelFxOptions['trigger']>(PIXEL_FX_DEFAULTS.trigger);
