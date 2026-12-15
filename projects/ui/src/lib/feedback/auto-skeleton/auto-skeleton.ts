@@ -18,6 +18,7 @@ import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/m
 import { RubySkeletonStyleLoader } from '../skeleton-styles';
 import { RubyBones } from './bones';
 import { COVERED_ATTR, Rect, SKIP_ATTR, measureBones, revealPieces } from './measure';
+import { cancelAnimations } from '../../foundations/dom';
 
 /** Host state for the global skeleton CSS: `pending` hides initial sample data, `loading` shows bones, `reveal` lets content in. */
 const STATE_ATTR = 'data-ruby-skeleton';
@@ -579,7 +580,7 @@ export class RubyAutoSkeleton {
   }
 
   private stopAnimations(): void {
-    this.animations.forEach((a) => a.cancel());
+    cancelAnimations(this.animations);
     this.animations = [];
     const layer = this.bones?.location.nativeElement as HTMLElement | undefined;
     if (layer) Object.assign(layer.style, { maskImage: '', maskSize: '', maskRepeat: '', maskPosition: '', maskComposite: '' });
