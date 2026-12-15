@@ -3,6 +3,26 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "shaders": {
+    "id": "07e07f9",
+    "date": "2026-12-15",
+    "title": "Trim the shader looks to ten"
+  },
+  "dither": {
+    "id": "07e07f9",
+    "date": "2026-12-15",
+    "title": "Trim the shader looks to ten"
+  },
+  "pricing": {
+    "id": "762fab6",
+    "date": "2026-12-15",
+    "title": "Remove the project grid, tilt and spotlight"
+  },
+  "morphing-dialog": {
+    "id": "16036a8",
+    "date": "2026-12-15",
+    "title": "Remove the dock and the morphing popover"
+  },
   "sidebar": {
     "id": "147aa0f",
     "date": "2026-12-15",
@@ -149,11 +169,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "hero": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "pricing": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -568,22 +583,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "dither": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "gradient": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
   "living-ascii": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "shaders": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -654,11 +659,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "shape": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "morphing-dialog": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
