@@ -15,10 +15,10 @@ const BLOCKS = ' .·:░▒▓█';
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyAscii>
               <img
-                [src]="demo.ring"
-                alt="A ring around a red sphere"
-                width="800"
-                height="800" />
+                [src]="demo.peak"
+                alt="Snow peak at dusk"
+                width="720"
+                height="900" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -33,8 +33,8 @@ const BLOCKS = ' .·:░▒▓█';
               [pointer]="false"
               #scramble="rubyAscii">
               <img
-                [src]="demo.dunes"
-                alt="Dunes under a low sun"
+                [src]="demo.valley"
+                alt="Valley in evening light"
                 width="960"
                 height="640" />
             </figure>
@@ -82,10 +82,10 @@ const BLOCKS = ' .·:░▒▓█';
                   [color]="c.value"
                   trigger="none">
                   <img
-                    [src]="demo.ring"
+                    [src]="demo.peak"
                     alt=""
-                    width="800"
-                    height="800" />
+                    width="720"
+                    height="900" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ c.label }}</div>
@@ -106,10 +106,10 @@ const BLOCKS = ' .·:░▒▓█';
                   trigger="none"
                   [pointer]="false">
                   <img
-                    [src]="demo.ring"
+                    [src]="demo.peak"
                     alt=""
-                    width="800"
-                    height="800" />
+                    width="720"
+                    height="900" />
                 </figure>
               </ruby-aspect-frame>
               <div class="px-cap">{{ size }}</div>
@@ -146,10 +146,10 @@ const BLOCKS = ' .·:░▒▓█';
             [cell]="cell()"
             [pointer]="pointer()">
             <img
-              [src]="demo.ring"
-              alt="A ring around a red sphere"
-              width="800"
-              height="800" />
+              [src]="demo.peak"
+              alt="Snow peak at dusk"
+              width="720"
+              height="900" />
           </figure>
         </ruby-aspect-frame>
       </sc-section>

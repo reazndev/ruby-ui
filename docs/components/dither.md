@@ -33,7 +33,7 @@ import { RubyDither } from '@reazndev/ruby-ui/pixel';
 ```html
 <!-- Give the figure a size, and let the media fill it (see Patterns) -->
 <figure rubyDither class="fill">
-  <img src="orbs.jpg" alt="Three spheres on a floor" width="960" height="640" />
+  <img src="lake.jpg" alt="Boat on a glacier lake" width="960" height="640" />
 </figure>
 ```
 
@@ -61,7 +61,7 @@ import { RubyDither } from '@reazndev/ruby-ui/pixel';
 ```html
 <!-- Hero image, comes in on view, with a replay button (imports RubyIconButton; replayIcon = rubyRotateCcw) -->
 <figure rubyDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #dither="rubyDither" class="fill">
-  <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
+  <img src="valley.jpg" alt="Valley in evening light" width="960" height="640" />
 </figure>
 <button rubyIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="dither.replay()"></button>
 

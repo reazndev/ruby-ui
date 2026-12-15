@@ -57,7 +57,7 @@ a `rubyFrameAction` element.
 ```html
 <!-- Notched frame: the action sits in the cut, outside the clip -->
 <ruby-aspect-frame ratio="7/5" [shape]="notch" [shapeTarget]="open">
-  <img src="orbs.jpg" alt="Orbs" />
+  <img src="lake.jpg" alt="Glacier lake" />
   <span #open rubyFrameAction>
     <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
   </span>

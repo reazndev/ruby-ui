@@ -15,7 +15,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       <sc-versions>
         <sc-version name="G2 frame" label="default">
           <ruby-aspect-frame class="demo" ratio="7/5">
-            <img src="demo/pixel-dunes.jpg" alt="Dunes" />
+            <img src="media/wide-1.jpg" alt="Peaks above the fog" />
           </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Notched action" label="shape + rubyFrameAction">
@@ -24,7 +24,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             ratio="7/5"
             [shape]="notch"
             [shapeTarget]="open">
-            <img src="demo/pixel-orbs.jpg" alt="Orbs" />
+            <img src="media/hills-after.jpg" alt="Valley in evening light" />
             <span #open rubyFrameAction class="act">
               <button
                 rubyIconButton
@@ -40,7 +40,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       <sc-section title="Ratios">
         <div class="ratios">
           @for (r of ratios; track r) {
-            <ruby-aspect-frame class="demo" [ratio]="r"><img src="demo/pixel-ring.jpg" alt="" /></ruby-aspect-frame>
+            <ruby-aspect-frame class="demo" [ratio]="r"><img src="sig/cover-3.jpg" alt="" /></ruby-aspect-frame>
           }
         </div>
       </sc-section>
@@ -53,7 +53,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             (valueChange)="ratio.set($event ?? '7/5')"
             aria-label="Ratio" /></label>
         </div>
-        <ruby-aspect-frame class="demo" [ratio]="ratio()"><img src="demo/pixel-ring.jpg" alt="" /></ruby-aspect-frame>
+        <ruby-aspect-frame class="demo" [ratio]="ratio()"><img src="sig/cover-3.jpg" alt="" /></ruby-aspect-frame>
       </sc-section>
     </sc-page>
   `,

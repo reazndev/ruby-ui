@@ -79,8 +79,8 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
         </div>
         <ruby-image
           class="demo"
-          src="demo/pixel-ring.jpg"
-          alt="Glass ring"
+          src="sig/cover-3.jpg"
+          alt="Snow peak at dusk"
           [ratio]="ratio()"
           [lazy]="lazy()" />
       </sc-section>

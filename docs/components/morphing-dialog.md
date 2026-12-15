@@ -29,7 +29,7 @@ import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
 ```
 
 ```html
-<ruby-morph-dialog src="/covers/dunes.jpg" title="Dunes" meta="Pixel study · 2026">
+<ruby-morph-dialog src="/covers/summit.jpg" title="Summit" meta="Photo series · 2026">
   <p>A dithered landscape drawn one dot at a time.</p>
   <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Open project</button>
 </ruby-morph-dialog>

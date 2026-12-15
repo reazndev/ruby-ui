@@ -21,7 +21,7 @@ const MEDIA = ':host { position: absolute; inset: 0; } figure { position: absolu
   imports: [RubyDither],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<figure [rubyDither]="algorithm()"><img
-  src="demo/pixel-orbs.jpg"
+  src="media/lake-after.jpg"
   alt=""
   width="960"
   height="640" /></figure>`,
@@ -41,7 +41,7 @@ export class DitherPreview {
   imports: [RubyAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<figure rubyAscii [cell]="look().cell" [color]="look().color"><img
-  src="demo/pixel-dunes.jpg"
+  src="media/hills-after.jpg"
   alt=""
   width="960"
   height="640" /></figure>`,

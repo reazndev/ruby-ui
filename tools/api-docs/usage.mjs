@@ -67,7 +67,7 @@ ${menu}`,
   features: ['Shared projects'], cta: 'Choose Studio'
 }]" />`,
   'blk-projects': `<ruby-project-grid [projects]="[{
-  title: 'Dunes', meta: '2026', cover: 'sig/cover-2.jpg', tags: ['Photo']
+  title: 'Summit', meta: '2026', cover: 'sig/cover-2.jpg', tags: ['Photo']
 }]" />`,
   'chart-area': chart('area'),
   'chart-bar': chart('bar'),
@@ -188,7 +188,7 @@ ${menu}`,
   'fx-view-transitions': '<main rubyRouteTransition><router-outlet /></main>',
   icons: '<ruby-icon [icon]="rubyPlus" />',
   interactions: '<button rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</button>',
-  'lay-aspect-frame': '<ruby-aspect-frame ratio="4/5"><img src="sig/cover-2.jpg" alt="Dunes" /></ruby-aspect-frame>',
+  'lay-aspect-frame': '<ruby-aspect-frame ratio="4/5"><img src="sig/cover-2.jpg" alt="Peak above the clouds" /></ruby-aspect-frame>',
   'lay-card': `<ruby-card>
   <div rubyCardHeader>Usage</div>
   <span>12,480 of 20,000 credits</span>
@@ -203,19 +203,19 @@ ${menu}`,
   'lay-surface': '<div rubySurface="-1">Project details</div>',
   layers: '<div rubyShape rubyLayer="-1">Settings</div>',
   'media-carousel': `<ruby-carousel label="Covers">
-  <img rubySlide src="sig/cover-1.jpg" alt="Coast" />
-  <img rubySlide src="sig/cover-2.jpg" alt="Dunes" />
+  <img rubySlide src="sig/cover-1.jpg" alt="Dolomite ridge at sunrise" />
+  <img rubySlide src="sig/cover-2.jpg" alt="Peak above the clouds" />
 </ruby-carousel>`,
   'media-compare': `<ruby-compare label="Colour grade">
   <img rubyBefore src="media/lake-before.jpg" alt="Original" />
   <img rubyAfter src="media/lake-after.jpg" alt="Graded" />
 </ruby-compare>`,
-  'media-image': '<ruby-image src="demo/pixel-dunes.jpg" alt="Dunes" />',
+  'media-image': '<ruby-image src="media/wide-1.jpg" alt="Peaks above the fog" />',
   'media-lightbox': `<button rubyLightbox aria-label="Enlarge photo">
-  <img src="sig/cover-2.jpg" alt="Dunes" />
+  <img src="sig/cover-2.jpg" alt="Peak above the clouds" />
 </button>`,
   'media-marquee': '<ruby-marquee><span>Design</span><span>Engineering</span></ruby-marquee>',
-  'media-video': '<ruby-video src="demo/pixel-loop.webm" label="Dunes" />',
+  'media-video': '<ruby-video src="media/fog-loop.webm" label="Peaks in drifting fog" />',
   motion: `<ruby-segmented aria-label="Motion speed" [value]="motion.speed()"
   (valueChange)="motion.setSpeed($event ?? 2)">
   @for (speed of speeds; track speed.name; let i = $index) {
@@ -296,14 +296,14 @@ ${menu}`,
   'pick-select': picker('select'),
   'pick-time-field': '<ruby-time-field aria-label="Start time" />',
   'pixel-ascii-art': '<ruby-ascii-art label="Drifting noise" />',
-  'pixel-ascii': '<figure rubyAscii><img src="demo/pixel-dunes.jpg" alt="Dunes" /></figure>',
-  'pixel-dither': '<figure rubyDither><img src="demo/pixel-dunes.jpg" alt="Dunes" /></figure>',
+  'pixel-ascii': '<figure rubyAscii><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
+  'pixel-dither': '<figure rubyDither><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
   'pixel-gradient': '<canvas rubyGradient></canvas>',
-  'pixel-living-ascii': '<figure rubyLivingAscii><img src="demo/pixel-dunes.jpg" alt="Dunes" /></figure>',
-  'pixel-shader': '<figure rubyPixelFx><img src="demo/pixel-dunes.jpg" alt="Dunes" /></figure>',
+  'pixel-living-ascii': '<figure rubyLivingAscii><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
+  'pixel-shader': '<figure rubyPixelFx><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
   shape: '<div rubyShape rubyLayer="-1">Project details</div>',
   'show-dock': `<ruby-dock [items]="[{ id: 'home', label: 'Home', icon: rubyHouse }]" />`,
-  'show-morph-dialog': '<ruby-morph-dialog src="sig/cover-2.jpg" title="Dunes" />',
+  'show-morph-dialog': '<ruby-morph-dialog src="sig/cover-2.jpg" title="Summit" />',
   'show-morph-popover': `<ruby-morph-popover label="Share" [icon]="rubyShare">
   <button rubyButton>Copy link</button>
 </ruby-morph-popover>`,
@@ -311,8 +311,8 @@ ${menu}`,
   'show2-preloaders': '<ruby-counter-preloader />',
   'sig-caret': '<input rubySmoothCaret aria-label="Name" />',
   'sig-gallery': `<ruby-expand-gallery [items]="[
-  { src: 'sig/cover-1.jpg', alt: 'Coast' },
-  { src: 'sig/cover-2.jpg', alt: 'Dunes' }
+  { src: 'sig/cover-1.jpg', alt: 'Dolomite ridge at sunrise' },
+  { src: 'sig/cover-2.jpg', alt: 'Peak above the clouds' }
 ]" />`,
   'sig-player': '<ruby-slide-out-player />',
   'sig-roster': `<ruby-roster [people]="[{ name: 'Toni Ruby' }, { name: 'Ivo Park' }]" />`,
