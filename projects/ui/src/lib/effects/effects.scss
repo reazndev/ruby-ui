@@ -90,6 +90,14 @@
   white-space: pre;
 }
 
+// Centred: trim each window's text above the cap line, then pad it down by half the spare height,
+// so the capitals sit mid-window whatever ascent and descent the font reports.
+.ruby-sliding-number[data-centered] :is(.ruby-num-strip, .ruby-num-ch) {
+  box-sizing: border-box;
+  text-box: trim-start cap alphabetic;
+  padding-top: calc((var(--ruby-num-h) - 1cap) / 2);
+}
+
 .ruby-num-fx {
   position: absolute;
   width: 0;

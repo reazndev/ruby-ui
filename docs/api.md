@@ -214,7 +214,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Sliding number | `ruby-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true` | `<ruby-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />` |
+| Sliding number | `ruby-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true`<br>`centered: boolean = false` | `<ruby-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />` |
 | Text loop | `ruby-text-loop` | `words: readonly string[] = required`<br>`interval: number = 2600` | `<ruby-text-loop [words]="words" variant="blur" />` |
 | Text shimmer | `[rubyTextShimmer]` | – | `<span rubyTextShimmer>Thinking</span>` |
 | Text reveal | `ruby-text-reveal` | `text: string = required`<br>`step: number = 60` | `<ruby-text-reveal text="Components that feel tactile." />` |

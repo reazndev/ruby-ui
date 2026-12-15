@@ -27,7 +27,7 @@ export const RUBY_TONE_STYLES = `
   template: `
     @if (count() !== undefined) {
       <span class="ruby-badge-count">
-        <ruby-sliding-number [value]="shown()" />
+        <ruby-sliding-number centered [value]="shown()" />
         @if (over()) {
           <span>+</span>
         }
@@ -63,7 +63,8 @@ export const RUBY_TONE_STYLES = `
           0 0 0 0.5px color-mix(in oklab, var(--t-solid), #000 30%),
           0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
       }
-      .ruby-badge-count { display: inline-flex; }
+      .ruby-badge-count { display: inline-flex; align-items: center; }
+      .ruby-badge-count > span { text-box: trim-both cap alphabetic; }
       /* Trim to cap height so the capitals sit centred in the pill whatever ascent and descent the
          loaded font reports. Without it a fallback font (Figtree blocked) sits 1.5px high. */
       .ruby-badge-label { text-box: trim-both cap alphabetic; }

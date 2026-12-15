@@ -81,7 +81,13 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
       (blur)="keyed.set(false)"
     >
       <span class="ruby-split-grip" rubyShape data-layer="-1">
-        <span class="ruby-split-readout" aria-hidden="true"><ruby-sliding-number [value]="rounded()" [format]="percent" [announce]="false" /></span>
+        <span class="ruby-split-readout" aria-hidden="true">
+          <ruby-sliding-number
+            centered
+            [value]="rounded()"
+            [format]="percent"
+            [announce]="false" />
+        </span>
       </span>
     </div>
     <ng-content select="[rubyEnd]" />

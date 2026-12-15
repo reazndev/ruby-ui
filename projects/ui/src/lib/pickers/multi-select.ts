@@ -79,7 +79,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
         (keydown.backspace)="back()"
       />
       @if (look() === 'count' && value().length) {
-        <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number [value]="value().length" /></span>
+        <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number centered [value]="value().length" /></span>
       }
       <button
         ngpComboboxButton

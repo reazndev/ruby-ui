@@ -156,7 +156,7 @@
 
 .ruby-carousel-count {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 4px;
   min-width: 52px;
@@ -164,7 +164,7 @@
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
   color: var(--fg-2);
-  > span { color: var(--fg-3); }
+  > span { color: var(--fg-3); text-box: trim-both cap alphabetic; }
 }
 
 // Touch: dots grow only in height so neighbours never overlap.
