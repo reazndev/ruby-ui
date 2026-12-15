@@ -30,50 +30,58 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Text">
-        <div class="col">
-          <ruby-toggle-group [(value)]="picked" aria-label="Days">
-            @for (d of days; track d) {
-              <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
-            }
-          </ruby-toggle-group>
-          <sc-readout [value]="picked()" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-toggle-group [(value)]="picked" aria-label="Days">
+              @for (d of days; track d) {
+                <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
+              }
+            </ruby-toggle-group>
+            <sc-readout [value]="picked()" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="col">
-          <ruby-toggle-group [value]="['bold']" aria-label="Format">
-            @for (m of marks; track m.value) {
-              <button [rubyToggle]="m.value" [attr.aria-label]="m.label" [disabled]="m.value === 'code'"><ruby-icon [icon]="m.icon" /></button>
-            }
-          </ruby-toggle-group>
-          <ruby-toggle-group [value]="['tue', 'wed']" disabled aria-label="Days">
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-toggle-group [value]="['bold']" aria-label="Format">
+              @for (m of marks; track m.value) {
+                <button [rubyToggle]="m.value" [attr.aria-label]="m.label" [disabled]="m.value === 'code'"><ruby-icon [icon]="m.icon" /></button>
+              }
+            </ruby-toggle-group>
+            <ruby-toggle-group [value]="['tue', 'wed']" disabled aria-label="Days">
+              @for (d of days; track d) {
+                <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
+              }
+            </ruby-toggle-group>
+          </div>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Form control">
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-toggle-group [formControl]="align" aria-label="Align">
+              @for (a of aligns; track a.value) {
+                <button [rubyToggle]="a.value" [attr.aria-label]="a.value"><ruby-icon [icon]="a.icon" /></button>
+              }
+            </ruby-toggle-group>
+            <sc-readout [value]="value()" />
+          </div>
+        </ng-container>
+      </sc-section>
+      <sc-section title="Playground" [values]="{ disabled: disabled() }">
+        <div *rubyLazy class="controls">
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ng-container *rubyLazy>
+          <ruby-toggle-group [value]="['tue', 'wed']" [disabled]="disabled()" aria-label="Days">
             @for (d of days; track d) {
               <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
             }
           </ruby-toggle-group>
-        </div>
-      </sc-section>
-
-      <sc-section title="Form control">
-        <div class="col">
-          <ruby-toggle-group [formControl]="align" aria-label="Align">
-            @for (a of aligns; track a.value) {
-              <button [rubyToggle]="a.value" [attr.aria-label]="a.value"><ruby-icon [icon]="a.icon" /></button>
-            }
-          </ruby-toggle-group>
-          <sc-readout [value]="value()" />
-        </div>
-      </sc-section>
-      <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div class="controls">
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <ruby-toggle-group [value]="['tue', 'wed']" [disabled]="disabled()" aria-label="Days">
-          @for (d of days; track d) {
-            <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
-          }
-        </ruby-toggle-group>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

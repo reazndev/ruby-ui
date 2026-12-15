@@ -20,23 +20,27 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="With search">
-        <div class="col">
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-select
+              search
+              [options]="people"
+              [(value)]="owner"
+              placeholder="Owner"
+              aria-label="Owner" />
+            <p class="note">{{ owner() ?? '—' }}</p>
+          </div>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Long list">
+        <ng-container *rubyLazy>
           <ruby-select
-            search
             [options]="people"
             [(value)]="owner"
             placeholder="Owner"
             aria-label="Owner" />
-          <p class="note">{{ owner() ?? '—' }}</p>
-        </div>
-      </sc-section>
-
-      <sc-section title="Long list">
-        <ruby-select
-          [options]="people"
-          [(value)]="owner"
-          placeholder="Owner"
-          aria-label="Owner" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="With a label inside">
@@ -48,38 +52,44 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Quiet, for toolbars and dense rows">
-        <ruby-select
-          look="quiet"
-          [options]="statuses"
-          [(value)]="status"
-          aria-label="Status" />
+        <ng-container *rubyLazy>
+          <ruby-select
+            look="quiet"
+            [options]="statuses"
+            [(value)]="status"
+            aria-label="Status" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-select
-          loading
-          [options]="statuses"
-          placeholder="Status"
-          aria-label="Status" />
+        <ng-container *rubyLazy>
+          <ruby-select
+            loading
+            [options]="statuses"
+            placeholder="Status"
+            aria-label="Status" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-select
-          disabled
-          [options]="statuses"
-          [value]="status()"
-          aria-label="Status" />
-        <ruby-select
-          search
-          disabled
-          [options]="people"
-          [value]="owner()"
-          placeholder="Owner"
-          aria-label="Owner" />
+        <ng-container *rubyLazy>
+          <ruby-select
+            disabled
+            [options]="statuses"
+            [value]="status()"
+            aria-label="Status" />
+          <ruby-select
+            search
+            disabled
+            [options]="people"
+            [value]="owner()"
+            placeholder="Owner"
+            aria-label="Owner" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), look: look(), search: search(), loading: loading(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -94,16 +104,18 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-select
-          [placement]="placement()"
-          [look]="look()"
-          [search]="search()"
-          [loading]="loading()"
-          [disabled]="disabled()"
-          [options]="statuses"
-          [(value)]="tweaked"
-          placeholder="Pick one"
-          aria-label="Status" />
+        <ng-container *rubyLazy>
+          <ruby-select
+            [placement]="placement()"
+            [look]="look()"
+            [search]="search()"
+            [loading]="loading()"
+            [disabled]="disabled()"
+            [options]="statuses"
+            [(value)]="tweaked"
+            placeholder="Pick one"
+            aria-label="Status" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

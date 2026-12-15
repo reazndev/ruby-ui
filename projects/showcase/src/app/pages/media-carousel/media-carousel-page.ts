@@ -36,7 +36,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-versions>
 
       <sc-section title="Playground" [values]="{ look: look(), index: index() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -48,19 +48,21 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
             (valueChange)="index.set($event ?? 0)"
             aria-label="Slide" /></label>
         </div>
-        <ruby-carousel
-          class="wide"
-          label="Covers"
-          [look]="look()"
-          [(index)]="index">
-          @for (c of covers; track c.src) {
-            <ruby-image
-              rubySlide
-              [src]="c.src"
-              [alt]="c.alt"
-              ratio="4/5" />
-          }
-        </ruby-carousel>
+        <ng-container *rubyLazy>
+          <ruby-carousel
+            class="wide"
+            label="Covers"
+            [look]="look()"
+            [(index)]="index">
+            @for (c of covers; track c.src) {
+              <ruby-image
+                rubySlide
+                [src]="c.src"
+                [alt]="c.alt"
+                ratio="4/5" />
+            }
+          </ruby-carousel>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

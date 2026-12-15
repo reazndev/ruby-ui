@@ -16,24 +16,34 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
         <ruby-pagination [pageCount]="12" [page]="1" />
       </sc-section>
       <sc-section title="Last page">
-        <ruby-pagination [pageCount]="12" [page]="12" />
+        <ng-container *rubyLazy>
+          <ruby-pagination [pageCount]="12" [page]="12" />
+        </ng-container>
       </sc-section>
       <sc-section title="Few pages">
-        <ruby-pagination [pageCount]="4" [page]="2" />
+        <ng-container *rubyLazy>
+          <ruby-pagination [pageCount]="4" [page]="2" />
+        </ng-container>
       </sc-section>
       <sc-section title="Many pages">
-        <ruby-pagination [pageCount]="100" [page]="42" />
+        <ng-container *rubyLazy>
+          <ruby-pagination [pageCount]="100" [page]="42" />
+        </ng-container>
       </sc-section>
       <sc-section title="Slots">
-        <ruby-pagination [pageCount]="20" [page]="10" [size]="5" />
-        <ruby-pagination [pageCount]="20" [page]="10" [size]="9" />
+        <ng-container *rubyLazy>
+          <ruby-pagination [pageCount]="20" [page]="10" [size]="5" />
+          <ruby-pagination [pageCount]="20" [page]="10" [size]="9" />
+        </ng-container>
       </sc-section>
       <sc-section title="Disabled">
-        <ruby-pagination [pageCount]="12" [page]="3" disabled />
+        <ng-container *rubyLazy>
+          <ruby-pagination [pageCount]="12" [page]="3" disabled />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ pageCount: pageCount(), size: size(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Pages <ruby-select
             [options]="countOptions"
             [value]="pageCount()"
@@ -46,11 +56,13 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
             aria-label="Slots" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-pagination
-          [pageCount]="pageCount()"
-          [size]="size()"
-          [disabled]="disabled()"
-          [(page)]="page" />
+        <ng-container *rubyLazy>
+          <ruby-pagination
+            [pageCount]="pageCount()"
+            [size]="size()"
+            [disabled]="disabled()"
+            [(page)]="page" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

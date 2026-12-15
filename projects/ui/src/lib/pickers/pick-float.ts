@@ -4,6 +4,7 @@ import { layoutSize } from '../foundations/shape/box';
 import { RubyShape } from '../foundations/shape/shape';
 import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { restingOffset } from '../overlays/float';
 
 /**
@@ -60,11 +61,10 @@ export class RubyPickFloat {
     effect((onCleanup) => {
       const trigger = this.trigger();
       if (!trigger) return;
-      const tuck = () => this.tuck(trigger);
-      tuck();
-      const observer = new ResizeObserver(tuck);
-      observer.observe(trigger);
-      onCleanup(() => observer.disconnect());
+      const tuck: RubyMeasure = () => this.tuck(trigger);
+      tuck([]);
+      rubySizes.observe(trigger, tuck);
+      onCleanup(() => rubySizes.unobserve(trigger, tuck));
     });
 
     let shown = false;

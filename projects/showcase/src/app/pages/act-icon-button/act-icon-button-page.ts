@@ -45,116 +45,124 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-versions>
 
       <sc-section title="Variants">
-        <button
-          rubyIconButton
-          variant="ghost"
-          [icon]="settings"
-          aria-label="Ghost"></button>
-        <button
-          rubyIconButton
-          variant="secondary"
-          [icon]="settings"
-          aria-label="Secondary"></button>
-        <button
-          rubyIconButton
-          variant="primary"
-          round
-          [icon]="plus"
-          aria-label="Primary"></button>
-        <button
-          rubyIconButton
-          variant="danger"
-          round
-          [icon]="trash"
-          aria-label="Danger"></button>
+        <ng-container *rubyLazy>
+          <button
+            rubyIconButton
+            variant="ghost"
+            [icon]="settings"
+            aria-label="Ghost"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Secondary"></button>
+          <button
+            rubyIconButton
+            variant="primary"
+            round
+            [icon]="plus"
+            aria-label="Primary"></button>
+          <button
+            rubyIconButton
+            variant="danger"
+            round
+            [icon]="trash"
+            aria-label="Danger"></button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Sizes">
-        <button
-          rubyIconButton
-          size="sm"
-          variant="secondary"
-          [icon]="settings"
-          aria-label="Small settings"></button>
-        <button
-          rubyIconButton
-          variant="secondary"
-          [icon]="settings"
-          aria-label="Medium settings"></button>
-        <button
-          rubyIconButton
-          size="lg"
-          variant="secondary"
-          [icon]="settings"
-          aria-label="Large settings"></button>
-        <button
-          rubyIconButton
-          size="sm"
-          variant="primary"
-          round
-          [icon]="plus"
-          aria-label="Small new"></button>
-        <button
-          rubyIconButton
-          variant="primary"
-          round
-          [icon]="plus"
-          aria-label="Medium new"></button>
-        <button
-          rubyIconButton
-          size="lg"
-          variant="primary"
-          round
-          [icon]="plus"
-          aria-label="Large new"></button>
+        <ng-container *rubyLazy>
+          <button
+            rubyIconButton
+            size="sm"
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Small settings"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Medium settings"></button>
+          <button
+            rubyIconButton
+            size="lg"
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Large settings"></button>
+          <button
+            rubyIconButton
+            size="sm"
+            variant="primary"
+            round
+            [icon]="plus"
+            aria-label="Small new"></button>
+          <button
+            rubyIconButton
+            variant="primary"
+            round
+            [icon]="plus"
+            aria-label="Medium new"></button>
+          <button
+            rubyIconButton
+            size="lg"
+            variant="primary"
+            round
+            [icon]="plus"
+            aria-label="Large new"></button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading and disabled">
-        <button
-          rubyIconButton
-          variant="secondary"
-          [icon]="copy"
-          aria-label="Copy"
-          [loading]="busy()"
-          (click)="run()"></button>
-        <button
-          rubyIconButton
-          variant="danger"
-          round
-          [icon]="trash"
-          aria-label="Delete"
-          [loading]="busy()"
-          (click)="run()"></button>
-        <button
-          rubyIconButton
-          [icon]="bell"
-          aria-label="Notifications"
-          disabled></button>
-        <button
-          rubyIconButton
-          variant="secondary"
-          [icon]="bell"
-          aria-label="Notifications"
-          disabled></button>
+        <ng-container *rubyLazy>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="copy"
+            aria-label="Copy"
+            [loading]="busy()"
+            (click)="run()"></button>
+          <button
+            rubyIconButton
+            variant="danger"
+            round
+            [icon]="trash"
+            aria-label="Delete"
+            [loading]="busy()"
+            (click)="run()"></button>
+          <button
+            rubyIconButton
+            [icon]="bell"
+            aria-label="Notifications"
+            disabled></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="bell"
+            aria-label="Notifications"
+            disabled></button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Round">
-        <button
-          rubyIconButton
-          round
-          variant="secondary"
-          [icon]="settings"
-          aria-label="Settings"></button>
-        <button
-          rubyIconButton
-          round
-          variant="primary"
-          [icon]="plus"
-          aria-label="New"></button>
+        <ng-container *rubyLazy>
+          <button
+            rubyIconButton
+            round
+            variant="secondary"
+            [icon]="settings"
+            aria-label="Settings"></button>
+          <button
+            rubyIconButton
+            round
+            variant="primary"
+            [icon]="plus"
+            aria-label="New"></button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), size: size(), round: round(), tweakLoading: tweakLoading(), tweakDisabled: tweakDisabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -169,15 +177,17 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="tweakLoading">Loading</ruby-switch>
           <ruby-switch [(checked)]="tweakDisabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyIconButton
-          [variant]="variant()"
-          [size]="size()"
-          [round]="round()"
-          [loading]="tweakLoading()"
-          [disabled]="tweakDisabled()"
-          [icon]="settings"
-          aria-label="Settings"></button>
+        <ng-container *rubyLazy>
+          <button
+            rubyIconButton
+            [variant]="variant()"
+            [size]="size()"
+            [round]="round()"
+            [loading]="tweakLoading()"
+            [disabled]="tweakDisabled()"
+            [icon]="settings"
+            aria-label="Settings"></button>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

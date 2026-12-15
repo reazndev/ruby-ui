@@ -23,13 +23,15 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/med
       </sc-section>
 
       <sc-section title="One photo">
-        <button class="thumb demo" [rubyLightbox]="scenes[0].src" [attr.aria-label]="'Open ' + scenes[0].alt">
-          <ruby-image
-            [src]="scenes[0].src"
-            [alt]="scenes[0].alt"
-            ratio="3/2"
-            [lazy]="false" />
-        </button>
+        <ng-container *rubyLazy>
+          <button class="thumb demo" [rubyLightbox]="scenes[0].src" [attr.aria-label]="'Open ' + scenes[0].alt">
+            <ruby-image
+              [src]="scenes[0].src"
+              [alt]="scenes[0].alt"
+              ratio="3/2"
+              [lazy]="false" />
+          </button>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -32,44 +32,48 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
       </sc-section>
 
       <sc-section title="Ratios">
-        <ruby-image
-          class="tile"
-          [src]="photo.src"
-          [alt]="photo.alt"
-          ratio="1" />
-        <ruby-image
-          class="tile"
-          [src]="photo.src"
-          [alt]="photo.alt"
-          ratio="4/5" />
-        <ruby-image
-          class="tile"
-          [src]="photo.src"
-          [alt]="photo.alt"
-          ratio="3/2" />
+        <ng-container *rubyLazy>
+          <ruby-image
+            class="tile"
+            [src]="photo.src"
+            [alt]="photo.alt"
+            ratio="1" />
+          <ruby-image
+            class="tile"
+            [src]="photo.src"
+            [alt]="photo.alt"
+            ratio="4/5" />
+          <ruby-image
+            class="tile"
+            [src]="photo.src"
+            [alt]="photo.alt"
+            ratio="3/2" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Grid">
-        <div class="col">
-          <div class="grid" [rubySkeleton]="loading()">
-            @for (c of covers(); track $index) {
-              <figure>
-                <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
-                <figcaption>{{ c.alt }}</figcaption>
-              </figure>
-            }
+        <ng-container *rubyLazy>
+          <div class="col">
+            <div class="grid" [rubySkeleton]="loading()">
+              @for (c of covers(); track $index) {
+                <figure>
+                  <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
+                  <figcaption>{{ c.alt }}</figcaption>
+                </figure>
+              }
+            </div>
+            <button
+              rubyButton
+              variant="ghost"
+              size="sm"
+              [icon]="replay"
+              (click)="reloadGrid()">Reload</button>
           </div>
-          <button
-            rubyButton
-            variant="ghost"
-            size="sm"
-            [icon]="replay"
-            (click)="reloadGrid()">Reload</button>
-        </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ ratio: ratio(), lazy: lazy() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="lazy">Lazy</ruby-switch>
           <label class="ctrl">Ratio <ruby-select
             [options]="ratioOptions"
@@ -77,12 +81,14 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
             (valueChange)="ratio.set($event ?? '7/5')"
             aria-label="Ratio" /></label>
         </div>
-        <ruby-image
-          class="demo"
-          src="sig/cover-3.jpg"
-          alt="Snow peak at dusk"
-          [ratio]="ratio()"
-          [lazy]="lazy()" />
+        <ng-container *rubyLazy>
+          <ruby-image
+            class="demo"
+            src="sig/cover-3.jpg"
+            alt="Snow peak at dusk"
+            [ratio]="ratio()"
+            [lazy]="lazy()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

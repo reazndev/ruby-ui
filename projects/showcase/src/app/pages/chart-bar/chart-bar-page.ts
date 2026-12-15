@@ -25,74 +25,86 @@ const SPEND = [412, 268, 97, 74, 21];
       </sc-section>
 
       <sc-section title="Ranked bars">
-        <ruby-card class="card">
-          <span class="title">Spend by model</span>
-          <ruby-bar-chart
-            orientation="horizontal"
-            [labels]="models"
-            [series]="spend"
-            [format]="eur"
-            style="--chart-h: 200px"
-            aria-label="Spend by model" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card">
+            <span class="title">Spend by model</span>
+            <ruby-bar-chart
+              orientation="horizontal"
+              [labels]="models"
+              [series]="spend"
+              [format]="eur"
+              style="--chart-h: 200px"
+              aria-label="Spend by model" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Focused bar">
-        <ruby-card class="card">
-          <span class="title">Spend by model</span>
-          <ruby-bar-chart
-            orientation="horizontal"
-            [labels]="models"
-            [series]="spend"
-            [focus]="models.length - 1"
-            [format]="eur"
-            style="--chart-h: 200px"
-            aria-label="Spend by model" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card">
+            <span class="title">Spend by model</span>
+            <ruby-bar-chart
+              orientation="horizontal"
+              [labels]="models"
+              [series]="spend"
+              [focus]="models.length - 1"
+              [format]="eur"
+              style="--chart-h: 200px"
+              aria-label="Spend by model" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Grouped">
-        <ruby-card class="card">
-          <span class="title">Sessions by client</span>
-          <ruby-bar-chart [labels]="weekdays" [series]="byClient" aria-label="Sessions per weekday by client" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card">
+            <span class="title">Sessions by client</span>
+            <ruby-bar-chart [labels]="weekdays" [series]="byClient" aria-label="Sessions per weekday by client" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Stacked">
-        <ruby-card class="card">
-          <span class="title">Sessions by client</span>
-          <ruby-bar-chart
-            layout="stacked"
-            [labels]="weekdays"
-            [series]="byClient"
-            aria-label="Sessions per weekday by client, stacked" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card">
+            <span class="title">Sessions by client</span>
+            <ruby-bar-chart
+              layout="stacked"
+              [labels]="weekdays"
+              [series]="byClient"
+              aria-label="Sessions per weekday by client, stacked" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Stacked and horizontal">
-        <ruby-card class="card">
-          <span class="title">Spend by model and month</span>
-          <ruby-bar-chart
-            layout="stacked"
-            orientation="horizontal"
-            [labels]="models"
-            [series]="spendByMonth"
-            [format]="eur"
-            style="--chart-h: 220px"
-            aria-label="Spend by model and month" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card">
+            <span class="title">Spend by model and month</span>
+            <ruby-bar-chart
+              layout="stacked"
+              orientation="horizontal"
+              [labels]="models"
+              [series]="spendByMonth"
+              [format]="eur"
+              style="--chart-h: 220px"
+              aria-label="Spend by model and month" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Mini">
-        <ruby-bar-chart
-          mini
-          [labels]="weekdays"
-          [series]="sessions"
-          aria-label="Sessions trend" />
+        <ng-container *rubyLazy>
+          <ruby-bar-chart
+            mini
+            [labels]="weekdays"
+            [series]="sessions"
+            aria-label="Sessions trend" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), layout: layout(), state: state(), mini: mini() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Orientation <ruby-select
             [options]="orientationOptions"
             [value]="orientation()"
@@ -110,17 +122,19 @@ const SPEND = [412, 268, 97, 74, 21];
             aria-label="State" /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
-        <ruby-card class="card">
-          <span class="title">Sessions by client</span>
-          <ruby-bar-chart
-            [orientation]="orientation()"
-            [layout]="layout()"
-            [state]="state()"
-            [mini]="mini()"
-            [labels]="weekdays"
-            [series]="byClient"
-            aria-label="Sessions per weekday by client" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="card">
+            <span class="title">Sessions by client</span>
+            <ruby-bar-chart
+              [orientation]="orientation()"
+              [layout]="layout()"
+              [state]="state()"
+              [mini]="mini()"
+              [labels]="weekdays"
+              [series]="byClient"
+              aria-label="Sessions per weekday by client" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -20,28 +20,34 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Read only and disabled">
-        <div class="col">
-          <ruby-rating [value]="4" readonly aria-label="Average rating" />
-          <ruby-rating [value]="2" disabled aria-label="Locked rating" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-rating [value]="4" readonly aria-label="Average rating" />
+            <ruby-rating [value]="2" disabled aria-label="Locked rating" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Custom count">
-        <div class="col">
-          <ruby-rating [value]="2" count="3" aria-label="Rating out of three" />
-          <ruby-rating [value]="7" count="10" aria-label="Rating out of ten" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-rating [value]="2" count="3" aria-label="Rating out of three" />
+            <ruby-rating [value]="7" count="10" aria-label="Rating out of ten" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
-        <div class="col">
-          <ruby-rating count="6" [formControl]="effort" aria-label="Effort" />
-          <sc-readout [value]="value()" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-rating count="6" [formControl]="effort" aria-label="Effort" />
+            <sc-readout [value]="value()" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ score: score(), count: count(), readonly: readonly(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Count <ruby-select
             [options]="countOptions"
             [value]="count()"
@@ -50,12 +56,14 @@ import { ScReadout } from '../choice-shared/readout';
           <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-rating
-          [(value)]="score"
-          [count]="count()"
-          [readonly]="readonly()"
-          [disabled]="disabled()"
-          aria-label="Rating" />
+        <ng-container *rubyLazy>
+          <ruby-rating
+            [(value)]="score"
+            [count]="count()"
+            [readonly]="readonly()"
+            [disabled]="disabled()"
+            aria-label="Rating" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

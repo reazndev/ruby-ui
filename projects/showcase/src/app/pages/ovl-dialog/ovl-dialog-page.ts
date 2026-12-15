@@ -28,56 +28,68 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       </sc-section>
 
       <sc-section title="Open from code">
-        <button rubyButton variant="ghost" (click)="openFromCode()">Open from code</button>
+        <ng-container *rubyLazy>
+          <button rubyButton variant="ghost" (click)="openFromCode()">Open from code</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long content">
-        <button rubyButton variant="ghost" [rubyDialogTrigger]="longDialog">Release notes</button>
+        <ng-container *rubyLazy>
+          <button rubyButton variant="ghost" [rubyDialogTrigger]="longDialog">Release notes</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Outside click stays open">
-        <button
-          rubyButton
-          variant="ghost"
-          [rubyDialogTrigger]="dialog"
-          [rubyDialogTriggerCloseOnOutsideClick]="false">Rename</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            variant="ghost"
+            [rubyDialogTrigger]="dialog"
+            [rubyDialogTriggerCloseOnOutsideClick]="false">Rename</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Alert dialog">
-        <div class="row">
-          <button
-            rubyButton
-            variant="danger"
-            [icon]="trash"
-            [rubyDialogTrigger]="confirm"
-            [rubyDialogTriggerCloseOnOutsideClick]="false">Delete project</button>
-          <button rubyButton variant="ghost" (click)="openAlert()">From code</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            <button
+              rubyButton
+              variant="danger"
+              [icon]="trash"
+              [rubyDialogTrigger]="confirm"
+              [rubyDialogTriggerCloseOnOutsideClick]="false">Delete project</button>
+            <button rubyButton variant="ghost" (click)="openAlert()">From code</button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Neutral alert dialog">
-        <button
-          rubyButton
-          variant="ghost"
-          [rubyDialogTrigger]="discard"
-          [rubyDialogTriggerCloseOnOutsideClick]="false">Discard draft</button>
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            variant="ghost"
+            [rubyDialogTrigger]="discard"
+            [rubyDialogTriggerCloseOnOutsideClick]="false">Discard draft</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ closeOnOutside: closeOnOutside() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="closeOnOutside">Outside click closes</ruby-switch>
         </div>
-        <button rubyButton [rubyDialogTrigger]="playDialog" [rubyDialogTriggerCloseOnOutsideClick]="closeOnOutside()">Rename</button>
-        <ng-template #playDialog>
-          <ruby-dialog>
-            <h2 rubyDialogTitle>Rename project</h2>
-            <p rubyDialogDescription>The new name lasts until you leave this example.</p>
-            <footer rubyDialogActions>
-              <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
-              <button rubyButton variant="primary" rubyDialogClose>Save</button>
-            </footer>
-          </ruby-dialog>
-        </ng-template>
+        <ng-container *rubyLazy>
+          <button rubyButton [rubyDialogTrigger]="playDialog" [rubyDialogTriggerCloseOnOutsideClick]="closeOnOutside()">Rename</button>
+          <ng-template #playDialog>
+            <ruby-dialog>
+              <h2 rubyDialogTitle>Rename project</h2>
+              <p rubyDialogDescription>The new name lasts until you leave this example.</p>
+              <footer rubyDialogActions>
+                <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
+                <button rubyButton variant="primary" rubyDialogClose>Save</button>
+              </footer>
+            </ruby-dialog>
+          </ng-template>
+        </ng-container>
       </sc-section>
     </sc-page>
 

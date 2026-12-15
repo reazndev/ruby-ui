@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { copyText, INSTALL, STYLES } from './doc-content';
+import { Location } from '@angular/common';
+import { TestBed } from '@angular/core/testing';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DocContent, copyText, INSTALL, STYLES } from './doc-content';
 
 describe('Copy for AI', () => {
   it('includes all the matching guides and both example files without generation metadata', () => {
@@ -43,5 +47,43 @@ describe('Copy for AI', () => {
     expect(text).toContain(INSTALL);
     expect(text).toContain(STYLES);
     expect(text).not.toContain('example.ts');
+  });
+});
+
+describe('DocContent index lifetime', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('loads on first use and keeps the index when crossing a page without examples', async () => {
+    const events = new Subject<NavigationEnd>();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: Router, useValue: { events } },
+        { provide: Location, useValue: { path: () => '/installation' } },
+      ],
+    });
+    const table = { examples: {} };
+    const index = { table, button: { examples: {} } };
+    const fetchIndex = vi.fn(async () => ({ ok: true, json: async () => index }));
+    vi.stubGlobal('fetch', fetchIndex);
+    const docs = TestBed.inject(DocContent);
+    const visit = (url: string) => {
+      events.next(new NavigationEnd(1, url, url));
+      TestBed.tick();
+    };
+    TestBed.tick();
+    expect(fetchIndex).not.toHaveBeenCalled();
+    visit('/table');
+    await vi.waitFor(() => expect(docs.doc()).toBe(table));
+    for (const landing of ['/installation', '/changelog', '/']) {
+      visit(landing);
+      expect(docs.doc()).toBeUndefined();
+      expect(docs.reference.value()).toBe(index);
+      visit('/table');
+      expect(docs.doc()).toBe(table);
+      expect(docs.reference.isLoading()).toBe(false);
+    }
+    visit('/button');
+    expect(docs.doc()).toBe(index.button);
+    expect(fetchIndex).toHaveBeenCalledTimes(1);
   });
 });

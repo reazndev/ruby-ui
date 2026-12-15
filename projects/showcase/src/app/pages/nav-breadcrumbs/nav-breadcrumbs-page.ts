@@ -16,24 +16,32 @@ const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
         <ruby-breadcrumbs [items]="trail" />
       </sc-section>
       <sc-section title="Short trail">
-        <ruby-breadcrumbs [items]="short" />
+        <ng-container *rubyLazy>
+          <ruby-breadcrumbs [items]="short" />
+        </ng-container>
       </sc-section>
       <sc-section title="Folded into a menu">
-        <ruby-breadcrumbs [items]="trail" [max]="3" />
+        <ng-container *rubyLazy>
+          <ruby-breadcrumbs [items]="trail" [max]="3" />
+        </ng-container>
       </sc-section>
       <sc-section title="Folded to two">
-        <ruby-breadcrumbs [items]="trail" [max]="2" />
+        <ng-container *rubyLazy>
+          <ruby-breadcrumbs [items]="trail" [max]="2" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ max: max() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Max <ruby-select
             [options]="maxOptions"
             [value]="max()"
             (valueChange)="max.set($event ?? 4)"
             aria-label="Max" /></label>
         </div>
-        <ruby-breadcrumbs [items]="trail" [max]="max()" />
+        <ng-container *rubyLazy>
+          <ruby-breadcrumbs [items]="trail" [max]="max()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

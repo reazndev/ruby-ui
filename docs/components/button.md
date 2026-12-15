@@ -101,6 +101,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
   On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
   and shifts the light to the lower rim.
   The label and spinner both enter from below and exit through the top. At Instant they swap in place.
+  The spinner is added the first time a button loads, so idle buttons carry no spinner.
 
 ## Restyling
 

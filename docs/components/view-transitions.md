@@ -4,16 +4,22 @@ group: Effects
 classes: [RubyRouteTransition, RubyTransitionName, RubyViewTransitions]
 selectors: [[rubyRouteTransition], [rubyTransitionName]]
 showcase: /view-transitions
-summary: Page transitions for router navigations, with the browser's view transitions; route content slides the way the user travels, or every shared element morphs to its place, as when a list view becomes a grid view
+summary: Animates router navigations, sliding route content the way the user travels, morphing shared elements between pages, or moving every shared element to its place as when a list view becomes a grid view, without delaying ordinary swaps
 layer: none
 related: [instant-nav, layout-transition, morphing-dialog, content-swap, tabs]
 ---
 # View transitions
 
-`withRubyViewTransitions()` runs Angular's router view transitions with the library's motion. Content
-inside a `rubyRouteTransition` region slides in the direction of travel, and elements with the same
+`withRubyViewTransitions()` animates router navigations with the library's motion. Content inside a
+`rubyRouteTransition` region slides in the direction of travel, and elements with the same
 `rubyTransitionName` on both pages morph into each other. A `morph` region moves every shared element
-to its new place instead, and leaves still what stays put. Without a region, the whole page cross-fades.
+to its new place instead, and leaves still what stays put. Without a region, the route content
+cross-fades in place.
+
+The new page is built the moment the router has it. An ordinary swap keeps the old page on screen as
+an inert layer and animates both pages with Web Animations, so the click never waits for the browser
+to capture the old page. Shared-element morphs, `morph` regions and named outlets use the browser's
+view transition.
 
 ## Use it when / not when
 
@@ -97,7 +103,7 @@ provideRouter(routes, withRubyViewTransitions());
 
 | Piece | What it does |
 |---|---|
-| `withRubyViewTransitions()` | Router feature. Replaces `withViewTransitions()`. The first navigation does not animate. |
+| `withRubyViewTransitions()` | Router feature. Replaces `withViewTransitions()`. The first navigation does not animate. It provides the router's `RouteReuseStrategy` (`RubyRouteReuse`), which also runs [keep-alive](instant-nav.md#keep-alive). |
 | `rubyRouteTransition="x" \| "y"` | Marks the element around a `<router-outlet>` whose content swaps. Its content slides along the axis; the rest of the page swaps at once. Default `x`. |
 | `rubyRouteTransition="morph"` | The region's content does not slide. Every `rubyTransitionName` element in it travels to the element with the same key on the new page, one in the same place stays still, and the rest cross-fades in place. |
 | `rubyTransitionName="key"` | A shared element. The element with the same key on the new page morphs from this one's box. |
@@ -153,11 +159,27 @@ the primary region moves. A named outlet with no region around it cross-fades th
   eases over the morph duration.
 - Travel gets a short motion blur along its axis (motion rule 3). An element that stays put does
   not blur, and the page itself never blurs.
-- Instant speed and `prefers-reduced-motion` skip the transition. Browsers without view transitions
-  swap with no animation.
-- The live page stays interactive under the snapshots.
+- Instant speed and `prefers-reduced-motion` swap at once, with no extra work before the new page.
+  The browser's own swipe-back animation also swaps at once.
+- Swaps animate in every browser. Morphs need view transitions; browsers without them swap a morph
+  with no animation.
+- The old page is `inert` while it leaves: no clicks, no focus, hidden from screen readers. The new
+  page is live from its first frame. During a view transition the live page stays interactive under
+  the snapshots.
 
 ## Gotchas
+
+- The old page is destroyed after it has left, in idle time, so its `ngOnDestroy` runs a few hundred
+  milliseconds after the new page's constructor. Don't hand shared state from one page to the next
+  through `ngOnDestroy`; use the router's events.
+- For a slide, the routed component's host must be a block (`:host { display: block }` or flex).
+  An inline host cross-fades but can't move.
+- While the old page leaves, both pages are in the document, so their element ids repeat for a
+  moment. `getElementById` finds the new page's element first.
+- These navigations still use a view transition, because the old page can't stay on screen on its
+  own: a shared-element morph, a page with child routes leaving, and a route that stays and only
+  changes its params (`/projects/a` to `/projects/b`). With another `RouteReuseStrategy` provided
+  after it, every navigation uses one.
 
 - Names are set only during a transition, so keys may repeat across pages. Within one page, each key
   must be unique, or the browser skips the transition.

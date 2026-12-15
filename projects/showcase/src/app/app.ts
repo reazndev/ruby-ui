@@ -287,7 +287,7 @@ export class App {
   protected readonly home = computed(() => this.current() === '');
   protected readonly family = computed(() => FAMILY_BY_PATH.get(this.current().split('/')[0]));
   protected readonly showBar = computed(() =>
-    this.narrow() || this.docs.canCopy() || this.docs.reference.isLoading() || (this.family()?.demos.length ?? 0) > 1,
+    this.narrow() || this.docs.canCopy() || (this.docs.needsReference() && this.docs.reference.isLoading()) || (this.family()?.demos.length ?? 0) > 1,
   );
   protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
 

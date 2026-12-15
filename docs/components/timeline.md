@@ -109,4 +109,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   `toISOString()` and the relative pipe.
 - Without `icon`, the marker is an empty badge or dot. Use `look="rail"` for a list with no icons.
 - `loading` shows sample rows only while there are no items. Once items exist, the bones cover them.
-- `step` is in milliseconds at the default speed and scales with the global speed.
+- `step` is in milliseconds at the default speed and scales with the global speed. You can bind it
+  along with `[loading]` when importing Timeline from `@reazndev/ruby-ui/data`.

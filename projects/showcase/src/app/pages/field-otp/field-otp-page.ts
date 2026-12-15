@@ -26,19 +26,23 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
       </sc-section>
 
       <sc-section title="Four letters">
-        <ruby-otp
-          [length]="4"
-          pattern="[A-Za-z0-9]"
-          placeholder="·"
-          aria-label="Room code" />
+        <ng-container *rubyLazy>
+          <ruby-otp
+            [length]="4"
+            pattern="[A-Za-z0-9]"
+            placeholder="·"
+            aria-label="Room code" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-otp value="12" disabled aria-label="Disabled code" />
+        <ng-container *rubyLazy>
+          <ruby-otp value="12" disabled aria-label="Disabled code" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ length: length(), group: group(), invalid: invalid(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Length <ruby-select
             [options]="lengthOptions"
             [value]="length()"
@@ -52,12 +56,14 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
           <ruby-switch [(checked)]="invalid">Invalid</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-otp
-          [(value)]="code"
-          [length]="length()"
-          [group]="group()"
-          [invalid]="invalid()"
-          [disabled]="disabled()" />
+        <ng-container *rubyLazy>
+          <ruby-otp
+            [(value)]="code"
+            [length]="length()"
+            [group]="group()"
+            [invalid]="invalid()"
+            [disabled]="disabled()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,
