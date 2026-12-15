@@ -15,7 +15,7 @@ describe('Homepage', () => {
     const browse = new BrowseState();
     browse.choose('Showpieces');
     const examples = browse.pages();
-    expect(examples.some((page) => page.path === 'dashboard')).toBe(true);
+    expect(examples.some((page) => page.path === 'auth')).toBe(true);
     browse.query.set('multi-select');
     expect(browse.active()).toBeNull();
     expect(browse.pages().map((page) => page.path)).toEqual(['multi-select']);
