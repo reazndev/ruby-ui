@@ -150,8 +150,8 @@ export interface RubyMorphLayerConfig {
 }
 
 /**
- * A trigger that grows into a surface and folds back into it: the shared choreography of the
- * morphing popover and dialog. `open` true portals the layer, measures the trigger and the open
+ * A trigger that grows into a surface and folds back into it: the choreography of the morphing
+ * dialog. `open` true portals the layer, measures the trigger and the open
  * surface, and springs the surface from one box to the other (`injectMorph`); `data-on` goes on the
  * root once the surface has room, so content can fade in with CSS. `open` false takes the content
  * away first, then folds the surface back into the trigger where it is now, removes the layer and

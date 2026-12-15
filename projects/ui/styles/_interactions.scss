@@ -55,8 +55,7 @@ $push-transition: scale var(--t-move) var(--ease-out);
   &.ruby-interactive#{$press} { scale: var(--push-surface); }
 }
 
-// Controls that never push: a label over a separate thumb, dock icons that magnify, strips that
-// share an edge. They answer hover and press with paint only.
+// Controls that never push: a label over a separate thumb, strips that share an edge. They answer hover and press with paint only.
 @mixin still {
   &.ruby-interactive { will-change: auto; }
   &.ruby-interactive:is(#{$hover}, #{$press}) { scale: none; }

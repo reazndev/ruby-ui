@@ -6,7 +6,7 @@ selectors: [ruby-morph-dialog]
 showcase: /morphing-dialog
 summary: A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations
 layer: −1 card, +1 dialog
-related: [morphing-popover, dialog-and-alert-dialog, lightbox]
+related: [dialog-and-alert-dialog, lightbox]
 ---
 
 # Morphing dialog
@@ -19,7 +19,7 @@ travel to their places in the dialog while the page blurs behind it.
 - A gallery, project or album card where the detail view should feel continuous with the card.
 - Not for a confirmation or form: use [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
 - Not for a bare image zoom with no text: [lightbox](lightbox.md).
-- Not for a small anchored card: [morphing-popover](morphing-popover.md).
+- Not for a small anchored card: [popover](popover.md).
 
 ## Quick start
 

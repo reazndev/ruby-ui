@@ -6,7 +6,7 @@ selectors: [[rubyCursor], ruby-cursor-layer, ruby-cursor-trail]
 showcase: /cursor
 summary: A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI
 layer: none
-related: [preloaders, dock]
+related: [preloaders]
 ---
 
 # Cursor

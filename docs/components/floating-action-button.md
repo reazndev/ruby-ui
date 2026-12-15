@@ -6,7 +6,7 @@ selectors: [button[rubyFab]]
 showcase: /floating-action-button
 summary: A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
 layer: +1 ruby cap with the float shadow
-related: [button, icon-button, dock]
+related: [button, icon-button]
 ---
 
 # Floating action button
