@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "surface": {
+    "id": "afa36e6",
+    "date": "2026-12-15",
+    "title": "Soften the bottom highlight on recessed surfaces"
+  },
   "otp-input": {
     "id": "fec3e65",
     "date": "2026-12-15",
@@ -444,11 +449,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "stack": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "surface": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
