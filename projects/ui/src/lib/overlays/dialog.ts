@@ -27,6 +27,7 @@ import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/moti
 import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { cancelAnimations } from '../foundations/dom';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
@@ -142,7 +143,7 @@ export class RubyDialog {
     });
     inject(DestroyRef).onDestroy(() => {
       exit.disconnect();
-      this.morphing.forEach((a) => a.cancel());
+      cancelAnimations(this.morphing);
       scrim.remove();
     });
   }
