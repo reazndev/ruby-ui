@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { g2Rect } from './g2';
+import { listen } from '../../foundations/dom';
 
 type CursorState = 'idle' | 'hover' | 'label' | 'caret';
 
@@ -86,7 +87,7 @@ export class RubyCursor {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const on = <K extends keyof HTMLElementEventMap>(name: K, fn: (e: HTMLElementEventMap[K]) => void) =>
-        this.region.addEventListener(name, fn as EventListener, { passive: true });
+        listen(this.region, name, fn, { passive: true, destroyRef });
       on('pointerenter', (e) => this.enter(e));
       on('pointermove', (e) => this.move(e));
       on('pointerleave', () => this.hide());
