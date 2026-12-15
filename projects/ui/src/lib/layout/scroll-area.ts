@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { RubyProgressiveBlur } from '../effects/progressive-blur';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { listen } from '../foundations/dom';
 import { RubyScrollFade } from './scroll-fade';
 
 /**
@@ -92,19 +93,16 @@ export class RubyScrollArea {
           schedule();
           this.wake();
         };
-        vp.addEventListener('scroll', onScroll, { passive: true });
-        const onWheel = (e: WheelEvent) => this.wheel(e);
-        vp.addEventListener('wheel', onWheel, { passive: false });
+        listen(vp, 'scroll', onScroll, { passive: true, destroyRef });
+        listen<WheelEvent>(vp, 'wheel', (e) => this.wheel(e), { passive: false, destroyRef });
         // The first delivery measures before the first paint, after the browser's own layout.
         const observed = [vp, ...vp.children];
         observed.forEach((el) => rubySizes.observe(el, this.measure));
         const mutations = new MutationObserver(schedule);
         mutations.observe(vp, { childList: true, subtree: true });
         const thumb = this.thumb().nativeElement;
-        thumb.addEventListener('pointerdown', (e) => this.drag(e));
+        listen<PointerEvent>(thumb, 'pointerdown', (e) => this.drag(e), { destroyRef });
         destroyRef.onDestroy(() => {
-          vp.removeEventListener('scroll', onScroll);
-          vp.removeEventListener('wheel', onWheel);
           observed.forEach((el) => rubySizes.unobserve(el, this.measure));
           mutations.disconnect();
           rubySizes.cancel(this.measure);
