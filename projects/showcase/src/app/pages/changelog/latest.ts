@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "147aa0f",
+    "date": "2026-12-15",
+    "title": "Nest sidebar sections"
+  },
   "carousel": {
     "id": "8e0cb59",
     "date": "2026-12-13",
@@ -72,11 +77,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "c79d461",
     "date": "2026-12-13",
     "title": "Center code file names on their lowercase letters"
-  },
-  "sidebar": {
-    "id": "73e9f31",
-    "date": "2026-12-13",
-    "title": "Scroll the sidebar's main panel inside a still frame"
   },
   "scroll-area": {
     "id": "73e9f31",
@@ -628,17 +628,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Add a playground to the Collapsible docs"
   },
-  "landing": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "tree": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "inbox": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
