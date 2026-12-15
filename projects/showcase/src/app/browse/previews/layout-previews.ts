@@ -191,7 +191,7 @@ export class ScrollAreaPreview {
 }
 
 const RATIOS = ['7/5', '1', '16/9', '3/4'];
-const PHOTOS = ['demo/pixel-dunes.jpg', 'demo/pixel-orbs.jpg', 'demo/pixel-ring.jpg'];
+const PHOTOS = ['media/wide-1.jpg', 'media/hills-after.jpg', 'sig/cover-3.jpg'];
 
 /** The frame resizes to each ratio without stretching its corners; the last adds a notched action. */
 @Component({

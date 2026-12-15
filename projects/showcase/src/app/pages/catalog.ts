@@ -13,6 +13,8 @@ function collectionOf({ group }: ShowcasePage) {
       return group;
     case 'Icons':
       return 'Foundations';
+    case 'Blocks':
+      return 'Showpieces';
     case 'Effects':
     case 'Pixel effects':
       return 'Experimental';

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAccordionImports, RubyAccordionLook } from '@reazndev/ruby-ui/display';
+import { RubyAccordionBodyAlign, RubyAccordionImports, RubyAccordionLook } from '@reazndev/ruby-ui/display';
 import {
   rubyBell,
   rubyCalendar,
@@ -57,13 +57,6 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
         </ruby-accordion>
       </sc-section>
 
-      <sc-section title="Use the compact look" description="Compact rows fit longer lists in a smaller space.">
-        <ruby-accordion look="compact" value="billing">
-          <ruby-accordion-item value="billing" title="Billing address">Change the address before your order ships.</ruby-accordion-item>
-          <ruby-accordion-item value="payment" title="Payment methods">Update your card in account settings.</ruby-accordion-item>
-          <ruby-accordion-item value="receipt" title="Receipts">Download a receipt from your order history.</ruby-accordion-item>
-        </ruby-accordion>
-      </sc-section>
 
       <sc-section title="Add an icon to every item" description="Icons help readers scan a short list of distinct topics.">
         <ruby-accordion>
@@ -81,7 +74,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
         </ruby-accordion>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), type: type(), disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ look: look(), type: type(), bodyAlign: bodyAlign(), disabled: disabled() }">
         <div class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
@@ -93,12 +86,22 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             [value]="type()"
             (valueChange)="type.set($event ?? 'single')"
             aria-label="Type" /></label>
+          <label class="ctrl">Body align <ruby-select
+            [options]="bodyAlignOptions"
+            [value]="bodyAlign()"
+            (valueChange)="bodyAlign.set($event ?? 'start')"
+            aria-label="Body align" /></label>
+          <ruby-switch [(checked)]="icons">Icons</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-accordion [look]="look()" [type]="type()" [disabled]="disabled()">
-          <ruby-accordion-item value="schedule" title="Schedule">Timelines, reminders and conflict checks.</ruby-accordion-item>
-          <ruby-accordion-item value="payments" title="Payments">Cards, invoices and refunds in one place.</ruby-accordion-item>
-          <ruby-accordion-item value="alerts" title="Alerts">Choose what pings you and when.</ruby-accordion-item>
+        <ruby-accordion
+          [look]="look()"
+          [type]="type()"
+          [bodyAlign]="bodyAlign()"
+          [disabled]="disabled()">
+          <ruby-accordion-item value="schedule" title="Schedule" [icon]="icons() ? calendar : undefined">Timelines, reminders and conflict checks.</ruby-accordion-item>
+          <ruby-accordion-item value="payments" title="Payments" [icon]="icons() ? creditCard : undefined">Cards, invoices and refunds in one place.</ruby-accordion-item>
+          <ruby-accordion-item value="alerts" title="Alerts" [icon]="icons() ? bell : undefined">Choose what pings you and when.</ruby-accordion-item>
         </ruby-accordion>
       </sc-section>
     </sc-page>
@@ -114,7 +117,10 @@ export class DispAccordionPage {
   protected readonly bell = rubyBell;
   protected readonly look = signal<RubyAccordionLook>('stack');
   protected readonly type = signal<'single' | 'multiple'>('single');
+  protected readonly bodyAlign = signal<RubyAccordionBodyAlign>('start');
+  protected readonly icons = signal(false);
   protected readonly disabled = signal(false);
-  protected readonly lookOptions = pickOptions<RubyAccordionLook>(['stack', 'tray', 'compact']);
+  protected readonly lookOptions = pickOptions<RubyAccordionLook>(['stack', 'tray']);
+  protected readonly bodyAlignOptions = pickOptions<RubyAccordionBodyAlign>(['start', 'title']);
   protected readonly typeOptions = pickOptions<'single' | 'multiple'>(['single', 'multiple']);
 }

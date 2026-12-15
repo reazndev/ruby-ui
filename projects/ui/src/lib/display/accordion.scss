@@ -26,14 +26,6 @@
     --tray-pad: 5px;
     --r-item: calc(var(--ruby-accordion-radius, var(--r-card)) - var(--tray-pad));
   }
-
-  &[data-look='compact'] {
-    --split-gap: var(--ruby-accordion-gap, 6px);
-    --r-item: var(--ruby-accordion-radius, 14px);
-    --inset: 3px;
-    --row-h: var(--ruby-accordion-row-height, #{tokens.dense(38px)});
-    --title: var(--ruby-accordion-font-size, 14px);
-  }
 }
 
 .ruby-accordion-stack {
@@ -119,7 +111,7 @@
   .ruby-accordion-trigger[data-hot]:not([data-disabled]) & {
     color: var(--fg-2);
   }
-  .ruby-accordion:not([data-look='compact']) .ruby-accordion-item[data-open] & {
+  .ruby-accordion-item[data-open] & {
     rotate: 180deg;
   }
 }
@@ -133,14 +125,15 @@
 }
 
 .ruby-accordion-body {
-  // Lines up with the title: inset, trigger padding, icon, gap.
-  padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px + var(--lead-w) + 10px);
+  // Starts at the row's left edge (inset plus trigger padding), under the icon if there is one.
+  padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px);
   color: var(--fg-2);
   font-size: 13px;
   line-height: 1.5;
 
-  [data-look='compact'] & {
-    padding-bottom: 11px;
+  // bodyAlign="title": past the icon and its gap, so the body lines up with the title text.
+  [data-body-align='title'] .ruby-accordion-item:has(.ruby-accordion-lead) & {
+    padding-left: calc(var(--inset) + 12px + var(--lead-w) + 10px);
   }
 }
 

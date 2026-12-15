@@ -73,16 +73,17 @@ const lightWell = (top, bot, bg, inset, edge) => {
   const w = wells(inset, edge);
   return { '--n1-top': top, '--n1-bot': bot, '--n1-inset': w.inset, '--n1-drop': `drop-shadow(0 1px 0 ${edge})`, '--l-n1-bg': bg, '--l-n1': w.l };
 };
+const darkWellEdge = white(.02);
 const darkWell = (top, bot, bg, inset) => ({
-  '--n1-top': top, '--n1-bot': bot, '--n1-inset': `${black(inset)}`, '--n1-drop': `drop-shadow(0 1px 0 ${white(.055)})`, '--l-n1-bg': bg,
-  '--l-n1': [`inset 0 1px 0 0 ${black(inset * .6)}`, `inset 0 1px 2px 0 ${black(inset * .6)}`, `inset 0 0 0 1px var(--n1-ring)`, `0 1px 0 0 ${white(.06)}`, off, off],
+  '--n1-top': top, '--n1-bot': bot, '--n1-inset': `${black(inset)}`, '--n1-drop': `drop-shadow(0 1px 0 ${darkWellEdge})`, '--l-n1-bg': bg,
+  '--l-n1': [`inset 0 1px 0 0 ${black(inset * .6)}`, `inset 0 1px 2px 0 ${black(inset * .6)}`, `inset 0 0 0 1px var(--n1-ring)`, `0 1px 0 0 ${darkWellEdge}`, off, off],
 });
 const CONTEXTS = {
   light: {
-    ground: lightWell('#e7e4df', '#e9e6e1', '#e8e5e0', .05, white(.6)),
-    deep: lightWell('#e0ddd7', '#e2dfda', '#e1ded8', .08, white(.5)),
-    raised: lightWell('#f2efea', '#f4f1ed', '#f3f0eb', .05, white(.9)),
-    'raised-deep': lightWell('#eae7e2', '#ece9e4', '#ebe8e3', .07, white(.8)),
+    ground: lightWell('#e7e4df', '#e9e6e1', '#e8e5e0', .05, white(.24)),
+    deep: lightWell('#e0ddd7', '#e2dfda', '#e1ded8', .08, white(.2)),
+    raised: lightWell('#f2efea', '#f4f1ed', '#f3f0eb', .05, white(.36)),
+    'raised-deep': lightWell('#eae7e2', '#ece9e4', '#ebe8e3', .07, white(.32)),
   },
   dark: {
     ground: darkWell('#131210', '#151412', '#141311', .5),

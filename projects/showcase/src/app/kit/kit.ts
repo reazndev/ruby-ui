@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  booleanAttribute,
   computed,
   contentChildren,
   effect,
@@ -40,7 +41,7 @@ function sectionId(title: string): string {
 @Component({
   selector: 'sc-page',
   // The title input would otherwise stay as a native title attribute: a tooltip over the whole page.
-  host: { '[attr.title]': 'null', '[style.--toc-space.px]': 'tocSpace()' },
+  host: { '[attr.title]': 'null', '[style.--toc-space.px]': 'tocSpace()', '[class.expand]': 'expand()' },
   imports: [ScDocApi, RubyToc, ScPageChanges],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -70,6 +71,12 @@ function sectionId(title: string): string {
   `,
   styles: `
     :host { position: relative; display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
+    /* Grows the column into the empty space on its left; the right edge and the margin column stay put. */
+    :host(.expand) {
+      --expand-extra: clamp(0px, (100cqi - var(--doc-width)) / 2 - var(--margin-gap), 360px);
+      max-width: calc(var(--doc-width) + var(--expand-extra));
+      margin-inline: max(0px, (100cqi - var(--doc-width)) / 2 - var(--expand-extra)) auto;
+    }
     /*
      * The margin beside the column. The TOC sticks at --margin-top, where its first label lines up
      * with the title's cap height; playground controls (ScSection .aside) stick --toc-space below it.
@@ -97,6 +104,8 @@ function sectionId(title: string): string {
 export class ScPage {
   readonly title = input.required<string>();
   readonly lede = input<string>();
+  /** For pages whose demos are whole app screens: the column takes the free space on its left. */
+  readonly expand = input(false, { transform: booleanAttribute });
   protected readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
   private readonly content = inject(DocContent);
   readonly reference = this.content.reference;

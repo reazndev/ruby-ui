@@ -46,10 +46,10 @@ const MODES: { mode: PixelFxMode; cell: number }[] = [
   imports: [RubyPixelFx],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<figure [rubyPixelFx]="fx().mode" [cell]="fx().cell" [pointer]="false"><img
-  src="demo/pixel-ring.jpg"
+  src="sig/cover-3.jpg"
   alt=""
-  width="800"
-  height="800" /></figure>`,
+  width="720"
+  height="900" /></figure>`,
   styles: BLEED,
 })
 export class ShaderPreview {

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyAppearanceLook, RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
+import { RubyAppearanceLook, RubyAppearanceSettings, RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-pat-appearance-page',
-  imports: [SC_KIT, RubyAppearanceSettings],
+  imports: [SC_KIT, RubyAppearanceSettings, RubyThemeToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Theme and motion" lede="Changes apply to the whole app at once.">
@@ -15,6 +15,10 @@ import { SC_KIT } from '../../kit/kit';
           </sc-version>
         }
       </sc-versions>
+
+      <sc-section title="Theme toggle">
+        <button rubyThemeToggle></button>
+      </sc-section>
     </sc-page>
   `,
 })

@@ -20,10 +20,10 @@ const PALETTES = [
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyDither>
               <img
-                [src]="demo.ring"
-                alt="A ring around a red sphere"
-                width="800"
-                height="800" />
+                [src]="demo.peak"
+                alt="Snow peak at dusk"
+                width="720"
+                height="900" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -37,8 +37,8 @@ const PALETTES = [
               [palette]="threeTone"
               #bayer="rubyDither">
               <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
                 width="960"
                 height="640" />
             </figure>
@@ -80,7 +80,7 @@ const PALETTES = [
               <ruby-aspect-frame ratio="3/2">
             <figure class="px-media" [rubyDither]="a" trigger="none">
               <img
-                [src]="demo.dunes"
+                [src]="demo.valley"
                 alt=""
                 width="960"
                 height="640" />
@@ -103,7 +103,7 @@ const PALETTES = [
                   trigger="none"
                   [palette]="p.value">
                   <img
-                    [src]="demo.orbs"
+                    [src]="demo.lake"
                     alt=""
                     width="960"
                     height="640" />
@@ -126,7 +126,7 @@ const PALETTES = [
                   trigger="none"
                   [pixel]="size">
                   <img
-                    [src]="demo.orbs"
+                    [src]="demo.lake"
                     alt=""
                     width="960"
                     height="640" />
@@ -147,8 +147,8 @@ const PALETTES = [
               pixel="3"
               [palette]="threeTone">
               <img
-                [src]="demo.dunes"
-                alt="Dunes under a low sun"
+                [src]="demo.valley"
+                alt="Valley in evening light"
                 width="960"
                 height="640" />
             </figure>
@@ -175,8 +175,8 @@ const PALETTES = [
             [trigger]="trigger()"
             [pixel]="pixel()">
             <img
-              [src]="demo.orbs"
-              alt="Three spheres on a floor"
+              [src]="demo.lake"
+              alt="Boat on a glacier lake"
               width="960"
               height="640" />
           </figure>

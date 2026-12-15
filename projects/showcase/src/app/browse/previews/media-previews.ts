@@ -82,7 +82,7 @@ export class PlayerPreview {
   styles: ':host { width: min(100%, 220px); }',
 })
 export class ImagePreview {
-  private readonly photos = ['demo/pixel-ring.jpg', 'demo/pixel-dunes.jpg', 'demo/pixel-orbs.jpg'];
+  private readonly photos = ['sig/cover-3.jpg', 'media/wide-1.jpg', 'media/hills-after.jpg'];
   protected readonly src = signal(this.photos[0]);
 
   constructor() {
@@ -242,9 +242,9 @@ export class MarqueePreview {
   imports: [RubyVideo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-video
-  src="demo/pixel-loop.webm"
-  poster="demo/pixel-ring.jpg"
-  label="Glass ring loop"
+  src="media/fog-loop.webm"
+  poster="media/wide-1.jpg"
+  label="Peaks in drifting fog"
   ratio="16/10" />`,
   styles: `
     :host { width: min(100%, 260px); container-type: inline-size; }

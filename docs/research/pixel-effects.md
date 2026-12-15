@@ -35,5 +35,5 @@ notes the idea we took into the pixel work.
   pointer lens or bulge, a hover wipe through the same cell mask (uploaded as an R8 texture), and
   progressive scroll. A Canvas 2D fallback draws the same looks per cell.
 
-Demo media in `projects/showcase/public/demo/pixel-*` are our own: raytraced and drawn
-procedurally in the browser, and the video was recorded from a canvas with `MediaRecorder`.
+The effects run on the showcase's Unsplash photos (see [demo-photos.md](demo-photos.md)). The
+grass in `public/demo/pixel-grass.jpg` comes from living-ascii (MIT).

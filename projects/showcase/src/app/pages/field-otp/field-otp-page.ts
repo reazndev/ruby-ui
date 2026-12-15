@@ -28,7 +28,6 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
       <sc-section title="Four letters">
         <ruby-otp
           [length]="4"
-          [group]="0"
           pattern="[A-Za-z0-9]"
           placeholder="·"
           aria-label="Room code" />

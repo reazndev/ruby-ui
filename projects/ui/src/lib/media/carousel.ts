@@ -139,7 +139,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           }
         </div>
       } @else {
-        <span class="ruby-carousel-count"><ruby-sliding-number [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
+        <span class="ruby-carousel-count"><ruby-sliding-number centered [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
       }
       <button
         rubyIconButton

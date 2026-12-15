@@ -31,8 +31,8 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 
 ```html
 <ruby-carousel label="Projects" [(index)]="i">
-  <ruby-image rubySlide src="a.jpg" alt="Dunes" ratio="4/5" />
-  <ruby-image rubySlide src="b.jpg" alt="Orbs" ratio="4/5" />
+  <ruby-image rubySlide src="a.jpg" alt="Dolomite ridge" ratio="4/5" />
+  <ruby-image rubySlide src="b.jpg" alt="Peak above the clouds" ratio="4/5" />
 </ruby-carousel>
 ```
 

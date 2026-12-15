@@ -86,7 +86,7 @@ still at Instant.
 ```html
 <!-- Pixelate on hover, no lens -->
 <figure rubyPixelFx="pixelate" cell="14" trigger="hover" [pointer]="false" class="fill">
-  <img src="orbs.jpg" alt="Three spheres on a floor" width="960" height="640" />
+  <img src="lake.jpg" alt="Boat on a glacier lake" width="960" height="640" />
 </figure>
 
 <!-- CRT over a video loop -->
@@ -106,7 +106,7 @@ still at Instant.
 
 <!-- Halftone in the picture's own colors, cleared on scroll -->
 <figure rubyPixelFx color="sampled" cell="8" trigger="scroll" [pointer]="false" class="fill">
-  <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
+  <img src="valley.jpg" alt="Valley in evening light" width="960" height="640" />
 </figure>
 ```
 
