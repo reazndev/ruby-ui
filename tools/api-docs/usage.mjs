@@ -314,6 +314,11 @@ ${menu}`,
   { src: 'sig/cover-1.jpg', alt: 'Coast' },
   { src: 'sig/cover-2.jpg', alt: 'Dunes' }
 ]" />`,
+  'sig-hover-expand-gallery': `<ruby-hover-expand-gallery aria-label="Alpine light" [items]="[
+  { src: 'sig/cover-1.jpg', alt: 'Dolomite ridge at sunrise' },
+  { src: 'sig/cover-2.jpg', alt: 'Peak above the clouds' },
+  { src: 'sig/cover-6.jpg', alt: 'Glacier lake in a valley' }
+]" />`,
   'sig-player': '<ruby-slide-out-player />',
   'sig-roster': `<ruby-roster [people]="[{ name: 'Toni Ruby' }, { name: 'Ivo Park' }]" />`,
 };

@@ -47,6 +47,8 @@ describe('Showcase catalog', () => {
 
   it('keeps task demos and experiments separate from Core', () => {
     expect(FAMILY_BY_PATH.get('hover-roster')?.collection).toBe('Showpieces');
+    expect(FAMILY_BY_PATH.get('hover-expand-gallery')?.collection).toBe('Showpieces');
+    expect(catalogPages('ExpandOnHover')[0]?.page.path).toBe('hover-expand-gallery');
     expect(FAMILY_BY_PATH.get('pricing')?.collection).toBe('Showpieces');
     expect(FAMILY_BY_PATH.get('living-ascii')?.collection).toBe('Experimental');
     expect(FAMILY_BY_PATH.get('icon-button')?.collection).toBe('Core');

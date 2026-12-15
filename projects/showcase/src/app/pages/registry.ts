@@ -193,6 +193,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'settings', variants: ['settings-section', 'save-bar', 'appearance'], title: 'Settings', group: 'Showpieces', load: () => import('./ex-settings/ex-settings-page').then((m) => m.ExSettingsPage) },
   { path: 'inbox', title: 'Inbox', group: 'Showpieces', load: () => import('./ex-inbox/ex-inbox-page').then((m) => m.ExInboxPage) },
   { path: 'hover-roster', title: 'Hover roster', group: 'Showpieces', load: () => import('./sig-roster/sig-roster-page').then((m) => m.SigRosterPage) },
+  { path: 'hover-expand-gallery', title: 'Hover expand gallery', aliases: ['ExpandOnHover', 'Photo strips'], group: 'Showpieces', load: () => import('./sig-hover-expand-gallery/sig-hover-expand-gallery-page').then((m) => m.SigHoverExpandGalleryPage) },
   { path: 'hero', title: 'Hero', group: 'Blocks', load: () => import('./blk-hero/blk-hero-page').then((m) => m.BlkHeroPage) },
   { path: 'project-grid', title: 'Project grid', group: 'Blocks', load: () => import('./blk-projects/blk-projects-page').then((m) => m.BlkProjectsPage) },
   { path: 'pricing', title: 'Pricing', group: 'Blocks', load: () => import('./blk-pricing/blk-pricing-page').then((m) => m.BlkPricingPage) },

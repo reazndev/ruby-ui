@@ -251,6 +251,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
+| Hover expand gallery | `ruby-hover-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`[(active)]: number = 1` | `<ruby-hover-expand-gallery [items]="photos" />` |
 | Preloaders | `ruby-counter-preloader` | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` | `<ruby-counter-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
 | Cursor | `[rubyCursor]`<br>`ruby-cursor-layer`<br>`ruby-cursor-trail` | **RubyCursorTrail**<br>`variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RubyIconData[] = []`<br>`max: number = 8` | `<section rubyCursor>` |
 | Morphing popover | `ruby-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RubyIconData = required`<br>`[(open)]: boolean = false` | `<ruby-morph-popover label="Share" [icon]="rubyShare">…card content…</ruby-morph-popover>` |

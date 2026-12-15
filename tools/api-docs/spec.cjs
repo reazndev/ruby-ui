@@ -169,6 +169,7 @@ module.exports = [
  ['Theme and motion settings', ['RubyAppearanceSettings'], []],
 ]],
 ['Showpieces', [
+ ['Hover expand gallery', ['RubyHoverExpandGallery'], ['hover-roster'], '<ruby-hover-expand-gallery [items]="photos" />'],
  ['Preloaders', ['RubyCounterPreloader'], []],
  ['Cursor', ['RubyCursor', 'RubyCursorLayer', 'RubyCursorTrail'], []],
  ['Morphing popover', ['RubyMorphPopover'], []],
