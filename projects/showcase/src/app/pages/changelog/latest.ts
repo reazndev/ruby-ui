@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "accordion": {
+    "id": "a9fd89d",
+    "date": "2026-12-15",
+    "title": "Remove the compact accordion look"
+  },
   "carousel": {
     "id": "8e0cb59",
     "date": "2026-12-13",
@@ -249,11 +254,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "virtual-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "accordion": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
