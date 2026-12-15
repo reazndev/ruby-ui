@@ -1,21 +1,21 @@
-import { Route, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
-/** A page of the sidebar demos (vertical slide and cross-fade), shown in the demo's own outlet. */
-export interface VtNavPage {
-  /** Route path inside the demo's outlet; empty for the first page. */
-  path: string;
-  label: string;
-  load: Route['loadComponent'];
-}
+/** The sidebar demos' pages (vertical slide and cross-fade), shown in each demo's own outlet. */
+export const VT_PANELS = [
+  { path: '', label: 'Overview' },
+  { path: 'members', label: 'Members' },
+  { path: 'billing', label: 'Billing' },
+] as const;
 
-export const VT_PANELS: VtNavPage[] = [
-  { path: '', label: 'Overview', load: () => import('./screens').then((m) => m.VtOverview) },
-  { path: 'members', label: 'Members', load: () => import('./screens').then((m) => m.VtMembers) },
-  { path: 'billing', label: 'Billing', load: () => import('./screens').then((m) => m.VtBilling) },
-];
+/** Kept apart from VT_PANELS so the docs examples that list the pages carry no lazy imports. */
+const PANEL_SCREENS = {
+  '': () => import('./screens').then((m) => m.VtOverview),
+  members: () => import('./screens').then((m) => m.VtMembers),
+  billing: () => import('./screens').then((m) => m.VtBilling),
+};
 
 /** One route per sidebar page in a demo's own outlet. */
-const panels = (outlet: string): Routes => VT_PANELS.map((page) => ({ path: page.path, outlet, loadComponent: page.load }));
+const panels = (outlet: string): Routes => VT_PANELS.map(({ path }) => ({ path, outlet, loadComponent: PANEL_SCREENS[path] }));
 
 /** The demo app's pages, in tab order: siblings later in the list sit to the right. */
 export const FX_VIEW_TRANSITIONS_ROUTES: Routes = [
