@@ -36,3 +36,14 @@ jobs:
         run: git diff --exit-code -- projects/showcase/public
       - name: Build the showcase
         run: npx ng build showcase
+      - name: Install the screenshot browser
+        run: npx playwright-core install --with-deps chromium
+      - name: Compare example screenshots with the baselines
+        run: npm run visual:check
+      - name: Upload the screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diff
+          path: dist/visual
+          if-no-files-found: ignore
