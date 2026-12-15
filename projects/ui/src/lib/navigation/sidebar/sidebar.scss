@@ -153,6 +153,13 @@
   &[data-closed] ruby-icon { transform: rotate(-90deg); }
 }
 
+// A sub-section: a lighter heading close to its siblings, its items stepped in under it.
+.ruby-side-section[data-sub] {
+  &:not([data-filtered]) ~ & { margin-top: 2px; }
+  > .ruby-side-heading { font-weight: 500; }
+}
+.ruby-sidebar:not([data-collapsed]) .ruby-side-section[data-sub] .ruby-side-item { padding-left: 21px; }
+
 // The height comes from rubyCollapsibleContent, so a fast double click turns the fold around midway.
 .ruby-side-body {
   overflow-clip-margin: 4px;

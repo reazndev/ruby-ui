@@ -91,6 +91,25 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
 
 ## Patterns
 
+### Sub-sections
+
+Put a labelled `ruby-sidebar-section` inside another to split a long section into groups. The
+inner heading is lighter and its items step in under it. Folding the outer section hides the inner
+ones too, and keyboard focus and the active marker skip their items. Search matches both headings.
+
+```html
+<ruby-sidebar-section label="Components">
+  <ruby-sidebar-section label="Actions">
+    <a rubySidebarItem href="/button" label="Button"></a>
+  </ruby-sidebar-section>
+  <ruby-sidebar-section label="Overlays">
+    <a rubySidebarItem href="/dialog" label="Dialog"></a>
+  </ruby-sidebar-section>
+</ruby-sidebar-section>
+```
+
+Keep it to two levels. For deeper trees, use [tree](tree.md).
+
 ### Routing with a scrolling panel
 
 With `scroll="panel"`, add `provideRubyPanelScrolling()` next to `provideRouter`. The router then

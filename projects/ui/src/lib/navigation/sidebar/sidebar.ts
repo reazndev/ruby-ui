@@ -16,6 +16,7 @@ import {
   input,
   linkedSignal,
   model,
+  Signal,
   signal,
   untracked,
   viewChild,
@@ -48,7 +49,7 @@ import { RubyScrollFade } from '../../layout/scroll-fade';
 import { sidebarSearch } from './sidebar-search';
 import { injectRubyLabels } from '../../services/labels';
 
-/** A titled group of items that folds away (ng-primitives collapsible). */
+/** A titled group of items that folds away (ng-primitives collapsible). Nest one inside another for sub-sections. */
 @Component({
   selector: 'ruby-sidebar-section',
   imports: [NgpCollapsibleTrigger, RubyCollapsibleContent, RubyIcon],
@@ -65,6 +66,7 @@ import { injectRubyLabels } from '../../services/labels';
   host: {
     class: 'ruby-side-section',
     '[attr.data-filtered]': 'filtered() ? "" : null',
+    '[attr.data-sub]': 'parent && label() ? "" : null',
   },
 })
 export class RubySidebarSection {
@@ -73,12 +75,17 @@ export class RubySidebarSection {
   readonly open = model(true);
   protected readonly chevron = rubyChevronDown;
   private readonly sidebar = inject(RubySidebar);
+  protected readonly parent = inject(RubySidebarSection, { optional: true, skipSelf: true });
   private readonly items = contentChildren(RubySidebarItem, { descendants: true });
   protected readonly filtered = computed(() => !!this.sidebar.search() && !this.items().some((item) => !item.filtered()));
   // Folding results lasts for this query only. Clearing the search restores the original sections.
   private readonly searchOpen = linkedSignal({ source: this.sidebar.search, computation: () => true });
   /** @internal */
   readonly expanded = computed(() => this.sidebar.search() ? this.searchOpen() : this.open());
+  /** @internal Open, and so is every section around it. */
+  readonly shown: Signal<boolean> = computed(() => this.expanded() && this.parent?.shown() !== false);
+  /** @internal This label and the labels around it, which search matches too. */
+  readonly labels: Signal<string[]> = computed(() => [...(this.parent?.labels() ?? []), ...(this.label() ? [this.label()!] : [])]);
 
   constructor() {
     ngpCollapsible({
@@ -128,12 +135,11 @@ export class RubySidebarItem {
   /** @internal */
   readonly filtered = computed(() => {
     const search = this.sidebar.search();
-    const section = this.section?.label();
-    return !!search && !search(this.label(), this.keywords(), section ? [section] : []);
+    return !!search && !search(this.label(), this.keywords(), this.section?.labels() ?? []);
   });
   /** @internal */
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
-    disabled: computed(() => this.filtered() || this.section?.expanded() === false),
+    disabled: computed(() => this.filtered() || this.section?.shown() === false),
   });
 }
 
