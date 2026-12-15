@@ -28,7 +28,7 @@ import {
 import { NgpPlacement, injectOverlay } from 'ng-primitives/portal';
 import { RubyIndicator } from '../foundations/indicator';
 import { hoverZone } from '../foundations/interactions';
-import { RUBY_BOUNCE, RUBY_DURATION, RUBY_EASE, RubyMotion, RubySpring } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion, RubySpring } from '../foundations/motion/motion';
 import { RubyLayer, RubyShape, RubyShapeAnimator, ShapeKind } from '../foundations/shape';
 import { RubyBreakpoints } from '../services/breakpoints';
 import { RubyIcon } from '../icons/icon';
@@ -277,7 +277,7 @@ abstract class RubyMenuPanel {
     host.setAttribute('data-fused', '');
     host.setAttribute('data-inline', '');
     host.style.setProperty('--menu-inline-width', `${row.offsetWidth}px`);
-    this.room = { row, height: host.offsetHeight, nested: 0, spring: new RubySpring(0, RUBY_BOUNCE.calm), stop: () => {} };
+    this.room = { row, height: host.offsetHeight, nested: 0, spring: new RubySpring(0), stop: () => {} };
     this.slideRoom(1, RUBY_DURATION.enter);
     this.arrival = () => this.arrive(row, 'translateY(-6px)');
     this.arrival();
@@ -350,7 +350,7 @@ abstract class RubyMenuPanel {
     this.parts.push(part);
     const shape = this.surface();
     shape.setVars({ [part.progress]: 0 });
-    shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter, bounce: RUBY_BOUNCE.calm });
+    shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter });
     // Draw the first frame now: the submenu's own paint is already off.
     shape.redraw();
     return part;
@@ -366,7 +366,7 @@ abstract class RubyMenuPanel {
     part.folding = away;
     const shape = this.surface();
     if (!away) {
-      shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter, bounce: RUBY_BOUNCE.calm });
+      shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter });
       return;
     }
     const forget = () => {
