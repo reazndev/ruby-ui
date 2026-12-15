@@ -221,7 +221,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Text scramble | `ruby-text-scramble` | `text: string = required` | `<ruby-text-scramble [text]="title" variant="random" />` |
 | Animate height | `[rubyAnimateHeight]` | – | `<div rubyAnimateHeight>@if (error()) { <p>{{ error() }}</p> }</div>` |
 | Layout transition | `[rubyLayout]` | – | `<li rubyLayout="spring">…</li>` |
-| View transitions | `[rubyRouteTransition]`<br>`[rubyTransitionName]` | **RubyRouteTransition**<br>`rubyRouteTransition: 'x' \| 'y' = 'x'`<br>**RubyTransitionName**<br>`rubyTransitionName: string = required` | `<main rubyRouteTransition><router-outlet /></main>` |
+| View transitions | `[rubyRouteTransition]`<br>`[rubyTransitionName]` | **RubyRouteTransition**<br>`rubyRouteTransition: 'x' \| 'y' \| 'morph' = 'x'`<br>**RubyTransitionName**<br>`rubyTransitionName: string = required` | `<main rubyRouteTransition><router-outlet /></main>` |
 | Content swap | `ruby-content-swap` | `key: unknown = required`<br>`direction: number = 1`<br>`axis: 'x' \| 'y' = 'x'`<br>`distance: string = '12px'` | `<ruby-content-swap [key]="copied()" [direction]="0">` |
 | In view and stagger | `[rubyInView]`<br>`[rubyStagger]` | **RubyStagger**<br>`rubyStaggerStep: number = 50`<br>`rubyStaggerTarget: string = ''` | `<section rubyInView>…</section>` |
 | Tilt, spotlight, magnetic | `[rubyTilt]`<br>`[rubySpotlight]` | **RubyTilt**<br>`rubyTilt: number = 8` | `<div rubyTilt>…</div>` |
