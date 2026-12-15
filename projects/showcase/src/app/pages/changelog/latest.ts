@@ -3,12 +3,32 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "badge": {
-    "id": "ad4d461",
+  "select": {
+    "id": "7ab98d8",
     "date": "2026-12-15",
-    "title": "Centre counts and readouts in their pills"
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "combobox": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
   },
   "multi-select": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "tag-input": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "skeleton": {
+    "id": "7ab98d8",
+    "date": "2026-12-15",
+    "title": "Keep picker lists attached to their field when zoomed in"
+  },
+  "badge": {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
@@ -32,11 +52,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
-  },
-  "select": {
-    "id": "d4a2995",
-    "date": "2026-12-15",
-    "title": "Name a select inside its field with label"
   },
   "appearance": {
     "id": "0179d65",
@@ -94,16 +109,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Choose where pickers and menus open"
   },
   "prompt-composer": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "combobox": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "tag-input": {
     "id": "5f40017",
     "date": "2026-12-13",
     "title": "Choose where pickers and menus open"
@@ -334,11 +339,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "empty-state": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "skeleton": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
