@@ -30,6 +30,7 @@ import { RubyIcon, rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, rubyInbox } f
 import { sampleRows, sampleText } from './placeholder';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
+import { cancelAnimations } from '../foundations/dom';
 
 /** Elements inside a row that handle their own clicks. */
 const ROW_CONTROLS = 'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
@@ -284,7 +285,7 @@ export class RubyTable<T> {
    */
   private glide(before: Map<HTMLElement, DOMRect>): void {
     const rows = [...before.keys()].filter((tr) => tr.isConnected);
-    rows.forEach((tr) => tr.getAnimations().forEach((a) => a.cancel()));
+    rows.forEach((tr) => cancelAnimations(tr));
     const duration = this.motion.ms(RUBY_DURATION.move);
     rows
       .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))
