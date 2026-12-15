@@ -30,8 +30,10 @@
 .ruby-hero-art {
   position: absolute;
   inset: 0;
+  // stylelint-disable color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 45%, #000 100%);
   mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 45%, #000 100%);
+  // stylelint-enable color-no-hex
 
   > * {
     position: absolute;
@@ -57,8 +59,10 @@
 .ruby-hero[data-align='start'] {
   .ruby-hero-inner { justify-items: start; padding-inline: var(--ruby-hero-padding-x, clamp(24px, 6cqi, 64px)); }
   .ruby-hero-art {
+    // stylelint-disable color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
     mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
+    // stylelint-enable color-no-hex
   }
   .ruby-hero-copy { align-items: flex-start; text-align: start; }
   [rubyHeroActions] { justify-content: flex-start; }
