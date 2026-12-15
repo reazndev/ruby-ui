@@ -49,7 +49,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -58,6 +58,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 |---|---|---|
 | `look="field"` (default) | A −1 field with a chevron, like a text field | Forms, dialogs, and controls on the ground |
 | `look="quiet"` | No paint until hovered or open | Toolbars and other dense rows |
+| `label` | A quiet name at the start of the field, the value at the end beside the chevron | A select with no label above it: sidebars, settings rows, toolbars |
 | `search` | A search field on top of the list; results ranked like the combobox | Lists longer than one screen |
 | `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
 
@@ -72,6 +73,9 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <ruby-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
 
 <!-- Long list with a filter -->
+<!-- No label above it: name it inside the field -->
+<ruby-select label="Motion speed" [options]="speeds" [(value)]="speed" aria-label="Motion speed" />
+
 <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
 
 <!-- Options arriving from a request -->

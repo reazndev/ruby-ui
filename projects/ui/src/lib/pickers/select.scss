@@ -1,4 +1,5 @@
 @use 'trigger';
+@use '../../../styles/text';
 // The select trigger: a −1 field with a chevron, like a text field.
 //
 // Public knobs (docs/restyling.md): --ruby-select-height, -padding, -gap, -radius, -font-size (read
@@ -13,6 +14,15 @@
 }
 .ruby-select-value {
   @include trigger.value;
+}
+.ruby-select-label {
+  @include text.center-label;
+  flex: none;
+  color: var(--fg-3);
+}
+// With a label, the value sits at the end, beside the chevron.
+.ruby-select[data-labelled] .ruby-select-value {
+  text-align: end;
 }
 .ruby-select-placeholder {
   color: var(--fg-3);
