@@ -38,11 +38,12 @@ import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { filter } from 'rxjs';
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
-import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
+import { COLLECTIONS, FAMILY_BY_PATH, PAGE_BY_PATH, Section, sectionOf, sidebarPages } from './pages/catalog';
+import { SECTIONS, ShowcasePage } from './pages/registry';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
-const COLLAPSED_KEY = 'sc-collapsed-collections';
+const COLLAPSED_KEY = 'sc-collapsed-sections';
 
 function loadCollapsed(): string[] {
   try {
@@ -51,7 +52,11 @@ function loadCollapsed(): string[] {
   } catch {
     // Storage can be unavailable in private browsing.
   }
-  return [...COLLECTIONS.filter((name) => name !== 'Core'), 'Foundations'];
+  return COLLECTIONS.filter((name) => name !== 'Core');
+}
+
+function byTitle(pages: ShowcasePage[]): ShowcasePage[] {
+  return [...pages].sort((a, b) => a.title.localeCompare(b.title));
 }
 
 function isEditable(target: EventTarget | null): boolean {
@@ -102,13 +107,17 @@ function isEditable(target: EventTarget | null): boolean {
 
       @for (group of shownGroups(); track group.name) {
         <ruby-sidebar-section [label]="group.name" [open]="isOpen(group.name)" (openChange)="setGroupOpen(group.name, $event)">
-          @for (page of group.pages; track page.path) {
-            <a
-              rubySidebarItem
-              [routerLink]="'/' + page.path"
-              [label]="page.title"
-              [active]="page.path === (filteringSidebar() ? current() : family()?.page?.path)"
-            ></a>
+          @for (sub of group.subsections; track sub.name) {
+            <ruby-sidebar-section [label]="sub.label" [open]="isOpen(sub.name)" (openChange)="setGroupOpen(sub.name, $event)">
+              @for (page of sub.pages; track page.path) {
+                <a
+                  rubySidebarItem
+                  [routerLink]="'/' + page.path"
+                  [label]="page.title"
+                  [active]="page.path === currentPath()"
+                ></a>
+              }
+            </ruby-sidebar-section>
           }
         </ruby-sidebar-section>
       } @empty {
@@ -256,7 +265,8 @@ export class App {
   protected readonly docs = inject(DocContent);
   protected readonly current = this.docs.current;
   protected readonly home = computed(() => this.current() === '');
-  protected readonly family = computed(() => FAMILY_BY_PATH.get(this.current().split('/')[0]));
+  protected readonly currentPath = computed(() => this.current().split('/')[0]);
+  protected readonly family = computed(() => FAMILY_BY_PATH.get(this.currentPath()));
   protected readonly showBar = computed(() =>
     this.narrow() || this.docs.canCopy() || this.docs.reference.isLoading() || (this.family()?.demos.length ?? 0) > 1,
   );
@@ -266,13 +276,17 @@ export class App {
   protected readonly filteringSidebar = computed(() => !!this.query().trim() && !(this.home() && this.narrow()));
   protected readonly shownGroups = computed(() => {
     const searching = this.filteringSidebar();
-    const items = searching ? this.browse.matches() : catalogPages('');
-    const groups = searching ? [...new Set(items.map((item) => item.collection))] : ['Start', ...COLLECTIONS, 'Foundations'];
-    return groups.map((name) => ({
-      name,
-      pages: items.filter((item) => item.collection === name).map((item) => item.page)
-        .sort((a, b) => searching || name === 'Start' ? 0 : a.title.localeCompare(b.title)),
-    })).filter((group) => group.pages.length);
+    const items = sidebarPages(searching ? this.query() : '');
+    const names = searching ? [...new Set(items.map((item) => item.collection))] : Object.keys(SECTIONS) as Section[];
+    return names.map((name) => {
+      const pages = items.filter((item) => item.collection === name).map((item) => item.page);
+      const groups: readonly string[] = SECTIONS[name];
+      // Search results keep their ranking; a section of one group lists its pages without a sub-heading.
+      const subsections = searching || groups.length === 1
+        ? [{ name, label: undefined, pages: name === 'Start' || searching ? pages : byTitle(pages) }]
+        : groups.map((group) => ({ name: group, label: group, pages: byTitle(pages.filter((page) => page.group === group)) }));
+      return { name, subsections: subsections.filter((sub) => sub.pages.length) };
+    }).filter((section) => section.subsections.length);
   });
 
   protected openDemo(path: string | null): void {
@@ -320,7 +334,7 @@ export class App {
   }
 
   protected openFirstMatch(): void {
-    const page = this.home() ? this.browse.pages()[0] : this.shownGroups()[0]?.pages[0];
+    const page = this.home() ? this.browse.pages()[0] : this.shownGroups()[0]?.subsections[0].pages[0];
     if (!page) return;
     if (!this.home()) this.query.set('');
     this.drawerOpen.set(false);
@@ -364,8 +378,9 @@ export class App {
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
   private revealActive(): void {
-    const group = this.family()?.collection;
-    if (group && this.collapsed().includes(group)) this.setGroupOpen(group, true);
+    const page = PAGE_BY_PATH.get(this.currentPath());
+    const hiding: string[] = page ? [sectionOf(page), page.group] : [];
+    if (hiding.some((name) => this.collapsed().includes(name))) this.setCollapsed(this.collapsed().filter((name) => !hiding.includes(name)));
     afterNextRender(() => {
       this.host.querySelector('.ruby-side-item[data-active]')?.scrollIntoView({ block: 'nearest' });
       const strip = this.host.querySelector<HTMLElement>('.variants');

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PREVIEWS } from '../browse/previews';
-import { catalogPages, FAMILIES, FAMILY_BY_PATH } from './catalog';
+import { catalogPages, FAMILIES, FAMILY_BY_PATH, sidebarPages } from './catalog';
 import { PAGES } from './registry';
 
 describe('Showcase catalog', () => {
@@ -21,6 +21,11 @@ describe('Showcase catalog', () => {
     const paths = PAGES.map((page) => page.path);
     expect(new Set(paths).size).toBe(paths.length);
     expect(FAMILIES.flatMap((family) => family.demos.map((demo) => demo.path)).sort()).toEqual(paths.sort());
+  });
+
+  it('lists every page in the sidebar, variants included', () => {
+    expect(sidebarPages('').map(({ page }) => page.path)).toEqual(PAGES.map((page) => page.path));
+    expect(sidebarPages('Split button')[0]?.page.path).toBe('split-button');
   });
 
   it('keys gallery previews by their public routes', () => {
@@ -45,10 +50,12 @@ describe('Showcase catalog', () => {
     expect(catalogPages(title).map(({ page }) => page.path)).toContain(path);
   });
 
-  it('keeps task demos and experiments separate from Core', () => {
+  it('files each family under its section', () => {
     expect(FAMILY_BY_PATH.get('hover-roster')?.collection).toBe('Showpieces');
-    expect(FAMILY_BY_PATH.get('pricing')?.collection).toBe('Showpieces');
-    expect(FAMILY_BY_PATH.get('living-ascii')?.collection).toBe('Experimental');
+    expect(FAMILY_BY_PATH.get('pricing')?.collection).toBe('Core');
+    expect(FAMILY_BY_PATH.get('living-ascii')?.collection).toBe('Shaders');
+    expect(FAMILY_BY_PATH.get('view-transitions')?.collection).toBe('Animations');
+    expect(FAMILY_BY_PATH.get('spotlight')?.collection).toBe('Visual effects');
     expect(FAMILY_BY_PATH.get('icon-button')?.collection).toBe('Core');
   });
 });

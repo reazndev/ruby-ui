@@ -8,7 +8,6 @@ import {
   RubyShape,
   notchShape,
 } from '@reazndev/ruby-ui';
-import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyContentSwap, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import {
   RubyIcon,
@@ -27,49 +26,11 @@ import {
   rubyPlay,
   rubySearch,
   rubySun,
-  rubyTriangleAlert,
   rubyVolume2,
   rubyVolumeX,
 } from '@reazndev/ruby-ui/icons';
 import { previewLoop } from '../preview';
 import { hot, press } from './sim';
-
-/** One hue's ten steps; the ramp crossfades from hue to hue while a status badge changes tone. */
-@Component({
-  selector: 'sc-colors-preview',
-  imports: [RubyBadge],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="ramp">
-      @for (step of steps; track step) {
-        <i [style.background]="'var(--' + hue() + '-' + step + ')'"></i>
-      }
-    </div>
-    <ruby-badge [tone]="status().tone">{{ status().label }}</ruby-badge>
-  `,
-  styles: `
-    :host { display: grid; justify-items: center; gap: 18px; min-width: 0; width: min(100%, 240px); }
-    .ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
-    i { height: 26px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--row-line); transition: background-color var(--t-morph) var(--ease-io); }
-  `,
-})
-export class ColorsPreview {
-  protected readonly steps = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-  private readonly runs: { hue: string; tone: RubyTone; label: string }[] = [
-    { hue: 'ruby', tone: 'accent', label: 'Brand' },
-    { hue: 'green', tone: 'success', label: 'Saved' },
-    { hue: 'amber', tone: 'warning', label: 'Check' },
-    { hue: 'blue', tone: 'info', label: 'Note' },
-    { hue: 'red', tone: 'danger', label: 'Failed' },
-  ];
-  private readonly at = signal(0);
-  protected readonly hue = computed(() => this.runs[this.at()].hue);
-  protected readonly status = computed(() => this.runs[this.at()]);
-
-  constructor() {
-    previewLoop(this.runs.map((_, i) => () => this.at.set(i)));
-  }
-}
 
 /** The four layers side by side, from the well to the float; the named one is ringed. */
 @Component({
@@ -289,74 +250,6 @@ export class FusePreview {
       [false, true, true, true, false],
     ];
     previewLoop(patterns.map((p) => () => this.on.set(p)));
-  }
-}
-
-/** Content moves in the direction of travel: forward slides up, back slides down. */
-@Component({
-  selector: 'sc-motion-preview',
-  imports: [RubySlidingNumber, RubyContentSwap],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-sliding-number class="num" [value]="at() + 1" [direction]="dir()" />
-    <ruby-content-swap class="label" [key]="at()" [direction]="dir()">{{ stages[at()] }}</ruby-content-swap>
-  `,
-  styles: `
-    :host { display: flex; align-items: baseline; gap: 12px; }
-    .num { font-size: 40px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--fg); }
-    .label { font-size: 17px; font-weight: 500; color: var(--fg-2); min-width: 72px; }
-  `,
-})
-export class MotionPreview {
-  protected readonly stages = ['Draft', 'Review', 'Ship'];
-  protected readonly at = signal(0);
-  protected readonly dir = signal<1 | -1>(1);
-
-  constructor() {
-    const go = (i: number) => () => {
-      this.dir.set(i >= this.at() ? 1 : -1);
-      this.at.set(i);
-    };
-    previewLoop([go(0), go(1), go(2), go(1)]);
-  }
-}
-
-/** What the announcer reads out, polite or assertive. */
-@Component({
-  selector: 'sc-services-preview',
-  imports: [RubyShape, RubyLayer, RubyIcon, RubyBadge, RubyContentSwap],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="well" rubyShape rubyLayer="-1">
-      <ruby-icon class="icon" [icon]="said().urgent ? alert : bell" />
-      <ruby-content-swap
-        class="text"
-        [key]="at()"
-        axis="y"
-        [direction]="1">{{ said().text }}</ruby-content-swap>
-      <ruby-badge [tone]="said().urgent ? 'danger' : 'neutral'">{{ said().urgent ? 'Assertive' : 'Polite' }}</ruby-badge>
-    </div>
-  `,
-  styles: `
-    :host { min-width: 0; width: min(100%, 250px); }
-    .well { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 14px; border-radius: var(--r); }
-    .icon { flex: none; font-size: 16px; color: var(--fg-2); }
-    .text { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; color: var(--fg); white-space: nowrap; }
-  `,
-})
-export class ServicesPreview {
-  private readonly lines = [
-    { text: 'Saved', urgent: false },
-    { text: '3 new messages', urgent: false },
-    { text: 'Upload failed', urgent: true },
-  ];
-  protected readonly bell = rubyBell;
-  protected readonly alert = rubyTriangleAlert;
-  protected readonly at = signal(0);
-  protected readonly said = computed(() => this.lines[this.at()]);
-
-  constructor() {
-    previewLoop(this.lines.map((_, i) => () => this.at.set(i)));
   }
 }
 

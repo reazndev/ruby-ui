@@ -64,9 +64,10 @@ your clipboard. Motion speed, theme and site colors are at the bottom of the sid
 Press `/` to search and Enter to open the first result.
 On phones the search field stays above the grid. Click the npm command at the bottom to copy it.
 
-Core groups related controls under one entry. Use the switcher above a demo to see other versions.
-Showpieces includes full examples such as the landing page and sign-up flow, plus Hover roster.
-Experimental collects motion and pixel effects. The sidebar lists Foundations separately.
+The sidebar has five sections after Start. Core holds the components, split into sub-sections such
+as Actions and Overlays, and groups related controls under one entry. Use the switcher above a demo
+to see other versions. Showpieces holds complete signature components such as Dock and Hover
+roster. Animations, Shaders and Visual effects hold the motion and pixel effects.
 Search covers all collections and opens matching variants directly.
 
 Each demo keeps its route in `projects/showcase/src/app/pages/registry.ts`. List related paths

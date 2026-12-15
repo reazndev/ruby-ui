@@ -15,7 +15,7 @@ describe('Homepage', () => {
     const browse = new BrowseState();
     browse.choose('Showpieces');
     const examples = browse.pages();
-    expect(examples.some((page) => page.path === 'dashboard')).toBe(true);
+    expect(examples.some((page) => page.path === 'dock')).toBe(true);
     browse.query.set('multi-select');
     expect(browse.active()).toBeNull();
     expect(browse.pages().map((page) => page.path)).toEqual(['multi-select']);
@@ -27,7 +27,7 @@ describe('Homepage', () => {
     const browse = new BrowseState();
     browse.query.set('slider');
     expect(browse.pages()[0].path).toBe('slider');
-    browse.choose('Experimental');
+    browse.choose('Shaders');
     expect(browse.query()).toBe('');
     expect(browse.pages().some((page) => page.path === 'ascii')).toBe(true);
   });

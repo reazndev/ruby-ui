@@ -299,7 +299,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | Attachment | Built `/prompt-composer` | A removable file chip in the composer. | `ruby-attachment` | |
 | Code frame | Built, used by code block | The tab or notch frame around code. | `ruby-code-frame` | |
 | Segments | Built, used by time and date fields | Segmented numeric input. | `ruby-segments` | |
-| Relative time pipe | Built `/inbox` | "2h ago" that ticks. | `rubyRelativeTime` | |
+| Relative time pipe | Built | "2h ago" that ticks. | `rubyRelativeTime` | |
 | Hover zone | Built `/interactions` | Keeps the nearest item hot in a group. | `[rubyHoverZone]` | Motion rule 5. |
 
 ### Page blocks

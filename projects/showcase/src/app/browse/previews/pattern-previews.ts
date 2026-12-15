@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar } from '@reazndev/ruby-ui/patterns';
-import { ScAuthForm, ScAuthStep } from '../../pages/blocks/auth-form';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
@@ -59,26 +58,6 @@ export class SettingsPreview {
 export class SaveBarPreview {
   protected readonly digest = signal(false);
   protected readonly saved = signal(false);
-}
-
-@Component({
-  selector: 'sc-auth-preview',
-  imports: [ScAuthForm],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <app-auth-form
-      surface="bare"
-      [(step)]="step"
-      (requestCode)="step.set('code')"
-      (verify)="step.set('details')" />
-  `,
-})
-export class AuthPreview {
-  protected readonly step = signal<ScAuthStep>('details');
-
-  constructor() {
-    fitWidth(340, 0.64);
-  }
 }
 
 /**

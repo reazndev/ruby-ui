@@ -31,7 +31,7 @@ export const SURFACES_PREVIEWS: Record<string, PreviewEntry> = {
   'compare-slider': { load: () => media().then((m) => m.ComparePreview) },
   'marquee': { load: () => media().then((m) => m.MarqueePreview) },
   'video-player': { load: () => media().then((m) => m.VideoPreview) },
-  'chat': { load: () => ai().then((m) => m.ChatPreview) },
+  'prompt-composer': { load: () => ai().then((m) => m.ChatPreview) },
   'message': { load: () => ai().then((m) => m.MessagePreview) },
   'streaming-text': { load: () => ai().then((m) => m.StreamingPreview) },
   'reasoning': { load: () => ai().then((m) => m.ReasoningPreview) },

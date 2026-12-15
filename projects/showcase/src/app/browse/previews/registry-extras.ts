@@ -3,7 +3,6 @@ import { PreviewEntry } from '../preview';
 const effect = () => import('./effect-previews');
 const pattern = () => import('./pattern-previews');
 const showpiece = () => import('./showpiece-extra-previews');
-const example = () => import('./example-previews');
 const block = () => import('./block-previews');
 const chart = () => import('./chart-previews');
 
@@ -21,7 +20,6 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
 
   'settings-section': { load: () => pattern().then((m) => m.SettingsPreview) },
   'save-bar': { load: () => pattern().then((m) => m.SaveBarPreview) },
-  'auth': { load: () => pattern().then((m) => m.AuthPreview) },
   'appearance': { load: () => pattern().then((m) => m.AppearancePreview) },
 
   'cursor': { load: () => showpiece().then((m) => m.CursorTrailPreview) },
@@ -29,11 +27,7 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
   'dock': { load: () => showpiece().then((m) => m.DockPreview) },
   'morphing-dialog': { load: () => showpiece().then((m) => m.MorphDialogPreview) },
 
-  'dashboard': { load: () => example().then((m) => m.DashboardPreview) },
-  'settings': { load: () => example().then((m) => m.SettingsExamplePreview) },
-  'inbox': { load: () => example().then((m) => m.InboxPreview) },
 
-  'landing': { load: () => block().then((m) => m.LandingPreview) },
   'hero': { load: () => block().then((m) => m.HeroPreview) },
   'project-grid': { load: () => block().then((m) => m.ProjectsPreview) },
   'pricing': { load: () => block().then((m) => m.PricingPreview) },

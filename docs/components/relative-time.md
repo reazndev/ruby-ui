@@ -3,7 +3,7 @@ name: Relative time
 group: Data display
 classes: [RubyRelativeTimePipe]
 selectors: [rubyRelativeTime]
-showcase: /inbox
+showcase:
 summary: A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative
 layer: none
 related: [timeline]

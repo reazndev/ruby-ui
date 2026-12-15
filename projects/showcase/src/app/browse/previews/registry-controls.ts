@@ -7,14 +7,11 @@ const picker = () => import('./picker-previews');
 
 /** Live previews added in the second round for the controls page groups. One line per page path. */
 export const CONTROLS_PREVIEWS: Record<string, PreviewEntry> = {
-  colors: { load: () => foundation().then((m) => m.ColorsPreview) },
   layers: { load: () => foundation().then((m) => m.LayersPreview) },
   shape: { load: () => foundation().then((m) => m.ShapePreview) },
   interactions: { load: () => foundation().then((m) => m.InteractionsPreview) },
   'sliding-indicator': { load: () => foundation().then((m) => m.SlidingIndicatorPreview) },
   fuse: { load: () => foundation().then((m) => m.FusePreview) },
-  motion: { load: () => foundation().then((m) => m.MotionPreview) },
-  'services': { load: () => foundation().then((m) => m.ServicesPreview) },
   icons: { load: () => foundation().then((m) => m.IconsPreview) },
   'icon-button': { load: () => action().then((m) => m.IconButtonPreview) },
   'button-group': { load: () => action().then((m) => m.ButtonGroupPreview) },
