@@ -319,6 +319,7 @@ confused with.
 | [Settings](settings.md) | `ruby-settings-section`, `ruby-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
 | [Save bar](save-bar.md) | `ruby-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
 | [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
+| [Theme toggle](theme-toggle.md) | `button[rubyThemeToggle]` | One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide |
 
 ### Showpieces
 

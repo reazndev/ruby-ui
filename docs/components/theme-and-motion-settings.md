@@ -6,7 +6,7 @@ selectors: [ruby-appearance-settings]
 showcase: /appearance
 summary: Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
 layer: −1 panel (compact look); tiles sit on the ground
-related: [settings, segmented-control, slider, toggle-button, popover]
+related: [settings, theme-toggle, segmented-control, slider, toggle-button, popover]
 ---
 
 # Theme and motion settings
@@ -17,6 +17,7 @@ The app's appearance controls. They are wired to the theme and motion services, 
 
 - A preferences page: the default `tiles` look.
 - A user menu or popover: the `compact` look.
+- One small control for the theme alone, in a sidebar or header: [theme toggle](theme-toggle.md).
 - Preferences of your own app, such as notification or density settings: [settings](settings.md) rows.
 - Theming one part of the page differently: set `data-theme` on that subtree instead; the roles follow it (see [design.md](../design.md)).
 

@@ -246,6 +246,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Settings | `ruby-settings-section`<br>`ruby-settings-row` | **RubySettingsSection**<br>`heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`loading: boolean = false`<br>**RubySettingsRow**<br>`label: string = required`<br>`description: string = –` | `<ruby-settings-section heading="Notifications" description="Where we reach you.">` |
 | Save bar | `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`(save): void`<br>`(discard): void` | `<ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />` |
 | Theme and motion settings | `ruby-appearance-settings` | `look: 'tiles' \| 'compact' = 'tiles'` | `<ruby-appearance-settings look="compact" />` |
+| Theme toggle | `button[rubyThemeToggle]` as rubyThemeToggle | from primitive: disabled | `<button rubyThemeToggle></button>` |
 
 ## Showpieces
 
