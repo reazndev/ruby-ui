@@ -35,7 +35,8 @@
 
 // The cut is as deep as the trigger's lower (or upper) half; RubyPickFloat sets --cup and --cup-r.
 .ruby-pick-surface {
-  --cup-top: 0px;
+  // Reserve the overlap before floating-ui measures the panel and chooses a side.
+  --cup-top: var(--cup, 0px);
   --cup-bottom: 0px;
   --panel-pad: var(--ruby-option-list-panel-padding, var(--float-pad));
   display: flex;
@@ -48,8 +49,8 @@
   // The available height is measured from the well's edge, which already lies inside the trigger.
   max-height: min(calc(var(--cup, 0px) + 340px), var(--ngp-select-available-height, 999px), var(--ngp-combobox-available-height, 999px));
 
-  // The shape engine's SVGs come first.
-  > svg + :not(svg) {
+  // The first measurement can precede the shape engine inserting its SVGs.
+  > :nth-child(1 of :not(svg)) {
     margin-top: var(--panel-pad);
   }
   > :last-child {
@@ -59,10 +60,15 @@
     flex: 1;
   }
 
+  // Keep the browser's overflow clip clear of the concave corners drawn by cupShape.
   [data-placement^='bottom'] > & {
-    --cup-top: var(--cup, 0px);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
   [data-placement^='top'] > & {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    --cup-top: 0px;
     --cup-bottom: var(--cup, 0px);
   }
   // While the height slides, what does not fit yet stays inside the well. `clip`, not `hidden`: a

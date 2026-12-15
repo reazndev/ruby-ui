@@ -13,7 +13,7 @@ related: [listbox, combobox, multi-select, date-picker, segmented-control]
 
 A −1 field with a chevron that opens a list to pick one value, on the ng-primitives select, with an optional
 search field and skeleton rows while options load. The list is a sunken well as wide as the trigger. It
-slides out from under the trigger, which stays on top and covers the well's top edge.
+slides up or down from under the trigger. The edge next to the trigger stays in place.
 
 The combobox reports its disabled state to screen readers.
 
@@ -65,6 +65,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 - `placeholder` defaults to "Select"; `searchPlaceholder` to "Search".
 - The trigger centres the selected label beside its icon. Each option can also show a trailing `hint` in the list.
 - `placement` opens the list below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
+  When you zoom in and pan, the list stays aligned with the field.
 
 ## Patterns
 
@@ -72,10 +73,10 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- Toolbar: quiet until hovered -->
 <ruby-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
 
-<!-- Long list with a filter -->
 <!-- No label above it: name it inside the field -->
 <ruby-select label="Motion speed" [options]="speeds" [(value)]="speed" aria-label="Motion speed" />
 
+<!-- Long list with a filter -->
 <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
 
 <!-- Options arriving from a request -->
