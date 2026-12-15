@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "hover-expand-gallery": {
+    "id": "c218800",
+    "date": "2026-12-15",
+    "title": "Add a hover-expand photo gallery"
+  },
   "carousel": {
     "id": "8e0cb59",
     "date": "2026-12-13",
