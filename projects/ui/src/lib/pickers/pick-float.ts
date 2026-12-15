@@ -6,6 +6,7 @@ import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { restingOffset } from '../overlays/float';
+import { cancelAnimations } from '../foundations/dom';
 
 /**
  * The floating-ui offset of a pick panel: its near edge sits on the trigger's centre line, so the
@@ -130,7 +131,7 @@ export class RubyPickFloat {
   }
 
   private stop(): void {
-    this.running.splice(0).forEach((a) => a.cancel());
+    cancelAnimations(this.running.splice(0));
     cancelAnimationFrame(this.frame);
     this.host.style.height = '';
     this.host.removeAttribute('data-ruby-sliding');
