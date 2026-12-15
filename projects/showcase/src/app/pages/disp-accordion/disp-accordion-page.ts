@@ -57,13 +57,6 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
         </ruby-accordion>
       </sc-section>
 
-      <sc-section title="Use the compact look" description="Compact rows fit longer lists in a smaller space.">
-        <ruby-accordion look="compact" value="billing">
-          <ruby-accordion-item value="billing" title="Billing address">Change the address before your order ships.</ruby-accordion-item>
-          <ruby-accordion-item value="payment" title="Payment methods">Update your card in account settings.</ruby-accordion-item>
-          <ruby-accordion-item value="receipt" title="Receipts">Download a receipt from your order history.</ruby-accordion-item>
-        </ruby-accordion>
-      </sc-section>
 
       <sc-section title="Add an icon to every item" description="Icons help readers scan a short list of distinct topics.">
         <ruby-accordion>
@@ -127,7 +120,7 @@ export class DispAccordionPage {
   protected readonly bodyAlign = signal<RubyAccordionBodyAlign>('start');
   protected readonly icons = signal(false);
   protected readonly disabled = signal(false);
-  protected readonly lookOptions = pickOptions<RubyAccordionLook>(['stack', 'tray', 'compact']);
+  protected readonly lookOptions = pickOptions<RubyAccordionLook>(['stack', 'tray']);
   protected readonly bodyAlignOptions = pickOptions<RubyAccordionBodyAlign>(['start', 'title']);
   protected readonly typeOptions = pickOptions<'single' | 'multiple'>(['single', 'multiple']);
 }

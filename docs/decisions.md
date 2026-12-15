@@ -45,7 +45,7 @@
 | Button paint | `secondary` (the default) is the quiet neutral fill everywhere; `primary` and `danger` wear the pillow cap and are the call to action; `raised` is the +1 control cap for triggers, toolbars and icon buttons on a tray. Use these names, not new paints. |
 | Fused shapes | One primitive, `ruby-fuse` in `foundations/fuse`, fuses neighbouring "on" items with concave joins (toggle group, rating, toolbar, selectable list, number field, table pills). Do not hand-roll fused groups with `groupShape`. |
 | Submenus | An open submenu is part of the parent menu's surface, joined with a concave corner. On phones it opens under its row inside the menu. |
-| Accordion | One accordion: `ruby-accordion` with `look` stack (default), tray or compact, on the split-stack engine. The separate split accordion is gone. |
+| Accordion | One accordion: `ruby-accordion` with `look` stack (default) or tray, on the split-stack engine. The separate split accordion is gone. |
 | Key-value inline | One component (`ruby-meta`) and one page (`/disp-meta`). |
 | Loading | The auto skeleton (`[rubySkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
 | Instant navigation | `provideRubyInstantNav()` is the prefetch layer: a preloading strategy that hands Angular's own route loaders to a document-wide link watcher (viewport in idle time, hover/focus/press). Optional, on by default once provided; the showcase uses it. Data prefetch is opt-in per route (`rubyPrefetch` + `RubyNavCache`), and pages render at once with `[rubySkeleton]` instead of blocking on resolvers. |
