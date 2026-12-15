@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "appearance": {
+    "id": "c74604f",
+    "date": "2026-12-15",
+    "title": "Remove springCurve, springEasing and RUBY_BOUNCE"
+  },
   "virtual-list": {
     "id": "343555d",
     "date": "2026-12-14",
@@ -187,11 +192,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
-  },
-  "appearance": {
-    "id": "0179d65",
-    "date": "2026-12-15",
-    "title": "Add a theme toggle that flips light and dark in one click"
   },
   "surface": {
     "id": "afa36e6",
