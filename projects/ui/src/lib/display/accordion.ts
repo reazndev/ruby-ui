@@ -40,6 +40,12 @@ import { rubyChevronDown, rubyMinus } from '../icons/icons';
  */
 export type RubyAccordionLook = 'stack' | 'tray' | 'compact';
 
+/**
+ * - `start`: the body starts at the row's left edge, under the icon when there is one. Default.
+ * - `title`: the body lines up with the title text, indented past the icon.
+ */
+export type RubyAccordionBodyAlign = 'start' | 'title';
+
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 // A swap between neighbours keeps the gap open as their progress crosses over.
@@ -77,7 +83,7 @@ function splitShare(a: number, b: number): number {
     },
   ],
   providers: [provideAccordionConfig({ collapsible: true })],
-  host: { class: 'ruby-accordion', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-accordion', '[attr.data-look]': 'look()', '[attr.data-body-align]': 'bodyAlign()' },
   template: `
     <div
       #stack
@@ -93,6 +99,8 @@ function splitShare(a: number, b: number): number {
 })
 export class RubyAccordion {
   readonly look = input<RubyAccordionLook>('stack');
+  /** Where the body text starts: the row's left edge, or in line with the title. */
+  readonly bodyAlign = input<RubyAccordionBodyAlign>('start');
 
   protected readonly group = groupShape;
   protected readonly rect = rectShape;

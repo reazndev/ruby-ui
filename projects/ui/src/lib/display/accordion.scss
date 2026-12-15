@@ -133,14 +133,18 @@
 }
 
 .ruby-accordion-body {
-  // Lines up with the title: inset, trigger padding, icon, gap.
-  padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px + var(--lead-w) + 10px);
+  // Starts at the row's left edge (inset plus trigger padding), under the icon if there is one.
+  padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px);
   color: var(--fg-2);
   font-size: 13px;
   line-height: 1.5;
 
   [data-look='compact'] & {
     padding-bottom: 11px;
+  }
+  // bodyAlign="title": past the icon and its gap, so the body lines up with the title text.
+  [data-body-align='title'] .ruby-accordion-item:has(.ruby-accordion-lead) & {
+    padding-left: calc(var(--inset) + 12px + var(--lead-w) + 10px);
   }
 }
 

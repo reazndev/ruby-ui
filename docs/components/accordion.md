@@ -47,7 +47,7 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' \| 'compact' = 'stack'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
+| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' \| 'compact' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
 | `ruby-accordion-item` (RubyAccordionItem) | `title: string = required`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
 <!-- api:end -->
 
@@ -63,6 +63,9 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 - `collapsible` (default true) lets the open item close again. Set `[collapsible]="false"` to
   keep one item open at all times.
 - `disabled` on an item (or on the accordion) locks it; it stays in the list.
+- `bodyAlign="start"` (default) starts the body at the row's left edge, under the icon if there is
+  one. `bodyAlign="title"` indents it past the icon so it lines up with the title text. Without
+  icons both give the same result.
 
 ## Patterns
 
