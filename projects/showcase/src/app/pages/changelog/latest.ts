@@ -3,6 +3,46 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "badge": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "multi-select": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "slider": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "split-pane": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "carousel": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "sliding-number": {
+    "id": "ad4d461",
+    "date": "2026-12-15",
+    "title": "Centre counts and readouts in their pills"
+  },
+  "select": {
+    "id": "d4a2995",
+    "date": "2026-12-15",
+    "title": "Name a select inside its field with label"
+  },
+  "appearance": {
+    "id": "0179d65",
+    "date": "2026-12-15",
+    "title": "Add a theme toggle that flips light and dark in one click"
+  },
   "surface": {
     "id": "afa36e6",
     "date": "2026-12-15",
@@ -22,11 +62,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "a9fd89d",
     "date": "2026-12-15",
     "title": "Remove the compact accordion look"
-  },
-  "carousel": {
-    "id": "8e0cb59",
-    "date": "2026-12-13",
-    "title": "Drop deck cards down instead of throwing them aside"
   },
   "menu": {
     "id": "9455838",
@@ -63,17 +98,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Choose where pickers and menus open"
   },
-  "select": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
   "combobox": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "multi-select": {
     "id": "5f40017",
     "date": "2026-12-13",
     "title": "Choose where pickers and menus open"
@@ -228,11 +253,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "slider": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "switch": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -278,11 +298,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "badge": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "chip": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -304,11 +319,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "progress": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "split-pane": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -409,11 +419,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "progressive-blur": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "sliding-number": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -659,11 +664,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "context-menu": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "appearance": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
