@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
 import { RUBY_EASE } from './easing';
+import { listen } from '../dom';
 
 export { RUBY_EASE } from './easing';
 
@@ -51,9 +52,11 @@ export class RubyMotion {
     effect(() => {
       this.doc.documentElement.dataset['speed'] = String(this.speed());
     });
-    this.reduce?.addEventListener('change', () => {
-      if (!this.chosen()) this.current.set(this.systemSpeed());
-    });
+    if (this.reduce) {
+      listen(this.reduce, 'change', () => {
+        if (!this.chosen()) this.current.set(this.systemSpeed());
+      });
+    }
   }
 
   /** The user picked a speed: apply it, remember it, and let it beat reduced motion this session. */
