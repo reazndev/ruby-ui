@@ -320,8 +320,10 @@ async function examplesFor(route, { src, component, html: template }, required =
     let html = previewMarkup(node, template);
     html = html.replace(/<\/?sc-versions?\b[^>]*>/g, '').replace(/<sc-readout\b[^>]*\/>/g, '').trimEnd();
     if (!title && key === '*') {
-      const loop = all.find((n) => n.children?.includes(node) && n.item && n.expression);
-      if (loop) html = `@for (${loop.item.name} of ${loop.expression.source}; track ${loop.trackBy.source}) {\n${html.replace(/^/gm, '  ')}\n}`;
+      // Wrap every loop around the section, innermost first, so nested loop variables stay defined.
+      for (let child = node, loop; (loop = all.find((n) => n.children?.includes(child))); child = loop) {
+        if (loop.item && loop.expression) html = `@for (${loop.item.name} of ${loop.expression.source}; track ${loop.trackBy.source}) {\n${html.replace(/^/gm, '  ')}\n}`;
+      }
     }
     // A menu or dialog often declares its panel outside the section that opens it.
     const included = new Set();
