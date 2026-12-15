@@ -65,10 +65,9 @@ Press `/` to search and Enter to open the first result.
 On phones the search field stays above the grid. Click the npm command at the bottom to copy it.
 
 The sidebar has five sections after Start. Core holds the components, split into sub-sections such
-as Actions and Overlays, and groups related controls under one entry. Use the switcher above a demo
-to see other versions. Showpieces holds complete signature components such as Dock and Hover
-roster. Animations, Shaders and Visual effects hold the motion and pixel effects.
-Search covers all collections and opens matching variants directly.
+as Actions and Overlays. Handcrafted holds complete signature components such as Morphing dialog
+and Hover roster. Animations, Shaders and Visual effects hold the motion and pixel effects. Every
+page has its own link; related demos also share a switcher above the demo.
 
 Each demo keeps its route in `projects/showcase/src/app/pages/registry.ts`. List related paths
 in the main page's `variants` array, in switcher order. The first page determines the collection.

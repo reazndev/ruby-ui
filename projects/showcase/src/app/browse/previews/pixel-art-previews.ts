@@ -32,12 +32,12 @@ export class AsciiArtPreview {
 }
 
 const MODES: { mode: PixelFxMode; cell: number }[] = [
-  { mode: 'halftone', cell: 7 },
-  { mode: 'pixelate', cell: 12 },
-  { mode: 'crt', cell: 4 },
+  { mode: 'duotone', cell: 7 },
+  { mode: 'hex', cell: 14 },
+  { mode: 'chromatic', cell: 4 },
   { mode: 'glitch', cell: 5 },
   { mode: 'thermal', cell: 7 },
-  { mode: 'sketch', cell: 6 },
+  { mode: 'liquid', cell: 7 },
 ];
 
 /** The same photo through a cycle of shader looks. */

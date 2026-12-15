@@ -13,9 +13,9 @@ describe('Homepage', () => {
 
   it('finds variants across collections and restores the examples when search clears', () => {
     const browse = new BrowseState();
-    browse.choose('Showpieces');
+    browse.choose('Handcrafted');
     const examples = browse.pages();
-    expect(examples.some((page) => page.path === 'dock')).toBe(true);
+    expect(examples.some((page) => page.path === 'preloaders')).toBe(true);
     browse.query.set('multi-select');
     expect(browse.active()).toBeNull();
     expect(browse.pages().map((page) => page.path)).toEqual(['multi-select']);

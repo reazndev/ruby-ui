@@ -15,7 +15,7 @@ the primary target; this review covers what breaks or feels wrong on a phone.
   under 44 px tall.
 - Taps on every popup trigger (`aria-haspopup`, `aria-expanded`), with the opened surface measured
   against the viewport. Real CDP touch events for long-press, slider drag, compare drag, split-pane
-  drag, sortable grip drag, dock and pointer effects.
+  drag, sortable grip drag and pointer effects.
 - Scripts and raw output: `.scratch/mobile/` (`sweep.js`, `recheck.js`, `taps.js`, `touch.js`,
   `final.js`, `crops.js`). Full-page shots: `.scratch/mobile/shots/`, contact sheets:
   `.scratch/mobile/sheets/`.
@@ -32,9 +32,7 @@ and are the model for the fixes below:
 - Table B turns rows into stacked cards.
 - `ai/message.ts:80` shows message actions under `@media (hover: none)`. Copy this for other
   hover-revealed controls.
-- Pointer effects are off on touch: tilt, spotlight and magnetic (`effects/pointer.ts:43,71,119`),
-  hover zones (`foundations/interactions/hover-zone.ts:28`), dock magnify (`showpiece/dock/dock.ts:161`,
-  verified: icons stay 41 px while a finger drags across), cursor and trail
+- Pointer effects are off on touch: hover zones (`foundations/interactions/hover-zone.ts:28`), cursor and trail
   (`showpiece/cursor/cursor.ts:126`, `cursor-trail.ts:107`), motion grid, deck fan, marquee hold.
 - Touch drags work: slider (60 → 90), compare slider (50 → 25), split pane (38 → 31), sortable
   list by its grip, switch toggles on tap. Charts take `pointerdown` and set `touch-action: pan-y`.
@@ -211,7 +209,7 @@ or leave as is if the showcase stays desktop-first.
   `white-space: nowrap` and let the table scroll.
 - `ext-split-pane` C: file names cut to `butt`, `chip.` with no ellipsis at the snap stop. Add
   `text-overflow: ellipsis` to the demo list items.
-- `fx-in-view`, `nav-menu` B, `nav-sidebar`, `show-morph-popover`, `ai-suggestions` A: stages
+- `fx-in-view`, `nav-menu` B, `nav-sidebar`, `ai-suggestions` A: stages
   reserve 300–500 px of empty height for content that appears on scroll or open. Fine for the
   showcase; consider a smaller `min-height` under 640 px.
 - `blk-landing`: the page's own `ruby-top-bar` is sticky inside the showcase shell's sticky header

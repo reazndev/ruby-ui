@@ -224,7 +224,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | View transitions | `[rubyRouteTransition]`<br>`[rubyTransitionName]` | **RubyRouteTransition**<br>`rubyRouteTransition: 'x' \| 'y' = 'x'`<br>**RubyTransitionName**<br>`rubyTransitionName: string = required` | `<main rubyRouteTransition><router-outlet /></main>` |
 | Content swap | `ruby-content-swap` | `key: unknown = required`<br>`direction: number = 1`<br>`axis: 'x' \| 'y' = 'x'`<br>`distance: string = '12px'` | `<ruby-content-swap [key]="copied()" [direction]="0">` |
 | In view and stagger | `[rubyInView]`<br>`[rubyStagger]` | **RubyStagger**<br>`rubyStaggerStep: number = 50`<br>`rubyStaggerTarget: string = ''` | `<section rubyInView>…</section>` |
-| Tilt, spotlight, magnetic | `[rubyTilt]`<br>`[rubySpotlight]` | **RubyTilt**<br>`rubyTilt: number = 8` | `<div rubyTilt>…</div>` |
 | Progressive blur | `ruby-progressive-blur` | `side: 'top' \| 'bottom' \| 'left' \| 'right' = 'bottom'`<br>`blur: number = 12` | `<div class="scroll-area"> … <ruby-progressive-blur side="bottom" /></div>` |
 
 ## Pixel effects
@@ -234,7 +233,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Dither | `[rubyDither]` as rubyDither | `rubyDither: 'bayer2' \| 'bayer4' \| 'bayer8' \| 'blue-noise' \| 'floyd-steinberg' \| 'atkinson' = 'atkinson'`<br>`palette: readonly string[] = ['--page', '--gray-600', '--ruby-700', '--fg']`<br>`pixel: number = 2`<br>`trigger: 'none' \| 'view' \| 'hover' \| 'scroll' = 'hover'` | `<figure rubyDither="atkinson" trigger="hover"><img src="…" alt="…" /></figure>` |
 | ASCII | `[rubyAscii]` as rubyAscii | `rubyAscii: string = built-in ramp`<br>`cell: number = 9`<br>`color: string = 'sampled'`<br>`trigger: 'none' \| 'view' \| 'hover' = 'none'`<br>`pointer: boolean = true` | `<figure rubyAscii color="sampled" pointer><img src="…" alt="…" /></figure>` |
 | ASCII art | `ruby-ascii-art` | `pattern: 'torus' \| 'noise' \| 'wave' = 'noise'`<br>`ramp: string = built-in ramp`<br>`cell: number = 10`<br>`color: string \| readonly string[] = ['--fg-3', '--ruby-900']`<br>`label: string = required` | `<ruby-ascii-art pattern="torus" label="Spinning ring" />` |
-| Shaders | `[rubyPixelFx]` | `rubyPixelFx:  \| 'pixelate' \| 'halftone' \| 'crt' \| 'glitch' \| 'vhs' \| 'film' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'sketch' \| 'paint' \| 'led' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` | `<figure rubyPixelFx="halftone" trigger="scroll" pointer><img src="…" alt="…" /></figure>` |
+| Shaders | `[rubyPixelFx]` | `rubyPixelFx:  \| 'glitch' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'duotone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` | `<figure rubyPixelFx="duotone" trigger="scroll" pointer><img src="…" alt="…" /></figure>` |
 | Video source | `ruby-pixel-playback` | `video: HTMLVideoElement = required` | – |
 | Gradient | `canvas[rubyGradient]` | `colors: readonly string[] = page to ruby tokens`<br>`grain: number = 0.16`<br>`resolution: number \| undefined = undefined` | `<canvas rubyGradient></canvas>` |
 
@@ -253,9 +252,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 |---|---|---|---|
 | Preloaders | `ruby-counter-preloader` | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` | `<ruby-counter-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
 | Cursor | `[rubyCursor]`<br>`ruby-cursor-layer`<br>`ruby-cursor-trail` | **RubyCursorTrail**<br>`variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RubyIconData[] = []`<br>`max: number = 8` | `<section rubyCursor>` |
-| Morphing popover | `ruby-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RubyIconData = required`<br>`[(open)]: boolean = false` | `<ruby-morph-popover label="Share" [icon]="rubyShare">…card content…</ruby-morph-popover>` |
 | Morphing dialog | `ruby-morph-dialog` | `variant: 'stack' \| 'split' = 'stack'`<br>`src: string = required`<br>`title: string = required`<br>`meta: string = ''`<br>`[(open)]: boolean = false` | `<ruby-morph-dialog src="/cover.jpg" title="Dunes" meta="Pixel study · 2026">…body…</ruby-morph-dialog>` |
-| Dock | `ruby-dock` | `items: readonly RubyDockItem[] = required`<br>`(activate): RubyDockItem` | `<ruby-dock [items]="apps" aria-label="Apps" (activate)="open($event)" />` |
 
 ## Page blocks
 
@@ -263,7 +260,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 |---|---|---|---|
 | Block frame | `ruby-block` | `options: RubyBlockOptions = –` | `<ruby-block eyebrow="Features" heading="Small parts" layout="aside">` |
 | Hero | `ruby-hero` | `align: 'center' \| 'start' = 'center'` | `<ruby-hero>` |
-| Project grid | `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` | `<ruby-project-grid heading="Selected work" [projects]="work" look="covers" />` |
 | Pricing | `ruby-pricing`<br>`ruby-price-tier` | **RubyPricing**<br>`tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR'`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier`<br>**RubyPriceTierCard**<br>`tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR'`<br>`(choose): void` | `<ruby-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" (choose)="start($event)" />` |
 | Logos and quotes | `ruby-logo-strip`<br>`ruby-quotes` | **RubyLogoStrip**<br>`logos: readonly RubyLogo[] = required`<br>`speed: number = 32`<br>**RubyQuotes**<br>`quotes: readonly RubyQuote[] = required`<br>`speed: number = 24` | `<ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />` |
 | Call to action | `ruby-cta-band` | `look: 'well' \| 'ruby' = 'well'` | `<ruby-cta-band heading="Start building" lede="Free while you try it.">` |
@@ -360,7 +356,7 @@ All are `providedIn: 'root'`; inject them.
 | `motionBlurFilter(doc, duration, amount, axis, done?)` | The filter behind `motionBlur`, as a CSS `url(#…)`, for places that can't set `style.filter`, such as view transition pseudo-elements. |
 | `originFrom(trigger, popup)` | Points a popup's `transform-origin` at its trigger (motion rule 1). |
 | `relativeTime(value, now?, style?, locale?)` | The string behind the `rubyRelativeTime` pipe. |
-| `injectMorph(bounce?, base?)` | The FLIP helper behind the morphing popover and dialog. |
+| `injectMorph(bounce?, base?)` | The FLIP helper behind the morphing dialog. |
 | `chartColor(slot)` | `var(--chart-N)` for series slot 1–8, wrapping after 8; the colour the charts use. |
 
 The calendars and date pickers start the week on Monday. To change it app-wide, provide

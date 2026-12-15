@@ -19,7 +19,7 @@
 | Card paint | Superseded on 2026-12-11: `--s1-*` is gone; cards use the −1 field paint |
 | Icons | Our own morphable set: Lucide (ISC) and Hugeicons free (MIT) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Each icon pairs one drawing per set, tagged with its source; Lucide is the default set. Pixel-dot icons are a separate set on one fixed grid |
 | Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
-| Positioning exceptions | Morphing popover/dialog the navigation menu panel and the chart crosshair tooltip place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |
+| Positioning exceptions | The morphing dialog, the navigation menu panel and the chart crosshair tooltip place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |
 | Control heights | One scale for every control: `--h-sm` 28px, `--h-md` 34px, `--h-lg` 40px, each × `--density` |
 | Trigger vs field | Superseded on 2026-12-11: triggers (select, combobox, date, time, color) are −1 fields with a chevron, like the fields you type into |
 | Ruby on gray | `--accent-fg` for every ruby text, icon and mark on a neutral surface; `--accent` only for ruby fills |
@@ -58,7 +58,7 @@
 | Screen readers and rolling numbers | A sliding number announces by default; turn `announce` off where a slider, spinbutton or divider already exposes the value. The slider's `valueText` sets what is read. |
 | Curves | Sparkline and charts share the charts' monotone curve; the separate `smoothLinePath` export was removed. |
 | Status colours | Set A (green, amber, blue, tomato-red danger) is the only set. |
-| Cut | Glyph widgets, device mockup, `ruby-deck` (merged into the carousel as `look="deck"`), split accordion, the dot headline block, magnetic hover, the icon `draw` morph style and the duplicate key-value page. |
+| Cut | Glyph widgets, device mockup, `ruby-deck` (merged into the carousel as `look="deck"`), split accordion, the dot headline block, magnetic hover, tilt, spotlight, the project grid block, the icon `draw` morph style and the duplicate key-value page. |
 | Blocks | Every block with a heading takes `layout` stacked or aside. Blocks stay thin and are built only from library pieces. |
 
 An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/Projects/ruby-ui-old`.

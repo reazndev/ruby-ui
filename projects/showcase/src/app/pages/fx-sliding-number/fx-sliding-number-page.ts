@@ -11,80 +11,89 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   template: `
     <sc-page title="Sliding number" lede="Digits roll in the direction of the change.">
       <sc-section title="Counter">
-        <div class="actions">
-          <button
-            rubyIconButton
-            variant="secondary"
-            round
-            [icon]="rubyMinus"
-            aria-label="Subtract 1"
-            (click)="add(-1)"></button>
-          <button
-            rubyIconButton
-            variant="secondary"
-            round
-            [icon]="rubyPlus"
-            aria-label="Add 1"
-            (click)="add(1)"></button>
-          <button rubyButton variant="secondary" (click)="add(25)">+25</button>
-          <button rubyButton variant="secondary" (click)="add(-480)">−480</button>
+        <div class="demo">
+          <ruby-sliding-number class="big" [value]="value()" />
+          <div class="actions">
+            <button
+              rubyIconButton
+              variant="secondary"
+              round
+              [icon]="rubyMinus"
+              aria-label="Subtract 1"
+              (click)="add(-1)"></button>
+            <button
+              rubyIconButton
+              variant="secondary"
+              round
+              [icon]="rubyPlus"
+              aria-label="Add 1"
+              (click)="add(1)"></button>
+            <button rubyButton variant="secondary" (click)="add(25)">+25</button>
+            <button rubyButton variant="secondary" (click)="add(-480)">−480</button>
+            <button
+              rubyButton
+              variant="secondary"
+              [icon]="rubyShuffle"
+              (click)="shuffle()">Shuffle</button>
+          </div>
+        </div>
+      </sc-section>
+
+      <sc-section title="Formats">
+        <div class="demo">
+          <div class="fx-card formats" rubyShape rubyLayer="-1">
+            <ruby-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
+            <ruby-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
+            <ruby-sliding-number [value]="value() * 1234" [format]="compact" [announce]="false" />
+            <span class="change" [class.down]="change() < 0">
+              <ruby-sliding-number [value]="change()" [format]="signed" [announce]="false" />
+            </span>
+          </div>
           <button
             rubyButton
             variant="secondary"
             [icon]="rubyShuffle"
             (click)="shuffle()">Shuffle</button>
         </div>
-        <ruby-sliding-number class="big" [value]="value()" />
-      </sc-section>
-
-      <sc-section title="Formats">
-        <button
-          rubyButton
-          variant="secondary"
-          [icon]="rubyShuffle"
-          (click)="shuffle()">Shuffle</button>
-        <div class="fx-card formats" rubyShape rubyLayer="-1">
-          <ruby-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
-          <ruby-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
-          <ruby-sliding-number [value]="value() * 1234" [format]="compact" [announce]="false" />
-          <span class="change" [class.down]="change() < 0">
-            <ruby-sliding-number [value]="change()" [format]="signed" [announce]="false" />
-          </span>
-        </div>
       </sc-section>
 
       <sc-section title="Locales">
-        <button
-          rubyButton
-          variant="secondary"
-          [icon]="rubyShuffle"
-          (click)="shuffle()">Shuffle</button>
-        <div class="locales">
-          @for (l of locales; track l.locale) {
-            <div class="locale" rubyShape rubyLayer="-1">
-              <span>{{ l.locale }}</span>
-              <ruby-sliding-number
-                [value]="value() * l.rate"
-                [locale]="l.locale"
-                [format]="l.format"
-                [announce]="false" />
-            </div>
-          }
+        <div class="demo">
+          <div class="locales">
+            @for (l of locales; track l.locale) {
+              <div class="locale" rubyShape rubyLayer="-1">
+                <span>{{ l.locale }}</span>
+                <ruby-sliding-number
+                  [value]="value() * l.rate"
+                  [locale]="l.locale"
+                  [format]="l.format"
+                  [announce]="false" />
+              </div>
+            }
+          </div>
+          <button
+            rubyButton
+            variant="secondary"
+            [icon]="rubyShuffle"
+            (click)="shuffle()">Shuffle</button>
         </div>
       </sc-section>
       <sc-section title="Playground" [values]="{ announce: announce() }">
         <div class="controls">
           <ruby-switch [(checked)]="announce">Announce</ruby-switch>
         </div>
-        <ruby-sliding-number class="big" [value]="value()" [announce]="announce()" />
-        <button rubyButton variant="secondary" (click)="add(25)">+25</button>
+        <div class="demo">
+          <ruby-sliding-number class="big" [value]="value()" [announce]="announce()" />
+          <button rubyButton variant="secondary" (click)="add(25)">+25</button>
+        </div>
       </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
   styles: [
     `
-      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .demo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
       .big { font-size: 48px; font-weight: 650; letter-spacing: -0.03em; }
       .formats { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 22px; font-weight: 600; }
       .change {
@@ -97,7 +106,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         transition: background var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
       }
       .change.down { background: var(--danger-bg); color: var(--danger-fg); }
-      .locales { display: flex; flex-wrap: wrap; gap: 10px; }
+      .locales { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
       .locale { display: inline-flex; align-items: baseline; gap: 12px; padding: 10px 16px; border-radius: var(--r); font-size: 17px; font-weight: 600; }
       .locale span { font-size: 12px; font-weight: 500; color: var(--fg-3); }
     `,

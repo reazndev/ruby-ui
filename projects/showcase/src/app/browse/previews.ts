@@ -38,7 +38,6 @@ export const PREVIEWS: Record<string, PreviewEntry> = {
   'ascii': { load: () => pixel().then((m) => m.AsciiPreview) },
   'command-menu': { load: () => pixel().then((m) => m.CommandMenuPreview) },
   'line-chart': { load: () => showpiece().then((m) => m.LineChartPreview) },
-  'morphing-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview) },
   'prompt-composer': { load: () => showpiece().then((m) => m.ComposerPreview) },
   ...CONTROLS_PREVIEWS,
   ...STRUCTURE_PREVIEWS,

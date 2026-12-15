@@ -5,10 +5,6 @@ import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import {
   RubyIcon,
   rubyHeart,
-  rubyHouse,
-  rubyImage,
-  rubyMail,
-  rubyMessageCircle,
   rubyMove,
   rubyMusic,
   rubySparkles,
@@ -20,8 +16,6 @@ import {
   RubyCounterPreloaderVariant,
   RubyCursorTrail,
   RubyCursorTrailVariant,
-  RubyDock,
-  RubyDockItem,
   RubyMorphDialog,
   RubyMorphDialogVariant,
 } from '@reazndev/ruby-ui/showpiece';
@@ -113,41 +107,6 @@ export class PreloadersPreview {
   }
 }
 
-const APPS: RubyDockItem[] = [
-  { id: 'home', label: 'Home', icon: rubyHouse },
-  { id: 'mail', label: 'Mail', icon: rubyMail, running: true },
-  { id: 'messages', label: 'Messages', icon: rubyMessageCircle },
-  { id: 'photos', label: 'Photos', icon: rubyImage, running: true },
-];
-
-/** A pointer glides along the dock: icons swell around it and the label follows. */
-@Component({
-  selector: 'sc-dock-preview',
-  imports: [RubyDock],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-dock [items]="apps" aria-label="Apps" />`,
-  styles: ':host { width: 100%; } ruby-dock { --dock-max: 32px; }',
-})
-export class DockPreview {
-  protected readonly apps = APPS;
-  private readonly dock = viewChild.required(RubyDock, { read: ElementRef<HTMLElement> });
-
-  constructor() {
-    const at = (fx: number) => () => {
-      pointAt(this.dock().nativeElement, fx, 0.7);
-      return 650;
-    };
-    previewLoop([
-      () => void this.dock().nativeElement.dispatchEvent(new PointerEvent('pointerleave')),
-      at(0.12),
-      at(0.32),
-      at(0.52),
-      at(0.72),
-      at(0.9),
-      at(0.62),
-    ]);
-  }
-}
 
 @Component({
   selector: 'sc-morph-dialog-preview',

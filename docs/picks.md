@@ -190,7 +190,6 @@ Each request has an id.
 | Layout transition | B Spring and blur |
 | Text scramble | A Scramble sweep |
 | Text reveal | C Reveal blur |
-| Tilt, spotlight, magnetic | A Spotlight |
 | Progressive blur | A Pure blur |
 
 ### Dot matrix and pixel effects
@@ -262,8 +261,6 @@ Each request has an id.
 | Number flow | A Spring roll |
 | Motion grid | B Pointer ripple **default**, all others |
 | Dynamic island | B Hanging notch |
-| Dock | A Magnify tray |
-| Morphing popover | A Pill to card **default**, B |
 | Morphing dialog | A Stacked card **default**, B |
 
 ### Blocks and charts

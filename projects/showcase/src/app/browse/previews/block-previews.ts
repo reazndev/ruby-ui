@@ -6,12 +6,10 @@ import {
   RubyCtaLook,
   RubyPricing,
   RubyPricingPeriod,
-  RubyProjectGrid,
-  RubyProjectGridLook,
   RubySiteFooter,
 } from '@reazndev/ruby-ui/blocks';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
-import { FOOTER, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
+import { FOOTER, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -38,24 +36,6 @@ function layouts(set: (layout: RubyBlockLayout) => void, first: RubyBlockLayout 
 export class HeroPreview {
   constructor() {
     fitWidth(1040, 0.5);
-  }
-}
-
-/** The project grid in its three looks: expand gallery, tilt covers and index rows. */
-@Component({
-  selector: 'sc-projects-preview',
-  imports: [RubyProjectGrid],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-project-grid heading="Selected work" [projects]="projects" [look]="look()" />`,
-  styles: ':host { align-self: start; }',
-})
-export class ProjectsPreview {
-  protected readonly projects = PROJECTS;
-  protected readonly look = signal<RubyProjectGridLook>('gallery');
-
-  constructor() {
-    fitWidth(1040, 0.5);
-    previewLoop((['gallery', 'covers', 'index'] as const).map((l) => () => this.look.set(l)), 3000);
   }
 }
 

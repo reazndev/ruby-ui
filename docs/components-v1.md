@@ -122,7 +122,6 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Alert dialog | Built `/dialog` | A dialog that asks to confirm a risky action. | ng-primitives dialog (role alertdialog) | — | P1 | Primary action on the right; danger variant. |
 | Drawer | Built `/drawer`; options: `side` bottom (default, snap points), right | A bottom or side sheet that follows the finger and snaps. | ng-primitives dialog + custom drag | Vaul (reimplement drag and snap points) | P1 | Mobile replacement for dialog and popover. Handle is a −1 pill. |
 | Hover card | Built `/hover-card`; options: `arrow` true (default), false | A preview card shown on hover over a link or avatar. | ng-primitives preview-card | — | P2 | Layer +2. |
-| Morphing popover | Built `/morphing-popover`; options: `variant` pill (default), corner | A trigger that grows into its popover. | ng-primitives popover + layout transition | Motion Primitives morphing popover | P2 | Depends on FLIP effect and shape engine animating radius. |
 | Morphing dialog | Built `/morphing-dialog`; options: `variant` stack (default), split | A card that expands into a full dialog. | ng-primitives dialog + layout transition | Motion Primitives morphing dialog | P2 | Used by project showcase. |
 | Toaster | Built `/toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT) | P0 | One-line pills with a status glyph. Layer +2. |
 
@@ -139,7 +138,6 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Stepper | Built `/stepper`; segment bars (`ruby-step-track`) | Steps of a multi-step flow with progress. | CDK stepper | — | P1 | Connector line fills with spring. |
 | Step track | Built `/step-track` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ruby-step-track`, the stepper's grooves on their own. |
 | Table of contents | Built `/table-of-contents`; options: `look` thumb (default), progress | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
-| Dock | Built `/dock` | A row of app icons that magnify near the cursor. | Custom | Cult UI dock | P2 | Magnifies by pointer distance on its own. Layer +2 tray. |
 | Instant navigation | Built; `provideRubyInstantNav()`, on in the showcase | Prefetches route code for visible links, and code plus data on hover, focus and press, so clicks render at once. | Angular router preloader (`PreloadingStrategy`) | Next.js instant navigation and prefetching | P1 | No visuals. Pairs with `[rubySkeleton]` for the instant shell. |
 
 ## Disclosure and lists
@@ -235,12 +233,10 @@ Directives that add motion to any element. All read the motion service and do no
 | Text reveal | Built `/text-scramble` | Splits text into words or lines and reveals them in sequence. | Custom | Motion Primitives text effect | P2 | Screen readers read the whole string. |
 | Text scramble | Built `/text-scramble` | Characters scramble before settling on the final text. | Custom | Motion Primitives text scramble | P2 | — |
 | Animate height | Built `/animate-height` | Animates an element's height when its content changes. | Custom | — | P0 | Used by collapsible, form errors, banners, toasts. |
-| Layout transition | Built `/layout-transition` | FLIP animation when an element moves or resizes. | Custom | Motion layout animations | P1 | Base for morphing popover, morphing dialog, chip lists, lightbox. Shape engine must re-path per frame or scale. |
+| Layout transition | Built `/layout-transition` | FLIP animation when an element moves or resizes. | Custom | Motion layout animations | P1 | Base for morphing dialog, chip lists, lightbox. Shape engine must re-path per frame or scale. |
 | Content swap | Built `/content-swap` | Cross-fades or slides between two states of the same slot. | Custom | — | P1 | Icon morphs (copy → check), tab panels, button labels. |
 | In view | Built `/in-view` | Runs an entrance when the element scrolls into view. | Custom (IntersectionObserver) | Motion Primitives in-view | P1 | Fade + rise by default; runs once. |
 | Stagger | Built `/in-view` | Delays children's entrances in sequence. | Custom | — | P1 | Pairs with in view. |
-| Tilt | Built `/spotlight` | Tilts a card toward the pointer in 3D. | Custom | Motion Primitives tilt | P2 | Project cards; off on touch. |
-| Spotlight | Built `/spotlight` | A soft light that follows the pointer over a surface. | Custom | Motion Primitives spotlight | P2 | Uses `--s-hl` so it works in both themes. |
 | Progressive blur | Built `/progressive-blur` | A blur that grows toward an edge. | Custom | Motion Primitives progressive blur | P2 | Scroll-area edges, top bar. |
 | Cursor | Built `/cursor` | A custom cursor or follower that reacts to targets. | Custom | Animate UI cursor (reimplement) | P2 | Portfolio only; off on touch. |
 
@@ -278,7 +274,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | ASCII | Built `/ascii`; colour ripple by default | Renders an image or video as ASCII. | `[rubyAscii]` | Optional pointer ripple. |
 | ASCII art | Built `/ascii-art`; options: `pattern` noise (default), torus, wave | Generated ASCII patterns: torus, noise, wave. | `ruby-ascii-art` | |
 | Living ASCII | Built `/living-ascii`; modes: ascii (default), strands | A still picture as swaying strands drawn as turning stroke glyphs. Port of living-ascii (MIT). | `[rubyLivingAscii]` | Optional pointer brush. |
-| Shaders | Built `/shaders`; mode `'halftone'` with the pointer lens by default | Pixelate, halftone and CRT in WebGL. | `[rubyPixelFx]` | |
+| Shaders | Built `/shaders`; mode `'duotone'` with the pointer lens by default | Ten looks in WebGL: hex, glitch, colour maps and distortions. | `[rubyPixelFx]` | |
 | Gradient | Built `/gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[rubyGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
 | Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ruby-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
 
@@ -309,7 +305,6 @@ Built from library pieces; every block with a heading takes `layout` stacked or 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
 | Hero | Built `/hero` | Headline, lede and actions over an ASCII backdrop. | `ruby-hero` | |
-| Project grid | Built `/project-grid`; options: `look` gallery (default), covers, index | Filterable project cards. | `ruby-project-grid` | Kept thin, on purpose. |
 | Pricing | Built `/pricing` | Price tiers with an edge badge. | `ruby-pricing`, `ruby-price-tier` | |
 | Logos and quotes | Built `/marquee` | A logo strip and a quote rail. | `ruby-logo-strip`, `ruby-quotes` | |
 | Call to action | Built `/call-to-action`; options: `look` well (default), ruby | A closing band with one action. | `ruby-cta-band` | |

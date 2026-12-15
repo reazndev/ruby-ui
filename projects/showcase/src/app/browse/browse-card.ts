@@ -54,7 +54,7 @@ const GROUP_GLYPHS: Record<string, RubyIconData> = {
   Media: rubyPlay,
   Patterns: rubyUser,
   Blocks: rubyX,
-  Showpieces: rubyMusic,
+  Handcrafted: rubyMusic,
   Animations: rubyMoon,
   Shaders: rubyCloud,
   'Visual effects': rubySun,

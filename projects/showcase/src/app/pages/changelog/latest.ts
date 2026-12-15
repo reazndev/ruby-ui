@@ -158,11 +158,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "project-grid": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "area-chart": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -618,11 +613,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
   },
-  "dock": {
-    "id": "79589a3",
-    "date": "2026-12-13",
-    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
-  },
   "collapsible": {
     "id": "0760fe8",
     "date": "2026-12-13",
@@ -634,11 +624,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "form-field": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "spotlight": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -674,11 +659,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "morphing-dialog": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "morphing-popover": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"

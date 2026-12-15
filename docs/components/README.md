@@ -295,7 +295,6 @@ confused with.
 | [View transitions](view-transitions.md) | `[rubyRouteTransition]`, `[rubyTransitionName]` | Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages |
 | [Content swap](content-swap.md) | `ruby-content-swap` | Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state |
 | [In view and stagger](in-view-and-stagger.md) | `[rubyInView]`, `[rubyStagger]` | Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists |
-| [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[rubyTilt]`, `[rubySpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |
 | [Progressive blur](progressive-blur.md) | `ruby-progressive-blur` | A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line |
 
 ### Pixel effects
@@ -305,7 +304,7 @@ confused with.
 | [Dither](dither.md) | `[rubyDither]` | A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear |
 | [ASCII](ascii.md) | `[rubyAscii]` | A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel |
 | [ASCII art](ascii-art.md) | `ruby-ascii-art` | A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration |
-| [Shaders](shaders.md) | `[rubyPixelFx]` | A directive that runs one of eighteen WebGL looks (pixel art, tape and film, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear |
+| [Shaders](shaders.md) | `[rubyPixelFx]` | A directive that runs one of ten WebGL looks (a hex mosaic, glitch, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear |
 | [Video source](video-source.md) | `ruby-pixel-playback` | How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component |
 | [Gradient](gradient.md) | `canvas[rubyGradient]` | An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect |
 
@@ -324,9 +323,7 @@ confused with.
 |---|---|---|
 | [Preloaders](preloaders.md) | `ruby-counter-preloader` | A full-cover intro screen with a count that plays while a page loads, then reveals it; use it for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[rubyCursor]`, `ruby-cursor-layer`, `ruby-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
-| [Morphing popover](morphing-popover.md) | `ruby-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
 | [Morphing dialog](morphing-dialog.md) | `ruby-morph-dialog` | A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations |
-| [Dock](dock.md) | `ruby-dock` | A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation |
 
 ### Page blocks
 
@@ -334,7 +331,6 @@ confused with.
 |---|---|---|
 | [Block frame](block-frame.md) | `ruby-block` | The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section |
 | [Hero](hero.md) | `ruby-hero` | The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page |
-| [Project grid](project-grid.md) | `ruby-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
 | [Pricing](pricing.md) | `ruby-pricing`, `ruby-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ruby-logo-strip`, `ruby-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
 | [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page |

@@ -15,9 +15,9 @@ allows (MIT, Apache-2.0).
 | [ruu.by](https://ruu.by), [rubylabs.design](https://rubylabs.design) | Ruby `#a50f18`, bright `#dc1826`, deep `#760810`, the 108° gradient | Own brand |
 | [ng-primitives](https://angularprimitives.com) | Headless behavior and accessibility | Apache-2.0 |
 | [Angular CDK](https://material.angular.dev/cdk/categories) | Overlay, a11y, drag-drop, scrolling, table, tree, stepper | MIT |
-| [Motion Primitives](https://motion-primitives.com) | Text loop, sliding number, tilt, morphing dialog/popover, progressive blur | MIT |
+| [Motion Primitives](https://motion-primitives.com) | Text loop, sliding number, morphing dialog, progressive blur | MIT |
 | [Animate UI](https://animate-ui.com) | Carousel, cursor, motion grid | MIT + Commons Clause: reimplement only |
-| [Cult UI](https://www.cult-ui.com) | Device mockups, dynamic island, dock | MIT |
+| [Cult UI](https://www.cult-ui.com) | Device mockups, dynamic island | MIT |
 | [Sonner](https://sonner.emilkowal.ski) | Toast stack: expand on hover, swipe to dismiss | MIT |
 | [Vaul](https://vaul.emilkowal.ski) | Drawer gestures | MIT |
 | [cmdk](https://github.com/dip/cmdk) | Command menu; `command-score` ported with its MIT header to `projects/ui/src/lib/pickers/command-score.ts` (ranks combobox, multi-select and select search) | MIT |

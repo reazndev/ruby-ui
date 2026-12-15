@@ -1,64 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyAttachment, RubyPromptComposer } from '@reazndev/ruby-ui/ai';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
-import {
-  rubyLink,
-  rubyMail,
-  rubyMessageCircle,
-  rubyPaperclip,
-  rubyShare,
-} from '@reazndev/ruby-ui/icons';
-import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
+import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { previewLoop } from '../preview';
-
-/** The Share button grows into its popover and folds back. */
-@Component({
-  selector: 'sc-morph-popover-preview',
-  imports: [RubyMorphPopover, RubyCopyButton, RubyIconButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-morph-popover label="Share" [icon]="share" [open]="open()">
-      <div class="share">
-        <div class="targets">
-          <button
-            rubyIconButton
-            round
-            variant="secondary"
-            [icon]="mail"
-            aria-label="Email"></button>
-          <button
-            rubyIconButton
-            round
-            variant="secondary"
-            [icon]="message"
-            aria-label="Message"></button>
-          <button
-            rubyIconButton
-            round
-            variant="secondary"
-            [icon]="link"
-            aria-label="Link"></button>
-        </div>
-        <button rubyCopyButton size="sm" value="https://ruby.design/p/pesto">Copy link</button>
-      </div>
-    </ruby-morph-popover>
-  `,
-  // The card opens from the trigger's left edge and grows right: start the trigger at the left of a
-  // box as wide as the open card, so the open card stays inside the preview stage.
-  styles: ':host { width: min(100%, 300px); display: flex; } .share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
-})
-export class MorphPopoverPreview {
-  protected readonly share = rubyShare;
-  protected readonly mail = rubyMail;
-  protected readonly message = rubyMessageCircle;
-  protected readonly link = rubyLink;
-  protected readonly open = signal(false);
-
-  constructor() {
-    previewLoop([() => this.open.set(false), () => this.open.set(true)]);
-  }
-}
 
 /** A file attaches, the answer streams, and the send button turns into stop and back. */
 @Component({

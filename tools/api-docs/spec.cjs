@@ -151,7 +151,6 @@ module.exports = [
  ['View transitions', ['RubyRouteTransition', 'RubyTransitionName'], [], '<main rubyRouteTransition><router-outlet /></main>'],
  ['Content swap', ['RubyContentSwap'], []],
  ['In view and stagger', ['RubyInView', 'RubyStagger'], []],
- ['Tilt, spotlight, magnetic', ['RubyTilt', 'RubySpotlight'], []],
  ['Progressive blur', ['RubyProgressiveBlur'], []],
 ]],
 ['Pixel effects', [
@@ -171,14 +170,11 @@ module.exports = [
 ['Showpieces', [
  ['Preloaders', ['RubyCounterPreloader'], []],
  ['Cursor', ['RubyCursor', 'RubyCursorLayer', 'RubyCursorTrail'], []],
- ['Morphing popover', ['RubyMorphPopover'], []],
  ['Morphing dialog', ['RubyMorphDialog'], []],
- ['Dock', ['RubyDock'], []],
 ]],
 ['Page blocks', [
  ['Block frame', ['RubyBlock'], []],
  ['Hero', ['RubyHero'], []],
- ['Project grid', ['RubyProjectGrid'], []],
  ['Pricing', ['RubyPricing', 'RubyPriceTierCard'], []],
  ['Logos and quotes', ['RubyLogoStrip', 'RubyQuotes'], []],
  ['Call to action', ['RubyCtaBand'], []],

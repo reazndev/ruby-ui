@@ -31,7 +31,7 @@ All are `providedIn: 'root'`; inject them.
 | `motionBlurFilter(doc, duration, amount, axis, done?)` | The filter behind `motionBlur`, as a CSS `url(#…)`, for places that can't set `style.filter`, such as view transition pseudo-elements. |
 | `originFrom(trigger, popup)` | Points a popup's `transform-origin` at its trigger (motion rule 1). |
 | `relativeTime(value, now?, style?, locale?)` | The string behind the `rubyRelativeTime` pipe. |
-| `injectMorph(bounce?, base?)` | The FLIP helper behind the morphing popover and dialog. |
+| `injectMorph(bounce?, base?)` | The FLIP helper behind the morphing dialog. |
 | `chartColor(slot)` | `var(--chart-N)` for series slot 1–8, wrapping after 8; the colour the charts use. |
 
 The calendars and date pickers start the week on Monday. To change it app-wide, provide

@@ -57,7 +57,7 @@ use the same curve. Existing bounce arguments have no effect.
    `scale` so it can run alongside a component's own `transform`. Controls with a `transition` list
    add `interactions.$push-transition` to it. Cards, rows and dropzones push only on press, and less
    (`--push-surface`, 0.99, via `still-on-hover`). Controls whose label sits over a separate
-   surface (segmented options, dock icons, gallery strips, roster faces) do not push at all
+   surface (segmented options, gallery strips, roster faces) do not push at all
    (`still`). Floats and fused surfaces measure their trigger or items at rest, so a push never
    drags them.
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
@@ -74,8 +74,8 @@ use the same curve. Existing bounce arguments have no effect.
 Each effect has one version since the picks: sliding number (digit roll), number flow (eased
 roll), text loop (letter stagger), text shimmer (soft sweep), text scramble, text reveal (blur),
 animate height (height and fade), content swap (slide and blur), in view and stagger (fade and
-rise), layout transition (ease-out, blur only while travelling), tilt and spotlight, progressive
-blur. Magnetic hover was cut. Details in `components-v1.md` and `api.md`.
+rise), layout transition (ease-out, blur only while travelling), progressive blur. Magnetic
+hover, tilt and spotlight were cut. Details in `components-v1.md` and `api.md`.
 
 ### Rolling numbers and screen readers
 

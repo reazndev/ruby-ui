@@ -51,11 +51,10 @@ describe('Showcase catalog', () => {
   });
 
   it('files each family under its section', () => {
-    expect(FAMILY_BY_PATH.get('hover-roster')?.collection).toBe('Showpieces');
+    expect(FAMILY_BY_PATH.get('hover-roster')?.collection).toBe('Handcrafted');
     expect(FAMILY_BY_PATH.get('pricing')?.collection).toBe('Core');
     expect(FAMILY_BY_PATH.get('living-ascii')?.collection).toBe('Shaders');
     expect(FAMILY_BY_PATH.get('view-transitions')?.collection).toBe('Animations');
-    expect(FAMILY_BY_PATH.get('spotlight')?.collection).toBe('Visual effects');
     expect(FAMILY_BY_PATH.get('icon-button')?.collection).toBe('Core');
   });
 });

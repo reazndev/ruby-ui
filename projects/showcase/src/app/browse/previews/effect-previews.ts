@@ -6,7 +6,6 @@ import {
   RubyContentSwap,
   RubyLayout,
   RubyProgressiveBlur,
-  RubySpotlight,
   RubyStagger,
   RubyTextLoop,
   RubyTextReveal,
@@ -15,7 +14,6 @@ import {
 } from '@reazndev/ruby-ui/effects';
 import {
   RubyIcon,
-  rubyArrowUpRight,
   rubyBell,
   rubyCheck,
   rubyChevronLeft,
@@ -303,58 +301,6 @@ export class TextScramblePreview {
 
   constructor() {
     previewLoop(LINES.map((_, i) => () => this.index.set(i)));
-  }
-}
-
-/**
- * The light drifts across the card as if a pointer moved over it. The preview moves the
- * spotlight's own position properties; registering them lets the light glide between points.
- */
-@Component({
-  selector: 'sc-spotlight-preview',
-  imports: [RubyShape, RubyLayer, RubySpotlight, RubyIcon],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <article
-      class="fx-card"
-      rubyShape
-      rubyLayer="-1"
-      rubySpotlight
-      [style.--ruby-spot-x]="spot()?.x"
-      [style.--ruby-spot-y]="spot()?.y"
-      [attr.data-spot]="spot() ? '' : null"
-    >
-      <b>Ruby Labs</b>
-      <span class="fx-muted">Design system and motion.</span>
-      <span class="link">Open <ruby-icon [icon]="arrow" /></span>
-    </article>
-  `,
-  styleUrls: ['../../pages/fx-shared/fx.scss'],
-  styles: `
-    @property --ruby-spot-x { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
-    @property --ruby-spot-y { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
-    :host { width: min(100%, 230px); }
-    .fx-card {
-      min-height: 130px;
-      justify-content: flex-end;
-      gap: 6px;
-      transition:
-        --ruby-spot-x calc(var(--t-morph) * 2) var(--ease-io),
-        --ruby-spot-y calc(var(--t-morph) * 2) var(--ease-io);
-    }
-    .link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-fg); font-weight: 500; }
-  `,
-})
-export class SpotlightPreview {
-  protected readonly arrow = rubyArrowUpRight;
-  protected readonly spot = signal<{ x: string; y: string } | null>(null);
-
-  constructor() {
-    const at = (x: number, y: number) => () => {
-      this.spot.set({ x: `${x}%`, y: `${y}%` });
-      return 1300;
-    };
-    previewLoop([() => this.spot.set(null), at(24, 28), at(78, 36), at(62, 82), at(20, 70)]);
   }
 }
 
