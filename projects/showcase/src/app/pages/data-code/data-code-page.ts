@@ -56,48 +56,58 @@ const BASH = `
         <ruby-code-block class="demo" filename="approach.ts" [code]="ts" />
       </sc-section>
       <sc-section title="Without line numbers">
-        <ruby-code-block
-          class="demo"
-          filename="approach.ts"
-          [lineNumbers]="false"
-          [code]="ts" />
+        <ng-container *rubyLazy>
+          <ruby-code-block
+            class="demo"
+            filename="approach.ts"
+            [lineNumbers]="false"
+            [code]="ts" />
+        </ng-container>
       </sc-section>
       <sc-section title="Without a copy button">
-        <ruby-code-block
-          class="demo"
-          filename="approach.ts"
-          [copyable]="false"
-          [code]="ts" />
+        <ng-container *rubyLazy>
+          <ruby-code-block
+            class="demo"
+            filename="approach.ts"
+            [copyable]="false"
+            [code]="ts" />
+        </ng-container>
       </sc-section>
       <sc-section title="No file name, no copy">
-        <div class="grid">
-          <ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
-          <ruby-code-block
-            lang="bash"
-            [lineNumbers]="false"
-            [copyable]="false"
-            code="npx ng build ui" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="grid">
+            <ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+            <ruby-code-block
+              lang="bash"
+              [lineNumbers]="false"
+              [copyable]="false"
+              code="npx ng build ui" />
+          </div>
+        </ng-container>
       </sc-section>
       <sc-section title="Languages">
-        <div class="grid">
-          <ruby-code-block filename="card.html" lang="html" [code]="html" />
-          <ruby-code-block filename="card.scss" lang="scss" [code]="scss" />
-          <ruby-code-block filename="package.json" lang="json" [code]="json" />
-          <ruby-code-block lang="bash" [lineNumbers]="false" [code]="bash" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="grid">
+            <ruby-code-block filename="card.html" lang="html" [code]="html" />
+            <ruby-code-block filename="card.scss" lang="scss" [code]="scss" />
+            <ruby-code-block filename="package.json" lang="json" [code]="json" />
+            <ruby-code-block lang="bash" [lineNumbers]="false" [code]="bash" />
+          </div>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ lineNumbers: lineNumbers(), copyable: copyable() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="lineNumbers">Line numbers</ruby-switch>
           <ruby-switch [(checked)]="copyable">Copy button</ruby-switch>
         </div>
-        <ruby-code-block
-          class="demo"
-          filename="approach.ts"
-          [lineNumbers]="lineNumbers()"
-          [copyable]="copyable()"
-          [code]="ts" />
+        <ng-container *rubyLazy>
+          <ruby-code-block
+            class="demo"
+            filename="approach.ts"
+            [lineNumbers]="lineNumbers()"
+            [copyable]="copyable()"
+            [code]="ts" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

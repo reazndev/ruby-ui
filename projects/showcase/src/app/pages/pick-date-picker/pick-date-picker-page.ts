@@ -34,44 +34,52 @@ const today = new Date();
       </sc-versions>
 
       <sc-section title="Typed segments">
-        <div class="col">
-          <ruby-date-picker look="segments" [(date)]="c" aria-label="Due date" />
-          <p class="note">{{ (c() | date: 'mediumDate') ?? '—' }}</p>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-date-picker look="segments" [(date)]="c" aria-label="Due date" />
+            <p class="note">{{ (c() | date: 'mediumDate') ?? '—' }}</p>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Week starts on Sunday">
-        <ruby-date-picker
-          [firstDayOfWeek]="7"
-          [(date)]="sunday"
-          placeholder="Due date"
-          aria-label="Due date" />
+        <ng-container *rubyLazy>
+          <ruby-date-picker
+            [firstDayOfWeek]="7"
+            [(date)]="sunday"
+            placeholder="Due date"
+            aria-label="Due date" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-date-picker disabled [date]="b()" aria-label="Due date" />
-        <ruby-date-picker
-          look="field"
-          disabled
-          [date]="b()"
-          aria-label="Due date" />
-        <ruby-date-picker
-          look="segments"
-          disabled
-          [date]="c()"
-          aria-label="Due date" />
+        <ng-container *rubyLazy>
+          <ruby-date-picker disabled [date]="b()" aria-label="Due date" />
+          <ruby-date-picker
+            look="field"
+            disabled
+            [date]="b()"
+            aria-label="Due date" />
+          <ruby-date-picker
+            look="segments"
+            disabled
+            [date]="c()"
+            aria-label="Due date" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
-        <div class="col">
-          <ruby-date-picker look="segments" [formControl]="due" aria-label="Due date" />
-          <sc-readout [value]="value()" />
-          <button rubyButton (click)="toggle()">{{ due.disabled ? 'Enable' : 'Disable' }}</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-date-picker look="segments" [formControl]="due" aria-label="Due date" />
+            <sc-readout [value]="value()" />
+            <button rubyButton (click)="toggle()">{{ due.disabled ? 'Enable' : 'Disable' }}</button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Side <ruby-select
             [options]="sides"
             [value]="side()"
@@ -94,14 +102,16 @@ const today = new Date();
             aria-label="Week starts on" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-date-picker
-          [placement]="placement()"
-          [look]="look()"
-          [firstDayOfWeek]="firstDay()"
-          [disabled]="disabled()"
-          [(date)]="tweaked"
-          placeholder="Due date"
-          aria-label="Due date" />
+        <ng-container *rubyLazy>
+          <ruby-date-picker
+            [placement]="placement()"
+            [look]="look()"
+            [firstDayOfWeek]="firstDay()"
+            [disabled]="disabled()"
+            [(date)]="tweaked"
+            placeholder="Due date"
+            aria-label="Due date" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

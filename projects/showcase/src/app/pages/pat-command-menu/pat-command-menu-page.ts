@@ -25,29 +25,33 @@ import { demoCommands } from './demo-commands';
       </sc-section>
 
       <sc-section title="No recents">
-        <button
-          rubyButton
-          variant="ghost"
-          [icon]="search"
-          [rubyCommandTrigger]="plain">Search</button>
-        <ruby-command-menu
-          #plain
-          [commands]="commands"
-          [recents]="0"
-          storageKey="sc-cmd-plain" />
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            variant="ghost"
+            [icon]="search"
+            [rubyCommandTrigger]="plain">Search</button>
+          <ruby-command-menu
+            #plain
+            [commands]="commands"
+            [recents]="0"
+            storageKey="sc-cmd-plain" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Hotkeys in reach">
-        <div class="keys">
-          <span class="scope">{{ hotkeys.scope() }}</span>
-          @for (b of hotkeys.active(); track b.shortcut + b.scope) {
-            <div class="key"><ruby-kbd [keys]="b.shortcut" />{{ b.label }}</div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="keys">
+            <span class="scope">{{ hotkeys.scope() }}</span>
+            @for (b of hotkeys.active(); track b.shortcut + b.scope) {
+              <div class="key"><ruby-kbd [keys]="b.shortcut" />{{ b.label }}</div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ recents: recents(), placeholder: placeholder() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Recents <ruby-select
             [options]="recentsOptions"
             [value]="recents()"
@@ -59,13 +63,15 @@ import { demoCommands } from './demo-commands';
             (valueChange)="placeholder.set($event ?? 'Search')"
             aria-label="Placeholder" /></label>
         </div>
-        <button rubyButton [icon]="search" [rubyCommandTrigger]="playMenu">Search</button>
-        <ruby-command-menu
-          #playMenu
-          [commands]="commands"
-          [recents]="recents()"
-          [placeholder]="placeholder()"
-          storageKey="sc-cmd-play" />
+        <ng-container *rubyLazy>
+          <button rubyButton [icon]="search" [rubyCommandTrigger]="playMenu">Search</button>
+          <ruby-command-menu
+            #playMenu
+            [commands]="commands"
+            [recents]="recents()"
+            [placeholder]="placeholder()"
+            storageKey="sc-cmd-play" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

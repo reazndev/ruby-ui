@@ -26,52 +26,58 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-versions>
 
       <sc-section title="Ruby band">
-        <ruby-cta-band
-          class="wide"
-          look="ruby"
-          heading="Start building today"
-          lede="Free while you try it. No card needed.">
-          <a
-            rubyButton
-            variant="secondary"
-            size="lg"
-            href="#"
-            [iconEnd]="arrow">Get started</a>
-        </ruby-cta-band>
+        <ng-container *rubyLazy>
+          <ruby-cta-band
+            class="wide"
+            look="ruby"
+            heading="Start building today"
+            lede="Free while you try it. No card needed.">
+            <a
+              rubyButton
+              variant="secondary"
+              size="lg"
+              href="#"
+              [iconEnd]="arrow">Get started</a>
+          </ruby-cta-band>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Aside">
-        <ruby-cta-band
-          class="wide"
-          layout="aside"
-          heading="Start building today"
-          lede="Free while you try it. No card needed.">
-          <a
-            rubyButton
-            variant="primary"
-            size="lg"
-            href="#"
-            [iconEnd]="arrow">Get started</a>
-        </ruby-cta-band>
+        <ng-container *rubyLazy>
+          <ruby-cta-band
+            class="wide"
+            layout="aside"
+            heading="Start building today"
+            lede="Free while you try it. No card needed.">
+            <a
+              rubyButton
+              variant="primary"
+              size="lg"
+              href="#"
+              [iconEnd]="arrow">Get started</a>
+          </ruby-cta-band>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Start aligned">
-        <ruby-cta-band
-          class="wide"
-          align="start"
-          heading="Start building today"
-          lede="Free while you try it. No card needed.">
-          <a
-            rubyButton
-            variant="primary"
-            size="lg"
-            href="#"
-            [iconEnd]="arrow">Get started</a>
-        </ruby-cta-band>
+        <ng-container *rubyLazy>
+          <ruby-cta-band
+            class="wide"
+            align="start"
+            heading="Start building today"
+            lede="Free while you try it. No card needed.">
+            <a
+              rubyButton
+              variant="primary"
+              size="lg"
+              href="#"
+              [iconEnd]="arrow">Get started</a>
+          </ruby-cta-band>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), layout: layout(), align: align() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -88,20 +94,22 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             (valueChange)="align.set($event ?? 'center')"
             aria-label="Align" /></label>
         </div>
-        <ruby-cta-band
-          class="wide"
-          [look]="look()"
-          [layout]="layout()"
-          [align]="align()"
-          heading="Start building today"
-          lede="Free while you try it. No card needed.">
-          <a
-            rubyButton
-            variant="primary"
-            size="lg"
-            href="#"
-            [iconEnd]="arrow">Get started</a>
-        </ruby-cta-band>
+        <ng-container *rubyLazy>
+          <ruby-cta-band
+            class="wide"
+            [look]="look()"
+            [layout]="layout()"
+            [align]="align()"
+            heading="Start building today"
+            lede="Free while you try it. No card needed.">
+            <a
+              rubyButton
+              variant="primary"
+              size="lg"
+              href="#"
+              [iconEnd]="arrow">Get started</a>
+          </ruby-cta-band>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -64,95 +64,101 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Vertical, and a bare row with a text action">
-        <ruby-toolbar orientation="vertical" aria-label="Tools">
-          @for (t of tools; track t.label) {
+        <ng-container *rubyLazy>
+          <ruby-toolbar orientation="vertical" aria-label="Tools">
+            @for (t of tools; track t.label) {
+              <button
+                rubyToggleButton
+                rubyToolbarItem
+                iconOnly
+                [icon]="t.icon"
+                [aria-label]="t.label"
+                [(selected)]="t.on"></button>
+            }
+          </ruby-toolbar>
+          <ruby-toolbar tooltips surface="none" aria-label="Selection">
+            <button
+              rubyButton
+              rubyToolbarItem
+              variant="ghost"
+              size="sm"
+              aria-label="Comment">Comment</button>
+            <ruby-separator orientation="vertical" />
             <button
               rubyToggleButton
               rubyToolbarItem
               iconOnly
-              [icon]="t.icon"
-              [aria-label]="t.label"
-              [(selected)]="t.on"></button>
-          }
-        </ruby-toolbar>
-        <ruby-toolbar tooltips surface="none" aria-label="Selection">
-          <button
-            rubyButton
-            rubyToolbarItem
-            variant="ghost"
-            size="sm"
-            aria-label="Comment">Comment</button>
-          <ruby-separator orientation="vertical" />
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            size="sm"
-            [icon]="bold"
-            aria-label="Bold"></button>
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            size="sm"
-            [icon]="italic"
-            aria-label="Italic"></button>
-        </ruby-toolbar>
+              size="sm"
+              [icon]="bold"
+              aria-label="Bold"></button>
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              size="sm"
+              [icon]="italic"
+              aria-label="Italic"></button>
+          </ruby-toolbar>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Without a surface">
-        <ruby-toolbar surface="none" aria-label="Format">
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            [icon]="bold"
-            aria-label="Bold"
-            [selected]="true"></button>
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            [icon]="italic"
-            aria-label="Italic"></button>
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            [icon]="underline"
-            aria-label="Underline"></button>
-        </ruby-toolbar>
+        <ng-container *rubyLazy>
+          <ruby-toolbar surface="none" aria-label="Format">
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              [icon]="bold"
+              aria-label="Bold"
+              [selected]="true"></button>
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              [icon]="italic"
+              aria-label="Italic"></button>
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              [icon]="underline"
+              aria-label="Underline"></button>
+          </ruby-toolbar>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled item">
-        <ruby-toolbar aria-label="Format">
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            [icon]="bold"
-            aria-label="Bold"
-            [(selected)]="locked"></button>
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            [icon]="italic"
-            aria-label="Italic"
-            [selected]="true"
-            disabled
-            rubyToolbarItemDisabled></button>
-          <button
-            rubyToggleButton
-            rubyToolbarItem
-            iconOnly
-            [icon]="underline"
-            aria-label="Underline"></button>
-        </ruby-toolbar>
+        <ng-container *rubyLazy>
+          <ruby-toolbar aria-label="Format">
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              [icon]="bold"
+              aria-label="Bold"
+              [(selected)]="locked"></button>
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              [icon]="italic"
+              aria-label="Italic"
+              [selected]="true"
+              disabled
+              rubyToolbarItemDisabled></button>
+            <button
+              rubyToggleButton
+              rubyToolbarItem
+              iconOnly
+              [icon]="underline"
+              aria-label="Underline"></button>
+          </ruby-toolbar>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ surface: surface(), orientation: orientation() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Surface <ruby-select
             [options]="surfaceOptions"
             [value]="surface()"
@@ -164,17 +170,19 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             (valueChange)="orientation.set($event ?? 'horizontal')"
             aria-label="Orientation" /></label>
         </div>
-        <ruby-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
-          <ruby-toolbar-group type="multiple" [(value)]="marked" aria-label="Marks">
-            @for (t of marks; track t.value) {
-              <button
-                [rubyToolbarToggle]="t.value"
-                iconOnly
-                [icon]="t.icon"
-                [aria-label]="t.label"></button>
-            }
-          </ruby-toolbar-group>
-        </ruby-toolbar>
+        <ng-container *rubyLazy>
+          <ruby-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
+            <ruby-toolbar-group type="multiple" [(value)]="marked" aria-label="Marks">
+              @for (t of marks; track t.value) {
+                <button
+                  [rubyToolbarToggle]="t.value"
+                  iconOnly
+                  [icon]="t.icon"
+                  [aria-label]="t.label"></button>
+              }
+            </ruby-toolbar-group>
+          </ruby-toolbar>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -33,15 +33,17 @@ const METAS = ['0.9s', '4 results', '12.4s'];
       </sc-section>
 
       <sc-section title="Tool calls">
-        <div class="lane tools">
-          @for (t of tools; track $index) {
-            <ruby-tool-call [status]="statuses()[$index]">{{ t }} <span rubyToolMeta>{{ statuses()[$index] === 'running' ? '' : metas[$index] }}</span></ruby-tool-call>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="lane tools">
+            @for (t of tools; track $index) {
+              <ruby-tool-call [status]="statuses()[$index]">{{ t }} <span rubyToolMeta>{{ statuses()[$index] === 'running' ? '' : metas[$index] }}</span></ruby-tool-call>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ running: running(), open: open(), seconds: seconds() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="running">Running</ruby-switch>
           <ruby-switch [(checked)]="open">Open</ruby-switch>
           <label class="ctrl">Seconds <ruby-select
@@ -50,11 +52,13 @@ const METAS = ['0.9s', '4 results', '12.4s'];
             (valueChange)="seconds.set($event ?? 4)"
             aria-label="Seconds" /></label>
         </div>
-        <div class="lane">
-          <ruby-reasoning [running]="running()" [(open)]="open" [seconds]="seconds()">
-            <ruby-streaming-text text="Start with the layers, then the keyboard model." />
-          </ruby-reasoning>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="lane">
+            <ruby-reasoning [running]="running()" [(open)]="open" [seconds]="seconds()">
+              <ruby-streaming-text text="Start with the layers, then the keyboard model." />
+            </ruby-reasoning>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -45,19 +45,21 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
       </sc-section>
 
       <sc-section title="Playground" [values]="{ barDirty: barDirty(), barSaving: barSaving(), barConfirm: barConfirm() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="barDirty">Dirty</ruby-switch>
           <ruby-switch [(checked)]="barSaving">Saving</ruby-switch>
           <ruby-switch [(checked)]="barConfirm">Ask before discarding</ruby-switch>
         </div>
-        <div class="scroller short">
-          <ruby-save-bar
-            [dirty]="barDirty()"
-            [saving]="barSaving()"
-            [confirmDiscard]="barConfirm()"
-            (save)="barDirty.set(false)"
-            (discard)="barDirty.set(false)" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="scroller short">
+            <ruby-save-bar
+              [dirty]="barDirty()"
+              [saving]="barSaving()"
+              [confirmDiscard]="barConfirm()"
+              (save)="barDirty.set(false)"
+              (discard)="barDirty.set(false)" />
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -26,33 +26,39 @@ type GoodWhen = 'up' | 'down';
       </sc-section>
 
       <sc-section title="Ground with goal">
-        <ruby-card class="demo" layer="0">
-          <app-stat
-            label="Signups"
-            [value]="312"
-            [trend]="0.124"
-            [goal]="500" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo" layer="0">
+            <app-stat
+              label="Signups"
+              [value]="312"
+              [trend]="0.124"
+              [goal]="500" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Good when down">
-        <ruby-card class="demo">
-          <app-stat
-            label="Churn"
-            [value]="2.4"
-            [trend]="-0.18"
-            goodWhen="down" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo">
+            <app-stat
+              label="Churn"
+              [value]="2.4"
+              [trend]="-0.18"
+              goodWhen="down" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-card class="demo" rubySkeleton>
-          <app-stat label="Revenue" [value]="18420" [trend]="0.124" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo" rubySkeleton>
+            <app-stat label="Revenue" [value]="18420" [trend]="0.124" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ trend: trend(), goodWhen: goodWhen() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Trend <ruby-select
             [options]="trendOptions"
             [value]="trend()"
@@ -64,13 +70,15 @@ type GoodWhen = 'up' | 'down';
             (valueChange)="goodWhen.set($event ?? 'up')"
             aria-label="Good when" /></label>
         </div>
-        <ruby-card class="demo">
-          <app-stat
-            label="Revenue"
-            [value]="18420"
-            [trend]="trend()"
-            [goodWhen]="goodWhen()" />
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="demo">
+            <app-stat
+              label="Revenue"
+              [value]="18420"
+              [trend]="trend()"
+              [goodWhen]="goodWhen()" />
+          </ruby-card>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

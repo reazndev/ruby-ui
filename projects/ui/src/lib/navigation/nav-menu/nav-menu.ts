@@ -43,6 +43,7 @@ import { RubyIcon } from '../../icons/icon';
 import { rubyChevronDown } from '../../icons/icons';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { shapeFollower } from '../shared/follow';
 
 /**
@@ -232,12 +233,14 @@ export class RubyNavMenu {
       const zone = hoverZone(this.list().nativeElement, '.ruby-nav-trigger', (item) => this.hot.set(item));
       const links = hoverZone(this.body().nativeElement, '.ruby-nav-link');
       // The bar resized (window, container): place the panel again, a frame later.
-      const resize = new ResizeObserver(() => requestAnimationFrame(() => this.layout(this.open())));
-      resize.observe(this.host);
+      const relayout: RubyMeasure = () => this.layout(this.open());
+      const resized: RubyMeasure = () => rubySizes.schedule(relayout);
+      rubySizes.observe(this.host, resized);
       destroyRef.onDestroy(() => {
         zone.destroy();
         links.destroy();
-        resize.disconnect();
+        rubySizes.unobserve(this.host, resized);
+        rubySizes.cancel(relayout);
       });
     });
     afterRenderEffect(() => {

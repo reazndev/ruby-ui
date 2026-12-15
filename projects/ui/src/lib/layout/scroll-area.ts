@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RubyProgressiveBlur } from '../effects/progressive-blur';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RubyScrollFade } from './scroll-fade';
 
 /**
@@ -80,46 +81,43 @@ export class RubyScrollArea {
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
   private idle?: ReturnType<typeof setTimeout>;
-  private frame = 0;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const vp = this.viewport().nativeElement;
-      const schedule = () => {
-        cancelAnimationFrame(this.frame);
-        this.frame = requestAnimationFrame(() => this.measure());
-      };
-      const onScroll = () => {
-        schedule();
-        this.wake();
-      };
-      vp.addEventListener('scroll', onScroll, { passive: true });
-      const onWheel = (e: WheelEvent) => this.wheel(e);
-      vp.addEventListener('wheel', onWheel, { passive: false });
-      const resize = new ResizeObserver(schedule);
-      resize.observe(vp);
-      [...vp.children].forEach((c) => resize.observe(c));
-      const mutations = new MutationObserver(schedule);
-      mutations.observe(vp, { childList: true, subtree: true });
-      const thumb = this.thumb().nativeElement;
-      thumb.addEventListener('pointerdown', (e) => this.drag(e));
-      this.measure();
-      destroyRef.onDestroy(() => {
-        vp.removeEventListener('scroll', onScroll);
-        vp.removeEventListener('wheel', onWheel);
-        resize.disconnect();
-        mutations.disconnect();
-        cancelAnimationFrame(this.frame);
-        clearTimeout(this.idle);
-      });
+    afterNextRender({
+      write: () => {
+        const vp = this.viewport().nativeElement;
+        const schedule = () => rubySizes.schedule(this.measure);
+        const onScroll = () => {
+          schedule();
+          this.wake();
+        };
+        vp.addEventListener('scroll', onScroll, { passive: true });
+        const onWheel = (e: WheelEvent) => this.wheel(e);
+        vp.addEventListener('wheel', onWheel, { passive: false });
+        // The first delivery measures before the first paint, after the browser's own layout.
+        const observed = [vp, ...vp.children];
+        observed.forEach((el) => rubySizes.observe(el, this.measure));
+        const mutations = new MutationObserver(schedule);
+        mutations.observe(vp, { childList: true, subtree: true });
+        const thumb = this.thumb().nativeElement;
+        thumb.addEventListener('pointerdown', (e) => this.drag(e));
+        destroyRef.onDestroy(() => {
+          vp.removeEventListener('scroll', onScroll);
+          vp.removeEventListener('wheel', onWheel);
+          observed.forEach((el) => rubySizes.unobserve(el, this.measure));
+          mutations.disconnect();
+          rubySizes.cancel(this.measure);
+          clearTimeout(this.idle);
+        });
+      },
     });
   }
 
   protected readonly vertical = computed(() => this.orientation() === 'vertical');
 
-  /** Places the thumb from the scroll position. */
-  private measure(): void {
+  /** Reads the scroll position and sizes; the returned call places the thumb. */
+  private readonly measure: RubyMeasure = () => {
     const vp = this.viewport().nativeElement;
     const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
     const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
@@ -128,11 +126,15 @@ export class RubyScrollArea {
     const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
     const thumbSize = max ? Math.max(28, (size / full) * trackSize) : 0;
     const offset = max ? (pos / max) * (trackSize - thumbSize) : 0;
-    const s = this.host.style;
-    s.setProperty('--thumb-size', `${thumbSize}px`);
-    s.setProperty('--thumb-pos', `${offset}px`);
-    this.host.toggleAttribute('data-overflow', max > 0);
-  }
+    return () => {
+      const s = this.host.style;
+      s.setProperty('--thumb-size', `${thumbSize}px`);
+      s.setProperty('--thumb-pos', `${offset}px`);
+      // The track shows only once the content overflows, so its length was read as zero.
+      if (max > 0 && !this.host.hasAttribute('data-overflow')) rubySizes.schedule(this.measure);
+      this.host.toggleAttribute('data-overflow', max > 0);
+    };
+  };
 
   /**
    * A mouse wheel only scrolls vertically, so a horizontal area turns it sideways while it can still

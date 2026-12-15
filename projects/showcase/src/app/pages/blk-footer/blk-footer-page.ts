@@ -18,30 +18,34 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Stacked">
-        <ruby-site-footer
-          class="wide"
-          [columns]="columns"
-          note="© 2026 Ruby Labs"
-          layout="stacked">
-          <span rubyFooterBrand class="brand"><i></i>Ruby</span>
-        </ruby-site-footer>
+        <ng-container *rubyLazy>
+          <ruby-site-footer
+            class="wide"
+            [columns]="columns"
+            note="© 2026 Ruby Labs"
+            layout="stacked">
+            <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+          </ruby-site-footer>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layout: layout() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Layout <ruby-select
             [options]="layoutOptions"
             [value]="layout()"
             (valueChange)="layout.set($event ?? 'aside')"
             aria-label="Layout" /></label>
         </div>
-        <ruby-site-footer
-          class="wide"
-          [columns]="columns"
-          note="© 2026 Ruby Labs"
-          [layout]="layout()">
-          <span rubyFooterBrand class="brand"><i></i>Ruby</span>
-        </ruby-site-footer>
+        <ng-container *rubyLazy>
+          <ruby-site-footer
+            class="wide"
+            [columns]="columns"
+            note="© 2026 Ruby Labs"
+            [layout]="layout()">
+            <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+          </ruby-site-footer>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

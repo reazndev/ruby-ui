@@ -65,6 +65,7 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 
 ```html
 <!-- Loading: bones over sample rows until the first items arrive -->
+<!-- Bind loading directly when using the Virtual List import from @reazndev/ruby-ui/data. -->
 <ruby-virtual-list [items]="rows()" [loading]="loading()" [itemSize]="36">
   <ng-template rubyVirtualItem let-row>{{ row.name }}</ng-template>
 </ruby-virtual-list>

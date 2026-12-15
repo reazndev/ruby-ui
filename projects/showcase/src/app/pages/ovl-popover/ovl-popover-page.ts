@@ -32,19 +32,21 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       </sc-section>
 
       <sc-section title="Placements">
-        <div class="row">
-          @for (side of sides; track side) {
-            <button
-              rubyButton
-              variant="ghost"
-              [rubyPopoverTrigger]="sidePanel"
-              [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="row">
+            @for (side of sides; track side) {
+              <button
+                rubyButton
+                variant="ghost"
+                [rubyPopoverTrigger]="sidePanel"
+                [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Placement <ruby-select
             [options]="placementOptions"
             [value]="placement()"
@@ -52,19 +54,21 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
             aria-label="Placement" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyButton
-          [rubyPopoverTrigger]="playPanel"
-          [rubyPopoverTriggerPlacement]="placement()"
-          [rubyPopoverTriggerDisabled]="disabled()">Share</button>
-        <ng-template #playPanel>
-          <ruby-popover>
-            <div class="stack">
-              <p class="title">Share project</p>
-              <p class="muted">Anyone with the link can view.</p>
-            </div>
-          </ruby-popover>
-        </ng-template>
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            [rubyPopoverTrigger]="playPanel"
+            [rubyPopoverTriggerPlacement]="placement()"
+            [rubyPopoverTriggerDisabled]="disabled()">Share</button>
+          <ng-template #playPanel>
+            <ruby-popover>
+              <div class="stack">
+                <p class="title">Share project</p>
+                <p class="muted">Anyone with the link can view.</p>
+              </div>
+            </ruby-popover>
+          </ng-template>
+        </ng-container>
       </sc-section>
     </sc-page>
 

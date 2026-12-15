@@ -36,68 +36,78 @@ const STOPS = [25, 50, 75];
       </ng-template>
 
 <sc-section title="Side by side">
-        <div class="frame" rubyShape data-layer="-1">
-          <ruby-split-pane [(size)]="size" [min]="96" [snaps]="stops">
-            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
-          </ruby-split-pane>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="frame" rubyShape data-layer="-1">
+            <ruby-split-pane [(size)]="size" [min]="96" [snaps]="stops">
+              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+              <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+            </ruby-split-pane>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Stacked">
-        <div class="frame tall" rubyShape data-layer="-1">
-          <ruby-split-pane
-            [(size)]="stacked"
-            orientation="vertical"
-            [min]="72"
-            [snaps]="stops">
-            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
-          </ruby-split-pane>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="frame tall" rubyShape data-layer="-1">
+            <ruby-split-pane
+              [(size)]="stacked"
+              orientation="vertical"
+              [min]="72"
+              [snaps]="stops">
+              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+              <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+            </ruby-split-pane>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="No snap points">
-        <div class="frame" rubyShape data-layer="-1">
-          <ruby-split-pane [(size)]="free" [min]="96">
-            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
-          </ruby-split-pane>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="frame" rubyShape data-layer="-1">
+            <ruby-split-pane [(size)]="free" [min]="96">
+              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+              <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+            </ruby-split-pane>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Ticks at the start">
-        <div class="frame" rubyShape data-layer="-1">
-          <ruby-split-pane
-            [(size)]="startTicks"
-            [min]="96"
-            [snaps]="stops"
-            ticks="start">
-            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
-          </ruby-split-pane>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="frame" rubyShape data-layer="-1">
+            <ruby-split-pane
+              [(size)]="startTicks"
+              [min]="96"
+              [snaps]="stops"
+              ticks="start">
+              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+              <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+            </ruby-split-pane>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Nested">
-        <div class="frame tall" rubyShape data-layer="-1">
-          <ruby-split-pane [(size)]="outer" [min]="96" [snaps]="stops">
-            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <ruby-split-pane
-              rubyEnd
-              orientation="vertical"
-              [(size)]="inner"
-              [min]="72"
-              [snaps]="[30, 50, 70]">
-              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
-              <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+        <ng-container *rubyLazy>
+          <div class="frame tall" rubyShape data-layer="-1">
+            <ruby-split-pane [(size)]="outer" [min]="96" [snaps]="stops">
+              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+              <ruby-split-pane
+                rubyEnd
+                orientation="vertical"
+                [(size)]="inner"
+                [min]="72"
+                [snaps]="[30, 50, 70]">
+                <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+                <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+              </ruby-split-pane>
             </ruby-split-pane>
-          </ruby-split-pane>
-        </div>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), ticks: ticks(), min: min() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Orientation <ruby-select
             [options]="orientationOptions"
             [value]="orientation()"
@@ -114,32 +124,34 @@ const STOPS = [25, 50, 75];
             (valueChange)="min.set($event ?? 96)"
             aria-label="Min" /></label>
         </div>
-        <div class="frame playground" rubyShape data-layer="-1">
-          <ruby-split-pane
-            [(size)]="size"
-            [orientation]="orientation()"
-            [min]="min()"
-            [snaps]="stops"
-            [ticks]="ticks()">
-            <div rubyStart class="pane">
-              <ruby-scroll-area class="fill">
-                <ul class="files">
-                  @for (f of files; track f) {
-                    <li><ruby-icon [icon]="folder" /> {{ f }}</li>
-                  }
-                </ul>
-              </ruby-scroll-area>
-            </div>
-            <div rubyEnd class="pane">
-              <ruby-scroll-area class="fill">
-                <div class="doc">
-                  <ruby-icon [icon]="file" />
-                  <p>Split panes keep both sides at least their minimum size, also when the window shrinks.</p>
-                </div>
-              </ruby-scroll-area>
-            </div>
-          </ruby-split-pane>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="frame playground" rubyShape data-layer="-1">
+            <ruby-split-pane
+              [(size)]="size"
+              [orientation]="orientation()"
+              [min]="min()"
+              [snaps]="stops"
+              [ticks]="ticks()">
+              <div rubyStart class="pane">
+                <ruby-scroll-area class="fill">
+                  <ul class="files">
+                    @for (f of files; track f) {
+                      <li><ruby-icon [icon]="folder" /> {{ f }}</li>
+                    }
+                  </ul>
+                </ruby-scroll-area>
+              </div>
+              <div rubyEnd class="pane">
+                <ruby-scroll-area class="fill">
+                  <div class="doc">
+                    <ruby-icon [icon]="file" />
+                    <p>Split panes keep both sides at least their minimum size, also when the window shrinks.</p>
+                  </div>
+                </ruby-scroll-area>
+              </div>
+            </ruby-split-pane>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

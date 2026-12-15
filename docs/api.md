@@ -151,7 +151,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Avatar group | `ruby-avatar-group` | `people: readonly RubyAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36` | `<ruby-avatar-group [people]="team.slice(0, 4)" [total]="team.length" [size]="32" />` |
 | Progress | `ruby-progress` | `value: number \| null = null`<br>`min: number = 0`<br>`max: number = 100`<br>`variant: 'bar' \| 'ring' = 'bar'`<br>`size: number = 48`<br>`showValue: boolean = false` | `<ruby-progress [value]="42" aria-label="Upload" />` |
 | Meter | `ruby-meter` | `value: number = 0`<br>`min: number = 0`<br>`max: number = 100`<br>`warn: number \| undefined = undefined`<br>`danger: number \| undefined = undefined`<br>`variant: 'bar' \| 'gauge' = 'bar'`<br>`showValue: boolean = true` | `<ruby-meter [value]="used()" [max]="quota()" [warn]="quota() * 0.75" [danger]="quota() * 0.9" />` |
-| Code block | `ruby-code-block`<br>`ruby-code-frame`<br>`[rubyCodeTokens]` | **RubyCodeBlock**<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true`<br>**RubyCodeFrame**<br>`filename: string = –`<br>`copy: string = –`<br>`languageIcon: boolean = true`<br>**RubyCodeTokens**<br>`rubyCodeTokens: readonly RubyToken[] = required` | `<ruby-code-block lang="ts" filename="clamp.ts" [code]="source" />` |
+| Code block | `ruby-code-block`<br>`ruby-code-frame`<br>`[rubyCodeTokens]` | **RubyCodeBlock**<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true`<br>`maxLines: number = –`<br>**RubyCodeFrame**<br>`filename: string = –`<br>`copy: string = –`<br>`languageIcon: boolean = true`<br>**RubyCodeTokens**<br>`rubyCodeTokens: readonly RubyToken[] = required` | `<ruby-code-block lang="ts" filename="clamp.ts" [code]="source" />` |
 | Diff view | `ruby-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`view: 'unified' \| 'split' = 'unified'` | `<ruby-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />` |
 | Timeline | `ruby-timeline`<br>`ruby-timeline-item` | **RubyTimeline**<br>`look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom<br>**RubyTimelineItem**<br>`time: RubyTimeInput = required`<br>`icon: RubyIconData = –` | `<ruby-timeline [loading]="!events()">` |
 | Relative time | `rubyRelativeTime` | – | `{{ updatedAt \| rubyRelativeTime }}` |
@@ -170,6 +170,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Scroll fade | `[rubyScrollFade]` as rubyScrollFade | `rubyScrollFade: 'x' \| 'y' = 'x'`<br>`rubyScrollFadeMask: boolean = true` | `<div class="scroller" rubyScrollFade="y">…</div>` |
 | Aspect frame | `ruby-aspect-frame` | `ratio: string \| number = '7/5'`<br>from primitive: shape, shapeTarget | `<ruby-aspect-frame ratio="7/5"><img src="…" alt="…" /></ruby-aspect-frame>` |
 | Section | `ruby-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` | `<ruby-section heading="Billing" description="Plan, seats and invoices.">…</ruby-section>` |
+| Lazy | `[rubyLazy]` | `rubyLazy: number = 0`<br>`rubyLazyKey: string = ''` | `<ng-container *rubyLazy>…</ng-container>` |
 | Split pane | `ruby-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` | `<ruby-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]">` |
 | Shape clip | `[rubyShapeClip]` | – | `<figure rubyShape rubyLayer="1"><img rubyShapeClip src="…" alt="…" /></figure>` |
 
@@ -289,7 +290,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | `RubyCalendarImports` | `RubyCalendar`, `RubyRangeCalendar` |
 | `RubyCardImports` | `RubyCard`, `RubyCardAction` |
 | `RubyCarouselImports` | `RubyCarousel`, `RubySlide` |
-| `RubyCollapsibleImports` | `RubyCollapsible`, `RubyCollapsibleTrigger`, `RubyCollapsibleContent` |
+| `RubyCollapsibleImports` | `RubyCollapsible`, `RubyCollapsibleTrigger`, `RubyCollapsibleContent`, `RubyCollapsibleLazy` |
 | `RubyCommandMenuImports` | `RubyCommandMenu`, `RubyCommandTrigger`, `RubyCommandOption` |
 | `RubyCompareImports` | `RubyCompare`, `RubyBefore`, `RubyAfter` |
 | `RubyDialogImports` | `RubyDialogTrigger`, `RubyDialog`, `RubyDialogTitle`, `RubyDialogDescription`, `RubyDialogActions`, `RubyDialogClose` |

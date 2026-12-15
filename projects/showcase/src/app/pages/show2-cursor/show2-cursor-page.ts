@@ -62,16 +62,18 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
       </sc-section>
 
       <sc-section title="Trail">
-        <sc-versions id="trail">
-          @for (v of trails; track v.name) {
-            <sc-version [name]="v.name" [label]="v.label">
-              <div class="pad" rubyShape rubyLayer="-1">
-                <ruby-icon class="hint" [icon]="move" />
-                <ruby-cursor-trail [variant]="v.variant" [images]="covers" [icons]="icons" />
-              </div>
-            </sc-version>
-          }
-        </sc-versions>
+        <ng-container *rubyLazy>
+          <sc-versions id="trail">
+            @for (v of trails; track v.name) {
+              <sc-version [name]="v.name" [label]="v.label">
+                <div class="pad" rubyShape rubyLayer="-1">
+                  <ruby-icon class="hint" [icon]="move" />
+                  <ruby-cursor-trail [variant]="v.variant" [images]="covers" [icons]="icons" />
+                </div>
+              </sc-version>
+            }
+          </sc-versions>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -39,11 +39,13 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-versions>
 
       <sc-section title="Ratios">
-        <div class="ratios">
-          @for (r of ratios; track r) {
-            <ruby-aspect-frame class="demo" [ratio]="r"><img src="sig/cover-3.jpg" alt="" /></ruby-aspect-frame>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="ratios">
+            @for (r of ratios; track r) {
+              <ruby-aspect-frame class="demo" [ratio]="r"><img src="sig/cover-3.jpg" alt="" /></ruby-aspect-frame>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Changing ratio">
@@ -62,14 +64,16 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Playground" [values]="{ ratio: ratio() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Ratio <ruby-select
             [options]="ratioOptions"
             [value]="ratio()"
             (valueChange)="ratio.set($event ?? '7/5')"
             aria-label="Ratio" /></label>
         </div>
-        <ruby-aspect-frame class="demo" [ratio]="ratio()"><img src="sig/cover-3.jpg" alt="" /></ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame class="demo" [ratio]="ratio()"><img src="sig/cover-3.jpg" alt="" /></ruby-aspect-frame>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

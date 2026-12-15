@@ -19,47 +19,57 @@ type Look = 'gallery' | 'covers' | 'index';
       </sc-section>
 
       <sc-section title="Tilt covers">
-        <ruby-project-grid
-          class="wide"
-          heading="Selected work"
-          [projects]="projects"
-          look="covers" />
+        <ng-container *rubyLazy>
+          <ruby-project-grid
+            class="wide"
+            heading="Selected work"
+            [projects]="projects"
+            look="covers" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Index rows">
-        <ruby-project-grid
-          class="wide"
-          heading="Selected work"
-          [projects]="projects"
-          look="index" />
+        <ng-container *rubyLazy>
+          <ruby-project-grid
+            class="wide"
+            heading="Selected work"
+            [projects]="projects"
+            look="index" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Aside heading">
-        <ruby-project-grid
-          class="wide"
-          heading="Selected work"
-          [projects]="projects"
-          layout="aside" />
+        <ng-container *rubyLazy>
+          <ruby-project-grid
+            class="wide"
+            heading="Selected work"
+            [projects]="projects"
+            layout="aside" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Start aligned">
-        <ruby-project-grid
-          class="wide"
-          heading="Selected work"
-          [projects]="projects"
-          align="start" />
+        <ng-container *rubyLazy>
+          <ruby-project-grid
+            class="wide"
+            heading="Selected work"
+            [projects]="projects"
+            align="start" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Without filters">
-        <ruby-project-grid
-          class="wide"
-          heading="Selected work"
-          [projects]="projects"
-          [filters]="false" />
+        <ng-container *rubyLazy>
+          <ruby-project-grid
+            class="wide"
+            heading="Selected work"
+            [projects]="projects"
+            [filters]="false" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), layout: layout(), align: align(), filters: filters() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -77,14 +87,16 @@ type Look = 'gallery' | 'covers' | 'index';
             aria-label="Align" /></label>
           <ruby-switch [(checked)]="filters">Filters</ruby-switch>
         </div>
-        <ruby-project-grid
-          class="wide"
-          heading="Selected work"
-          [projects]="projects"
-          [look]="look()"
-          [layout]="layout()"
-          [align]="align()"
-          [filters]="filters()" />
+        <ng-container *rubyLazy>
+          <ruby-project-grid
+            class="wide"
+            heading="Selected work"
+            [projects]="projects"
+            [look]="look()"
+            [layout]="layout()"
+            [align]="align()"
+            [filters]="filters()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

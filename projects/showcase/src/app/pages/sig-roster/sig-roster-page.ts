@@ -17,39 +17,49 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       </sc-section>
 
       <sc-section title="Tray">
-        <ruby-roster
-          [people]="people"
-          [max]="5"
-          variant="tray"
-          label="Design" />
+        <ng-container *rubyLazy>
+          <ruby-roster
+            [people]="people"
+            [max]="5"
+            variant="tray"
+            label="Design" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Fan stack">
-        <ruby-roster
-          [people]="people"
-          [max]="5"
-          variant="stack"
-          label="Design" />
+        <ng-container *rubyLazy>
+          <ruby-roster
+            [people]="people"
+            [max]="5"
+            variant="stack"
+            label="Design" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="One person">
-        <ruby-roster [people]="one" label="Team" />
+        <ng-container *rubyLazy>
+          <ruby-roster [people]="one" label="Team" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long name">
-        <ruby-roster [people]="longName" [max]="5" label="Team" />
+        <ng-container *rubyLazy>
+          <ruby-roster [people]="longName" [max]="5" label="Team" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-roster
-          [people]="people"
-          [max]="5"
-          [rubySkeleton]="true"
-          label="Team" />
+        <ng-container *rubyLazy>
+          <ruby-roster
+            [people]="people"
+            [max]="5"
+            [rubySkeleton]="true"
+            label="Team" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), max: max(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -62,12 +72,14 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
             aria-label="Max" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-roster
-          [people]="people"
-          [variant]="variant()"
-          [max]="max()"
-          [rubySkeleton]="loading()"
-          label="Team" />
+        <ng-container *rubyLazy>
+          <ruby-roster
+            [people]="people"
+            [variant]="variant()"
+            [max]="max()"
+            [rubySkeleton]="loading()"
+            label="Team" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

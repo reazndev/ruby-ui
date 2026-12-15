@@ -18,24 +18,30 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Large counts">
-        <ruby-badge tone="accent" [count]="99" />
-        <ruby-badge tone="accent" [count]="120" />
-        <ruby-badge tone="accent" [count]="120" [max]="999" />
+        <ng-container *rubyLazy>
+          <ruby-badge tone="accent" [count]="99" />
+          <ruby-badge tone="accent" [count]="120" />
+          <ruby-badge tone="accent" [count]="120" [max]="999" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Status">
-        @for (t of tones; track t.tone) {
-          <ruby-badge [tone]="t.tone">{{ t.label }}</ruby-badge>
-        }
+        <ng-container *rubyLazy>
+          @for (t of tones; track t.tone) {
+            <ruby-badge [tone]="t.tone">{{ t.label }}</ruby-badge>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="On an icon">
-        <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="8" /></span>
-        <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="128" /></span>
+        <ng-container *rubyLazy>
+          <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="8" /></span>
+          <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="128" /></span>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ tone: tone(), max: max() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Tone <ruby-select
             [options]="toneOptions"
             [value]="tone()"
@@ -47,7 +53,9 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             (valueChange)="max.set($event ?? 99)"
             aria-label="Max" /></label>
         </div>
-        <ruby-badge [count]="120" [tone]="tone()" [max]="max()" />
+        <ng-container *rubyLazy>
+          <ruby-badge [count]="120" [tone]="tone()" [max]="max()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

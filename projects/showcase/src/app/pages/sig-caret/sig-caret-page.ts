@@ -23,78 +23,90 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       </sc-section>
 
       <sc-section title="Large size">
-        <label
-          class="sig-field sized"
-          rubyShape
-          rubyLayer="-1"
-          style="--size: 48px">
-          <ruby-icon [icon]="rubyAtSign" />
-          <input rubySmoothCaret value="smooth caret" aria-label="Size 48" />
-        </label>
+        <ng-container *rubyLazy>
+          <label
+            class="sig-field sized"
+            rubyShape
+            rubyLayer="-1"
+            style="--size: 48px">
+            <ruby-icon [icon]="rubyAtSign" />
+            <input rubySmoothCaret value="smooth caret" aria-label="Size 48" />
+          </label>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Accent caret">
-        <label
-          class="sig-field sized"
-          rubyShape
-          rubyLayer="-1"
-          style="--size: 15px; --caret: var(--accent)">
-          <ruby-icon [icon]="rubyAtSign" />
-          <input rubySmoothCaret value="smooth caret" aria-label="Accent caret" />
-        </label>
+        <ng-container *rubyLazy>
+          <label
+            class="sig-field sized"
+            rubyShape
+            rubyLayer="-1"
+            style="--size: 15px; --caret: var(--accent)">
+            <ruby-icon [icon]="rubyAtSign" />
+            <input rubySmoothCaret value="smooth caret" aria-label="Accent caret" />
+          </label>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <label class="sig-field" rubyShape rubyLayer="-1">
-          <ruby-icon [icon]="rubyAtSign" />
-          <input
-            rubySmoothCaret
-            value="smooth caret"
-            aria-label="Disabled"
-            disabled />
-        </label>
+        <ng-container *rubyLazy>
+          <label class="sig-field" rubyShape rubyLayer="-1">
+            <ruby-icon [icon]="rubyAtSign" />
+            <input
+              rubySmoothCaret
+              value="smooth caret"
+              aria-label="Disabled"
+              disabled />
+          </label>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Read only">
-        <label class="sig-field" rubyShape rubyLayer="-1">
-          <ruby-icon [icon]="rubyAtSign" />
-          <input
-            rubySmoothCaret
-            value="smooth caret"
-            aria-label="Read only"
-            readonly />
-        </label>
+        <ng-container *rubyLazy>
+          <label class="sig-field" rubyShape rubyLayer="-1">
+            <ruby-icon [icon]="rubyAtSign" />
+            <input
+              rubySmoothCaret
+              value="smooth caret"
+              aria-label="Read only"
+              readonly />
+          </label>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long value and password">
-        <label class="sig-field" rubyShape rubyLayer="-1">
-          <ruby-icon [icon]="rubySearch" />
-          <input rubySmoothCaret value="a value much longer than the field so it scrolls sideways" aria-label="Long value" />
-        </label>
-        <label class="sig-field" rubyShape rubyLayer="-1">
-          <ruby-icon [icon]="rubyLock" />
-          <input
-            rubySmoothCaret
-            type="password"
-            value="hunter22"
-            aria-label="Password" />
-        </label>
+        <ng-container *rubyLazy>
+          <label class="sig-field" rubyShape rubyLayer="-1">
+            <ruby-icon [icon]="rubySearch" />
+            <input rubySmoothCaret value="a value much longer than the field so it scrolls sideways" aria-label="Long value" />
+          </label>
+          <label class="sig-field" rubyShape rubyLayer="-1">
+            <ruby-icon [icon]="rubyLock" />
+            <input
+              rubySmoothCaret
+              type="password"
+              value="hunter22"
+              aria-label="Password" />
+          </label>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ disabled: disabled(), readOnly: readOnly() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
           <ruby-switch [(checked)]="readOnly">Read only</ruby-switch>
         </div>
-        <label class="sig-field" rubyShape rubyLayer="-1">
-          <ruby-icon [icon]="rubyAtSign" />
-          <input
-            rubySmoothCaret
-            value="smooth caret"
-            aria-label="Smooth caret"
-            [disabled]="disabled()"
-            [readOnly]="readOnly()" />
-        </label>
+        <ng-container *rubyLazy>
+          <label class="sig-field" rubyShape rubyLayer="-1">
+            <ruby-icon [icon]="rubyAtSign" />
+            <input
+              rubySmoothCaret
+              value="smooth caret"
+              aria-label="Smooth caret"
+              [disabled]="disabled()"
+              [readOnly]="readOnly()" />
+          </label>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

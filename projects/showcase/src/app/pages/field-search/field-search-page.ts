@@ -54,37 +54,41 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="col">
-          <ruby-field rubySearch>
-            <ruby-icon [icon]="rubySearch" />
-            <input
-              rubyInput
-              type="search"
-              placeholder="Search"
-              aria-label="Search"
-              disabled />
-            <ruby-kbd keys="mod+k" />
-          </ruby-field>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-field rubySearch>
+              <ruby-icon [icon]="rubySearch" />
+              <input
+                rubyInput
+                type="search"
+                placeholder="Search"
+                aria-label="Search"
+                disabled />
+              <ruby-kbd keys="mod+k" />
+            </ruby-field>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="col">
-          <ruby-field rubySearch="mod+k">
-            <ruby-icon [icon]="rubySearch" />
-            <input
-              rubyInput
-              type="search"
-              placeholder="Find a component"
-              aria-label="Find a component"
-              [disabled]="disabled()" />
-            <button rubySearchClear></button>
-            <ruby-kbd keys="mod+k" />
-          </ruby-field>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-field rubySearch="mod+k">
+              <ruby-icon [icon]="rubySearch" />
+              <input
+                rubyInput
+                type="search"
+                placeholder="Find a component"
+                aria-label="Find a component"
+                [disabled]="disabled()" />
+              <button rubySearchClear></button>
+              <ruby-kbd keys="mod+k" />
+            </ruby-field>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

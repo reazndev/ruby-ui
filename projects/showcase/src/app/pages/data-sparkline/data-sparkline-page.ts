@@ -26,8 +26,10 @@ const SERIES = [
         </div>
       </sc-section>
       <sc-section title="Sizes">
-        <ruby-sparkline class="small" [values]="stats[0].values" aria-label="Tokens trend, small" />
-        <ruby-sparkline class="large" [values]="stats[2].values" aria-label="Sessions trend, large" />
+        <ng-container *rubyLazy>
+          <ruby-sparkline class="small" [values]="stats[0].values" aria-label="Tokens trend, small" />
+          <ruby-sparkline class="large" [values]="stats[2].values" aria-label="Sessions trend, large" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

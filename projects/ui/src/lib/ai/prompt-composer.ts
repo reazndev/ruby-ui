@@ -23,6 +23,7 @@ import { cornerNotchShape } from '../layout/kinds';
 import { rubyArrowUp, rubyMic, rubySquare } from '../icons';
 import { RubyAttachment } from './attachment';
 import { watchMicLevel } from './mic-level';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -208,9 +209,9 @@ export class RubyPromptComposer {
       earlyRead: () => host.getBoundingClientRect().width,
       write: (width) => {
         this.width.set(width);
-        const observer = new ResizeObserver(([entry]) => this.width.set(entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width));
-        observer.observe(host);
-        destroyRef.onDestroy(() => observer.disconnect());
+        const resized: RubyMeasure = ([entry]) => this.width.set(entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width);
+        rubySizes.observe(host, resized);
+        destroyRef.onDestroy(() => rubySizes.unobserve(host, resized));
       },
     });
   }

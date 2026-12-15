@@ -44,13 +44,17 @@ export class FieldsetDemo {
         <div class="col"><sc-fieldset-demo /></div>
       </sc-section>
       <sc-section title="Without hint">
-        <div class="col"><sc-fieldset-demo [hint]="false" /></div>
+        <ng-container *rubyLazy>
+          <div class="col"><sc-fieldset-demo [hint]="false" /></div>
+        </ng-container>
       </sc-section>
       <sc-section title="Disabled">
-        <div class="col"><sc-fieldset-demo [disabled]="true" /></div>
+        <ng-container *rubyLazy>
+          <div class="col"><sc-fieldset-demo [disabled]="true" /></div>
+        </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ legend: legend(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Legend <ruby-select
             [options]="legendOptions"
             [value]="legend()"
@@ -58,18 +62,20 @@ export class FieldsetDemo {
             aria-label="Legend" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="col">
-          <ruby-fieldset [legend]="legend()" [disabled]="disabled()">
-            <ruby-form-field>
-              <label rubyLabel>Company</label>
-              <ruby-field><input rubyInput value="Ruby Labs" /></ruby-field>
-            </ruby-form-field>
-            <ruby-form-field>
-              <label rubyLabel>VAT number</label>
-              <ruby-field><input rubyInput placeholder="CH-123.456.789" /></ruby-field>
-            </ruby-form-field>
-          </ruby-fieldset>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="col">
+            <ruby-fieldset [legend]="legend()" [disabled]="disabled()">
+              <ruby-form-field>
+                <label rubyLabel>Company</label>
+                <ruby-field><input rubyInput value="Ruby Labs" /></ruby-field>
+              </ruby-form-field>
+              <ruby-form-field>
+                <label rubyLabel>VAT number</label>
+                <ruby-field><input rubyInput placeholder="CH-123.456.789" /></ruby-field>
+              </ruby-form-field>
+            </ruby-fieldset>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

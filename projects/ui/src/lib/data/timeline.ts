@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, contentChildren, inject, input } from '@angular/core';
-import { RubyStagger } from '../effects/in-view';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyStagger } from '@reazndev/ruby-ui/effects';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyIcon, RubyIconData, rubyCircle } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
 import { RubyRelativeTimePipe, RubyTimeInput } from './relative-time';
