@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "otp-input": {
+    "id": "fec3e65",
+    "date": "2026-12-15",
+    "title": "Split OTP codes into groups only when the length suits it"
+  },
+  "view-transitions": {
+    "id": "6d8304a",
+    "date": "2026-12-15",
+    "title": "Add a morph mode to route transitions"
+  },
   "accordion": {
     "id": "a9fd89d",
     "date": "2026-12-15",
@@ -353,11 +363,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "otp-input": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "password-field": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -419,11 +424,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "text-shimmer": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "view-transitions": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -628,17 +628,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Add a playground to the Collapsible docs"
   },
-  "landing": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "tree": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "inbox": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -713,12 +703,22 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"
   },
+  "block-frame": {
+    "id": "012022b",
+    "date": "2026-12-12",
+    "title": "Switch to the ruby prefix and import component families together"
+  },
   "interactions": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "layers": {
+    "id": "012022b",
+    "date": "2026-12-12",
+    "title": "Switch to the ruby prefix and import component families together"
+  },
+  "relative-time": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
