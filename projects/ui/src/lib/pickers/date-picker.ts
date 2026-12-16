@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   LOCALE_ID,
   ViewEncapsulation,
   computed,
@@ -93,6 +94,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
     @if (look() === 'segments') {
       <ruby-field class="ruby-date-segments">
         <ruby-segments
+          [attr.aria-label]="label()"
           [specs]="specs()"
           [values]="parts()"
           (valuesChange)="typed($event)"
@@ -103,7 +105,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
             class="ruby-date-open"
             rubyInteractive
             [rubyInteractiveDisabled]="isDisabled()"
-            [attr.aria-label]="labels.openCalendar"
+            [attr.aria-label]="calendarLabel()"
             [disabled]="isDisabled()"
             [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
         } @else {
@@ -112,7 +114,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
             class="ruby-date-open"
             rubyInteractive
             [rubyInteractiveDisabled]="isDisabled()"
-            [attr.aria-label]="labels.openCalendar"
+            [attr.aria-label]="calendarLabel()"
             [disabled]="isDisabled()"
             [rubyPopoverTrigger]="pop"
             [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-end'"><ng-container [ngTemplateOutlet]="face" /></button>
@@ -161,7 +163,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
     }
 
     <ng-template #body let-done="done">
-      <div class="ruby-date-panel">
+      <div #panel class="ruby-date-panel" (focusout)="focusLeft($event)">
         @if (look() === 'presets') {
           <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickPicks">
             @for (p of presets; track p.label) {
@@ -178,7 +180,6 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           autofocus
           [firstDayOfWeek]="firstDayOfWeek()"
           [date]="date()"
-          [focusedDate]="date() ?? today"
           (dateChange)="pick($event); done()" />
       </div>
     </ng-template>
@@ -208,9 +209,10 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
   protected readonly presets = presets(this.labels);
-  protected readonly today = startOfDay(new Date());
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);
+
+  protected readonly calendarLabel = computed(() => [this.labels.openCalendar, this.label()].filter(Boolean).join(', '));
 
   protected readonly text = computed(() => {
     const d = this.date();
@@ -219,11 +221,21 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
 
   /** Day, month and year segments in the locale's order. */
   protected readonly specs = computed(() => dateSpecs(this.locale, this.labels));
-  protected readonly parts = linkedSignal<Date | undefined, (number | null)[]>({
-    source: this.date,
-    computation: (d, prev) => (prev && d === this.emitted ? prev.value : this.specs().map((s) => (d ? partOf(d, s.key) : null))),
-  });
-  private emitted: Date | undefined | null = null;
+  protected readonly parts = linkedSignal(() => this.dateParts(this.date()));
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+
+  private dateParts(value: Date | undefined): (number | null)[] {
+    return this.specs().map((s) => value ? partOf(value, s.key) : null);
+  }
+
+  protected override focusLeft(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    // Removing the sheet briefly leaves focus on the document before the trigger regains it.
+    if (!next && this.narrow() && event.currentTarget !== this.host) return;
+    if (this.host.contains(next) || this.panel()?.nativeElement.contains(next)) return;
+    super.focusLeft(event);
+  }
 
   protected readonly hide = () => void this.trigger()?.hide();
   protected readonly control = this.date;
@@ -235,19 +247,24 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
     return a && b ? sameDay(a, b) : a === b;
   }
 
+  override writeValue(value: Date | null | undefined): void {
+    super.writeValue(value);
+    this.parts.set(this.dateParts(this.date()));
+  }
+
   protected pick(date: Date | undefined): void {
     this.commit(date);
+    this.parts.set(this.dateParts(date));
   }
 
   /** Typing in the segments sets the date once day, month and year are all there and valid. */
   protected typed(parts: (number | null)[]): void {
-    this.parts.set(parts);
     const get = (key: string) => parts[this.specs().findIndex((s) => s.key === key)];
     const [d, m, y] = [get('d'), get('m'), get('y')];
     const date = d && m && y && y >= 1000 ? new Date(y, m - 1, d) : undefined;
     const valid = !!date && date.getDate() === d;
-    this.emitted = valid ? date : undefined;
-    if (valid || this.date()) this.commit(this.emitted);
+    if (valid || this.date()) this.commit(valid ? date : undefined);
+    this.parts.set(parts);
   }
 }
 
@@ -362,7 +379,6 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [firstDayOfWeek]="firstDayOfWeek()"
           [startDate]="start()"
           [endDate]="end()"
-          [focusedDate]="start() ?? today"
           (startDateChange)="start.set($event)"
           (endDateChange)="ended($event, done)"
         />
@@ -392,7 +408,6 @@ export class RubyDateRangePicker {
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
   protected readonly rangePresets = rangePresets(this.labels);
-  protected readonly today = startOfDay(new Date());
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);
 

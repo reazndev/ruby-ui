@@ -10,6 +10,7 @@ Object.assign(aliases, {
 const expand = (t, depth = 0) => depth > 4 ? t : t.split('|').map(x => x.trim()).map(x => aliases[x] && !/[<(]|undefined/.test(aliases[x]) ? expand(aliases[x], depth + 1) : x).join(' | ');
 for (const k of Object.keys(aliases)) aliases[k] = expand(aliases[k]);
 const DEFAULTS = {
+  '!inject(RubyDialogTrigger, { self: true, optional: true })': 'false for dialog triggers, true otherwise',
   'appFirstDayOfWeek()': '1 (Monday, or the app\'s provideDatePickerConfig)',
   'DITHER_DEFAULTS.algorithm': "'atkinson'",
   'ASCII_DEFAULTS.ramp': 'built-in ramp',

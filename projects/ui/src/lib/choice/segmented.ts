@@ -41,7 +41,7 @@ import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
     provideValueAccessor(() => RubySegmented),
     { provide: RUBY_TOGGLE_HOST, useExisting: forwardRef(() => RubySegmented) },
   ],
-  host: { class: 'ruby-segmented ruby-toggles', 'data-layer': '-1' },
+  host: { class: 'ruby-segmented ruby-toggles', 'data-layer': '-1', '[attr.role]': "'radiogroup'" },
   template: `
     <span
       class="ruby-toggles-thumb"

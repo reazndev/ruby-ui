@@ -77,10 +77,10 @@ protected readonly covers: RubyGalleryItem[] = [
 
 ## Accessibility and motion
 
+- On touchscreens, tap a narrow strip to preview it. Tap the wide strip to emit `opened` once.
 - Each strip is a native button named by its `alt`. The wide one carries `aria-current="true"`.
 - Keyboard: arrow keys move focus between strips (up and down in the vertical orientation) through ng-primitives' roving focus. Focus widens the strip, and Enter or Space opens it.
 - Pointer: entering a strip widens it; the wide strip is the one under the pointer. A click on a narrow strip widens it; a click on the wide one opens it.
-- Touch: the first tap widens a strip, the second opens it.
 - Strips change width while their shared edges stay aligned, even during a press. The last strip
   stays wide when the pointer leaves. At Instant the widths change immediately.
 

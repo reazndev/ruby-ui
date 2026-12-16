@@ -22,6 +22,8 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 
 ## Quick start
 
+Import `RubyAspectFrame` alone, even when you bind `shape` and `shapeTarget`.
+
 ```ts
 import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAspectFrame]

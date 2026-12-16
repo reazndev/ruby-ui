@@ -1,64 +1,36 @@
-# Ui
+# @reazndev/ruby-ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+[Component guides](https://github.com/reazndev/ruby-ui/tree/main/docs/components) · [Examples](https://ui.rubylabs.design/)
 
-## Code scaffolding
+## Install
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Use Angular 22.3 with Angular Router 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.
 
 ```bash
-ng generate --help
+npm install @reazndev/ruby-ui
 ```
 
-## Building
+**Upgrading from 0.0.1?** The examples use the new names and entry points in 0.1.0.
+Import `RubyButton` from `@reazndev/ruby-ui/actions` and change `ruButton` to `rubyButton`
+in your templates. See the [migration guide](https://github.com/reazndev/ruby-ui/blob/main/docs/README.md#migrating-existing-apps)
+for the other changes.
 
-To build the library, run:
+Add the global styles once, at the top of your app's `styles.scss`.
 
-```bash
-ng build ui
+```scss
+@use '@reazndev/ruby-ui/styles/ruby';
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
+Import the components you use in each template.
 
-### Publishing the Library
+```ts
+import { Component } from '@angular/core';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-
-   ```bash
-   cd dist/ui
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+@Component({
+  selector: 'app-save',
+  imports: [RubyButtonImports],
+  template: '<button rubyButton variant="primary">Save changes</button>',
+})
+export class SaveButton {}
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

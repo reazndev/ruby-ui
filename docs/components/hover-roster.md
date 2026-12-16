@@ -80,6 +80,7 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 
 ## Accessibility and motion
 
+- Arrow keys move the label to the focused item. Move the pointer to resume hover. Enter activates the focused item.
 - Each avatar is a button whose accessible name is the person's name. `picked` fires on click or Enter.
 - Arrow keys move between avatars (roving focus). Focus shows the name the same way hover does.
 - The rolling name is decorative. The group's `label` names the group for screen readers.

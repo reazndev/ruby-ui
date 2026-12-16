@@ -96,6 +96,7 @@ readonly source = `
 
 ## Accessibility and motion
 
+- Tab reaches the code when it overflows. Use Left and Right to scroll. The `lang` input selects syntax highlighting and leaves the page language unchanged.
 - The code is real text in a `<pre><code>`, so it can be selected and read in order.
 - The copy button is labelled "Copy code". Its focus ring and keyboard come from the button.
 - The body is a labelled group (the file name, or "Code"), so a keyboard user who tabs into a sideways scroll knows what the stop is.
