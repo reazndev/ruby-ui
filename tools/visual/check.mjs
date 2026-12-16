@@ -74,6 +74,18 @@ const SETTLE_MS = 4000;
 /** Canvas and video frames depend on the GPU and real playback, so the shots cover them with this color. */
 const MASK = '#ff00ff';
 
+// The clock controls demo timers, but lazy imports and scheduler.postTask use real time.
+// Give the browser time to finish those tasks while Angular advances through its frames.
+async function waitForRender(page, locator) {
+  const deadline = Date.now() + 10_000;
+  while (!(await locator.count())) {
+    if (Date.now() >= deadline) return false;
+    await page.clock.runFor(50);
+    await page.waitForTimeout(50);
+  }
+  return true;
+}
+
 /** Scrolls one example into view and marks it. Returns false when the page has no such example. */
 async function revealExample(page, key, keys) {
   const found = await page.evaluate(([key, keys]) => {
@@ -96,8 +108,11 @@ async function revealExample(page, key, keys) {
   if (!found) return false;
   // Sections render lazily once they are near the viewport.
   const preview = page.locator('[data-visual-host] sc-doc-example .preview').first();
-  for (let i = 0; i < 40 && !(await preview.count()); i++) await page.clock.runFor(50);
-  return (await preview.count()) > 0;
+  if (await waitForRender(page, preview)) return true;
+  await page.locator('[data-visual-host]').evaluateAll((hosts) => {
+    for (const host of hosts) host.removeAttribute('data-visual-host');
+  });
+  return false;
 }
 
 /** Share of changed pixels between two PNGs, and a diff image with the changes in red. */
@@ -158,6 +173,15 @@ async function imagesLoaded(page, preview) {
 
 async function shootRoute({ route, keys }, theme) {
   const page = await newPage(browser, { mode: theme, speed: 0 });
+  try {
+    await prepareRoute(page, route);
+    await shootExamples(page, route, keys, theme);
+  } finally {
+    await page.close();
+  }
+}
+
+async function prepareRoute(page, route) {
   await page.clock.install({ time: CLOCK_START });
   // Demos that scatter dots or glyphs at random draw the same ones every run.
   await page.addInitScript(() => {
@@ -172,16 +196,14 @@ async function shootRoute({ route, keys }, theme) {
   await page.clock.pauseAt(CLOCK_START);
   await page.goto(`http://127.0.0.1:${PORT}/${route}`, { waitUntil: 'networkidle' });
   await page.clock.runFor(BOOT_MS);
+  if (!(await waitForRender(page, page.locator('sc-section, sc-versions')))) {
+    throw Error('The route did not render any example sections within 10 seconds.');
+  }
   // Load the code font before lazy examples measure overflow and set their edge fades.
   await page.evaluate(async () => {
     await document.fonts.load('14px "Paper Mono"');
     await document.fonts.ready;
   });
-  try {
-    await shootExamples(page, route, keys, theme);
-  } finally {
-    await page.close();
-  }
 }
 
 async function shootExamples(page, route, keys, theme) {
@@ -196,6 +218,8 @@ async function shootExamples(page, route, keys, theme) {
     await page.clock.runFor(SETTLE_MS);
     const host = page.locator('[data-visual-host]');
     const preview = host.locator('sc-doc-example .preview').first();
+    // Versions have no heading to keep the preview clear of the scroll area's edge fade.
+    if (key === '@versions') await preview.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await imagesLoaded(page, preview);
     const shot = await preview.screenshot({
       animations: 'disabled',
