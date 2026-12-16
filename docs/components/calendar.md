@@ -84,9 +84,9 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 ## Accessibility and motion
 
+- When a picker opens the calendar, `autofocus` puts focus on the selected day or today if the field is empty.
 - The grid follows the ARIA date grid pattern: arrows, Home/End, PageUp/PageDown and Enter from
   ng-primitives.
-- The focused day is the picked day (or the range start), not today.
 - Buttons are named "Previous month", "Next month", "Previous week" and "Next week".
 - The weekday row is hidden from assistive tech. Each day button carries its date.
 - The number stays centered as the day button shrinks on hover and press.

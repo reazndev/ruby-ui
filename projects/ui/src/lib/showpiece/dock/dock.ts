@@ -67,6 +67,8 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
   host: {
     class: 'ruby-dock',
     '[style.--dock-n]': 'items().length',
+    '(focusin)': 'focusItem($event)',
+    '(focusout)': 'leaveFocus($event)',
     '(pointermove)': 'track($event)',
     '(pointerleave)': 'track(null)',
   },
@@ -155,6 +157,14 @@ export class RubyDock {
     });
   }
 
+  protected focusItem(event: FocusEvent): void {
+    if ((event.target as HTMLElement).matches(':focus-visible')) this.track(null);
+  }
+
+  protected leaveFocus(event: FocusEvent): void {
+    if (this.pointer === null && !this.host.contains(event.relatedTarget as Node | null)) this.onHot(null);
+  }
+
   protected track(e: PointerEvent | null): void {
     if (e?.pointerType === 'touch') return;
     if (e) {
@@ -169,6 +179,8 @@ export class RubyDock {
 
   private onHot(el: HTMLElement | null): void {
     const items = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
+    const focused = this.host.querySelector<HTMLElement>('.ruby-dock-item:focus-visible');
+    el ??= focused;
     const index = el ? items.indexOf(el) : -1;
     const wasOn = this.tipOn();
     const sliding = wasOn && index >= 0 && this.hot >= 0;

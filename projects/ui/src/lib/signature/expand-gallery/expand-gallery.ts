@@ -56,8 +56,10 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           [attr.data-active]="active() === i ? '' : null"
           [attr.aria-label]="item.alt"
           [attr.aria-current]="active() === i ? 'true' : null"
+          (pointerdown)="preview = $event.pointerType === 'touch' && active() !== i"
+          (pointercancel)="preview = false"
           (focus)="active.set(i)"
-          (click)="activate(i, item)"
+          (click)="activate(i, item, $event)"
         >
           <img
             rubyShapeClip
@@ -110,9 +112,13 @@ export class RubyExpandGallery {
     return String(i + 1).padStart(2, '0');
   }
 
+  protected preview = false;
+
   /** The wide strip opens; a narrow one (tapped on touch) widens first. */
-  protected activate(i: number, item: RubyGalleryItem): void {
-    if (this.active() === i) this.opened.emit(item);
+  protected activate(i: number, item: RubyGalleryItem, event: MouseEvent): void {
+    const preview = this.preview && event.detail > 0;
+    this.preview = false;
+    if (!preview && this.active() === i) this.opened.emit(item);
     else this.active.set(i);
   }
 }

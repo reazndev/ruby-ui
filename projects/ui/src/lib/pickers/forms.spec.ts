@@ -4,6 +4,9 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RubyTagInput } from '../extras/tag-input';
+import { RubyNumberField } from '../fields/number-field';
+import { RubyDatePicker } from './date-picker';
+import { RubyTimeField } from './time-field';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyCombobox } from './combobox';
 import { RubyMultiSelect } from './multi-select';
@@ -93,6 +96,73 @@ describe('Picker forms', () => {
       fixture.detectChanges();
       expect(host.querySelector('ruby-select')!.hasAttribute('data-disabled')).toBe(true);
       expect(host.querySelector<HTMLInputElement>('ruby-combobox input')!.disabled).toBe(true);
+    });
+  });
+
+  describe('editing before blur', () => {
+    @Component({
+      imports: [ReactiveFormsModule, RubyNumberField, RubyDatePicker, RubyTimeField],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `
+        <ruby-number-field [formControl]="days" />
+        <ruby-date-picker look="segments" aria-label="Start date" [formControl]="date" />
+        <ruby-time-field [formControl]="time" />
+      `,
+    })
+    class Editor {
+      readonly days = new FormControl(7);
+      readonly date = new FormControl(new Date(2028, 1, 29));
+      readonly time = new FormControl('18:00', { updateOn: 'blur' });
+    }
+
+    function edit() {
+      const { host, fixture, cmp } = render(Editor);
+      const segment = (name: string) => host.querySelector<HTMLElement>(`[role="spinbutton"][aria-label="${name}"]`)!;
+      const press = (el: HTMLElement, key: string) => {
+        el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        fixture.detectChanges();
+      };
+      return { host, fixture, cmp, segment, press };
+    }
+
+    it.each([['ArrowUp', 13], ['ArrowDown', 11], ['PageUp', 22]] as const)('steps typed text with %s', (key, expected) => {
+      const { host, cmp, press } = edit();
+      const input = host.querySelector('input')!;
+      input.focus();
+      input.value = '12';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      press(input, key);
+      expect(cmp.days.value).toBe(expected);
+    });
+
+    it('clears partial dates and times even after the form value became empty', () => {
+      const { fixture, cmp, segment, press } = edit();
+      for (const name of ['Year', 'Minutes']) {
+        segment(name).focus();
+        press(segment(name), 'Backspace');
+        segment(name).blur();
+      }
+      expect(cmp.date.value).toBeUndefined();
+      expect(cmp.time.value).toBeNull();
+      cmp.date.reset();
+      cmp.time.reset();
+      fixture.detectChanges();
+      for (const name of ['Month', 'Day', 'Year', 'Hours', 'Minutes']) {
+        expect(segment(name).hasAttribute('data-empty')).toBe(true);
+      }
+    });
+
+    it('commits on leaving the time field, including after a direct click on Minutes', () => {
+      const { cmp, segment, press } = edit();
+      segment('Hours').focus();
+      press(segment('Hours'), 'ArrowUp');
+      segment('Minutes').click();
+      expect(document.activeElement).toBe(segment('Minutes'));
+      expect(cmp.time.touched).toBe(false);
+      expect(cmp.time.value).toBe('18:00');
+      press(segment('Minutes'), 'ArrowUp');
+      segment('Minutes').blur();
+      expect(cmp.time.value).toBe('19:01');
     });
   });
 

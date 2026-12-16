@@ -55,7 +55,7 @@ readonly commands: RubyCommand[] = [
 |---|---|
 | `commands` (required) | The tree of `RubyCommand`s: `id`, `label`, `group`, `keywords`, `shortcut`, `hint`, `children`, `actions`, `run` |
 | `placeholder` | Search placeholder. Default "Search" |
-| `shortcut` | Key that opens and closes the palette from anywhere, e.g. `mod+k`. Empty means none |
+| `shortcut` | Opens the palette. Leave empty to disable the shortcut. |
 | `recents` | How many recent picks show above the list. Default 4; 0 turns them off |
 | `storageKey` | localStorage key for recent picks. Default `ru-command-recent` |
 | `(ran)` | Emits every command that ran, primary or secondary |
@@ -90,7 +90,8 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 
 - Scrolling to either end of the results keeps the page behind the menu still.
 - The search field keeps focus and centres the query beside the search icon. Arrow keys move the highlight through the list and wrap at either end. Enter runs the highlighted command.
-- Escape clears the query, goes back a page, or closes the palette.
+- In the open palette, `mod+k` opens actions for the highlighted result. With no result it does nothing.
+- Escape returns from actions to search, clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
 - Motion: the palette grows from its trigger. Opened by its shortcut, or by `show()` without a trigger, it appears in place with a quick fade. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. Below 640px it is a full-height sheet that rises from the bottom. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
 

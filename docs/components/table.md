@@ -65,11 +65,13 @@ protected readonly sort = signal<RubySort | null>(null);
 - `narrow`: below 520px wide, `scroll` (default) scrolls sideways with faded edges; `stack` turns each
   row into label and value blocks. Use `stack` when few columns matter on a phone.
 - `selectable`: adds a checkbox column. `selection` holds the selected row objects; the header box
-  selects all rows or clears them. A click anywhere on a row selects it too, except on a link,
+  toggles only rows in the current `data` array. Selections on other pages stay intact.
+  Keep the same row objects across pages. The header shows a mixed state only when some of
+  the current rows are selected. A click anywhere on a row selects it too, except on a link,
   button or field inside the row, or at the end of a text selection.
 - `sort`: `{ key, dir }`. A header click cycles ascending, descending, none. Only columns with
   `sortable: true` respond.
-- `loading`: draws skeleton bones over the rows. Bind `[loading]` to the request state when you
+- `loading`: keeps the column labels and sort buttons visible while the rows load. Bind `[loading]` to the request state when you
   import the table from `@reazndev/ruby-ui/data`; no separate skeleton import is needed. The
   `--table-max-h` CSS variable caps the height and scrolls the body under a sticky header.
 

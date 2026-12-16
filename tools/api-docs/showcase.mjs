@@ -267,8 +267,10 @@ async function exampleSource(page, demo, usage = false) {
   const { component, html } = page;
   const example = { origin: component, templateOwner: demo?.component ?? component, usage };
   const code = typescript(page, example);
+  const template = demo ? dedent(demo.html) : html;
+  const assets = /['"`](?:media|sig)\//.test(template + code);
   return {
-    html: demo ? dedent(demo.html) : html,
+    html: assets ? '<!-- Replace demo image paths with files in your app\'s public folder. -->\n' + template : template,
     snippet: example.snippet || undefined,
     ts: (await format(code, { parser: 'typescript', singleQuote: true, printWidth: 100 })).trimEnd(),
   };

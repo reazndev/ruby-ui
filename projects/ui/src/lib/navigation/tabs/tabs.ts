@@ -212,13 +212,13 @@ export class RubyTabList {
     const scroller = this.scroll().nativeElement;
     if (scroller.scrollWidth <= scroller.clientWidth + 1) return null;
     const pad = 24;
-    const left = tab.offsetLeft;
-    const right = left + tab.offsetWidth;
+    const frame = scroller.getBoundingClientRect();
+    const item = tab.getBoundingClientRect();
     const behavior = smooth ? 'smooth' : 'auto';
-    if (left - pad < scroller.scrollLeft) return () => scroller.scrollTo({ left: Math.max(0, left - pad), behavior });
-    const end = right + pad - scroller.clientWidth;
-    if (end > scroller.scrollLeft) return () => scroller.scrollTo({ left: end, behavior });
-    return null;
+    const left = item.left - frame.left - pad;
+    const right = item.right - frame.right + pad;
+    const delta = left < 0 ? left : Math.max(0, right);
+    return delta ? () => scroller.scrollBy({ left: delta, behavior }) : null;
   }
 }
 
