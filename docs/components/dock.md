@@ -81,6 +81,7 @@ launch(item: RubyDockItem) {
 
 ## Accessibility and motion
 
+- Arrow keys move the label to the focused item. Move the pointer to resume hover. Enter activates the focused item.
 - Items are toolbar items (ng-primitives toolbar): Tab moves into the dock and arrow keys move
   between icons. The focused icon swells too, so keyboard users see the same feedback.
 - Each item is a button named by its `label`.

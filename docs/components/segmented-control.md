@@ -99,8 +99,7 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 
 ## Accessibility and motion
 
-- Radio-group semantics, arrow-key roving focus and ARIA come from ng-primitives' toggle group in
-  single mode. Nothing to add.
+- The named `radiogroup` contains one radio per option.
 - Focus picks the option (radio behaviour): moving onto an option selects it. Tab lands on the
   picked option.
 - The caller names the group with `aria-label` (or `aria-labelledby`) and names icon-only options.

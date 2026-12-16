@@ -107,7 +107,7 @@ tab = 'usage';
 - Give `ruby-tab-list` an `aria-label`. The showcase sets one on every list.
 - The thumb slides to the active tab. Panel content swaps in the direction of travel with a
   motion blur, and the panel height animates to the new content unless `fill` is set.
-- In a scrolling row the active tab is brought into view with a 24px margin. The row scrolls
+- The row scrolls to show the active tab in either text direction, with up to 24px of space at the edge. The row scrolls
   smoothly, or instantly at Instant speed.
 
 ## Restyling

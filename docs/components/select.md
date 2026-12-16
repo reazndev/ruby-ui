@@ -124,7 +124,7 @@ list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 - `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
-  that disables the control disables the trigger, and leaving it marks the field touched.
+  that disables the control disables the trigger, and leaving the control marks it touched. Moving into its search field keeps it untouched.
 - For object values, pass `compareWith` so a value from the form matches its option.
 - The search text clears each time the list closes.
 - `loading` shows fixed sample rows, so the list keeps a steady height when real options arrive.

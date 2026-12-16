@@ -33,8 +33,7 @@ import { COLLECTIONS } from '../catalog';
           variant="ghost"
           size="lg"
           [value]="install()"
-          aria-label="Copy install command"
-          [attr.aria-description]="install()"
+          [attr.aria-label]="'Copy ' + install()"
         >
           <code>{{ install() }}</code>
         </button>

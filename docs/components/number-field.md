@@ -118,7 +118,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The value commits on blur, Enter or a step. Until then the typed text is what shows.
+- The value commits on blur, Enter or a step. A step starts from the number you just typed, even before you leave the field.
 - The default `format` has no grouping, so 1234 shows as "1234". Set `format` for thousands.
 - `format` applies to the rolling display, not to the text inside the input while typing.
 - The step button labels come from `provideRubyLabels` (`decrease`, `increase`); English by default.

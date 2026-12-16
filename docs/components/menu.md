@@ -57,7 +57,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 | `[rubyMenuTrigger]` as rubyMenuTrigger (RubyMenuTrigger) | from primitive: rubyMenuTrigger, rubyMenuTriggerPlacement, rubyMenuTriggerOffset, rubyMenuTriggerDisabled, rubyMenuTriggerContext |
 | `[rubySubmenuTrigger]` (RubySubmenuTrigger) | `rubySubmenuTriggerPlacement: NgpPlacement = 'right-start'`<br>from primitive: rubySubmenuTrigger |
 | `ruby-menu` (RubyMenu) | – |
-| `[rubyMenuItem]` (RubyMenuItem) | from primitive: disabled, closeOnSelect |
+| `[rubyMenuItem]` (RubyMenuItem) | `disabled: boolean = false`<br>`closeOnSelect: boolean = false for dialog triggers, true otherwise` |
 | `[rubyMenuItemCheckbox]` (RubyMenuItemCheckbox) | from primitive: checked, disabled<br>outputs from primitive: (checkedChange) |
 | `[rubyMenuItemRadioGroup]` (RubyMenuItemRadioGroup) | from primitive: value<br>outputs from primitive: (valueChange) |
 | `[rubyMenuItemRadio]` (RubyMenuItemRadio) | from primitive: value, disabled |
@@ -67,7 +67,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 
 | Element or input | Values | Use it for |
 | --- | --- | --- |
-| `rubyMenuItem` | `closeOnSelect` (default true), `disabled` | A command. `closeOnSelect="false"` keeps the menu open after it runs |
+| `rubyMenuItem` | `closeOnSelect` (false for dialog triggers, true otherwise), `disabled` | A command. `closeOnSelect="false"` keeps the menu open after it runs |
 | `rubyMenuItemCheckbox` `[(checked)]` | boolean | A toggle row. The menu stays open |
 | `rubyMenuItemRadioGroup` `[(value)]` with `rubyMenuItemRadio value="…"` | any value | One choice among several |
 | `rubySubmenuTrigger` `[rubySubmenuTrigger]="sub"` | `rubySubmenuTriggerPlacement`: default `right-start`; `left-start` in the showcase | A row that opens a nested list |
@@ -75,6 +75,12 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 | `rubyMenuLabel` (attribute on a `div`) | none | A group heading inside the menu |
 
 ## Patterns
+
+Put `[rubyDialogTrigger]="confirm"` on a menu item to keep the menu mounted while the dialog
+is open. Escape returns focus to the item. Press Escape again to return to the menu trigger.
+To close the menu first, open the dialog from a persistent trigger outside the menu.
+
+On short screens the menu shifts to fit. Long menus scroll to keep keyboard focus in view.
 
 ```html
 <!-- Groups with headings, a radio group and a checkable row -->

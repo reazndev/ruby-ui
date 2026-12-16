@@ -26,7 +26,7 @@ const ago = (minutes: number) => new Date(Date.now() - minutes * MINUTE);
       </sc-versions>
 
       <sc-section title="Styles">
-        <div class="styles">
+        <div style="display: grid; grid-template-columns: repeat(3, auto); gap: 8px 32px">
           <span class="s">narrow</span><span class="s">short</span><span class="s">long</span>
           @for (time of samples; track $index) {
             <time class="m">{{ time | rubyRelativeTime }}</time>
@@ -37,16 +37,7 @@ const ago = (minutes: number) => new Date(Date.now() - minutes * MINUTE);
       </sc-section>
     </sc-page>
   `,
-  styles: [
-    LAY_STYLES,
-    `
-      .styles {
-        display: grid;
-        grid-template-columns: repeat(3, auto);
-        gap: 8px 32px;
-      }
-    `,
-  ],
+  styles: [LAY_STYLES],
 })
 export class DataRelativeTimePage {
   protected readonly runs = [
