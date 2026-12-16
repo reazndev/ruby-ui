@@ -13,7 +13,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { cursorOutline } from './g2';
 
 type CursorState = 'idle' | 'hover' | 'label' | 'caret';
@@ -73,12 +73,12 @@ export class RubyCursor {
     label: HTMLElement;
     destroy: () => void;
   };
-  private readonly x = new RubySpring(0, RUBY_BOUNCE.calm);
-  private readonly y = new RubySpring(0, RUBY_BOUNCE.calm);
-  private readonly w = new RubySpring(0, RUBY_BOUNCE.bouncy);
-  private readonly h = new RubySpring(0, RUBY_BOUNCE.bouncy);
-  private readonly r = new RubySpring(0, RUBY_BOUNCE.calm);
-  private readonly scale = new RubySpring(1, RUBY_BOUNCE.bouncy);
+  private readonly x = new RubySpring(0);
+  private readonly y = new RubySpring(0);
+  private readonly w = new RubySpring(0);
+  private readonly h = new RubySpring(0);
+  private readonly r = new RubySpring(0);
+  private readonly scale = new RubySpring(1);
 
   private visible = false;
   private px = 0;

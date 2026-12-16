@@ -23,7 +23,7 @@ import {
 } from 'ng-primitives/accordion';
 import { RubyHoverZone } from '../foundations/interactions/hover-zone';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
+import { RubySpring } from '../foundations/motion/spring';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { groupShape } from '../foundations/shape/joins';
@@ -195,7 +195,7 @@ export class RubyAccordionItem {
   private readonly state = injectAccordionItemState();
   readonly open = computed(() => this.state().open());
   /** 0 closed, 1 open. */
-  readonly spring = new RubySpring(0, RUBY_BOUNCE.bouncy);
+  readonly spring = new RubySpring(0);
   /** The sunken card behind the open item in the tray look (selection is never raised). */
   readonly card = viewChild('card', { read: RubyShape });
   private readonly cardEl = viewChild('card', { read: ElementRef<HTMLElement> });
