@@ -72,7 +72,8 @@ start = signal<string | null>(null);
   Home/End jump to the ends; digits type and the focus moves on; Backspace clears; Left and Right
   move between segments.
 - The field is a group. Name it with `aria-label` on the element.
-- Clicking anywhere in the field focuses the first segment.
+- Tap a segment to edit it. Tap the space around the segments to start with Hours.
+- Moving between segments keeps the field untouched. A form reset clears partial input.
 - Motion: a stepped number rolls in the direction of the step; AM/PM slides; the thumb slides to the
   focused segment.
 

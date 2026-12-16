@@ -96,9 +96,9 @@ length of its bar. Pass a function to vary each sample.
 
 ## Accessibility and motion
 
+- A button marked `rubySkeletonSkip` stays visible and accepts clicks and keyboard focus during loading.
 - The region gets `aria-busy="true"` while loading. The sample content is inert and out of the tab
   order, and the bones are hidden from assistive tech.
-- Controls inside the region are inert while loading unless they carry `rubySkeletonSkip`.
 - Announce the result when it matters (a toast, or a live region), since bones say nothing aloud.
 - Reloads with data on screen fade the bones in over the content. Ending the load makes the bones
   dissolve from the `rubySkeletonFrom` side (top by default, or out from `center`) while the content

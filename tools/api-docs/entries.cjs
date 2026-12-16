@@ -19,7 +19,8 @@ const program = ts.createProgram(entries.map((e) => e.file), {
 });
 const checker = program.getTypeChecker();
 const owner = new Map(
-  entries.flatMap(({ spec, file }) =>
+  // Keep the root import for foundations also exported by a component entry point.
+  entries.toReversed().flatMap(({ spec, file }) =>
     checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(file))).map((s) => [s.name, spec])),
 );
 

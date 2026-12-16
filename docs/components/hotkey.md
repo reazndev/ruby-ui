@@ -93,6 +93,7 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
 
 ## Accessibility and motion
 
+- Dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - `rubyHotkey` sets `aria-keyshortcuts` on the element, so assistive technology can announce the key.
 - No motion of its own. Overlays it opens animate under their own rules.
 

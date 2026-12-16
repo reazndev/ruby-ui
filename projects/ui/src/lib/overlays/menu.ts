@@ -7,6 +7,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   afterRenderEffect,
   inject,
   input,
@@ -16,7 +17,8 @@ import {
 import { NgpContextMenu, NgpContextMenuTrigger, provideContextMenuConfig } from 'ng-primitives/context-menu';
 import {
   NgpMenu,
-  NgpMenuItem,
+  ngpMenuItem,
+  provideMenuItemState,
   NgpMenuItemCheckbox,
   NgpMenuItemRadio,
   NgpMenuItemRadioGroup,
@@ -25,6 +27,7 @@ import {
   injectSubmenuTriggerState,
   provideMenuConfig,
 } from 'ng-primitives/menu';
+import { ngpRovingFocusItem, provideRovingFocusItemState } from 'ng-primitives/roving-focus';
 import { NgpPlacement, injectOverlay } from 'ng-primitives/portal';
 import { RubyIndicator } from '../foundations/indicator';
 import { hoverZone } from '../foundations/interactions';
@@ -33,7 +36,8 @@ import { RubyLayer, RubyShape, RubyShapeAnimator, ShapeKind } from '../foundatio
 import { RubyBreakpoints } from '../services/breakpoints';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
-import { floatConfig, floatMotion } from './float';
+import { RubyDialogTrigger } from './dialog';
+import { EDGE_PADDING, floatConfig, floatMotion } from './float';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
 /**
@@ -45,7 +49,7 @@ import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 @Directive({
   selector: '[rubyMenuTrigger]',
   exportAs: 'rubyMenuTrigger',
-  providers: [floatConfig(provideMenuConfig, { offset: 6 })],
+  providers: [floatConfig(provideMenuConfig, { offset: 6, shift: { padding: EDGE_PADDING, crossAxis: true } })],
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
@@ -144,6 +148,7 @@ abstract class RubyMenuPanel {
   /** The surface's outline: this panel, plus the submenus fused into it when this is the root. */
   protected readonly surfaceShape: ShapeKind = (ctx) => fusedShape(ctx, this.surfaceEl().nativeElement, this.parts);
 
+  private readonly rows = viewChild.required<ElementRef<HTMLElement>>('rows');
   private readonly surface = viewChild.required('surface', { read: RubyShape });
   private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surface');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -208,7 +213,11 @@ abstract class RubyMenuPanel {
       // Only keyboard focus moves the highlight; ng-primitives also focuses a submenu's first row
       // when the pointer opens it, which would light up a row the pointer isn't on.
       const item = (e.target as HTMLElement).closest<HTMLElement>(ITEMS);
-      if (item && host.contains(item) && item.matches(':focus-visible')) this.active.set(item);
+      if (item && host.contains(item) && item.matches(':focus-visible')) {
+        this.active.set(item);
+        const rows = this.rows().nativeElement;
+        if (rows.scrollHeight > rows.clientHeight) item.scrollIntoView({ block: 'nearest' });
+      }
     };
     host.addEventListener('focusin', onFocus);
     let zone: ReturnType<typeof hoverZone> | null = null;
@@ -330,7 +339,7 @@ abstract class RubyMenuPanel {
     if (this.motion.instant()) return;
     const from = trigger.getBoundingClientRect();
     const duration = this.motion.ms(RUBY_DURATION.enter);
-    [...this.surfaceEl().nativeElement.children]
+    [...this.rows().nativeElement.children]
       .filter((el) => !(el instanceof SVGElement))
       .forEach((el) => {
         const r = el.getBoundingClientRect();
@@ -387,10 +396,12 @@ abstract class RubyMenuPanel {
 
 const PANEL_TEMPLATE = `
   <div #surface class="ruby-float-surface ruby-menu-surface" [rubyShape]="surfaceShape" rubyLayer="1">
-    @if (active(); as item) {
-      <span class="ruby-menu-highlight" [rubyIndicator]="item" rubyShape></span>
-    }
-    <ng-content />
+    <div #rows class="ruby-menu-rows">
+      @if (active(); as item) {
+        <span class="ruby-menu-highlight" [rubyIndicator]="item" rubyShape></span>
+      }
+      <ng-content />
+    </div>
   </div>
 `;
 
@@ -449,12 +460,19 @@ export class RubyContextMenu extends RubyMenuPanel {
 /** A menu row. Put an `ruby-icon` first and an `ruby-kbd` last; they line up. */
 @Directive({
   selector: '[rubyMenuItem]',
-  hostDirectives: [
-    { directive: NgpMenuItem, inputs: ['ngpMenuItemDisabled: disabled', 'ngpMenuItemCloseOnSelect: closeOnSelect'] },
-  ],
+  providers: [provideMenuItemState({ inherit: false }), provideRovingFocusItemState()],
   host: { class: 'ruby-menu-item' },
 })
-export class RubyMenuItem {}
+export class RubyMenuItem {
+  readonly disabled = input(false, { transform: booleanAttribute });
+  // A dialog needs its trigger to stay mounted for focus return.
+  readonly closeOnSelect = input(!inject(RubyDialogTrigger, { self: true, optional: true }), { transform: booleanAttribute });
+
+  constructor() {
+    ngpMenuItem({ disabled: this.disabled, closeOnSelect: this.closeOnSelect });
+    ngpRovingFocusItem({ disabled: this.disabled });
+  }
+}
 
 /** A menu row that toggles. `[(checked)]`; the menu stays open. */
 @Component({

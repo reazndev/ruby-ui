@@ -107,7 +107,7 @@ export type RubySelectLook = 'field' | 'quiet';
     }
     <ruby-icon class="ruby-select-chevron" [icon]="chevrons" />
 
-    <div *ngpSelectPortal ngpSelectDropdown [rubyPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
+    <div *ngpSelectPortal ngpSelectDropdown (focusout)="leaveDropdown($event)" [rubyPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
       <div class="ruby-float-surface ruby-pick-surface" [rubyShape]="cup" rubyLayer="-2">
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
@@ -208,6 +208,16 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
       if (wasOpen && !open) untracked(() => this.query.set(''));
       wasOpen = open;
     });
+  }
+
+  protected leaveDropdown(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (next && !this.host.contains(next)) super.focusLeft(event);
+  }
+
+  protected override focusLeft(event: FocusEvent): void {
+    if (this.state.dropdown()?.elementRef.nativeElement.contains(event.relatedTarget as Node | null)) return;
+    super.focusLeft(event);
   }
 
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);

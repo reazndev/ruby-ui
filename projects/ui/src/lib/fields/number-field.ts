@@ -177,7 +177,7 @@ export class RubyNumberField implements ControlValueAccessor {
   protected onTouched: () => void = () => {};
 
   constructor() {
-    ngpNumberField({
+    const field = ngpNumberField({
       id: signal(uniqueId('ruby-number-field')),
       value: this.value,
       min: this.min,
@@ -192,7 +192,24 @@ export class RubyNumberField implements ControlValueAccessor {
         this.onChange(value);
       },
     });
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.holdTimer));
+    // The silent commit in ng-primitives cannot update a controlled value. Commit before
+    // its input and step-button listeners read the base for the next step.
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const commit = (event: KeyboardEvent | PointerEvent) => {
+      if (!this.typing()) return;
+      if (event instanceof KeyboardEvent) {
+        if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) return;
+      } else if (!(event.target as Element).closest('.ruby-nf-btn')) return;
+      const text = this.inputRef().nativeElement.value.trim();
+      field.setValue(text ? Number(text) : null);
+    };
+    host.addEventListener('keydown', commit, true);
+    host.addEventListener('pointerdown', commit, true);
+    inject(DestroyRef).onDestroy(() => {
+      host.removeEventListener('keydown', commit, true);
+      host.removeEventListener('pointerdown', commit, true);
+      clearTimeout(this.holdTimer);
+    });
   }
 
   protected hold(): void {

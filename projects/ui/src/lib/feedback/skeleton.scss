@@ -59,13 +59,13 @@
 // a skipped element, which must hand their real color down to it.
 @mixin clear-text {
   &,
-  & :not([ruskeletonskip], [ruskeletonskip] *) {
+  & :not([rubyskeletonskip], [rubyskeletonskip] *) {
     -webkit-text-fill-color: transparent !important;
     text-shadow: none !important;
     caret-color: transparent !important;
   }
-  &:not(:has([ruskeletonskip])),
-  & :not([ruskeletonskip], [ruskeletonskip] *, :has([ruskeletonskip])) {
+  &:not(:has([rubyskeletonskip])),
+  & :not([rubyskeletonskip], [rubyskeletonskip] *, :has([rubyskeletonskip])) {
     color: transparent !important;
   }
 }
@@ -74,11 +74,11 @@
   pointer-events: none;
   user-select: none;
   @include clear-text;
-  & :is(img, video, canvas, iframe, ruby-icon, ruby-avatar, ruby-status-dot, button, input, textarea, select, progress, meter, svg:not(.ruby-shape, .ruby-shape-ring), [rubone]):not([ruskeletonskip], [ruskeletonskip] *) {
+  & :is(img, video, canvas, iframe, ruby-icon, ruby-avatar, ruby-status-dot, button, input, textarea, select, progress, meter, svg:not(.ruby-shape, .ruby-shape-ring), [rubybone]):not([rubyskeletonskip], [rubyskeletonskip] *) {
     visibility: hidden !important;
   }
-  & [ruskeletonskip],
-  & [ruskeletonskip] * {
+  & [rubyskeletonskip],
+  & [rubyskeletonskip] * {
     visibility: visible !important;
     -webkit-text-fill-color: currentColor !important;
     pointer-events: auto;
@@ -93,11 +93,11 @@
   user-select: none;
   @include clear-text;
   &,
-  & :not([ruskeletonskip], [ruskeletonskip] *) {
+  & :not([rubyskeletonskip], [rubyskeletonskip] *) {
     transition: none !important;
   }
-  & [ruskeletonskip],
-  & [ruskeletonskip] * {
+  & [rubyskeletonskip],
+  & [rubyskeletonskip] * {
     -webkit-text-fill-color: currentColor !important;
     pointer-events: auto;
   }
