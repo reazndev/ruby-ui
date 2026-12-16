@@ -1,6 +1,21 @@
-import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { classify, inspect, report } from './results.mjs';
+import { EmptyTraceError, classify, inspect, report } from './results.mjs';
+
+// On a cold runner Bombadil can exit successfully before Chrome records the first state.
+export async function withDriverRetry(dir, seconds, attempt) {
+  try {
+    return await attempt(seconds);
+  } catch (error) {
+    if (!(error instanceof EmptyTraceError)) throw error;
+    const log = readFileSync(join(dir, 'run.log'), 'utf8');
+    if (!log.includes('time limit reached while waiting for driver')) throw error;
+    console.warn('Driver timed out before the first state. Retrying once:', dir);
+    renameSync(dir, dir + '-timeout');
+    mkdirSync(dir);
+    return attempt(Math.max(30, seconds));
+  }
+}
 
 export async function campaign(plan, root, run, baseBuild) {
   const rows = [];
@@ -20,9 +35,11 @@ export async function campaign(plan, root, run, baseBuild) {
       remaining,
       Math.max(8, Math.floor(remaining / (plan.targets.length - (i % plan.targets.length))) - 3),
     );
-    const config = await run({ target, round, dir, seconds, stopEarly: !flagged.has(target) });
     const trace = join(dir, 'trace.bin');
-    const result = await inspect(trace, config);
+    const { config, result } = await withDriverRetry(dir, seconds, async (limit) => {
+      const config = await run({ target, round, dir, seconds: limit, stopEarly: !flagged.has(target) });
+      return { config, result: await inspect(trace, config) };
+    });
     const row = { target, folder, ...result, results: [] };
     rows.push(row);
     // Keep the first counterexample and let later visits run past known errors.

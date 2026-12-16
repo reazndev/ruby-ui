@@ -97,8 +97,13 @@ failing traces against the candidate and the base build. It fails the comparison
 the same issue repeats on the candidate and the base completes the replay without a
 violation. Both must exercise the target. Failures on both builds count as existing.
 Divergence, missing coverage and findings beyond the replay budget remain unconfirmed.
-Build and tool errors can still fail the job. Scheduled exploration reports findings without
-a base comparison. The deterministic animation tests run separately on scheduled builds.
+
+If the driver times out before it records a browser state, the runner keeps the first attempt
+in a folder ending in `-timeout` and retries the same scenario once with at least 30 seconds.
+A second empty trace, an unreadable trace or a build error fails the job.
+
+Scheduled exploration reports findings without a base comparison. The deterministic
+animation tests run separately on scheduled builds.
 
 To compare locally, set `BOMBADIL_BASE_BUILD` to the matching base build's browser folder.
 Without it, local runs report observations. The weekly command runs all eight hours locally.

@@ -5,6 +5,8 @@ import { resolve } from 'node:path';
 
 export const cli = resolve('node_modules/.bin/bombadil');
 
+export class EmptyTraceError extends Error {}
+
 export async function inspect(file, target) {
   const child = spawn(cli, ['trace', file, '--json'], { stdio: ['ignore', 'pipe', 'inherit'] });
   const done = once(child, 'close');
@@ -44,7 +46,8 @@ export async function inspect(file, target) {
       issues.add(JSON.stringify([path, name, detail]));
     }
   }
-  if ((await done)[0] !== 0 || !previous) throw Error('Unreadable trace ' + file);
+  if ((await done)[0] !== 0) throw Error('Unreadable trace ' + file);
+  if (!previous) throw new EmptyTraceError('No browser states in ' + file);
   return { interactions, states: [...states], issues: [...issues] };
 }
 

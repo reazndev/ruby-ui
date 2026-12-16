@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { affected, dependencies, budget, changedSections, plan, routes } from './plan.mjs';
-import { classify, report } from './results.mjs';
+import { withDriverRetry } from './campaign.mjs';
+import { EmptyTraceError, classify, report } from './results.mjs';
 
 test('the weekly jobs cover the entire registry exactly once', () => {
   const shards = [0, 1].map((n) => plan('weekly', null, n));
@@ -84,4 +88,33 @@ test('height changes reach the affected examples through library imports', () =>
       page,
     );
   }
+});
+
+test('only an empty trace from a driver timeout gets one longer attempt', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'ruby-driver-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, '000-tabs');
+  mkdirSync(dir);
+  const log = join(dir, 'run.log');
+  const timeout = 'time limit reached while waiting for driver, stopping';
+  writeFileSync(log, 'finished');
+  const empty = () => {
+    throw new EmptyTraceError();
+  };
+  await assert.rejects(withDriverRetry(dir, 9, empty), EmptyTraceError);
+
+  writeFileSync(log, timeout);
+  const corrupt = () => {
+    throw Error('Unreadable trace');
+  };
+  await assert.rejects(withDriverRetry(dir, 9, corrupt), /Unreadable trace/);
+
+  const attempts = [];
+  await assert.rejects(withDriverRetry(dir, 9, (seconds) => {
+    attempts.push(seconds);
+    writeFileSync(log, timeout);
+    empty();
+  }), EmptyTraceError);
+  assert.deepEqual(attempts, [9, 30]);
+  assert.equal(readFileSync(dir + '-timeout/run.log', 'utf8'), timeout);
 });

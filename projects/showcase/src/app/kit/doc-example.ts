@@ -45,7 +45,7 @@ export interface DocSource extends ExampleFiles {
           variant="ghost"
           size="sm"
           [icon]="resetIcon"
-          (click)="reset.emit()">Reset</button>
+          (click)="resetRequested.emit()">Reset</button>
         <button
           class="surfaces"
           [class.pinned]="layer() !== null"
@@ -133,7 +133,7 @@ export class ScDocExample implements OnDestroy {
   readonly source = input<DocSource>();
   /** The demo's state differs from where it started, so the stage offers Reset. */
   readonly changed = input(false);
-  readonly reset = output();
+  readonly resetRequested = output();
   protected readonly lang = signal<'html' | 'ts'>('html');
   protected readonly expanded = signal(false);
   protected readonly code = computed(() => {
