@@ -31,6 +31,7 @@ import { motionBlur } from '../../foundations/motion/effects';
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
 import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { injectRubyLabels } from '../../services/labels';
+import { cancelAnimations } from '../../foundations/dom';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -187,7 +188,7 @@ export class RubyPagination {
       const now = button.offsetLeft;
       this.slotOf.set(button, now);
       const drawn = was === undefined ? 0 : new DOMMatrix(getComputedStyle(label).transform).m41;
-      label.getAnimations().forEach((a) => a.cancel());
+      cancelAnimations(label);
       if (!animate) continue;
       if (was === undefined) {
         const from = dir * (button.offsetWidth + (parseFloat(getComputedStyle(button.parentElement!).columnGap) || 0));

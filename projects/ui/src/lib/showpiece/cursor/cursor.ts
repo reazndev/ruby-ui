@@ -13,6 +13,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
+import { listen } from '../../foundations/dom';
 import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { cursorOutline } from './g2';
 
@@ -92,7 +93,7 @@ export class RubyCursor {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const on = <K extends keyof HTMLElementEventMap>(name: K, fn: (e: HTMLElementEventMap[K]) => void) =>
-        this.region.addEventListener(name, fn as EventListener, { passive: true });
+        listen(this.region, name, fn, { passive: true, destroyRef });
       on('pointerenter', (e) => this.enter(e));
       on('pointermove', (e) => this.move(e));
       on('pointerleave', () => this.hide());

@@ -3,6 +3,7 @@ import { injectOverlay } from 'ng-primitives/portal';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { easeOut } from '../foundations/motion/easing';
+import { cancelAnimations } from '../foundations/dom';
 
 /** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
 export interface RubyOverlayConfig {
@@ -148,7 +149,7 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     if (overlay.isClosing()) {
       // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
       running.forEach(commitRunning);
-      running.forEach((a) => a.cancel());
+      cancelAnimations(running);
       running = [];
       closingSince = performance.now();
       return;
@@ -174,5 +175,5 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     ];
   });
 
-  inject(DestroyRef).onDestroy(() => running.forEach((a) => a.cancel()));
+  inject(DestroyRef).onDestroy(() => cancelAnimations(running));
 }
