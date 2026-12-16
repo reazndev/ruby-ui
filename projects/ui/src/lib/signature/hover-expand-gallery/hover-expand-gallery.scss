@@ -1,0 +1,98 @@
+@use '../../../../styles/interactions';
+
+:host {
+  display: block;
+  inline-size: 100%;
+}
+
+.strip {
+  display: flex;
+  gap: var(--ruby-hover-expand-gallery-gap, 6px);
+  block-size: var(--ruby-hover-expand-gallery-height, clamp(240px, 32vw, 384px));
+}
+
+:host([data-orientation='vertical']) .strip {
+  flex-direction: column;
+  block-size: var(--ruby-hover-expand-gallery-height, 480px);
+}
+
+.tile {
+  --share: 1;
+  position: relative;
+  flex: var(--share) 1 44px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  background: none;
+  cursor: pointer;
+  transition: flex-grow var(--t-move) var(--ease-io);
+
+  @include interactions.still;
+}
+
+.tile[data-active] {
+  --share: 6;
+}
+
+.media,
+img,
+.media::before,
+.media::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+img {
+  object-fit: cover;
+  user-select: none;
+}
+
+.media::before,
+.media::after {
+  content: '';
+  z-index: 1;
+}
+
+.media::before {
+  background: linear-gradient(rgb(255 255 255 / calc(0.2 * var(--hl))), transparent 14%);
+}
+
+.media::after {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent 50%);
+}
+
+.caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 16px;
+  inset-block-end: 14px;
+  color: var(--pri-fg);
+  font: 600 13px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.caption,
+.media::after {
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+.tile[data-active] .media::after,
+.tile[data-active] .caption {
+  opacity: 1;
+}
+
+:host([data-keyboard]) :is(.tile, .caption, .media::after) {
+  transition-duration: 0s;
+}
