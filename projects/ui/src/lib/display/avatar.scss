@@ -70,7 +70,10 @@
 }
 // The dot's centre sits on the circle's rim at 45° ((1 + cos 45°) / 2 = 0.854). Squares use the same
 // spot, so circles and squares in one row keep their dots in line and inside their box.
+// Placed with `translate`, not left/top: Chrome rounds a positioned box to whole device pixels when it
+// paints, while the cut-out is drawn at the exact fraction, so at 1x the ring came out lopsided.
 .ruby-avatar-status {
-  left: calc(var(--size) * 0.854 - var(--dot) / 2);
-  top: calc(var(--size) * 0.854 - var(--dot) / 2);
+  left: 0;
+  top: 0;
+  translate: calc(var(--size) * 0.854 - var(--dot) / 2) calc(var(--size) * 0.854 - var(--dot) / 2);
 }
