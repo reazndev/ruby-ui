@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "avatar": {
+    "id": "b61853c",
+    "date": "2026-12-16",
+    "title": "Keep the ring around avatar status dots even"
+  },
   "shape": {
     "id": "16422b9",
     "date": "2026-12-16",
@@ -404,11 +409,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "sparkline": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "avatar": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
