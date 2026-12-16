@@ -68,12 +68,9 @@
   &[data-status='busy'] { --_c: var(--danger); }
   &[data-status='offline'] { --_c: var(--gray-600); }
 }
-// On a circle the dot sits on the edge at 45°; on a square it sits in the corner.
-.ruby-avatar[data-shape-kind='circle'] > .ruby-avatar-status {
+// The dot's centre sits on the circle's rim at 45° ((1 + cos 45°) / 2 = 0.854). Squares use the same
+// spot, so circles and squares in one row keep their dots in line and inside their box.
+.ruby-avatar-status {
   left: calc(var(--size) * 0.854 - var(--dot) / 2);
   top: calc(var(--size) * 0.854 - var(--dot) / 2);
-}
-.ruby-avatar[data-shape-kind='square'] > .ruby-avatar-status {
-  right: calc(var(--dot) * -0.12);
-  bottom: calc(var(--dot) * -0.12);
 }
