@@ -56,6 +56,9 @@ readonly crumbs: RubyCrumb[] = [
 - `label` (default `Breadcrumb`): names the navigation landmark.
 - `RubyCrumb` `href`: a link. Without it the crumb is a button, for an in-app action.
 - `RubyCrumb` `icon`: an icon before the label; the showcase uses it on Home.
+- `RubyCrumb` `siblings`: the other places at that level, such as the other projects next to the one
+  in the trail. Hovering the crumb lists them in a menu; picking one emits `(navigate)` with it. The
+  crumb's own click still navigates. Leave the crumb itself out of the list.
 - `(navigate)`: emits the crumb that was clicked. Links with `href` still navigate natively, so use
   this output for your router or analytics, not to route.
 
@@ -69,6 +72,15 @@ readonly crumbs: RubyCrumb[] = [
 <ruby-breadcrumbs [items]="crumbs" (navigate)="goTo($event)" />
 ```
 
+```ts
+// Jump sideways: hovering "Ruby" lists the other projects
+readonly crumbs: RubyCrumb[] = [
+  { label: 'Home', href: '/', icon: rubyHouse },
+  { label: 'Ruby', href: '/p/ruby', siblings: [{ label: 'Sapphire', href: '/p/sapphire' }] },
+  { label: 'Settings' },
+];
+```
+
 ## Design advice
 
 - Keep labels short. The component cuts labels to fit; the menu shows the full label.
@@ -80,11 +92,18 @@ readonly crumbs: RubyCrumb[] = [
 - The trail is a `nav` named by `label`, with an ordered list. Separators are hidden from screen
   readers.
 - The current page is marked as the current page by ng-primitives, so it is not announced as a link.
+  With `siblings` it becomes a button that opens their menu.
+- A crumb with `siblings` opens their menu on hover (after 90ms; it stays open while the pointer
+  moves into it) or on ArrowDown when focused. Only those crumbs announce a menu. Moving to the
+  next crumb with siblings, the open menu glides over to it as one box and its items swap. Touch has no hover,
+  so on phones the siblings are not reachable from the crumb.
 - The overflow button is labelled with how many crumbs it hides ("Show 2 more") and opens a menu,
   which the keyboard can use.
-- Motion: new crumbs slide in from the right as the user goes deeper; going up, the dropped crumbs
-  fold away and the tray closes over them. The current pill slides to the new page and the hover
-  pill follows the nearest crumb. Folding crumbs into the menu when space runs out does not animate.
+- When you go up a level, the old crumbs fold away as the new current page changes width.
+  Going deeper or resetting the trail opens space for each new crumb. The sunken pill keeps
+  the same inset from the end of the tray throughout. Picking a sibling keeps its separator
+  in place. The hover pill follows the nearest crumb. Resizing the window refits the trail
+  without animation.
   Long labels fade out at the edge instead of ending in "…".
 
 ## Restyling
@@ -99,7 +118,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The last item is always the current page, even if it has an `href`. It renders as text.
+- The last item is always the current page, even if it has an `href`. It renders as text, or as a
+  button when it has `siblings`.
 - `items` is read as a whole. Pass a new array when the trail changes; mutating the same array does
   not update the trail.
 - Values of `max` below 2 behave as 2.

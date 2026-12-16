@@ -136,7 +136,7 @@
     display: grid;
     width: var(--deck-w);
     margin-inline: auto;
-    // Room for the cards peeking out above (stacked) and to the right (fanned).
+    // Room for the cards peeking out above.
     padding-top: 36px;
     touch-action: pan-y;
 
@@ -149,6 +149,18 @@
       &[data-dragging] {
         transition: none;
         cursor: grabbing;
+      }
+      // The photo covers the well, which only shows as a dark fringe around it (its ring, edge and
+      // fill at the clip's soft edge). Over the card behind, that reads as a bar.
+      > [data-shape],
+      &[data-shape] {
+        --s-top: transparent;
+        --s-body: transparent;
+        --s-bot: transparent;
+        --s-ring: transparent;
+        --s-hl: transparent;
+        --s-shade: transparent;
+        --s-inset: transparent;
       }
     }
   }

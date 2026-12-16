@@ -160,6 +160,7 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
   `,
   styles: `
     ruby-tabs { width: 100%; max-width: 480px; }
+    [rubyTabPanel]:not(:has(> *)) { color: var(--fg-2); line-height: 1.5; }
     sc-version ruby-tabs { align-self: flex-start; }
     .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
     .box { display: flex; width: 100%; max-width: 520px; }

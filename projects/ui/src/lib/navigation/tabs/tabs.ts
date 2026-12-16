@@ -20,6 +20,7 @@ import {
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { NgpTabButton, NgpTabList, NgpTabPanel, NgpTabset } from 'ng-primitives/tabs';
+import { layoutSize } from '../../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RubyShapeAnimator } from '../../foundations/shape/animator';
@@ -308,17 +309,18 @@ export class RubyTabs {
     const dir = Math.sign(values.indexOf(next) - from);
     if (!old) return;
     const host = this.panels().nativeElement;
-    const height = host.offsetHeight;
+    const [, height] = layoutSize(host);
     const snap = snapshotSwap(host, old.el);
     snap.ghost.removeAttribute('id');
     afterNextRender(
       {
-        write: () => {
+        // ng-primitives switches data-active in its after-render effect. Measure after that switch.
+        mixedReadWrite: () => {
           const body = this.panelList().find((p) => p.active())?.el;
           if (!body) return;
           const duration = this.motion.ms(RUBY_DURATION.move);
           playSwap(host, body, snap, { dir, axis: 'x', distance: '24px', duration, easing: RUBY_EASE.io });
-          const to = host.offsetHeight;
+          const [, to] = layoutSize(host);
           if (!this.fill() && Math.abs(to - height) > 0.5) {
             host.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });
           }

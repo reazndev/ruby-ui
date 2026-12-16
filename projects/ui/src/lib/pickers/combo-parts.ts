@@ -1,6 +1,6 @@
 import {
-  ChangeDetectionStrategy, Component, booleanAttribute, Directive, ElementRef, ModelSignal,
-  input, signal, viewChild, viewChildren,
+  AnimationCallbackEvent, ChangeDetectionStrategy, Component, Directive, ElementRef, ModelSignal,
+  afterRenderEffect, booleanAttribute, inject, input, signal, viewChild, viewChildren,
 } from '@angular/core';
 import {
   NgpCombobox,
@@ -11,7 +11,10 @@ import {
   NgpComboboxPortal,
 } from 'ng-primitives/combobox';
 import { RubyFormControl } from '../choice/form-control';
-import { RubyChip } from '../display/chip';
+import { RubyChip, foldChip } from '../display/chip';
+import { layoutSize } from '../foundations/shape/box';
+import { rubySizes, RubyMeasure } from '../foundations/layout/sizes';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField } from '../fields/field';
 import { RubyLayer, RubyShape, cupShape } from '../foundations/shape';
@@ -19,7 +22,7 @@ import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { RubyPickOption } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
-import { PICK_OFFSET, RubyPickFloat, RubyPickPlacement } from './pick-float';
+import { RubyPickFloat, RubyPickPlacement } from './pick-float';
 
 /** The combobox-based fields. `V` is the value: one option, or a list for the chip fields. */
 @Directive()
@@ -29,7 +32,6 @@ export abstract class RubyComboField<V> extends RubyFormControl<V> {
   protected readonly query = signal('');
   /** Above or below the field (see RubyPickPlacement). */
   readonly placement = input<RubyPickPlacement>('bottom-start');
-  protected readonly offset = PICK_OFFSET;
   /** The panel's well, cut out under the field (see RubyPickFloat). */
   protected readonly cup = cupShape;
 }
@@ -38,7 +40,50 @@ export abstract class RubyComboField<V> extends RubyFormControl<V> {
 export abstract class RubyChipField<T> extends RubyComboField<T[]> {
   abstract readonly value: ModelSignal<T[]>;
   protected readonly empty: T[] = [];
+  protected readonly motion = inject(RubyMotion);
   private readonly chips = viewChildren(RubyChip);
+  private readonly track = viewChild.required('track', { read: ElementRef<HTMLElement> });
+
+  constructor() {
+    super();
+    // The track keeps its natural height. A folding chip can move the input to another row
+    // between Angular renders, while the field is still easing to its previous height.
+    afterRenderEffect((cleanup) => {
+      const track = this.track().nativeElement;
+      const field = this.fieldEl().nativeElement;
+      let previous: DOMRectReadOnly | undefined;
+      let resize: Animation | undefined;
+      const measure: RubyMeasure = ([entry]) => {
+        const rows = entry.contentRect;
+        if (rows.height === previous?.height && rows.width === previous.width) return;
+        const animate = previous?.width === rows.width && rows.height > 0 && !this.motion.instant();
+        previous = rows;
+        const [, from] = layoutSize(field);
+        return () => {
+          resize?.cancel();
+          field.style.setProperty('--chip-rows', `${rows.height}px`);
+          if (!animate) return;
+          resize = field.animate([{ height: `${from}px`, offset: 0 }], {
+            duration: this.motion.ms(RUBY_DURATION.morph),
+            easing: RUBY_EASE.out,
+            fill: 'backwards',
+          });
+        };
+      };
+      rubySizes.observe(track, measure);
+      cleanup(() => {
+        resize?.cancel();
+        rubySizes.unobserve(track, measure);
+      });
+    });
+  }
+
+  /** Backspace and the remove button already fold the chip before emitting the change. */
+  protected fold(event: AnimationCallbackEvent): void {
+    const chip = event.target as HTMLElement;
+    if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
+    foldChip(chip, this.motion.ms(RUBY_DURATION.move)).finished.then(event.animationComplete, event.animationComplete);
+  }
 
   protected drop(value: T): void {
     if (this.isDisabled()) return;

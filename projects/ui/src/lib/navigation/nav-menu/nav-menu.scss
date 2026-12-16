@@ -1,3 +1,4 @@
+@use '../../../../styles/interactions';
 @use '../../../../styles/shape';
 
 // Public knobs (docs/restyling.md): --ruby-navigation-menu-height (triggers), -radius (the panel),
@@ -116,6 +117,7 @@
 }
 
 .ruby-nav-body {
+  @include interactions.stable-text;
   position: absolute;
   left: 0;
   top: 0;

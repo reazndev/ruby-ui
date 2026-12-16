@@ -68,6 +68,28 @@ bounce arguments have no effect.
    leave the viewport or the tab is hidden. Pure CSS loops such as the text shimmer are left to the
    browser. The showcase's live previews return to their resting state when
    their card leaves view, so they never come back mid-animation.
+11. **One box between neighbours.** When the pointer moves from one trigger to the next and each
+   has its own float (tooltips, a breadcrumb's sibling menu), the floats read as one box: the new
+   one starts from the old one's place and size, eases into its own, and the content swaps in the
+   direction of travel. Use `RubyFloatGlide` (`overlays/float-glide.ts`) with a trigger cooldown, so
+   ng-primitives replaces the old float at once; never close one and open another.
+12. **Keep the last frame steady.** The last moving frame and the resting frame should line up,
+    including the text. Check both the layout size and how the browser paints the text.
+
+### Checking the last frame
+
+Pause the animation at 99.5% in DevTools. Capture the text, finish the animation, wait for any
+enter class to disappear and capture it again. Try fractional positions at 1×, 1.25× and 2×.
+Use a still label and keep the pointer away so a blinking caret or a hover cannot affect the comparison.
+
+- If the box changes size, use `layoutSize` from `foundations/shape/box` for border-box keyframes.
+  It preserves fractional pixels and ignores ancestor transforms. `offsetWidth` and `offsetHeight`
+  round to whole pixels.
+- If the box stays put but the glyphs shift, the browser may have dropped the layer it used during
+  the animation. Add `@include interactions.stable-text` to the moving box's persistent selector.
+  The hint needs to survive the end of the animation. `interactions.push` already includes it.
+  Keep it local. A transform layer can change stacking and the containing block for positioned
+  children. Avoid giving every row in a long list or every letter its own layer.
 
 ## Effects
 

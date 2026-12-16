@@ -37,7 +37,14 @@
   min-width: 0;
 }
 
+// During a fold both trails share the row. Measure each crumb at its own width.
+.ruby-crumbs[data-sizing] .ruby-crumb,
+.ruby-crumbs:has([data-moving]) .ruby-crumb { flex: none; }
+
+.ruby-crumb[data-moving] > .ruby-crumb-link { overflow: clip; }
+
 .ruby-crumb-link {
+  box-sizing: border-box;
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -94,16 +101,14 @@
 
 // A pill: round ends need no shape engine, and items resize while the trail folds.
 .ruby-crumbs-thumb {
+  position: absolute;
+  inset-inline-end: var(--tray-pad);
+  height: var(--crumb-h);
+  pointer-events: none;
   z-index: 0;
   border-radius: var(--ruby-breadcrumbs-radius, var(--r));
   background: var(--l-n1-bg);
   box-shadow: var(--l-n1);
-}
-
-// New crumbs arrive from the right: you went deeper.
-.ruby-crumb-in { animation: ruby-crumb-in var(--t-enter) var(--ease-out); }
-@keyframes ruby-crumb-in {
-  from { opacity: 0; transform: translateX(10px); filter: blur(1.2px); }
 }
 
 .ruby-crumb-menu-item { text-decoration: none; }

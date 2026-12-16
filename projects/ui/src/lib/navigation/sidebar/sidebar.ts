@@ -47,6 +47,8 @@ import { RubyScrollRoot } from '../../services/scroll-root';
 import { RubyScrollFade } from '../../layout/scroll-fade';
 import { sidebarSearch } from './sidebar-search';
 import { injectRubyLabels } from '../../services/labels';
+import { RubyTooltipTrigger } from '../../overlays/tooltip';
+import { injectTooltipTriggerState } from 'ng-primitives/tooltip';
 
 /** A titled group of items that folds away (ng-primitives collapsible). */
 @Component({
@@ -88,12 +90,15 @@ export class RubySidebarSection {
   }
 }
 
-/** A sidebar destination: icon, label and an optional count. Works on `a` and `button`. */
+/**
+ * A sidebar destination: icon, label and an optional count. Works on `a` and `button`. In the icon
+ * rail its label shows in a tooltip beside it, which glides from item to item.
+ */
 @Component({
   selector: 'a[rubySidebarItem], button[rubySidebarItem]',
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [RubyInteractive],
+  hostDirectives: [RubyInteractive, { directive: RubyTooltipTrigger, inputs: ['rubyTooltip: label'] }],
   providers: [
     provideRovingFocusItemState(),
     { provide: NgpRovingFocusGroupStateToken, useFactory: () => inject(RubySidebar).focusGroup },
@@ -112,7 +117,6 @@ export class RubySidebarSection {
     '[attr.aria-current]': 'active() ? "page" : null',
     '[attr.data-active]': 'active() ? "" : null',
     '[attr.data-filtered]': 'filtered() ? "" : null',
-    '[attr.title]': 'label()',
   },
 })
 export class RubySidebarItem {
@@ -135,6 +139,13 @@ export class RubySidebarItem {
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
     disabled: computed(() => this.filtered() || this.section?.expanded() === false),
   });
+
+  constructor() {
+    const tooltip = injectTooltipTriggerState();
+    tooltip().setPlacement('right');
+    // The open sidebar shows the label itself; only the rail needs it in a tooltip.
+    effect(() => tooltip().setDisabled(!this.sidebar.rail()));
+  }
 }
 
 /** Bubbles from a `rubySidebarTrigger` up to its sidebar. */
@@ -350,7 +361,8 @@ export class RubySidebar {
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
-  protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
+  /** @internal */
+  readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
   private readonly visibleItems = computed(() => this.items().filter((item) => !item.focusItem.disabled()));
   protected readonly hot = signal<HTMLElement | null>(null);
   protected readonly hoveredEl = computed(() => {

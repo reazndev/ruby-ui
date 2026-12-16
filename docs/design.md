@@ -67,7 +67,7 @@ themes that subtree.
 
 `--accent-fg` is ruby for marks, icons and text on neutral surfaces: a radio dot, a switch icon,
 a chart line. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
-dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.3:1 on +1 floats, more on the darker wells. Light
+dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.0:1 at the top of +1 floats, more on the darker wells. Light
 mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
 
 `--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--fg` at 8% /

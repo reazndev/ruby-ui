@@ -102,11 +102,13 @@ tab = 'usage';
 
 ## Accessibility and motion
 
+- Panel height keeps fractional pixels so content below the tabs stays put at the end of a swap.
 - Roles, arrow keys, Home and End, and the tab to panel links come from ng-primitives tabs. Nothing
   to add.
 - Give `ruby-tab-list` an `aria-label`. The showcase sets one on every list.
 - The thumb slides to the active tab. Panel content swaps in the direction of travel with a
-  motion blur, and the panel height animates to the new content unless `fill` is set.
+  motion blur. The frame resizes with the content unless `fill` is set. Switching again midway
+  starts at the current height.
 - The row scrolls to show the active tab in either text direction, with up to 24px of space at the edge. The row scrolls
   smoothly, or instantly at Instant speed.
 

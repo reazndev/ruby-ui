@@ -53,6 +53,8 @@
   font-variant-numeric: tabular-nums;
 }
 
+.ruby-step-panel { @include interactions.stable-text; }
+
 .ruby-steps-body {
   position: relative;
   overflow: clip;

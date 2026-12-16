@@ -6,6 +6,7 @@
 .ruby-autocomplete,
 .ruby-combobox,
 .ruby-multi-select {
+  --combo-button-size: #{tokens.dense(26px)};
   display: inline-block;
   width: var(--pick-width, 260px);
   max-width: 100%;
@@ -29,8 +30,8 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: #{tokens.dense(26px)};
-  height: #{tokens.dense(26px)};
+  width: var(--combo-button-size);
+  height: var(--combo-button-size);
   padding: 0;
   border: 0;
   border-radius: 50%;

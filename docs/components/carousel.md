@@ -4,7 +4,7 @@ group: Media
 classes: [RubyCarousel, RubySlide]
 selectors: [ruby-carousel, [rubySlide]]
 showcase: /carousel
-summary: A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place
+summary: A row of slides you swipe or step through with buttons and dots, or a stacked card deck; use it for a few photos or cards in one place
 layer: −1 (dot tray), +1 (buttons and thumb)
 related: [image, lightbox, marquee, expand-gallery, icon-button]
 ---
@@ -50,7 +50,7 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 | Look | Looks like | Use it for |
 |---|---|---|
 | `peek` (default) | A row of cards, centred, neighbours peeking in and dimmed; dots in a tray | Photos and cards you browse in order. Stops at both ends. |
-| `deck` | A stack of cards that fans out on hover; a count instead of dots | A few hero cards where the stack is the point. Loops. |
+| `deck` | A stack of cards; a count instead of dots | A few hero cards where the stack is the point. Loops. |
 
 - `label` names the carousel for screen readers. Required.
 - `[(index)]` is the active slide, two-way. Set it to jump; read it to sync other UI.

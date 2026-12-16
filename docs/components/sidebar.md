@@ -199,6 +199,7 @@ To filter a second list with the same rules, import `sidebarSearch` and call
   `label`) and focus stays inside it. Escape, a tap on the scrim, picking an item or swiping it
   towards the edge closes it, and focus returns to the trigger. A swipe closes the drawer past 30%
   of its width or on a quick flick; a shorter one lets it ease back.
+- Icons move to the center of the rail as the sidebar narrows.
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).
 - The nav scrolls on its own and fades its edges while more items hide there. The header, top and
   footer slots stay in place.
@@ -234,3 +235,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - A sidebar nested in another one's main panel opens only its own drawer.
 - The drawer only exists below 760px. With `mobile="rail"` the sidebar stays as the rail on phones.
 - `label` is required on every `rubySidebarItem`, even when the sidebar is collapsed to its rail.
+  There it shows in a tooltip to the right of the icon. The tooltip glides from item to item as the
+  pointer moves down the rail.

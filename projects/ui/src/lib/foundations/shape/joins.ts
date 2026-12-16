@@ -73,6 +73,14 @@ function runOutline(run: readonly Span[], top: number, bottom: number, join: num
 }
 
 /**
+ * One outline around boxes stacked top to bottom that touch, for kinds that already know their
+ * boxes stack (a group guesses the axis from how they spread). Concave `join` corners where widths step.
+ */
+export function stackOutline(boxes: readonly ShapeBox[], join: number): ShapeGeometry {
+  return runOutline(boxes.map((b) => toSpan(b, false)), 1, 1, join);
+}
+
+/**
  * Joined group: the targets merged into outlines. Boxes that touch become one outline, with
  * straight joins where widths match and concave `--join-radius` (8px) corners where they step.
  * Boxes apart get their own outlines, and the corners facing a gap round off as it opens, reaching

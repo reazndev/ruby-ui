@@ -104,6 +104,7 @@ ref.update({ title: 'Deployed', status: 'success' });
 
 ## Accessibility and motion
 
+- The stack keeps each toast on its own layer as it settles after a swipe.
 - The toast region is a polite live region. `danger` is announced assertively.
 - Keyboard focus inside a toast opens the stack and pauses the timers, so every message can be read
   (WCAG 2.2.1). Hover does the same.

@@ -17,6 +17,7 @@ import {
   signal,
   untracked,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import {
   NgpDatePicker,
@@ -41,7 +42,7 @@ import { listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
-import { RUBY_CALENDAR_HOVER, RubyRangeBand } from './range-band';
+import { RUBY_CALENDAR_HOVER, RubyRangeBand, RubyRangeRow } from './range-band';
 import { CALENDAR_CONFIG, addDays, sameDay, startOfWeek } from './dates';
 import { injectRubyLabels } from '../services/labels';
 
@@ -82,6 +83,7 @@ export class RubyCalendarRow {
     NgpDatePickerDateButton,
     RubyCalendarRow,
     RubyRangeBand,
+    RubyRangeRow,
     RubyIcon,
     RubyContentSwap,
     RubyInteractive,
@@ -136,10 +138,10 @@ export class RubyCalendarRow {
         (pointerleave)="hover.set(null)"
         (click)="pick($event)"
         (animationend)="picked($event)">
-        <div *ngpDatePickerRowRender rubyCalendarRow>
-          @if (isRange) {
-            <ruby-range-band />
-          }
+        @if (isRange) {
+          <ruby-range-band [rows]="rangeRows()" />
+        }
+        <div *ngpDatePickerRowRender rubyCalendarRow rubyRangeRow>
           <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
             <!-- eslint-disable @angular-eslint/template/no-autofocus -- the user opened a focus trap on the selected day -->
             <button
@@ -201,6 +203,7 @@ export class RubyCalendarMonth {
 
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly grid = viewChild.required('grid', { read: ElementRef<HTMLElement> });
+  protected readonly rangeRows = viewChildren(RubyRangeRow);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
