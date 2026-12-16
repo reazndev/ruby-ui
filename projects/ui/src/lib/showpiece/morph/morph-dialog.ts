@@ -14,7 +14,7 @@ import {
 import { BlockScrollStrategy } from 'ng-primitives/portal';
 import { dragVelocity, rubberBand, tween } from '../../foundations/motion/drag';
 import { easeOut } from '../../foundations/motion/easing';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
@@ -166,7 +166,6 @@ export class RubyMorphDialog {
     shapes: () => this.shapes(),
     frame: (p, box, from, to) => this.frame(p, box, from, to),
     contentAt: CONTENT_AT,
-    bounce: RUBY_BOUNCE.calm,
     attached: (root) => {
       this.root = root;
       this.scroll.enable();

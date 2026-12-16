@@ -11,7 +11,7 @@ import {
   isDevMode,
 } from '@angular/core';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../motion/spring';
+import { RubySpring } from '../motion/spring';
 import { RubyDrawable, RubyShapeAnimator } from './animator';
 import { layoutSize } from './box';
 import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
@@ -371,7 +371,7 @@ export class RubyShape implements RubyDrawable {
     const duration = this.motion.ms(options.duration ?? RUBY_DURATION.morph);
     Object.entries(vars).forEach(([name, value]) => {
       const from = this.vars.get(name) ?? this.resolved.get(name) ?? value;
-      const spring = this.springs.get(name) ?? new RubySpring(from, options.bounce ?? RUBY_BOUNCE.bouncy);
+      const spring = this.springs.get(name) ?? new RubySpring(from);
       spring.to(value, duration, now);
       this.springs.set(name, spring);
     });

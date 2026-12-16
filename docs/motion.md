@@ -27,8 +27,8 @@ Every move stops at its target. If the target changes mid-move, `RubySpring` sta
 ease-out from the current position. It discards the old velocity so the move can reverse at once.
 
 The legacy tokens `--ease-spring` and `--ease-bounce` both use `--ease-out`. The SCSS
-`spring()` function, `RubyMotion.spring`, `RubyMotion.bouncy`, `springEasing()` and `springCurve()`
-use the same curve. Existing bounce arguments have no effect.
+`spring()` function, `RubyMotion.spring` and `RubyMotion.bouncy` use the same curve. Existing
+bounce arguments have no effect.
 
 ## Rules for every component
 
