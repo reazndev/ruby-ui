@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Global CSS for the effects. Loaded once by loadEffectStyles(); every selector is prefixed `ruby-`.
 // Durations read `--speed`, so `--speed: 0` (Instant) stops every looping effect.
 
@@ -31,6 +32,7 @@
 }
 
 .ruby-swap-body {
+  @include interactions.stable-text;
   display: inline-flex;
   align-items: center;
   gap: inherit;
@@ -63,6 +65,7 @@
 }
 
 .ruby-num-cells {
+  @include interactions.stable-text;
   position: relative;
   display: inline-flex;
   height: var(--ruby-num-h);

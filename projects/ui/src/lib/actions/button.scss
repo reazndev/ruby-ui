@@ -146,7 +146,7 @@ $hover: interactions.$hover;
   // Otherwise the browser can snap the glyphs to a different pixel after scaling.
   &:not(.ruby-btn-only-icon) > .ruby-btn-body {
     align-self: stretch;
-    will-change: scale;
+    @include interactions.stable-text;
   }
 
   // Content and spinner share one grid cell, so loading never changes the width.

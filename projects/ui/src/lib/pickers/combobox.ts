@@ -45,7 +45,6 @@ import { injectRubyLabels } from '../services/labels';
       (ngpComboboxOpenChange)="opened($event)"
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
-      [ngpComboboxDropdownOffset]="offset"
     >
       <ruby-icon [icon]="searchIcon" />
       <input

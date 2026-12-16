@@ -81,6 +81,7 @@ No inputs. What the directive does for each change:
 
 ## Accessibility and motion
 
+- The height follows the unscaled box, even inside a panel that scales as it opens.
 - The directive hides nothing and announces nothing. For messages that appear, set `aria-live` on
   the host, as the form field does.
 - The clip during the tween keeps a focused field's ring inside the box while it grows.

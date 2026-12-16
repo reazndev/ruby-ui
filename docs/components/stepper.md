@@ -97,6 +97,7 @@ The CDK's error and state inputs do not add icons or messages to that row.
 
 ## Accessibility and motion
 
+- The body keeps the new step’s full height, including fractional pixels, as the swap ends.
 - The header is a tablist: each groove is a tab with `aria-selected`, and the content is a tabpanel
   named by its step.
 - Arrow keys, Home and End move between the grooves. A step that is not reachable is

@@ -11,11 +11,9 @@
 
   > .ruby-field {
     width: 100%;
-    height: auto;
     min-height: var(--ruby-tag-input-height, var(--h-md));
     // Chips keep --r and the field grows by its padding around them, capped at one row's pill so
     // a field that wraps keeps its corners.
-    --tray-pad: 3px;
     --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--ruby-tag-input-height, var(--h-md)) / 2));
     padding: var(--tray-pad);
     border-radius: var(--ruby-tag-input-radius, var(--tray-r));
@@ -29,14 +27,7 @@
 }
 
 .ruby-tag-track {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: center;
   gap: var(--ruby-tag-input-gap, 4px);
-  min-width: 0;
-  align-self: stretch;
 
   > :is(.ruby-input, .ruby-chip) {
     height: calc(var(--ruby-tag-input-height, var(--h-md)) - 2 * var(--tray-pad));

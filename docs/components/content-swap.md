@@ -85,6 +85,7 @@ protected readonly rubyCopy = rubyCopy;
 
 ## Accessibility and motion
 
+- The swap uses the unscaled width, even when a parent control shrinks on press.
 - During the move the old content is a cloned, inert copy hidden from assistive tech. Screen readers
   see the new content.
 - The component announces nothing. If the change matters (copied, saved), announce it yourself.

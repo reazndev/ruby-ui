@@ -56,7 +56,8 @@ export class RubyPickFloat {
     const overlay = this.overlay;
     // A joined panel can flip above or below its field. Shifting it sideways to fit the
     // visual viewport would detach the cut-out when the user pans while zoomed in.
-    overlay.updateConfig({ shift: false });
+    // The combobox input coerces a function to zero. Give floating-ui the live offset directly.
+    overlay.updateConfig({ shift: false, offset: PICK_OFFSET });
 
     // Reserve the cut before the overlay measures its first position. A chip field can grow later.
     effect((onCleanup) => {

@@ -92,9 +92,8 @@ There is one look. Behaviour is set by inputs:
 - No match shows "No results" as a status message.
 - The field's focus ring hides while the list is open; the highlighted suggestion shows where
   focus is.
-- Motion: the suggestions are a sunken well as wide as the field that grows out from under it
-  (upward when there is no room below) and slides back on close. The highlight slides between
-  suggestions; matching letters are bold. Durations follow the global speed.
+- The suggestion list stays flush with the field as it opens below or above it. The highlight
+  slides between suggestions. Matching letters appear in bold. Durations follow the global speed.
 
 ## Restyling
 

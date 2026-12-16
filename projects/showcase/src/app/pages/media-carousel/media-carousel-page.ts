@@ -22,7 +22,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
             }
           </ruby-carousel>
         </sc-version>
-        <sc-version name="deck" label="Fanning deck">
+        <sc-version name="deck" label="Card deck">
           <ruby-carousel class="wide" look="deck" label="Covers">
             @for (c of covers; track c.src) {
               <ruby-image

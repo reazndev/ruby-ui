@@ -114,6 +114,7 @@
   > :is(.ruby-label, .ruby-input) { grid-area: 1 / -2 / 2 / -1; }
 
   > .ruby-label {
+    @include interactions.stable-text;
     @include text.center-label;
     justify-self: start;
     max-width: 100%;

@@ -96,8 +96,10 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
   `aria-current`).
 - The directive handles no keys. Use a roving focus group (as toggle group and tabs do) so arrow
   keys move the selection.
-- The thumb slides to a new selection and blurs along the travel axis. It snaps on first layout,
-  on resize and at Instant. When only the track changes size, it follows the item in the same frame.
+- The thumb slides to a new selection and blurs along the travel axis. The slide aims at the
+  item on every frame, so it lands on an item that is moving too, for example when the selection
+  changes while the track resizes. It snaps on first layout and at Instant. When only the track
+  changes size, it follows the item in the same frame.
 - Keyboard changes and the first selection after an empty state snap into place.
 
 ## Gotchas

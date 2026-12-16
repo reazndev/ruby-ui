@@ -1,6 +1,8 @@
+@use '../../../../styles/interactions';
 // The stack. ng-primitives sets the state attributes and the --ngp-toast-* lengths; this turns
 // them into one transform per toast. Bottom stacks grow upward (--lift -1), top stacks downward.
 :host {
+  @include interactions.stable-text;
   --lift: -1;
   --i: var(--ngp-toasts-before, 0);
   --x: 0px;

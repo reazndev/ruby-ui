@@ -16,20 +16,51 @@ import { RUBY_TONE_STYLES, RubyTone } from './badge';
 import { injectRubyLabels } from '../services/labels';
 
 /**
+ * While the width clips the content, its cut side fades out instead of ending hard. The fade sits in
+ * the side padding, so at full width it touches nothing.
+ */
+const CLIPPED_EDGE = 'linear-gradient(to right, black calc(100% - 6px), transparent)';
+
+/**
+ * Eases a chip from its old width to the width of its new content, so the chips after it slide
+ * along instead of jumping. The cut edge fades while the content is wider than the chip.
+ */
+export function resizeChip(chip: HTMLElement, from: number, to: number, duration: number): Animation {
+  return chip.animate(
+    { width: [`${from}px`, `${to}px`], maskImage: [CLIPPED_EDGE, CLIPPED_EDGE] },
+    { duration, easing: RUBY_EASE.io },
+  );
+}
+
+/**
  * Folds a chip away to zero width with its gap pulled in, so the chips after it slide along in
  * the layout. Used by the remove button and by inputs that drop a chip from elsewhere.
  */
 export function foldChip(chip: HTMLElement, duration: number): Animation {
+  Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip', maskImage: CLIPPED_EDGE });
+  return chip.animate(foldFrames(chip), { duration, easing: RUBY_EASE.io, fill: 'forwards' });
+}
+
+/** The reverse of `foldChip`: a chip that just appeared grows from zero width into its place. */
+export function unfoldChip(chip: HTMLElement, duration: number): Animation {
+  Object.assign(chip.style, { overflow: 'clip', maskImage: CLIPPED_EDGE });
+  const animation = chip.animate(foldFrames(chip).reverse(), { duration, easing: RUBY_EASE.io });
+  const done = () => ['overflow', 'mask-image'].forEach((p) => chip.style.removeProperty(p));
+  animation.finished.then(done, done);
+  return animation;
+}
+
+/**
+ * From the chip as laid out now to folded away, its gap pulled in. Ease in and out, so a chip
+ * folding and one unfolding in the same row change width together and the row stays steady.
+ */
+function foldFrames(chip: HTMLElement): Keyframe[] {
   const width = chip.getBoundingClientRect().width;
   const gap = parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap) || 0;
-  Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip' });
-  return chip.animate(
-    [
-      { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
-      { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)' },
-    ],
-    { duration, easing: RUBY_EASE.out, fill: 'forwards' },
-  );
+  return [
+    { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
+    { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)' },
+  ];
 }
 
 /**

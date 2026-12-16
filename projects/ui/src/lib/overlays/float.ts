@@ -144,6 +144,17 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     ];
   });
 
+  // floating-ui places floats at fractional pixels. While the entrance runs, the float is drawn as
+  // its own layer at that spot; when it ends, its text snaps to the pixel grid, a visible 1px jump.
+  // Nudging the float onto whole device pixels keeps it where it lands.
+  afterRenderEffect(() => {
+    const { x, y } = overlay.position();
+    if (x === undefined || y === undefined) return;
+    const dpr = host.ownerDocument.defaultView?.devicePixelRatio || 1;
+    const snap = (v: number) => (Math.round(v * dpr) / dpr - v).toFixed(3);
+    host.style.translate = `${snap(x)}px ${snap(y)}px`;
+  });
+
   let closingSince: number | null = null;
   afterRenderEffect(() => {
     if (overlay.isClosing()) {

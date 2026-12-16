@@ -59,7 +59,7 @@ to = signal<Date | undefined>(undefined);
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
 
-`ruby-range-calendar` has `bare` and `autofocus` only. Its ends are ruby discs joined by a tinted band.
+`ruby-range-calendar` has `bare` and `autofocus` only. Its ends are ruby discs, like primary buttons, joined by a neutral band in the secondary button fill. Week rows that share a column join into one shape.
 
 ## Patterns
 
@@ -84,6 +84,7 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 ## Accessibility and motion
 
+- The dates stay aligned when the new grid finishes sliding into view.
 - When a picker opens the calendar, `autofocus` puts focus on the selected day or today if the field is empty.
 - The grid follows the ARIA date grid pattern: arrows, Home/End, PageUp/PageDown and Enter from
   ng-primitives.

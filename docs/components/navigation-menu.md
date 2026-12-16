@@ -96,6 +96,7 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
 
 ## Accessibility and motion
 
+- The incoming links stay on the same layer when the slide ends.
 - The menubar, triggers and arrow-key movement come from ng-primitives' navigation menu. Between
   links in a panel, arrow keys move focus.
 - Give the host an `aria-label` (Main). The component passes it to the menubar inside the

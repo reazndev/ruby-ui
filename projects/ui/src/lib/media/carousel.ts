@@ -30,7 +30,7 @@ import { injectRubyLabels } from '../services/labels';
  * - `peek`: a swipeable row; cards narrower than the row, centred, with the neighbours peeking in,
  *   scaled down and dimmed by their distance from the centre. Dots in a −1 tray with a sliding
  *   +1 thumb. Stops at both ends.
- * - `deck`: a stacked deck of cards that fans out on hover; the top card is thrown to the back
+ * - `deck`: a stacked deck of cards; the top card is thrown to the back
  *   and the count rolls. Loops.
  */
 export type RubyCarouselLook = 'peek' | 'deck';

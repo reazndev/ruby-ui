@@ -82,12 +82,13 @@ picked = signal<string[]>(['bug']);
 
 ## Accessibility and motion
 
+- Chip labels and the count stay in place as their entrance finishes.
 - Disabling the field hides the chip removal buttons and blocks Backspace. The current selection stays visible.
 - Combobox keys come from ng-primitives. Backspace in an empty field removes the last chip.
 - Each chip's remove button is named "Remove <label>".
 - Name the field with `aria-label`.
-- Motion: the list is a sunken well that grows out from under the field and follows it as chips
-  make it taller. A new chip scales in and its neighbours glide over; a removed chip folds away.
+- The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
+  New chips scale in, removed chips fold away and their neighbours slide into place.
   Under `count` the number rolls. Reduced motion starts at Instant.
 
 ## Restyling

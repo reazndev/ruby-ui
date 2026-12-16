@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 @use 'modal';
 @use 'scroll-lock';
 
@@ -10,6 +11,7 @@
 
 // Public knobs (docs/restyling.md): --ruby-dialog-and-alert-dialog-width, -padding, -radius, -gap.
 .ruby-dialog {
+  @include interactions.stable-text;
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);

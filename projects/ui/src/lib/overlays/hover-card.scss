@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 @use 'float';
 
 @include float.keyframes;
@@ -8,4 +9,17 @@
   width: min(var(--ruby-hover-card-width, 300px), calc(100vw - 24px));
   padding: var(--ruby-hover-card-padding, 16px);
   border-radius: var(--ruby-hover-card-radius, var(--r-float));
+}
+
+.ruby-hover-card-body {
+  @include interactions.stable-text;
+}
+
+// Clips the swapped content to the surface while the glide animates its size.
+.ruby-hover-card-clip {
+  position: relative;
+  [data-gliding] > & {
+    height: 100%;
+    overflow: hidden;
+  }
 }

@@ -17,7 +17,16 @@
 }
 
 // The surface draws the fused submenu beyond its own box, so only the rows can clip.
+// Clips the rows to the surface while the menu glides over from the previous one (float-glide.ts).
+.ruby-menu-clip {
+  position: relative;
+  [data-gliding] > & {
+    height: 100%;
+    overflow: hidden;
+  }
+}
 .ruby-menu-rows {
+  @include interactions.stable-text;
   position: relative;
   max-height: calc(100dvh - 16px - 2 * var(--ruby-menu-padding, var(--float-pad)));
   overflow-y: auto;
