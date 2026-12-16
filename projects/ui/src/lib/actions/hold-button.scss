@@ -1,5 +1,6 @@
 // The shape clips the sweep under the same reflection and rim as a regular danger button.
 .ruby-hold {
+  // stylelint-disable-next-line color-no-hex -- Mixing with black or white shades the color in both themes; it adds no color of its own.
   --s-progress: color-mix(in oklab, var(--danger-solid), #000 30%);
   // The hold owns the pointer: a drift would start a scroll and cancel it, and iOS would open its
   // long-press menu.

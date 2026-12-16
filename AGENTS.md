@@ -22,7 +22,8 @@ Commands:
 ```bash
 npm start                      # ng serve showcase at http://localhost:4200
 npx ng build ui                # build the library
-npm run lint                   # ESLint (angular-eslint, typed) on the library and showcase
+npm run lint                   # ESLint (angular-eslint, typed) on the library and showcase; stylelint
+                               # rejects hex colors in component SCSS (use a token)
 npm run docs:check             # rebuild the shown examples, lint them and compile them
 node tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
                                # Playwright screenshot; DPR=2 env for zoom
