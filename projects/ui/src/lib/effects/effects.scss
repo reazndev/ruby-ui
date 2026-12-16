@@ -26,6 +26,7 @@
 // Vertical swaps stay inside the line and fade at its edges.
 .ruby-content-swap[data-axis='y'] {
   overflow-y: clip;
+  // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
   mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
 
@@ -76,6 +77,7 @@
 
 // Soft top and bottom edges, so digits fade as they roll out of the window.
 .ruby-num-dg {
+  // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
   mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
 
