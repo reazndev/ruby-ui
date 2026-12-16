@@ -12,7 +12,7 @@ import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
 import { RubyIndicator } from '../foundations/indicator/indicator';
 import { RubyLayer } from '../foundations/shape/layer';
-import { RubyShape } from '../foundations/shape/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 import { RubyFormControl, provideValueAccessor } from './form-control';
 import { nearestHover } from './group';
 import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
@@ -31,8 +31,8 @@ import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
  */
 @Component({
   selector: 'ruby-segmented',
-  imports: [RubyIndicator, RubyShape, RubyLayer],
-  hostDirectives: [RubyShape],
+  imports: [RubyIndicator, RubyControlShape, RubyLayer],
+  hostDirectives: [RubyControlShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
@@ -46,7 +46,7 @@ import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
     <span
       class="ruby-toggles-thumb"
       [rubyIndicator]="active()"
-      rubyShape
+      rubyControlShape
       rubyLayer="1"
       rubyPaint="quiet"></span>
     <ng-content />

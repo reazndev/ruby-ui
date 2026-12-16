@@ -11,7 +11,7 @@ import {
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
 import { RubyFuse } from '../foundations/fuse';
-import { RubyShape } from '../foundations/shape/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 import { RubyFormControl, provideValueAccessor } from './form-control';
 import { nearestHover } from './group';
 import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
@@ -32,7 +32,7 @@ import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
 @Component({
   selector: 'ruby-toggle-group',
   imports: [RubyFuse],
-  hostDirectives: [RubyShape],
+  hostDirectives: [RubyControlShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
