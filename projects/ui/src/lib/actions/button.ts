@@ -19,6 +19,7 @@ import { RubyShape } from '../foundations/shape';
 import { RubyIconData } from '../icons';
 import { RubySpinner } from '../feedback/spinner';
 import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
+import { cancelAnimations } from '../foundations/dom';
 
 export { buttonPaint } from './button-surface';
 export type { RubyButtonSize, RubyButtonVariant } from './button-surface';
@@ -78,7 +79,7 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
     let running: Animation[] | undefined;
 
     const cancel = () => {
-      running?.forEach((animation) => animation.cancel());
+      cancelAnimations(running ?? []);
       running = undefined;
     };
 

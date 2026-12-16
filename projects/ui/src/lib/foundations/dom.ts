@@ -1,0 +1,31 @@
+import { DestroyRef, inject } from '@angular/core';
+
+export interface RubyListenOptions extends AddEventListenerOptions {
+  /** Removes the listener when this is destroyed. Defaults to the current injection context's. */
+  destroyRef?: DestroyRef;
+}
+
+/**
+ * Adds an event listener that goes away with its component or service. Call it in an injection
+ * context, or pass `destroyRef` from one (inside `afterNextRender`, for example). The returned
+ * function removes it sooner.
+ */
+export function listen<E extends Event = Event>(
+  target: EventTarget,
+  type: string,
+  handler: (event: E) => void,
+  { destroyRef = inject(DestroyRef), ...options }: RubyListenOptions = {},
+): () => void {
+  const listener = new AbortController();
+  target.addEventListener(type, handler as EventListener, { ...options, signal: listener.signal });
+  const forget = destroyRef.onDestroy(() => listener.abort());
+  return () => {
+    forget();
+    listener.abort();
+  };
+}
+
+/** Cancels the running animations of an element (not of its children), or the given animations. */
+export function cancelAnimations(source: Element | Iterable<Animation>): void {
+  for (const animation of source instanceof Element ? source.getAnimations() : source) animation.cancel();
+}

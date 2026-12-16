@@ -16,6 +16,7 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { RubyIcon } from '../../icons/icon';
 import { RubyIconData } from '../../icons/format';
 import { g2Box } from './g2';
+import { cancelAnimations } from '../../foundations/dom';
 
 /**
  * - `photo`: G2-clipped photos pop up along the path, tilted toward the travel, and shrink away.
@@ -146,7 +147,7 @@ export class RubyCursorTrail {
   /** One item's whole life: it pops from the pointer, holds, then shrinks away at the tail. */
   private drop(item: HTMLElement, x: number, y: number, dx: number, z: number): void {
     const { w, h } = this.spec();
-    item.getAnimations().forEach((a) => a.cancel());
+    cancelAnimations(item);
     item.style.left = `${x - w / 2}px`;
     item.style.top = `${y - h / 2}px`;
     item.style.zIndex = String(z);

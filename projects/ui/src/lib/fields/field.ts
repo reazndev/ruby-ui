@@ -17,6 +17,7 @@ import { setupInteractions } from 'ng-primitives/interactions';
 import { NgpTextarea } from 'ng-primitives/textarea';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { cancelAnimations } from '../foundations/dom';
 import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /**
@@ -142,7 +143,7 @@ export class RubyTextarea {
     const from = el.offsetHeight;
     // A running height animation overrides the inline height, so the measure below would read
     // the animated box instead of the text.
-    el.getAnimations().forEach((a) => a.cancel());
+    cancelAnimations(el);
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;

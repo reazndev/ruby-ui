@@ -1,4 +1,5 @@
-import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { listen } from '../foundations/dom';
 
 /**
  * Bumps whenever the theme or the device pixel ratio may have changed (zoom, another screen), so
@@ -12,11 +13,19 @@ export class RubyThemeWatch {
     const doc = inject(DOCUMENT);
     const win = doc.defaultView;
     if (!win) return;
+    const destroyRef = inject(DestroyRef);
     const bump = () => this.version.update((v) => v + 1);
-    new MutationObserver(bump).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
-    win.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', bump);
-    const watchRatio = () =>
-      win.matchMedia?.(`(resolution: ${win.devicePixelRatio}dppx)`).addEventListener('change', () => (bump(), watchRatio()), { once: true });
+    const themes = new MutationObserver(bump);
+    themes.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+    destroyRef.onDestroy(() => themes.disconnect());
+    if (!win.matchMedia) return;
+    listen(win.matchMedia('(prefers-color-scheme: dark)'), 'change', bump, { destroyRef });
+    let stopRatio = () => {};
+    const watchRatio = () => {
+      stopRatio();
+      const ratio = win.matchMedia(`(resolution: ${win.devicePixelRatio}dppx)`);
+      stopRatio = listen(ratio, 'change', () => (bump(), watchRatio()), { once: true, destroyRef });
+    };
     watchRatio();
   }
 }

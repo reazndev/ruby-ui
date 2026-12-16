@@ -7,7 +7,10 @@ export type RubyModality = 'keyboard' | 'pointer';
 let last: RubyModality = 'pointer';
 let listening = false;
 
-/** Starts listening on the document. Safe to call many times and on the server. */
+/**
+ * Starts listening on the document. Safe to call many times and on the server. The listeners stay
+ * for the life of the page on purpose: one passive pair serves every component, so none removes it.
+ */
 export function trackModality(): void {
   if (listening || typeof document === 'undefined') return;
   listening = true;
