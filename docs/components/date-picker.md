@@ -81,6 +81,8 @@ due = signal<Date | undefined>(undefined);
 
 - The field trigger has a minimum touch target height of 40px, including when it opens a sheet.
 - The popover is the calendar: arrows, PageUp/PageDown and Enter pick a day, as on the calendar.
+- In the segmented layout, `aria-label` names the group and identifies its calendar button.
+  Moving between segments or into the calendar keeps the field untouched. Reset clears partial dates.
 - The calendar opens focused on the picked day. Picking a day or a preset closes the popover and
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,

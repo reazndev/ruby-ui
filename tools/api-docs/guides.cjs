@@ -151,3 +151,4 @@ ${choose}
 module.exports.slugOf = slugOf;
 module.exports.parseFront = parseFront;
 module.exports.showcaseRoutes = () => new Map(showcasePages().map(({ folder, path }) => [folder, path]));
+module.exports.showcasePages = showcasePages;

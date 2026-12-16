@@ -15,7 +15,7 @@ export function provideValueAccessor(type: () => Type<unknown>): Provider {
  * User changes go through `commit()`, so the form hears them; writes from the form or a binding
  * set the model only.
  */
-@Directive({ host: { '(focusout)': 'markTouched()' } })
+@Directive({ host: { '(focusout)': 'focusLeft($event)' } })
 export abstract class RubyFormControl<T> implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Focus left the control. Signal forms listen to this to mark the field touched. */
@@ -50,6 +50,10 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
     this.control.set(value);
     this.changed(value);
   }
+  protected focusLeft(event: FocusEvent): void {
+    if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) this.markTouched();
+  }
+
   protected markTouched(): void {
     this.touch.emit();
     this.touched();

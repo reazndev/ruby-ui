@@ -67,9 +67,10 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       [attr.data-layer]="variant() === 'tray' ? -1 : null"
       ngpRovingFocusGroup
       ngpRovingFocusGroupOrientation="horizontal"
+      #zone="rubyHoverZone"
       rubyHoverZone=".item"
       (rubyHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)"
-      (focusout)="leaveFocus($event)"
+      (focusout)="leaveFocus($event, zone)"
     >
       @if (variant() === 'display') {
         <span class="dot" [rubyIndicator]="activeItem()"></span>
@@ -85,7 +86,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           [attr.data-i]="i"
           [attr.data-active]="active() === i ? '' : null"
           [style.--i]="i"
-          (focus)="focused.set(i)"
+          (focus)="focused.set(i); zone.set(item)"
           (click)="picked.emit(p)"
         >
           <span
@@ -262,8 +263,10 @@ export class RubyRoster {
       .join('');
   }
 
-  protected leaveFocus(e: FocusEvent): void {
+  protected leaveFocus(e: FocusEvent, zone: RubyHoverZone): void {
     const row = e.currentTarget as HTMLElement;
-    if (!row.contains(e.relatedTarget as Node | null)) this.focused.set(null);
+    if (row.contains(e.relatedTarget as Node | null)) return;
+    if (this.hovered() === this.focused()) zone.set(null);
+    this.focused.set(null);
   }
 }

@@ -16,7 +16,7 @@ import { RubyDrawable, RubyShapeAnimator } from './animator';
 import { layoutSize } from './box';
 import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
 import { ShapeBox, ShapeContext, ShapeKind, rectShape } from './kinds';
-import { lru } from './memo';
+import { drawingKey, lru } from './memo';
 
 /** Named kinds, for templates that pick a kind by string. Add them with `provideShapeKinds()`. */
 export const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>('RUBY_SHAPE_KINDS', {
@@ -192,9 +192,6 @@ interface Drawing {
 /** Drawings by outline, smoothing and ring offset, shared by every shape that draws the same. */
 const drawings = lru<Drawing>(256);
 
-/** The numbers an outline is made of, exactly, so equal keys always draw equal paths. */
-const outlineKey = (g: ShapeGeometry) => `${g.points.join(' ')}/${g.radii.join(' ')}`;
-
 /** Matches the number of per-outline paths to the outlines, cloning or removing the extras. */
 function syncPaths(paths: SVGPathElement[], ds: readonly string[]): void {
   const count = Math.max(1, ds.length);
@@ -321,7 +318,7 @@ export class RubyShape implements RubyDrawable {
     const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
     const ringOffset = cssNumber(cs, '--focus-offset', 1) + cssNumber(cs, '--focus-width', 2) / 2;
     // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
-    const key = `${smooth} ${ringOffset} ${outlines.map(outlineKey).join(' | ')}`;
+    const key = drawingKey(outlines, smooth, ringOffset);
     if (key === this.drawn) return null;
     const { ds, ring: ringD, inset: insetD } = drawings(key, () => {
       const each = outlines.map((g) => shapePath(g, smooth));

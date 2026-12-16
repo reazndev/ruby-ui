@@ -89,7 +89,7 @@ Key tokens in `keys`, joined with `+`:
 | `--ruby-kbd-height` | Height and minimum width of each key | 22px |
 | `--ruby-kbd-padding` | Left and right padding of each key | 5px |
 | `--ruby-kbd-gap` | Space between keys | 3px |
-| `--ruby-kbd-radius` | Corner radius of each key | concentric with a `--h-md` field, at least 4px |
+| `--ruby-kbd-radius` | CSS radius of each key | concentric with a `--h-md` field, at least 4px |
 | `--ruby-kbd-font-size` | Key label size | 11px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

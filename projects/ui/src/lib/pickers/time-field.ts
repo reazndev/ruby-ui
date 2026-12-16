@@ -54,7 +54,7 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
   providers: [provideValueAccessor(() => RubyTimeField)],
   host: { class: 'ruby-time-field', role: 'group' },
   template: `
-    <ruby-field (click)="segments.focusFirst()">
+    <ruby-field (click)="segments.focusAt($event)">
       <ruby-icon [icon]="clock" />
       <ruby-segments
         #segments
@@ -78,21 +78,20 @@ export class RubyTimeField extends RubyFormControl<string | null> {
   private readonly labels = injectRubyLabels();
   protected readonly specs = computed(() => timeSpecs(this.labels, this.hour12()));
   /** The segments keep partial input (an hour without minutes) that `value` cannot hold. */
-  protected readonly parts = linkedSignal<{ value: string | null; hour12: boolean }, (number | null)[]>({
-    source: () => ({ value: this.value(), hour12: this.hour12() }),
-    // A value we just emitted came from these segments; keep them, partial input included.
-    computation: (src, prev) => (prev && src.value === this.emitted && src.hour12 === prev.source.hour12 ? prev.value : toSegments(src.value, src.hour12)),
-  });
-  private emitted: string | null | undefined;
+  protected readonly parts = linkedSignal(() => toSegments(this.value(), this.hour12()));
 
   protected readonly control = this.value;
   protected readonly empty = null;
 
+  override writeValue(value: string | null | undefined): void {
+    super.writeValue(value);
+    this.parts.set(toSegments(this.value(), this.hour12()));
+  }
+
   protected change(parts: (number | null)[]): void {
-    this.parts.set(parts);
     const value = toValue(parts, this.hour12());
-    this.emitted = value;
     // Partial input keeps a null value; only tell the form when the value itself changed.
     if (value !== this.value()) this.commit(value);
+    this.parts.set(parts);
   }
 }

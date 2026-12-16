@@ -16,6 +16,14 @@
   --join-radius: var(--row-r);
 }
 
+// The surface draws the fused submenu beyond its own box, so only the rows can clip.
+.ruby-menu-rows {
+  position: relative;
+  max-height: calc(100dvh - 16px - 2 * var(--ruby-menu-padding, var(--float-pad)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 // A fused submenu: the root menu's surface draws this panel, so its own paint and shadow are off.
 .ruby-menu[data-fused] {
   > .ruby-menu-surface {
@@ -188,7 +196,7 @@
 }
 // Rows keep still (their label sits over this separate highlight), so a press deepens the
 // highlight instead. Checkbox and radio rows keep the menu open and need this feedback most.
-.ruby-menu-surface:has(.ruby-menu-item[data-press]:not([data-disabled])) > .ruby-menu-highlight {
+.ruby-menu-rows:has(.ruby-menu-item[data-press]:not([data-disabled])) > .ruby-menu-highlight {
   --s-top: var(--selected-fill-hot);
   --s-bot: var(--selected-fill-hot);
 }

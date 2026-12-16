@@ -80,7 +80,7 @@ export class RubyCodeTokens {
   imports: [RubyCodeFrame],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ruby-code-block' },
+  host: { class: 'ruby-code-block', '[attr.lang]': 'null' },
   template: `
     <ruby-code-frame [filename]="filename()" [languageIcon]="languageIcon()" [copy]="copyable() ? source() : undefined">
       <pre class="ruby-code" [attr.data-numbers]="lineNumbers() ? '' : null"><code #code></code></pre>
