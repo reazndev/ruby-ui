@@ -298,6 +298,11 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-15",
     "title": "Split OTP codes into groups only when the length suits it"
   },
+  "hover-expand-gallery": {
+    "id": "c218800",
+    "date": "2026-12-15",
+    "title": "Add a hover-expand photo gallery"
+  },
   "color-picker": {
     "id": "5f40017",
     "date": "2026-12-13",

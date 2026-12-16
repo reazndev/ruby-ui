@@ -266,6 +266,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | Smooth caret | Built `/smooth-caret` | A text caret that glides between positions. | `input[rubySmoothCaret]` | Smear: the caret stretches toward its new place and keeps up with fast typing. |
 | Hover roster | Built `/hover-roster`; options: `variant` display (default), tray, stack | An avatar row that shows the hot person's name with a letter roll. | `ruby-roster`, `ruby-letter-roll` | Uses the hover zone, so there is no dead zone between avatars. |
 | Expand gallery | Built `/gallery` | A row of image strips; the one under the pointer widens. | `ruby-expand-gallery` | The open strip carries a notched action button. |
+| Hover expand gallery | Built `/hover-expand-gallery` | One wide photograph among narrow strips, with a quiet caption. | `ruby-hover-expand-gallery` | Follows hover, keyboard focus and taps; the last image stays open. |
 | Currency conversion | Example `/currency-conversion` | A currency converter with a swap button. | `ruby-number-field`, `ruby-sliding-number` | The example uses a fixed exchange rate. |
 | Slide-out player | Built `/player`; optional call-to-action paint | A play button that slides a sunken progress bar out from under itself. | `ruby-slide-out-player` | The pinch neck was replaced by the slide-out well on 2026-12-13. |
 | Shape clip | Built, no own page | Clips an element to its G2 shape path. | `[rubyShapeClip]` | Used by the pixel and showpiece pages. |

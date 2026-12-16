@@ -326,6 +326,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
+| [Hover expand gallery](hover-expand-gallery.md) | `ruby-hover-expand-gallery` | A strip of photographs where hovering, focusing or tapping shifts the wide frame to a new image |
 | [Preloaders](preloaders.md) | `ruby-counter-preloader` | A full-cover intro screen with a count that plays while a page loads, then reveals it; use it for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[rubyCursor]`, `ruby-cursor-layer`, `ruby-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
 | [Morphing popover](morphing-popover.md) | `ruby-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
