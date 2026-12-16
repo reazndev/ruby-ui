@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "bd5e825",
+    "date": "2026-12-16",
+    "title": "Fix sidebar imports in apps that install the package"
+  },
   "animate-height": {
     "id": "db999d4",
     "date": "2026-12-16",
@@ -79,11 +84,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "pagination": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "sidebar": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
