@@ -30,6 +30,7 @@ $hover: interactions.$hover;
   @include pillow(var(--ruby-700), var(--ruby-deep), rgb(var(--pri-ink)));
 }
 .ruby-btn[data-variant='danger'] {
+  // stylelint-disable-next-line color-no-hex -- Mixing with black or white shades the color in both themes; it adds no color of its own.
   $deep: color-mix(in oklab, var(--red-800), #000 45%);
   @include pillow(var(--danger-solid), $deep, var(--danger-solid));
   --pri-fg: var(--danger-on);

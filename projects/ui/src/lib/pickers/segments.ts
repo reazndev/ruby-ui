@@ -202,7 +202,8 @@ export class RubySegments {
     }
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const spec = this.specs()[i];
-    const step = segmentKey(spec, this.values()[i], this.buffer, event.key);
+    const buffer = this.lastKey()?.values === this.values() ? this.buffer : '';
+    const step = segmentKey(spec, this.values()[i], buffer, event.key);
     if (!step) return;
     event.preventDefault();
     this.buffer = step.buffer;
@@ -212,10 +213,10 @@ export class RubySegments {
     if (step.advance) this.move(i + 1);
   }
 
-  /** Focuses the first segment. */
-  focusFirst(): void {
+  focusAt(event: MouseEvent): void {
     if (this.disabled()) return;
-    this.segments()[0]?.nativeElement.focus();
+    const segment = (event.target as Element).closest<HTMLElement>('.ruby-segment');
+    (segment ?? this.segments()[0]?.nativeElement)?.focus();
   }
 
   private move(i: number): void {

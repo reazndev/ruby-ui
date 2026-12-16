@@ -141,13 +141,15 @@ export class RubyCalendarRow {
             <ruby-range-band />
           }
           <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
-             
+            <!-- eslint-disable @angular-eslint/template/no-autofocus -- the user opened a focus trap on the selected day -->
             <button
               type="button"
               class="ruby-cal-day"
               ngpDatePickerDateButton
+              [attr.autofocus]="autofocus() && isFocused(date) ? '' : null"
               [attr.data-date]="date.getTime()"
-             >{{ date.getDate() }}</button>
+              >{{ date.getDate() }}</button>
+            <!-- eslint-enable @angular-eslint/template/no-autofocus -->
           </div>
         </div>
       </div>

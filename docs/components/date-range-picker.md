@@ -75,6 +75,7 @@ to = signal<Date | undefined>(undefined);
 
 ## Accessibility and motion
 
+- The calendar starts on the first selected date. Arrow keys move focus without changing the range.
 - The field centres the range beside the calendar icon. It keeps its focus ring while open and has a minimum touch target height of 40px.
 - The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
 - The presets form a group named "Quick ranges".

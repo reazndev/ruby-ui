@@ -77,6 +77,8 @@ Bind with `[(selected)]` so clicks update your state.
 
 ## Design advice
 
+A single toggle uses CSS corners. A toolbar draws adjacent selections as one G2 outline.
+
 - Use the on look only for state that persists. A toggle that fires an action once is a button.
 - Name the control, not the state: "Bold" and "Mute", never "Bold on" or "Muted". The pressed state
   is announced by `aria-pressed`.

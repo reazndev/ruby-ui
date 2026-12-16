@@ -15,8 +15,8 @@ import {
   untracked,
 } from '@angular/core';
 import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { listen } from '../../foundations/dom';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 
 /**
  * How far the caret smears behind itself while it travels: `per` pixels for each pixel of speed
@@ -99,7 +99,7 @@ export class RubySmoothCaret {
   private caret: HTMLElement | null = null;
   private mirror: HTMLElement | null = null;
   /** The caret's x, on the calm spring. */
-  private readonly x = new RubySpring(0, RUBY_BOUNCE.calm);
+  private readonly x = new RubySpring(0);
   /** The last painted x, for the velocity that drives the smear. */
   private drawn = { x: 0, at: 0 };
   private target = { x: 0, top: 0, height: 0, size: 0 };

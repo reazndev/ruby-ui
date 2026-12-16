@@ -26,7 +26,6 @@ All are `providedIn: 'root'`; inject them.
 | `provideRubyInstantNav(options?)` | Instant navigation: prefetches route code for visible links and code plus data (`data: { rubyPrefetch }`) on hover, focus and press. Options `enabled`, `viewport`, `intent`, `hoverDelay`, `concurrency`; per link `data-ruby-prefetch="intent" \| "off"`. See `components/instant-nav.md`. |
 | `withRubyViewTransitions()` | Router feature for `provideRouter`: Angular's view transitions with the library's motion. Pairs with `rubyRouteTransition` and `rubyTransitionName`. See `components/view-transitions.md`. |
 | `skeletonSamples(count, sample)` | Placeholder items so a list or table can lay out rows under `[rubySkeleton]` before data arrives. |
-| `springEasing(bounce?)`, `springCurve(bounce?)` | A spring as a CSS `linear()` string, or as a JS curve. |
 | `motionBlur(el, duration, amount, axis?)` | The directional blur for travelling elements (motion rule 3). |
 | `motionBlurFilter(doc, duration, amount, axis, done?)` | The filter behind `motionBlur`, as a CSS `url(#…)`, for places that can't set `style.filter`, such as view transition pseudo-elements. |
 | `originFrom(trigger, popup)` | Points a popup's `transform-origin` at its trigger (motion rule 1). |

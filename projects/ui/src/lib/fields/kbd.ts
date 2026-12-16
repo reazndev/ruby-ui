@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, signal } from '@angular/core';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 import { RubyIcon, RubyIconData, rubyDelete } from '../icons';
 import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSpoken } from './shortcut';
 
@@ -15,7 +16,7 @@ const KEY_ICONS: Record<string, RubyIconData> = { backspace: rubyDelete };
 
 @Component({
   selector: 'ruby-kbd',
-  imports: [RubyShape, RubyLayer, RubyIcon],
+  imports: [RubyControlShape, RubyLayer, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -29,7 +30,7 @@ const KEY_ICONS: Record<string, RubyIconData> = { backspace: rubyDelete };
     @for (key of keys(); track $index) {
       <kbd
         class="ruby-kbd-key"
-        rubyShape
+        rubyControlShape
         rubyLayer="1"
         rubyPaint="quiet"
         aria-hidden="true"

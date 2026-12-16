@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Directive, Signal, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
 import { NgpToggle, injectToggleState } from 'ng-primitives/toggle';
-import { RubyShape } from '../foundations/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 import { RubyIconData } from '../icons';
 import { RubyButtonBody, RubyButtonSurface } from './button-surface';
 
@@ -53,7 +53,7 @@ export abstract class RubyToggleButtonLook extends RubyButtonSurface {
       inputs: ['ngpToggleSelected: selected', 'ngpToggleDisabled: disabled'],
       outputs: ['ngpToggleSelectedChange: selectedChange'],
     },
-    RubyShape,
+    RubyControlShape,
   ],
   host: RUBY_TOGGLE_BUTTON_HOST,
   template: RUBY_TOGGLE_BUTTON_TEMPLATE,

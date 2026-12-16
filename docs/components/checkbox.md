@@ -82,7 +82,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
 | Variable | Changes | Default |
 |---|---|---|
 | `--ruby-checkbox-size` | Width and height of the box | 18px |
-| `--ruby-checkbox-radius` | Corner radius of the box, also in option and selectable lists | `min(--r, size / 3)` (6px) |
+| `--ruby-checkbox-radius` | CSS radius of the box, also in option and selectable lists | `min(--r, size / 3)` (6px) |
 | `--ruby-checkbox-gap` | Space between box and label | 10px |
 | `--ruby-checkbox-font-size` | Label size | 14px |
 

@@ -9,43 +9,49 @@
   <a href="https://ui.rubylabs.design/changelog">Changelog</a>
 </p>
 
-Angular component set that doesn't feel tries not to look generic, offer character and interactions. It was made with interactions in mind, a smooth feel and basic components that try to stand out in the sea of AI slop. It's heavily opinionated as it started as a small project trying to combine my general design language from the various pages I operate. 
-
+Ruby UI is an Angular component library with smooth SVG corners, layered controls and a shared motion speed.
 
 ## Install
 
+Use Angular 22.3 with Angular Router 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.
+
 ```bash
-npm i @reazndev/ruby-ui
+npm install @reazndev/ruby-ui
 ```
 
-Add the global styles once, in your app's main stylesheet:
+**Upgrading from 0.0.1?** The examples use the new names and entry points in 0.1.0.
+Import `RubyButton` from `@reazndev/ruby-ui/actions` and change `ruButton` to `rubyButton`
+in your templates. See the [migration guide](https://github.com/reazndev/ruby-ui/blob/main/docs/README.md#migrating-existing-apps)
+for the other changes.
+
+Add the global styles once, at the top of your app's `styles.scss`.
 
 ```scss
 @use '@reazndev/ruby-ui/styles/ruby';
 ```
 
-Then import components where you use them:
+Import the components you use in each template.
 
 ```ts
-import { RubyButton, rubyPlus } from '@reazndev/ruby-ui';
+import { Component } from '@angular/core';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 @Component({
-  imports: [RubyButton],
-  template: `<button rubyButton variant="primary" [icon]="plus">New issue</button>`,
+  selector: 'app-save',
+  imports: [RubyButtonImports],
+  template: '<button rubyButton variant="primary">Save changes</button>',
 })
-export class Toolbar {
-  readonly plus = rubyPlus;
-}
+export class SaveButton {}
 ```
 
-## Opinions 
+## Opinions
 
-- **G2 corners everywhere** A SVG shape engine draws smooth corners in every browser,
+- **G2 corners everywhere.** An SVG shape engine draws smooth corners in every browser,
   without CSS `corner-shape` or a squircle library.
-- **Inverted corners** Making everythign feel more connected and polished. 
-- **Build in layers** Most elements sit in a well, lowered than the baseline. Only
+- **Inverted corners.** Tabs join their panels and cards curve around corner buttons.
+- **Build in layers.** Most elements sit in a well, lowered than the baseline. Only
   floats, knobs and primary buttons rise above it.
-- **One motion speed.** Interactiosn should feel consistent, hence one speed setting to rule them all.
+- **One motion speed.** One setting controls every animation, including Instant for reduced motion.
 
 ## Develop
 

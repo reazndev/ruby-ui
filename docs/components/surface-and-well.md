@@ -23,6 +23,8 @@ A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` 
 
 ## Quick start
 
+Import `RubySurface` alone. Angular resolves its shape and layer directives through the layout entry point.
+
 ```ts
 import { RubySurface } from '@reazndev/ruby-ui/layout';
 // imports: [RubySurface]
