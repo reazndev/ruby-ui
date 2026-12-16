@@ -25,6 +25,8 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 
 ## Quick start
 
+`RubySidebarImports` includes the item tooltips. You can use the collapsed rail without a separate tooltip import.
+
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { rubyInbox, rubyMenu } from '@reazndev/ruby-ui/icons';

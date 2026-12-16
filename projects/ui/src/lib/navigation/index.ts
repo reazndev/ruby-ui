@@ -9,3 +9,5 @@ export * from './stepper/stepper';
 export * from './toc/toc';
 export * from './instant-nav/instant-nav';
 export * from './instant-nav/nav-cache';
+// Angular resolves the sidebar item's host directive through the navigation entry point.
+export { RubyTooltipTrigger } from '../overlays/tooltip';

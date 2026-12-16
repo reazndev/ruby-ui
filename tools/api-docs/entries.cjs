@@ -18,11 +18,19 @@ const program = ts.createProgram(entries.map((e) => e.file), {
   noEmit: true,
 });
 const checker = program.getTypeChecker();
-const owner = new Map(
-  // Keep the root import for foundations also exported by a component entry point.
-  entries.toReversed().flatMap(({ spec, file }) =>
-    checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(file))).map((s) => [s.name, spec])),
-);
+// A component entry can re-export another entry's host directives for Angular.
+// Examples import each directive from the entry where it is defined.
+const owner = new Map();
+for (const { spec, file } of entries) {
+  const entry = checker.getSymbolAtLocation(program.getSourceFile(file));
+  for (const symbol of checker.getExportsOfModule(entry)) {
+    const declaration = symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
+    const source = declaration.declarations?.[0]?.getSourceFile().fileName;
+    if (!owner.has(symbol.name) || (source && path.normalize(source).startsWith(path.dirname(file) + path.sep))) {
+      owner.set(symbol.name, spec);
+    }
+  }
+}
 
 /** The entry point that exports `name`, or the root entry for a name the library does not export. */
 const entryOf = (name) => owner.get(name) ?? pkg.name;
