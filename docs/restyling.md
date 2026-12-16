@@ -25,7 +25,7 @@ component's guide lists its variables under "Restyling".
   fallback. Unset, nothing changes; set, the value wins over `size` and other options.
 - They inherit, so set them on one element, on a container for a region, or on `:root` for the
   app.
-- A radius goes through the shape engine, so G2 corners, notches and fused runs follow it.
+- Radius tokens set the CSS corners of simple controls and the G2 outlines of cards, notches and fused runs.
 - Pass lengths with units (`30px`, `2rem`). Colors take any CSS color.
 
 ## Global tokens

@@ -11,8 +11,9 @@ related: [layer, interactive, fuse, sliding-indicator, card-and-notch-card, shap
 
 # Shape
 
-The shape engine behind every shaped element: `rubyShape` draws one SVG outline with G2 corners and
-inverted (concave) joins, so cards, notches and joined items look the same in every browser.
+`rubyShape` draws SVG outlines with G2 corners and inverted joins. Cards, notches and joined items
+use it in every browser. Simple controls such as switches and checkboxes use CSS for their face and
+focus ring. They follow `border-radius` and ignore `--smooth`.
 
 ## Use it when / not when
 
@@ -107,6 +108,8 @@ pinch() { this.shape().animateTo({ '--neck': -12 }); }
   own role and name.
 - Resizing the element or its targets redraws the outline on the next frame, batched with other
   shapes.
+- Shapes with the same outline, smoothing and focus offset share a drawing. When a tab moves
+  or a card resizes, the engine can reuse individual corners that stayed in place.
 - Lengths set with `animateTo()` ease to each new target from their current value.
   At Instant they jump.
 

@@ -17,7 +17,7 @@ import { setupInteractions } from 'ng-primitives/interactions';
 import { NgpTextarea } from 'ng-primitives/textarea';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
-import { RubyShape } from '../foundations/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /**
  * - `well`: a recessed −1 pill.
@@ -42,7 +42,7 @@ export type RubyFieldVariant = 'well' | 'floating';
   selector: 'ruby-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RubyShape],
+  hostDirectives: [RubyControlShape],
   host: {
     class: 'ruby-field',
     '[attr.data-variant]': 'variant()',
