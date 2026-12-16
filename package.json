@@ -12,7 +12,14 @@
     "build:pages": "npm run docs:showcase && ng build showcase --base-href / && node tools/api-docs/pages.mjs",
     "lint": "ng lint && stylelint \"projects/ui/src/lib/**/*.scss\"",
     "visual:check": "node tools/visual/check.mjs",
-    "visual:update": "node tools/visual/check.mjs --update"
+    "visual:update": "node tools/visual/check.mjs --update",
+    "bombadil": "node tools/bombadil/run.mjs",
+    "bombadil:overnight": "node tools/bombadil/run.mjs --overnight",
+    "bombadil:replay": "node tools/bombadil/run.mjs --replay",
+    "bombadil:plan": "node tools/bombadil/plan.mjs",
+    "bombadil:changed": "node tools/bombadil/run.mjs changed",
+    "bombadil:nightly": "node tools/bombadil/run.mjs nightly",
+    "bombadil:weekly": "node tools/bombadil/run.mjs weekly"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
@@ -33,6 +40,7 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@antithesishq/bombadil": "0.8.1",
     "@eslint/js": "^10.0.1",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
