@@ -194,6 +194,7 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     color var(--t-hover) var(--ease-out),
+    padding-inline var(--t-morph) var(--ease-io),
     interactions.$push-transition;
   @include interactions.still-on-hover;
 

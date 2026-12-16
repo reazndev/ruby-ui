@@ -88,6 +88,7 @@ import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 
 ## Accessibility and motion
 
+- A floating label keeps its position when it finishes returning to an empty field.
 - The caret shows focus in text and number fields. With increased contrast, the field also gets an outline.
   Tabbing to a button inside the field gives that button its own outline.
 - The native input or textarea provides typing, keyboard and form behaviour; nothing to add.

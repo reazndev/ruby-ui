@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 @use 'float';
 
 @include float.keyframes;
@@ -46,15 +47,11 @@
   overflow: hidden;
 }
 .ruby-tooltip-body {
+  @include interactions.stable-text;
   display: flex;
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-}
-.ruby-tooltip-out {
-  position: absolute;
-  inset: 0 auto auto 0;
-  pointer-events: none;
 }
 // Labels and descriptions wrap at --tooltip-max, and never wider than the screen leaves room for.
 .ruby-tooltip-text {

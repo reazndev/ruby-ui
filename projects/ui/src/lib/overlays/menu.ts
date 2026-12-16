@@ -38,7 +38,11 @@ import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
 import { RubyDialogTrigger } from './dialog';
 import { EDGE_PADDING, floatConfig, floatMotion } from './float';
+import { RubyFloatGlide } from './float-glide';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
+
+/** Where a menu floats from its trigger; triggers that open on other events spread it into theirs. */
+export const RUBY_MENU_FLOAT = { offset: 6, shift: { padding: EDGE_PADDING, crossAxis: true } };
 
 /**
  * Opens a menu from this element (click, Enter, Space, ArrowDown).
@@ -49,7 +53,7 @@ import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 @Directive({
   selector: '[rubyMenuTrigger]',
   exportAs: 'rubyMenuTrigger',
-  providers: [floatConfig(provideMenuConfig, { offset: 6, shift: { padding: EDGE_PADDING, crossAxis: true } })],
+  providers: [floatConfig(provideMenuConfig, RUBY_MENU_FLOAT)],
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
@@ -123,6 +127,12 @@ export class RubyContextMenuTrigger {}
 
 const ITEMS = '.ruby-menu-item';
 
+/**
+ * Menus whose triggers set a cooldown (breadcrumbs listing their siblings) are one box that glides
+ * between those triggers. Without a cooldown a menu never replaces another at once, so it never glides.
+ */
+const glide = new RubyFloatGlide();
+
 /** A submenu opened inside its parent's surface, in the gap its row makes under itself. */
 interface InlineRoom {
   readonly row: HTMLElement;
@@ -149,6 +159,7 @@ abstract class RubyMenuPanel {
   protected readonly surfaceShape: ShapeKind = (ctx) => fusedShape(ctx, this.surfaceEl().nativeElement, this.parts);
 
   private readonly rows = viewChild.required<ElementRef<HTMLElement>>('rows');
+  private readonly clip = viewChild.required<ElementRef<HTMLElement>>('clip');
   private readonly surface = viewChild.required('surface', { read: RubyShape });
   private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surface');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -172,12 +183,17 @@ abstract class RubyMenuPanel {
   protected setup(fromTrigger: boolean): void {
     const host = this.host;
     let part: FusedPart | null = null;
+    const glideIn = glide.track({
+      surface: () => this.surfaceEl().nativeElement,
+      clip: () => this.clip().nativeElement,
+      body: () => this.rows().nativeElement,
+    });
     floatMotion({
       fromTrigger,
-      enter: () => {
+      enter: (h) => {
         if (this.parent && this.inline()) return this.openInline();
         part = this.fuse();
-        return !!part;
+        return !!part || glideIn(h);
       },
     });
     afterRenderEffect(() => {
@@ -396,11 +412,13 @@ abstract class RubyMenuPanel {
 
 const PANEL_TEMPLATE = `
   <div #surface class="ruby-float-surface ruby-menu-surface" [rubyShape]="surfaceShape" rubyLayer="1">
-    <div #rows class="ruby-menu-rows">
-      @if (active(); as item) {
-        <span class="ruby-menu-highlight" [rubyIndicator]="item" rubyShape></span>
-      }
-      <ng-content />
+    <div #clip class="ruby-menu-clip">
+      <div #rows class="ruby-menu-rows">
+        @if (active(); as item) {
+          <span class="ruby-menu-highlight" [rubyIndicator]="item" rubyShape></span>
+        }
+        <ng-content />
+      </div>
     </div>
   </div>
 `;

@@ -1,41 +1,65 @@
+@use '../../../styles/interactions';
 // Multi-select: the field grows around its chips (`chips`), or shows a rolling count (`count`).
 @use '../../../styles/tokens';
 //
 // Public knobs (docs/restyling.md): --ruby-multi-select-width, -gap (between chips).
 .ruby-multi-select {
   --pick-width: var(--ruby-multi-select-width, 300px);
+
+  &[data-look='count'] > .ruby-field { padding-right: var(--trail-inset); }
+}
+
+.ruby-chip-track, .ruby-multi-entry { display: contents; }
+
+:is(.ruby-multi-select[data-look='chips'], .ruby-tag-input) > .ruby-field {
+  --tray-pad: 3px;
+  height: calc(var(--chip-rows) + 2 * var(--tray-pad));
+
+  > .ruby-chip-track {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: flex-start;
+    min-width: 0;
+
+    > :is(.ruby-chip, .ruby-input, .ruby-multi-entry) {
+      @include interactions.stable-text;
+    }
+  }
 }
 
 .ruby-multi-select[data-look='chips'] > .ruby-field {
-  // Chips keep --r and the field grows by its padding around them, capped at one row's pill so a
-  // field that wraps keeps its corners.
-  --tray-pad: 3px;
   --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--h-md) / 2));
-  flex-wrap: wrap;
-  gap: var(--ruby-multi-select-gap, 4px);
-  height: auto;
   min-height: var(--h-md);
   padding: var(--tray-pad) 5px var(--tray-pad) var(--tray-pad);
   border-radius: var(--tray-r);
+}
 
-  > :is(.ruby-input, .ruby-chip) {
+.ruby-multi-select[data-look='chips'] .ruby-chip-track {
+  --chip-gap: var(--ruby-multi-select-gap, 4px);
+  gap: var(--chip-gap);
+  > :is(.ruby-multi-entry, .ruby-chip) {
     height: calc(var(--h-md) - 2 * var(--tray-pad));
   }
   > .ruby-chip {
     border-radius: calc(var(--tray-r) - var(--tray-pad));
   }
-  > .ruby-input {
-    flex: 1 1 56px;
-    min-width: 56px;
-    padding-left: 6px;
-  }
-  > .ruby-combo-button {
-    margin-left: auto;
+  // Keep the chevron and input on the same row as the last chip folds.
+  > .ruby-multi-entry {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+    flex: 1 1 calc(56px + var(--combo-button-size) + var(--chip-gap));
+    min-width: 0;
+    > .ruby-input { padding-left: 6px; }
   }
 }
 
 // A rolling count of the picked values, in a small ruby pill.
 .ruby-multi-count {
+  @include interactions.stable-text;
   display: inline-grid;
   place-items: center;
   min-width: #{tokens.dense(22px)};

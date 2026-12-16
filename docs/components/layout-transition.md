@@ -82,9 +82,11 @@ No inputs. What moves:
 
 ## Accessibility and motion
 
+- The final width and height keep fractional pixels so the box lines up with its resting size.
 - Order changes are silent to screen readers. Announce a change that matters.
 - Motion: ease-out over the morph duration. The motion blur peaks at 1.2 px on
   text and 1.8 px on bare surfaces.
+- Rendering the same layout again keeps the current animation running.
 - A window resize applies at once. At Instant nothing animates.
 
 ## Gotchas

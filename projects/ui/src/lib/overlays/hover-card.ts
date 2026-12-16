@@ -12,6 +12,7 @@ import { NgpPreviewCard, NgpPreviewCardArrow, NgpPreviewCardTrigger, providePrev
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { arrowShape, redrawOnArrowMove } from './arrow';
 import { floatConfig, floatMotion } from './float';
+import { RubyFloatGlide } from './float-glide';
 
 /**
  * Shows a preview card while the pointer rests on (or keyboard focus is on) a link or avatar.
@@ -32,6 +33,12 @@ import { floatConfig, floatMotion } from './float';
 export class RubyHoverCardTrigger {}
 
 /**
+ * Hover cards are one box: moving from one trigger to the next within the cooldown glides the open
+ * card over, as in a list of people or linked issues.
+ */
+const glide = new RubyFloatGlide();
+
+/**
  * The preview card: a +1 surface that grows from the link. By default a bump on its edge points at
  * the link; `[arrow]="false"` drops it for a plain card, such as a link preview with a thumbnail.
  */
@@ -44,6 +51,7 @@ export class RubyHoverCardTrigger {}
   host: { class: 'ruby-hover-card ruby-float', '[class.ruby-float-arrowed]': 'arrow()' },
   template: `
     <div
+      #surfaceEl
       class="ruby-float-surface"
       [rubyShape]="arrow() ? arrowShape : ''"
       [rubyShapeTarget]="marker()?.nativeElement"
@@ -51,7 +59,9 @@ export class RubyHoverCardTrigger {}
       @if (arrow()) {
         <span #marker class="ruby-float-arrow" ngpPreviewCardArrow></span>
       }
-      <ng-content />
+      <div #clip class="ruby-hover-card-clip">
+        <div #body class="ruby-hover-card-body"><ng-content /></div>
+      </div>
     </div>
   `,
   styleUrl: './hover-card.scss',
@@ -62,9 +72,18 @@ export class RubyHoverCard {
   protected readonly arrowShape = arrowShape;
   protected readonly marker = viewChild<ElementRef<HTMLElement>>('marker');
   private readonly surface = viewChild.required(RubyShape);
+  private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surfaceEl');
+  private readonly clip = viewChild.required<ElementRef<HTMLElement>>('clip');
+  private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
 
   constructor() {
-    floatMotion();
+    floatMotion({
+      enter: glide.track({
+        surface: () => this.surfaceEl().nativeElement,
+        clip: () => this.clip().nativeElement,
+        body: () => this.body().nativeElement,
+      }),
+    });
     redrawOnArrowMove(() => this.surface());
   }
 }

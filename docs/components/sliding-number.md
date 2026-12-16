@@ -77,6 +77,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 
 ## Accessibility and motion
 
+- New digits use their unscaled width even when a parent button is pressed.
 - The formatted text sits in a visually hidden span, so the screen reader gets "€1,284.00", not
   the separate digits.
 - With `announce` on (the default), each change goes to the polite live announcer. For a counter

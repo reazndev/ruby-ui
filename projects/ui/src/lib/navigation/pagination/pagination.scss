@@ -61,7 +61,10 @@
 }
 
 // The number glides on its own when the window of pages moves; the button stays in its slot.
-.ruby-page-num { display: block; }
+.ruby-page-num {
+  @include interactions.stable-text;
+  display: block;
+}
 
 .ruby-page-step {
   width: var(--page-h);

@@ -86,6 +86,7 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 
 ## Accessibility and motion
 
+- The tooltip keeps its label on the same layer as it moves between triggers.
 - Shows on hover and on keyboard focus.
 - A tooltip is not a name for screen readers. Set `aria-label` on every icon-only trigger, as the
   showcase does.

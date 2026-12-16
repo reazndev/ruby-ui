@@ -41,6 +41,8 @@
   max-width: 100%;
   color: var(--fg);
   font: 400 var(--ruby-calendar-font-size, 13px) var(--font);
+  // The month title reads from the leading edge whatever the host page aligns its text to.
+  text-align: start;
 }
 
 .ruby-cal-head {
@@ -108,6 +110,8 @@
   overflow: hidden;
 }
 .ruby-cal-grid {
+  @include interactions.stable-text;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -232,7 +236,7 @@
   }
 }
 
-// Range band: one per week row, behind the days.
+// Range band: one shape over the grid, behind the days.
 .ruby-cal-band-host {
   position: absolute;
   inset: 0;
@@ -242,10 +246,8 @@
 .ruby-cal-band {
   position: absolute;
   inset: 0;
-  // --accent-fg brightens in dark, where the deep ruby accent at this strength would vanish.
-  --s-top: color-mix(in oklab, var(--accent-fg) 18%, transparent);
-  --s-bot: color-mix(in oklab, var(--accent-fg) 13%, transparent);
-  --s-ring: color-mix(in oklab, var(--accent-fg) 16%, transparent);
+  // Secondary-button paint, so the primary-disc ends stay the only ruby in the range.
+  @include shape.quiet-paint;
 }
 // Range days between the ends: plain text over the band.
 .ruby-cal-day[data-range-between] {

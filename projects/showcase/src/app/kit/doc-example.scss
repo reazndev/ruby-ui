@@ -8,6 +8,7 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
 }
 
 .preview {
+  font-size: 13px;
   position: relative;
   display: grid;
   align-items: center;
@@ -26,6 +27,25 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
     background: $dots center / 16px 16px;
     pointer-events: none;
     z-index: -1;
+  }
+}
+
+// Puts a demo the user has changed (walked a trail, closed a tag) back as it started. Shown only
+// while there is something to undo, in the corner opposite the background picker.
+.reset {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    visibility 0s var(--t-hover);
+
+  &.shown {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--t-hover) var(--ease-out);
   }
 }
 

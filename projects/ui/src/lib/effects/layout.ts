@@ -1,4 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { easeOut } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
@@ -8,6 +9,11 @@ interface Box {
   y: number;
   w: number;
   h: number;
+}
+
+function layoutBox(el: HTMLElement): Box {
+  const [w, h] = layoutSize(el);
+  return { x: el.offsetLeft, y: el.offsetTop, w, h };
 }
 
 const sameBox = (a: Box, b: Box) =>
@@ -33,7 +39,7 @@ export class RubyLayout {
   private box?: Box;
   private parent: Element | null = null;
   private anim?: Animation;
-  private flight?: { from: Box; to: Box; duration: number };
+  private flight?: { from: Box; to: Box; duration: number; following: boolean };
   /** Content children at the last layout, to tell which ones a change brought in. */
   private seen = new Set<Element>();
   /** The parent and siblings: when one resizes between renders, this element may have moved. */
@@ -77,16 +83,18 @@ export class RubyLayout {
     const anim = this.anim?.playState === 'running' ? this.anim : undefined;
     const flight = anim && this.flight;
     if (anim && (!flight || resizes(flight.from, flight.to))) return;
-    const next: Box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    const next = layoutBox(el);
     this.box = next;
     if (flight) {
+      // A flexible neighbour can change width as it travels. Only position animates here.
+      flight.from = { ...flight.from, w: next.w, h: next.h };
       flight.to = next;
       (anim.effect as KeyframeEffect).setKeyframes(this.travel(flight.from, next));
       return;
     }
     const jumped = Math.abs(next.x - prev.x) + Math.abs(next.y - prev.y) > shift + 1;
     if (!jumped || this.motion.instant() || el.getAnimations().length) return;
-    this.play({ ...prev, w: next.w, h: next.h }, next, []);
+    this.play({ ...prev, w: next.w, h: next.h }, next, [], true);
   }
 
   /** Keyframes that carry the element from one box to another of the same size. */
@@ -127,8 +135,15 @@ export class RubyLayout {
     const anim = this.anim?.playState === 'running' ? this.anim : undefined;
     const flight = anim ? this.flight : undefined;
 
+    // A render during a fold must not restart the wrap on every change of available width.
+    if (flight?.following && el.offsetParent === this.parent && el.offsetTop === flight.to.y) {
+      this.follow(0);
+      return;
+    }
+
     // Where the element is drawn right now, mid-animation included.
     let visual = prev;
+    const start = anim?.startTime ?? null;
     let time: CSSNumberish | null = null;
     if (anim && prev) {
       time = anim.currentTime;
@@ -146,11 +161,15 @@ export class RubyLayout {
       anim.cancel();
     }
 
-    const next: Box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    const next = layoutBox(el);
     const sameParent = el.offsetParent === this.parent;
     if (anim && prev && sameParent && sameBox(next, prev)) {
-      anim.play();
-      if (time !== null) anim.currentTime = time;
+      // play() waits a frame. Repeated renders during a field resize would freeze the input.
+      if (start !== null) anim.startTime = start;
+      else {
+        anim.play();
+        if (time !== null) anim.currentTime = time;
+      }
       return;
     }
 
@@ -165,7 +184,7 @@ export class RubyLayout {
     this.play(visual, next, fresh);
   }
 
-  private play(from: Box, to: Box, fresh: Element[]): void {
+  private play(from: Box, to: Box, fresh: Element[], following = false): void {
     const el = this.host;
     const resizing = resizes(from, to);
     let dx = from.x - to.x;
@@ -215,8 +234,8 @@ export class RubyLayout {
         ]
       : this.travel(from, to);
 
-    this.flight = { from, to, duration };
-    this.anim = el.animate(frames, { duration, easing: this.motion.spring });
+    this.flight = { from, to, duration, following };
+    this.anim = el.animate(frames, { duration, easing: this.motion.spring, fill: 'backwards' });
 
     if (resizing) this.fadeIn(fresh, duration);
 

@@ -9,12 +9,17 @@ $press: '[data-press]:not([data-disabled])';
 // Add this to a control's own `transition` list, or its push snaps instead of easing.
 $push-transition: scale var(--t-move) var(--ease-out);
 
+// Keep the same pixel origin when the browser stops compositing a text animation.
+// Apply to the moving box at rest too. An enter class disappears too soon.
+@mixin stable-text {
+  will-change: scale;
+}
+
 // The push on any element. Pass other selectors for parts or native states (`:hover`, `:active`).
 // Pressing eases in at hover speed; letting go eases back out at move speed.
 // Pass `$on-hover: null` for large surfaces, which push only when pressed.
 @mixin push($on-hover: $hover, $on-press: $press, $depth: var(--push)) {
-  // Keep text on the same layer at rest so it doesn't snap to a new pixel after scaling.
-  will-change: scale;
+  @include stable-text;
   @if $on-hover { &#{$on-hover} { scale: var(--push-hover); } }
   &#{$on-press} {
     scale: $depth;

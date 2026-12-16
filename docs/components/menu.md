@@ -115,6 +115,7 @@ On short screens the menu shifts to fit. Long menus scroll to keep keyboard focu
 
 ## Accessibility and motion
 
+- The menu keeps its rows on one layer as it glides between triggers.
 - Arrow keys, Enter, Escape and ARIA come from ng-primitives. Label icon-only triggers with `aria-label`.
 - One highlight pill slides between rows. The nearest row is always hovered, so gaps between
   rows are never dead. Keyboard focus moves the highlight too, at once, so a held arrow key does

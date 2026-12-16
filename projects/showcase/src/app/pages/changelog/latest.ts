@@ -3,6 +3,126 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "animate-height": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "breadcrumbs": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "calendar": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "carousel": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "chip": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "combobox": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "content-swap": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "date-range-picker": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "dialog": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "input": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "hover-card": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "layout-transition": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "menu": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "multi-select": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "navigation-menu": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "pagination": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "sidebar": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "sliding-indicator": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "sliding-number": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "stepper": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "tabs": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "tag-input": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "toast": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
+  "tooltip": {
+    "id": "db999d4",
+    "date": "2026-12-16",
+    "title": "Keep text and controls steady as animations finish"
+  },
   "avatar": {
     "id": "b61853c",
     "date": "2026-12-16",
@@ -53,11 +173,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
   },
-  "input": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
   "kbd": {
     "id": "16422b9",
     "date": "2026-12-16",
@@ -68,32 +183,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "calendar": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "carousel": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "code-block": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
   "date-picker": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "date-range-picker": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "dialog": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
@@ -109,11 +204,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
   "hover-roster": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "menu": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
@@ -138,20 +228,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "tabs": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "time-field": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "animate-height": {
-    "id": "696c650",
-    "date": "2026-12-16",
-    "title": "Keep nested height animations smooth when interrupted"
   },
   "appearance": {
     "id": "c74604f",
@@ -178,16 +258,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-14",
     "title": "Highlight code faster in code blocks and diffs"
   },
-  "sidebar": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "sliding-indicator": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
   "accordion": {
     "id": "10549ae",
     "date": "2026-12-14",
@@ -209,21 +279,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
   "chart-states": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "breadcrumbs": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "pagination": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "navigation-menu": {
     "id": "10549ae",
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
@@ -268,32 +323,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-14",
     "title": "Render icons, buttons and code blocks with far fewer elements"
   },
-  "combobox": {
-    "id": "7ab98d8",
-    "date": "2026-12-15",
-    "title": "Keep picker lists attached to their field when zoomed in"
-  },
-  "multi-select": {
-    "id": "7ab98d8",
-    "date": "2026-12-15",
-    "title": "Keep picker lists attached to their field when zoomed in"
-  },
-  "tag-input": {
-    "id": "7ab98d8",
-    "date": "2026-12-15",
-    "title": "Keep picker lists attached to their field when zoomed in"
-  },
   "badge": {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
   },
   "split-pane": {
-    "id": "ad4d461",
-    "date": "2026-12-15",
-    "title": "Centre counts and readouts in their pills"
-  },
-  "sliding-number": {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
@@ -413,11 +448,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "chip": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "description-list": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -463,11 +493,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "toast": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "fieldset": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -493,17 +518,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "content-swap": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "in-view": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "layout-transition": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -573,22 +588,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "stepper": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "hover-card": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "popover": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "tooltip": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"

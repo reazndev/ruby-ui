@@ -16,7 +16,7 @@ import { NgpCombobox } from 'ng-primitives/combobox';
 import { provideValueAccessor } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE } from '../foundations/motion/motion';
 import { rubyPlus } from '../icons/icons';
 import { RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
 import { RubyPickOption, rankOptions } from '../pickers/option';
@@ -56,9 +56,8 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
-      [ngpComboboxDropdownOffset]="offset"
     >
-      <div class="ruby-tag-track">
+      <div #track class="ruby-chip-track ruby-tag-track">
         @for (tag of value(); track tag) {
           <ruby-chip
             rubyLayout
@@ -67,7 +66,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
             [removeLabel]="labels.removeItem(tag)"
             (removed)="drop(tag)"
             animate.enter="ruby-chip-in"
-            animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
+            (animate.leave)="fold($event)">{{ tag }}</ruby-chip>
         }
         <input
           #input
@@ -126,7 +125,6 @@ export class RubyTagInput extends RubyChipField<string> {
   private readonly combobox = viewChild.required(NgpCombobox);
   private readonly inputEl = viewChild.required('input', { read: ElementRef<HTMLInputElement> });
   private readonly chipEls = viewChildren(RubyChip, { read: ElementRef<HTMLElement> });
-  private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
 
   constructor() {

@@ -79,6 +79,7 @@ readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 
 ## Accessibility and motion
 
+- Each number stays on the same layer as it slides into its slot.
 - The host is a navigation landmark named by `label` ("Pagination" by default).
 - Previous and Next are labelled "Previous page" and "Next page"; each number is labelled "Page N".
 - The arrow at the first or last page is disabled, and it stops being hovered there.

@@ -17,6 +17,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { layoutSize } from '../../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { RubyButton } from '../../actions/button';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
@@ -181,7 +182,7 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
       const body = this.host.querySelector<HTMLElement>('.ruby-steps-body');
       const old = body?.querySelector<HTMLElement>('.ruby-step-panel:not(.ruby-swap-ghost)');
       if (!body || !old || this.motion.instant()) return;
-      const height = body.offsetHeight;
+      const [, height] = layoutSize(body);
       const snap = snapshotSwap(body, old);
       snap.ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
       snap.ghost.removeAttribute('id');
@@ -192,7 +193,7 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
             if (!next) return;
             const duration = this.motion.ms(RUBY_DURATION.move);
             playSwap(body, next, snap, { dir: Math.sign(selectedIndex - previouslySelectedIndex), axis: 'x', distance: '28px', duration, easing: RUBY_EASE.io });
-            const to = body.offsetHeight;
+            const [, to] = layoutSize(body);
             if (Math.abs(to - height) > 0.5) body.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });
           },
         },

@@ -1,4 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 
@@ -176,11 +177,11 @@ export class RubyAnimateHeight {
   /** Reads the new height; the returned call starts the tween to it. */
   private update(): (() => void) | void {
     const running = this.running();
-    const current = this.host.getBoundingClientRect().height;
+    const current = running ? layoutSize(this.host)[1] : this.height;
     const start = running?.startTime ?? null;
     const time = running?.currentTime ?? null;
     running?.cancel();
-    const { height, width } = this.host.getBoundingClientRect();
+    const [width, height] = layoutSize(this.host);
     if (running && Math.abs(height - this.height) < 1) {
       // Same target: keep the running animation where it was. Restoring the start time resumes it
       // in this frame; play() would leave it pending and freeze it for one.
@@ -191,19 +192,18 @@ export class RubyAnimateHeight {
       }
       return;
     }
-    const from = running ? current : this.height;
     const widthChanged = Math.abs(width - this.width) > 0.5;
     this.height = height;
     this.width = width;
     this.anim = undefined;
-    if (Math.abs(from - height) < 1 || widthChanged || this.motion.instant()) return;
+    if (Math.abs(current - height) < 1 || widthChanged || this.motion.instant()) return;
 
     const hold = heightTween(this.host);
     const duration = this.motion.ms(RUBY_DURATION.move);
     return () => {
       this.anim = this.host.animate(
         [
-          { height: `${from}px`, ...hold },
+          { height: `${current}px`, ...hold },
           { height: `${height}px`, ...hold },
         ],
         { duration, easing: RUBY_EASE.out },
@@ -213,7 +213,7 @@ export class RubyAnimateHeight {
 
   /** Takes the current size as the resting one. */
   private follow(): void {
-    ({ height: this.height, width: this.width } = this.host.getBoundingClientRect());
+    [this.width, this.height] = layoutSize(this.host);
   }
 
   private running(): Animation | undefined {
@@ -223,7 +223,8 @@ export class RubyAnimateHeight {
   private record(): void {
     for (const el of this.host.children) {
       if (el instanceof HTMLElement && !isGhost(el)) {
-        this.boxes.set(el, { left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight });
+        const [width, height] = layoutSize(el);
+        this.boxes.set(el, { left: el.offsetLeft, top: el.offsetTop, width, height });
       }
     }
   }

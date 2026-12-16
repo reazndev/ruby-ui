@@ -1,5 +1,6 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input } from '@angular/core';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
+import { easeOut } from '../motion/easing';
 import { motionBlur } from '../motion/effects';
 import { layoutSize } from '../shape/box';
 import { lastModality, trackModality } from '../interactions/modality';
@@ -15,9 +16,11 @@ import { RubyMeasure, rubySizes } from '../layout/sizes';
  *   </div>
  *
  * The thumb is absolutely positioned in its offset parent and takes the item's position and size.
- * It snaps without animation on first layout, on resize, when it reappears after being empty and
- * when the keyboard moved it (a held arrow key must not trail). Otherwise it slides to the new
- * item and blurs along its path while travelling. Empty, it fades out. Style it like any surface (`rubyShape`, `rubyLayer`).
+ * It snaps without animation on first layout, on a resize that keeps the same item, when it
+ * reappears after being empty and when the keyboard moved it (a held arrow key must not trail).
+ * Otherwise it slides to the new item and blurs along its path while travelling. The slide follows
+ * the item frame by frame, so it lands on an item that is moving too (a trail that folds while the
+ * current page changes). Empty, it fades out. Style it like any surface (`rubyShape`, `rubyLayer`).
  */
 @Directive({
   selector: '[rubyIndicator]',
@@ -35,7 +38,14 @@ export class RubyIndicator {
   private track: Element | null = null;
   /** Set by the first measure, which the shared observer's first delivery takes. */
   private mounted = false;
-  private at: { x: number; y: number; w: number; h: number } | null = null;
+  /** Where the item is, as last measured. */
+  private at: Box | null = null;
+  /** Where the thumb is drawn; behind `at` while it slides. */
+  private drawn: Box | null = null;
+  /** The item the thumb is on or sliding to. */
+  private placed: HTMLElement | null = null;
+  private slide: { from: Box; item: HTMLElement; start: number; duration: number } | null = null;
+  private slideFrame = 0;
   private stillFrame = 0;
   /** A folding section moves later rows on every frame: follow the track before paint. */
   private readonly trackMoved: RubyMeasure = () => {
@@ -43,7 +53,8 @@ export class RubyIndicator {
     // Observing an ancestor of the reporting element inside the delivery is a ResizeObserver loop.
     const track = this.thumb.offsetParent;
     if (track && track !== this.track) rubySizes.schedule(this.rewatch);
-    return this.measure(false);
+    // A resize that comes with a new item (the trail refolds as the page changes) still slides.
+    return this.measure(this.at !== null && unwrap(this.item()) !== this.placed);
   };
   /** Hidden, the thumb has no offset parent: keep watching the old track until it shows again. */
   private readonly rewatch: RubyMeasure = () => this.watchTrack(this.thumb.offsetParent ?? this.track);
@@ -76,6 +87,7 @@ export class RubyIndicator {
     });
     inject(DestroyRef).onDestroy(() => {
       cancelAnimationFrame(this.stillFrame);
+      cancelAnimationFrame(this.slideFrame);
       [this.settle, this.follow, this.rewatch].forEach((job) => rubySizes.cancel(job));
       this.watchTrack(null);
       this.observeItem(null);
@@ -94,50 +106,93 @@ export class RubyIndicator {
     const track = this.thumb.offsetParent as HTMLElement | null;
     if (!item || !track || !item.isConnected) {
       return () => {
+        this.stopSlide();
         this.thumb.toggleAttribute('data-empty', true);
-        // Forget the spot, so the thumb reappears where the pointer is instead of sliding over.
         this.at = null;
+        this.placed = null;
       };
     }
-    const t = track.getBoundingClientRect();
-    const r = item.getBoundingClientRect();
-    const k = t.width / layoutSize(track)[0] || 1;
-    // A scrolling track lays the thumb out in its content, which the viewport rects don't include.
-    const x = (r.left - t.left) / k - track.clientLeft + track.scrollLeft;
-    const y = (r.top - t.top) / k - track.clientTop + track.scrollTop;
-    const w = r.width / k;
-    const h = r.height / k;
-    return () => this.move({ x, y, w, h }, animate);
+    const to = boxIn(track, item);
+    return () => this.move(to, item, animate);
   }
 
-  private move(to: { x: number; y: number; w: number; h: number }, animate: boolean): void {
+  private move(to: Box, item: HTMLElement, animate: boolean): void {
     this.thumb.toggleAttribute('data-empty', false);
-    // Resize callbacks also fire when nothing moved (e.g. on observe); don't cut a running spring.
+    // A slide measures its item on every frame, so it already follows this change.
+    if (this.slide?.item === item) return;
     const at = this.at;
-    if (at && [to.x - at.x, to.y - at.y, to.w - at.w, to.h - at.h].every((d) => Math.abs(d) < 0.5)) return;
-    const moving = animate && !!at && this.motion.factor() > 0 && lastModality() === 'pointer';
-    if (moving && at) {
-      const dx = to.x - at.x;
-      const dy = to.y - at.y;
+    this.placed = item;
+    if (!this.slide && at && near(to, at)) return;
+    const from = this.drawn;
+    if (animate && at && from && this.motion.factor() > 0 && lastModality() === 'pointer') {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
       const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
       const distance = Math.abs(axis === 'x' ? dx : dy);
-      motionBlur(this.thumb, this.motion.ms(RUBY_DURATION.move), Math.min(1.6, distance / 25), axis);
+      const duration = this.motion.ms(RUBY_DURATION.move);
+      motionBlur(this.thumb, duration, Math.min(1.6, distance / 25), axis);
+      this.at = to;
+      this.startSlide(from, item, duration);
+      return;
     }
-    cancelAnimationFrame(this.stillFrame);
-    this.thumb.toggleAttribute('data-still', !moving);
-    Object.assign(this.thumb.style, {
-      width: `${to.w}px`,
-      height: `${to.h}px`,
-      transform: `translate(${to.x}px, ${to.y}px)`,
-    });
-    // A snap keeps its transitions off until a frame has drawn it in place. Waiting two frames
-    // avoids reading the layout here, which during a page build would lay out the whole page.
-    if (!moving) {
-      this.stillFrame = requestAnimationFrame(() => {
-        this.stillFrame = requestAnimationFrame(() => this.thumb.removeAttribute('data-still'));
-      });
-    }
+    this.stopSlide();
+    this.draw(to);
     this.at = to;
+    this.release();
+  }
+
+  /** Eases from where the thumb is drawn to wherever the item is on each frame. */
+  private startSlide(from: Box, item: HTMLElement, duration: number): void {
+    cancelAnimationFrame(this.stillFrame);
+    this.thumb.toggleAttribute('data-still', true);
+    this.slide = { from, item, start: performance.now(), duration };
+    cancelAnimationFrame(this.slideFrame);
+    const frame = (now: number) => {
+      const slide = this.slide;
+      const track = this.thumb.offsetParent as HTMLElement | null;
+      if (!slide) return;
+      if (!track || !slide.item.isConnected) {
+        this.stopSlide();
+        return;
+      }
+      const to = boxIn(track, slide.item);
+      const t = Math.min(1, Math.max(0, (now - slide.start) / slide.duration));
+      const p = easeOut(t);
+      const lerp = (a: number, b: number) => a + (b - a) * p;
+      this.draw({ x: lerp(slide.from.x, to.x), y: lerp(slide.from.y, to.y), w: lerp(slide.from.w, to.w), h: lerp(slide.from.h, to.h) });
+      this.at = to;
+      if (t < 1) {
+        this.slideFrame = requestAnimationFrame(frame);
+        return;
+      }
+      this.slide = null;
+      this.release();
+    };
+    this.slideFrame = requestAnimationFrame(frame);
+  }
+
+  private stopSlide(): void {
+    cancelAnimationFrame(this.slideFrame);
+    this.slide = null;
+  }
+
+  /** Writes the thumb's box with its own transitions off. */
+  private draw(box: Box): void {
+    cancelAnimationFrame(this.stillFrame);
+    this.thumb.toggleAttribute('data-still', true);
+    Object.assign(this.thumb.style, {
+      width: `${box.w}px`,
+      height: `${box.h}px`,
+      transform: `translate(${box.x}px, ${box.y}px)`,
+    });
+    this.drawn = box;
+  }
+
+  /** Turns the thumb's transitions back on once the drawn box has been painted. */
+  private release(): void {
+    this.stillFrame = requestAnimationFrame(() => {
+      this.stillFrame = requestAnimationFrame(() => this.thumb.removeAttribute('data-still'));
+    });
   }
 
   private watchTrack(track: Element | null): void {
@@ -154,5 +209,27 @@ export class RubyIndicator {
     this.freshItem = !!item;
   }
 }
+
+interface Box {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+/** The item's box in the track's coordinates, divided by the track's live scale. */
+function boxIn(track: HTMLElement, item: HTMLElement): Box {
+  const t = track.getBoundingClientRect();
+  const r = item.getBoundingClientRect();
+  const k = t.width / layoutSize(track)[0] || 1;
+  return {
+    x: (r.left - t.left) / k - track.clientLeft + track.scrollLeft,
+    y: (r.top - t.top) / k - track.clientTop + track.scrollTop,
+    w: r.width / k,
+    h: r.height / k,
+  };
+}
+
+const near = (a: Box, b: Box) => [a.x - b.x, a.y - b.y, a.w - b.w, a.h - b.h].every((d) => Math.abs(d) < 0.5);
 
 const unwrap = (item: HTMLElement | ElementRef<HTMLElement> | null | undefined) => (item instanceof ElementRef ? item.nativeElement : (item ?? null));

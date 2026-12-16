@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, input, output, signal } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
 import { RubyCodeBlock, dedent } from '@reazndev/ruby-ui/data';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
-import { rubyChevronDown } from '@reazndev/ruby-ui/icons';
+import { rubyChevronDown, rubyRefreshCcw } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 import { NgTemplateOutlet } from '@angular/common';
 import { STAGE_SURFACES, ScStageSurface } from './stage-surface';
@@ -37,6 +37,15 @@ export interface DocSource extends ExampleFiles {
         [attr.data-layer]="layer()"
         [attr.data-dots]="layer() === null ? '' : null">
         <ng-content />
+        <button
+          class="reset"
+          [class.shown]="changed()"
+          [attr.inert]="changed() ? null : ''"
+          rubyButton
+          variant="ghost"
+          size="sm"
+          [icon]="resetIcon"
+          (click)="reset.emit()">Reset</button>
         <button
           class="surfaces"
           [class.pinned]="layer() !== null"
@@ -122,6 +131,9 @@ export interface DocSource extends ExampleFiles {
 })
 export class ScDocExample implements OnDestroy {
   readonly source = input<DocSource>();
+  /** The demo's state differs from where it started, so the stage offers Reset. */
+  readonly changed = input(false);
+  readonly reset = output();
   protected readonly lang = signal<'html' | 'ts'>('html');
   protected readonly expanded = signal(false);
   protected readonly code = computed(() => {
@@ -132,6 +144,7 @@ export class ScDocExample implements OnDestroy {
   protected readonly long = computed(() => dedent(this.code()).split('\n').length > PREVIEW_LINES);
   protected readonly previewLines = PREVIEW_LINES;
   protected readonly chevron = rubyChevronDown;
+  protected readonly resetIcon = rubyRefreshCcw;
   protected readonly surface = inject(ScStageSurface);
   protected readonly surfaces = STAGE_SURFACES;
   /** The stage's layer; null paints the dotted ground. */

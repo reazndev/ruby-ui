@@ -108,6 +108,7 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
 
 ## Accessibility and motion
 
+- The dialog keeps its text on the same layer as it finishes opening.
 - Dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
 - Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is

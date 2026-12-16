@@ -1,17 +1,14 @@
 import {
-  AnimationCallbackEvent,
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
   booleanAttribute,
-  inject,
   computed,
   input,
   model,
 } from '@angular/core';
-import { RubyChip, foldChip } from '../display/chip';
+import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { provideValueAccessor } from '../choice/form-control';
 import { RUBY_COMBO_IMPORTS, RubyChipField } from './combo-parts';
@@ -51,45 +48,48 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
-      [ngpComboboxDropdownOffset]="offset"
     >
-      @if (look() === 'chips') {
-        @for (o of chosen(); track o.value) {
-          <ruby-chip
-            rubyLayout
-            variant="sunken"
-            [removable]="!isDisabled()"
-            [removeLabel]="labels.removeItem(o.label)"
-            (removed)="drop(o.value)"
-            animate.enter="ruby-chip-in"
-            (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
-        }
-      } @else {
+      @if (look() === 'count') {
         <ruby-icon [icon]="searchIcon" />
       }
-      <input
-        rubyLayout
-        ngpComboboxInput
-        class="ruby-input"
-        [value]="query()"
-        [placeholder]="value().length && look() === 'chips' ? '' : placeholder()"
-        [attr.aria-label]="label()"
-        (input)="typed($event)"
-        (click)="cb.openDropdown()"
-        (keydown.backspace)="back()"
-      />
-      @if (look() === 'count' && value().length) {
-        <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number centered [value]="value().length" /></span>
-      }
-      <button
-        ngpComboboxButton
-        type="button"
-        class="ruby-combo-button"
-        rubyInteractive
-        tabindex="-1"
-        [attr.aria-label]="labels.showOptions">
-        <ruby-icon [icon]="chevrons" />
-      </button>
+      <div #track class="ruby-chip-track">
+        @if (look() === 'chips') {
+          @for (o of chosen(); track o.value) {
+            <ruby-chip
+              rubyLayout
+              variant="sunken"
+              [removable]="!isDisabled()"
+              [removeLabel]="labels.removeItem(o.label)"
+              (removed)="drop(o.value)"
+              animate.enter="ruby-chip-in"
+              (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
+          }
+        }
+        <div class="ruby-multi-entry" rubyLayout>
+          <input
+            ngpComboboxInput
+            class="ruby-input"
+            [value]="query()"
+            [placeholder]="value().length && look() === 'chips' ? '' : placeholder()"
+            [attr.aria-label]="label()"
+            (input)="typed($event)"
+            (click)="cb.openDropdown()"
+            (keydown.backspace)="back()"
+          />
+          @if (look() === 'count' && value().length) {
+            <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number centered [value]="value().length" /></span>
+          }
+          <button
+            ngpComboboxButton
+            type="button"
+            class="ruby-combo-button"
+            rubyInteractive
+            tabindex="-1"
+            [attr.aria-label]="labels.showOptions">
+            <ruby-icon [icon]="chevrons" />
+          </button>
+        </div>
+      </div>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
         <div
@@ -128,8 +128,6 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
   );
   protected readonly rows = computed(() => optionRows(this.options(), this.query(), this.loading()));
 
-  private readonly motion = inject(RubyMotion);
-
   protected typed(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
   }
@@ -139,12 +137,5 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     if (this.isDisabled()) return;
     this.commit(value);
     this.query.set('');
-  }
-
-  /** A chip unpicked in the list folds away like one removed with its X (which folds itself first). */
-  protected fold(event: AnimationCallbackEvent): void {
-    const chip = event.target as HTMLElement;
-    if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
-    foldChip(chip, this.motion.ms(RUBY_DURATION.move)).finished.then(event.animationComplete, event.animationComplete);
   }
 }

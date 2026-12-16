@@ -11,7 +11,7 @@ related: [date-picker, calendar, select]
 
 # Date range picker
 
-A trigger that opens a range calendar: pick the start, then the end. A tinted band joins the two
+A trigger that opens a range calendar: pick the start, then the end. A neutral band joins the two
 ends and previews the range under the pointer. Closes once both ends are set.
 
 In landscape the popover keeps the month controls and quick ranges in reach.

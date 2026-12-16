@@ -1,3 +1,4 @@
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { cancelAnimations } from '../foundations/dom';
@@ -35,8 +36,8 @@ export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot
     ghost,
     left: body.offsetLeft,
     top: body.offsetTop,
-    width: body.getBoundingClientRect().width,
-    hostWidth: host.getBoundingClientRect().width,
+    width: layoutSize(body, style)[0],
+    hostWidth: layoutSize(host)[0],
     opacity: parseFloat(style.opacity),
     transform: style.transform,
   };
@@ -57,7 +58,7 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
 
   // Measure the new width with the running tween gone, or it reads the tween's current width.
   cancelAnimations(host);
-  const hostWidth = host.getBoundingClientRect().width;
+  const hostWidth = layoutSize(host)[0];
   if (Math.abs(hostWidth - snap.hostWidth) > 0.5) {
     host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RUBY_EASE.io });
   }

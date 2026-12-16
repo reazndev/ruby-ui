@@ -13,6 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubySpring } from '../foundations/motion/spring';
 import { loadEffectStyles } from './styles';
@@ -252,9 +253,9 @@ export class RubySlidingNumber {
 
   /** Symbols swap text through a short blur while the width eases between the two. */
   private changeSymbol(cell: Cell, duration: number, easing: string): void {
-    const from = cell.el.getBoundingClientRect().width;
+    const from = layoutSize(cell.el)[0];
     cell.el.textContent = cell.text;
-    const to = cell.el.getBoundingClientRect().width;
+    const to = layoutSize(cell.el)[0];
     cell.el.animate(
       [
         { width: `${from}px`, opacity: 0.2, filter: 'blur(2px)' },
@@ -265,7 +266,7 @@ export class RubySlidingNumber {
   }
 
   private enter(cell: Cell, dir: number, duration: number, easing: string): void {
-    const width = cell.el.getBoundingClientRect().width;
+    const width = layoutSize(cell.el)[0];
     cell.el.animate(
       [
         { width: '0px', opacity: 0, transform: `translateY(${dir * 45}%) scale(0.85)` },
@@ -277,7 +278,7 @@ export class RubySlidingNumber {
 
   private leave(cell: Cell, dir: number, duration: number): void {
     cell.leaving = true;
-    const width = cell.el.getBoundingClientRect().width;
+    const width = layoutSize(cell.el)[0];
     const done = () => {
       cell.el.remove();
       this.cells = this.cells.filter((c) => c !== cell);

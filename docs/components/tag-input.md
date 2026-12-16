@@ -86,13 +86,14 @@ There are no variants. Inputs and what the user can do:
 
 ## Accessibility and motion
 
+- Chip labels keep their position when the entrance animation ends, even on a wrapped row.
 - The disabled field keeps its tags visible and prevents removal by pointer or Backspace.
 - Keyboard for the suggestion list (arrows, Enter) comes from ng-primitives' combobox in multiple
   mode. The active suggestion is the one Enter takes.
 - The input needs `aria-label`. Without it, the input has no name.
 - Adding and removing are announced politely ("Added design", "Removed motion").
-- Motion: suggestions sit in a sunken well that grows out from under the field. A new chip scales
-  in and removed chips play out. Other chips glide to their new places.
+- The field grows as tags wrap and shrinks as rows empty. Suggestions follow the field.
+  New chips scale in, removed chips fold away and their neighbours slide into place.
   A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
 
