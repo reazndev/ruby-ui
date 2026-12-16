@@ -1,6 +1,5 @@
 /*
- * Shape geometry: one path function draws every surface, so G1/G2 corners and inverted corners look
- * the same on all components and in all browsers. Framework-free.
+ * Framework-free geometry for SVG surfaces with G1, G2 and inverted corners.
  *
  * A shape is an outline of straight edges, clockwise on screen, with a radius on each corner.
  * Corners that turn the other way (notches, tab joins) are concave and get the same curve, mirrored.
@@ -21,8 +20,27 @@ export interface ShapeGeometry {
 }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
-const fx = (n: number) => Math.round(n * 100) / 100;
-const near = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.5;
+// SVG coordinates have at most two decimal places. Reuse the fractional text
+// instead of asking the number formatter to find it for each control point.
+const fractions = Array.from({ length: 100 }, (_, i) => String(i / 100).slice(1));
+function fx(n: number): string {
+  const value = Math.round(n * 100);
+  const abs = Math.abs(value);
+  if (!Number.isFinite(abs) || abs > Number.MAX_SAFE_INTEGER / 100) return String(value / 100);
+  const text = String(Math.floor(abs / 100)) + fractions[abs % 100];
+  return value < 0 ? '-' + text : text;
+}
+
+const lengthOf = (x: number, y: number) => x === 0 ? Math.abs(y) : y === 0 ? Math.abs(x) : Math.hypot(x, y);
+const near = (a: Point, b: Point) => lengthOf(a[0] - b[0], a[1] - b[1]) < 0.5;
+
+/** Clockwise rectangles whose sides survive the half-pixel cleanup threshold. */
+function isRectangle(points: readonly Point[]): boolean {
+  if (points.length !== 4) return false;
+  const [a, b, c, d] = points;
+  return a[1] === b[1] && b[0] === c[0] && c[1] === d[1] && d[0] === a[0]
+    && b[0] - a[0] >= 0.5 && c[1] - b[1] >= 0.5;
+}
 
 /** Merges repeated points and drops points on a straight line, keeping the larger radius. */
 export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
@@ -60,14 +78,11 @@ export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
   return { points: P, radii: R };
 }
 
-interface Corner {
+interface Turn {
   p: Point;
   /** Unit direction of the incoming and outgoing edges. */
   u: Point;
   v: Point;
-  lin: number;
-  lout: number;
-  want: number;
   convex: boolean;
   /** tan(turn / 2): how far a radius-1 fillet reaches along each edge. Exactly 1 for right angles. */
   tan: number;
@@ -75,25 +90,63 @@ interface Corner {
   s: number;
 }
 
+interface Corner extends Turn {
+  lin: number;
+  lout: number;
+  want: number;
+}
+
 function corners({ points, radii }: ShapeGeometry): Corner[] {
   const n = points.length;
   return points.map((p, i) => {
     const prev = points[(i - 1 + n) % n];
     const next = points[(i + 1) % n];
-    const lin = Math.hypot(p[0] - prev[0], p[1] - prev[1]);
-    const lout = Math.hypot(next[0] - p[0], next[1] - p[1]);
+    const lin = lengthOf(p[0] - prev[0], p[1] - prev[1]);
+    const lout = lengthOf(next[0] - p[0], next[1] - p[1]);
     const u: Point = [(p[0] - prev[0]) / lin, (p[1] - prev[1]) / lin];
     const v: Point = [(next[0] - p[0]) / lout, (next[1] - p[1]) / lout];
     const want = Math.max(0, radii[i] || 0);
     const cross = u[0] * v[1] - u[1] * v[0];
-    const turn = Math.atan2(Math.abs(cross), u[0] * v[0] + u[1] * v[1]);
+    const dot = u[0] * v[0] + u[1] * v[1];
+    const turn = dot === 0 ? Math.PI / 2 : Math.atan2(Math.abs(cross), dot);
     const tan = Math.abs(turn - Math.PI / 2) < 1e-3 ? 1 : Math.tan(turn / 2);
     return { p, u, v, lin, lout, want, convex: cross > 0, tan, r: want, s: 0 };
   });
 }
 
+interface Segment {
+  start: Point;
+  d: string;
+}
+
+interface CachedCorner {
+  x: number;
+  y: number;
+  r: number;
+  s: number;
+  segment: Segment;
+}
+
+// A moving tab or a resizing card leaves some corners in place. Keep two per
+// direction for the outline and its focus ring. Only exact axis directions qualify.
+const recent: CachedCorner[][] = Array.from({ length: 8 }, () => []);
+
+function cornerPath(corner: Turn): Segment {
+  const { p: [x, y], u, v, r, s, convex } = corner;
+  if (r < 0.05 || (u[0] && u[1]) || (v[0] && v[1]) || corner.tan !== 1) return drawCorner(corner);
+  const direction = u[0] ? (u[0] > 0 ? 0 : 1) : (u[1] > 0 ? 2 : 3);
+  const entries = recent[direction + (convex ? 0 : 4)];
+  for (const entry of entries) {
+    if (entry.x === x && entry.y === y && entry.r === r && entry.s === s) return entry.segment;
+  }
+  const segment = drawCorner(corner);
+  if (entries.length === 2) entries.shift();
+  entries.push({ x, y, r, s, segment });
+  return segment;
+}
+
 /** One Figma-style smoothed corner between the incoming direction u and the outgoing direction v. */
-function cornerPath(corner: Corner): { start: Point; d: string } {
+function drawCorner(corner: Turn): Segment {
   const { p, u, v, r, s, convex, tan } = corner;
   if (r < 0.05) return { start: p, d: `L${fx(p[0])} ${fx(p[1])}` };
   if (tan !== 1) return turnPath(corner);
@@ -111,7 +164,8 @@ function cornerPath(corner: Corner): { start: Point; d: string } {
   const at = (du: number, dv: number) => `${fx(S[0] + u[0] * du + v[0] * dv)} ${fx(S[1] + u[1] * du + v[1] * dv)}`;
   let path = `L${at(0, 0)}`;
   if (b > 0.01) path += `C${at(a, 0)} ${at(a + b, 0)} ${at(a + b + c, d)}`;
-  path += `A${fx(r)} ${fx(r)} 0 0 ${convex ? 1 : 0} ${at(a + b + c + arcLen, d + arcLen)}`;
+  const radius = fx(r);
+  path += `A${radius} ${radius} 0 0 ${convex ? 1 : 0} ${at(a + b + c + arcLen, d + arcLen)}`;
   if (b > 0.01) path += `C${at(P, d + arcLen + c)} ${at(P, d + arcLen + c + b)} ${at(P, P)}`;
   return { start: S, d: path };
 }
@@ -122,7 +176,7 @@ function cornerPath(corner: Corner): { start: Point; d: string } {
  * (−r·tan(θ/2), r); smoothing only trades arc for transition cubics, mirrored across the bisector.
  * For θ = 90° this reproduces Figma's construction.
  */
-function turnPath({ p, u, convex, tan, r, s }: Corner): { start: Point; d: string } {
+function turnPath({ p, u, convex, tan, r, s }: Turn): Segment {
   const n: Point = convex ? [-u[1], u[0]] : [u[1], -u[0]];
   const theta = 2 * Math.atan(tan);
   const alpha = (theta * s) / 2;
@@ -148,9 +202,33 @@ function turnPath({ p, u, convex, tan, r, s }: Corner): { start: Point; d: strin
   const smooth = b > 0.01;
   let path = `L${at(S)}`;
   path += smooth ? `C${at(P1)} ${at(P2)} ${at(A)}` : `L${at(A)}`;
-  path += `A${fx(r)} ${fx(r)} 0 0 ${convex ? 1 : 0} ${at(mirror(A))}`;
+  const radius = fx(r);
+  path += `A${radius} ${radius} 0 0 ${convex ? 1 : 0} ${at(mirror(A))}`;
   path += smooth ? `C${at(mirror(P2))} ${at(mirror(P1))} ${at(mirror(S))}` : `L${at(mirror(S))}`;
   return { start: world(S), d: path };
+}
+
+const share = (len: number, mine: number, theirs: number) =>
+  mine + theirs <= len ? mine : (len * mine) / (mine + theirs || 1);
+
+const up: Point = [0, -1];
+const right: Point = [1, 0];
+const down: Point = [0, 1];
+const left: Point = [-1, 0];
+
+// Equal corners share both sides equally, so we only need to fit the curve once.
+function rectanglePath(points: readonly Point[], radius: number, smooth: number): string {
+  const [a, b, c, d] = points;
+  const reach = radius * (1 + smooth);
+  const limit = share(Math.min(b[0] - a[0], d[1] - a[1]), reach, reach);
+  const r = Math.min(radius, limit);
+  const s = reach > limit && radius > 0 ? Math.max(0, limit / radius - 1) : smooth;
+  const draw = (p: Point, u: Point, v: Point) => cornerPath({ p, u, v, convex: true, tan: 1, r, s });
+  return startPath(draw(a, up, right)) + draw(b, right, down).d + draw(c, down, left).d + draw(d, left, up).d + 'Z';
+}
+
+function startPath({ start, d }: Segment): string {
+  return `M${fx(start[0])} ${fx(start[1])}${d}`;
 }
 
 /**
@@ -158,13 +236,17 @@ function turnPath({ p, u, convex, tan, r, s }: Corner): { start: Point; d: strin
  * gives way first, then radius, so pills (radius 999px) come out as true pills.
  */
 export function shapePath(geometry: ShapeGeometry, smooth: number): string {
-  const clean = cleanGeometry(geometry);
+  const rect = isRectangle(geometry.points);
+  const { radii, points } = geometry;
+  const radius = radii[0];
+  if (rect && radius >= 0 && radius === radii[1] && radius === radii[2] && radius === radii[3] && smooth >= 0) {
+    return rectanglePath(points, radius, smooth);
+  }
+  const clean = rect ? geometry : cleanGeometry(geometry);
   const n = clean.points.length;
   if (n < 3) return '';
   const cs = corners(clean);
   // Each corner may use its share of both neighbouring edges.
-  const share = (len: number, mine: number, theirs: number) =>
-    mine + theirs <= len ? mine : (len * mine) / (mine + theirs || 1);
   const wantP = (c: Corner) => c.want * (1 + smooth) * c.tan;
   cs.forEach((c, i) => {
     const prev = cs[(i - 1 + n) % n];
@@ -182,8 +264,9 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
     c.r = r;
     c.s = s;
   });
-  const segs = cs.map(cornerPath);
-  return `M${fx(segs[0].start[0])} ${fx(segs[0].start[1])}${segs.map((g) => g.d).join('')}Z`;
+  let path = startPath(cornerPath(cs[0]));
+  for (let i = 1; i < n; i++) path += cornerPath(cs[i]).d;
+  return path + 'Z';
 }
 
 /**
@@ -191,6 +274,26 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
  * along its bisector so both edges stay `distance` away. Convex radii grow, concave radii shrink.
  */
 export function offsetGeometry(geometry: ShapeGeometry, distance: number): ShapeGeometry {
+  if (isRectangle(geometry.points)) {
+    const { points, radii } = geometry;
+    const [left, top] = points[0];
+    const [right, bottom] = points[2];
+    const l = left - distance;
+    const t = top - distance;
+    const r = right + distance;
+    const b = bottom + distance;
+    // Keep the same order of operations as meet() for fractional coordinates.
+    const x0 = right + (l - right);
+    const y0 = bottom + (t - bottom);
+    const x1 = left + (r - left);
+    const y1 = top + (b - top);
+    if (x1 > l && y1 > t && r > x0 && b > y0) {
+      return {
+        points: [[l, y0], [x1, t], [r, y1], [x0, b]],
+        radii: points.map((_, i) => radii[i] > 0 ? radii[i] + distance : 0),
+      };
+    }
+  }
   const clean = cleanGeometry(geometry);
   if (clean.points.length < 3) return { points: [], radii: [] };
   // Each edge shifted outward along its normal (clockwise on screen: (dy, −dx)). `want` is the

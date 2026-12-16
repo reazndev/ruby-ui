@@ -94,7 +94,7 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
 | Variable | Changes | Default |
 |---|---|---|
 | `--ruby-radio-group-size` | Width and height of each radio | 18px |
-| `--ruby-radio-group-radius` | Corner radius of each radio; the G2 shape follows it | `--r` (circle) |
+| `--ruby-radio-group-radius` | CSS radius of each radio | `--r` (circle) |
 | `--ruby-radio-group-gap` | Space between options | 12px, horizontal 12px 20px (rows, columns) |
 | `--ruby-radio-group-label-gap` | Space between radio and label | 10px |
 | `--ruby-radio-group-font-size` | Label size | 14px |

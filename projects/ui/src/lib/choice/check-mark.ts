@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RubyShape } from '../foundations/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /** A decorative mark. Focus and selection belong to the checkbox or row around it. */
 @Component({
   selector: 'ruby-check-mark',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [RubyShape],
+  hostDirectives: [RubyControlShape],
   host: {
     'aria-hidden': 'true',
     '[attr.data-layer]': 'bare() ? null : -1',
