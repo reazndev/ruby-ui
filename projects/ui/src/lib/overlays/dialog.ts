@@ -29,6 +29,7 @@ import { RubyLayer, RubyShape } from '../foundations/shape';
 import { uniqueId } from 'ng-primitives/utils';
 import { RubyHotkeys, RubyHotkeyScope } from '../patterns/hotkeys';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { cancelAnimations } from '../foundations/dom';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
@@ -148,7 +149,7 @@ export class RubyDialog {
     });
     inject(DestroyRef).onDestroy(() => {
       exit.disconnect();
-      this.morphing.forEach((a) => a.cancel());
+      cancelAnimations(this.morphing);
       scrim.remove();
     });
   }

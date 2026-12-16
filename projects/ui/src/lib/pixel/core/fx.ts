@@ -84,6 +84,9 @@ export class PixelFx {
   private lensStrength = 0;
   private aim = { x: 0, y: 0, on: false };
 
+  /** The canvas's own listeners, dropped in destroy(). */
+  private readonly listeners = new AbortController();
+
   constructor(
     host: HTMLElement,
     private readonly speed: () => number,
@@ -98,12 +101,13 @@ export class PixelFx {
     const gl = canvas.getContext('webgl2', { antialias: false });
     this.gl = gl ? new GlState(gl) : null;
     if (!this.gl) this.ctx2d = canvas.getContext('2d');
-    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    const { signal } = this.listeners;
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault(), { signal });
     canvas.addEventListener('webglcontextrestored', () => {
       this.gl = gl ? new GlState(gl) : null;
       this.dirty = true;
       this.surface.invalidate();
-    });
+    }, { signal });
   }
 
   /** True when drawing with WebGL2, false on the Canvas 2D fallback. */
@@ -123,6 +127,7 @@ export class PixelFx {
     this.unlisten();
     this.gl?.gl.getExtension('WEBGL_lose_context')?.loseContext();
     this.surface.destroy();
+    this.listeners.abort();
   }
 
   private onPointer(e: PointerEventInfo): void {

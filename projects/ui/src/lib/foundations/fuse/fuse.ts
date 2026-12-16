@@ -14,7 +14,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../motion/motion';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../motion/motion';
 import { RubyShapeAnimator } from '../shape/animator';
 import { layoutSize } from '../shape/box';
 import { groupShape } from '../shape/joins';
@@ -89,11 +89,11 @@ class Footprint {
     inset: number,
     wasOn: boolean,
   ) {
-    this.aStart = new RubySpring(a0, RUBY_BOUNCE.calm);
-    this.aEnd = new RubySpring(a1, RUBY_BOUNCE.calm);
-    this.bStart = new RubySpring(b0, RUBY_BOUNCE.calm);
-    this.bEnd = new RubySpring(b1, RUBY_BOUNCE.calm);
-    this.crossInset = new RubySpring(inset, RUBY_BOUNCE.calm);
+    this.aStart = new RubySpring(a0);
+    this.aEnd = new RubySpring(a1);
+    this.bStart = new RubySpring(b0);
+    this.bEnd = new RubySpring(b1);
+    this.crossInset = new RubySpring(inset);
     this.wasOn = wasOn;
   }
 

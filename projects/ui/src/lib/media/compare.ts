@@ -16,7 +16,7 @@ import {
 import { NgpSlider, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
+import { RubySpring } from '../foundations/motion/spring';
 import { edgeNotchShape } from '../foundations/shape/joins';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -107,7 +107,7 @@ export class RubyCompare {
 
   private readonly layers = viewChildren(RubyShape);
   private readonly motion = inject(RubyMotion);
-  private readonly spring = new RubySpring(this.value(), RUBY_BOUNCE.calm);
+  private readonly spring = new RubySpring(this.value());
   private frame = 0;
 
   constructor() {

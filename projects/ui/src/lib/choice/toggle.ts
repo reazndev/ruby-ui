@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, InjectionToken, ViewEnc
 import { ngpInteractions } from 'ng-primitives/interactions';
 import { injectRovingFocusGroupState, injectRovingFocusItemState } from 'ng-primitives/roving-focus';
 import { NgpToggleGroupItem, injectToggleGroupItemState } from 'ng-primitives/toggle-group';
-import { RubyShape } from '../foundations/shape/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /** What a toggle reads from the group it sits in (segmented control or toggle group). */
 export interface RubyToggleHost {
@@ -31,7 +31,7 @@ export const RUBY_TOGGLE_HOST = new InjectionToken<RubyToggleHost>('RUBY_TOGGLE_
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
-    RubyShape,
+    RubyControlShape,
     { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: rubyToggle', 'ngpToggleGroupItemDisabled: disabled'] },
   ],
   host: {

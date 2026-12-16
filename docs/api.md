@@ -253,6 +253,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
+| Hover expand gallery | `ruby-hover-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`[(active)]: number = 1` | `<ruby-hover-expand-gallery [items]="photos" />` |
 | Preloaders | `ruby-counter-preloader` | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` | `<ruby-counter-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
 | Cursor | `[rubyCursor]`<br>`ruby-cursor-layer`<br>`ruby-cursor-trail` | **RubyCursorTrail**<br>`variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RubyIconData[] = []`<br>`max: number = 8` | `<section rubyCursor>` |
 | Morphing popover | `ruby-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RubyIconData = required`<br>`[(open)]: boolean = false` | `<ruby-morph-popover label="Share" [icon]="rubyShare">…card content…</ruby-morph-popover>` |
@@ -357,7 +358,6 @@ All are `providedIn: 'root'`; inject them.
 | `provideRubyInstantNav(options?)` | Instant navigation: prefetches route code for visible links and code plus data (`data: { rubyPrefetch }`) on hover, focus and press. Options `enabled`, `viewport`, `intent`, `hoverDelay`, `concurrency`; per link `data-ruby-prefetch="intent" \| "off"`. See `components/instant-nav.md`. |
 | `withRubyViewTransitions()` | Router feature for `provideRouter`: Angular's view transitions with the library's motion. Pairs with `rubyRouteTransition` and `rubyTransitionName`. See `components/view-transitions.md`. |
 | `skeletonSamples(count, sample)` | Placeholder items so a list or table can lay out rows under `[rubySkeleton]` before data arrives. |
-| `springEasing(bounce?)`, `springCurve(bounce?)` | A spring as a CSS `linear()` string, or as a JS curve. |
 | `motionBlur(el, duration, amount, axis?)` | The directional blur for travelling elements (motion rule 3). |
 | `motionBlurFilter(doc, duration, amount, axis, done?)` | The filter behind `motionBlur`, as a CSS `url(#…)`, for places that can't set `style.filter`, such as view transition pseudo-elements. |
 | `originFrom(trigger, popup)` | Points a popup's `transform-origin` at its trigger (motion rule 1). |

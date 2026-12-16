@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inje
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { staggerStep } from '../../effects/enter';
+import { cancelAnimations } from '../../foundations/dom';
 
 /**
  * A line of text whose letters roll up one by one when it changes. The stagger runs in the
@@ -88,7 +89,7 @@ export class RubyLetterRoll {
     // A leaving letter starts from where its own animation left it, so interrupted rolls never jump.
     outgoing.forEach((ch) => {
       const y = new DOMMatrixReadOnly(getComputedStyle(ch).transform).f;
-      ch.getAnimations().forEach((a) => a.cancel());
+      cancelAnimations(ch);
       ch.style.transform = `translateY(${y}px)`;
     });
     const leaving = play(outgoing, (ch) => ch.style.transform, 'translateY(-110%)', this.motion.ms(RUBY_DURATION.move), RUBY_EASE.io, [1, 0]);

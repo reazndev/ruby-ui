@@ -3,7 +3,7 @@ import { NgpOrientation } from 'ng-primitives/common';
 import { NgpRadioItem, injectRadioItemState, ngpRadioGroup, provideRadioGroupState } from 'ng-primitives/radio';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { RubyLayer } from '../foundations/shape/layer';
-import { RubyShape } from '../foundations/shape/shape';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 import { RubyFormControl, provideValueAccessor } from './form-control';
 import { nameFromWrappingLabel } from './wrapping-label';
 import { nearestHover } from './group';
@@ -71,12 +71,12 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
  */
 @Component({
   selector: 'ruby-radio',
-  imports: [RubyShape, RubyLayer],
+  imports: [RubyControlShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: NgpRadioItem, inputs: ['ngpRadioItemValue: value', 'ngpRadioItemDisabled: disabled'] }],
   host: { class: 'ruby-radio' },
   template: `
-    <span class="mark" rubyShape rubyLayer="-1"><span class="dot"></span></span>
+    <span class="mark" rubyControlShape rubyLayer="-1"><span class="dot"></span></span>
     <span class="label"><ng-content /></span>
   `,
   styleUrl: './radio.scss',

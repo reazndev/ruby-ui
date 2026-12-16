@@ -113,7 +113,7 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 |---|---|---|
 | `--ruby-segmented-control-height` | Height of the tray; the options fill it less 3px each side | `--h-md` (34px) |
 | `--ruby-segmented-control-padding` | Left and right padding of each option | 12px |
-| `--ruby-segmented-control-radius` | Corner radius of the options and thumb; the tray adds 3px | `--r` (pill) |
+| `--ruby-segmented-control-radius` | CSS radius of the options and sliding thumb | `--r` (pill) |
 | `--ruby-segmented-control-font-size` | Option label size | 13px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

@@ -115,7 +115,7 @@ There are no variants. The behaviour is fixed:
 |---|---|---|
 | `--ruby-toggle-group-height` | Height of the tray; the options fill it less 3px each side | `--h-md` (34px) |
 | `--ruby-toggle-group-padding` | Left and right padding of each option | 12px |
-| `--ruby-toggle-group-radius` | Corner radius of the options and fused pill; the tray adds 3px | `--r` (pill) |
+| `--ruby-toggle-group-radius` | CSS radius of the options and G2 radius of the fused selection | `--r` (pill) |
 | `--ruby-toggle-group-font-size` | Option label size | 13px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

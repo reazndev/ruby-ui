@@ -201,8 +201,14 @@ the same numbers.
 
 ## Shape engine
 
-Every surface is drawn by one SVG path function (`shapePath` in `foundations/shape/geometry.ts`), so G2 corners and inverted
-corners match everywhere and work in every browser.
+Use `RubyControlShape` internally for simple controls that need only a rounded face and focus ring.
+CSS follows the host radius without a resize observer. Circles and pills keep their geometry.
+Smaller radii use circular arcs, so changing `--smooth` has no effect on these controls.
+
+Use `rubyShape` for G2 corners, notches, fused outlines, media clips and buttons that can switch
+to a reflection or progress fill. The SVG engine draws these with `shapePath` in
+`foundations/shape/geometry.ts`. A CSS clip alone would cut off the shadow or leave a round
+inner rim that misses the G2 edge.
 
 - **Geometry:** a shape is an outline of straight edges with a radius per corner. Corners turning
   the other way are concave and get the same smoothed curve mirrored. Smoothing follows Figma's
@@ -314,8 +320,8 @@ const stop = animator.drive((now) => {
 - **States:** `rubyInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
   and `data-focus-visible` (touch-safe). Hover zones set `data-hot`; styles treat it like hover.
 - **Focus.** The caret shows focus in editable fields. Buttons and other controls show a 2px
-  neutral outline with a 1px gap (`--focus`, `--focus-width`, `--focus-offset`). On shaped controls
-  a second SVG path follows the outline, including notches. Use `--s-focus: 1` to show it.
+  neutral outline with a 1px gap (`--focus`, `--focus-width`, `--focus-offset`). Simple controls use CSS outlines.
+  On SVG surfaces a second path follows the outline, including notches. Use `--s-focus: 1` to show it.
   With increased contrast, fields also show this outline. Invalid fields keep their error color.
 - **Touch targets:** on coarse pointers every control's hit area grows to 40px each way without
   changing its look. SCSS components include `interactions.touch-target` once (the element must

@@ -53,6 +53,7 @@ These components and their import groups have been removed. Update the imports a
 | `RubyMeta`, `RubyMetaItem`, `RubyMetaImports` | Group inline text and icons with flexbox. [Relative time](components/relative-time.md) still works on its own. |
 | `RubyFaq`, `RubyFaqItem` | Put an [accordion](components/accordion.md) inside a [block](components/block-frame.md). |
 | `RubyBento`, `RubyBentoItem`, `RubyBentoImports` | Use [RubyGrid](components/stack-cluster-grid.md) for equal tiles or CSS Grid for mixed spans. |
+| `springEasing()`, `springCurve()`, `RUBY_BOUNCE` | They only returned the ease-out curve. Use `RUBY_EASE.out` as the CSS easing, drive moves in script with `RubySpring`, and drop `RUBY_BOUNCE` arguments: `new RubySpring(0)`. |
 | `RubyShowcaseFrame`, `RubyShowcaseLook` | Put the preview and [code block](components/code-block.md) in [tabs](components/tabs.md) or side by side. |
 
 ### Navigating the docs

@@ -3,6 +3,61 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "shape": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "cursor": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "checkbox": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "radio-group": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "switch": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "segmented-control": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "toggle-group": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "toggle-button": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "copy-button": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "input": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
+  "kbd": {
+    "id": "16422b9",
+    "date": "2026-12-16",
+    "title": "Speed up G2 corners and simplify repeated controls"
+  },
   "skeleton": {
     "id": "21cdd4a",
     "date": "2026-12-16",
@@ -63,11 +118,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "segmented-control": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "select": {
     "id": "21cdd4a",
     "date": "2026-12-16",
@@ -93,10 +143,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "animate-height": {
-    "id": "696c650",
-    "date": "2026-12-16",
-    "title": "Keep nested height animations smooth when interrupted"
+  "appearance": {
+    "id": "c74604f",
+    "date": "2026-12-15",
+    "title": "Remove springCurve, springEasing and RUBY_BOUNCE"
   },
   "virtual-list": {
     "id": "343555d",
@@ -117,6 +167,11 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "1322c90",
     "date": "2026-12-14",
     "title": "Highlight code faster in code blocks and diffs"
+  },
+  "animate-height": {
+    "id": "10549ae",
+    "date": "2026-12-14",
+    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
   "sidebar": {
     "id": "10549ae",
@@ -173,11 +228,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
-  "input": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
   "prompt-composer": {
     "id": "10549ae",
     "date": "2026-12-14",
@@ -192,11 +242,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "10549ae",
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "shape": {
-    "id": "4112cf6",
-    "date": "2026-12-14",
-    "title": "Build shaped surfaces with less work"
   },
   "view-transitions": {
     "id": "0868b07",
@@ -248,15 +293,15 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
   },
-  "appearance": {
-    "id": "0179d65",
-    "date": "2026-12-15",
-    "title": "Add a theme toggle that flips light and dark in one click"
-  },
   "otp-input": {
     "id": "fec3e65",
     "date": "2026-12-15",
     "title": "Split OTP codes into groups only when the length suits it"
+  },
+  "hover-expand-gallery": {
+    "id": "c218800",
+    "date": "2026-12-15",
+    "title": "Add a hover-expand photo gallery"
   },
   "color-picker": {
     "id": "5f40017",
@@ -273,11 +318,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "copy-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "floating-action-button": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -289,11 +329,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "link": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toggle-button": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -353,27 +388,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "checkbox": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "radio-group": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "rating": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "switch": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toggle-group": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -454,11 +469,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "fieldset": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "kbd": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -679,11 +689,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "morphing-popover": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "cursor": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
