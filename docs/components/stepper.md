@@ -41,11 +41,16 @@ import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-stepper` (RubyStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void` |
-| `ruby-step` (RubyStep) | – |
+| `ruby-stepper` (RubyStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void`<br>`linear: boolean = –`<br>`selectedIndex: number = –`<br>`selected: CdkStep \| undefined = –`<br>`orientation: StepperOrientation = –`<br>`(selectionChange): StepperSelectionEvent`<br>`(selectedIndexChange): number` |
+| `ruby-step` (RubyStep) | `stepControl: StepControl = –`<br>`label: string = –`<br>`errorMessage: string = –`<br>`aria-label: string = –`<br>`aria-labelledby: string = –`<br>`state: StepState = –`<br>`editable: boolean = –`<br>`optional: boolean = –`<br>`completed: boolean = –`<br>`hasError: boolean = –`<br>`(interacted): CdkStep` |
 <!-- api:end -->
 
 ## Options
+
+The inherited bindings come from [Angular CDK 22](https://github.com/angular/components/tree/22.3.0/src/cdk/stepper).
+Bind `[(selectedIndex)]` to track the current step. Use `(selectionChange)` when you also need
+the previous step. Ruby always draws a horizontal row and uses each step's `label` for its name.
+The CDK's error and state inputs do not add icons or messages to that row.
 
 - `controls` (default true): shows Back and Continue under the content. Set it to false to provide
   your own buttons; call `next()`, `previous()` or `reset()` on the stepper (a template reference).
@@ -59,6 +64,12 @@ import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
 ## Patterns
 
 ```html
+<!-- Continue stays on Account until ready is true. -->
+<ruby-stepper linear>
+  <ruby-step label="Account" [completed]="ready">Account details</ruby-step>
+  <ruby-step label="Review">Review details</ruby-step>
+</ruby-stepper>
+
 <!-- Own buttons, no built-in controls -->
 <ruby-stepper #s controls="false">
   <ruby-step label="Account">…</ruby-step>

@@ -95,6 +95,7 @@
 
 // Code lines.
 .ruby-code {
+  min-width: max-content;
   margin: 0;
   color: var(--fg);
   font: 450 var(--ruby-code-block-font-size, 13px)/1.7 var(--code-font);

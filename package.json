@@ -9,7 +9,7 @@
     "test": "ng test",
     "docs:showcase": "node tools/api-docs/showcase.mjs",
     "docs:check": "npm run docs:showcase && node tools/api-docs/check-showcase.mjs",
-    "build:pages": "npm run docs:showcase && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html",
+    "build:pages": "npm run docs:showcase && ng build showcase --base-href / && node tools/api-docs/pages.mjs",
     "lint": "ng lint",
     "bombadil": "node tools/bombadil/run.mjs",
     "bombadil:overnight": "node tools/bombadil/run.mjs --overnight",

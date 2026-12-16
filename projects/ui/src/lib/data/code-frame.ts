@@ -48,10 +48,11 @@ import { injectRubyLabels } from '../services/labels';
           [value]="copy()!"
           [attr.aria-label]="labels.copyCode"></button>
       }
-      <!-- Chrome makes an overflowing body a Tab stop; the group name tells what that stop is. -->
       <div
         class="ruby-code-body"
         rubyScrollFade
+        #fade="rubyScrollFade"
+        [attr.tabindex]="fade.start() || fade.end() ? 0 : null"
         role="group"
         [attr.aria-label]="filename() || labels.code"><ng-content /></div>
     </div>
