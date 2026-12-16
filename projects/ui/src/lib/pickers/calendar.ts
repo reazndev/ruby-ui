@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Directive,
   ElementRef,
   LOCALE_ID,
@@ -36,6 +37,7 @@ import { RubyContentSwap } from '../effects/content-swap';
 import { SwapSnapshot, playSwap, snapshotSwap } from '../effects/swap';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
+import { listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
@@ -139,13 +141,15 @@ export class RubyCalendarRow {
             <ruby-range-band />
           }
           <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
-             
+            <!-- eslint-disable @angular-eslint/template/no-autofocus -- the user opened a focus trap on the selected day -->
             <button
               type="button"
               class="ruby-cal-day"
               ngpDatePickerDateButton
+              [attr.autofocus]="autofocus() && isFocused(date) ? '' : null"
               [attr.data-date]="date.getTime()"
-             >{{ date.getDate() }}</button>
+              >{{ date.getDate() }}</button>
+            <!-- eslint-enable @angular-eslint/template/no-autofocus -->
           </div>
         </div>
       </div>
@@ -199,15 +203,17 @@ export class RubyCalendarMonth {
   private readonly grid = viewChild.required('grid', { read: ElementRef<HTMLElement> });
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
     // ng-primitives' day button handles Enter and Space itself and stops them, so they are caught
     // on the way down to mark the day the keyboard picked.
     afterNextRender(() =>
-      this.grid().nativeElement.addEventListener(
+      listen<KeyboardEvent>(
+        this.grid().nativeElement,
         'keydown',
-        (e: KeyboardEvent) => {
+        (e) => {
           if ((e.key === 'Enter' || e.key === ' ') && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) this.mark(e.target);
         },
-        { capture: true },
+        { capture: true, destroyRef },
       ),
     );
     // The picked day (or the range start), not today, is the grid's tab stop (ARIA date grid).

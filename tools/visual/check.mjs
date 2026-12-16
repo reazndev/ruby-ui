@@ -54,6 +54,11 @@ const stopServer = () => server.kill();
 process.on('exit', stopServer);
 await new Promise((resolve) => setTimeout(resolve, 400));
 
+// Chromium uses system fonts for generic monospace text and missing currency glyphs.
+// Keep the fallback order the same on developer machines and GitHub runners.
+if (process.platform === 'linux') {
+  process.env.FONTCONFIG_FILE = path.join(root, 'tools/visual/fonts.conf');
+}
 const browser = await launch();
 const results = [];
 
@@ -167,7 +172,11 @@ async function shootRoute({ route, keys }, theme) {
   await page.clock.pauseAt(CLOCK_START);
   await page.goto(`http://127.0.0.1:${PORT}/${route}`, { waitUntil: 'networkidle' });
   await page.clock.runFor(BOOT_MS);
-  await page.evaluate(() => document.fonts.ready);
+  // Load the code font before lazy examples measure overflow and set their edge fades.
+  await page.evaluate(async () => {
+    await document.fonts.load('14px "Paper Mono"');
+    await document.fonts.ready;
+  });
   try {
     await shootExamples(page, route, keys, theme);
   } finally {

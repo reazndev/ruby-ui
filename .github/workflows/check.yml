@@ -32,10 +32,12 @@ jobs:
         run: npx ng build ui
       - name: Check the API docs and examples
         run: npm run docs:check
+      - name: Build a consumer against the packed library
+        run: node tools/api-docs/check-package.mjs
       - name: Generated files are committed
         run: git diff --exit-code -- projects/showcase/public
       - name: Build the showcase
-        run: npx ng build showcase
+        run: npx ng build showcase && node tools/api-docs/pages.mjs
       - name: Install the screenshot browser
         run: npx playwright-core install --with-deps chromium
       - name: Compare example screenshots with the baselines

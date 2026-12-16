@@ -33,6 +33,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { RubyIcon, rubyGripVertical, rubyInbox } from '../icons';
 import { injectRubyLabels } from '../services/labels';
+import { cancelAnimations } from '../foundations/dom';
 
 let uid = 0;
 
@@ -225,7 +226,7 @@ export class RubySortableList<T> {
    */
   private glide(before: Map<HTMLElement, number>): void {
     const elements = this.elements();
-    elements.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+    elements.forEach((el) => cancelAnimations(el));
     if (this.motion.instant()) return;
     elements.forEach((el) => {
       const dy = (before.get(el) ?? el.getBoundingClientRect().top) - el.getBoundingClientRect().top;

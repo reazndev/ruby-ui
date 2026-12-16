@@ -190,6 +190,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'auth', title: 'Sign in or sign up', aliases: ['Auth form', 'Signup', 'Login'], group: 'Showpieces', load: () => import('./pat-auth/pat-auth-page').then((m) => m.PatAuthPage) },
   { path: 'chat', variants: ['message', 'reasoning', 'streaming-text', 'suggestions'], title: 'Chat', group: 'Showpieces', load: () => import('./ai-chat/ai-chat-page').then((m) => m.AiChatPage) },
   { path: 'hover-roster', title: 'Hover roster', group: 'Showpieces', load: () => import('./sig-roster/sig-roster-page').then((m) => m.SigRosterPage) },
+  { path: 'hover-expand-gallery', title: 'Hover expand gallery', aliases: ['ExpandOnHover', 'Photo strips'], group: 'Showpieces', load: () => import('./sig-hover-expand-gallery/sig-hover-expand-gallery-page').then((m) => m.SigHoverExpandGalleryPage) },
   { path: 'block-frame', title: 'Block frame', group: 'Blocks', load: () => import('./blk-block/blk-block-page').then((m) => m.BlkBlockPage) },
   { path: 'hero', title: 'Hero', group: 'Blocks', load: () => import('./blk-hero/blk-hero-page').then((m) => m.BlkHeroPage) },
   { path: 'project-grid', title: 'Project grid', group: 'Blocks', load: () => import('./blk-projects/blk-projects-page').then((m) => m.BlkProjectsPage) },

@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
+import { RubySpring } from '../foundations/motion/spring';
 import { loadEffectStyles } from './styles';
 
 /** Each column repeats its digits on both sides of the one in view, so a roll never runs out. */
@@ -330,6 +330,6 @@ export class RubySlidingNumber {
     strip.className = 'ruby-num-strip';
     strip.textContent = Array.from({ length: COPIES * range }, (_, i) => i % range).join('\n');
     el.append(strip);
-    return { ...token, el, strip, range, spring: new RubySpring(+token.text, RUBY_BOUNCE.calm) };
+    return { ...token, el, strip, range, spring: new RubySpring(+token.text) };
   }
 }

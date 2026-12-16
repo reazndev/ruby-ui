@@ -15,7 +15,8 @@ import {
   untracked,
 } from '@angular/core';
 import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { listen } from '../../foundations/dom';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 
 /**
  * How far the caret smears behind itself while it travels: `per` pixels for each pixel of speed
@@ -98,7 +99,7 @@ export class RubySmoothCaret {
   private caret: HTMLElement | null = null;
   private mirror: HTMLElement | null = null;
   /** The caret's x, on the calm spring. */
-  private readonly x = new RubySpring(0, RUBY_BOUNCE.calm);
+  private readonly x = new RubySpring(0);
   /** The last painted x, for the velocity that drives the smear. */
   private drawn = { x: 0, at: 0 };
   private target = { x: 0, top: 0, height: 0, size: 0 };
@@ -142,6 +143,9 @@ export class RubySmoothCaret {
       schedule();
     };
     const events = ['input', 'select', 'focus', 'blur', 'scroll', 'keydown', 'keyup', 'pointerdown', 'pointerup', 'compositionupdate', 'compositionend'];
+    const destroyRef = inject(DestroyRef);
+    const on = <E extends Event>(type: string, handler: (event: E) => void, target: EventTarget = this.input) =>
+      listen(target, type, handler, { destroyRef });
 
     afterNextRender(() => {
       const parent = this.input.parentElement;
@@ -155,15 +159,15 @@ export class RubySmoothCaret {
       this.mirror.setAttribute('aria-hidden', 'true');
       this.mirror.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
       this.input.after(this.caret, this.mirror);
-      events.forEach((e) => this.input.addEventListener(e, schedule));
-      this.input.addEventListener('pointerdown', onPointer);
-      this.input.addEventListener('keydown', onKey);
-      this.input.addEventListener('pointermove', (e) => e.buttons && schedule());
+      events.forEach((e) => on(e, schedule));
+      on('pointerdown', onPointer);
+      on('keydown', onKey);
+      on<PointerEvent>('pointermove', (e) => e.buttons && schedule());
       // A transitioning font (an auto-fitting amount) moves the text with no event: follow it.
-      this.input.addEventListener('transitionrun', follow);
-      this.input.addEventListener('transitionend', unfollow);
-      this.input.addEventListener('transitioncancel', unfollow);
-      this.doc.addEventListener('selectionchange', onSelection);
+      on('transitionrun', follow);
+      on('transitionend', unfollow);
+      on('transitioncancel', unfollow);
+      on('selectionchange', onSelection, this.doc);
       rubySizes.observe(this.input, resized);
       schedule();
     });
@@ -174,11 +178,7 @@ export class RubySmoothCaret {
       untracked(schedule);
     });
 
-    inject(DestroyRef).onDestroy(() => {
-      events.forEach((e) => this.input.removeEventListener(e, schedule));
-      this.input.removeEventListener('pointerdown', onPointer);
-      this.input.removeEventListener('keydown', onKey);
-      this.doc.removeEventListener('selectionchange', onSelection);
+    destroyRef.onDestroy(() => {
       rubySizes.unobserve(this.input, resized);
       win.cancelAnimationFrame(this.frame);
       win.cancelAnimationFrame(this.queued);

@@ -30,6 +30,7 @@ import { RubyIcon, rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, rubyInbox } f
 import { sampleRows, sampleText } from './placeholder';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
+import { cancelAnimations } from '../foundations/dom';
 
 /** Elements inside a row that handle their own clicks. */
 const ROW_CONTROLS = 'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
@@ -220,7 +221,7 @@ export class RubyTable<T> {
 
   private readonly selected = computed(() => new Set(this.selection()));
   protected readonly allSelected = computed(() => this.data().length > 0 && this.data().every((r) => this.selected().has(r)));
-  protected readonly someSelected = computed(() => !this.allSelected() && this.selection().length > 0);
+  protected readonly someSelected = computed(() => !this.allSelected() && this.data().some((row) => this.isSelected(row)));
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
@@ -260,7 +261,8 @@ export class RubyTable<T> {
   }
 
   protected selectAll(on: boolean): void {
-    this.selection.set(on ? [...this.data()] : []);
+    const visible = new Set(this.data());
+    this.selection.update((rows) => on ? [...new Set([...rows, ...visible])] : rows.filter((row) => !visible.has(row)));
   }
 
   protected sortBy(col: RubyColumn<T>): void {
@@ -284,7 +286,7 @@ export class RubyTable<T> {
    */
   private glide(before: Map<HTMLElement, DOMRect>): void {
     const rows = [...before.keys()].filter((tr) => tr.isConnected);
-    rows.forEach((tr) => tr.getAnimations().forEach((a) => a.cancel()));
+    rows.forEach((tr) => cancelAnimations(tr));
     const duration = this.motion.ms(RUBY_DURATION.move);
     rows
       .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))

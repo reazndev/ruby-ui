@@ -3,6 +3,7 @@ import type { ComponentRef } from '@angular/core';
 import type { DetachedRouteHandle } from '@angular/router';
 import { RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlurFilter } from '../foundations/motion/effects';
+import { cancelAnimations } from '../foundations/dom';
 
 /** Marks the old page while it leaves, so lookups for live regions and outlets skip it. */
 const LEAVING = 'data-ruby-route-leaving';
@@ -152,7 +153,7 @@ export class RouteSwap {
   finish(): void {
     if (this.done) return;
     this.done = true;
-    this.animations.forEach((a) => a.cancel());
+    cancelAnimations(this.animations);
     this.unblur();
     this.probe.remove();
     if (!this.handle) return;

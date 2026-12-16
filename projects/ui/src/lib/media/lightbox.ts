@@ -20,7 +20,7 @@ import {
 import { NgpDialog, NgpDialogManager, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
 import { RubyIconButton } from '../actions/button';
 import { RubySlidingNumber } from '../effects/sliding-number';
-import { RUBY_BOUNCE, RUBY_DURATION, RUBY_EASE, RubyMotion, RubySpring } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion, RubySpring } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -376,7 +376,7 @@ export class RubyLightboxView {
       done?.();
       return 0;
     }
-    const spring = new RubySpring(0, RUBY_BOUNCE.calm);
+    const spring = new RubySpring(0);
     spring.to(1, duration, performance.now());
     let raf = 0;
     const frame = (now: number) => {
