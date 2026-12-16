@@ -1,0 +1,94 @@
+name: Bombadil
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 1 * * *'
+    - cron: '17 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [nightly, weekly]
+        default: nightly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bombadil-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 75 || 300 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON((github.event.schedule == '17 4 * * 0' || inputs.mode == 'weekly') && '[0,1]' || '[0]') }}
+    env:
+      MODE: ${{ github.event_name == 'pull_request' && 'changed' || inputs.mode || (github.event.schedule == '17 4 * * 0' && 'weekly' || 'nightly') }}
+      BOMBADIL_BASE: ${{ github.event.pull_request.base.sha }}
+      BOMBADIL_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Check the planner and regression rules
+        run: node --test tools/bombadil/plan.test.mjs
+      - name: Select targets
+        id: plan
+        run: |
+          node tools/bombadil/plan.mjs "$MODE" > "$RUNNER_TEMP/plan.json"
+          node -e 'console.log("count="+require(process.argv[1]).targets.length)' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
+      - name: Skip changes without browser targets
+        if: steps.plan.outputs.count == '0'
+        run: echo 'No affected browser targets.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the showcase
+        if: steps.plan.outputs.count != '0'
+        run: npx ng build showcase
+      - uses: actions/checkout@v7
+        if: env.MODE == 'changed' && steps.plan.outputs.count != '0'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .bombadil-base
+          persist-credentials: false
+      - name: Build the PR base for replay
+        if: env.MODE == 'changed' && steps.plan.outputs.count != '0'
+        working-directory: .bombadil-base
+        run: |
+          npm ci
+          npx ng build showcase
+          echo "BOMBADIL_BASE_BUILD=$PWD/dist/showcase/browser" >> "$GITHUB_ENV"
+      - name: Explore and compare
+        if: steps.plan.outputs.count != '0'
+        env:
+          BOMBADIL_OUTPUT: ${{ runner.temp }}/bombadil
+          BOMBADIL_PLAN: ${{ runner.temp }}/plan.json
+        run: npm run "bombadil:$MODE"
+      - name: Check interrupted height animations
+        if: env.MODE != 'changed' && matrix.shard == 0
+        run: |
+          node tools/perf/serve.mjs dist/showcase/browser 43792 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:43792/ -o /dev/null
+          CHROMIUM_PATH="$(command -v google-chrome)" node --test tools/bombadil/animate-height.test.mjs
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.plan.outputs.count != '0'
+        with:
+          name: bombadil-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/bombadil/plan.json
+            ${{ runner.temp }}/bombadil/summary.md
+            ${{ runner.temp }}/bombadil/results.json
+            ${{ runner.temp }}/bombadil/*-*/**
+          retention-days: 7
+          if-no-files-found: warn

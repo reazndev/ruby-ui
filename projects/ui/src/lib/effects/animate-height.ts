@@ -91,6 +91,7 @@ export class RubyAnimateHeight {
       },
     });
     destroyRef.onDestroy(() => {
+      rubySizes.cancel(this.retarget);
       this.anim?.cancel();
       mutations.disconnect();
       rubySizes.unobserve(this.host, this.boot);
@@ -118,12 +119,17 @@ export class RubyAnimateHeight {
    */
   private readonly resized: RubyMeasure = (entries) => {
     let tween: (() => void) | void = undefined;
-    if (!this.running() && (this.initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length))) this.follow();
+    // Retargeting cancels the running animation to measure the natural height. Doing
+    // that during resize delivery changes ancestors the browser has already measured.
+    if (this.running()) rubySizes.schedule(this.retarget);
+    else if (this.initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length)) this.follow();
     else tween = this.update();
     this.initial = false;
     this.record();
     return tween;
   };
+
+  private readonly retarget: RubyMeasure = () => this.update();
 
   private mutated(records: MutationRecord[]): void {
     if (!this.booted) return;

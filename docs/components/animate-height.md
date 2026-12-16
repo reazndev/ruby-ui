@@ -98,4 +98,5 @@ No inputs. What the directive does for each change:
   inside, and attribute changes on the host or a direct child, start the tween before the frame is
   drawn. An attribute change deeper down reaches it through the size of the direct child it changes.
 - A child with its own CSS transition or its own `rubyAnimateHeight` moves itself; the host follows.
+  If the host is already moving, it adjusts its target on the next frame.
 - Set no `height` in CSS on the host.

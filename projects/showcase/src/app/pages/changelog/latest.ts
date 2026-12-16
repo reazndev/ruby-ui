@@ -143,6 +143,11 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
+  "animate-height": {
+    "id": "696c650",
+    "date": "2026-12-16",
+    "title": "Keep nested height animations smooth when interrupted"
+  },
   "appearance": {
     "id": "c74604f",
     "date": "2026-12-15",
@@ -167,11 +172,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "1322c90",
     "date": "2026-12-14",
     "title": "Highlight code faster in code blocks and diffs"
-  },
-  "animate-height": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
   "sidebar": {
     "id": "10549ae",
