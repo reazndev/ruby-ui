@@ -19,19 +19,23 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
 
       <sc-section title="In context">
-        <span class="chip"><ruby-spinner [size]="14" />Saving</span>
-        <button rubyButton variant="primary" loading>Deploy</button>
+        <ng-container *rubyLazy>
+          <span class="chip"><ruby-spinner [size]="14" />Saving</span>
+          <button rubyButton variant="primary" loading>Deploy</button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ size: size() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Size <ruby-select
             [options]="sizeOptions"
             [value]="size()"
             (valueChange)="size.set($event ?? 16)"
             aria-label="Size" /></label>
         </div>
-        <ruby-spinner [size]="size()" />
+        <ng-container *rubyLazy>
+          <ruby-spinner [size]="size()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

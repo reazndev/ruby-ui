@@ -13,6 +13,7 @@ import { usageFor } from './usage.mjs';
 import { showcaseRoutes } from './guides.cjs';
 import { buildReferences } from './showcase-api.cjs';
 import { entryOf } from './entries.cjs';
+import { withoutLazy } from './lazy.mjs';
 
 const root = fileURLToPath(new URL('../../projects/showcase/', import.meta.url));
 const pages = path.join(root, 'src/app/pages');
@@ -251,8 +252,9 @@ for (const file of fs.readdirSync(pages, { recursive: true }).filter((file) => f
   for (const component of src.statements.filter(ts.isClassDeclaration)) {
     const meta = componentMeta(component);
     if (!meta) continue;
-    const html = prop(meta, 'template')?.text;
-    if (!html) continue;
+    const template = prop(meta, 'template')?.text;
+    if (!template) continue;
+    const html = withoutLazy(template);
     const selector = prop(meta, 'selector')?.text;
     if (html.includes('<sc-page')) documents.set(path.dirname(file), { src, component, html });
     else if (selector?.startsWith('app-') && path.dirname(file) === 'blocks') {
@@ -265,8 +267,10 @@ async function exampleSource(page, demo, usage = false) {
   const { component, html } = page;
   const example = { origin: component, templateOwner: demo?.component ?? component, usage };
   const code = typescript(page, example);
+  const template = demo ? dedent(demo.html) : html;
+  const assets = /['"`](?:media|sig)\//.test(template + code);
   return {
-    html: demo ? dedent(demo.html) : html,
+    html: assets ? '<!-- Replace demo image paths with files in your app\'s public folder. -->\n' + template : template,
     snippet: example.snippet || undefined,
     ts: (await format(code, { parser: 'typescript', singleQuote: true, printWidth: 100 })).trimEnd(),
   };

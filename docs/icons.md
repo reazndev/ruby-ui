@@ -47,6 +47,9 @@ Hugeicons has some of them) and Hugeicons drawings with filled shapes. Hugeicons
 with a short line inside a small ring; the line is dropped, since the ring alone reads as the dot
 at our stroke width.
 
+Brand logos are not part of the set: they are filled, and a logo never morphs. Draw them from
+Simple Icons as the [icon guide](components/icon.md#brand-logos) shows.
+
 ## Format
 
 | Rule | Value |

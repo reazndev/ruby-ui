@@ -61,13 +61,13 @@ import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui/media';
 
 ```html
 <!-- Thumbnail small, full-size file separate -->
-<button rubyLightbox="photos/dunes-4k.jpg" aria-label="Open dunes">
-  <ruby-image src="photos/dunes-thumb.jpg" alt="Dunes" ratio="3/2" />
+<button rubyLightbox="photos/peak-4k.jpg" aria-label="Open peak">
+  <ruby-image src="photos/peak-thumb.jpg" alt="Snow peak" ratio="3/2" />
 </button>
 
 <!-- Case study: one cover that opens large -->
 <button rubyLightbox="cover-full.jpg" aria-label="Open cover">
-  <img src="cover-thumb.jpg" alt="Project cover, dunes at dusk" />
+  <img src="cover-thumb.jpg" alt="Project cover, snow peak at dusk" />
 </button>
 ```
 
@@ -82,6 +82,7 @@ import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui/media';
 
 ## Accessibility and motion
 
+- For a slide that opens a lightbox, put a named `<button rubyLightbox>` inside a `<div rubySlide>`. The wrapper announces the position and the button keeps its action name. A button used directly as a slide also keeps its native role and name.
 - The viewer is a dialog: focus moves in, Escape closes it, and focus returns to the thumbnail it closes on (after paging, the current one).
 - Arrow keys page. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
 - The viewer's alt text is the thumbnail's `alt`, so write real alt text on the thumbnail.

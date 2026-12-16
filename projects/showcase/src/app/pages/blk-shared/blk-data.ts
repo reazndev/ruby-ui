@@ -20,11 +20,11 @@ import {
 export const HERO_WORDS = ['tactile', 'quick', 'calm', 'yours'] as const;
 
 export const PROJECTS: readonly RubyProject[] = [
-  { title: 'Dunes', meta: 'Pixel study · 2026', cover: 'demo/pixel-dunes.jpg', tags: ['Motion', 'Web'], text: 'A dithered dusk that reacts to scroll. Built to test the pixel renderer at full screen.', href: '#' },
+  { title: 'Fogline', meta: 'Pixel study · 2026', cover: 'media/wide-1.jpg', tags: ['Motion', 'Web'], text: 'A dithered ridge in fog that reacts to scroll. Built to test the pixel renderer at full screen.', href: '#' },
   { title: 'Ruby line', meta: 'Brand · 2026', cover: 'sig/cover-8.jpg', tags: ['Brand'], text: 'One stroke, one colour: the identity behind this library.', href: '#' },
-  { title: 'Orbs', meta: 'Product site · 2025', cover: 'demo/pixel-orbs.jpg', tags: ['Web'], text: 'A launch page for a small audio tool, with three orbs that follow the pointer.', href: '#' },
+  { title: 'Trailhead', meta: 'Product site · 2025', cover: 'media/hills-after.jpg', tags: ['Web'], text: 'A launch page for a hiking app, with a valley that parallaxes under the pointer.', href: '#' },
   { title: 'Rings', meta: 'iOS app · 2025', cover: 'sig/cover-6.jpg', tags: ['App', 'Motion'], text: 'A habit tracker whose rings fill as you make progress.', href: '#' },
-  { title: 'Glass ring', meta: 'Render · 2025', cover: 'demo/pixel-ring.jpg', tags: ['Motion'], text: 'A study in refraction for a product reveal.', href: '#' },
+  { title: 'Cloud sea', meta: 'Photo series · 2025', cover: 'sig/cover-5.jpg', tags: ['Motion'], text: 'A slow reveal of a sunset over the clouds.', href: '#' },
   { title: 'Sunset disc', meta: 'Album art · 2024', cover: 'sig/cover-3.jpg', tags: ['Brand'], text: 'Cover art and a matching visualiser.', href: '#' },
 ];
 

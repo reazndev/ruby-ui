@@ -84,7 +84,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 | `--ruby-switch-width` | Width of the track | 46px |
 | `--ruby-switch-height` | Height of the track; the knob follows it | 26px |
 | `--ruby-switch-padding` | Space between track and knob | 3px |
-| `--ruby-switch-radius` | Corner radius of track and knob, up to half their height | `--r` (pill) |
+| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | `--r` (pill) |
 | `--ruby-switch-gap` | Space between label and track | 12px |
 | `--ruby-switch-font-size` | Label size | 14px |
 

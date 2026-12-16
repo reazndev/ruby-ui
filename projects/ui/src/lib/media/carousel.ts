@@ -38,10 +38,11 @@ export type RubyCarouselLook = 'peek' | 'deck';
 /** One slide. Put it directly inside `ruby-carousel`. */
 @Directive({
   selector: '[rubySlide]',
-  host: { class: 'ruby-slide', role: 'group', 'aria-roledescription': 'slide' },
+  host: { class: 'ruby-slide', '[attr.role]': "action ? null : 'group'", '[attr.aria-roledescription]': "action ? null : 'slide'" },
 })
 export class RubySlide {
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly action = this.el.matches('button, a');
 }
 
 /** What a look's motion engine gets from the carousel. */
@@ -139,7 +140,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           }
         </div>
       } @else {
-        <span class="ruby-carousel-count"><ruby-sliding-number [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
+        <span class="ruby-carousel-count"><ruby-sliding-number centered [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
       }
       <button
         rubyIconButton
@@ -194,7 +195,7 @@ export class RubyCarousel {
       const i = this.index();
       const slides = this.slides();
       slides.forEach((s, n) => {
-        s.el.setAttribute('aria-label', this.labels.slidePosition(n + 1, slides.length));
+        if (!s.action) s.el.setAttribute('aria-label', this.labels.slidePosition(n + 1, slides.length));
         s.el.toggleAttribute('data-active', n === i);
       });
       untracked(() => this.engine?.sync(i));

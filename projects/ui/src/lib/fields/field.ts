@@ -16,7 +16,9 @@ import { NgpInput } from 'ng-primitives/input';
 import { setupInteractions } from 'ng-primitives/interactions';
 import { NgpTextarea } from 'ng-primitives/textarea';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyShape } from '../foundations/shape';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { cancelAnimations } from '../foundations/dom';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /**
  * - `well`: a recessed −1 pill.
@@ -41,7 +43,7 @@ export type RubyFieldVariant = 'well' | 'floating';
   selector: 'ruby-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RubyShape],
+  hostDirectives: [RubyControlShape],
   host: {
     class: 'ruby-field',
     '[attr.data-variant]': 'variant()',
@@ -113,19 +115,18 @@ export class RubyTextarea {
     afterNextRender(() => {
       this.fit(false);
       let width = this.el.clientWidth;
-      let frame = 0;
-      // Fits a frame later: fitting inside the callback resizes the observed element again,
-      // which the browser reports as a ResizeObserver loop.
-      const observer = new ResizeObserver(() => {
+      const refit: RubyMeasure = () => this.fit(false);
+      // Fits a frame later: fitting inside the delivery resizes the observed element again, which
+      // the browser reports as a ResizeObserver loop.
+      const resized: RubyMeasure = () => {
         if (this.el.clientWidth === width) return;
         width = this.el.clientWidth;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => this.fit(false));
-      });
-      observer.observe(this.el);
+        rubySizes.schedule(refit);
+      };
+      rubySizes.observe(this.el, resized);
       destroyRef.onDestroy(() => {
-        observer.disconnect();
-        cancelAnimationFrame(frame);
+        rubySizes.unobserve(this.el, resized);
+        rubySizes.cancel(refit);
       });
     });
     afterEveryRender({ read: () => this.key() !== this.measured && this.fit(false) });
@@ -142,7 +143,7 @@ export class RubyTextarea {
     const from = el.offsetHeight;
     // A running height animation overrides the inline height, so the measure below would read
     // the animated box instead of the text.
-    el.getAnimations().forEach((a) => a.cancel());
+    cancelAnimations(el);
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;

@@ -1,4 +1,16 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  ElementRef,
+  ViewEncapsulation,
+  booleanAttribute,
+  computed,
+  effect,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { RubyCodeFrame } from './code-frame';
 import { RubyCodeLang, RubyToken, highlightLines } from './highlight';
 
@@ -12,14 +24,47 @@ export function dedent(code: string): string {
   return body.map((l) => l.slice(indent)).join('\n');
 }
 
-/** Renders one line of highlighted tokens as text spans. */
-@Component({
-  selector: '[rubyCodeTokens]',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `@for (t of tokens(); track $index) {<span [class]="t.kind && 't-' + t.kind">{{ t.text }}</span>}`,
-})
+/** Appends highlighted tokens to `parent` as spans, set as text so code is never parsed as HTML. */
+function appendTokens(parent: Element, tokens: readonly RubyToken[]): void {
+  for (const { text, kind } of tokens) {
+    const span = parent.ownerDocument.createElement('span');
+    if (kind) span.className = `t-${kind}`;
+    span.textContent = text;
+    parent.appendChild(span);
+  }
+}
+
+const sameTokens = (a: readonly RubyToken[] | undefined, b: readonly RubyToken[]) =>
+  a === b || (a?.length === b.length && a.every((t, i) => t.text === b[i].text && t.kind === b[i].kind));
+
+function codeLine(doc: Document, tokens: readonly RubyToken[], index: number): HTMLElement {
+  const line = doc.createElement('span');
+  line.className = 'ruby-code-line';
+  const no = line.appendChild(doc.createElement('span'));
+  no.className = 'ruby-code-no';
+  no.setAttribute('aria-hidden', 'true');
+  no.textContent = String(index + 1);
+  const text = line.appendChild(doc.createElement('span'));
+  text.className = 'ruby-code-text';
+  appendTokens(text, tokens);
+  return line;
+}
+
+/**
+ * Renders one line of highlighted tokens into its host as text spans. Plain DOM instead of a view
+ * per token: a page of code blocks holds thousands of tokens.
+ */
+@Directive({ selector: '[rubyCodeTokens]' })
 export class RubyCodeTokens {
   readonly tokens = input.required<readonly RubyToken[]>({ alias: 'rubyCodeTokens' });
+
+  constructor() {
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    effect(() => {
+      host.textContent = '';
+      appendTokens(host, this.tokens());
+    });
+  }
 }
 
 /**
@@ -32,13 +77,13 @@ export class RubyCodeTokens {
  */
 @Component({
   selector: 'ruby-code-block',
-  imports: [RubyCodeFrame, RubyCodeTokens],
+  imports: [RubyCodeFrame],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ruby-code-block' },
+  host: { class: 'ruby-code-block', '[attr.lang]': 'null' },
   template: `
     <ruby-code-frame [filename]="filename()" [languageIcon]="languageIcon()" [copy]="copyable() ? source() : undefined">
-      <pre class="ruby-code" [attr.data-numbers]="lineNumbers() ? '' : null"><code>@for (line of lines(); track $index) {<span class="ruby-code-line"><span class="ruby-code-no" aria-hidden="true">{{ $index + 1 }}</span><span class="ruby-code-text" [rubyCodeTokens]="line"></span></span>}</code></pre>
+      <pre class="ruby-code" [attr.data-numbers]="lineNumbers() ? '' : null"><code #code></code></pre>
     </ruby-code-frame>
   `,
 })
@@ -50,7 +95,27 @@ export class RubyCodeBlock {
   readonly languageIcon = input(true, { transform: booleanAttribute });
   readonly lineNumbers = input(true, { transform: booleanAttribute });
   readonly copyable = input(true, { transform: booleanAttribute });
+  /** Renders only the first lines, for a folded preview. Copy still copies the whole source. */
+  readonly maxLines = input<number>();
 
   protected readonly source = computed(() => dedent(this.code()));
-  protected readonly lines = computed(() => highlightLines(this.source(), this.lang()));
+  private readonly lines = computed(() => highlightLines(this.source(), this.lang()));
+  private readonly codeEl = viewChild.required<ElementRef<HTMLElement>>('code');
+
+  constructor() {
+    let drawn: readonly (readonly RubyToken[])[] = [];
+    effect(() => {
+      const code = this.codeEl().nativeElement;
+      const lines = this.lines();
+      const count = Math.min(lines.length, this.maxLines() ?? Infinity);
+      // Unchanged lines keep their elements: unfolding adds only the hidden lines, and streamed
+      // code redraws only the lines that grew.
+      while (code.childElementCount > count) code.lastElementChild!.remove();
+      [...code.children].forEach((line, i) => {
+        if (!sameTokens(drawn[i], lines[i])) line.replaceWith(codeLine(code.ownerDocument, lines[i], i));
+      });
+      for (let i = code.childElementCount; i < count; i++) code.appendChild(codeLine(code.ownerDocument, lines[i], i));
+      drawn = lines;
+    });
+  }
 }

@@ -61,6 +61,7 @@ There are no variants. Inputs and what the user can do:
 | Backspace in an empty field | Removes the last chip. |
 | Remove button on a chip | Removes that chip. |
 - `placement` opens the suggestions below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
+  When you zoom in and pan, the list stays aligned with the field.
 
 ## Patterns
 

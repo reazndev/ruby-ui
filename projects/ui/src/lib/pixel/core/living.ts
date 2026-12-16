@@ -292,6 +292,9 @@ export class LivingAscii {
   private aim = { x: 0, y: 0, on: false, t: 0 };
   private gust = { strength: 0, dx: 0, dy: 0, tx: 0, ty: 0 };
 
+  /** The canvas's own listeners, dropped in destroy(). */
+  private readonly listeners = new AbortController();
+
   constructor(
     host: HTMLElement,
     private readonly speed: () => number,
@@ -304,12 +307,13 @@ export class LivingAscii {
     const canvas = this.surface.canvas;
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: true });
     this.gl = gl ? new LivingGl(gl) : null;
-    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    const { signal } = this.listeners;
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault(), { signal });
     canvas.addEventListener('webglcontextrestored', () => {
       this.gl = gl ? new LivingGl(gl) : null;
       this.dirty = true;
       this.surface.invalidate();
-    });
+    }, { signal });
   }
 
   set(options: Partial<LivingAsciiOptions>): void {
@@ -321,6 +325,7 @@ export class LivingAscii {
     this.unlisten();
     this.gl?.gl.getExtension('WEBGL_lose_context')?.loseContext();
     this.surface.destroy();
+    this.listeners.abort();
   }
 
   /** Tracks the pointer in units (y up) and its motion, which the strands lean along. */

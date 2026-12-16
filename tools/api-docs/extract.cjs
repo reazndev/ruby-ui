@@ -62,6 +62,22 @@ for (const file of files.sort()) {
     }
   });
 }
+// The CDK declares these bindings on the base classes, including aliases such as "interacted".
+const stepperFile = path.resolve(root, '../../../../node_modules/@angular/cdk/types/stepper.d.ts');
+const stepper = ts.createSourceFile(stepperFile, fs.readFileSync(stepperFile, 'utf8'), ts.ScriptTarget.Latest, true);
+for (const cls of stepper.statements.filter(ts.isClassDeclaration)) {
+  const record = out.find((item) => item.ext.split(' ')[1] === cls.name.text);
+  if (!record) continue;
+  const metadata = cls.members.find((m) => ['ɵdir', 'ɵcmp'].includes(m.name?.text)).type.typeArguments;
+  for (const [fn, map] of [['input', metadata[3]], ['output', metadata[4]]]) {
+    for (const entry of map.members) {
+      const name = entry.type.literal?.text ?? entry.type.members.find((m) => m.name.text === 'alias').type.literal.text;
+      const field = cls.members.find((m) => m.name?.text === entry.name.text && m.type);
+      const type = fn === 'output' ? field.type.typeArguments[0] : field.type;
+      record.members.push({ name, fn, type: type.getText(), args: [], doc: '' });
+    }
+  }
+}
 fs.writeFileSync(require('path').join(__dirname, 'api.json'), JSON.stringify({out, aliases, groups}, null, 1));
 // readable dump
 let s = '';

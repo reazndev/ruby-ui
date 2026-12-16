@@ -32,33 +32,37 @@ const sections = (prefix: string): RubyTocItem[] => [
         </div>
       </sc-section>
       <sc-section title="Without subsections">
-        <div class="doc">
-          <ruby-toc [items]="flat" [scrollRoot]="flatRoot" />
-          <article #flatRoot>
-            @for (s of flat; track s.id) {
-              <section>
-                <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
-                <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
-                <p>Every surface is drawn by one shape engine with G2 corners.</p>
-              </section>
-            }
-          </article>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="doc">
+            <ruby-toc [items]="flat" [scrollRoot]="flatRoot" />
+            <article #flatRoot>
+              @for (s of flat; track s.id) {
+                <section>
+                  <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
+                  <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+                  <p>Every surface is drawn by one shape engine with G2 corners.</p>
+                </section>
+              }
+            </article>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Progress">
-        <div class="doc">
-          <ruby-toc look="progress" [items]="progress" [scrollRoot]="progressArticle" />
-          <article #progressArticle>
-            @for (s of progress; track s.id) {
-              <section>
-                <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
-                <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
-                <p>Every surface is drawn by one shape engine with G2 corners.</p>
-              </section>
-            }
-          </article>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="doc">
+            <ruby-toc look="progress" [items]="progress" [scrollRoot]="progressArticle" />
+            <article #progressArticle>
+              @for (s of progress; track s.id) {
+                <section>
+                  <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
+                  <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+                  <p>Every surface is drawn by one shape engine with G2 corners.</p>
+                </section>
+              }
+            </article>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

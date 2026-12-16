@@ -4,7 +4,6 @@ import {
   RubyBlockLayout,
   RubyCtaBand,
   RubyCtaLook,
-  RubyLogoStrip,
   RubyPricing,
   RubyPricingPeriod,
   RubyProjectGrid,
@@ -12,7 +11,7 @@ import {
   RubySiteFooter,
 } from '@reazndev/ruby-ui/blocks';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
-import { FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
+import { FOOTER, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -37,46 +36,6 @@ function layouts(set: (layout: RubyBlockLayout) => void, first: RubyBlockLayout 
   styles: ':host { align-self: start; }',
 })
 export class HeroPreview {
-  constructor() {
-    fitWidth(1040, 0.5);
-  }
-}
-
-/** The miniature scrolls independently of the gallery. */
-@Component({
-  selector: 'sc-landing-preview',
-  imports: [ScHeroDemo, RubyLogoStrip, RubyPricing, RubyCtaBand, RubySiteFooter, RubyButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="page">
-      <sc-hero-demo />
-      <ruby-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
-      <ruby-pricing eyebrow="Pricing" heading="Pick a plan" [tiers]="tiers" />
-      <ruby-cta-band heading="Start building today" lede="Free while you try it.">
-        <button
-          rubyButton
-          variant="primary"
-          size="lg"
-          [iconEnd]="arrow">Get started</button>
-      </ruby-cta-band>
-      <ruby-site-footer [columns]="footer" note="© 2026 Ruby Labs" />
-    </div>
-  `,
-  styles: `
-    :host { align-self: stretch; min-height: 0; overflow-y: auto; }
-    .page {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 72px;
-    }
-  `,
-})
-export class LandingPreview {
-  protected readonly logos = LOGOS;
-  protected readonly tiers = TIERS;
-  protected readonly footer = FOOTER;
-  protected readonly arrow = rubyArrowRight;
   constructor() {
     fitWidth(1040, 0.5);
   }

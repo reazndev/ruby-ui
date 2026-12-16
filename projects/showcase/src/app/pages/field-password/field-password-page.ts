@@ -21,49 +21,55 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
       </sc-section>
 
       <sc-section title="Disabled">
-        <ruby-form-field class="col">
-          <label rubyLabel>Password</label>
-          <ruby-field rubyPassword>
-            <input
-              rubyPasswordInput
-              type="password"
-              value="Ruby2026"
-              disabled />
-            <button rubyPasswordToggle></button>
-          </ruby-field>
-        </ruby-form-field>
+        <ng-container *rubyLazy>
+          <ruby-form-field class="col">
+            <label rubyLabel>Password</label>
+            <ruby-field rubyPassword>
+              <input
+                rubyPasswordInput
+                type="password"
+                value="Ruby2026"
+                disabled />
+              <button rubyPasswordToggle></button>
+            </ruby-field>
+          </ruby-form-field>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Strength meter">
-        <ruby-form-field class="col">
-          <label rubyLabel>New password</label>
-          <ruby-field rubyPassword>
-            <input
-              rubyPasswordInput
-              type="password"
-              autocomplete="new-password"
-              placeholder="12 characters or more"
-              [value]="example()"
-              (input)="example.set($any($event.target).value)" />
-            <button rubyPasswordToggle></button>
-          </ruby-field>
-          <ruby-password-strength [value]="example()" />
-        </ruby-form-field>
+        <ng-container *rubyLazy>
+          <ruby-form-field class="col">
+            <label rubyLabel>New password</label>
+            <ruby-field rubyPassword>
+              <input
+                rubyPasswordInput
+                type="password"
+                autocomplete="new-password"
+                placeholder="12 characters or more"
+                [value]="example()"
+                (input)="example.set($any($event.target).value)" />
+              <button rubyPasswordToggle></button>
+            </ruby-field>
+            <ruby-password-strength [value]="example()" />
+          </ruby-form-field>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Strength">
-        <div class="states">
-          @for (s of samples; track s) {
-            <div class="state">
-              <span class="cap">{{ s }}</span>
-              <ruby-password-strength [value]="s" />
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            @for (s of samples; track s) {
+              <div class="state">
+                <span class="cap">{{ s }}</span>
+                <ruby-password-strength [value]="s" />
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ minLength: minLength(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Minimum length <ruby-select
             [options]="lengthOptions"
             [value]="minLength()"
@@ -71,21 +77,23 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             aria-label="Minimum length" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-form-field class="col">
-          <label rubyLabel>New password</label>
-          <ruby-field rubyPassword>
-            <input
-              rubyPasswordInput
-              type="password"
-              autocomplete="new-password"
-              [value]="pw()"
-              [disabled]="disabled()"
-              (input)="pw.set($any($event.target).value)"
-            />
-            <button rubyPasswordToggle></button>
-          </ruby-field>
-          <ruby-password-strength [value]="pw()" [minLength]="minLength()" />
-        </ruby-form-field>
+        <ng-container *rubyLazy>
+          <ruby-form-field class="col">
+            <label rubyLabel>New password</label>
+            <ruby-field rubyPassword>
+              <input
+                rubyPasswordInput
+                type="password"
+                autocomplete="new-password"
+                [value]="pw()"
+                [disabled]="disabled()"
+                (input)="pw.set($any($event.target).value)"
+              />
+              <button rubyPasswordToggle></button>
+            </ruby-field>
+            <ruby-password-strength [value]="pw()" [minLength]="minLength()" />
+          </ruby-form-field>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

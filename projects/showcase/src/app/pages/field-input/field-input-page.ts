@@ -122,51 +122,55 @@ interface InputState {
       }
 
       <sc-section title="Trailing slot">
-        <div class="states">
-          <ruby-field>
-            <input
-              rubyInput
-              value="72"
-              aria-label="Weight"
-              inputmode="decimal" />
-            <span class="unit">kg</span>
-          </ruby-field>
-          <ruby-field>
-            <input rubyInput placeholder="Jump to…" aria-label="Jump to" />
-            <ruby-kbd keys="mod+j" />
-          </ruby-field>
-          <ruby-field>
-            <ruby-icon [icon]="rubyLink" />
-            <input
-              rubyInput
-              value="ruby.design/s/k3f9"
-              aria-label="Share link"
-              readonly />
-            <button
-              rubyIconButton
-              size="sm"
-              round
-              [icon]="rubyCopy"
-              aria-label="Copy link"></button>
-          </ruby-field>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            <ruby-field>
+              <input
+                rubyInput
+                value="72"
+                aria-label="Weight"
+                inputmode="decimal" />
+              <span class="unit">kg</span>
+            </ruby-field>
+            <ruby-field>
+              <input rubyInput placeholder="Jump to…" aria-label="Jump to" />
+              <ruby-kbd keys="mod+j" />
+            </ruby-field>
+            <ruby-field>
+              <ruby-icon [icon]="rubyLink" />
+              <input
+                rubyInput
+                value="ruby.design/s/k3f9"
+                aria-label="Share link"
+                readonly />
+              <button
+                rubyIconButton
+                size="sm"
+                round
+                [icon]="rubyCopy"
+                aria-label="Copy link"></button>
+            </ruby-field>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-form-field class="col">
-          <label rubyLabel>Email</label>
-          <ruby-field>
-            <ruby-icon [icon]="rubyMail" />
-            <input
-              rubyInput
-              type="email"
-              placeholder="you@company.com"
-              [disabled]="disabled()" />
-          </ruby-field>
-        </ruby-form-field>
+        <ng-container *rubyLazy>
+          <ruby-form-field class="col">
+            <label rubyLabel>Email</label>
+            <ruby-field>
+              <ruby-icon [icon]="rubyMail" />
+              <input
+                rubyInput
+                type="email"
+                placeholder="you@company.com"
+                [disabled]="disabled()" />
+            </ruby-field>
+          </ruby-form-field>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

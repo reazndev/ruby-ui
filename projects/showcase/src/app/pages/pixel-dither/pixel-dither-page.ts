@@ -20,10 +20,10 @@ const PALETTES = [
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyDither>
               <img
-                [src]="demo.ring"
-                alt="A ring around a red sphere"
-                width="800"
-                height="800" />
+                [src]="demo.peak"
+                alt="Snow peak at dusk"
+                width="720"
+                height="900" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -37,8 +37,8 @@ const PALETTES = [
               [palette]="threeTone"
               #bayer="rubyDither">
               <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
                 width="960"
                 height="640" />
             </figure>
@@ -56,107 +56,117 @@ const PALETTES = [
       </sc-versions>
 
       <sc-section title="Blue-noise video">
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            rubyDither="blue-noise"
-            trigger="none"
-            [palette]="twoTone">
-            <video
-              [src]="demo.loop"
-              autoplay
-              [muted]="true"
-              loop
-              playsinline
-              aria-label="Drifting light blobs"></video>
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              rubyDither="blue-noise"
+              trigger="none"
+              [palette]="twoTone">
+              <video
+                [src]="demo.loop"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-label="Drifting light blobs"></video>
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Algorithms">
-        <div class="px-grid algorithms">
-          @for (a of algorithms; track a) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" [rubyDither]="a" trigger="none">
-              <img
-                [src]="demo.dunes"
-                alt=""
-                width="960"
-                height="640" />
-            </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ a }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid algorithms">
+            @for (a of algorithms; track a) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+              <figure class="px-media" [rubyDither]="a" trigger="none">
+                <img
+                  [src]="demo.valley"
+                  alt=""
+                  width="960"
+                  height="640" />
+              </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ a }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Palettes">
-        <div class="px-grid">
-          @for (p of palettes; track p.label) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyDither
-                  trigger="none"
-                  [palette]="p.value">
-                  <img
-                    [src]="demo.orbs"
-                    alt=""
-                    width="960"
-                    height="640" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ p.label }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (p of palettes; track p.label) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyDither
+                    trigger="none"
+                    [palette]="p.value">
+                    <img
+                      [src]="demo.lake"
+                      alt=""
+                      width="960"
+                      height="640" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ p.label }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Pixel sizes">
-        <div class="px-grid">
-          @for (size of pixelSizes; track size) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyDither
-                  trigger="none"
-                  [pixel]="size">
-                  <img
-                    [src]="demo.orbs"
-                    alt=""
-                    width="960"
-                    height="640" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ size }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (size of pixelSizes; track size) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyDither
+                    trigger="none"
+                    [pixel]="size">
+                    <img
+                      [src]="demo.lake"
+                      alt=""
+                      width="960"
+                      height="640" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ size }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="On scroll">
-        <ruby-aspect-frame ratio="16/7">
-            <figure
-              class="px-media"
-              rubyDither="bayer8"
-              trigger="scroll"
-              pixel="3"
-              [palette]="threeTone">
-              <img
-                [src]="demo.dunes"
-                alt="Dunes under a low sun"
-                width="960"
-                height="640" />
-            </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="16/7">
+              <figure
+                class="px-media"
+                rubyDither="bayer8"
+                trigger="scroll"
+                pixel="3"
+                [palette]="threeTone">
+                <img
+                  [src]="demo.valley"
+                  alt="Valley in evening light"
+                  width="960"
+                  height="640" />
+              </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ trigger: trigger(), pixel: pixel() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Trigger <ruby-select
             [options]="triggerOptions"
             [value]="trigger()"
@@ -168,19 +178,21 @@ const PALETTES = [
             (valueChange)="pixel.set($event ?? '2')"
             aria-label="Pixel" /></label>
         </div>
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            rubyDither
-            [trigger]="trigger()"
-            [pixel]="pixel()">
-            <img
-              [src]="demo.orbs"
-              alt="Three spheres on a floor"
-              width="960"
-              height="640" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              rubyDither
+              [trigger]="trigger()"
+              [pixel]="pixel()">
+              <img
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
+                width="960"
+                height="640" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

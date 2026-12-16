@@ -9,7 +9,7 @@ describe('Showcase catalog', () => {
     ['How can I choose a date?', 'Date picker'],
     ['modal', 'Dialog'],
     ['searchable dropdown', 'Combobox'],
-    ['preferences', 'Settings'],
+    ['preferences', 'Settings section'],
     ['notifications', 'Toast'],
     ['profile picture', 'Avatar'],
     ['Logos and quotes', 'Marquee'],

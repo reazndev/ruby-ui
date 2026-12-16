@@ -22,39 +22,45 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
 
       <sc-section title="Icon only">
-        <div class="inline-stage">
-          <button
-            rubyFab
-            class="static-fab"
-            [icon]="plus"
-            aria-label="New"></button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="inline-stage">
+            <button
+              rubyFab
+              class="static-fab"
+              [icon]="plus"
+              aria-label="New"></button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
-        <div class="inline-stage">
-          <button
-            rubyFab
-            class="static-fab"
-            [icon]="pencil"
-            disabled>Compose</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="inline-stage">
+            <button
+              rubyFab
+              class="static-fab"
+              [icon]="pencil"
+              disabled>Compose</button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ tucked: tucked(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="tucked">Tucked</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="inline-stage" #stage>
-          <button
-            rubyFab
-            class="static-fab"
-            [icon]="pencil"
-            [scrollTarget]="stage"
-            [(tucked)]="tucked"
-            [disabled]="disabled()">Compose</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="inline-stage" #stage>
+            <button
+              rubyFab
+              class="static-fab"
+              [icon]="pencil"
+              [scrollTarget]="stage"
+              [(tucked)]="tucked"
+              [disabled]="disabled()">Compose</button>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

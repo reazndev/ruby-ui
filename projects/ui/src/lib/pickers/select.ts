@@ -88,11 +88,15 @@ export type RubySelectLook = 'field' | 'quiet';
     class: 'ruby-select ruby-interactive',
     'data-layer': '-1',
     '[attr.data-look]': 'look()',
+    '[attr.data-labelled]': 'label() ? "" : null',
     '[attr.aria-disabled]': 'state.disabled() || null',
     '[attr.data-ruby-open]': 'state.open() ? "" : null',
     '(keydown)': 'type($event)',
   },
   template: `
+    @if (label(); as l) {
+      <span class="ruby-select-label">{{ l }}</span>
+    }
     @if (selected(); as o) {
       @if (o.icon; as icon) {
         <ruby-icon class="ruby-select-icon" [icon]="icon" />
@@ -103,7 +107,7 @@ export type RubySelectLook = 'field' | 'quiet';
     }
     <ruby-icon class="ruby-select-chevron" [icon]="chevrons" />
 
-    <div *ngpSelectPortal ngpSelectDropdown [rubyPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
+    <div *ngpSelectPortal ngpSelectDropdown (focusout)="leaveDropdown($event)" [rubyPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
       <div class="ruby-float-surface ruby-pick-surface" [rubyShape]="cup" rubyLayer="-2">
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
@@ -160,6 +164,8 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   readonly placement = input<RubyPickPlacement>('bottom-start');
   readonly openChange = output<boolean>();
   readonly look = input<RubySelectLook>('field');
+  /** A quiet name at the start of the field, with the value after it, for a select without a label above it. */
+  readonly label = input<string>();
   readonly placeholder = input(this.t.selectPlaceholder);
   /** A filter field on top of the list. */
   readonly search = input(false, { transform: booleanAttribute });
@@ -202,6 +208,16 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
       if (wasOpen && !open) untracked(() => this.query.set(''));
       wasOpen = open;
     });
+  }
+
+  protected leaveDropdown(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (next && !this.host.contains(next)) super.focusLeft(event);
+  }
+
+  protected override focusLeft(event: FocusEvent): void {
+    if (this.state.dropdown()?.elementRef.nativeElement.contains(event.relatedTarget as Node | null)) return;
+    super.focusLeft(event);
   }
 
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);

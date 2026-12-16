@@ -26,6 +26,7 @@
 // Vertical swaps stay inside the line and fade at its edges.
 .ruby-content-swap[data-axis='y'] {
   overflow-y: clip;
+  // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
   mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
 
@@ -76,6 +77,7 @@
 
 // Soft top and bottom edges, so digits fade as they roll out of the window.
 .ruby-num-dg {
+  // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
   mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
 
@@ -88,6 +90,14 @@
 
 .ruby-num-ch {
   white-space: pre;
+}
+
+// Centred: trim each window's text above the cap line, then pad it down by half the spare height,
+// so the capitals sit mid-window whatever ascent and descent the font reports.
+.ruby-sliding-number[data-centered] :is(.ruby-num-strip, .ruby-num-ch) {
+  box-sizing: border-box;
+  text-box: trim-start cap alphabetic;
+  padding-top: calc((var(--ruby-num-h) - 1cap) / 2);
 }
 
 .ruby-num-fx {
@@ -268,12 +278,11 @@
   animation-timing-function: var(--ease-spring);
 }
 
-// Blur goes on the images, not on the image pair: Chrome stops showing the images' fade when
-// their pair has an SVG filter.
+// Each travelling element gets its own blur rule on its images, not on the image pair: Chrome stops
+// showing the images' fade when their pair has an SVG filter.
 :root[data-ruby-vt]::view-transition-old(*),
 :root[data-ruby-vt]::view-transition-new(*) {
   animation-timing-function: var(--ease-out);
-  filter: var(--ruby-vt-morph-blur, none);
 }
 
 // The old image is stretched to the new box, so it hands over early.
@@ -324,6 +333,28 @@
   }
 }
 
+// Morph (rubyRouteTransition="morph"): old and new images fade over the same time with the same
+// curve, so their opacities always add up to one and whatever stays put never dims.
+:root[data-ruby-vt][data-ruby-vt-morph]::view-transition-old(*) {
+  animation-duration: var(--t-morph);
+}
+
+// A card that changes shape (a list row into a grid tile) would scale its snapshot by width, so
+// text grows and spills out of the box. Content keeps its real size instead, pinned top-left where
+// reading starts, and the box reshapes around it.
+:root[data-ruby-vt][data-ruby-vt-morph]::view-transition-old(*),
+:root[data-ruby-vt][data-ruby-vt-morph]::view-transition-new(*) {
+  height: 100%;
+  object-fit: none;
+  overflow: clip;
+  object-position: left top;
+}
+
+:root[data-ruby-vt][data-ruby-vt-morph]::view-transition-old(ruby-route),
+:root[data-ruby-vt][data-ruby-vt-morph]::view-transition-new(ruby-route) {
+  animation-duration: var(--t-morph);
+}
+
 // The page itself never travels, so it never blurs.
 :root[data-ruby-vt]::view-transition-old(root),
 :root[data-ruby-vt]::view-transition-new(root) {
@@ -340,7 +371,10 @@
   animation: none;
 }
 
-// Without a region the whole page cross-fades, over the move duration.
-:root[data-ruby-vt]::view-transition-group(root) {
+// Without a region the whole page cross-fades, over the move duration. Old and new fade over the
+// same time, so their opacities add up to one and the parts that did not change never dim.
+:root[data-ruby-vt]::view-transition-group(root),
+:root[data-ruby-vt]:not([data-ruby-vt-region])::view-transition-old(root),
+:root[data-ruby-vt]:not([data-ruby-vt-region])::view-transition-new(root) {
   animation-duration: var(--t-move);
 }

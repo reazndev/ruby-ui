@@ -19,41 +19,47 @@ import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
       </sc-section>
 
       <sc-section title="Disabled">
-        <div rubyCollapsible class="demo" disabled>
-          <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
-          <ruby-collapsible-content>
-            <p class="m body">Retries, timeouts and the region used for new deploys.</p>
-          </ruby-collapsible-content>
-        </div>
+        <ng-container *rubyLazy>
+          <div rubyCollapsible class="demo" disabled>
+            <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+            <ruby-collapsible-content>
+              <p class="m body">Retries, timeouts and the region used for new deploys.</p>
+            </ruby-collapsible-content>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Long content">
-        <div rubyCollapsible class="demo">
-          <button rubyCollapsibleTrigger>Release notes <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
-          <ruby-collapsible-content>
-            <p class="m body">
-              The shape engine now draws every corner in one pass. Accordions share one easing curve per item, avatar
-              stacks fan without dead zones, and skeletons take the size of the content they stand in for.
-            </p>
-          </ruby-collapsible-content>
-        </div>
+        <ng-container *rubyLazy>
+          <div rubyCollapsible class="demo">
+            <button rubyCollapsibleTrigger>Release notes <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+            <ruby-collapsible-content>
+              <p class="m body">
+                The shape engine now draws every corner in one pass. Accordions share one easing curve per item, avatar
+                stacks fan without dead zones, and skeletons take the size of the content they stand in for.
+              </p>
+            </ruby-collapsible-content>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ open: open(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <ruby-switch [(checked)]="open">Open</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div
-          rubyCollapsible
-          class="demo"
-          [(open)]="open"
-          [disabled]="disabled()">
-          <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
-          <ruby-collapsible-content>
-            <p class="m body">Retries, timeouts and the region used for new deploys.</p>
-          </ruby-collapsible-content>
-        </div>
+        <ng-container *rubyLazy>
+          <div
+            rubyCollapsible
+            class="demo"
+            [(open)]="open"
+            [disabled]="disabled()">
+            <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+            <ruby-collapsible-content>
+              <p class="m body">Retries, timeouts and the region used for new deploys.</p>
+            </ruby-collapsible-content>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

@@ -6,7 +6,7 @@ import { TEAM } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 
-const PHOTOS: Record<number, string> = { 1: 'demo/pixel-orbs.jpg', 3: 'demo/pixel-dunes.jpg' };
+const PHOTOS: Record<number, string> = { 1: 'media/hills-after.jpg', 3: 'media/wide-1.jpg' };
 const CREW: RubyAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));
 const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'online'];
 
@@ -35,32 +35,40 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
       </sc-section>
 
       <sc-section title="Sizes">
-        @for (s of sizes; track s) {
-          <ruby-avatar [name]="people[2].name" status="online" [size]="s" />
-        }
+        <ng-container *rubyLazy>
+          @for (s of sizes; track s) {
+            <ruby-avatar [name]="people[2].name" status="online" [size]="s" />
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Group: hover or tab in to fan out">
-        <div class="groups">
-          <ruby-avatar-group [people]="crew.slice(0, 5)" [total]="13" [size]="40" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="groups">
+            <ruby-avatar-group [people]="crew.slice(0, 5)" [total]="13" [size]="40" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Group without a count">
-        <div class="groups">
-          <ruby-avatar-group [people]="crew.slice(0, 5)" [size]="40" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="groups">
+            <ruby-avatar-group [people]="crew.slice(0, 5)" [size]="40" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Group sizes">
-        <div class="groups">
-          <ruby-avatar-group [people]="crew.slice(0, 2)" [size]="32" />
-          <ruby-avatar-group [people]="crew" [total]="40" [size]="28" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="groups">
+            <ruby-avatar-group [people]="crew.slice(0, 2)" [size]="32" />
+            <ruby-avatar-group [people]="crew" [total]="40" [size]="28" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ size: size(), shape: shape() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Size <ruby-select
             [options]="sizeOptions"
             [value]="size()"
@@ -72,7 +80,9 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
             (valueChange)="shape.set($event ?? 'circle')"
             aria-label="Shape" /></label>
         </div>
-        <ruby-avatar name="Toni Ruby" [size]="size()" [shape]="shape()" />
+        <ng-container *rubyLazy>
+          <ruby-avatar name="Toni Ruby" [size]="size()" [shape]="shape()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

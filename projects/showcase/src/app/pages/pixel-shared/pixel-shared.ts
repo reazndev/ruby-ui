@@ -19,13 +19,13 @@ export const PIXEL_IMPORTS = [
   TWEAK_IMPORTS,
 ] as const;
 
-/** Demo media, generated for the showcase (see docs/research/pixel-effects.md). The grass is from living-ascii (MIT). */
+/** Demo media: Unsplash photos (see docs/research/demo-photos.md) and a zoom loop made from `media/wide-1.jpg`. The grass is from living-ascii (MIT). */
 export const DEMO = {
-  orbs: 'demo/pixel-orbs.jpg',
-  ring: 'demo/pixel-ring.jpg',
-  dunes: 'demo/pixel-dunes.jpg',
+  lake: 'media/lake-after.jpg',
+  peak: 'sig/cover-3.jpg',
+  valley: 'media/hills-after.jpg',
   grass: 'demo/pixel-grass.jpg',
-  loop: 'demo/pixel-loop.webm',
+  loop: 'media/fog-loop.webm',
 } as const;
 
 /** What a Tweak section runs its effect on. */

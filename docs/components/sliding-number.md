@@ -36,7 +36,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true` |
+| `ruby-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true`<br>`centered: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -48,6 +48,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 | `direction` | Forces the roll: 1 up, -1 down, 0 jump with no roll. Unset follows the value. |
 | `max` | The largest value. Caps the leading digit so minutes (max 59) roll 5 to 0 in one step. |
 | `announce` | Polite screen reader announcement on each change. Default true. |
+| `centered` | Centres the digits' capitals in their window, for a number alone in a pill or box: a badge, a count chip, a readout. Leave it off when the number lines up with text beside it. Default false. |
 
 ## Patterns
 

@@ -1,5 +1,6 @@
 import { RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
+import { cancelAnimations } from '../foundations/dom';
 
 /** The old content of a slot, cloned and measured right before the slot changes. */
 export interface SwapSnapshot {
@@ -55,7 +56,7 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
   host.append(ghost);
 
   // Measure the new width with the running tween gone, or it reads the tween's current width.
-  host.getAnimations().forEach((a) => a.cancel());
+  cancelAnimations(host);
   const hostWidth = host.getBoundingClientRect().width;
   if (Math.abs(hostWidth - snap.hostWidth) > 0.5) {
     host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RUBY_EASE.io });
@@ -73,7 +74,7 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
   ghost
     .animate([leaving, away], { duration: duration * 0.75, easing, fill: 'forwards' })
     .finished.then(() => ghost.remove(), () => ghost.remove());
-  body.getAnimations().forEach((a) => a.cancel());
+  cancelAnimations(body);
   body.animate([hidden, shown], { duration, easing });
   if (dir) {
     motionBlur(ghost, duration * 0.75, 1.2, axis);

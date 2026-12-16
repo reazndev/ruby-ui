@@ -61,7 +61,7 @@ import { RubyAscii } from '@reazndev/ruby-ui/pixel';
 ```html
 <!-- One ink color, no pointer ripple, scramble in on view -->
 <figure rubyAscii trigger="view" color="--fg" cell="10" [pointer]="false" #ascii="rubyAscii" class="fill">
-  <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
+  <img src="valley.jpg" alt="Valley in evening light" width="960" height="640" />
 </figure>
 <button rubyIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="ascii.replay()"></button>
 

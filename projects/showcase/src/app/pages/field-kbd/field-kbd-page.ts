@@ -20,11 +20,13 @@ import { SC_KIT } from '../../kit/kit';
       }
 
       <sc-section title="Inline in text">
-        <p class="prose">Press <ruby-kbd keys="mod+k" /> to search, or <ruby-kbd keys="shift+enter" /> for a new line without sending.</p>
+        <ng-container *rubyLazy>
+          <p class="prose">Press <ruby-kbd keys="mod+k" /> to search, or <ruby-kbd keys="shift+enter" /> for a new line without sending.</p>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ keys: keys(), platform: platform() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Keys
             <ruby-field class="keys-field">
             <input
@@ -40,7 +42,9 @@ import { SC_KIT } from '../../kit/kit';
             (valueChange)="platform.set($event ?? 'auto')"
             aria-label="Platform" /></label>
         </div>
-        <ruby-kbd [keys]="keys()" [platform]="platform()" />
+        <ng-container *rubyLazy>
+          <ruby-kbd [keys]="keys()" [platform]="platform()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

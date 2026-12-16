@@ -23,22 +23,28 @@ import {
 } from 'ng-primitives/accordion';
 import { RubyHoverZone } from '../foundations/interactions/hover-zone';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
+import { RubySpring } from '../foundations/motion/spring';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { groupShape } from '../foundations/shape/joins';
 import { rectShape } from '../foundations/shape/kinds';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
-import { rubyChevronDown, rubyMinus } from '../icons/icons';
+import { rubyChevronDown } from '../icons/icons';
 
 /**
  * - `stack`: −1 cards. The open item breaks away with a gap; closed runs fuse into one card. Default.
  * - `tray`: a −1 well of flat rows. The open item sinks into a deeper card inside the well.
- * - `compact`: dense settings rows with a tighter split; the chevron morphs to a minus.
  */
-export type RubyAccordionLook = 'stack' | 'tray' | 'compact';
+export type RubyAccordionLook = 'stack' | 'tray';
+
+/**
+ * - `start`: the body starts at the row's left edge, under the icon when there is one. Default.
+ * - `title`: the body lines up with the title text, indented past the icon.
+ */
+export type RubyAccordionBodyAlign = 'start' | 'title';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -77,7 +83,7 @@ function splitShare(a: number, b: number): number {
     },
   ],
   providers: [provideAccordionConfig({ collapsible: true })],
-  host: { class: 'ruby-accordion', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-accordion', '[attr.data-look]': 'look()', '[attr.data-body-align]': 'bodyAlign()' },
   template: `
     <div
       #stack
@@ -93,6 +99,8 @@ function splitShare(a: number, b: number): number {
 })
 export class RubyAccordion {
   readonly look = input<RubyAccordionLook>('stack');
+  /** Where the body text starts: the row's left edge, or in line with the title. */
+  readonly bodyAlign = input<RubyAccordionBodyAlign>('start');
 
   protected readonly group = groupShape;
   protected readonly rect = rectShape;
@@ -168,11 +176,7 @@ export class RubyAccordion {
           <ruby-icon class="ruby-accordion-lead" [icon]="icon" />
         }
         <span class="ruby-accordion-title">{{ title() }}</span>
-        <ruby-icon
-          #chevron
-          class="ruby-accordion-chevron"
-          [icon]="look() === 'compact' && open() ? minus : down"
-          morph="spring" />
+        <ruby-icon #chevron class="ruby-accordion-chevron" [icon]="down" />
       </button>
     </div>
     <div #content class="ruby-accordion-content" ngpAccordionContent>
@@ -191,32 +195,28 @@ export class RubyAccordionItem {
   private readonly state = injectAccordionItemState();
   readonly open = computed(() => this.state().open());
   /** 0 closed, 1 open. */
-  readonly spring = new RubySpring(0, RUBY_BOUNCE.bouncy);
+  readonly spring = new RubySpring(0);
   /** The sunken card behind the open item in the tray look (selection is never raised). */
   readonly card = viewChild('card', { read: RubyShape });
   private readonly cardEl = viewChild('card', { read: ElementRef<HTMLElement> });
 
   protected readonly look = this.accordion.look;
   protected readonly down = rubyChevronDown;
-  protected readonly minus = rubyMinus;
   private readonly content = viewChild.required('content', { read: ElementRef<HTMLElement> });
   private readonly body = viewChild.required('body', { read: ElementRef<HTMLElement> });
   private readonly chevronEl = viewChild.required('chevron', { read: ElementRef<HTMLElement> });
-  /** The body's natural height, kept by a ResizeObserver so frames never read layout. */
+  /** The body's natural height, kept by the shared ResizeObserver so frames never read layout. */
   private natural = 0;
+  private readonly measured: RubyMeasure = ([entry]) => {
+    const size = entry?.borderBoxSize?.[0]?.blockSize ?? entry?.contentRect.height;
+    if (size) this.natural = size;
+  };
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const body = this.body().nativeElement;
-      this.natural = body.offsetHeight;
-      const observer = new ResizeObserver(([entry]) => {
-        const size = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
-        if (size) this.natural = size;
-      });
-      observer.observe(body);
-      destroyRef.onDestroy(() => observer.disconnect());
-    });
+    // The first delivery, before the first paint, brings the size the body was born with.
+    let body: HTMLElement | undefined;
+    afterNextRender({ write: () => rubySizes.observe((body = this.body().nativeElement), this.measured) });
+    inject(DestroyRef).onDestroy(() => body && rubySizes.unobserve(body, this.measured));
   }
 
   /** Retargets the spring; returns whether the target changed. */
@@ -234,7 +234,7 @@ export class RubyAccordionItem {
     const body = this.body().nativeElement.style;
     body.opacity = clamp01(p * 1.5 - 0.35).toFixed(3);
     body.filter = shown < 1 ? `blur(${((1 - shown) * 1.2).toFixed(2)}px)` : 'none';
-    if (this.look() !== 'compact') this.chevronEl().nativeElement.style.rotate = `${(p * 180).toFixed(1)}deg`;
+    this.chevronEl().nativeElement.style.rotate = `${(p * 180).toFixed(1)}deg`;
     const card = this.cardEl()?.nativeElement.style;
     if (card) {
       card.opacity = shown.toFixed(3);

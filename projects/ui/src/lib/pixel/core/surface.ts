@@ -7,6 +7,7 @@
  * at Instant (factor 0) it stands still, so drivers draw one static frame.
  */
 import { onThemeChange } from './palette';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { watchVisible } from './visible';
 
 export interface PixelPointer {
@@ -80,11 +81,11 @@ export class PixelSurface {
     // A canvas host is drawn into directly, so it can be the media source of another effect.
     this.canvas = host instanceof HTMLCanvasElement ? host : this.cover(host);
 
-    const resize = new ResizeObserver(() => this.resize());
-    resize.observe(host);
+    const resized: RubyMeasure = () => this.resize();
+    rubySizes.observe(host, resized);
     const doc = host.ownerDocument;
     this.cleanups.push(
-      () => resize.disconnect(),
+      () => rubySizes.unobserve(host, resized),
       // No margin to start early: the canvas keeps its last frame, so it scrolls in already drawn.
       watchVisible(host, (visible) => {
         this.visible = visible;

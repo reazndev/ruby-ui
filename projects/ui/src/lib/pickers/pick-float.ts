@@ -1,10 +1,12 @@
-import { DestroyRef, Directive, ElementRef, afterRenderEffect, contentChild, inject, input } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterRenderEffect, contentChild, effect, inject, input } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 import { layoutSize } from '../foundations/shape/box';
 import { RubyShape } from '../foundations/shape/shape';
 import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { restingOffset } from '../overlays/float';
+import { cancelAnimations } from '../foundations/dom';
 
 /**
  * The floating-ui offset of a pick panel: its near edge sits on the trigger's centre line, so the
@@ -52,16 +54,18 @@ export class RubyPickFloat {
 
   constructor() {
     const overlay = this.overlay;
+    // A joined panel can flip above or below its field. Shifting it sideways to fit the
+    // visual viewport would detach the cut-out when the user pans while zoomed in.
+    overlay.updateConfig({ shift: false });
 
-    // The cut follows the trigger's size at rest: a push scales it, a multi-select field grows.
-    afterRenderEffect((onCleanup) => {
+    // Reserve the cut before the overlay measures its first position. A chip field can grow later.
+    effect((onCleanup) => {
       const trigger = this.trigger();
       if (!trigger) return;
-      const tuck = () => this.tuck(trigger);
-      tuck();
-      const observer = new ResizeObserver(tuck);
-      observer.observe(trigger);
-      onCleanup(() => observer.disconnect());
+      const tuck: RubyMeasure = () => this.tuck(trigger);
+      tuck([]);
+      rubySizes.observe(trigger, tuck);
+      onCleanup(() => rubySizes.unobserve(trigger, tuck));
     });
 
     let shown = false;
@@ -127,7 +131,7 @@ export class RubyPickFloat {
   }
 
   private stop(): void {
-    this.running.splice(0).forEach((a) => a.cancel());
+    cancelAnimations(this.running.splice(0));
     cancelAnimationFrame(this.frame);
     this.host.style.height = '';
     this.host.removeAttribute('data-ruby-sliding');
@@ -143,8 +147,10 @@ export class RubyPickFloat {
     if (!surface || !duration || Math.abs(to - from) < 0.5) return;
     this.host.style.height = `${Math.max(from, to)}px`;
     this.host.setAttribute('data-ruby-sliding', '');
-    const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.out, fill: 'forwards' });
+    const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.out, fill: 'both' });
     this.running.push(grow);
+    // The frame timestamp can predate the portal mount. Count only time spent revealing the list.
+    if (to > from) grow.startTime = performance.now();
     this.ride(surface, duration);
     grow.finished.then(
       () => {

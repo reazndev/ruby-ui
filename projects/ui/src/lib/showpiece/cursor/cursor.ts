@@ -13,8 +13,9 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
-import { g2Rect } from './g2';
+import { listen } from '../../foundations/dom';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { cursorOutline } from './g2';
 
 type CursorState = 'idle' | 'hover' | 'label' | 'caret';
 
@@ -66,13 +67,19 @@ export class RubyCursor {
   private readonly appRef = inject(ApplicationRef);
   private readonly injector = inject(EnvironmentInjector);
 
-  private layer?: { host: HTMLElement; shape: SVGPathElement; label: HTMLElement; destroy: () => void };
-  private readonly x = new RubySpring(0, RUBY_BOUNCE.calm);
-  private readonly y = new RubySpring(0, RUBY_BOUNCE.calm);
-  private readonly w = new RubySpring(0, RUBY_BOUNCE.bouncy);
-  private readonly h = new RubySpring(0, RUBY_BOUNCE.bouncy);
-  private readonly r = new RubySpring(0, RUBY_BOUNCE.calm);
-  private readonly scale = new RubySpring(1, RUBY_BOUNCE.bouncy);
+  private layer?: {
+    host: HTMLElement;
+    shape: SVGPathElement;
+    outline: ReturnType<typeof cursorOutline>;
+    label: HTMLElement;
+    destroy: () => void;
+  };
+  private readonly x = new RubySpring(0);
+  private readonly y = new RubySpring(0);
+  private readonly w = new RubySpring(0);
+  private readonly h = new RubySpring(0);
+  private readonly r = new RubySpring(0);
+  private readonly scale = new RubySpring(1);
 
   private visible = false;
   private px = 0;
@@ -86,7 +93,7 @@ export class RubyCursor {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const on = <K extends keyof HTMLElementEventMap>(name: K, fn: (e: HTMLElementEventMap[K]) => void) =>
-        this.region.addEventListener(name, fn as EventListener, { passive: true });
+        listen(this.region, name, fn, { passive: true, destroyRef });
       on('pointerenter', (e) => this.enter(e));
       on('pointermove', (e) => this.move(e));
       on('pointerleave', () => this.hide());
@@ -225,7 +232,7 @@ export class RubyCursor {
     const x = this.x.at(now);
     const y = this.y.at(now);
     const scale = this.scale.at(now);
-    layer.shape.setAttribute('d', g2Rect(this.w.at(now), this.h.at(now), this.r.at(now)));
+    layer.outline(this.w.at(now), this.h.at(now), this.r.at(now));
     layer.shape.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(3)})`);
     layer.label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${scale})`;
     const springs = [this.x, this.y, this.w, this.h, this.r, this.scale];
@@ -239,9 +246,11 @@ export class RubyCursor {
     const host = ref.location.nativeElement as HTMLElement;
     host.dataset['state'] = 'idle';
     this.doc.body.append(host);
+    const shape = host.querySelector<SVGPathElement>('.ruby-cursor-shape')!;
     this.layer = {
       host,
-      shape: host.querySelector('.ruby-cursor-shape')!,
+      shape,
+      outline: cursorOutline(shape),
       label: host.querySelector('.ruby-cursor-label')!,
       destroy: () => {
         this.appRef.detachView(ref.hostView);

@@ -16,22 +16,28 @@ import { trackSteps } from './step-track-data';
         </div>
       </sc-section>
       <sc-section title="In progress">
-        <div class="demo setup">
-          <div class="row between"><span class="m">Set up your workspace</span><span class="s">2 of 4</span></div>
-          <ruby-step-track [steps]="halfway" aria-label="Setup steps" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="demo setup">
+            <div class="row between"><span class="m">Set up your workspace</span><span class="s">2 of 4</span></div>
+            <ruby-step-track [steps]="halfway" aria-label="Setup steps" />
+          </div>
+        </ng-container>
       </sc-section>
       <sc-section title="Almost done">
-        <div class="demo setup">
-          <div class="row between"><span class="m">Set up your workspace</span><span class="s">4 of 4</span></div>
-          <ruby-step-track [steps]="last" aria-label="Setup steps" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="demo setup">
+            <div class="row between"><span class="m">Set up your workspace</span><span class="s">4 of 4</span></div>
+            <ruby-step-track [steps]="last" aria-label="Setup steps" />
+          </div>
+        </ng-container>
       </sc-section>
       <sc-section title="Complete">
-        <div class="demo setup">
-          <div class="row between"><span class="m">Set up your workspace</span><span class="s">4 of 4</span></div>
-          <ruby-step-track [steps]="complete" aria-label="Setup steps" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="demo setup">
+            <div class="row between"><span class="m">Set up your workspace</span><span class="s">4 of 4</span></div>
+            <ruby-step-track [steps]="complete" aria-label="Setup steps" />
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

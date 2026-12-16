@@ -18,91 +18,105 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       </sc-section>
 
       <sc-section title="Logo strip, aside">
-        <ruby-logo-strip
-          class="wide"
-          eyebrow="Trusted by teams at"
-          layout="aside"
-          align="start"
-          [logos]="logos" />
+        <ng-container *rubyLazy>
+          <ruby-logo-strip
+            class="wide"
+            eyebrow="Trusted by teams at"
+            layout="aside"
+            align="start"
+            [logos]="logos" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Quotes">
-        <ruby-quotes class="wide" heading="Teams ship with it" [quotes]="quotes" />
+        <ng-container *rubyLazy>
+          <ruby-quotes class="wide" heading="Teams ship with it" [quotes]="quotes" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Quotes, aside">
-        <ruby-quotes
-          class="wide"
-          heading="Teams ship with it"
-          layout="aside"
-          align="start"
-          [quotes]="quotes" />
+        <ng-container *rubyLazy>
+          <ruby-quotes
+            class="wide"
+            heading="Teams ship with it"
+            layout="aside"
+            align="start"
+            [quotes]="quotes" />
+        </ng-container>
       </sc-section>
 
       <sc-versions>
-        <sc-version name="rail" label="Card rail">
-          <div class="rows">
-            <ruby-marquee class="wide" look="rail" [speed]="28">
-              @for (c of covers; track c.src) {
-                <ruby-image
-                  class="card"
-                  [lazy]="false"
-                  [src]="c.src"
-                  [alt]="c.alt"
-                  ratio="4/3" />
+        <ng-container *rubyLazy>
+          <sc-version name="rail" label="Card rail">
+            <div class="rows">
+              <ruby-marquee class="wide" look="rail" [speed]="28">
+                @for (c of covers; track c.src) {
+                  <ruby-image
+                    class="card"
+                    [lazy]="false"
+                    [src]="c.src"
+                    [alt]="c.alt"
+                    ratio="4/3" />
+                }
+              </ruby-marquee>
+              <ruby-marquee
+                class="wide"
+                look="rail"
+                [speed]="28"
+                reverse>
+                @for (c of covers.slice().reverse(); track c.src) {
+                  <ruby-image
+                    class="card"
+                    [lazy]="false"
+                    [src]="c.src"
+                    [alt]="c.alt"
+                    ratio="4/3" />
+                }
+              </ruby-marquee>
+            </div>
+          </sc-version>
+          <sc-version name="tray" label="Ticker tray">
+            <ruby-marquee class="wide" look="tray" [speed]="44">
+              @for (t of ticks; track t.label) {
+                <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
               }
             </ruby-marquee>
-            <ruby-marquee
-              class="wide"
-              look="rail"
-              [speed]="28"
-              reverse>
-              @for (c of covers.slice().reverse(); track c.src) {
-                <ruby-image
-                  class="card"
-                  [lazy]="false"
-                  [src]="c.src"
-                  [alt]="c.alt"
-                  ratio="4/3" />
-              }
-            </ruby-marquee>
-          </div>
-        </sc-version>
-        <sc-version name="tray" label="Ticker tray">
-          <ruby-marquee class="wide" look="tray" [speed]="44">
+          </sc-version>
+        </ng-container>
+      </sc-versions>
+
+      <sc-section title="Reverse">
+        <ng-container *rubyLazy>
+          <ruby-marquee class="wide" look="tray" reverse>
             @for (t of ticks; track t.label) {
               <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
             }
           </ruby-marquee>
-        </sc-version>
-      </sc-versions>
-
-      <sc-section title="Reverse">
-        <ruby-marquee class="wide" look="tray" reverse>
-          @for (t of ticks; track t.label) {
-            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
-          }
-        </ruby-marquee>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Slow">
-        <ruby-marquee class="wide" look="tray" [speed]="15">
-          @for (t of ticks; track t.label) {
-            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
-          }
-        </ruby-marquee>
+        <ng-container *rubyLazy>
+          <ruby-marquee class="wide" look="tray" [speed]="15">
+            @for (t of ticks; track t.label) {
+              <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+            }
+          </ruby-marquee>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Fast">
-        <ruby-marquee class="wide" look="tray" [speed]="100">
-          @for (t of ticks; track t.label) {
-            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
-          }
-        </ruby-marquee>
+        <ng-container *rubyLazy>
+          <ruby-marquee class="wide" look="tray" [speed]="100">
+            @for (t of ticks; track t.label) {
+              <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+            }
+          </ruby-marquee>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), speed: speed(), reverse: reverse() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -115,15 +129,17 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
             aria-label="Speed" /></label>
           <ruby-switch [(checked)]="reverse">Reverse</ruby-switch>
         </div>
-        <ruby-marquee
-          class="wide"
-          [look]="look()"
-          [speed]="speed()"
-          [reverse]="reverse()">
-          @for (t of ticks; track t.label) {
-            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
-          }
-        </ruby-marquee>
+        <ng-container *rubyLazy>
+          <ruby-marquee
+            class="wide"
+            [look]="look()"
+            [speed]="speed()"
+            [reverse]="reverse()">
+            @for (t of ticks; track t.label) {
+              <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+            }
+          </ruby-marquee>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

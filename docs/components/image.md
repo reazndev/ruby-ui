@@ -30,7 +30,7 @@ import { RubyImage } from '@reazndev/ruby-ui/media';
 ```
 
 ```html
-<ruby-image src="cover.jpg" alt="Dunes at dusk" ratio="7/5" />
+<ruby-image src="cover.jpg" alt="Snow peak at dusk" ratio="7/5" />
 ```
 
 ## API
@@ -56,8 +56,8 @@ Extra content (a caption, a badge) goes in the default slot and is laid over the
 
 ```html
 <!-- Card cover: caption laid over the photo (position it with your own CSS) -->
-<ruby-image src="cover.jpg" alt="Dunes at dusk" ratio="4/5">
-  <span class="caption">Dunes</span>
+<ruby-image src="cover.jpg" alt="Snow peak at dusk" ratio="4/5">
+  <span class="caption">Snow peak</span>
 </ruby-image>
 
 <!-- Grid: one ratio for every cell -->

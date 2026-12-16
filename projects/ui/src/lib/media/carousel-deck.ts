@@ -7,6 +7,7 @@ import { dragVelocity } from '../foundations/motion/drag';
 import { RUBY_DURATION, RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import type { CarouselEngine, CarouselHost } from './carousel';
+import { cancelAnimations } from '../foundations/dom';
 
 /** Cards drawn behind the top one; the rest wait invisibly at the back. */
 const VISIBLE = 3;
@@ -107,7 +108,7 @@ export class DeckStack implements CarouselEngine {
       if (card.getAnimations().length) {
         const now = getComputedStyle(card);
         keyframes[0] = { ...keyframes[0], transform: now.transform, opacity: Number(now.opacity) };
-        card.getAnimations().forEach((a) => a.cancel());
+        cancelAnimations(card);
       }
       // Previous plays only the arriving half of next's path, so it takes the same share of time.
       const flight = card.animate(keyframes, { duration: dir === 1 ? duration : duration * 0.55, easing: side ? this.host.motion.spring : 'linear' });

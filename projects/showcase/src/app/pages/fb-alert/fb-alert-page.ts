@@ -31,7 +31,7 @@ import { SC_KIT } from '../../kit/kit';
       }
 
       <sc-section title="Playground" [values]="{ variant: variant(), status: status() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -43,16 +43,18 @@ import { SC_KIT } from '../../kit/kit';
             (valueChange)="status.set($event ?? 'warning')"
             aria-label="Status" /></label>
         </div>
-        <div class="live-box">
-          <ruby-alert [variant]="variant()" [status]="status()" heading="Unsaved changes">
-            Leaving now discards edits made since the last publish.
-            <button
-              rubyButton
-              size="sm"
-              variant="ghost"
-              rubyAlertAction>Review</button>
-          </ruby-alert>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="live-box">
+            <ruby-alert [variant]="variant()" [status]="status()" heading="Unsaved changes">
+              Leaving now discards edits made since the last publish.
+              <button
+                rubyButton
+                size="sm"
+                variant="ghost"
+                rubyAlertAction>Review</button>
+            </ruby-alert>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

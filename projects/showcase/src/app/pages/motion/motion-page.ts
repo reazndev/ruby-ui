@@ -87,129 +87,143 @@ const CURVES = [
       </sc-section>
 
       <sc-section title="1 · Origin">
-        <div class="rule-demo">
-          <div class="row">
-            <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-start">From left</button>
-            <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-end">From right</button>
+        <ng-container *rubyLazy>
+          <div class="rule-demo">
+            <div class="row">
+              <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-start">From left</button>
+              <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-end">From right</button>
+            </div>
+            <ng-template #originPop>
+              <ruby-popover>
+                <div class="pop-body">Grows from its trigger.</div>
+              </ruby-popover>
+            </ng-template>
           </div>
-          <ng-template #originPop>
-            <ruby-popover>
-              <div class="pop-body">Grows from its trigger.</div>
-            </ruby-popover>
-          </ng-template>
-        </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="2 · Direction">
-        <div class="rule-demo">
-          <div class="row">
-            <button
-              rubyIconButton
-              [icon]="prevIcon"
-              aria-label="Previous"
-              (click)="step(-1)"></button>
-            <span class="step-read">
-              <ruby-sliding-number [value]="stepIndex() + 1" [direction]="stepDir()" />
-              <ruby-content-swap class="step-label" [key]="stepIndex()" [direction]="stepDir()">
-                {{ steps[stepIndex()] }}
-              </ruby-content-swap>
-            </span>
-            <button
-              rubyIconButton
-              [icon]="nextIcon"
-              aria-label="Next"
-              (click)="step(1)"></button>
+        <ng-container *rubyLazy>
+          <div class="rule-demo">
+            <div class="row">
+              <button
+                rubyIconButton
+                [icon]="prevIcon"
+                aria-label="Previous"
+                (click)="step(-1)"></button>
+              <span class="step-read">
+                <ruby-sliding-number [value]="stepIndex() + 1" [direction]="stepDir()" />
+                <ruby-content-swap class="step-label" [key]="stepIndex()" [direction]="stepDir()">
+                  {{ steps[stepIndex()] }}
+                </ruby-content-swap>
+              </span>
+              <button
+                rubyIconButton
+                [icon]="nextIcon"
+                aria-label="Next"
+                (click)="step(1)"></button>
+            </div>
           </div>
-        </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="3 · Motion blur">
-        <div class="rule-demo">
-          <ruby-segmented [(value)]="range" aria-label="Range">
-            @for (opt of ranges; track opt) {
-              <button [rubyToggle]="opt">{{ opt }}</button>
-            }
-          </ruby-segmented>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="rule-demo">
+            <ruby-segmented [(value)]="range" aria-label="Range">
+              @for (opt of ranges; track opt) {
+                <button [rubyToggle]="opt">{{ opt }}</button>
+              }
+            </ruby-segmented>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="4 · Easing">
-        <div class="rule-demo ease-demo">
-          <div class="ease-head">
-            <button
-              rubyButton
-              size="sm"
-              [icon]="replayIcon"
-              (click)="raced.set(!raced())">Play</button>
-          </div>
-          <div class="tracks" [class.end]="raced()">
-            @for (c of curves; track c.name) {
-              <div class="curve-row">
-                <span class="curve-name">{{ c.name }}</span>
-                <div class="curve-track" rubyShape rubyLayer="-1">
-                  <span
-                    class="puck"
-                    rubyShape
-                    rubyLayer="1"
-                    rubyPaint="primary"
-                    [style.transition-timing-function]="'var(' + c.token + ')'"
-                  ></span>
-                </div>
-                <span class="curve-use">{{ c.use }}</span>
-              </div>
-            }
-          </div>
-        </div>
-      </sc-section>
-
-      <sc-section title="5 · No dead zones">
-        <div class="rule-demo">
-          <ruby-toolbar aria-label="Format">
-            @for (tool of tools; track tool.label) {
-              <button
-                rubyIconButton
-                rubyToolbarItem
-                [icon]="tool.icon"
-                [aria-label]="tool.label"></button>
-            }
-          </ruby-toolbar>
-        </div>
-      </sc-section>
-
-      <sc-section title="6 · Push in, never move">
-        <div class="rule-demo">
-          <div class="row">
-            <button rubyButton variant="primary">Primary</button>
-            <button rubyButton>Secondary</button>
-            <button rubyButton variant="danger">Danger</button>
-            <button rubyButton disabled>Disabled</button>
-          </div>
-        </div>
-      </sc-section>
-
-      <sc-section title="7 · Popups stay on top">
-        <div class="rule-demo">
-          <div class="stack-cards">
-            <div class="stack-card" rubyCard>
-              <span class="stack-title">Card A</span>
+        <ng-container *rubyLazy>
+          <div class="rule-demo ease-demo">
+            <div class="ease-head">
               <button
                 rubyButton
                 size="sm"
-                [attr.data-ruby-open]="stackOpen() ? '' : null"
-                (click)="stackOpen.set(!stackOpen())"
-              >
-                {{ stackOpen() ? 'Close' : 'Open menu' }}
-              </button>
-              @if (stackOpen()) {
-                <div class="inline-pop" rubyShape rubyLayer="1">Rises above Card B</div>
+                [icon]="replayIcon"
+                (click)="raced.set(!raced())">Play</button>
+            </div>
+            <div class="tracks" [class.end]="raced()">
+              @for (c of curves; track c.name) {
+                <div class="curve-row">
+                  <span class="curve-name">{{ c.name }}</span>
+                  <div class="curve-track" rubyShape rubyLayer="-1">
+                    <span
+                      class="puck"
+                      rubyShape
+                      rubyLayer="1"
+                      rubyPaint="primary"
+                      [style.transition-timing-function]="'var(' + c.token + ')'"
+                    ></span>
+                  </div>
+                  <span class="curve-use">{{ c.use }}</span>
+                </div>
               }
             </div>
-            <div class="stack-card sibling" rubyCard>
-              <span class="stack-title">Card B</span>
-              <span class="stack-sub">Later sibling in DOM</span>
+          </div>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="5 · No dead zones">
+        <ng-container *rubyLazy>
+          <div class="rule-demo">
+            <ruby-toolbar aria-label="Format">
+              @for (tool of tools; track tool.label) {
+                <button
+                  rubyIconButton
+                  rubyToolbarItem
+                  [icon]="tool.icon"
+                  [aria-label]="tool.label"></button>
+              }
+            </ruby-toolbar>
+          </div>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="6 · Push in, never move">
+        <ng-container *rubyLazy>
+          <div class="rule-demo">
+            <div class="row">
+              <button rubyButton variant="primary">Primary</button>
+              <button rubyButton>Secondary</button>
+              <button rubyButton variant="danger">Danger</button>
+              <button rubyButton disabled>Disabled</button>
             </div>
           </div>
-        </div>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="7 · Popups stay on top">
+        <ng-container *rubyLazy>
+          <div class="rule-demo">
+            <div class="stack-cards">
+              <div class="stack-card" rubyCard>
+                <span class="stack-title">Card A</span>
+                <button
+                  rubyButton
+                  size="sm"
+                  [attr.data-ruby-open]="stackOpen() ? '' : null"
+                  (click)="stackOpen.set(!stackOpen())"
+                >
+                  {{ stackOpen() ? 'Close' : 'Open menu' }}
+                </button>
+                @if (stackOpen()) {
+                  <div class="inline-pop" rubyShape rubyLayer="1">Rises above Card B</div>
+                }
+              </div>
+              <div class="stack-card sibling" rubyCard>
+                <span class="stack-title">Card B</span>
+                <span class="stack-sub">Later sibling in DOM</span>
+              </div>
+            </div>
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

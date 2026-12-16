@@ -77,6 +77,8 @@ import { RubyCopyButton } from '@reazndev/ruby-ui/actions';
 
 ## Design advice
 
+The face and focus ring follow the button’s CSS radius in both copy states.
+
 - Copy exactly what the user will paste. For a token or command, show the value near the button.
 - Icon only in compact spots that have a tooltip. Use text when the button needs to say what it
   copies ("Copy link").

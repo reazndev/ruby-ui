@@ -7,3 +7,6 @@ export * from './scroll-area';
 export * from './scroll-fade';
 export * from './aspect-frame';
 export * from './section';
+export * from './lazy';
+// Angular imports host directives through the same entry point as the component that uses them.
+export { RubyLayer, RubyShape } from '../foundations/shape';

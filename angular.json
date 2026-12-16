@@ -44,6 +44,27 @@
         }
       }
     },
+    "perf-plain": {
+      "projectType": "application",
+      "root": "projects/perf-plain",
+      "sourceRoot": "projects/perf-plain/src",
+      "prefix": "perf",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/perf-plain/src/main.ts",
+            "index": "projects/perf-plain/src/index.html",
+            "tsConfig": "projects/perf-plain/tsconfig.app.json",
+            "styles": ["projects/perf-plain/src/styles.scss"]
+          },
+          "configurations": {
+            "production": { "optimization": true, "outputHashing": "all" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
     "showcase": {
       "projectType": "application",
       "schematics": {

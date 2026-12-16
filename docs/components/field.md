@@ -103,7 +103,7 @@ import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 | `--ruby-field-height` | Height of a single-line field, floating too | `--h-md` (34px), floating 48px |
 | `--ruby-field-padding` | Left and right padding | 12px, floating 18px, textarea 14px |
 | `--ruby-field-gap` | Space between icons, text and buttons | 8px |
-| `--ruby-field-radius` | Corner radius; the G2 shape follows it | `--r` (pill), textarea `--r-card` (20px) |
+| `--ruby-field-radius` | CSS radius of the field and focus ring | `--r` (pill), textarea `--r-card` (20px) |
 | `--ruby-field-font-size` | Size of the value, placeholder and floating label | 14px |
 
 Set them on one element, a container or `:root`. Fields inside a combobox, multi-select or tag input

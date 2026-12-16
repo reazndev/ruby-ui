@@ -33,26 +33,30 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       </sc-section>
 
       <sc-section title="Labels, radio rows and a disabled row">
-        <button
-          rubyIconButton
-          variant="secondary"
-          [icon]="more"
-          aria-label="More"
-          [rubyMenuTrigger]="issue"></button>
+        <ng-container *rubyLazy>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="more"
+            aria-label="More"
+            [rubyMenuTrigger]="issue"></button>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Submenu on the left, nested submenu">
-        <div class="end">
-          <button
-            rubyButton
-            [iconEnd]="chevronDown"
-            [rubyMenuTrigger]="leftward"
-            rubyMenuTriggerPlacement="bottom-end">Move</button>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="end">
+            <button
+              rubyButton
+              [iconEnd]="chevronDown"
+              [rubyMenuTrigger]="leftward"
+              rubyMenuTriggerPlacement="bottom-end">Move</button>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Placement <ruby-select
             [options]="placementOptions"
             [value]="placement()"
@@ -60,20 +64,22 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
             aria-label="Placement" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <button
-          rubyButton
-          [iconEnd]="chevronDown"
-          [rubyMenuTrigger]="playMenu"
-          [rubyMenuTriggerPlacement]="placement()"
-          [rubyMenuTriggerDisabled]="disabled()">Actions</button>
-        <ng-template #playMenu>
-          <ruby-menu>
-            <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
-            <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate</button>
-            <hr />
-            <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
-          </ruby-menu>
-        </ng-template>
+        <ng-container *rubyLazy>
+          <button
+            rubyButton
+            [iconEnd]="chevronDown"
+            [rubyMenuTrigger]="playMenu"
+            [rubyMenuTriggerPlacement]="placement()"
+            [rubyMenuTriggerDisabled]="disabled()">Actions</button>
+          <ng-template #playMenu>
+            <ruby-menu>
+              <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
+              <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate</button>
+              <hr />
+              <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
+            </ruby-menu>
+          </ng-template>
+        </ng-container>
       </sc-section>
     </sc-page>
 

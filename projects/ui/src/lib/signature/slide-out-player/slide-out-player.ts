@@ -10,7 +10,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { RubyShapeAnimator } from '../../foundations/shape/animator';
 import { RubyIconButton } from '../../actions/button';
 import { RubyShape } from '../../foundations/shape/shape';
@@ -82,7 +82,7 @@ export class RubySlideOutPlayer {
   private readonly motion = inject(RubyMotion);
   private readonly animator = inject(RubyShapeAnimator);
   /** How open the player is: 0 is the button alone, 1 the full bar. */
-  private readonly open = new RubySpring(0, RUBY_BOUNCE.bouncy);
+  private readonly open = new RubySpring(0);
   private stop: (() => void) | null = null;
   private closing?: ReturnType<typeof setTimeout>;
 

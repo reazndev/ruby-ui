@@ -13,7 +13,7 @@ related: [listbox, combobox, multi-select, date-picker, segmented-control]
 
 A −1 field with a chevron that opens a list to pick one value, on the ng-primitives select, with an optional
 search field and skeleton rows while options load. The list is a sunken well as wide as the trigger. It
-slides out from under the trigger, which stays on top and covers the well's top edge.
+slides up or down from under the trigger. The edge next to the trigger stays in place.
 
 The combobox reports its disabled state to screen readers.
 
@@ -49,7 +49,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -58,18 +58,23 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 |---|---|---|
 | `look="field"` (default) | A −1 field with a chevron, like a text field | Forms, dialogs, and controls on the ground |
 | `look="quiet"` | No paint until hovered or open | Toolbars and other dense rows |
+| `label` | A quiet name at the start of the field, the value at the end beside the chevron | A select with no label above it: sidebars, settings rows, toolbars |
 | `search` | A search field on top of the list; results ranked like the combobox | Lists longer than one screen |
 | `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
 
 - `placeholder` defaults to "Select"; `searchPlaceholder` to "Search".
 - The trigger centres the selected label beside its icon. Each option can also show a trailing `hint` in the list.
 - `placement` opens the list below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
+  When you zoom in and pan, the list stays aligned with the field.
 
 ## Patterns
 
 ```html
 <!-- Toolbar: quiet until hovered -->
 <ruby-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
+
+<!-- No label above it: name it inside the field -->
+<ruby-select label="Motion speed" [options]="speeds" [(value)]="speed" aria-label="Motion speed" />
 
 <!-- Long list with a filter -->
 <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
@@ -119,7 +124,7 @@ list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 - `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
-  that disables the control disables the trigger, and leaving it marks the field touched.
+  that disables the control disables the trigger, and leaving the control marks it touched. Moving into its search field keeps it untouched.
 - For object values, pass `compareWith` so a value from the form matches its option.
 - The search text clears each time the list closes.
 - `loading` shows fixed sample rows, so the list keeps a steady height when real options arrive.

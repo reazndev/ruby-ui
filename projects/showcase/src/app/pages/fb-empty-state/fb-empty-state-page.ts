@@ -30,48 +30,54 @@ import { SC_KIT } from '../../kit/kit';
       }
 
       <sc-section title="Inside card">
-        <ruby-card class="demo">
+        <ng-container *rubyLazy>
+          <ruby-card class="demo">
+            <ruby-empty-state
+              class="demo"
+              variant="row"
+              [icon]="inbox"
+              text="No deployments match this filter yet">
+              <button
+                rubyButton
+                size="sm"
+                variant="secondary"
+                [icon]="plus">New deploy</button>
+            </ruby-empty-state>
+          </ruby-card>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Without action">
+        <ng-container *rubyLazy>
           <ruby-empty-state
             class="demo"
             variant="row"
             [icon]="inbox"
-            text="No deployments match this filter yet">
-            <button
-              rubyButton
-              size="sm"
-              variant="secondary"
-              [icon]="plus">New deploy</button>
-          </ruby-empty-state>
-        </ruby-card>
-      </sc-section>
-
-      <sc-section title="Without action">
-        <ruby-empty-state
-          class="demo"
-          variant="row"
-          [icon]="inbox"
-          text="No issues yet" />
+            text="No issues yet" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
             (valueChange)="variant.set($event ?? 'well')"
             aria-label="Variant" /></label>
         </div>
-        <ruby-empty-state
-          class="demo"
-          [variant]="variant()"
-          [icon]="inbox"
-          text="No issues yet">
-          <button
-            rubyButton
-            size="sm"
-            variant="primary"
-            [icon]="plus">New issue</button>
-        </ruby-empty-state>
+        <ng-container *rubyLazy>
+          <ruby-empty-state
+            class="demo"
+            [variant]="variant()"
+            [icon]="inbox"
+            text="No issues yet">
+            <button
+              rubyButton
+              size="sm"
+              variant="primary"
+              [icon]="plus">New issue</button>
+          </ruby-empty-state>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

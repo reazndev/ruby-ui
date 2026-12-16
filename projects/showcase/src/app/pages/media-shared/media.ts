@@ -30,9 +30,9 @@ export const COVERS: readonly DemoPhoto[] = [1, 3, 6, 2, 4, 8].map((n) => ({
 
 /** Landscape renders (3:2 and 16:10). */
 export const SCENES: readonly DemoPhoto[] = [
-  { src: 'demo/pixel-dunes.jpg', alt: 'Dunes at dusk' },
-  { src: 'demo/pixel-orbs.jpg', alt: 'Three orbs' },
-  { src: 'demo/pixel-ring.jpg', alt: 'Glass ring' },
+  { src: 'media/wide-1.jpg', alt: 'Peaks above the fog' },
+  { src: 'media/hills-after.jpg', alt: 'Valley in evening light' },
+  { src: 'media/lake-after.jpg', alt: 'Boat on a glacier lake' },
   { src: 'media/wide-3.jpg', alt: 'Alpine valley' },
   { src: 'media/wide-6.jpg', alt: 'Snow peak over golden grass' },
 ];

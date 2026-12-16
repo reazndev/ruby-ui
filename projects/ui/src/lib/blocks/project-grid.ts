@@ -29,6 +29,7 @@ import { RubyCluster, RubyGrid, RubyStack } from '../layout/stack';
 import { RubyExpandGallery, RubyGalleryItem } from '../signature/expand-gallery/expand-gallery';
 import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
 import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
 
 export interface RubyProject {
@@ -213,21 +214,20 @@ export class RubyProjectGrid {
   private readonly boxes = new WeakMap<Element, { left: number; top: number; width: number; height: number }>();
 
   constructor() {
-    const record = () => {
+    const record: RubyMeasure = () => {
       for (const card of this.grid()?.nativeElement.children ?? []) {
         if (card instanceof HTMLElement && card.style.position !== 'absolute') {
           this.boxes.set(card, { left: card.offsetLeft, top: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight });
         }
       }
     };
-    afterEveryRender({ read: record });
+    afterEveryRender({ read: () => record([]) });
     // A resize reflows the columns without a render, so the boxes are read again then too.
     afterRenderEffect((onCleanup) => {
       const grid = this.grid()?.nativeElement;
       if (!grid) return;
-      const resize = new ResizeObserver(record);
-      resize.observe(grid);
-      onCleanup(() => resize.disconnect());
+      rubySizes.observe(grid, record);
+      onCleanup(() => rubySizes.unobserve(grid, record));
     });
   }
 

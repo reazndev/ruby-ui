@@ -69,6 +69,7 @@
   box-sizing: border-box;
   width: 18px;
   height: 18px;
+  // stylelint-disable-next-line color-no-hex -- The ring stays white in both themes so it reads on any picked color.
   border: 3px solid #fff;
   border-radius: 50%;
   background: var(--ruby-color);

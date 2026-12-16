@@ -1,7 +1,7 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Directive, TemplateRef, ViewEncapsulation, computed, contentChild, inject, input } from '@angular/core';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';

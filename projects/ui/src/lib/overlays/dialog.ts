@@ -26,7 +26,10 @@ import {
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { RubyLayer, RubyShape } from '../foundations/shape';
+import { uniqueId } from 'ng-primitives/utils';
+import { RubyHotkeys, RubyHotkeyScope } from '../patterns/hotkeys';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { cancelAnimations } from '../foundations/dom';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
@@ -121,6 +124,10 @@ export class RubyDialog {
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
+    if (!inject(RubyHotkeyScope, { self: true, optional: true })) {
+      const leave = inject(RubyHotkeys).enter(uniqueId('ruby-dialog'));
+      inject(DestroyRef).onDestroy(leave);
+    }
     const scrim = host.ownerDocument.createElement('div');
     scrim.className = 'ruby-dialog-scrim';
     scrim.setAttribute('aria-hidden', 'true');
@@ -142,7 +149,7 @@ export class RubyDialog {
     });
     inject(DestroyRef).onDestroy(() => {
       exit.disconnect();
-      this.morphing.forEach((a) => a.cancel());
+      cancelAnimations(this.morphing);
       scrim.remove();
     });
   }

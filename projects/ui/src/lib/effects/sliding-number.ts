@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
+import { RubySpring } from '../foundations/motion/spring';
 import { loadEffectStyles } from './styles';
 
 /** Each column repeats its digits on both sides of the one in view, so a roll never runs out. */
@@ -103,7 +103,7 @@ function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
         <feGaussianBlur #blur stdDeviation="0 0" />
       </filter>
     </svg>`,
-  host: { class: 'ruby-sliding-number' },
+  host: { class: 'ruby-sliding-number', '[attr.data-centered]': 'centered() ? "" : null' },
 })
 export class RubySlidingNumber {
   readonly value = input.required<number>();
@@ -124,6 +124,12 @@ export class RubySlidingNumber {
    * already exposes the value (a slider thumb, a spinbutton, a split pane divider).
    */
   readonly announce = input(true, { transform: booleanAttribute });
+  /**
+   * Centres the digits' capitals in their window instead of sitting them on the text line, for a
+   * number alone in a pill or box (a badge, a count chip, a readout). Leave it off for numbers that
+   * line up with text beside them.
+   */
+  readonly centered = input(false, { transform: booleanAttribute });
 
   private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), this.format()));
   protected readonly text = computed(() => this.formatter().format(this.value()));
@@ -324,6 +330,6 @@ export class RubySlidingNumber {
     strip.className = 'ruby-num-strip';
     strip.textContent = Array.from({ length: COPIES * range }, (_, i) => i % range).join('\n');
     el.append(strip);
-    return { ...token, el, strip, range, spring: new RubySpring(+token.text, RUBY_BOUNCE.calm) };
+    return { ...token, el, strip, range, spring: new RubySpring(+token.text) };
   }
 }

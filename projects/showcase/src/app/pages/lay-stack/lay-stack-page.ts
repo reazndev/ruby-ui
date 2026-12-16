@@ -22,46 +22,54 @@ type StackAlign = 'stretch' | 'start' | 'center' | 'end';
       </sc-section>
 
       <sc-section title="Cluster">
-        <ruby-cluster class="demo">
-          @for (t of tags; track t) {
-            <ruby-chip variant="sunken">{{ t }}</ruby-chip>
-          }
-        </ruby-cluster>
+        <ng-container *rubyLazy>
+          <ruby-cluster class="demo">
+            @for (t of tags; track t) {
+              <ruby-chip variant="sunken">{{ t }}</ruby-chip>
+            }
+          </ruby-cluster>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Grid">
-        <ruby-grid min="160px" class="demo-wide">
-          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
-            <ruby-card class="cell"><span class="s">{{ i }}</span></ruby-card>
-          }
-        </ruby-grid>
+        <ng-container *rubyLazy>
+          <ruby-grid min="160px" class="demo-wide">
+            @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+              <ruby-card class="cell"><span class="s">{{ i }}</span></ruby-card>
+            }
+          </ruby-grid>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Gap">
-        @for (g of gaps; track g) {
-          <ruby-stack [gap]="g" class="col">
-            @for (i of [1, 2, 3]; track i) {
-              <div class="bar"></div>
-            }
-          </ruby-stack>
-        }
-      </sc-section>
-
-      <sc-section title="Density">
-        @for (d of densities; track d.name) {
-          <div class="dense" [style.--density]="d.v">
-            <span class="s">{{ d.name }}</span>
-            <ruby-stack class="col">
+        <ng-container *rubyLazy>
+          @for (g of gaps; track g) {
+            <ruby-stack [gap]="g" class="col">
               @for (i of [1, 2, 3]; track i) {
                 <div class="bar"></div>
               }
             </ruby-stack>
-          </div>
-        }
+          }
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Density">
+        <ng-container *rubyLazy>
+          @for (d of densities; track d.name) {
+            <div class="dense" [style.--density]="d.v">
+              <span class="s">{{ d.name }}</span>
+              <ruby-stack class="col">
+                @for (i of [1, 2, 3]; track i) {
+                  <div class="bar"></div>
+                }
+              </ruby-stack>
+            </div>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ gap: gap(), align: align() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Gap <ruby-select
             [options]="gapOptions"
             [value]="gap()"
@@ -73,11 +81,13 @@ type StackAlign = 'stretch' | 'start' | 'center' | 'end';
             (valueChange)="align.set($event ?? 'stretch')"
             aria-label="Align" /></label>
         </div>
-        <ruby-stack [gap]="gap()" [align]="align()" class="col">
-          @for (i of [1, 2, 3]; track i) {
-            <div class="bar"></div>
-          }
-        </ruby-stack>
+        <ng-container *rubyLazy>
+          <ruby-stack [gap]="gap()" [align]="align()" class="col">
+            @for (i of [1, 2, 3]; track i) {
+              <div class="bar"></div>
+            }
+          </ruby-stack>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

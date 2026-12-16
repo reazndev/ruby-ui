@@ -41,7 +41,7 @@ import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-code-block` (RubyCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true` |
+| `ruby-code-block` (RubyCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true`<br>`maxLines: number = –` |
 | `ruby-code-frame` (RubyCodeFrame) | `filename: string = –`<br>`copy: string = –`<br>`languageIcon: boolean = true` |
 | `[rubyCodeTokens]` (RubyCodeTokens) | `rubyCodeTokens: readonly RubyToken[] = required` |
 <!-- api:end -->
@@ -55,6 +55,7 @@ import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 | `lineNumbers` (default on) | Numbers each line; the numbers are hidden from screen readers | Code the reader discusses by line. Turn off for one-line commands |
 | `copyable` (default on) | Copy button that copies the dedented source | Commands and snippets people paste |
 | `lang` | `ts` (default), `html`, `scss`, `json`, `bash`, `text` | Pick the language that matches the code. `text` has no highlighting |
+| `[maxLines]` | Renders only the first lines; unset shows all. Copy still copies the whole source | Folded previews with a "Show more" button of your own |
 
 ## Patterns
 
@@ -95,6 +96,7 @@ readonly source = `
 
 ## Accessibility and motion
 
+- Tab reaches the code when it overflows. Use Left and Right to scroll. The `lang` input selects syntax highlighting and leaves the page language unchanged.
 - The code is real text in a `<pre><code>`, so it can be selected and read in order.
 - The copy button is labelled "Copy code". Its focus ring and keyboard come from the button.
 - The body is a labelled group (the file name, or "Code"), so a keyboard user who tabs into a sideways scroll knows what the stop is.
@@ -114,7 +116,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Indentation is normalised: the indent shared by every line is removed, and tabs become two spaces.
 - The copy button copies the dedented source, not the raw string you passed in.
-- The highlighter is a small built-in one, not a full parser. Unusual syntax can be colored loosely.
+- Lines past `maxLines` are not in the page at all, so find in page cannot reach them until you
+  unfold. Count lines after dedenting (`dedent(code).split('\n').length`) to decide whether to
+  offer "Show more".
+- The built-in highlighter scans for tokens in one pass and leaves plain text alone. It is not a full parser, so unusual syntax can be colored loosely.
 - Language logos cover common types: TypeScript, JavaScript, HTML, CSS, Sass, JSON, Bash, Python,
   Markdown, YAML, Go, Rust, Java, Ruby, PHP, Swift, Kotlin, C, C++, Svelte, Vue, GraphQL and
   Dockerfile. They come from Simple Icons (CC0) and are trademarks of their owners. The logo follows

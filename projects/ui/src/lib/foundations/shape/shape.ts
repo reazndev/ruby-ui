@@ -11,11 +11,12 @@ import {
   isDevMode,
 } from '@angular/core';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
-import { RUBY_BOUNCE, RubySpring } from '../motion/spring';
+import { RubySpring } from '../motion/spring';
 import { RubyDrawable, RubyShapeAnimator } from './animator';
 import { layoutSize } from './box';
 import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
 import { ShapeBox, ShapeContext, ShapeKind, rectShape } from './kinds';
+import { drawingKey, lru } from './memo';
 
 /** Named kinds, for templates that pick a kind by string. Add them with `provideShapeKinds()`. */
 export const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>('RUBY_SHAPE_KINDS', {
@@ -100,45 +101,96 @@ function insetPath(outlines: readonly ShapeGeometry[], ds: readonly string[]): s
   return `M${x0} ${y0}H${Math.max(...xs) + INSET_ROOM}V${Math.max(...ys) + INSET_ROOM}H${x0}Z${ds.join('')}`;
 }
 
-/** The surface: gradient fill, inner shadow, 1px inner ring and an edge highlight/shade stroke. */
-function buildSurface(progress: boolean): Surface {
-  const id = `ruby-sh${++uid}`;
+/**
+ * The surface every shape clones: gradient fill, inner shadow, 1px inner ring and an edge
+ * highlight/shade stroke. The ids that tie paint to paths are set per clone (see buildSurface).
+ * Paint servers and the clip are never drawn themselves, so they sit in the SVG without a `<defs>`:
+ * one node less per shape.
+ */
+function surfaceTemplate(progress: boolean): SVGSVGElement {
   const path = (cls: string, attrs: Record<string, string> = {}) => svg<SVGPathElement>('path', { class: `s-path ${cls}`, ...attrs });
-  const fill = path('s-fill', { fill: `url(#${id}f)` });
-  const inset = path('s-inset', { filter: `url(#${INSET_ID})` });
-  const clip = path('');
-  // The reflection can grow inside the clip without stretching the rim.
-  const shine = svg('rect', { class: 's-shine', width: '100%', height: '100%', display: 'none' });
-  const ring = path('s-ring');
-  const edge = path('s-edge', { stroke: `url(#${id}e)` });
-  const defs = svg('defs', {}, [
-    svg('linearGradient', { id: `${id}f`, x1: '0', y1: '0', x2: '0', y2: '1' }, [
+  const paints = [
+    svg('linearGradient', { x1: '0', y1: '0', x2: '0', y2: '1' }, [
       svg('stop', { class: 's-top', offset: '0' }),
       svg('stop', { class: 's-body', offset: '.5' }),
       svg('stop', { class: 's-bot', offset: '1' }),
     ]),
-    svg('linearGradient', { id: `${id}e`, x1: '0', y1: '0', x2: '0', y2: '1' }, [
+    svg('linearGradient', { x1: '0', y1: '0', x2: '0', y2: '1' }, [
       svg('stop', { class: 's-hl', offset: '0' }),
       svg('stop', { class: 's-mid', offset: '.42' }),
       svg('stop', { class: 's-mid', offset: '.58' }),
       svg('stop', { class: 's-shade', offset: '1' }),
     ]),
-    svg('clipPath', { id: `${id}c` }, [clip]),
+    svg('clipPath', {}, [path('')]),
+  ];
+  const lighting = svg('g', {}, [
+    path('s-inset', { filter: `url(#${INSET_ID})` }),
+    // The reflection can grow inside the clip without stretching the rim.
+    svg('rect', { class: 's-shine', width: '100%', height: '100%', display: 'none' }),
+    path('s-ring'),
+    path('s-edge'),
   ]);
-  const lighting = svg('g', { 'clip-path': `url(#${id}c)` }, [inset, shine, ring, edge]);
   if (progress) {
     // Progress changes the face color without covering its light, shadow or edge.
-    defs.append(svg('linearGradient', { id: `${id}p` }, [
+    paints.push(svg('linearGradient', {}, [
       svg('stop', { offset: '0', 'stop-color': 'var(--s-progress)', 'stop-opacity': '.6' }),
       svg('stop', { offset: '1', 'stop-color': 'var(--s-progress)' }),
     ]));
-    lighting.prepend(svg('rect', { class: 's-progress', width: '100%', height: '100%', fill: `url(#${id}p)` }));
+    lighting.prepend(svg('rect', { class: 's-progress', width: '100%', height: '100%' }));
   }
-  const root = svg<SVGSVGElement>('svg', { class: 'ruby-shape', 'aria-hidden': 'true', focusable: 'false' }, [
-    defs, fill, lighting,
+  return svg<SVGSVGElement>('svg', { class: 'ruby-shape', 'aria-hidden': 'true', focusable: 'false' }, [
+    ...paints, path('s-fill'), lighting,
   ]);
-  return { root, fills: [fill], edges: [edge], shared: [clip, ring], inset };
 }
+
+/** Built once and cloned, since cloning a tree costs a fraction of building it node by node. */
+const templates: { plain?: SVGSVGElement; progress?: SVGSVGElement; ring?: SVGSVGElement } = {};
+
+/** A surface of its own: a clone of the template, its paint servers given ids no other shape uses. */
+function buildSurface(progress: boolean): Surface {
+  const template = progress ? (templates.progress ??= surfaceTemplate(true)) : (templates.plain ??= surfaceTemplate(false));
+  const root = template.cloneNode(true) as SVGSVGElement;
+  const id = `ruby-sh${++uid}`;
+  const [fillPaint, edgePaint, clipPath, progressPaint] = root.children;
+  const lighting = root.lastElementChild!;
+  const fill = lighting.previousElementSibling!;
+  const [inset, , ring, edge] = [...lighting.children].slice(progress ? 1 : 0);
+  fillPaint.id = `${id}f`;
+  edgePaint.id = `${id}e`;
+  clipPath.id = `${id}c`;
+  fill.setAttribute('fill', `url(#${id}f)`);
+  edge.setAttribute('stroke', `url(#${id}e)`);
+  lighting.setAttribute('clip-path', `url(#${id}c)`);
+  if (progress) {
+    progressPaint.id = `${id}p`;
+    lighting.firstElementChild!.setAttribute('fill', `url(#${id}p)`);
+  }
+  return {
+    root,
+    fills: [fill as SVGPathElement],
+    edges: [edge as SVGPathElement],
+    shared: [clipPath.firstElementChild as SVGPathElement, ring as SVGPathElement],
+    inset: inset as SVGPathElement,
+  };
+}
+
+/** The focus outline, its own SVG so it takes neither the surface's drop shadow nor its clip. */
+function buildRing(): SVGSVGElement {
+  templates.ring ??= svg<SVGSVGElement>('svg', { class: 'ruby-shape-ring', 'aria-hidden': 'true', focusable: 'false' }, [
+    svg('path', { class: 's-path' }),
+  ]);
+  return templates.ring.cloneNode(true) as SVGSVGElement;
+}
+
+/** What one set of outlines draws: a path per outline, the focus ring and the inner shadow. */
+interface Drawing {
+  readonly ds: readonly string[];
+  readonly ring: string;
+  readonly inset: string;
+}
+
+/** Drawings by outline, smoothing and ring offset, shared by every shape that draws the same. */
+const drawings = lru<Drawing>(256);
 
 /** Matches the number of per-outline paths to the outlines, cloning or removing the extras. */
 function syncPaths(paths: SVGPathElement[], ds: readonly string[]): void {
@@ -194,10 +246,16 @@ export class RubyShape implements RubyDrawable {
   private readonly kinds = inject(RUBY_SHAPE_KINDS);
   private readonly animator = inject(RubyShapeAnimator);
   private readonly motion = inject(RubyMotion);
+  /**
+   * Inserted right after the first render, before the page is first styled: inserting it later,
+   * into a styled element, restyles the element's other children and its :has() ancestors.
+   */
   private surface: Surface | null = null;
   private ring: SVGSVGElement | null = null;
   private readonly observed = new Set<HTMLElement>();
+  /** The outlines last drawn, and the paths they drew. */
   private drawn = '';
+  private paths = '';
   /** Until the first draw, which the resize batch does, so a page of new shapes costs one layout. */
   private pending = true;
 
@@ -212,9 +270,7 @@ export class RubyShape implements RubyDrawable {
 
   constructor() {
     afterNextRender(() => {
-      this.ring = svg<SVGSVGElement>('svg', { class: 'ruby-shape-ring', 'aria-hidden': 'true', focusable: 'false' }, [
-        svg('path', { class: 's-path' }),
-      ]);
+      this.ring = buildRing();
       this.surface = buildSurface(this.host.hasAttribute('data-shape-progress'));
       shareSurfaceDefs(this.host);
       this.host.prepend(this.surface.root, this.ring);
@@ -261,17 +317,30 @@ export class RubyShape implements RubyDrawable {
     const result = this.resolveKind()(this.context(W, H, cs, smooth));
     const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
     const ringOffset = cssNumber(cs, '--focus-offset', 1) + cssNumber(cs, '--focus-width', 2) / 2;
-    const ds = outlines.map((g) => shapePath(g, smooth));
     // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
-    const key = `${ringOffset} ${ds.join('')}`;
+    const key = drawingKey(outlines, smooth, ringOffset);
     if (key === this.drawn) return null;
-    const ringD = outlines.map((g) => shapePath(offsetGeometry(g, ringOffset), smooth)).join('');
-    const insetD = insetPath(outlines, ds);
+    const { ds, ring: ringD, inset: insetD } = drawings(key, () => {
+      const each = outlines.map((g) => shapePath(g, smooth));
+      return {
+        ds: each,
+        ring: outlines.map((g) => shapePath(offsetGeometry(g, ringOffset), smooth)).join(''),
+        inset: insetPath(outlines, each),
+      };
+    });
+    // Outlines that moved less than the paths' rounding draw the same paths: nothing to write.
+    const paths = `${ringOffset} ${ds.join('')}`;
+    if (paths === this.paths) {
+      this.drawn = key;
+      return null;
+    }
     return () => {
       this.drawn = key;
+      this.paths = paths;
       syncPaths(surface.fills, ds);
       syncPaths(surface.edges, ds);
-      surface.shared.forEach((p) => p.setAttribute('d', ds.join('')));
+      const all = ds.join('');
+      surface.shared.forEach((p) => p.setAttribute('d', all));
       surface.inset.setAttribute('d', insetD);
       ring.firstElementChild!.setAttribute('d', ringD);
     };
@@ -302,7 +371,7 @@ export class RubyShape implements RubyDrawable {
     const duration = this.motion.ms(options.duration ?? RUBY_DURATION.morph);
     Object.entries(vars).forEach(([name, value]) => {
       const from = this.vars.get(name) ?? this.resolved.get(name) ?? value;
-      const spring = this.springs.get(name) ?? new RubySpring(from, options.bounce ?? RUBY_BOUNCE.bouncy);
+      const spring = this.springs.get(name) ?? new RubySpring(from);
       spring.to(value, duration, now);
       this.springs.set(name, spring);
     });

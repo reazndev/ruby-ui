@@ -44,29 +44,33 @@ import { NotchDemo } from '../shape/shape-page';
       </sc-section>
 
       <sc-section title="Focus ring">
-        <span
-          class="pill ring"
-          rubyShape
-          rubyLayer="1"
-          rubyPaint="control">Pill</span>
-        <span class="pill ring" rubyShape rubyLayer="-1">Field</span>
-        <sc-notch-demo class="ring" [width]="240" />
+        <ng-container *rubyLazy>
+          <span
+            class="pill ring"
+            rubyShape
+            rubyLayer="1"
+            rubyPaint="control">Pill</span>
+          <span class="pill ring" rubyShape rubyLayer="-1">Field</span>
+          <sc-notch-demo class="ring" [width]="240" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="No dead zones">
-        <div
-          class="tray"
-          rubyShape
-          rubyLayer="-1"
-          rubyHoverZone="button">
-          @for (b of ['B', 'I', 'U', 'S']; track b) {
-            <button
-              class="ghost"
-              rubyShape
-              rubyInteractive
-              [attr.aria-label]="b">{{ b }}</button>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div
+            class="tray"
+            rubyShape
+            rubyLayer="-1"
+            rubyHoverZone="button">
+            @for (b of ['B', 'I', 'U', 'S']; track b) {
+              <button
+                class="ghost"
+                rubyShape
+                rubyInteractive
+                [attr.aria-label]="b">{{ b }}</button>
+            }
+          </div>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

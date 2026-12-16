@@ -13,7 +13,7 @@ import {
   untracked,
 } from '@angular/core';
 import { NgpPortal, createPortal } from 'ng-primitives/portal';
-import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { RubyDrawable, RubyShapeAnimator } from '../../foundations/shape/animator';
 
 /** A box in viewport pixels with its four corner radii (top-left, top-right, bottom-right, bottom-left). */
@@ -69,10 +69,10 @@ export function placeBox(el: HTMLElement, box: RubyBox): void {
  *   private readonly morph = injectMorph();
  *   this.morph.to(1, (p) => placeBox(shell, mixBox(from, to, p)), () => [shape], () => focus());
  */
-export function injectMorph(bounce: number = RUBY_BOUNCE.bouncy, base: number = RUBY_DURATION.morph) {
+export function injectMorph(_bounce?: number, base: number = RUBY_DURATION.morph) {
   const animator = inject(RubyShapeAnimator);
   const motion = inject(RubyMotion);
-  const spring = new RubySpring(0, bounce);
+  const spring = new RubySpring(0);
   let stop: (() => void) | null = null;
   let settle: (() => void) | null = null;
 

@@ -5,7 +5,7 @@ classes: [RubyAccordion, RubyAccordionItem]
 selectors: [ruby-accordion, ruby-accordion-item]
 showcase: /accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
-layer: −1 (stack and compact items), −1 well with a sunken open card (tray)
+layer: −1 (stack items), −1 well with a sunken open card (tray)
 related: [collapsible, list, tree, tabs, description-list]
 ---
 
@@ -47,7 +47,7 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' \| 'compact' = 'stack'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
+| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
 | `ruby-accordion-item` (RubyAccordionItem) | `title: string = required`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
 <!-- api:end -->
 
@@ -57,12 +57,14 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 |---|---|---|
 | `stack` (default) | Split cards: the open item breaks away, closed runs fuse into one card | Most cases: FAQs, grouped settings |
 | `tray` | Flat rows in a recessed well; the open item sinks into a recessed card | Sections that belong to one panel or settings group |
-| `compact` | Dense rows; the chevron morphs into a minus | Long settings lists where space is tight |
 
 - `type="single"` (default) opens one item at a time. `type="multiple"` lets several stay open.
 - `collapsible` (default true) lets the open item close again. Set `[collapsible]="false"` to
   keep one item open at all times.
 - `disabled` on an item (or on the accordion) locks it; it stays in the list.
+- `bodyAlign="start"` (default) starts the body at the row's left edge, under the icon if there is
+  one. `bodyAlign="title"` indents it past the icon so it lines up with the title text. Without
+  icons both give the same result.
 
 ## Patterns
 
@@ -105,9 +107,9 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-accordion-row-height` | Height of each header row, in every look | 44px, 38px (compact) |
-| `--ruby-accordion-radius` | Corner radius of each item; tray rows stay concentric | `--r-card` (20px), 14px (compact) |
-| `--ruby-accordion-gap` | Space around an open item | 10px, 5px (tray), 6px (compact) |
+| `--ruby-accordion-row-height` | Height of each header row, in every look | 44px |
+| `--ruby-accordion-radius` | Corner radius of each item; tray rows stay concentric | `--r-card` (20px) |
+| `--ruby-accordion-gap` | Space around an open item | 10px, 5px (tray) |
 | `--ruby-accordion-font-size` | Title size | 14px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

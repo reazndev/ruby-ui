@@ -17,23 +17,31 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
       </sc-section>
 
       <sc-section title="Horizontal">
-        <ruby-expand-gallery [items]="covers" orientation="horizontal" />
+        <ng-container *rubyLazy>
+          <ruby-expand-gallery [items]="covers" orientation="horizontal" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Vertical">
-        <ruby-expand-gallery [items]="covers" orientation="vertical" />
+        <ng-container *rubyLazy>
+          <ruby-expand-gallery [items]="covers" orientation="vertical" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Few items">
-        <ruby-expand-gallery [items]="few" />
+        <ng-container *rubyLazy>
+          <ruby-expand-gallery [items]="few" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-expand-gallery [items]="covers" [rubySkeleton]="true" />
+        <ng-container *rubyLazy>
+          <ruby-expand-gallery [items]="covers" [rubySkeleton]="true" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ orientation: orientation(), loading: loading() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Orientation <ruby-select
             [options]="orientationOptions"
             [value]="orientation()"
@@ -41,7 +49,9 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
             aria-label="Orientation" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-expand-gallery [items]="covers" [orientation]="orientation()" [rubySkeleton]="loading()" />
+        <ng-container *rubyLazy>
+          <ruby-expand-gallery [items]="covers" [orientation]="orientation()" [rubySkeleton]="loading()" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

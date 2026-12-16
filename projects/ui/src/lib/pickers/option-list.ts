@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { RubyFuse } from '../foundations/fuse';
 import { RubyIndicator } from '../foundations/indicator';
+import { listen } from '../foundations/dom';
 import { HoverZone, hoverZone } from '../foundations/interactions';
 import { RubyShape } from '../foundations/shape';
 import { RubyIcon } from '../icons/icon';
@@ -101,18 +102,21 @@ export class RubyOptionList {
   private movedAt = 0;
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       this.viewport = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
       // The primitive owns the keyboard: a press in a gap between rows must not focus the viewport.
-      this.viewport?.addEventListener('mousedown', (e) => {
-        if (!(e.target as Element).closest(OPTION)) e.preventDefault();
-      });
+      if (this.viewport) {
+        listen(this.viewport, 'mousedown', (e) => {
+          if (!(e.target as Element).closest(OPTION)) e.preventDefault();
+        }, { destroyRef });
+      }
       this.zone = hoverZone(this.host, OPTION, (item) => {
         this.hot = item;
         this.follow();
       });
     });
-    inject(DestroyRef).onDestroy(() => this.zone?.destroy());
+    destroyRef.onDestroy(() => this.zone?.destroy());
     afterRenderEffect({
       read: () => {
         const engaged = !this.quiet() || this.pointer();

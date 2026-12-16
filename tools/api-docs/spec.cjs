@@ -109,6 +109,7 @@ module.exports = [
  ['Scroll fade', ['RubyScrollFade'], [], '<div class="scroller" rubyScrollFade="y">…</div>'],
  ['Aspect frame', ['RubyAspectFrame'], []],
  ['Section', ['RubySection'], []],
+ ['Lazy', ['RubyLazy'], [], '<ng-container *rubyLazy>…</ng-container>'],
  ['Split pane', ['RubySplitPane'], []],
  ['Shape clip', ['RubyShapeClip'], [], '<figure rubyShape rubyLayer="1"><img rubyShapeClip src="…" alt="…" /></figure>'],
 ]],
@@ -167,6 +168,7 @@ module.exports = [
  ['Settings', ['RubySettingsSection', 'RubySettingsRow'], []],
  ['Save bar', ['RubySaveBar'], []],
  ['Theme and motion settings', ['RubyAppearanceSettings'], []],
+ ['Theme toggle', ['RubyThemeToggle'], []],
 ]],
 ['Showpieces', [
  ['Hover expand gallery', ['RubyHoverExpandGallery'], ['hover-roster'], '<ruby-hover-expand-gallery [items]="photos" />'],

@@ -30,6 +30,7 @@ import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
 import { shapeFollower } from '../shared/follow';
 import { RubyScrollFade } from '../../layout/scroll-fade';
+import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 
 /**
  * Joined tabs, where the active tab melts into its panel with two concave corners:
@@ -178,32 +179,46 @@ export class RubyTabList {
       const zone = hoverZone(this.track().nativeElement, '.ruby-tab', (item) => this.hot.set(item));
       const onScroll = () => this.tabs.redrawJoin();
       scroller.addEventListener('scroll', onScroll, { passive: true });
-      this.reveal(this.tabs.activeTab(), false);
-      this.ready = true;
+      // The first reveal waits for the shared observer's first delivery, which comes after the
+      // browser's own layout, so reading costs nothing there. It scrolls in the read phase: the row's
+      // edge fades, measured in the same batch, then already see where it ends up.
+      const first: RubyMeasure = () => {
+        rubySizes.unobserve(scroller, first);
+        this.ready = true;
+        this.reveal(this.tabs.activeTab(), false)?.();
+      };
+      rubySizes.observe(scroller, first);
       destroyRef.onDestroy(() => {
         zone.destroy();
         scroller.removeEventListener('scroll', onScroll);
+        rubySizes.unobserve(scroller, first);
       });
     });
-    afterRenderEffect(() => {
-      const tab = this.tabs.activeTab();
-      if (this.ready) untracked(() => this.reveal(tab, !this.motion.instant()));
+    afterRenderEffect({
+      earlyRead: () => {
+        const tab = this.tabs.activeTab();
+        return this.ready ? untracked(() => this.reveal(tab, !this.motion.instant())) : null;
+      },
+      write: (scroll) => scroll()?.(),
     });
   }
 
-  /** Scrolls only the tab row horizontally when the active tab sits near or past either edge. */
-  private reveal(tab: HTMLElement | null, smooth: boolean): void {
-    if (!tab) return;
+  /**
+   * Reads whether the active tab sits near or past either edge of the row; the returned call scrolls
+   * only the tab row horizontally to bring it in.
+   */
+  private reveal(tab: HTMLElement | null, smooth: boolean): (() => void) | null {
+    if (!tab) return null;
     const scroller = this.scroll().nativeElement;
-    if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+    if (scroller.scrollWidth <= scroller.clientWidth + 1) return null;
     const pad = 24;
-    const left = tab.offsetLeft;
-    const right = left + tab.offsetWidth;
-    if (left - pad < scroller.scrollLeft) {
-      scroller.scrollTo({ left: Math.max(0, left - pad), behavior: smooth ? 'smooth' : 'auto' });
-    } else if (right + pad > scroller.scrollLeft + scroller.clientWidth) {
-      scroller.scrollTo({ left: right + pad - scroller.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
-    }
+    const frame = scroller.getBoundingClientRect();
+    const item = tab.getBoundingClientRect();
+    const behavior = smooth ? 'smooth' : 'auto';
+    const left = item.left - frame.left - pad;
+    const right = item.right - frame.right + pad;
+    const delta = left < 0 ? left : Math.max(0, right);
+    return delta ? () => scroller.scrollBy({ left: delta, behavior }) : null;
   }
 }
 
@@ -272,9 +287,13 @@ export class RubyTabs {
   constructor() {
     loadEffectStyles();
     this.tabset.valueChange.subscribe((next) => this.swap(next));
+    // On mount nothing moves: the thumb takes its first place before the first paint, and the frame
+    // redraws when the thumb gets its size. Following it would redraw three frames for nothing.
+    let placed = false;
     afterRenderEffect(() => {
-      this.activeTab();
-      if (untracked(this.join)) untracked(this.follow);
+      const tab = this.activeTab();
+      if (placed && untracked(this.join)) untracked(this.follow);
+      placed ||= !!tab;
     });
   }
 

@@ -31,8 +31,8 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 
 ```html
 <ruby-carousel label="Projects" [(index)]="i">
-  <ruby-image rubySlide src="a.jpg" alt="Dunes" ratio="4/5" />
-  <ruby-image rubySlide src="b.jpg" alt="Orbs" ratio="4/5" />
+  <ruby-image rubySlide src="a.jpg" alt="Dolomite ridge" ratio="4/5" />
+  <ruby-image rubySlide src="b.jpg" alt="Peak above the clouds" ratio="4/5" />
 </ruby-carousel>
 ```
 
@@ -54,7 +54,7 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 
 - `label` names the carousel for screen readers. Required.
 - `[(index)]` is the active slide, two-way. Set it to jump; read it to sync other UI.
-- Peek slides are at most 280px wide and at least 72% of the row. Plan content for that width.
+- Peek slides take 72% of the row, up to 280px. Plan content for that width.
 
 ## Patterns
 
@@ -85,6 +85,7 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 
 ## Accessibility and motion
 
+- For a slide that opens a lightbox, put a named `<button rubyLightbox>` inside a `<div rubySlide>`. The wrapper announces the position and the button keeps its action name. A button used directly as a slide also keeps its native role and name.
 - The track is focusable. Arrow keys, Home and End move one slide or go to the ends; the active slide shows a focus ring.
 - The buttons are labelled Previous and Next slide; dots are labelled Slide 1, Slide 2 and so on. Each slide reads as "n of m".
 - The track is a polite live region, so slide changes are announced.

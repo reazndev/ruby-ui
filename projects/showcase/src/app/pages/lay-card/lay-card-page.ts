@@ -39,126 +39,142 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-versions>
 
       <sc-section title="Clickable">
-        <a
-          rubyCard
-          class="link"
-          href="#"
-          interactive
-          (click)="$event.preventDefault()">
-          <div rubyCardHeader>Deploy <ruby-icon class="push" [icon]="rubyArrowUpRight" /></div>
-          <span class="t">main → production</span>
-          <span class="m">Build passed in 48s. 3 checks green.</span>
-        </a>
+        <ng-container *rubyLazy>
+          <a
+            rubyCard
+            class="link"
+            href="#"
+            interactive
+            (click)="$event.preventDefault()">
+            <div rubyCardHeader>Deploy <ruby-icon class="push" [icon]="rubyArrowUpRight" /></div>
+            <span class="t">main → production</span>
+            <span class="m">Build passed in 48s. 3 checks green.</span>
+          </a>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
-        <ruby-card class="link" [rubySkeleton]="true">
-          <div rubyCardHeader>Deploy</div>
-          <span class="t">main → production</span>
-          <span class="m">Build passed in 48s. 3 checks green.</span>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card class="link" [rubySkeleton]="true">
+            <div rubyCardHeader>Deploy</div>
+            <span class="t">main → production</span>
+            <span class="m">Build passed in 48s. 3 checks green.</span>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Corner action">
-        <ruby-card class="live" notch="top-right">
-          <div rubyCardHeader>top-right</div>
-          <ruby-sliding-number class="num" [value]="credits()" />
-          <span class="s">Resets in 9 days</span>
-          <button
-            rubyCardAction
-            rubyIconButton
-            round
-            variant="secondary"
-            size="lg"
-            [icon]="rubyPlus"
-            aria-label="Add 250 credits"
-            (click)="addCredits()"></button>
-        </ruby-card>
-      </sc-section>
-
-      <sc-section title="Top left corner">
-        <ruby-card class="live" notch="top-left">
-          <div rubyCardHeader>top-left</div>
-          <ruby-sliding-number class="num" [value]="credits()" />
-          <span class="s">Resets in 9 days</span>
-          <button
-            rubyCardAction
-            rubyIconButton
-            round
-            variant="secondary"
-            size="lg"
-            [icon]="rubyPlus"
-            aria-label="Add 250 credits"
-            (click)="addCredits()"></button>
-        </ruby-card>
-      </sc-section>
-
-      <sc-section title="Bottom left corner">
-        <ruby-card class="live" notch="bottom-left">
-          <div rubyCardHeader>bottom-left</div>
-          <ruby-sliding-number class="num" [value]="credits()" />
-          <span class="s">Resets in 9 days</span>
-          <button
-            rubyCardAction
-            rubyIconButton
-            round
-            variant="secondary"
-            size="lg"
-            [icon]="rubyPlus"
-            aria-label="Add 250 credits"
-            (click)="addCredits()"></button>
-        </ruby-card>
-      </sc-section>
-
-      <sc-section title="Bottom right corner">
-        <ruby-card class="live" notch="bottom-right">
-          <div rubyCardHeader>bottom-right</div>
-          <ruby-sliding-number class="num" [value]="credits()" />
-          <span class="s">Resets in 9 days</span>
-          <button
-            rubyCardAction
-            rubyIconButton
-            round
-            variant="secondary"
-            size="lg"
-            [icon]="rubyPlus"
-            aria-label="Add 250 credits"
-            (click)="addCredits()"></button>
-        </ruby-card>
-      </sc-section>
-
-      <sc-section title="Notch sizes">
-        @for (s of sizes; track s.w) {
-          <ruby-card [style.width.px]="s.w" [style.height.px]="s.h">
-            <div rubyCardHeader>{{ s.w }} × {{ s.h }}</div>
+        <ng-container *rubyLazy>
+          <ruby-card class="live" notch="top-right">
+            <div rubyCardHeader>top-right</div>
+            <ruby-sliding-number class="num" [value]="credits()" />
+            <span class="s">Resets in 9 days</span>
             <button
               rubyCardAction
               rubyIconButton
               round
               variant="secondary"
-              [size]="s.btn"
+              size="lg"
               [icon]="rubyPlus"
-              aria-label="Add"></button>
+              aria-label="Add 250 credits"
+              (click)="addCredits()"></button>
           </ruby-card>
-        }
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Top left corner">
+        <ng-container *rubyLazy>
+          <ruby-card class="live" notch="top-left">
+            <div rubyCardHeader>top-left</div>
+            <ruby-sliding-number class="num" [value]="credits()" />
+            <span class="s">Resets in 9 days</span>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              size="lg"
+              [icon]="rubyPlus"
+              aria-label="Add 250 credits"
+              (click)="addCredits()"></button>
+          </ruby-card>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Bottom left corner">
+        <ng-container *rubyLazy>
+          <ruby-card class="live" notch="bottom-left">
+            <div rubyCardHeader>bottom-left</div>
+            <ruby-sliding-number class="num" [value]="credits()" />
+            <span class="s">Resets in 9 days</span>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              size="lg"
+              [icon]="rubyPlus"
+              aria-label="Add 250 credits"
+              (click)="addCredits()"></button>
+          </ruby-card>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Bottom right corner">
+        <ng-container *rubyLazy>
+          <ruby-card class="live" notch="bottom-right">
+            <div rubyCardHeader>bottom-right</div>
+            <ruby-sliding-number class="num" [value]="credits()" />
+            <span class="s">Resets in 9 days</span>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              size="lg"
+              [icon]="rubyPlus"
+              aria-label="Add 250 credits"
+              (click)="addCredits()"></button>
+          </ruby-card>
+        </ng-container>
+      </sc-section>
+
+      <sc-section title="Notch sizes">
+        <ng-container *rubyLazy>
+          @for (s of sizes; track s.w) {
+            <ruby-card [style.width.px]="s.w" [style.height.px]="s.h">
+              <div rubyCardHeader>{{ s.w }} × {{ s.h }}</div>
+              <button
+                rubyCardAction
+                rubyIconButton
+                round
+                variant="secondary"
+                [size]="s.btn"
+                [icon]="rubyPlus"
+                aria-label="Add"></button>
+            </ruby-card>
+          }
+        </ng-container>
       </sc-section>
 
       <sc-section title="Wide notch">
-        <ruby-card [style.width.px]="wide.w" [style.height.px]="wide.h">
-          <div rubyCardHeader>{{ wide.w }} × {{ wide.h }}</div>
-          <button
-            rubyCardAction
-            rubyIconButton
-            round
-            variant="secondary"
-            [size]="wide.btn"
-            [icon]="rubyPlus"
-            aria-label="Add"></button>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card [style.width.px]="wide.w" [style.height.px]="wide.h">
+            <div rubyCardHeader>{{ wide.w }} × {{ wide.h }}</div>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              [size]="wide.btn"
+              [icon]="rubyPlus"
+              aria-label="Add"></button>
+          </ruby-card>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ layer: layer(), interactive: interactive(), loading: loading(), corner: corner() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Layer <ruby-select
             [options]="layerOptions"
             [value]="layer()"
@@ -172,25 +188,27 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ruby-switch [(checked)]="interactive">Interactive</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
-        <ruby-card
-          class="live"
-          [layer]="layer()"
-          [interactive]="interactive()"
-          [notch]="corner()"
-          [rubySkeleton]="loading()">
-          <div rubyCardHeader>Credits</div>
-          <ruby-sliding-number class="num" [value]="credits()" />
-          <span class="s">Resets in 9 days</span>
-          <button
-            rubyCardAction
-            rubyIconButton
-            round
-            variant="secondary"
-            size="lg"
-            [icon]="rubyPlus"
-            aria-label="Add 250 credits"
-            (click)="addCredits()"></button>
-        </ruby-card>
+        <ng-container *rubyLazy>
+          <ruby-card
+            class="live"
+            [layer]="layer()"
+            [interactive]="interactive()"
+            [notch]="corner()"
+            [rubySkeleton]="loading()">
+            <div rubyCardHeader>Credits</div>
+            <ruby-sliding-number class="num" [value]="credits()" />
+            <span class="s">Resets in 9 days</span>
+            <button
+              rubyCardAction
+              rubyIconButton
+              round
+              variant="secondary"
+              size="lg"
+              [icon]="rubyPlus"
+              aria-label="Add 250 credits"
+              (click)="addCredits()"></button>
+          </ruby-card>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

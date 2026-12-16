@@ -20,71 +20,79 @@ import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
       </sc-section>
 
       <sc-section title="Narrow: pill">
-        <div class="auto">
-          <sc-demo-chat class="demo resizes" style="width: 360px" />
-        </div>
+        <ng-container *rubyLazy>
+          <div class="auto">
+            <sc-demo-chat class="demo resizes" style="width: 360px" />
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-versions>
-        <sc-version name="tray" label="Notched tray, forced"><sc-demo-chat class="demo" look="tray" /></sc-version>
-        <sc-version name="pill" label="Growing pill, forced"><sc-demo-chat class="demo" look="pill" /></sc-version>
+        <ng-container *rubyLazy>
+          <sc-version name="tray" label="Notched tray, forced"><sc-demo-chat class="demo" look="tray" /></sc-version>
+          <sc-version name="pill" label="Growing pill, forced"><sc-demo-chat class="demo" look="pill" /></sc-version>
+        </ng-container>
       </sc-versions>
 
       <sc-section title="Dictating">
-        <div class="states">
-          <ruby-prompt-composer look="tray" class="dictating">
-            <button
-              rubyIconButton
-              round
-              [icon]="rubyPaperclip"
-              aria-label="Attach a file"></button>
-            <ruby-model-picker
-              [models]="models"
-              [(model)]="model"
-              [efforts]="efforts"
-              [(effort)]="effort" />
-          </ruby-prompt-composer>
-          <ruby-prompt-composer look="pill" class="dictating">
-            <button
-              rubyIconButton
-              round
-              [icon]="rubyPaperclip"
-              aria-label="Attach a file"></button>
-          </ruby-prompt-composer>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            <ruby-prompt-composer look="tray" class="dictating">
+              <button
+                rubyIconButton
+                round
+                [icon]="rubyPaperclip"
+                aria-label="Attach a file"></button>
+              <ruby-model-picker
+                [models]="models"
+                [(model)]="model"
+                [efforts]="efforts"
+                [(effort)]="effort" />
+            </ruby-prompt-composer>
+            <ruby-prompt-composer look="pill" class="dictating">
+              <button
+                rubyIconButton
+                round
+                [icon]="rubyPaperclip"
+                aria-label="Attach a file"></button>
+            </ruby-prompt-composer>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Attached and streaming">
-        <div class="states">
-          <ruby-prompt-composer look="tray" streaming>
-            @for (f of files(); track f) {
-              <ruby-attachment [name]="f" (removed)="drop(f)" />
-            }
-            <button
-              rubyIconButton
-              round
-              [icon]="rubyPaperclip"
-              aria-label="Attach a file"
-              (click)="add()"></button>
-            <ruby-model-picker
-              [models]="models"
-              [(model)]="model"
-              [efforts]="efforts"
-              [(effort)]="effort" />
-          </ruby-prompt-composer>
-          <ruby-prompt-composer look="pill" streaming>
-            <ruby-attachment name="screenshot.png" />
-            <button
-              rubyIconButton
-              round
-              [icon]="rubyPaperclip"
-              aria-label="Attach a file"></button>
-          </ruby-prompt-composer>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="states">
+            <ruby-prompt-composer look="tray" streaming>
+              @for (f of files(); track f) {
+                <ruby-attachment [name]="f" (removed)="drop(f)" />
+              }
+              <button
+                rubyIconButton
+                round
+                [icon]="rubyPaperclip"
+                aria-label="Attach a file"
+                (click)="add()"></button>
+              <ruby-model-picker
+                [models]="models"
+                [(model)]="model"
+                [efforts]="efforts"
+                [(effort)]="effort" />
+            </ruby-prompt-composer>
+            <ruby-prompt-composer look="pill" streaming>
+              <ruby-attachment name="screenshot.png" />
+              <button
+                rubyIconButton
+                round
+                [icon]="rubyPaperclip"
+                aria-label="Attach a file"></button>
+            </ruby-prompt-composer>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ look: look(), streaming: streaming(), dictation: dictation() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -93,17 +101,19 @@ import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
           <ruby-switch [(checked)]="streaming">Streaming</ruby-switch>
           <ruby-switch [(checked)]="dictation">Dictation</ruby-switch>
         </div>
-        <ruby-prompt-composer
-          class="wide"
-          [look]="look()"
-          [streaming]="streaming()"
-          [dictation]="dictation()">
-          <button
-            rubyIconButton
-            round
-            [icon]="rubyPaperclip"
-            aria-label="Attach a file"></button>
-        </ruby-prompt-composer>
+        <ng-container *rubyLazy>
+          <ruby-prompt-composer
+            class="wide"
+            [look]="look()"
+            [streaming]="streaming()"
+            [dictation]="dictation()">
+            <button
+              rubyIconButton
+              round
+              [icon]="rubyPaperclip"
+              aria-label="Attach a file"></button>
+          </ruby-prompt-composer>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

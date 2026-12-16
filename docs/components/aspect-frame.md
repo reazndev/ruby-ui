@@ -22,6 +22,8 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 
 ## Quick start
 
+Import `RubyAspectFrame` alone, even when you bind `shape` and `shapeTarget`.
+
 ```ts
 import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAspectFrame]
@@ -57,10 +59,15 @@ a `rubyFrameAction` element.
 ```html
 <!-- Notched frame: the action sits in the cut, outside the clip -->
 <ruby-aspect-frame ratio="7/5" [shape]="notch" [shapeTarget]="open">
-  <img src="orbs.jpg" alt="Orbs" />
+  <img src="lake.jpg" alt="Glacier lake" />
   <span #open rubyFrameAction>
     <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
   </span>
+</ruby-aspect-frame>
+
+<!-- Changing ratio: rubyLayout animates the frame to each photo's ratio -->
+<ruby-aspect-frame rubyLayout [ratio]="photo().ratio">
+  <img [src]="photo().src" [alt]="photo().alt" />
 </ruby-aspect-frame>
 
 <!-- Video in a 16:9 frame -->
@@ -69,7 +76,8 @@ a `rubyFrameAction` element.
 </ruby-aspect-frame>
 ```
 
-In the component: `protected readonly notch = notchShape;` (imported from `@reazndev/ruby-ui`).
+In the component: `protected readonly notch = notchShape;` (imported from `@reazndev/ruby-ui`). For the
+changing ratio, import `RubyLayout` from `@reazndev/ruby-ui/effects`.
 
 ## Design advice
 
@@ -83,7 +91,11 @@ In the component: `protected readonly notch = notchShape;` (imported from `@reaz
 - Alt text belongs on the `img` (`alt=""` for decoration). The frame adds none.
 - The action is a real button, so it needs an `aria-label`.
 - Until the media loads, the field (−1) paint shows. There is no spinner.
-- No motion of its own. The clip follows the shape when the frame resizes, in the same frame.
+- No motion of its own. Add [`rubyLayout`](layout-transition.md) to animate a change of `ratio`: it
+  tweens the width and height, so the G2 corners never stretch, and the media re-crops as it goes.
+  The clip follows the shape when the frame resizes, in the same frame.
+- The media itself swaps at once. To step through photos with arrows, swipes and autoplay, use the
+  [carousel](carousel.md).
 
 ## Restyling
 

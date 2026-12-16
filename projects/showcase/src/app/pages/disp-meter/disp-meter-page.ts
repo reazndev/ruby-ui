@@ -34,24 +34,26 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-versions>
 
       <sc-section title="Warning and danger">
-        <ruby-meter
-          class="demo"
-          [value]="16"
-          [max]="20"
-          [warn]="15"
-          [danger]="18"
-          aria-label="Storage almost full" />
-        <ruby-meter
-          class="demo"
-          [value]="19"
-          [max]="20"
-          [warn]="15"
-          [danger]="18"
-          aria-label="Storage full" />
+        <ng-container *rubyLazy>
+          <ruby-meter
+            class="demo"
+            [value]="16"
+            [max]="20"
+            [warn]="15"
+            [danger]="18"
+            aria-label="Storage almost full" />
+          <ruby-meter
+            class="demo"
+            [value]="19"
+            [max]="20"
+            [warn]="15"
+            [danger]="18"
+            aria-label="Storage full" />
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ variant: variant(), value: value() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -63,14 +65,16 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             (valueChange)="value.set($event ?? 12)"
             aria-label="Value" /></label>
         </div>
-        <ruby-meter
-          class="demo"
-          [variant]="variant()"
-          [value]="value()"
-          [max]="20"
-          [warn]="15"
-          [danger]="18"
-          aria-label="Storage" />
+        <ng-container *rubyLazy>
+          <ruby-meter
+            class="demo"
+            [variant]="variant()"
+            [value]="value()"
+            [max]="20"
+            [warn]="15"
+            [danger]="18"
+            aria-label="Storage" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

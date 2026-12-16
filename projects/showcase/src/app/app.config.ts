@@ -2,10 +2,10 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
 import { provideRubyToaster } from '@reazndev/ruby-ui/feedback';
-import { provideRubyInstantNav } from '@reazndev/ruby-ui/navigation';
+import { provideRubyInstantNav, provideRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
 import { provideRubyPanelScrolling } from '@reazndev/ruby-ui/services';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }), withRubyViewTransitions()), provideRubyPanelScrolling(), provideRubyInstantNav(), provideRubyToaster()],
+  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }), withRubyViewTransitions()), provideRubyPanelScrolling(), provideRubyInstantNav(), provideRubyKeepAlive(), provideRubyToaster()],
 };

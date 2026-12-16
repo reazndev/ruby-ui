@@ -27,6 +27,7 @@ import {
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RubyFormControl, provideValueAccessor } from './form-control';
 
 /** Space kept between the value and a grip or the end of the fill. */
@@ -77,10 +78,12 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   constructor() {
     super();
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const watch = new ResizeObserver(() => this.measure());
-      [this.trackRef().nativeElement, ...this.host.querySelectorAll('[data-measure]')].forEach((el) => watch.observe(el));
-      destroyRef.onDestroy(() => watch.disconnect());
+    afterNextRender({
+      write: () => {
+        const watched = [this.trackRef().nativeElement, ...this.host.querySelectorAll('[data-measure]')];
+        watched.forEach((el) => rubySizes.observe(el, this.measure));
+        destroyRef.onDestroy(() => watched.forEach((el) => rubySizes.unobserve(el, this.measure)));
+      },
     });
   }
 
@@ -123,7 +126,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     return (this.percent(value) / 100) * this.metrics().track;
   }
 
-  private measure(): void {
+  private readonly measure: RubyMeasure = () => {
     const track = this.trackRef().nativeElement;
     const css = getComputedStyle(track);
     const px = (name: string) => parseFloat(css.getPropertyValue(name)) || 0;
@@ -135,7 +138,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
       readoutInset: px('--readout-inset'),
       parts: [...this.host.querySelectorAll<HTMLElement>('[data-measure]')].map((el) => el.offsetWidth),
     });
-  }
+  };
 }
 
 /**
@@ -163,7 +166,11 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
         ngpSliderTrack
         (pointerdown)="pressTrack($event)">
         <span class="readout" data-measure aria-hidden="true">
-          <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          <ruby-sliding-number
+            centered
+            [value]="value()"
+            [direction]="scrubbing() ? 0 : undefined"
+            [announce]="false" />
         </span>
         <div
           class="fill"
@@ -172,7 +179,11 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
           rubyLayer="1"
           rubyPaint="primary">
           <span class="readout" aria-hidden="true">
-            <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+            <ruby-sliding-number
+              centered
+              [value]="value()"
+              [direction]="scrubbing() ? 0 : undefined"
+              [announce]="false" />
           </span>
         </div>
         <span

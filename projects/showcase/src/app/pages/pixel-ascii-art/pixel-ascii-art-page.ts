@@ -25,60 +25,66 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
       </sc-versions>
 
       <sc-section title="Wave loader">
-        <div class="loaders">
-          <ruby-ascii-art
-            class="wave lg"
-            pattern="wave"
-            cell="14"
-            color="--ruby-900"
-            label="Loading" />
-          <ruby-ascii-art
-            class="wave md"
-            pattern="wave"
-            cell="12"
-            color="--fg-2"
-            label="Loading" />
-          <span class="inline"><ruby-ascii-art
-            class="wave sm"
-            pattern="wave"
-            cell="10"
-            color="--fg-3"
-            label="Loading" />Syncing</span>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="loaders">
+            <ruby-ascii-art
+              class="wave lg"
+              pattern="wave"
+              cell="14"
+              color="--ruby-900"
+              label="Loading" />
+            <ruby-ascii-art
+              class="wave md"
+              pattern="wave"
+              cell="12"
+              color="--fg-2"
+              label="Loading" />
+            <span class="inline"><ruby-ascii-art
+              class="wave sm"
+              pattern="wave"
+              cell="10"
+              color="--fg-3"
+              label="Loading" />Syncing</span>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Colors">
-        <div class="px-grid">
-          @for (c of colors; track c.label) {
-            <div>
-              <ruby-ascii-art
-                class="art"
-                pattern="torus"
-                [color]="c.value"
-                [label]="c.label" />
-              <div class="px-cap">{{ c.label }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (c of colors; track c.label) {
+              <div>
+                <ruby-ascii-art
+                  class="art"
+                  pattern="torus"
+                  [color]="c.value"
+                  [label]="c.label" />
+                <div class="px-cap">{{ c.label }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Cell sizes">
-        <div class="px-grid">
-          @for (size of cellSizes; track size) {
-            <div>
-              <ruby-ascii-art
-                class="art"
-                pattern="torus"
-                [cell]="size"
-                label="A spinning ring" />
-              <div class="px-cap">{{ size }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (size of cellSizes; track size) {
+              <div>
+                <ruby-ascii-art
+                  class="art"
+                  pattern="torus"
+                  [cell]="size"
+                  label="A spinning ring" />
+                <div class="px-cap">{{ size }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ pattern: pattern(), cell: cell() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Pattern <ruby-select
             [options]="patternOptions"
             [value]="pattern()"
@@ -90,11 +96,13 @@ const HEAT = ['--fg-3', '--fg', '--ruby-900'];
             (valueChange)="cell.set($event ?? '10')"
             aria-label="Cell" /></label>
         </div>
-        <ruby-ascii-art
-          class="art"
-          [pattern]="pattern()"
-          [cell]="cell()"
-          label="Drifting noise" />
+        <ng-container *rubyLazy>
+          <ruby-ascii-art
+            class="art"
+            [pattern]="pattern()"
+            [cell]="cell()"
+            label="Drifting noise" />
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

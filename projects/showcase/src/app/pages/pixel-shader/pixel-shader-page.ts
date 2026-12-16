@@ -20,10 +20,10 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
           <ruby-aspect-frame ratio="1">
             <figure class="px-media" rubyPixelFx>
               <img
-                [src]="demo.ring"
-                alt="A ring around a red sphere"
-                width="800"
-                height="800" />
+                [src]="demo.peak"
+                alt="Snow peak at dusk"
+                width="720"
+                height="900" />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -36,8 +36,8 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
               trigger="hover"
               [pointer]="false">
               <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
                 width="960"
                 height="640" />
             </figure>
@@ -46,139 +46,153 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
       </sc-versions>
 
       <sc-section title="CRT bulge">
-        <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyPixelFx="crt" cell="4">
-            <video
-              [src]="demo.loop"
-              autoplay
-              [muted]="true"
-              loop
-              playsinline
-              aria-label="Drifting light blobs"></video>
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure class="px-media" rubyPixelFx="crt" cell="4">
+              <video
+                [src]="demo.loop"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-label="Drifting light blobs"></video>
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="VHS tape">
-        <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyPixelFx="vhs" cell="4">
-            <video
-              [src]="demo.loop"
-              autoplay
-              [muted]="true"
-              loop
-              playsinline
-              aria-label="Drifting light blobs"></video>
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure class="px-media" rubyPixelFx="vhs" cell="4">
+              <video
+                [src]="demo.loop"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-label="Drifting light blobs"></video>
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Glitch">
-        <ruby-aspect-frame ratio="3/2">
-          <figure class="px-media" rubyPixelFx="glitch" cell="5">
-            <img
-              [src]="demo.orbs"
-              alt="Three spheres on a floor"
-              width="960"
-              height="640" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure class="px-media" rubyPixelFx="glitch" cell="5">
+              <img
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
+                width="960"
+                height="640" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Liquid ripple">
-        <ruby-aspect-frame ratio="1">
-          <figure class="px-media" rubyPixelFx="liquid">
-            <img
-              [src]="demo.ring"
-              alt="A ring around a red sphere"
-              width="800"
-              height="800" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="1">
+            <figure class="px-media" rubyPixelFx="liquid">
+              <img
+                [src]="demo.peak"
+                alt="Snow peak at dusk"
+                width="720"
+                height="900" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
 
       <sc-section title="More looks">
-        <div class="px-grid">
-          @for (look of looks; track look.mode) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  [rubyPixelFx]="look.mode"
-                  [cell]="look.cell"
-                  [pointer]="false">
-                  <img
-                    [src]="demo.orbs"
-                    alt=""
-                    width="960"
-                    height="640" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ look.label }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (look of looks; track look.mode) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    [rubyPixelFx]="look.mode"
+                    [cell]="look.cell"
+                    [pointer]="false">
+                    <img
+                      [src]="demo.lake"
+                      alt=""
+                      width="960"
+                      height="640" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ look.label }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Inks">
-        <div class="px-grid">
-          @for (ink of inks; track ink.value) {
-            <div>
-              <ruby-aspect-frame ratio="3/2">
-                <figure
-                  class="px-media"
-                  rubyPixelFx
-                  [color]="ink.value"
-                  [pointer]="false">
-                  <img
-                    [src]="demo.orbs"
-                    alt=""
-                    width="960"
-                    height="640" />
-                </figure>
-              </ruby-aspect-frame>
-              <div class="px-cap">{{ ink.label }}</div>
-            </div>
-          }
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid">
+            @for (ink of inks; track ink.value) {
+              <div>
+                <ruby-aspect-frame ratio="3/2">
+                  <figure
+                    class="px-media"
+                    rubyPixelFx
+                    [color]="ink.value"
+                    [pointer]="false">
+                    <img
+                      [src]="demo.lake"
+                      alt=""
+                      width="960"
+                      height="640" />
+                  </figure>
+                </ruby-aspect-frame>
+                <div class="px-cap">{{ ink.label }}</div>
+              </div>
+            }
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="On scroll">
-        <div class="px-grid two">
-          <ruby-aspect-frame ratio="3/2">
-            <figure
-              class="px-media"
-              rubyPixelFx="pixelate"
-              cell="16"
-              trigger="scroll"
-              [pointer]="false">
-              <img
-                [src]="demo.dunes"
-                alt="Dunes under a low sun"
-                width="960"
-                height="640" />
-            </figure>
-          </ruby-aspect-frame>
-          <ruby-aspect-frame ratio="3/2">
-            <figure
-              class="px-media"
-              rubyPixelFx
-              cell="8"
-              color="sampled"
-              trigger="scroll"
-              [pointer]="false">
-              <img
-                [src]="demo.orbs"
-                alt="Three spheres on a floor"
-                width="960"
-                height="640" />
-            </figure>
-          </ruby-aspect-frame>
-        </div>
+        <ng-container *rubyLazy>
+          <div class="px-grid two">
+            <ruby-aspect-frame ratio="3/2">
+              <figure
+                class="px-media"
+                rubyPixelFx="pixelate"
+                cell="16"
+                trigger="scroll"
+                [pointer]="false">
+                <img
+                  [src]="demo.valley"
+                  alt="Valley in evening light"
+                  width="960"
+                  height="640" />
+              </figure>
+            </ruby-aspect-frame>
+            <ruby-aspect-frame ratio="3/2">
+              <figure
+                class="px-media"
+                rubyPixelFx
+                cell="8"
+                color="sampled"
+                trigger="scroll"
+                [pointer]="false">
+                <img
+                  [src]="demo.lake"
+                  alt="Boat on a glacier lake"
+                  width="960"
+                  height="640" />
+              </figure>
+            </ruby-aspect-frame>
+          </div>
+        </ng-container>
       </sc-section>
 
       <sc-section title="Playground" [values]="{ color: color(), trigger: trigger(), cell: cell(), pointer: pointer() }">
-        <div class="controls">
+        <div *rubyLazy class="controls">
           <label class="ctrl">Ink <ruby-select
             [options]="inkOptions"
             [value]="color()"
@@ -196,21 +210,23 @@ const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
             aria-label="Cell" /></label>
           <ruby-switch [(checked)]="pointer">Pointer lens</ruby-switch>
         </div>
-        <ruby-aspect-frame ratio="3/2">
-          <figure
-            class="px-media"
-            rubyPixelFx
-            [color]="color()"
-            [trigger]="trigger()"
-            [cell]="cell()"
-            [pointer]="pointer()">
-            <img
-              [src]="demo.orbs"
-              alt="Three spheres on a floor"
-              width="960"
-              height="640" />
-          </figure>
-        </ruby-aspect-frame>
+        <ng-container *rubyLazy>
+          <ruby-aspect-frame ratio="3/2">
+            <figure
+              class="px-media"
+              rubyPixelFx
+              [color]="color()"
+              [trigger]="trigger()"
+              [cell]="cell()"
+              [pointer]="pointer()">
+              <img
+                [src]="demo.lake"
+                alt="Boat on a glacier lake"
+                width="960"
+                height="640" />
+            </figure>
+          </ruby-aspect-frame>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,

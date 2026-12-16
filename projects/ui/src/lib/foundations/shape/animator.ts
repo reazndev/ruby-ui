@@ -36,26 +36,20 @@ export class RubyShapeAnimator {
   /** One ResizeObserver for every shape: the shapes to redraw when each element resizes. */
   private observer: ResizeObserver | null = null;
   private readonly watched = new Map<Element, Set<RubyDrawable>>();
-  private readonly fresh = new Set<RubyDrawable>();
 
   /**
-   * Redraws `shape` whenever `el` resizes, and once now (before the next paint). Every resize in a
-   * frame is handled in one batch: all shapes measure first, then all paint, so a page of shapes
-   * costs one layout instead of one per shape.
+   * Redraws `shape` whenever `el` resizes, and once in the next batch (before the next paint).
+   * Every resize in a frame is handled in one batch: all shapes measure first, then all paint, so a
+   * page of shapes costs one layout instead of one per shape.
    */
   observe(el: Element, shape: RubyDrawable): void {
     const shapes = this.watched.get(el);
     if (shapes) {
-      // The observer only reports a newly observed element, so draw this one ourselves.
+      // The observer only reports an element when it starts observing it, so observe it afresh:
+      // the new shape draws in the next batch, after layout, instead of forcing one now.
       shapes.add(shape);
-      if (!this.fresh.size) {
-        queueMicrotask(() => {
-          const fresh = [...this.fresh];
-          this.fresh.clear();
-          this.paint(fresh);
-        });
-      }
-      this.fresh.add(shape);
+      this.observer?.unobserve(el);
+      this.observer?.observe(el);
       return;
     }
     if (!this.win) return;
