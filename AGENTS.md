@@ -27,6 +27,11 @@ npm run lint                   # ESLint (angular-eslint, typed) on the library a
 npm run docs:check             # rebuild the shown examples, lint them and compile them
 node tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
                                # Playwright screenshot; DPR=2 env for zoom
+npx playwright-core install --with-deps chromium  # install the screenshot browser and Linux fallback fonts
+npm run visual:check           # compare every showcase example (light, dark, Instant) with its baseline;
+                               # needs `npx ng build showcase`; new shots and diffs land in dist/visual
+npm run visual:update          # rewrite the baselines in tools/visual/baselines after an intended change;
+                               # add route names to limit it, e.g. `npm run visual:update -- button tabs`
 ```
 
 ## Design rules
