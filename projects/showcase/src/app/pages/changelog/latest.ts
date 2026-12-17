@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "marquee": {
+    "id": "73cba93",
+    "date": "2026-12-17",
+    "title": "Simplify marquee examples and add equal-height quote cards"
+  },
   "listbox": {
     "id": "b82a88b",
     "date": "2026-12-17",
@@ -569,11 +574,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "image": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "marquee": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
