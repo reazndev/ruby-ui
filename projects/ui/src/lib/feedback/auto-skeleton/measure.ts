@@ -7,6 +7,7 @@
  * read inside. Overlapping circular blocks (avatar groups, status dots) keep their ring cut so
  * bones never paint on top of each other. Rects are relative to the layer the bones are drawn in.
  */
+import { fontSpec } from '../../foundations/layout/font';
 import type { Point, ShapeGeometry } from '../../foundations/shape/geometry';
 
 /** One bone, in the layer's own (unscaled) pixels. Radii: top-left, top-right, bottom-right, bottom-left. */
@@ -67,19 +68,6 @@ interface Metrics {
 
 let context: CanvasRenderingContext2D | null | undefined;
 const fontMetrics = new Map<string, Metrics | null>();
-
-/**
- * Explicit canvas font string built from longhands. `getComputedStyle(el).font` returns `""` in
- * Chromium whenever `font-variant-numeric` or a non-keyword weight is set, which silently fell
- * back to `10px sans-serif`.
- */
-function fontSpec(cs: CSSStyleDeclaration): string {
-  const style = cs.fontStyle && cs.fontStyle !== 'normal' ? `${cs.fontStyle} ` : '';
-  const weight = cs.fontWeight || '400';
-  const size = cs.fontSize || '16px';
-  const family = cs.fontFamily || 'sans-serif';
-  return `${style}${weight} ${size} ${family}`;
-}
 
 /** The font's box and its ink above and below the baseline, measured once per font. */
 function metricsOf(cs: CSSStyleDeclaration): Metrics | null {

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewEncapsulation, afterNextRender, booleanAttribute, inject, input, viewChild } from '@angular/core';
+import { watchUnderline } from './link-underline';
 import { RubyIcon, rubyArrowUpRight } from '../icons';
 
 /**
@@ -18,10 +19,23 @@ import { RubyIcon, rubyArrowUpRight } from '../icons';
     '[attr.target]': 'external() ? "_blank" : null',
     '[attr.rel]': 'external() ? "noopener noreferrer" : null',
   },
-  template: `<span class="ruby-link-text"><ng-content /></span>@if (external()) {<ruby-icon class="ruby-link-arrow" [icon]="arrow" />}`,
+  template: `
+    <span class="ruby-link-text">
+      <span #label><ng-content /></span>
+      <svg class="ruby-link-line" aria-hidden="true" focusable="false"><path #line /></svg>
+    </span>
+    @if (external()) {<ruby-icon class="ruby-link-arrow" [icon]="arrow" />}
+  `,
   styleUrl: './link.scss',
 })
 export class RubyLink {
   readonly external = input(false, { transform: booleanAttribute });
   protected readonly arrow = rubyArrowUpRight;
+  private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
+  private readonly line = viewChild.required<ElementRef<SVGPathElement>>('line');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => watchUnderline(this.label().nativeElement, this.line().nativeElement, destroyRef));
+  }
 }
