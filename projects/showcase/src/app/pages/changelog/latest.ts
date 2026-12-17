@@ -8,6 +8,11 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-17",
     "title": "Simplify marquee examples and add equal-height quote cards"
   },
+  "toolbar": {
+    "id": "78d4ca9",
+    "date": "2026-12-17",
+    "title": "Keep toolbar highlights full size and tooltip labels centered"
+  },
   "listbox": {
     "id": "b82a88b",
     "date": "2026-12-17",
@@ -389,11 +394,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "hold-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toolbar": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
