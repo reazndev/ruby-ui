@@ -21,7 +21,7 @@ import { onScreen } from '../effects/on-screen';
 /**
  * - `strip`: items spaced wide on the ground, faded at both ends (a logo strip).
  * - `rail`: items packed close, for cards and photos.
- * - `tray`: items in a −1 well, faded inside it (a ticker).
+ * - `tray`: items in a −1 well, faded inside it.
  */
 export type RubyMarqueeLook = 'strip' | 'rail' | 'tray';
 

@@ -11,8 +11,8 @@ related: [popover, tooltip, avatar, link, avatar-group]
 
 # Hover card
 
-A +1 preview card that grows from a link or avatar after the pointer rests on it, with a bump
-pointing at the trigger unless turned off.
+A +1 preview card that grows from a link or avatar after the pointer rests on it, with a shallow
+curve pointing toward the trigger. Set `[arrow]="false"` for a straight edge.
 
 ## Use it when / not when
 

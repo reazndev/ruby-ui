@@ -21,7 +21,7 @@ export abstract class RubyNotice {
     @if (variant() === 'banner') {
       <span class="disc"><ruby-icon [icon]="icon()" /></span>
     } @else {
-      <ruby-icon class="icon" [icon]="icon()" [badge]="variant() === 'block'" />
+      <ruby-icon class="icon" [icon]="icon()" />
     }
     <div class="text">
       @if (heading() && variant() === 'block') {

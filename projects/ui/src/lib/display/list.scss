@@ -1,6 +1,6 @@
 @use '../../../styles/interactions';
 @use '../../../styles/text';
-@use '../../../styles/tokens';
+@use '../../../styles/list-row';
 
 // Public knobs (docs/restyling.md): --ruby-list-row-height, -row-radius, -padding, -gap, -font-size.
 // Each is only read, with today's value as the fallback, so an unset knob changes nothing.
@@ -29,19 +29,12 @@
 .ruby-list-item {
   position: relative;
   z-index: 1;
-  box-sizing: border-box;
+  @include list-row.row;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
-  align-items: center;
-  column-gap: 12px;
-  min-height: var(--ruby-list-row-height, #{tokens.dense(44px)});
-  padding: 6px var(--ruby-list-padding, 12px);
   border: 0;
   border-radius: var(--ruby-list-row-radius, var(--row-r));
   background: transparent;
-  color: var(--fg-2);
-  font: var(--weight-content) var(--ruby-list-font-size, 14px)/1.3 var(--font);
-  text-align: left;
   text-decoration: none;
   transition:
     background-color var(--t-hover) var(--ease-out),
@@ -55,7 +48,6 @@
     @include interactions.push($on-hover: null, $on-press: ':active', $depth: var(--push-surface));
   }
   &[data-hot]:not([data-selected]) { background-color: var(--hover-fill); }
-  &:is([data-hot], [data-selected]) { color: var(--fg); }
   &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
 }
 
@@ -71,13 +63,6 @@
   color: var(--fg-3);
 }
 .ruby-list-item:is([data-hot], [data-selected]) > [rubyLead] { color: var(--fg-2); }
-
-.ruby-list-item > [rubyMeta] {
-  font-size: 12px;
-  color: var(--fg-3);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
 
 .ruby-list-item > [rubyTrail] {
   display: inline-flex;

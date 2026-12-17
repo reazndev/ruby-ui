@@ -4,7 +4,7 @@ group: Media
 classes: [RubyMarquee]
 selectors: [ruby-marquee]
 showcase: /marquee
-summary: A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers
+summary: A looping row of logos, quotes or cards that slows to a stop on hover
 layer: none (strip and rail sit on the ground); −1 for the tray look
 related: [carousel, image, logos-and-quotes, scroll-fade]
 ---
@@ -17,7 +17,6 @@ A row of items that loops sideways forever, copied to fill the width, and stops 
 
 - A logo strip or a row of brand names.
 - A rail of photo or card items that keeps moving.
-- A ticker of short status values (build time, queue, errors).
 - Content people must read in order or act on: [carousel](carousel.md).
 - Interactive controls: the copies are inert, and the loop moves items out from under the pointer.
 - A fixed list of testimonials or logos that should not move: [logos-and-quotes](logos-and-quotes.md).
@@ -49,7 +48,7 @@ import { RubyMarquee } from '@reazndev/ruby-ui/media';
 |---|---|---|
 | `strip` (default) | Items spaced wide (32px gap), faded at both ends | Logo strips and short phrases |
 | `rail` | Items packed close (10px gap), faded at the ends | Card and photo rails |
-| `tray` | Items in a −1 well, faded inside it (22px gap) | Tickers of status and numbers |
+| `tray` | Items in a −1 well, faded inside it (22px gap) | Short labels on a shared background |
 
 - `speed` is pixels per second at the default speed; the global speed scales it.
 - `reverse` travels right instead of left. It does not change the speed.
@@ -71,13 +70,6 @@ import { RubyMarquee } from '@reazndev/ruby-ui/media';
     <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
   }
 </ruby-marquee>
-
-<!-- Ticker in a well -->
-<ruby-marquee class="wide" look="tray" [speed]="44">
-  @for (t of ticks; track t.label) {
-    <span class="tick">{{ t.label }}<b>{{ t.value }}</b></span>
-  }
-</ruby-marquee>
 ```
 
 Size the items in your own CSS: the host is a block that fills its parent, so give it a width, and set the card width on the items (the showcase uses 116px).
@@ -85,7 +77,7 @@ Size the items in your own CSS: the host is a block that fills its parent, so gi
 ## Design advice
 
 - Keep a logo strip quiet: grey text, not full brand colour, so it reads as background.
-- Use `strip` for logos, `rail` for items people look at, `tray` for dense values.
+- Use `strip` for logos, `rail` for items people look at, `tray` for short labels.
 - Keep the gap and fade at their look defaults unless a design needs otherwise.
 - Repeat nothing by hand: the component copies the items to fill the row.
 

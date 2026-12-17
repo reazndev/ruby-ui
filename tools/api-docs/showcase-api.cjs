@@ -123,6 +123,7 @@ function buildReferences() {
       if (!page.api.some((item) => item.selector === group.selector)) page.api.push(group);
     }
   }
+  result['selectable-list'] = structuredClone(result.listbox);
   result.textarea = structuredClone(result.input);
   return result;
 }

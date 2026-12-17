@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RubyNotice, RubyNoticeBody } from './notice';
 
 /**
- * - `block`: the icon in a raised status disc on the left, heading and text beside it.
+ * - `block`: the status icon sits beside the heading and text.
  * - `compact`: one line in a −1 pill with the colored icon, and an optional action at the end.
  */
 export type RubyAlertVariant = 'block' | 'compact';

@@ -49,8 +49,8 @@ import { RubyAlert } from '@reazndev/ruby-ui/feedback';
 
 ## Options
 
-- `variant` `block` (default): the icon sits in a raised status disc on the left, with the heading
-  and text beside it. Use it for a message that needs an explanation.
+- `variant` `block` (default): the status icon sits beside the heading and text. Use it for a
+  message that needs an explanation.
 - `variant` `compact`: one line in a −1 pill with the colored icon and an optional action at the end.
   Use it for status lines in dense UI such as toolbars and table footers.
 - `status`: `info` (default), `success`, `warning`, `danger` or `neutral`. Each has its own icon,

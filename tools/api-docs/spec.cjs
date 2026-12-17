@@ -44,7 +44,7 @@ module.exports = [
  ['Smooth caret', ['RubySmoothCaret'], []],
 ]],
 ['Pickers', [
- ['Listbox', ['RubyListbox'], []],
+ ['Listbox', ['RubyListbox', 'RubyOption'], []],
  ['Select', ['RubySelect'], []],
  ['Combobox', ['RubyCombobox'], []],
  ['Multi-select', ['RubyMultiSelect'], []],
@@ -79,7 +79,6 @@ module.exports = [
  ['Collapsible', ['RubyCollapsible', 'RubyCollapsibleTrigger', 'RubyCollapsibleContent'], []],
  ['Accordion', ['RubyAccordion', 'RubyAccordionItem'], []],
  ['List', ['RubyList', 'RubyListItem'], []],
- ['Selectable list', ['RubySelectableList', 'RubyOption'], []],
  ['Tree', ['RubyTree'], []],
  ['Virtual list', ['RubyVirtualList', 'RubyVirtualItem'], []],
  ['Sortable list', ['RubySortableList', 'RubySortableItem'], []],
