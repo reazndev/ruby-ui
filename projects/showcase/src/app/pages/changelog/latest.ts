@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "toolbar": {
+    "id": "78d4ca9",
+    "date": "2026-12-17",
+    "title": "Keep toolbar highlights full size and tooltip labels centered"
+  },
   "animate-height": {
     "id": "db999d4",
     "date": "2026-12-16",
@@ -369,11 +374,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "link": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toolbar": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
