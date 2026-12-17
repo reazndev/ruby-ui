@@ -153,7 +153,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'stepper', title: 'Stepper', group: 'Navigation', load: () => import('./nav-stepper/nav-stepper-page').then((m) => m.NavStepperPage) },
   { path: 'step-track', title: 'Step track', group: 'Navigation', load: () => import('./nav-step-track/nav-step-track-page').then((m) => m.NavStepTrackPage) },
   { path: 'table-of-contents', title: 'Table of contents', group: 'Navigation', load: () => import('./nav-toc/nav-toc-page').then((m) => m.NavTocPage) },
-  { path: 'selectable-list', title: 'Selectable list', group: 'Disclosure and lists', load: () => import('./data-selectable-list/data-selectable-list-page').then((m) => m.DataSelectableListPage) },
+  { path: 'selectable-list', title: 'Custom rows', group: 'Pickers', load: () => import('./data-selectable-list/data-selectable-list-page').then((m) => m.DataSelectableListPage) },
   { path: 'virtual-list', title: 'Virtual list', group: 'Disclosure and lists', load: () => import('./data-virtual-list/data-virtual-list-page').then((m) => m.DataVirtualListPage) },
   { path: 'tree', title: 'Tree', group: 'Disclosure and lists', load: () => import('./data-tree/data-tree-page').then((m) => m.DataTreePage) },
   { path: 'sortable-list', title: 'Sortable list', group: 'Disclosure and lists', load: () => import('./data-sortable-list/data-sortable-list-page').then((m) => m.DataSortableListPage) },

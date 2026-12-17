@@ -5,8 +5,8 @@ classes: [RubyList, RubyListItem]
 selectors: [ruby-list, [rubyListItem], ruby-list-item]
 showcase: /list
 summary: A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection
-layer: +1 (the selected row's thumb), −1 well in the tray look
-related: [selectable-list, sidebar, accordion, description-list, menu]
+layer: −1 for the selected row, −2 inside a tray
+related: [listbox, sidebar, accordion, description-list, menu]
 ---
 
 # List
@@ -19,7 +19,7 @@ light up on hover; display rows stay still.
 
 - Use it for a column of rows that navigate or act: a sidebar section, a set of inboxes, recent
   items, a settings index.
-- Rows the user picks with the keyboard, or several at once: [selectable-list](selectable-list.md).
+- Rows the user picks with the keyboard, or several at once: [listbox](listbox.md).
 - Long lists that need to scroll cheaply: [virtual-list](virtual-list.md).
 - Rows that reorder by dragging: [sortable-list](sortable-list.md).
 - Commands in a floating panel: [menu](menu.md).
@@ -58,7 +58,7 @@ import { RubyIcon, rubyInbox, rubyStar } from '@reazndev/ruby-ui/icons';
 | Look | Looks like | Use it for |
 |---|---|---|
 | `plain` (default) | Rows on the surrounding surface; the selected row is a sunken thumb | Sidebars, navigation columns, anything on a card or ground |
-| `tray` | Rows in a recessed well; the selected row rises out of it | Lists inside a panel, or where the list needs its own edge |
+| `tray` | Rows in a recessed well; the selected row sits one layer deeper | Lists inside a panel, or where the list needs its own edge |
 
 - Slots on each row: `rubyLead` (icon or avatar before the title), the default slot (title),
   `rubyMeta` (a quiet value such as a count) and `rubyTrail` (an action or chevron at the end).
@@ -129,4 +129,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   selection.
 - If several rows are `selected`, only the first one gets the thumb.
 - Keyboard selection is not built in. For arrow-key selection or multi-select, use the
-  selectable list instead of adding key handlers here.
+  listbox instead of adding key handlers here.

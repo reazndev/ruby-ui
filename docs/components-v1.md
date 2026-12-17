@@ -99,7 +99,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Listbox | Built `/listbox`; options: `look` raised (default), pill | A selectable list with keyboard navigation; base for select and combobox. | ng-primitives listbox | — | P0 | Highlight is a sliding indicator, not per-item fill. |
+| Listbox | Built `/listbox` and `/selectable-list`. Accepts options or custom rows with `rubyOption`. | Single or multiple selection, Shift ranges and select all. | ng-primitives listbox | Linear | P0 | Adjacent picks fuse. |
 | Select | Built `/select`; optional `search` in the popover | A button that opens a list to pick one value. | ng-primitives select | Linear select | P1 | Trigger +1 pill, panel +2. Panel scales from the trigger. |
 | Autocomplete | Built `/autocomplete` | Free text with optional suggestions. | ng-primitives combobox | | P1 | Keeps unlisted values. |
 | Combobox | Built `/combobox` | A text field with a filtered list of suggestions. | ng-primitives combobox | cmdk filtering | P1 | Uses command-score for ranking. |
@@ -149,7 +149,6 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Collapsible | Built `/collapsible` | Shows and hides content with animated height. | ng-primitives collapsible | — | P0 | Base for accordion, sidebar sections, reasoning blocks. |
 | Accordion | Built `/accordion`; options: `look` stack (default), tray, compact; the former split accordion | A stack of collapsibles where one or several can be open. | ng-primitives accordion | — | P1 | Chevron rotates with spring. |
 | List | Built `/list`; options: `look` plain (default), tray | A vertical list of rows with leading, title, meta and trailing slots. | Custom | Linear issue rows | P1 | Rows have hover fill; selected row +1. |
-| Selectable list | Built `/selectable-list`; options: `look` check (default), raised; selected neighbours fuse | A list with keyboard selection and multi-select. | ng-primitives listbox | Linear | P1 | Shift-click range selection. |
 | Tree | Built `/tree` | Nested expandable items. | CDK tree | VS Code explorer | P2 | Indent guides; expand uses collapsible. |
 | Virtual list | Built `/virtual-list`; options: `look` well (default), lines | A list that renders only visible rows. | CDK scrolling | — | P1 | Needed for command menu and long tables. Shape engine must skip or batch here. |
 | Sortable list | Built `/sortable-list`; options: `look` cards (default), rows | Reorder items by dragging, with keyboard support. | CDK drag-drop | — | P2 | Dragged item lifts to +2 with a spring settle. |

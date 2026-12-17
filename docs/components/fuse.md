@@ -6,7 +6,7 @@ selectors: [ruby-fuse]
 showcase: /fuse
 summary: One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
 layer: +1 (control paint by default), −1 (well); tint and none paint no layer
-related: [toggle-group, toolbar, rating, selectable-list, sliding-indicator, shape]
+related: [toggle-group, toolbar, rating, listbox, sliding-indicator, shape]
 ---
 
 # Fuse
@@ -16,7 +16,7 @@ buttons reads as one piece that stretches and splits with ease-out.
 
 ## Use it when / not when
 
-- Use it for a row of items where "on" means picked: toggle group, rating, toolbar, selectable list,
+- Use it for a row of items where "on" means picked: toggle group, rating, toolbar, listbox,
   table rows, the +/- pair of a number field.
 - A single item on its own: [button](button.md) or [toggle-button](toggle-button.md).
 - One selected item that slides between options: [sliding-indicator](sliding-indicator.md) (the

@@ -19,7 +19,7 @@ are for a new picker.
 
 - Use it only when no picker fits and you build one on an ng-primitives listbox, select or combobox.
 - A ready list: [listbox](listbox.md), [select](select.md) or [combobox](combobox.md).
-- A list of rows with actions, not a pick: [list](list.md) or [selectable-list](selectable-list.md).
+- For rows that navigate or run actions, use [List](list.md).
 - A date or time: [date-picker](date-picker.md), [time-field](time-field.md).
 
 ## Quick start
@@ -68,8 +68,8 @@ activate(id: string) {
 
 - `ruby-option-list` `look`: `pill` (default) is a soft fill, for menus and popovers; `thumb` is a sunken
   pill.
-- `ruby-option-list` `multiple`: for lists with several picks. Picked rows share one tint behind
-  them, and neighbouring picked rows fuse into one shape.
+- `ruby-option-list` `multiple`: adjacent picks share a sunken fill with `thumb` or a tint
+  with `pill`.
 - `ruby-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
 - `ruby-option-list` `rest`: the option the highlight rests on while the list is quiet.
