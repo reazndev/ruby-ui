@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "inline-alert": {
+    "id": "b1a2b51",
+    "date": "2026-12-17",
+    "title": "Make status icons larger in block alerts"
+  },
   "animate-height": {
     "id": "db999d4",
     "date": "2026-12-16",
@@ -464,11 +469,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "progress": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "inline-alert": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
