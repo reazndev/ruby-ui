@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewEncapsulation, inject, signal } from '@angular/core';
 import { lastModality, trackModality } from '../foundations/interactions';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { motionBlur } from '../foundations/motion/effects';
+import { RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
 import { RubyContentSwap } from '../effects/content-swap';
 
@@ -29,14 +28,16 @@ const GRACE = 300;
     '[style.--position.px]': 'position()',
   },
   template: `
-    <ruby-content-swap [key]="tip().label" [direction]="dir()" [axis]="axis()">
-      <span class="ruby-action-tip-body">
-        {{ tip().label }}
-        @if (tip().keys) {
-          <kbd>{{ tip().keys }}</kbd>
-        }
-      </span>
-    </ruby-content-swap>
+    @for (s of [session()]; track s) {
+      <ruby-content-swap [key]="tip().label" [direction]="dir()" [axis]="axis()">
+        <span class="ruby-action-tip-body">
+          {{ tip().label }}
+          @if (tip().keys) {
+            <kbd><span>{{ tip().keys }}</span></kbd>
+          }
+        </span>
+      </ruby-content-swap>
+    }
   `,
   styleUrl: './toolbar-tip.scss',
 })
@@ -50,6 +51,8 @@ export class RubyToolbarTip {
   protected readonly axis = signal<'x' | 'y'>('x');
   /** Travel direction of the tip: -1, 1, or 0 when it appears in place. */
   protected readonly dir = signal(0);
+  /** Counts jumps (appearing, or a keyboard move). Each one mounts a fresh swap, so the label lands at once at full width instead of swapping from the last one. */
+  protected readonly session = signal(0);
   /** The hot item while the tip waits to open. */
   private pending: HTMLElement | null = null;
   private openTimer?: ReturnType<typeof setTimeout>;
@@ -91,12 +94,12 @@ export class RubyToolbarTip {
     const label = el.getAttribute('aria-label') ?? '';
     const vertical = this.host.parentElement?.dataset['orientation'] === 'vertical';
     const position = vertical ? el.offsetTop + el.offsetHeight / 2 : el.offsetLeft + el.offsetWidth / 2;
-    const delta = this.tipOn() ? position - this.position() : 0;
+    // A held arrow key must never trail a slide (motion rule 4), so keyboard moves jump like an appearance.
+    const slides = this.tipOn() && lastModality() !== 'keyboard';
     this.axis.set(vertical ? 'y' : 'x');
-    this.dir.set(Math.sign(delta));
-    if (delta) {
-      motionBlur(this.host, this.motion.ms(RUBY_DURATION.move), Math.min(1.8, Math.abs(delta) / 40), this.axis());
-    }
+    // The swap blurs the travelling label, so the bubble gets no blur of its own.
+    this.dir.set(slides ? Math.sign(position - this.position()) : 0);
+    if (!slides) this.session.update((s) => s + 1);
     this.position.set(position);
     this.tip.set({ label, keys: el.getAttribute('aria-keyshortcuts') ?? '' });
     this.tipOn.set(true);

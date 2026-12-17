@@ -4,7 +4,7 @@ group: Actions
 classes: [RubyToolbar, RubyToolbarItem, RubyToolbarGroup, RubyToolbarToggle]
 selectors: [ruby-toolbar, [rubyToolbarItem], ruby-toolbar-group, button[rubyToolbarToggle]]
 showcase: /toolbar
-summary: A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape and a group picks one value or several, for editor and format bars
+summary: A row or column with arrow-key navigation. A highlight slides between single-choice buttons. Adjacent selections in a multiple-choice group share one shape.
 layer: −1 (well, default) or none
 related: [icon-button, toggle-button, button, button-group, toggle-group]
 ---
@@ -13,12 +13,14 @@ related: [icon-button, toggle-button, button, button-group, toggle-group]
 
 A well of controls with one tab stop and arrow-key movement. Adjacent selected toggles fuse into
 one shape. A separator or a gap ends the run. A `ruby-toolbar-group` gives a set of toggles one
-value: pick one (alignment) or any number (marks).
+value: pick one (alignment), shown by one highlight that slides to the pick, or any number (marks).
 
 ## Use it when / not when
 
 - A group of tools for one editor or view: Bold, Italic, Link; Align left, center, right.
-- For message actions, add `tooltips`. The tooltip follows the hovered or focused button.
+- For message actions, add `tooltips`. The tooltip follows the hovered or focused button and opens
+  in place. With the pointer it then slides between buttons and swaps the label in the direction
+  of travel. With the keyboard it jumps to the focused button, so held arrow keys never lag.
 - Joined buttons that are not a keyboard tool row: [button-group](button-group.md).
 - A list of commands: [menu](menu.md).
 - One choice from several inside the bar, such as alignment: a `single` group.
@@ -75,7 +77,9 @@ import { RubySeparator } from '@reazndev/ruby-ui/layout';
 
 - Items in a group are `button[rubyToolbarToggle]="value"`. They take the same `icon`, `iconOn`,
   `size` and `iconOnly` inputs as `rubyToggleButton` and look the same.
-- The group draws nothing. Put a separator on each side of it when it sits between other items.
+- A `multiple` group draws nothing: its items fuse like other toggles. A `single` group draws one
+  highlight under its pick, with the picked button's corner, and its items never fuse.
+- Put a separator on each side of a group when it sits between other items.
 
 ## Patterns
 
@@ -126,7 +130,10 @@ import { RubySeparator } from '@reazndev/ruby-ui/layout';
 - Give each group an `aria-label`.
 - Icon-only items need an `aria-label`.
 - The item nearest the pointer is hot, and keyboard focus moves the hot item too.
-- Motion: fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
+- Motion: in a `single` group the highlight slides to the new pick at full size, along the row or
+  column, and blurs while it travels. It snaps when the keyboard picks and at Instant speed. A new
+  pick during a slide turns the highlight around from where it is.
+- Fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
   and Toggle rules, except that toggles do not push on hover or press, on or off: they tint. The
   fused surface stays still, and a toggle that pushed while off would jump as it joins a run.
 
@@ -147,6 +154,8 @@ variables size them. See [Restyling](../restyling.md).
 
 - The bar sets `gap: 0` so items touch. A CSS gap between items ends every fused run.
 - Two selected toggles with a separator between them do not fuse.
+- The pick of a `single` group does not fuse with a selected toggle next to the group. Put a
+  separator between them.
 - With `tooltips`, label each icon button with `aria-label`. Add `aria-keyshortcuts` to show a shortcut. Leave space above a row or to the right of a column.
 - Do not add `rubyToolbarItem` to a `rubyToolbarToggle`. It is already an item, and a second marker
   registers it twice in the arrow-key ring.
