@@ -37,9 +37,10 @@
   .ruby-float {
     @include float;
     display: block;
-    --arrow-h: 10px;
-    --arrow-w: 18px;
-    --arrow-join: 4px;
+    --arrow-h: 8px;
+    --arrow-w: 24px;
+    --arrow-join: 14px;
+    --arrow-tip: 8px;
   }
   .ruby-float-surface {
     position: relative;
