@@ -174,7 +174,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'carousel', title: 'Carousel', group: 'Media', load: () => import('./media-carousel/media-carousel-page').then((m) => m.MediaCarouselPage) },
   { path: 'lightbox', title: 'Lightbox', group: 'Media', load: () => import('./media-lightbox/media-lightbox-page').then((m) => m.MediaLightboxPage) },
   { path: 'compare-slider', title: 'Compare slider', group: 'Media', load: () => import('./media-compare/media-compare-page').then((m) => m.MediaComparePage) },
-  { path: 'marquee', title: 'Marquee', aliases: ['Logos and quotes', 'Logo strip', 'Ticker'], group: 'Media', load: () => import('./media-marquee/media-marquee-page').then((m) => m.MediaMarqueePage) },
+  { path: 'marquee', title: 'Marquee', aliases: ['Logos and quotes', 'Logo strip'], group: 'Media', load: () => import('./media-marquee/media-marquee-page').then((m) => m.MediaMarqueePage) },
   { path: 'video-player', title: 'Video player', group: 'Media', load: () => import('./media-video/media-video-page').then((m) => m.MediaVideoPage) },
   { path: 'settings-section', title: 'Settings section', group: 'Patterns', load: () => import('./pat-settings/pat-settings-page').then((m) => m.PatSettingsPage) },
   { path: 'save-bar', title: 'Save bar', group: 'Patterns', load: () => import('./pat-save-bar/pat-save-bar-page').then((m) => m.PatSaveBarPage) },

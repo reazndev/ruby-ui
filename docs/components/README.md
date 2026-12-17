@@ -267,7 +267,7 @@ confused with.
 | [Carousel](carousel.md) | `ruby-carousel`, `[rubySlide]` | A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place |
 | [Lightbox](lightbox.md) | `[rubyLightbox]`, `[rubyLightboxGroup]`, `ruby-lightbox-view` | Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through |
 | [Compare slider](compare-slider.md) | `ruby-compare`, `[rubyBefore]`, `[rubyAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
-| [Marquee](marquee.md) | `ruby-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
+| [Marquee](marquee.md) | `ruby-marquee` | A looping row of logos, quotes or cards that slows to a stop on hover |
 | [Expand gallery](expand-gallery.md) | `ruby-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
 | [Slide-out player](slide-out-player.md) | `ruby-slide-out-player` | A play button that slides a mini player bar out from under itself and draws it back in; use it for a compact clip or track player in a card, row or toolbar |
 
