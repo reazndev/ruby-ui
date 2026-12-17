@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "link": {
+    "id": "4dd527e",
+    "date": "2026-12-17",
+    "title": "Round link underlines and leave gaps around descenders"
+  },
   "hover-card": {
     "id": "65e251e",
     "date": "2026-12-17",
@@ -369,11 +374,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "hold-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "link": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
