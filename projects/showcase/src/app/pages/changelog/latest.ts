@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "hover-card": {
+    "id": "65e251e",
+    "date": "2026-12-17",
+    "title": "Give the hover card arrow a shallow curve"
+  },
   "inline-alert": {
     "id": "b1a2b51",
     "date": "2026-12-17",
@@ -54,11 +59,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "input": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "hover-card": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
