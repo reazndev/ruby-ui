@@ -1,51 +1,57 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyOption, RubySelectableList, RubySelectableLook } from '@reazndev/ruby-ui/data';
+import { RubyListbox, RubyListboxLook, RubyOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import { GUEST, OWNER, REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
-const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked: string[] }[] = [
-  { name: 'Tint rows', label: 'look="tint", default', look: 'tint', picked: ['b', 'c', 'e'] },
+const VERSIONS: { name: string; label: string; look: RubyListboxLook; picked: string[] }[] = [
+  { name: 'Tint rows', label: 'look="pill"', look: 'pill', picked: ['b', 'c', 'e'] },
 ];
 
 @Component({
   selector: 'sc-data-selectable-list-page',
-  imports: [SC_KIT, RubySelectableList, RubyOption, RubyAvatar, RubySwitch, RubySelect],
+  imports: [SC_KIT, RubyListbox, RubyOption, RubyAvatar, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Selectable list" lede="Click, Shift-click, arrows.">
+    <sc-page title="Custom rows" lede="Use rubyOption to put your own content in a listbox.">
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
-            <ruby-selectable-list
+            <ruby-listbox
               class="demo"
+              mode="multiple"
+              bare
               [look]="v.look"
               [(value)]="v.picked"
               aria-label="Files">
               @for (f of files; track f.id) {
                 <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
               }
-            </ruby-selectable-list>
+            </ruby-listbox>
           </sc-version>
         }
       </sc-versions>
-            <sc-section title="Disabled row">
+      <sc-section title="Disabled row">
         <ng-container *rubyLazy>
-          <ruby-selectable-list class="demo" [(value)]="withDisabled" aria-label="Files with a locked one">
+          <ruby-listbox
+            mode="multiple"
+            bare
+            class="demo"
+            [(value)]="withDisabled"
+            aria-label="Files with a locked one">
             @for (f of files.slice(0, 4); track f.id) {
               <div rubyOption [value]="f.id" [disabled]="f.id === 'b'">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
             }
-          </ruby-selectable-list>
+          </ruby-listbox>
         </ng-container>
       </sc-section>
       <sc-section title="Single pick, two lines">
         <ng-container *rubyLazy>
-          <ruby-selectable-list
+          <ruby-listbox
             class="demo"
-            [multiple]="false"
+            bare
             [(value)]="person"
             aria-label="Owner">
             @for (p of people; track p.id) {
@@ -55,7 +61,7 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
                 <span rubyOptionHint>{{ p.role }}</span>
               </div>
             }
-          </ruby-selectable-list>
+          </ruby-listbox>
         </ng-container>
       </sc-section>
       <sc-section title="Playground" [values]="{ multiple: multiple(), look: look() }">
@@ -64,20 +70,21 @@ const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked:
           <label class="ctrl">Look <ruby-select
             [options]="looks"
             [value]="look()"
-            (valueChange)="look.set($event ?? 'tint')"
+            (valueChange)="look.set($event ?? 'pill')"
             aria-label="Look" /></label>
         </div>
         <ng-container *rubyLazy>
-          <ruby-selectable-list
+          <ruby-listbox
             class="demo"
-            [multiple]="multiple()"
+            bare
+            [mode]="multiple() ? 'multiple' : 'single'"
             [look]="look()"
             [(value)]="played"
             aria-label="Playground files">
             @for (f of files; track f.id) {
               <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
             }
-          </ruby-selectable-list>
+          </ruby-listbox>
         </ng-container>
       </sc-section>
     </sc-page>
@@ -97,8 +104,8 @@ export class DataSelectableListPage {
   protected readonly person = signal([REVIEWER.id]);
   protected readonly withDisabled = signal(['a']);
   protected readonly multiple = signal(true);
-  protected readonly look = signal<RubySelectableLook>('tint');
-  protected readonly looks = (['tint', 'thumb'] as const).map((value) => ({ value, label: value }));
+  protected readonly look = signal<RubyListboxLook>('pill');
+  protected readonly looks = (['pill', 'thumb'] as const).map((value) => ({ value, label: value }));
   protected readonly played = signal(['a', 'b']);
   protected readonly versions = VERSIONS.map((v) => ({ ...v, picked: signal(v.picked) }));
 }

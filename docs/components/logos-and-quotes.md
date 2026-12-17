@@ -11,7 +11,7 @@ related: [block-frame, hero, pricing, marquee]
 
 # Logos and quotes
 
-Two social-proof blocks: a `ruby-logo-strip` of client names or icons that loops slowly, and
+Two social-proof blocks: a `ruby-logo-strip` of client names and marks that loops slowly, and
 `ruby-quotes`, two rows of testimonial cards looping in opposite directions. Both take the shared
 block heading.
 
@@ -26,16 +26,18 @@ block heading.
 
 ```ts
 import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
-import { rubyHouse } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLogoStrip, RubyQuotes]
 
-clients: RubyLogo[] = [{ label: 'Ruby Labs' }, { label: 'Riso 13', icon: rubyHouse }];
+clients: RubyLogo[] = [
+  { label: 'Ruby Labs' },
+  { label: 'Gleis 7', path: 'M2 3h21L12 21H6l8.3-13H2zm0 7h8.6l-3.2 5H2z' },
+];
 quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, Gleis 7' }];
 ```
 
 ```html
 <ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />
-<ruby-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
+<ruby-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" equalHeight />
 ```
 
 ## API
@@ -44,11 +46,12 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 | Selector | Inputs, models, outputs |
 |---|---|
 | `ruby-logo-strip` (RubyLogoStrip) | `logos: readonly RubyLogo[] = required`<br>`speed: number = 32` |
-| `ruby-quotes` (RubyQuotes) | `quotes: readonly RubyQuote[] = required`<br>`speed: number = 24` |
+| `ruby-quotes` (RubyQuotes) | `quotes: readonly RubyQuote[] = required`<br>`equalHeight: boolean = false`<br>`speed: number = 24` |
 <!-- api:end -->
 
-- `RubyLogo`: `label` (the text shown), optional `icon` (icon data shown before it). Logos are text
-  and icons; there is no image slot.
+- `RubyLogo` always shows the company name (`label`). Pass an SVG path string (`path`) for a custom
+  mark or `icon` for a library icon. The path uses a 24 × 24 viewBox and fills with the text colour.
+  If you set both, the path wins. Screen readers announce the name once.
 - `RubyQuote`: `text`, `name`, `role`, optional `avatar` (image URL, shown beside the name).
 - `speed`: pixels per second at the default speed, scaled by the global speed (see
   [marquee](marquee.md)). Logo default 32, quotes default 24.
@@ -59,6 +62,8 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 - `ruby-logo-strip` with only an `eyebrow` ("Trusted by") and `layout="aside"` reads well beside the
   strip.
 - `ruby-quotes` splits `quotes` into two rows of about equal length; the second row runs in reverse.
+- Add `equalHeight` to match every card in both rows to the tallest quote and align author details
+  at the bottom. By default, each card sizes to its own content.
 
 ## Patterns
 
@@ -75,7 +80,7 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 ## Design advice
 
 - Give each quote a name and a role line; the role carries the proof.
-- Keep logo labels short so the strip stays dense; use the icon for the mark.
+- Keep company names short and use marks that read clearly at 20px.
 - Keep quotes to one or two sentences; long quotes make the cards uneven in height.
 - Do not put pricing or a call to action inside the quote block; keep it proof, not pitch.
 
@@ -100,7 +105,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- Logos are labels, not images. A brand mark that must look like the logo needs its own
-  component or a text-based fallback.
+- Pass only the SVG path’s `d` value. The strip uses one colour for the whole mark.
 - With one quote, the second row is empty and is not rendered; the block shows one loop only.
 - Quote text and role are plain text; any markup in them is not rendered.

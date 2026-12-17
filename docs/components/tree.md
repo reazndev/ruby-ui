@@ -6,7 +6,7 @@ selectors: [ruby-tree]
 showcase: /tree
 summary: Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters
 layer: none
-related: [list, accordion, selectable-list, table]
+related: [list, accordion, listbox, table]
 ---
 
 # Tree
@@ -19,7 +19,7 @@ selected node.
 - Use it for hierarchy the user browses: a project's files, a category tree, a document outline.
 - One level of titled sections that expand in place: [accordion](accordion.md).
 - A flat list of rows that navigate: [list](list.md).
-- A flat list the user picks several rows from: [selectable-list](selectable-list.md).
+- A flat list the user picks several rows from: [listbox](listbox.md).
 - Hierarchy shown as columns with sorting: [table](table.md).
 
 ## Quick start

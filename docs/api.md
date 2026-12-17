@@ -90,7 +90,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Listbox | `ruby-listbox` | `options: readonly RubyPickOption<T>[] = required`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) | `<ruby-listbox [options]="people" [(value)]="picked" aria-label="Assignee" />` |
+| Listbox | `ruby-listbox`<br>`[rubyOption]` | **RubyListbox**<br>`options: readonly RubyPickOption<T>[] = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange)<br>**RubyOption**<br>`value: T = required`<br>`disabled: boolean = false` | `<ruby-listbox [options]="people" [(value)]="picked" aria-label="Assignee" />` |
 | Select | `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` | `<ruby-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />` |
 | Combobox | `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` | `<ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />` |
 | Multi-select | `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` | `<ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />` |
@@ -134,7 +134,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Collapsible | `[rubyCollapsible], ruby-collapsible`<br>`[rubyCollapsibleTrigger]`<br>`ruby-collapsible-content, [rubyCollapsibleContent]` | **RubyCollapsible**<br>from primitive: open, defaultOpen, disabled<br>outputs from primitive: (openChange) | `<div rubyCollapsible [(open)]="open">` |
 | Accordion | `ruby-accordion`<br>`ruby-accordion-item` | **RubyAccordion**<br>`look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange)<br>**RubyAccordionItem**<br>`title: string = required`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled | `<ruby-accordion look="stack" [(value)]="open">` |
 | List | `ruby-list`<br>`[rubyListItem], ruby-list-item` | **RubyList**<br>`look: 'plain' \| 'tray' = 'plain'`<br>**RubyListItem**<br>`selected: boolean = false` | `<ruby-list look="tray">` |
-| Selectable list | `ruby-selectable-list`<br>`[rubyOption]` | **RubySelectableList**<br>`[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>**RubyOption**<br>`value: T = required`<br>`disabled: boolean = false` | `<ruby-selectable-list [(value)]="picked" aria-label="Files">` |
 | Tree | `ruby-tree` | `nodes: readonly RubyTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RubyTreeNode \| null = null` | `<ruby-tree [nodes]="files" [(selected)]="file" aria-label="Files" />` |
 | Virtual list | `ruby-virtual-list`<br>`ng-template[rubyVirtualItem]` | **RubyVirtualList**<br>`items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom | `<ruby-virtual-list [items]="logs" [itemSize]="36">` |
 | Sortable list | `ruby-sortable-list`<br>`ng-template[rubySortableItem]` | **RubySortableList**<br>`[(items)]: T[] = required`<br>`look: 'cards' \| 'rows' = 'cards'`<br>`label: (item: T) => string = (item) => String(item)` | `<ruby-sortable-list [(items)]="tasks" [label]="taskLabel">` |
@@ -268,7 +267,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Hero | `ruby-hero` | `align: 'center' \| 'start' = 'center'` | `<ruby-hero>` |
 | Project grid | `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` | `<ruby-project-grid heading="Selected work" [projects]="work" look="covers" />` |
 | Pricing | `ruby-pricing`<br>`ruby-price-tier` | **RubyPricing**<br>`tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR'`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier`<br>**RubyPriceTierCard**<br>`tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR'`<br>`(choose): void` | `<ruby-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" (choose)="start($event)" />` |
-| Logos and quotes | `ruby-logo-strip`<br>`ruby-quotes` | **RubyLogoStrip**<br>`logos: readonly RubyLogo[] = required`<br>`speed: number = 32`<br>**RubyQuotes**<br>`quotes: readonly RubyQuote[] = required`<br>`speed: number = 24` | `<ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />` |
+| Logos and quotes | `ruby-logo-strip`<br>`ruby-quotes` | **RubyLogoStrip**<br>`logos: readonly RubyLogo[] = required`<br>`speed: number = 32`<br>**RubyQuotes**<br>`quotes: readonly RubyQuote[] = required`<br>`equalHeight: boolean = false`<br>`speed: number = 24` | `<ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />` |
 | Call to action | `ruby-cta-band` | `look: 'well' \| 'ruby' = 'well'` | `<ruby-cta-band heading="Start building" lede="Free while you try it.">` |
 | Footer | `ruby-site-footer` | `columns: readonly RubyFooterColumn[] = []`<br>`note: string = ''`<br>`layout: 'stacked' \| 'aside' = 'aside'` | `<ruby-site-footer [columns]="links" note="© 2026 Ruby Labs">` |
 
@@ -303,6 +302,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | `RubyHoverCardImports` | `RubyHoverCard`, `RubyHoverCardTrigger` |
 | `RubyInViewImports` | `RubyInView`, `RubyStagger` |
 | `RubyLightboxImports` | `RubyLightbox`, `RubyLightboxGroup` |
+| `RubyListboxImports` | `RubyListbox`, `RubyOption` |
 | `RubyListImports` | `RubyList`, `RubyListItem` |
 | `RubyMenuImports` | `RubyMenuTrigger`, `RubySubmenuTrigger`, `RubyContextMenuTrigger`, `RubyMenu`, `RubyContextMenu`, `RubyMenuItem`, `RubyMenuItemCheckbox`, `RubyMenuItemRadioGroup`, `RubyMenuItemRadio` |
 | `RubyMessageImports` | `RubyMessage`, `RubyMessageActions`, `RubyMessageButtons` |
@@ -315,7 +315,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | `RubyRadioGroupImports` | `RubyRadioGroup`, `RubyRadio` |
 | `RubySearchImports` | `RubySearch`, `RubyField`, `RubyInput`, `RubySearchClear` |
 | `RubySegmentedImports` | `RubySegmented`, `RubyToggle` |
-| `RubySelectableListImports` | `RubySelectableList`, `RubyOption` |
 | `RubySettingsImports` | `RubySettingsSection`, `RubySettingsRow` |
 | `RubySidebarImports` | `RubySidebar`, `RubySidebarSection`, `RubySidebarItem`, `RubySidebarTrigger` |
 | `RubySliderImports` | `RubySlider`, `RubyRangeSlider` |

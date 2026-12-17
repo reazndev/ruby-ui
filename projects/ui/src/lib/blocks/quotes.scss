@@ -20,7 +20,8 @@
   white-space: nowrap;
   color: var(--fg-3);
 
-  ruby-icon { font-size: 20px; }
+  ruby-icon, > svg { font-size: 20px; }
+  > svg { width: 1em; height: 1em; }
 }
 
 // ── Quotes ──────────────────────────────────────────────────────────────────
@@ -31,6 +32,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--ruby-logos-and-quotes-gap, 14px);
+}
+
+.ruby-quotes-equal {
+  display: grid;
+  grid-auto-rows: 1fr;
+
+  .ruby-marquee-viewport, .ruby-marquee-track { height: 100%; }
+  .ruby-marquee-group { align-items: stretch; }
 }
 
 .ruby-quotes-row {
