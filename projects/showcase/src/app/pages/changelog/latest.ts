@@ -3,6 +3,21 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "listbox": {
+    "id": "b82a88b",
+    "date": "2026-12-17",
+    "title": "Combine Selectable list and Listbox"
+  },
+  "list": {
+    "id": "b82a88b",
+    "date": "2026-12-17",
+    "title": "Combine Selectable list and Listbox"
+  },
+  "skeleton": {
+    "id": "b82a88b",
+    "date": "2026-12-17",
+    "title": "Combine Selectable list and Listbox"
+  },
   "link": {
     "id": "4dd527e",
     "date": "2026-12-17",
@@ -187,11 +202,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "16422b9",
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "skeleton": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
   },
   "code-block": {
     "id": "21cdd4a",
@@ -438,11 +448,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "selectable-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "sortable-list": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -454,11 +459,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "description-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "list": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -609,11 +609,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "autocomplete": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "listbox": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
