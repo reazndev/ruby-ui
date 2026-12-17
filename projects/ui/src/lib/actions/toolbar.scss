@@ -18,6 +18,14 @@
 // A group is no box: its items stay in the bar's row and fused runs.
 .ruby-toolbar-group { display: contents; }
 
+// A single group's highlight slides to its pick and takes the picked button's corner.
+.ruby-toolbar-thumb {
+  border-radius: var(--ruby-button-radius, var(--r));
+  .ruby-toolbar-group:has(.ruby-btn-only-icon[data-selected]) > & {
+    border-radius: var(--ruby-icon-button-radius, var(--r-icon));
+  }
+}
+
 .ruby-toolbar > .ruby-separator {
   align-self: center;
   border-radius: 1px;
@@ -26,9 +34,9 @@
   &[data-orientation='horizontal'] { width: 18px; margin: 4px 0; }
 }
 
-// Raised items hand their paint to the fused surface (`ruby-fuse`). Their own shape keeps the focus
-// ring and tints the segment on hover and press. The fused surface does not push, so the item
-// keeps still too and answers with paint only.
+// Raised items hand their paint to the fused surface (`ruby-fuse`), or to the sliding highlight in a
+// single group. Their own shape keeps the focus ring and tints the segment on hover and press. The
+// surface under them does not push, so the item keeps still too and answers with paint only.
 // A toggle goes from a ghost to a fused segment when it is picked, and fused segments keep still.
 // Keeping it still in both states stops its icon from jumping as it fuses or splits.
 ruby-toolbar .ruby-toggle:not([data-disabled]) { @include interactions.still; }

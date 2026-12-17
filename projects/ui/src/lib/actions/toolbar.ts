@@ -21,7 +21,8 @@ import { RubyToolbarGroup, RubyToolbarToggle } from './toolbar-group';
 
 /** Items of a toolbar. A group's toggles are items too. */
 export const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem], .ruby-toolbar-toggle';
-const RUBY_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled])";
+// The pick of a single group rides that group's sliding highlight instead.
+const RUBY_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled], .ruby-toolbar-group[data-type='single'] *)";
 
 /**
  * A bar keeps its focus ring on its own element. ng-primitives' toolbar would otherwise store it in
@@ -79,7 +80,7 @@ export type RubyBarSurface = 'well' | 'none';
  * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover. Raised
  * items that sit side by side (selected toggles) fuse into one surface; a
  * separator or a gap between them ends the run. Toggles that share one value go in a
- * `ruby-toolbar-group`.
+ * `ruby-toolbar-group`; a single-choice group slides one highlight to its pick instead.
  *
  *   <ruby-toolbar aria-label="Format">
  *     <button rubyIconButton rubyToolbarItem [icon]="rubyBold" aria-label="Bold"></button>

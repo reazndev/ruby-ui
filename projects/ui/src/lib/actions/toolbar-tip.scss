@@ -1,5 +1,5 @@
 // Toolbar: a dark bubble above the bar that slides to the hot item and swaps its label in the direction
-// of travel. It jumps (no slide) when it appears.
+// of travel. It jumps (no slide) when it appears and when the keyboard moves it.
 //
 // Public knobs (docs/restyling.md): --ruby-toolbar-tip-height, -tip-radius, -tip-font-size.
 
@@ -14,8 +14,10 @@
   z-index: var(--z-tooltip);
   display: flex;
   align-items: center;
-  height: var(--ruby-toolbar-tip-height, 26px);
-  padding: 0 6px 0 10px;
+  width: max-content;
+  --tip-h: var(--ruby-toolbar-tip-height, 26px);
+  --tip-kbd: 18px;
+  height: var(--tip-h);
   border-radius: var(--ruby-toolbar-tip-radius, 9px);
   color: var(--gray-100);
   font-size: var(--ruby-toolbar-tip-font-size, 12px);
@@ -43,19 +45,49 @@
   }
   &.on { --tip-fade: var(--t-hover); opacity: 1; transform: none; }
   &.jump { transition: opacity var(--tip-fade) var(--ease-out), transform var(--tip-fade) var(--ease-out); }
-  &:not(:has(kbd)) { padding-right: 10px; }
 
-  .ruby-action-tip-body { display: inline-flex; align-items: center; gap: 8px; }
+  // The padding sits inside the swapped content, so the width tween covers it and the old label
+  // keeps its own padding while it leaves. A key cap sits as far from the end as from the top.
+  .ruby-action-tip-body {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 10px;
+    &:has(kbd) { padding-inline-end: calc((var(--tip-h) - var(--tip-kbd)) / 2); }
+  }
+  // The track follows the tweened width instead of holding the widest label, so text stays inside
+  // the bubble and fades out at its edges while it travels.
+  .ruby-content-swap {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: clip;
+    // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
+    --tip-edges: linear-gradient(to right, transparent, #000 4px, #000 calc(100% - 4px), transparent);
+    mask-image: var(--tip-edges);
+  }
+  // A row tip is centred on its item, so the label stays centred while the width eases to the new
+  // one, and the old label leaves from the centre too (playSwap pins it to the left).
+  .ruby-content-swap[data-axis='x'] {
+    justify-items: center;
+    > .ruby-swap-ghost { left: 50% !important; translate: -50% 0; }
+  }
+  // A column tip keeps the vertical fade of the swap as well.
+  .ruby-content-swap[data-axis='y'] {
+    // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
+    mask-image: var(--tip-edges), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+  }
   kbd {
     display: inline-grid;
     place-items: center;
-    min-width: 18px;
-    height: 18px;
+    min-width: var(--tip-kbd);
+    height: var(--tip-kbd);
     padding: 0 4px;
     box-sizing: border-box;
     border-radius: 5px;
     background: color-mix(in oklab, currentColor 16%, transparent);
     color: inherit;
     font: 500 11px/1 var(--font);
+    // Centre letters by their caps, as ruby-kbd does.
+    > span { text-box: trim-both cap alphabetic; }
   }
 }
