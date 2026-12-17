@@ -28,7 +28,7 @@ confused with.
 | Free text with optional suggestions | [autocomplete](autocomplete.md) | [combobox](combobox.md) (listed values only) |
 | One value from a long list that must be searched | [combobox](combobox.md) | [select](select.md) |
 | Several values from a list (labels, assignees) | [multi-select](multi-select.md) | [tag-input](tag-input.md) (free text, no fixed list) |
-| Options that stay on the page | [listbox](listbox.md) | [selectable-list](selectable-list.md) (rows with richer content) |
+| Options that stay on the page | [listbox](listbox.md) | [list](list.md) (navigation and actions) |
 | A number in a range by dragging | [slider](slider.md) | [number-field](number-field.md) (exact typed values) |
 | A date in a form | [date-picker](date-picker.md) | [calendar](calendar.md) (inline, the date is the whole question) |
 
@@ -163,7 +163,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Listbox](listbox.md) | `ruby-listbox` | A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once |
+| [Listbox](listbox.md) | `ruby-listbox`, `[rubyOption]` | Pick one or more values from visible options or custom rows. Use Shift for ranges and Ctrl or Command+A to select all. |
 | [Select](select.md) | `ruby-select` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
 | [Combobox](combobox.md) | `ruby-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
 | [Multi-select](multi-select.md) | `ruby-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
@@ -207,7 +207,6 @@ confused with.
 | [Collapsible](collapsible.md) | `[rubyCollapsible], ruby-collapsible`, `[rubyCollapsibleTrigger]`, `ruby-collapsible-content, [rubyCollapsibleContent]` | One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced" |
 | [Accordion](accordion.md) | `ruby-accordion`, `ruby-accordion-item` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
 | [List](list.md) | `ruby-list`, `[rubyListItem], ruby-list-item` | A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection |
-| [Selectable list](selectable-list.md) | `ruby-selectable-list`, `[rubyOption]` | A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline |
 | [Tree](tree.md) | `ruby-tree` | Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters |
 | [Virtual list](virtual-list.md) | `ruby-virtual-list`, `ng-template[rubyVirtualItem]` | A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results |
 | [Sortable list](sortable-list.md) | `ruby-sortable-list`, `ng-template[rubySortableItem]` | A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order |
@@ -268,7 +267,7 @@ confused with.
 | [Carousel](carousel.md) | `ruby-carousel`, `[rubySlide]` | A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place |
 | [Lightbox](lightbox.md) | `[rubyLightbox]`, `[rubyLightboxGroup]`, `ruby-lightbox-view` | Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through |
 | [Compare slider](compare-slider.md) | `ruby-compare`, `[rubyBefore]`, `[rubyAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
-| [Marquee](marquee.md) | `ruby-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
+| [Marquee](marquee.md) | `ruby-marquee` | A looping row of logos, quotes or cards that slows to a stop on hover |
 | [Expand gallery](expand-gallery.md) | `ruby-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
 | [Slide-out player](slide-out-player.md) | `ruby-slide-out-player` | A play button that slides a mini player bar out from under itself and draws it back in; use it for a compact clip or track player in a card, row or toolbar |
 

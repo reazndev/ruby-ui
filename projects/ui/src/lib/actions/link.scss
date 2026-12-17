@@ -15,9 +15,23 @@
   transition: color var(--t-hover) var(--ease-out);
 
   .ruby-link-text {
+    position: relative;
     text-decoration: underline 1.5px var(--link-line);
-    text-underline-offset: 3px;
+    text-underline-offset: 0.1em;
     transition: text-decoration-color var(--t-hover) var(--ease-out);
+  }
+  .ruby-link-text:has(.ruby-link-line path[d]) { text-decoration: none; }
+  .ruby-link-line {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+    pointer-events: none;
+    stroke: var(--link-line);
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    transition: stroke var(--t-hover) var(--ease-out);
   }
   .ruby-link-arrow {
     font-size: 0.85em;
@@ -27,6 +41,7 @@
   }
   @include interactions.hover {
     &:hover .ruby-link-text { text-decoration-color: currentColor; }
+    &:hover .ruby-link-line { stroke: currentColor; }
     &:hover .ruby-link-arrow { color: currentColor; }
   }
 }

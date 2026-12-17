@@ -6,7 +6,7 @@ selectors: [ruby-table, ng-template[rubyCell]]
 showcase: /table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
 layer: 0 ground (lines, pills); −1 panel with a −2 header well (panel)
-related: [description-list, sortable-list, selectable-list, list, status-dot, empty-state-block]
+related: [description-list, sortable-list, listbox, list, status-dot, empty-state-block]
 ---
 
 # Table
@@ -19,7 +19,7 @@ and a loading state.
 - Use it for records with the same columns that people scan, compare or sort: orders, usage, members.
 - One record's label and value pairs: [description-list](description-list.md).
 - Rows the user reorders by dragging: [sortable-list](sortable-list.md). Rows that are choices, not data
-  to compare: [selectable-list](selectable-list.md).
+  to compare: [listbox](listbox.md).
 - Rows with an icon or avatar and one line of text, no columns: [list](list.md).
 - The table renders every row it gets, with no virtual scrolling. For thousands of rows, use
   [virtual-list](virtual-list.md).

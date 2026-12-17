@@ -31,7 +31,7 @@ import { injectRubyLabels } from '../services/labels';
 export type RubyOptionLook = 'pill' | 'thumb';
 
 const OPTION = '[role="option"]';
-const PICKED = ':has(> .ruby-option-content[data-checked])';
+const PICKED = '.ruby-listbox-row[data-selected], :has(> .ruby-option-content[data-checked])';
 
 /**
  * The body of every option list: one highlight that springs to the active option and follows the
@@ -59,7 +59,7 @@ const PICKED = ':has(> .ruby-option-content[data-checked])';
     <ruby-scroll-area edge="fade" [focusable]="false">
       <div class="ruby-option-track">
         @if (multiple()) {
-          <ruby-fuse [items]="option" [on]="picked" paint="tint" />
+          <ruby-fuse [items]="option" [on]="picked" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
         }
         <span
           class="ruby-option-highlight"
@@ -77,7 +77,7 @@ export class RubyOptionList {
   /** Id of the primitive's active option. */
   readonly active = input<string | null | undefined>(null);
   readonly look = input<RubyOptionLook>('pill');
-  /** Several picks: picked rows share one tint, and neighbouring picked rows fuse into one shape. */
+  /** Adjacent selections share one continuous fill. */
   readonly multiple = input(false, { transform: booleanAttribute });
   /**
    * Hide the highlight unless the pointer is inside. Lists in the page pass `!focused`; lists in a

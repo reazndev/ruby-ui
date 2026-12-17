@@ -95,10 +95,10 @@ ${menu}`,
   colors: '<ruby-badge tone="success">Build passed</ruby-badge>',
   'data-code': `<ruby-code-block lang="ts" code="const count = 3;" />`,
   'data-diff': '<ruby-diff filename="limit.ts" diff="@@ -1 +1 @@&#10;-const limit = 5;&#10;+const limit = 10;" />',
-  'data-selectable-list': `<ruby-selectable-list aria-label="Files">
+  'data-selectable-list': `<ruby-listbox mode="multiple" bare aria-label="Files">
   <div rubyOption value="notes">Notes</div>
   <div rubyOption value="draft">Draft</div>
-</ruby-selectable-list>`,
+</ruby-listbox>`,
   'data-sortable-list': `<ruby-sortable-list [items]="['Draft', 'Review', 'Publish']">
   <ng-template rubySortableItem let-item>{{ item }}</ng-template>
 </ruby-sortable-list>`,
@@ -357,9 +357,9 @@ const variants = {
   'data-code': { Languages: '<ruby-code-block lang="scss" filename="card.scss" code=".card { display: grid; }" />' },
   'data-diff': { Split: first['data-diff'].replace('filename=', 'view="split" filename='), 'Try it': first['data-diff'] },
   'data-selectable-list': {
-    Playground: first['data-selectable-list'].replace('aria-label', 'multiple aria-label'),
+    Playground: first['data-selectable-list'].replace('bare', 'bare look="pill"'),
     'Disabled row': first['data-selectable-list'].replace('value="notes"', 'disabled value="notes"'),
-    'Single pick, two lines': first['data-selectable-list'].replace('Notes', 'Notes<br />Updated today'),
+    'Single pick, two lines': first['data-selectable-list'].replace('mode="multiple" ', '').replace('Notes', '<span rubyOptionLabel>Notes</span><span rubyOptionHint>Updated today</span>'),
   },
   'data-sortable-list': { 'Try it': first['data-sortable-list'].replace('[items]', 'look="rows" [items]') },
   'data-sparkline': { Sizes: first['data-sparkline'].replace('[values]', 'style="width: 120px" [values]') },

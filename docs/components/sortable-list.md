@@ -6,7 +6,7 @@ selectors: [ruby-sortable-list, ng-template[rubySortableItem]]
 showcase: /sortable-list
 summary: A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order
 layer: +1 (cards look), −1 tray (rows look), +1 float for the item being dragged
-related: [list, selectable-list, virtual-list, accordion]
+related: [list, listbox, virtual-list, accordion]
 ---
 
 # Sortable list
@@ -18,7 +18,7 @@ whole row lights up on hover, a mouse can drag the row from anywhere.
 ## Use it when / not when
 
 - Use it for a list the user puts in their own order: task priority, a playlist, steps of a flow.
-- A list the user only picks from: [selectable-list](selectable-list.md).
+- A list the user only picks from: [listbox](listbox.md).
 - Long lists of uniform rows that do not reorder: [virtual-list](virtual-list.md).
 - Navigation rows: [list](list.md).
 - Sections that expand, not reorder: [accordion](accordion.md).

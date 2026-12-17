@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, numberAttribute } from '@angular/core';
 import { RubyAvatar } from '../display/avatar';
 import { RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
@@ -15,6 +15,8 @@ export interface RubyQuote {
 
 export interface RubyLogo {
   readonly label: string;
+  /** Filled SVG path in a 24 × 24 viewBox. Takes precedence over icon. */
+  readonly path?: string;
   readonly icon?: RubyIconData;
 }
 
@@ -38,7 +40,15 @@ export interface RubyLogo {
       <ruby-marquee [speed]="speed()">
         @for (logo of logos(); track logo.label) {
           <span class="ruby-logo">
-            @if (logo.icon) {
+            @if (logo.path) {
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false">
+                <path [attr.d]="logo.path" />
+              </svg>
+            } @else if (logo.icon) {
               <ruby-icon [icon]="logo.icon" />
             }
             {{ logo.label }}
@@ -72,7 +82,7 @@ export class RubyLogoStrip {
   template: `
     <ruby-block [options]="options">
       <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
-      <div class="ruby-quotes-rows">
+      <div class="ruby-quotes-rows" [class.ruby-quotes-equal]="equalHeight()">
         @for (row of rows(); track $index) {
           <ruby-marquee class="ruby-quotes-row" [speed]="speed()" [reverse]="$odd">
             @for (q of row; track q.name) {
@@ -95,6 +105,8 @@ export class RubyLogoStrip {
 })
 export class RubyQuotes {
   readonly quotes = input.required<readonly RubyQuote[]>();
+  /** Match every card in both rows to the tallest quote. */
+  readonly equalHeight = input(false, { transform: booleanAttribute });
   readonly speed = input(24, { transform: numberAttribute });
 
   protected readonly options = inject(RubyBlockOptions);

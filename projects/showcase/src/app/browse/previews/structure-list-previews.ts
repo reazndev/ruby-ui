@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
+import { RubyListbox, RubyOption } from '@reazndev/ruby-ui/pickers';
 import {
-  RubyOption,
-  RubySelectableList,
   RubySortableItem,
   RubySortableList,
   RubyTree,
@@ -120,14 +119,18 @@ export class DescriptionListPreview {
 /** Rows get picked one after another; neighbouring picks fuse into one shape. */
 @Component({
   selector: 'sc-selectable-list-preview',
-  imports: [RubySelectableList, RubyOption],
+  imports: [RubyListbox, RubyOption],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-selectable-list [(value)]="picked" aria-label="Files">
+    <ruby-listbox
+      bare
+      mode="multiple"
+      [(value)]="picked"
+      aria-label="Files">
       @for (f of files; track f.id) {
         <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
       }
-    </ruby-selectable-list>
+    </ruby-listbox>
   `,
   styles: ':host { width: min(100%, 240px); font-size: 13px; }',
 })
