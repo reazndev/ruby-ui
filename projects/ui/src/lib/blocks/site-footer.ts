@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
 import { RubyLink } from '../actions/link';
 import { RubyAppearanceSettings } from '../patterns/appearance/appearance';
 import { RubyBlock, RubyBlockLayout } from './block';
@@ -48,7 +48,13 @@ export interface RubyFooterColumn {
       </ruby-block>
       <div class="ruby-footer-bottom">
         <p class="ruby-footer-note">{{ note() }}</p>
-        <ruby-appearance-settings look="compact" />
+        @if (appearance()) {
+          @defer (on viewport) {
+            <ruby-appearance-settings look="compact" />
+          } @placeholder {
+            <div class="ruby-footer-space" aria-hidden="true"></div>
+          }
+        }
       </div>
     </footer>
   `,
@@ -58,5 +64,6 @@ export class RubySiteFooter {
   protected readonly labels = injectRubyLabels();
   readonly columns = input<readonly RubyFooterColumn[]>([]);
   readonly note = input('');
+  readonly appearance = input(true, { transform: booleanAttribute });
   readonly layout = input<RubyBlockLayout>('aside');
 }

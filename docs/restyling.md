@@ -39,21 +39,29 @@ Set the global knobs (radii, smoothing, density, padding, depth, fonts, focus ri
 render on the server and can change live; see [configuration.md](configuration.md). Keep the
 per-component `--ruby-<component>-<knob>` variables in CSS.
 
-A CSS-only brand override must match the theme's own selectors, or system dark mode keeps the
-ruby colors. The library's dark rule is `:root:not([data-theme='light'])` inside
-`@media (prefers-color-scheme: dark)`, which beats a plain `:root` or a single class:
+For a complete palette, pass the accent and page color together. This also tints the wells,
+card surfaces and shadows in both themes. Overriding only `--gray-*` changes text colors but
+leaves the generated layer paints in their original colors.
 
-```css
-:root, [data-theme='light'] { --ruby-700: #2563eb; }
-[data-theme='dark'] { --ruby-700: #3b82f6; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --ruby-700: #3b82f6; }
-}
+```ts
+import { provideRuby, withRubyPalette } from '@reazndev/ruby-ui';
+
+providers: [provideRuby({}, withRubyPalette({ accent: '#2563eb', ground: '#f1f5f9' }))];
 ```
+
+For a CSS-only override, put `:root` or a class on `html` after the global Ruby stylesheet.
+The theme rules have the specificity of one class, including in system dark mode.
+Set the same tokens on nested `[data-theme]` elements if they should use the same brand.
+For a full custom scale, set all ten steps and the extra colors below.
 
 | Token | Changes |
 |---|---|
 | `--ruby-100` to `--ruby-1000` | The brand palette: primary buttons, focus, selection, in light and dark |
+| `--ruby-bright` | A lighter brand color for dark-mode accent text, such as `#60a5fa` |
+| `--ruby-deep` | The darker edge of primary buttons, such as `#1e40af` |
+| `--pri-ink` | The primary shadow color as space-separated RGB channels, such as `30 64 175` |
+| `--ruby-on` | Text on brand fills |
+| `--pri-fg` | Text on primary buttons, such as `white` |
 | `--r`, `--r-card`, `--r-float` | Control, card and popup radius |
 | `--h-sm`, `--h-md`, `--h-lg` | Control heights |
 | `--density` | Scales control and row heights (0.95 by default) |

@@ -70,3 +70,18 @@
 }
 
 .ruby-progress[data-empty] :is(.ruby-progress-fill, .ruby-ring-fill) { opacity: 0; }
+
+@media (forced-colors: active) {
+  .ruby-progress[data-variant='bar'] {
+    outline: 1px solid CanvasText;
+  }
+  .ruby-progress-fill {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .ruby-progress-ring {
+    forced-color-adjust: none;
+    .ruby-ring-track { stroke: GrayText; }
+    .ruby-ring-fill { stroke: Highlight; }
+  }
+}

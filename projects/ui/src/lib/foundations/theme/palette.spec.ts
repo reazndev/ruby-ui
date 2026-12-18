@@ -30,7 +30,7 @@ describe('paletteCss', () => {
     const sheet = paletteCss(BLUE);
     expect(sheet).toContain(":root, [data-theme='light'] {");
     expect(sheet).toContain("[data-theme='dark'] {");
-    expect(sheet).toContain("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme='light']) {");
+    expect(sheet).toContain("@media (prefers-color-scheme: dark) {\n  :root:not(:where([data-theme='light'])) {");
   });
 
   it('sets every accent token and every neutral source in both modes', () => {

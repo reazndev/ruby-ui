@@ -21,7 +21,8 @@ import {
 import { RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
 import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import type { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubySearchImports, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
   RubyIcon,
@@ -117,29 +118,36 @@ function isEditable(target: EventTarget | null): boolean {
 
       <div rubySidebarFooter class="footer">
         <div class="side-controls">
-          <ruby-select
-            class="side-speed"
-            label="Motion speed"
-            [options]="speeds"
-            [value]="motion.speed()"
-            (valueChange)="setSpeed($event)"
-            placement="top-start"
-            aria-label="Motion speed" />
-          <div class="side-row">
-            <button
-              class="side-field"
-              type="button"
-              rubyShape
-              data-layer="-1"
-              rubyInteractive
-              [rubyPopoverTrigger]="palettePanel"
-              rubyPopoverTriggerPlacement="top-start"
-            >
-              <ruby-icon [icon]="paletteIcon" />
-              <span>Try your site's colors</span>
-            </button>
-            <button rubyThemeToggle title="Dark theme"></button>
-          </div>
+          @defer (on immediate) {
+            <ruby-select
+              class="side-speed"
+              label="Motion speed"
+              [options]="speeds"
+              [value]="motion.speed()"
+              (valueChange)="setSpeed($event)"
+              placement="top-start"
+              aria-label="Motion speed" />
+            <div class="side-row">
+              <button
+                class="side-field"
+                type="button"
+                rubyShape
+                data-layer="-1"
+                rubyInteractive
+                [rubyPopoverTrigger]="palettePanel"
+                rubyPopoverTriggerPlacement="top-start"
+              >
+                <ruby-icon [icon]="paletteIcon" />
+                <span>Try your site's colors</span>
+              </button>
+              <button rubyThemeToggle title="Dark theme"></button>
+            </div>
+            <ng-template #palettePanel>
+              <ruby-popover><sc-site-palette-form /></ruby-popover>
+            </ng-template>
+          } @placeholder {
+            <span class="side-controls-space" aria-hidden="true"></span>
+          }
           <div class="side-links">
             @for (link of links; track link.href) {
               <a
@@ -231,10 +239,6 @@ function isEditable(target: EventTarget | null): boolean {
         <button rubySearchClear (click)="filterPages('')"></button>
         <ruby-kbd keys="/" />
       </ruby-field>
-    </ng-template>
-
-    <ng-template #palettePanel>
-      <ruby-popover><sc-site-palette-form /></ruby-popover>
     </ng-template>
 
     <ng-template #variants>

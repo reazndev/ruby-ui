@@ -39,7 +39,9 @@ providers: [provideRuby({}, withRubyToaster())]
 
 ```ts
 // in a component
-import { RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { inject } from '@angular/core';
+import { RubyToastCard, RubyToaster } from '@reazndev/ruby-ui/feedback';
+// imports: [RubyToastCard] for the static card below
 
 private readonly toaster = inject(RubyToaster);
 
@@ -75,6 +77,28 @@ save(): void {
 
 The static `ruby-toast-card` has the same `status` and `heading`, plus `actionLabel`
 (outputs `action`), and `closable` (outputs `dismiss`).
+
+## Load the toaster on demand
+
+If you only need the default toast settings, skip `withRubyToaster()` and `provideRubyToaster()`
+at startup. Import the service in the action that needs it. Angular reuses the root instance.
+The first toast waits for the import. Any eager use of the same components can still put them
+in the initial bundle.
+
+```ts
+import { Injector, inject } from '@angular/core';
+
+// In your component
+private readonly injector = inject(Injector);
+
+async saved(): Promise<void> {
+  const { RubyToaster } = await import('@reazndev/ruby-ui/feedback');
+  this.injector.get(RubyToaster).show({ title: 'Saved', status: 'success' });
+}
+```
+
+Use the app provider instead if you need Ruby's stack spacing, offsets, layer or toast limit.
+Without the provider, ng-primitives supplies those settings.
 
 ## Patterns
 
@@ -131,7 +155,7 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
 
 ## Gotchas
 
-- Add `withRubyToaster()` (or `provideRubyToaster()`) once in the app config. It sets the stack's
+- To configure the stack, add `withRubyToaster()` (or `provideRubyToaster()`) once in the app config. It sets the stack's
   gap, its three-toast limit and the 24px offsets, unless you pass `gap`, `maxToasts` or `offset`. There is no `ruby-toaster` element to add; the service renders the stack.
 - A toast with an action lasts at least 10 seconds, but a `duration` you pass wins over that minimum.
 - `update()` restarts the timer, so an update late in a toast's life gives it a full duration again.

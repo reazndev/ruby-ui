@@ -242,6 +242,9 @@ What still goes outside `app.config.ts`:
 
 ## Stylesheet settings
 
+The global stylesheet gives `body` the page color, foreground color and font from the active
+theme. A `body` rule in your own stylesheet can override each one.
+
 - Apps that bring their own font skip the bundled `@font-face` rules:
 
   ```scss

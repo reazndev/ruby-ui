@@ -170,5 +170,5 @@ export function paletteCss({ accent, ground }: RubyPaletteConfig): string {
       .join('\n');
   const light = block('light');
   const dark = block('dark');
-  return `:root, [data-theme='light'] {\n${light}\n}\n[data-theme='dark'] {\n${dark}\n}\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme='light']) {\n${dark}\n  }\n}\n`;
+  return `:root, [data-theme='light'] {\n${light}\n}\n[data-theme='dark'] {\n${dark}\n}\n@media (prefers-color-scheme: dark) {\n  :root:not(:where([data-theme='light'])) {\n${dark}\n  }\n}\n`;
 }

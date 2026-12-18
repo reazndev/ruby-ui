@@ -76,6 +76,7 @@ import { RubyProgress } from '@reazndev/ruby-ui/display';
 
 ## Accessibility and motion
 
+- In forced colors the bar and ring use the system highlight color for the filled portion.
 - At the minimum value both the bar and ring are empty. Pass `null` for an indeterminate animation.
 - ARIA comes from ng-primitives: `role="progressbar"` with the value, min and max. Indeterminate
   state is handled there too.
