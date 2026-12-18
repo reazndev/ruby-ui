@@ -29,3 +29,11 @@ export function listen<E extends Event = Event>(
 export function cancelAnimations(source: Element | Iterable<Animation>): void {
   for (const animation of source instanceof Element ? source.getAnimations() : source) animation.cancel();
 }
+
+/**
+ * Cancels a frame from `requestAnimationFrame`. Safe on the server, which has no frame loop: a
+ * destroy hook that cancels a frame still runs there when the page is torn down.
+ */
+export function cancelFrame(frame: number): void {
+  if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);
+}
