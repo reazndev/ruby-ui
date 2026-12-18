@@ -71,7 +71,8 @@ export class RubyError {
     effect(() => {
       const field = this.field();
       const id = this.error().id();
-      const shown = this.shown();
+      // A new failure can register its ID while shown() stays false.
+      const shown = this.error().hasError() && this.shown();
       untracked(() => shown ? field?.addDescription(id) : field?.removeDescription(id));
     });
   }
