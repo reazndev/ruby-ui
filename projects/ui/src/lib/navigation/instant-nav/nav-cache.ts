@@ -1,4 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
+
+/** @internal How long an entry stays fresh, in ms: `withRubyInstantNav({ cacheMaxAge })`, else 30 s. */
+export const NAV_CACHE_MAX_AGE = new InjectionToken<number>('RUBY_NAV_CACHE_MAX_AGE', { providedIn: 'root', factory: () => 30_000 });
 
 interface Entry {
   value: Promise<unknown>;
@@ -19,9 +22,13 @@ interface Entry {
 @Injectable({ providedIn: 'root' })
 export class RubyNavCache {
   private readonly entries = new Map<string, Entry>();
+  private readonly maxAge = inject(NAV_CACHE_MAX_AGE);
 
-  /** The cached promise for `key` while it is younger than `maxAge` ms, otherwise a fresh `load()`. */
-  get<T>(key: string, load: () => Promise<T>, maxAge = 30_000): Promise<T> {
+  /**
+   * The cached promise for `key` while it is younger than `maxAge` ms (the app's `cacheMaxAge`,
+   * 30 s by default), otherwise a fresh `load()`.
+   */
+  get<T>(key: string, load: () => Promise<T>, maxAge = this.maxAge): Promise<T> {
     const now = Date.now();
     const hit = this.entries.get(key);
     if (hit && now < hit.until) return hit.value as Promise<T>;
