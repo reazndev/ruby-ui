@@ -1,0 +1,133 @@
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Routes } from '@angular/router';
+import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
+import { RubyPricing, RubyPriceTier } from '@reazndev/ruby-ui/blocks';
+import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyTransitionName } from '@reazndev/ruby-ui/effects';
+import { RubyAlert } from '@reazndev/ruby-ui/feedback';
+import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
+import { RubyPagination } from '@reazndev/ruby-ui/navigation';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
+import { injectRubyLabels } from '@reazndev/ruby-ui/services';
+
+/**
+ * Wraps each page: `data-smoke` names the entry point the page covers, and the icon proves that
+ * resting icon paths reach the prerendered HTML.
+ */
+@Component({
+  selector: 'smoke-page',
+  imports: [RubyIcon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-smoke]': 'name()' },
+  template: `
+    <h1>{{ name() }}</h1>
+    <ng-content />
+    <ruby-icon [icon]="check" />
+  `,
+})
+class SmokePage {
+  readonly name = input.required<string>();
+  protected readonly check = rubyCheck;
+}
+
+@Component({
+  imports: [SmokePage],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="root">Speed {{ motion.speed() }}, {{ theme.mode() }} theme</smoke-page>`,
+})
+class RootPage {
+  protected readonly motion = inject(RubyMotion);
+  protected readonly theme = inject(RubyTheme);
+}
+
+@Component({
+  imports: [SmokePage],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="icons" />`,
+})
+class IconsPage {}
+
+@Component({
+  imports: [SmokePage],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="services">{{ labels.nextPage }}</smoke-page>`,
+})
+class ServicesPage {
+  protected readonly labels = injectRubyLabels();
+}
+
+@Component({
+  imports: [SmokePage, RubyTooltipTrigger],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="overlays"><button type="button" rubyTooltip="Save the draft">Save</button></smoke-page>`,
+})
+class OverlaysPage {}
+
+@Component({
+  imports: [SmokePage, RubyTimeField],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="pickers"><ruby-time-field aria-label="Start time" /></smoke-page>`,
+})
+class PickersPage {}
+
+@Component({
+  imports: [SmokePage, RubyPricing],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="blocks"><ruby-pricing [tiers]="tiers" /></smoke-page>`,
+})
+class BlocksPage {
+  protected readonly tiers: readonly RubyPriceTier[] = [
+    { name: 'Starter', monthly: 9, yearly: 7, features: ['One project'], cta: 'Start free' },
+    { name: 'Team', monthly: 29, yearly: 24, features: ['Ten projects'], cta: 'Start trial', badge: 'Popular' },
+  ];
+}
+
+@Component({
+  imports: [SmokePage, RubyAlert],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="feedback"><ruby-alert heading="Saved">Your changes are saved.</ruby-alert></smoke-page>`,
+})
+class FeedbackPage {}
+
+@Component({
+  imports: [SmokePage, RubyTransitionName],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="effects"><a rubyTransitionName="card" href="/">Card</a></smoke-page>`,
+})
+class EffectsPage {}
+
+@Component({
+  imports: [SmokePage, RubyPagination],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<smoke-page name="navigation"><ruby-pagination [pageCount]="3" /></smoke-page>`,
+})
+class NavigationPage {}
+
+@Component({
+  imports: [SmokePage, RubyLineChart],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <smoke-page name="charts">
+      <ruby-line-chart aria-label="Visits" [labels]="labels" [series]="series" />
+    </smoke-page>
+  `,
+})
+class ChartsPage {
+  protected readonly labels = ['Mon', 'Tue', 'Wed'];
+  protected readonly series = [{ name: 'Visits', values: [3, 5, 4] }];
+}
+
+/** One prerendered route per entry point the central config touches. */
+export const routes: Routes = [
+  { path: '', component: RootPage },
+  { path: 'icons', component: IconsPage },
+  { path: 'services', component: ServicesPage },
+  { path: 'overlays', component: OverlaysPage },
+  { path: 'pickers', component: PickersPage },
+  { path: 'blocks', component: BlocksPage },
+  { path: 'feedback', component: FeedbackPage },
+  { path: 'effects', component: EffectsPage },
+  { path: 'navigation', component: NavigationPage },
+  { path: 'charts', component: ChartsPage },
+];

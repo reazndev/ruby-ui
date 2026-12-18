@@ -1,0 +1,126 @@
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RubyViewTransitionImports, withRubyViewTransitions } from '../effects/view-transitions';
+import { RubyIconData } from '../icons/format';
+import { RubyIcon } from '../icons/icon';
+import { rubyCheck, rubyEyeOff } from '../icons/icons';
+import { onThemeChange } from '../pixel/core/palette';
+import { RubyThemeWatch } from '../services/theme-watch';
+import { RubyMotion } from './motion/motion';
+import { RubyTheme } from './theme/theme';
+
+@Component({
+  imports: [RubyIcon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ruby-icon [icon]="icon()" set="lucide" />`,
+})
+class IconHost {
+  readonly icon = signal<RubyIconData>(rubyCheck);
+}
+
+@Component({ changeDetection: ChangeDetectionStrategy.OnPush, template: '' })
+class Page {}
+
+@Component({
+  imports: [RubyViewTransitionImports],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<main rubyRouteTransition><a rubyTransitionName="card">Card</a></main>`,
+})
+class ShellHost {}
+
+const html = () => document.documentElement;
+
+// Domino, the server DOM, has no dataset, animation frames or MutationObserver.
+describe('On the server', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
+    vi.stubGlobal('requestAnimationFrame', undefined);
+    vi.stubGlobal('cancelAnimationFrame', undefined);
+    vi.stubGlobal('MutationObserver', undefined);
+    vi.spyOn(HTMLElement.prototype, 'dataset', 'get').mockImplementation(() => {
+      throw new Error('The server DOM has no dataset');
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    ['data-speed', 'data-theme'].forEach((name) => html().removeAttribute(name));
+  });
+
+  it('RubyMotion writes data-speed and leaves storage alone', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    const motion = TestBed.inject(RubyMotion);
+    TestBed.tick();
+    expect(html().getAttribute('data-speed')).toBe('2');
+
+    motion.setSpeed(1);
+    TestBed.tick();
+    expect(html().getAttribute('data-speed')).toBe('1');
+    expect(setItem).not.toHaveBeenCalled();
+    expect(() => TestBed.resetTestingModule()).not.toThrow();
+  });
+
+  it('RubyTheme writes and removes data-theme and leaves storage alone', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    const theme = TestBed.inject(RubyTheme);
+    TestBed.tick();
+    expect(html().hasAttribute('data-theme')).toBe(false);
+
+    theme.mode.set('dark');
+    TestBed.tick();
+    expect(html().getAttribute('data-theme')).toBe('dark');
+
+    theme.mode.set('light');
+    TestBed.tick();
+    expect(html().hasAttribute('data-theme')).toBe(false);
+    expect(setItem).not.toHaveBeenCalled();
+    expect(() => TestBed.resetTestingModule()).not.toThrow();
+  });
+
+  it('RubyIcon renders resting paths and swaps icons without a morph', () => {
+    const fixture = TestBed.createComponent(IconHost);
+    fixture.detectChanges();
+    const paths = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('ruby-icon path')];
+    expect(paths().length).toBeGreaterThan(0);
+    expect(paths().every((p) => p.getAttribute('d'))).toBe(true);
+
+    fixture.componentInstance.icon.set(rubyEyeOff);
+    fixture.detectChanges();
+    expect(paths().every((p) => p.getAttribute('d'))).toBe(true);
+    expect(() => fixture.destroy()).not.toThrow();
+  });
+
+  it('RubyViewTransitions navigates without touching the page', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(
+          [
+            { path: 'a', component: Page },
+            { path: 'b', component: Page },
+          ],
+          withRubyViewTransitions(),
+        ),
+      ],
+    });
+    const fixture = TestBed.createComponent(ShellHost);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/a');
+    await router.navigateByUrl('/b');
+    expect(html().hasAttribute('data-ruby-vt')).toBe(false);
+    expect(() => fixture.destroy()).not.toThrow();
+  });
+
+  it('RubyThemeWatch starts without observers', () => {
+    expect(TestBed.inject(RubyThemeWatch).version()).toBe(0);
+    expect(() => TestBed.resetTestingModule()).not.toThrow();
+  });
+
+  it('onThemeChange subscribes to nothing', () => {
+    const unsubscribe = onThemeChange(() => {});
+    expect(() => unsubscribe()).not.toThrow();
+  });
+});

@@ -1,0 +1,18 @@
+import { ApplicationConfig, ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet, provideRouter } from '@angular/router';
+import { RubyViewTransitionImports, withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
+import { routes } from './pages';
+
+@Component({
+  selector: 'smoke-app',
+  imports: [RouterOutlet, RubyViewTransitionImports],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<main rubyRouteTransition><router-outlet /></main>`,
+})
+export class App {}
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes, withRubyViewTransitions()),
+  ],
+};

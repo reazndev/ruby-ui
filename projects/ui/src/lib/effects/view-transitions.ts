@@ -1,4 +1,19 @@
-import { DOCUMENT, DestroyRef, Directive, ElementRef, Injectable, Injector, OnInit, ValueProvider, contentChild, inject, input } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import {
+  CSP_NONCE,
+  DOCUMENT,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  Injectable,
+  Injector,
+  OnInit,
+  PLATFORM_ID,
+  ValueProvider,
+  contentChild,
+  inject,
+  input,
+} from '@angular/core';
 import {
   ActivatedRoute,
   ActivatedRouteSnapshot,
@@ -113,6 +128,9 @@ type CreateViewTransition = (
 @Injectable({ providedIn: 'root' })
 export class RubyViewTransitions {
   private readonly doc = inject(DOCUMENT);
+  /** On the server nothing animates: no clicks, no history entries, no view transitions. */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly nonce = inject(CSP_NONCE, { optional: true });
   private readonly router = inject(Router);
   private readonly motion = inject(RubyMotion);
   private readonly reuse = ((s) => (s instanceof RubyRouteReuse ? s : undefined))(inject(RouteReuseStrategy));
@@ -132,6 +150,7 @@ export class RubyViewTransitions {
 
   constructor() {
     loadEffectStyles();
+    if (!this.browser) return;
     this.router.events.subscribe((e) => {
       if (e instanceof NavigationStart) {
         const fresh = this.armed && performance.now() - this.armed.at < ARM_MS;
@@ -194,7 +213,7 @@ export class RubyViewTransitions {
     const before = chain(from);
     const after = chain(to);
     // The first page, the browser's own swipe animation and Instant show the new page at once.
-    if (before.length < 2 || uaTransition || this.motion.instant()) {
+    if (!this.browser || before.length < 2 || uaTransition || this.motion.instant()) {
       this.origin = undefined;
       return undefined;
     }
@@ -265,10 +284,10 @@ export class RubyViewTransitions {
     this.morph = undefined;
     if (old) this.share(old, run);
 
-    html.dataset['rubyVt'] = morph ? 'none' : direction;
-    html.dataset['rubyVtAxis'] = morph ? 'x' : (region?.mode() ?? 'x');
-    if (region) html.dataset['rubyVtRegion'] = '';
-    if (morph) html.dataset['rubyVtMorph'] = '';
+    html.setAttribute('data-ruby-vt', morph ? 'none' : direction);
+    html.setAttribute('data-ruby-vt-axis', morph ? 'x' : (region?.mode() ?? 'x'));
+    if (region) html.setAttribute('data-ruby-vt-region', '');
+    if (morph) html.setAttribute('data-ruby-vt-morph', '');
 
     transition.ready
       .then(() => this.run === run && this.blur(run, region))
@@ -341,7 +360,7 @@ export class RubyViewTransitions {
       if (url) html.style.setProperty(prop, url);
     };
     const mode = region?.mode();
-    if (mode && mode !== 'morph' && html.dataset['rubyVt'] !== 'none') set('--ruby-vt-route-blur', this.motion.ms(RUBY_DURATION.move), mode);
+    if (mode && mode !== 'morph' && html.getAttribute('data-ruby-vt') !== 'none') set('--ruby-vt-route-blur', this.motion.ms(RUBY_DURATION.move), mode);
 
     // Per element: a blur only on those that travel, so elements that stay put stay sharp; and in
     // morph mode a quick cross-fade for those that resize, whose two images differ in shape.
@@ -365,6 +384,7 @@ export class RubyViewTransitions {
     });
     if (!rules.length) return;
     const style = this.doc.createElement('style');
+    if (this.nonce) style.setAttribute('nonce', this.nonce);
     style.textContent = rules.join('\n');
     this.doc.head.append(style);
     run.styles.push(style);
@@ -384,13 +404,11 @@ export class RubyViewTransitions {
     if (this.run !== run) return;
     this.run = undefined;
     const html = this.doc.documentElement;
-    delete html.dataset['rubyVt'];
-    delete html.dataset['rubyVtAxis'];
-    delete html.dataset['rubyVtRegion'];
-    delete html.dataset['rubyVtMorph'];
+    ['data-ruby-vt', 'data-ruby-vt-axis', 'data-ruby-vt-region', 'data-ruby-vt-morph'].forEach((name) => html.removeAttribute(name));
   }
 
   private historyIndex(): number | undefined {
+    if (!this.browser) return undefined;
     const nav = (this.doc.defaultView as { navigation?: { currentEntry?: { index: number } } } | null)?.navigation;
     return nav?.currentEntry?.index;
   }
@@ -473,6 +491,7 @@ export class RubyTransitionName implements OnInit {
   private readonly holder: Holder = { el: inject(ElementRef).nativeElement, key: this.key };
 
   constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     // Capture phase: a routerLink inside starts navigating before the click bubbles up here.
     const arm = () => this.transitions.arm(this.holder);
     this.holder.el.addEventListener('click', arm, { capture: true });

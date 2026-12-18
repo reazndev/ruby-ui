@@ -1,4 +1,5 @@
-import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { RUBY_EASE } from './easing';
 import { listen } from '../dom';
 
@@ -36,7 +37,8 @@ const REDUCE = '(prefers-reduced-motion: reduce)';
 @Injectable({ providedIn: 'root' })
 export class RubyMotion {
   private readonly doc = inject(DOCUMENT);
-  private readonly win = this.doc.defaultView;
+  /** Null on the server, where there is no media query or storage to read. */
+  private readonly win = isPlatformBrowser(inject(PLATFORM_ID)) ? this.doc.defaultView : null;
   private readonly reduce = this.win?.matchMedia?.(REDUCE);
   private readonly current = signal(this.systemSpeed());
 
@@ -50,7 +52,8 @@ export class RubyMotion {
 
   constructor() {
     effect(() => {
-      this.doc.documentElement.dataset['speed'] = String(this.speed());
+      // setAttribute, not dataset: the server DOM has no dataset.
+      this.doc.documentElement.setAttribute('data-speed', String(this.speed()));
     });
     if (this.reduce) {
       listen(this.reduce, 'change', () => {
