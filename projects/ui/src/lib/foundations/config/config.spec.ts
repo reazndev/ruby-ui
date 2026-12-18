@@ -1,0 +1,109 @@
+import { CSP_NONCE, PLATFORM_ID, Provider } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { RubyShapeAnimator } from '../shape/animator';
+import { RUBY_CONFIG, RubyConfig, RubyConfigOptions, provideRuby } from './config';
+
+const tags = () => [...document.head.querySelectorAll('style#ruby-config')];
+const css = () => tags()[0]?.textContent ?? '';
+
+function start(config: RubyConfigOptions, ...providers: Provider[]): RubyConfig {
+  TestBed.configureTestingModule({ providers: [provideRuby(config), ...providers] });
+  return TestBed.inject(RubyConfig);
+}
+
+describe('provideRuby', () => {
+  afterEach(() => {
+    tags().forEach((tag) => tag.remove());
+    vi.restoreAllMocks();
+  });
+
+  it('writes the style options into one style tag at the end of head', () => {
+    start({ style: { radius: '10px', density: 0.9, cardPadding: '12px 14px 14px' } });
+    expect(tags()).toHaveLength(1);
+    expect(document.head.lastElementChild).toBe(tags()[0]);
+    expect(css()).toContain(':root {');
+    expect(css()).toContain('--r: 10px;');
+    expect(css()).toContain('--density: 0.9;');
+    expect(css()).toContain('--card-pad: 12px 14px 14px;');
+  });
+
+  it('reuses the style tag the server rendered', () => {
+    const rendered = document.createElement('style');
+    rendered.id = 'ruby-config';
+    rendered.setAttribute('nonce', 'from-server');
+    document.head.appendChild(rendered);
+    start({ style: { radius: '10px' } });
+    expect(tags()).toEqual([rendered]);
+    expect(rendered.getAttribute('nonce')).toBe('from-server');
+    expect(css()).toContain('--r: 10px;');
+  });
+
+  it('adds no style tag without style options', () => {
+    start({});
+    expect(tags()).toHaveLength(0);
+  });
+
+  it('drops values that could break out of the rule', () => {
+    start({ style: { radius: '10px', font: '}</style><script>' } });
+    expect(css()).toContain('--r: 10px;');
+    expect(css()).not.toContain('--font');
+  });
+
+  it.each(['browser', 'server'])('stamps the CSP nonce on the %s', (platform) => {
+    start({ style: { radius: '10px' } }, { provide: CSP_NONCE, useValue: 'n123' }, { provide: PLATFORM_ID, useValue: platform });
+    expect(tags()[0]?.getAttribute('nonce')).toBe('n123');
+  });
+
+  it('warns when called twice and lets the last call win', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const last: RubyConfigOptions = { style: { radius: '6px' } };
+    TestBed.configureTestingModule({ providers: [provideRuby({ style: { radius: '10px' } }), provideRuby(last)] });
+    expect(TestBed.inject(RUBY_CONFIG)).toBe(last);
+    expect(warn).toHaveBeenCalledOnce();
+    expect(css()).toContain('--r: 6px;');
+  });
+});
+
+describe('RubyConfig', () => {
+  afterEach(() => {
+    tags().forEach((tag) => tag.remove());
+    vi.restoreAllMocks();
+  });
+
+  it('updates the tokens live and redraws shapes only when outlines change', () => {
+    const config = start({ style: { radius: '10px' } });
+    const redraw = vi.spyOn(TestBed.inject(RubyShapeAnimator), 'redrawAll');
+
+    config.setStyle({ depth: 0.6 });
+    expect(config.style()).toEqual({ radius: '10px', depth: 0.6 });
+    expect(css()).toContain('--depth: 0.6;');
+    expect(redraw).not.toHaveBeenCalled();
+
+    config.setStyle({ smooth: 0.8 });
+    expect(css()).toContain('--smooth: 0.8;');
+    expect(redraw).toHaveBeenCalledOnce();
+
+    config.resetStyle();
+    expect(config.style()).toEqual({ radius: '10px' });
+    expect(css()).not.toContain('--smooth');
+    expect(css()).not.toContain('--depth');
+    expect(redraw).toHaveBeenCalledTimes(2);
+  });
+
+  it('empties its style tag when reset to no options', () => {
+    const config = start({});
+    config.setStyle({ radius: '6px' });
+    expect(css()).toContain('--r: 6px;');
+    config.resetStyle();
+    expect(tags()).toHaveLength(1);
+    expect(css()).toBe('');
+  });
+
+  it('skips the redraw on the server', () => {
+    const config = start({}, { provide: PLATFORM_ID, useValue: 'server' });
+    const redraw = vi.spyOn(TestBed.inject(RubyShapeAnimator), 'redrawAll');
+    config.setStyle({ radius: '6px' });
+    expect(redraw).not.toHaveBeenCalled();
+  });
+});

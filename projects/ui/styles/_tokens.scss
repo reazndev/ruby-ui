@@ -66,6 +66,21 @@ $z: (
   }
 }
 
+// Tokens derived from --density, --r, --r-float and --float-pad. They resolve where they are
+// declared, so a subtree that changes one of those re-declares them (`[data-ruby-scope]`).
+@mixin derived {
+  // Control heights: buttons, fields, triggers, segmented trays and tabs share one scale.
+  --h-sm: #{dense(28px)};
+  --h-md: #{dense(34px)};
+  --h-lg: #{dense(40px)};
+  // List rows in floats (menu items, options, command items).
+  --h-row: #{dense(32px)};
+  // Icon-only buttons are G2 squares, even when --r makes other controls pills.
+  --r-icon: min(var(--r), 10px);
+  // Rows inside a float follow its inset, so they stay concentric with the panel.
+  --row-r: calc(var(--r-float) - var(--float-pad));
+}
+
 @mixin root {
   --off: 0 0 #0000;
   --font: 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -88,24 +103,16 @@ $z: (
     --space-#{list.index($space, $value) - 1}: #{$value};
   }
 
-  // Control heights: buttons, fields, triggers, segmented trays and tabs share one scale.
-  // They resolve on :root, so a subtree that changes --density re-declares them.
-  --h-sm: #{dense(28px)};
-  --h-md: #{dense(34px)};
-  --h-lg: #{dense(40px)};
-
   // Corners of floating panels (menus, pickers, popovers, hover cards) and of the small tooltip.
   // Modal surfaces (dialog, drawer, command menu) keep --r-card.
   --r-float: 14px;
   // Inset of a float panel's rows from its edge; --row-r follows it so rows stay concentric.
   --float-pad: 4px;
   --r-tip: 10px;
-  // Icon-only buttons are G2 squares, even when --r makes other controls pills.
-  --r-icon: min(var(--r), 10px);
+  // Inner padding of cards. Not scaled by --density; --ruby-card-padding overrides it per card.
+  --card-pad: 16px 18px 18px;
+  @include derived;
 
-  // List rows in floats (menu items, options, command items).
-  --h-row: #{dense(32px)};
-  --row-r: calc(var(--r-float) - var(--float-pad));
   --row-font: var(--weight-content) 13px/1.3 var(--font);
 
   --disabled-opacity: 0.5;

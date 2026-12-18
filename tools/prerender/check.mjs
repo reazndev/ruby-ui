@@ -2,7 +2,7 @@
 /*
  * Prerender smoke test: builds the small app in tools/prerender/app with one prerendered route per
  * library entry point, then checks that the build printed no server errors and that every page
- * reached the HTML with its content and resting icon paths.
+ * reached the HTML with its content, resting icon paths and the provideRuby style tag.
  *
  *   node tools/prerender/check.mjs
  *
@@ -50,6 +50,7 @@ const pageFailures = routes.flatMap((route) => {
   return [
     html.includes(`data-smoke="${name}"`) ? '' : `${name}: page content missing`,
     /<path[^>]* d="/.test(html) ? '' : `${name}: no resting icon path`,
+    html.includes('<style id="ruby-config"') ? '' : `${name}: no ruby-config style tag`,
   ].filter(Boolean);
 });
 const failures = [
