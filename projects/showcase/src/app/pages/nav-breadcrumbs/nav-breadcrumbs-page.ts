@@ -59,20 +59,20 @@ class Trail {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Breadcrumbs" lede="The path here; the middle folds into a menu.">
-      <sc-section title="Trail" [changed]="trail.changed()" (reset)="trail.reset()">
+      <sc-section title="Trail" [changed]="trail.changed()" (resetRequested)="trail.reset()">
         <ruby-breadcrumbs [items]="trail.crumbs()" (navigate)="trail.go($event)" />
       </sc-section>
-      <sc-section title="Short trail" [changed]="short.changed()" (reset)="short.reset()">
+      <sc-section title="Short trail" [changed]="short.changed()" (resetRequested)="short.reset()">
         <ng-container *rubyLazy>
           <ruby-breadcrumbs [items]="short.crumbs()" (navigate)="short.go($event)" />
         </ng-container>
       </sc-section>
-      <sc-section title="Folded into a menu" [changed]="folded.changed()" (reset)="folded.reset()">
+      <sc-section title="Folded into a menu" [changed]="folded.changed()" (resetRequested)="folded.reset()">
         <ng-container *rubyLazy>
           <ruby-breadcrumbs [items]="folded.crumbs()" [max]="3" (navigate)="folded.go($event)" />
         </ng-container>
       </sc-section>
-      <sc-section title="Folded to two" [changed]="foldedToTwo.changed()" (reset)="foldedToTwo.reset()">
+      <sc-section title="Folded to two" [changed]="foldedToTwo.changed()" (resetRequested)="foldedToTwo.reset()">
         <ng-container *rubyLazy>
           <ruby-breadcrumbs [items]="foldedToTwo.crumbs()" [max]="2" (navigate)="foldedToTwo.go($event)" />
         </ng-container>
@@ -82,7 +82,7 @@ class Trail {
         title="Playground"
         [values]="{ max: max(), depth: playground.depth() }"
         [changed]="playground.changed()"
-        (reset)="playground.reset()">
+        (resetRequested)="playground.reset()">
         <div *rubyLazy class="controls">
           <label class="ctrl">Max <ruby-select
             [options]="maxOptions"
