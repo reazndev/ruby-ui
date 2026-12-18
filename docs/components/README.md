@@ -15,6 +15,9 @@ Edit the guides (and the "Which one?" block below), not the tables.
 Pick the component by the job. Each row names the usual choice first and what it is often
 confused with.
 
+For controls with a `value` model, bind `[(value)]` to a writable signal or a plain property.
+For template-driven forms use `[(ngModel)]` with a `name` instead. See [form field](form-field.md).
+
 ### Pick one or more values
 
 | Need | Use | Not |

@@ -4,12 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exampleLintProblems } from './lint-examples.mjs';
+import { quickStarts } from './quick-starts.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const docs = JSON.parse(fs.readFileSync(path.join(root, 'projects/showcase/public/component-docs.json')));
 const dir = fs.mkdtempSync(path.join(root, '.docs-check-'));
 try {
-  const files = [];
+  const files = quickStarts(dir);
   const lint = [];
   for (const [route, page] of Object.entries(docs)) {
     const folder = path.join(dir, route);
@@ -43,7 +44,7 @@ try {
     files,
   }));
   execFileSync('ngc', ['-p', config], { stdio: 'inherit' });
-  console.log(`Compiled ${files.length} showcase examples.`);
+  console.log(`Compiled ${files.length} showcase and guide examples.`);
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
 }
