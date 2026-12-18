@@ -5,6 +5,8 @@ import { resolve } from 'node:path';
 
 export const cli = resolve('node_modules/.bin/bombadil');
 
+export class StartupTimeout extends Error {}
+
 export async function inspect(file, target) {
   const child = spawn(cli, ['trace', file, '--json'], { stdio: ['ignore', 'pipe', 'inherit'] });
   const done = once(child, 'close');
@@ -12,8 +14,10 @@ export async function inspect(file, target) {
   const issues = new Set();
   let interactions = 0;
   let previous;
+  let timedOut = false;
   for await (const line of createInterface({ input: child.stdout })) {
-    const current = JSON.parse(line).metadata;
+    const { metadata: current, error } = JSON.parse(line);
+    if (error?.kind === 'time_limit') timedOut = true;
     if (!current) continue;
     const { action, state, snapshots, violations } = current;
     const path = new URL(state.url).pathname;
@@ -44,7 +48,9 @@ export async function inspect(file, target) {
       issues.add(JSON.stringify([path, name, detail]));
     }
   }
-  if ((await done)[0] !== 0 || !previous) throw Error('Unreadable trace ' + file);
+  if ((await done)[0] !== 0) throw Error('Unreadable trace ' + file);
+  if (!previous && timedOut) throw new StartupTimeout('No browser state before timeout in ' + file);
+  if (!previous) throw Error('Empty trace ' + file);
   return { interactions, states: [...states], issues: [...issues] };
 }
 
