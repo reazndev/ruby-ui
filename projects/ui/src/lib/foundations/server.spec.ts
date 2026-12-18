@@ -8,6 +8,7 @@ import { RubyIcon } from '../icons/icon';
 import { rubyCheck, rubyEyeOff } from '../icons/icons';
 import { onThemeChange } from '../pixel/core/palette';
 import { RubyThemeWatch } from '../services/theme-watch';
+import { provideRuby } from './config/config';
 import { RubyMotion } from './motion/motion';
 import { RubyTheme } from './theme/theme';
 
@@ -50,17 +51,24 @@ describe('On the server', () => {
     ['data-speed', 'data-theme'].forEach((name) => html().removeAttribute(name));
   });
 
-  it('RubyMotion writes data-speed and leaves storage alone', () => {
+  it('RubyMotion leaves data-speed to the reduced-motion query and storage alone', () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem');
     const motion = TestBed.inject(RubyMotion);
     TestBed.tick();
-    expect(html().getAttribute('data-speed')).toBe('2');
+    expect(html().hasAttribute('data-speed')).toBe(false);
 
     motion.setSpeed(1);
     TestBed.tick();
-    expect(html().getAttribute('data-speed')).toBe('1');
+    expect(html().hasAttribute('data-speed')).toBe(false);
     expect(setItem).not.toHaveBeenCalled();
     expect(() => TestBed.resetTestingModule()).not.toThrow();
+  });
+
+  it('RubyMotion writes the configured speed when reduced motion does not count', () => {
+    TestBed.configureTestingModule({ providers: [provideRuby({ motion: { speed: 'swift', respectReducedMotion: false } })] });
+    TestBed.inject(RubyMotion);
+    TestBed.tick();
+    expect(html().getAttribute('data-speed')).toBe('1');
   });
 
   it('RubyTheme writes and removes data-theme and leaves storage alone', () => {
