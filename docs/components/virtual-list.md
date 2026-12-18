@@ -6,7 +6,7 @@ selectors: [ruby-virtual-list, ng-template[rubyVirtualItem]]
 showcase: /virtual-list
 summary: A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
 layer: −1 (well look), none (lines look)
-related: [list, selectable-list, table, sortable-list]
+related: [list, listbox, table, sortable-list]
 ---
 
 # Virtual list
@@ -19,7 +19,7 @@ well fades at the top and bottom edges while it scrolls.
 - Use it for a long list of rows with one height: logs, events, search results, a long command
   menu.
 - A short list (a few dozen rows) that needs no scroll engine: [list](list.md).
-- Rows the user picks from: [selectable-list](selectable-list.md). It does not virtualize, so keep
+- Rows the user picks from: [listbox](listbox.md). It does not virtualize, so keep
   the picked set small.
 - Columns, sorting and paging: [table](table.md).
 - Rows the user reorders: [sortable-list](sortable-list.md), which also does not virtualize.

@@ -11,8 +11,9 @@ related: [button, breadcrumbs, navigation-menu, sidebar]
 
 # Link
 
-A text link on an `<a>`, with a 1.5px underline that is always there and darkens to full ink on
-hover. `external` adds an arrow and opens a new tab safely.
+A text link on an `<a>`. Its 1.5px underline has rounded ends and leaves gaps around letters
+that dip below the baseline, such as "p" and "g". The line darkens on hover.
+`external` adds an arrow and opens a new tab safely.
 
 ## Use it when / not when
 

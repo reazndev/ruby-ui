@@ -4,7 +4,6 @@ export * from './code-frame';
 export * from './code-block';
 export * from './diff-view';
 export * from './table';
-export * from './selectable-list';
 export * from './virtual-list';
 export * from './tree';
 export * from './sortable-list';

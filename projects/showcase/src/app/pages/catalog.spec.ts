@@ -39,7 +39,7 @@ describe('Showcase catalog', () => {
     ['Autocomplete', 'autocomplete', 'input'],
     ['Combobox', 'combobox', 'select'],
     ['Multi-select', 'multi-select', 'select'],
-    ['Selectable list', 'selectable-list', 'listbox'],
+    ['Custom rows', 'selectable-list', 'listbox'],
   ])('finds %s as a variant and keeps its own URL', (title, path, family) => {
     expect(FAMILY_BY_PATH.get(path)?.page.path).toBe(family);
     expect(catalogPages(title).map(({ page }) => page.path)).toContain(path);

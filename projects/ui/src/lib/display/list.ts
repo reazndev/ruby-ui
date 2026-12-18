@@ -52,7 +52,7 @@ export type RubyListLook = 'plain' | 'tray';
  *   </ruby-list>
  *
  * Set roles on the rows yourself (links, buttons, or `role="listitem"` under `role="list"`).
- * For keyboard selection use the selectable list (listbox) instead.
+ * For keyboard selection use the listbox instead.
  */
 @Component({
   selector: 'ruby-list',
