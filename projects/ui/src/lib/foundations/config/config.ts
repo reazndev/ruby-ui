@@ -269,7 +269,6 @@ export class RubyConfig {
   }
 
   private write(): void {
-    const css = styleCss(this.current());
-    if (css || this.doc.getElementById(STYLE_ID)) upsertManagedStyle(this.doc, STYLE_ID, css, this.nonce);
+    upsertManagedStyle(this.doc, STYLE_ID, styleCss(this.current()), this.nonce);
   }
 }

@@ -30,9 +30,10 @@ const light = {
     '--l-p1-hover': [`inset 0 1px 0 0 ${white(1)}`, `inset 0 -1px 0 0 ${ink(.04)}`, off, `0 0 0 1px ${ink(.13, 'ring')}`, `0 1px 2px 0 ${ink(.07)}`, `0 6px 12px -4px ${ink(.11)}`],
     '--l-f1-bg': '#f4f2ee',
     '--l-f1': [`inset 0 1px 0 0 ${white(1)}`, off, off, `0 0 0 1px ${ink(.08, 'ring')}`, `0 1px 2px 0 ${ink(.06)}`, `0 3px 6px -2px ${ink(.05)}`],
-    '--hover-fill': 'rgb(36 30 24 / .05)',
-    '--row-line': 'rgb(36 30 24 / .07)',
-    '--shape-filter': 'drop-shadow(0 0 .5px rgb(36 30 24 / calc(.32 * var(--ring)))) drop-shadow(0 1px 1px rgb(36 30 24 / calc(.05 * var(--depth)))) drop-shadow(0 5px 8px rgb(36 30 24 / calc(.06 * var(--depth))))',
+    // Hairlines, hover fills and shadows take --ink, so a ground-tinted palette tints them too.
+    '--hover-fill': 'rgb(var(--ink) / .05)',
+    '--row-line': 'rgb(var(--ink) / .07)',
+    '--shape-filter': `drop-shadow(0 0 .5px ${ink(.32, 'ring')}) drop-shadow(0 1px 1px ${ink(.05)}) drop-shadow(0 5px 8px ${ink(.06)})`,
   };
 
 const dark = {

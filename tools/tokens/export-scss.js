@@ -2,7 +2,8 @@
 /* Writes the palette and layer tokens as SCSS maps for @reazndev/ruby-ui, so the library keeps one
    source of truth: run `node tools/tokens/palette.js` after changing hues, then this script.
 
-     node tools/tokens/export-scss.js   → projects/ui/styles/_palette.scss, _layers.scss */
+     node tools/tokens/export-scss.js   → projects/ui/styles/_palette.scss, _layers.scss,
+                                          projects/ui/src/lib/foundations/theme/palette-base.ts */
 const fs = require('fs');
 const path = require('path');
 
@@ -26,4 +27,30 @@ fs.writeFileSync(
   path.join(out, '_layers.scss'),
   `${header('tools/tokens/layers.js')}\n${map('layers-light', layers.light)}\n${map('layers-dark', layers.dark)}`,
 );
-console.log('wrote _palette.scss and _layers.scss');
+
+// The neutral sources RubyPalette tints toward a ground: the gray scale, the page backgrounds and
+// the layer fills that hold a hex color, plus --ink. Roles built on them follow by var().
+const SOURCE = /^--(gray-\d+$|((ground|deep|raised|raised-deep)-)?(l-|bg-|[pnsf][12]-|g0-))/;
+const HEX = /#[\da-f]{6}\b/i;
+const base = (mode) =>
+  Object.fromEntries(
+    Object.entries({ ...palette[mode], ...layers[mode] })
+      .map(([k, v]) => [k, String(value(v))])
+      .filter(([k, v]) => k === '--ink' || (SOURCE.test(k) && HEX.test(v))),
+  );
+const entries = (tokens) => Object.entries(tokens).map(([k, v]) => `    '${k}': '${v.replace(/'/g, "\\'")}',`).join('\n');
+fs.writeFileSync(
+  path.join(root, 'projects', 'ui', 'src', 'lib', 'foundations', 'theme', 'palette-base.ts'),
+  `${header('tools/tokens/palette.json and tools/tokens/layers.js')}
+/** The theme's neutral and layer paint sources in each mode: what \`paletteCss\` tints toward a ground. */
+export const PALETTE_BASE: Readonly<Record<'light' | 'dark', Readonly<Record<string, string>>>> = {
+  light: {
+${entries(base('light'))}
+  },
+  dark: {
+${entries(base('dark'))}
+  },
+};
+`,
+);
+console.log('wrote _palette.scss, _layers.scss and palette-base.ts');

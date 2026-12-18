@@ -1,6 +1,6 @@
 import { ApplicationConfig, ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet, provideRouter } from '@angular/router';
-import { provideRuby } from '@reazndev/ruby-ui';
+import { provideRuby, withRubyPalette } from '@reazndev/ruby-ui';
 import { RubyViewTransitionImports, withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
 import { routes } from './pages';
 
@@ -15,6 +15,6 @@ export class App {}
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withRubyViewTransitions()),
-    provideRuby({ style: { radius: '10px' } }),
+    provideRuby({ style: { radius: '10px' } }, withRubyPalette({ accent: '#2563eb' })),
   ],
 };
