@@ -3,6 +3,31 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "table": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "virtual-list": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "timeline": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "suggestions": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
   "collapsible": {
     "id": "40399c9",
     "date": "2026-12-18",
@@ -57,11 +82,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "0b225d0",
     "date": "2026-12-18",
     "title": "Fix provideRuby start-up, card padding and CSP details"
-  },
-  "sidebar": {
-    "id": "a1f0e08",
-    "date": "2026-12-18",
-    "title": "Add instant nav, keep-alive, toaster and panel scrolling to provideRuby"
   },
   "tooltip": {
     "id": "43f82c7",
@@ -327,21 +347,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "table": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "virtual-list": {
-    "id": "343555d",
-    "date": "2026-12-14",
-    "title": "Fix packaged Virtual List and Timeline input bindings"
-  },
-  "timeline": {
-    "id": "343555d",
-    "date": "2026-12-14",
-    "title": "Fix packaged Virtual List and Timeline input bindings"
   },
   "diff-view": {
     "id": "1322c90",
@@ -694,11 +699,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "message": {
-    "id": "6c933f4",
-    "date": "2026-12-13",
-    "title": "Restyle any component with --ruby-* variables"
-  },
-  "suggestions": {
     "id": "6c933f4",
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"
