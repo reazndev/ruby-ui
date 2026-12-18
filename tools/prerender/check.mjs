@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const out = join(root, 'dist/prerender-smoke/browser');
 /** The routes of tools/prerender/app/pages.ts; the root page is named `root`. */
-const routes = ['', 'icons', 'services', 'overlays', 'pickers', 'blocks', 'feedback', 'effects', 'navigation', 'charts'];
+const routes = ['', 'icons', 'services', 'overlays', 'pickers', 'blocks', 'feedback', 'effects', 'animate-height', 'navigation', 'charts'];
 
 const build = spawnSync(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'build', 'prerender-smoke'], {
   cwd: root,

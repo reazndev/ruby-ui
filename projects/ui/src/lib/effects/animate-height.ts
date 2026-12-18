@@ -81,9 +81,11 @@ export class RubyAnimateHeight {
     // layout and paint. Size changes from anything else (an image loading, a font resolving, a
     // resized child) arrive through the shared ResizeObserver, which also runs before paint; only
     // direct content children are observed so animating the host does not feed back into it.
-    const mutations = new MutationObserver((records) => this.mutated(records));
+    // Created after the first render, which never comes on the server: it has no MutationObserver.
+    let mutations: MutationObserver | undefined;
     afterNextRender({
       write: () => {
+        mutations = new MutationObserver((records) => this.mutated(records));
         // Nothing is read here: during a page build that would lay the page out before the browser
         // does. The resting size comes from the shared observer's first delivery, which every
         // element gets, hidden ones included, before the first paint.
@@ -94,7 +96,7 @@ export class RubyAnimateHeight {
     destroyRef.onDestroy(() => {
       rubySizes.cancel(this.retarget);
       this.anim?.cancel();
-      mutations.disconnect();
+      mutations?.disconnect();
       rubySizes.unobserve(this.host, this.boot);
       this.watched.forEach((el) => this.forget(el));
     });

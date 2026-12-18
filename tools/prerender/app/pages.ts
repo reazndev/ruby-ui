@@ -3,8 +3,10 @@ import { Routes } from '@angular/router';
 import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
 import { RubyPricing, RubyPriceTier } from '@reazndev/ruby-ui/blocks';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
 import { RubyTransitionName } from '@reazndev/ruby-ui/effects';
 import { RubyAlert } from '@reazndev/ruby-ui/feedback';
+import { RubyFieldImports, RubyFormFieldImports } from '@reazndev/ruby-ui/fields';
 import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
 import { RubyPagination } from '@reazndev/ruby-ui/navigation';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
@@ -97,6 +99,26 @@ class FeedbackPage {}
 })
 class EffectsPage {}
 
+/** Collapsible content and the form field's message area both grow through `rubyAnimateHeight`. */
+@Component({
+  imports: [SmokePage, RubyCollapsibleImports, RubyFormFieldImports, RubyFieldImports],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <smoke-page name="animate-height">
+      <div rubyCollapsible [defaultOpen]="true">
+        <button type="button" rubyCollapsibleTrigger>Advanced</button>
+        <ruby-collapsible-content>Retries and timeouts.</ruby-collapsible-content>
+      </div>
+      <ruby-form-field>
+        <label rubyLabel>Email</label>
+        <ruby-field><input rubyInput type="email" /></ruby-field>
+        <p rubyError>Enter your email.</p>
+      </ruby-form-field>
+    </smoke-page>
+  `,
+})
+class AnimateHeightPage {}
+
 @Component({
   imports: [SmokePage, RubyPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -128,6 +150,7 @@ export const routes: Routes = [
   { path: 'blocks', component: BlocksPage },
   { path: 'feedback', component: FeedbackPage },
   { path: 'effects', component: EffectsPage },
+  { path: 'animate-height', component: AnimateHeightPage },
   { path: 'navigation', component: NavigationPage },
   { path: 'charts', component: ChartsPage },
 ];
