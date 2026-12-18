@@ -18,6 +18,16 @@
 Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
 [consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md).
 
+Records of the user-testing night of 2026-12-17, in [research/night-2026-12-17](research/night-2026-12-17):
+[user-testing.md](research/night-2026-12-17/user-testing.md),
+[showcase-qa.md](research/night-2026-12-17/showcase-qa.md),
+[security-and-usage-review.md](research/night-2026-12-17/security-and-usage-review.md),
+[shadcn-comparison.md](research/night-2026-12-17/shadcn-comparison.md) and
+[docs-audit.md](research/night-2026-12-17/docs-audit.md).
+
+Plans not yet approved: [plans/central-config.md](plans/central-config.md), one `provideRuby()` config
+for speed, style, palette and routing.
+
 ## Browsing components
 
 Install ruby-ui once per app. The Installation page covers npm and the global SCSS import.
