@@ -47,8 +47,8 @@ export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], fra
         io.disconnect();
         anims.forEach((a) => (motion.instant() ? a.cancel() : a.play()));
       },
-      // A margin instead of a ratio: a block taller than a few screens never reaches 15% visible.
-      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
+      // A negative bottom margin leaves the last items hidden at the end of a scroll area.
+      { threshold: 0 },
     );
     io.observe(host);
     destroyRef.onDestroy(() => io.disconnect());

@@ -121,7 +121,7 @@ export class RubyNavScope {
   encapsulation: ViewEncapsulation.None,
   styleUrl: './nav-menu.scss',
   providers: [provideNavigationMenuConfig({ showDelay: 90, hideDelay: 220 })],
-  hostDirectives: [{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }],
+  hostDirectives: [{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value', 'ngpNavigationMenuShowDelay: showDelay', 'ngpNavigationMenuHideDelay: hideDelay'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }],
   template: `
     <div
       #list
@@ -285,7 +285,6 @@ export class RubyNavMenu {
     const dir = Math.sign(keys.indexOf(next) - keys.indexOf(prev ?? ''));
     const swap = wasOpen && prev !== null && prev !== next && !this.motion.instant();
     const snap = swap ? snapshotSwap(this.clip().nativeElement, this.body().nativeElement) : null;
-    snap?.ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
     this.shown.set(next);
     afterNextRender(
       {

@@ -8,6 +8,7 @@
  */
 import { onThemeChange } from './palette';
 import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { blockSource, findSource } from './source';
 import { watchVisible } from './visible';
 
 export interface PixelPointer {
@@ -186,7 +187,7 @@ export class PixelSurface {
     const dpr = this.scale;
     const rect = this.options.scroll ? this.host.getBoundingClientRect() : null;
     const t0 = performance.now();
-    const more = this.options.draw({
+    const more = this.draw({
       canvas: this.canvas,
       width: this.canvas.width,
       height: this.canvas.height,
@@ -203,6 +204,20 @@ export class PixelSurface {
     if (more) this.invalidate();
     else this.last = 0;
   };
+
+  private draw(frame: PixelFrame): boolean {
+    try {
+      return this.options.draw(frame);
+    } catch (error) {
+      // Canvas readback and WebGL texture uploads both reject media without CORS permission.
+      if (!(error instanceof DOMException) || error.name !== 'SecurityError') throw error;
+      const source = findSource(this.host);
+      if (!source) throw error;
+      blockSource(source);
+      this.hide(true);
+      return false;
+    }
+  }
 
   private listenPointer(callback: (event: PointerEventInfo) => void): void {
     const handle = (type: PointerEventInfo['type']) => (e: PointerEvent) => {

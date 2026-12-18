@@ -3,15 +3,230 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "sidebar": {
-    "id": "a2fee94",
+  "appearance": {
+    "id": "c40f2f2",
     "date": "2026-12-18",
-    "title": "Export host directives from the entry points that use them"
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "footer": {
+    "id": "c40f2f2",
+    "date": "2026-12-18",
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "progress": {
+    "id": "c40f2f2",
+    "date": "2026-12-18",
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "toast": {
+    "id": "c40f2f2",
+    "date": "2026-12-18",
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "switch": {
+    "id": "c40f2f2",
+    "date": "2026-12-18",
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "checkbox": {
+    "id": "c40f2f2",
+    "date": "2026-12-18",
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "radio-group": {
+    "id": "c40f2f2",
+    "date": "2026-12-18",
+    "title": "Apply theme colors before first paint and preserve controls in forced colors"
+  },
+  "form-field": {
+    "id": "8e7a070",
+    "date": "2026-12-18",
+    "title": "Keep untouched validation errors out of field descriptions"
+  },
+  "breadcrumbs": {
+    "id": "56a9fe2",
+    "date": "2026-12-18",
+    "title": "Keep keyboard focus and scroll position during navigation"
+  },
+  "sidebar": {
+    "id": "56a9fe2",
+    "date": "2026-12-18",
+    "title": "Keep keyboard focus and scroll position during navigation"
+  },
+  "carousel": {
+    "id": "56a9fe2",
+    "date": "2026-12-18",
+    "title": "Keep keyboard focus and scroll position during navigation"
+  },
+  "compare-slider": {
+    "id": "56a9fe2",
+    "date": "2026-12-18",
+    "title": "Keep keyboard focus and scroll position during navigation"
+  },
+  "table-of-contents": {
+    "id": "56a9fe2",
+    "date": "2026-12-18",
+    "title": "Keep keyboard focus and scroll position during navigation"
+  },
+  "number-field": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "date-picker": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "date-range-picker": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "combobox": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "multi-select": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "slider": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
   },
   "table": {
-    "id": "a2fee94",
+    "id": "9ca4e12",
     "date": "2026-12-18",
-    "title": "Export host directives from the entry points that use them"
+    "title": "Respect number formats, form errors and server results"
+  },
+  "sortable-list": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "stepper": {
+    "id": "9ca4e12",
+    "date": "2026-12-18",
+    "title": "Respect number formats, form errors and server results"
+  },
+  "sliding-number": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "tabs": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "navigation-menu": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "content-swap": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "smooth-caret": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "in-view": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "ascii": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "dither": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "shaders": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "living-ascii": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "code-block": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "diff-view": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "streaming-text": {
+    "id": "41409d3",
+    "date": "2026-12-18",
+    "title": "Show localized digits and keep animation copies out of forms"
+  },
+  "menu": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "context-menu": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "hover-card": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "tooltip": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "popover": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "select": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "save-bar": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "command-menu": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "button": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
+  },
+  "floating-action-button": {
+    "id": "54ed670",
+    "date": "2026-12-18",
+    "title": "Keep Escape inside popups and dialog actions above menus"
   },
   "virtual-list": {
     "id": "a2fee94",
@@ -33,17 +248,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Prerender collapsibles and form fields"
   },
-  "form-field": {
-    "id": "40399c9",
-    "date": "2026-12-18",
-    "title": "Prerender collapsibles and form fields"
-  },
   "segmented-control": {
-    "id": "9dffc29",
-    "date": "2026-12-18",
-    "title": "Prerender pages with sliding indicators"
-  },
-  "tabs": {
     "id": "9dffc29",
     "date": "2026-12-18",
     "title": "Prerender pages with sliding indicators"
@@ -58,11 +263,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Prerender pages with sliding indicators"
   },
-  "appearance": {
-    "id": "fa3eb32",
-    "date": "2026-12-18",
-    "title": "Keep only the set colors in RubyPalette.palette"
-  },
   "card": {
     "id": "436ee3c",
     "date": "2026-12-18",
@@ -73,52 +273,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Correct the configuration docs for card padding, prefetch and icon sets"
   },
-  "toast": {
-    "id": "0b225d0",
-    "date": "2026-12-18",
-    "title": "Fix provideRuby start-up, card padding and CSP details"
-  },
   "view-transitions": {
     "id": "0b225d0",
     "date": "2026-12-18",
     "title": "Fix provideRuby start-up, card padding and CSP details"
   },
-  "tooltip": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "hover-card": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "popover": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "menu": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "context-menu": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
   "calendar": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "date-picker": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "date-range-picker": {
     "id": "43f82c7",
     "date": "2026-12-18",
     "title": "Set component defaults in provideRuby"
@@ -188,27 +348,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "breadcrumbs": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "carousel": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "chip": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "combobox": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "content-swap": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -228,32 +368,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "multi-select": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "navigation-menu": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "pagination": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
   "sliding-indicator": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "sliding-number": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "stepper": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -278,21 +398,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
   },
-  "checkbox": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "radio-group": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "switch": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
   "toggle-group": {
     "id": "16422b9",
     "date": "2026-12-16",
@@ -313,11 +418,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
   },
-  "code-block": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "dock": {
     "id": "21cdd4a",
     "date": "2026-12-16",
@@ -333,25 +433,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "number-field": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "select": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "surface": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "diff-view": {
-    "id": "1322c90",
-    "date": "2026-12-14",
-    "title": "Highlight code faster in code blocks and diffs"
   },
   "accordion": {
     "id": "10549ae",
@@ -359,16 +444,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
   "scroll-area": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "table-of-contents": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "slider": {
     "id": "10549ae",
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
@@ -392,16 +467,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "10549ae",
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "smooth-caret": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "button": {
-    "id": "953b719",
-    "date": "2026-12-14",
-    "title": "Render icons, buttons and code blocks with far fewer elements"
   },
   "icon-button": {
     "id": "953b719",
@@ -443,11 +508,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "floating-action-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "hold-button": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -458,17 +518,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "streaming-text": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "call-to-action": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "footer": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -479,11 +529,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "rating": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "sortable-list": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -499,11 +544,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "meter": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "progress": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -553,11 +593,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "in-view": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "progressive-blur": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -593,11 +628,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "compare-slider": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "image": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -613,16 +643,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "command-menu": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "save-bar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "settings-section": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -634,26 +654,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "ascii-art": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "ascii": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "dither": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "living-ascii": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "shaders": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"

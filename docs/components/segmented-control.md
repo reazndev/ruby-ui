@@ -86,6 +86,18 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 </ruby-segmented>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-segmented name="period" [(ngModel)]="period" aria-label="Period">
+  <button rubyToggle="day">Day</button>
+  <button rubyToggle="week">Week</button>
+</ruby-segmented>
+```
+
 ## Design advice
 
 - Keep the options to what fits one row, with short labels. For longer lists use
@@ -99,6 +111,7 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 
 ## Accessibility and motion
 
+- In forced colors the selected segment uses the system highlight and text colors.
 - The named `radiogroup` contains one radio per option.
 - Focus picks the option (radio behaviour): moving onto an option selects it. Tab lands on the
   picked option.

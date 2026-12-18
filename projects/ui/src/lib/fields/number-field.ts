@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  LOCALE_ID,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -57,6 +58,7 @@ const REPEAT_DELAY = 400;
   providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true }],
   host: {
     class: 'ruby-number-field',
+    '[attr.id]': 'null',
     '[attr.data-buttons]': 'buttons()',
     '(keydown)': 'repeating.set($event.repeat)',
     '(keyup)': 'repeating.set(false)',
@@ -142,6 +144,7 @@ const REPEAT_DELAY = 400;
 })
 export class RubyNumberField implements ControlValueAccessor {
   private readonly t = injectRubyLabels();
+  readonly id = input(uniqueId('ruby-number-field'));
   readonly value = model<number | null>(null);
   readonly min = input(-Infinity, { transform: numberAttribute });
   readonly max = input(Infinity, { transform: numberAttribute });
@@ -178,7 +181,7 @@ export class RubyNumberField implements ControlValueAccessor {
 
   constructor() {
     const field = ngpNumberField({
-      id: signal(uniqueId('ruby-number-field')),
+      id: this.id,
       value: this.value,
       min: this.min,
       max: this.max,
@@ -195,6 +198,29 @@ export class RubyNumberField implements ControlValueAccessor {
     // The silent commit in ng-primitives cannot update a controlled value. Commit before
     // its input and step-button listeners read the base for the next step.
     const host: HTMLElement = inject(ElementRef).nativeElement;
+    // The primitive accepts only a dot. Validate the translated insertion through the
+    // same beforeinput listener, including paste and replacement of selected text.
+    const parts = new Intl.NumberFormat(inject(LOCALE_ID)).formatToParts(12345.6);
+    const decimal = parts.find((p) => p.type === 'decimal')?.value ?? '.';
+    const group = parts.find((p) => p.type === 'group')?.value;
+    let translated: InputEvent | undefined;
+    const normalize = (event: InputEvent) => {
+      if (event === translated || event.defaultPrevented || !event.cancelable || event.isComposing || !event.data) return;
+      const input = this.inputRef().nativeElement;
+      if (event.target !== input || input.disabled || input.readOnly) return;
+      const digits = group ? event.data.replaceAll(group, '') : event.data;
+      const data = digits.replaceAll(decimal, '.');
+      if (data === event.data) return;
+      event.preventDefault();
+      if (!data) return;
+      const init = { bubbles: true, inputType: event.inputType, data };
+      translated = new InputEvent('beforeinput', { ...init, cancelable: true });
+      const allowed = input.dispatchEvent(translated);
+      translated = undefined;
+      if (!allowed) return;
+      input.setRangeText(data, input.selectionStart!, input.selectionEnd!, 'end');
+      input.dispatchEvent(new InputEvent('input', init));
+    };
     const commit = (event: KeyboardEvent | PointerEvent) => {
       if (!this.typing()) return;
       if (event instanceof KeyboardEvent) {
@@ -203,13 +229,19 @@ export class RubyNumberField implements ControlValueAccessor {
       const text = this.inputRef().nativeElement.value.trim();
       field.setValue(text ? Number(text) : null);
     };
+    host.addEventListener('beforeinput', normalize, true);
     host.addEventListener('keydown', commit, true);
     host.addEventListener('pointerdown', commit, true);
     inject(DestroyRef).onDestroy(() => {
+      host.removeEventListener('beforeinput', normalize, true);
       host.removeEventListener('keydown', commit, true);
       host.removeEventListener('pointerdown', commit, true);
       clearTimeout(this.holdTimer);
     });
+  }
+
+  focus(options?: FocusOptions): void {
+    this.inputRef().nativeElement.focus(options);
   }
 
   protected hold(): void {

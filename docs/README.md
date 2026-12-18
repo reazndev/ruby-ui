@@ -29,6 +29,15 @@ Records of the user-testing night of 2026-12-17, in [research/night-2026-12-17](
 The central configuration plan, [plans/central-config.md](plans/central-config.md), is approved
 and built; [configuration.md](configuration.md) is the guide.
 
+## License and compatibility
+
+Ruby UI 0.1.0 uses the [MIT license](../LICENSE). Keep the copyright and permission notice
+with copies. The bundled fonts and icons keep their own licenses.
+
+The examples target 0.1.0. Follow the [local package instructions](../README.md#install)
+until that version is available on npm. For supported Angular versions and breaking changes,
+see the [release policy](changelog.md#release-policy).
+
 ## Browsing components
 
 Install ruby-ui once per app. The Installation page covers npm, the global SCSS import and the

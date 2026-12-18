@@ -91,6 +91,8 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 
 ## Gotchas
 
+- For media on another origin, set `crossorigin="anonymous"` before `src` and allow your site in the server's `Access-Control-Allow-Origin` header. If the browser blocks pixel access, the original media stays visible.
+
 - Needs WebGL2. Without it the picture shows as it is.
 - The image must be a direct child of the host, and the host needs a size, as for the other pixel
   effects.

@@ -44,6 +44,7 @@
 // icon box) centres it to the eye; the percentage keeps the nudge in step with the icon size.
 .ruby-carousel-prev ruby-icon { translate: -4% 0; }
 .ruby-carousel-next ruby-icon { translate: 4% 0; }
+.ruby-carousel:dir(rtl) :is(.ruby-carousel-prev, .ruby-carousel-next) ruby-icon { scale: -1 1; }
 
 // Peek: a scrolling row; cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
 .ruby-carousel[data-look='peek'] .ruby-carousel-track {

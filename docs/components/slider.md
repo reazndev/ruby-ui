@@ -14,6 +14,8 @@ related: [number-field, rating, compare-slider]
 A tall −1 well with a ruby fill and a grip; `ruby-slider` picks one number, `ruby-range-slider` picks
 a low and a high.
 
+With `dir="rtl"`, the scale starts at the right. The fill, grips and value tips follow the thumbs.
+
 A disabled slider exposes its disabled state on each thumb, including both ends of a range.
 
 ## Use it when / not when
@@ -76,6 +78,16 @@ protected readonly price = signal<[number, number]>([20, 70]);
 
 ```ts
 protected readonly percentText = (v: number) => `${v} percent`;
+```
+
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-slider name="volume" [(ngModel)]="volume" label="Volume" />
+<ruby-range-slider name="price" [(ngModel)]="price" label="Price" />
 ```
 
 ## Design advice

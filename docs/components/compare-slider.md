@@ -83,7 +83,7 @@ import { RubyCompareImports } from '@reazndev/ruby-ui/media';
 - The handle is an ng-primitives slider: arrow keys move it, Home and End go to the ends.
 - Set `label` on the handle. The default "Compare" says nothing about the photos.
 - Both images need `alt`; the before and after are both in the reading order.
-- Pointer: drag anywhere on the photo. On touch, a horizontal drag moves the handle and a vertical one scrolls the page.
+- Pointer: drag anywhere on the photo. On touch, tap to move the split or drag sideways to follow your finger. Swiping vertically on the photo scrolls the page without moving the split.
 - Motion: a click or key press glides the split with ease-out, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
 
 ## Restyling

@@ -185,14 +185,15 @@ const CLOSE_AT = 0.3;
 const OVERPULL = 32;
 
 interface RubySidebarSwipe {
-  /** How far the drawer has moved from open, in px; negative is towards the edge. */
+  readonly sign: number;
+  /** How far the drawer has moved from open, in px; in logical coordinates, negative towards the edge. */
   readonly x: number;
   readonly width: number;
 }
 
 /**
  * Below the shell breakpoint (760px):
- * - `drawer`: the sidebar leaves the screen and opens as a drawer from the left (`rubySidebarTrigger`).
+ * - `drawer`: the sidebar leaves the screen and opens as a drawer from the inline start (`rubySidebarTrigger`).
  * - `rail`: the sidebar stays as its icon rail.
  */
 export type RubySidebarMobile = 'drawer' | 'rail';
@@ -254,7 +255,7 @@ export type RubySidebarScroll = 'panel' | 'page';
         #aside
         class="ruby-side"
         rubyShape
-        [style.translate]="swipe() ? swipe()!.x + 'px 0' : null"
+        [style.translate]="swipe() ? swipe()!.x * swipe()!.sign + 'px 0' : null"
         (pointerdown)="press($event)"
         [attr.role]="drawerOpen() ? 'dialog' : null"
         [attr.aria-modal]="drawerOpen() ? 'true' : null"
@@ -355,6 +356,7 @@ export class RubySidebar {
   protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
   private readonly items = contentChildren(RubySidebarItem, { descendants: true });
   private readonly aside = viewChild.required<ElementRef<HTMLElement>>('aside');
+  private readonly drawerShape = viewChild.required('aside', { read: RubyShape });
   protected readonly drawer = computed(() => this.narrow() && this.mobile() === 'drawer');
   protected readonly drawerOpen = computed(() => this.drawer() && this.open());
   protected readonly panelScroll = computed(() => this.scroll() === 'panel' && !this.drawer());
@@ -417,7 +419,12 @@ export class RubySidebar {
       // Opened with the pointer, focus moves in quietly; from the keyboard, the ring shows where it went.
       const focusVisible = this.openedByKeyboard;
       afterNextRender(
-        () => (untracked(this.activeEl) ?? untracked(this.visibleItems)[0]?.el)?.focus({ focusVisible } as FocusOptions),
+        () => {
+          // A direction change while hidden can swap corners without resizing the drawer.
+          this.drawerShape().redraw();
+          const target = untracked(this.activeEl) ?? untracked(this.visibleItems)[0]?.el;
+          target?.focus({ focusVisible, preventScroll: true } as FocusOptions);
+        },
         { injector: this.injector },
       );
       onCleanup(() => {
@@ -426,7 +433,7 @@ export class RubySidebar {
         this.swipe.set(null);
         release();
         trap.destroy();
-        if (this.opener?.isConnected) this.opener.focus();
+        if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
         this.opener = null;
       });
     });
@@ -451,12 +458,13 @@ export class RubySidebar {
     const win = aside.ownerDocument.defaultView;
     if (!win) return;
     const width = aside.offsetWidth || 1;
+    const sign = aside.matches(':dir(rtl)') ? -1 : 1;
     const { pointerId, clientX: x0, clientY: y0 } = down;
     let samples: (readonly [number, number])[] = [[down.timeStamp, x0]];
 
     const move = (e: PointerEvent) => {
       if (e.pointerId !== pointerId) return;
-      const dx = e.clientX - x0;
+      const dx = (e.clientX - x0) * sign;
       if (!this.swipe()) {
         if (Math.hypot(dx, e.clientY - y0) < SWIPE_SLOP) return;
         // A mostly vertical drag scrolls the nav instead.
@@ -465,7 +473,7 @@ export class RubySidebar {
         if (aside.isConnected) aside.setPointerCapture(pointerId);
       }
       // Past fully open the drawer resists, like pulling a rubber band.
-      this.swipe.set({ x: dx < 0 ? dx : rubberBand(dx, OVERPULL), width });
+      this.swipe.set({ x: dx < 0 ? dx : rubberBand(dx, OVERPULL), width, sign });
       samples = [...samples.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, e.clientX]];
     };
     const up = (e: PointerEvent) => {
@@ -473,7 +481,7 @@ export class RubySidebar {
       end();
       const swipe = this.swipe();
       if (!swipe) return;
-      const velocity = dragVelocity(samples);
+      const velocity = sign * dragVelocity(samples);
       // Both land in one render, so the drawer eases on from where the finger let go.
       this.swipe.set(null);
       if (-swipe.x > width * CLOSE_AT || velocity < -FLICK) this.setOpen(false);

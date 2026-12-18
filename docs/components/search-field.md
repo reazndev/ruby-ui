@@ -68,6 +68,18 @@ import { RubySearchImports } from '@reazndev/ruby-ui/fields';
 </ruby-field>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-field rubySearch>
+  <input rubyInput type="search" name="query" [(ngModel)]="query" aria-label="Search" />
+  <button rubySearchClear></button>
+</ruby-field>
+```
+
 ## Design advice
 
 - Put the search at the top of the list it filters, the full width of that list.

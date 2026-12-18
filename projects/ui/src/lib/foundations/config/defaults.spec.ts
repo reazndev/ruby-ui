@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, EnvironmentProviders, Provider, Pro
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterOutlet, provideRouter } from '@angular/router';
+import { provideContextMenuConfig } from 'ng-primitives/context-menu';
 import { provideDatePickerConfig } from 'ng-primitives/date-picker';
-import { providePreviewCardConfig } from 'ng-primitives/preview-card';
+import { NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
 import { providePopoverConfig } from 'ng-primitives/popover';
 import { NgpTooltipTrigger, provideTooltipConfig } from 'ng-primitives/tooltip';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -12,6 +13,7 @@ import { RubyRouteTransition, RubyViewTransitions, withRubyViewTransitions } fro
 import { RubyIconSet, provideRubyIconSet } from '../../icons/icon-set';
 import { provideRubyOverlays } from '../../overlays/float';
 import { RubyHoverCardTrigger } from '../../overlays/hover-card';
+import { RubyContextMenuTrigger } from '../../overlays/menu';
 import { RubyPopoverTrigger } from '../../overlays/popover';
 import { RubyTooltipTrigger } from '../../overlays/tooltip';
 import { RubyDatePicker } from '../../pickers/date-picker';
@@ -33,17 +35,20 @@ interface FloatSettings {
 /** ng-primitives exports only the provider functions; their first provider names the token. */
 const configToken = <C>(provide: (config: C) => Provider[]) => (provide({} as C)[0] as ValueProvider).provide as ProviderToken<FloatSettings>;
 const TOOLTIP = configToken(provideTooltipConfig);
+const CONTEXT_MENU = configToken(provideContextMenuConfig);
 const HOVER_CARD = configToken(providePreviewCardConfig);
 const POPOVER = configToken(providePopoverConfig);
 
 @Component({
-  imports: [RubyTooltipTrigger, RubyHoverCardTrigger, RubyPopoverTrigger],
+  imports: [RubyTooltipTrigger, RubyHoverCardTrigger, RubyPopoverTrigger, RubyContextMenuTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button class="tip" rubyTooltip="Archive">Archive</button>
     <button class="own-tip" rubyTooltip="Snooze" [rubyTooltipShowDelay]="0">Snooze</button>
     <a class="card" [rubyHoverCardTrigger]="float">@reazn</a>
     <button class="pop" [rubyPopoverTrigger]="float">Open</button>
+    <button class="context" [rubyContextMenuTrigger]="float">Canvas</button>
+    <button class="own-card" [rubyHoverCardTrigger]="float" [rubyHoverCardTriggerHideDelay]="0">Preview</button>
     <ng-template #float />
   `,
 })
@@ -109,6 +114,7 @@ const at = <T>(fixture: ComponentFixture<unknown>, selector: string, token: Prov
 
 const floats = (fixture: ComponentFixture<unknown>) => ({
   tooltip: at(fixture, '.tip', TOOLTIP),
+  contextMenu: at(fixture, '.context', CONTEXT_MENU),
   hoverCard: at(fixture, '.card', HOVER_CARD),
   popover: at(fixture, '.pop', POPOVER),
 });
@@ -147,9 +153,10 @@ describe('provideRuby defaults', () => {
     const overlays: RubyConfigOptions = { overlays: { edgePadding: 12, tooltip: { showDelay: 300, cooldown: 200 }, hoverCard: { hideDelay: 100 } } };
 
     it('read the app defaults', () => {
-      const { tooltip, hoverCard, popover } = floats(render(Floats, provideRuby(overlays)));
+      const { tooltip, hoverCard, popover, contextMenu } = floats(render(Floats, provideRuby(overlays)));
+      expect(contextMenu.shift).toEqual({ padding: 12, crossAxis: true });
       expect(tooltip).toMatchObject({ showDelay: 300, hideDelay: 60, cooldown: 200, shift: { padding: 12 } });
-      expect(hoverCard).toMatchObject({ showDelay: 500, hideDelay: 100, shift: { padding: 12 } });
+      expect(hoverCard).toMatchObject({ showDelay: 500, hideDelay: 100, shift: { padding: 12, crossAxis: true } });
       expect(popover.shift).toEqual({ padding: 12, crossAxis: true });
     });
 
@@ -161,6 +168,7 @@ describe('provideRuby defaults', () => {
     it('let an input on the element win', () => {
       const fixture = render(Floats, provideRuby(overlays));
       expect(at(fixture, '.own-tip', NgpTooltipTrigger).showDelay()).toBe(0);
+      expect(at(fixture, '.own-card', NgpPreviewCardTrigger).hideDelay()).toBe(0);
     });
   });
 

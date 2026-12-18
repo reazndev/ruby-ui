@@ -17,7 +17,7 @@ import { withoutLazy } from './lazy.mjs';
 
 const root = fileURLToPath(new URL('../../projects/showcase/', import.meta.url));
 const pages = path.join(root, 'src/app/pages');
-const references = buildReferences();
+const { references, guideByClass } = buildReferences();
 const { out, groups } = JSON.parse(fs.readFileSync(new URL('api.json', import.meta.url)));
 const directives = out.filter((item) => item.exported && item.meta.selector).map(({ cls, meta }) => {
   const selectors = meta.selector.slice(1, -1).split(',').map((part) => {
@@ -58,6 +58,17 @@ function* descendants(nodes) {
     yield node;
     yield* descendants(node.children ?? node.branches ?? node.groups ?? node.cases ?? []);
   }
+}
+
+function matchedDirectives(nodes) {
+  const selectors = new Set();
+  for (const node of descendants(nodes)) {
+    selectors.add(node.name);
+    for (const attr of [...(node.attributes ?? []), ...(node.inputs ?? []), ...(node.templateAttrs ?? [])]) {
+      selectors.add(attr.name);
+    }
+  }
+  return { selectors, classes: directives.filter((d) => d.selectors.some((s) => selectors.has(s))).map((d) => d.cls) };
 }
 
 const words = (s) => new Set(s.match(/[\w$]+/g));
@@ -119,7 +130,7 @@ function typescript({ html, src, component }, example, modules = new Map()) {
   const options = example.usage ? [] : metadata.properties.filter((p) => ['providers', 'host', 'styles'].includes(p.name.text) && (embedded || p.name.text === 'providers'));
   const helpers = [];
   const { nodes } = parseTemplate(html, src.fileName);
-  const selectors = new Set();
+  const { selectors, classes } = matchedDirectives(nodes);
   const names = words(options.map((p) => p.getText(src)).join(' '));
   const visitor = new class extends RecursiveAstVisitor {
     visitPropertyRead(node, context) {
@@ -128,15 +139,11 @@ function typescript({ html, src, component }, example, modules = new Map()) {
     }
   }();
   for (const node of descendants(nodes)) {
-    selectors.add(node.name);
-    for (const attr of [...(node.attributes ?? []), ...(node.inputs ?? []), ...(node.templateAttrs ?? [])]) {
-      selectors.add(attr.name);
-    }
     for (const expr of [node.expression, node.value, ...[...(node.inputs ?? []), ...(node.templateAttrs ?? [])].map((i) => i.value), ...(node.outputs ?? []).map((o) => o.handler)]) {
       if (expr?.source) expr.visit(visitor);
     }
   }
-  const imports = groupedImports(directives.filter((d) => d.selectors.some((s) => selectors.has(s))).map((d) => d.cls));
+  const imports = groupedImports(classes);
   // Template references shadow fields, e.g. #dialog and a viewChild named dialog.
   for (const node of descendants(nodes)) {
     for (const ref of node.references ?? []) names.delete(ref.name);
@@ -415,7 +422,11 @@ for (const [folder, page] of documents) {
   }
   const reference = references[route];
   if (reference?.api) await addMemberExamples(reference.api, Object.values(examples));
-  docs[route] = { examples, ...reference };
+  const first = Object.values(examples)[0];
+  const { nodes } = parseTemplate((first?.full ?? first)?.html ?? '', 'example.html');
+  const used = matchedDirectives(nodes).classes.map((name) => guideByClass.get(name)).filter(Boolean);
+  const guides = [...new Set([...(reference?.guides ?? []), ...used])];
+  docs[route] = { examples, ...reference, guides };
 }
 const output = path.join(root, 'public/component-docs.json');
 // Keep one page per line so a change to a single example produces a small diff.

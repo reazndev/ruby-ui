@@ -48,7 +48,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyContextMenuTrigger]` (RubyContextMenuTrigger) | from primitive: rubyContextMenuTrigger, rubyContextMenuTriggerDisabled, rubyContextMenuTriggerContext |
+| `[rubyContextMenuTrigger]` as rubyContextMenuTrigger (RubyContextMenuTrigger) | `(rubyContextMenuTriggerOpenChange): boolean`<br>from primitive: rubyContextMenuTrigger, rubyContextMenuTriggerDisabled, rubyContextMenuTriggerContext, rubyContextMenuTriggerContainer, rubyContextMenuTriggerOffset, rubyContextMenuTriggerFlip, rubyContextMenuTriggerShift |
 | `ruby-context-menu` (RubyContextMenu) | – |
 <!-- api:end -->
 
@@ -94,6 +94,9 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
   centre, because there is none at the pointer.
 
 ## Gotchas
+
+- Set `#trigger="rubyContextMenuTrigger"` on the trigger. Call `trigger.show()` or `trigger.hide()` and
+  listen to `(rubyContextMenuTriggerOpenChange)` for changes. The menu shifts away from the viewport edge.
 
 - Context menus close on page scroll by default. Set `provideRubyOverlays({ scrollBehavior: 'reposition' })`
   for the part of the app where they should follow the surface instead, or

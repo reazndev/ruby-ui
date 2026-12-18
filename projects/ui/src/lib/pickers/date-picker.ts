@@ -44,6 +44,30 @@ function narrowScreen(px = 560) {
 }
 
 /** A preset in the date picker's side list. */
+export interface RubyDatePreset {
+  readonly label: string;
+  readonly date: Date | undefined;
+}
+
+export interface RubyRangePreset {
+  readonly label: string;
+  readonly start: Date;
+  readonly end: Date;
+}
+
+interface DateLimits {
+  min(): Date | undefined;
+  max(): Date | undefined;
+  dateDisabled(): (date: Date) => boolean;
+}
+
+function blocked(limits: DateLimits, date: Date | undefined): boolean {
+  if (!date) return false;
+  const min = limits.min();
+  const max = limits.max();
+  return (!!min && dayKey(date) < dayKey(min)) || (!!max && dayKey(date) > dayKey(max)) || limits.dateDisabled()(date);
+}
+
 interface Preset {
   readonly label: string;
   readonly date: () => Date | undefined;
@@ -166,11 +190,12 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       <div #panel class="ruby-date-panel" (focusout)="focusLeft($event)">
         @if (look() === 'presets') {
           <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickPicks">
-            @for (p of presets; track p.label) {
+            @for (p of quickPicks(); track p.label) {
               <button
                 type="button"
                 rubyListItem
                 [selected]="isPicked(p)"
+                [disabled]="isBlocked(p)"
                 (click)="pick(p.date()); done()">{{ p.label }}</button>
             }
           </ruby-list>
@@ -179,6 +204,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           bare
           autofocus
           [firstDayOfWeek]="firstDayOfWeek()"
+          [min]="min()"
+          [max]="max()"
+          [dateDisabled]="dateDisabled()"
           [date]="date()"
           (dateChange)="pick($event); done()" />
       </div>
@@ -203,12 +231,22 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
   readonly placement = input<NgpPlacement>();
   readonly placeholder = input(this.labels.pickDate);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
+  readonly min = input<Date>();
+  readonly max = input<Date>();
+  readonly dateDisabled = input<(date: Date) => boolean>(() => false);
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
   readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
-  protected readonly presets = presets(this.labels);
+  readonly presets = input<readonly RubyDatePreset[]>();
+  protected readonly quickPicks = computed<readonly Preset[]>(() =>
+    this.presets()?.map(({ label, date }) => ({ label, date: () => date })) ?? presets(this.labels),
+  );
+
+  protected isBlocked(p: Preset): boolean {
+    return blocked(this, p.date());
+  }
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);
 
@@ -262,7 +300,7 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
     const get = (key: string) => parts[this.specs().findIndex((s) => s.key === key)];
     const [d, m, y] = [get('d'), get('m'), get('y')];
     const date = d && m && y && y >= 1000 ? new Date(y, m - 1, d) : undefined;
-    const valid = !!date && date.getDate() === d;
+    const valid = !!date && date.getDate() === d && !blocked(this, date);
     if (valid || this.date()) this.commit(valid ? date : undefined);
     this.parts.set(parts);
   }
@@ -364,11 +402,12 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
       <div class="ruby-date-panel">
         @if (look() === 'presets') {
           <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickRanges">
-            @for (p of rangePresets; track p.label) {
+            @for (p of quickPicks(); track p.label) {
               <button
                 type="button"
                 rubyListItem
                 [selected]="isPicked(p)"
+                [disabled]="isBlocked(p)"
                 (click)="preset(p); done()">{{ p.label }}</button>
             }
           </ruby-list>
@@ -377,6 +416,9 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           bare
           autofocus
           [firstDayOfWeek]="firstDayOfWeek()"
+          [min]="min()"
+          [max]="max()"
+          [dateDisabled]="dateDisabled()"
           [startDate]="start()"
           [endDate]="end()"
           (startDateChange)="start.set($event)"
@@ -402,12 +444,23 @@ export class RubyDateRangePicker {
   readonly placement = input<NgpPlacement>('bottom-start');
   readonly placeholder = input(this.labels.pickDates);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
+  readonly min = input<Date>();
+  readonly max = input<Date>();
+  readonly dateDisabled = input<(date: Date) => boolean>(() => false);
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
   readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
-  protected readonly rangePresets = rangePresets(this.labels);
+  readonly presets = input<readonly RubyRangePreset[]>();
+  protected readonly quickPicks = computed<readonly RangePreset[]>(() =>
+    this.presets()?.map(({ label, start, end }) => ({ label, range: (): [Date, Date] => [start, end] })) ?? rangePresets(this.labels),
+  );
+
+  protected isBlocked(p: RangePreset): boolean {
+    const [start, end] = p.range();
+    return dayKey(start) > dayKey(end) || blocked(this, start) || blocked(this, end);
+  }
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);
 

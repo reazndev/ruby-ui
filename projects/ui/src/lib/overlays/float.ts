@@ -1,4 +1,4 @@
-import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, inject } from '@angular/core';
+import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, effect, inject, untracked } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 import { RUBY_CONFIG, RubyOverlaysConfig } from '../foundations/config/config';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
@@ -107,6 +107,17 @@ export function floatConfig<C extends object>(
       return (provide(config) as ValueProvider[])[0].useValue;
     },
   };
+}
+
+/** @internal Menu and tooltip primitives expose a signal but no change output. */
+export function watchFloatOpen(open: () => boolean, changed: { emit(value: boolean): void }): void {
+  let previous = false;
+  effect(() => {
+    const current = open();
+    if (previous === current) return;
+    previous = current;
+    untracked(() => changed.emit(current));
+  });
 }
 
 export interface FloatMotionOptions {

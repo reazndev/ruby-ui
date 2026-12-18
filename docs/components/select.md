@@ -49,7 +49,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -64,6 +64,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 - `placeholder` defaults to "Select"; `searchPlaceholder` to "Search".
 - The trigger centres the selected label beside its icon. Each option can also show a trailing `hint` in the list.
+- Bind `[(open)]` to open or close the list from code. Listen to `(openChange)` to track the list without setting its state.
 - `placement` opens the list below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
   When you zoom in and pan, the list stays aligned with the field.
 
@@ -87,6 +88,15 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <ruby-select [options]="statuses" [formField]="issue.status" aria-label="Status" />
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-select [options]="statuses" name="status" [(ngModel)]="status" aria-label="Status" />
+```
+
 ## Design advice
 
 - Use `field` in forms and dialogs. Use `quiet` only in toolbars and other dense rows.
@@ -96,6 +106,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 ## Accessibility and motion
 
+- In forced colors a system outline marks the edge of the trigger.
 - The field keeps its focus ring while the list is open. On touchscreens the trigger has a minimum target height of 40px.
 - Enter, Space, arrows, Home/End and Escape come from ng-primitives; focus returns to the trigger on
   close.

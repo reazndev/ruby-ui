@@ -66,7 +66,7 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 
 | `mobile` | Looks like on a phone | Use it for |
 |---|---|---|
-| `drawer` (default) | The sidebar leaves the screen and opens from the left as a drawer, opened by `rubySidebarTrigger` | Most apps |
+| `drawer` (default) | The sidebar leaves the screen and opens from the left in LTR and the right in RTL, opened by `rubySidebarTrigger` | Most apps |
 | `rail` | The sidebar stays as its icon rail | Tools where icons alone are enough to find the place |
 
 | `scroll` | What scrolls | Use it for |
@@ -199,7 +199,7 @@ To filter a second list with the same rules, import `sidebarSearch` and call
   section that holds the current tab stop, Tab can still reach the first visible link.
 - When the drawer opens on a phone it becomes a modal dialog (`role="dialog"`, `aria-modal`, named by
   `label`) and focus stays inside it. Escape, a tap on the scrim, picking an item or swiping it
-  towards the edge closes it, and focus returns to the trigger. A swipe closes the drawer past 30%
+  towards the edge closes it, and focus returns to the trigger without scrolling the page. A swipe closes the drawer past 30%
   of its width or on a quick flick; a shorter one lets it ease back.
 - Icons move to the center of the rail as the sidebar narrows.
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).

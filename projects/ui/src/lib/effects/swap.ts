@@ -25,6 +25,35 @@ export interface SwapMotion {
   easing: string;
 }
 
+let nextSnapshot = 0;
+
+// A paint server must outlive the original panel, and its ID must be unique during the swap.
+function isolatePaint(ghost: HTMLElement): void {
+  const suffix = '-swap-' + ++nextSnapshot;
+  const paint = new Map<string, string>();
+  ghost.removeAttribute('id');
+  for (const el of ghost.querySelectorAll('[id]')) {
+    if (el instanceof SVGElement) {
+      paint.set(el.id, el.id + suffix);
+      el.id += suffix;
+    } else {
+      el.removeAttribute('id');
+    }
+  }
+  if (!paint.size) return;
+  for (const el of ghost.querySelectorAll('svg, svg *, [style*="url("]')) {
+    for (const attr of el.attributes) {
+      const value = attr.value;
+      if (!value.includes('#')) continue;
+      if (attr.localName === 'href' && value.startsWith('#') && paint.has(value.slice(1))) {
+        attr.value = '#' + paint.get(value.slice(1));
+      } else if (value.includes('url(')) {
+        attr.value = value.replace(/url\((['"]?)#([^)'"]+)\1\)/g, (url, _, id) => paint.has(id) ? `url(#${paint.get(id)})` : url);
+      }
+    }
+  }
+}
+
 /** Clones `body` (the element that holds the slot's content) before its content changes. */
 export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot {
   const ghost = body.cloneNode(true) as HTMLElement;
@@ -32,6 +61,23 @@ export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot
   ghost.classList.add('ruby-swap-ghost');
   ghost.setAttribute('aria-hidden', 'true');
   ghost.inert = true;
+  // Inert copies still join radio groups and load embedded media when attached.
+  isolatePaint(ghost);
+  ghost.querySelectorAll('[name]').forEach((el) => el.removeAttribute('name'));
+  const media = 'iframe, video, audio, object, embed';
+  const originals = body.querySelectorAll<HTMLElement>(media);
+  ghost.querySelectorAll(media).forEach((el, index) => {
+    const original = originals[index];
+    const box = body.ownerDocument.createElement('span');
+    const style = getComputedStyle(original);
+    Object.assign(box.style, {
+      display: style.display === 'inline' ? 'inline-block' : style.display,
+      width: `${original.offsetWidth}px`,
+      height: `${original.offsetHeight}px`,
+      margin: style.margin,
+    });
+    el.replaceWith(box);
+  });
   return {
     ghost,
     left: body.offsetLeft,

@@ -63,6 +63,15 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 <ruby-switch [(checked)]="deploy">Deploy every push to the main branch after checks pass</ruby-switch>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-switch name="sync" [(ngModel)]="sync">Sync</ruby-switch>
+```
+
 ## Design advice
 
 - Name the setting by what is on when it is on: "Auto-deploy", not "Deploy mode".
@@ -72,6 +81,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 
 ## Accessibility and motion
 
+- In forced colors the knob stays visible and the track uses the system highlight color when on.
 - The switch role, Space and Enter, and the checked state come from ng-primitives.
 - The text is the accessible name. Without text, set `aria-label`.
 - The knob's icon morphs from cross to check with ease-out. The knob stretches while pressed.

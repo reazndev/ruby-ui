@@ -98,7 +98,9 @@ For a stat card, put a [sliding number](sliding-number.md) inside the card. Add 
 </ruby-card>
 
 <!-- Notch around a hub button that you place over the corner yourself -->
-<button #hub rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="New"></button>
+<span #hub style="display: inline-flex">
+  <button rubyIconButton round [icon]="rubyPlus" aria-label="New"></button>
+</span>
 <ruby-card notch="bottom-right" [notchTarget]="hub">…</ruby-card>
 ```
 

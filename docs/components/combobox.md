@@ -45,7 +45,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -61,6 +61,16 @@ There is one look. Behaviour is set by inputs:
 
 ## Patterns
 
+### Server search
+
+Listen to `(queryChange)` and set `[filter]="false"` to keep server order. Set `loading` while
+the request runs and ignore stale responses. Clearing the query emits an empty string.
+For object values, compare stable keys with `[compareWith]="sameUser"`, where
+`sameUser = (a?: User, b?: User) => a?.id === b?.id`. Keep selected options in the options
+array so the field can show their labels. Pass `id` for the inner input or call `focus()`
+on the component to send focus there.
+
+
 ```html
 <!-- Assignee picker -->
 <ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
@@ -71,6 +81,15 @@ There is one look. Behaviour is set by inputs:
 <!-- Reactive form, or a signal form -->
 <ruby-combobox [options]="people" formControlName="owner" aria-label="Owner" />
 <ruby-combobox [options]="people" [formField]="issue.owner" aria-label="Owner" />
+```
+
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-combobox [options]="people" name="owner" [(ngModel)]="owner" aria-label="Owner" />
 ```
 
 ## Design advice

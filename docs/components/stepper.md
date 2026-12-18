@@ -63,6 +63,23 @@ The CDK's error and state inputs do not add icons or messages to that row.
 
 ## Patterns
 
+### Switch direction at runtime
+
+Import `Dir` from `@angular/cdk/bidi` in the component that hosts the stepper. Bind its
+`[dir]` to the same language setting as the document. The directive updates the CDK keyboard
+manager when the language changes. Changing only `document.documentElement.dir` leaves the
+root CDK direction at its initial value.
+
+```html
+<section [dir]="rtl() ? 'rtl' : 'ltr'">
+  <ruby-stepper>
+    <ruby-step label="Account">Account details</ruby-step>
+    <ruby-step label="Profile">Profile details</ruby-step>
+  </ruby-stepper>
+</section>
+```
+
+
 ```html
 <!-- Continue stays on Account until ready is true. -->
 <ruby-stepper linear>

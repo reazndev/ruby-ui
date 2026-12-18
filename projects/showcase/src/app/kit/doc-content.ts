@@ -7,7 +7,7 @@ import { PAGES } from '../pages/registry';
 import type { DocApiGroup } from './doc-api';
 import type { DocSource } from './doc-example';
 
-export const INSTALL = 'npm install @reazndev/ruby-ui';
+export const INSTALL = 'npm install @reazndev/ruby-ui@0.1.0';
 export const STYLES = "@use '@reazndev/ruby-ui/styles/ruby';";
 export const CONFIG = `provideRuby(
   {
@@ -43,7 +43,7 @@ export function copyText(title: string, guides: string[], example?: DocSource): 
   if (example) {
     sections.push('## Angular example');
     for (const lang of ['ts', 'html'] as const) {
-      const source = example[lang];
+      const source = (example.full ?? example)[lang];
       const fence = source.includes('```') ? '````' : '```';
       sections.push(['example.' + lang, fence + lang, source, fence].join('\n'));
     }

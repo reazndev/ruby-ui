@@ -109,13 +109,17 @@ function groupFor(record) {
 
 function buildReferences() {
   const result = {};
+  const guideByClass = new Map();
   for (const file of fs.readdirSync(guidesDir).filter((name) => name.endsWith('.md')).sort()) {
     const { showcase, classes } = parseFront(fs.readFileSync(path.join(guidesDir, file), 'utf8'));
-    if (!showcase || !classes) continue;
+    if (!classes) continue;
+    const names = classes.slice(1, -1).split(',').map((id) => id.trim());
+    for (const name of names) guideByClass.set(name, file);
+    if (!showcase) continue;
     const route = showcase.replace(/^\//, '');
     const page = result[route] ??= { api: [], guides: [] };
     page.guides.push(file);
-    for (const name of classes.slice(1, -1).split(',').map((id) => id.trim())) {
+    for (const name of names) {
       const record = records.get(name);
       if (!record || (!record.meta.selector && !record.meta.name)) continue;
       const group = groupFor(record);
@@ -125,7 +129,7 @@ function buildReferences() {
   }
   result['selectable-list'] = structuredClone(result.listbox);
   result.textarea = structuredClone(result.input);
-  return result;
+  return { references: result, guideByClass };
 }
 
 module.exports = { buildReferences };

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { affected, dependencies, budget, changedSections, plan, routes } from './plan.mjs';
-import { classify, report } from './results.mjs';
+import { exploreTarget } from './campaign.mjs';
+import { classify, report, StartupTimeout } from './results.mjs';
 
 test('the weekly jobs cover the entire registry exactly once', () => {
   const shards = [0, 1].map((n) => plan('weekly', null, n));
@@ -83,5 +84,28 @@ test('height changes reach the affected examples through library imports', () =>
       consumers.has('projects/showcase/src/app/pages/' + page + '/' + page + '-page.ts'),
       page,
     );
+  }
+});
+
+test('only a driver startup timeout gets one longer attempt in a separate folder', async () => {
+  const options = { dir: 'installation', seconds: 8, round: 2 };
+  const attempts = [];
+  const run = async (slot) => {
+    attempts.push(slot);
+    if (attempts.length === 1) throw new StartupTimeout('Driver timed out');
+    return 'recorded';
+  };
+  assert.equal(await exploreTarget(run, options), 'recorded');
+  assert.deepEqual(attempts, [options, { ...options, dir: 'installation/retry', seconds: 30 }]);
+  for (const error of [new StartupTimeout('Still waiting'), new Error('Unreadable trace')]) {
+    let calls = 0;
+    await assert.rejects(
+      exploreTarget(async () => {
+        calls++;
+        throw error;
+      }, options),
+      error,
+    );
+    assert.equal(calls, error instanceof StartupTimeout ? 2 : 1);
   }
 });

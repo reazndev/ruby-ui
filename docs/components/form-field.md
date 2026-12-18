@@ -25,17 +25,24 @@ messages, with the ids and ARIA links wired for screen readers.
 
 ```ts
 import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
-// imports: [RubyFormFieldImports, RubyFieldImports]
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyFieldImports]
+
+readonly group = new FormGroup({
+  email: new FormControl('', [Validators.required, Validators.email]),
+});
 ```
 
 ```html
-<ruby-form-field>
-  <label rubyLabel>Email</label>
-  <ruby-field><input rubyInput type="email" formControlName="email" /></ruby-field>
-  <p rubyDescription>For sign-in only.</p>
-  <p rubyError="required">Enter your email.</p>
-  <p rubyError="email">Not an email address.</p>
-</ruby-form-field>
+<form [formGroup]="group">
+  <ruby-form-field>
+    <label rubyLabel>Email</label>
+    <ruby-field><input rubyInput type="email" formControlName="email" /></ruby-field>
+    <p rubyDescription>For sign-in only.</p>
+    <p rubyError="required">Enter your email.</p>
+    <p rubyError="email">Enter a valid email address.</p>
+  </ruby-form-field>
+</form>
 ```
 
 ## API
@@ -58,6 +65,7 @@ import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields
 | `<p rubyError>` | A message for any error. `rubyError="required"` shows only for that validator's error. |
 | `[formControl]`, `formControlName` | Reactive forms. |
 | `[formField]` | Signal forms. |
+| `[(ngModel)]` with `name` | Template-driven forms. |
 
 Several `rubyError` lines can sit in one field; each shows only for its own validator.
 
@@ -67,18 +75,22 @@ Several `rubyError` lines can sit in one field; each shows only for its own vali
 <!-- Errors show after the user has touched the form, so submit marks every field touched -->
 <form [formGroup]="group" (ngSubmit)="group.markAllAsTouched()">
   <ruby-form-field>
-    <label rubyLabel>Username</label>
-    <ruby-field><input rubyInput formControlName="username" /></ruby-field>
-    <p rubyDescription>3 characters or more.</p>
-    <p rubyError="minlength">Too short.</p>
+    <label rubyLabel>Email</label>
+    <ruby-field><input rubyInput type="email" formControlName="email" /></ruby-field>
+    <p rubyError="required">Enter your email.</p>
+    <p rubyError="email">Enter a valid email address.</p>
   </ruby-form-field>
-  <button rubyButton variant="primary" type="submit">Continue</button>
+  <button type="submit">Continue</button>
 </form>
 ```
 
 ```ts
 // Signal forms: bind with [formField] and declare the rules once
-import { form, email, required } from '@angular/forms/signals';
+import { signal } from '@angular/core';
+import { FormField, form, email, required } from '@angular/forms/signals';
+// imports: [FormField, RubyFormFieldImports, RubyFieldImports]
+
+readonly model = signal({ email: '' });
 
 profile = form(this.model, (p) => {
   required(p.email);
@@ -95,6 +107,19 @@ profile = form(this.model, (p) => {
 </ruby-form-field>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-form-field>
+  <label rubyLabel>Email</label>
+  <ruby-field><input rubyInput name="email" [(ngModel)]="address" type="email" required /></ruby-field>
+  <p rubyError="required">Enter your email.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Put the label above the control. A placeholder is an example, not a label.
@@ -106,7 +131,7 @@ profile = form(this.model, (p) => {
 ## Accessibility and motion
 
 - ng-primitives sets the ids, `for`, `aria-labelledby` and `aria-describedby`; nothing to add.
-- Errors appear once the control is touched or dirty, so a fresh form stays quiet.
+- The control references each error in `aria-describedby` only while it shows. Errors appear after touch or editing.
 - The message area is `aria-live="polite"`, so a new error is announced.
 - The message area animates its height. An error drops in from the field above with a short blur,
   and the help text or error it replaces fades out in place.

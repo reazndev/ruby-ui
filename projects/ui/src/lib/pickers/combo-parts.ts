@@ -1,5 +1,5 @@
 import {
-  AnimationCallbackEvent, ChangeDetectionStrategy, Component, Directive, ElementRef, ModelSignal,
+  AnimationCallbackEvent, ChangeDetectionStrategy, Component, Directive, ElementRef, ModelSignal, OutputEmitterRef,
   afterRenderEffect, booleanAttribute, inject, input, signal, viewChild, viewChildren,
 } from '@angular/core';
 import {
@@ -30,6 +30,13 @@ export abstract class RubyComboField<V> extends RubyFormControl<V> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
+
+  protected setQuery(text: string, change: OutputEmitterRef<string>): void {
+    if (this.query() === text) return;
+    this.query.set(text);
+    change.emit(text);
+  }
+
   /** Above or below the field (see RubyPickPlacement). */
   readonly placement = input<RubyPickPlacement>('bottom-start');
   /** The panel's well, cut out under the field (see RubyPickFloat). */
@@ -85,9 +92,13 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     foldChip(chip, this.motion.ms(RUBY_DURATION.move)).finished.then(event.animationComplete, event.animationComplete);
   }
 
+  protected same(a: T, b: T): boolean {
+    return Object.is(a, b);
+  }
+
   protected drop(value: T): void {
     if (this.isDisabled()) return;
-    this.commit(this.value().filter((v) => v !== value));
+    this.commit(this.value().filter((v) => !this.same(v, value)));
   }
 
   protected back(): void {
@@ -125,7 +136,7 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
           [ngpComboboxOptionIndex]="$index"
           [ngpComboboxOptionValue]="o.value"
           [ngpComboboxOptionDisabled]="!!o.disabled">
-          <ruby-option-content [option]="o" [selected]="selection().includes(o.value)" [query]="query()" />
+          <ruby-option-content [option]="o" [selected]="selected(o.value)" [query]="query()" />
         </div>
       } @empty {
         <ruby-option-empty [text]="emptyText()" />
@@ -142,6 +153,10 @@ export class RubyComboPanel<T> {
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly emptyText = input<string | null>(null);
   readonly look = input<RubyOptionLook>('pill');
+
+  protected selected(value: T): boolean {
+    return !this.loading() && this.selection().some((v) => v !== undefined && this.combo().compareWith()(v, value));
+  }
 }
 
 export const RUBY_COMBO_INPUT_IMPORTS = [

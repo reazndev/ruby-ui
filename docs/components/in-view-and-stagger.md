@@ -85,12 +85,13 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
 
 - Items start invisible until they scroll in. They stay in the accessibility tree and in the tab
   order, so keyboard focus can reach them before they show.
-- The trigger is the host entering the viewport, ignoring its bottom 15%.
 - Motion: each item rises 12 px and fades in with an ease-out. Delay is the step times its position, capped so the run fits 360 ms.
   It plays once.
 - At Instant nothing is hidden.
 
 ## Gotchas
+
+- The animation starts as soon as the element touches the viewport, even on a page too short to scroll.
 
 - Items are collected once, after the first render. Items added later do not animate.
 - To replay the entrance, re-create the element. The showcase re-keys its block with `@for`.

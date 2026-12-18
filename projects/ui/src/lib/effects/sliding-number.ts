@@ -54,7 +54,7 @@ interface Cell extends Token {
  * the place they follow, and every other part by its type and occurrence.
  */
 function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
-  let place = parts.filter((p) => p.type === 'integer').reduce((n, p) => n + p.value.length, 0);
+  let place = parts.filter((p) => p.type === 'integer').reduce((n, p) => n + [...p.value].length, 0);
   let fraction = 0;
   const seen: Record<string, number> = {};
   return parts.flatMap((part): Token[] => {
@@ -133,6 +133,11 @@ export class RubySlidingNumber {
   readonly centered = input(false, { transform: booleanAttribute });
 
   private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), this.format()));
+  private readonly numberingSystem = computed(() => this.formatter().resolvedOptions().numberingSystem);
+  private readonly digits = computed(() => {
+    const decimal = new Intl.NumberFormat('en', { numberingSystem: this.numberingSystem() });
+    return Array.from({ length: 10 }, (_, digit) => decimal.format(digit));
+  });
   protected readonly text = computed(() => this.formatter().format(this.value()));
   private readonly tokens = computed(() => numberTokens(this.formatter().formatToParts(this.value())));
   protected readonly filter = `ruby-num-blur${++filterId}`;
@@ -144,6 +149,7 @@ export class RubySlidingNumber {
   /** Cells in DOM order, leaving ones included until their exit ends. */
   private cells: Cell[] = [];
   private shown?: string;
+  private stripDigits: string[] = [];
   private prevValue?: number;
   private frame = 0;
 
@@ -181,7 +187,10 @@ export class RubySlidingNumber {
     const now = performance.now();
     const duration = animate ? this.motion.ms(RUBY_DURATION.morph) : 0;
     const integers = tokens.filter((t) => t.key.startsWith('i')).length;
-    const live = this.cells.filter((c) => !c.leaving);
+    const digits = this.digits();
+    const sameDigits = this.stripDigits === digits;
+    this.stripDigits = digits;
+    const live = this.cells.filter((c) => !c.leaving && (!c.digit || sameDigits));
     const byKey = new Map(live.map((c) => [c.key, c]));
 
     // A cell carries over when its place holds the same kind of piece; a digit column whose range
@@ -215,7 +224,7 @@ export class RubySlidingNumber {
         entering.push(cell);
       } else if (cell.spring) {
         const at = cell.spring.target;
-        cell.spring.to(at + this.rollSteps(mod(at, range), +token.text, dir, range), duration, now);
+        cell.spring.to(at + this.rollSteps(mod(at, range), this.stripDigits.indexOf(token.text), dir, range), duration, now);
       } else if (cell.text !== token.text) {
         symbols.push(cell);
       }
@@ -329,8 +338,8 @@ export class RubySlidingNumber {
     el.className = 'ruby-num-dg';
     const strip = doc.createElement('span');
     strip.className = 'ruby-num-strip';
-    strip.textContent = Array.from({ length: COPIES * range }, (_, i) => i % range).join('\n');
+    strip.textContent = Array.from({ length: COPIES * range }, (_, i) => this.stripDigits[i % range]).join('\n');
     el.append(strip);
-    return { ...token, el, strip, range, spring: new RubySpring(+token.text) };
+    return { ...token, el, strip, range, spring: new RubySpring(this.stripDigits.indexOf(token.text)) };
   }
 }

@@ -81,6 +81,18 @@ half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, n
 </ruby-field>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-field rubyPassword>
+  <input rubyPasswordInput name="password" [(ngModel)]="password" type="password" aria-label="Password" />
+  <button rubyPasswordToggle></button>
+</ruby-field>
+```
+
 ## Design advice
 
 - Show the meter under the field, not in place of an error message.

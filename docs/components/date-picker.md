@@ -42,7 +42,7 @@ due = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placement: NgpPlacement = –`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)` |
+| `ruby-date-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placement: NgpPlacement = –`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`min: Date = –`<br>`max: Date = –`<br>`dateDisabled: (date: Date) => boolean = () => false`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)`<br>`presets: readonly RubyDatePreset[] = –` |
 <!-- api:end -->
 
 ## Options
@@ -59,6 +59,11 @@ due = signal<Date | undefined>(undefined);
 
 ## Patterns
 
+Set `min` and `max` to inclusive local dates. Use `[dateDisabled]="closed"` with a function
+such as `closed = (date: Date) => date.getDay() === 0` to exclude Sundays.
+Pass `[presets]="shortcuts"` with an array of `{ label, date }` objects to replace the built-in
+shortcuts. Presets respect the calendar limits. The same limits apply to dates typed with `look="segments"`. A blocked date leaves the value empty.
+
 ```html
 <!-- Reactive form -->
 <ruby-date-picker formControlName="due" aria-label="Due date" />
@@ -68,6 +73,15 @@ due = signal<Date | undefined>(undefined);
 
 <!-- Read-only -->
 <ruby-date-picker [disabled]="true" [(date)]="signedOn" aria-label="Signed on" />
+```
+
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-date-picker name="due" [(ngModel)]="due" aria-label="Due" />
 ```
 
 ## Design advice

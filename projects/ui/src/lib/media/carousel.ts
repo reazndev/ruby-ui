@@ -220,7 +220,8 @@ export class RubyCarousel {
   }
 
   protected onKey(event: KeyboardEvent): void {
-    const keys: Record<string, number> = { ArrowLeft: this.index() - 1, ArrowRight: this.index() + 1, Home: 0, End: this.slides().length - 1 };
+    const step = this.stage().nativeElement.matches(':dir(rtl)') ? -1 : 1;
+    const keys: Record<string, number> = { ArrowLeft: this.index() - step, ArrowRight: this.index() + step, Home: 0, End: this.slides().length - 1 };
     if (!(event.key in keys)) return;
     event.preventDefault();
     this.go(keys[event.key]);

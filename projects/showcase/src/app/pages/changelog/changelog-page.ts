@@ -14,6 +14,7 @@ const ALL = 'all';
 const SAMPLE: ChangeEntry = {
   id: '',
   date: '2026-12-10',
+  version: '',
   type: 'Changed',
   title: 'A change to a component',
   body: [{ text: 'One or two lines that say what changed and what it means for you.' }],
@@ -45,13 +46,13 @@ const SAMPLE: ChangeEntry = {
         </ruby-empty-state>
       } @else {
         <div class="days" [rubySkeleton]="!data()">
-          @for (day of days(); track day.date) {
+          @for (day of days(); track day.date + day.label) {
             <section class="day" [attr.aria-label]="day.label">
               <time class="date" [attr.datetime]="day.date">{{ day.label }}</time>
               <div class="entries">
                 @for (e of day.entries; track $index) {
                   <article class="entry" [id]="e.id || null">
-                    <p class="type">{{ e.type }}</p>
+                    <p class="type">{{ e.breaking ? 'Breaking change' : e.type }}</p>
                     <h2>{{ e.title }}</h2>
                     @for (block of e.body; track $index) {
                       @if ('items' in block) {
@@ -112,8 +113,13 @@ export class ChangelogPage {
     const picked = this.component();
     const shown = picked === ALL ? data.entries : data.entries.filter((e) => e.components.includes(picked));
     return shown
-      .reduce<ChangeEntry[][]>((days, e) => (days.at(-1)?.[0].date === e.date ? (days.at(-1)!.push(e), days) : [...days, [e]]), [])
-      .map((entries) => ({ date: entries[0].date, label: formatDate(entries[0].date), entries }));
+      .reduce<ChangeEntry[][]>((days, entry) => {
+        const day = days.at(-1);
+        if (day && day[0].date === entry.date && day[0].version === entry.version) day.push(entry);
+        else days.push([entry]);
+        return days;
+      }, [])
+      .map((entries) => ({ date: entries[0].date, label: `v${entries[0].version} · ${formatDate(entries[0].date)}`, entries }));
   });
 
   constructor() {

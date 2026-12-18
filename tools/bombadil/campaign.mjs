@@ -1,6 +1,21 @@
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { classify, inspect, report } from './results.mjs';
+import { classify, inspect, report, StartupTimeout } from './results.mjs';
+
+// A cold browser can spend the entire short slot starting the driver. Keep both logs.
+export async function exploreTarget(run, options) {
+  try {
+    return await run(options);
+  } catch (error) {
+    if (!(error instanceof StartupTimeout)) throw error;
+    console.warn(error.message, 'Retrying once with a longer time limit.');
+    return run({
+      ...options,
+      dir: join(options.dir, 'retry'),
+      seconds: Math.max(30, 2 * options.seconds),
+    });
+  }
+}
 
 export async function campaign(plan, root, run, baseBuild) {
   const rows = [];
@@ -20,9 +35,14 @@ export async function campaign(plan, root, run, baseBuild) {
       remaining,
       Math.max(8, Math.floor(remaining / (plan.targets.length - (i % plan.targets.length))) - 3),
     );
-    const config = await run({ target, round, dir, seconds, stopEarly: !flagged.has(target) });
-    const trace = join(dir, 'trace.bin');
-    const result = await inspect(trace, config);
+    const { config, trace, result } = await exploreTarget(
+      async (options) => {
+        const config = await run(options);
+        const trace = join(options.dir, 'trace.bin');
+        return { config, trace, result: await inspect(trace, config) };
+      },
+      { target, round, dir, seconds, stopEarly: !flagged.has(target) },
+    );
     const row = { target, folder, ...result, results: [] };
     rows.push(row);
     // Keep the first counterexample and let later visits run past known errors.

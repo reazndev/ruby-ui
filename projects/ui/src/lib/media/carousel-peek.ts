@@ -93,7 +93,7 @@ export class PeekTrack implements CarouselEngine {
       }
       // The browser stops the scroll at either end; what is left over stretches the row.
       const want = startScroll - dx;
-      const left = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, want));
+      const left = this.clamp(want);
       track.scrollLeft = left;
       this.setStretch(rubberBand(left - want, track.clientWidth * STRETCH));
       samples = [...samples, [e.timeStamp, e.clientX] as [number, number]].filter(([t]) => e.timeStamp - t < 90);
@@ -112,7 +112,7 @@ export class PeekTrack implements CarouselEngine {
       const scrollVelocity = -dragVelocity(samples);
       let target = this.nearest(track.scrollLeft + scrollVelocity * COAST);
       const from = this.nearest(startScroll);
-      if (target === from && Math.abs(scrollVelocity) > 0.35) target = from + Math.sign(scrollVelocity);
+      if (target === from && Math.abs(scrollVelocity) > 0.35) target = from + Math.sign(scrollVelocity) * (track.matches(':dir(rtl)') ? -1 : 1);
       target = Math.max(0, Math.min(this.host.slides().length - 1, target));
       this.shown = target;
       this.host.settle(target);
@@ -162,8 +162,13 @@ export class PeekTrack implements CarouselEngine {
     const track = this.host.stage;
     const slide = this.host.slides()[i]?.el;
     if (!slide) return 0;
-    const max = track.scrollWidth - track.clientWidth;
-    return Math.max(0, Math.min(max, slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2));
+    return this.clamp(slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2);
+  }
+
+  private clamp(left: number): number {
+    const track = this.host.stage;
+    const end = track.scrollWidth - track.clientWidth;
+    return track.matches(':dir(rtl)') ? Math.max(-end, Math.min(0, left)) : Math.max(0, Math.min(end, left));
   }
 
   private nearest(x: number): number {

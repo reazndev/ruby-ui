@@ -44,7 +44,7 @@ columns: RubyFooterColumn[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-site-footer` | `columns: readonly RubyFooterColumn[] = []`<br>`note: string = ''`<br>`layout: 'stacked' \| 'aside' = 'aside'` |
+| `ruby-site-footer` | `columns: readonly RubyFooterColumn[] = []`<br>`note: string = ''`<br>`appearance: boolean = true`<br>`layout: 'stacked' \| 'aside' = 'aside'` |
 <!-- api:end -->
 
 `RubyFooterColumn`: `heading` and `links`. `RubyFooterLink`: `label` and `href`.
@@ -55,8 +55,9 @@ columns: RubyFooterColumn[] = [
   above them.
 - `layout` `stacked`: the brand sits above the columns at every width.
 - `note`: the bottom line text, such as a copyright.
-- The brand goes in the `[rubyFooterBrand]` slot; the appearance controls are built in and are not
-  configurable here.
+- The brand goes in the `[rubyFooterBrand]` slot.
+- The theme and motion controls load when the footer enters the viewport. Use
+  `[appearance]="false"` to omit them and skip that download.
 
 ## Patterns
 

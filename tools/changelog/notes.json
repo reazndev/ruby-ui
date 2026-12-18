@@ -1,4 +1,6 @@
 {
+  "releases": { "0.0.1": "537129714ffee17bcedab4f169b9aee09d9e664c" },
+  "breaking": ["012022b", "9897adb", "1c06b94", "0b44579", "267ca35", "17823ec", "a9fd89d", "c74604f"],
   "retired": {
     "action-bar": "Action bar",
     "amount-field": "Amount field",

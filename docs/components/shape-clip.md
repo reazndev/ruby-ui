@@ -58,9 +58,14 @@ notches with `rubyShape` (its `kind` and `target`), and the paint with `rubyLaye
 <!-- Notched cover: the action sits in the cut, outside the clip -->
 <figure rubyShape [rubyShape]="notch" [rubyShapeTarget]="open" rubyLayer="-1" class="cover">
   <img rubyShapeClip src="cover.jpg" alt="Project cover" />
-  <button #open rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
+  <span #open style="display: inline-flex">
+    <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
+  </span>
 </figure>
 ```
+
+The template reference belongs on the span. A reference on the icon button gives you the
+Angular component, while `rubyShapeTarget` needs an element.
 
 In the component, `notch` is `notchShape` from `@reazndev/ruby-ui`, and the figure needs
 `position: relative` and a size.

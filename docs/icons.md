@@ -219,16 +219,33 @@ combine. All of it scales with the motion speed and does nothing at Instant.
 ## API
 
 ```ts
+import { inject, signal } from '@angular/core';
 import { provideRuby } from '@reazndev/ruby-ui';
-import { RubyIcon, provideRubyIconSet, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
+import {
+  RubyIcon, RubyIconSet, RubyIconState, provideRubyIconSet,
+  rubyBell, rubyCheck, rubyCopy, rubyHouse, rubyMenu, rubyX,
+} from '@reazndev/ruby-ui/icons';
+// imports: [RubyIcon, RubyIconState]
 
 // app.config.ts: start on Hugeicons (Lucide by default)
-providers: [provideRuby({ iconSet: 'hugeicons' })];
+const providers = [provideRuby({ iconSet: 'hugeicons' })];
 // or on its own; it wins over provideRuby({ iconSet }). Root only: a subtree provider has no effect
-providers: [provideRubyIconSet('hugeicons')];
+const iconProviders = [provideRubyIconSet('hugeicons')];
 
-// switch at run time; every icon morphs to its other drawing
-inject(RubyIconSet).set.set('lucide');
+// In the component
+readonly rubyCheck = rubyCheck;
+readonly rubyX = rubyX;
+readonly rubyMenu = rubyMenu;
+readonly rubyBell = rubyBell;
+readonly rubyHouse = rubyHouse;
+readonly rubyCopy = rubyCopy;
+readonly open = signal(false);
+readonly copied = signal(false);
+readonly icons = inject(RubyIconSet);
+
+switchToLucide() {
+  this.icons.set.set('lucide');
+}
 ```
 
 ```html

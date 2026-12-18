@@ -17,9 +17,15 @@ export function sourceSize(src: PixelSource): readonly [number, number] {
 export const sourceReady = (src: PixelSource): boolean =>
   src instanceof HTMLVideoElement ? src.readyState >= 2 : sourceSize(src)[0] > 0;
 
-/** True when the source will not give pixels: an image or video that failed to load. */
+// A blocked frame stays unreadable until the browser loads new media into this element.
+const blocked = new WeakSet<PixelSource>();
+
+export function blockSource(src: PixelSource): void {
+  blocked.add(src);
+}
+
 export const sourceFailed = (src: PixelSource): boolean =>
-  src instanceof HTMLImageElement ? src.complete && !src.naturalWidth : src instanceof HTMLVideoElement && src.error !== null;
+  blocked.has(src) || (src instanceof HTMLImageElement ? src.complete && !src.naturalWidth : src instanceof HTMLVideoElement && src.error !== null);
 
 /**
  * A canvas that draws a still frame sets this attribute, so effects reading it stop polling, and
@@ -44,8 +50,12 @@ export const sourcePolled = (src: PixelSource): boolean => sourceLive(src) && !s
 /** Calls `fn` when the source gets (new) pixels or fails: image load, video data or play, a new canvas frame. */
 export function onSourceChange(src: PixelSource, fn: () => void): () => void {
   const events = src instanceof HTMLVideoElement ? ['loadeddata', 'play', 'seeked', 'error'] : src instanceof HTMLCanvasElement ? [PIXEL_SOURCE_CHANGE] : ['load', 'error'];
-  events.forEach((e) => src.addEventListener(e, fn));
-  return () => events.forEach((e) => src.removeEventListener(e, fn));
+  const change = (event: Event) => {
+    if (event.type === 'load' || event.type === 'loadeddata') blocked.delete(src);
+    fn();
+  };
+  events.forEach((e) => src.addEventListener(e, change));
+  return () => events.forEach((e) => src.removeEventListener(e, change));
 }
 
 /** The part of a `sw`×`sh` source that `object-fit: cover` shows in a `dw`×`dh` box. */
@@ -71,7 +81,13 @@ export class Sampler {
     const [sx, sy, cw, ch] = coverCrop(sw, sh, boxW, boxH);
     this.ctx.imageSmoothingQuality = 'medium';
     this.ctx.drawImage(src, sx, sy, cw, ch, 0, 0, cols, rows);
-    return this.ctx.getImageData(0, 0, cols, rows).data;
+    try {
+      return this.ctx.getImageData(0, 0, cols, rows).data;
+    } catch (error) {
+      // Reset the tainted bitmap before a replacement image with the same dimensions loads.
+      this.canvas.width = 0;
+      throw error;
+    }
   }
 }
 

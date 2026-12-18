@@ -12,8 +12,10 @@ import { ScPage } from '../../kit/kit';
     <sc-page title="Installation" lede="Install ruby-ui once per Angular app. Import the components you use in each template.">
       <section>
         <h2>Install the package</h2>
-        <p>{{ requirements }}</p>
+        <p>Ruby UI 0.1.0 uses the <a href="https://github.com/reazndev/ruby-ui/blob/main/LICENSE">MIT license</a>. {{ requirements }}</p>
+        <p>If npm only lists 0.0.1, <a href="https://github.com/reazndev/ruby-ui#install">build the package locally</a> for these examples.</p>
         <ruby-code-block lang="bash" [lineNumbers]="false" [code]="install" />
+        <p>CI tests Chromium. Safari and Firefox have no automated visual coverage. Without WebGL 2, image shaders use Canvas 2D and Living ASCII shows the original image.</p>
       </section>
       <section>
         <h2>Load the styles</h2>
@@ -35,6 +37,7 @@ import { ScPage } from '../../kit/kit';
   `,
   styles: `
     section { display: grid; gap: 12px; min-width: 0; }
+    a { color: var(--accent-fg); }
     h2, p { margin: 0; }
     h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
     p { color: var(--fg-2); font-size: 15px; line-height: 1.55; }

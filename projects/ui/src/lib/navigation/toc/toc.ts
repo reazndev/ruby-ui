@@ -144,7 +144,13 @@ export class RubyToc {
     // An instant jump passes no sections on the way, so it needs no hold.
     const instant = this.motion.instant();
     if (!instant) this.hold();
-    heading.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+    const behavior = instant ? 'instant' : 'smooth';
+    const root = this.root();
+    if (!root) return heading.scrollIntoView({ behavior, block: 'start' });
+    const top = heading.getBoundingClientRect().top - root.getBoundingClientRect().top - root.clientTop;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+    root.scrollTo({ top: root.scrollTop + top - padding - margin, behavior });
   }
 
   /**

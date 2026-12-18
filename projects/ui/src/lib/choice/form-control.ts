@@ -1,4 +1,4 @@
-import { Directive, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, input, output, signal } from '@angular/core';
+import { Directive, ElementRef, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, inject, input, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /** Registers a choice control as the value accessor of its host, for reactive and template forms. */
@@ -20,6 +20,16 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Focus left the control. Signal forms listen to this to mark the field touched. */
   readonly touch = output<void>();
+
+  private readonly controlHost: HTMLElement = inject(ElementRef).nativeElement;
+
+  /** Focus the control from a validation summary. */
+  focus(options?: FocusOptions): void {
+    const host = this.controlHost;
+    const target = host.matches('button, input, [tabindex="0"]') ? host :
+      host.querySelector<HTMLElement>('input:not([type="hidden"]), [tabindex="0"], button:not([disabled]):not([tabindex="-1"])');
+    target?.focus(options);
+  }
 
   private readonly formDisabled = signal(false);
   /** Disabled by the input or by the form. */

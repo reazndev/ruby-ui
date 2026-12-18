@@ -1,5 +1,6 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import {
+  CDK_DROP_LIST_GROUP,
   CdkDrag,
   CdkDragDrop,
   CdkDragHandle,
@@ -8,6 +9,7 @@ import {
   CdkDragStart,
   CdkDropList,
   moveItemInArray,
+  transferArrayItem,
 } from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
 import {
@@ -24,6 +26,7 @@ import {
   inject,
   input,
   model,
+  output,
   untracked,
 } from '@angular/core';
 import { motionBlur } from '../foundations/motion/effects';
@@ -67,68 +70,67 @@ export class RubySortableItem<T = unknown> {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
   template: `
-    @if (!items().length) {
-      <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" [text]="labels.nothingToSort" /></ng-content>
-    } @else {
-      <div
-        class="ruby-sortable-list"
-        cdkDropList
-        cdkDropListLockAxis="y"
-        (cdkDropListDropped)="drop($event)">
-        @if (look() === 'rows') {
-          <span
-            class="ruby-sortable-tray"
-            rubyShape
-            rubyLayer="-1"
-            aria-hidden="true"></span>
-        }
-        @for (item of items(); track item; let i = $index) {
-          <div
-            class="ruby-sortable-item"
-            cdkDrag
-            cdkDragLockAxis="y"
-            cdkDragBoundary=".ruby-sortable-list"
-            cdkDragPreviewContainer="parent"
-            (cdkDragStarted)="onDragStart($event)"
-            (cdkDragEnded)="pickup = null"
+    <div
+      class="ruby-sortable-list"
+      cdkDropList
+      [cdkDropListData]="this"
+      [cdkDropListLockAxis]="grouped ? null : 'y'"
+      (cdkDropListDropped)="drop($event)">
+      @if (items().length && look() === 'rows') {
+        <span
+          class="ruby-sortable-tray"
+          rubyShape
+          rubyLayer="-1"
+          aria-hidden="true"></span>
+      }
+      @for (item of items(); track item; let i = $index) {
+        <div
+          class="ruby-sortable-item"
+          cdkDrag
+          [cdkDragLockAxis]="grouped ? null : 'y'"
+          [cdkDragBoundary]="grouped ? '' : '.ruby-sortable-list'"
+          [cdkDragPreviewContainer]="grouped ? 'global' : 'parent'"
+          (cdkDragStarted)="onDragStart($event)"
+          (cdkDragEnded)="pickup = null"
+        >
+          @if (look() === 'cards') {
+            <span
+              class="ruby-sortable-card"
+              rubyShape
+              rubyLayer="1"
+              rubyPaint="control"
+              aria-hidden="true"></span>
+          }
+          <button
+            type="button"
+            class="ruby-sortable-grip"
+            cdkDragHandle
+            [attr.aria-label]="labels.sortMove(label()(item))"
+            [attr.aria-describedby]="hintId"
+            (keydown)="onKey($event, i)"
           >
-            @if (look() === 'cards') {
-              <span
-                class="ruby-sortable-card"
-                rubyShape
-                rubyLayer="1"
-                rubyPaint="control"
-                aria-hidden="true"></span>
-            }
-            <button
-              type="button"
-              class="ruby-sortable-grip"
-              cdkDragHandle
-              [attr.aria-label]="labels.sortMove(label()(item))"
-              [attr.aria-describedby]="hintId"
-              (keydown)="onKey($event, i)"
-            >
-              <ruby-icon [icon]="grip" />
-            </button>
-            <!-- Rows light up as a whole on hover, so with a mouse the whole row picks up. -->
-            <div class="ruby-sortable-body" cdkDragHandle [cdkDragHandleDisabled]="look() !== 'rows' || !finePointer">
-              <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
-            </div>
-            <div *cdkDragPlaceholder class="ruby-sortable-slot" rubyShape rubyLayer="-1"></div>
-            <ng-template cdkDragPreview [matchSize]="true">
-              <div class="ruby-sortable-preview">
-                <div class="ruby-sortable-item ruby-sortable-lifted" rubyShape rubyLayer="1">
-                  <span class="ruby-sortable-grip"><ruby-icon [icon]="grip" /></span>
-                  <div class="ruby-sortable-body">
-                    <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
-                  </div>
+            <ruby-icon [icon]="grip" />
+          </button>
+          <!-- Rows light up as a whole on hover, so with a mouse the whole row picks up. -->
+          <div class="ruby-sortable-body" cdkDragHandle [cdkDragHandleDisabled]="look() !== 'rows' || !finePointer">
+            <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
+          </div>
+          <div *cdkDragPlaceholder class="ruby-sortable-slot" rubyShape rubyLayer="-1"></div>
+          <ng-template cdkDragPreview [matchSize]="true">
+            <div class="ruby-sortable-preview">
+              <div class="ruby-sortable-item ruby-sortable-lifted" rubyShape rubyLayer="1">
+                <span class="ruby-sortable-grip"><ruby-icon [icon]="grip" /></span>
+                <div class="ruby-sortable-body">
+                  <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
                 </div>
               </div>
-            </ng-template>
-          </div>
-        }
-      </div>
-    }
+            </div>
+          </ng-template>
+        </div>
+      } @empty {
+        <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" [text]="labels.nothingToSort" /></ng-content>
+      }
+    </div>
     <span [id]="hintId" hidden>{{ labels.sortHint }}</span>
   `,
   styleUrl: './sortable-list.scss',
@@ -136,6 +138,9 @@ export class RubySortableItem<T = unknown> {
 export class RubySortableList<T> {
   protected readonly labels = injectRubyLabels();
   readonly items = model.required<T[]>();
+  protected readonly grouped = !!inject(CDK_DROP_LIST_GROUP, { optional: true });
+  /** The receiving list emits after both item arrays change. */
+  readonly transfer = output<{ item: T; from: number; to: number }>();
   readonly look = input<RubySortableLook>('cards');
   /** The item's name, for the grip's label and the move announcement. */
   readonly label = input<(item: T) => string>((item) => String(item));
@@ -189,7 +194,18 @@ export class RubySortableList<T> {
     this.announcer.announce(this.labels.sortCancelled);
   }
 
-  protected drop(event: CdkDragDrop<unknown>): void {
+  protected drop(event: CdkDragDrop<RubySortableList<T>>): void {
+    if (event.previousContainer !== event.container) {
+      const source = event.previousContainer.data;
+      const from = [...source.items()];
+      const to = [...this.items()];
+      transferArrayItem(from, to, event.previousIndex, event.currentIndex);
+      source.dropped = this.dropped = true;
+      source.items.set(from);
+      this.items.set(to);
+      this.transfer.emit({ item: to[event.currentIndex], from: event.previousIndex, to: event.currentIndex });
+      return;
+    }
     if (event.previousIndex === event.currentIndex) return;
     this.dropped = true;
     this.move(event.previousIndex, event.currentIndex);
