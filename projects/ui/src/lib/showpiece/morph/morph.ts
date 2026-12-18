@@ -69,7 +69,7 @@ export function placeBox(el: HTMLElement, box: RubyBox): void {
  *   private readonly morph = injectMorph();
  *   this.morph.to(1, (p) => placeBox(shell, mixBox(from, to, p)), () => [shape], () => focus());
  */
-export function injectMorph(_bounce?: number, base: number = RUBY_DURATION.morph) {
+export function injectMorph(base: number = RUBY_DURATION.morph) {
   const animator = inject(RubyShapeAnimator);
   const motion = inject(RubyMotion);
   const spring = new RubySpring(0);
@@ -136,7 +136,6 @@ export interface RubyMorphLayerConfig {
   readonly frame?: (p: number, box: RubyBox, from: RubyBox, to: RubyBox) => void;
   /** Share of the way open at which the content shows (`data-on` on the root). */
   readonly contentAt?: number;
-  readonly bounce?: number;
   /** The layer entered the page. */
   readonly attached?: (root: HTMLElement) => void;
   /** An open starts (also when it reverses a close). */
@@ -173,7 +172,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig) {
   const injector = inject(Injector);
   const motion = inject(RubyMotion);
   const traps = inject(FocusTrapFactory);
-  const morph = injectMorph(config.bounce);
+  const morph = injectMorph();
   const contentAt = config.contentAt ?? 0.55;
   const shown = signal(false);
 

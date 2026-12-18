@@ -1,8 +1,10 @@
 # API reference
 
 Every public component, directive and pipe in `@reazndev/ruby-ui`, grouped like `components-v1.md`.
-Generated from the `input()`, `model()` and `output()` declarations in `projects/ui/src/lib` on
-2026-11-20, after the picks were applied. Each folder of `projects/ui/src/lib` is an entry point:
+Import by component, for example `@reazndev/ruby-ui/button`, or by category.
+Kbd comes from `/fields`, Hotkey from `/patterns`. Chart frame is internal.
+The card slots `[rubyCardHeader]` and `[rubyCardFooter]` are projection selectors.
+For category imports,
 import a component from `@reazndev/ruby-ui/<folder>`, such as `@reazndev/ruby-ui/actions`. The root,
 `@reazndev/ruby-ui`, holds the foundations: motion speed, theme, shape engine and interactions.
 

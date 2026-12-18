@@ -44,6 +44,8 @@ import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/data';
 
 ## Options
 
+An invalid date leaves the label blank.
+
 | Style | Output for two hours ago | Use it for |
 |---|---|---|
 | `narrow` (default) | "2h ago" | Dense rows, metadata, tables |

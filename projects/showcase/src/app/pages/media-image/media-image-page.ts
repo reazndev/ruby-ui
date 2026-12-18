@@ -58,7 +58,7 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
               @for (c of covers(); track $index) {
                 <figure>
                   <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
-                  <figcaption>{{ c.alt }}</figcaption>
+                  <figcaption class="ruby-truncate">{{ c.alt }}</figcaption>
                 </figure>
               }
             </div>
@@ -99,7 +99,7 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
       .tile { width: 110px; }
       .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 360px; --r-card: 14px; }
       figure { display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
-      figcaption { font-size: 12px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      figcaption { font-size: 12px; color: var(--fg-2); }
     `,
   ],
 })

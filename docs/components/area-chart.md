@@ -42,13 +42,13 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-area-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
+| `ruby-area-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`tickFormat: (value: number) => string = –`<br>`tipFormat: (value: number) => string = –` |
 <!-- api:end -->
 
 ## Options
 
 The inputs are the same as [line-chart](line-chart.md): `labels`, `series`, `mini`, `format`, `state`,
-`active` and `aria-label`. The differences:
+`active` and `aria-label`. Set `format` for consistent numbers across the chart, or override only the axis with `tickFormat` and the tooltip with `tipFormat`. The differences:
 
 - Every visible series gets a wash, not only the first. Each wash fades from about 22% at the line to
   about 2% at the baseline.
@@ -93,5 +93,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Washes fill down to the bottom of the plot. The axis starts at zero for full charts, so the fill
   reaches zero as well.
-- Missing values read as zero.
+- A missing, null or nonfinite value breaks both the line and the wash.
 - The chart is empty when `labels` or `series` is empty, whatever `state` says.

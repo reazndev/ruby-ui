@@ -1,6 +1,6 @@
 import { EnvironmentProviders, InjectionToken, Provider } from '@angular/core';
-import type { RubyIconSource } from '../../icons/format';
-import type { RubyLabels } from '../../services/labels';
+import type { RubyIconSource } from './icon-source';
+import type { RubyLabels } from './labels';
 import type { RubyThemeMode } from '../theme/theme';
 
 // The config types and tokens, in a file of their own so the services that read them (RubyTheme,
@@ -107,7 +107,15 @@ export interface RubyTransitionsConfig {
 }
 
 /** Root configuration object accepted by `provideRuby`. */
+export interface RubyPreferenceConfig {
+  readonly smoothCaret?: boolean;
+  readonly moreContrast?: boolean;
+  readonly reduceTransparency?: boolean;
+  readonly persist?: boolean;
+}
+
 export interface RubyConfigOptions {
+  readonly preferences?: RubyPreferenceConfig;
   readonly theme?: RubyThemeConfig;
   readonly motion?: RubyMotionConfig;
   readonly style?: RubyStyleConfig;

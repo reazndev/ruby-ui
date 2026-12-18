@@ -60,7 +60,7 @@ save(): void {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toast-card` (RubyToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
+| `ruby-toast-card` (RubyToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`description: string = –`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
 | `ruby-toast` (RubyToast) | – |
 <!-- api:end -->
 
@@ -110,7 +110,8 @@ this.toaster.show({
 });
 
 // A task: loading, then success or error
-this.toaster.promise(this.save(), {
+const request = Promise.resolve({ id: 42 }); // Replace with your save request.
+this.toaster.promise(request, {
   loading: 'Saving',
   success: 'Saved',
   error: 'Could not save',
@@ -163,3 +164,7 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
   offline"). A `danger` toast is announced assertively.
 - `danger` uses an alert circle here, not the x the other feedback components use, so it never
   reads as a second dismiss button.
+
+- Pass `description` for a second line or `closable: false` to hide the dismiss button. Await `ref.dismissed` to run cleanup after removal. Call `toaster.dismissAll()` when the session ends.
+
+- Use `heading` on a toast card, section or empty state. The toaster accepts `heading` as an alias for `title` in `show`, `update` and `promise`.

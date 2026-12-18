@@ -12,15 +12,15 @@ import {
   viewChild,
 } from '@angular/core';
 import { RubyCodeFrame } from './code-frame';
-import { RubyCodeLang, RubyToken, highlightLines } from './highlight';
+import { RubyCodeLang, RubyToken, canReusePrefix, highlightLines } from './highlight';
 
 /** Drops blank lines at both ends and the indent every line shares, so template literals read naturally. */
 export function dedent(code: string): string {
-  const lines = code.replace(/\t/g, '  ').split('\n');
+  const lines = code.split('\n');
   const first = lines.findIndex((l) => l.trim());
   const last = lines.length - [...lines].reverse().findIndex((l) => l.trim());
   const body = first < 0 ? [] : lines.slice(first, last);
-  const indent = Math.min(...body.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length));
+  const indent = body.reduce((n, line) => line.trim() ? Math.min(n, line.length - line.trimStart().length) : n, Infinity);
   return body.map((l) => l.slice(indent)).join('\n');
 }
 
@@ -99,7 +99,21 @@ export class RubyCodeBlock {
   readonly maxLines = input<number>();
 
   protected readonly source = computed(() => dedent(this.code()));
-  private readonly lines = computed(() => highlightLines(this.source(), this.lang()));
+  private cached?: { source: string; lang: RubyCodeLang; lines: RubyToken[][] };
+  private readonly lines = computed(() => {
+    const source = this.source();
+    const lang = this.lang();
+    const cached = this.cached;
+    const start = cached?.lang === lang && source.startsWith(cached.source) ? cached.source.lastIndexOf('\n') + 1 : 0;
+    // Multiline strings and comments can recolor earlier lines. Fall back to the full
+    // highlighter for those languages' openers and when its size guard changes.
+    const reuse = start && cached && canReusePrefix(source, lang, start);
+    const lines = reuse
+      ? [...cached.lines.slice(0, -1), ...highlightLines(source.slice(start), lang)]
+      : highlightLines(source, lang);
+    this.cached = { source, lang, lines };
+    return lines;
+  });
   private readonly codeEl = viewChild.required<ElementRef<HTMLElement>>('code');
 
   constructor() {
@@ -107,7 +121,7 @@ export class RubyCodeBlock {
     effect(() => {
       const code = this.codeEl().nativeElement;
       const lines = this.lines();
-      const count = Math.min(lines.length, this.maxLines() ?? Infinity);
+      const count = Math.max(0, Math.min(lines.length, Math.floor(this.maxLines() ?? Infinity))) || 0;
       // Unchanged lines keep their elements: unfolding adds only the hidden lines, and streamed
       // code redraws only the lines that grew.
       while (code.childElementCount > count) code.lastElementChild!.remove();

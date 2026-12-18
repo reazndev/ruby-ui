@@ -31,7 +31,7 @@ let uid = 0;
               [attr.width]="drawIn().w"
               [attr.height]="drawIn().h" />
           </svg:clipPath>
-          @for (s of marks(); track s.name) {
+          @for (s of marks(); track $index) {
             <svg:linearGradient
               [attr.id]="id + '-wash-' + s.slot"
               x1="0"
@@ -43,7 +43,7 @@ let uid = 0;
             </svg:linearGradient>
           }
         </svg:defs>
-        @for (s of marks(); track s.name) {
+        @for (s of marks(); track $index) {
           <svg:g class="ruby-chart-series" [style.--c]="s.color" [style.opacity]="s.alpha">
             <svg:path
               class="ruby-chart-wash"

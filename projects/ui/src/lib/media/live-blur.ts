@@ -29,7 +29,7 @@ export function liveBlur(el: HTMLElement, axis: 'x' | 'y' = 'x'): LiveBlur {
   let on = false;
   return {
     set(amount) {
-      const v = Math.min(1.8, amount);
+      const v = doc.documentElement.hasAttribute('data-ruby-reduce-transparency') ? 0 : Math.min(1.8, amount);
       if (v < 0.3) {
         if (on) el.style.filter = '';
         on = false;

@@ -59,7 +59,7 @@ export abstract class RubyPreloader {
     effect(() => {
       const bound = this.progress();
       if (bound === null) return;
-      this.value.set(Math.min(1, Math.max(0, bound)));
+      this.value.set(Number.isFinite(bound) ? Math.min(1, Math.max(0, bound)) : 1);
       untracked(() => this.phase() === 'wait' && this.value() >= 1 && this.exit());
     });
     inject(DestroyRef).onDestroy(() => this.clear());

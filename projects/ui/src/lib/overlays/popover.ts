@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, inject } from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
 import { RubyLayer, RubyShape } from '../foundations/shape';
-import { floatConfig, floatMotion } from './float';
+import { floatConfig, floatMotion, reopenOnClick } from './float';
 
 /**
  * Opens a popover from this element.
@@ -30,6 +30,13 @@ import { floatConfig, floatMotion } from './float';
         'ngpPopoverTriggerContainer: rubyPopoverTriggerContainer',
         'ngpPopoverTriggerFlip: rubyPopoverTriggerFlip',
         'ngpPopoverTriggerShift: rubyPopoverTriggerShift',
+        'ngpPopoverTriggerCloseOnEscape: rubyPopoverTriggerCloseOnEscape',
+        'ngpPopoverTriggerCloseOnOutsideClick: rubyPopoverTriggerCloseOnOutsideClick',
+        'ngpPopoverTriggerModal: rubyPopoverTriggerModal',
+        'ngpPopoverTriggerKeepMounted: rubyPopoverTriggerKeepMounted',
+        'ngpPopoverTriggerScrollBehavior: rubyPopoverTriggerScrollBehavior',
+        'ngpPopoverTriggerTrackPosition: rubyPopoverTriggerTrackPosition',
+        'ngpPopoverTriggerCooldown: rubyPopoverTriggerCooldown',
       ],
       outputs: ['ngpPopoverTriggerOpenChange: rubyPopoverTriggerOpenChange'],
     },
@@ -37,6 +44,10 @@ import { floatConfig, floatMotion } from './float';
 })
 export class RubyPopoverTrigger {
   private readonly trigger = inject(NgpPopoverTrigger);
+
+  constructor() {
+    reopenOnClick(() => this.show());
+  }
 
   show(): Promise<void> {
     return this.trigger.show();

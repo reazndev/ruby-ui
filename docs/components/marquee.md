@@ -44,6 +44,8 @@ import { RubyMarquee } from '@reazndev/ruby-ui/media';
 
 ## Options
 
+A speed of zero or less holds the row still.
+
 | Look | Looks like | Use it for |
 |---|---|---|
 | `strip` (default) | Items spaced wide (32px gap), faded at both ends | Logo strips and short phrases |
@@ -55,6 +57,13 @@ import { RubyMarquee } from '@reazndev/ruby-ui/media';
 - The gap and fade are `--marquee-gap` and `--marquee-fade` on the element. Each look sets its own.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyImage } from '@reazndev/ruby-ui/media';
+// imports: [RubyImage]
+```
 
 ```html
 <!-- Logo strip: slower and readable -->
@@ -102,6 +111,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The copies are snapshots. Changes to the items reach them only when the row resizes or an image inside loads.
+- The copies are snapshots. They omit image loading animations. Changes to the items reach them only when the row resizes or an image inside loads.
 - `speed` is in pixels per second, so a longer row at the same `speed` takes longer per lap.
 - Images in a rail re-copy when they load. Set `[lazy]="false"` so they load at once instead of as the row scrolls past.

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyDropzone, RubyDropzoneVariant, RubyFileItem, RubyFileList } from '@reazndev/ruby-ui/fields';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
@@ -51,8 +51,11 @@ export class UploadDemo {
   protected readonly files = signal(seed());
 
   constructor() {
-    const timer = setInterval(() => this.tick(), 160);
-    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+    effect((onCleanup) => {
+      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) return;
+      const timer = setTimeout(() => this.tick(), 160);
+      onCleanup(() => clearTimeout(timer));
+    });
   }
 
   protected add(list: FileList | null): void {

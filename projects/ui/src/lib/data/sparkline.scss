@@ -5,6 +5,8 @@
 
 .ruby-sparkline {
   --draw: calc(var(--t-morph) * 2);
+  min-width: 0;
+  &[data-tone='neutral'] { color: var(--ruby-sparkline-color, var(--fg-2)); }
   position: relative;
   display: inline-block;
   width: var(--ruby-sparkline-width, 96px);

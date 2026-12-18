@@ -33,7 +33,7 @@ function toValue([h, m, p]: (number | null)[], hour12: boolean): string | null {
 }
 
 function toSegments(value: string | null, hour12: boolean): (number | null)[] {
-  const match = /^(\d{1,2}):(\d{2})/.exec(value ?? '');
+  const match = /^([01]?\d|2[0-3]):([0-5]?\d)$/.exec(value ?? '');
   if (!match) return hour12 ? [null, null, null] : [null, null];
   const [h, m] = [+match[1], +match[2]];
   return hour12 ? [h % 12 || 12, m, h >= 12 ? 1 : 0] : [h, m];
@@ -54,12 +54,13 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyTimeField)],
-  host: { class: 'ruby-time-field', role: 'group' },
+  host: { class: 'ruby-time-field', role: 'group', '[attr.aria-label]': 'label()' },
   template: `
     <ruby-field (click)="segments.focusAt($event)">
       <ruby-icon [icon]="clock" />
       <ruby-segments
         #segments
+        dir="ltr"
         [specs]="specs()"
         [values]="parts()"
         (valuesChange)="change($event)"
@@ -73,6 +74,7 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
   `,
 })
 export class RubyTimeField extends RubyFormControl<string | null> {
+  readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly value = model<string | null>(null);
   /** 12-hour clock with AM/PM. Defaults to `provideRuby({ dates: { hour12 } })`, else 24-hour. */
   readonly hour12 = input(inject(RUBY_CONFIG).dates?.hour12 ?? false, { transform: booleanAttribute });

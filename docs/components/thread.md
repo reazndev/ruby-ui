@@ -54,6 +54,14 @@ No options. The look comes from [message](message.md) and the composer.
 
 ## Patterns
 
+For [saved reasoning](reasoning-and-tool-call.md#patterns), keep the elapsed seconds with each
+message. Bind `[seconds]="m.seconds"` on the finished reasoning block.
+
+```ts
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
+// imports: [RubySuggestionsImports]
+```
+
 ```html
 <!-- Empty chat: starter prompts and the composer share the footer slot -->
 <ruby-thread>

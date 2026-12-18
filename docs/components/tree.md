@@ -50,7 +50,7 @@ file = signal<RubyTreeNode | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-tree` | `nodes: readonly RubyTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RubyTreeNode \| null = null` |
+| `ruby-tree` | `nodeKey: (node: RubyTreeNode) => unknown = (node) => node`<br>`nodes: readonly RubyTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RubyTreeNode \| null = null` |
 <!-- api:end -->
 
 ## Options
@@ -63,7 +63,7 @@ The tree has one look. The node data sets each row:
 | `children` | Makes the node a folder: it shows a folder icon and an expand chevron |
 | `icon` | Leaf icon. Defaults to a file icon. Folders always show folder or open-folder icons |
 | `meta` | A quiet trailing value, such as a size |
-| `open` | Starts the folder expanded. Read once, on first render |
+| `open` | Sets expansion when new node data arrives |
 
 ## Patterns
 
@@ -105,10 +105,6 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 
 ## Gotchas
 
-- `selected` is compared by object identity (`node === selected()`). If you rebuild `nodes` with
-  new objects, the selection stops matching; keep the same node objects or select by a stable
-  reference you own.
-- `open` is read once, on first render. The tree has no input to expand nodes later, so if the
-  data loads after the first render, create the tree after it loads (for example under an `@if`).
+- Selection uses object identity by default. Pass a `nodeKey` function that returns a unique, stable key when replacing nodes after a fetch. Supply updated `open` values with the new data to expand or collapse folders.
 - Folder icons follow the open state automatically; don't pass `icon` on folders expecting it to
   replace them.

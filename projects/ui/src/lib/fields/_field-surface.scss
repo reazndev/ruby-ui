@@ -3,6 +3,7 @@
 // $name is the control's guide name: the frame reads --ruby-<name>-height and -radius.
 @mixin frame($name) {
   position: relative;
+  @media (pointer: coarse) { min-height: interactions.$touch-size; }
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -19,7 +20,7 @@
     transition: color var(--t-hover) var(--ease-out);
   }
   &:focus-within > ruby-icon:first-of-type { color: var(--fg-2); }
-  $disabled: ':has(:is(.ruby-input, .ruby-textarea, .ruby-nf-input):disabled)';
+  $disabled: ':has(:is(.ruby-input, .ruby-textarea, .ruby-native-select, .ruby-nf-input):disabled)';
   &#{$disabled} {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
@@ -29,7 +30,7 @@
       --s-ring: var(--n1-hover-ring);
     }
   }
-  &:has(:is(input, textarea, [role='spinbutton']):focus) {
+  &:has(:is(input, textarea, select, [role='spinbutton']):focus) {
     @include interactions.field-focus;
   }
   &:has([aria-invalid='true']) {

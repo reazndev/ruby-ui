@@ -47,7 +47,7 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-nav-menu` (RubyNavMenu) | `variant: 'slide' \| 'morph' = 'slide'`<br>from primitive: value, showDelay, hideDelay<br>outputs from primitive: (valueChange) |
+| `ruby-nav-menu` (RubyNavMenu) | `variant: 'slide' \| 'morph' = 'slide'`<br>from primitive: value, showDelay, hideDelay<br>`(valueChange): string \| null` |
 | `ruby-nav-item` (RubyNavItem) | `label: string = required`<br>`value: string = –`<br>`href: string = –`<br>`current: boolean = false`<br>`disabled: boolean = false` |
 | `ng-template[rubyNavContent]` (RubyNavContent) | – |
 | `[rubyNavLink]` (RubyNavLink) | from primitive: current |

@@ -29,6 +29,7 @@ value: pick one (alignment), shown by one highlight that slides to the pick, or 
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyButtonImports, RubyToggleButton, RubyToolbarImports } from '@reazndev/ruby-ui/actions';
 import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
 import { RubySeparator } from '@reazndev/ruby-ui/layout';
@@ -82,6 +83,14 @@ import { RubySeparator } from '@reazndev/ruby-ui/layout';
 - Put a separator on each side of a group when it sits between other items.
 
 ## Patterns
+
+```ts
+import { rubyList, rubyCode } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly list = rubyList;
+protected readonly code = rubyCode;
+```
 
 ```html
 <!-- Vertical rail of toggles -->

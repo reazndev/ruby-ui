@@ -25,6 +25,7 @@ chips (the field grows to fit them), or as a rolling count.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyMultiSelect]
 
@@ -44,7 +45,7 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
+| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -122,6 +123,14 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 [Restyling](../restyling.md).
 
 ## Gotchas
+
+- If the current results omit a selected value, the chips view shows its string value
+  with a remove button. Supply matching options with labels for object values.
+
+- Set `emptyText` to change the message shown when there are no matches.
+- Give options unique values. See [grouped options and custom rows](select.md#grouped-options-and-custom-rows).
+- Long labels and queries use exact, prefix, substring and ordered-letter matches to keep search responsive.
+  The literal value `'all'` selects only its own row.
 
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
   value of `null` clears it to an empty list.

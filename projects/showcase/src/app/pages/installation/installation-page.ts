@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
-import { CONFIG, INSTALL, REQUIREMENTS, STYLES } from '../../kit/doc-content';
+import { CONFIG, INSTALL, INSTALL_EXAMPLE, REQUIREMENTS, STYLES } from '../../kit/doc-content';
 import { ScPage } from '../../kit/kit';
 
 @Component({
@@ -11,10 +11,13 @@ import { ScPage } from '../../kit/kit';
   template: `
     <sc-page title="Installation" lede="Install ruby-ui once per Angular app. Import the components you use in each template.">
       <section>
-        <h2>Install the package</h2>
+        <h2>Set up Ruby UI</h2>
+        <ruby-code-block lang="bash" [lineNumbers]="false" code="ng add @reazndev/ruby-ui" />
+        <h2>Install manually</h2>
         <p>Ruby UI 0.1.0 uses the <a href="https://github.com/reazndev/ruby-ui/blob/main/LICENSE">MIT license</a>. {{ requirements }}</p>
         <p>If npm only lists 0.0.1, <a href="https://github.com/reazndev/ruby-ui#install">build the package locally</a> for these examples.</p>
         <ruby-code-block lang="bash" [lineNumbers]="false" [code]="install" />
+        <p>If the initial bundle exceeds Angular’s budget, <a href="https://github.com/reazndev/ruby-ui/blob/main/docs/configuration.md#bundle-budgets">measure the production build before adjusting the limit</a>.</p>
         <p>CI tests Chromium. Safari and Firefox have no automated visual coverage. Without WebGL 2, image shaders use Canvas 2D and Living ASCII shows the original image.</p>
       </section>
       <section>
@@ -49,13 +52,5 @@ export class InstallationPage {
   protected readonly styles = STYLES;
   protected readonly config = CONFIG;
   protected readonly requirements = REQUIREMENTS;
-  protected readonly example = `import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-
-@Component({
-  selector: 'app-save',
-  imports: [RubyButtonImports],
-  template: '<button rubyButton variant="primary">Save changes</button>',
-})
-export class SaveButton {}`;
+  protected readonly example = INSTALL_EXAMPLE;
 }

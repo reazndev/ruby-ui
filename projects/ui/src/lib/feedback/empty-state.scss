@@ -33,6 +33,11 @@
   max-width: 32ch;
   text-wrap: balance;
 }
+.detail {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--fg-3);
+}
 .action {
   display: flex;
   justify-content: center;

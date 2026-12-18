@@ -56,6 +56,18 @@ import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui/ai';
 
 ## Patterns
 
+Keep each rating with its own reply.
+
+```html
+@for (reply of replies(); track reply.id) {
+  <ruby-message>
+    {{ reply.text }}
+    <ruby-message-actions [text]="reply.text" [rating]="reply.rating"
+      (ratingChange)="rate(reply.id, $event)" />
+  </ruby-message>
+}
+```
+
 ```html
 <!-- Answer with a two-way rating -->
 <ruby-message>

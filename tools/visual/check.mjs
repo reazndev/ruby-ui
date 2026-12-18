@@ -223,6 +223,12 @@ async function shootExamples(page, route, keys, theme) {
     const preview = host.locator('sc-doc-example .preview').first();
     // Versions have no heading to keep the preview clear of the scroll area's edge fade.
     if (key === '@versions') await preview.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    // The footer loads Appearance on viewport entry, after the page itself can be idle.
+    if (route === 'footer') {
+      const settings = preview.locator('ruby-appearance-settings');
+      if (!(await waitForRender(page, () => settings.count()))) throw Error('Footer settings did not mount');
+      await page.clock.runFor(SETTLE_MS);
+    }
     await imagesLoaded(page, preview);
     const shot = await preview.screenshot({
       animations: 'disabled',

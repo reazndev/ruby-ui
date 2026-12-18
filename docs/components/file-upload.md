@@ -24,8 +24,29 @@ A `ruby-dropzone` well that picks or receives files and emits them, plus a `ruby
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyFileUploadImports } from '@reazndev/ruby-ui/fields';
+import type { NgpFileRejection } from 'ng-primitives/file-upload';
 // imports: [RubyFileUploadImports]
+
+private nextId = 0;
+readonly files = signal<{ id: number; name: string; size: number; error?: string }[]>([]);
+
+add(list: FileList | null) {
+  const rows = Array.from(list ?? [], ({ name, size }) => ({ id: this.nextId++, name, size }));
+  this.files.update((files) => [...files, ...rows]);
+}
+
+reject(items: NgpFileRejection[]) {
+  const rows = items.map(({ file, reasons }) => ({
+    id: this.nextId++, name: file.name, size: file.size, error: reasons.join(', '),
+  }));
+  this.files.update((files) => [...files, ...rows]);
+}
+
+remove(id: number) {
+  this.files.update((files) => files.filter((file) => file.id !== id));
+}
 ```
 
 ```html
@@ -33,7 +54,7 @@ import { RubyFileUploadImports } from '@reazndev/ruby-ui/fields';
 
 <ruby-file-list>
   @for (f of files(); track f.id) {
-    <ruby-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" (remove)="remove(f.id)" />
+    <ruby-file-item [name]="f.name" [size]="f.size" [error]="f.error ?? null" (remove)="remove(f.id)" />
   }
 </ruby-file-list>
 ```
@@ -46,7 +67,7 @@ the list and runs the upload.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-dropzone` (RubyDropzone) | `accept: string[] \| undefined = undefined`<br>`multiple: boolean = false`<br>`maxFileSize: number \| undefined = undefined`<br>`disabled: boolean = false`<br>`variant: 'well' \| 'row' = 'well'`<br>`label: string = 'Drop files or browse'`<br>`(selected): FileList \| null`<br>`(rejected): NgpFileRejection[]` |
+| `ruby-dropzone` (RubyDropzone) | `accept: string \| string[] = –`<br>`multiple: boolean = false`<br>`maxFileSize: number \| undefined = undefined`<br>`disabled: boolean = false`<br>`variant: 'well' \| 'row' = 'well'`<br>`label: string = 'Drop files or browse'`<br>`(selected): FileList \| null`<br>`(rejected): NgpFileRejection[]` |
 | `ruby-file-list` (RubyFileList) | – |
 | `ruby-file-item` (RubyFileItem) | `name: string = required`<br>`size: number = –`<br>`progress: number \| null = null`<br>`error: string \| null = null`<br>`(remove): void` |
 <!-- api:end -->
@@ -68,21 +89,10 @@ the list and runs the upload.
 
 ## Patterns
 
-```ts
-// Upload, then track progress on the row
-async add(list: FileList | null) {
-  for (const file of list ?? []) {
-    const id = nextId++;
-    this.files.update((f) => [...f, { id, name: file.name, size: file.size, progress: 0 }]);
-    // your upload calls back with progress from 0 to 1, then set progress to 1
-  }
-}
-```
+Use `[progress]` for a fraction between zero and one as each upload advances.
 
 ```html
-<!-- Rejected files go on the list with an error, not in a toast -->
-<ruby-dropzone multiple maxFileSize="5000000" (rejected)="reject($event)" />
-<ruby-file-item [name]="f.name" [error]="f.error" />
+<ruby-dropzone multiple maxFileSize="5000000" (selected)="add($event)" (rejected)="reject($event)" />
 
 <!-- Your own words in the zone -->
 <ruby-dropzone>
@@ -93,7 +103,7 @@ async add(list: FileList | null) {
 ## Design advice
 
 - The dropzone does not state limits by itself. Say the accepted types and the size in the label
-  or a hint, and use `accept` and `maxFileSize` so the picker enforces them.
+  or a hint. Use `accept` and `maxFileSize` for client-side feedback.
 - Use `well` when the upload is the task; use `row` in a dense form.
 - Show an error on the file's row with `error`. Keep the failed row in the list so the user can
   remove it.
@@ -128,7 +138,13 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The dropzone holds no files and uploads nothing. `selected` fires once per drop or pick; add the
+- Paste files while the dropzone has focus. The same type and size filters apply to pastes and drops.
+- Pass a byte count such as `5000000` to `maxFileSize`. A value like `5MB` leaves the limit off and logs a development warning.
+- Check size and contents on the server before storing or serving files. A browser MIME type or extension can be wrong.
+  The `image/*` filter accepts SVG, which can contain active content. Skip SVG when the app cannot handle it safely.
+- Negative sizes hide the size label. Large files display in terabytes.
+
+- The dropzone holds no files and uploads nothing. `selected` fires once per drop, paste or pick; add the
   files to your own list.
 - `progress` of `null` means done, and a progress of `1` also means done. Set `progress` to a
   number below 1 only while the upload runs.

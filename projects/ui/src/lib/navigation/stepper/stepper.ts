@@ -6,6 +6,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
+  DestroyRef,
   ElementRef,
   Injector,
   QueryList,
@@ -17,6 +18,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { layoutSize } from '../../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { RubyButton } from '../../actions/button';
@@ -81,7 +83,7 @@ export class RubyStep extends CdkStep {}
         ></button>
       }
     </div>
-    <p class="ruby-steps-caption">{{ labels.stepPosition(selectedIndex + 1, steps.length) }} · {{ selected?.label }}</p>
+    <p class="ruby-steps-caption" aria-live="polite" aria-atomic="true">{{ labels.stepPosition(selectedIndex + 1, steps.length) }} · {{ selected?.label }}</p>
     <div #body class="ruby-steps-body">
       @for (step of steps; track step; let i = $index) {
         @if (i === selectedIndex) {
@@ -133,6 +135,22 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
   readonly finishLabel = input(this.labels.stepperFinish);
   /** Emits when the user presses Finish on the last step. */
   readonly finish = output<void>();
+  readonly blocked = output<number>();
+
+  override get selectedIndex(): number {
+    return super.selectedIndex;
+  }
+
+  override set selectedIndex(index: number) {
+    super.selectedIndex = index;
+    const current = super.selectedIndex;
+    if (current !== index) {
+      // The parent can still be checking a two-way binding when CDK refuses this index.
+      queueMicrotask(() => {
+        if (this.selectedIndex === current) this.selectedIndexChange.emit(current);
+      });
+    }
+  }
 
   // CdkStepper reads these as QueryLists, so they stay decorator queries.
   // eslint-disable-next-line @angular-eslint/prefer-signals
@@ -148,6 +166,11 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
   constructor() {
     super();
     loadEffectStyles();
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      const zone = hoverZone(this.host.querySelector<HTMLElement>('.ruby-steps-head')!, '.ruby-step-head');
+      destroy.onDestroy(() => zone.destroy());
+    });
   }
 
   protected onLast(): boolean {
@@ -159,8 +182,26 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
     const btn = event.currentTarget as HTMLElement | null;
     const hadFocus = this.host.ownerDocument.activeElement === btn;
     const focusVisible = btn?.matches(':focus-visible') ?? false;
-    if (this.onLast()) this.finish.emit();
+    const step = this.selected;
+    if (!step) return;
+    const before = this.selectedIndex;
+    const last = this.onLast();
+    if (last) step._markAsInteracted();
     else this.next();
+    if (last && (!this.linear || step.optional || step.completed)) this.finish.emit();
+    else if (this.selectedIndex === before) {
+      const control = step.stepControl;
+      if (typeof control === 'function') control().markAsTouched();
+      else control?.markAllAsTouched();
+      this.blocked.emit(before);
+      afterNextRender(() => {
+        const field = this.host.querySelector<HTMLElement>('.ruby-step-panel :is([aria-invalid="true"], .ng-invalid):not(form, fieldset, [formGroupName])');
+        const target = field?.matches('input, select, textarea, button, [tabindex]') ? field :
+          field?.querySelector<HTMLElement>('input, select, textarea, button, [tabindex="0"]');
+        target?.focus();
+      }, { injector: this.injector });
+      return;
+    }
     if (hadFocus && btn?.isConnected) btn.focus({ preventScroll: true, focusVisible } as FocusOptions);
   }
 

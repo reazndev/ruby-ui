@@ -21,9 +21,13 @@
   font: var(--weight-content) var(--ruby-table-font-size, 13px)/1.35 var(--font);
   font-variant-numeric: tabular-nums;
 
+  &[data-density] {
+    --row-h: var(--ruby-table-row-height, 44px);
+    --head-h: 36px;
+  }
   &[data-density='compact'] {
-    --row-h: var(--ruby-table-row-height, #{tokens.dense(32px)});
-    --head-h: #{tokens.dense(30px)};
+    --row-h: var(--ruby-table-row-height, 32px);
+    --head-h: 30px;
     --cell-x: var(--ruby-table-padding, 10px);
     font-size: var(--ruby-table-font-size, 12px);
   }
@@ -33,6 +37,8 @@
     @media (pointer: coarse) {
       --row-h: max(40px, var(--ruby-table-row-height, #{tokens.dense(44px)}));
       --head-h: 40px;
+      &[data-density='regular'] { --row-h: max(40px, var(--ruby-table-row-height, 44px)); }
+      &[data-density='compact'] { --row-h: max(40px, var(--ruby-table-row-height, 32px)); }
     }
   }
 }
@@ -203,7 +209,14 @@
     // Stacked rows are separate blocks that tint themselves, so the fused selection steps aside.
     .ruby-table-well, ruby-fuse { display: none; }
     table, tbody, tr, td { display: block; }
-    thead { display: none; }
+    thead, thead tr { display: block; }
+    thead tr { display: flex; flex-wrap: wrap; }
+    th:not(:has(.ruby-table-sort)) { display: none; }
+    th:has(.ruby-table-sort) {
+      display: flex;
+      align-items: center;
+      width: auto !important;
+    }
     .ruby-table-row {
       position: relative;
       padding: 10px 12px;
@@ -214,8 +227,8 @@
       &[data-selected] { background: var(--selected-fill); }
       > td {
         display: flex;
-        justify-content: space-between;
-        gap: 16px;
+        align-items: center;
+        gap: 6px;
         height: auto;
         padding: 3px 0;
         border-radius: 0 !important;
@@ -227,6 +240,8 @@
       }
       > td[data-label]::before {
         content: attr(data-label);
+        margin-inline-end: auto;
+        padding-inline-end: 10px;
         color: var(--fg-3);
         text-align: left;
       }

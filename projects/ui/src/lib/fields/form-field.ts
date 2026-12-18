@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, effect, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, ViewEncapsulation, computed, contentChild, effect, inject, input, untracked } from '@angular/core';
 import { NgpDescription, NgpError, NgpFormField, NgpLabel, injectErrorState, injectFormFieldState } from 'ng-primitives/form-field';
+import { NgControl } from '@angular/forms';
 import { RubyAnimateHeight } from '../effects/animate-height';
 
 /**
@@ -23,16 +24,19 @@ import { RubyAnimateHeight } from '../effects/animate-height';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpFormField],
-  host: { class: 'ruby-form-field' },
+  host: { class: 'ruby-form-field', '[attr.data-orientation]': 'orientation()' },
   template: `
     <ng-content />
-    <div class="ruby-form-field-messages" rubyAnimateHeight aria-live="polite">
+    <div class="ruby-form-field-messages" rubyAnimateHeight>
       <ng-content select="[rubyDescription], [rubyError]" />
     </div>
   `,
   styleUrl: './form-field.scss',
 })
-export class RubyFormField {}
+export class RubyFormField {
+  readonly orientation = input<'vertical' | 'horizontal'>('vertical');
+  readonly formControl = contentChild(NgControl, { descendants: true });
+}
 
 /** The field's label. Gets `for` pointing at the control. */
 @Directive({
@@ -64,9 +68,21 @@ export class RubyDescription {}
 })
 export class RubyError {
   private readonly error = injectErrorState();
+  private readonly validator = inject(NgpError).validator;
+  private readonly owner = inject(RubyFormField, { optional: true });
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly field = injectFormFieldState({ optional: true });
 
   constructor() {
+    // Preserve projected copy and render API messages as text, never markup.
+    const fallback = this.host.ownerDocument.createTextNode('');
+    effect(() => {
+      const errors = this.field()?.errors();
+      const validator = this.validator() || errors?.[0];
+      const detail = validator && this.owner?.formControl()?.errors?.[validator];
+      if (!fallback.parentNode && !this.host.hasChildNodes()) this.host.appendChild(fallback);
+      fallback.data = this.shown() && typeof detail?.message === 'string' ? detail.message : '';
+    });
     // NgpError registers every failing validator, even while its message is hidden.
     effect(() => {
       const field = this.field();

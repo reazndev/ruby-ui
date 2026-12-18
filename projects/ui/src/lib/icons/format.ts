@@ -14,7 +14,8 @@ export const RUBY_ICON_SEGMENTS = 16;
 export const RUBY_ICON_POINTS = RUBY_ICON_SEGMENTS * 3 + 1;
 
 /** Where a drawing comes from. */
-export type RubyIconSource = 'lucide' | 'hugeicons';
+import type { RubyIconSource } from '../foundations/config/icon-source';
+export type { RubyIconSource } from '../foundations/config/icon-source';
 
 /** One drawing of an icon. `data` holds only the used strokes, packed; empty strokes are implied. */
 export interface RubyIconDrawing {

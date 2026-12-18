@@ -46,6 +46,8 @@ protected readonly covers: RubyGalleryItem[] = [
 
 ## Options
 
+If the active index falls outside the collection, the first item takes its place.
+
 | Input | Default | Use it for |
 |---|---|---|
 | `items` | required | `{ src, alt, label? }`. `alt` is the strip's accessible name. `label` is the short text on the wide strip; it defaults to the number (01, 02 …). |

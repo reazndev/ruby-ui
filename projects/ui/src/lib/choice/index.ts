@@ -1,4 +1,4 @@
-export * from './form-control';
+export { provideValueAccessor, RubyFormControl } from './form-control';
 export * from './checkbox';
 export * from './switch';
 export * from './toggle';

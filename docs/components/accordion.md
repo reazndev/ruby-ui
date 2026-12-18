@@ -1,8 +1,8 @@
 ---
 name: Accordion
 group: Disclosure and lists
-classes: [RubyAccordion, RubyAccordionItem]
-selectors: [ruby-accordion, ruby-accordion-item]
+classes: [RubyAccordion, RubyAccordionItem, RubyAccordionTitle, RubyAccordionBody]
+selectors: [ruby-accordion, ruby-accordion-item, ng-template[rubyAccordionTitle], ng-template[rubyAccordionBody]]
 showcase: /accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
 layer: −1 (stack items), −1 well with a sunken open card (tray)
@@ -28,7 +28,15 @@ splits the stack and rounds every corner it touches.
 
 ```ts
 import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
+import { rubyCreditCard, rubyBell, rubyLock } from '@reazndev/ruby-ui/icons';
 // imports: [RubyAccordionImports]
+
+// In the component
+open: string | string[] | null = [];
+readonly faq = [{ id: 'billing', question: 'When do I pay?', answer: 'On the first day of each month.' }];
+readonly rubyCreditCard = rubyCreditCard;
+readonly rubyBell = rubyBell;
+readonly rubyLock = rubyLock;
 ```
 
 ```html
@@ -47,11 +55,15 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
-| `ruby-accordion-item` (RubyAccordionItem) | `title: string = required`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
+| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>`(valueChange): T \| T[] \| null` |
+| `ruby-accordion-item` (RubyAccordionItem) | `title: string = ''`<br>`keepMounted: boolean = true`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
+| `ng-template[rubyAccordionTitle]` (RubyAccordionTitle) | – |
+| `ng-template[rubyAccordionBody]` (RubyAccordionBody) | – |
 <!-- api:end -->
 
 ## Options
+
+For a richer heading, project `<ng-template rubyAccordionTitle>Billing</ng-template>` inside the item. It replaces the plain `title`. Keep interactive controls out of the heading button.
 
 | Look | Looks like | Use it for |
 |---|---|---|
@@ -67,6 +79,25 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
   icons both give the same result.
 
 ## Patterns
+
+### Mount expensive content only while open
+
+`RubyAccordionImports` includes both templates. Leave `keepMounted` at its default of `true` to preserve local form state and let browser search find text inside a closed item. In browsers that support `hidden="until-found"`, a match opens the item. Set `[keepMounted]="false"` to create the body on open and destroy it after the closing animation. This applies only to a `rubyAccordionBody` template. Angular creates ordinary projected content with its parent.
+
+```html
+<ruby-accordion>
+  <ruby-accordion-item value="billing" [keepMounted]="false">
+    <ng-template rubyAccordionTitle>Billing ({{ invoices().length }})</ng-template>
+    <ng-template rubyAccordionBody>
+      @for (invoice of invoices(); track invoice.id) {
+        <p>{{ invoice.name }}</p>
+      }
+    </ng-template>
+  </ruby-accordion-item>
+</ruby-accordion>
+```
+
+### Headings and groups
 
 ```html
 <!-- Single open, the first item open by default -->
@@ -116,7 +147,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The `title` input is required. Body content is projected, so it is not a title.
+- Give each item either a `title` or a `rubyAccordionTitle` template. A template takes precedence.
 - Don't set `margin-top`, `height` or `opacity` on items or bodies yourself; the animation writes
   those per frame and clears them when it settles.
 - `value` is the item's `value`, not its index. Use stable ids so `[(value)]` survives a reorder.

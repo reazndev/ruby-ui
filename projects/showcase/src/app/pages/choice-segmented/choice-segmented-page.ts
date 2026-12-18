@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyIcon, rubyColumns2, rubyLayoutGrid, rubyLayoutList, rubyTable } from '@reazndev/ruby-ui/icons';
+import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { pickOptions } from '../pixel-shared/pixel-shared';
@@ -10,7 +11,7 @@ import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-segmented-page',
-  imports: [SC_KIT, RubySegmented, RubyToggle, RubySwitch, RubySelect, RubyIcon, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RubyScrollFade, RubySegmented, RubyToggle, RubySwitch, RubySelect, RubyIcon, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Segmented control" lede="The thumb slides to the selected option.">
@@ -44,11 +45,13 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Five options">
         <ng-container *rubyLazy>
-          <ruby-segmented value="1" aria-label="Options">
-            @for (o of options; track o) {
-              <button [rubyToggle]="o">Option {{ o }}</button>
-            }
-          </ruby-segmented>
+          <div class="choices" rubyScrollFade>
+            <ruby-segmented value="1" aria-label="Options">
+              @for (o of options; track o) {
+                <button [rubyToggle]="o">Option {{ o }}</button>
+              }
+            </ruby-segmented>
+          </div>
         </ng-container>
       </sc-section>
 
@@ -101,6 +104,17 @@ import { ScReadout } from '../choice-shared/readout';
         </ng-container>
       </sc-section>
     </sc-page>
+  `,
+  styles: `
+    .choices {
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-padding-inline: 4px;
+      padding: 4px;
+      margin: -4px;
+    }
+    .choices ruby-segmented { min-width: max-content; }
   `,
   styleUrls: ['../choice-shared/choice.scss'],
 })

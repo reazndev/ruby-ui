@@ -45,8 +45,8 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-logo-strip` (RubyLogoStrip) | `logos: readonly RubyLogo[] = required`<br>`speed: number = 32` |
-| `ruby-quotes` (RubyQuotes) | `quotes: readonly RubyQuote[] = required`<br>`equalHeight: boolean = false`<br>`speed: number = 24` |
+| `ruby-logo-strip` (RubyLogoStrip) | `logos: readonly RubyLogo[] = required`<br>`speed: number = 32`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
+| `ruby-quotes` (RubyQuotes) | `quotes: readonly RubyQuote[] = required`<br>`equalHeight: boolean = false`<br>`speed: number = 24`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 <!-- api:end -->
 
 - `RubyLogo` always shows the company name (`label`). Pass an SVG path string (`path`) for a custom
@@ -66,6 +66,11 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
   at the bottom. By default, each card sizes to its own content.
 
 ## Patterns
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+```
 
 ```html
 <!-- Logo strip beside its label, with a quiet link -->

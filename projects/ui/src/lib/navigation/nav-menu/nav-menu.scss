@@ -23,6 +23,7 @@
   position: relative;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   padding: 4px;
 }

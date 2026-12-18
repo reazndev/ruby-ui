@@ -44,6 +44,12 @@
 :host([data-status='neutral']) .glyph { color: var(--fg-3); }
 :host([data-status='loading']) .glyph { color: var(--fg-2); }
 
+.detail {
+  display: block;
+  font-weight: 400;
+  color: var(--fg-2);
+}
+
 .text {
   flex: 1;
   min-width: 0;

@@ -24,8 +24,9 @@ enter one after another.
 ## Quick start
 
 ```ts
+import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
 import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
-// imports: [RubyInViewImports]
+// imports: [RubyInViewImports, RubyShape, RubyLayer]
 ```
 
 ```html
@@ -90,6 +91,8 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
 - At Instant nothing is hidden.
 
 ## Gotchas
+
+Removing the directive cancels its entry animations, including any still waiting for the element to scroll into view.
 
 - The animation starts as soon as the element touches the viewport, even on a page too short to scroll.
 

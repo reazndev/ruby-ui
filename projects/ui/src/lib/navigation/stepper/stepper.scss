@@ -67,7 +67,7 @@
   align-items: center;
   gap: 8px;
 }
-.ruby-steps-next { margin-left: auto; }
+.ruby-steps-next { margin-inline-start: auto; }
 
 // Back comes and goes on its own; it only appears moving forward and only leaves moving back,
 // so it arrives from and leaves towards the right, with the content.

@@ -42,7 +42,7 @@ projects: RubyProject[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` |
+| `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 <!-- api:end -->
 
 `RubyProject` fields: `title`, `meta` (one short line: role and year), `cover` (image URL), `tags`,
@@ -63,6 +63,11 @@ projects: RubyProject[] = [
 - `linkLabel`: text of the link button in the dialog.
 
 ## Patterns
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+```
 
 ```html
 <!-- Index of work, no filters, custom link label -->

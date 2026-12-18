@@ -47,6 +47,15 @@ tokens.
 
 ## Patterns
 
+```ts
+import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
+import { RubyIcon, rubySparkles } from '@reazndev/ruby-ui/icons';
+// imports: [RubyShape, RubyLayer, RubyIcon]
+
+// In the component
+protected readonly rubySparkles = rubySparkles;
+```
+
 ```html
 <!-- Status line: the icon sits outside the shimmering span -->
 <span class="status"><ruby-icon [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>

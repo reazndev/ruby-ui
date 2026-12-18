@@ -29,6 +29,9 @@ import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { RubyIcon, rubyCopy } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyMenuImports, RubyIcon, RubyKbd]
+// in the class
+protected readonly copy = rubyCopy;
+protected grid = false;
 ```
 
 ```html
@@ -48,7 +51,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyContextMenuTrigger]` as rubyContextMenuTrigger (RubyContextMenuTrigger) | `(rubyContextMenuTriggerOpenChange): boolean`<br>from primitive: rubyContextMenuTrigger, rubyContextMenuTriggerDisabled, rubyContextMenuTriggerContext, rubyContextMenuTriggerContainer, rubyContextMenuTriggerOffset, rubyContextMenuTriggerFlip, rubyContextMenuTriggerShift |
+| `[rubyContextMenuTrigger]` as rubyContextMenuTrigger (RubyContextMenuTrigger) | `(rubyContextMenuTriggerOpenChange): boolean`<br>from primitive: rubyContextMenuTrigger, rubyContextMenuTriggerDisabled, rubyContextMenuTriggerContext, rubyContextMenuTriggerContainer, rubyContextMenuTriggerOffset, rubyContextMenuTriggerFlip, rubyContextMenuTriggerShift, rubyContextMenuTriggerScrollBehavior |
 | `ruby-context-menu` (RubyContextMenu) | – |
 <!-- api:end -->
 
@@ -103,3 +106,5 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
   `provideRuby({ overlays: { scrollBehavior } })` for the whole app.
 - Right-click replaces the browser's menu for everything under the trigger. Don't attach it to text
   inputs or to areas where the browser menu is needed.
+
+- `rubyContextMenuTriggerScrollBehavior` controls what happens when the page scrolls.

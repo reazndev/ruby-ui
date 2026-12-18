@@ -50,7 +50,7 @@ readonly group = new FormGroup({
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-form-field` (RubyFormField) | – |
+| `ruby-form-field` (RubyFormField) | `orientation: 'vertical' \| 'horizontal' = 'vertical'` |
 | `[rubyLabel]` (RubyLabel) | from primitive: id |
 | `[rubyDescription]` (RubyDescription) | from primitive: id |
 | `[rubyError]` (RubyError) | from primitive: id, rubyError |
@@ -71,6 +71,45 @@ Several `rubyError` lines can sit in one field; each shows only for its own vali
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+```
+
+### Validation and error summaries
+
+Set `orientation="horizontal"` for a settings row with the label beside the control.
+The host exposes `data-invalid` and `data-disabled` for styling. Angular's required validator
+sets `aria-required`. State the convention above the form and mark exceptions in the label,
+for example "Website (optional)". Use `Validators.requiredTrue` for a mandatory checkbox.
+
+To display a server error, leave `<p rubyError="server"></p>` empty inside the field.
+Pass a user-facing string in `message`. The field renders plain text, and any content you
+write inside the paragraph takes priority.
+
+```ts
+showEmailError(message: string) {
+  const email = this.group.controls.email;
+  email.setErrors({ ...email.errors, server: { message } });
+  email.markAsTouched();
+}
+```
+
+An error summary can link to the input's `id`. On a number field or combobox, assign
+`id="quantity"` to the component and call `focus()` on its template reference from the
+summary button. The component forwards the ID and focus to the editable input.
+
+For signal forms use `null` for empty selections and dates in the model. A property typed
+with `undefined` can make its field optional.
+
+### Wrap a control
+
+Import `RubyFormControl` and `provideValueAccessor` from `@reazndev/ruby-ui/choice`.
+Extend `RubyFormControl<T>`, set `protected readonly control = this.value` for your
+`value = model<T>(initial)`, and set `protected readonly empty` to the reset value.
+Register `providers: [provideValueAccessor(() => MyControl)]`. Bind `isDisabled()` on the
+interactive element and call `this.commit(value)` for user edits. The base reports touch on blur.
+
 ```html
 <!-- Errors show after the user has touched the form, so submit marks every field touched -->
 <form [formGroup]="group" (ngSubmit)="group.markAllAsTouched()">
@@ -80,7 +119,7 @@ Several `rubyError` lines can sit in one field; each shows only for its own vali
     <p rubyError="required">Enter your email.</p>
     <p rubyError="email">Enter a valid email address.</p>
   </ruby-form-field>
-  <button type="submit">Continue</button>
+  <button rubyButton type="submit">Continue</button>
 </form>
 ```
 
@@ -132,7 +171,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 - ng-primitives sets the ids, `for`, `aria-labelledby` and `aria-describedby`; nothing to add.
 - The control references each error in `aria-describedby` only while it shows. Errors appear after touch or editing.
-- The message area is `aria-live="polite"`, so a new error is announced.
+- Errors describe their fields on focus. Submitting a form does not queue a separate live announcement for every error.
 - The message area animates its height. An error drops in from the field above with a short blur,
   and the help text or error it replaces fades out in place.
 
@@ -152,3 +191,11 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   message until the user leaves a field or submits (use `markAllAsTouched()` on submit).
 - Help text is hidden while an error shows; a field never shows both.
 - Keep the label, control, help and errors inside the same `ruby-form-field`, or the links are lost.
+
+## Custom value controls
+
+`RubyFormControl<T>` from `@reazndev/ruby-ui/choice` is the base class for Ruby
+value controls. It connects a model to Angular's ControlValueAccessor, combines
+the form's disabled state with the input and reports focus leaving the control.
+Use `commit()` for user changes so the form receives them. A programmatic
+`writeValue()` must update the model without reporting another user change.

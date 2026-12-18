@@ -50,6 +50,12 @@ import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 
 ## Patterns
 
+```ts
+import { RubyShape, RubyInteractive } from '@reazndev/ruby-ui';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+// imports: [RubyShape, RubyInteractive, RubyTooltipTrigger]
+```
+
 ```html
 <!-- Beside a full-width field in a sidebar footer: the field grows, the toggle keeps its size -->
 <div class="row">

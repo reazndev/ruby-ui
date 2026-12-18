@@ -256,6 +256,10 @@
   }
 }
 
+:root[data-ruby-reduce-transparency] .ruby-pblur-layer {
+  backdrop-filter: none !important;
+  background: var(--page);
+}
 .ruby-pblur-layer {
   position: absolute;
   inset: 0;

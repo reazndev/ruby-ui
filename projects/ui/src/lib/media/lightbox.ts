@@ -63,6 +63,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 })
 export class RubyLightbox {
   /** The full-size source; empty uses the thumbnail's. */
+  readonly referrerPolicy = input<ReferrerPolicy>('', { alias: 'rubyLightboxReferrerPolicy' });
+  readonly crossOrigin = input<'anonymous' | 'use-credentials' | undefined>(undefined, { alias: 'rubyLightboxCrossOrigin' });
   readonly src = input<string>('', { alias: 'rubyLightbox' });
 
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
@@ -131,6 +133,8 @@ host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
       <img
         #img
         class="ruby-lightbox-img"
+        [attr.referrerpolicy]="current().referrerPolicy() || current().image()?.referrerPolicy || null"
+        [attr.crossorigin]="current().crossOrigin() ?? current().image()?.crossOrigin ?? null"
         [src]="current().fullSrc()"
         [alt]="alt()"
         draggable="false" />

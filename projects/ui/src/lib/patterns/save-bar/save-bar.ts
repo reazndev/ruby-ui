@@ -43,7 +43,11 @@ const ARM_MS = 4000;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './save-bar.scss',
-  host: { class: 'ruby-save-bar' },
+  host: {
+    class: 'ruby-save-bar',
+    tabindex: '-1',
+    '(focusin)': 'rememberFocus($event)',
+  },
   // The bar stays mounted and moves by transition, so a quick undo turns it around mid-flight.
   template: `
     <div
@@ -68,7 +72,7 @@ const ARM_MS = 4000;
         rubyButton
         variant="primary"
         [loading]="saving()"
-        (click)="save.emit()">{{ labels.save }}</button>
+        (click)="saveNow()">{{ labels.save }}</button>
     </div>
   `,
 })
@@ -87,12 +91,19 @@ export class RubySaveBar {
   private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
   private readonly injector = inject(Injector);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private returnTo?: HTMLElement;
+  private outcome?: string;
   private disarm: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     const hotkeys = inject(RubyHotkeys);
     effect((onCleanup) => {
-      if (!this.dirty()) return;
+      if (!this.dirty()) {
+        if (this.outcome) void this.announcer.polite(this.outcome);
+        this.outcome = undefined;
+        return;
+      }
       untracked(() => this.announcer.polite(this.note()));
       afterNextRender(
         () => {
@@ -101,7 +112,7 @@ export class RubySaveBar {
         },
         { injector: this.injector },
       );
-      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.save.emit(), { label: this.labels.saveChanges });
+      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.saveNow(), { label: this.labels.saveChanges });
       const offDiscard = hotkeys.bind('esc', () => this.escape(), { label: this.labels.discardChanges });
       onCleanup(() => {
         offSave();
@@ -112,7 +123,25 @@ export class RubySaveBar {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.disarm));
   }
 
+  protected rememberFocus(event: FocusEvent): void {
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && !this.host.contains(from)) this.returnTo = from;
+  }
+
+  private prepare(outcome: string): void {
+    this.outcome = outcome;
+    if (!this.host.contains(this.host.ownerDocument.activeElement)) return;
+    const target = this.returnTo?.isConnected ? this.returnTo : this.host;
+    target.focus({ preventScroll: true });
+  }
+
+  protected saveNow(): void {
+    this.prepare(this.labels.changesSaved);
+    this.save.emit();
+  }
+
   protected discardNow(): void {
+    this.prepare(this.labels.changesDiscarded);
     this.setArmed(false);
     this.discard.emit();
   }

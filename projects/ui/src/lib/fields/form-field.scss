@@ -3,14 +3,28 @@
 // Public knobs (docs/restyling.md): --ruby-form-field-gap, -label-font-size, -message-font-size.
 .ruby-form-field {
   display: grid;
-  gap: var(--ruby-form-field-gap, 6px);
+  --field-gap: var(--ruby-form-field-gap, 6px);
+  column-gap: var(--field-gap);
+
+  > .ruby-label { margin-block-end: var(--field-gap); }
+  > :is(.ruby-tag-input, .ruby-combobox, .ruby-multi-select, .ruby-date-picker, .ruby-autocomplete) { width: 100%; }
+  > .ruby-date-picker {
+    display: grid;
+    > button { width: 100%; }
+  }
+  &[data-orientation='horizontal']:has(> .ruby-label) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    > .ruby-label { margin-block-end: 0; }
+    > .ruby-form-field-messages { grid-column: 2; }
+  }
   min-width: 0;
 }
 
 .ruby-label {
   justify-self: start;
   color: var(--fg-2);
-  font: 500 var(--ruby-form-field-label-font-size, 13px)/1.3 var(--font);
+  font: 500 var(--ruby-form-field-label-font-size, 0.8125rem)/1.3 var(--font);
   cursor: default;
 
   &[data-disabled] { opacity: var(--disabled-opacity); }
@@ -24,8 +38,8 @@
 
 .ruby-description,
 .ruby-error {
-  margin: 0;
-  font: 400 var(--ruby-form-field-message-font-size, 12px)/1.4 var(--font);
+  margin: var(--field-gap) 0 0;
+  font: 400 var(--ruby-form-field-message-font-size, 0.75rem)/1.4 var(--font);
   transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
 }
 

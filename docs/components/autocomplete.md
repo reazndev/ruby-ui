@@ -91,3 +91,7 @@ The list closes when nothing matches. Set `emptyText` to show a message instead.
 Set it on one element, a container or `:root`. The field takes the [field](field.md) variables,
 and the suggestion rows the [option list](option-list.md#restyling) variables. See
 [Restyling](../restyling.md).
+
+## Gotchas
+
+- Use a unique value per suggestion. A user can keep text outside the options. Use a [combobox](combobox.md) when the result must come from the list.

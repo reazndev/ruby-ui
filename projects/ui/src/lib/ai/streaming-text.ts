@@ -4,7 +4,7 @@ import { RubyMotion } from '../foundations/motion/motion';
 import { RubyAnnouncer } from '../services/announcer';
 import { RubyCodeBlock } from '../data/code-block';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { parseAnswer } from './markdown';
+import { RubySegment, answerParser } from './markdown';
 import { injectRubyLabels } from '../services/labels';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
@@ -22,6 +22,24 @@ interface Reveal {
 }
 const AT_ONCE: Reveal = { look: '', delay: 0 };
 
+// Completed chunks keep their input reference, so Angular only checks the growing tail.
+@Component({
+  selector: 'span[rubyStreamSegment]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: ':host { display: contents; }',
+  template: `
+    @switch (segment().style) {
+          @case ('code') {<code class="ruby-stream-code">@for (w of segment().words; track w.i) {<span class="ruby-w {{ reveal()(w.i).look }}" [style.animation-delay.ms]="reveal()(w.i).delay">{{ w.text }}</span>{{ w.space }}}</code>}
+          @case ('strong') {<strong>@for (w of segment().words; track w.i) {<span class="ruby-w {{ reveal()(w.i).look }}" [style.animation-delay.ms]="reveal()(w.i).delay">{{ w.text }}</span>{{ w.space }}}</strong>}
+          @default {@for (w of segment().words; track w.i) {<span class="ruby-w {{ reveal()(w.i).look }}" [style.animation-delay.ms]="reveal()(w.i).delay">{{ w.text }}</span>{{ w.space }}}}
+        }
+  `,
+})
+class StreamSegment {
+  readonly segment = input.required<RubySegment>();
+  readonly reveal = input.required<(index: number) => Reveal>();
+}
+
 /**
  * Text that grows as tokens arrive and reveals each new word from a soft blur, word by word. Words
  * already on screen keep their DOM nodes, so nothing re-renders, jumps or restarts. Understands
@@ -33,7 +51,7 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
  */
 @Component({
   selector: 'ruby-streaming-text',
-  imports: [NgTemplateOutlet, RubyCodeBlock, RubyAutoSkeleton],
+  imports: [NgTemplateOutlet, RubyCodeBlock, RubyAutoSkeleton, StreamSegment],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -43,11 +61,7 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
   },
   template: `
     <ng-template #line let-segments>
-      @for (s of segments; track $index) {<ng-container>{{ s.lead }}</ng-container>@switch (s.style) {
-          @case ('code') {<code class="ruby-stream-code">@for (w of s.words; track w.i) {<span class="ruby-w {{ reveal(w.i).look }}" [style.animation-delay.ms]="reveal(w.i).delay">{{ w.text }}</span>{{ w.space }}}</code>}
-          @case ('strong') {<strong>@for (w of s.words; track w.i) {<span class="ruby-w {{ reveal(w.i).look }}" [style.animation-delay.ms]="reveal(w.i).delay">{{ w.text }}</span>{{ w.space }}}</strong>}
-          @default {@for (w of s.words; track w.i) {<span class="ruby-w {{ reveal(w.i).look }}" [style.animation-delay.ms]="reveal(w.i).delay">{{ w.text }}</span>{{ w.space }}}}
-        }}
+      @for (s of segments; track $index) {<ng-container>{{ s.lead }}</ng-container><span rubyStreamSegment [segment]="s" [reveal]="reveal"></span>}
     </ng-template>
     @if (waiting()) {
       <p class="ruby-stream-wait" [rubySkeleton]="true">{{ sample }}</p>
@@ -138,6 +152,7 @@ export class RubyStreamingText {
   private reveals: Reveal[] = [];
   /** The time the next new word may start, so each burst flows in word by word. */
   private clock = 0;
+  private readonly parse = answerParser();
   private parsed = '';
 
   constructor() {
@@ -159,14 +174,14 @@ export class RubyStreamingText {
     // A new answer (not a continuation) starts the reveal from scratch.
     if (!text.startsWith(this.parsed)) this.reveals = [];
     this.parsed = text;
-    return parseAnswer(text);
+    return this.parse(text);
   });
 
   /**
    * How word `i` appears, fixed the first time the word renders. Read in the template so it is
    * decided in the same pass that creates the word's node.
    */
-  protected reveal(i: number): Reveal {
+  protected readonly reveal = (i: number): Reveal => {
     const known = this.reveals[i];
     if (known) return known;
     if (!this.streaming() || this.motion.instant()) return (this.reveals[i] = AT_ONCE);
@@ -175,5 +190,5 @@ export class RubyStreamingText {
     const next = this.clock + this.motion.ms(WORD_STEP);
     this.clock = Math.max(now, Math.min(next, latest));
     return (this.reveals[i] = { look: next > latest ? 'ruby-w-fade' : 'ruby-w-in', delay: Math.round(this.clock - now) });
-  }
+  };
 }

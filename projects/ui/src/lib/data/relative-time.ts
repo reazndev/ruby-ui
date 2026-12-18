@@ -14,12 +14,18 @@ const UNITS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
   ['second', 1],
 ];
 
+const formatters = new Map<string, Intl.RelativeTimeFormat>();
+
 /** "2h ago", "yesterday", "in 3 days": the largest unit that fits, rounded. */
 export function relativeTime(value: RubyTimeInput, now = Date.now(), style: RubyRelativeStyle = 'narrow', locale = 'en'): string {
   const seconds = (new Date(value).getTime() - now) / 1000;
+  if (!Number.isFinite(seconds)) return '';
   const [unit, size] = UNITS.find(([, s]) => Math.abs(seconds) >= s) ?? UNITS[UNITS.length - 1];
   const amount = Math.abs(seconds) < 45 ? 0 : Math.round(seconds / size);
-  return new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' }).format(amount, unit);
+  const key = locale + ':' + style;
+  let formatter = formatters.get(key);
+  if (!formatter) formatters.set(key, (formatter = new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' })));
+  return formatter.format(amount, unit);
 }
 
 /** Values closer to now than this keep ticking; older ones change too slowly to need it. */

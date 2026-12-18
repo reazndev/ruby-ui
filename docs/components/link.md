@@ -42,7 +42,7 @@ import { RubyLink } from '@reazndev/ruby-ui/actions';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `a[rubyLink]` | `external: boolean = false` |
+| `a[rubyLink]` | `target: string \| null = null`<br>`rel: string \| null = null`<br>`external: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -93,3 +93,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Without `href` the element is not a link and cannot take focus.
 - The underline sits on the text only, so the external arrow is not underlined.
 - Font size and line height come from the parent. Set them on the parent, not on the link.
+
+- Without `external`, the link keeps the `target` and `rel` values you supply.

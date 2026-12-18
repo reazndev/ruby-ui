@@ -1,0 +1,73 @@
+# Maintaining Ruby UI
+
+| Doc | What it covers |
+| --- | --- |
+| [components-v1.md](components-v1.md) | The v1 component inventory with status, showcase routes, bases, references, priorities and build order. |
+| [api.md](api.md) | Selectors, inputs, models and outputs of every component, with the values and default of each option. |
+| [changelog.md](changelog.md) | Commit trailers that feed the showcase changelog, and how to rebuild it. |
+| [icons.md](icons.md) | The icon set: format, morphing and how to add an icon. |
+| [references.md](references.md) | Everything collected as inspiration, with licenses. |
+| [decisions.md](decisions.md) | Decisions made so far and the open questions. |
+| [picks.md](picks.md) | The record of which versions the user kept on 2026-11-20 (applied). |
+
+Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
+[consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md).
+
+Records of the user-testing night of 2026-12-17, in [research/night-2026-12-17](research/night-2026-12-17):
+[user-testing.md](research/night-2026-12-17/user-testing.md),
+[showcase-qa.md](research/night-2026-12-17/showcase-qa.md),
+[security-and-usage-review.md](research/night-2026-12-17/security-and-usage-review.md),
+[shadcn-comparison.md](research/night-2026-12-17/shadcn-comparison.md) and
+[docs-audit.md](research/night-2026-12-17/docs-audit.md).
+
+The central configuration plan, [plans/central-config.md](plans/central-config.md), is approved
+and built; [configuration.md](configuration.md) is the guide.
+
+Each demo keeps its route in `projects/showcase/src/app/pages/registry.ts`. List related paths
+in the main page's `variants` array, in switcher order. The first page determines the collection.
+
+## Where things stand
+
+The picks in `picks.md` are applied: every component has its chosen version, and where several
+were kept they are named options with a default. Run `npm start` and open
+http://localhost:4200 to browse the live examples.
+
+After editing a showcase example or a component API, run `npm run docs:check`. It rebuilds
+`projects/showcase/public/component-docs.json` and compiles each template and TypeScript pair
+with Angular. Commit the updated JSON with the change. The Pages build also regenerates it.
+
+Keep short templates in `tools/api-docs/usage.mjs`. The generator reads grouped
+imports from exported `Ruby…Imports` arrays. It derives the TypeScript from each template
+and checks both the short and complete versions with Angular.
+
+The showcase reads examples from `sc-section` and `sc-versions` in each page template. Use a
+unique title for each section after the first. The guide's `showcase` and `classes` fields
+select which components appear in the API reference.
+
+`api.md` is generated from the `input()`, `model()` and `output()` declarations. After changing
+inputs, run `node tools/api-docs/extract.cjs && node tools/api-docs/gen.cjs`. The same
+run refreshes the API block of every guide in `components/`, creates a skeleton for a new spec row
+and rebuilds `components/README.md` from the guides' frontmatter.
+
+Run `node tools/api-docs/component-paths.cjs` after adding or renaming a public
+component, import group or icon. Commit the generated entry points and the package
+manifest. The packed consumer check verifies both the runtime and type files.
+
+History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
+directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at
+https://claude.ai/artifact/PDoz7TD9XFhgpc9cigMCNK. The repo docs here are now the source of truth.
+
+## Release permissions
+
+Protect the GitHub environment named `npm` with required reviewers and a release
+tag rule. Configure the npm trusted publisher for this repository, the
+`publish.yml` workflow and the same environment. A release or manual run must
+use a tag matching the package version, with or without a leading `v`.
+The build job tests and packs the library. Only the publish job can request
+an identity token. It downloads the tarball without checking out the repository.
+
+## Overlay review
+
+For each new wrapper, compare its public API with the ng-primitives directive.
+List each input and output in the guide as forwarded, configured app-wide or
+fixed. Explain any fixed value that protects placement, motion or focus behavior.

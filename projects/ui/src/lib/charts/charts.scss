@@ -311,7 +311,6 @@ ruby-donut-chart {
 .ruby-chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2px;
   margin-inline-start: -10px;
 }
 .ruby-chart-legend-item {
@@ -360,9 +359,10 @@ ruby-donut-chart {
 [data-legend='side'] .ruby-chart-legend {
   order: 2;
   flex: 1 1 120px;
+  min-width: 0;
   flex-direction: column;
   align-items: stretch;
-  max-width: 240px;
+  max-width: min(100%, 240px);
   margin: 0;
 
   .ruby-chart-legend-item {

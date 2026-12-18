@@ -46,18 +46,21 @@ requests = [120, 180, 150, 210, 190];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-line-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
+| `ruby-line-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`tickFormat: (value: number) => string = –`<br>`tipFormat: (value: number) => string = –` |
 <!-- api:end -->
 
 ## Options
+
+Each series needs a unique `name` because the legend tracks visibility by name. Use `legend="none"` to hide it. Supply `tickFormat` and `tipFormat` functions to format axis and tooltip numbers separately. For a custom tooltip, import `RubyChartTip` from `@reazndev/ruby-ui/charts` and project `<ng-template rubyChartTip let-tip>{{ tip.title }}</ng-template>`. The context includes `tip.rows`. See [legend and tooltip templates](chart-frame.md#customize-legend-labels-and-tooltip-content) for both examples.
 
 - `labels` (required): `string | number | Date` values. Dates make a time axis, spaced by time and
   morphing when the range changes. Strings and numbers are evenly spaced categories.
 - `series` (required): `{ name, values, slot? }` objects. Colors follow the position unless you set
   `slot` (1–8). Set `slot` when series can be hidden, so each keeps its color.
 - `mini`: sparkline size, 120 × 32 px by default. No axes, legend or grid.
-- `format`: an `Intl.NumberFormatOptions` for axis, tooltip and table, for example
-  `{ notation: 'compact', maximumFractionDigits: 1 }`.
+- `format` sets `Intl.NumberFormatOptions` for the axis, tooltip and table. For example,
+  `{ notation: 'compact', maximumFractionDigits: 1 }` shows 4700 as 4.7K in English.
+  Without it the axis chooses its own precision. A `tickFormat` or `tipFormat` callback takes priority on that surface.
 - `state`: `ready`, `loading`, `empty` or `error` (see [chart-frame](chart-frame.md)).
 - `active` (two-way): index of the point under the pointer or focus.
 - `aria-label`: the name of the chart.
@@ -104,7 +107,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- Missing values read as zero. Pad the `values` array yourself if a gap should show as a gap.
+- Use `null` for a gap. Missing or nonfinite values also break the line.
 - The chart is empty when `labels` is empty or every series is empty, whatever `state` says.
 - The last visible series cannot be hidden from the legend.
 - The legend does not appear in `mini`, and neither do axes.

@@ -26,7 +26,10 @@ export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
       @if (icon(); as symbol) {
         <ruby-icon class="icon" [icon]="symbol" [badge]="variant() !== 'well'" />
       }
-      <p class="text">{{ text() }}</p>
+      <p class="text">
+        {{ heading() ?? text() }}
+        @if (description(); as detail) { <span class="detail">{{ detail }}</span> }
+      </p>
       <span class="action"><ng-content /></span>
     </div>
   `,
@@ -35,6 +38,8 @@ export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
 })
 export class RubyEmptyState {
   readonly icon = input<RubyIconData>();
-  readonly text = input.required<string>();
+  readonly text = input('');
+  readonly heading = input<string>();
+  readonly description = input<string>();
   readonly variant = input<RubyEmptyStateVariant>('well');
 }

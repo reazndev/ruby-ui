@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { bounds, finite } from '../charts/scale';
 import { lineMarks } from '../charts/paths';
 
 // The drawing box: 100 × 32 units, with room for the stroke at the top and bottom.
@@ -21,7 +22,7 @@ let uid = 0;
   selector: 'ruby-sparkline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ruby-sparkline', role: 'img' },
+  host: { class: 'ruby-sparkline', role: 'img', '[attr.data-tone]': 'tone()' },
   template: `
     <svg
       [attr.viewBox]="'0 0 ' + w + ' ' + h"
@@ -53,7 +54,8 @@ let uid = 0;
   styleUrl: './sparkline.scss',
 })
 export class RubySparkline {
-  readonly values = input.required<readonly number[]>();
+  readonly values = input.required<readonly (number | null)[]>();
+  readonly tone = input<'accent' | 'neutral'>('accent');
 
   protected readonly w = W;
   protected readonly h = H;
@@ -61,9 +63,9 @@ export class RubySparkline {
 
   private readonly points = computed(() => {
     const v = this.values();
-    const min = Math.min(...v);
-    const span = Math.max(...v) - min || 1;
-    return v.map((n, i) => [v.length > 1 ? (i / (v.length - 1)) * W : W / 2, H - PAD - ((n - min) / span) * (H - 2 * PAD)] as const);
+    const [min, max] = bounds(v);
+    const span = max - min || 1;
+    return v.map((n, i) => [v.length > 1 ? (i / (v.length - 1)) * W : W / 2, finite(n) ? H - PAD - ((n - min) / span) * (H - 2 * PAD) : NaN] as const);
   });
 
   protected readonly marks = computed(() => lineMarks(this.points(), H));

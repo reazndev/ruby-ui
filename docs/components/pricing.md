@@ -25,6 +25,7 @@ value when the period changes, and one tier can carry a badge cut into its top e
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyPricingImports]
 
@@ -49,7 +50,7 @@ period = signal<RubyPricingPeriod>('month');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier` |
+| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 | `ruby-price-tier` (RubyPriceTierCard) | `tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`(choose): void` |
 <!-- api:end -->
 
@@ -68,6 +69,11 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 - `(choose)` on `ruby-pricing` emits the tier; on `ruby-price-tier` it emits with no payload.
 
 ## Patterns
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+```
 
 ```html
 <!-- Standalone tier row without the section frame -->

@@ -24,6 +24,7 @@ types, and can offer known tags as suggestions.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyTagInput } from '@reazndev/ruby-ui/extras';
 // imports: [RubyTagInput]
 protected readonly tags = signal(['design', 'motion']);
@@ -119,6 +120,8 @@ Set them on one element, a container or `:root`. The text inside reads the [Fiel
 variables. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Pasting a list commits all new tags in one update. A single announcement gives the count. Override `tagsAdded` with `provideRubyLabels` to translate it.
 
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
   value of `null` clears it to an empty list.

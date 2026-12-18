@@ -6,6 +6,7 @@ export interface ShowcasePage {
   /** URL path, kebab-case, unique. */
   path: string;
   title: string;
+  hidden?: boolean;
   aliases?: string[];
   /** Other demos that share this catalog entry, in switcher order. */
   variants?: string[];
@@ -27,17 +28,17 @@ export const PAGE_GROUPS = [
   'Navigation',
   'Disclosure and lists',
   'Data display',
+  'Charts',
   'Layout',
   'Feedback',
-  'Pixel effects',
   'Media',
   'AI',
-  'Effects',
   'Patterns',
+  'Effects',
+  'Pixel effects',
   'Experimental',
   'Showpieces',
   'Blocks',
-  'Charts',
 ] as const;
 
 /**
@@ -47,7 +48,7 @@ export const PAGE_GROUPS = [
  */
 export const PAGES: ShowcasePage[] = [
   { path: '', title: 'Home', group: 'Start', load: () => import('./home/home-page').then((m) => m.HomePage) },
-  { path: 'installation', title: 'Installation', group: 'Start', load: () => import('./installation/installation-page').then((m) => m.InstallationPage) },
+  { path: 'installation', aliases: ['shadcn'], title: 'Installation', group: 'Start', load: () => import('./installation/installation-page').then((m) => m.InstallationPage) },
   { path: 'changelog', title: 'Changelog', group: 'Start', load: () => import('./changelog/changelog-page').then((m) => m.ChangelogPage) },
   { path: 'colors', title: 'Colors', group: 'Foundations', load: () => import('./colors/colors-page').then((m) => m.ColorsPage) },
   { path: 'layers', title: 'Layers', group: 'Foundations', load: () => import('./layers/layers-page').then((m) => m.LayersPage) },
@@ -91,7 +92,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'toggle-button', title: 'Toggle button', group: 'Actions', load: () => import('./act-toggle-button/act-toggle-button-page').then((m) => m.ActToggleButtonPage) },
   { path: 'copy-button', title: 'Copy button', group: 'Actions', load: () => import('./act-copy-button/act-copy-button-page').then((m) => m.ActCopyButtonPage) },
   { path: 'link', title: 'Link', group: 'Actions', load: () => import('./act-link/act-link-page').then((m) => m.ActLinkPage) },
-  { path: 'toast', title: 'Toast', group: 'Feedback', load: () => import('./fb-toast/fb-toast-page').then((m) => m.FbToastPage) },
+  { path: 'toast', aliases: ['Sonner'], title: 'Toast', group: 'Feedback', load: () => import('./fb-toast/fb-toast-page').then((m) => m.FbToastPage) },
   { path: 'spinner', title: 'Spinner', group: 'Feedback', load: () => import('./fb-spinner/fb-spinner-page').then((m) => m.FbSpinnerPage) },
   { path: 'banner', title: 'Banner', group: 'Feedback', load: () => import('./fb-banner/fb-banner-page').then((m) => m.FbBannerPage) },
   { path: 'inline-alert', variants: ['banner'], title: 'Inline alert', group: 'Feedback', load: () => import('./fb-alert/fb-alert-page').then((m) => m.FbAlertPage) },
@@ -109,7 +110,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'drawer', title: 'Drawer', group: 'Overlays', load: () => import('./ovl-drawer/ovl-drawer-page').then((m) => m.OvlDrawerPage) },
   { path: 'hover-card', title: 'Hover card', group: 'Overlays', load: () => import('./ovl-hover-card/ovl-hover-card-page').then((m) => m.OvlHoverCardPage) },
   { path: 'sidebar', title: 'Sidebar', group: 'Navigation', load: () => import('./nav-sidebar/nav-sidebar-page').then((m) => m.NavSidebarPage) },
-  { path: 'gallery', title: 'Expand gallery', group: 'Experimental', load: () => import('./sig-gallery/sig-gallery-page').then((m) => m.SigGalleryPage) },
+  { path: 'gallery', variants: ['hover-expand-gallery'], title: 'Expand gallery', group: 'Experimental', load: () => import('./sig-gallery/sig-gallery-page').then((m) => m.SigGalleryPage) },
   { path: 'form-field', variants: ['fieldset'], title: 'Form field', group: 'Form controls', load: () => import('./field-form-field/field-form-field-page').then((m) => m.FieldFormFieldPage) },
   { path: 'input', variants: ['textarea', 'search-field', 'password-field', 'autocomplete'], title: 'Text input', group: 'Form controls', load: () => import('./field-input/field-input-page').then((m) => m.FieldInputPage) },
   { path: 'textarea', title: 'Textarea', group: 'Form controls', load: () => import('./field-textarea/field-textarea-page').then((m) => m.FieldTextareaPage) },
@@ -182,8 +183,8 @@ export const PAGES: ShowcasePage[] = [
   { path: 'services', title: 'Services', group: 'Foundations', load: () => import('./ext-services/ext-services-page').then((m) => m.ExtServicesPage) },
   { path: 'tag-input', title: 'Tag input', group: 'Form controls', load: () => import('./ext-tag-input/ext-tag-input-page').then((m) => m.ExtTagInputPage) },
   { path: 'split-pane', title: 'Split pane', group: 'Layout', load: () => import('./ext-split-pane/ext-split-pane-page').then((m) => m.ExtSplitPanePage) },
-  { path: 'cursor', title: 'Cursor', group: 'Experimental', load: () => import('./show2-cursor/show2-cursor-page').then((m) => m.Show2CursorPage) },
-  { path: 'preloaders', title: 'Preloaders', group: 'Experimental', load: () => import('./show2-preloaders/show2-preloaders-page').then((m) => m.Show2PreloadersPage) },
+  { path: 'cursor', hidden: true, title: 'Cursor', group: 'Experimental', load: () => import('./show2-cursor/show2-cursor-page').then((m) => m.Show2CursorPage) },
+  { path: 'preloaders', hidden: true, title: 'Preloaders', group: 'Experimental', load: () => import('./show2-preloaders/show2-preloaders-page').then((m) => m.Show2PreloadersPage) },
   { path: 'dock', title: 'Dock', group: 'Experimental', load: () => import('./show-dock/show-dock-page').then((m) => m.ShowDockPage) },
   { path: 'morphing-popover', variants: ['morphing-dialog'], title: 'Morphing popover', familyTitle: 'Morphing overlays', group: 'Experimental', load: () => import('./show-morph-popover/show-morph-popover-page').then((m) => m.ShowMorphPopoverPage) },
   { path: 'morphing-dialog', title: 'Morphing dialog', group: 'Experimental', load: () => import('./show-morph-dialog/show-morph-dialog-page').then((m) => m.ShowMorphDialogPage) },

@@ -58,6 +58,15 @@ import { RubyAscii } from '@reazndev/ruby-ui/pixel';
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports]
+
+// In the component
+protected readonly replayIcon = rubyRotateCcw;
+```
+
 ```html
 <!-- One ink color, no pointer ripple, scramble in on view -->
 <figure rubyAscii trigger="view" color="--fg" cell="10" [pointer]="false" #ascii="rubyAscii" class="fill">

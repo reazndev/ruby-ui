@@ -1,240 +1,8 @@
 import { InjectionToken, Provider, inject } from '@angular/core';
 import { RUBY_LABELS_OVERRIDE } from '../foundations/config/config';
 
-/**
- * Every built-in text the library shows or announces. Keys are grouped by component; a text that
- * holds a value is a function. Replace any of them app-wide with `provideRubyLabels`.
- */
-export interface RubyLabels {
-  // Shared by several components
-  close: string;
-  dismiss: string;
-  loading: string;
-  search: string;
-  code: string;
-  copied: string;
-  remove: string;
-  removeItem: (label: string) => string;
-  moreCount: (count: number) => string;
-  noResults: string;
-
-  // Actions: split button, hold button
-  moreOptions: string;
-  holdConfirm: string;
-
-  // Media: lightbox
-  image: string;
-  previousImage: string;
-  nextImage: string;
-  // Media: carousel
-  previousSlide: string;
-  nextSlide: string;
-  slide: (index: number) => string;
-  slidePosition: (index: number, total: number) => string;
-  // Media: video, pinch player, pixel playback
-  play: string;
-  pause: string;
-  mute: string;
-  unmute: string;
-  seek: string;
-  fullScreen: string;
-  playVideo: string;
-  pauseVideo: string;
-  // Media: compare slider
-  compare: string;
-
-  // Feedback: toast
-  notifications: string;
-
-  // Command menu
-  commandMenu: string;
-  commandList: string;
-  commandBackFrom: (page: string) => string;
-  commandRecent: string;
-  commandOpen: string;
-  commandRun: string;
-  commandActions: string;
-  commandCloseActions: string;
-  commandOpenMenu: string;
-  commandEscape: string;
-
-  // Save bar
-  unsavedChanges: string;
-  discard: string;
-  save: string;
-  discardAsk: string;
-  discardAskAgain: string;
-  saveChanges: string;
-  discardChanges: string;
-
-  // Appearance settings
-  theme: string;
-  themeLight: string;
-  themeDark: string;
-  motion: string;
-  motionSpeed: string;
-  speedInstant: string;
-  speedSwift: string;
-  speedDefault: string;
-  speedCalm: string;
-
-  // Fields: number field, search, OTP, file upload
-  decrease: string;
-  increase: string;
-  clearSearch: string;
-  oneTimeCode: string;
-  dropFiles: string;
-  // Fields: password toggle and strength hint. The hint reads "At least 3 more characters." or
-  // "Seems pretty secure."; the number and the rating sit between the parts.
-  passwordShow: string;
-  passwordHide: string;
-  passwordAtLeast: string;
-  passwordMoreCharacter: string;
-  passwordMoreCharacters: string;
-  passwordSeems: string;
-  passwordSecure: string;
-  passwordFairly: string;
-  passwordPretty: string;
-  passwordVery: string;
-
-  // Navigation: stepper and step track
-  steps: string;
-  stepperBack: string;
-  stepperNext: string;
-  stepperFinish: string;
-  stepPosition: (index: number, total: number) => string;
-  // Navigation: breadcrumbs, table of contents, sidebar
-  breadcrumbs: string;
-  breadcrumbsMore: (count: number) => string;
-  toc: string;
-  sidebar: string;
-  closeNavigation: string;
-  expandSidebar: string;
-  collapseSidebar: string;
-  // Navigation: pagination
-  pagination: string;
-  previousPage: string;
-  nextPage: string;
-  page: (page: number) => string;
-
-  // Pickers: select, combobox, multi-select, autocomplete
-  selectPlaceholder: string;
-  showSuggestions: string;
-  showOptions: string;
-  multiSelectPlaceholder: string;
-  autocompletePlaceholder: string;
-  clear: string;
-  // Pickers: calendar
-  previousMonth: string;
-  nextMonth: string;
-  previousWeek: string;
-  nextWeek: string;
-  // Pickers: date picker and date range picker
-  openCalendar: string;
-  pickDate: string;
-  pickDates: string;
-  quickPicks: string;
-  quickRanges: string;
-  presetToday: string;
-  presetTomorrow: string;
-  presetNextWeek: string;
-  presetNoDate: string;
-  presetLast7Days: string;
-  presetLast30Days: string;
-  presetThisMonth: string;
-  presetNext2Weeks: string;
-  day: string;
-  month: string;
-  year: string;
-  dayPlaceholder: string;
-  monthPlaceholder: string;
-  yearPlaceholder: string;
-  // Pickers: time field
-  hours: string;
-  minutes: string;
-  dayPeriod: string;
-  // Pickers: color picker
-  colorValue: (code: string) => string;
-  colorArea: string;
-  hue: string;
-  hexColor: string;
-  swatches: string;
-  customColor: string;
-
-  // Tag input, split pane
-  tagPlaceholder: string;
-  tagNew: string;
-  tagAdded: (tag: string) => string;
-  tagRemoved: (tag: string) => string;
-  resizePanes: string;
-
-  // Stat
-  goal: string;
-
-  // Charts
-  barChart: string;
-  lineChart: string;
-  areaChart: string;
-  donutChart: string;
-  chartSeries: string;
-  chartNoData: string;
-  chartLoadError: string;
-  chartTotal: string;
-  chartValue: string;
-  chartShare: string;
-  chartEmptySummary: (chart: string) => string;
-  chartPoints: (chart: string, count: number) => string;
-  chartRange: (from: string, to: string) => string;
-  chartSeriesRange: (series: string, min: string, max: string, last: string) => string;
-
-  // Data: table, virtual list, diff view, code frame
-  selectAllRows: string;
-  selectRow: string;
-  noRows: string;
-  nothingHere: string;
-  diffSideBySide: string;
-  copyCode: string;
-  // Data: sortable list
-  nothingToSort: string;
-  sortHint: string;
-  sortMove: (item: string) => string;
-  sortPosition: (item: string, position: number, total: number) => string;
-  sortCancelled: string;
-
-  // AI: prompt composer, thread, message, streaming text
-  prompt: string;
-  promptPlaceholder: string;
-  dictate: string;
-  stopDictation: string;
-  send: string;
-  stop: string;
-  jumpToLatest: string;
-  messageActions: string;
-  copy: string;
-  edit: string;
-  retry: string;
-  goodAnswer: string;
-  badAnswer: string;
-  replyReady: string;
-  // AI: model picker
-  model: string;
-  effort: string;
-  modelWithEffort: (model: string, effort: string) => string;
-  // AI: reasoning
-  thinking: string;
-  thoughtFor: (seconds: number) => string;
-  toolDone: (tool: string) => string;
-  toolFailed: (tool: string) => string;
-
-  // Blocks: pricing, footer, project grid
-  billingPeriod: string;
-  monthly: string;
-  yearly: string;
-  perMonth: string;
-  footer: string;
-  filterProjects: string;
-  openProject: string;
-}
+import type { RubyLabels } from '../foundations/config/labels';
+export type { RubyLabels } from '../foundations/config/labels';
 
 export const RUBY_LABELS_EN: RubyLabels = {
   close: 'Close',
@@ -282,6 +50,8 @@ export const RUBY_LABELS_EN: RubyLabels = {
   commandEscape: 'Clear, back or close',
 
   unsavedChanges: 'Unsaved changes',
+  changesSaved: 'Changes saved',
+  changesDiscarded: 'Changes discarded',
   discard: 'Discard',
   save: 'Save',
   discardAsk: 'Discard changes?',
@@ -292,6 +62,9 @@ export const RUBY_LABELS_EN: RubyLabels = {
 
 
   theme: 'Theme',
+  smoothCaret: 'Smooth caret',
+  moreContrast: 'Increase contrast',
+  reduceTransparency: 'Reduce transparency',
   themeLight: 'Light',
   themeDark: 'Dark',
   motion: 'Motion',
@@ -331,6 +104,8 @@ export const RUBY_LABELS_EN: RubyLabels = {
   expandSidebar: 'Expand sidebar',
   collapseSidebar: 'Collapse sidebar',
   pagination: 'Pagination',
+  firstPage: 'First page',
+  lastPage: 'Last page',
   previousPage: 'Previous page',
   nextPage: 'Next page',
   page: (page) => `Page ${page}`,
@@ -376,9 +151,14 @@ export const RUBY_LABELS_EN: RubyLabels = {
 
   tagPlaceholder: 'Add tag',
   tagNew: 'New',
+  tagsAdded: (count) => `Added ${count} tags`,
+  sliderMinimum: 'minimum',
+  sliderMaximum: 'maximum',
   tagAdded: (tag) => `Added ${tag}`,
   tagRemoved: (tag) => `Removed ${tag}`,
   resizePanes: 'Resize panes',
+  collapsePane: 'Collapse pane',
+  restorePane: 'Restore pane',
 
   goal: 'Goal',
 
@@ -426,6 +206,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   model: 'Model',
   effort: 'Effort',
   modelWithEffort: (model, effort) => `${model}, ${effort} effort`,
+  reasoning: 'Reasoning',
   thinking: 'Thinking',
   thoughtFor: (seconds) => `Thought for ${seconds}s`,
   toolDone: (tool) => `Done: ${tool}`,

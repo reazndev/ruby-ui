@@ -80,10 +80,11 @@ Skip it when:
 ## Quick start
 
 ```ts
+import { provideRouter, RouterOutlet } from '@angular/router';
 import { withRubyViewTransitions, RubyViewTransitionImports } from '@reazndev/ruby-ui/effects';
 
 provideRouter(routes, withRubyViewTransitions());
-// imports: [RubyViewTransitionImports]
+// imports: [RubyViewTransitionImports, RouterOutlet]
 ```
 
 ```html
@@ -94,6 +95,8 @@ Set the app-wide options in `provideRuby({ transitions })` (see
 [configuration.md](../configuration.md)):
 
 ```ts
+import { provideRuby } from '@reazndev/ruby-ui';
+
 provideRuby({ transitions: { enabled: true, defaultAxis: 'x', shift: 24 } })
 ```
 
@@ -128,6 +131,12 @@ routes change, and its direction follows that outlet's routes; when the primary 
 the primary region moves. A named outlet with no region around it cross-fades the page.
 
 ## Patterns
+
+```ts
+import { RouterLink } from '@angular/router';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RouterLink, RubyButtonImports]
+```
 
 ```html
 <!-- Tabs backed by child routes: siblings slide left and right -->

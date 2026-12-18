@@ -28,7 +28,7 @@ export type RubyToastStatus = RubyStatus | 'loading';
         class="glyph"
         [icon]="glyphIcon()"
         aria-hidden="true" />
-      <span class="text">{{ heading() }}</span>
+      <span class="text">{{ heading() }}@if (description(); as detail) {<span class="detail">{{ detail }}</span>}</span>
       @if (actionLabel(); as label) {
         <button
           rubyButton
@@ -57,6 +57,7 @@ export class RubyToastCard {
   protected readonly labels = injectRubyLabels();
   readonly status = input<RubyToastStatus>('neutral');
   readonly heading = input.required<string>();
+  readonly description = input<string>();
   readonly actionLabel = input<string>();
   /** Shows a dismiss button at the end of the pill on hover and keyboard focus. */
   readonly closable = input(false, { transform: booleanAttribute });

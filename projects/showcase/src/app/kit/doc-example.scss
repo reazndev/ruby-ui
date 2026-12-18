@@ -30,6 +30,10 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
   }
 }
 
+.preview:has(:is(ruby-accordion, [rubyCollapsible], ruby-reasoning, app-auth-form)) {
+  align-items: start;
+}
+
 // Puts a demo the user has changed (walked a trail, closed a tag) back as it started. Shown only
 // while there is something to undo, in the corner opposite the background picker.
 .reset {
@@ -130,6 +134,7 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 
+  button { min-inline-size: 6.5rem; }
   button ::ng-deep ruby-icon { transition: rotate var(--t-move) var(--ease-out); }
   button[aria-expanded='true'] ::ng-deep ruby-icon { rotate: 180deg; }
 }

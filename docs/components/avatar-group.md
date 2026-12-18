@@ -42,10 +42,12 @@ protected readonly team: RubyAvatarPerson[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-avatar-group` | `people: readonly RubyAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36` |
+| `ruby-avatar-group` | `referrerPolicy: ReferrerPolicy = –`<br>`crossOrigin: 'anonymous' \| 'use-credentials' = –`<br>`people: readonly RubyAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36` |
 <!-- api:end -->
 
 ## Options
+
+Set `referrerPolicy` and `crossOrigin` on the group to apply the same request policy to each avatar.
 
 - `people`: the faces shown. Each is `{ name, src?, status? }`; `src` is a photo URL, without it the
   person gets initials.

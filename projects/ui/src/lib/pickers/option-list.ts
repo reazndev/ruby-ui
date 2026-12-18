@@ -1,4 +1,7 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  Directive,
+  TemplateRef,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -169,6 +172,11 @@ export class RubyOptionEmpty {
   protected readonly labels = injectRubyLabels();
 }
 
+@Directive({ selector: 'ng-template[rubyOption]' })
+export class RubyOptionTemplate {
+  readonly template = inject(TemplateRef);
+}
+
 /**
  * The inside of one option row: icon, label and hint. A selected option shows no mark: its label
  * turns bold, and a list with several picks tints the row (`ruby-option-list multiple`), so nothing
@@ -176,7 +184,7 @@ export class RubyOptionEmpty {
  */
 @Component({
   selector: 'ruby-option-content',
-  imports: [RubyIcon],
+  imports: [RubyIcon, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -185,6 +193,9 @@ export class RubyOptionEmpty {
     '[attr.data-marked]': 'query() ? "" : null',
   },
   template: `
+    @if (row(); as custom) {
+      <ng-container [ngTemplateOutlet]="custom.template" [ngTemplateOutletContext]="{ $implicit: option(), selected: selected() }" />
+    } @else {
     @if (option().icon; as icon) {
       <ruby-icon class="ruby-option-icon" [icon]="icon" />
     }
@@ -194,10 +205,12 @@ export class RubyOptionEmpty {
     @if (option().hint; as hint) {
       <span class="ruby-option-hint">{{ hint }}</span>
     }
+    }
   `,
   styleUrl: './option-list.scss',
 })
 export class RubyOptionContent {
+  readonly row = input<RubyOptionTemplate>();
   readonly option = input.required<RubyPickOption<unknown>>();
   readonly selected = input(false);
   /** Bolds the letters of the label that match this query. */

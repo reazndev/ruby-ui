@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input, numberAttribute } from '@angular/core';
-import { ngpProgress } from 'ng-primitives/progress';
+import { NgpProgressValueTextFn, ngpProgress } from 'ng-primitives/progress';
 import { RubySlidingNumber } from '../effects/sliding-number';
 
 /**
@@ -74,12 +74,15 @@ export class RubyProgress {
   readonly variant = input<RubyProgressVariant>('bar');
   /** Diameter of the `ring` variant in px. */
   readonly size = input(48, { transform: numberAttribute });
+  readonly valueLabel = input<NgpProgressValueTextFn>((value, max, min) =>
+    `${Math.round((rangeFraction(value, min, max) ?? 0) * 100)}%`,
+  );
   readonly showValue = input(false, { transform: booleanAttribute });
 
   protected readonly fraction = computed(() => rangeFraction(this.value(), this.min(), this.max()));
   protected readonly percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 0 };
 
   constructor() {
-    ngpProgress({ value: this.value, min: this.min, max: this.max });
+    ngpProgress({ valueLabel: this.valueLabel, value: this.value, min: this.min, max: this.max });
   }
 }

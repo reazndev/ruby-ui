@@ -7,6 +7,7 @@ import { RubyToastCard } from './toast-card';
 
 export interface RubyToastContext {
   data: RubyToastData;
+  dismissed: () => void;
 }
 
 /**
@@ -26,7 +27,8 @@ export interface RubyToastContext {
       [status]="c.data.status ?? 'neutral'"
       [heading]="c.data.title"
       [actionLabel]="c.data.action?.label"
-      [closable]="true"
+      [description]="c.data.description"
+      [closable]="c.data.closable ?? true"
       (action)="runAction()"
       (dismiss)="dismiss()"
     />
@@ -43,6 +45,8 @@ export class RubyToast {
   protected readonly expanded = signal(false);
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.context().dismissed());
+    if (!this.host.ownerDocument.defaultView?.MutationObserver) return;
     afterNextRender(() => motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1.6, 'y'));
     const spread = new MutationObserver(() => this.expanded.set(this.host.getAttribute('data-expanded') === 'true'));
     spread.observe(this.host, { attributes: true, attributeFilter: ['data-expanded'] });

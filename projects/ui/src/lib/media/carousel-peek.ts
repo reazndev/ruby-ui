@@ -113,7 +113,8 @@ export class PeekTrack implements CarouselEngine {
       let target = this.nearest(track.scrollLeft + scrollVelocity * COAST);
       const from = this.nearest(startScroll);
       if (target === from && Math.abs(scrollVelocity) > 0.35) target = from + Math.sign(scrollVelocity) * (track.matches(':dir(rtl)') ? -1 : 1);
-      target = Math.max(0, Math.min(this.host.slides().length - 1, target));
+      const count = this.host.slides().length;
+      target = this.host.loops() && count ? (target + count) % count : Math.max(0, Math.min(count - 1, target));
       this.shown = target;
       this.host.settle(target);
       this.scrollTo(this.snapLeft(target), this.host.motion.ms(RUBY_DURATION.enter * 1.2), easeOut);

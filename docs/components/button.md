@@ -62,6 +62,16 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ## Patterns
 
+```ts
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { rubyUpload, rubyArrowRight } from '@reazndev/ruby-ui/icons';
+// imports: [RubyTooltipTrigger]
+
+// In the component
+protected readonly upload = rubyUpload;
+protected readonly arrowRight = rubyArrowRight;
+```
+
 ```html
 <!-- Dialog or form footer: quiet first, call to action last -->
 <div class="actions">

@@ -55,6 +55,14 @@ import { RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 ## Patterns
 
+```ts
+import { RubyIcon, rubyFunnel } from '@reazndev/ruby-ui/icons';
+// imports: [RubyIcon]
+
+// In the component
+protected readonly filter = rubyFunnel;
+```
+
 ```html
 <!-- A shaped icon trigger -->
 <button type="button" class="chip" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Filter">

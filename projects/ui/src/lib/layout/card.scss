@@ -45,6 +45,9 @@
 .ruby-card[data-notch='top-right'] [rubyCardHeader] { padding-right: calc(var(--card-action, 38px) - 4px); }
 .ruby-card[data-notch='top-left'] [rubyCardHeader] { padding-left: calc(var(--card-action, 38px) - 4px); }
 
+.ruby-card[data-notch='bottom-right'] [rubyCardFooter] { padding-right: calc(var(--card-action, 38px) - 4px); }
+.ruby-card[data-notch='bottom-left'] [rubyCardFooter] { padding-left: calc(var(--card-action, 38px) - 4px); }
+
 .ruby-card > .ruby-card-action {
   position: absolute;
   z-index: var(--z-raised);

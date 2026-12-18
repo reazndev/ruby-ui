@@ -36,7 +36,7 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number \| undefined = undefined`<br>`pattern: string = '[0-9]'`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
+| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number \| undefined = undefined`<br>`pattern: string = '[0-9]'`<br>`inputMode: NgpInputOtpInputMode = –`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
 <!-- api:end -->
 
 ## Options
@@ -102,6 +102,10 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- `busy` blocks edits and paste during verification. Pressing the separator focuses the code.
+- Set `inputMode` for the mobile keyboard. The default digit pattern and `\d` request the numeric keyboard.
+  The pattern applies to each character. The native input checks the whole code.
 
 - `(complete)` fires once every cell is filled, including after a paste of the whole code.
 - `pattern` tests one character at a time, not the whole string.

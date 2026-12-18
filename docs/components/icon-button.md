@@ -61,6 +61,16 @@ import { rubyPlus } from '@reazndev/ruby-ui/icons';
 
 ## Patterns
 
+```ts
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { rubyEllipsis, rubyCopy } from '@reazndev/ruby-ui/icons';
+// imports: [RubyTooltipTrigger]
+
+// In the component
+protected readonly more = rubyEllipsis;
+protected readonly copy = rubyCopy;
+```
+
 ```html
 <!-- Card header tool: ghost, with a tooltip that says the same as the label -->
 <button rubyIconButton [icon]="more" aria-label="More" rubyTooltip="More actions"></button>

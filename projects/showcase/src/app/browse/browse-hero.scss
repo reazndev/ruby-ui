@@ -42,6 +42,8 @@ h1 span {
 }
 
 .collections {
+  min-height: 83px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;

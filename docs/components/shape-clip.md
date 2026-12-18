@@ -54,9 +54,18 @@ notches with `rubyShape` (its `kind` and `target`), and the paint with `rubyLaye
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyExpand } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports]
+
+// In the component
+protected readonly expand = rubyExpand;
+```
+
 ```html
 <!-- Notched cover: the action sits in the cut, outside the clip -->
-<figure rubyShape [rubyShape]="notch" [rubyShapeTarget]="open" rubyLayer="-1" class="cover">
+<figure [rubyShape]="notch" [rubyShapeTarget]="open" rubyLayer="-1" class="cover">
   <img rubyShapeClip src="cover.jpg" alt="Project cover" />
   <span #open style="display: inline-flex">
     <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>

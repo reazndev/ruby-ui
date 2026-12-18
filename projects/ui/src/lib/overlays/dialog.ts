@@ -4,6 +4,7 @@ import {
   Component,
   Directive,
   ElementRef,
+  Injectable,
   TemplateRef,
   ViewContainerRef,
   ViewEncapsulation,
@@ -17,19 +18,44 @@ import {
 } from '@angular/core';
 import {
   NgpDialog,
+  NgpDialogConfig,
   NgpDialogContext,
+  NgpDialogRef,
   NgpDialogDescription,
   NgpDialogManager,
   NgpDialogTitle,
   injectDialogRef,
 } from 'ng-primitives/dialog';
+import { NgpDismissGuard, dismissGuardAttribute } from 'ng-primitives/portal';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { uniqueId } from 'ng-primitives/utils';
-import { RubyHotkeys, RubyHotkeyScope } from '../patterns/hotkeys';
+import { RubyHotkeys, RubyHotkeyScope } from './hotkeys';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { cancelAnimations } from '../foundations/dom';
+
+export interface RubyDialogOptions<T> extends Pick<NgpDialogConfig<T>, 'closeOnEscape' | 'closeOnOutsideClick' | 'viewContainerRef'> {
+  origin?: HTMLElement;
+  data?: T;
+}
+
+/** Opens a dialog or drawer template and returns its close handle and result stream. */
+@Injectable({ providedIn: 'root' })
+export class RubyDialogs {
+  private readonly manager = inject(NgpDialogManager);
+  private readonly scroll = inject(ScrollStrategyOptions);
+
+  open<T = unknown, R = unknown>(template: TemplateRef<NgpDialogContext<T, R>>, options: RubyDialogOptions<T> = {}): NgpDialogRef<T, R> {
+    const { origin, data, ...config } = options;
+    return this.manager.open<T, R>(template, {
+      ...config,
+      data: data as T,
+      triggerElement: origin,
+      scrollStrategy: this.scroll.block(),
+    });
+  }
+}
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
@@ -53,24 +79,29 @@ export class RubyDialogTrigger<R = unknown> {
   readonly template = input.required<TemplateRef<NgpDialogContext>>({ alias: 'rubyDialogTrigger' });
   /** Close on a click outside the panel. Turn it off for alert dialogs. */
   readonly closeOnOutsideClick = input(true, { alias: 'rubyDialogTriggerCloseOnOutsideClick', transform: booleanAttribute });
+  readonly closeOnEscape = input<NgpDismissGuard<KeyboardEvent>, NgpDismissGuard<KeyboardEvent> | string>(true, {
+    alias: 'rubyDialogTriggerCloseOnEscape',
+    transform: dismissGuardAttribute<KeyboardEvent>,
+  });
+  readonly opened = output<void>({ alias: 'rubyDialogTriggerOpened' });
   /** Emits the result the dialog closed with. */
   readonly closed = output<R | undefined>({ alias: 'rubyDialogTriggerClosed' });
 
   protected readonly open = signal(false);
-  private readonly manager = inject(NgpDialogManager);
-  private readonly scroll = inject(ScrollStrategyOptions);
+  private readonly dialogs = inject(RubyDialogs);
   private readonly vcr = inject(ViewContainerRef);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   show(): void {
     if (this.open()) return;
-    const ref = this.manager.open(this.template(), {
+    const ref = this.dialogs.open(this.template(), {
       viewContainerRef: this.vcr,
-      triggerElement: this.host,
-      scrollStrategy: this.scroll.block(),
+      origin: this.host,
+      closeOnEscape: this.closeOnEscape(),
       closeOnOutsideClick: this.closeOnOutsideClick(),
     });
     this.open.set(true);
+    this.opened.emit();
     ref.afterClosed.subscribe((result) => {
       this.open.set(false);
       this.closed.emit(result as R | undefined);
@@ -128,6 +159,7 @@ export class RubyDialog {
       const leave = inject(RubyHotkeys).enter(uniqueId('ruby-dialog'));
       inject(DestroyRef).onDestroy(leave);
     }
+    if (!host.ownerDocument.defaultView?.MutationObserver) return;
     const scrim = host.ownerDocument.createElement('div');
     scrim.className = 'ruby-dialog-scrim';
     scrim.setAttribute('aria-hidden', 'true');

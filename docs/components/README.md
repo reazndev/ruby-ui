@@ -18,6 +18,15 @@ confused with.
 For controls with a `value` model, bind `[(value)]` to a writable signal or a plain property.
 For template-driven forms use `[(ngModel)]` with a `name` instead. See [form field](form-field.md).
 
+### Compare data
+
+| Need | Use |
+| --- | --- |
+| Compare categories | [Bar chart](bar-chart.md) |
+| Follow a trend | [Line chart](line-chart.md) |
+| Emphasize totals over time | [Area chart](area-chart.md) |
+| Show shares of a whole | [Donut chart](donut-chart.md) |
+
 ### Pick one or more values
 
 | Need | Use | Not |
@@ -86,6 +95,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 |---|---|---|
 | Views that share a page | [tabs](tabs.md) | [segmented-control](segmented-control.md) |
 | Main navigation of an app | [sidebar](sidebar.md) | [tabs](tabs.md) |
+| A few primary destinations on a phone | [Bottom navigation](sidebar.md#bottom-navigation) | [dock](dock.md) (labels appear on hover) |
 | A site header with grouped links | [navigation-menu](navigation-menu.md) | [menu](menu.md) |
 | A multi-step flow | [stepper](stepper.md) | [step-track](step-track.md) (progress only, no panels) |
 | One optional hidden section | [collapsible](collapsible.md) | [accordion](accordion.md) (a stack of sections) |
@@ -145,7 +155,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 |---|---|---|
 | [Autocomplete](autocomplete.md) | `ruby-autocomplete` | Enter free text and optionally pick a suggestion. The field keeps values outside the list. |
 | [Form field](form-field.md) | `ruby-form-field`, `[rubyLabel]`, `[rubyDescription]`, `[rubyError]` | The wrapper that ties a label, a control, help text and error messages together for any form control |
-| [Field (text input, textarea)](field.md) | `ruby-field`, `input[rubyInput]`, `textarea[rubyTextarea]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
+| [Field (text input, textarea)](field.md) | `ruby-field`, `input[rubyInput]`, `textarea[rubyTextarea]`, `select[rubyNativeSelect]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
 | [Search field](search-field.md) | `ruby-field[rubySearch]`, `button[rubySearchClear]` | A text field for finding things on the page, with a clear button and an optional keyboard shortcut |
 | [Password field](password-field.md) | `ruby-field[rubyPassword]`, `input[rubyPasswordInput]`, `button[rubyPasswordToggle]`, `ruby-password-strength` | A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password |
 | [Number field](number-field.md) | `ruby-number-field` | A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices |
@@ -166,8 +176,8 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Listbox](listbox.md) | `ruby-listbox`, `[rubyOption]` | Pick one or more values from visible options or custom rows. Use Shift for ranges and Ctrl or Command+A to select all. |
-| [Select](select.md) | `ruby-select` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
+| [Listbox](listbox.md) | `ruby-listbox`, `[rubyOption]:not(ng-template)` | Pick one or more values from visible options or custom rows. Use Shift for ranges and Ctrl or Command+A to select all. |
+| [Select](select.md) | `ruby-select`, `ng-template[rubyOption]` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
 | [Combobox](combobox.md) | `ruby-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
 | [Multi-select](multi-select.md) | `ruby-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
 | [Calendar](calendar.md) | `ruby-calendar`, `ruby-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
@@ -182,11 +192,11 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | Component | Selector | Use it for |
 |---|---|---|
 | [Popover](popover.md) | `[rubyPopoverTrigger]`, `ruby-popover` | A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker |
-| [Tooltip](tooltip.md) | `[rubyTooltip]` | A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click |
-| [Menu](menu.md) | `[rubyMenuTrigger]`, `[rubySubmenuTrigger]`, `ruby-menu`, `[rubyMenuItem]`, `[rubyMenuItemCheckbox]`, `[rubyMenuItemRadioGroup]`, `[rubyMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
+| [Tooltip](tooltip.md) | `[rubyTooltip]`, `ruby-tooltip` | A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click |
+| [Menu](menu.md) | `ruby-menubar`, `[rubyMenuGroup]`, `[rubyMenuLabel]`, `[rubyMenuTrigger]`, `[rubySubmenuTrigger]`, `ruby-menu`, `[rubyMenuItem]`, `[rubyMenuItemCheckbox]`, `[rubyMenuItemRadioGroup]`, `[rubyMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
 | [Context menu](context-menu.md) | `[rubyContextMenuTrigger]`, `ruby-context-menu` | A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere |
 | [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[rubyDialogTrigger]`, `ruby-dialog`, `[rubyDialogTitle]`, `[rubyDialogDescription]`, `[rubyDialogActions]`, `[rubyDialogClose]` | A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
-| [Drawer](drawer.md) | `ruby-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
+| [Drawer](drawer.md) | `ruby-drawer` | A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[rubyHoverCardTrigger]`, `ruby-hover-card` | A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
 | [Toast card](toast-card.md) | `ruby-toast-card`, `ruby-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
@@ -196,7 +206,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 |---|---|---|
 | [Tabs (joined, pill)](tabs.md) | `ruby-tabs`, `ruby-tab-list`, `[rubyTab]`, `[rubyTabPanel]` | Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them |
 | [Navigation menu](navigation-menu.md) | `ruby-nav-menu`, `ruby-nav-item`, `ng-template[rubyNavContent]`, `[rubyNavLink]`, `[rubyNavScope]` | Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links |
-| [Sidebar](sidebar.md) | `ruby-sidebar`, `ruby-sidebar-section`, `a[rubySidebarItem], button[rubySidebarItem]`, `[rubySidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
+| [Sidebar](sidebar.md) | `ruby-sidebar`, `ruby-sidebar-section`, `a[rubySidebarItem], button[rubySidebarItem]`, `button[rubySidebarItemAction]`, `[rubySidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
 | [Breadcrumbs](breadcrumbs.md) | `ruby-breadcrumbs` | The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies |
 | [Pagination](pagination.md) | `ruby-pagination` | Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data |
 | [Stepper](stepper.md) | `ruby-stepper`, `ruby-step` | Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps |
@@ -208,7 +218,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | Component | Selector | Use it for |
 |---|---|---|
 | [Collapsible](collapsible.md) | `[rubyCollapsible], ruby-collapsible`, `[rubyCollapsibleTrigger]`, `ruby-collapsible-content, [rubyCollapsibleContent]` | One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced" |
-| [Accordion](accordion.md) | `ruby-accordion`, `ruby-accordion-item` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
+| [Accordion](accordion.md) | `ruby-accordion`, `ruby-accordion-item`, `ng-template[rubyAccordionTitle]`, `ng-template[rubyAccordionBody]` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
 | [List](list.md) | `ruby-list`, `[rubyListItem], ruby-list-item` | A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection |
 | [Tree](tree.md) | `ruby-tree` | Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters |
 | [Virtual list](virtual-list.md) | `ruby-virtual-list`, `ng-template[rubyVirtualItem]` | A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results |
@@ -244,7 +254,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Scroll area](scroll-area.md) | `ruby-scroll-area` | A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls |
 | [Scroll fade](scroll-fade.md) | `[rubyScrollFade]` | A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area |
 | [Aspect frame](aspect-frame.md) | `ruby-aspect-frame` | A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video |
-| [Section](section.md) | `ruby-section` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
+| [Section](section.md) | `ruby-section`, `[rubyProse]` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
 | [Lazy](lazy.md) | `[rubyLazy]` | A structural directive that builds content below the first screen after the page paints; reach for it on long pages that open slowly |
 | [Split pane](split-pane.md) | `ruby-split-pane` | Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors |
 | [Shape clip](shape-clip.md) | `[rubyShapeClip]` | A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media |
@@ -309,6 +319,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 |---|---|---|
 | [Dither](dither.md) | `[rubyDither]` | A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear |
 | [ASCII](ascii.md) | `[rubyAscii]` | A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel |
+| [Living ASCII](living-ascii.md) | `[rubyLivingAscii]` | A directive that rebuilds the still picture inside its host as swaying strands and draws them as stroke glyphs that turn with the strands; use it for grass, fur, hair or reeds, not for hard-edged subjects |
 | [ASCII art](ascii-art.md) | `ruby-ascii-art` | A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration |
 | [Shaders](shaders.md) | `[rubyPixelFx]` | A directive that runs one of eighteen WebGL looks (pixel art, tape and film, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear |
 | [Video source](video-source.md) | `ruby-pixel-playback` | How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component |
@@ -351,7 +362,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Chart frame](chart-frame.md) | `ruby-chart-frame` | The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself |
+| [Chart frame](chart-frame.md) | `ruby-chart-frame`, `ng-template[rubyChartTip]`, `ng-template[rubyChartLegend]` | The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself |
 | [Line chart](line-chart.md) | `ruby-line-chart` | A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat |
 | [Area chart](area-chart.md) | `ruby-area-chart` | An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more |
 | [Bar chart](bar-chart.md) | `ruby-bar-chart` | A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time |

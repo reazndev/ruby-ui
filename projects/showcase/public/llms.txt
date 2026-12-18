@@ -1,0 +1,178 @@
+# Ruby UI 0.1.0
+
+Run `ng add @reazndev/ruby-ui` in an Angular app. For manual setup:
+
+```sh
+npm install @reazndev/ruby-ui@0.1.0
+```
+
+```scss
+@use '@reazndev/ruby-ui/styles/ruby';
+```
+
+The stylesheet sets body text to var(--fg), the background to var(--page)
+and the font to var(--font). Import standalone components in the template owner.
+Elements use ruby-* names and attributes use rubyName. Icons use camel-cased
+Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-ui/icons.
+[API reference](api.md)
+
+- [Accordion](components/accordion.md): A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
+- [Animate height](components/animate-height.md): Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content
+- [Area chart](components/area-chart.md): An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more
+- [ASCII art](components/ascii-art.md): A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration
+- [ASCII](components/ascii.md): A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel
+- [Aspect frame](components/aspect-frame.md): A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video
+- [Auto skeleton](components/auto-skeleton.md): A directive that turns real loading content into its own skeleton, drawing bones over each line, image and control; use it as the default loading state for any region that loads data
+- [Autocomplete](components/autocomplete.md): Enter free text and optionally pick a suggestion. The field keeps values outside the list.
+- [Avatar group](components/avatar-group.md): Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row
+- [Avatar](components/avatar.md): A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is
+- [Badge](components/badge.md): A small raised pill for a count or a short status word, for showing how many or what state, not a label
+- [Banner](components/banner.md): A full-width notice across the top of a page or panel that applies to the whole view, with a status icon and optional action and dismiss
+- [Bar chart](components/bar-chart.md): A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time
+- [Block frame](components/block-frame.md): The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section
+- [Breadcrumbs](components/breadcrumbs.md): The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies
+- [Button group](components/button-group.md): Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together
+- [Button](components/button.md): A pill button with a label that runs an action; `primary` marks the one call to action in a view
+- [Calendar](components/calendar.md): A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover
+- [Call to action](components/call-to-action.md): A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page
+- [Card and notch card](components/card-and-notch-card.md): A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
+- [Carousel](components/carousel.md): A row of slides you swipe or step through with buttons and dots, or a stacked card deck; use it for a few photos or cards in one place
+- [Chart frame](components/chart-frame.md): The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
+- [Checkbox](components/checkbox.md): A box for independent yes/no choices, multi-select from a short list, and select-all with partial state
+- [Chip](components/chip.md): A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels
+- [Code block](components/code-block.md): Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
+- [Collapsible](components/collapsible.md): One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced"
+- [Color picker](components/color-picker.md): A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option
+- [Combobox](components/combobox.md): A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
+- [Command menu](components/command-menu.md): A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything
+- [Compare slider](components/compare-slider.md): Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side
+- [Content swap](components/content-swap.md): Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state
+- [Context menu](components/context-menu.md): A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere
+- [Copy button](components/copy-button.md): A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens
+- [Cursor](components/cursor.md): A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI
+- [Date picker](components/date-picker.md): A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
+- [Date range picker](components/date-range-picker.md): A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
+- [Description list](components/description-list.md): Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles
+- [Dialog and alert dialog](components/dialog-and-alert-dialog.md): A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
+- [Diff view](components/diff-view.md): Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code
+- [Dither](components/dither.md): A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear
+- [Dock](components/dock.md): A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation
+- [Donut chart](components/donut-chart.md): A thin ring for a whole split into a few parts, with the total in the centre and a legend that lists each share; use it for six or fewer parts
+- [Drawer](components/drawer.md): A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
+- [Empty state block](components/empty-state-block.md): A short message with an optional icon and action for an empty list, panel or page
+- [Expand gallery](components/expand-gallery.md): A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
+- [Field (text input, textarea)](components/field.md): The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors
+- [Fieldset](components/fieldset.md): Group related form fields under a legend and an optional hint, with spacing and type only and no border
+- [File upload](components/file-upload.md): Take files by drop, paste or picker, and list each one with progress, size, errors and remove
+- [Floating action button](components/floating-action-button.md): A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
+- [Footer](components/footer.md): The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
+- [Form field](components/form-field.md): The wrapper that ties a label, a control, help text and error messages together for any form control
+- [Fuse](components/fuse.md): One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
+- [Gradient](components/gradient.md): An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect
+- [Hero](components/hero.md): The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page
+- [Hold-to-confirm button](components/hold-to-confirm-button.md): A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog
+- [Hotkey](components/hotkey.md): App-wide keyboard shortcuts with scopes, so an open command menu or dialog takes its keys before the page does
+- [Hover card](components/hover-card.md): A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text
+- [Hover expand gallery](components/hover-expand-gallery.md): A strip of photographs where hovering, focusing or tapping shifts the wide frame to a new image
+- [Hover roster](components/hover-roster.md): An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
+- [Hover zone](components/hover-zone.md): Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered
+- [Icon button](components/icon-button.md): A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars
+- [Icon state](components/icon-state.md): An icon that shows what its action is doing (busy, done, error) and runs one-off reactions like a bell ring or a send fly
+- [Icon](components/icon.md): A stroke icon from the ruby-ui set that morphs point by point into any other icon, for every glyph in the UI
+- [Image](components/image.md): A photo at a fixed ratio with G2 corners and a skeleton while it loads; use it for every photo in a card, grid or row
+- [In view and stagger](components/in-view-and-stagger.md): Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists
+- [Inline alert](components/inline-alert.md): A status message inside content, in a recessed field, for a problem or note about one part of the page; use banner for page-wide notices
+- [Instant navigation](components/instant-nav.md): Prefetches a route's code when its link is visible and its code and data on hover, focus or press, so clicks render at once; the Angular take on Next.js instant navigation
+- [Interactive](components/interactive.md): Hover, press and keyboard focus states for any custom element, so it sinks, presses and rings like a built-in control
+- [Kbd](components/kbd.md): A keyboard shortcut hint of quiet keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held
+- [Layer](components/layer.md): Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set
+- [Layout transition](components/layout-transition.md): Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place
+- [Lazy](components/lazy.md): A structural directive that builds content below the first screen after the page paints; reach for it on long pages that open slowly
+- [Lightbox](components/lightbox.md): Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through
+- [Line chart](components/line-chart.md): A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat
+- [Link](components/link.md): An inline text link with a faint underline that darkens on hover, for navigation inside running text
+- [List](components/list.md): A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection
+- [Listbox](components/listbox.md): Pick one or more values from visible options or custom rows. Use Shift for ranges and Ctrl or Command+A to select all.
+- [Living ASCII](components/living-ascii.md): A directive that rebuilds the still picture inside its host as swaying strands and draws them as stroke glyphs that turn with the strands; use it for grass, fur, hair or reeds, not for hard-edged subjects
+- [Logos and quotes](components/logos-and-quotes.md): A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing
+- [Marquee](components/marquee.md): A looping row of logos, quotes or cards that slows to a stop on hover
+- [Menu](components/menu.md): A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions
+- [Message](components/message.md): One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread
+- [Meter](components/meter.md): A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress
+- [Model picker](components/model-picker.md): One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools
+- [Morphing dialog](components/morphing-dialog.md): A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations
+- [Morphing popover](components/morphing-popover.md): A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list
+- [Multi-select](components/multi-select.md): A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees
+- [Navigation menu](components/navigation-menu.md): Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links
+- [Number field](components/number-field.md): A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices
+- [Option list (internal parts)](components/option-list.md): The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive
+- [OTP input](components/otp-input.md): Separate cells for a short one-time or verification code, with paste and SMS autofill
+- [Pagination](components/pagination.md): Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data
+- [Password field](components/password-field.md): A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password
+- [Popover](components/popover.md): A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker
+- [Preloaders](components/preloaders.md): A full-cover intro screen with a count that plays while a page loads, then reveals it; use it for a first-load splash, not for inline spinners
+- [Pricing](components/pricing.md): A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans
+- [Progress](components/progress.md): A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work
+- [Progressive blur](components/progressive-blur.md): A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line
+- [Project grid](components/project-grid.md): A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
+- [Prompt composer](components/prompt-composer.md): The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat
+- [Radio group](components/radio-group.md): A set of options where exactly one can be picked, with arrow-key focus, for choices the user should see all at once
+- [Rating](components/rating.md): Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows
+- [Reasoning and tool call](components/reasoning-and-tool-call.md): A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing
+- [Relative time](components/relative-time.md): A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative
+- [Save bar](components/save-bar.md): A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step
+- [Scroll area](components/scroll-area.md): A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls
+- [Scroll fade](components/scroll-fade.md): A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area
+- [Search field](components/search-field.md): A text field for finding things on the page, with a clear button and an optional keyboard shortcut
+- [Section](components/section.md): A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel
+- [Segmented control](components/segmented-control.md): Pick one of a few short options shown side by side, with a thumb that slides to the pick
+- [Select](components/select.md): A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
+- [Separator](components/separator.md): A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate
+- [Settings](components/settings.md): A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
+- [Shaders](components/shaders.md): A directive that runs one of eighteen WebGL looks (pixel art, tape and film, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear
+- [Shape clip](components/shape-clip.md): A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media
+- [Shape](components/shape.md): The shape engine that draws a surface with G2 and inverted corners, for notched cards, joined items and any custom shaped element
+- [Sidebar](components/sidebar.md): App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell
+- [Skeleton](components/skeleton.md): A hand-placed loading block with the corner radius of the content it stands in for; use it for placeholders with no markup yet, and auto-skeleton for real content
+- [Slide-out player](components/slide-out-player.md): A play button that slides a mini player bar out from under itself and draws it back in; use it for a compact clip or track player in a card, row or toolbar
+- [Slider](components/slider.md): Pick a number or a range by dragging along a bar, with the value shown on the bar itself
+- [Sliding indicator](components/sliding-indicator.md): A thumb that slides to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights
+- [Sliding number](components/sliding-number.md): A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches
+- [Smooth caret](components/smooth-caret.md): Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing
+- [Sortable list](components/sortable-list.md): A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order
+- [Sparkline](components/sparkline.md): A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time
+- [Spinner](components/spinner.md): A small running arc for a short wait on one element, such as inside a field, chip or toast; use loading on buttons and a skeleton for regions
+- [Split button](components/split-button.md): A main action joined to a menu toggle, for one primary action with a few related variants
+- [Split pane](components/split-pane.md): Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors
+- [Stack, cluster, grid](components/stack-cluster-grid.md): Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS
+- [Status dot](components/status-dot.md): A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label
+- [Step track](components/step-track.md): A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is
+- [Stepper](components/stepper.md): Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps
+- [Streaming text](components/streaming-text.md): Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token
+- [Suggestions](components/suggestions.md): Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step
+- [Surface and well](components/surface-and-well.md): A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits
+- [Switch](components/switch.md): An on/off toggle for a setting that takes effect as soon as it is flipped
+- [Table of contents](components/table-of-contents.md): In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages
+- [Table](components/table.md): A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
+- [Tabs (joined, pill)](components/tabs.md): Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them
+- [Tag input](components/tag-input.md): Enter a list of free-text tags as removable chips, with optional suggestions while typing
+- [Text loop](components/text-loop.md): Cycles through a list of words in one spot, the old word blurring out while the next one's letters rise in, for a rotating word in a headline
+- [Text reveal](components/text-reveal.md): Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view
+- [Text scramble](components/text-scramble.md): Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes
+- [Text shimmer](components/text-shimmer.md): A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating)
+- [Theme and motion settings](components/theme-and-motion-settings.md): Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
+- [Theme toggle](components/theme-toggle.md): One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide
+- [Thread](components/thread.md): A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
+- [Tilt and spotlight](components/tilt-spotlight-magnetic.md): Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen
+- [Time field](components/time-field.md): Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value
+- [Timeline](components/timeline.md): A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes
+- [Toast card](components/toast-card.md): A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
+- [Toggle button](components/toggle-button.md): A button that stays pressed, for persistent on/off state such as Bold or Mute
+- [Toggle group](components/toggle-group.md): Turn several options on and off in one row of toggles, where picked neighbours fuse into one pill
+- [Toolbar](components/toolbar.md): A row or column with arrow-key navigation. A highlight slides between single-choice buttons. Adjacent selections in a multiple-choice group share one shape.
+- [Tooltip](components/tooltip.md): A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click
+- [Tree](components/tree.md): Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters
+- [Video player](components/video-player.md): A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page
+- [Video source](components/video-source.md): How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component
+- [View transitions](components/view-transitions.md): Animates router navigations, sliding route content the way the user travels, morphing shared elements between pages, or moving every shared element to its place as when a list view becomes a grid view, without delaying ordinary swaps
+- [Virtual list](components/virtual-list.md): A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results

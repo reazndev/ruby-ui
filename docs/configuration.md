@@ -337,3 +337,55 @@ Nothing breaks. To move to one call, replace each root provider with its feature
 Keep `provideRubyLabels`, `provideRubyOverlays`, `provideRubyIconSet` and `provideShapeKinds` for
 parts of the app that need their own settings. Stored theme and speed picks (`ru-theme`,
 `ru-speed`, `ru-speed-chosen`) stay as they are.
+
+## Appearance preferences
+
+```ts
+provideRuby({
+  preferences: { smoothCaret: true, moreContrast: false, reduceTransparency: false, persist: true },
+  style: { density: 0.95 },
+})
+```
+
+Users can override the first three settings in Appearance. The system can also
+request more contrast and reduced transparency. Density stays under app control.
+The table uses the app density unless you set its own density.
+
+Set `preferences.persist` to true to remember the three Appearance switches.
+By default they reset on reload.
+
+## Phones and right-to-left layouts
+
+Include `width=device-width, initial-scale=1, viewport-fit=cover` in your viewport
+meta tag. Apply `padding-block-end: env(safe-area-inset-bottom)` to the bottom
+bar that touches the screen edge. Avoid applying the inset twice. Use a scrollable
+form body in a drawer. When the keyboard opens, measure the visible region with
+`window.visualViewport` after render and remove resize listeners on destroy.
+
+Set `dir="rtl"` on the document so overlays inherit it too. Prefer inline start
+and end for padding and drawer placement. A physical left edge stays on the left.
+Check the order of arrow keys and the position of the focused field with a keyboard.
+
+## Server rendering and fonts
+
+Use Angular hydration and render the same data on the server and the first client
+pass. Defer browser measurements to `afterNextRender`. Keep the preference script
+ahead of the first paint and give it your CSP nonce. Use a shared locale and time
+zone for dates. Check the HTML with scripts disabled before inspecting hydration.
+
+The global stylesheet loads self-hosted fonts with `font-display: swap`.
+Preload only the weight used above the fold. For example, if you serve the
+regular face at the URL below, put this in the document head. Use the exact URL
+from your built CSS so the browser can reuse the download.
+
+```html
+<link rel="preload" href="/fonts/FigtreeRound-400.woff2" as="font" type="font/woff2" crossorigin>
+```
+
+## Bundle budgets
+
+The 0.1.0 test apps used roughly 570 kB to 1.03 MB of initial JavaScript and CSS
+before compression. Measure your production build and lazy-load secondary routes.
+Angular Router can appear through component dependencies even in a single-screen
+app. For a measured 1.03 MB build, an example production `budgets` entry is
+`{ "type": "initial", "maximumWarning": "1.1MB", "maximumError": "1.2MB" }`.

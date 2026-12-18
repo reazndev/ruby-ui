@@ -38,6 +38,9 @@ export const RUBY_TOGGLE_HOST = new InjectionToken<RubyToggleHost>('RUBY_TOGGLE_
     class: 'ruby-toggle-item ruby-interactive',
     type: 'button',
     '(pointerdown)': 'pressing = true',
+    '(pointerup)': 'pressing = false',
+    '(pointercancel)': 'pressing = false',
+    '(click)': 'pressing = false',
     '(focus)': 'onFocus($event)',
   },
 })

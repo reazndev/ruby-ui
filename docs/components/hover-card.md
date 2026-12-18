@@ -46,7 +46,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyHoverCardTrigger]` as rubyHoverCardTrigger (RubyHoverCardTrigger) | from primitive: rubyHoverCardTrigger, rubyHoverCardTriggerPlacement, rubyHoverCardTriggerOffset, rubyHoverCardTriggerAnchor, rubyHoverCardTriggerContainer, rubyHoverCardTriggerDisabled, rubyHoverCardTriggerShowDelay, rubyHoverCardTriggerHideDelay, rubyHoverCardTriggerFlip, rubyHoverCardTriggerShift<br>outputs from primitive: (rubyHoverCardTriggerOpenChange) |
+| `[rubyHoverCardTrigger]` as rubyHoverCardTrigger (RubyHoverCardTrigger) | from primitive: rubyHoverCardTrigger, rubyHoverCardTriggerPlacement, rubyHoverCardTriggerOffset, rubyHoverCardTriggerAnchor, rubyHoverCardTriggerContainer, rubyHoverCardTriggerDisabled, rubyHoverCardTriggerShowDelay, rubyHoverCardTriggerHideDelay, rubyHoverCardTriggerFlip, rubyHoverCardTriggerShift, rubyHoverCardTriggerScrollBehavior, rubyHoverCardTriggerCooldown, rubyHoverCardTriggerContext<br>`(rubyHoverCardTriggerOpenChange): boolean` |
 | `ruby-hover-card` (RubyHoverCard) | `arrow: boolean = true` |
 <!-- api:end -->
 
@@ -113,3 +113,5 @@ around the trigger does not reach it. See [Restyling](../restyling.md).
 - Moving from one trigger to the next within 300ms of leaving the first one opens the next card at
   once. The card glides over and its content swaps, as in a list of people.
 - Set `[rubyHoverCardTrigger]` on the element that is hovered, not on a wrapper around it.
+
+- Use `rubyHoverCardTriggerCooldown` when moving between nearby previews. Pass template data with `rubyHoverCardTriggerContext` and choose how the card reacts to scrolling with `rubyHoverCardTriggerScrollBehavior`.

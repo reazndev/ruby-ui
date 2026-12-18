@@ -316,3 +316,12 @@ and the format constants `RUBY_ICON_STROKES`, `RUBY_ICON_SEGMENTS`, `RUBY_ICON_P
 The set was built from lucide-static 1.85.0 and @hugeicons/core-free-icons 4.4.0. Both licenses
 (Lucide's ISC, with MIT for the icons derived from Feather, and Hugeicons' MIT) are kept in
 `projects/ui/src/lib/icons/LICENSE`.
+
+Import named icons such as `rubyCheck` from `@reazndev/ruby-ui/icons`.
+Production builds tree-shake unused icons. The size of the installed icon
+module includes every glyph and differs from the code sent to a browser.
+
+You can also import from the first letter of the icon name. For example,
+`import { rubyCheck } from '@reazndev/ruby-ui/icons/c'` uses the same drawing
+as the category import. These groups keep development tools from having to
+parse the whole set when you only need a few letters.

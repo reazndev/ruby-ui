@@ -31,7 +31,7 @@ import { RubyChip } from '@reazndev/ruby-ui/display';
 ```
 
 ```html
-<ruby-chip variant="tint" tone="info" removable (removed)="drop(tag)">{{ tag }}</ruby-chip>
+<ruby-chip variant="tint" tone="info" removable [removeLabel]="'Remove ' + tag" (removed)="drop(tag)">{{ tag }}</ruby-chip>
 <ruby-chip>Draft</ruby-chip>
 ```
 
@@ -57,6 +57,13 @@ import { RubyChip } from '@reazndev/ruby-ui/display';
 - A leading avatar or icon: project it with the `rubyLead` attribute, such as `<ruby-avatar rubyLead ... />`.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
+// imports: [RubyAvatar]
+```
 
 ```html
 <!-- Removable tags: track by a stable key, name each remove button -->

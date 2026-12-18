@@ -12,8 +12,8 @@ related: [layer, interactive, fuse, sliding-indicator, card-and-notch-card, shap
 # Shape
 
 `rubyShape` draws SVG outlines with G2 corners and inverted joins. Cards, notches and joined items
-use it in every browser. Simple controls such as switches and checkboxes use CSS for their face and
-focus ring. They follow `border-radius` and ignore `--smooth`.
+use it in every browser. Square controls such as checkboxes and icon buttons follow `--smooth`.
+Circles and pills such as switches keep their round ends.
 
 ## Use it when / not when
 
@@ -70,12 +70,30 @@ protected readonly notch = notchShape;
 
 ```html
 <!-- Card notched around its corner button; the button is the target -->
-<div class="card" [rubyShape]="notch" [rubyShapeTarget]="btn" rubyLayer="1">Credits</div>
-<button #btn class="corner" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Add">+</button>
+<div class="notched">
+  <div class="card" [rubyShape]="notch" [rubyShapeTarget]="btn" rubyLayer="1">Credits</div>
+  <button #btn type="button" class="corner" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Add">+</button>
+</div>
+```
+
+```css
+.notched { position: relative; }
+.card { min-height: 6rem; padding: 1rem 4rem 1rem 1rem; border-radius: var(--r-card); }
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--h-lg);
+  height: var(--h-lg);
+  border: 0;
+  border-radius: 50%;
+}
 ```
 
 ```ts
-// Joined group: the pills share one surface with concave joins where they step
+import { ElementRef, viewChildren } from '@angular/core';
+import { groupShape } from '@reazndev/ruby-ui';
+
 protected readonly joined = groupShape;
 protected readonly pills = viewChildren<ElementRef<HTMLElement>>('pill');
 ```
@@ -88,7 +106,8 @@ protected readonly pills = viewChildren<ElementRef<HTMLElement>>('pill');
 ```
 
 ```ts
-// Animate a kind's length: the bridge pinches off
+import { viewChild } from '@angular/core';
+
 readonly shape = viewChild.required(RubyShape);
 pinch() { this.shape().animateTo({ '--neck': -12 }); }
 ```

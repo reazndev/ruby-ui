@@ -56,7 +56,7 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
   styleUrls: ['../fx-shared/fx.scss'],
   styles: [
     `
-      .line { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+      .line { width: min(100%, 14rem); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
       .quote { max-width: 300px; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
     `,
   ],

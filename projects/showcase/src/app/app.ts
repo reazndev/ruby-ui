@@ -18,8 +18,9 @@ import {
   RubyShape,
   RubyMotion,
 } from '@reazndev/ruby-ui';
-import { RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
+import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
+import { RubyIconButton } from '@reazndev/ruby-ui/icon-button';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented-control';
 import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 import type { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
@@ -31,7 +32,7 @@ import {
   rubySearch,
 } from '@reazndev/ruby-ui/icons';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
-import { RubySidebarImports, RubySidebar } from '@reazndev/ruby-ui/navigation';
+import { RubySidebarImports, RubySidebar } from '@reazndev/ruby-ui/sidebar';
 import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
 import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { filter } from 'rxjs';
@@ -300,11 +301,10 @@ export class App {
   protected readonly shownGroups = computed(() => {
     const searching = this.filteringSidebar();
     const items = searching ? this.browse.matches() : catalogPages('');
-    const groups = searching ? [...new Set(items.map((item) => item.collection))] : ['Start', ...COLLECTIONS, 'Foundations'];
+    const groups = searching ? [...new Set(items.map((item) => item.collection))] : ['Start', 'Foundations', ...COLLECTIONS];
     return groups.map((name) => ({
       name,
-      pages: items.filter((item) => item.collection === name).map((item) => item.page)
-        .sort((a, b) => searching || name === 'Start' ? 0 : a.title.localeCompare(b.title)),
+      pages: items.filter((item) => item.collection === name).map((item) => item.page),
     })).filter((group) => group.pages.length);
   });
 
@@ -367,13 +367,19 @@ export class App {
     event.preventDefault();
     const focus = () => {
       const input = this.filterInput()?.nativeElement;
-      input?.focus();
+      input?.focus({ preventScroll: true });
       input?.select();
     };
     if (!this.narrow()) return focus();
     // Home keeps search in the bar. Wait for the drawer to restore focus before moving it.
-    this.sidebar()?.setOpen(!this.home());
-    setTimeout(focus);
+    const trigger = this.host.querySelector<HTMLButtonElement>('[rubySidebarTrigger]');
+    if (!this.home() && !this.drawerOpen()) {
+      if (this.host.ownerDocument.activeElement === this.host.ownerDocument.body) trigger?.focus({ preventScroll: true });
+      this.sidebar()?.setOpen(true);
+    } else if (this.home()) {
+      this.sidebar()?.setOpen(false);
+    }
+    afterNextRender(focus, { injector: this.injector });
   }
 
   /** The router owns the URL, so the skip link moves focus itself instead of changing the hash. */

@@ -23,7 +23,13 @@
   contain: strict;
 }
 
+.ruby-vlist-viewport .cdk-virtual-scroll-content-wrapper {
+  width: 100%;
+}
+
 .ruby-vlist-row {
+  width: 100%;
+  > :only-child { flex: 1; min-width: 0; }
   display: flex;
   align-items: center;
   gap: 10px;

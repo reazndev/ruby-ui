@@ -97,14 +97,14 @@ function sectionId(title: string): string {
     }
     header { margin-bottom: -16px; }
     h1, h2, p { margin: 0; }
-    h1 { font-size: clamp(30px, 3vw, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
-    h2 { margin-bottom: 24px; font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
-    p { margin-top: 9px; color: var(--fg-2); font-size: 16px; line-height: 1.55; max-width: 72ch; }
+    h1 { font-size: clamp(1.875rem, 3vw, 2.375rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+    h2 { margin-bottom: 24px; font-size: 1.625rem; font-weight: 650; letter-spacing: -0.025em; }
+    p { margin-top: 9px; color: var(--fg-2); font-size: 1rem; line-height: 1.55; max-width: 72ch; }
     .api { min-width: 0; }
     :host ::ng-deep > :is(sc-section, sc-versions):first-of-type { --preview-height: 276px; }
     @media (max-width: 600px) {
       :host { gap: 36px; }
-      p { font-size: 15px; }
+      p { font-size: 0.9375rem; }
     }
   `,
 })
@@ -176,8 +176,8 @@ export class ScPage {
   `,
   styles: `
     :host { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
-    h2 { margin: 0; font-size: 22px; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
-    p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+    h2 { margin: 0; font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
+    p { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--fg-2); }
     :host ::ng-deep > :is(.controls, .sig-controls, .tweak-controls, .ai-controls) {
       display: flex;
       flex-wrap: wrap;
@@ -284,8 +284,9 @@ export class ScVersions {
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-    .label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--fg-3); }
+    .label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 0.8125rem; color: var(--fg-3); }
     .label b { color: var(--fg); font-weight: 600; }
+    .stage:has(> app-auth-form) { align-items: flex-start; align-content: flex-start; }
     .stage { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-width: 0; padding: var(--stage-pad, 0); }
   `,
 })

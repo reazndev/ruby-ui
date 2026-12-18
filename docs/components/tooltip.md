@@ -1,8 +1,8 @@
 ---
 name: Tooltip
 group: Overlays
-classes: [RubyTooltipTrigger]
-selectors: [[rubyTooltip]]
+classes: [RubyTooltipTrigger, RubyTooltip]
+selectors: [[rubyTooltip], ruby-tooltip]
 showcase: /tooltip
 summary: A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click
 layer: none (inverted gray 1000 paint)
@@ -27,9 +27,13 @@ optional second line.
 
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { rubyArchive } from '@reazndev/ruby-ui/icons';
+import { rubyArchive, rubyTrash, rubySend } from '@reazndev/ruby-ui/icons';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyButtonImports, RubyTooltipTrigger]
+
+protected readonly archive = rubyArchive;
+protected readonly trash = rubyTrash;
+protected readonly send = rubySend;
 ```
 
 ```html
@@ -41,7 +45,8 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyTooltip]` as rubyTooltip | `rubyTooltip: string = required`<br>`rubyTooltipKbd: string = ''`<br>`rubyTooltipDescription: string = ''`<br>`(rubyTooltipOpenChange): boolean`<br>from primitive: rubyTooltipPlacement, rubyTooltipDisabled, rubyTooltipShowDelay, rubyTooltipHideDelay, rubyTooltipOffset, rubyTooltipAnchor, rubyTooltipContainer, rubyTooltipShowOnOverflow, rubyTooltipFlip, rubyTooltipShift |
+| `[rubyTooltip]` as rubyTooltip (RubyTooltipTrigger) | `rubyTooltipDisabled: boolean = false`<br>`rubyTooltip: string = required`<br>`rubyTooltipKbd: string = ''`<br>`rubyTooltipDescription: string = ''`<br>`(rubyTooltipOpenChange): boolean`<br>from primitive: rubyTooltipPlacement, rubyTooltipShowDelay, rubyTooltipHideDelay, rubyTooltipOffset, rubyTooltipAnchor, rubyTooltipContainer, rubyTooltipShowOnOverflow, rubyTooltipFlip, rubyTooltipShift, rubyTooltipTrackPosition, rubyTooltipScrollBehavior, rubyTooltipCooldown, rubyTooltipHoverableContent |
+| `ruby-tooltip` (RubyTooltip) | – |
 <!-- api:end -->
 
 ## Options
@@ -120,3 +125,6 @@ reach it. See [Restyling](../restyling.md).
 - The tooltip has `pointer-events: none`. It cannot hold a link or a button.
 - `disabled` (plain) takes the control out of focus, so no tooltip appears for it. Use
   `disabled="soft"` when the tooltip must explain the state.
+
+- `RubyTooltipTrigger` creates the `ruby-tooltip` panel (`RubyTooltip`). Use `[rubyTooltip]` on the trigger. It stays closed when both the label and the description are empty.
+- `rubyTooltipCooldown` sets the wait between tips. `rubyTooltipHoverableContent` lets the pointer enter the tip. Use `rubyTooltipShowOnOverflow` for clipped labels.

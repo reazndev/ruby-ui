@@ -16,7 +16,7 @@
   inset: 0;
   z-index: var(--z-modal);
   box-sizing: border-box;
-  width: min(var(--ruby-dialog-and-alert-dialog-width, 440px), calc(100% - 32px));
+  width: min(var(--ruby-dialog-width, var(--ruby-dialog-and-alert-dialog-width, 440px)), calc(100% - 32px));
   height: fit-content;
   max-height: calc(100dvh - 32px);
   margin: auto;
@@ -35,6 +35,7 @@
   }
   // Shrinks back into the trigger's box (set by the morph), or settles in place without one.
   &[data-exit] {
+    pointer-events: none;
     opacity: 0;
     transform: var(--dialog-exit, scale(0.97));
     transition:

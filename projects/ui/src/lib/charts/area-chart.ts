@@ -31,7 +31,7 @@ let uid = 0;
               [attr.width]="drawIn().w"
               [attr.height]="drawIn().h" />
           </svg:clipPath>
-          @for (s of bands(); track s.name) {
+          @for (s of bands(); track $index) {
             <svg:linearGradient
               [attr.id]="id + '-fill-' + s.slot"
               x1="0"
@@ -43,14 +43,14 @@ let uid = 0;
             </svg:linearGradient>
           }
         </svg:defs>
-        @for (s of bands(); track s.name) {
+        @for (s of bands(); track $index) {
           <svg:path
             class="ruby-chart-band-fill"
             [attr.d]="s.area"
             [attr.fill]="'url(#' + id + '-fill-' + s.slot + ')'"
             [style.opacity]="s.alpha" />
         }
-        @for (s of bands(); track s.name) {
+        @for (s of bands(); track $index) {
           <svg:path
             class="ruby-chart-line"
             [attr.d]="s.line"

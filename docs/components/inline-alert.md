@@ -60,6 +60,13 @@ import { RubyAlert } from '@reazndev/ruby-ui/feedback';
 
 ## Patterns
 
+```ts
+import { rubyInbox } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly rubyInbox = rubyInbox;
+```
+
 ```html
 <!-- Form-level error, above the submit button -->
 <ruby-alert status="danger" heading="Couldn't save">The name is already taken.</ruby-alert>

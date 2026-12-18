@@ -25,6 +25,7 @@ between numbers, and gaps mark skipped pages.
 ## Quick start
 
 ```ts
+import { signal, computed } from '@angular/core';
 import { RubyPagination } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyPagination]
 
@@ -40,7 +41,7 @@ readonly page = signal(1);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-pagination` | `size: number = 7`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>outputs from primitive: (pageChange) |
+| `ruby-pagination` | `size: number = 7`<br>`edges: boolean = false`<br>`hrefFor: (page: number) => string \| null = –`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>`(pageChange): number` |
 <!-- api:end -->
 
 ## Options
@@ -54,6 +55,8 @@ readonly page = signal(1);
 
 ## Patterns
 
+For server paging, pass `sortMode="server"` to the table. Fetch the requested page on `pageChange`, and start at page one when `sortChange` emits. The [table example](table.md#server-paging) shows both bindings and how to keep selections across pages.
+
 ```html
 <!-- A table pager: count from the data, five slots on a small screen -->
 <ruby-pagination [(page)]="page" [pageCount]="pageCount()" [size]="5" label="Results pages" />
@@ -66,6 +69,8 @@ readonly page = signal(1);
 ```
 
 ```ts
+readonly total = signal(240);
+readonly perPage = 20;
 readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 ```
 
@@ -104,3 +109,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - The component doesn't clamp `page`. When `pageCount` shrinks below the current page, set `page` to
   the new last page yourself (the showcase does).
 - Gaps (`…`) are plain text, not buttons. The component hides them from screen readers.
+
+- Set `edges` to show first and last buttons when seven page slots fit. Supply `[hrefFor]="pageUrl"` with `pageUrl = (page: number) => "?page=" + page` for native numbered links. Return `null` for a button.

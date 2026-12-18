@@ -32,7 +32,9 @@ export function nameFromWrappingLabel(): void {
     const watch = new MutationObserver(name);
     watch.observe(label, { childList: true, characterData: true, subtree: true });
     const click = (event: MouseEvent) => {
-      if (!host.contains(event.target as Node)) host.click();
+      const target = event.target;
+      if (event.defaultPrevented || !(target instanceof Element) || host.contains(target)) return;
+      if (!target.closest('a[href], button, input, select, textarea, [role="button"], [role="link"], [contenteditable]')) host.click();
     };
     // ng-primitives clears data-hover when the pointer leaves the host for the text, so the next
     // move over the label puts it back.

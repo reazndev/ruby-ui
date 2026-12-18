@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { RubySpinner } from '@reazndev/ruby-ui/feedback';
@@ -50,6 +50,9 @@ import { SitePalette } from './site-palette';
           ></button>
         }
       </ruby-field>
+      @if (siteKey) {
+        <div #challenge></div>
+      }
     </form>
     <div rubyAnimateHeight role="status">
       @if (message(); as m) {
@@ -100,9 +103,23 @@ export class SitePaletteForm {
     return state.kind === 'error' || state.kind === 'note' ? state : null;
   });
 
+  private readonly doc = inject(DOCUMENT);
+  protected readonly siteKey = this.doc.location?.hostname === 'ui.rubylabs.design'
+    ? this.doc.querySelector<HTMLMetaElement>('meta[name="turnstile-site-key"]')?.content
+    : undefined;
+  private readonly challenge = viewChild<ElementRef>('challenge');
+  private token?: string;
+  private resetChallenge?: () => void;
+
   protected submit(event: Event): void {
     event.preventDefault();
-    if (this.draft().trim()) void this.site.apply(this.draft());
+    if (!this.draft().trim() || this.loading()) return;
+    if (!this.token) {
+      this.site.state.set({ kind: 'error', message: this.siteKey ? 'Complete verification to continue' : 'Could not load verification' });
+      return;
+    }
+    void this.site.apply(this.draft(), this.token);
+    this.resetChallenge?.();
   }
 
   protected reset(): void {
@@ -112,6 +129,34 @@ export class SitePaletteForm {
 
   constructor() {
     this.site.dismissMessage();
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      const element = this.challenge()?.nativeElement;
+      if (!element || !this.siteKey) return;
+      const win = this.doc.defaultView as Window & { turnstile?: {
+        render: (element: HTMLElement, options: Record<string, unknown>) => string;
+        reset: (id: string) => void;
+        remove: (id: string) => void;
+      } };
+      const render = () => {
+        const api = win.turnstile;
+        if (!api || destroy.destroyed) return;
+        const id = api.render(element, {
+          sitekey: this.siteKey, action: 'palette', size: 'flexible',
+          callback: (token: string) => { this.token = token; },
+          'expired-callback': () => { this.token = undefined; },
+        });
+        this.resetChallenge = () => { this.token = undefined; api.reset(id); };
+        destroy.onDestroy(() => api.remove(id));
+      };
+      if (win.turnstile) return render();
+      const script = this.doc.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onload = render;
+      script.onerror = () => this.site.state.set({ kind: 'error', message: 'Could not load verification' });
+      this.doc.head.append(script);
+      destroy.onDestroy(() => script.remove());
+    });
   }
 
   private startingDraft(): string {

@@ -3,6 +3,131 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "split-pane": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "scroll-area": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "section": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "accordion": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "chart-states": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "line-chart": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "popover": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "hover-card": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "form-field": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "date-picker": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "date-range-picker": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "combobox": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "multi-select": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "file-upload": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "table": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "drawer": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "menu": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "dialog": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "pagination": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "tabs": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "toast": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "breadcrumbs": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "smooth-caret": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
+  "morphing-popover": {
+    "id": "9fe9ce0",
+    "date": "2026-12-18",
+    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
+  },
   "appearance": {
     "id": "c40f2f2",
     "date": "2026-12-18",
@@ -14,11 +139,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Apply theme colors before first paint and preserve controls in forced colors"
   },
   "progress": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "toast": {
     "id": "c40f2f2",
     "date": "2026-12-18",
     "title": "Apply theme colors before first paint and preserve controls in forced colors"
@@ -37,21 +157,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "c40f2f2",
     "date": "2026-12-18",
     "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "form-field": {
-    "id": "8e7a070",
-    "date": "2026-12-18",
-    "title": "Keep untouched validation errors out of field descriptions"
-  },
-  "breadcrumbs": {
-    "id": "56a9fe2",
-    "date": "2026-12-18",
-    "title": "Keep keyboard focus and scroll position during navigation"
-  },
-  "sidebar": {
-    "id": "56a9fe2",
-    "date": "2026-12-18",
-    "title": "Keep keyboard focus and scroll position during navigation"
   },
   "carousel": {
     "id": "56a9fe2",
@@ -73,32 +178,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Respect number formats, form errors and server results"
   },
-  "date-picker": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "date-range-picker": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "combobox": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "multi-select": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
   "slider": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "table": {
     "id": "9ca4e12",
     "date": "2026-12-18",
     "title": "Respect number formats, form errors and server results"
@@ -118,22 +198,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Show localized digits and keep animation copies out of forms"
   },
-  "tabs": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
   "navigation-menu": {
     "id": "41409d3",
     "date": "2026-12-18",
     "title": "Show localized digits and keep animation copies out of forms"
   },
   "content-swap": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "smooth-caret": {
     "id": "41409d3",
     "date": "2026-12-18",
     "title": "Show localized digits and keep animation copies out of forms"
@@ -178,27 +248,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Show localized digits and keep animation copies out of forms"
   },
-  "menu": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
   "context-menu": {
     "id": "54ed670",
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
-  "hover-card": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
   "tooltip": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
-  "popover": {
     "id": "54ed670",
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
@@ -283,11 +338,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Set component defaults in provideRuby"
   },
-  "line-chart": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
   "area-chart": {
     "id": "43f82c7",
     "date": "2026-12-18",
@@ -353,22 +403,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "dialog": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "input": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
   "layout-transition": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "pagination": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -438,26 +478,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "accordion": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "scroll-area": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "chart-states": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "drawer": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
   "prompt-composer": {
     "id": "10549ae",
     "date": "2026-12-14",
@@ -474,11 +494,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Render icons, buttons and code blocks with far fewer elements"
   },
   "badge": {
-    "id": "ad4d461",
-    "date": "2026-12-15",
-    "title": "Centre counts and readouts in their pills"
-  },
-  "split-pane": {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
@@ -583,11 +598,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "file-upload": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "fuse": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -614,11 +624,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "aspect-frame": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "section": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -684,11 +689,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "morphing-dialog": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "morphing-popover": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"

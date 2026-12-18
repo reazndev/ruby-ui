@@ -5,6 +5,7 @@ import {
   Directive,
   ElementRef,
   ViewEncapsulation,
+  booleanAttribute,
   effect,
   inject,
   input,
@@ -21,7 +22,7 @@ import {
 import { RubyShape } from '../foundations/shape';
 import { floatConfig, floatMotion, watchFloatOpen } from './float';
 import { RubyFloatGlide } from './float-glide';
-import { RubyKbd } from '../fields/kbd';
+import { RubyKbd } from './kbd';
 
 export interface RubyTooltipContent {
   readonly label: string;
@@ -53,7 +54,6 @@ const TOUCH_LINGER = 1500;
       directive: NgpTooltipTrigger,
       inputs: [
         'ngpTooltipTriggerPlacement: rubyTooltipPlacement',
-        'ngpTooltipTriggerDisabled: rubyTooltipDisabled',
         'ngpTooltipTriggerShowDelay: rubyTooltipShowDelay',
         'ngpTooltipTriggerHideDelay: rubyTooltipHideDelay',
         'ngpTooltipTriggerOffset: rubyTooltipOffset',
@@ -62,6 +62,10 @@ const TOUCH_LINGER = 1500;
         'ngpTooltipTriggerShowOnOverflow: rubyTooltipShowOnOverflow',
         'ngpTooltipTriggerFlip: rubyTooltipFlip',
         'ngpTooltipTriggerShift: rubyTooltipShift',
+        'ngpTooltipTriggerTrackPosition: rubyTooltipTrackPosition',
+        'ngpTooltipTriggerScrollBehavior: rubyTooltipScrollBehavior',
+        'ngpTooltipTriggerCooldown: rubyTooltipCooldown',
+        'ngpTooltipTriggerHoverableContent: rubyTooltipHoverableContent',
       ],
     },
   ],
@@ -73,6 +77,7 @@ const TOUCH_LINGER = 1500;
   },
 })
 export class RubyTooltipTrigger {
+  readonly disabled = input(false, { alias: 'rubyTooltipDisabled', transform: booleanAttribute });
   readonly label = input.required<string>({ alias: 'rubyTooltip' });
   /** Shortcut shown after the label, in `ruby-kbd` syntax (`mod+k`, `e`). */
   readonly kbd = input('', { alias: 'rubyTooltipKbd' });
@@ -88,6 +93,11 @@ export class RubyTooltipTrigger {
   constructor() {
     const state = this.state;
     state().setTooltip(RubyTooltip);
+    effect(() => {
+      const disabled = this.disabled() || (!this.label()?.trim() && !this.description()?.trim());
+      state().setDisabled(disabled);
+      if (disabled) state().hide(true);
+    });
     watchFloatOpen(() => state().open(), this.openChange);
     effect(() =>
       state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }),

@@ -27,6 +27,7 @@ turns false, the bones dissolve and the content sharpens in.
 ## Quick start
 
 ```ts
+import { signal, computed } from '@angular/core';
 import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAutoSkeleton, RubyCardImports]
@@ -71,12 +72,17 @@ length of its bar. Pass a function to vary each sample.
 
 ## Patterns
 
+```ts
+import { RubyListImports } from '@reazndev/ruby-ui/display';
+// imports: [RubyListImports]
+```
+
 ```html
 <!-- Title stays visible, the rows become bones -->
 <ruby-card [rubySkeleton]="loading()">
   <span class="title" rubySkeletonSkip>Requests</span>
   <ruby-list>
-    @for (r of rows(); track $index) { <span>{{ r.name }}</span> }
+    @for (r of people(); track $index) { <span>{{ r.name }}</span> }
   </ruby-list>
 </ruby-card>
 

@@ -28,9 +28,15 @@ light up on hover; display rows stay still.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyListImports } from '@reazndev/ruby-ui/display';
 import { RubyIcon, rubyInbox, rubyStar } from '@reazndev/ruby-ui/icons';
 // imports: [RubyListImports, RubyIcon]
+
+// In the component
+protected readonly view = signal('inbox');
+protected readonly rubyInbox = rubyInbox;
+protected readonly rubyStar = rubyStar;
 ```
 
 ```html
@@ -65,6 +71,16 @@ import { RubyIcon, rubyInbox, rubyStar } from '@reazndev/ruby-ui/icons';
 - `[rubySkeleton]="loading"` on `ruby-list` draws the rows as bones while data loads.
 
 ## Patterns
+
+```ts
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { rubyFile, rubyChevronRight } from '@reazndev/ruby-ui/icons';
+// imports: [RubyAutoSkeleton]
+
+// In the component
+protected readonly rubyFile = rubyFile;
+protected readonly rubyChevronRight = rubyChevronRight;
+```
 
 ```html
 <!-- Navigation: links, so the browser handles routing -->

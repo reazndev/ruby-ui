@@ -48,6 +48,8 @@ import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 
 ## Options
 
+The block strips common indentation and preserves tabs within the code. A negative `maxLines` acts like zero.
+
 | Setting | Effect | Use it for |
 |---|---|---|
 | `filename="…"` | Adds a file name tab joined to the well | Source and config files |

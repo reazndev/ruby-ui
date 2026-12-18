@@ -30,6 +30,7 @@ A disabled slider exposes its disabled state on each thumb, including both ends 
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubySliderImports } from '@reazndev/ruby-ui/choice';
 // imports: [RubySliderImports]
 protected readonly volume = signal(40);
@@ -46,8 +47,8 @@ protected readonly price = signal<[number, number]>([20, 70]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`(touch): void`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
-| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`(touch): void`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
+| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`(touch): void`<br>`(valueCommit): T`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
+| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`(touch): void`<br>`(valueCommit): T`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
 <!-- api:end -->
 
 ## Options
@@ -124,6 +125,8 @@ Set them on one element, a container or `:root`. They apply to the range slider 
 [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Listen to `(valueCommit)` to save once after a drag or a key release. `(valueChange)` still reports each step. Translate `sliderMinimum` and `sliderMaximum` through `provideRubyLabels` for the two range thumbs.
 
 - Pass `label`. Without it the grips have no accessible name.
 - `ruby-range-slider` defaults its value to `[0, 100]` whatever `min` and `max` are. Set `value`
