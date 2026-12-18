@@ -21,7 +21,7 @@ the global ones in `provideRuby({ style })` and its brand and ground colors with
 | `--smooth` | 0.6 | Corner smoothing: 0 = G1 arc, 0.6 = G2 (iOS-like), 1 = squircle |
 | Legacy easing | `--ease-spring`, `--ease-bounce` | Both use `--ease-out` |
 | `--density` | 0.95 | Control heights, row heights and layout gaps. Container padding (cards, floats, dialogs, tab panels), button padding, font sizes and radii do not scale |
-| `--card-pad` | 16px 18px 18px | Card padding, on `:root`; `--ruby-card-padding` still wins per card |
+| `--card-pad-default` | 16px 18px 18px | Card padding, on `:root`; each card reads it into its local `--card-pad`, and `--ruby-card-padding` still wins per card |
 | `--weight` | 500 | Control labels: buttons, tabs, nav items, choice labels |
 | `--weight-content` | 400 | Reading text: list, tree, table and menu rows, timeline, meta |
 | `--glass` | 0 | Frosted floating layers |

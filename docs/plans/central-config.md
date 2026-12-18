@@ -604,7 +604,7 @@ export declare function withRubyViewTransitions(options?: RubyTransitionsConfig)
 | `style.smooth` | `number` | `0.6` | `--smooth` in `_tokens.scss` |
 | `style.density` | `number` | `0.95` | `--density` in `_tokens.scss` |
 | `style.floatPadding` | `string` | `'4px'` | `--float-pad` in `_tokens.scss` |
-| `style.cardPadding` | `string` | `'16px 18px 18px'` | Local `--card-pad` in `card.scss` |
+| `style.cardPadding` | `string` | `'16px 18px 18px'` | `--card-pad-default` on `:root` (read into the card's local `--card-pad`) |
 | `style.depth` | `number` | `0.45` | `--depth` in `_tokens.scss` |
 | `style.highlight` | `number` | `0.6` | `--hl` in `_tokens.scss` |
 | `style.gradient` | `number` | `0.35` | `--grad` in `_tokens.scss` |
@@ -825,6 +825,10 @@ choices to the recommendations below. The plan is approved for implementation wi
 6. No `direction` option.
 7. Showcase: element 1 (the "Configure the app" section on `/installation`) is approved. Element 2
    (the `/config` playground and its four parts) is not approved and is not built.
+
+Amendments:
+
+- 2026-12-18: `style.cardPadding` sets `--card-pad-default`; the card keeps its local `--card-pad`, so a wrapper's `--card-pad` cannot leak into nested cards (found in code review).
 
 The questions below are kept as the record of what was asked.
 

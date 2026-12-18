@@ -224,7 +224,7 @@ import { RubyIcon, provideRubyIconSet, rubyCheck, rubyCopy } from '@reazndev/rub
 
 // app.config.ts: start on Hugeicons (Lucide by default)
 providers: [provideRuby({ iconSet: 'hugeicons' })];
-// or on its own; it wins over provideRuby({ iconSet })
+// or on its own; it wins over provideRuby({ iconSet }). Root only: a subtree provider has no effect
 providers: [provideRubyIconSet('hugeicons')];
 
 // switch at run time; every icon morphs to its other drawing

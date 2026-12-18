@@ -57,7 +57,7 @@ import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-u
 | `set` | app-wide `RubyIconSet` | Draws from `lucide` or `hugeicons`. An icon missing from that set uses the other drawing |
 
 Set the app default with `provideRuby({ iconSet: 'hugeicons' })`, or with `provideRubyIconSet('hugeicons')`,
-which wins over it. Changing `RubyIconSet` morphs every icon on
+which wins over it. Both work at the root only; in a route or component they have no effect. Changing `RubyIconSet` morphs every icon on
 screen into the other set.
 
 ## Patterns

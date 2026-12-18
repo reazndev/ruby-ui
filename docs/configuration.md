@@ -76,6 +76,8 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 - The server leaves `data-speed` unset while reduced motion counts, because it cannot see the
   media query. The CSS then starts at Instant under reduced motion and at the default speed
   otherwise. With `respectReducedMotion: false`, the server writes the configured speed.
+- A speed the server reads per request, such as from a cookie, and passes as `motion.speed` only
+  reaches the server HTML with `respectReducedMotion: false`.
 
 ### Style
 
@@ -91,7 +93,7 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 | `smooth` | `--smooth` | `0.6` |
 | `density` | `--density` | `0.95` |
 | `floatPadding` | `--float-pad` | `4px` |
-| `cardPadding` | `--card-pad` | `16px 18px 18px` |
+| `cardPadding` | `--card-pad-default` | `16px 18px 18px` |
 | `depth` | `--depth` | `0.45` |
 | `highlight` | `--hl` | `0.6` |
 | `gradient` | `--grad` | `0.35` |
@@ -102,7 +104,12 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 | `focusWidth` | `--focus-width` | `2px` |
 | `focusOffset` | `--focus-offset` | `1px` |
 
-- A value that contains `{`, `}`, `;`, `<` or `>` is ignored, so it cannot break out of the rule.
+- A value that contains `{`, `}`, `;`, `<`, `>`, `/*`, a backslash or a line break is ignored, and
+  so is one with unbalanced parentheses or quotes, so it cannot break out of the rule. This check
+  is for values your app writes. It is not a sanitizer: do not pass end-user input to `style` or
+  `setStyle()`.
+- Each card reads `--card-pad-default` into its own `--card-pad`, so a wrapper that sets
+  `--card-pad` does not change the cards nested in it.
 - `density` scales control heights, row heights and layout gaps. It does not scale container
   padding (cards, floats, dialogs, tab panels), button padding, font sizes or radii. For denser
   cards, set `density` and `cardPadding` together.
@@ -172,7 +179,9 @@ The `provideRuby*` functions stay, with no deprecation. They still work at the r
 `providers` of a route or component.
 
 - In a route or component subtree, `provideRubyLabels`, `provideRubyOverlays`,
-  `provideRubyIconSet`, `provideDatePickerConfig` and `provideShapeKinds` win inside it.
+  `provideDatePickerConfig` and `provideShapeKinds` win inside it.
+- `provideRubyIconSet` works at the root only. Icons read the app-wide `RubyIconSet`, so in a
+  subtree it has no effect.
 - At the root, in either order:
   - `provideRubyLabels` merges its keys over `provideRuby({ labels })`.
   - `provideRubyIconSet` wins over `iconSet`.
@@ -227,7 +236,7 @@ What still goes outside `app.config.ts`:
 | --- | --- | --- |
 | App shell (`app.ts`, `app.html`) | Import `RubyViewTransitionImports` from `@reazndev/ruby-ui/effects`. Put `rubyRouteTransition` on the element around `<router-outlet />`, and `[rubyTransitionName]` on shared elements that morph. | It marks the container that slides. Without it, routes still cross-fade but do not slide. |
 | Route table (`app.routes.ts`) | `data: { rubyKeepAlive: false }` to rebuild a route on every visit, such as a form. `data: { rubyPrefetch: false }` to skip prefetching, or `data: { rubyPrefetch: ({ params }) => ... }` to warm `RubyNavCache`. | Route policy sits next to the route. |
-| Templates | `data-ruby-prefetch="false"`, `"viewport"` or `"intent"` on a single `<a href>`. | A per-link override. |
+| Templates | `data-ruby-prefetch="off"` or `"intent"` on an `<a href>` or any ancestor. | A per-link or per-region override. |
 | `styles.scss` | `@use '@reazndev/ruby-ui/styles/ruby';` | The stylesheet is bundled at build time. |
 | `index.html` | The optional script and font preloads below. | They must run before scripts load. |
 
