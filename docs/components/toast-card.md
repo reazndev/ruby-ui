@@ -28,10 +28,14 @@ changes and spins while loading.
 
 ```ts
 // app config: add once, next to provideRouter
-import { provideRubyToaster } from '@reazndev/ruby-ui/feedback';
+import { provideRuby } from '@reazndev/ruby-ui';
+import { withRubyToaster } from '@reazndev/ruby-ui/feedback';
 
-providers: [provideRubyToaster()]
+providers: [provideRuby({}, withRubyToaster())]
 ```
+
+`provideRubyToaster()` on its own does the same. Both take `placement` (`'bottom-end'`),
+`duration` (4000), `maxToasts` (3), `gap` (12) and `offset` (24).
 
 ```ts
 // in a component
@@ -127,8 +131,8 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
 
 ## Gotchas
 
-- Add `provideRubyToaster()` once in the app config. It sets the stack's gap, its three-toast limit
-  and the 24px offsets. There is no `ruby-toaster` element to add; the service renders the stack.
+- Add `withRubyToaster()` (or `provideRubyToaster()`) once in the app config. It sets the stack's
+  gap, its three-toast limit and the 24px offsets, unless you pass `gap`, `maxToasts` or `offset`. There is no `ruby-toaster` element to add; the service renders the stack.
 - A toast with an action lasts at least 10 seconds, but a `duration` you pass wins over that minimum.
 - `update()` restarts the timer, so an update late in a toast's life gives it a full duration again.
 - The glyph is decorative (`aria-hidden`), so the line has to say the outcome ("Can't save while

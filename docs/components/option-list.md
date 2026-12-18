@@ -58,7 +58,7 @@ activate(id: string) {
 | `ruby-option-content` (RubyOptionContent) | `option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
 | `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
 | `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
-| `ruby-range-band` (RubyRangeBand) | – |
+| `ruby-range-band` (RubyRangeBand) | `rows: readonly RubyRangeRow[] = required` |
 | `[rubyPickFloat]` (RubyPickFloat) | `rubyPickFloat: HTMLElement \| null \| undefined = null` |
 | `ruby-calendar-month` (RubyCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false` |
 | `[rubyCalendarRow]` (RubyCalendarRow) | – |

@@ -3,6 +3,7 @@
 | Doc | What it covers |
 | --- | --- |
 | [components/](components/README.md) | **Start here to use a component.** One usage guide per component (when to use, quick start, API, options, patterns, design advice, a11y, gotchas) and an index with "Which one?" tables. |
+| [configuration.md](configuration.md) | One `provideRuby()` call for the app: theme, speed, style tokens, palette, labels, icons, overlays, dates, page transitions and the opt-in features, plus server rendering and CSP. |
 | [design.md](design.md) | Colors, type, the lowered-first layers, the shape engine, inverted corners and the current knob values. |
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
 | [labels.md](labels.md) | Translating the text components show and announce with `provideRubyLabels`. |
@@ -25,12 +26,13 @@ Records of the user-testing night of 2026-12-17, in [research/night-2026-12-17](
 [shadcn-comparison.md](research/night-2026-12-17/shadcn-comparison.md) and
 [docs-audit.md](research/night-2026-12-17/docs-audit.md).
 
-Plans not yet approved: [plans/central-config.md](plans/central-config.md), one `provideRuby()` config
-for speed, style, palette and routing.
+The central configuration plan, [plans/central-config.md](plans/central-config.md), is approved
+and built; [configuration.md](configuration.md) is the guide.
 
 ## Browsing components
 
-Install ruby-ui once per app. The Installation page covers npm and the global SCSS import.
+Install ruby-ui once per app. The Installation page covers npm, the global SCSS import and the
+`provideRuby()` call.
 Try the controls on the homepage. Select a component name to open its examples.
 The Template and TypeScript tabs show the first 12 lines of each file. Choose **Show more**
 to reveal the remaining lines. Copy takes the entire selected file, even when the example is

@@ -75,7 +75,9 @@ readonly rubyPlus = rubyPlus;
 | `notchTarget` | `null` | An element outside the card to notch around, such as a hub shared by two cards |
 
 CSS: `--card-pad`, `--card-gap` space the slots; `--card-action` is the header room kept for a top
-corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
+corner action; `--notch-gap` and `--notch-shoulder` tune the cut. `--card-pad` is set on `:root`, so
+`provideRuby({ style: { cardPadding: '12px 14px 14px' } })` changes every card;
+`--ruby-card-padding` still wins on one card.
 
 ## Patterns
 

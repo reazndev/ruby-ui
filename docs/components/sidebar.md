@@ -56,7 +56,7 @@ readonly collapsed = signal(false);
 |---|---|
 | `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
-| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false` |
+| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>from primitive: label |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
 <!-- api:end -->
 
@@ -93,16 +93,18 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
 
 ### Routing with a scrolling panel
 
-With `scroll="panel"`, add `provideRubyPanelScrolling()` next to `provideRouter`. The router then
+With `scroll="panel"`, add `withRubyPanelScrolling()` to `provideRuby` (or `provideRubyPanelScrolling()`
+next to `provideRouter`). The router then
 scrolls the panel: a new page starts at the top, Back restores the position and `#fragment` links
 land on their heading. Without it the router scrolls the window, which does not move.
 
 ```ts
-import { provideRubyPanelScrolling } from '@reazndev/ruby-ui/services';
+import { provideRuby } from '@reazndev/ruby-ui';
+import { withRubyPanelScrolling } from '@reazndev/ruby-ui/services';
 
 providers: [
   provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })),
-  provideRubyPanelScrolling(),
+  provideRuby({}, withRubyPanelScrolling()),
 ]
 ```
 

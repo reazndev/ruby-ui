@@ -6,7 +6,9 @@ and `projects/ui/styles/_shape.scss` (shape engine).
 
 ## Knob values
 
-The base preset in `projects/ui/styles/_tokens.scss`. Everything scales from these.
+The base preset in `projects/ui/styles/_tokens.scss`. Everything scales from these. An app sets
+the global ones in `provideRuby({ style })` and its brand and ground colors with `withRubyPalette`
+(see [configuration.md](configuration.md)).
 
 | Knob | Value | What it controls |
 | --- | --- | --- |
@@ -18,7 +20,8 @@ The base preset in `projects/ui/styles/_tokens.scss`. Everything scales from the
 | `--r-card` | 20px | Card radius |
 | `--smooth` | 0.6 | Corner smoothing: 0 = G1 arc, 0.6 = G2 (iOS-like), 1 = squircle |
 | Legacy easing | `--ease-spring`, `--ease-bounce` | Both use `--ease-out` |
-| `--density` | 0.95 | Control height scale |
+| `--density` | 0.95 | Control heights, row heights and layout gaps. Container padding (cards, floats, dialogs, tab panels), button padding, font sizes and radii do not scale |
+| `--card-pad` | 16px 18px 18px | Card padding, on `:root`; `--ruby-card-padding` still wins per card |
 | `--weight` | 500 | Control labels: buttons, tabs, nav items, choice labels |
 | `--weight-content` | 400 | Reading text: list, tree, table and menu rows, timeline, meta |
 | `--glass` | 0 | Frosted floating layers |
@@ -91,6 +94,10 @@ density-scaled size.
 | `--r-tip` | 10px | Plain tooltip |
 | `--r-icon` | `min(--r, 10px)` | Icon-only buttons and toggles; a toolbar tray adds its padding to it so the corners stay concentric |
 
+A container that changes `--density`, `--r`, `--r-float` or `--float-pad` carries
+`data-ruby-scope`, so `--h-*`, `--h-row`, `--r-icon` and `--row-r` are worked out again inside it
+(`@mixin tokens.derived`). Without it they keep the values worked out on `:root`.
+
 **Nested corners are concentric.** A rounded container that pads its children declares the pad
 once (`--tray-pad`, or a component name such as `--side-pad`) and derives the other radius from it:
 inner = outer − pad, or outer = inner + pad. Then a change to `--r`, `--r-card` or `--r-float` keeps
@@ -139,7 +146,8 @@ heavier.
 - **Code.** Code blocks and diffs use [Paper Mono](https://github.com/paper-design/paper-mono/releases/tag/v1.000)
   through `--font-mono`. The variable WOFF2 covers weights 100 to 800.
 - **Self-hosted.** `styles/_fonts.scss` declares the fonts from `projects/ui/fonts/`, which ships with
-  the library, and `ruby.scss` includes it. Apps load nothing from Google Fonts.
+  the library, and `ruby.scss` includes it. Apps load nothing from Google Fonts. An app with its
+  own font skips the bundled faces with `@use '@reazndev/ruby-ui/styles/ruby' with ($fonts: false)`.
 - **Weights.** Figtree Round is static, so it has one file per weight the components set: 300–900
   in steps of 100, plus 450, 550, 650 and 750. They are built from
   Figtree's sources at a radius of 0.45 of the stem width (corner method).

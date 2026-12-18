@@ -265,7 +265,7 @@ confused with.
 |---|---|---|
 | [Image](image.md) | `ruby-image` | A photo at a fixed ratio with G2 corners and a skeleton while it loads; use it for every photo in a card, grid or row |
 | [Video player](video-player.md) | `ruby-video` | A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page |
-| [Carousel](carousel.md) | `ruby-carousel`, `[rubySlide]` | A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place |
+| [Carousel](carousel.md) | `ruby-carousel`, `[rubySlide]` | A row of slides you swipe or step through with buttons and dots, or a stacked card deck; use it for a few photos or cards in one place |
 | [Lightbox](lightbox.md) | `[rubyLightbox]`, `[rubyLightboxGroup]`, `ruby-lightbox-view` | Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through |
 | [Compare slider](compare-slider.md) | `ruby-compare`, `[rubyBefore]`, `[rubyAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
 | [Marquee](marquee.md) | `ruby-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
@@ -295,7 +295,7 @@ confused with.
 | [Text scramble](text-scramble.md) | `ruby-text-scramble` | Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes |
 | [Animate height](animate-height.md) | `[rubyAnimateHeight]` | Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content |
 | [Layout transition](layout-transition.md) | `[rubyLayout]` | Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place |
-| [View transitions](view-transitions.md) | `[rubyRouteTransition]`, `[rubyTransitionName]` | Page transitions for router navigations, with the browser's view transitions; route content slides the way the user travels, or every shared element morphs to its place, as when a list view becomes a grid view |
+| [View transitions](view-transitions.md) | `[rubyRouteTransition]`, `[rubyTransitionName]` | Animates router navigations, sliding route content the way the user travels, morphing shared elements between pages, or moving every shared element to its place as when a list view becomes a grid view, without delaying ordinary swaps |
 | [Content swap](content-swap.md) | `ruby-content-swap` | Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state |
 | [In view and stagger](in-view-and-stagger.md) | `[rubyInView]`, `[rubyStagger]` | Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists |
 | [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[rubyTilt]`, `[rubySpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |

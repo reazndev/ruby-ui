@@ -23,6 +23,9 @@ bootstrapApplication(App, {
 
 - Pass only the keys you change. The rest keep the labels from the injector above, which is
   English at the root.
+- The app's labels can also go in `provideRuby({ labels })` with the rest of the app setup (see
+  [configuration.md](configuration.md)). `provideRubyLabels` merges its keys over them, at the root
+  in either order and in any part of the app.
 - A text that holds a value is a function, such as `removeItem`, `slidePosition` or
   `sortPosition`. It gets the value and returns the whole sentence, so you can put the words in
   your language's order.

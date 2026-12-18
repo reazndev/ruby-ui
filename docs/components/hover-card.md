@@ -57,7 +57,8 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 | `arrow` on `ruby-hover-card` | boolean, default true | Keep the bump for a mention in running text. `[arrow]="false"` for a plain card |
 | `rubyHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side the card opens on |
 
-- Timing is fixed: the card opens after 500ms and closes after 200ms. The trigger has no input for it.
+- The card opens after 500ms and closes after 200ms. Change it app-wide with
+  `provideRuby({ overlays: { hoverCard: { showDelay, hideDelay } } })`. The trigger has no input for it.
 
 ## Patterns
 
@@ -105,7 +106,8 @@ around the trigger does not reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
 
-- The delays are 500ms to open and 200ms to close. The trigger has no input for them.
+- The delays are 500ms to open and 200ms to close, unless `provideRuby({ overlays: { hoverCard } })`
+  sets others. The trigger has no input for them.
 - Moving from one trigger to the next within 300ms of leaving the first one opens the next card at
   once. The card glides over and its content swaps, as in a list of people.
 - Set `[rubyHoverCardTrigger]` on the element that is hovered, not on a wrapper around it.
