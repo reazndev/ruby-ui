@@ -53,16 +53,19 @@ and remove several files while rows are moving. They fail if Chromium reports a 
 
 ## Pull requests and scheduled checks
 
-GitHub Actions runs the Bombadil workflow on pull requests. After the workflow lands on
-the default branch, it also runs at 01:17 UTC daily and 04:17 UTC on Sundays. The Actions
-tab lets you start either scheduled check manually.
+Add the `major-release` label to run the longer check before merging a release PR.
+Adding or removing that label restarts Bombadil with the new budget. Other labels leave
+the current run alone. For a local release check, run
+`BOMBADIL_MAJOR_RELEASE=true npm run bombadil:changed`.
 
-| Run                                         | Browser time                                              | What it exercises                                            |
-| ------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
-| Pull request                                | 5 minutes for one target, 10 for two to four, 15 for more | Changed pages, examples and components, then their consumers |
-| Shared foundations, tokens or global styles | 30 minutes                                                | Direct consumers first, then broader coverage                |
-| Nightly                                     | 2 hours                                                   | Edits from the past 24 hours, then common interaction flows  |
-| Weekly                                      | 8 hours                                                   | Every registered page across two parallel four-hour jobs     |
+| Run | Browser time | What it exercises |
+| --- | --- | --- |
+| Pull request | 3 minutes | Changed examples and pages first, then their consumers |
+| Pull request labeled `major-release` | 30 minutes | Changed targets first, then the rest of the registry |
+| Nightly at 01:17 UTC | 2 hours | Edits from the past 24 hours, then common interaction flows |
+| Sunday at 04:17 UTC | 8 hours | Every registered page across two parallel four-hour jobs |
+
+Both scheduled checks can also run manually from the Actions tab.
 
 Builds, trace decoding and comparisons add time. Each job rotates theme, viewport and speed.
 If the time limit expires before the first browser state, the runner retries once in a
@@ -88,7 +91,7 @@ Git ref. CI uses the PR base SHA. The planner follows named TypeScript imports t
 exports, component templates and styles, and the routes in the component guides. It uses
 section anchors for changed examples with static titles. Pages with dynamic examples use
 the page route. Documentation, generated changelog data, tests and individual icon assets
-alone skip browser exploration.
+alone skip browser exploration on ordinary PRs.
 
 ### Read the results
 

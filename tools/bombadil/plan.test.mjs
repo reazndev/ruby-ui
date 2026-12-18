@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { affected, dependencies, budget, changedSections, plan, routes } from './plan.mjs';
+import { affected, dependencies, changedSections, plan, routes } from './plan.mjs';
 import { exploreTarget } from './campaign.mjs';
 import { classify, report, StartupTimeout } from './results.mjs';
 
@@ -44,12 +44,13 @@ test('changed and added example anchors skip untouched siblings', () => {
   assert.deepEqual(changedSections(before, before), []);
 });
 
-test('a shared foundation gets thirty minutes', () => {
-  assert.deepEqual(
-    [1, 2, 12].map((n) => budget(n, false)),
-    [5, 10, 15],
-  );
-  assert.equal(budget(1, true), 30);
+test('only major releases get a full PR sweep, even without changed components', () => {
+  const ordinary = plan('changed', 'HEAD');
+  assert.equal(ordinary.minutes, ordinary.targets.length ? 3 : 0);
+  const release = plan('changed', 'HEAD', 0, true);
+  assert.equal(release.minutes, 30);
+  assert.deepEqual(new Set(release.targets.map((target) => target.route)), new Set(routes));
+  assert.equal(plan('nightly', 'HEAD').minutes, 120);
 });
 
 test('only a matching head replay and clean exercised base establish a regression', () => {
