@@ -104,7 +104,9 @@ export class SitePaletteForm {
   });
 
   private readonly doc = inject(DOCUMENT);
-  protected readonly siteKey = this.doc.querySelector<HTMLMetaElement>('meta[name="turnstile-site-key"]')?.content;
+  protected readonly siteKey = this.doc.location?.hostname === 'ui.rubylabs.design'
+    ? this.doc.querySelector<HTMLMetaElement>('meta[name="turnstile-site-key"]')?.content
+    : undefined;
   private readonly challenge = viewChild<ElementRef>('challenge');
   private token?: string;
   private resetChallenge?: () => void;
@@ -112,8 +114,8 @@ export class SitePaletteForm {
   protected submit(event: Event): void {
     event.preventDefault();
     if (!this.draft().trim() || this.loading()) return;
-    if (this.siteKey && !this.token) {
-      this.site.state.set({ kind: 'error', message: 'Complete verification to continue' });
+    if (!this.token) {
+      this.site.state.set({ kind: 'error', message: this.siteKey ? 'Complete verification to continue' : 'Could not load verification' });
       return;
     }
     void this.site.apply(this.draft(), this.token);

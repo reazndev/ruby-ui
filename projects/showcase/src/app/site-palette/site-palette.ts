@@ -46,7 +46,7 @@ export class SitePalette {
     effect(() => this.write(this.palette()));
   }
 
-  async apply(input: string, token?: string): Promise<void> {
+  async apply(input: string, token: string): Promise<void> {
     const url = input.trim();
     this.request?.abort();
     const address = URL.parse(/^[a-z][a-z\d+.-]*:\/\//i.test(url) ? url : 'https://' + url);
@@ -59,9 +59,7 @@ export class SitePalette {
     this.state.set({ kind: 'loading', url });
     try {
       const signal = AbortSignal.any([request.signal, AbortSignal.timeout(TIMEOUT_MS)]);
-      const res = token
-        ? await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ url, token }), signal })
-        : await fetch(`${ENDPOINT}?url=${encodeURIComponent(url)}`, { signal });
+      const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ url, token }), signal });
       if (!res.ok) throw new Error(MESSAGES[res.status] ?? "Couldn't load that page");
       const { bg, accent } = await res.json();
       // A reset or a newer link may have come in while the body was read.
