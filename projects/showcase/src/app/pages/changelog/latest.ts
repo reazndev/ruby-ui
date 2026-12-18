@@ -128,6 +128,41 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Render pages and icons on the server"
   },
+  "marquee": {
+    "id": "73cba93",
+    "date": "2026-12-17",
+    "title": "Simplify marquee examples and add equal-height quote cards"
+  },
+  "toolbar": {
+    "id": "78d4ca9",
+    "date": "2026-12-17",
+    "title": "Keep toolbar highlights full size and tooltip labels centered"
+  },
+  "listbox": {
+    "id": "b82a88b",
+    "date": "2026-12-17",
+    "title": "Combine Selectable list and Listbox"
+  },
+  "list": {
+    "id": "b82a88b",
+    "date": "2026-12-17",
+    "title": "Combine Selectable list and Listbox"
+  },
+  "skeleton": {
+    "id": "b82a88b",
+    "date": "2026-12-17",
+    "title": "Combine Selectable list and Listbox"
+  },
+  "link": {
+    "id": "4dd527e",
+    "date": "2026-12-17",
+    "title": "Round link underlines and leave gaps around descenders"
+  },
+  "inline-alert": {
+    "id": "b1a2b51",
+    "date": "2026-12-17",
+    "title": "Make status icons larger in block alerts"
+  },
   "animate-height": {
     "id": "db999d4",
     "date": "2026-12-16",
@@ -257,11 +292,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "16422b9",
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "skeleton": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
   },
   "code-block": {
     "id": "21cdd4a",
@@ -418,16 +448,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "link": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toolbar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "reasoning": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -458,11 +478,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "selectable-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "sortable-list": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -478,22 +493,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "meter": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
   "progress": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "inline-alert": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -593,11 +598,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "marquee": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "video-player": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -624,11 +624,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "autocomplete": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "listbox": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
