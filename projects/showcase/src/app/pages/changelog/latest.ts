@@ -3,6 +3,51 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "split-pane": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "scroll-area": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "section": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "accordion": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "chart-states": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "line-chart": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "popover": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
+  "hover-card": {
+    "id": "7b0885e",
+    "date": "2026-12-18",
+    "title": "Add nested sidebars, collapsible panes and chart legend templates"
+  },
   "form-field": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
@@ -38,11 +83,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
-  "line-chart": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
   "drawer": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
@@ -69,11 +109,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
   "toast": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "sidebar": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
@@ -218,17 +253,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
-  "hover-card": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
   "tooltip": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
-  "popover": {
     "id": "54ed670",
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
@@ -453,21 +478,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "accordion": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "scroll-area": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "chart-states": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
   "prompt-composer": {
     "id": "10549ae",
     "date": "2026-12-14",
@@ -484,11 +494,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Render icons, buttons and code blocks with far fewer elements"
   },
   "badge": {
-    "id": "ad4d461",
-    "date": "2026-12-15",
-    "title": "Centre counts and readouts in their pills"
-  },
-  "split-pane": {
     "id": "ad4d461",
     "date": "2026-12-15",
     "title": "Centre counts and readouts in their pills"
@@ -619,11 +624,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "aspect-frame": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "section": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
