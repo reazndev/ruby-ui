@@ -40,7 +40,7 @@ import { RubyCtaBand } from '@reazndev/ruby-ui/blocks';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-cta-band` | `look: 'well' \| 'ruby' = 'well'` |
+| `ruby-cta-band` | `look: 'well' \| 'ruby' = 'well'`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 <!-- api:end -->
 
 Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) and the

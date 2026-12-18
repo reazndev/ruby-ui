@@ -67,6 +67,8 @@ readonly rubyPlus = rubyPlus;
 
 ## Options
 
+Use `rubyCardFooter` for the bottom row. It leaves room for an action in either bottom corner.
+
 | Input | Values, default | Use it for |
 |---|---|---|
 | `layer` | `-1` (default), `0` | `-1` a recessed panel on the page; `0` flat on the ground, for a card that should not sink |
@@ -81,6 +83,11 @@ padding from `--card-pad-default` on `:root`, so
 `--ruby-card-padding` still wins on one card.
 
 ## Patterns
+
+```ts
+import { RubySurface } from '@reazndev/ruby-ui/layout';
+// imports: [RubySurface]
+```
 
 For a stat card, put a [sliding number](sliding-number.md) inside the card. Add [progress](progress.md) when the value has a goal.
 

@@ -47,6 +47,7 @@
   color: var(--fg-3);
   font: var(--weight) var(--ruby-pagination-font-size, 13px) var(--font);
   font-variant-numeric: tabular-nums;
+  text-decoration: none;
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
 

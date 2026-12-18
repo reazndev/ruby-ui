@@ -38,10 +38,12 @@ import { RubyProgress } from '@reazndev/ruby-ui/display';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-progress` | `value: number \| null = null`<br>`min: number = 0`<br>`max: number = 100`<br>`variant: 'bar' \| 'ring' = 'bar'`<br>`size: number = 48`<br>`showValue: boolean = false` |
+| `ruby-progress` | `value: number \| null = null`<br>`min: number = 0`<br>`max: number = 100`<br>`variant: 'bar' \| 'ring' = 'bar'`<br>`size: number = 48`<br>`valueLabel: NgpProgressValueTextFn = (value, max, min) => `${Math.round((r…`<br>`showValue: boolean = false` |
 <!-- api:end -->
 
 ## Options
+
+Use `valueLabel` to describe the value to screen readers. It receives the clamped value, maximum and minimum in that order. For example, bind `[valueLabel]="fileCount"` and define `fileCount = (n: number, max: number) => n + ' of ' + max + ' files'`. The primitive omits `aria-valuetext` when the value is indeterminate.
 
 | Variant | Looks like | Use it for |
 |---|---|---|

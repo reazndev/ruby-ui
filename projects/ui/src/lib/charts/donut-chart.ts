@@ -38,7 +38,7 @@ const TAU = Math.PI * 2;
   template: `
     <ruby-chart-frame [rubySkeleton]="bones()">
       <svg:g rubyChartMarks class="ruby-chart-marks" [attr.data-hot]="active() !== null || null">
-        @for (a of arcs(); track a.name) {
+        @for (a of arcs(); track $index) {
           <svg:path
             class="ruby-donut-arc"
             [attr.d]="a.d"
@@ -74,6 +74,9 @@ const TAU = Math.PI * 2;
 })
 export class RubyDonutChart extends RubyChartBase {
   readonly slices = input.required<readonly RubyChartSlice[]>();
+  private readonly normalized = computed(() => this.slices().map((s) => ({
+    ...s, value: Number.isFinite(s.value) ? Math.max(0, s.value) : 0,
+  })));
   /** What the total counts, under the centre value. */
   readonly label = input(this.t.chartTotal);
 
@@ -87,13 +90,14 @@ export class RubyDonutChart extends RubyChartBase {
   readonly cursor = signal<readonly ChartDot[]>([]);
   readonly band = signal<ChartRect | null>(null);
 
-  private readonly slots = computed(() => this.slices().map((s, i) => s.slot ?? i + 1));
-  readonly empty = computed(() => !this.slices().some((s) => s.value > 0));
+  private readonly slots = computed(() => this.normalized().map((s, i) => s.slot ?? i + 1));
+  readonly empty = computed(() => !this.normalized().some((s) => s.value > 0));
+  /** @internal */
   readonly plot = computed<ChartRect>(() => ({ x: 0, y: 0, w: this.size().w, h: this.size().h }));
 
   private readonly target = computed(() => {
     const hidden = this.hidden();
-    return this.slices().map((s) => (hidden.has(s.name) ? 0 : Math.max(0, s.value)));
+    return this.normalized().map((s) => (hidden.has(s.name) ? 0 : Math.max(0, s.value)));
   });
   private readonly total = computed(() => this.target().reduce((n, v) => n + v, 0));
 
@@ -156,13 +160,13 @@ export class RubyDonutChart extends RubyChartBase {
       const [s, e] = full ? [a0, a1] : [a0 + pad, a1 - pad];
       // A slice too thin for its round ends is drawn as a dot at its middle.
       const d = a1 - a0 < 1e-3 ? '' : e > s ? arcPath(cx, cy, r, s, e) : arcPath(cx, cy, r, (a0 + a1) / 2, (a0 + a1) / 2 + 1e-3);
-      return { name: this.slices()[i].name, d, color: chartColor(this.slots()[i]), active: active === i };
+      return { name: this.normalized()[i].name, d, color: chartColor(this.slots()[i]), active: active === i };
     });
   });
 
   protected readonly center = computed(() => {
     const i = this.active();
-    const slice = i === null ? null : this.slices()[i];
+    const slice = i === null ? null : this.normalized()[i];
     return slice ? { value: slice.value, label: slice.name } : { value: this.total(), label: this.label() };
   });
 
@@ -178,10 +182,10 @@ export class RubyDonutChart extends RubyChartBase {
     return percentFormat((v / (this.total() || 1)) * 100, this.locale);
   }
 
-  readonly legend = computed<readonly ChartLegendItem[]>(() => {
-    if (this.mini()) return [];
+  readonly legendItems = computed<readonly ChartLegendItem[]>(() => {
+    if (this.mini() || this.legend() === 'none') return [];
     const hidden = this.hidden();
-    return this.slices().map((s, i) => ({
+    return this.normalized().map((s, i) => ({
       name: s.name,
       slot: this.slots()[i],
       hidden: hidden.has(s.name),
@@ -191,19 +195,19 @@ export class RubyDonutChart extends RubyChartBase {
 
   readonly table = computed<ChartTable>(() => ({
     head: ['', this.t.chartValue, this.t.chartShare],
-    rows: this.slices().map((s) => [s.name, this.fmt()(s.value), this.share(s.value)]),
+    rows: this.normalized().map((s) => [s.name, this.fmt()(s.value), this.share(s.value)]),
   }));
 
   readonly summary = computed(() =>
     this.empty()
       ? this.t.chartEmptySummary(this.kind)
-      : `${this.kind}, ${this.label()} ${this.fmt()(this.total())}. ${this.slices()
+      : `${this.kind}, ${this.label()} ${this.fmt()(this.total())}. ${this.normalized()
           .map((s) => `${s.name} ${this.share(s.value)}`)
           .join(', ')}.`,
   );
 
   tip(i: number): ChartTip {
-    const s = this.slices()[i];
+    const s = this.normalized()[i];
     return { title: s?.name ?? '', rows: s ? [{ name: this.share(s.value), value: this.fmt()(s.value), slot: this.slots()[i] }] : [] };
   }
 

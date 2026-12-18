@@ -22,8 +22,8 @@ const KEEP_ALIVE_MS = 30000;
 const ACQUIRE_TRIES = 5;
 const ACQUIRE_WAIT_MS = 1000;
 const VIEWPORT = { width: 1280, height: 800 };
-/** Requests the extraction never reads; skipping them saves browser time. */
-const SKIPPED = new Set(['image', 'media', 'font']);
+/** Only the document and its styles are needed to read the palette. */
+const ALLOWED = new Set(['document', 'stylesheet']);
 const HEX = /^#[\da-f]{6}$/i;
 
 export default {
@@ -37,14 +37,31 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, {
         status: allowed ? 204 : 403,
-        headers: { ...cors, 'Access-Control-Allow-Methods': 'GET' },
+        headers: { ...cors, 'Access-Control-Allow-Methods': 'POST' },
       });
     }
     if (!allowed) return reply(403, { error: 'origin' });
-    if (request.method !== 'GET') return reply(405, { error: 'method' });
-
-    const target = publicUrl(new URL(request.url).searchParams.get('url'));
+    if (request.method !== 'POST') return reply(405, { error: 'method' });
+    if (!env.TURNSTILE_SECRET) return reply(503, { error: 'unavailable' });
+    const form = await request.formData().catch(() => null);
+    const target = publicUrl(form?.get('url'));
     if (!target) return reply(400, { error: 'url' });
+
+    const token = form?.get('token');
+    if (typeof token !== 'string' || !token || token.length > 2048) return reply(403, { error: 'verification' });
+    const ip = request.headers.get('CF-Connecting-IP');
+    const visitor = { key: ip ?? 'unknown' };
+    if (!(await env.VERIFY_LIMITER.limit(visitor)).success) return reply(429, { error: 'rate' });
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+    if (ip) body.set('remoteip', ip);
+    const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body,
+      signal: AbortSignal.timeout(5000),
+    }).then((response) => response.ok ? response.json() : null).catch(() => null);
+    if (!verification?.success || verification.hostname !== new URL(origin).hostname || verification.action !== 'palette') {
+      return reply(403, { error: 'verification' });
+    }
 
     // KV keys hold at most 512 bytes, so the key is a hash of the URL.
     const key = await sha256(target);
@@ -57,8 +74,7 @@ export default {
 
     // One visitor, and everyone together, can only start so many renders a minute. A visitor over
     // their own limit does not use up everyone's.
-    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    if (!(await env.LIMITER.limit({ key: ip })).success) return reply(429, { error: 'rate' });
+    if (!(await env.LIMITER.limit(visitor)).success) return reply(429, { error: 'rate' });
     if (!(await env.LIMITER_ALL.limit({ key: 'all' })).success)
       return reply(429, { error: 'rate' });
 
@@ -73,8 +89,8 @@ export default {
     let palette;
     try {
       palette = await render(browser, target);
-    } catch (e) {
-      console.error('render', target, e?.message);
+    } catch {
+      console.error('render', new URL(target).hostname);
       await keep({ error: 'load' }, KEEP_FAILURE_SECONDS);
       return reply(502, { error: 'load' });
     }
@@ -111,11 +127,13 @@ async function acquire(env) {
  * out of time.
  */
 async function render(browser, url) {
-  let page;
+  let context;
   let timer;
   let closed = false;
   try {
-    page = await browser.newPage();
+    context = await browser.createBrowserContext();
+    const page = await context.newPage();
+    await page.setJavaScriptEnabled(false);
     const deadline = new Promise(
       (_, reject) => (timer = setTimeout(() => reject(new Error('deadline')), RENDER_MS)),
     );
@@ -130,7 +148,7 @@ async function render(browser, url) {
   } finally {
     clearTimeout(timer);
     if (!closed) {
-      await page?.close().catch(() => {});
+      await context?.close().catch(() => {});
       await browser.disconnect().catch(() => {});
     }
   }
@@ -138,13 +156,11 @@ async function render(browser, url) {
 
 async function visit(page, url) {
   await page.setViewport(VIEWPORT);
-  // An open alert() would block the page's script, and with it the extraction.
-  page.on('dialog', (dialog) => dialog.dismiss().catch(() => {}));
   await page.setRequestInterception(true);
   page.on('request', (req) => {
     // Redirects and frames must stay on the public web, like the URL the visitor typed.
-    const leaves = req.isNavigationRequest() && !publicUrl(req.url());
-    const handled = leaves || SKIPPED.has(req.resourceType()) ? req.abort() : req.continue();
+    const allowed = ALLOWED.has(req.resourceType()) && req.frame() === page.mainFrame() && publicUrl(req.url());
+    const handled = allowed ? req.continue() : req.abort();
     handled.catch(() => {});
   });
   const response = await page
@@ -171,7 +187,7 @@ async function visit(page, url) {
  * gets https. IP literals, single-label hosts and local names are refused.
  */
 export function publicUrl(input) {
-  if (!input || input.length > 2048) return null;
+  if (typeof input !== 'string' || !input || input.length > 2048) return null;
   let url;
   try {
     url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(input) ? input : `https://${input}`);

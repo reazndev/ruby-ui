@@ -20,7 +20,7 @@ import {
   rubyRotateCcw,
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
-import { RubyCard } from '@reazndev/ruby-ui/layout';
+import { RubyCard, RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { RubyPopover, RubyPopoverTrigger } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 const STEPS = ['Origin', 'Direction', 'Blur', 'Easing', 'Speed'] as const;
@@ -31,6 +31,7 @@ const CURVES = [
 @Component({
   selector: 'sc-motion-page',
   imports: [
+    RubyScrollFade,
     SC_KIT,
     RubyButton,
     RubyCard,
@@ -61,7 +62,7 @@ const CURVES = [
               <button [rubyToggle]="'' + i">{{ s.name }}</button>
             }
           </ruby-segmented>
-          <div class="table-wrap">
+          <div class="table-wrap" rubyScrollFade>
             <table>
               <thead>
                 <tr>

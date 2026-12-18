@@ -8,6 +8,7 @@ import {
   computed,
   inject,
   input,
+  isDevMode,
   numberAttribute,
   output,
   signal,
@@ -63,12 +64,22 @@ export type RubyDropzoneVariant = 'well' | 'row';
 export class RubyDropzone {
   private readonly t = injectRubyLabels();
   /** Accepted types for the dialog and drops: `image/*`, `.pdf`, or a list. */
-  readonly accept = input<string[] | undefined, string | string[] | undefined>(undefined, {
-    transform: (v) => (typeof v === 'string' ? v.split(',').map((t) => t.trim()) : v),
+  readonly accept = input<string | string[]>();
+  private readonly fileTypes = computed(() => {
+    const types = this.accept();
+    return typeof types === 'string' ? types.split(',').map((type) => type.trim()) : types;
   });
   readonly multiple = input(false, { transform: booleanAttribute });
   /** Largest accepted file in bytes. */
-  readonly maxFileSize = input<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) });
+  readonly maxFileSize = input<number | undefined, unknown>(undefined, {
+    transform: (value) => {
+      if (value == null) return undefined;
+      const bytes = numberAttribute(value);
+      if (Number.isFinite(bytes) && bytes >= 0) return bytes;
+      if (isDevMode()) console.warn('ruby-dropzone expects maxFileSize in bytes. The size limit is off.');
+      return undefined;
+    },
+  });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly variant = input<RubyDropzoneVariant>('well');
   readonly label = input(this.t.dropFiles);
@@ -78,11 +89,12 @@ export class RubyDropzone {
   protected readonly uploadIcon = rubyUpload;
 
   private readonly upload = ngpFileUpload({
-    fileTypes: this.accept,
+    fileTypes: this.fileTypes,
     multiple: this.multiple,
     maxFileSize: this.maxFileSize,
     disabled: this.disabled,
     dragAndDrop: signal(true),
+    paste: signal('host' as const),
     onSelected: (files) => this.selected.emit(files),
     onRejectedFiles: (rejections) => this.rejected.emit(rejections),
   });
@@ -95,7 +107,8 @@ export class RubyDropzone {
 
 /** Bytes as a short size: 820 KB, 4.2 MB. */
 export function formatFileSize(bytes: number, locale = 'en'): string {
-  const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const;
+  if (bytes < 0 || !Number.isFinite(bytes)) return '';
+  const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
   const exp = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log(bytes || 1) / Math.log(1000))));
   return new Intl.NumberFormat(locale, {
     style: 'unit',

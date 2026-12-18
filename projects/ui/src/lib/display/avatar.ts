@@ -5,27 +5,31 @@ import {
   ViewEncapsulation,
   computed,
   input,
+  output,
+  effect,
+  untracked,
   numberAttribute,
   signal,
   viewChild,
 } from '@angular/core';
-import { NgpAvatar, NgpAvatarFallback, NgpAvatarImage } from 'ng-primitives/avatar';
+import { injectAvatarState, NgpAvatarStatus, NgpAvatar, NgpAvatarFallback, NgpAvatarImage } from 'ng-primitives/avatar';
 import { rectShape } from '../foundations/shape/kinds';
 import { RubyShape } from '../foundations/shape/shape';
 import { cornerNotchShape, ringBiteShape } from '../layout/kinds';
-import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
+import { RubyShapeClip } from '../layout/shape-clip';
 
 export type RubyAvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 /** Hues for initials, picked by name so a person keeps their color. */
 const HUES = ['ruby', 'blue', 'green', 'amber', 'violet', 'teal', 'pink', 'indigo', 'orange', 'cyan'];
 const hueOf = (name: string) => HUES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const initialsOf = (name: string) =>
   name
     .trim()
     .split(/\s+/)
     .filter(Boolean)
-    .map((w) => w[0])
+    .map((w) => graphemes.segment(w).containing(0)?.segment)
     .filter((_, i, all) => i === 0 || i === all.length - 1)
     .join('')
     .toUpperCase();
@@ -54,9 +58,14 @@ const squareNotch = cornerNotchShape('bottom-right');
       aria-hidden="true">
       <span class="ruby-avatar-face" rubyShapeClip>
         @if (src()) {
-          <img ngpAvatarImage [src]="src()" alt="" />
+          <img
+            ngpAvatarImage
+            [attr.referrerpolicy]="referrerPolicy()"
+            [attr.crossorigin]="crossOrigin()"
+            [src]="src()"
+            alt="" />
         }
-        <span ngpAvatarFallback class="ruby-avatar-initials">{{ label() ?? initials() }}</span>
+        <span ngpAvatarFallback [ngpAvatarFallbackDelay]="fallbackDelay()" class="ruby-avatar-initials">{{ label() ?? initials() }}</span>
       </span>
     </span>
     @if (status()) {
@@ -82,6 +91,19 @@ const squareNotch = cornerNotchShape('bottom-right');
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyAvatar {
+  readonly referrerPolicy = input<ReferrerPolicy>();
+  readonly crossOrigin = input<'anonymous' | 'use-credentials'>();
+  readonly fallbackDelay = input(0, { transform: numberAttribute });
+  readonly loadingStatus = output<NgpAvatarStatus>();
+
+  constructor() {
+    const avatar = injectAvatarState();
+    effect(() => {
+      const status = this.src() ? avatar().status() : NgpAvatarStatus.Idle;
+      untracked(() => this.loadingStatus.emit(status));
+    });
+  }
+
   readonly name = input('');
   readonly src = input<string>();
   /** Text shown instead of initials, e.g. `+4` in a group. */

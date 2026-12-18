@@ -87,8 +87,7 @@ import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 - At Instant speed there is no fill. The first activation arms the button, which shows
   `confirmLabel`. A second activation within 3 s fires `confirm`. Only Instant reserves space
   for both labels so the button stays the same width when it arms.
-- Activation is a hold: the primary pointer button, or Space or Enter held down. A plain click
-  acts only at Instant, where it arms and then confirms.
+- Activation is a hold: the primary pointer button, or Space or Enter held down. Assistive technology that sends a click without a pointer or key uses the same two-step confirmation as Instant.
 
 ## Gotchas
 
@@ -96,3 +95,5 @@ import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
   It does not open a dialog.
 - `duration` is the time at ×1 speed. The real hold is `duration` times the speed multiplier.
 - Listen to `(confirm)`, not `(click)`: above Instant a click alone does not confirm.
+
+- The shortest hold is 300 ms. Nonfinite durations fall back to 1200 ms.

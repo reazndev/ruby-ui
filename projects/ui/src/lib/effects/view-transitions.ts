@@ -34,7 +34,7 @@ import {
 import { RUBY_CONFIG, RubyTransitionsConfig } from '../foundations/config/config';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlurFilter } from '../foundations/motion/effects';
-import { RubyRouteReuse, hasComponent } from '../navigation/instant-nav/keep-alive';
+import { RubyRouteReuse, hasComponent } from './keep-alive';
 import { RouteSwap } from './route-swap';
 import { loadEffectStyles } from './styles';
 
@@ -96,7 +96,8 @@ const sameLevel = (a?: ActivatedRouteSnapshot, b?: ActivatedRouteSnapshot) =>
 function childrenOf(route: Route | null | undefined, root: Route[]): Route[] | undefined {
   if (!route) return root;
   // `_loadedRoutes` is router-internal; without it lazy siblings simply have no order.
-  return route.children ?? (route as { _loadedRoutes?: Route[] })._loadedRoutes;
+  const children = route.children ?? (route as { _loadedRoutes?: Route[] })._loadedRoutes;
+  return Array.isArray(children) ? children : undefined;
 }
 
 /** Index of the first route level that differs between two chains; their length when none does. */
@@ -120,7 +121,7 @@ function pathTo(root: ActivatedRouteSnapshot, region?: Region): ActivatedRouteSn
 const subtree = (r?: ActivatedRouteSnapshot): string =>
   r ? `${r.routeConfig?.path}/${r.url.join('/')}(${r.children.map(subtree).join(',')})` : '';
 
-const nameOf = (key: string) => `ruby-vt-${key.replace(/[^\w-]/g, '_')}`;
+const nameOf = (key: string) => `ruby-vt-${key.replace(/[^a-zA-Z0-9-]/gu, (ch) => '_' + ch.codePointAt(0)!.toString(16) + '_')}`;
 
 /** Angular's hook that runs right before the router activates new routes (internal to the router). */
 type CreateViewTransition = (
@@ -472,6 +473,7 @@ export function withRubyViewTransitions(options: RubyTransitionsConfig = {}): Vi
     onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info),
   });
   // Angular's hook that creates the view transition is the one function-valued provider.
+  if (!Array.isArray(feature.ɵproviders)) return withViewTransitions({ skipInitialTransition: true });
   const create = feature.ɵproviders.find((p): p is ValueProvider => typeof (p as ValueProvider).useValue === 'function');
   if (!create) {
     const fallback = withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info) });

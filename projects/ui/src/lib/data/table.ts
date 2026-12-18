@@ -13,6 +13,9 @@ import {
   booleanAttribute,
   computed,
   contentChildren,
+  effect,
+  untracked,
+  LOCALE_ID,
   inject,
   input,
   model,
@@ -37,7 +40,9 @@ import { cancelAnimations } from '../foundations/dom';
 const ROW_CONTROLS = 'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
 
 export interface RubyColumn<T> {
-  readonly key: string;
+  readonly key: Extract<keyof T, string>;
+  /** CSS width reserved for this column. */
+  readonly width?: string;
   readonly label: string;
   /** Right-aligned with tabular numbers. */
   readonly numeric?: boolean;
@@ -73,6 +78,15 @@ export class RubyCell<T = unknown> {
   readonly template = inject<TemplateRef<{ $implicit: T }>>(TemplateRef);
 }
 
+@Directive({ selector: 'ng-template[rubyCell][rubyCellOf]' })
+export class RubyCellOf<T> {
+  readonly rows = input.required<readonly T[]>({ alias: 'rubyCellOf' });
+
+  static ngTemplateContextGuard<T>(_dir: RubyCellOf<T>, _context: unknown): _context is { $implicit: T } {
+    return true;
+  }
+}
+
 /** The column is the implicit context of a custom header. */
 @Directive({ selector: 'ng-template[rubyHeaderCell]' })
 export class RubyHeaderCell<T = unknown> {
@@ -82,9 +96,9 @@ export class RubyHeaderCell<T = unknown> {
 
 type Value = string | number | Date | null | undefined;
 
-const compare = (a: Value, b: Value): number => {
+const compare = (a: Value, b: Value, locale: string): number => {
   if (a == null || b == null) return a == null ? (b == null ? 0 : 1) : -1;
-  if (typeof a === 'string' || typeof b === 'string') return String(a).localeCompare(String(b), undefined, { numeric: true });
+  if (typeof a === 'string' || typeof b === 'string') return String(a).localeCompare(String(b), locale, { numeric: true });
   return +a - +b;
 };
 
@@ -157,7 +171,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
             @for (col of columns(); track col.key; let c = $index) {
               <ng-container [cdkColumnDef]="col.key">
                 <!-- The column names are known while rows load, so they stay as they are. -->
-                <th cdk-header-cell *cdkHeaderCellDef [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)" rubySkeletonSkip>
+                <th cdk-header-cell *cdkHeaderCellDef [style.width]="col.width" [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)" rubySkeletonSkip>
                   <ng-template #label>
                     @if (headerFor(col.key); as header) {
                       <ng-container *ngTemplateOutlet="header.template; context: { $implicit: col }" />
@@ -189,7 +203,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
               </ng-container>
             }
 
-            <tr cdk-header-row *cdkHeaderRowDef="shown(); sticky: true"></tr>
+            <tr cdk-header-row rubySkeletonSkip *cdkHeaderRowDef="shown(); sticky: true"></tr>
             <tr cdk-row *cdkRowDef="let row; columns: shown()" class="ruby-table-row" [attr.data-selected]="isSelected(row) ? '' : null" (click)="rowClick($event, row)"></tr>
             <tr *cdkNoDataRow class="ruby-table-empty">
               <td [attr.colspan]="shown().length">
@@ -204,11 +218,12 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
   styleUrl: './table.scss',
 })
 export class RubyTable<T> {
+  private readonly locale = inject(LOCALE_ID);
   protected readonly labels = injectRubyLabels();
   readonly data = input.required<readonly T[]>();
   readonly columns = input.required<readonly RubyColumn<T>[]>();
   readonly look = input<RubyTableLook>('lines');
-  readonly density = input<'regular' | 'compact'>('regular');
+  readonly density = input<'regular' | 'compact'>();
   readonly narrow = input<RubyTableNarrow>('scroll');
   readonly selectable = input(false, { transform: booleanAttribute });
   /** Identifies a row across data changes; defaults to the row itself. */
@@ -236,7 +251,7 @@ export class RubyTable<T> {
     const col = sort && this.columns().find((c) => c.key === sort.key);
     if (this.sortMode() === 'server' || !sort || !col) return [...this.data()];
     const sign = sort.dir === 'asc' ? 1 : -1;
-    return [...this.data()].sort((a, b) => sign * compare(this.raw(col, a), this.raw(col, b)));
+    return [...this.data()].sort((a, b) => sign * compare(this.raw(col, a), this.raw(col, b), this.locale));
   });
 
   private readonly selected = computed(() => new Set(this.selection().map(this.rowKey())));
@@ -248,6 +263,17 @@ export class RubyTable<T> {
   private readonly injector = inject(Injector);
 
   constructor() {
+    effect(() => {
+      const key = this.rowKey();
+      const rows = this.data();
+      untracked(() => {
+        const selected = this.selection();
+        if (!selected.length) return;
+        const current = new Map(rows.map((row) => [key(row), row]));
+        const refreshed = selected.map((row) => current.get(key(row)) ?? row);
+        if (refreshed.some((row, i) => row !== selected[i])) this.selection.set(refreshed);
+      });
+    });
     const destroyRef = inject(DestroyRef);
     // The zone is the body, so the pointer on the header (or the sticky header over scrolled rows)
     // lights no row.
@@ -350,8 +376,8 @@ export class RubyTable<T> {
   protected valueOf(col: RubyColumn<T>, row: T): string {
     const v = this.raw(col, row);
     if (v == null) return '';
-    if (v instanceof Date) return v.toLocaleDateString();
-    return typeof v === 'number' ? v.toLocaleString() : v;
+    if (v instanceof Date) return v.toLocaleDateString(this.locale);
+    return typeof v === 'number' ? v.toLocaleString(this.locale) : v;
   }
 
   private raw(col: RubyColumn<T>, row: T): Value {
@@ -359,4 +385,4 @@ export class RubyTable<T> {
   }
 }
 
-export const RubyTableImports = [RubyTable, RubyCell, RubyHeaderCell] as const;
+export const RubyTableImports = [RubyTable, RubyCell, RubyCellOf, RubyHeaderCell] as const;

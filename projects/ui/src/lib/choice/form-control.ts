@@ -1,5 +1,16 @@
-import { Directive, ElementRef, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, inject, input, output, signal } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Directive, Injector, ElementRef, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, inject, input, output, signal } from '@angular/core';
+import { controlStatus } from 'ng-primitives/utils';
+import { ControlValueAccessor, NgControl, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
+
+/** Resolve NgControl after the value accessor exists to avoid a DI cycle. */
+export function controlRequired(status = controlStatus()) {
+  const injector = inject(Injector);
+  return computed(() => {
+    status();
+    const control = injector.get(NgControl, null, { self: true })?.control;
+    return control?.hasValidator?.(Validators.required) || control?.hasValidator?.(Validators.requiredTrue) || null;
+  });
+}
 
 /** Registers a choice control as the value accessor of its host, for reactive and template forms. */
 export function provideValueAccessor(type: () => Type<unknown>): Provider {
@@ -15,11 +26,22 @@ export function provideValueAccessor(type: () => Type<unknown>): Provider {
  * User changes go through `commit()`, so the form hears them; writes from the form or a binding
  * set the model only.
  */
-@Directive({ host: { '(focusout)': 'focusLeft($event)' } })
+@Directive({ host: {
+  '(focusout)': 'focusLeft($event)',
+  '[attr.aria-required]': 'formRequired()',
+  '[attr.aria-invalid]': 'showInvalid() || null',
+} })
 export abstract class RubyFormControl<T> implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Focus left the control. Signal forms listen to this to mark the field touched. */
   readonly touch = output<void>();
+
+  private readonly formStatus = controlStatus();
+  protected readonly formRequired = controlRequired(this.formStatus);
+  protected readonly showInvalid = computed(() => {
+    const status = this.formStatus();
+    return status.invalid && (status.dirty || status.touched);
+  });
 
   private readonly controlHost: HTMLElement = inject(ElementRef).nativeElement;
 

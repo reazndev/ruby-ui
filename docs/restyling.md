@@ -1,5 +1,9 @@
 # Restyling
 
+Start with [color roles](design.md#color-roles). Override `--ruby-accent`,
+`--ruby-accent-fg`, `--ruby-accent-on`, `--ruby-muted-fg` or a status role
+such as `--ruby-danger` on the same root that defines the theme.
+
 Every component reads a few public CSS variables for the values people most often change: height,
 padding, radius, gap, font size, and a color where one color paints the whole part. Each
 component's guide lists its variables under "Restyling".
@@ -64,6 +68,10 @@ For a full custom scale, set all ten steps and the extra colors below.
 | `--pri-fg` | Text on primary buttons, such as `white` |
 | `--r`, `--r-card`, `--r-float` | Control, card and popup radius |
 | `--h-sm`, `--h-md`, `--h-lg` | Control heights |
+| `--r-tip` | Tooltip radius |
+| `--smooth` | Smoothing for SVG corners |
+| `--weight` | Base type weight |
+| `--depth` | Strength of surface relief |
 | `--density` | Scales control and row heights (0.95 by default) |
 | `--font` | The typeface |
 
@@ -73,3 +81,51 @@ Each component has a stable `ruby-*` class on its host and `data-*` attributes f
 options (`data-variant`, `data-size`, `data-open`, `data-disabled`). Target those for changes the
 variables do not cover. Class names inside a component can change between releases; the host class,
 the documented `data-*` attributes and the `--ruby-*` variables are the stable surface.
+
+## Neutral surfaces
+
+Set a Sass map for each mode before loading the styles. Numbered keys change gray
+steps. The named keys change the page, wells, nested wells and wells on raised
+surfaces. Omit a key to keep the default paint. For an automatic ramp from a
+single ground color, use `withRubyPalette` instead.
+
+```scss
+@use '@reazndev/ruby-ui/styles/ruby' with (
+  $neutrals-light: (ground: #f1f5f9, well: #e2e8f0, deep: #cbd5e1, raised: #f8fafc, raised-deep: #e2e8f0, 900: #334155),
+  $neutrals-dark: (ground: #0f172a, well: #0c1220, deep: #070c16, 900: #e2e8f0)
+);
+```
+
+## Building a control
+
+Load the global stylesheet once. Inside a component stylesheet, import just the
+mixins it uses. The button needs a positioned host for the larger touch target.
+
+```scss
+@use '@reazndev/ruby-ui/styles/interactions';
+@use '@reazndev/ruby-ui/styles/text';
+
+button {
+  position: relative;
+  @include interactions.push;
+  @include interactions.touch-target;
+}
+
+.label {
+  @include text.truncate;
+}
+```
+
+Use `interactions.still` on controls that should stay still and
+`interactions.indicator` for the moving selection surface. The shape partial
+supplies the library's paint rules. For a new Angular surface, compose
+`RubyShape` and `RubyLayer` from the root in `hostDirectives`. The default
+layer is −1. Expose `rubyLayer` in the directive's `inputs` to allow overrides.
+For a custom float, put the trigger on a native button with a template reference
+and put your content inside [ruby-popover](components/popover.md). This keeps
+positioning, keyboard dismissal and focus return together.
+
+The `body` rule uses `var(--font)`, `var(--fg)` and `var(--page)`. If Angular
+reports NG3004 on the first line of a consumer file, check that the library's
+entry point exports each directive used by the component. Import from the
+documented public path and keep the Angular peer versions aligned.

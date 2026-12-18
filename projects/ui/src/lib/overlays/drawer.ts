@@ -6,13 +6,16 @@ import {
   Injector,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   computed,
   effect,
   inject,
   input,
+  model,
   signal,
   viewChild,
 } from '@angular/core';
+import { NgpOverlayRegistry } from 'ng-primitives/portal';
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
 import { RubyLayer, RubyShape, handleShape } from '../foundations/shape';
 import { RubyDialogActions, RubyDialogClose, RubyDialogDescription, RubyDialogTitle, RubyDialogTrigger } from './dialog';
@@ -21,7 +24,7 @@ import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { NO_DRAG } from '../foundations/motion/drag';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
-export type RubyDrawerSide = 'bottom' | 'right';
+export type RubyDrawerSide = 'bottom' | 'top' | 'right' | 'left' | 'start' | 'end';
 
 /** Pointer travel before a press on the panel becomes a drag, so taps on buttons still work. */
 const DRAG_SLOP = 6;
@@ -62,7 +65,7 @@ const FLICK = 0.45;
       [attr.data-expanded]="offset() < 1 ? '' : null"
       (pointerdown)="press($event)"
     >
-      @if (side() === 'bottom') {
+      @if (vertical) {
         <span
           #handle
           class="ruby-drawer-handle"
@@ -77,7 +80,16 @@ const FLICK = 0.45;
 })
 export class RubyDrawer {
   readonly side = input<RubyDrawerSide>('bottom');
-  readonly snapPoints = input<readonly number[]>([1]);
+  readonly snapPoints = input<readonly number[], readonly number[]>([1], {
+    transform: (values) => {
+      const points = [...new Set(values.filter((value) => Number.isFinite(value) && value > 0).map((value) => Math.min(value, 1)))];
+      return points.length ? points.sort((a, b) => a - b) : [1];
+    },
+  });
+  /** Zero-based index into the sorted snap points. */
+  readonly snap = model(0);
+  readonly dismissible = input(true, { transform: booleanAttribute });
+  readonly handleOnly = input(false, { transform: booleanAttribute });
   /** The dialog's name when the content has no `rubyDialogTitle`. One of the two is required. */
   readonly label = input<string>();
 
@@ -98,7 +110,7 @@ export class RubyDrawer {
   private readonly handle = viewChild('handle', { read: RubyShape });
   private readonly ref = injectDialogRef();
   private readonly injector = inject(Injector);
-  private readonly snapIndex = signal(0);
+  private readonly snapIndex = computed(() => Math.max(0, Math.min(this.snapPoints().length - 1, Math.trunc(this.snap()) || 0)));
   /** The one pointer that owns the press; a second finger is ignored until it lets go. */
   private pointer: number | null = null;
   /** Stops following the pointer of a press in progress. */
@@ -108,6 +120,18 @@ export class RubyDrawer {
 
   constructor() {
     let panel: HTMLElement | undefined;
+    const registry = inject(NgpOverlayRegistry);
+    const outside = this.ref.closeOnOutsideClick;
+    afterNextRender(() => {
+      const entry = registry.getEntries().find((entry) => entry.overlay === this.ref);
+      if (!entry) return;
+      const escape = entry.dismissPolicy.escapeKey;
+      entry.dismissPolicy.escapeKey = (event) => this.dismissible() && (typeof escape === 'function' ? escape(event) : escape);
+      this.ref.closeOnOutsideClick = (element) => this.dismissible() && (typeof outside === 'function' ? outside(element) : (outside ?? true));
+    });
+    effect(() => {
+      if (!this.dragging()) this.offset.set(this.restAt(this.snapIndex()));
+    });
     const resized: RubyMeasure = () => this.measure();
     afterNextRender(() => {
       rubySizes.observe((panel = this.panel().nativeElement), resized);
@@ -129,8 +153,8 @@ export class RubyDrawer {
     });
   }
 
-  private get vertical(): boolean {
-    return this.side() === 'bottom';
+  protected get vertical(): boolean {
+    return this.side() === 'bottom' || this.side() === 'top';
   }
 
   private measure(): void {
@@ -148,9 +172,15 @@ export class RubyDrawer {
   protected press(e: PointerEvent): void {
     if (!e.isPrimary || this.pointer !== null || e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
     const panel = this.panel().nativeElement;
+    if (this.handleOnly() && !(e.target as Element).closest('.ruby-drawer-handle')) return;
     const scroller = (e.target as Element).closest('.ruby-drawer-content');
-    if (scroller && scroller.scrollTop > 0) return;
-    const axis = (ev: PointerEvent) => (this.vertical ? ev.clientY : ev.clientX);
+    const side = this.side();
+    if (scroller && (side === 'top'
+      ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
+      : scroller.scrollTop > 0)) return;
+    const rtl = panel.matches(':dir(rtl)');
+    const reverse = side === 'top' || side === 'left' || side === (rtl ? 'end' : 'start');
+    const axis = (ev: PointerEvent) => (reverse ? -1 : 1) * (this.vertical ? ev.clientY : ev.clientX);
     const start = axis(e);
     const from = this.offset();
     let samples: { t: number; at: number }[] = [{ t: e.timeStamp, at: start }];
@@ -216,12 +246,13 @@ export class RubyDrawer {
           ? closeAt
           : offsets.reduce((best, o) => (Math.abs(o - now) < Math.abs(best - now) ? o : best), offsets[offsets.length - 1]);
     }
+    if (target >= closeAt && !this.dismissible()) target = offsets[0];
     if (target >= closeAt) {
       // Close once data-dragging is gone, so the exit transition runs from where the finger let go.
       afterNextRender(() => this.ref.close(), { injector: this.injector });
       return;
     }
-    this.snapIndex.set(offsets.indexOf(target));
+    this.snap.set(offsets.indexOf(target));
     this.offset.set(target);
   }
 }

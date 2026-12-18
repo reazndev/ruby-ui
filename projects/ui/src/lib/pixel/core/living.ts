@@ -305,7 +305,7 @@ export class LivingAscii {
       pointer: (e) => this.onPointer(e),
     });
     const canvas = this.surface.canvas;
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: true });
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, failIfMajorPerformanceCaveat: true });
     this.gl = gl ? new LivingGl(gl) : null;
     const { signal } = this.listeners;
     canvas.addEventListener('webglcontextlost', (e) => e.preventDefault(), { signal });

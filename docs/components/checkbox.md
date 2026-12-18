@@ -47,7 +47,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
 | `[(checked)]` | On or off. Works with signals, reactive forms and template forms |
 | `[(indeterminate)]` | The dash state: a parent with some children picked |
 | `disabled` | Locks the box. A form that disables the control locks it too |
-| `required` | Passed to ng-primitives, for a box that must be ticked |
+| `required` | Announces the requirement. Use `Validators.requiredTrue` from `@angular/forms` to reject an unchecked value. |
 
 ## Patterns
 

@@ -1,3 +1,4 @@
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -28,6 +29,7 @@ import { RubyFuse } from '../foundations/fuse';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyIcon, rubyMinus, rubyPlus } from '../icons';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { controlRequired } from '../choice/form-control';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -52,7 +54,7 @@ const REPEAT_DELAY = 400;
  */
 @Component({
   selector: 'ruby-number-field',
-  imports: [RubyShape, RubyLayer, RubyFuse, RubyIcon, RubySlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
+  imports: [RubySmoothCaret, RubyShape, RubyLayer, RubyFuse, RubyIcon, RubySlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true }],
@@ -87,11 +89,13 @@ const REPEAT_DELAY = 400;
       <span class="ruby-nf-value">
         <input
           #input
+          rubySmoothCaret
           ngpNumberFieldInput
           class="ruby-nf-input"
           [class.ruby-nf-ghost]="rolling()"
           [placeholder]="placeholder()"
           [attr.aria-label]="ariaLabel()"
+          [attr.aria-required]="formRequired()"
           (input)="typing.set(true)"
           (blur)="typing.set(false); onTouched()"
           (keydown.enter)="typing.set(false)"
@@ -156,6 +160,7 @@ export class RubyNumberField implements ControlValueAccessor {
   readonly format = input<Intl.NumberFormatOptions>();
   readonly buttons = input<RubyNumberFieldButtons>('split');
   readonly placeholder = input('');
+  protected readonly formRequired = controlRequired();
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
   readonly decreaseLabel = input(this.t.decrease);
   readonly increaseLabel = input(this.t.increase);

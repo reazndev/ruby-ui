@@ -25,8 +25,16 @@ the strokes morph point by point into the new one.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-ui/icons';
 // imports: [RubyIcon]
+
+// In the component
+protected readonly open = signal(false);
+protected readonly rubyCheck = rubyCheck;
+protected readonly rubyMenu = rubyMenu;
+protected readonly rubyX = rubyX;
+protected readonly rubyBell = rubyBell;
 ```
 
 ```html
@@ -62,9 +70,19 @@ screen into the other set.
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyPlus, rubyHouse } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports]
+
+// In the component
+protected readonly rubyPlus = rubyPlus;
+protected readonly rubyHouse = rubyHouse;
+```
+
 ```html
 <!-- Toggle an icon with a morph -->
-<button rubyButton (click)="open.set(!open())">
+<button rubyButton aria-label="Toggle menu" [attr.aria-expanded]="open()" (click)="open.set(!open())">
   <ruby-icon [icon]="open() ? rubyX : rubyMenu" morph="stagger" />
 </button>
 

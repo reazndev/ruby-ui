@@ -24,6 +24,7 @@ the value is "HH:mm" in 24-hour time, or `null` while incomplete.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyTimeField]
 
@@ -40,7 +41,7 @@ start = signal<string | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-time-field` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false (or the app's provideRuby dates.hour12)` |
+| `ruby-time-field` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false (or the app's provideRuby dates.hour12)` |
 <!-- api:end -->
 
 ## Options
@@ -89,6 +90,10 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   focused segment.
 
 ## Gotchas
+
+- Pass `HH:mm` or `H:mm`. The picker accepts single-digit minutes and pads them on edit.
+  Times outside 00:00 to 23:59 and values containing seconds display as empty.
+- Bind `[aria-label]` to a translated name. The hour and minute group stays left-to-right in RTL layouts.
 
 - The value is a string, "HH:mm" in 24-hour time. It is `null` while any segment is empty.
 - Partial input (an hour with no minutes) is kept in the segments, but the value stays `null`.

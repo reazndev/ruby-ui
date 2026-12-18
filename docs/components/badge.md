@@ -58,6 +58,14 @@ import { RubyBadge } from '@reazndev/ruby-ui/display';
 
 ## Patterns
 
+```ts
+import { RubyIcon, rubyBell } from '@reazndev/ruby-ui/icons';
+// imports: [RubyIcon]
+
+// In the component
+protected readonly rubyBell = rubyBell;
+```
+
 ```html
 <!-- On an icon: the caller positions the badge (absolute, top right of the icon) -->
 <span class="bell">

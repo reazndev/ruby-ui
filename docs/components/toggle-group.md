@@ -27,6 +27,7 @@ quiet pill that stretches and splits as they change.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyToggleGroupImports } from '@reazndev/ruby-ui/choice';
 import { RubyIcon, rubyBold, rubyItalic } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleGroupImports, RubyIcon]

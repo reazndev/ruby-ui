@@ -98,6 +98,11 @@ function prepare(build) {
     for (const key of ['ru-speed', 'ru-theme']) {
       if (params.has(key)) localStorage.setItem(key, params.get(key));
     }
+    // Enter can activate a focused link even though the click generator skips links.
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (link && new URL(link.href, location.href).origin !== location.origin) event.preventDefault();
+    });
   </script>`;
   writeFileSync(index, readFileSync(index, 'utf8').replace('<head>', '<head>' + init));
 }

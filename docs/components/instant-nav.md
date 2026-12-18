@@ -25,6 +25,7 @@ whatever data is still on its way. It is optional and on by default once provide
 ## Quick start
 
 ```ts
+import { provideRouter } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
 import { withRubyInstantNav } from '@reazndev/ruby-ui/navigation';
 
@@ -64,11 +65,16 @@ Per route, in `data`:
 | `rubyPrefetch: (ctx) => …` | Runs on intent, in an injection context, with `{ url, params, queryParams }`. Warm a cache the page reads too |
 | `rubyPrefetch: false` | Never prefetch this route |
 
-Services:
+## API
+
+Import `RubyPrefetchFn` and `RubyPrefetchContext` from `@reazndev/ruby-ui/navigation`.
+The hook receives the serialized URL, route parameters from the matched chain and query
+parameters. Hooks may return a promise. The router does not wait for it.
 
 | Service | Members |
 |---|---|
 | `RubyInstantNav` | `enabled`: signal<br>`prefetch(url, { data? })`: loads the code of the routes `url` lands on (and runs their hooks with `data: true`) |
+| `RubyRouteReuse` | `clear()` destroys cached pages and prevents pending page exits from entering the cache |
 | `RubyNavCache` | `get(key, load, maxAge = cacheMaxAge)`: one shared promise per key while fresh; failures are dropped<br>`invalidate(key?)` |
 
 ## Patterns
@@ -77,18 +83,28 @@ Services:
 `RubyNavCache` makes the second call free:
 
 ```ts
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { RubyNavCache, RubyPrefetchFn } from '@reazndev/ruby-ui/navigation';
+
+interface User { id: string; name: string }
+
 @Injectable({ providedIn: 'root' })
 export class Users {
   private http = inject(HttpClient);
   private cache = inject(RubyNavCache);
   load(id: string) {
-    return this.cache.get(`user:${id}`, () => firstValueFrom(this.http.get<User>(`/api/users/${id}`)));
+    return this.cache.get(`user:${id}`, () => firstValueFrom(this.http.get<User>(`/api/users/${encodeURIComponent(id)}`)));
   }
 }
 
-// routes
-{ path: 'users/:id', loadComponent: () => import('./user-page'),
-  data: { rubyPrefetch: ({ params }) => inject(Users).load(params['id']) } }
+const prefetchUser = (({ params }) => inject(Users).load(params['id'])) satisfies RubyPrefetchFn;
+export const userRoute = {
+  path: 'users/:id',
+  loadComponent: () => import('./user-page'),
+  data: { rubyPrefetch: prefetchUser },
+};
 ```
 
 **Render at once, fill in.** Don't block the navigation on a resolver. Read the data in the page
@@ -96,6 +112,13 @@ with a `resource` and show the skeleton while it loads. With the hover warm-up i
 there:
 
 ```ts
+import { inject, input, resource } from '@angular/core';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { Users } from './users';
+// imports: [RubyCardImports, RubyAutoSkeleton]
+
+private readonly users = inject(Users);
 id = input.required<string>();            // withComponentInputBinding()
 user = resource({ params: () => this.id(), loader: ({ params }) => this.users.load(params) });
 ```
@@ -114,6 +137,7 @@ instead of rendering it again, with its state intact: open tabs, typed text, exp
 creating the component again, not the browser's work: the page is still styled and laid out again.
 
 ```ts
+import { provideRouter } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
 import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
 
@@ -134,7 +158,12 @@ It provides the router's `RouteReuseStrategy` (`RubyRouteReuse`), the same one
 kept; nested routes are rebuilt as before. The bootstrapped app shell is not a routed parent and
 does not disqualify its top-level pages.
 
-A kept page is paused, not destroyed:
+Inject `RubyRouteReuse` and `RubyNavCache` when creating the component. After navigating to the
+sign-out page, call `clear()` on the reuse strategy and `invalidate()` on the cache.
+This drops detached views and cached data. Disable keep-alive on sensitive routes.
+Query parameters alone do not separate sessions.
+
+While a page is detached:
 
 - Its view is out of change detection, and `ngOnDestroy` has not run. Signals it reads update it
   when it comes back.
@@ -165,9 +194,10 @@ No visuals and no motion of its own. Focusing a link with the keyboard prefetche
 
 ## Gotchas
 
-- Matching is a simplified router match: primary outlet only, guards and redirects ignored. At
-  worst it loads code for a route a guard later rejects; the router still decides the real
-  navigation.
+- Matching follows the primary outlet. It skips redirects and can load code before guards run.
+  Data hooks skip guarded chains and path parameters containing separators, query or fragment
+  markers, or dot segments. Validate identifiers and encode each segment. Use read-only requests
+  and authorize them on the server. A hover or focus can run a hook without navigation.
 - Nested lazy routes are matched one level per load. Lazy children are found through a
   router-internal field; if a future Angular renames it, prefetching stops at that boundary
   instead of breaking.

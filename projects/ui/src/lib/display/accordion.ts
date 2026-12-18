@@ -1,15 +1,21 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  Directive,
+  TemplateRef,
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   computed,
+  contentChild,
   contentChildren,
   effect,
   inject,
   input,
+  signal,
   untracked,
   viewChild,
 } from '@angular/core';
@@ -154,10 +160,20 @@ export class RubyAccordion {
   }
 }
 
+@Directive({ selector: 'ng-template[rubyAccordionTitle]' })
+export class RubyAccordionTitle {
+  readonly template = inject(TemplateRef<unknown>);
+}
+
+@Directive({ selector: 'ng-template[rubyAccordionBody]' })
+export class RubyAccordionBody {
+  readonly template = inject(TemplateRef<unknown>);
+}
+
 /** One accordion item: a title row with an optional leading icon, and a body that springs open. */
 @Component({
   selector: 'ruby-accordion-item',
-  imports: [NgpAccordionTrigger, NgpAccordionContent, RubyIcon, RubyShape, RubyLayer],
+  imports: [NgTemplateOutlet, NgpAccordionTrigger, NgpAccordionContent, RubyIcon, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpAccordionItem, inputs: ['ngpAccordionItemValue: value', 'ngpAccordionItemDisabled: disabled'] }],
@@ -175,17 +191,33 @@ export class RubyAccordion {
         @if (icon(); as icon) {
           <ruby-icon class="ruby-accordion-lead" [icon]="icon" />
         }
-        <span class="ruby-accordion-title">{{ title() }}</span>
+        <span class="ruby-accordion-title">
+          @if (heading(); as heading) {
+            <ng-container *ngTemplateOutlet="heading.template" />
+          } @else {
+            {{ title() }}
+          }
+        </span>
         <ruby-icon #chevron class="ruby-accordion-chevron" [icon]="down" />
       </button>
     </div>
     <div #content class="ruby-accordion-content" ngpAccordionContent>
-      <div #body class="ruby-accordion-body"><ng-content /></div>
+      <div #body class="ruby-accordion-body">
+        <ng-content />
+        @if ((keepMounted() || open() || closing()) && bodyTemplate(); as content) {
+          <ng-container [ngTemplateOutlet]="content.template" />
+        }
+      </div>
     </div>
   `,
 })
 export class RubyAccordionItem {
-  readonly title = input.required<string>();
+  readonly title = input('');
+  /** Keep a rubyAccordionBody template alive while the item is closed. */
+  readonly keepMounted = input(true, { transform: booleanAttribute });
+  protected readonly bodyTemplate = contentChild(RubyAccordionBody, { descendants: false });
+  protected readonly closing = signal(false);
+  protected readonly heading = contentChild(RubyAccordionTitle, { descendants: false });
   readonly icon = input<RubyIconData>();
   /** Heading level of the title row (WAI-ARIA accordion pattern). */
   readonly level = input(3);
@@ -222,6 +254,7 @@ export class RubyAccordionItem {
   /** Retargets the spring; returns whether the target changed. */
   springTo(target: number, duration: number, now: number): boolean {
     if (this.spring.target === target) return false;
+    this.closing.set(!target && duration > 0);
     this.spring.to(target, duration, now);
     return true;
   }
@@ -244,6 +277,7 @@ export class RubyAccordionItem {
 
   /** Clears the frame styles; the CSS resting state matches the spring's end. */
   rest(): void {
+    this.closing.set(false);
     this.host.style.removeProperty('margin-top');
     this.content().nativeElement.style.removeProperty('height');
     const body = this.body().nativeElement.style;
@@ -256,4 +290,4 @@ export class RubyAccordionItem {
   }
 }
 
-export const RubyAccordionImports = [RubyAccordion, RubyAccordionItem] as const;
+export const RubyAccordionImports = [RubyAccordion, RubyAccordionItem, RubyAccordionTitle, RubyAccordionBody] as const;

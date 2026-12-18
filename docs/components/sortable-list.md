@@ -39,6 +39,13 @@ import { RubySortableListImports } from '@reazndev/ruby-ui/data';
 ```
 
 ```ts
+interface Task { title: string; due: string }
+
+// In the component
+tasks: Task[] = [
+  { title: 'Review designs', due: 'Today' },
+  { title: 'Ship changes', due: 'Friday' },
+];
 taskName = (task: Task) => task.title;
 ```
 
@@ -53,6 +60,8 @@ taskName = (task: Task) => task.title;
 
 ## Options
 
+Supply a `rubySortableItem` template whenever the list has items.
+
 | Look | Looks like | Use it for |
 |---|---|---|
 | `cards` (default) | Each item is a raised card with space between them | Tasks, steps and anything with a card-like row |
@@ -61,6 +70,13 @@ taskName = (task: Task) => task.title;
 Either way, the dragged item lifts to the top layer and slides into its slot.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+// imports: [RubyEmptyState]
+```
 
 ### Move items between columns
 

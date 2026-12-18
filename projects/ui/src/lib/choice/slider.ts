@@ -10,6 +10,7 @@ import {
   input,
   model,
   numberAttribute,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -24,6 +25,7 @@ import {
   provideRangeSliderState,
   provideSliderState,
 } from 'ng-primitives/slider';
+import { injectRubyLabels } from '../services/labels';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -48,10 +50,25 @@ interface Metrics {
   host: {
     '[attr.data-dragging]': 'scrubbing() ? "" : null',
     '(keydown)': 'repeating.set($event.repeat)',
-    '(keyup)': 'repeating.set(false)',
+    '(keyup)': 'repeating.set(false); commitGesture()',
+    '(focusout)': 'commitGesture()',
   },
 })
 export abstract class RubySliderBase<T> extends RubyFormControl<T> {
+  readonly valueCommit = output<T>();
+  private changedByUser = false;
+
+  protected override commit(value: T): void {
+    this.changedByUser = true;
+    super.commit(value);
+  }
+
+  protected commitGesture(): void {
+    if (!this.changedByUser) return;
+    this.changedByUser = false;
+    this.valueCommit.emit(this.control());
+  }
+
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
   readonly step = input(1, { transform: numberAttribute });
@@ -92,6 +109,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   }
   protected dragEnd(): void {
     this.dragFrom.set(null);
+    this.commitGesture();
   }
 
   /**
@@ -292,9 +310,10 @@ export class RubyRangeSlider extends RubySliderBase<[number, number]> {
   protected get empty(): [number, number] {
     return [this.min(), this.max()];
   }
+  private readonly labels = injectRubyLabels();
   protected readonly ends = [
-    { index: 0, name: 'minimum' },
-    { index: 1, name: 'maximum' },
+    { index: 0, name: this.labels.sliderMinimum },
+    { index: 1, name: this.labels.sliderMaximum },
   ];
 
   /** The low end sits in the upper half, so where the ends meet only it can still move. */

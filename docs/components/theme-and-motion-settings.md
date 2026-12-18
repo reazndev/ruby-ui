@@ -126,3 +126,13 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Changes apply at once and need no save step.
 - Both settings live in the browser's localStorage. They are per browser, not per account; store them yourself if they must follow the user.
 - The speed is an index into the four speeds (Instant, Swift, Default, Calm), not a number of milliseconds. See [motion.md](../motion.md).
+
+## App preferences
+
+Both layouts include Smooth caret, Increase contrast and Reduce transparency.
+Use `provideRuby({ preferences: { smoothCaret: false, persist: false } })` to
+change the initial state and keep changes in memory. The default stores choices
+in local storage. Use `inject(RubyPreferences)` from `@reazndev/ruby-ui` to read
+or set the `smoothCaret`, `moreContrast` and `reduceTransparency` signals.
+System requests for higher contrast or reduced transparency still apply.
+Instant speed and forced colors keep the native caret.

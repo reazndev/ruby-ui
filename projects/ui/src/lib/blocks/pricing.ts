@@ -105,7 +105,7 @@ export class RubyPriceTierCard {
   protected readonly price = computed(() => (this.period() === 'year' ? this.tier().yearly : this.tier().monthly));
   protected readonly format = computed<Intl.NumberFormatOptions>(() => ({
     style: 'currency',
-    currency: this.currency(),
+    currency: /^[a-z]{3}$/i.test(this.currency()) ? this.currency() : 'EUR',
     maximumFractionDigits: 0,
   }));
 }

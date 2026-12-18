@@ -95,7 +95,7 @@ export class PixelFx {
       speed,
       draw: (f) => this.draw(f),
       pointer: (e) => this.onPointer(e),
-      scroll: true,
+      scroll: () => this.options.trigger === 'scroll',
     });
     const canvas = this.surface.canvas;
     const gl = canvas.getContext('webgl2', { antialias: false });

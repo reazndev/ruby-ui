@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 import { RubyMotion } from '../foundations/motion/motion';
-import { RubyCodeBlock } from './code-block';
+import { RubyCodeBlock, dedent } from './code-block';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -65,4 +65,12 @@ describe('RubyCodeBlock', () => {
     expect(lines()[0]).toBe(first);
     expect(lines()[1]).not.toBe(second);
   });
+});
+
+it('preserves nested tabs, handles large inputs and clamps negative previews', () => {
+  expect(dedent('root\n\tchild')).toBe('root\n\tchild');
+  expect(dedent('  ok\n'.repeat(150000))).toBe('ok\n'.repeat(150000).trimEnd());
+  const { lines, update } = render();
+  update((host) => host.maxLines.set(-2));
+  expect(lines()).toHaveLength(0);
 });

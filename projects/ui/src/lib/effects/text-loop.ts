@@ -39,7 +39,7 @@ export class RubyTextLoop {
     const motion = inject(RubyMotion);
     const visible = onScreen(inject(ElementRef).nativeElement);
     effect((onCleanup) => {
-      if (motion.instant() || !visible()) return;
+      if (motion.instant() || !visible() || !Number.isFinite(this.interval()) || this.interval() <= 0) return;
       const timer = setInterval(() => this.index.update((i) => (i + 1) % Math.max(1, this.words().length)), this.interval());
       onCleanup(() => clearInterval(timer));
     });

@@ -80,7 +80,7 @@ $hover: interactions.$hover;
   border: 0;
   border-radius: var(--ruby-button-radius, var(--r));
   color: var(--fg);
-  font: var(--weight) var(--ruby-button-font-size, 14px)/1 var(--font);
+  font: var(--weight) var(--ruby-button-font-size, 0.875rem)/1 var(--font);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -107,12 +107,12 @@ $hover: interactions.$hover;
     --h: var(--ruby-button-height, var(--h-sm));
     --pad: var(--ruby-button-padding, 10px);
     --btn-gap: var(--ruby-button-gap, 6px);
-    font-size: var(--ruby-button-font-size, 13px);
+    font-size: var(--ruby-button-font-size, 0.8125rem);
   }
   &[data-size='lg'] {
     --h: var(--ruby-button-height, var(--h-lg));
     --pad: var(--ruby-button-padding, 18px);
-    font-size: var(--ruby-button-font-size, 15px);
+    font-size: var(--ruby-button-font-size, 0.9375rem);
   }
   // Use the icons actually rendered, including those supplied by specialized actions.
   &:where([data-size]:not(.ruby-btn-only-icon)) {

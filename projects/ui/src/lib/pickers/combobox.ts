@@ -1,3 +1,4 @@
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -17,7 +18,7 @@ import { uniqueId } from 'ng-primitives/utils';
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { provideValueAccessor } from '../choice/form-control';
-import { RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
+import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
 import { RubyPickOption, optionRows } from './option';
 import { injectRubyLabels } from '../services/labels';
 
@@ -32,7 +33,7 @@ import { injectRubyLabels } from '../services/labels';
  */
 @Component({
   selector: 'ruby-combobox',
-  imports: [RUBY_COMBO_IMPORTS],
+  imports: [RubySmoothCaret, RUBY_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyCombobox)],
@@ -42,8 +43,8 @@ import { injectRubyLabels } from '../services/labels';
       #field
       ngpCombobox
       #cb="ngpCombobox"
-      [ngpComboboxValue]="value()"
-      [ngpComboboxCompareWith]="compareWith()"
+      [ngpComboboxValue]="primitiveValue()"
+      [ngpComboboxCompareWith]="compareOptions"
       (ngpComboboxValueChange)="pick($event)"
       (ngpComboboxOpenChange)="opened($event)"
       [ngpComboboxDisabled]="isDisabled()"
@@ -52,12 +53,15 @@ import { injectRubyLabels } from '../services/labels';
       <ruby-icon [icon]="searchIcon" />
       <input
         #input
+        rubySmoothCaret
         ngpComboboxInput
         [id]="id()"
         class="ruby-input"
         [value]="text()"
         [placeholder]="placeholder()"
         [attr.aria-label]="label()"
+        [attr.aria-required]="formRequired()"
+        [attr.aria-invalid]="showInvalid() || null"
         (input)="typed($event)"
         (focus)="selectLabel()"
         (click)="cb.openDropdown()"
@@ -80,6 +84,8 @@ import { injectRubyLabels } from '../services/labels';
           rubyLayer="-2"
           [combo]="cb"
           [rows]="rows()"
+          [emptyText]="emptyText()"
+          [row]="optionTemplate()"
           [loading]="loading()"
           [selection]="[value()]"
           [query]="query()">
@@ -92,11 +98,14 @@ import { injectRubyLabels } from '../services/labels';
 export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   protected readonly labels = injectRubyLabels();
   readonly id = input(uniqueId('ruby-combobox'));
+  readonly emptyText = input<string | null>(null);
+  protected readonly compareOptions = (a: T | undefined, b: T | undefined) => this.compareWith()(optionValue(a), optionValue(b));
   readonly filter = input(true, { transform: booleanAttribute });
   readonly queryChange = output<string>();
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
+  protected readonly primitiveValue = computed(() => comboValue(this.value()));
   protected readonly control = this.value;
   protected readonly empty = undefined;
   readonly placeholder = input(this.labels.search);
@@ -146,7 +155,7 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   }
 
   protected pick(value: T): void {
-    this.commit(value);
+    this.commit(optionValue(value));
     this.typing.set(false);
     this.setQuery('', this.queryChange);
     this.selectLabel();

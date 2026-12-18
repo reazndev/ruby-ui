@@ -46,7 +46,7 @@
     color: var(--danger-fg);
     .ruby-otp-well { --s-ring: var(--danger-line); }
   }
-  &:has(input:disabled) { opacity: var(--disabled-opacity); }
+  &:not([data-busy]):has(input:disabled) { opacity: var(--disabled-opacity); }
 }
 
 .ruby-otp-cell {
@@ -127,7 +127,7 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  font: 600 var(--ruby-otp-input-font-size, 20px)/1 var(--font);
+  font: 600 var(--ruby-otp-input-font-size, 1.25rem)/1 var(--font);
   font-variant-numeric: tabular-nums;
 
   &:not([data-caret]) { padding-block-start: text.$cap-inset; }

@@ -48,12 +48,19 @@ type RawBlock =
   | { kind: 'ul' | 'ol'; items: string[] }
   | { kind: 'code'; lang: RubyCodeLang; lines: string[]; open: boolean };
 
-function rawBlocks(source: string): RawBlock[] {
+function rawBlocks(source: string, starts: number[]): RawBlock[] {
   const blocks: RawBlock[] = [];
   let code = null as Extract<RawBlock, { kind: 'code' }> | null;
   let last = null as RawBlock | null;
 
+  let offset = 0;
+  const push = (block: RawBlock, start: number) => {
+    starts.push(start);
+    blocks.push(block);
+  };
   for (const line of source.split('\n')) {
+    const start = offset;
+    offset += line.length + 1;
     if (code) {
       if (line.trimStart().startsWith('```')) {
         code.open = false;
@@ -68,7 +75,7 @@ function rawBlocks(source: string): RawBlock[] {
     if (fence) {
       const language = fence[1].toLowerCase();
       code = { kind: 'code', lang: Object.hasOwn(LANGS, language) ? LANGS[language] : 'text', lines: [], open: true };
-      blocks.push(code);
+      push(code, start);
       last = null;
       continue;
     }
@@ -83,29 +90,39 @@ function rawBlocks(source: string): RawBlock[] {
       // A bare marker is an item still arriving; draw it once it has a word.
       if (!body.trim()) continue;
       if (last?.kind === kind) last.items.push(body);
-      else blocks.push((last = { kind, items: [body] }));
+      else push((last = { kind, items: [body] }), start);
       continue;
     }
     if (HEADING.test(line)) {
-      blocks.push({ kind: 'h', text: line.replace(HEADING, '') });
+      push({ kind: 'h', text: line.replace(HEADING, '') }, start);
       last = null;
       continue;
     }
     // A plain line continues the open paragraph or the last list item.
     if (last?.kind === 'p') last.text += ' ' + line.trim();
     else if (last?.kind === 'ul' || last?.kind === 'ol') last.items[last.items.length - 1] += ' ' + line.trim();
-    else blocks.push((last = { kind: 'p', text: line.trim() }));
+    else push((last = { kind: 'p', text: line.trim() }), start);
   }
   return blocks;
 }
 
 /** Splits a line into styled segments of words; `counter` numbers the words across blocks. */
-function inline(text: string, counter: { i: number }): RubySegment[] {
+function inline(text: string, counter: { i: number }, previous?: Extract<RubyBlock, { kind: 'p' | 'h' }>): RubySegment[] {
   // A lone trailing star is probably the first half of `**`; hold it back until the next token.
   const body = text.replace(/(^|[^*])\*$/, '$1');
   const segments: RubySegment[] = [];
   let style: RubySegment['style'] = 'text';
-  for (const part of body.split(/(`|\*\*)/)) {
+  let offset = 0;
+  // Keep complete plain-text chunks. Appending can still change the final word or marker.
+  if (previous && !/[`*]/.test(text)) {
+    for (const segment of previous.line.slice(0, -1)) {
+      if (segment.style !== 'text') break;
+      segments.push(segment);
+      offset += segment.lead.length + segment.words.reduce((n, word) => n + word.text.length + word.space.length, 0);
+      counter.i += segment.words.length;
+    }
+  }
+  for (const part of body.slice(offset).split(/(`|\*\*)/)) {
     if (part === '`' && style !== 'strong') {
       style = style === 'code' ? 'text' : 'code';
       continue;
@@ -117,23 +134,49 @@ function inline(text: string, counter: { i: number }): RubySegment[] {
     if (!part) continue;
     const lead = /^\s*/.exec(part)![0];
     const words = [...part.slice(lead.length).matchAll(/(\S+)(\s*)/g)].map(([, t, s]) => ({ text: t, space: s, i: counter.i++ }));
-    segments.push({ style, lead, words });
+    if (style === 'text' && words.length > 64) {
+      for (let i = 0; i < words.length; i += 64) segments.push({ style, lead: i ? '' : lead, words: words.slice(i, i + 64) });
+    } else segments.push({ style, lead, words });
   }
   return segments;
 }
 
-/** Parses streamed markdown into blocks of numbered words. */
-export function parseAnswer(source: string): RubyBlock[] {
-  const counter = { i: 0 };
-  return rawBlocks(source).map((b): RubyBlock => {
-    switch (b.kind) {
-      case 'code':
-        return { kind: 'code', lang: b.lang, code: b.lines.join('\n'), open: b.open };
-      case 'ul':
-      case 'ol':
-        return { kind: b.kind, items: b.items.map((t) => inline(t, counter)) };
-      default:
-        return { kind: b.kind, line: inline(b.text, counter) };
+export function answerParser() {
+  let source: string | undefined;
+  let parsed: RubyBlock[] = [];
+  let start = 0;
+  let firstWord = 0;
+  return (text: string): RubyBlock[] => {
+    // Appending can extend only the last block, including an unfinished list or code fence.
+    const append = source !== undefined && text.startsWith(source);
+    if (!append) {
+      parsed = [];
+      start = firstWord = 0;
     }
-  });
+    const previous = parsed.at(-1);
+    const starts: number[] = [];
+    const counter = { i: firstWord };
+    const tail = rawBlocks(text.slice(start), starts).map((b, index): RubyBlock => {
+      if (index === starts.length - 1) {
+        firstWord = counter.i;
+        start += starts[index];
+      }
+      switch (b.kind) {
+        case 'code':
+          return { kind: 'code', lang: b.lang, code: b.lines.join('\n'), open: b.open };
+        case 'ul':
+        case 'ol':
+          return { kind: b.kind, items: b.items.map((t) => inline(t, counter)) };
+        default:
+          return { kind: b.kind, line: inline(b.text, counter, index === 0 && previous?.kind === b.kind ? previous : undefined) };
+      }
+    });
+    source = tail.length ? text : undefined;
+    parsed = [...parsed.slice(0, -1), ...tail];
+    return parsed;
+  };
+}
+
+export function parseAnswer(source: string): RubyBlock[] {
+  return answerParser()(source);
 }

@@ -65,6 +65,14 @@ protected readonly rubyCopy = rubyCopy;
 
 ## Patterns
 
+```ts
+import { rubyChevronLeft, rubyChevronRight } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly rubyChevronLeft = rubyChevronLeft;
+protected readonly rubyChevronRight = rubyChevronRight;
+```
+
 ```html
 <!-- Pager: the direction follows the button the user pressed -->
 <button rubyIconButton variant="secondary" round [icon]="rubyChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>

@@ -67,6 +67,12 @@ import { RubyStackImports } from '@reazndev/ruby-ui/layout';
 
 ## Patterns
 
+```ts
+import { RubySection, RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubySection, RubyCardImports, RubyButtonImports]
+```
+
 ```html
 <!-- Page body: sections one step apart -->
 <ruby-stack gap="6">

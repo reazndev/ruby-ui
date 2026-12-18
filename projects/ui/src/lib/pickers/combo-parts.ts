@@ -1,6 +1,6 @@
 import {
   AnimationCallbackEvent, ChangeDetectionStrategy, Component, Directive, ElementRef, ModelSignal, OutputEmitterRef,
-  afterRenderEffect, booleanAttribute, inject, input, signal, viewChild, viewChildren,
+  afterRenderEffect, booleanAttribute, contentChild, inject, input, signal, viewChild, viewChildren,
 } from '@angular/core';
 import {
   NgpCombobox,
@@ -21,13 +21,23 @@ import { RubyLayer, RubyShape, cupShape } from '../foundations/shape';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { RubyPickOption } from './option';
-import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
+import { RubyOptionTemplate, RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
 import { RubyPickFloat, RubyPickPlacement } from './pick-float';
+
+// ng-primitives reserves the literal 'all' for its bulk selection command.
+const allOption = Symbol('all');
+export function comboValue<T>(value: T): T | symbol {
+  return value === 'all' ? allOption : value;
+}
+export function optionValue<T>(value: T | symbol): T {
+  return (value === allOption ? 'all' : value) as T;
+}
 
 /** The combobox-based fields. `V` is the value: one option, or a list for the chip fields. */
 @Directive()
 export abstract class RubyComboField<V> extends RubyFormControl<V> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
+  protected readonly optionTemplate = contentChild(RubyOptionTemplate);
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
 
@@ -130,13 +140,21 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     >
       <!-- Ranking can move a row without changing its identity. Keep keyboard order in sync. -->
       @for (o of rows(); track o.value) {
+        @if (o.group && o.group !== rows()[$index - 1]?.group) {
+          <div class="ruby-option-group" aria-hidden="true">{{ o.group }}</div>
+        }
         <div
           class="ruby-option"
           ngpComboboxOption
           [ngpComboboxOptionIndex]="$index"
-          [ngpComboboxOptionValue]="o.value"
+          [ngpComboboxOptionValue]="comboValue(o.value)"
+          [attr.aria-label]="o.group ? o.group + ', ' + o.label : null"
           [ngpComboboxOptionDisabled]="!!o.disabled">
-          <ruby-option-content [option]="o" [selected]="selected(o.value)" [query]="query()" />
+          <ruby-option-content
+            [row]="loading() ? undefined : row()"
+            [option]="o"
+            [selected]="selected(o.value)"
+            [query]="query()" />
         </div>
       } @empty {
         <ruby-option-empty [text]="emptyText()" />
@@ -145,6 +163,8 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
   `,
 })
 export class RubyComboPanel<T> {
+  protected readonly comboValue = comboValue;
+  readonly row = input<RubyOptionTemplate>();
   readonly combo = input.required<NgpCombobox>();
   readonly rows = input.required<readonly RubyPickOption<T>[]>();
   readonly selection = input<readonly (T | undefined)[]>([]);
@@ -155,7 +175,7 @@ export class RubyComboPanel<T> {
   readonly look = input<RubyOptionLook>('pill');
 
   protected selected(value: T): boolean {
-    return !this.loading() && this.selection().some((v) => v !== undefined && this.combo().compareWith()(v, value));
+    return !this.loading() && this.selection().some((v) => v !== undefined && this.combo().compareWith()(comboValue(v), comboValue(value)));
   }
 }
 

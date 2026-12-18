@@ -58,6 +58,11 @@ Pick the shape of the content that will replace it, so the swap keeps the same c
 
 ## Patterns
 
+```ts
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+// imports: [RubyAutoSkeleton]
+```
+
 ```html
 <!-- Avatar and two lines before the data arrives -->
 <div class="row">

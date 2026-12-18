@@ -26,6 +26,7 @@ On short screens the calendar scrolls inside the popover.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyDatePicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyDatePicker]
 
@@ -121,9 +122,14 @@ the days take the [calendar](calendar.md#restyling) variables. See [Restyling](.
 
 ## Gotchas
 
+- Import `provideDatePickerConfig` from `ng-primitives/date-picker` to set the first day of the week for the app.
+
 - In `segments`, a date is set only when day, month and year are all there and valid. Editing a
   segment while a date is set clears the value until the date is complete again.
-- The value is a `Date` or `undefined`. Empty is `undefined`, not `null`.
+- Use `Date | undefined` with `[(date)]`. For an Angular signal form, start with a nullable
+  field such as `signal({ due: null as Date | null })`. Use a date value when saving.
+- Form writes accept ISO dates. A date without a time uses local midnight.
+  An invalid date leaves the field empty.
 - The default first day comes from `provideRuby({ dates })` or `provideDatePickerConfig`, which the
   calendars respect too. `provideDatePickerConfig` wins.
 - Under 560px the bottom sheet replaces the popover, so the picker behaves differently on phones; test there.

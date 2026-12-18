@@ -1,3 +1,5 @@
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
+import { controlRequired } from '../choice/form-control';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import {
   ChangeDetectionStrategy,
@@ -12,13 +14,14 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { NgpFormControl } from 'ng-primitives/form-field';
 import { NgpInput } from 'ng-primitives/input';
 import { setupInteractions } from 'ng-primitives/interactions';
 import { NgpTextarea } from 'ng-primitives/textarea';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { cancelAnimations } from '../foundations/dom';
-import { RubyControlShape } from '../foundations/shape/control-shape';
+import { RubyShape } from '../foundations/shape/shape';
 
 /**
  * - `well`: a recessed −1 pill.
@@ -43,7 +46,7 @@ export type RubyFieldVariant = 'well' | 'floating';
   selector: 'ruby-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RubyControlShape],
+  hostDirectives: [RubyShape],
   host: {
     class: 'ruby-field',
     '[attr.data-variant]': 'variant()',
@@ -64,22 +67,22 @@ export class RubyField {
   constructor() {
     setupInteractions({ hover: true });
     // Forms write values without an input event, so read the control after every render.
-    afterEveryRender({ read: () => this.sync() });
+    afterEveryRender({ read: () => this.variant() === 'floating' && this.sync() });
   }
 
   protected sync(): void {
-    this.filled.set(!!this.control()?.value);
+    if (this.variant() === 'floating') this.filled.set(!!this.control()?.value);
   }
 
   protected focusControl(event: PointerEvent): void {
     const control = this.control();
-    if (!control || control.disabled || (event.target as Element).closest('input, textarea, button, a, [tabindex]')) return;
+    if (!control || control.disabled || (event.target as Element).closest('input, textarea, select, button, a, [tabindex]')) return;
     event.preventDefault();
     control.focus();
   }
 
-  private control(): HTMLInputElement | HTMLTextAreaElement | null {
-    return this.host.querySelector('input:not([type="hidden"]), textarea');
+  private control(): HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null {
+    return this.host.querySelector('input:not([type="hidden"]), textarea, select');
   }
 }
 
@@ -89,10 +92,12 @@ export class RubyField {
  */
 @Directive({
   selector: 'input[rubyInput]',
-  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }, RubyScrollFade],
-  host: { class: 'ruby-input' },
+  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }, RubyScrollFade, RubySmoothCaret],
+  host: { class: 'ruby-input', '[attr.aria-required]': 'formRequired()' },
 })
-export class RubyInput {}
+export class RubyInput {
+  protected readonly formRequired = controlRequired();
+}
 
 /**
  * A native textarea inside `ruby-field` that grows with its content. `rows` sets the minimum height;
@@ -103,12 +108,14 @@ export class RubyInput {}
 @Directive({
   selector: 'textarea[rubyTextarea]',
   hostDirectives: [{ directive: NgpTextarea, inputs: ['id', 'disabled'] }],
-  host: { class: 'ruby-textarea', rows: '1', '(input)': 'fit(true)' },
+  host: { class: 'ruby-textarea', '[attr.aria-required]': 'formRequired()', rows: '1', '(input)': 'fit(true)' },
 })
 export class RubyTextarea {
+  protected readonly formRequired = controlRequired();
   private readonly el: HTMLTextAreaElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
-  private measured: string | null = null;
+  private measuredRows = 0;
+  private measuredValue = '';
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -129,17 +136,17 @@ export class RubyTextarea {
         rubySizes.cancel(refit);
       });
     });
-    afterEveryRender({ read: () => this.key() !== this.measured && this.fit(false) });
-  }
-
-  /** What the height depends on: the text and the minimum rows. */
-  private key(): string {
-    return `${this.el.rows}:${this.el.value}`;
+    afterEveryRender({
+      read: () => {
+        if (this.el.rows !== this.measuredRows || this.el.value !== this.measuredValue) this.fit(false);
+      },
+    });
   }
 
   protected fit(animate: boolean): void {
     const el = this.el;
-    this.measured = this.key();
+    this.measuredRows = el.rows;
+    this.measuredValue = el.value;
     const from = el.offsetHeight;
     // A running height animation overrides the inline height, so the measure below would read
     // the animated box instead of the text.
@@ -156,4 +163,13 @@ export class RubyTextarea {
   }
 }
 
-export const RubyFieldImports = [RubyField, RubyInput, RubyTextarea] as const;
+@Directive({
+  selector: 'select[rubyNativeSelect]',
+  hostDirectives: [{ directive: NgpFormControl, inputs: ['id'] }],
+  host: { class: 'ruby-native-select', '[attr.aria-required]': 'formRequired()' },
+})
+export class RubyNativeSelect {
+  protected readonly formRequired = controlRequired();
+}
+
+export const RubyFieldImports = [RubyField, RubyInput, RubyTextarea, RubyNativeSelect] as const;

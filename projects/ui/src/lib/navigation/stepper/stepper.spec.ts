@@ -1,8 +1,19 @@
 import { Dir } from '@angular/cdk/bidi';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { expect, it } from 'vitest';
+import { FormControl, Validators } from '@angular/forms';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { RubyMotion } from '../../foundations/motion/motion';
 import { RubyStepperImports } from './stepper';
+
+beforeEach(() => {
+  vi.stubGlobal('ResizeObserver', class {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
 
 @Component({
   imports: [Dir, RubyStepperImports],
@@ -30,4 +41,51 @@ it('tracks live direction changes through the CDK Dir wrapper', () => {
   steps[0].focus();
   steps[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', keyCode: 37, bubbles: true }));
   expect(document.activeElement).toBe(steps[1]);
+});
+
+@Component({
+  imports: [RubyStepperImports],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ruby-stepper
+      linear
+      [(selectedIndex)]="index"
+      (finish)="finished = finished + 1"
+      (blocked)="blocked = $event">
+      <ruby-step label="Details" [stepControl]="first" />
+      <ruby-step label="Confirm" [stepControl]="last" />
+    </ruby-stepper>
+  `,
+})
+class LinearWizard {
+  readonly first = new FormControl('', Validators.required);
+  readonly last = new FormControl('', Validators.required);
+  readonly index = signal(0);
+  finished = 0;
+  blocked = -1;
+}
+
+it('writes back refused indices and blocks Finish on an invalid final step', async () => {
+  vi.spyOn(TestBed.inject(RubyMotion), 'instant').mockReturnValue(true);
+  const fixture = TestBed.createComponent(LinearWizard);
+  const wizard = fixture.componentInstance;
+  fixture.detectChanges();
+  wizard.index.set(1);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  expect(wizard.index()).toBe(0);
+  const next = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.ruby-steps-next')!;
+  next.click();
+  expect(wizard.blocked).toBe(0);
+  expect(wizard.first.touched).toBe(true);
+  wizard.first.setValue('valid');
+  next.click();
+  fixture.detectChanges();
+  expect(wizard.index()).toBe(1);
+  next.click();
+  expect(wizard.finished).toBe(0);
+  expect(wizard.last.touched).toBe(true);
+  wizard.last.setValue('valid');
+  next.click();
+  expect(wizard.finished).toBe(1);
 });

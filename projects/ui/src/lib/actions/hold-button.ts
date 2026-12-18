@@ -39,7 +39,7 @@ const CONFIRM_WINDOW_MS = 3000;
     'data-shape-progress': '',
     '[attr.data-holding]': 'holding() ? "" : null',
     '[attr.data-full]': 'full() ? "" : null',
-    '[attr.data-arming]': 'motion.instant() && arming() ? "" : null',
+    '[attr.data-arming]': 'arming() ? "" : null',
     '[style.--hold-ms]': 'motion.ms(duration())',
     '(pointerdown)': 'start($event)',
     '(pointerup)': 'release()',
@@ -47,14 +47,14 @@ const CONFIRM_WINDOW_MS = 3000;
     '(pointercancel)': 'cancel()',
     '(keydown)': 'key($event, true)',
     '(keyup)': 'key($event, false)',
-    '(click)': 'click()',
+    '(click)': 'click($event)',
     '(blur)': 'cancel(); arming.set(false)',
   },
   template: `
     <span rubyButtonBody [icon]="icon()">
       <span class="ruby-hold-label">
         <span class="ruby-hold-idle ruby-btn-label"><ng-content /></span>
-        @if (motion.instant()) {
+        @if (motion.instant() || arming()) {
           <span class="ruby-hold-confirm ruby-btn-label">{{ confirmLabel() }}</span>
         }
       </span>
@@ -65,7 +65,9 @@ const CONFIRM_WINDOW_MS = 3000;
 export class RubyHoldButton extends RubyButtonSurface {
   private readonly t = injectRubyLabels();
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
-  readonly duration = input(1200);
+  readonly duration = input(1200, {
+    transform: (value: number) => Number.isFinite(value) ? Math.max(300, value) : 1200,
+  });
   readonly icon = input<RubyIconData | null>(null);
   /** Label of the confirm step at Instant speed. */
   readonly confirmLabel = input(this.t.holdConfirm);
@@ -114,9 +116,9 @@ export class RubyHoldButton extends RubyButtonSurface {
     if (!down) this.release();
   }
 
-  /** The Instant fallback: first press arms, second press fires. */
-  protected click(): void {
-    if (this.ngp.disabled() === true || !this.motion.instant()) return;
+  /** Assistive technology can send a click without a press to time. */
+  protected click(event: MouseEvent): void {
+    if (this.ngp.disabled() === true || (!this.motion.instant() && event.detail !== 0)) return;
     clearTimeout(this.armTimer);
     if (this.arming()) {
       this.arming.set(false);

@@ -51,6 +51,41 @@
   }
 }
 
+.ruby-split-bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: inherit;
+}
+.ruby-split-bar > .ruby-split-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transition: translate var(--t-morph) var(--ease-out);
+}
+// Keep the toggle clear of the centred value readout during keyboard resizing.
+.ruby-split[data-orientation='horizontal'] > .ruby-split-bar > .ruby-split-toggle { top: min(50%, 24px); }
+.ruby-split[data-orientation='vertical'] > .ruby-split-bar > .ruby-split-toggle { left: min(50%, 24px); }
+
+.ruby-split[data-collapsed] {
+  > [rubyStart] { visibility: hidden; overflow: clip; }
+  > .ruby-split-bar > .ruby-split-handle { visibility: hidden; }
+  &[data-orientation='horizontal'] {
+    > [rubyStart] { width: 0; padding-inline: 0; border-inline: 0; }
+    > .ruby-split-bar > .ruby-split-toggle { translate: 0 -50%; }
+    &:dir(rtl) > .ruby-split-bar > .ruby-split-toggle { translate: -100% -50%; }
+  }
+  &[data-orientation='vertical'] {
+    > [rubyStart] { height: 0; padding-block: 0; border-block: 0; }
+    > .ruby-split-bar > .ruby-split-toggle { translate: -50% 0; }
+  }
+}
+.ruby-split[data-orientation='horizontal']:dir(rtl) > .ruby-split-bar > .ruby-split-toggle ruby-icon {
+  scale: -1 1;
+}
+
 // The handle: a hairline down the gap, above the panes so the grip can spill over their edges.
 .ruby-split-handle {
   position: relative;
@@ -79,10 +114,10 @@
     &:hover::before { background: var(--fg-3); }
   }
 }
-.ruby-split[data-dragging] > .ruby-split-handle::before {
+.ruby-split[data-dragging] > .ruby-split-bar > .ruby-split-handle::before {
   background: var(--fg-3);
 }
-.ruby-split[data-orientation='horizontal'] > .ruby-split-handle {
+.ruby-split[data-orientation='horizontal'] > .ruby-split-bar > .ruby-split-handle {
   width: var(--handle);
   &::before {
     inset: 0 auto 0 50%;
@@ -90,7 +125,7 @@
     translate: -50% 0;
   }
 }
-.ruby-split[data-orientation='vertical'] > .ruby-split-handle {
+.ruby-split[data-orientation='vertical'] > .ruby-split-bar > .ruby-split-handle {
   height: var(--handle);
   cursor: row-resize;
   &::before {
@@ -103,12 +138,12 @@
 // A split nested as a pane reaches its hairline across the parent's handle to meet the parent's
 // hairline, so the two dividers join in a T instead of stopping half a handle short.
 .ruby-split[data-orientation='horizontal'] > .ruby-split[data-orientation='vertical'] {
-  &[rubyEnd] > .ruby-split-handle::before { left: calc(var(--handle) / -2); }
-  &[rubyStart] > .ruby-split-handle::before { right: calc(var(--handle) / -2); }
+  &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before { left: calc(var(--handle) / -2); }
+  &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before { right: calc(var(--handle) / -2); }
 }
 .ruby-split[data-orientation='vertical'] > .ruby-split[data-orientation='horizontal'] {
-  &[rubyEnd] > .ruby-split-handle::before { top: calc(var(--handle) / -2); }
-  &[rubyStart] > .ruby-split-handle::before { bottom: calc(var(--handle) / -2); }
+  &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before { top: calc(var(--handle) / -2); }
+  &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before { bottom: calc(var(--handle) / -2); }
 }
 
 // The grip: a −1 pill that appears at the pointer on hover or focus and lengthens while held.
@@ -160,7 +195,7 @@
   opacity: 0;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-.ruby-split:is([data-dragging], :has(> .ruby-split-handle:focus-visible)) .ruby-split-grip {
+.ruby-split:is([data-dragging], :has(> .ruby-split-bar > .ruby-split-handle:focus-visible)) .ruby-split-grip {
   width: 42px;
   height: 22px;
   .ruby-split-readout {
@@ -197,7 +232,7 @@
   }
 }
 .ruby-split[data-orientation='horizontal'] > .ruby-split-ticks > i {
-  left: var(--_at);
+  inset-inline-start: var(--_at);
   width: 1px;
   height: 6px;
   translate: -50% 0;
@@ -207,6 +242,9 @@
 }
 .ruby-split[data-orientation='horizontal'] > .ruby-split-ticks[data-edge='start'] > i { top: 0; }
 .ruby-split[data-orientation='horizontal'] > .ruby-split-ticks[data-edge='end'] > i { bottom: 0; }
+.ruby-split[data-orientation='horizontal']:dir(rtl) > .ruby-split-ticks > i {
+  translate: 50% 0;
+}
 .ruby-split[data-orientation='vertical'] > .ruby-split-ticks > i {
   top: var(--_at);
   width: 6px;

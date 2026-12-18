@@ -5,7 +5,24 @@
 /** A category on the x axis: a name, a number, or a moment (Dates switch the axis to a time scale). */
 export type RubyChartLabel = string | number | Date;
 
+export function finite(value: number | null | undefined): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+/** Avoid spreading an entire series into Math.min and Math.max. */
+export function bounds(values: readonly (number | null)[]): [number, number] {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const value of values) {
+    if (!finite(value)) continue;
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+  return min === Infinity ? [0, 1] : [min, max];
+}
+
 export interface ChartTick {
+  readonly value?: number;
   /** Pixel position along the axis. */
   readonly pos: number;
   readonly label: string;
@@ -72,15 +89,17 @@ function dateFormat(options: Intl.DateTimeFormatOptions, locale: string): Intl.D
 
 /** The short form for axes and legends. */
 export function labelText(label: RubyChartLabel, locale: string): string {
+  if (label instanceof Date && !Number.isFinite(label.getTime())) return '';
   return label instanceof Date ? dateFormat({ month: 'short', day: 'numeric' }, locale).format(label) : String(label);
 }
 
 /** The long form for tooltips and the data table. */
 export function labelTitle(label: RubyChartLabel, locale: string): string {
+  if (label instanceof Date && !Number.isFinite(label.getTime())) return '';
   return label instanceof Date ? dateFormat({ weekday: 'short', month: 'short', day: 'numeric' }, locale).format(label) : String(label);
 }
 
-export const isTimeAxis = (labels: readonly RubyChartLabel[]) => labels.length > 1 && labels.every((l) => l instanceof Date);
+export const isTimeAxis = (labels: readonly RubyChartLabel[]) => labels.length > 1 && labels.every((l) => l instanceof Date && Number.isFinite(l.getTime()));
 
 /**
  * Which categories get a label: every k-th one so that labels `width` px wide keep a gap. The last
@@ -93,7 +112,8 @@ export function categoryTicks(count: number, length: number, width: number): num
   const picks = Array.from({ length: Math.ceil(count / k) }, (_, i) => i * k);
   const last = count - 1;
   if (picks.at(-1) !== last && count > 1) {
-    if (last - picks.at(-1)! < k * 0.6) picks.pop();
+    const step = length / last;
+    while (picks.length && (last - picks.at(-1)!) * step < width * 1.5 + 8) picks.pop();
     picks.push(last);
   }
   return picks;

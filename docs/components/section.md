@@ -1,8 +1,8 @@
 ---
 name: Section
 group: Layout and surfaces
-classes: [RubySection]
-selectors: [ruby-section]
+classes: [RubySection, RubyProse]
+selectors: [ruby-section, [rubyProse]]
 showcase: /section
 summary: A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel
 layer: none
@@ -38,7 +38,8 @@ import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
+| `ruby-section` (RubySection) | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
+| `[rubyProse]` (RubyProse) | – |
 <!-- api:end -->
 
 ## Options
@@ -53,6 +54,29 @@ import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
 CSS: `--sec-gap` is the space between heading and content.
 
 ## Patterns
+
+Use `rubyProse` for an article with headings, links and lists. The text column is at most
+68 characters wide. The directive styles HTML that already exists, including HTML rendered
+from a CMS. Render Markdown to HTML before binding it. Angular sanitizes the normal
+`[innerHTML]` binding.
+
+```ts
+import { RubyProse } from '@reazndev/ruby-ui/layout';
+// imports: [RubyProse]
+```
+
+```html
+<article rubyProse>
+  <h2>Getting started</h2>
+  <p>Follow the <a href="/installation">installation guide</a>.</p>
+  <ol><li>Add the stylesheet.</li><li>Import a component.</li></ol>
+</article>
+```
+
+```ts
+import { RubyStack } from '@reazndev/ruby-ui/layout';
+// imports: [RubyStack]
+```
 
 ```html
 <!-- Page: sections one step apart -->

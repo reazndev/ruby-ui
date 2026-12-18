@@ -1,14 +1,13 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, booleanAttribute, computed, inject, input, signal } from '@angular/core';
 import { rubySizes } from '../foundations/layout/sizes';
-
-/** Longest edge fade, in px. Content within this distance of a faded edge is partly hidden. */
-export const RUBY_SCROLL_FADE = 28;
+import { fadeGradient, scrollMetrics } from './scroll-metrics';
+export { RUBY_SCROLL_FADE } from './scroll-metrics';
 
 /**
  * Fades the edges of a scroll container where more content hides. Each fade grows with the
  * distance left to scroll that way, up to `RUBY_SCROLL_FADE`, so it eases in instead of popping.
  * The host gets `--fade-start` / `--fade-end` and `data-fade-start` / `data-fade-end` while it can
- * scroll that way. The scroll area uses it on its viewport; bare scrollers use it directly.
+ * scroll that way. Use it on a bare scroller that has its own scrollbar.
  *
  *   <div class="scroller" rubyScrollFade>…</div>        sideways
  *   <div class="scroller" rubyScrollFade="y">…</div>    up and down
@@ -46,7 +45,7 @@ export class RubyScrollFade {
     if (!this.masked()) return null;
     const x = this.axis() === 'x';
     const gutter = 'var(--fade-gutter, 0px)';
-    const fade = `linear-gradient(to ${x ? 'right' : 'bottom'}, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent)`;
+    const fade = fadeGradient(x);
     if (x) return { image: `${fade}, linear-gradient(#000 0 0)`, size: `100% calc(100% - ${gutter}), 100% ${gutter}`, position: 'left top, left bottom' };
     const [content, bar] = this.gutterLeft() ? ['right', 'left'] : ['left', 'right'];
     return { image: `${fade}, linear-gradient(#000 0 0)`, size: `calc(100% - ${gutter}) 100%, ${gutter} 100%`, position: `${content} top, ${bar} top` };
@@ -60,11 +59,7 @@ export class RubyScrollFade {
     /** Reads how far the host can scroll each way; the returned call writes the fades. */
     const readFades = () => {
       const x = this.axis() === 'x';
-      const max = Math.max(0, x ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight);
-      // Right to left, scrollLeft runs from 0 down to -max, with the start of the text on the right.
-      const pos = x ? (el.matches(':dir(rtl)') ? max + el.scrollLeft : el.scrollLeft) : el.scrollTop;
-      const start = Math.min(Math.max(0, pos), RUBY_SCROLL_FADE);
-      const end = Math.min(Math.max(0, max - pos), RUBY_SCROLL_FADE);
+      const { start, end } = scrollMetrics(el, x);
       return () => {
         const key = `${start} ${end}`;
         if (key === last) return;

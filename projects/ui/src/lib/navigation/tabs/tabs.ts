@@ -24,7 +24,7 @@ import { layoutSize } from '../../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RubyShapeAnimator } from '../../foundations/shape/animator';
-import { ShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
+import { ShapeKind, SingleShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { loadEffectStyles } from '../../effects/styles';
@@ -49,7 +49,7 @@ const noSurface: ShapeKind = () => null;
  * Wraps `tabsShape` for scrollable tab rows: clamps the active tab to the frame so scrolling a tab
  * to or past either edge stays a clean outline instead of folding back on itself.
  */
-const joinedTabsShape: ShapeKind = (ctx) => {
+const joinedTabsShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
   if (!target) return rectShape(ctx);
   const [tl, tr, br, bl] = radii;
@@ -109,6 +109,23 @@ const joinedTabsShape: ShapeKind = (ctx) => {
   };
 };
 
+/** Reuse the horizontal joins in transposed coordinates. Preserve clockwise winding. */
+const verticalTabsShape: SingleShapeKind = (ctx) => {
+  const { target, width, height } = ctx;
+  const right = target && target.x > 0.5;
+  const geometry = joinedTabsShape({
+    ...ctx,
+    width: height,
+    height: width,
+    target: target && {
+      x: target.y, y: right ? width - target.x - target.width : target.x,
+      width: target.height, height: target.width, radius: target.radius,
+    },
+  });
+  const points = geometry.points.map(([x, y]) => [right ? width - y : y, x] as const);
+  return right ? { points, radii: geometry.radii } : { points: points.reverse(), radii: [...geometry.radii].reverse() };
+};
+
 /** A tab button. Put it inside `ruby-tab-list`. */
 @Directive({
   selector: '[rubyTab]',
@@ -150,7 +167,7 @@ export class RubyTabPanel {
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NgpTabList, RubyShape],
   template: `
-    <div #scroll class="ruby-tab-scroll" rubyScrollFade>
+    <div #scroll class="ruby-tab-scroll" [rubyScrollFade]="tabs.vertical() ? 'y' : 'x'">
       <div #track class="ruby-tab-track">
         <span class="ruby-tabs-hover" [rubyIndicator]="hot()"></span>
         <span
@@ -211,15 +228,16 @@ export class RubyTabList {
   private reveal(tab: HTMLElement | null, smooth: boolean): (() => void) | null {
     if (!tab) return null;
     const scroller = this.scroll().nativeElement;
-    if (scroller.scrollWidth <= scroller.clientWidth + 1) return null;
+    const vertical = this.tabs.vertical();
+    if (vertical ? scroller.scrollHeight <= scroller.clientHeight + 1 : scroller.scrollWidth <= scroller.clientWidth + 1) return null;
     const pad = 24;
     const frame = scroller.getBoundingClientRect();
     const item = tab.getBoundingClientRect();
     const behavior = smooth ? 'smooth' : 'auto';
-    const left = item.left - frame.left - pad;
-    const right = item.right - frame.right + pad;
-    const delta = left < 0 ? left : Math.max(0, right);
-    return delta ? () => scroller.scrollBy({ left: delta, behavior }) : null;
+    const start = vertical ? item.top - frame.top - pad : item.left - frame.left - pad;
+    const end = vertical ? item.bottom - frame.bottom + pad : item.right - frame.right + pad;
+    const delta = start < 0 ? start : Math.max(0, end);
+    return delta ? () => scroller.scrollBy({ [vertical ? 'top' : 'left']: delta, behavior }) : null;
   }
 }
 
@@ -247,7 +265,7 @@ export class RubyTabList {
   hostDirectives: [
     {
       directive: NgpTabset,
-      inputs: ['ngpTabsetValue: value', 'ngpTabsetActivateOnFocus: activateOnFocus'],
+      inputs: ['ngpTabsetValue: value', 'ngpTabsetActivateOnFocus: activateOnFocus', 'ngpTabsetOrientation: orientation', 'ngpTabsetWrap: wrap'],
       outputs: ['ngpTabsetValueChange: valueChange'],
     },
   ],
@@ -275,9 +293,10 @@ export class RubyTabs {
   private readonly panels = viewChild.required<ElementRef<HTMLElement>>('panels');
   private readonly follow = shapeFollower(this.frame, () => [this.join(), this.panels().nativeElement]);
 
+  readonly vertical = computed(() => this.tabset.orientation() === 'vertical');
   readonly activeTab = computed(() => this.tabs().find((t) => t.active())?.el ?? null);
   protected readonly joined = computed(() => this.variant() === 'well');
-  protected readonly frameKind = computed<ShapeKind>(() => (this.joined() ? joinedTabsShape : noSurface));
+  protected readonly frameKind = computed<ShapeKind>(() => (!this.joined() ? noSurface : this.vertical() ? verticalTabsShape : joinedTabsShape));
   protected readonly join = computed(() => (this.joined() ? (this.list()?.thumb().nativeElement ?? null) : null));
 
   /** Queues a frame redraw when a scrollable tab row moves under the joined surface. */
@@ -318,7 +337,7 @@ export class RubyTabs {
           const body = this.panelList().find((p) => p.active())?.el;
           if (!body) return;
           const duration = this.motion.ms(RUBY_DURATION.move);
-          playSwap(host, body, snap, { dir, axis: 'x', distance: '24px', duration, easing: RUBY_EASE.io });
+          playSwap(host, body, snap, { dir, axis: this.vertical() ? 'y' : 'x', distance: '24px', duration, easing: RUBY_EASE.io });
           const [, to] = layoutSize(host);
           if (!this.fill() && Math.abs(to - height) > 0.5) {
             host.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });

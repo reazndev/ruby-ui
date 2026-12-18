@@ -11,6 +11,7 @@ import {
   Injectable,
   InjectionToken,
   PLATFORM_ID,
+  effect,
   inject,
   isDevMode,
   makeEnvironmentProviders,
@@ -98,6 +99,16 @@ const RUBY_INSTANT_NAV_OPTIONS = new InjectionToken<NavOptions>(
 );
 /** Hover, focus and press repeat; run a route's data hook at most once per URL in this window. */
 const DATA_REPEAT_MS = 2000;
+const MAX_URLS = 200;
+
+function guarded({ route }: Hit): boolean {
+  return !!(route.canActivate?.length || route.canActivateChild?.length || route.canMatch?.length || route.canLoad?.length);
+}
+
+// A decoded path parameter must not turn into another path or a query in the hook's URL.
+function safeSegments({ params }: Hit): boolean {
+  return Object.values(params).every((value) => !/[/\\?#]|^\.{1,2}$/.test(value));
+}
 
 /**
  * Preloading strategy that loads nothing by itself. Angular's preloader hands it a loader for every
@@ -192,6 +203,14 @@ export class RubyInstantNav {
    * runs each matched route's `rubyPrefetch` hook. Resolves when the code is loaded; never rejects.
    */
   async prefetch(url: string | UrlTree, options: { data?: boolean } = {}): Promise<void> {
+    try {
+      await this.load(url, !!options.data);
+    } catch {
+      // A custom matcher or loader can throw. Navigation will retry through the router.
+    }
+  }
+
+  private async load(url: string | UrlTree, data: boolean): Promise<void> {
     const tree = typeof url === 'string' ? this.router.parseUrl(url) : url;
     const key = this.router.serializeUrl(tree);
     const group = tree.root.children[PRIMARY_OUTLET] ?? tree.root;
@@ -200,7 +219,7 @@ export class RubyInstantNav {
     for (let depth = 0; depth < 8; depth++) {
       const chain = matchChain(this.router.config, group.segments, group);
       if (!chain) return;
-      if (options.data) {
+      if (data && chain.every(safeSegments) && !chain.some(guarded)) {
         const params = Object.assign({}, ...chain.map((h) => h.params)) as Params;
         for (const hit of chain) {
           if (ran.has(hit.route)) continue;
@@ -223,6 +242,8 @@ export class RubyInstantNav {
     if (!runs) this.dataRuns.set(route, (runs = new Map()));
     const now = Date.now();
     if (now - (runs.get(ctx.url) ?? -Infinity) < DATA_REPEAT_MS) return;
+    runs.delete(ctx.url);
+    if (runs.size >= MAX_URLS) runs.delete(runs.keys().next().value!);
     runs.set(ctx.url, now);
     try {
       const out = runInInjectionContext(this.injector, () => (hook as RubyPrefetchFn)(ctx));
@@ -264,6 +285,12 @@ export class RubyInstantNavLinks {
     if (w?.requestIdleCallback) w.requestIdleCallback(cb, { timeout: 1500 });
     else setTimeout(cb, 200);
   };
+
+  constructor() {
+    effect(() => {
+      if (this.nav.enabled()) this.pump();
+    });
+  }
 
   /** @internal True only the first time, so instant navigation starts once per app. */
   claim(): boolean {
@@ -367,19 +394,25 @@ export class RubyInstantNavLinks {
   }
 
   private enqueue(url: string): void {
-    if (this.queued.has(url)) return;
+    if (this.queued.has(url) || this.queued.size >= MAX_URLS) return;
     this.queued.add(url);
     this.queue.push(url);
     this.pump();
   }
 
   private pump(): void {
-    while (this.active < this.options.concurrency && this.queue.length) {
+    while (this.nav.enabled() && this.active < this.options.concurrency && this.queue.length) {
       const url = this.queue.shift()!;
       this.active++;
       this.idle(() => {
-        const run = this.nav.enabled() ? this.nav.prefetch(url) : Promise.resolve();
+        if (!this.nav.enabled()) {
+          this.active--;
+          this.queue.unshift(url);
+          return;
+        }
+        const run = this.nav.prefetch(url);
         void run.finally(() => {
+          this.queued.delete(url);
           this.active--;
           this.pump();
         });

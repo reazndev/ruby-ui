@@ -28,6 +28,7 @@ import { rubySearch } from '@reazndev/ruby-ui/icons';
 import { RubyCommand, RubyCommandMenuImports } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyCommandMenuImports, RubyButtonImports]
 
+protected readonly rubySearch = rubySearch;
 readonly commands: RubyCommand[] = [
   { id: 'new', label: 'New issue', group: 'Create', shortcut: 'mod+shift+n', run: () => this.newIssue() },
   { id: 'go', label: 'Go to', group: 'Navigate', children: [{ id: 'inbox', label: 'Inbox', run: () => this.go('/inbox') }] },
@@ -114,3 +115,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Recent picks live in the browser's localStorage under `storageKey`. They are per browser, not per account.
 - `rubyCommandTrigger` takes the menu's template reference (`#menu`), so the trigger and the menu must be in the same template.
 - To open the menu from code and still grow it from a button, pass the button: `menu.show(button)`.
+
+- Recent command IDs persist in local storage under `ru-command-recent`. Use a different `storageKey` per account or disable history with `[recents]="0"`.

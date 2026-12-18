@@ -87,6 +87,8 @@ export class RubyAutoFit {
       fontSize: `${size}px`,
     });
     this.mirror.textContent = text;
-    return this.mirror.getBoundingClientRect().width;
+    const width = this.mirror.getBoundingClientRect().width;
+    this.mirror.textContent = '';
+    return width;
   }
 }

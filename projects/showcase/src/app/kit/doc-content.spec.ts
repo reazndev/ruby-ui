@@ -18,7 +18,7 @@ describe('Copy for AI', () => {
     expect(text).toContain('Use the group for a team.');
     expect(text).toContain('example.ts\n```ts\nexport class Example {}');
     expect(text).toContain('example.html\n```html\n<ruby-avatar />');
-    expect(text).not.toContain('showcase:');
+    expect(text).toContain('showcase: /avatar');
     expect(text).not.toContain('<!--');
   });
 

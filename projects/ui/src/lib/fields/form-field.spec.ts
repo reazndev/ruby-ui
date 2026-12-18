@@ -1,9 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { RubyFormFieldImports } from './form-field';
 import { RubyFieldImports } from './field';
+
+beforeEach(() => {
+  vi.stubGlobal('ResizeObserver', class {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
 
 @Component({
   imports: [ReactiveFormsModule, RubyFormFieldImports, RubyFieldImports],

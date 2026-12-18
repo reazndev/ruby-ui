@@ -115,7 +115,7 @@ export class DitherEffect {
       speed,
       draw: (f) => this.draw(f),
       pointer: (e) => this.onPointer(e),
-      scroll: true,
+      scroll: () => this.options.trigger === 'scroll',
     });
     this.ctx = this.surface.canvas.getContext('2d')!;
   }

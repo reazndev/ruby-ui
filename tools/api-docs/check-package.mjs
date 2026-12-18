@@ -24,6 +24,20 @@ try {
   const pkg = JSON.parse(read(path.join(app, 'node_modules/@reazndev/ruby-ui/package.json')));
   assert.equal(pkg.version, JSON.parse(read('projects/ui/package.json')).version);
   assert.equal(pkg.license, 'MIT');
+  const installed = path.join(app, 'node_modules/@reazndev/ruby-ui');
+  assert.ok(!fs.readdirSync(path.join(installed, 'fesm2022')).some((file) => file.endsWith('.map')), 'Unexpected source maps');
+  for (const [key, source] of Object.entries(JSON.parse(read('projects/ui/package.json')).exports)) {
+    const entry = pkg.exports[key];
+    const files = source.endsWith('.ts') ? [entry?.types, entry?.default] : [entry];
+    for (const file of files) assert.ok(file && fs.existsSync(path.join(installed, file)), 'Missing export ' + key);
+  }
+  for (const file of ['llms.txt', 'llms-full.txt', 'api.md', pkg.schematics]) {
+    assert.ok(read(path.join(installed, file)).length, 'Empty package asset ' + file);
+  }
+  for (const link of read(path.join(installed, 'llms.txt')).matchAll(/\((components\/[^)]+\.md)\)/g)) {
+    const guide = read(path.join(installed, link[1]));
+    assert.ok(guide.includes('## Example structure') && guide.includes('## Complete example'), link[1]);
+  }
   assert.equal(read(path.join(app, 'node_modules/@reazndev/ruby-ui/LICENSE')), read('LICENSE'));
   const install = `npm install ${pkg.name}@${pkg.version}`;
   for (const file of ['README.md', 'projects/ui/README.md', 'projects/showcase/src/app/kit/doc-content.ts']) {
@@ -34,7 +48,7 @@ try {
   const sample = (file) => read(file).split('```ts\n')[1].split('\n```')[0];
   const button = sample('README.md');
   assert.equal(sample(path.join(app, 'node_modules/@reazndev/ruby-ui/README.md')), button);
-  assert.ok(read('projects/showcase/src/app/pages/installation/installation-page.ts').includes(button));
+  assert.ok(read('projects/showcase/src/app/kit/doc-content.ts').includes(button));
   write('button.ts', button);
   write('styles.scss', read('README.md').split('```scss\n')[1].split('\n```')[0]);
   write('index.html', '<!doctype html><html><head><base href="/"></head><body><app-save></app-save></body></html>');

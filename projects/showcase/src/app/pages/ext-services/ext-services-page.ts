@@ -72,7 +72,7 @@ function liveRegion() {
   `,
   styles: `
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-    .read { margin: 14px 0 0; color: var(--fg); font-size: 14px; }
+    .read { width: min(100%, 20rem); margin: 14px 0 0; color: var(--fg); font-size: 14px; }
     .key { margin: 0 6px 0 14px; color: var(--fg-3); font-size: 12px; }
     .key:first-child { margin-left: 0; }
     .facts { display: grid; width: 100%; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; margin: 0; }

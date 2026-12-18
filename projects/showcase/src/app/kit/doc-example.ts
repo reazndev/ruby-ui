@@ -154,9 +154,24 @@ export class ScDocExample implements OnDestroy {
   });
 
   private repeat?: AbortController;
+  private anchor?: ResizeObserver;
+
+  /** Keep the collapse button under the pointer while the code well shrinks. */
+  private anchorButton(button: HTMLElement, area: HTMLElement): void {
+    const top = button.getBoundingClientRect().top;
+    const observer = new ResizeObserver(() => {
+      const delta = button.getBoundingClientRect().top - top;
+      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+      if (!area.getAnimations().some((animation) => animation.playState === 'running')) observer.disconnect();
+    });
+    this.anchor = observer;
+    observer.observe(area);
+  }
 
   protected toggle(event: MouseEvent, area: HTMLElement): void {
     this.repeat?.abort();
+    this.anchor?.disconnect();
+    if (this.expanded()) this.anchorButton(event.currentTarget as HTMLElement, area);
     this.expanded.update((open) => !open);
     if (!this.expanded() || !event.detail || event.button !== 0) return;
     const mouse = event instanceof PointerEvent ? event.pointerType === 'mouse' : matchMedia('(hover: hover)').matches;
@@ -200,6 +215,7 @@ export class ScDocExample implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.anchor?.disconnect();
     this.repeat?.abort();
   }
 

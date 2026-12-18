@@ -72,15 +72,15 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     </sc-page>
 
     <ng-template #profile>
-      <ruby-hover-card>
+      <ruby-hover-card class="profile">
         <div class="who">
           <span class="avatar big">{{ reviewer.initials }}</span>
           <div>
             <p class="title">{{ reviewer.name }}</p>
             <p class="muted">Design engineer</p>
+            <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
           </div>
         </div>
-        <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
       </ruby-hover-card>
     </ng-template>
 
@@ -103,7 +103,9 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.2);
     }
     .avatar.big { width: 44px; height: 44px; }
-    .who { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .profile { --ruby-hover-card-width: 240px; }
+    .who { display: flex; align-items: flex-start; gap: 12px; }
+    .who .avatar { flex: none; }
     .meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; }
     .thumb { height: 96px; margin-bottom: 12px; border-radius: 10px; background: linear-gradient(135deg, var(--ruby-700), var(--violet-700)); }
   `,

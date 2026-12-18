@@ -5,6 +5,9 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterRenderEffect,
+  booleanAttribute,
+  numberAttribute,
+  signal,
   computed,
   contentChildren,
   inject,
@@ -52,6 +55,7 @@ export interface CarouselHost {
   readonly motion: RubyMotion;
   slides(): readonly RubySlide[];
   index(): number;
+  loops(): boolean;
   /** Records a new active slide; the engine has already started moving to it. */
   settle(index: number): void;
 }
@@ -90,6 +94,10 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
     'aria-roledescription': 'carousel',
     '[attr.aria-label]': 'label()',
     '[attr.data-look]': 'look()',
+    '(pointerenter)': 'hovered.set(true)',
+    '(pointerleave)': 'hovered.set(false)',
+    '(focusin)': 'focused.set(true)',
+    '(focusout)': 'focused.set(false)',
   },
   template: `
     <div class="ruby-carousel-viewport">
@@ -164,12 +172,17 @@ export class RubyCarousel {
   readonly label = input.required<string>();
   /** The active slide. */
   readonly index = model(0);
+  readonly loop = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
+  /** Milliseconds between advances. Zero disables automatic movement. */
+  readonly autoplay = input(0, { transform: numberAttribute });
+  protected readonly hovered = signal(false);
+  protected readonly focused = signal(false);
 
   protected readonly prevIcon = rubyChevronLeft;
   protected readonly nextIcon = rubyChevronRight;
   protected readonly slides = contentChildren(RubySlide);
   /** The deck goes round; the row stops at its ends. */
-  protected readonly loops = computed(() => this.look() === 'deck');
+  protected readonly loops = computed(() => this.loop() ?? this.look() === 'deck');
   private readonly dotEls = viewChildren<ElementRef<HTMLElement>>('dot');
   protected readonly activeDot = computed(() => this.dotEls()[this.index()]?.nativeElement ?? null);
   private readonly dots = viewChild<ElementRef<HTMLElement>>('dots');
@@ -183,6 +196,7 @@ export class RubyCarousel {
       motion: this.motion,
       slides: () => this.slides(),
       index: () => this.index(),
+      loops: () => this.loops(),
       settle: (i) => this.index.set(i),
     };
     afterRenderEffect((onCleanup) => {
@@ -192,13 +206,24 @@ export class RubyCarousel {
       onCleanup(() => engine.destroy());
     });
     afterRenderEffect(() => {
-      const i = this.index();
+      this.look();
       const slides = this.slides();
+      const raw = this.index();
+      const i = Number.isInteger(raw) ? Math.max(0, Math.min(slides.length - 1, raw)) : 0;
+      if (slides.length && i !== raw) this.index.set(i);
       slides.forEach((s, n) => {
         if (!s.action) s.el.setAttribute('aria-label', this.labels.slidePosition(n + 1, slides.length));
         s.el.toggleAttribute('data-active', n === i);
       });
       untracked(() => this.engine?.sync(i));
+    });
+    afterRenderEffect((onCleanup) => {
+      const delay = this.autoplay();
+      const i = this.index();
+      if (!Number.isFinite(delay) || delay <= 0 || this.motion.instant() || this.focused() || this.hovered()) return;
+      if (this.slides().length < 2 || (!this.loops() && i === this.slides().length - 1)) return;
+      const timer = setTimeout(() => this.go(i + 1), delay);
+      onCleanup(() => clearTimeout(timer));
     });
     afterRenderEffect((onCleanup) => {
       const dots = this.dots()?.nativeElement;
@@ -213,7 +238,8 @@ export class RubyCarousel {
     const n = this.slides().length;
     if (!n) return;
     const from = this.index();
-    const to = this.loops() ? (i + n) % n : Math.max(0, Math.min(n - 1, i));
+    if (!Number.isInteger(i)) return;
+    const to = this.loops() ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i));
     if (to === from) return;
     if (this.engine) this.engine.go(to, i > from ? 1 : -1);
     else this.index.set(to);

@@ -146,7 +146,7 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
   selector: 'ruby-message-buttons',
   imports: [RubyIconButton, RubyCopyButton, RubyToggleButton, RubyToolbarItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { style: 'display: contents' },
+  styles: ':host { display: contents; }',
   template: `
     @let a = owner.actions();
     @if (a.includes('copy')) {

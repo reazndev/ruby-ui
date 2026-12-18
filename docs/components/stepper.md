@@ -41,7 +41,7 @@ import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-stepper` (RubyStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void`<br>`linear: boolean = –`<br>`selectedIndex: number = –`<br>`selected: CdkStep \| undefined = –`<br>`orientation: StepperOrientation = –`<br>`(selectionChange): StepperSelectionEvent`<br>`(selectedIndexChange): number` |
+| `ruby-stepper` (RubyStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void`<br>`(blocked): number`<br>`linear: boolean = –`<br>`selectedIndex: number = –`<br>`selected: CdkStep \| undefined = –`<br>`orientation: StepperOrientation = –`<br>`(selectionChange): StepperSelectionEvent`<br>`(selectedIndexChange): number` |
 | `ruby-step` (RubyStep) | `stepControl: StepControl = –`<br>`label: string = –`<br>`errorMessage: string = –`<br>`aria-label: string = –`<br>`aria-labelledby: string = –`<br>`state: StepState = –`<br>`editable: boolean = –`<br>`optional: boolean = –`<br>`completed: boolean = –`<br>`hasError: boolean = –`<br>`(interacted): CdkStep` |
 <!-- api:end -->
 
@@ -62,6 +62,11 @@ The CDK's error and state inputs do not add icons or messages to that row.
 - `(finish)`: fires when Continue is pressed on the last step.
 
 ## Patterns
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+```
 
 ### Switch direction at runtime
 
@@ -126,6 +131,12 @@ root CDK direction at its initial value.
   on hover and sinks a step on press; it never pushes.
 
 ## Gotchas
+
+- In linear mode, update the current step's control before changing `selectedIndex`.
+  If CDK refuses the move, the stepper writes the active index back through `selectedIndexChange`.
+- A blocked Continue or Finish marks the step control touched, reports the current zero-based index
+  through `(blocked)` and focuses the first invalid field. Use `(blocked)` for a custom error summary.
+  The caption announces successful navigation. An incomplete required final step blocks `(finish)`.
 
 - `(finish)` fires from the Continue or Finish button. With `controls="false"` there is no such
   button, so `finish` never fires. Call your own method from your buttons instead.

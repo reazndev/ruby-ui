@@ -51,6 +51,7 @@
 }
 
 .ruby-tab {
+  @include interactions.touch-target;
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -139,4 +140,22 @@
   .ruby-tabs-thumb { @include shape.paint('n1'); }
   .ruby-tabs-hover { display: block; }
   .ruby-tab[data-hot]:not([data-active]) { color: var(--fg); }
+}
+
+.ruby-tabs[data-orientation='vertical'] {
+  .ruby-tabs-frame { display: flex; flex-direction: row; }
+  .ruby-tabs-panels { flex: 1; min-width: 0; }
+  .ruby-tab-list { max-width: 50%; }
+  .ruby-tab-scroll { overflow: hidden auto; }
+  .ruby-tab-track { flex-direction: column; width: 100%; max-width: 100%; }
+  .ruby-tab { white-space: normal; overflow-wrap: anywhere; min-height: var(--tab-h); height: auto; }
+
+  &[data-variant='well'] .ruby-tab-track {
+    padding-inline: 0;
+    padding-block: calc(var(--r-tabs) + var(--inv));
+  }
+  &:is([data-variant='pill'], [data-variant='ghost']) {
+    .ruby-tab-list { align-self: flex-start; max-height: 100%; }
+    .ruby-tabs-panels { margin-top: 0; margin-inline-start: 12px; }
+  }
 }

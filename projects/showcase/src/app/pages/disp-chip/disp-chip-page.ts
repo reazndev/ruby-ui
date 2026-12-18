@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAvatar, RubyChip, RubyChipVariant, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyLayout } from '@reazndev/ruby-ui/effects';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { OWNER, REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
@@ -15,7 +16,7 @@ const TAGS: { label: string; tone: RubyTone }[] = [
 
 @Component({
   selector: 'sc-disp-chip-page',
-  imports: [DISP_IMPORTS, RubyChip, RubyAvatar, RubySelect],
+  imports: [DISP_IMPORTS, RubyChip, RubyAvatar, RubySelect, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Chip" lede="A pill label. Removable chips play out before they go.">
@@ -25,6 +26,7 @@ const TAGS: { label: string; tone: RubyTone }[] = [
             <div class="chips">
               @for (t of tags()[v.name]; track t.label) {
                 <ruby-chip
+                  rubyLayout
                   [variant]="v.variant"
                   [tone]="t.tone"
                   removable

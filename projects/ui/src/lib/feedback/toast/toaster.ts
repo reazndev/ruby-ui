@@ -10,6 +10,8 @@ import { injectRubyLabels } from '../../services/labels';
 export interface RubyToastData {
   /** One short line, such as "Link copied". */
   title: string;
+  description?: string;
+  closable?: boolean;
   status?: RubyToastStatus;
   /** One action; running it also dismisses the toast. */
   action?: { label: string; run: () => void };
@@ -21,17 +23,22 @@ export interface RubyToastOptions extends RubyToastData {
   duration?: number;
 }
 
+type WithHeading<T> = Omit<T, 'title'> & { heading: string };
+type ToastMessage = string | RubyToastData | WithHeading<RubyToastData>;
+
 export interface RubyToastRef {
   dismiss(): void;
+  /** Resolves once after a timeout, swipe, action or manual dismissal. */
+  readonly dismissed: Promise<void>;
   /** Changes the toast in place; its glyph morphs to the new status and its timer restarts. */
-  update(data: Partial<RubyToastData>): void;
+  update(data: Partial<RubyToastData> & { heading?: string }): void;
 }
 
 /** Messages for `promise()`. Success and error can read the result or the error. */
 export interface RubyToastPromiseMessages<T> {
-  loading: string | RubyToastData;
-  success: string | RubyToastData | ((value: T) => string | RubyToastData);
-  error: string | RubyToastData | ((error: unknown) => string | RubyToastData);
+  loading: ToastMessage;
+  success: ToastMessage | ((value: T) => ToastMessage);
+  error: ToastMessage | ((error: unknown) => ToastMessage);
 }
 
 export interface RubyToasterDefaults {
@@ -84,7 +91,12 @@ export function withRubyToaster(config: RubyToasterConfig = {}): RubyFeature<'to
   return makeRubyFeature('toaster', provideRubyToaster(config));
 }
 
-const asData = (v: string | RubyToastData): RubyToastData => (typeof v === 'string' ? { title: v } : v);
+function asData(v: ToastMessage): RubyToastData {
+  if (typeof v === 'string') return { title: v };
+  if (!('heading' in v)) return v;
+  const { heading, ...data } = v;
+  return { ...data, title: heading };
+}
 
 /** Swipe out toward the edges the stack touches. */
 function swipeDirections(placement: RubyToastPlacement): SwipeDirection[] {
@@ -109,11 +121,19 @@ export class RubyToaster {
   private readonly doc = inject(DOCUMENT);
   private readonly labels = injectRubyLabels();
 
-  show(input: string | RubyToastOptions): RubyToastRef {
+  private readonly active = new Set<RubyToastRef>();
+
+  dismissAll(): void {
+    this.active.forEach((toast) => toast.dismiss());
+  }
+
+  show(input: string | RubyToastOptions | WithHeading<RubyToastOptions>): RubyToastRef {
     const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RubyToastOptions;
     const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
     const loading = data.status === 'loading';
-    let context: RubyToastContext = { data };
+    let resolve!: () => void;
+    const dismissed = new Promise<void>((done) => { resolve = done; });
+    let context: RubyToastContext = { data, dismissed: resolve };
     const ref: NgpToastRef<RubyToastContext> = this.manager.show(RubyToast, {
       context,
       placement,
@@ -123,9 +143,11 @@ export class RubyToaster {
     });
     this.nameRegions();
     this.announceDanger(data);
-    return {
+    const toast: RubyToastRef = {
+      dismissed,
       dismiss: () => void ref.dismiss(),
-      update: (changes) => {
+      update: ({ heading, ...changes }) => {
+        if (heading !== undefined) changes.title = heading;
         const persistent = (changes.status ?? context.data.status) === 'loading';
         context = { ...context, data: { ...context.data, ...changes } };
         const nextDuration = asked ?? (context.data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
@@ -133,6 +155,9 @@ export class RubyToaster {
         if (changes.status) this.announceDanger(context.data);
       },
     };
+    this.active.add(toast);
+    void dismissed.then(() => this.active.delete(toast));
+    return toast;
   }
 
   /** The toast regions are polite; a failure interrupts the screen reader as well. */
@@ -149,8 +174,13 @@ export class RubyToaster {
   promise<T>(task: Promise<T>, messages: RubyToastPromiseMessages<T>, options: Omit<RubyToastOptions, keyof RubyToastData> = {}): Promise<T> {
     const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
     const settle = <V>(message: RubyToastPromiseMessages<T>['success' | 'error'], value: V, status: RubyToastStatus) => {
-      const resolved = typeof message === 'function' ? (message as (v: V) => string | RubyToastData)(value) : message;
-      ref.update({ status, ...asData(resolved) });
+      try {
+        const resolved = typeof message === 'function' ? (message as (v: V) => ToastMessage)(value) : message;
+        ref.update({ status, ...asData(resolved) });
+      } catch {
+        // A formatter failure must not leave a permanent loading toast or change the task result.
+        ref.dismiss();
+      }
     };
     task.then(
       (value) => settle(messages.success, value, 'success'),

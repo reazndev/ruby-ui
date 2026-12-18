@@ -15,10 +15,15 @@
     opacity var(--t-enter) var(--ease-out),
     background-color var(--t-morph) var(--ease-out);
 
-  &[data-side='right'] {
+  &[data-side='top'] { align-items: flex-start; }
+
+  &:is([data-side='left'], [data-side='right'], [data-side='start'], [data-side='end']) {
     align-items: stretch;
     justify-content: flex-end;
     padding: 8px;
+
+    &:is([data-side='left']:dir(ltr), [data-side='right']:dir(rtl), [data-side='start']) { justify-content: flex-start; }
+    &:is([data-side='left'], [data-side='start']:dir(ltr), [data-side='end']:dir(rtl)) { --drawer-sign: -1; }
   }
 }
 
@@ -69,28 +74,40 @@
 
 // Bottom sheet: below the top snap point the finger moves the sheet and the content holds still.
 // Fully open with the content at its top, pulling down moves the sheet and pushing up scrolls.
-.ruby-drawer-backdrop[data-side='bottom'] {
+.ruby-drawer-backdrop:is([data-side='bottom'], [data-side='top']) {
   .ruby-drawer:not([data-expanded]) .ruby-drawer-content {
     overflow-y: hidden;
     touch-action: none;
   }
-  .ruby-drawer[data-expanded] .ruby-drawer-content:not([data-fade-start]) {
+  &[data-side='top'] .ruby-drawer[data-expanded] .ruby-drawer-content:not([data-fade-end]) {
+    touch-action: pan-up;
+  }
+  &[data-side='bottom'] .ruby-drawer[data-expanded] .ruby-drawer-content:not([data-fade-start]) {
     touch-action: pan-down;
   }
 }
 
 // Side sheet: floats inside the margin with every corner rounded.
-.ruby-drawer-backdrop[data-side='right'] .ruby-drawer {
+.ruby-drawer-backdrop:is([data-side='left'], [data-side='right'], [data-side='start'], [data-side='end']) .ruby-drawer {
   width: min(var(--ruby-drawer-width, 400px), 100%);
   max-height: none;
   padding: var(--ruby-drawer-padding, 20px);
   border-radius: var(--ruby-drawer-radius, var(--r-card));
-  transform: translateX(calc(100% + 8px));
+  transform: translateX(calc((100% + 8px) * var(--drawer-sign, 1)));
 
   &[data-enter] {
-    transform: translateX(var(--drawer-offset, 0px));
+    transform: translateX(calc(var(--drawer-offset, 0px) * var(--drawer-sign, 1)));
   }
   &[data-exit] {
-    transform: translateX(calc(100% + 8px));
+    transform: translateX(calc((100% + 8px) * var(--drawer-sign, 1)));
   }
+}
+
+.ruby-drawer-backdrop[data-side='top'] .ruby-drawer {
+  padding-block: max(var(--ruby-drawer-padding, 20px), env(safe-area-inset-top)) 10px;
+  border-radius: 0 0 var(--ruby-drawer-radius, var(--r-card)) var(--ruby-drawer-radius, var(--r-card));
+  transform: translateY(-100%);
+  &[data-enter] { transform: translateY(calc(-1 * var(--drawer-offset, 0px))); }
+  &[data-exit] { transform: translateY(-100%); }
+  .ruby-drawer-handle { order: 1; margin-block: 14px 0; rotate: 180deg; }
 }

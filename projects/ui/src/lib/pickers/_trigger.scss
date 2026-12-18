@@ -17,7 +17,7 @@
   border: 0;
   border-radius: var(--ruby-#{$knob}-radius, var(--r));
   color: var(--fg);
-  font: var(--weight) var(--ruby-#{$knob}-font-size, 14px) var(--font);
+  font: var(--weight) var(--ruby-#{$knob}-font-size, 0.875rem) var(--font);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;

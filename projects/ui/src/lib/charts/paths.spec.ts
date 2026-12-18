@@ -18,3 +18,12 @@ describe('Line and fill geometry', () => {
     expect(lineMarks([[50, 29]], 32)).toEqual({ line: 'M50,29', area: '', end: [50, 29] });
   });
 });
+
+it('leaves a gap in the stroke and its fill without interpolating a missing last sample', () => {
+  const points = [[0, 9], [1, 8], [2, NaN], [3, 4], [4, 7], [5, Infinity]] as const;
+  const marks = lineMarks(points, 12);
+  expect(marks.line.match(/M/g)).toHaveLength(2);
+  expect(marks.area.match(/Z/g)).toHaveLength(2);
+  expect(marks.line + marks.area).not.toMatch(/NaN|Infinity/);
+  expect(marks.end).toEqual([4, 7]);
+});

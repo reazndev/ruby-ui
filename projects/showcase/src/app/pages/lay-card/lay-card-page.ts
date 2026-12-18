@@ -68,7 +68,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ruby-card class="live" notch="top-right">
             <div rubyCardHeader>top-right</div>
             <ruby-sliding-number class="num" [value]="credits()" />
-            <span class="s">Resets in 9 days</span>
+            <span rubyCardFooter class="s">Resets in 9 days</span>
             <button
               rubyCardAction
               rubyIconButton
@@ -87,7 +87,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ruby-card class="live" notch="top-left">
             <div rubyCardHeader>top-left</div>
             <ruby-sliding-number class="num" [value]="credits()" />
-            <span class="s">Resets in 9 days</span>
+            <span rubyCardFooter class="s">Resets in 9 days</span>
             <button
               rubyCardAction
               rubyIconButton
@@ -106,7 +106,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ruby-card class="live" notch="bottom-left">
             <div rubyCardHeader>bottom-left</div>
             <ruby-sliding-number class="num" [value]="credits()" />
-            <span class="s">Resets in 9 days</span>
+            <span rubyCardFooter class="s">Resets in 9 days</span>
             <button
               rubyCardAction
               rubyIconButton
@@ -125,7 +125,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ruby-card class="live" notch="bottom-right">
             <div rubyCardHeader>bottom-right</div>
             <ruby-sliding-number class="num" [value]="credits()" />
-            <span class="s">Resets in 9 days</span>
+            <span rubyCardFooter class="s">Resets in 9 days</span>
             <button
               rubyCardAction
               rubyIconButton
@@ -197,7 +197,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             [rubySkeleton]="loading()">
             <div rubyCardHeader>Credits</div>
             <ruby-sliding-number class="num" [value]="credits()" />
-            <span class="s">Resets in 9 days</span>
+            <span rubyCardFooter class="s">Resets in 9 days</span>
             <button
               rubyCardAction
               rubyIconButton

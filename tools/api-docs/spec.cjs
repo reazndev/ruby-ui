@@ -26,7 +26,7 @@ module.exports = [
 ['Form controls', [
  ['Autocomplete', ['RubyAutocomplete'], []],
  ['Form field', ['RubyFormField', 'RubyLabel', 'RubyDescription', 'RubyError'], [], '<ruby-form-field><label rubyLabel>Name</label><ruby-field><input rubyInput /></ruby-field><p rubyError="required">Required</p></ruby-form-field>'],
- ['Field (text input, textarea)', ['RubyField', 'RubyInput', 'RubyTextarea'], [], '<ruby-field variant="floating"><input rubyInput placeholder="Email" /></ruby-field>'],
+ ['Field (text input, textarea)', ['RubyField', 'RubyInput', 'RubyTextarea', 'RubyNativeSelect'], [], '<ruby-field variant="floating"><input rubyInput placeholder="Email" /></ruby-field>'],
  ['Search field', ['RubySearch', 'RubySearchClear'], [], '<ruby-field rubySearch="mod+k"><input rubyInput type="search" /><button rubySearchClear></button></ruby-field>'],
  ['Password field', ['RubyPassword', 'RubyPasswordInput', 'RubyPasswordToggle', 'RubyPasswordStrength'], [], '<ruby-field rubyPassword><input rubyPasswordInput /><button rubyPasswordToggle></button></ruby-field>'],
  ['Number field', ['RubyNumberField'], []],
@@ -45,7 +45,7 @@ module.exports = [
 ]],
 ['Pickers', [
  ['Listbox', ['RubyListbox', 'RubyOption'], []],
- ['Select', ['RubySelect'], []],
+ ['Select', ['RubySelect', 'RubyOptionTemplate'], []],
  ['Combobox', ['RubyCombobox'], []],
  ['Multi-select', ['RubyMultiSelect'], []],
  ['Calendar', ['RubyCalendar', 'RubyRangeCalendar'], []],
@@ -57,8 +57,8 @@ module.exports = [
 ]],
 ['Overlays', [
  ['Popover', ['RubyPopoverTrigger', 'RubyPopover'], []],
- ['Tooltip', ['RubyTooltipTrigger'], [], '<button rubyButton [rubyTooltip]="\'Save\'" rubyTooltipKbd="mod+s">Save</button>'],
- ['Menu', ['RubyMenuTrigger', 'RubySubmenuTrigger', 'RubyMenu', 'RubyMenuItem', 'RubyMenuItemCheckbox', 'RubyMenuItemRadioGroup', 'RubyMenuItemRadio'], []],
+ ['Tooltip', ['RubyTooltipTrigger', 'RubyTooltip'], [], '<button rubyButton [rubyTooltip]="\'Save\'" rubyTooltipKbd="mod+s">Save</button>'],
+ ['Menu', ['RubyMenubar', 'RubyMenuGroup', 'RubyMenuLabel', 'RubyMenuTrigger', 'RubySubmenuTrigger', 'RubyMenu', 'RubyMenuItem', 'RubyMenuItemCheckbox', 'RubyMenuItemRadioGroup', 'RubyMenuItemRadio'], []],
  ['Context menu', ['RubyContextMenuTrigger', 'RubyContextMenu'], [], '<div [rubyContextMenuTrigger]="menu">…</div>'],
  ['Dialog and alert dialog', ['RubyDialogTrigger', 'RubyDialog', 'RubyDialogTitle', 'RubyDialogDescription', 'RubyDialogActions', 'RubyDialogClose'], []],
  ['Drawer', ['RubyDrawer'], []],
@@ -68,7 +68,7 @@ module.exports = [
 ['Navigation', [
  ['Tabs (joined, pill)', ['RubyTabs', 'RubyTabList', 'RubyTab', 'RubyTabPanel'], []],
  ['Navigation menu', ['RubyNavMenu', 'RubyNavItem', 'RubyNavContent', 'RubyNavLink', 'RubyNavScope'], []],
- ['Sidebar', ['RubySidebar', 'RubySidebarSection', 'RubySidebarItem', 'RubySidebarTrigger'], []],
+ ['Sidebar', ['RubySidebar', 'RubySidebarSection', 'RubySidebarItem', 'RubySidebarItemAction', 'RubySidebarTrigger'], []],
  ['Breadcrumbs', ['RubyBreadcrumbs'], []],
  ['Pagination', ['RubyPagination'], []],
  ['Stepper', ['RubyStepper', 'RubyStep'], []],
@@ -77,7 +77,7 @@ module.exports = [
 ]],
 ['Disclosure and lists', [
  ['Collapsible', ['RubyCollapsible', 'RubyCollapsibleTrigger', 'RubyCollapsibleContent'], []],
- ['Accordion', ['RubyAccordion', 'RubyAccordionItem'], []],
+ ['Accordion', ['RubyAccordion', 'RubyAccordionItem', 'RubyAccordionTitle', 'RubyAccordionBody'], []],
  ['List', ['RubyList', 'RubyListItem'], []],
  ['Tree', ['RubyTree'], []],
  ['Virtual list', ['RubyVirtualList', 'RubyVirtualItem'], []],
@@ -107,7 +107,7 @@ module.exports = [
  ['Scroll area', ['RubyScrollArea'], []],
  ['Scroll fade', ['RubyScrollFade'], [], '<div class="scroller" rubyScrollFade="y">…</div>'],
  ['Aspect frame', ['RubyAspectFrame'], []],
- ['Section', ['RubySection'], []],
+ ['Section', ['RubySection', 'RubyProse'], []],
  ['Lazy', ['RubyLazy'], [], '<ng-container *rubyLazy>…</ng-container>'],
  ['Split pane', ['RubySplitPane'], []],
  ['Shape clip', ['RubyShapeClip'], [], '<figure rubyShape rubyLayer="1"><img rubyShapeClip src="…" alt="…" /></figure>'],
@@ -157,6 +157,7 @@ module.exports = [
 ['Pixel effects', [
  ['Dither', ['RubyDither'], []],
  ['ASCII', ['RubyAscii'], []],
+ ['Living ASCII', ['RubyLivingAscii'], []],
  ['ASCII art', ['RubyAsciiArt'], []],
  ['Shaders', ['RubyPixelFx'], []],
  ['Video source', ['RubyPixelPlayback'], []],
@@ -187,7 +188,7 @@ module.exports = [
  ['Footer', ['RubySiteFooter'], []],
 ]],
 ['Charts', [
- ['Chart frame', ['RubyChartFrame'], []],
+ ['Chart frame', ['RubyChartFrame', 'RubyChartTip', 'RubyChartLegend'], []],
  ['Line chart', ['RubyLineChart'], []],
  ['Area chart', ['RubyAreaChart'], []],
  ['Bar chart', ['RubyBarChart'], []],

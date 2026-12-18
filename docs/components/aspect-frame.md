@@ -56,6 +56,16 @@ a `rubyFrameAction` element.
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyLayout } from '@reazndev/ruby-ui/effects';
+import { rubyExpand } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports, RubyLayout]
+
+// In the component
+protected readonly expand = rubyExpand;
+```
+
 ```html
 <!-- Notched frame: the action sits in the cut, outside the clip -->
 <ruby-aspect-frame ratio="7/5" [shape]="notch" [shapeTarget]="open">

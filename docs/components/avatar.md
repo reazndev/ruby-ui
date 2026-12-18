@@ -38,10 +38,12 @@ import { RubyAvatar } from '@reazndev/ruby-ui/display';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-avatar` | `name: string = ''`<br>`src: string = –`<br>`label: string = –`<br>`size: number = 36`<br>`shape: 'circle' \| 'square' = 'circle'`<br>`status: 'online' \| 'away' \| 'busy' \| 'offline' \| null = null` |
+| `ruby-avatar` | `referrerPolicy: ReferrerPolicy = –`<br>`crossOrigin: 'anonymous' \| 'use-credentials' = –`<br>`fallbackDelay: number = 0`<br>`(loadingStatus): NgpAvatarStatus`<br>`name: string = ''`<br>`src: string = –`<br>`label: string = –`<br>`size: number = 36`<br>`shape: 'circle' \| 'square' = 'circle'`<br>`status: 'online' \| 'away' \| 'busy' \| 'offline' \| null = null` |
 <!-- api:end -->
 
 ## Options
+
+Set `fallbackDelay` in milliseconds to delay initials while the image loads. Listen to `(loadingStatus)` for changes. The image accepts `referrerPolicy` and `crossOrigin`.
 
 - `src`: photo URL. Without it, the avatar shows initials.
 - `name`: source of the initials (first and last word), of the colour (picked by name, so a person

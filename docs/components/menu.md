@@ -1,8 +1,8 @@
 ---
 name: Menu
 group: Overlays
-classes: [RubyMenuTrigger, RubySubmenuTrigger, RubyMenu, RubyMenuItem, RubyMenuItemCheckbox, RubyMenuItemRadioGroup, RubyMenuItemRadio]
-selectors: [[rubyMenuTrigger], [rubySubmenuTrigger], ruby-menu, [rubyMenuItem], [rubyMenuItemCheckbox], [rubyMenuItemRadioGroup], [rubyMenuItemRadio]]
+classes: [RubyMenuTrigger, RubySubmenuTrigger, RubyMenu, RubyMenuItem, RubyMenuItemCheckbox, RubyMenuItemRadioGroup, RubyMenuItemRadio, RubyMenuGroup, RubyMenuLabel, RubyMenubar]
+selectors: [[rubyMenuTrigger], [rubySubmenuTrigger], ruby-menu, [rubyMenuItem], [rubyMenuItemCheckbox], [rubyMenuItemRadioGroup], [rubyMenuItemRadio], [rubyMenuGroup], [rubyMenuLabel], ruby-menubar]
 showcase: /menu
 summary: A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions
 layer: +1
@@ -34,6 +34,11 @@ import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { RubyIcon, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd]
+// in the class
+protected readonly copy = rubyCopy;
+protected readonly chevronDown = rubyChevronDown;
+protected readonly pencil = rubyPencil;
+protected readonly trash = rubyTrash2;
 ```
 
 ```html
@@ -54,12 +59,15 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyMenuTrigger]` as rubyMenuTrigger (RubyMenuTrigger) | `(rubyMenuTriggerOpenChange): boolean`<br>from primitive: rubyMenuTrigger, rubyMenuTriggerPlacement, rubyMenuTriggerOffset, rubyMenuTriggerDisabled, rubyMenuTriggerContext, rubyMenuTriggerAnchor, rubyMenuTriggerContainer, rubyMenuTriggerFlip, rubyMenuTriggerShift |
+| `ruby-menubar` (RubyMenubar) | from primitive: siblingTracking |
+| `[rubyMenuGroup]` (RubyMenuGroup) | – |
+| `[rubyMenuLabel]` (RubyMenuLabel) | `id = uniqueId('ruby-menu-label')` |
+| `[rubyMenuTrigger]` as rubyMenuTrigger (RubyMenuTrigger) | `(rubyMenuTriggerOpenChange): boolean`<br>from primitive: rubyMenuTrigger, rubyMenuTriggerPlacement, rubyMenuTriggerOffset, rubyMenuTriggerDisabled, rubyMenuTriggerContext, rubyMenuTriggerAnchor, rubyMenuTriggerContainer, rubyMenuTriggerFlip, rubyMenuTriggerShift, rubyMenuTriggerModal, rubyMenuTriggerScrollBehavior, rubyMenuTriggerCooldown, rubyMenuTriggerOpenTriggers, rubyMenuTriggerShowDelay, rubyMenuTriggerHideDelay |
 | `[rubySubmenuTrigger]` (RubySubmenuTrigger) | `rubySubmenuTriggerPlacement: NgpPlacement = 'right-start'`<br>from primitive: rubySubmenuTrigger |
 | `ruby-menu` (RubyMenu) | – |
-| `[rubyMenuItem]` (RubyMenuItem) | `disabled: boolean = false`<br>`closeOnSelect: boolean = false for dialog triggers, true otherwise` |
-| `[rubyMenuItemCheckbox]` (RubyMenuItemCheckbox) | from primitive: checked, disabled<br>outputs from primitive: (checkedChange) |
-| `[rubyMenuItemRadioGroup]` (RubyMenuItemRadioGroup) | from primitive: value<br>outputs from primitive: (valueChange) |
+| `[rubyMenuItem]` (RubyMenuItem) | `danger: boolean = false`<br>`disabled: boolean = false`<br>`closeOnSelect: boolean = false for dialog triggers, true otherwise` |
+| `[rubyMenuItemCheckbox]` (RubyMenuItemCheckbox) | from primitive: checked, disabled<br>`(checkedChange): boolean` |
+| `[rubyMenuItemRadioGroup]` (RubyMenuItemRadioGroup) | from primitive: value<br>`(valueChange): string` |
 | `[rubyMenuItemRadio]` (RubyMenuItemRadio) | from primitive: value, disabled |
 <!-- api:end -->
 
@@ -76,6 +84,14 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 
 ## Patterns
 
+```ts
+import { rubyFolder, rubyChevronRight } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly folder = rubyFolder;
+protected readonly chevronRight = rubyChevronRight;
+```
+
 Put `[rubyDialogTrigger]="confirm"` on a menu item to keep the menu behind the scrim while the dialog
 is open. The menu ignores clicks until the dialog closes. Escape returns focus to the item. Press Escape again to return to the menu trigger.
 To close the menu first, open the dialog from a persistent trigger outside the menu.
@@ -86,10 +102,12 @@ On short screens the menu shifts to fit. Long menus scroll to keep keyboard focu
 <!-- Groups with headings, a radio group and a checkable row -->
 <ng-template #view>
   <ruby-menu>
-    <div rubyMenuLabel>Sort by</div>
-    <div rubyMenuItemRadioGroup [(value)]="sort">
-      <button rubyMenuItemRadio value="updated">Updated</button>
-      <button rubyMenuItemRadio value="created">Created</button>
+    <div rubyMenuGroup>
+      <div rubyMenuLabel>Sort by</div>
+      <div rubyMenuItemRadioGroup [(value)]="sort">
+        <button rubyMenuItemRadio value="updated">Updated</button>
+        <button rubyMenuItemRadio value="created">Created</button>
+      </div>
     </div>
     <hr />
     <button rubyMenuItemCheckbox [(checked)]="starred">Starred</button>
@@ -146,7 +164,9 @@ trigger does not reach it. The context menu reads the same variables. See
 - Set `#trigger="rubyMenuTrigger"` on the trigger. Call `trigger.show()` or `trigger.hide()` and
   listen to `(rubyMenuTriggerOpenChange)` for changes.
 
-- `danger` and `rubyMenuLabel` are plain attributes. They are styling hooks, not inputs, so they take
-  no binding.
+- Set `danger` on a destructive `rubyMenuItem`. A `rubyMenuGroup` uses its `rubyMenuLabel` as the accessible name.
+- Wrap adjacent triggers in `<ruby-menubar>` and set `[rubyMenuTriggerOpenTriggers]="['click', 'hover']"` on each button to switch menus as the pointer moves between them. Sibling tracking keeps the current menu open when the pointer crosses another button on its way to the panel.
+- `rubyMenuTriggerModal` controls interaction outside the menu. Set `rubyMenuTriggerOpenTriggers` to choose how it opens. Use `rubyMenuTriggerShowDelay`, `rubyMenuTriggerHideDelay` and `rubyMenuTriggerCooldown` to tune the timing.
+- Escape in a submenu closes the whole menu. Use Left Arrow to return to the parent menu.
 - Put `[rubySubmenuTrigger]` on the `rubyMenuItem` row itself, as the showcase does. A submenu that
   has no room beside the menu floats as its own card instead of fusing.

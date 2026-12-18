@@ -26,6 +26,7 @@ In landscape the popover keeps the month controls and quick ranges in reach.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyDateRangePicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyDateRangePicker]
 
@@ -42,7 +43,7 @@ to = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-range-picker` | `[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`min: Date = –`<br>`max: Date = –`<br>`dateDisabled: (date: Date) => boolean = () => false`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)`<br>`presets: readonly RubyRangePreset[] = –` |
+| `ruby-date-range-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`min: Date = –`<br>`max: Date = –`<br>`dateDisabled: (date: Date) => boolean = () => false`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)`<br>`presets: readonly RubyRangePreset[] = –` |
 <!-- api:end -->
 
 ## Options
@@ -92,8 +93,14 @@ shortcuts. Presets respect the calendar limits. Both endpoints must be available
 
 ## Gotchas
 
+- Import `provideDatePickerConfig` from `ng-primitives/date-picker` to set the first day of the week for the app.
+
 - The picker uses `start` and `end`. The inner `ruby-range-calendar` uses `startDate` and `endDate`.
-- Not a form control. Bind `[(start)]` and `[(end)]`.
+- Bind `[(start)]` and `[(end)]` separately, or give the whole range one form control.
+  Import `ReactiveFormsModule` and `FormControl` from `@angular/forms` and `RubyDateRange`
+  from `@reazndev/ruby-ui/pickers`. Bind `[formControl]="range"` with
+  `range = new FormControl<RubyDateRange | null>(null)`. The control receives `{ start, end }`
+  when both dates are set and `null` when the user starts a new range.
 - "Last 7 days" includes today: it runs from six days ago to today.
 - Picking only the start does not close the popover; the end closes it.
 

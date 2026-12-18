@@ -17,7 +17,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
+import { NgpInputOtpInputMode, NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
 import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
 import { RubyIndicator } from '../foundations/indicator';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -53,6 +53,7 @@ import { injectRubyLabels } from '../services/labels';
   },
   template: `
     <input
+      #code
       ngpInputOtpInput
       [readOnly]="busy()"
       [attr.aria-label]="ariaLabel()"
@@ -70,7 +71,7 @@ import { injectRubyLabels } from '../services/labels';
       rubyPaint="quiet"></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
-        <span class="ruby-otp-sep" aria-hidden="true"></span>
+        <span class="ruby-otp-sep" aria-hidden="true" (pointerdown)="code.focus(); $event.preventDefault()"></span>
       }
       <div class="ruby-otp-cell" [style.--pull-gaps]="(length() - 1) / 2 - i" [style.--pull-seps]="separators() / 2 - separatorsBefore(i)">
         <span class="ruby-otp-well" rubyShape rubyLayer="-1"></span>
@@ -96,6 +97,7 @@ export class RubyOtp implements ControlValueAccessor {
   });
   /** A one-character regex each character must match. */
   readonly pattern = input('[0-9]');
+  readonly inputMode = input<NgpInputOtpInputMode>();
   /** Shown in empty cells. */
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -119,10 +121,10 @@ export class RubyOtp implements ControlValueAccessor {
 
   private readonly state = ngpInputOtp({
     value: this.value,
-    pattern: this.pattern,
+    pattern: computed(() => this.pattern() ? `(?:${this.pattern()})+` : ''),
     placeholder: this.placeholder,
-    inputMode: computed(() => (this.pattern() === '[0-9]' ? 'numeric' : 'text')),
-    disabled: computed(() => this.disabled() || this.formDisabled()),
+    inputMode: computed(() => this.inputMode() ?? (['[0-9]', '\\d'].includes(this.pattern()) ? 'numeric' : 'text')),
+    disabled: computed(() => this.busy() || this.disabled() || this.formDisabled()),
     onValueChange: (value) => {
       this.value.set(value);
       this.onChange(value);

@@ -26,6 +26,9 @@ A wrapping row of starter-prompt pills that stagger in. Picking one fills the th
 import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
 import { RubyIcon, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubySuggestionsImports, RubyIcon]
+
+protected readonly rubyCode = rubyCode;
+protected readonly rubyPaperclip = rubyPaperclip;
 ```
 
 ```html
@@ -53,6 +56,13 @@ There are no look options; the pills are always −1.
 - An optional leading `<ruby-icon>` lines up with the label and takes the accent colour on hover and focus.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyThread, RubyMessageImports, RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+// imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
+```
 
 ```html
 <!-- Empty chat: starters above the composer, gone once the chat has started -->

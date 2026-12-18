@@ -31,6 +31,8 @@ Long labels fade at the trailing edge. The label keeps room above and below for 
 ```ts
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
 // imports: [RubySegmentedImports]
+
+range = 'day';
 ```
 
 ```html
@@ -64,6 +66,13 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 - `disabled` on one `rubyToggle`: locks that option only.
 
 ## Patterns
+
+```ts
+import { RubyIcon } from '@reazndev/ruby-ui/icons';
+// imports: [RubyIcon]
+```
+
+For the icon example, add `RubyIcon` from `@reazndev/ruby-ui/icons` to the component imports.
 
 ```html
 <!-- Reactive form: the picked option is the control value -->

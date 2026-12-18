@@ -1,4 +1,5 @@
 import { DestroyRef, afterNextRender, inject } from '@angular/core';
+import { cancelAnimations } from '../foundations/dom';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 
 /** The longest a stagger may take to start its last item, in ms at speed ×1. */
@@ -43,7 +44,7 @@ export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], fra
     });
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (destroyRef.destroyed || !entry.isIntersecting) return;
         io.disconnect();
         anims.forEach((a) => (motion.instant() ? a.cancel() : a.play()));
       },
@@ -51,6 +52,10 @@ export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], fra
       { threshold: 0 },
     );
     io.observe(host);
-    destroyRef.onDestroy(() => io.disconnect());
+    destroyRef.onDestroy(() => {
+      io.disconnect();
+      // A paused animation keeps its target on the document timeline even after the page leaves.
+      cancelAnimations(anims);
+    });
   });
 }

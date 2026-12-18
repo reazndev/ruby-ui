@@ -15,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { transformToFirstDayOfWeekNumber } from 'ng-primitives/date-picker';
+import { NgpFormControl } from 'ng-primitives/form-field';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import type { NgpPlacement } from 'ng-primitives/portal';
 import { RubyButton } from '../actions/button';
@@ -43,6 +44,17 @@ function narrowScreen(px = 560) {
   return narrow.asReadonly();
 }
 
+/** A date-only ISO value means local midnight, as if the user had picked that day. */
+function formDate(value: Date | string | null | undefined): Date | undefined {
+  if (value instanceof Date) return Number.isFinite(value.getTime()) ? value : undefined;
+  if (typeof value !== 'string') return undefined;
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(value);
+  if (!match) return undefined;
+  const day = new Date(value.slice(0, 10) + 'T00:00:00');
+  if (day.getDate() !== Number(match[3])) return undefined;
+  return value.length === 10 ? day : formDate(new Date(value));
+}
+
 /** A preset in the date picker's side list. */
 export interface RubyDatePreset {
   readonly label: string;
@@ -51,6 +63,11 @@ export interface RubyDatePreset {
 
 export interface RubyRangePreset {
   readonly label: string;
+  readonly start: Date;
+  readonly end: Date;
+}
+
+export interface RubyDateRange {
   readonly start: Date;
   readonly end: Date;
 }
@@ -100,7 +117,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
  */
 @Component({
   selector: 'ruby-date-picker',
-  imports: [OVERLAY_IMPORTS, RubyButton, RubyField, RubyShape, RubyLayer, RubyInteractive, RubyCalendar, RubySegments],
+  imports: [OVERLAY_IMPORTS, NgpFormControl, RubyButton, RubyField, RubyShape, RubyLayer, RubyInteractive, RubyCalendar, RubySegments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyDatePicker)],
@@ -109,7 +126,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
     <ng-template #face>
       @if (look() !== 'segments') {
         <ruby-icon [icon]="calendarIcon" />
-        <span class="ruby-date-text" [class.ruby-date-placeholder]="!date()">{{ text() || placeholder() }}</span>
+        <span class="ruby-date-text" [class.ruby-date-placeholder]="!validDate()">{{ text() || placeholder() }}</span>
       } @else {
         <ruby-icon [icon]="calendarIcon" />
       }
@@ -118,7 +135,10 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
     @if (look() === 'segments') {
       <ruby-field class="ruby-date-segments">
         <ruby-segments
+          ngpFormControl
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [specs]="specs()"
           [values]="parts()"
           (valuesChange)="typed($event)"
@@ -148,13 +168,21 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       @if (narrow()) {
         <button
           rubyButton
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
           [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
         <button
           rubyButton
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
           [rubyPopoverTrigger]="pop"
           [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"><ng-container [ngTemplateOutlet]="face" /></button>
@@ -168,7 +196,11 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           rubyInteractive
           rubyLayer="-1"
           [rubyInteractiveDisabled]="isDisabled()"
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
           [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
@@ -179,7 +211,11 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           rubyInteractive
           rubyLayer="-1"
           [rubyInteractiveDisabled]="isDisabled()"
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
           [rubyPopoverTrigger]="pop"
           [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"><ng-container [ngTemplateOutlet]="face" /></button>
@@ -207,7 +243,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [min]="min()"
           [max]="max()"
           [dateDisabled]="dateDisabled()"
-          [date]="date()"
+          [date]="validDate()"
           (dateChange)="pick($event); done()" />
       </div>
     </ng-template>
@@ -252,14 +288,15 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
 
   protected readonly calendarLabel = computed(() => [this.labels.openCalendar, this.label()].filter(Boolean).join(', '));
 
+  protected readonly validDate = computed(() => formDate(this.date()));
   protected readonly text = computed(() => {
-    const d = this.date();
+    const d = this.validDate();
     return d ? new Intl.DateTimeFormat(this.locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(d) : '';
   });
 
   /** Day, month and year segments in the locale's order. */
   protected readonly specs = computed(() => dateSpecs(this.locale, this.labels));
-  protected readonly parts = linkedSignal(() => this.dateParts(this.date()));
+  protected readonly parts = linkedSignal(() => this.dateParts(this.validDate()));
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
@@ -281,13 +318,13 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
 
   /** The preset that gives the current date is the selected row. */
   protected isPicked(p: Preset): boolean {
-    const [a, b] = [p.date(), this.date()];
+    const [a, b] = [p.date(), this.validDate()];
     return a && b ? sameDay(a, b) : a === b;
   }
 
-  override writeValue(value: Date | null | undefined): void {
-    super.writeValue(value);
-    this.parts.set(this.dateParts(this.date()));
+  override writeValue(value: Date | string | null | undefined): void {
+    super.writeValue(formDate(value));
+    this.parts.set(this.dateParts(this.validDate()));
   }
 
   protected pick(date: Date | undefined): void {
@@ -355,9 +392,10 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
  */
 @Component({
   selector: 'ruby-date-range-picker',
-  imports: [OVERLAY_IMPORTS, RubyButton, RubyShape, RubyLayer, RubyInteractive, RubyRangeCalendar],
+  imports: [OVERLAY_IMPORTS, NgpFormControl, RubyButton, RubyShape, RubyLayer, RubyInteractive, RubyRangeCalendar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RubyDateRangePicker)],
   host: { class: 'ruby-date-picker ruby-date-range-picker', '[attr.data-look]': 'look()' },
   template: `
     <ng-template #face>
@@ -367,11 +405,24 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
 
     @if (look() === 'presets') {
       @if (narrow()) {
-        <button rubyButton [attr.aria-label]="label()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button
+          rubyButton
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
+          [disabled]="isDisabled()"
+          [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
+          [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
         <button
           rubyButton
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
+          [disabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [rubyPopoverTrigger]="pop"
           [rubyPopoverTriggerPlacement]="placement()"><ng-container [ngTemplateOutlet]="face" /></button>
       }
@@ -383,7 +434,12 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           rubyShape
           rubyInteractive
           rubyLayer="-1"
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
+          [disabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
         <button
@@ -392,7 +448,12 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           rubyShape
           rubyInteractive
           rubyLayer="-1"
+          ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
+          [disabled]="isDisabled()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           [rubyPopoverTrigger]="pop"
           [rubyPopoverTriggerPlacement]="placement()"><ng-container [ngTemplateOutlet]="face" /></button>
       }
@@ -421,7 +482,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [dateDisabled]="dateDisabled()"
           [startDate]="start()"
           [endDate]="end()"
-          (startDateChange)="start.set($event)"
+          (startDateChange)="started($event)"
           (endDateChange)="ended($event, done)"
         />
       </div>
@@ -435,7 +496,21 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
   `,
   styleUrl: './date-picker.scss',
 })
-export class RubyDateRangePicker {
+export class RubyDateRangePicker extends RubyFormControl<RubyDateRange | null> {
+  protected readonly empty = null;
+  protected readonly control = signal<RubyDateRange | null>(null);
+  override writeValue(value: RubyDateRange | null | undefined): void {
+    super.writeValue(value);
+    this.start.set(formDate(value?.start));
+    this.end.set(formDate(value?.end));
+  }
+
+  protected started(start: Date | undefined): void {
+    this.start.set(start);
+    this.end.set(undefined);
+    if (this.control()) this.commit(null);
+  }
+
   protected readonly labels = injectRubyLabels();
   readonly start = model<Date | undefined>(undefined);
   readonly end = model<Date | undefined>(undefined);
@@ -465,11 +540,11 @@ export class RubyDateRangePicker {
   private readonly trigger = viewChild(NgpPopoverTrigger);
 
   protected readonly text = computed(() => {
-    const [a, b] = [this.start(), this.end()];
+    const [a, b] = [formDate(this.start()), formDate(this.end())];
     if (!a) return '';
     const format = new Intl.DateTimeFormat(this.locale, { month: 'short', day: 'numeric' });
     if (!b || dayKey(a) === dayKey(b)) return format.format(a);
-    return format.formatRange(a, b);
+    return a <= b ? format.formatRange(a, b) : '';
   });
 
   protected readonly hide = () => void this.trigger()?.hide();
@@ -477,7 +552,11 @@ export class RubyDateRangePicker {
   /** Both ends picked: done. */
   protected ended(end: Date | undefined, done: () => void): void {
     this.end.set(end);
-    if (end) done();
+    const start = this.start();
+    if (start && end) {
+      this.commit({ start, end });
+      done();
+    }
   }
 
   protected isPicked(p: RangePreset): boolean {
@@ -489,5 +568,6 @@ export class RubyDateRangePicker {
     const [a, b] = p.range();
     this.start.set(a);
     this.end.set(b);
+    this.commit({ start: a, end: b });
   }
 }

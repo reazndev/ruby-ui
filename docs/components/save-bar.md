@@ -112,3 +112,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Escape closes an open popup without asking to discard or counting as confirmation. The shortcuts apply across the page. While it shows, ⌘S saves and Escape discards even when focus is in another field.
 - The component does not reset your data. `(discard)` only reports the press: set your values back, then set `dirty` to false.
 - `dirty` is an input, so the bar stays up until you change it. Saving alone does not hide it.
+
+- Save and Discard move focus back to the last control outside the bar when possible. The bar announces the result when it closes.

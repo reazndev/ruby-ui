@@ -44,6 +44,28 @@ function segments(p: readonly ChartPoint[]): string {
 
 /** Reuse the curve for the stroke and its fill. Inline charts have a flat baseline. */
 export function lineMarks(top: readonly ChartPoint[], bottom: readonly ChartPoint[] | number) {
+  if (top.every(([, y]) => Number.isFinite(y))) return segmentMarks(top, bottom);
+  const runs = [];
+  let start = 0;
+  for (let i = 0; i <= top.length; i++) {
+    if (i < top.length && Number.isFinite(top[i][1])) continue;
+    if (i > start) {
+      const base = typeof bottom === 'number' ? bottom : bottom.slice(start, i);
+      const marks = segmentMarks(top.slice(start, i), base);
+      // A single point needs a zero-length stroke to draw its round cap.
+      if (i - start === 1) marks.line += 'h0';
+      runs.push(marks);
+    }
+    start = i + 1;
+  }
+  return {
+    line: runs.map((r) => r.line).join(''),
+    area: runs.map((r) => r.area).join(''),
+    end: runs.at(-1)?.end,
+  };
+}
+
+function segmentMarks(top: readonly ChartPoint[], bottom: readonly ChartPoint[] | number) {
   const end = top.at(-1);
   if (!end) return { line: '', area: '', end };
   const line = `M${f(top[0][0])},${f(top[0][1])}${segments(top)}`;

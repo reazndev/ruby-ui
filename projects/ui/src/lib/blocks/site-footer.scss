@@ -57,9 +57,9 @@
   gap: 20px;
 
   .ruby-appearance, .ruby-footer-space { width: auto; flex: 0 1 300px; }
-  // Reserve the two rows and the slider while the compact settings load.
+  // Reserve the settings and the slider while the compact settings load.
   .ruby-footer-space {
-    height: calc(36px + max(32px, var(--h-md)) + 32px + var(--ruby-slider-height, 30px) + var(--ruby-theme-and-motion-settings-gap, 14px) + 14px);
+    height: calc(36px + max(32px, var(--h-md)) + 32px + var(--ruby-slider-height, 30px) + 4 * var(--ruby-theme-and-motion-settings-gap, 14px) + 3 * var(--ruby-switch-height, 26px) + 14px);
   }
 }
 

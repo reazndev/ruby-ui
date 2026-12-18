@@ -122,7 +122,7 @@ import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
     .auto { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
     .resizes { max-width: 100%; }
     .wide { width: 100%; }
-    .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; width: 100%; align-items: end; }
+    .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; width: 100%; align-items: end; }
   `,
 })
 export class AiComposerPage {

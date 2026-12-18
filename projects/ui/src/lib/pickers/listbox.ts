@@ -33,7 +33,7 @@ import { RubyOptionList } from './option-list';
  *   </div>
  */
 @Component({
-  selector: '[rubyOption]',
+  selector: '[rubyOption]:not(ng-template)',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],

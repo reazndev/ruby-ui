@@ -9,5 +9,5 @@ export const routes: Routes = [
     loadComponent: load,
     children,
   })),
-  { path: '**', redirectTo: '' },
+  { path: '**', title: 'Page not found · ruby-ui', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundPage) },
 ];

@@ -154,20 +154,23 @@ export class RubyMarquee {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     const span = group.offsetWidth + gap;
     if (span <= gap) return;
-    const copies = Math.ceil(this.host.offsetWidth / span) + 1;
+    const copies = Math.ceil(this.host.offsetWidth / span);
     track.querySelectorAll(':scope > .ruby-marquee-copy').forEach((c) => c.remove());
     Array.from({ length: copies }, () => {
       const copy = group.cloneNode(true) as HTMLElement;
       copy.classList.add('ruby-marquee-copy');
       copy.setAttribute('aria-hidden', 'true');
       copy.inert = true;
+      // Clones never run Angular's image load or skeleton leave handlers.
+      copy.querySelectorAll('.ruby-image-skeleton').forEach((skeleton) => skeleton.remove());
+      copy.querySelectorAll('.ruby-image').forEach((image) => image.setAttribute('data-loaded', ''));
       return copy;
     }).forEach((copy) => track.append(copy));
     const progress = this.anim?.effect?.getComputedTiming().progress ?? 0;
     this.anim?.cancel();
     this.anim = null;
     const duration = (span / this.speed()) * 1000 * this.motion.factor();
-    if (!duration) return;
+    if (!Number.isFinite(duration) || duration <= 0) return;
     this.anim = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-span}px)` }], {
       duration,
       iterations: Infinity,

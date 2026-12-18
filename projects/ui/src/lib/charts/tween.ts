@@ -42,7 +42,7 @@ export class MatrixTween {
 
   /** When the last column arrives. */
   get end(): number {
-    const cols = Math.max(0, ...this.to.map((r) => r.length));
+    const cols = this.to.reduce((max, r) => Math.max(max, r.length), 0);
     return this.start + this.duration + this.stagger * Math.max(0, cols - 1);
   }
 

@@ -24,15 +24,16 @@ copy, and the copy enters in order: eyebrow, title, lede, actions.
 ## Quick start
 
 ```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyHero } from '@reazndev/ruby-ui/blocks';
 import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
 import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
-// imports: [RubyHero, RubyAsciiArt, RubyTextLoop]
+// imports: [RubyHero, RubyAsciiArt, RubyTextLoop, RubyButtonImports]
 ```
 
 ```html
 <ruby-hero>
-  <ruby-ascii-art rubyHeroArt pattern="noise" label="Drifting noise" />
+  <ruby-ascii-art rubyHeroArt pattern="noise" />
   <p rubyHeroEyebrow>New</p>
   <h1 rubyHeroTitle>Feels <ruby-text-loop [words]="words" /></h1>
   <p rubyHeroLede>One line that says what it is.</p>
@@ -64,7 +65,7 @@ import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
 ```html
 <!-- Start-aligned hero with a text loop in the title -->
 <ruby-hero align="start">
-  <ruby-ascii-art rubyHeroArt pattern="noise" label="Drifting noise" />
+  <ruby-ascii-art rubyHeroArt pattern="noise" />
   <h1 rubyHeroTitle>Interfaces that feel <ruby-text-loop class="word" [words]="words" /></h1>
   <div rubyHeroActions>…</div>
 </ruby-hero>

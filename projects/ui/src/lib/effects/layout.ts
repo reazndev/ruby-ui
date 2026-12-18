@@ -1,8 +1,46 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { easeOut } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
+
+// Neighbours share one resize subscription per parent, even in a long list.
+const groups = new WeakMap<Element, ReturnType<typeof watchGroup>>();
+
+function watchGroup(parent: Element) {
+  const listeners = new Set<(shift: number) => void>();
+  const sizes = new WeakMap<Element, number>();
+  const resize: RubyMeasure = (entries) => {
+    const shift = entries.reduce((sum, entry) => {
+      const size = entry.contentRect.width + entry.contentRect.height;
+      const before = sizes.get(entry.target);
+      sizes.set(entry.target, size);
+      return before !== undefined && entry.target.getAnimations().length ? sum + Math.abs(size - before) : sum;
+    }, 0);
+    listeners.forEach((follow) => follow(shift));
+  };
+  let watched = new Set<Element>();
+  const sync = () => {
+    const next = new Set([parent, ...parent.children]);
+    watched.forEach((el) => next.has(el) || rubySizes.unobserve(el, resize));
+    next.forEach((el) => watched.has(el) || rubySizes.observe(el, resize));
+    watched = next;
+  };
+  const mutations = new MutationObserver(sync);
+  mutations.observe(parent, { childList: true });
+  sync();
+  return (follow: (shift: number) => void) => {
+    listeners.add(follow);
+    return () => {
+      listeners.delete(follow);
+      if (listeners.size) return;
+      mutations.disconnect();
+      watched.forEach((el) => rubySizes.unobserve(el, resize));
+      groups.delete(parent);
+    };
+  };
+}
 
 interface Box {
   x: number;
@@ -43,10 +81,8 @@ export class RubyLayout {
   /** Content children at the last layout, to tell which ones a change brought in. */
   private seen = new Set<Element>();
   /** The parent and siblings: when one resizes between renders, this element may have moved. */
-  private watch?: ResizeObserver;
-  private watched = new Set<Element>();
-  /** Width plus height of each watched element at the last observation. */
-  private sizes = new WeakMap<Element, number>();
+  private watching?: Element | null;
+  private leave?: () => void;
 
   constructor() {
     afterEveryRender({ mixedReadWrite: () => this.measure() });
@@ -62,7 +98,7 @@ export class RubyLayout {
       win.addEventListener('resize', resync);
       destroyRef.onDestroy(() => {
         this.anim?.cancel();
-        this.watch?.disconnect();
+        this.leave?.();
         win.removeEventListener('resize', resync);
       });
     });
@@ -102,34 +138,19 @@ export class RubyLayout {
     return [{ transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` }, { transform: 'none' }];
   }
 
-  /**
-   * How far the animating neighbours changed size since the last observation. A neighbour
-   * shrinking by this much moves this element by at most this much; anything further is a jump.
-   * Neighbours that only resize as a result (a flexible input taking the rest of a line) do not
-   * count.
-   */
-  private shift(entries: ResizeObserverEntry[]): number {
-    return entries.reduce((sum, e) => {
-      const size = e.contentRect.width + e.contentRect.height;
-      const before = this.sizes.get(e.target);
-      this.sizes.set(e.target, size);
-      const animating = before !== undefined && e.target.getAnimations().length > 0;
-      return sum + (animating ? Math.abs(size - before) : 0);
-    }, 0);
-  }
-
-  /** Watches the parent and its current children; drops the ones a render took out. */
   private watchNeighbours(): void {
     const parent = this.host.parentElement;
-    const watch = (this.watch ??= new ResizeObserver((entries) => this.follow(this.shift(entries))));
-    const now = new Set<Element>(parent ? [parent, ...parent.children] : []);
-    this.watched.forEach((e) => now.has(e) || watch.unobserve(e));
-    now.forEach((e) => this.watched.has(e) || watch.observe(e));
-    this.watched = now;
+    if (parent === this.watching) return;
+    this.leave?.();
+    this.watching = parent;
+    if (!parent) return;
+    const group = groups.get(parent) ?? watchGroup(parent);
+    groups.set(parent, group);
+    this.leave = group((shift) => this.follow(shift));
   }
 
   private measure(): void {
-    this.watchNeighbours();
+    if (typeof ResizeObserver !== 'undefined') this.watchNeighbours();
     const el = this.host;
     const prev = this.box;
     const anim = this.anim?.playState === 'running' ? this.anim : undefined;

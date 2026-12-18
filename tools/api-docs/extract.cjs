@@ -62,6 +62,13 @@ for (const file of files.sort()) {
     }
   });
 }
+// Block inputs come from a shared host directive, including the blocks without local inputs.
+const blockOptions = out.find((item) => item.cls === 'RubyBlockOptions');
+for (const record of out) {
+  if (record.meta.hostDirectives?.includes('RUBY_BLOCK_OPTIONS')) {
+    record.members.push(...blockOptions.members.filter((field) => !record.members.some((m) => m.name === field.name)));
+  }
+}
 // The CDK declares these bindings on the base classes, including aliases such as "interacted".
 const stepperFile = path.resolve(root, '../../../../node_modules/@angular/cdk/types/stepper.d.ts');
 const stepper = ts.createSourceFile(stepperFile, fs.readFileSync(stepperFile, 'utf8'), ts.ScriptTarget.Latest, true);

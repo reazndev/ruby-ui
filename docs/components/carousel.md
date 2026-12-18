@@ -27,6 +27,8 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 ```ts
 import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 // imports: [RubyCarouselImports, RubyImage]
+
+i = 0;
 ```
 
 ```html
@@ -41,11 +43,13 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-carousel` (RubyCarousel) | `look: 'peek' \| 'deck' = 'peek'`<br>`label: string = required`<br>`[(index)]: number = 0` |
+| `ruby-carousel` (RubyCarousel) | `look: 'peek' \| 'deck' = 'peek'`<br>`label: string = required`<br>`[(index)]: number = 0`<br>`loop: boolean \| undefined = undefined`<br>`autoplay: number = 0` |
 | `[rubySlide]` (RubySlide) | – |
 <!-- api:end -->
 
 ## Options
+
+Set `[autoplay]="5000"` to advance every five seconds. Hover, keyboard focus and Instant motion pause it. Use `loop` or `[loop]="false"` to override the default.
 
 | Look | Looks like | Use it for |
 |---|---|---|
@@ -57,6 +61,16 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 - Peek slides take 72% of the row, up to 280px. Plan content for that width.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { signal } from '@angular/core';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+
+readonly current = signal(0);
+```
 
 ```html
 <!-- Two-way index: a button jumps back to the first slide -->
@@ -74,7 +88,6 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 </ruby-carousel>
 ```
 
-`current` is a `signal(0)` in the component.
 
 ## Design advice
 
@@ -107,5 +120,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - `rubySlide` must sit directly inside `ruby-carousel`. A wrapper `div` hides the slide from the count.
 - `label` is required; the component does not render without it.
-- `deck` loops, so Next on the last slide goes to the first. `peek` stops, and its buttons disable at the ends.
+- By default, `deck` loops, so Next on the last slide goes to the first. `peek` stops, and its buttons disable at the ends.
 - Slides cannot be dragged as images; the track blocks native image drag on purpose.

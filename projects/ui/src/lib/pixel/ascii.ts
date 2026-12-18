@@ -13,7 +13,7 @@ export class RubyAscii {
   /** Characters from empty to dense. */
   readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'rubyAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp });
   /** Cell height in CSS pixels. */
-  readonly cell = input(ASCII_DEFAULTS.cell, { transform: numberAttribute });
+  readonly cell = input(ASCII_DEFAULTS.cell, { transform: (v: unknown) => numberAttribute(v, ASCII_DEFAULTS.cell) });
   /** A token (`--fg`), a CSS color, or `sampled`. */
   readonly color = input(ASCII_DEFAULTS.color);
   readonly trigger = input<AsciiOptions['trigger']>(ASCII_DEFAULTS.trigger);
@@ -46,7 +46,7 @@ export class RubyAscii {
 export class RubyAsciiArt {
   readonly pattern = input<AsciiPatternName>(ASCII_ART_DEFAULTS.pattern);
   readonly ramp = input(ASCII_ART_DEFAULTS.ramp);
-  readonly cell = input(ASCII_ART_DEFAULTS.cell, { transform: numberAttribute });
+  readonly cell = input(ASCII_ART_DEFAULTS.cell, { transform: (v: unknown) => numberAttribute(v, ASCII_ART_DEFAULTS.cell) });
   /** One color for every glyph, or a list mapped from sparse to dense cells. */
   readonly color = input<string | readonly string[]>(ASCII_ART_DEFAULTS.color);
   readonly label = input.required<string>();

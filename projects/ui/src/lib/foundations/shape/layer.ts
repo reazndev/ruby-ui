@@ -31,7 +31,7 @@ export type RubyPaint = 'float' | 'control' | 'quiet' | 'primary';
   },
 })
 export class RubyLayer {
-  readonly layer = input.required<RubyLayerLevel, unknown>({
+  readonly layer = input<RubyLayerLevel, unknown>(-1, {
     alias: 'rubyLayer',
     transform: (v) => Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) as RubyLayerLevel,
   });

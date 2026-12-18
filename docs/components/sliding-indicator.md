@@ -25,10 +25,13 @@ tabs, nav rows and hover highlights.
 ## Quick start
 
 ```ts
+import { ElementRef, computed, signal, viewChildren } from '@angular/core';
 import { RubyIndicator, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 // imports: [RubyIndicator, RubyShape, RubyLayer]
-// in the class: buttons = viewChildren<ElementRef<HTMLElement>>('opt');
-//               active = computed(() => this.buttons()[this.selected()] ?? null);
+readonly options = ['Day', 'Week', 'Month'];
+readonly selected = signal(0);
+readonly buttons = viewChildren<ElementRef<HTMLElement>>('opt');
+readonly active = computed(() => this.buttons()[this.selected()] ?? null);
 ```
 
 ```html
@@ -40,8 +43,11 @@ import { RubyIndicator, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 </div>
 ```
 
-The track needs `position: relative`. The items need `position: relative; z-index: 1` so they paint
-above the thumb.
+```css
+.track { position: relative; display: inline-flex; border-radius: var(--r); }
+.thumb { border-radius: var(--r); }
+.track button { position: relative; z-index: 1; }
+```
 
 ## API
 

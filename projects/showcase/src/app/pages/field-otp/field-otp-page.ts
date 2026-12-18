@@ -71,7 +71,7 @@ const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map
     FIELD_STYLES,
     `.ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }`,
     // A column holds a full six-cell code.
-    `.states { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }`,
+    `.states { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }`,
   ],
 })
 export class FieldOtpPage {

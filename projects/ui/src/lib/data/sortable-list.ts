@@ -107,13 +107,13 @@ export class RubySortableItem<T = unknown> {
             cdkDragHandle
             [attr.aria-label]="labels.sortMove(label()(item))"
             [attr.aria-describedby]="hintId"
-            (keydown)="onKey($event, i)"
+            (keydown)="onKey($event, item)"
           >
             <ruby-icon [icon]="grip" />
           </button>
           <!-- Rows light up as a whole on hover, so with a mouse the whole row picks up. -->
           <div class="ruby-sortable-body" cdkDragHandle [cdkDragHandleDisabled]="look() !== 'rows' || !finePointer">
-            <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
+            <ng-container *ngTemplateOutlet="content().template; context: { $implicit: item, index: i }" />
           </div>
           <div *cdkDragPlaceholder class="ruby-sortable-slot" rubyShape rubyLayer="-1"></div>
           <ng-template cdkDragPreview [matchSize]="true">
@@ -121,7 +121,7 @@ export class RubySortableItem<T = unknown> {
               <div class="ruby-sortable-item ruby-sortable-lifted" rubyShape rubyLayer="1">
                 <span class="ruby-sortable-grip"><ruby-icon [icon]="grip" /></span>
                 <div class="ruby-sortable-body">
-                  <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
+                  <ng-container *ngTemplateOutlet="content().template; context: { $implicit: item, index: i }" />
                 </div>
               </div>
             </div>
@@ -148,7 +148,7 @@ export class RubySortableList<T> {
   protected readonly grip = rubyGripVertical;
   protected readonly emptyIcon = rubyInbox;
   protected readonly hintId = `ruby-sortable-hint-${++uid}`;
-  protected readonly content = contentChild(RubySortableItem);
+  protected readonly content = contentChild.required(RubySortableItem);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
@@ -211,14 +211,19 @@ export class RubySortableList<T> {
     this.move(event.previousIndex, event.currentIndex);
   }
 
-  protected onKey(event: KeyboardEvent, index: number): void {
+  private pendingFocus?: ReturnType<typeof afterNextRender>;
+
+  protected onKey(event: KeyboardEvent, item: T): void {
+    const index = this.items().indexOf(item);
+    if (index < 0) return;
     const last = this.items().length - 1;
     const target: Record<string, number> = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: last };
     const to = target[event.key] ?? index;
     if (to === index || to < 0 || to > last) return;
     event.preventDefault();
     this.move(index, to);
-    afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ruby-sortable-grip')?.focus(), { injector: this.injector });
+    this.pendingFocus?.destroy();
+    this.pendingFocus = afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ruby-sortable-grip')?.focus(), { injector: this.injector });
     this.announcer.announce(this.labels.sortPosition(this.label()(this.items()[to]), to + 1, this.items().length));
   }
 

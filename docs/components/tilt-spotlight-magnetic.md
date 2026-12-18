@@ -1,5 +1,5 @@
 ---
-name: Tilt, spotlight, magnetic
+name: Tilt and spotlight
 group: Effects
 classes: [RubyTilt, RubySpotlight]
 selectors: [[rubyTilt], [rubySpotlight]]
@@ -8,10 +8,10 @@ summary: Tilts a surface toward the pointer in 3D and draws a soft light that fo
 layer: none
 related: [project-grid, shape, in-view-and-stagger]
 ---
-# Tilt, spotlight, magnetic
+# Tilt and spotlight
 
 Two pointer effects for surfaces. `rubyTilt` tilts the element toward the pointer, and `rubySpotlight`
-draws a soft light that follows it. Magnetic hover was cut, so this guide covers tilt and spotlight.
+draws a soft light that follows it.
 
 ## Use it when / not when
 
@@ -25,8 +25,9 @@ draws a soft light that follows it. Magnetic hover was cut, so this guide covers
 ## Quick start
 
 ```ts
+import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
 import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui/effects';
-// imports: [RubyTilt, RubySpotlight]
+// imports: [RubyTilt, RubySpotlight, RubyShape, RubyLayer]
 ```
 
 ```html

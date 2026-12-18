@@ -60,6 +60,11 @@ Nothing to configure on the video source. Set these on the video itself:
 
 ## Patterns
 
+```ts
+import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+// imports: [RubyAscii]
+```
+
 ```html
 <!-- Dither on a loop, with the pause button added by the effect -->
 <figure rubyDither="blue-noise" trigger="none" [palette]="twoTone" class="fill">

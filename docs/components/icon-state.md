@@ -24,8 +24,19 @@ an X. `play()` runs a one-off reaction on demand.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyIconState, rubyBell, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyIconState]
+
+// In the component
+protected readonly rubyCopy = rubyCopy;
+protected readonly copied = signal(false);
+
+async copy() {
+  await navigator.clipboard.writeText(location.href);
+  this.copied.set(true);
+}
+protected readonly rubyBell = rubyBell;
 ```
 
 ```html
@@ -68,6 +79,13 @@ and rotate-cw spin, anything else pops. The `reaction` input overrides that.
 
 ## Patterns
 
+```ts
+import { rubyCheck } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly rubyCheck = rubyCheck;
+```
+
 ```html
 <!-- An async save: the state follows the request -->
 <button type="button" class="icon" aria-label="Save" (click)="save()">
@@ -80,8 +98,10 @@ and rotate-cw spin, anything else pops. The `reaction` input overrides that.
 ```
 
 ```ts
-// In the component: when a message arrives
-this.bell().play();
+import { viewChild } from '@angular/core';
+
+readonly bell = viewChild.required<RubyIconState>('bell');
+notify() { this.bell().play(); }
 ```
 
 ## Design advice

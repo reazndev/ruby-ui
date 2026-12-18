@@ -48,7 +48,11 @@
   box-sizing: border-box;
   width: var(--side-w);
   padding: 10px var(--side-pad);
-  transition: width var(--t-morph) var(--ease-io);
+  transition:
+    width var(--t-morph) var(--ease-io),
+    margin-inline var(--t-morph) var(--ease-io),
+    translate var(--t-morph) var(--ease-io),
+    visibility 0s;
 }
 
 .ruby-side-top {
@@ -119,6 +123,19 @@
   display: flex;
   flex-direction: column;
   &:not([data-filtered]) ~ & { margin-top: 8px; }
+}
+
+.ruby-side-section[data-nested] {
+  margin-inline-start: 14px;
+}
+
+.ruby-side-track div:has(> .ruby-side-item-action) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  > .ruby-side-item { flex: 1; min-width: 0; }
+  > .ruby-side-item-action { flex: none; }
+  &:has(> .ruby-side-item[data-filtered]) { display: none; }
 }
 
 .ruby-side-heading {
@@ -250,7 +267,8 @@
   flex-direction: column;
   min-width: 0;
   box-sizing: border-box;
-  margin: var(--side-pad) var(--side-pad) var(--side-pad) 4px;
+  margin-block: var(--side-pad);
+  margin-inline: 4px var(--side-pad);
   border-radius: var(--main-r);
 }
 
@@ -308,11 +326,26 @@
   }
   .ruby-side-top > [rubySidebarHeader] { opacity: 0; }
   .ruby-side-item { padding: 0 13px; }
+  .ruby-side-item-action { display: none; }
+  .ruby-side-section[data-nested] { margin-inline-start: 0; }
   .ruby-side-label,
   .ruby-side-badge,
   .ruby-side-heading > span,
   .ruby-side-heading ruby-icon { opacity: 0; }
-  .ruby-side-heading { height: 10px; pointer-events: none; }
+  .ruby-side-section[data-nested] {
+  margin-inline-start: 14px;
+}
+
+.ruby-side-track div:has(> .ruby-side-item-action) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  > .ruby-side-item { flex: 1; min-width: 0; }
+  > .ruby-side-item-action { flex: none; }
+  &:has(> .ruby-side-item[data-filtered]) { display: none; }
+}
+
+.ruby-side-heading { height: 10px; pointer-events: none; }
   .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
     opacity: 0;
     visibility: hidden;
@@ -321,8 +354,37 @@
   }
 }
 
-// The drawer trigger only shows while there is a drawer to open.
-.ruby-sidebar:not([data-mobile='drawer']) .ruby-side-trigger { display: none; }
+// A sidebar on the logical end keeps the main panel's narrow margin next to the items.
+.ruby-sidebar:is([data-side='end'], [data-side='right']:dir(ltr), [data-side='left']:dir(rtl)) {
+  > .ruby-side-frame { flex-direction: row-reverse; }
+  &[data-offscreen] > .ruby-side-frame > .ruby-side {
+    margin-inline: calc(-1 * var(--side-w)) 0;
+  }
+  &:not([data-mobile='drawer']) > .ruby-side-frame > .ruby-side-main { margin-inline: var(--side-pad) 4px; }
+  &[data-mobile='drawer'] > .ruby-side-frame > .ruby-side {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
+.ruby-sidebar:is([data-side='right'], [data-side='end']:dir(ltr), [data-side='start']:dir(rtl)) {
+  > .ruby-side-frame > .ruby-side {
+    --drawer-offscreen: 100%;
+    > .ruby-side-top .ruby-side-toggle ruby-icon { scale: -1 1; }
+  }
+  &[data-mobile='drawer'] > .ruby-side-frame > .ruby-side { border-radius: var(--r-card) 0 0 var(--r-card); }
+}
+
+// Keep the column at full width while it slides out and the main panel takes its space.
+.ruby-sidebar[data-slide] > .ruby-side-frame { overflow: clip; }
+.ruby-sidebar[data-offscreen] > .ruby-side-frame > .ruby-side {
+  margin-inline-end: calc(-1 * var(--side-w));
+  translate: var(--drawer-offscreen, -100%) 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0s, var(--t-morph);
+}
+
+.ruby-sidebar:not([data-mobile='drawer'], [data-offscreen]) .ruby-side-trigger { display: none; }
 
 // Rail on phones: no expand toggle, so the header has nothing to hold.
 .ruby-sidebar[data-mobile='rail'] .ruby-side-top { padding-left: 0; }
@@ -354,14 +416,10 @@
     bottom: 0;
     inset-inline-start: 0;
     width: min(288px, calc(100vw - 56px));
-    padding: max(12px, env(safe-area-inset-top)) 10px 12px;
+    padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
     border-radius: 0 var(--r-card) var(--r-card) 0;
     outline: none;
     translate: var(--drawer-offscreen, -100%) 0;
-    &:dir(rtl) {
-      --drawer-offscreen: 100%;
-      border-radius: var(--r-card) 0 0 var(--r-card);
-    }
     visibility: hidden;
     // Vertical drags scroll the nav; sideways ones swipe the drawer shut.
     touch-action: pan-y;

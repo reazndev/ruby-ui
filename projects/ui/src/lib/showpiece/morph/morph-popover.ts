@@ -13,6 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { NgpOverlayRegistry } from 'ng-primitives/portal';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { ShapeKind, notchShape, rectShape } from '../../foundations/shape/kinds';
@@ -96,6 +97,7 @@ const cornerKind: ShapeKind = (ctx) => {
         [rubyShapeTarget]="closeButton()"
         rubyLayer="1"
         role="dialog"
+        tabindex="-1"
         [attr.aria-label]="label()"
         (keydown.escape)="open.set(false)"
       >
@@ -203,7 +205,16 @@ export class RubyMorphPopover {
     return shape ? [shape] : [];
   }
 
+  private readonly overlays = inject(NgpOverlayRegistry);
+
   private readonly outside = (e: PointerEvent) => {
-    if (this.shell && !this.shell.contains(e.target as Node)) this.open.set(false);
+    if (!this.shell || this.shell.contains(e.target as Node)) return;
+    const entries = this.overlays.getEntries();
+    const owner = entries.find((entry) => entry.getElements().some((el) => e.composedPath().includes(el)));
+    if (owner && entries.some((entry) =>
+      this.shell?.contains(entry.triggerElement) &&
+      (entry === owner || this.overlays.isAncestorOf(entry.id, owner.id))
+    )) return;
+    this.open.set(false);
   };
 }

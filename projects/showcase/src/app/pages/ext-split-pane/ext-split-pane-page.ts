@@ -21,7 +21,7 @@ const STOPS = [25, 50, 75];
         <ruby-scroll-area class="fill">
           <ul class="files">
             @for (f of files; track f) {
-              <li><ruby-icon [icon]="folder" /> {{ f }}</li>
+              <li><ruby-icon [icon]="folder" /> <span class="ruby-truncate">{{ f }}</span></li>
             }
           </ul>
         </ruby-scroll-area>
@@ -136,7 +136,7 @@ const STOPS = [25, 50, 75];
                 <ruby-scroll-area class="fill">
                   <ul class="files">
                     @for (f of files; track f) {
-                      <li><ruby-icon [icon]="folder" /> {{ f }}</li>
+                      <li><ruby-icon [icon]="folder" /> <span class="ruby-truncate">{{ f }}</span></li>
                     }
                   </ul>
                 </ruby-scroll-area>
@@ -162,7 +162,7 @@ const STOPS = [25, 50, 75];
     .pane { box-sizing: border-box; display: flex; flex-direction: column; padding: 6px; }
     .fill { flex: 1; border-radius: 14px; }
     .files { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 8px; list-style: none; }
-    .files li { flex: none; display: flex; align-items: center; gap: 8px; height: 30px; color: var(--fg-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .files li { flex: none; display: flex; align-items: center; gap: 8px; height: 30px; color: var(--fg-2); font-size: 13px; }
     .files ruby-icon { color: var(--fg-3); font-size: 15px; }
     .doc { display: flex; flex-direction: column; gap: 10px; padding: 8px; color: var(--fg-2); font-size: 14px; line-height: 1.5; }
     .doc ruby-icon { color: var(--fg-3); font-size: 18px; }

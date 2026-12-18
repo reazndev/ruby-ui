@@ -60,7 +60,10 @@ readonly steps: RubyStepTrackStep[] = [
 ## Patterns
 
 ```ts
-// Derive the states from the index of the step in progress
+import { computed, signal } from '@angular/core';
+
+readonly names = ['Account', 'Team', 'Plan'];
+readonly current = signal(1);
 readonly track = computed<RubyStepTrackStep[]>(() =>
   this.names.map((label, i) => ({
     label,

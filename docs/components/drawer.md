@@ -4,14 +4,14 @@ group: Overlays
 classes: [RubyDrawer]
 selectors: [ruby-drawer]
 showcase: /drawer
-summary: A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
+summary: A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
 layer: +1 (handle is −1)
 related: [dialog-and-alert-dialog, popover, morphing-dialog, sidebar]
 ---
 
 # Drawer
 
-A +1 sheet that slides in from the bottom or right, follows the finger with a rubber band and
+A +1 sheet that slides in from any edge, follows the finger with a rubber band and
 snaps to fractions of its size, or closes when dragged past the lowest point.
 
 ## Use it when / not when
@@ -30,6 +30,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { rubyMapPin } from '@reazndev/ruby-ui/icons';
 import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyDrawerImports, RubyButtonImports]
+// in the class: protected readonly mapPin = rubyMapPin;
 ```
 
 ```html
@@ -48,21 +49,31 @@ import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-drawer` | `side: 'bottom' \| 'right' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`label: string = –` |
+| `ruby-drawer` | `side: 'bottom' \| 'top' \| 'right' \| 'left' \| 'start' \| 'end' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`[(snap)]: number = 0`<br>`dismissible: boolean = true`<br>`handleOnly: boolean = false`<br>`label: string = –` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `side` | `bottom` (default), `right` | `bottom` attaches to the edge with a handle. `right` floats with a margin |
+| `side` | `bottom` (default), `top`, `left`, `right`, `start`, `end` | `start` and `end` follow the reading direction |
+| `[(snap)]` | zero-based index | Read or choose a position in the sorted list |
+| `handleOnly` | boolean | Limit dragging to the handle |
+| `dismissible` | boolean | Set to `false` to block drag, Escape and backdrop dismissal. Include a `rubyDialogClose` button |
 | `snapPoints` | `[1]` (default), `[0.45, 1]`, `[0.3, 0.6, 1]` | Visible fractions of the panel, smallest first. `1` is fully open |
 | `label` | string | The accessible name. Set this even if the drawer has a visible heading |
 
 - `[1]` is a plain sheet: drag down to close.
-- Each snap point is a fraction of the panel's height (bottom) or width (right), not pixels.
+- Each snap point is a fraction of the panel's height on top and bottom sheets or width on side sheets.
 
 ## Patterns
+
+```ts
+import { rubyFunnel } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly filter = rubyFunnel;
+```
 
 ```html
 <!-- Side panel for filters -->
@@ -123,6 +134,7 @@ the trigger does not reach it. See [Restyling](../restyling.md).
   elements. Put a slider or map behind `data-no-drag` if it must take its own gestures.
 - A drag does not start while the content is scrolled down. Scroll first.
 - One finger drags. A second finger on the sheet is ignored until the first lets go.
-- Write snap points smallest first. The drawer snaps through them in the order given.
+- The drawer sorts the fractions, removes duplicates, ignores nonpositive and nonfinite values, and caps each fraction at 1. An empty list falls back to `[1]`.
+- To open a sheet from code, pass its template to [`RubyDialogs.open()`](dialog-and-alert-dialog.md).
 - Set `label` to the visible heading text. Use a plain heading inside a drawer.
   `rubyDialogTitle` requires a `ruby-dialog` parent.

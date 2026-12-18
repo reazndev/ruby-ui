@@ -9,17 +9,19 @@ import {
   computed,
   effect,
   inject,
+  linkedSignal,
   signal,
   untracked,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { RubyShape } from '../foundations/shape';
 import { RubyButton } from '../actions/button';
 import { RubyIcon, rubyCircleAlert, rubyInbox } from '../icons';
 import { RubyEmptyState } from '../feedback/empty-state';
-import { ChartRect, RubyChartBase, chartColor } from './chart';
+import { ChartLegendItem, ChartRect, RubyChartBase, chartColor } from './chart';
 import { textWidth } from './scale';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
@@ -37,7 +39,7 @@ const TIP_GAP = 14;
  */
 @Component({
   selector: 'ruby-chart-frame',
-  imports: [RubyShape, RubyButton, RubyIcon, RubyEmptyState],
+  imports: [NgTemplateOutlet, RubyShape, RubyButton, RubyIcon, RubyEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -47,9 +49,13 @@ const TIP_GAP = 14;
     '[attr.data-ruby-open]': 'tip() ? "" : null',
   },
   template: `
-    @if (chart.legend().length && !message()) {
-      <div class="ruby-chart-legend" role="group" [attr.aria-label]="labels.chartSeries">
-        @for (item of chart.legend(); track item.name) {
+    @if (legendRows().length) {
+      <div
+        class="ruby-chart-legend"
+        [style.visibility]="message() ? 'hidden' : null"
+        role="group"
+        [attr.aria-label]="labels.chartSeries">
+        @for (item of legendRows(); track $index) {
           <button
             rubyButton
             variant="ghost"
@@ -60,9 +66,13 @@ const TIP_GAP = 14;
             (click)="chart.toggle(item.name)"
           >
             <span class="ruby-chart-key" [attr.data-key]="chart.key" [style.--c]="color(item.slot)"></span>
-            <span class="ruby-chart-legend-name">{{ item.name }}</span>
-            @if (item.value) {
-              <span class="ruby-chart-legend-value">{{ item.value }}</span>
+            @if (chart.legendTemplate(); as legend) {
+              <ng-container [ngTemplateOutlet]="legend.template" [ngTemplateOutletContext]="{ $implicit: item }" />
+            } @else {
+              <span class="ruby-chart-legend-name">{{ item.name }}</span>
+              @if (item.value) {
+                <span class="ruby-chart-legend-value">{{ item.value }}</span>
+              }
             }
           </button>
         }
@@ -91,7 +101,7 @@ const TIP_GAP = 14;
         focusable="false">
         @if (!chart.mini()) {
           <g class="ruby-chart-grid">
-            @for (t of valueTicks(); track t.label) {
+            @for (t of valueTicks(); track t.value) {
               @if (chart.horizontal()) {
                 <line
                   [attr.x1]="t.pos"
@@ -165,13 +175,17 @@ const TIP_GAP = 14;
           aria-hidden="true"
         >
           <div class="ruby-chart-tip-surface" rubyShape>
-            <div class="ruby-chart-tip-title">{{ t.title }}</div>
-            @for (r of t.rows; track r.name) {
-              <div class="ruby-chart-tip-row">
-                <span class="ruby-chart-tip-key" [style.--c]="color(r.slot)"></span>
-                <b>{{ r.value }}</b>
-                <span>{{ r.name }}</span>
-              </div>
+            @if (chart.tipTemplate(); as tip) {
+              <ng-container [ngTemplateOutlet]="tip.template" [ngTemplateOutletContext]="{ $implicit: t }" />
+            } @else {
+              <div class="ruby-chart-tip-title">{{ t.title }}</div>
+              @for (r of t.rows; track $index) {
+                <div class="ruby-chart-tip-row">
+                  <span class="ruby-chart-tip-key" [style.--c]="color(r.slot)"></span>
+                  <b>{{ r.value }}</b>
+                  <span>{{ r.name }}</span>
+                </div>
+              }
             }
           </div>
         </div>
@@ -200,14 +214,14 @@ const TIP_GAP = 14;
           } @else if (status() === 'empty') {
             <ruby-empty-state
               class="ruby-chart-message"
-              variant="row"
+              [variant]="size().w < 300 ? 'badge' : 'row'"
               [icon]="icons.empty"
               [text]="labels.chartNoData" />
           } @else {
             <ruby-empty-state
               class="ruby-chart-message"
               data-error
-              variant="row"
+              [variant]="size().w < 300 ? 'badge' : 'row'"
               [icon]="icons.alert"
               [text]="labels.chartLoadError"><ng-content /></ruby-empty-state>
           }
@@ -272,6 +286,12 @@ export class RubyChartFrame {
     return state;
   });
   protected readonly message = computed(() => this.status() === 'empty' || this.status() === 'error');
+  // Keep the last legend's wrapping and height if a request clears the series.
+  protected readonly legendRows = linkedSignal<readonly ChartLegendItem[], readonly ChartLegendItem[]>({
+    source: this.chart.legendItems,
+    computation: (items, previous) =>
+      !items.length && this.message() && !this.chart.mini() && this.chart.legend() === 'auto' ? previous?.value ?? items : items,
+  });
   protected readonly cover = computed(() => this.message() || this.status() === 'loading');
   protected readonly interactive = computed(() => !this.cover());
 
@@ -294,8 +314,11 @@ export class RubyChartFrame {
     const { title, rows } = this.chart.tip(i);
     const { w, h } = this.size();
     const measured = this.tipSize();
-    const width = measured?.w ?? 28 + Math.max(textWidth(title, 12), ...rows.map((r) => textWidth(`${r.value} ${r.name}`, 12) + 18));
+    const width = measured?.w ?? 28 + rows.reduce((max, r) => Math.max(max, textWidth(`${r.value} ${r.name}`, 12) + 18), textWidth(title, 12));
     const height = measured?.h ?? 35 + rows.length * 20;
+    if (height + 4 > h || width > w) {
+      return { title, rows, flip: false, nudge: -TIP_GAP - width / 2, x: w / 2, y: -TIP_GAP - height / 2 };
+    }
     const right = a[0] + TIP_GAP + width;
     const flip = right > w && a[0] - TIP_GAP - width >= 0;
     // Too wide for either side (a narrow chart): it slides back in from the right edge.

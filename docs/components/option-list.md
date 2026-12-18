@@ -29,8 +29,13 @@ asks the primitive to activate what the pointer is over.
 
 ```ts
 import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
-// imports: [RubyOptionListImports]
-// plus NgpSelectOption from 'ng-primitives/select'; state = injectSelectState<T>() as in RubySelect
+import { input } from '@angular/core';
+import { NgpSelectOption, injectSelectState } from 'ng-primitives/select';
+// imports: [RubyOptionListImports, NgpSelectOption]
+
+readonly state = injectSelectState<string>();
+readonly options = input.required<readonly RubyPickOption<string>[]>();
+readonly value = input<string>();
 
 activate(id: string) {
   this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
@@ -55,7 +60,7 @@ activate(id: string) {
 | Selector | Inputs, models, outputs |
 |---|---|
 | `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
-| `ruby-option-content` (RubyOptionContent) | `option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
+| `ruby-option-content` (RubyOptionContent) | `row: RubyOptionTemplate = –`<br>`option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
 | `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
 | `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
 | `ruby-range-band` (RubyRangeBand) | `rows: readonly RubyRangeRow[] = required` |
@@ -125,6 +130,8 @@ Set them on one element, a container or `:root`. The select, combobox and multi-
 in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Custom row templates use `RubyOptionTemplate` from `@reazndev/ruby-ui/pickers`. See [Select](select.md#grouped-options-and-custom-rows).
 
 - Rows must carry the primitive's option directive (`ngpSelectOption`, `ngpListboxOption` or
   `ngpComboboxOption`). A row without `role="option"` gets no pointer following.
