@@ -12,8 +12,10 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
+# The jobs run in parallel so one run reports every failure. Steps after the first check in a job
+# run with !cancelled() so a failure does not hide the checks after it.
 jobs:
-  check:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,24 +28,101 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
-      - name: Test
-        run: npx ng test ui --watch=false && npx ng test showcase --watch=false
-      - name: Build the library
-        run: npx ng build ui
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Test the library
+        run: npx ng test ui --watch=false
+      - name: Test the showcase
+        if: ${{ !cancelled() }}
+        run: npx ng test showcase --watch=false
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
       - name: Check the API docs and examples
         run: npm run docs:check
-      - name: Build a consumer against the packed library
-        run: node tools/api-docs/check-package.mjs
       - name: Generated files are committed
+        if: ${{ !cancelled() }}
         run: git diff --exit-code -- projects/showcase/public
-      - name: Build the showcase
-        run: npx ng build showcase && node tools/api-docs/pages.mjs
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # Builds the library into dist/ui, which the next step packs again.
+      - name: Build a fresh app against the packed library
+        run: node tools/consumer/check.mjs
+      - name: Build the examples against the packed library
+        if: ${{ !cancelled() }}
+        run: node tools/api-docs/check-package.mjs
+      - name: Prerender a page per entry point
+        if: ${{ !cancelled() }}
+        run: node tools/prerender/check.mjs
+
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Read the Playwright version
+        id: playwright
+        run: node -p '"version=" + require("./package-lock.json").packages["node_modules/playwright-core"].version' >> "$GITHUB_OUTPUT"
+      - name: Restore the screenshot browser
+        id: browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - name: Install the screenshot browser
+        if: steps.browser.outputs.cache-hit != 'true'
         run: npx playwright-core install --with-deps chromium
+      # The baselines depend on the system fonts these packages bring.
+      - name: Install the browser's system packages and fonts
+        if: steps.browser.outputs.cache-hit == 'true'
+        run: npx playwright-core install-deps chromium
+      - name: Test the palette and speed tokens in the browser
+        run: node --test tools/palette/palette.test.mjs tools/tokens/speeds.test.mjs
+      - name: Build the showcase
+        id: showcase
+        if: ${{ !cancelled() }}
+        run: npx ng build showcase && node tools/api-docs/pages.mjs
       - name: Compare example screenshots with the baselines
+        id: visual
+        if: ${{ !cancelled() && steps.showcase.outcome == 'success' }}
         run: npm run visual:check
       - name: Upload the screenshot diffs
-        if: failure()
+        if: ${{ !cancelled() && steps.visual.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
         with:
           name: visual-diff
