@@ -105,11 +105,7 @@ function oldFile(base, file) {
   return git('ls-tree', '--name-only', base, '--', file) ? git('show', base + ':' + file) : '';
 }
 
-export function budget(count, shared) {
-  return shared ? 30 : count <= 1 ? 5 : count <= 4 ? 10 : 15;
-}
-
-export function plan(mode, base, shard = 0) {
+export function plan(mode, base, shard = 0, majorRelease = false) {
   if (mode === 'weekly') {
     const targets = routes
       .filter((_, i) => shard === null || i % 2 === shard)
@@ -156,7 +152,7 @@ export function plan(mode, base, shard = 0) {
         f.includes('/app/kit/') ||
         f.endsWith('/app/app.ts'),
     );
-  if (broad || (files.length && !targets.length) || nightly) {
+  if (majorRelease || broad || (files.length && !targets.length) || nightly) {
     const fallback = nightly
       ? ['dialog', 'menu', 'combobox', 'auth', 'file-upload', 'multi-select', '']
       : routes;
@@ -166,7 +162,7 @@ export function plan(mode, base, shard = 0) {
   return {
     base,
     files,
-    minutes: nightly ? 120 : targets.length ? budget(targets.length, shared) : 0,
+    minutes: nightly ? 120 : majorRelease ? 30 : targets.length ? 3 : 0,
     targets,
   };
 }
@@ -183,6 +179,7 @@ export function currentPlan(mode) {
     mode,
     base,
     process.env.BOMBADIL_SHARD === undefined ? null : Number(process.env.BOMBADIL_SHARD),
+    mode === 'changed' && process.env.BOMBADIL_MAJOR_RELEASE === 'true',
   );
 }
 if (import.meta.main)

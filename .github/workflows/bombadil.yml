@@ -2,6 +2,7 @@ name: Bombadil
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   schedule:
     - cron: '17 1 * * *'
     - cron: '17 4 * * 0'
@@ -15,12 +16,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: bombadil-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
-
 jobs:
   explore:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+      github.event.label.name == 'major-release'
+    concurrency:
+      group: bombadil-${{ github.event.pull_request.number || github.run_id }}-${{ matrix.shard }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'pull_request' && 75 || 300 }}
     strategy:
@@ -29,6 +33,7 @@ jobs:
         shard: ${{ fromJSON((github.event.schedule == '17 4 * * 0' || inputs.mode == 'weekly') && '[0,1]' || '[0]') }}
     env:
       MODE: ${{ github.event_name == 'pull_request' && 'changed' || inputs.mode || (github.event.schedule == '17 4 * * 0' && 'weekly' || 'nightly') }}
+      BOMBADIL_MAJOR_RELEASE: ${{ contains(github.event.pull_request.labels.*.name, 'major-release') }}
       BOMBADIL_BASE: ${{ github.event.pull_request.base.sha }}
       BOMBADIL_SHARD: ${{ matrix.shard }}
     steps:
