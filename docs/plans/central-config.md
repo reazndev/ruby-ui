@@ -812,6 +812,22 @@ None of these are required for the library change itself. Each visible UI elemen
 
 Recommendation: approve element 1 (`/installation` code block) as part of this work; defer element 2 (`/config` playground) to a separate pass unless you specifically want an interactive theme customizer in the showcase right now.
 
+## Owner decisions (2026-12-18)
+
+The owner approved the recommended shape, `provideRuby(config, ...features)`, and left the remaining
+choices to the recommendations below. The plan is approved for implementation with these answers:
+
+1. Palette is a feature: `withRubyPalette({ accent, ground })`.
+2. `withRubyViewTransitions()` stays inside `provideRouter(...)` and reads `RUBY_CONFIG.transitions`.
+3. `density` scales controls, rows and gaps only. Container padding stays fixed.
+4. The root-only `provideRuby*` functions stay, without a deprecation mark.
+5. No `vars` map on `RubyStyleConfig`.
+6. No `direction` option.
+7. Showcase: element 1 (the "Configure the app" section on `/installation`) is approved. Element 2
+   (the `/config` playground and its four parts) is not approved and is not built.
+
+The questions below are kept as the record of what was asked.
+
 ## Open questions
 
 1. **Palette colors inside `style` vs `withRubyPalette(...)` feature**: should `accent` and `ground` live in `withRubyPalette({ accent, ground })` (0 bytes for apps using default ruby) or directly inside `provideRuby({ style: { accent, ground } })` (slightly flatter syntax, adds ~2.5 KB min+gzip of OKLCH math and neutral tables to every app calling `provideRuby`)?
