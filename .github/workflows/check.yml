@@ -100,13 +100,20 @@ jobs:
         run: node -p '"version=" + require("./package-lock.json").packages["node_modules/playwright-core"].version' >> "$GITHUB_OUTPUT"
       - name: Restore the screenshot browser
         id: browser
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - name: Install the screenshot browser
         if: steps.browser.outputs.cache-hit != 'true'
         run: npx playwright-core install --with-deps chromium
+      # Saved here, not at the end of the job, so a failing screenshot check still fills the cache.
+      - name: Save the screenshot browser
+        if: steps.browser.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.browser.outputs.cache-primary-key }}
       # The baselines depend on the system fonts these packages bring.
       - name: Install the browser's system packages and fonts
         if: steps.browser.outputs.cache-hit == 'true'
