@@ -68,7 +68,7 @@ module.exports = [
 ['Navigation', [
  ['Tabs (joined, pill)', ['RubyTabs', 'RubyTabList', 'RubyTab', 'RubyTabPanel'], []],
  ['Navigation menu', ['RubyNavMenu', 'RubyNavItem', 'RubyNavContent', 'RubyNavLink', 'RubyNavScope'], []],
- ['Sidebar', ['RubySidebar', 'RubySidebarSection', 'RubySidebarItem', 'RubySidebarTrigger'], []],
+ ['Sidebar', ['RubySidebar', 'RubySidebarSection', 'RubySidebarItem', 'RubySidebarItemAction', 'RubySidebarTrigger'], []],
  ['Breadcrumbs', ['RubyBreadcrumbs'], []],
  ['Pagination', ['RubyPagination'], []],
  ['Stepper', ['RubyStepper', 'RubyStep'], []],
@@ -77,7 +77,7 @@ module.exports = [
 ]],
 ['Disclosure and lists', [
  ['Collapsible', ['RubyCollapsible', 'RubyCollapsibleTrigger', 'RubyCollapsibleContent'], []],
- ['Accordion', ['RubyAccordion', 'RubyAccordionItem'], []],
+ ['Accordion', ['RubyAccordion', 'RubyAccordionItem', 'RubyAccordionTitle', 'RubyAccordionBody'], []],
  ['List', ['RubyList', 'RubyListItem'], []],
  ['Tree', ['RubyTree'], []],
  ['Virtual list', ['RubyVirtualList', 'RubyVirtualItem'], []],
@@ -107,7 +107,7 @@ module.exports = [
  ['Scroll area', ['RubyScrollArea'], []],
  ['Scroll fade', ['RubyScrollFade'], [], '<div class="scroller" rubyScrollFade="y">…</div>'],
  ['Aspect frame', ['RubyAspectFrame'], []],
- ['Section', ['RubySection'], []],
+ ['Section', ['RubySection', 'RubyProse'], []],
  ['Lazy', ['RubyLazy'], [], '<ng-container *rubyLazy>…</ng-container>'],
  ['Split pane', ['RubySplitPane'], []],
  ['Shape clip', ['RubyShapeClip'], [], '<figure rubyShape rubyLayer="1"><img rubyShapeClip src="…" alt="…" /></figure>'],
@@ -188,7 +188,7 @@ module.exports = [
  ['Footer', ['RubySiteFooter'], []],
 ]],
 ['Charts', [
- ['Chart frame', ['RubyChartFrame'], []],
+ ['Chart frame', ['RubyChartFrame', 'RubyChartTip', 'RubyChartLegend'], []],
  ['Line chart', ['RubyLineChart'], []],
  ['Area chart', ['RubyAreaChart'], []],
  ['Bar chart', ['RubyBarChart'], []],

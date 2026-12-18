@@ -26,6 +26,8 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 ```ts
 import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 // imports: [RubySplitPane]
+
+split = 50;
 ```
 
 ```html
@@ -40,7 +42,7 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
+| `ruby-split-pane` | `collapsible: boolean = false`<br>`[(collapsed)]: boolean = false`<br>`[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
 <!-- api:end -->
 
 ## Options
@@ -49,6 +51,8 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 |---|---|---|
 | `[(size)]` | `50` | The start pane's share in percent. Two-way |
 | `orientation` | `horizontal` | `horizontal` puts the panes side by side; `vertical` stacks them |
+| `collapsible` | `false` | Show a button on the divider to hide and restore the start pane |
+| `[(collapsed)]` | `false` | Hide the start pane when `collapsible` is enabled. Its expanded size stays in `size` |
 | `min` | `120` | The smallest either pane may get, in px, also while the container shrinks |
 | `snaps` | `[]` | Stops in percent. A release lands on the nearest one; arrow keys hop between them |
 | `ticks` | `end` | Edge that draws a tick per stop: `start` (top or left), `end` (bottom or right), `none` |
@@ -59,9 +63,18 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 ```ts
 import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 // imports: [RubyScrollArea]
+
+collapsed = false;
+outer = 30;
+inner = 50;
 ```
 
 ```html
+<ruby-split-pane collapsible [(collapsed)]="collapsed" [(size)]="split" style="height: 20rem">
+  <nav rubyStart>Files</nav>
+  <section rubyEnd>Editor</section>
+</ruby-split-pane>
+
 <!-- Nested: a navigation column, and a vertical split on the right -->
 <ruby-split-pane [(size)]="outer" [min]="96">
   <div rubyStart>…tree…</div>
@@ -87,6 +100,7 @@ import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 
 ## Accessibility and motion
 
+- Tab to the collapse button and press Enter or Space. Focus stays on the button, so pressing it again restores the pane. While collapsed, the pane and divider leave the tab order.
 - The divider is a focusable `role="separator"` with `aria-valuenow` (percent), `aria-valuemin` 0,
   `aria-valuemax` 100 and the perpendicular `aria-orientation`. Give it a real `aria-label` when the
   panes have a meaning, such as `Resize sidebar`.

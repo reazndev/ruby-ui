@@ -36,3 +36,27 @@ At 390px in dark mode I exercised table sorting, toggled series in the line, are
 ## Coverage limits
 
 The unfinished checks outside the 41 routes include the remaining browser and preference matrices, toast stacking, chart gestures, effect variants, fuzzing, motion blur, zoom and fractional DPR. I had no physical phone or hardware GPU for iOS input zoom, long press or living ASCII cost.
+
+## Shell, motion and packaging
+
+The production main script measured 1,033,454 bytes before compression and
+353,753 bytes with local gzip. The earlier measurement in #136 was 1,454,704
+bytes raw. The deployed site's response included `content-encoding: gzip`.
+That header check used the live version, while the size check used this branch.
+
+On a 390px viewport I typed `/zzzz` on the button page. At Instant and Calm the
+search field held all four letters. Escape returned focus to the drawer trigger.
+Both themes showed a not-found message on an unknown route and the catalog link
+returned to the home page.
+
+To reproduce the popover measurement, open the site color form on the colors
+page at 1280 × 900. Enter an invalid address and record the popover's bottom edge
+for 48 frames starting at submit. At Calm it moved from 810 to 815.34 CSS pixels
+as the message grew. With the edge pinned, the range was 809.984 to 810.001 at
+Calm and 809.985 to 810 at Instant. The browser check used a local page. A
+separate mock verified the Turnstile action, token gating, POST and reset.
+
+The 240px profile hover card aligned the name and join date at x = 532 in both
+themes. In the split pane, keyboard collapse and restore returned the start pane
+to its original 257.59px width. The two scroll thumbs moved independently.
+The right sidebar travelled 224px and restored focus on reopening.

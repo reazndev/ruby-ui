@@ -5,12 +5,15 @@ import {
   ViewEncapsulation,
   afterNextRender,
   computed,
+  booleanAttribute,
   inject,
   input,
   model,
   numberAttribute,
   signal,
 } from '@angular/core';
+import { RubyIconButton } from '../actions/button';
+import { rubyPanelLeftClose, rubyPanelLeftOpen, rubyPanelTopClose, rubyPanelTopOpen } from '../icons';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RubyShape } from '../foundations/shape';
 import { injectRubyLabels } from '../services/labels';
@@ -47,51 +50,67 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
  */
 @Component({
   selector: 'ruby-split-pane',
-  imports: [RubyShape, RubySlidingNumber],
+  imports: [RubyShape, RubySlidingNumber, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ruby-split',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-dragging]': 'dragging() ? "" : null',
+    '[attr.data-collapsed]': 'closed() ? "" : null',
     '[attr.data-keyed]': 'keyed() ? "" : null',
     '[style.--split]': 'size()',
     '[style.--split-min]': 'min() + "px"',
   },
   template: `
     <ng-content select="[rubyStart]" />
-    <div
-      class="ruby-split-handle"
-      role="separator"
-      tabindex="0"
-      [attr.aria-label]="label()"
-      [attr.aria-orientation]="horizontal() ? 'vertical' : 'horizontal'"
-      [attr.aria-valuenow]="rounded()"
-      [attr.aria-valuemin]="0"
-      [attr.aria-valuemax]="100"
-      [style.--grip-at]="gripAt()"
-      (pointerdown)="grab($event)"
-      (pointermove)="move($event)"
-      (pointerup)="release($event)"
-      (pointercancel)="release($event)"
-      (lostpointercapture)="dragging.set(false)"
-      (dblclick)="reset()"
-      (keydown)="key($event)"
-      (focus)="$any($event.target).matches(':focus-visible') && gripAt.set('50%')"
-      (blur)="keyed.set(false)"
-    >
-      <span class="ruby-split-grip" rubyShape data-layer="-1">
-        <span class="ruby-split-readout" aria-hidden="true">
-          <ruby-sliding-number
-            centered
-            [value]="rounded()"
-            [format]="percent"
-            [announce]="false" />
+    <div class="ruby-split-bar">
+      <div
+        class="ruby-split-handle"
+        role="separator"
+        [attr.inert]="closed() ? '' : null"
+        tabindex="0"
+        [attr.aria-label]="label()"
+        [attr.aria-orientation]="horizontal() ? 'vertical' : 'horizontal'"
+        [attr.aria-valuenow]="rounded()"
+        [attr.aria-valuemin]="0"
+        [attr.aria-valuemax]="100"
+        [style.--grip-at]="gripAt()"
+        (pointerdown)="grab($event)"
+        (pointermove)="move($event)"
+        (pointerup)="release($event)"
+        (pointercancel)="release($event)"
+        (lostpointercapture)="dragging.set(false)"
+        (dblclick)="reset()"
+        (keydown)="key($event)"
+        (focus)="$any($event.target).matches(':focus-visible') && gripAt.set('50%')"
+        (blur)="keyed.set(false)"
+      >
+        <span class="ruby-split-grip" rubyShape data-layer="-1">
+          <span class="ruby-split-readout" aria-hidden="true">
+            <ruby-sliding-number
+              centered
+              [value]="rounded()"
+              [format]="percent"
+              [announce]="false" />
+          </span>
         </span>
-      </span>
+      </div>
+      @if (collapsible()) {
+        <button
+          class="ruby-split-toggle"
+          rubyIconButton
+          size="sm"
+          variant="secondary"
+          round
+          [icon]="toggleIcon()"
+          [aria-label]="closed() ? t.restorePane : t.collapsePane"
+          [attr.aria-expanded]="!closed()"
+          (click)="toggle()"></button>
+      }
     </div>
     <ng-content select="[rubyEnd]" />
-    @if (snaps().length && ticks() !== 'none') {
+    @if (!closed() && snaps().length && ticks() !== 'none') {
       <div class="ruby-split-ticks" [attr.data-edge]="ticks()" aria-hidden="true">
         @for (stop of snaps(); track stop) {
           <i [style.--at]="stop" [attr.data-on]="stop === landing() ? '' : null"></i>
@@ -102,7 +121,15 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
   styleUrl: './split-pane.scss',
 })
 export class RubySplitPane {
-  private readonly t = injectRubyLabels();
+  protected readonly t = injectRubyLabels();
+  /** Show the button that hides and restores the start pane. */
+  readonly collapsible = input(false, { transform: booleanAttribute });
+  /** Hiding the pane preserves its last expanded size. */
+  readonly collapsed = model(false);
+  protected readonly closed = computed(() => this.collapsible() && this.collapsed());
+  protected readonly toggleIcon = computed(() => this.horizontal()
+    ? this.closed() ? rubyPanelLeftOpen : rubyPanelLeftClose
+    : this.closed() ? rubyPanelTopOpen : rubyPanelTopClose);
   /** The start pane's share of the space, in percent. */
   readonly size = model(50);
   readonly orientation = input<RubySplitPaneOrientation>('horizontal');
@@ -140,7 +167,13 @@ export class RubySplitPane {
     afterNextRender(() => (this.initial = this.size()));
   }
 
+  protected toggle(): void {
+    this.keyed.set(false);
+    this.collapsed.set(!this.closed());
+  }
+
   reset(): void {
+    if (this.closed()) this.collapsed.set(false);
     this.keyed.set(false);
     this.size.set(this.initial);
   }
@@ -180,7 +213,9 @@ export class RubySplitPane {
     const area = this.host.getBoundingClientRect();
     const span = h ? area.width - handle.width : area.height - handle.height;
     const offset = centre - (h ? area.left + handle.width / 2 : area.top + handle.height / 2);
-    return (offset / span) * 100;
+    if (span <= 0) return this.size();
+    const share = (offset / span) * 100;
+    return h && this.host.matches(':dir(rtl)') ? 100 - share : share;
   }
 
   protected release(event: PointerEvent): void {
@@ -203,8 +238,9 @@ export class RubySplitPane {
   private keyTarget(event: KeyboardEvent): number | undefined {
     const stops = this.sortedSnaps();
     const now = this.size();
-    const back = this.horizontal() ? 'ArrowLeft' : 'ArrowUp';
-    const fwd = this.horizontal() ? 'ArrowRight' : 'ArrowDown';
+    const rtl = this.horizontal() && this.host.matches(':dir(rtl)');
+    const back = this.horizontal() ? (rtl ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
+    const fwd = this.horizontal() ? (rtl ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown';
     if (event.key === 'Enter') return this.initial;
     if (stops.length) {
       if (event.key === back) return [...stops].reverse().find((s) => s < now - 0.5) ?? stops[0];
@@ -223,7 +259,7 @@ export class RubySplitPane {
 
   /** Keeps both panes at least `min` pixels. */
   private clamp(pct: number): number {
-    const handle = this.host.querySelector<HTMLElement>(':scope > .ruby-split-handle');
+    const handle = this.host.querySelector<HTMLElement>(':scope > .ruby-split-bar > .ruby-split-handle');
     const area = this.horizontal() ? this.host.clientWidth - (handle?.offsetWidth ?? 0) : this.host.clientHeight - (handle?.offsetHeight ?? 0);
     const floor = area > 0 ? Math.min(50, (this.min() / area) * 100) : 0;
     return Math.min(100 - floor, Math.max(floor, pct));

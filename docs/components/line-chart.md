@@ -51,7 +51,7 @@ requests = [120, 180, 150, 210, 190];
 
 ## Options
 
-Each series needs a unique `name` because the legend tracks visibility by name. Use `legend="none"` to hide it. Supply `tickFormat` and `tipFormat` functions to format axis and tooltip numbers separately. For a custom tooltip, import `RubyChartTip` from `@reazndev/ruby-ui/charts` and project `<ng-template rubyChartTip let-tip>{{ tip.title }}</ng-template>`. The context includes `tip.rows`.
+Each series needs a unique `name` because the legend tracks visibility by name. Use `legend="none"` to hide it. Supply `tickFormat` and `tipFormat` functions to format axis and tooltip numbers separately. For a custom tooltip, import `RubyChartTip` from `@reazndev/ruby-ui/charts` and project `<ng-template rubyChartTip let-tip>{{ tip.title }}</ng-template>`. The context includes `tip.rows`. See [legend and tooltip templates](chart-frame.md#customize-legend-labels-and-tooltip-content) for both examples.
 
 - `labels` (required): `string | number | Date` values. Dates make a time axis, spaced by time and
   morphing when the range changes. Strings and numbers are evenly spaced categories.

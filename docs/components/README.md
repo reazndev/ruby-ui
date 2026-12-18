@@ -206,7 +206,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 |---|---|---|
 | [Tabs (joined, pill)](tabs.md) | `ruby-tabs`, `ruby-tab-list`, `[rubyTab]`, `[rubyTabPanel]` | Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them |
 | [Navigation menu](navigation-menu.md) | `ruby-nav-menu`, `ruby-nav-item`, `ng-template[rubyNavContent]`, `[rubyNavLink]`, `[rubyNavScope]` | Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links |
-| [Sidebar](sidebar.md) | `ruby-sidebar`, `ruby-sidebar-section`, `a[rubySidebarItem], button[rubySidebarItem]`, `[rubySidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
+| [Sidebar](sidebar.md) | `ruby-sidebar`, `ruby-sidebar-section`, `a[rubySidebarItem], button[rubySidebarItem]`, `button[rubySidebarItemAction]`, `[rubySidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
 | [Breadcrumbs](breadcrumbs.md) | `ruby-breadcrumbs` | The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies |
 | [Pagination](pagination.md) | `ruby-pagination` | Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data |
 | [Stepper](stepper.md) | `ruby-stepper`, `ruby-step` | Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps |
@@ -218,7 +218,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | Component | Selector | Use it for |
 |---|---|---|
 | [Collapsible](collapsible.md) | `[rubyCollapsible], ruby-collapsible`, `[rubyCollapsibleTrigger]`, `ruby-collapsible-content, [rubyCollapsibleContent]` | One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced" |
-| [Accordion](accordion.md) | `ruby-accordion`, `ruby-accordion-item` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
+| [Accordion](accordion.md) | `ruby-accordion`, `ruby-accordion-item`, `ng-template[rubyAccordionTitle]`, `ng-template[rubyAccordionBody]` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
 | [List](list.md) | `ruby-list`, `[rubyListItem], ruby-list-item` | A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection |
 | [Tree](tree.md) | `ruby-tree` | Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters |
 | [Virtual list](virtual-list.md) | `ruby-virtual-list`, `ng-template[rubyVirtualItem]` | A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results |
@@ -254,7 +254,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Scroll area](scroll-area.md) | `ruby-scroll-area` | A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls |
 | [Scroll fade](scroll-fade.md) | `[rubyScrollFade]` | A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area |
 | [Aspect frame](aspect-frame.md) | `ruby-aspect-frame` | A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video |
-| [Section](section.md) | `ruby-section` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
+| [Section](section.md) | `ruby-section`, `[rubyProse]` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
 | [Lazy](lazy.md) | `[rubyLazy]` | A structural directive that builds content below the first screen after the page paints; reach for it on long pages that open slowly |
 | [Split pane](split-pane.md) | `ruby-split-pane` | Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors |
 | [Shape clip](shape-clip.md) | `[rubyShapeClip]` | A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media |
@@ -362,7 +362,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Chart frame](chart-frame.md) | `ruby-chart-frame` | The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself |
+| [Chart frame](chart-frame.md) | `ruby-chart-frame`, `ng-template[rubyChartTip]`, `ng-template[rubyChartLegend]` | The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself |
 | [Line chart](line-chart.md) | `ruby-line-chart` | A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat |
 | [Area chart](area-chart.md) | `ruby-area-chart` | An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more |
 | [Bar chart](bar-chart.md) | `ruby-bar-chart` | A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time |

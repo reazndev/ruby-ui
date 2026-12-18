@@ -220,6 +220,8 @@ interface RubyLabels {
   sliderMaximum: string;
   tagRemoved: (tag: string) => string;
   resizePanes: string;
+  collapsePane: string;
+  restorePane: string;
 
   // Stat
   goal: string;

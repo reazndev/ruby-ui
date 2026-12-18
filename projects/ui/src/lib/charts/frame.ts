@@ -66,9 +66,13 @@ const TIP_GAP = 14;
             (click)="chart.toggle(item.name)"
           >
             <span class="ruby-chart-key" [attr.data-key]="chart.key" [style.--c]="color(item.slot)"></span>
-            <span class="ruby-chart-legend-name">{{ item.name }}</span>
-            @if (item.value) {
-              <span class="ruby-chart-legend-value">{{ item.value }}</span>
+            @if (chart.legendTemplate(); as legend) {
+              <ng-container [ngTemplateOutlet]="legend.template" [ngTemplateOutletContext]="{ $implicit: item }" />
+            } @else {
+              <span class="ruby-chart-legend-name">{{ item.name }}</span>
+              @if (item.value) {
+                <span class="ruby-chart-legend-value">{{ item.value }}</span>
+              }
             }
           </button>
         }

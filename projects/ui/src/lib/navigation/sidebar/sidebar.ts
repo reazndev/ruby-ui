@@ -47,6 +47,7 @@ import { RubyScrollRoot } from '../../services/scroll-root';
 import { RubyScrollFade } from '../../layout/scroll-fade';
 import { sidebarSearch } from './sidebar-search';
 import { injectRubyLabels } from '../../services/labels';
+import { RubyHotkeys } from '../../overlays/hotkeys';
 import { RubyTooltipTrigger } from '../../overlays/tooltip';
 import { injectTooltipTriggerState } from 'ng-primitives/tooltip';
 
@@ -55,7 +56,7 @@ import { injectTooltipTriggerState } from 'ng-primitives/tooltip';
   selector: 'ruby-sidebar-section',
   imports: [NgpCollapsibleTrigger, RubyCollapsibleContent, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideCollapsibleState()],
+  providers: [provideCollapsibleState({ inherit: false })],
   template: `
     @if (label()) {
       <button class="ruby-side-heading" ngpCollapsibleTrigger>
@@ -66,6 +67,7 @@ import { injectTooltipTriggerState } from 'ng-primitives/tooltip';
   `,
   host: {
     class: 'ruby-side-section',
+    '[attr.data-nested]': 'parent ? "" : null',
     '[attr.data-filtered]': 'filtered() ? "" : null',
   },
 })
@@ -74,6 +76,12 @@ export class RubySidebarSection {
   /** Open by default; two-way bindable. */
   readonly open = model(true);
   protected readonly chevron = rubyChevronDown;
+  protected readonly parent = inject(RubySidebarSection, { skipSelf: true, optional: true });
+
+  /** @internal A collapsed ancestor also takes its descendants out of keyboard navigation. */
+  visible(): boolean {
+    return this.expanded() && (this.parent?.visible() ?? true);
+  }
   private readonly sidebar = inject(RubySidebar);
   private readonly items = contentChildren(RubySidebarItem, { descendants: true });
   protected readonly filtered = computed(() => !!this.sidebar.search() && !this.items().some((item) => !item.filtered()));
@@ -137,7 +145,7 @@ export class RubySidebarItem {
   });
   /** @internal */
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
-    disabled: computed(() => this.filtered() || this.section?.expanded() === false),
+    disabled: computed(() => this.filtered() || this.section?.visible() === false),
   });
 
   constructor() {
@@ -148,20 +156,31 @@ export class RubySidebarItem {
   }
 }
 
+/** A separate button beside a destination, so the two controls never nest. */
+@Directive({
+  selector: 'button[rubySidebarItemAction]',
+  host: { class: 'ruby-side-item-action' },
+})
+export class RubySidebarItemAction {}
+
 /** Bubbles from a `rubySidebarTrigger` up to its sidebar. */
 const OPEN_EVENT = 'ruby-sidebar-open';
 
 /**
- * Opens the sidebar's drawer on phones. Put it anywhere in the main content, usually in a top bar;
- * it hides itself whenever the sidebar is not in drawer mode.
+ * Opens the phone drawer or restores a hidden desktop sidebar from the main panel.
  *
  *   <button rubyIconButton rubySidebarTrigger [icon]="rubyMenu" aria-label="Open navigation"></button>
  */
 @Directive({
   selector: '[rubySidebarTrigger]',
-  host: { class: 'ruby-side-trigger', 'aria-haspopup': 'dialog', '(click)': 'open($event)' },
+  host: {
+    class: 'ruby-side-trigger',
+    '[attr.aria-haspopup]': 'sidebar?.offscreen() ? null : "dialog"',
+    '(click)': 'open($event)',
+  },
 })
 export class RubySidebarTrigger {
+  protected readonly sidebar = inject(RubySidebar, { optional: true });
   private readonly el: HTMLElement = inject(ElementRef).nativeElement;
 
   // An event, not DI: the trigger is usually projected through other components, so the sidebar
@@ -256,8 +275,10 @@ export type RubySidebarScroll = 'panel' | 'page';
         class="ruby-side"
         rubyShape
         [style.translate]="swipe() ? swipe()!.x * swipe()!.sign + 'px 0' : null"
+        (click)="picked($event)"
         (pointerdown)="press($event)"
         (transitionstart)="blurDrawer($event)"
+        [inert]="offscreen()"
         [attr.role]="drawerOpen() ? 'dialog' : null"
         [attr.aria-modal]="drawerOpen() ? 'true' : null"
         [attr.aria-label]="drawerOpen() ? label() : null"
@@ -297,7 +318,6 @@ export type RubySidebarScroll = 'panel' | 'page';
           (rubyHoverZoneChange)="hot.set($event)"
           (scroll)="zone.set(null)"
           (keydown)="zone.set(null)"
-          (click)="picked($event)"
         >
           <div class="ruby-side-track">
             <span class="ruby-side-hover" rubyShape [rubyIndicator]="hoveredEl()"></span>
@@ -324,6 +344,9 @@ export type RubySidebarScroll = 'panel' | 'page';
   host: {
     class: 'ruby-sidebar',
     '[attr.data-collapsed]': 'rail() ? "" : null',
+    '[attr.data-side]': 'side()',
+    '[attr.data-offscreen]': 'offscreen() ? "" : null',
+    '[attr.data-slide]': 'collapseMode() === "offscreen" && !narrow() ? "" : null',
     '[attr.data-mobile]': 'narrow() ? mobile() : null',
     '[attr.data-open]': 'drawerOpen() ? "" : null',
     '[attr.data-swiping]': 'swipe() ? "" : null',
@@ -336,6 +359,12 @@ export class RubySidebar {
   /** @internal */
   readonly focusGroup: ReturnType<typeof injectRovingFocusGroupState> = injectRovingFocusGroupState();
   readonly collapsed = model(false);
+  readonly side = input<'start' | 'end' | 'left' | 'right'>('start');
+  readonly collapseMode = input<'rail' | 'offscreen'>('rail');
+  /** Local storage key for the desktop collapse preference. Empty disables persistence. */
+  readonly persist = input('');
+  /** Keyboard shortcut to toggle the sidebar, such as `mod+b`. Empty disables it. */
+  readonly shortcut = input('');
   /** Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty. */
   readonly collapsible = input(true, { transform: booleanAttribute });
   readonly label = input(this.labels.sidebar);
@@ -365,7 +394,10 @@ export class RubySidebar {
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   /** @internal */
-  readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
+  readonly rail = computed(() => this.forcedRail() || (this.desktopCollapsed() && this.collapseMode() === 'rail'));
+  private readonly desktopCollapsed = computed(() => !this.narrow() && this.collapsible() && this.collapsed());
+  /** @internal */
+  readonly offscreen = computed(() => this.desktopCollapsed() && this.collapseMode() === 'offscreen');
   private readonly visibleItems = computed(() => this.items().filter((item) => !item.focusItem.disabled()));
   protected readonly hot = signal<HTMLElement | null>(null);
   protected readonly hoveredEl = computed(() => {
@@ -405,6 +437,49 @@ export class RubySidebar {
     // sidebar nested in another one's panel, such as a demo, scrolls only its own content.
     const scrollRoot = inject(RubyScrollRoot);
     const host: HTMLElement = inject(ElementRef).nativeElement;
+    // A disappearing control hands focus to its counterpart after the new layout renders.
+    effect(() => {
+      const hidden = this.offscreen();
+      const active = host.ownerDocument.activeElement;
+      if (!active || !host.contains(active)) return;
+      const aside = this.aside().nativeElement;
+      if (hidden ? !aside.contains(active) : !active.matches('.ruby-side-trigger')) return;
+      afterNextRender(() => {
+        const selector = hidden ? '.ruby-side-trigger' : '.ruby-side-toggle';
+        host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+      }, { injector: this.injector });
+    });
+    const hotkeys = inject(RubyHotkeys);
+    effect((onCleanup) => {
+      const shortcut = this.shortcut();
+      if (!shortcut || this.forcedRail() || (!this.drawer() && !this.collapsible())) return;
+      onCleanup(hotkeys.bind(shortcut, (event) => {
+        if (event.repeat) return;
+        if (this.drawer()) this.setOpen(!this.open());
+        else this.collapsed.update((value) => !value);
+      }, { inInputs: false, label: this.label() }));
+    });
+    let restoredKey = '';
+    effect(() => {
+      const key = this.persist();
+      const previous = restoredKey;
+      restoredKey = key;
+      if (!key) return;
+      const collapsed = this.collapsed();
+      try {
+        const storage = host.ownerDocument.defaultView?.localStorage;
+        if (key !== previous) {
+          const stored = storage?.getItem(key);
+          if (stored === 'true' || stored === 'false') {
+            this.collapsed.set(stored === 'true');
+            return;
+          }
+        }
+        storage?.setItem(key, String(collapsed));
+      } catch {
+        // A blocked storage origin still supports an in-memory preference.
+      }
+    });
     effect((onCleanup) => {
       if (!this.panelScroll() || host.parentElement?.closest('.ruby-side-scroll')) return;
       const panel = this.scroller().nativeElement;
@@ -476,7 +551,8 @@ export class RubySidebar {
     const win = aside.ownerDocument.defaultView;
     if (!win) return;
     const width = aside.offsetWidth || 1;
-    const sign = aside.matches(':dir(rtl)') ? -1 : 1;
+    const rtl = aside.matches(':dir(rtl)');
+    const sign = this.side() === 'right' || this.side() === (rtl ? 'start' : 'end') ? -1 : 1;
     const { pointerId, clientX: x0, clientY: y0 } = down;
     let samples: (readonly [number, number])[] = [[down.timeStamp, x0]];
 
@@ -517,6 +593,11 @@ export class RubySidebar {
   }
 
   protected openFrom(event: Event): void {
+    if (this.offscreen()) {
+      event.stopPropagation();
+      this.collapsed.set(false);
+      return;
+    }
     if (!this.drawer()) return;
     // A sidebar nested in another one's main panel opens alone.
     event.stopPropagation();
@@ -527,8 +608,18 @@ export class RubySidebar {
 
   /** Picking a destination in the drawer closes it. */
   protected picked(event: Event): void {
-    if (this.drawerOpen() && (event.target as Element).closest('.ruby-side-item')) this.setOpen(false);
+    if (!this.drawerOpen()) return;
+    const target = event.target as Element;
+    if (target.closest('.ruby-side-item')) {
+      this.setOpen(false);
+      return;
+    }
+    // Angular can project an ng-container into a slot, leaving no slot attribute in the DOM.
+    const action = target.closest('a, button, [role="button"], [role="link"]');
+    if (action && !action.closest('.ruby-side-nav, .ruby-side-top, [aria-haspopup], [aria-pressed], [rubySearchClear], ruby-field')) {
+      this.setOpen(false);
+    }
   }
 }
 
-export const RubySidebarImports = [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarTrigger] as const;
+export const RubySidebarImports = [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarItemAction, RubySidebarTrigger] as const;

@@ -64,7 +64,7 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 
 ## Options
 
-Supply a `rubyVirtualItem` template whenever the list has items. Inside a flex layout, let the list shrink with `min-width: 0`.
+Supply a `rubyVirtualItem` template whenever the list has items. Its root element stretches across the row, including when you use a CSS grid. Inside a flex layout, let the list shrink with `min-width: 0`.
 
 | Look | Looks like | Use it for |
 |---|---|---|

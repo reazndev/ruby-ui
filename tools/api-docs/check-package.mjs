@@ -25,6 +25,7 @@ try {
   assert.equal(pkg.version, JSON.parse(read('projects/ui/package.json')).version);
   assert.equal(pkg.license, 'MIT');
   const installed = path.join(app, 'node_modules/@reazndev/ruby-ui');
+  assert.ok(!fs.readdirSync(path.join(installed, 'fesm2022')).some((file) => file.endsWith('.map')), 'Unexpected source maps');
   for (const [key, source] of Object.entries(JSON.parse(read('projects/ui/package.json')).exports)) {
     const entry = pkg.exports[key];
     const files = source.endsWith('.ts') ? [entry?.types, entry?.default] : [entry];

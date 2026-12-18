@@ -19,8 +19,8 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 ---
 name: Accordion
 group: Disclosure and lists
-classes: [RubyAccordion, RubyAccordionItem, RubyAccordionTitle]
-selectors: [ruby-accordion, ruby-accordion-item, ng-template[rubyAccordionTitle]]
+classes: [RubyAccordion, RubyAccordionItem, RubyAccordionTitle, RubyAccordionBody]
+selectors: [ruby-accordion, ruby-accordion-item, ng-template[rubyAccordionTitle], ng-template[rubyAccordionBody]]
 showcase: /accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
 layer: −1 (stack items), −1 well with a sunken open card (tray)
@@ -83,7 +83,9 @@ readonly rubyLock = rubyLock;
 | Selector | Inputs, models, outputs |
 |---|---|
 | `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>`(valueChange): T \| T[] \| null` |
-| `ruby-accordion-item` (RubyAccordionItem) | `title: string = ''`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
+| `ruby-accordion-item` (RubyAccordionItem) | `title: string = ''`<br>`keepMounted: boolean = true`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
+| `ng-template[rubyAccordionTitle]` (RubyAccordionTitle) | – |
+| `ng-template[rubyAccordionBody]` (RubyAccordionBody) | – |
 <!-- api:end -->
 
 ## Options
@@ -104,6 +106,25 @@ For a richer heading, project `<ng-template rubyAccordionTitle>Billing</ng-templ
   icons both give the same result.
 
 ## Patterns
+
+### Mount expensive content only while open
+
+`RubyAccordionImports` includes both templates. Leave `keepMounted` at its default of `true` to preserve local form state and let browser search find text inside a closed item. In browsers that support `hidden="until-found"`, a match opens the item. Set `[keepMounted]="false"` to create the body on open and destroy it after the closing animation. This applies only to a `rubyAccordionBody` template. Angular creates ordinary projected content with its parent.
+
+```html
+<ruby-accordion>
+  <ruby-accordion-item value="billing" [keepMounted]="false">
+    <ng-template rubyAccordionTitle>Billing ({{ invoices().length }})</ng-template>
+    <ng-template rubyAccordionBody>
+      @for (invoice of invoices(); track invoice.id) {
+        <p>{{ invoice.name }}</p>
+      }
+    </ng-template>
+  </ruby-accordion-item>
+</ruby-accordion>
+```
+
+### Headings and groups
 
 ```html
 <!-- Single open, the first item open by default -->
@@ -153,7 +174,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The `title` input is required. Body content is projected, so it is not a title.
+- Give each item either a `title` or a `rubyAccordionTitle` template. A template takes precedence.
 - Don't set `margin-top`, `height` or `opacity` on items or bodies yourself; the animation writes
   those per frame and clears them when it settles.
 - `value` is the item's `value`, not its index. Use stable ids so `[(value)]` survives a reorder.
@@ -4114,8 +4135,8 @@ export class Example {
 ---
 name: Chart frame
 group: Charts
-classes: [RubyChartFrame, RubyChartTip]
-selectors: [ruby-chart-frame, ng-template[rubyChartTip]]
+classes: [RubyChartFrame, RubyChartTip, RubyChartLegend]
+selectors: [ruby-chart-frame, ng-template[rubyChartTip], ng-template[rubyChartLegend]]
 showcase: /chart-states
 summary: The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
 layer: none
@@ -4174,7 +4195,9 @@ readonly rubyRefreshCw = rubyRefreshCw;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-chart-frame` | – |
+| `ruby-chart-frame` (RubyChartFrame) | – |
+| `ng-template[rubyChartTip]` (RubyChartTip) | – |
+| `ng-template[rubyChartLegend]` (RubyChartLegend) | – |
 <!-- api:end -->
 
 ## Options
@@ -4192,6 +4215,31 @@ Parts the frame always provides: the legend (two or more series, not in `mini`),
 crosshair or band, and the keyboard focus.
 
 ## Patterns
+
+### Customize legend labels and tooltip content
+
+The chart keeps the color key, keyboard behavior and pressed state of each legend button. Use `rubyChartLegend` for the label inside that button. The template receives `name`, `slot`, `hidden` and an optional formatted `value`. Keep nested controls out of the button. A tooltip template receives `title` and `rows` with a name, formatted value and palette slot for each series.
+
+```ts
+import { RubyChartLegend, RubyChartTip, RubyLineChart } from '@reazndev/ruby-ui/charts';
+// imports: [RubyLineChart, RubyChartLegend, RubyChartTip]
+```
+
+```html
+<ruby-line-chart [labels]="days" [series]="series()" aria-label="Requests per day">
+  <ng-template rubyChartLegend let-item>
+    {{ item.name }} {{ item.hidden ? '(hidden)' : '' }}
+  </ng-template>
+  <ng-template rubyChartTip let-tip>
+    <strong>{{ tip.title }}</strong>
+    @for (row of tip.rows; track row.name) {
+      <div>{{ row.name }} {{ row.value }}</div>
+    }
+  </ng-template>
+</ruby-line-chart>
+```
+
+### Chart states
 
 Additional imports for these examples
 
@@ -10749,8 +10797,8 @@ ruby-hover-card
     div
       p
       p
-  p
-    ruby-icon
+      p
+        ruby-icon
 ruby-hover-card
   div
   p
@@ -10914,15 +10962,15 @@ export class Example {
     [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
 
 <ng-template #profile>
-  <ruby-hover-card>
+  <ruby-hover-card class="profile">
     <div class="who">
       <span class="avatar big">{{ reviewer.initials }}</span>
       <div>
         <p class="title">{{ reviewer.name }}</p>
         <p class="muted">Design engineer</p>
+        <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
       </div>
     </div>
-    <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
   </ruby-hover-card>
 </ng-template>
 
@@ -13885,7 +13933,7 @@ requests = [120, 180, 150, 210, 190];
 
 ## Options
 
-Each series needs a unique `name` because the legend tracks visibility by name. Use `legend="none"` to hide it. Supply `tickFormat` and `tipFormat` functions to format axis and tooltip numbers separately. For a custom tooltip, import `RubyChartTip` from `@reazndev/ruby-ui/charts` and project `<ng-template rubyChartTip let-tip>{{ tip.title }}</ng-template>`. The context includes `tip.rows`.
+Each series needs a unique `name` because the legend tracks visibility by name. Use `legend="none"` to hide it. Supply `tickFormat` and `tipFormat` functions to format axis and tooltip numbers separately. For a custom tooltip, import `RubyChartTip` from `@reazndev/ruby-ui/charts` and project `<ng-template rubyChartTip let-tip>{{ tip.title }}</ng-template>`. The context includes `tip.rows`. See [legend and tooltip templates](chart-frame.md#customize-legend-labels-and-tooltip-content) for both examples.
 
 - `labels` (required): `string | number | Date` values. Dates make a time axis, spaced by time and
   morphing when the range changes. Strings and numbers are evenly spaced categories.
@@ -18371,6 +18419,8 @@ readonly page = signal(1);
 
 ## Patterns
 
+For server paging, pass `sortMode="server"` to the table. Fetch the requested page on `pageChange`, and start at page one when `sortChange` emits. The [table example](table.md#server-paging) shows both bindings and how to keep selections across pages.
+
 ```html
 <!-- A table pager: count from the data, five slots on a small screen -->
 <ruby-pagination [(page)]="page" [pageCount]="pageCount()" [size]="5" label="Results pages" />
@@ -19251,7 +19301,7 @@ import { RubyProgress } from '@reazndev/ruby-ui/display';
 
 ## Options
 
-Use `valueLabel` to describe the value to screen readers. It receives the current value, maximum and minimum in that order.
+Use `valueLabel` to describe the value to screen readers. It receives the clamped value, maximum and minimum in that order. For example, bind `[valueLabel]="fileCount"` and define `fileCount = (n: number, max: number) => n + ' of ' + max + ' files'`. The primitive omits `aria-valuetext` when the value is indeterminate.
 
 | Variant | Looks like | Use it for |
 |---|---|---|
@@ -21150,6 +21200,8 @@ A native scroll container with an overlay thumb, an edge fade and a focusable vi
 ```ts
 import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 // imports: [RubyScrollArea]
+
+readonly rows = Array.from({ length: 50 }, (_, id) => ({ id, title: `Entry ${id + 1}` }));
 ```
 
 ```html
@@ -21166,14 +21218,14 @@ import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-scroll-area` | `orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`edge: 'none' \| 'fade' \| 'blur' = 'fade'`<br>`focusable: boolean = true` |
+| `ruby-scroll-area` | `orientation: 'vertical' \| 'horizontal' \| 'both' = 'vertical'`<br>`edge: 'none' \| 'fade' \| 'blur' = 'fade'`<br>`focusable: boolean = true` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values, default | Meaning |
 |---|---|---|
-| `orientation` | `vertical` (default), `horizontal` | The axis that scrolls |
+| `orientation` | `vertical` (default), `horizontal`, `both` | Which directions the viewport can scroll |
 | `edge` | `fade` (default), `blur`, `none` | `fade`: content fades toward an edge with more to scroll. `blur`: the fade plus a progressive blur over that edge. `none`: content runs to the edge |
 | `focusable` | `true` (default) | The viewport is a tab stop. Set `false` when a listbox or grid already owns the arrow keys |
 
@@ -21182,6 +21234,8 @@ import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 ```ts
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports]
+
+readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).join('\n');
 ```
 
 ```html
@@ -21196,6 +21250,11 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
   <div class="chips">…chips…</div>
 </ruby-scroll-area>
 <!-- .chips { display: flex; gap: 6px; width: max-content; padding: 4px 2px 14px; } -->
+
+<!-- A wide log with one tab stop and a thumb for each overflowing axis -->
+<ruby-scroll-area orientation="both" style="height: 16rem" edge="none">
+  <pre style="width: max-content">{{ log }}</pre>
+</ruby-scroll-area>
 
 <!-- Listbox that moves its own focus: the area is no tab stop -->
 <ruby-scroll-area [focusable]="false">…options…</ruby-scroll-area>
@@ -21219,6 +21278,7 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
   appears while the pointer is over its track. It can be dragged.
 - The thumb fades in and widens on hover at the global speed. The idle timer is not motion and
   ignores the speed setting.
+- With `orientation="both"`, the wheel keeps its native direction. Use the arrow keys or drag either thumb.
 - On a horizontal area, a mouse wheel scrolls sideways until the end, then the page scrolls.
 
 ## Gotchas
@@ -21226,7 +21286,7 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 - Without a height the area never scrolls. It only grows to its content.
 - `focusable="false"` removes the keyboard path. Use it only when the owner of the keys moves focus
   and scroll itself.
-- `edge="blur"` adds two blur overlays over the edges.
+- `edge="blur"` adds two blur overlays per axis. Each fades away as you reach its edge.
 - Scrolling stops at the ends (`overscroll-behavior: contain`), so the page does not scroll from
   inside the area.
 - Split-pane panes do not scroll themselves. Wrap pane content in a scroll area.
@@ -21636,8 +21696,8 @@ export class Example {
 ---
 name: Section
 group: Layout and surfaces
-classes: [RubySection]
-selectors: [ruby-section]
+classes: [RubySection, RubyProse]
+selectors: [ruby-section, [rubyProse]]
 showcase: /section
 summary: A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel
 layer: none
@@ -21691,7 +21751,8 @@ import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
+| `ruby-section` (RubySection) | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
+| `[rubyProse]` (RubyProse) | – |
 <!-- api:end -->
 
 ## Options
@@ -21706,6 +21767,24 @@ import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
 CSS: `--sec-gap` is the space between heading and content.
 
 ## Patterns
+
+Use `rubyProse` for an article with headings, links and lists. The text column is at most
+68 characters wide. The directive styles HTML that already exists, including HTML rendered
+from a CMS. Render Markdown to HTML before binding it. Angular sanitizes the normal
+`[innerHTML]` binding.
+
+```ts
+import { RubyProse } from '@reazndev/ruby-ui/layout';
+// imports: [RubyProse]
+```
+
+```html
+<article rubyProse>
+  <h2>Getting started</h2>
+  <p>Follow the <a href="/installation">installation guide</a>.</p>
+  <ol><li>Add the stylesheet.</li><li>Import a component.</li></ol>
+</article>
+```
 
 ```ts
 import { RubyStack } from '@reazndev/ruby-ui/layout';
@@ -23110,8 +23189,8 @@ export class Example {}
 ---
 name: Sidebar
 group: Navigation
-classes: [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarTrigger]
-selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubySidebarItem], [rubySidebarTrigger]]
+classes: [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarItemAction, RubySidebarTrigger]
+selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubySidebarItem], button[rubySidebarItemAction], [rubySidebarTrigger]]
 showcase: /sidebar
 summary: App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell
 layer: "−1 (chrome), 0 (main panel), −2 (active item)"
@@ -23183,9 +23262,10 @@ readonly collapsed = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
+| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
 | `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>from primitive: label |
+| `button[rubySidebarItemAction]` (RubySidebarItemAction) | – |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
 <!-- api:end -->
 
@@ -23195,7 +23275,7 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 
 | `mobile` | Looks like on a phone | Use it for |
 |---|---|---|
-| `drawer` (default) | The sidebar leaves the screen and opens from the left in LTR and the right in RTL, opened by `rubySidebarTrigger` | Most apps |
+| `drawer` (default) | The sidebar leaves the screen and opens from the selected side, opened by `rubySidebarTrigger` | Most apps |
 | `rail` | The sidebar stays as its icon rail | Tools where icons alone are enough to find the place |
 
 | `scroll` | What scrolls | Use it for |
@@ -23205,8 +23285,8 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 
 The phone drawer always scrolls the page, so the address bar can still collapse.
 
-- `collapsed` (two-way): on wide screens, folds the sidebar to its icon rail. A toggle button is
-  built in.
+- `side` defaults to `start` (left in LTR, right in RTL). Use `end` for the other edge or `left` and `right` for a fixed edge. The phone drawer follows the same choice.
+- `collapsed` (two-way) folds the desktop sidebar to its icon rail by default. To slide the whole column away, set `collapseMode="offscreen"` and put a `rubySidebarTrigger` button inside `rubySidebarMain` or `rubySidebarBar` so people can bring it back.
 - `collapsible` (default true): set it to false to drop the toggle when the items have no icons, so
   the rail would be empty.
 - `label` (default `Sidebar`): names the navigation landmark, and the drawer dialog when it is open.
@@ -23219,6 +23299,30 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
   stays open. `open` (two-way, default true) folds it.
 
 ## Patterns
+
+Set `persist="workspace.sidebar"` to remember the desktop collapse preference in local storage.
+Use a separate key per workspace. The drawer always starts closed unless you bind `open`.
+
+Set `shortcut="mod+b"` to toggle the desktop sidebar or phone drawer with ⌘B on Apple devices
+and Ctrl+B elsewhere. The shortcut leaves text fields alone. Both options are off by default.
+
+### Nested destinations and row actions
+
+Nest a section to indent its links. A `label` adds a folding button. Omit it for a group that stays open.
+Put the link and `rubySidebarItemAction` button side by side inside a `div` so each has its own keyboard target.
+Actions hide in the icon rail, so keep the same command available on the destination page.
+
+```html
+<ruby-sidebar-section label="Workspace">
+  <div>
+    <a rubySidebarItem href="/projects" label="Projects"></a>
+    <button rubyButton rubySidebarItemAction variant="ghost">New</button>
+  </div>
+  <ruby-sidebar-section label="Pinned projects">
+    <a rubySidebarItem href="/projects/web" label="Web"></a>
+  </ruby-sidebar-section>
+</ruby-sidebar-section>
+```
 
 ### Bottom navigation
 
@@ -23398,7 +23502,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   There it shows in a tooltip to the right of the icon. The tooltip glides from item to item as the
   pointer moves down the rail.
 
-- The mobile drawer closes when someone picks a `rubySidebarItem`. For a custom action in `rubySidebarTop` or `rubySidebarFooter`, put `#sidebar` on `ruby-sidebar` and call `sidebar.setOpen(false)` from the action.
+- The mobile drawer closes when someone picks a `rubySidebarItem` or a link or action button in `rubySidebarTop` or `rubySidebarFooter`. Popup triggers, toggle buttons and field controls keep it open.
 
 ## Complete example
 
@@ -25155,6 +25259,8 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 ```ts
 import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 // imports: [RubySplitPane]
+
+split = 50;
 ```
 
 ```html
@@ -25169,7 +25275,7 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
+| `ruby-split-pane` | `collapsible: boolean = false`<br>`[(collapsed)]: boolean = false`<br>`[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
 <!-- api:end -->
 
 ## Options
@@ -25178,6 +25284,8 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 |---|---|---|
 | `[(size)]` | `50` | The start pane's share in percent. Two-way |
 | `orientation` | `horizontal` | `horizontal` puts the panes side by side; `vertical` stacks them |
+| `collapsible` | `false` | Show a button on the divider to hide and restore the start pane |
+| `[(collapsed)]` | `false` | Hide the start pane when `collapsible` is enabled. Its expanded size stays in `size` |
 | `min` | `120` | The smallest either pane may get, in px, also while the container shrinks |
 | `snaps` | `[]` | Stops in percent. A release lands on the nearest one; arrow keys hop between them |
 | `ticks` | `end` | Edge that draws a tick per stop: `start` (top or left), `end` (bottom or right), `none` |
@@ -25188,9 +25296,18 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 ```ts
 import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 // imports: [RubyScrollArea]
+
+collapsed = false;
+outer = 30;
+inner = 50;
 ```
 
 ```html
+<ruby-split-pane collapsible [(collapsed)]="collapsed" [(size)]="split" style="height: 20rem">
+  <nav rubyStart>Files</nav>
+  <section rubyEnd>Editor</section>
+</ruby-split-pane>
+
 <!-- Nested: a navigation column, and a vertical split on the right -->
 <ruby-split-pane [(size)]="outer" [min]="96">
   <div rubyStart>…tree…</div>
@@ -25216,6 +25333,7 @@ import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 
 ## Accessibility and motion
 
+- Tab to the collapse button and press Enter or Space. Focus stays on the button, so pressing it again restores the pane. While collapsed, the pane and divider leave the tab order.
 - The divider is a focusable `role="separator"` with `aria-valuenow` (percent), `aria-valuemin` 0,
   `aria-valuemax` 100 and the perpendicular `aria-orientation`. Give it a real `aria-label` when the
   panes have a meaning, such as `Resize sidebar`.
@@ -31650,7 +31768,7 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 
 ## Options
 
-Supply a `rubyVirtualItem` template whenever the list has items. Inside a flex layout, let the list shrink with `min-width: 0`.
+Supply a `rubyVirtualItem` template whenever the list has items. Its root element stretches across the row, including when you use a CSS grid. Inside a flex layout, let the list shrink with `min-width: 0`.
 
 | Look | Looks like | Use it for |
 |---|---|---|

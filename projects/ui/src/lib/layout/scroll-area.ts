@@ -5,16 +5,18 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   inject,
   input,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { RubyProgressiveBlur } from '../effects/progressive-blur';
 import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { listen } from '../foundations/dom';
-import { RubyScrollFade } from './scroll-fade';
+import { fadeGradient, scrollMetrics, RUBY_SCROLL_FADE } from './scroll-metrics';
 
 /**
  * - `none`: content runs to the edge.
@@ -36,38 +38,43 @@ const IDLE = 900;
  */
 @Component({
   selector: 'ruby-scroll-area',
-  imports: [RubyProgressiveBlur, RubyScrollFade],
+  imports: [RubyProgressiveBlur],
   template: `
     <div
       #viewport
       class="ruby-scroll-viewport"
-      [rubyScrollFade]="vertical() ? 'y' : 'x'"
-      [rubyScrollFadeMask]="edge() !== 'none'"
+      [style.mask-image]="mask()"
       [attr.tabindex]="focusable() ? 0 : -1"
       [attr.data-axis]="orientation()"
     >
       <ng-content />
     </div>
-    @if (edge() === 'blur') {
-      <ruby-progressive-blur [side]="vertical() ? 'top' : 'left'" [blur]="6" />
-      <ruby-progressive-blur [side]="vertical() ? 'bottom' : 'right'" [blur]="6" />
+    @for (axis of axes(); track axis) {
+      @if (edge() === 'blur') {
+        <ruby-progressive-blur [side]="axis === 'y' ? 'top' : 'left'" [blur]="6" />
+        <ruby-progressive-blur [side]="axis === 'y' ? 'bottom' : 'right'" [blur]="6" />
+      }
+      <div
+        #track
+        class="ruby-scroll-track"
+        [attr.data-axis]="axis"
+        aria-hidden="true">
+        <span class="ruby-scroll-thumb" (pointerdown)="drag($event, axis === 'x')"></span>
+      </div>
     }
-    <div #track class="ruby-scroll-track" aria-hidden="true"><span #thumb class="ruby-scroll-thumb"></span></div>
   `,
   host: {
     class: 'ruby-scroll-area',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-edge]': 'edge()',
-    // Read only for the blur edge, so plain scrolling never runs change detection.
-    '[style.--_fs]': "edge() === 'blur' ? fade()?.start() : null",
-    '[style.--_fe]': "edge() === 'blur' ? fade()?.end() : null",
+    '[style.--scroll-fade-size]': 'fadeLength',
   },
   styleUrl: './scroll-area.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyScrollArea {
-  readonly orientation = input<'vertical' | 'horizontal'>('vertical');
+  readonly orientation = input<'vertical' | 'horizontal' | 'both'>('vertical');
   readonly edge = input<RubyScrollEdge>('fade');
   /**
    * Off when something else owns the keyboard (a listbox moving its active option), so the
@@ -77,14 +84,25 @@ export class RubyScrollArea {
   readonly focusable = input(true, { transform: booleanAttribute });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  protected readonly fade = viewChild(RubyScrollFade);
+  protected readonly fadeLength = `${RUBY_SCROLL_FADE}px`;
+  protected readonly axes = computed(() => {
+    const orientation = this.orientation();
+    return orientation === 'both' ? ['x', 'y'] : [orientation === 'horizontal' ? 'x' : 'y'];
+  });
+  protected readonly mask = computed(() => this.edge() === 'none' ? null :
+    this.axes().map((axis) => fadeGradient(axis === 'x', `--fade-${axis}`)).join(', '));
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
-  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
-  private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
+  private readonly tracks = viewChildren<ElementRef<HTMLElement>>('track');
   private idle?: ReturnType<typeof setTimeout>;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    afterRenderEffect(() => {
+      // Switching orientation can change a track without resizing the viewport.
+      this.tracks();
+      this.edge();
+      rubySizes.afterLayout(this.measure);
+    });
     afterNextRender({
       write: () => {
         const vp = this.viewport().nativeElement;
@@ -109,8 +127,6 @@ export class RubyScrollArea {
           schedule();
         });
         mutations.observe(vp, { childList: true, subtree: true });
-        const thumb = this.thumb().nativeElement;
-        listen<PointerEvent>(thumb, 'pointerdown', (e) => this.drag(e), { destroyRef });
         destroyRef.onDestroy(() => {
           observed.forEach((el) => rubySizes.unobserve(el, this.measure));
           mutations.disconnect();
@@ -121,26 +137,28 @@ export class RubyScrollArea {
     });
   }
 
-  protected readonly vertical = computed(() => this.orientation() === 'vertical');
-
-  /** Reads the scroll position and sizes; the returned call places the thumb. */
   private readonly measure: RubyMeasure = () => {
     const vp = this.viewport().nativeElement;
-    const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
-    const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
-    const pos = this.vertical() ? vp.scrollTop : vp.scrollLeft;
-    const max = Math.max(0, full - size);
-    const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
-    const thumbSize = max ? Math.max(28, (size / full) * trackSize) : 0;
-    const offset = max ? (pos / max) * (trackSize - thumbSize) : 0;
-    return () => {
-      const s = this.host.style;
-      s.setProperty('--thumb-size', `${thumbSize}px`);
-      s.setProperty('--thumb-pos', `${offset}px`);
-      // The track shows only once the content overflows, so its length was read as zero.
-      if (max > 0 && !this.host.hasAttribute('data-overflow')) rubySizes.schedule(this.measure);
-      this.host.toggleAttribute('data-overflow', max > 0);
-    };
+    const tracks = this.tracks().map(({ nativeElement: track }) => {
+      const axis = track.dataset['axis'];
+      const x = axis === 'x';
+      const { max, size, full, pos, start, end } = scrollMetrics(vp, x);
+      const span = x ? track.clientWidth : track.clientHeight;
+      const length = max ? Math.min(span, Math.max(28, (size / full) * span)) : 0;
+      const offset = max ? (pos / max) * (span - length) : 0;
+      return () => {
+        track.toggleAttribute('data-overflow', max > 0);
+        track.style.setProperty('--thumb-size', `${length}px`);
+        track.style.setProperty('--thumb-pos', `${offset}px`);
+        this.host.style.setProperty(`--fade-${axis}-start`, `${start}px`);
+        this.host.style.setProperty(`--fade-${axis}-end`, `${end}px`);
+        if (this.edge() === 'blur') {
+          this.host.style.setProperty(`--blur-${axis}-start`, String(start / RUBY_SCROLL_FADE));
+          this.host.style.setProperty(`--blur-${axis}-end`, String(end / RUBY_SCROLL_FADE));
+        }
+      };
+    });
+    return () => tracks.forEach((write) => write());
   };
 
   /**
@@ -148,12 +166,13 @@ export class RubyScrollArea {
    * move that way; at either end the page scrolls on.
    */
   private wheel(e: WheelEvent): void {
-    if (this.vertical() || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    if (this.orientation() !== 'horizontal' || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
     const vp = this.viewport().nativeElement;
-    const max = vp.scrollWidth - vp.clientWidth;
-    if ((e.deltaY < 0 && vp.scrollLeft <= 0) || (e.deltaY > 0 && vp.scrollLeft >= max - 1)) return;
+    const { max, pos } = scrollMetrics(vp, true);
+    const delta = vp.matches(':dir(rtl)') ? -e.deltaY : e.deltaY;
+    if ((delta < 0 && pos <= 0) || (delta > 0 && pos >= max - 1)) return;
     e.preventDefault();
-    vp.scrollLeft += e.deltaMode === WheelEvent.DOM_DELTA_LINE ? e.deltaY * 16 : e.deltaY;
+    vp.scrollLeft += e.deltaMode === WheelEvent.DOM_DELTA_LINE ? delta * 16 : delta;
   }
 
   private wake(): void {
@@ -162,30 +181,31 @@ export class RubyScrollArea {
     this.idle = setTimeout(() => this.host.removeAttribute('data-scrolling'), IDLE);
   }
 
-  private drag(e: PointerEvent): void {
+  protected drag(e: PointerEvent, x: boolean): void {
+    if (e.button !== 0) return;
     const vp = this.viewport().nativeElement;
     const thumb = e.currentTarget as HTMLElement;
     thumb.setPointerCapture(e.pointerId);
     e.preventDefault();
-    const start = this.vertical() ? e.clientY : e.clientX;
-    const from = this.vertical() ? vp.scrollTop : vp.scrollLeft;
-    const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
-    const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
-    const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
-    const ratio = (full - size) / Math.max(1, trackSize - thumb.getBoundingClientRect()[this.vertical() ? 'height' : 'width']);
+    const start = x ? e.clientX : e.clientY;
+    const from = x ? vp.scrollLeft : vp.scrollTop;
+    const { max } = scrollMetrics(vp, x);
+    const track = thumb.parentElement!;
+    const span = x ? track.clientWidth : track.clientHeight;
+    const ratio = max / Math.max(1, span - thumb.getBoundingClientRect()[x ? 'width' : 'height']);
     this.host.setAttribute('data-dragging', '');
     const move = (ev: PointerEvent) => {
-      const delta = ((this.vertical() ? ev.clientY : ev.clientX) - start) * ratio;
-      vp[this.vertical() ? 'scrollTop' : 'scrollLeft'] = from + delta;
+      const delta = ((x ? ev.clientX : ev.clientY) - start) * ratio;
+      vp[x ? 'scrollLeft' : 'scrollTop'] = from + delta;
     };
     const up = () => {
       thumb.removeEventListener('pointermove', move);
       thumb.removeEventListener('pointerup', up);
-      thumb.removeEventListener('pointercancel', up);
+      thumb.removeEventListener('lostpointercapture', up);
       this.host.removeAttribute('data-dragging');
     };
     thumb.addEventListener('pointermove', move);
     thumb.addEventListener('pointerup', up);
-    thumb.addEventListener('pointercancel', up);
+    thumb.addEventListener('lostpointercapture', up);
   }
 }

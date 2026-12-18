@@ -69,6 +69,14 @@ export interface ChartLegendItem {
   readonly hidden: boolean;
   readonly value?: string;
 }
+@Directive({ selector: 'ng-template[rubyChartLegend]' })
+export class RubyChartLegend {
+  readonly template = inject<TemplateRef<{ $implicit: ChartLegendItem }>>(TemplateRef);
+  static ngTemplateContextGuard(_dir: RubyChartLegend, _context: unknown): _context is { $implicit: ChartLegendItem } {
+    return true;
+  }
+}
+
 export interface ChartTable {
   readonly head: readonly string[];
   readonly rows: readonly (readonly string[])[];
@@ -94,6 +102,7 @@ export abstract class RubyChartBase {
   readonly format = input<Intl.NumberFormatOptions>();
   readonly legend = input<'auto' | 'none'>('auto');
   readonly tipTemplate = contentChild(RubyChartTip);
+  readonly legendTemplate = contentChild(RubyChartLegend);
   /** The point or mark under the pointer or keyboard focus. */
   readonly active = model<number | null>(null);
 

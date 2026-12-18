@@ -157,6 +157,8 @@ export const RUBY_LABELS_EN: RubyLabels = {
   tagAdded: (tag) => `Added ${tag}`,
   tagRemoved: (tag) => `Removed ${tag}`,
   resizePanes: 'Resize panes',
+  collapsePane: 'Collapse pane',
+  restorePane: 'Restore pane',
 
   goal: 'Goal',
 

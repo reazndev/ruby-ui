@@ -1,8 +1,8 @@
 ---
 name: Chart frame
 group: Charts
-classes: [RubyChartFrame, RubyChartTip]
-selectors: [ruby-chart-frame, ng-template[rubyChartTip]]
+classes: [RubyChartFrame, RubyChartTip, RubyChartLegend]
+selectors: [ruby-chart-frame, ng-template[rubyChartTip], ng-template[rubyChartLegend]]
 showcase: /chart-states
 summary: The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
 layer: none
@@ -46,7 +46,9 @@ readonly rubyRefreshCw = rubyRefreshCw;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-chart-frame` | – |
+| `ruby-chart-frame` (RubyChartFrame) | – |
+| `ng-template[rubyChartTip]` (RubyChartTip) | – |
+| `ng-template[rubyChartLegend]` (RubyChartLegend) | – |
 <!-- api:end -->
 
 ## Options
@@ -64,6 +66,31 @@ Parts the frame always provides: the legend (two or more series, not in `mini`),
 crosshair or band, and the keyboard focus.
 
 ## Patterns
+
+### Customize legend labels and tooltip content
+
+The chart keeps the color key, keyboard behavior and pressed state of each legend button. Use `rubyChartLegend` for the label inside that button. The template receives `name`, `slot`, `hidden` and an optional formatted `value`. Keep nested controls out of the button. A tooltip template receives `title` and `rows` with a name, formatted value and palette slot for each series.
+
+```ts
+import { RubyChartLegend, RubyChartTip, RubyLineChart } from '@reazndev/ruby-ui/charts';
+// imports: [RubyLineChart, RubyChartLegend, RubyChartTip]
+```
+
+```html
+<ruby-line-chart [labels]="days" [series]="series()" aria-label="Requests per day">
+  <ng-template rubyChartLegend let-item>
+    {{ item.name }} {{ item.hidden ? '(hidden)' : '' }}
+  </ng-template>
+  <ng-template rubyChartTip let-tip>
+    <strong>{{ tip.title }}</strong>
+    @for (row of tip.rows; track row.name) {
+      <div>{{ row.name }} {{ row.value }}</div>
+    }
+  </ng-template>
+</ruby-line-chart>
+```
+
+### Chart states
 
 Additional imports for these examples
 

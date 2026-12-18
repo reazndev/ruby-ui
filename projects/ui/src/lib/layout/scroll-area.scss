@@ -19,6 +19,7 @@
 
   &:focus-visible { outline: none; }
   &::-webkit-scrollbar { display: none; }
+  &[data-axis='both'] { overflow: auto; mask-composite: intersect; }
   &[data-axis='vertical'] { overflow: hidden auto; }
   &[data-axis='horizontal'] { overflow: auto hidden; }
 }
@@ -39,11 +40,15 @@
 .ruby-scroll-track {
   position: absolute;
   z-index: 2;
-  display: none;
+  &:not([data-overflow]) { visibility: hidden; }
 }
-.ruby-scroll-area[data-overflow] > .ruby-scroll-track { display: block; }
-.ruby-scroll-area[data-orientation='vertical'] > .ruby-scroll-track { top: 4px; right: 2px; bottom: 4px; width: 10px; }
-.ruby-scroll-area[data-orientation='horizontal'] > .ruby-scroll-track { left: 4px; right: 4px; bottom: 2px; height: 10px; }
+.ruby-scroll-track[data-axis='y'] { top: 4px; right: 2px; bottom: 4px; width: 10px; }
+.ruby-scroll-track[data-axis='x'] { left: 4px; right: 4px; bottom: 2px; height: 10px; }
+
+.ruby-scroll-area[data-orientation='both'] {
+  > .ruby-scroll-track[data-axis='x'] { right: 12px; }
+  > .ruby-scroll-track[data-axis='y'] { bottom: 12px; }
+}
 
 .ruby-scroll-thumb {
   position: absolute;
@@ -57,21 +62,21 @@
     width var(--t-hover) var(--ease-out),
     height var(--t-hover) var(--ease-out);
 }
-.ruby-scroll-area[data-orientation='vertical'] .ruby-scroll-thumb {
+.ruby-scroll-track[data-axis='y'] > .ruby-scroll-thumb {
   right: 0;
   top: 0;
   width: var(--thumb-w);
   height: var(--thumb-size);
   transform: translateY(var(--thumb-pos));
 }
-.ruby-scroll-area[data-orientation='horizontal'] .ruby-scroll-thumb {
+.ruby-scroll-track[data-axis='x'] > .ruby-scroll-thumb {
   left: 0;
   bottom: 0;
   height: var(--thumb-w);
   width: var(--thumb-size);
   transform: translateX(var(--thumb-pos));
 }
-.ruby-scroll-area:is([data-scrolling], [data-dragging]) .ruby-scroll-thumb {
+.ruby-scroll-area:is([data-scrolling], [data-dragging]) > .ruby-scroll-track > .ruby-scroll-thumb {
   opacity: 0.55;
 }
 .ruby-scroll-area[data-dragging] {
@@ -81,12 +86,14 @@
   .ruby-scroll-track:hover .ruby-scroll-thumb { opacity: 0.55; }
   .ruby-scroll-track:hover { --thumb-w: 8px; }
 }
-.ruby-scroll-area[data-dragging] .ruby-scroll-thumb { cursor: grabbing; opacity: 0.7; }
+.ruby-scroll-area[data-dragging] > .ruby-scroll-track > .ruby-scroll-thumb { cursor: grabbing; opacity: 0.7; }
 
 // Blur edge: the shared progressive blur, faded in by how much more there is past the edge.
 .ruby-scroll-area > .ruby-progressive-blur {
-  --ruby-blur-size: 28px;
+  --ruby-blur-size: var(--scroll-fade-size);
   z-index: 1;
-  &[data-side='top'], &[data-side='left'] { opacity: calc(var(--_fs, 0) / 28); }
-  &[data-side='bottom'], &[data-side='right'] { opacity: calc(var(--_fe, 0) / 28); }
+  &[data-side='top'] { opacity: var(--blur-y-start, 0); }
+  &[data-side='bottom'] { opacity: var(--blur-y-end, 0); }
+  &[data-side='left'] { opacity: var(--blur-x-start, 0); }
+  &[data-side='right'] { opacity: var(--blur-x-end, 0); }
 }

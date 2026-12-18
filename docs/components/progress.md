@@ -43,7 +43,7 @@ import { RubyProgress } from '@reazndev/ruby-ui/display';
 
 ## Options
 
-Use `valueLabel` to describe the value to screen readers. It receives the current value, maximum and minimum in that order.
+Use `valueLabel` to describe the value to screen readers. It receives the clamped value, maximum and minimum in that order. For example, bind `[valueLabel]="fileCount"` and define `fileCount = (n: number, max: number) => n + ' of ' + max + ' files'`. The primitive omits `aria-valuetext` when the value is indeterminate.
 
 | Variant | Looks like | Use it for |
 |---|---|---|

@@ -4,6 +4,7 @@ import { RUBY_CONFIG, RubyOverlaysConfig } from '../foundations/config/config';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { easeOut } from '../foundations/motion/easing';
+import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { cancelAnimations } from '../foundations/dom';
 
 /** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
@@ -185,6 +186,21 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     ];
   });
 
+  // Position updates arrive one render after resize. Pin the bottom of a top float
+  // to its last measured edge while CSS animates the height of a message inside it.
+  let measuredHeight = 0;
+  afterRenderEffect((cleanup) => {
+    if (!overlay.finalPlacement()?.startsWith('top')) return;
+    const measure: RubyMeasure = ([entry]) => {
+      measuredHeight = entry.borderBoxSize[0].blockSize;
+    };
+    rubySizes.observe(host, measure);
+    cleanup(() => {
+      rubySizes.unobserve(host, measure);
+      measuredHeight = 0;
+    });
+  });
+
   // floating-ui places floats at fractional pixels. While the entrance runs, the float is drawn as
   // its own layer at that spot; when it ends, its text snaps to the pixel grid, a visible 1px jump.
   // Nudging the float onto whole device pixels keeps it where it lands.
@@ -193,7 +209,10 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     if (x === undefined || y === undefined) return;
     const dpr = host.ownerDocument.defaultView?.devicePixelRatio || 1;
     const snap = (v: number) => (Math.round(v * dpr) / dpr - v).toFixed(3);
-    host.style.translate = `${snap(x)}px ${snap(y)}px`;
+    const vertical = overlay.finalPlacement()?.startsWith('top')
+      ? `calc(${(Math.round((y + (measuredHeight || host.offsetHeight)) * dpr) / dpr - y).toFixed(3)}px - 100%)`
+      : `${snap(y)}px`;
+    host.style.translate = `${snap(x)}px ${vertical}`;
   });
 
   let closingSince: number | null = null;

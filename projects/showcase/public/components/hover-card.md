@@ -24,8 +24,8 @@ ruby-hover-card
     div
       p
       p
-  p
-    ruby-icon
+      p
+        ruby-icon
 ruby-hover-card
   div
   p
@@ -189,15 +189,15 @@ export class Example {
     [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
 
 <ng-template #profile>
-  <ruby-hover-card>
+  <ruby-hover-card class="profile">
     <div class="who">
       <span class="avatar big">{{ reviewer.initials }}</span>
       <div>
         <p class="title">{{ reviewer.name }}</p>
         <p class="muted">Design engineer</p>
+        <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
       </div>
     </div>
-    <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
   </ruby-hover-card>
 </ng-template>
 

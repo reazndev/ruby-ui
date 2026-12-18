@@ -50,7 +50,7 @@ run refreshes the API block of every guide in `components/`, creates a skeleton 
 and rebuilds `components/README.md` from the guides' frontmatter.
 
 Run `node tools/api-docs/component-paths.cjs` after adding or renaming a public
-component or import group. Commit the generated entry points and the package
+component, import group or icon. Commit the generated entry points and the package
 manifest. The packed consumer check verifies both the runtime and type files.
 
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15

@@ -1,8 +1,8 @@
 ---
 name: Sidebar
 group: Navigation
-classes: [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarTrigger]
-selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubySidebarItem], [rubySidebarTrigger]]
+classes: [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarItemAction, RubySidebarTrigger]
+selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubySidebarItem], button[rubySidebarItemAction], [rubySidebarTrigger]]
 showcase: /sidebar
 summary: App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell
 layer: "−1 (chrome), 0 (main panel), −2 (active item)"
@@ -57,9 +57,10 @@ readonly collapsed = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
+| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
 | `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>from primitive: label |
+| `button[rubySidebarItemAction]` (RubySidebarItemAction) | – |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
 <!-- api:end -->
 
@@ -69,7 +70,7 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 
 | `mobile` | Looks like on a phone | Use it for |
 |---|---|---|
-| `drawer` (default) | The sidebar leaves the screen and opens from the left in LTR and the right in RTL, opened by `rubySidebarTrigger` | Most apps |
+| `drawer` (default) | The sidebar leaves the screen and opens from the selected side, opened by `rubySidebarTrigger` | Most apps |
 | `rail` | The sidebar stays as its icon rail | Tools where icons alone are enough to find the place |
 
 | `scroll` | What scrolls | Use it for |
@@ -79,8 +80,8 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 
 The phone drawer always scrolls the page, so the address bar can still collapse.
 
-- `collapsed` (two-way): on wide screens, folds the sidebar to its icon rail. A toggle button is
-  built in.
+- `side` defaults to `start` (left in LTR, right in RTL). Use `end` for the other edge or `left` and `right` for a fixed edge. The phone drawer follows the same choice.
+- `collapsed` (two-way) folds the desktop sidebar to its icon rail by default. To slide the whole column away, set `collapseMode="offscreen"` and put a `rubySidebarTrigger` button inside `rubySidebarMain` or `rubySidebarBar` so people can bring it back.
 - `collapsible` (default true): set it to false to drop the toggle when the items have no icons, so
   the rail would be empty.
 - `label` (default `Sidebar`): names the navigation landmark, and the drawer dialog when it is open.
@@ -93,6 +94,30 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
   stays open. `open` (two-way, default true) folds it.
 
 ## Patterns
+
+Set `persist="workspace.sidebar"` to remember the desktop collapse preference in local storage.
+Use a separate key per workspace. The drawer always starts closed unless you bind `open`.
+
+Set `shortcut="mod+b"` to toggle the desktop sidebar or phone drawer with ⌘B on Apple devices
+and Ctrl+B elsewhere. The shortcut leaves text fields alone. Both options are off by default.
+
+### Nested destinations and row actions
+
+Nest a section to indent its links. A `label` adds a folding button. Omit it for a group that stays open.
+Put the link and `rubySidebarItemAction` button side by side inside a `div` so each has its own keyboard target.
+Actions hide in the icon rail, so keep the same command available on the destination page.
+
+```html
+<ruby-sidebar-section label="Workspace">
+  <div>
+    <a rubySidebarItem href="/projects" label="Projects"></a>
+    <button rubyButton rubySidebarItemAction variant="ghost">New</button>
+  </div>
+  <ruby-sidebar-section label="Pinned projects">
+    <a rubySidebarItem href="/projects/web" label="Web"></a>
+  </ruby-sidebar-section>
+</ruby-sidebar-section>
+```
 
 ### Bottom navigation
 
@@ -272,4 +297,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   There it shows in a tooltip to the right of the icon. The tooltip glides from item to item as the
   pointer moves down the rail.
 
-- The mobile drawer closes when someone picks a `rubySidebarItem`. For a custom action in `rubySidebarTop` or `rubySidebarFooter`, put `#sidebar` on `ruby-sidebar` and call `sidebar.setOpen(false)` from the action.
+- The mobile drawer closes when someone picks a `rubySidebarItem` or a link or action button in `rubySidebarTop` or `rubySidebarFooter`. Popup triggers, toggle buttons and field controls keep it open.

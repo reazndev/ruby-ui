@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { RubyMotion } from '../foundations/motion/motion';
 import { bounds, labelText, labelTitle, isTimeAxis, categoryTicks } from './scale';
+import { RubyChartLegend, RubyChartTip } from './chart';
 import { RubyLineChart } from './line-chart';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
@@ -25,6 +26,20 @@ class Host {
   readonly series = [{ name: 'Revenue', values: [1234.5, 2000] }];
 }
 
+@Component({
+  imports: [RubyLineChart, RubyChartTip, RubyChartLegend],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ruby-line-chart [labels]="['Week']" [series]="series" [active]="0">
+      <ng-template rubyChartLegend let-item><strong>{{ item.name }} {{ item.hidden }}</strong></ng-template>
+      <ng-template rubyChartTip let-tip><em>{{ tip.title }} {{ tip.rows[0]?.value }}</em></ng-template>
+    </ruby-line-chart>
+  `,
+})
+class TemplateHost {
+  readonly series = [{ name: 'One', values: [10] }, { name: 'Two', values: [20] }];
+}
+
 describe('Chart locale', () => {
   beforeAll(() => {
     // jsdom has no ResizeObserver, which the chart frame measures with.
@@ -34,6 +49,20 @@ describe('Chart locale', () => {
       unobserve = ignore;
       disconnect = ignore;
     };
+  });
+
+  it('renders typed tip and legend templates while keeping the series toggle', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(TemplateHost);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const toggle = host.querySelector<HTMLButtonElement>('.ruby-chart-legend button')!;
+    expect(toggle.querySelector('strong')?.textContent).toBe('One false');
+    expect(host.querySelector('.ruby-chart-tip em')?.textContent).toBe('Week 10');
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.querySelector('strong')?.textContent).toBe('One true');
   });
 
   it('formats ticks, skips gaps and keeps a real zero in the table', () => {

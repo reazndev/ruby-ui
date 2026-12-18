@@ -55,6 +55,8 @@ readonly page = signal(1);
 
 ## Patterns
 
+For server paging, pass `sortMode="server"` to the table. Fetch the requested page on `pageChange`, and start at page one when `sortChange` emits. The [table example](table.md#server-paging) shows both bindings and how to keep selections across pages.
+
 ```html
 <!-- A table pager: count from the data, five slots on a small screen -->
 <ruby-pagination [(page)]="page" [pageCount]="pageCount()" [size]="5" label="Results pages" />
