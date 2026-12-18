@@ -4,13 +4,18 @@
 // Redefines --pri-drop instead of --s-drop so hover tightens and press clears the shadow normally.
 //
 // Public knobs (docs/restyling.md): --ruby-floating-action-button-height, -padding, -font-size,
-// -icon-size.
+// -icon-size, -inset-inline, -inset-bottom.
+:where(.ruby-fab) {
+  --fab-safe-end: env(safe-area-inset-right);
+  &:dir(rtl) { --fab-safe-end: env(safe-area-inset-left); }
+  inset-inline-end: var(--ruby-floating-action-button-inset-inline, calc(20px + var(--fab-safe-end)));
+  bottom: var(--ruby-floating-action-button-inset-bottom, calc(20px + env(safe-area-inset-bottom)));
+}
+
 .ruby-fab.ruby-btn {
   --h: var(--ruby-floating-action-button-height, 52px);
   --pad: var(--ruby-floating-action-button-padding, 18px);
   position: fixed;
-  right: 20px;
-  bottom: 20px;
   z-index: var(--z-sticky);
   font-size: var(--ruby-floating-action-button-font-size, 15px);
   ruby-icon { font-size: var(--ruby-floating-action-button-icon-size, 22px); flex: none; }

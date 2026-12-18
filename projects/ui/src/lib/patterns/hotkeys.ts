@@ -11,6 +11,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { NgpOverlayRegistry } from 'ng-primitives/portal';
 import { isApplePlatform, matchesShortcut, shortcutKeys, shortcutLabels } from '../fields/shortcut';
 
 /** The scope every binding lives in unless it names another one. */
@@ -105,9 +106,26 @@ export class RubyHotkeys {
 
   constructor() {
     const doc = inject(DOCUMENT);
-    const onKey = (e: KeyboardEvent) => this.dispatch(e);
+    const overlays = inject(NgpOverlayRegistry);
+    // At Instant the document capture listener can remove the popup before the key bubbles.
+    const popupEscapes = new WeakSet<KeyboardEvent>();
+    const capture = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const popup = overlays.getTopmost();
+      // A dismissal guard owns this Escape even when it refuses to close the popup.
+      if (!popup?.dismissPolicy.escapeKey) return;
+      if (popup.escapeKeyInsideOnly && !popup.getElements().some((el) => e.composedPath().includes(el))) return;
+      popupEscapes.add(e);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (!popupEscapes.has(e)) this.dispatch(e);
+    };
+    doc.defaultView?.addEventListener('keydown', capture, true);
     doc.addEventListener('keydown', onKey);
-    inject(DestroyRef).onDestroy(() => doc.removeEventListener('keydown', onKey));
+    inject(DestroyRef).onDestroy(() => {
+      doc.defaultView?.removeEventListener('keydown', capture, true);
+      doc.removeEventListener('keydown', onKey);
+    });
   }
 
   /** Binds one shortcut or several to a handler. Returns the function that unbinds it. */

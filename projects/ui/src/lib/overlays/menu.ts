@@ -11,10 +11,11 @@ import {
   afterRenderEffect,
   inject,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
-import { NgpContextMenu, NgpContextMenuTrigger, provideContextMenuConfig } from 'ng-primitives/context-menu';
+import { NgpContextMenu, NgpContextMenuTrigger, injectContextMenuTriggerState, provideContextMenuConfig } from 'ng-primitives/context-menu';
 import {
   NgpMenu,
   ngpMenuItem,
@@ -25,6 +26,7 @@ import {
   NgpMenuTrigger,
   NgpSubmenuTrigger,
   injectSubmenuTriggerState,
+  injectMenuTriggerState,
   provideMenuConfig,
 } from 'ng-primitives/menu';
 import { ngpRovingFocusItem, provideRovingFocusItemState } from 'ng-primitives/roving-focus';
@@ -37,7 +39,7 @@ import { RubyBreakpoints } from '../services/breakpoints';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
 import { RubyDialogTrigger } from './dialog';
-import { floatConfig, floatMotion } from './float';
+import { floatConfig, floatMotion, watchFloatOpen } from './float';
 import { RubyFloatGlide } from './float-glide';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
@@ -63,11 +65,30 @@ export const RUBY_MENU_FLOAT = { offset: 6, shift: { crossAxis: true } };
         'ngpMenuTriggerOffset: rubyMenuTriggerOffset',
         'ngpMenuTriggerDisabled: rubyMenuTriggerDisabled',
         'ngpMenuTriggerContext: rubyMenuTriggerContext',
+        'ngpMenuTriggerAnchor: rubyMenuTriggerAnchor',
+        'ngpMenuTriggerContainer: rubyMenuTriggerContainer',
+        'ngpMenuTriggerFlip: rubyMenuTriggerFlip',
+        'ngpMenuTriggerShift: rubyMenuTriggerShift',
       ],
     },
   ],
 })
-export class RubyMenuTrigger {}
+export class RubyMenuTrigger {
+  readonly openChange = output<boolean>({ alias: 'rubyMenuTriggerOpenChange' });
+  private readonly state = injectMenuTriggerState();
+
+  constructor() {
+    watchFloatOpen(() => this.state().open(), this.openChange);
+  }
+
+  show(): void {
+    this.state().show();
+  }
+
+  hide(): void {
+    this.state().hide();
+  }
+}
 
 /**
  * Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `rubyMenuItem`.
@@ -111,7 +132,8 @@ export class RubySubmenuTrigger {
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
   selector: '[rubyContextMenuTrigger]',
-  providers: [floatConfig(provideContextMenuConfig, { offset: 2 })],
+  exportAs: 'rubyContextMenuTrigger',
+  providers: [floatConfig(provideContextMenuConfig, { offset: 2, shift: { crossAxis: true } })],
   hostDirectives: [
     {
       directive: NgpContextMenuTrigger,
@@ -119,11 +141,30 @@ export class RubySubmenuTrigger {
         'ngpContextMenuTrigger: rubyContextMenuTrigger',
         'ngpContextMenuTriggerDisabled: rubyContextMenuTriggerDisabled',
         'ngpContextMenuTriggerContext: rubyContextMenuTriggerContext',
+        'ngpContextMenuTriggerContainer: rubyContextMenuTriggerContainer',
+        'ngpContextMenuTriggerOffset: rubyContextMenuTriggerOffset',
+        'ngpContextMenuTriggerFlip: rubyContextMenuTriggerFlip',
+        'ngpContextMenuTriggerShift: rubyContextMenuTriggerShift',
       ],
     },
   ],
 })
-export class RubyContextMenuTrigger {}
+export class RubyContextMenuTrigger {
+  readonly openChange = output<boolean>({ alias: 'rubyContextMenuTriggerOpenChange' });
+  private readonly state = injectContextMenuTriggerState();
+
+  constructor() {
+    watchFloatOpen(() => this.state().open(), this.openChange);
+  }
+
+  show(): void {
+    this.state().show();
+  }
+
+  hide(): void {
+    this.state().hide();
+  }
+}
 
 const ITEMS = '.ruby-menu-item';
 

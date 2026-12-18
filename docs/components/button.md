@@ -1,8 +1,8 @@
 ---
 name: Button
 group: Actions
-classes: [RubyButton]
-selectors: [button[rubyButton], a[rubyButton]]
+classes: [RubyButton, RubyButtonStyle, RubyButtonBody]
+selectors: [button[rubyButton], a[rubyButton], button[rubyButtonStyle], a[rubyButtonStyle], span[rubyButtonBody]]
 showcase: /button
 summary: A pill button with a label that runs an action; `primary` marks the one call to action in a view
 layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
@@ -76,6 +76,32 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 <!-- Explain a blocked action -->
 <button rubyButton variant="primary" disabled="soft" rubyTooltip="Fill in a name first">Create</button>
 ```
+
+### Wrap a button in your design system
+
+Keep the native button as your component host. Put the popover trigger on that same button so it
+receives the accessibility attributes and gives the popover a box to measure. `RubyButtonStyle`
+supplies the shape and button behavior. The `rubyButtonBody` span loads the button styles and
+positions the label and icons.
+
+```ts
+import { Component } from '@angular/core';
+import { RubyButtonBody, RubyButtonStyle } from '@reazndev/ruby-ui/actions';
+
+@Component({
+  selector: 'button[appButton]',
+  imports: [RubyButtonBody],
+  hostDirectives: [{ directive: RubyButtonStyle, inputs: ['variant', 'size', 'disabled', 'type'] }],
+  template: '<span rubyButtonBody><ng-content /></span>',
+})
+export class AppButton {}
+```
+
+```html
+<button appButton [rubyPopoverTrigger]="panel">Share</button>
+```
+
+On a regular button, `#action="rubyButton"` exposes the native button or link as `action.el`.
 
 ## Design advice
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, inject } from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { floatConfig, floatMotion } from './float';
@@ -26,12 +26,26 @@ import { floatConfig, floatMotion } from './float';
         'ngpPopoverTriggerShowDelay: rubyPopoverTriggerShowDelay',
         'ngpPopoverTriggerHideDelay: rubyPopoverTriggerHideDelay',
         'ngpPopoverTriggerContext: rubyPopoverTriggerContext',
+        'ngpPopoverTriggerAnchor: rubyPopoverTriggerAnchor',
+        'ngpPopoverTriggerContainer: rubyPopoverTriggerContainer',
+        'ngpPopoverTriggerFlip: rubyPopoverTriggerFlip',
+        'ngpPopoverTriggerShift: rubyPopoverTriggerShift',
       ],
       outputs: ['ngpPopoverTriggerOpenChange: rubyPopoverTriggerOpenChange'],
     },
   ],
 })
-export class RubyPopoverTrigger {}
+export class RubyPopoverTrigger {
+  private readonly trigger = inject(NgpPopoverTrigger);
+
+  show(): Promise<void> {
+    return this.trigger.show();
+  }
+
+  hide(): Promise<void> {
+    return this.trigger.hide();
+  }
+}
 
 /**
  * A floating panel on layer +1. Once floating-ui has placed it, it springs in from a slight scale

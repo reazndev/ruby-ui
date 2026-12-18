@@ -108,6 +108,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
+- Escape closes Actions first. The next Escape clears the search, even at Instant speed.
+
 - A `shortcut` on a command only shows its key chip. The key works outside the open palette only if you bind it with `RubyHotkeys` (see [hotkey](hotkey.md)).
 - Recent picks live in the browser's localStorage under `storageKey`. They are per browser, not per account.
 - `rubyCommandTrigger` takes the menu's template reference (`#menu`), so the trigger and the menu must be in the same template.

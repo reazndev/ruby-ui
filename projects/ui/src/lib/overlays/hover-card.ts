@@ -5,6 +5,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   booleanAttribute,
+  inject,
   input,
   viewChild,
 } from '@angular/core';
@@ -22,15 +23,38 @@ import { RubyFloatGlide } from './float-glide';
  */
 @Directive({
   selector: '[rubyHoverCardTrigger]',
-  providers: [floatConfig(providePreviewCardConfig, ({ hoverCard }) => ({ showDelay: 500, hideDelay: 200, ...hoverCard, offset: 8 }))],
+  exportAs: 'rubyHoverCardTrigger',
+  providers: [floatConfig(providePreviewCardConfig, ({ hoverCard }) => ({ showDelay: 500, hideDelay: 200, ...hoverCard, offset: 8, shift: { crossAxis: true } }))],
   hostDirectives: [
     {
       directive: NgpPreviewCardTrigger,
-      inputs: ['ngpPreviewCardTrigger: rubyHoverCardTrigger', 'ngpPreviewCardTriggerPlacement: rubyHoverCardTriggerPlacement'],
+      inputs: [
+        'ngpPreviewCardTrigger: rubyHoverCardTrigger',
+        'ngpPreviewCardTriggerPlacement: rubyHoverCardTriggerPlacement',
+        'ngpPreviewCardTriggerOffset: rubyHoverCardTriggerOffset',
+        'ngpPreviewCardTriggerAnchor: rubyHoverCardTriggerAnchor',
+        'ngpPreviewCardTriggerContainer: rubyHoverCardTriggerContainer',
+        'ngpPreviewCardTriggerDisabled: rubyHoverCardTriggerDisabled',
+        'ngpPreviewCardTriggerShowDelay: rubyHoverCardTriggerShowDelay',
+        'ngpPreviewCardTriggerHideDelay: rubyHoverCardTriggerHideDelay',
+        'ngpPreviewCardTriggerFlip: rubyHoverCardTriggerFlip',
+        'ngpPreviewCardTriggerShift: rubyHoverCardTriggerShift',
+      ],
+      outputs: ['ngpPreviewCardTriggerOpenChange: rubyHoverCardTriggerOpenChange'],
     },
   ],
 })
-export class RubyHoverCardTrigger {}
+export class RubyHoverCardTrigger {
+  private readonly trigger = inject(NgpPreviewCardTrigger);
+
+  show(): void {
+    return this.trigger.show();
+  }
+
+  hide(): void {
+    return this.trigger.hide();
+  }
+}
 
 /**
  * Hover cards are one box: moving from one trigger to the next within the cooldown glides the open

@@ -57,6 +57,20 @@ import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
 
 ## Patterns
 
+### Template-driven forms
+
+Import `FormsModule` from `@angular/forms` and `RubyFieldImports` from `@reazndev/ruby-ui/fields`.
+Keep a copy of the saved values in `original`. After a successful save, update that copy and call
+`form.resetForm(original)` so the bar hides.
+
+```html
+<form #form="ngForm">
+  <ruby-field><input rubyInput name="name" [ngModel]="original.name" aria-label="Name" /></ruby-field>
+</form>
+<ruby-save-bar [dirty]="!!form.dirty" (save)="save(form.value)" (discard)="form.resetForm(original)" />
+```
+
+
 ```html
 <!-- A note that names what is pending -->
 <ruby-save-bar note="Unsaved workspace changes" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
@@ -95,6 +109,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- The shortcuts are not scoped to the bar. While it shows, ⌘S saves and Escape discards even when focus is in another field.
+- Escape closes an open popup without asking to discard or counting as confirmation. The shortcuts apply across the page. While it shows, ⌘S saves and Escape discards even when focus is in another field.
 - The component does not reset your data. `(discard)` only reports the press: set your values back, then set `dirty` to false.
 - `dirty` is an input, so the bar stays up until you change it. Saving alone does not hide it.

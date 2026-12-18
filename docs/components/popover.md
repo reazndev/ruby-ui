@@ -50,7 +50,7 @@ import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyPopoverTrigger]` as rubyPopoverTrigger (RubyPopoverTrigger) | from primitive: rubyPopoverTrigger, rubyPopoverTriggerPlacement, rubyPopoverTriggerOffset, rubyPopoverTriggerDisabled, rubyPopoverTriggerShowDelay, rubyPopoverTriggerHideDelay, rubyPopoverTriggerContext<br>outputs from primitive: (rubyPopoverTriggerOpenChange) |
+| `[rubyPopoverTrigger]` as rubyPopoverTrigger (RubyPopoverTrigger) | from primitive: rubyPopoverTrigger, rubyPopoverTriggerPlacement, rubyPopoverTriggerOffset, rubyPopoverTriggerDisabled, rubyPopoverTriggerShowDelay, rubyPopoverTriggerHideDelay, rubyPopoverTriggerContext, rubyPopoverTriggerAnchor, rubyPopoverTriggerContainer, rubyPopoverTriggerFlip, rubyPopoverTriggerShift<br>outputs from primitive: (rubyPopoverTriggerOpenChange) |
 | `ruby-popover` (RubyPopover) | – |
 <!-- api:end -->
 
@@ -112,6 +112,9 @@ Set them on the `ruby-popover` element or on `:root`. It opens in an overlay, so
 the trigger does not reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Set `#trigger="rubyPopoverTrigger"` on the trigger. Call `trigger.show()` or `trigger.hide()` and
+  listen to `(rubyPopoverTriggerOpenChange)` for changes. Bind `rubyPopoverTriggerAnchor` to position the panel at a different element.
 
 - Positioning is ng-primitives' floating-ui. Don't place a popover with your own CSS or a fixed
   `top` and `left`; use the placement input.

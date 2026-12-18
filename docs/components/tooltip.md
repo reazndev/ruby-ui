@@ -41,7 +41,7 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyTooltip]` | `rubyTooltip: string = required`<br>`rubyTooltipKbd: string = ''`<br>`rubyTooltipDescription: string = ''`<br>from primitive: rubyTooltipPlacement, rubyTooltipDisabled, rubyTooltipShowDelay |
+| `[rubyTooltip]` as rubyTooltip | `rubyTooltip: string = required`<br>`rubyTooltipKbd: string = ''`<br>`rubyTooltipDescription: string = ''`<br>`(rubyTooltipOpenChange): boolean`<br>from primitive: rubyTooltipPlacement, rubyTooltipDisabled, rubyTooltipShowDelay, rubyTooltipHideDelay, rubyTooltipOffset, rubyTooltipAnchor, rubyTooltipContainer, rubyTooltipShowOnOverflow, rubyTooltipFlip, rubyTooltipShift |
 <!-- api:end -->
 
 ## Options
@@ -113,6 +113,9 @@ Set them on `:root`. The tooltip opens in an overlay, so a container around the 
 reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Set `#trigger="rubyTooltip"` on the trigger. Call `trigger.show()` or `trigger.hide()` and
+  listen to `(rubyTooltipOpenChange)` for changes. Use `rubyTooltipShowOnOverflow` to show the tooltip only for clipped content.
 
 - The tooltip has `pointer-events: none`. It cannot hold a link or a button.
 - `disabled` (plain) takes the control out of focus, so no tooltip appears for it. Use
