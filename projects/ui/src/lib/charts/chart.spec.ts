@@ -1,9 +1,16 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyLineChart } from './line-chart';
+
+// setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
+afterEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  document.documentElement.removeAttribute('data-speed');
+});
 
 const DAY = new Date(2026, 2, 30);
 

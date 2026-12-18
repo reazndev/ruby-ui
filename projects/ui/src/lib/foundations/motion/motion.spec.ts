@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RubyConfigOptions, provideRuby } from '../config/config';
 import { RubyMotion } from './motion';
 
@@ -21,12 +21,18 @@ function start(config: RubyConfigOptions): RubyMotion {
   return motion;
 }
 
+/** Specs share one window: start each test from no media query, no stored speed and no data-speed. */
+function clean(): void {
+  Reflect.deleteProperty(win(), 'matchMedia');
+  html().removeAttribute('data-speed');
+  localStorage.clear();
+  sessionStorage.clear();
+}
+
 describe('RubyMotion', () => {
+  beforeEach(clean);
   afterEach(() => {
-    Reflect.deleteProperty(win(), 'matchMedia');
-    html().removeAttribute('data-speed');
-    localStorage.clear();
-    sessionStorage.clear();
+    clean();
     vi.restoreAllMocks();
   });
 

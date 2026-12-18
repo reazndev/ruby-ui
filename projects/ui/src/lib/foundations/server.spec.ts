@@ -35,7 +35,11 @@ const html = () => document.documentElement;
 
 // Domino, the server DOM, has no dataset, animation frames or MutationObserver.
 describe('On the server', () => {
+  // Specs share one window: start each test without the attributes the browser services write.
+  const clean = () => ['data-speed', 'data-theme'].forEach((name) => html().removeAttribute(name));
+
   beforeEach(() => {
+    clean();
     TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
     vi.stubGlobal('requestAnimationFrame', undefined);
     vi.stubGlobal('cancelAnimationFrame', undefined);
@@ -48,7 +52,7 @@ describe('On the server', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
-    ['data-speed', 'data-theme'].forEach((name) => html().removeAttribute(name));
+    clean();
   });
 
   it('RubyMotion leaves data-speed to the reduced-motion query and storage alone', () => {

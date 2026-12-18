@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { RubyTagInput } from '../extras/tag-input';
 import { RubyNumberField } from '../fields/number-field';
 import { RubyDatePicker } from './date-picker';
@@ -12,6 +12,13 @@ import { RubyCombobox } from './combobox';
 import { RubyMultiSelect } from './multi-select';
 import { RubyPickOption } from './option';
 import { RubySelect } from './select';
+
+// setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
+afterEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  document.documentElement.removeAttribute('data-speed');
+});
 
 const STATUSES: RubyPickOption<string>[] = [
   { value: 'todo', label: 'Todo' },

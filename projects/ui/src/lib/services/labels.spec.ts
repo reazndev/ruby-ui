@@ -1,12 +1,19 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { RubyChip } from '../display/chip';
 import { RubyTagInput } from '../extras/tag-input';
 import { provideRuby } from '../foundations/config/config';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyPagination } from '../navigation/pagination/pagination';
 import { RUBY_LABELS_EN, injectRubyLabels, provideRubyLabels } from './labels';
+
+// setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
+afterEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  document.documentElement.removeAttribute('data-speed');
+});
 
 @Component({
   imports: [RubyPagination, RubyChip, RubyTagInput],

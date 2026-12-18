@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RubyConfigOptions, provideRuby } from '../config/config';
 import { RubyTheme } from './theme';
 
@@ -13,10 +13,17 @@ function start(config: RubyConfigOptions): RubyTheme {
   return theme;
 }
 
+/** Specs share one window: start each test from no media query, no stored theme and no data-theme. */
+function clean(): void {
+  Reflect.deleteProperty(document.defaultView!, 'matchMedia');
+  html().removeAttribute('data-theme');
+  localStorage.clear();
+}
+
 describe('RubyTheme', () => {
+  beforeEach(clean);
   afterEach(() => {
-    html().removeAttribute('data-theme');
-    localStorage.clear();
+    clean();
     vi.restoreAllMocks();
   });
 
