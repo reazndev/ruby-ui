@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "collapsible": {
+    "id": "40399c9",
+    "date": "2026-12-18",
+    "title": "Prerender collapsibles and form fields"
+  },
+  "form-field": {
+    "id": "40399c9",
+    "date": "2026-12-18",
+    "title": "Prerender collapsibles and form fields"
+  },
   "segmented-control": {
     "id": "9dffc29",
     "date": "2026-12-18",
@@ -302,11 +312,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "343555d",
     "date": "2026-12-14",
     "title": "Fix packaged Virtual List and Timeline input bindings"
-  },
-  "collapsible": {
-    "id": "5870bb7",
-    "date": "2026-12-14",
-    "title": "Skip idle disclosure animation inspection"
   },
   "diff-view": {
     "id": "1322c90",
@@ -659,11 +664,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "tree": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "form-field": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
