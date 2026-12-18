@@ -7,7 +7,7 @@ import { RubyLineChart } from '@reazndev/ruby-ui/charts';
 import { RubyViewTransitionImports, withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
 import { RubyToaster, withRubyToaster } from '@reazndev/ruby-ui/feedback';
 import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
-import { RubyPagination, withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
+import { RubyPagination, RubySidebarImports, withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
 import { RubyHoverCardTrigger, RubyPopoverTrigger, RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 import { RubyDatePicker, RubyTimeField } from '@reazndev/ruby-ui/pickers';
 import { injectRubyLabels, withRubyPanelScrolling } from '@reazndev/ruby-ui/services';
@@ -27,6 +27,7 @@ import { injectRubyLabels, withRubyPanelScrolling } from '@reazndev/ruby-ui/serv
     RubyPricing,
     RubyLineChart,
     RubyPagination,
+    RubySidebarImports,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -42,6 +43,10 @@ import { injectRubyLabels, withRubyPanelScrolling } from '@reazndev/ruby-ui/serv
     <ruby-pricing [tiers]="tiers" />
     <ruby-line-chart aria-label="Visits" [labels]="days" [series]="visits" />
     <ruby-pagination [pageCount]="3" />
+    <!-- The item's tooltip is a host directive from the overlays entry point. -->
+    <ruby-sidebar label="Workspace">
+      <ruby-sidebar-section><a rubySidebarItem href="/" label="Inbox"></a></ruby-sidebar-section>
+    </ruby-sidebar>
   `,
 })
 class App {

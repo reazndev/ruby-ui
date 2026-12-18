@@ -9,3 +9,5 @@ export * from './stepper/stepper';
 export * from './toc/toc';
 export * from './instant-nav/instant-nav';
 export { RubyNavCache } from './instant-nav/nav-cache';
+// Angular imports host directives through the same entry point as the component that uses them.
+export { RubyTooltipTrigger } from '../overlays/tooltip';
