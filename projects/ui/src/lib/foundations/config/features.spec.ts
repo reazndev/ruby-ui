@@ -1,9 +1,9 @@
 import { ViewportScroller } from '@angular/common';
 import { EnvironmentProviders, Provider, ProviderToken, ValueProvider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PreloadingStrategy, RouteReuseStrategy, provideRouter } from '@angular/router';
+import { PreloadingStrategy, RouteReuseStrategy, RouterPreloader, provideRouter } from '@angular/router';
 import { NgpToastConfig, provideToastConfig } from 'ng-primitives/toast';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RUBY_TOASTER_DEFAULTS, provideRubyToaster, withRubyToaster } from '../../feedback/toast/toaster';
 import {
   RubyInstantNavLinks,
@@ -39,6 +39,8 @@ function setup(...providers: (Provider | EnvironmentProviders)[]) {
 }
 
 describe('provideRuby features', () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it('set up the same as the provideRuby* functions', () => {
     const features = setup(
       provideRuby({}, withRubyInstantNav(), withRubyKeepAlive({ max: 3 }), withRubyToaster({ placement: 'top-center', maxToasts: 5 }), withRubyPanelScrolling()),
@@ -74,5 +76,17 @@ describe('provideRuby features', () => {
   it('let the later of a feature and its provideRuby* function win', () => {
     const later = setup(provideRuby({}, withRubyToaster({ placement: 'top-start' })), provideRubyToaster({ placement: 'top-end' }));
     expect(later.toaster.placement).toBe('top-end');
+  });
+
+  it('let the later instant nav registration set the cache age, also to the default', () => {
+    expect(setup(provideRubyInstantNav({ cacheMaxAge: 5000 }), provideRuby({}, withRubyInstantNav())).cacheMaxAge).toBe(30_000);
+  });
+
+  it('start instant navigation once when it is registered twice', () => {
+    const start = vi.spyOn(RubyInstantNavLinks.prototype, 'start');
+    const preload = vi.spyOn(RouterPreloader.prototype, 'setUpPreloading');
+    setup(provideRuby({}, withRubyInstantNav()), provideRubyInstantNav());
+    expect(start).toHaveBeenCalledOnce();
+    expect(preload).toHaveBeenCalledOnce();
   });
 });

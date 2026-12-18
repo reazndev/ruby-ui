@@ -1,8 +1,8 @@
-import { CSP_NONCE, PLATFORM_ID, Provider } from '@angular/core';
+import { ApplicationInitStatus, CSP_NONCE, PLATFORM_ID, Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RubyShapeAnimator } from '../shape/animator';
-import { RUBY_CONFIG, RubyConfig, RubyConfigOptions, provideRuby } from './config';
+import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, RubyConfig, RubyConfigOptions, provideRuby } from './config';
 
 const tags = () => [...document.head.querySelectorAll('style#ruby-config')];
 const css = () => tags()[0]?.textContent ?? '';
@@ -25,7 +25,7 @@ describe('provideRuby', () => {
     expect(css()).toContain(':root {');
     expect(css()).toContain('--r: 10px;');
     expect(css()).toContain('--density: 0.9;');
-    expect(css()).toContain('--card-pad: 12px 14px 14px;');
+    expect(css()).toContain('--card-pad-default: 12px 14px 14px;');
   });
 
   it('reuses the style tag the server rendered', () => {
@@ -60,6 +60,32 @@ describe('provideRuby', () => {
     start({ style: { radius: '10px', font: '}</style><script>' } });
     expect(css()).toContain('--r: 10px;');
     expect(css()).not.toContain('--font');
+  });
+
+  it.each(['a /* b', 'a \\62', 'a\nb', 'calc(1px', "'Inter", '"Inter'])('drops %j', (font) => {
+    start({ style: { radius: '10px', font } });
+    expect(css()).not.toContain('--font');
+  });
+
+  it('keeps a font stack with quotes and a value with parentheses', () => {
+    start({ style: { font: "'Inter', sans-serif", cardPadding: 'calc(8px + 2px)' } });
+    expect(css()).toContain("--font: 'Inter', sans-serif;");
+    expect(css()).toContain('--card-pad-default: calc(8px + 2px);');
+  });
+
+  it('gives a reused style tag the current nonce', () => {
+    const rendered = document.createElement('style');
+    rendered.id = 'ruby-config';
+    rendered.setAttribute('nonce', 'stale');
+    document.head.appendChild(rendered);
+    start({ style: { radius: '10px' } }, { provide: CSP_NONCE, useValue: 'fresh' });
+    expect(rendered.getAttribute('nonce')).toBe('fresh');
+  });
+
+  it('drops the labels of an earlier call', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    TestBed.configureTestingModule({ providers: [provideRuby({ labels: { remove: 'Entfernen' } }), provideRuby({})] });
+    expect(TestBed.inject(RUBY_LABELS_OVERRIDE)).toEqual({});
   });
 
   it.each(['browser', 'server'])('stamps the CSP nonce on the %s', (platform) => {
@@ -117,5 +143,24 @@ describe('RubyConfig', () => {
     const redraw = vi.spyOn(TestBed.inject(RubyShapeAnimator), 'redrawAll');
     config.setStyle({ radius: '6px' });
     expect(redraw).not.toHaveBeenCalled();
+  });
+});
+
+describe('provideRuby at bootstrap', () => {
+  const html = document.documentElement;
+  const clean = () => {
+    html.removeAttribute('data-theme');
+    html.removeAttribute('data-speed');
+    localStorage.clear();
+  };
+  beforeEach(clean);
+  afterEach(clean);
+
+  it('writes the configured theme and speed before any component reads them', async () => {
+    TestBed.configureTestingModule({ providers: [provideRuby({ theme: { mode: 'dark' }, motion: { speed: 'swift' } })] });
+    await TestBed.inject(ApplicationInitStatus).donePromise;
+    TestBed.tick();
+    expect(html.getAttribute('data-theme')).toBe('dark');
+    expect(html.getAttribute('data-speed')).toBe('1');
   });
 });

@@ -1,7 +1,9 @@
 // Browser checks for withRubyPalette: the custom palette wins in light, system dark, explicit dark
 // and a scoped light section, and the managed style tags apply under a strict CSP with a nonce.
-// It bundles the library's palette code with esbuild and compiles ruby.scss with Sass (both come
-// with @angular/build), serves them behind a Content-Security-Policy, and reads computed tokens.
+// Also checks the stylesheet defaults provideRuby() leaves alone (radius, density, card padding),
+// which jsdom cannot compute. It bundles the framework-free palette code with esbuild and compiles
+// ruby.scss and card.scss with Sass (both come with @angular/build), serves them behind a
+// Content-Security-Policy, and reads computed values.
 //
 //   node --test tools/palette/palette.test.mjs
 //   CHROMIUM_PATH=/path/to/chromium node --test tools/palette/palette.test.mjs
@@ -12,7 +14,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
-import { compileString } from 'sass';
+import { compile, compileString } from 'sass';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const NONCE = 'ruby-palette-check';
@@ -25,7 +27,7 @@ const [library] = (
   await build({
     stdin: {
       contents: [
-        "export { paletteCss } from './projects/ui/src/lib/foundations/theme/palette';",
+        "export { paletteCss } from './projects/ui/src/lib/foundations/theme/palette-css';",
         "export { upsertManagedStyle } from './projects/ui/src/lib/foundations/config/style-tag';",
       ].join('\n'),
       resolveDir: root,
@@ -40,9 +42,9 @@ const [library] = (
 ).outputFiles;
 const { paletteCss } = await import(`data:text/javascript;base64,${Buffer.from(library.text).toString('base64')}`);
 const sheet = paletteCss(PALETTE);
-const ruby = compileString("@use 'ruby' with ($fonts: false);", {
-  loadPaths: [join(root, 'projects/ui/styles'), join(root, 'node_modules')],
-}).css;
+const loadPaths = [join(root, 'projects/ui/styles'), join(root, 'node_modules')];
+const ruby = compileString("@use 'ruby' with ($fonts: false);", { loadPaths }).css;
+const card = compile(join(root, 'projects/ui/src/lib/layout/card.scss'), { loadPaths }).css;
 
 /** The declarations of one block of the palette stylesheet, as a map. */
 const tokens = (selector) =>
@@ -68,12 +70,34 @@ const page = `<!doctype html>
   </head>
   <body><section>Scoped</section></body>
 </html>`;
-const files = { '/': ['text/html', page], '/ruby.css': ['text/css', ruby], '/palette.js': ['text/javascript', library.text] };
+/** No config or palette tag: what an app gets from provideRuby() or no provideRuby at all. */
+const plain = `<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/ruby.css">
+    <link rel="stylesheet" href="/card.css">
+  </head>
+  <body>
+    <div class="ruby-card" id="card"><div class="ruby-card-surface"></div></div>
+    <div style="--card-pad: 4px 4px 12px">
+      <div class="ruby-card" id="nested"><div class="ruby-card-surface"></div></div>
+    </div>
+  </body>
+</html>`;
+const files = {
+  '/': ['text/html', page],
+  '/plain': ['text/html', plain],
+  '/ruby.css': ['text/css', ruby],
+  '/card.css': ['text/css', card],
+  '/palette.js': ['text/javascript', library.text],
+};
 const csp = `default-src 'self'; style-src 'self' 'nonce-${NONCE}'; script-src 'self' 'nonce-${NONCE}'`;
 const server = createServer((req, res) => {
   const file = files[req.url ?? '/'];
   if (!file) return res.writeHead(404).end();
-  res.writeHead(200, { 'content-type': file[0], 'content-security-policy': csp }).end(file[1]);
+  // The plain page sets --card-pad inline on a wrapper, which the strict policy would block.
+  const policy = req.url === '/plain' ? {} : { 'content-security-policy': csp };
+  res.writeHead(200, { 'content-type': file[0], ...policy }).end(file[1]);
 });
 
 let browser;
@@ -123,7 +147,9 @@ function assertMode(computed, selector) {
   for (const name of ['--ruby-700', '--ruby-bright', '--ruby-deep', '--pri-ink', '--n1-top', '--ink'])
     assert.equal(computed[name], expected.get(name), name);
   assert.equal(computed['--page'], expected.get('--l-0-bg'), '--page');
-  assert.ok(computed['--accent-fg'].includes(expected.get('--ruby-bright')), '--accent-fg');
+  // Light accent text is ruby 700 itself; dark mixes the bright step with white.
+  if (selector === LIGHT) assert.equal(computed['--accent-fg'], expected.get('--ruby-700'), '--accent-fg');
+  else assert.ok(computed['--accent-fg'].includes(expected.get('--ruby-bright')), '--accent-fg');
 }
 
 const cases = [
@@ -154,6 +180,35 @@ test('the managed style tags apply under a strict CSP with a nonce', async () =>
       await tab.evaluate(() => ['ruby-config', 'ruby-palette'].map((id) => document.getElementById(id)?.nonce)),
       [NONCE, NONCE],
     );
+  } finally {
+    await tab.close();
+  }
+});
+
+test('the stylesheet defaults stand without config, and a wrapper cannot pad nested cards', async () => {
+  const tab = await browser.newPage();
+  try {
+    await tab.goto(origin + '/plain');
+    const computed = await tab.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const padding = (id) => getComputedStyle(document.querySelector(`#${id} .ruby-card-surface`)).padding;
+      return {
+        radius: root.getPropertyValue('--r').trim(),
+        cardRadius: root.getPropertyValue('--r-card').trim(),
+        density: root.getPropertyValue('--density').trim(),
+        cardPad: root.getPropertyValue('--card-pad-default').trim(),
+        card: padding('card'),
+        nested: padding('nested'),
+      };
+    });
+    assert.deepEqual(computed, {
+      radius: '999px',
+      cardRadius: '20px',
+      density: '0.95',
+      cardPad: '16px 18px 18px',
+      card: '16px 18px 18px',
+      nested: '16px 18px 18px',
+    });
   } finally {
     await tab.close();
   }

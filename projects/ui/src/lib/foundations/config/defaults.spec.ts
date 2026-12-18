@@ -256,7 +256,8 @@ describe('provideRuby defaults', () => {
       const fixture = render(Floats, ...providers);
       const { tooltip, hoverCard, popover } = floats(fixture);
       expect(tooltip).toMatchObject({ showDelay: 450, hideDelay: 60, cooldown: 450, shift: { padding: 8 } });
-      expect(tooltip.scrollBehavior).toBeUndefined();
+      // ng-primitives' own tooltip default; the library adds none.
+      expect(tooltip.scrollBehavior).toBe('reposition');
       expect(hoverCard).toMatchObject({ showDelay: 500, hideDelay: 200, shift: { padding: 8 } });
       expect(popover.shift).toEqual({ padding: 8, crossAxis: true });
       expect(dates(create(Dates))).toEqual({ firstDayOfWeek: 1, hour12: false, currency: 'EUR' });
@@ -279,6 +280,8 @@ describe('provideRuby defaults', () => {
       expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
     });
 
+    // jsdom cannot compute the SCSS; tools/palette/palette.test.mjs checks the stylesheet values
+    // (radius, density, card padding, a card inside a wrapper that sets --card-pad) in a browser.
     it('writes no style tag, so every style token keeps its stylesheet value', () => {
       TestBed.configureTestingModule({ providers: [...providers] });
       expect(TestBed.inject(RubyConfig).style()).toEqual({});

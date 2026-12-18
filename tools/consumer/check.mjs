@@ -11,7 +11,7 @@
  *   node tools/consumer/check.mjs
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,8 +22,11 @@ const temp = mkdtempSync(join(tmpdir(), 'ruby-consumer-'));
 const env = { ...process.env, NG_BUILD_MAX_WORKERS: process.env.NG_BUILD_MAX_WORKERS ?? '1' };
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const write = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
-/** Names that only the opt-in features bring in. */
-const optIn = ['RubyInstantNav', 'RubyRouteReuse', 'NgpToastManager', 'paletteCss'];
+/**
+ * What only the opt-in features bring in. The English label is one RUBY_LABELS_EN holds, which
+ * stays out of an app that shows no library text.
+ */
+const optIn = ['RubyInstantNav', 'RubyRouteReuse', 'RouterPreloader', 'NgpToastManager', 'paletteCss', 'Previous page'];
 
 execFileSync(process.execPath, [ng, 'build', 'ui'], { cwd: root, env, stdio: 'inherit' });
 
@@ -78,7 +81,7 @@ function build(name, extraEnv = {}) {
 const failures = [];
 const full = build('full');
 if (!full.ok) failures.push('full: the build failed');
-if (/NG3004|TS\d{4}/.test(full.log)) failures.push('full: the build printed an NG3004 or TypeScript error');
+if (/NG3004|TS\d{4,5}/.test(full.log)) failures.push('full: the build printed an NG3004 or TypeScript error');
 
 const lean = build('lean', { NG_BUILD_MANGLE: '0' });
 if (!lean.ok) failures.push('lean: the build failed');
@@ -98,4 +101,5 @@ if (failures.length) {
   console.error(`Consumer app kept in ${temp}`);
   process.exit(1);
 }
+rmSync(temp, { recursive: true, force: true });
 console.log(`Consumer build check passed with ${packed.filename}.`);
