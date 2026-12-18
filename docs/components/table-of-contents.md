@@ -100,7 +100,7 @@ readonly sections: RubyTocItem[] = [
 - The list is a `nav` named by `label`. The current entry gets `aria-current="location"`.
 - Links are real anchors to `#id`. Clicking one moves the thumb or fill straight to it and scrolls the
   heading to the top of the scroll area (smoothly, or instantly at Instant speed). The mark stays
-  on the clicked entry until that scroll ends.
+  on the clicked entry until that scroll ends. An article with its own scroll root scrolls independently of the page.
 - The progress fill eases between links at move speed and is instant at Instant speed. A scroll by
   keyboard lands the fill at once, so it never trails a held key. The rail is decoration and hidden
   from screen readers; `aria-current` carries the position.

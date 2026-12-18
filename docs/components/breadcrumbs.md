@@ -54,13 +54,14 @@ readonly crumbs: RubyCrumb[] = [
   first crumb and the last few stay visible, and the rest go into a `…` menu. The component also
   folds further by itself when a label is cut off.
 - `label` (default `Breadcrumb`): names the navigation landmark.
-- `RubyCrumb` `href`: a link. Without it the crumb is a button, for an in-app action.
+- Set `link` to Angular router commands, a URL string or a `UrlTree`. The crumb remains a link
+  that opens in a new tab on middle-click. Use `href` for native navigation. Without either,
+  the crumb is a button. If both are set, `link` wins.
 - `RubyCrumb` `icon`: an icon before the label; the showcase uses it on Home.
 - `RubyCrumb` `siblings`: the other places at that level, such as the other projects next to the one
   in the trail. Hovering the crumb lists them in a menu; picking one emits `(navigate)` with it. The
   crumb's own click still navigates. Leave the crumb itself out of the list.
-- `(navigate)`: emits the crumb that was clicked. Links with `href` still navigate natively, so use
-  this output for your router or analytics, not to route.
+- `(navigate)` emits the selected crumb. Only handle routing yourself for button crumbs.
 
 ## Patterns
 
@@ -76,7 +77,7 @@ readonly crumbs: RubyCrumb[] = [
 // Jump sideways: hovering "Ruby" lists the other projects
 readonly crumbs: RubyCrumb[] = [
   { label: 'Home', href: '/', icon: rubyHouse },
-  { label: 'Ruby', href: '/p/ruby', siblings: [{ label: 'Sapphire', href: '/p/sapphire' }] },
+  { label: 'Ruby', link: ['/p', 'ruby'], siblings: [{ label: 'Sapphire', link: ['/p', 'sapphire'] }] },
   { label: 'Settings' },
 ];
 ```
@@ -92,7 +93,10 @@ readonly crumbs: RubyCrumb[] = [
 - The trail is a `nav` named by `label`, with an ordered list. Separators are hidden from screen
   readers.
 - The current page is marked as the current page by ng-primitives, so it is not announced as a link.
-  With `siblings` it becomes a button that opens their menu.
+  With `siblings` it becomes a button that opens their menu. When Enter turns a link or button
+  into the current page, keyboard focus follows it.
+- Hover leaves the menu closed while focus is on another control. Press ArrowDown on the crumb
+  to open its menu from the keyboard.
 - A crumb with `siblings` opens their menu on hover (after 90ms; it stays open while the pointer
   moves into it) or on ArrowDown when focused. Only those crumbs announce a menu. Moving to the
   next crumb with siblings, the open menu glides over to it as one box and its items swap. Touch has no hover,

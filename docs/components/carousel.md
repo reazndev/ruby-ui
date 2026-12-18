@@ -86,6 +86,7 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 ## Accessibility and motion
 
 - For a slide that opens a lightbox, put a named `<button rubyLightbox>` inside a `<div rubySlide>`. The wrapper announces the position and the button keeps its action name. A button used directly as a slide also keeps its native role and name.
+- In RTL, the next slide is on the left. Press ArrowLeft to advance or ArrowRight to go back.
 - The track is focusable. Arrow keys, Home and End move one slide or go to the ends; the active slide shows a focus ring.
 - The buttons are labelled Previous and Next slide; dots are labelled Slide 1, Slide 2 and so on. Each slide reads as "n of m".
 - The track is a polite live region, so slide changes are announced.

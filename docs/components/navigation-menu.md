@@ -47,7 +47,7 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-nav-menu` (RubyNavMenu) | `variant: 'slide' \| 'morph' = 'slide'`<br>from primitive: value<br>outputs from primitive: (valueChange) |
+| `ruby-nav-menu` (RubyNavMenu) | `variant: 'slide' \| 'morph' = 'slide'`<br>from primitive: value, showDelay, hideDelay<br>outputs from primitive: (valueChange) |
 | `ruby-nav-item` (RubyNavItem) | `label: string = required`<br>`value: string = –`<br>`href: string = –`<br>`current: boolean = false`<br>`disabled: boolean = false` |
 | `ng-template[rubyNavContent]` (RubyNavContent) | – |
 | `[rubyNavLink]` (RubyNavLink) | from primitive: current |
@@ -103,7 +103,7 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
   navigation landmark.
 - Escape and a click outside close the open panel; Escape returns focus to its trigger. Don't add
   your own handlers for this.
-- Timing: a panel opens 90ms after the pointer reaches a trigger and closes 220ms after it leaves.
+- `showDelay` and `hideDelay` control the time in milliseconds before a panel opens or closes. The defaults are 90 and 220.
 - The panel grows out of the trigger that opened it. Content swapped between triggers slides in the
   direction of travel. Coming back to a trigger while its panel is still fading out turns the fade
   around instead of growing the panel again.

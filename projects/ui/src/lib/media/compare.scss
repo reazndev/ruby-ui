@@ -21,6 +21,8 @@
   inset: 0;
   border-radius: inherit;
   cursor: ew-resize;
+  // The two photos use physical left and right edges in either reading direction.
+  direction: ltr;
   touch-action: pan-y;
   user-select: none;
 }
