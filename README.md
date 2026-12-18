@@ -13,10 +13,20 @@ Ruby UI is an Angular component library with smooth SVG corners, layered control
 
 ## Install
 
+These docs target 0.1.0. Until it reaches npm, run `npm ci`, `npm run ng -- build ui`
+and `npm pack ./dist/ui` in the repository. Install the resulting tarball in your app.
+Version 0.0.1 uses the old selectors and imports.
+
+Ruby UI 0.1.0 uses the [MIT license](https://github.com/reazndev/ruby-ui/blob/main/LICENSE).
+Keep the copyright and license notice with copies. Bundled fonts and icons retain their own licenses.
+
+CI tests rendering in Chromium. Firefox and Safari have no automated visual coverage.
+Image shaders use Canvas 2D when WebGL 2 is unavailable. Living ASCII shows the original image.
+
 Use Angular 22.3 with Angular Router 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.
 
 ```bash
-npm install @reazndev/ruby-ui
+npm install @reazndev/ruby-ui@0.1.0
 ```
 
 **Upgrading from 0.0.1?** The examples use the new names and entry points in 0.1.0.
@@ -63,4 +73,4 @@ But if you do, tell your agent to read [AGENTS.md](AGENTS.md) and [docs/README.m
 
 ## License
 
-[AGPL-3.0](LICENSE)
+[MIT](LICENSE)

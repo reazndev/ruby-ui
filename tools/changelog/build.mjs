@@ -132,9 +132,16 @@ const keysOf = (names) =>
 const firstBuild = commits.filter((c) => c.date <= notes.build.until);
 const later = commits.filter((c) => c.date > notes.build.until);
 
+const currentVersion = JSON.parse(fs.readFileSync(path.join(root, 'projects/ui/package.json'), 'utf8')).version;
+const releases = Object.entries(notes.releases).map(([version, sha]) => ({
+  version, commits: new Set(git('rev-list', sha).trim().split('\n')),
+}));
+const versionOf = (commit) => releases.find((release) => release.commits.has(commit.sha))?.version ?? currentVersion;
+
 const entries = [
   {
     id: 'first-build',
+    version: versionOf(firstBuild.at(-1)),
     date: firstBuild.at(-1).date,
     type: 'Added',
     title: notes.build.title,
@@ -151,10 +158,12 @@ const entries = [
     return [
       {
         id: c.short,
+        version: versionOf(c),
+        breaking: notes.breaking.some((key) => c.sha.startsWith(key)) || /^Breaking: yes$/im.test(c.body) || undefined,
         date: c.date,
         type: note?.type ?? typeOf(c),
         title: note?.title ?? c.subject,
-        body: blocks(note?.body ?? c.body),
+        body: blocks(note?.body ?? c.body.replace(/^Breaking: yes$/gim, '').trim()),
         components: keysOf(note?.components ?? (c.component.length ? c.component : mapped)),
         pr: c.pr,
       },

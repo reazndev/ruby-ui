@@ -4,6 +4,18 @@ The showcase's Changelog page (`/changelog`) is built from the git history by
 `tools/changelog/build.mjs`. Each entry shows a type, a title, a short text and links to the
 components it touched. Every component page shows its latest change under its title.
 
+## Release policy
+
+During 0.x, a minor release can change or remove public APIs. Patch releases keep them
+compatible. A deprecated API stays available until at least the next minor release.
+The [peer dependencies](../projects/ui/package.json) define supported Angular versions.
+For 0.1.0, use Angular 22.3 or later within Angular 22 and CDK 22.
+
+The changelog groups entries by version and date. Add a `Breaking: yes` trailer to any
+commit that requires an app change. Describe the migration in the commit body.
+After publishing, record the package version and its Git commit in `tools/changelog/notes.json`.
+The generator assigns remaining commits to the version in `projects/ui/package.json`.
+
 ## Writing a commit
 
 The subject becomes the entry's title and the body becomes its text, so write both for someone

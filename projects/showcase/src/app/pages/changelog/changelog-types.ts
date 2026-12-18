@@ -8,6 +8,8 @@ export interface ChangeEntry {
   id: string;
   /** ISO date, `2026-12-10`. */
   date: string;
+  version: string;
+  breaking?: boolean;
   type: ChangeType;
   title: string;
   body: ChangeBlock[];
