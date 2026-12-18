@@ -34,7 +34,7 @@ import {
 } from '@angular/router';
 import { Observable, defaultIfEmpty, filter, firstValueFrom, of, take } from 'rxjs';
 import { RubyFeature, makeRubyFeature } from '../../foundations/config/config';
-import { NAV_CACHE_MAX_AGE } from './nav-cache';
+import { NAV_CACHE_DEFAULT_AGE, NAV_CACHE_MAX_AGE } from './nav-cache';
 
 /**
  * Instant navigation: route code (and optionally route data) is fetched before the click, so a
@@ -255,6 +255,7 @@ export class RubyInstantNavLinks {
   private scanPending = false;
   private io?: IntersectionObserver;
   private mo?: MutationObserver;
+  private claimed = false;
 
   private readonly idle: IdleFn = (cb) => {
     const w = this.doc.defaultView as
@@ -263,6 +264,13 @@ export class RubyInstantNavLinks {
     if (w?.requestIdleCallback) w.requestIdleCallback(cb, { timeout: 1500 });
     else setTimeout(cb, 200);
   };
+
+  /** @internal True only the first time, so instant navigation starts once per app. */
+  claim(): boolean {
+    if (this.claimed) return false;
+    this.claimed = true;
+    return true;
+  }
 
   start(): void {
     if (!this.browser) return;
@@ -436,7 +444,8 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
   const { cacheMaxAge, ...nav } = options;
   return makeEnvironmentProviders([
     { provide: RUBY_INSTANT_NAV_OPTIONS, useValue: { ...DEFAULTS, ...nav } },
-    ...(cacheMaxAge != null ? [{ provide: NAV_CACHE_MAX_AGE, useValue: cacheMaxAge }] : []),
+    // Always provided, so the last registration wins, as for the other options.
+    { provide: NAV_CACHE_MAX_AGE, useValue: cacheMaxAge ?? NAV_CACHE_DEFAULT_AGE },
     { provide: PreloadingStrategy, useExisting: RubyInstantNavPreloading },
     provideAppInitializer(() => {
       if (!(inject(PreloadingStrategy) instanceof RubyInstantNavPreloading)) {
@@ -446,8 +455,11 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
           );
         return;
       }
+      const links = inject(RubyInstantNavLinks);
+      // A feature and a provideRubyInstantNav call, or two calls, each add this initializer.
+      if (!links.claim()) return;
       inject(RouterPreloader).setUpPreloading();
-      inject(RubyInstantNavLinks).start();
+      links.start();
     }),
   ]);
 }

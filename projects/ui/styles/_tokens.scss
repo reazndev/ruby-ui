@@ -109,8 +109,10 @@ $z: (
   // Inset of a float panel's rows from its edge; --row-r follows it so rows stay concentric.
   --float-pad: 4px;
   --r-tip: 10px;
-  // Inner padding of cards. Not scaled by --density; --ruby-card-padding overrides it per card.
-  --card-pad: 16px 18px 18px;
+  // Default inner padding of cards (provideRuby style.cardPadding). Not scaled by --density. Each
+  // card reads it into its own --card-pad, so a wrapper's --card-pad never reaches nested cards;
+  // --ruby-card-padding overrides it per card.
+  --card-pad-default: 16px 18px 18px;
   @include derived;
 
   --row-font: var(--weight-content) 13px/1.3 var(--font);

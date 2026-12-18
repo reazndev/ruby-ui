@@ -1,6 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, DestroyRef, Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
-import { RUBY_CONFIG } from '../config/config';
+import { RUBY_CONFIG } from '../config/tokens';
 
 export type RubyThemeMode = 'light' | 'dark';
 

@@ -161,6 +161,8 @@ export class RubyViewTransitions {
   /** The last morph, so going back from where it landed morphs the same pair in reverse. */
   private last?: { key: string; from: string; to: string };
   private run?: Run;
+  /** The app's own inline `--ruby-vt-shift` on <html>, put back when the last run ends. */
+  private ownShift?: { value: string; priority: string };
   /** History entry index of the current page (Navigation API), to tell back from forward. */
   private entry = this.historyIndex();
 
@@ -306,7 +308,11 @@ export class RubyViewTransitions {
     if (morph) html.setAttribute('data-ruby-vt-morph', '');
     // provideRuby({ transitions: { shift } }) reaches the CSS through #ruby-config; a shift passed
     // to withRubyViewTransitions only through this run.
-    if (this.direct.shift != null) html.style.setProperty('--ruby-vt-shift', `${this.shift}px`);
+    if (this.direct.shift != null) {
+      // A run that starts while another runs finds our own value; keep the app's from the first.
+      this.ownShift ??= { value: html.style.getPropertyValue('--ruby-vt-shift'), priority: html.style.getPropertyPriority('--ruby-vt-shift') };
+      html.style.setProperty('--ruby-vt-shift', `${this.shift}px`);
+    }
 
     transition.ready
       .then(() => this.run === run && this.blur(run, region))
@@ -424,7 +430,12 @@ export class RubyViewTransitions {
     this.run = undefined;
     const html = this.doc.documentElement;
     ['data-ruby-vt', 'data-ruby-vt-axis', 'data-ruby-vt-region', 'data-ruby-vt-morph'].forEach((name) => html.removeAttribute(name));
-    if (this.direct.shift != null) html.style.removeProperty('--ruby-vt-shift');
+    if (this.ownShift) {
+      const { value, priority } = this.ownShift;
+      if (value) html.style.setProperty('--ruby-vt-shift', value, priority);
+      else html.style.removeProperty('--ruby-vt-shift');
+      this.ownShift = undefined;
+    }
   }
 
   /** Transitions are off, or the speed is Instant: pages swap at once. */

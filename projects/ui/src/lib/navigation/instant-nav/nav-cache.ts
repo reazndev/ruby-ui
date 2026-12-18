@@ -1,7 +1,13 @@
 import { Injectable, InjectionToken, inject } from '@angular/core';
 
+/** @internal How long an entry stays fresh by default, in ms. */
+export const NAV_CACHE_DEFAULT_AGE = 30_000;
+
 /** @internal How long an entry stays fresh, in ms: `withRubyInstantNav({ cacheMaxAge })`, else 30 s. */
-export const NAV_CACHE_MAX_AGE = new InjectionToken<number>('RUBY_NAV_CACHE_MAX_AGE', { providedIn: 'root', factory: () => 30_000 });
+export const NAV_CACHE_MAX_AGE = new InjectionToken<number>('RUBY_NAV_CACHE_MAX_AGE', {
+  providedIn: 'root',
+  factory: () => NAV_CACHE_DEFAULT_AGE,
+});
 
 interface Entry {
   value: Promise<unknown>;

@@ -4,6 +4,7 @@
 // Public knobs (docs/restyling.md): --ruby-card-padding, -gap, -radius. Each is only read, with
 // today's value as the fallback, so an unset knob changes nothing.
 .ruby-card {
+  --card-pad: var(--card-pad-default);
   --card-gap: 12px;
   position: relative;
   display: block;

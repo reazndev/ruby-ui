@@ -4,7 +4,6 @@
 //
 // Apps that bring their own font skip the bundled @font-face rules:
 // `@use '@reazndev/ruby-ui/styles/ruby' with ($fonts: false);`
-$fonts: true !default;
 
 @use 'fonts';
 @use 'tokens';
@@ -13,6 +12,8 @@ $fonts: true !default;
 @use 'interactions';
 @use 'text';
 @use '@angular/cdk' as cdk;
+
+$fonts: true !default;
 
 @if $fonts {
   @include fonts.faces;

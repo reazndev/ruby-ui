@@ -159,7 +159,7 @@ export class RouteSwap {
     el.inert = false;
     el.removeAttribute(LEAVING);
     if (this.style === null) el.removeAttribute('style');
-    else el.setAttribute('style', this.style);
+    else el.style.cssText = this.style;
     this.release?.();
   }
 

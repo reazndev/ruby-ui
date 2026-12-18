@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { RUBY_EASE } from './easing';
-import { RUBY_CONFIG, RubySpeedInput } from '../config/config';
+import { RUBY_CONFIG, RubySpeedInput } from '../config/tokens';
 import { listen } from '../dom';
 
 export { RUBY_EASE } from './easing';
