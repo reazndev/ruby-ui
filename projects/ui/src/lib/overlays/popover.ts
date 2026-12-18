@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation } from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
 import { RubyLayer, RubyShape } from '../foundations/shape';
-import { EDGE_PADDING, floatConfig, floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 
 /**
  * Opens a popover from this element.
@@ -14,7 +14,7 @@ import { EDGE_PADDING, floatConfig, floatMotion } from './float';
 @Directive({
   selector: '[rubyPopoverTrigger]',
   exportAs: 'rubyPopoverTrigger',
-  providers: [floatConfig(providePopoverConfig, { offset: 8, shift: { padding: EDGE_PADDING, crossAxis: true } })],
+  providers: [floatConfig(providePopoverConfig, { offset: 8, shift: { crossAxis: true } })],
   hostDirectives: [
     {
       directive: NgpPopoverTrigger,

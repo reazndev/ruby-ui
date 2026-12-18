@@ -90,12 +90,19 @@ provideRouter(routes, withRubyViewTransitions());
 <main rubyRouteTransition><router-outlet /></main>
 ```
 
+Set the app-wide options in `provideRuby({ transitions })` (see
+[configuration.md](../configuration.md)):
+
+```ts
+provideRuby({ transitions: { enabled: true, defaultAxis: 'x', shift: 24 } })
+```
+
 ## API
 
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyRouteTransition]` (RubyRouteTransition) | `rubyRouteTransition: 'x' \| 'y' \| 'morph' = 'x'` |
+| `[rubyRouteTransition]` (RubyRouteTransition) | `rubyRouteTransition: 'x' \| 'y' \| 'morph' = 'x' (or the app's provideRuby transitions.defaultAxis)` |
 | `[rubyTransitionName]` (RubyTransitionName) | `rubyTransitionName: string = required` |
 <!-- api:end -->
 
@@ -103,8 +110,8 @@ provideRouter(routes, withRubyViewTransitions());
 
 | Piece | What it does |
 |---|---|
-| `withRubyViewTransitions()` | Router feature. Replaces `withViewTransitions()`. The first navigation does not animate. It provides the router's `RouteReuseStrategy` (`RubyRouteReuse`), which also runs [keep-alive](instant-nav.md#keep-alive). |
-| `rubyRouteTransition="x" \| "y"` | Marks the element around a `<router-outlet>` whose content swaps. Its content slides along the axis; the rest of the page swaps at once. Default `x`. |
+| `withRubyViewTransitions(options?)` | Router feature. Replaces `withViewTransitions()`. The first navigation does not animate. Its options (`enabled`, `defaultAxis`, `shift`) default to `provideRuby({ transitions })` and win over it. It provides the router's `RouteReuseStrategy` (`RubyRouteReuse`), which also runs [keep-alive](instant-nav.md#keep-alive). |
+| `rubyRouteTransition="x" \| "y"` | Marks the element around a `<router-outlet>` whose content swaps. Its content slides along the axis; the rest of the page swaps at once. Unset, `transitions.defaultAxis` decides, else `x`. |
 | `rubyRouteTransition="morph"` | The region's content does not slide. Every `rubyTransitionName` element in it travels to the element with the same key on the new page, one in the same place stays still, and the rest cross-fades in place. |
 | `rubyTransitionName="key"` | A shared element. The element with the same key on the new page morphs from this one's box. |
 

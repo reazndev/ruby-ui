@@ -43,7 +43,9 @@ const TOUCH_LINGER = 1500;
  */
 @Directive({
   selector: '[rubyTooltip]',
-  providers: [floatConfig(provideTooltipConfig, { showDelay: 450, hideDelay: 60, cooldown: 450, offset: 8 })],
+  providers: [
+    floatConfig(provideTooltipConfig, ({ tooltip }) => ({ showDelay: 450, hideDelay: 60, cooldown: 450, ...tooltip, offset: 8 })),
+  ],
   hostDirectives: [
     {
       directive: NgpTooltipTrigger,

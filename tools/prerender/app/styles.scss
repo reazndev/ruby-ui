@@ -1,0 +1,9 @@
+@use '../../../projects/ui/styles/ruby';
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--page);
+  color: var(--fg);
+  font-family: var(--font);
+}

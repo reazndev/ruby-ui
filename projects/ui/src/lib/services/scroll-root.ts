@@ -1,5 +1,6 @@
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { Injectable, Provider, inject, signal } from '@angular/core';
+import { RubyFeature, makeRubyFeature } from '../foundations/config/config';
 
 /**
  * The element that scrolls the page content: the sidebar's main panel while it scrolls on its own,
@@ -67,4 +68,13 @@ class RubyPanelViewportScroller implements ViewportScroller {
  */
 export function provideRubyPanelScrolling(): Provider {
   return { provide: ViewportScroller, useClass: RubyPanelViewportScroller };
+}
+
+/**
+ * Panel scrolling for `provideRuby`: the same as `provideRubyPanelScrolling()`.
+ *
+ *   provideRuby({}, withRubyPanelScrolling())
+ */
+export function withRubyPanelScrolling(): RubyFeature<'panel-scrolling'> {
+  return makeRubyFeature('panel-scrolling', [provideRubyPanelScrolling()]);
 }

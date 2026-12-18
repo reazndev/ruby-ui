@@ -175,7 +175,7 @@ export class RubyDonutChart extends RubyChartBase {
   });
 
   private share(v: number): string {
-    return percentFormat((v / (this.total() || 1)) * 100);
+    return percentFormat((v / (this.total() || 1)) * 100, this.locale);
   }
 
   readonly legend = computed<readonly ChartLegendItem[]>(() => {

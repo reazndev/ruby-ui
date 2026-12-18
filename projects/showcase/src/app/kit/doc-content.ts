@@ -9,6 +9,15 @@ import type { DocSource } from './doc-example';
 
 export const INSTALL = 'npm install @reazndev/ruby-ui';
 export const STYLES = "@use '@reazndev/ruby-ui/styles/ruby';";
+export const CONFIG = `provideRuby(
+  {
+    theme: { mode: 'system' },
+    motion: { speed: 'default' },
+    style: { radius: '999px', cardRadius: '20px', density: 0.95 },
+  },
+  withRubyPalette({ accent: '#a50f18' }),
+  withRubyToaster(),
+)`;
 export const REQUIREMENTS = 'This version uses Angular 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.';
 
 interface ComponentDoc {

@@ -1,4 +1,5 @@
 import { InjectionToken, Provider, inject } from '@angular/core';
+import { RUBY_LABELS_OVERRIDE } from '../foundations/config/config';
 
 /**
  * Every built-in text the library shows or announces. Keys are grouped by component; a text that
@@ -440,8 +441,14 @@ export const RUBY_LABELS_EN: RubyLabels = {
   openProject: 'Open project',
 };
 
-/** The labels in effect. English unless an injector up the tree provides others. */
-export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', { providedIn: 'root', factory: () => RUBY_LABELS_EN });
+/** English with the app's `provideRuby({ labels })` on top. */
+function appLabels(): RubyLabels {
+  const own = inject(RUBY_LABELS_OVERRIDE);
+  return Object.keys(own).length ? { ...RUBY_LABELS_EN, ...own } : RUBY_LABELS_EN;
+}
+
+/** The labels in effect. English unless `provideRuby` or an injector up the tree provides others. */
+export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', { providedIn: 'root', factory: appLabels });
 
 /**
  * Replaces built-in labels for everything under this injector. Keys you leave out keep the labels
@@ -452,7 +459,7 @@ export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', { provi
 export function provideRubyLabels(labels: Partial<RubyLabels>): Provider {
   return {
     provide: RUBY_LABELS,
-    useFactory: (): RubyLabels => ({ ...(inject(RUBY_LABELS, { skipSelf: true, optional: true }) ?? RUBY_LABELS_EN), ...labels }),
+    useFactory: (): RubyLabels => ({ ...(inject(RUBY_LABELS, { skipSelf: true, optional: true }) ?? appLabels()), ...labels }),
   };
 }
 

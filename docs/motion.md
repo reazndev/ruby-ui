@@ -6,6 +6,16 @@ One global setting: Instant plus three speeds. Every duration is a base value ti
 all components keep the same feel at every speed. `prefers-reduced-motion` starts at Instant and
 beats a stored speed until the user picks one with `RubyMotion.setSpeed()` in the current session.
 
+An app sets the starting speed with `provideRuby({ motion: { speed } })`: `'instant'`, `'swift'`,
+`'default'` (the default) or `'calm'`, or the index `0` to `3`. A stored user pick still wins.
+`respectReducedMotion: false` keeps the configured speed under reduced motion, and
+`persist: false` neither reads nor writes the stored pick. See [configuration.md](configuration.md).
+
+The four speeds are the only ones. Custom factors are not supported, and neither is setting
+`--speed` in CSS: `RUBY_SPEEDS` in `foundations/motion/motion.ts` is the one table, `$speeds` in
+`_tokens.scss` mirrors it (a test keeps them equal), and scripted animations read the table, so a
+CSS-only factor would make CSS and script timings drift apart.
+
 | Speed | Multiplier | Press | Hover | Move | Enter | Morph |
 | --- | --- | --- | --- | --- | --- | --- |
 | Instant | ×0 | 0 | 0 | 0 | 0 | 0 |

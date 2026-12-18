@@ -55,7 +55,7 @@ to = signal<Date | undefined>(undefined);
 | `view="week"` | One week at a time, with previous and next week buttons; for tight space |
 | `bare` | No card; for a calendar inside a popover or sheet |
 | `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and sheets |
-| `firstDayOfWeek` | Number, 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig` |
+| `firstDayOfWeek` | Number, 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it |
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
 

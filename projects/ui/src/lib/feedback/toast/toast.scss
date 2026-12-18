@@ -13,8 +13,12 @@
   --sy: 0px;
   position: absolute;
   z-index: var(--ngp-toast-z-index);
-  // Public knob (docs/restyling.md, toast card guide).
-  width: min(var(--ruby-toast-card-width, 356px), calc(100vw - 48px));
+  // Public knob (docs/restyling.md, toast card guide). The stack's container carries the toaster's
+  // offsets, so a wider offset keeps the toast on a phone screen too.
+  width: min(
+    var(--ruby-toast-card-width, 356px),
+    calc(100vw - var(--ngp-toast-offset-left, 24px) - var(--ngp-toast-offset-right, 24px))
+  );
   touch-action: none;
   // A drag that starts on the text is a swipe; a text selection would swallow it.
   user-select: none;

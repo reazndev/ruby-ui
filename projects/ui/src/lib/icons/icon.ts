@@ -1,8 +1,10 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
+  PLATFORM_ID,
   booleanAttribute,
   computed,
   effect,
@@ -95,6 +97,8 @@ export class RubyIcon {
   );
 
   private readonly motion = inject(RubyMotion);
+  /** The server has no animation frames: icons render at rest there. */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
 
   /** What is on screen right now: the resting icon or the latest morph frame. */
@@ -109,19 +113,18 @@ export class RubyIcon {
       const drawing = this.drawing();
       untracked(() => this.show(icon, drawing));
     });
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    inject(DestroyRef).onDestroy(() => this.stop());
+  }
+
+  private stop(): void {
+    if (this.browser) cancelAnimationFrame(this.frame);
   }
 
   private show(icon: RubyIconData, drawing: RubyIconDrawing): void {
-    cancelAnimationFrame(this.frame);
+    this.stop();
     const target = iconShape(drawing);
     const duration = this.motion.ms(RUBY_DURATION.morph);
-    if (
-      !this.current ||
-      !duration ||
-      typeof requestAnimationFrame === 'undefined' ||
-      this.current === target
-    ) {
+    if (!this.current || !duration || !this.browser || this.current === target) {
       this.settle(icon, drawing);
       return;
     }
@@ -165,7 +168,8 @@ export class RubyIcon {
       path.setAttribute('pathLength', '1');
       svg.appendChild(path);
     }
-    [...(svg.children as HTMLCollectionOf<SVGPathElement>)].forEach((el, i) => {
+    // Array.from, not spread: the server DOM's children list is not iterable.
+    Array.from(svg.children as HTMLCollectionOf<SVGPathElement>).forEach((el, i) => {
       const { alpha, pts, trim } = shape[i];
       if (alpha) el.setAttribute('d', pathData(pts));
       else el.removeAttribute('d');

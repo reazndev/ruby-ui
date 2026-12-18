@@ -30,9 +30,26 @@ component's guide lists its variables under "Restyling".
 
 ## Global tokens
 
-The variables fall back to the global tokens in `projects/ui/styles/_tokens.scss` and
+The variables fall back to the global tokens in `@reazndev/ruby-ui/styles/_tokens.scss` and
 `_theme.scss`, listed in [design.md](design.md). Change a token to restyle every component that
-uses it:
+uses it.
+
+Set the global knobs (radii, smoothing, density, padding, depth, fonts, focus ring) in
+`provideRuby({ style })`, and the brand and ground colors with `withRubyPalette`. Both are typed,
+render on the server and can change live; see [configuration.md](configuration.md). Keep the
+per-component `--ruby-<component>-<knob>` variables in CSS.
+
+A CSS-only brand override must match the theme's own selectors, or system dark mode keeps the
+ruby colors. The library's dark rule is `:root:not([data-theme='light'])` inside
+`@media (prefers-color-scheme: dark)`, which beats a plain `:root` or a single class:
+
+```css
+:root, [data-theme='light'] { --ruby-700: #2563eb; }
+[data-theme='dark'] { --ruby-700: #3b82f6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --ruby-700: #3b82f6; }
+}
+```
 
 | Token | Changes |
 |---|---|

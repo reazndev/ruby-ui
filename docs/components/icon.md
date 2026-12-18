@@ -56,7 +56,8 @@ import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-u
 | `badge` | `false` | Draws the glyph inside a raised +1 circle, 2em across |
 | `set` | app-wide `RubyIconSet` | Draws from `lucide` or `hugeicons`. An icon missing from that set uses the other drawing |
 
-Set the app default with `provideRubyIconSet('hugeicons')`. Changing `RubyIconSet` morphs every icon on
+Set the app default with `provideRuby({ iconSet: 'hugeicons' })`, or with `provideRubyIconSet('hugeicons')`,
+which wins over it. Both work at the root only; in a route or component they have no effect. Changing `RubyIconSet` morphs every icon on
 screen into the other set.
 
 ## Patterns
@@ -101,7 +102,7 @@ Don't add the package to the library.
 
 ## Design advice
 
-- Use one set per app. Switch the app default with `provideRubyIconSet`, not each icon.
+- Use one set per app. Switch the app default with `provideRuby({ iconSet })` or `provideRubyIconSet`, not each icon.
 - Size with `font-size`, not width or height. The icon is 1em square.
 - Color with `color`; strokes are `currentColor`.
 - Keep the default stroke (`--icon-stroke`, 1.5 in the 24-unit box) unless the design says otherwise.

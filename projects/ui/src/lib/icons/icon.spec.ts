@@ -1,11 +1,18 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { RubyMotion } from '../foundations/motion/motion';
 import { decodeStrokes } from './format';
 import { RubyIcon } from './icon';
 import { rubyCheck, rubyEyeOff } from './icons';
 import { RubyIconData } from './format';
+
+// setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
+afterEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  document.documentElement.removeAttribute('data-speed');
+});
 
 @Component({
   imports: [RubyIcon],

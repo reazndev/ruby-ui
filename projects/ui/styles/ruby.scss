@@ -1,6 +1,10 @@
 // Global entry of @reazndev/ruby-ui: tokens, theme, layer paint, shape engine and interaction states.
 // Apps include it once: `@use '@reazndev/ruby-ui/styles/ruby';` (the showcase uses a relative path).
 // The partials expose mixins (tokens.spring(), shape.paint()) for component styles to reuse.
+//
+// Apps that bring their own font skip the bundled @font-face rules:
+// `@use '@reazndev/ruby-ui/styles/ruby' with ($fonts: false);`
+
 @use 'fonts';
 @use 'tokens';
 @use 'theme';
@@ -9,10 +13,19 @@
 @use 'text';
 @use '@angular/cdk' as cdk;
 
-@include fonts.faces;
+$fonts: true !default;
+
+@if $fonts {
+  @include fonts.faces;
+}
 
 :root {
   @include tokens.root;
+}
+// A subtree that changes --density, --r, --r-float or --float-pad recomputes the tokens derived
+// from them when it carries data-ruby-scope.
+[data-ruby-scope] {
+  @include tokens.derived;
 }
 @include tokens.speed;
 @include theme.themes;

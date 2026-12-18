@@ -1,50 +1,57 @@
-/**
- * Turns a site's ground and accent into token overrides for both themes.
+import { PALETTE_BASE } from './palette-base';
+import type { RubyThemeMode } from './theme';
+
+// Framework-free, so build scripts and the browser check can bundle it without Angular.
+
+/*
+ * Turns a brand accent and a ground into token overrides for both themes.
  *
  * - The accent becomes a 100–1000 scale that replaces ruby, built with the steps of
- *   `tools/tokens/palette.js`; step 700 is the site's exact color.
+ *   `tools/tokens/palette.js`; step 700 is the exact accent.
  * - Every neutral hex in the theme takes the ground's hue and chroma, so the grays and the layers
- *   lean the way the site does. In the theme that matches the site's lightness, the layer surfaces
- *   also shift in lightness, so the ground is the site's own background.
+ *   lean the way the ground does. In the theme that matches the ground's lightness, the layer
+ *   surfaces also shift in lightness, so the page ground is the given color.
  */
 
+export interface RubyPaletteConfig {
+  /** Brand accent color as `#rrggbb`. Default `'#a50f18'`. */
+  readonly accent?: `#${string}` | null;
+  /** Neutral ground tint as `#rrggbb`. Default warm neutral (`#eceae6` light / `#161513` dark). */
+  readonly ground?: `#${string}` | null;
+}
+
 type Lch = readonly [l: number, c: number, h: number];
-export type Mode = 'light' | 'dark';
-/** Token name → value, as the theme defines it in one mode. */
-export type Tokens = ReadonlyMap<string, string>;
 
 const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] as const;
-const STEP_L: Record<Mode, readonly (number | null)[]> = {
+const STEP_L: Record<RubyThemeMode, readonly (number | null)[]> = {
   light: [0.975, 0.962, 0.94, 0.91, 0.85, 0.74, null, null, 0.5, 0.27],
   dark: [0.215, 0.245, 0.285, 0.315, 0.37, 0.6, null, null, 0.76, 0.965],
 };
-const STEP_C: Record<Mode, readonly number[]> = {
+const STEP_C: Record<RubyThemeMode, readonly number[]> = {
   light: [0.07, 0.1, 0.16, 0.25, 0.4, 0.62, 1, 1, 0.85, 0.45],
   dark: [0.13, 0.17, 0.24, 0.29, 0.36, 0.75, 1, 1, 0.62, 0.12],
 };
-/** Below this chroma a theme color counts as neutral and follows the site's ground. */
+/** Below this chroma a theme color counts as neutral and follows the ground. */
 const NEUTRAL = 0.03;
 /** The most chroma the neutrals take from the ground, so they stay neutrals. */
 const TINT_MAX = 0.045;
-/** How far the layers may move in lightness toward the site's ground. */
+/** How far the layers may move in lightness toward the ground. */
 const SHIFT_MAX = 0.1;
 /**
  * Layer paint: follows the ground in lightness too. The lowered wells come in context variants
  * (`--deep-n1-top`, `--raised-l-n1-bg`), so the prefix is optional.
  */
 const LAYER = /^--((ground|deep|raised|raised-deep)-)?(l-|bg-|[pnsf][12]-|g0-)/;
-/**
- * The source tokens of the neutrals: the gray scale and the layer paint. Roles built on them
- * (`--fg`, `--page`, `--success-bg`) are left alone, so they resolve against the new values; the
- * tokens read here are computed, so a role would arrive as a fixed hex and stop following.
- */
-const SOURCE = /^--(gray-\d+$|((ground|deep|raised|raised-deep)-)?(l-|bg-|[pnsf][12]-|g0-))/;
 const HEX = /#[\da-f]{6}\b/gi;
+
+/** Only plain `#rrggbb` reaches the stylesheet. */
+export const isHex = (value: unknown): value is `#${string}` => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
 
 const toLin = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const fromLin = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 
-export function toLch(hex: string): Lch {
+function toLch(hex: string): Lch {
   const n = parseInt(hex.slice(1), 16);
   const [r, g, b] = [toLin(n >> 16), toLin((n >> 8) & 255), toLin(n & 255)];
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
@@ -70,11 +77,10 @@ function rgb([L, C, H]: Lch): number[] {
 }
 
 /** OKLCH to `#rrggbb`, dropping chroma until the color fits in sRGB. */
-export function toHex([L, C, H]: Lch): string {
+function toHex([L, C, H]: Lch): string {
   let c = C;
   let out = rgb([L, c, H]);
-  while (c > 0 && !out.every((v) => v >= -1e-4 && v <= 1 + 1e-4))
-    out = rgb([L, (c = Math.max(0, c - 0.002)), H]);
+  while (c > 0 && !out.every((v) => v >= -1e-4 && v <= 1 + 1e-4)) out = rgb([L, (c = Math.max(0, c - 0.002)), H]);
   return (
     '#' +
     out
@@ -92,8 +98,13 @@ const luminance = (hex: string) => {
   return 0.2126 * toLin(n >> 16) + 0.7152 * toLin((n >> 8) & 255) + 0.0722 * toLin(n & 255);
 };
 
+/** `#rrggbb` as the space-separated channels that `rgb(var(--ink) / a)` takes. */
+const toTriplet = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+const fromTriplet = (triplet: string) =>
+  '#' + triplet.split(' ').map((n) => Number(n).toString(16).padStart(2, '0')).join('');
+
 /** The ruby tokens rebuilt from the accent for one mode. */
-function accentTokens(accent: string, mode: Mode): [string, string][] {
+function accentTokens(accent: string, mode: RubyThemeMode): [string, string][] {
   const [L, C, H] = toLch(accent);
   const scale = STEPS.map((step, i): [string, string] => {
     if (step === 700) return [`--ruby-${step}`, accent];
@@ -101,7 +112,6 @@ function accentTokens(accent: string, mode: Mode): [string, string][] {
     return [`--ruby-${step}`, toHex([l, C * STEP_C[mode][i], H])];
   });
   const deep = toHex([Math.max(0.2, L - 0.16), C, H]);
-  const deepRgb = parseInt(deep.slice(1), 16);
   const onWhite = 1.05 / (luminance(accent) + 0.05) >= (luminance(accent) + 0.05) / 0.0555;
   return [
     ...scale,
@@ -110,51 +120,51 @@ function accentTokens(accent: string, mode: Mode): [string, string][] {
     ['--ruby-deep', deep],
     ['--ruby-on', onWhite ? '#ffffff' : '#111111'],
     ['--pri-fg', onWhite ? '#ffffff' : '#111111'],
-    ['--pri-ink', `${deepRgb >> 16} ${(deepRgb >> 8) & 255} ${deepRgb & 255}`],
+    ['--pri-ink', toTriplet(deep)],
   ];
 }
 
-/** Every neutral token of one mode, leaning toward the ground. */
-function neutralTokens(tokens: Tokens, ground: string, mode: Mode): [string, string][] {
+/** Every neutral source token of one mode that changes when it leans toward the ground. */
+function neutralTokens(ground: string, mode: RubyThemeMode): [string, string][] {
+  const base = PALETTE_BASE[mode];
   const [gL, gC, gH] = toLch(ground);
   const tint = Math.min(gC, TINT_MAX);
-  const siteMode: Mode = gL > 0.6 ? 'light' : 'dark';
-  const base = tokens.get('--l-0-bg');
-  const shift =
-    siteMode === mode && base?.startsWith('#') ? clamp(gL - toLch(base)[0], SHIFT_MAX) : 0;
-  return [...tokens]
-    .filter(([name]) => SOURCE.test(name))
+  const groundMode: RubyThemeMode = gL > 0.6 ? 'light' : 'dark';
+  const shift = groundMode === mode ? clamp(gL - toLch(base['--l-0-bg'])[0], SHIFT_MAX) : 0;
+  const lean = (hex: string, layer: boolean) => {
+    const [l, c] = toLch(hex);
+    return c > NEUTRAL ? hex : toHex([layer ? Math.min(1, Math.max(0, l + shift)) : l, tint, gH]);
+  };
+  return Object.entries(base)
     .map(([name, value]): [string, string] => {
-      const moved = value.replace(HEX, (hex) => {
-        const [l, c] = toLch(hex);
-        if (c > NEUTRAL) return hex;
-        return toHex([LAYER.test(name) ? Math.min(1, Math.max(0, l + shift)) : l, tint, gH]);
-      });
-      return [name, moved];
+      // Light shadows and hairlines are a warm ink; dark ones stay black.
+      if (name === '--ink') return [name, mode === 'light' ? toTriplet(lean(fromTriplet(value), false)) : value];
+      return [name, value.replace(HEX, (hex) => lean(hex, LAYER.test(name)))];
     })
-    .filter(([name, value]) => value !== tokens.get(name));
+    .filter(([name, value]) => value !== base[name]);
 }
 
-const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
-
-/** A stylesheet that themes ruby-ui like the site, for the same selectors the library uses. */
-export function paletteCss(
-  base: Record<Mode, Tokens>,
-  ground: string,
-  accent: string | null,
-): string {
-  const changed = (mode: Mode) =>
-    new Map([
-      ...neutralTokens(base[mode], ground, mode),
-      ...(accent ? accentTokens(accent, mode) : []),
-    ]);
+/**
+ * The stylesheet `withRubyPalette` writes, for the same selectors as the library's themes, so it
+ * wins in light, dark and system dark. Pure, so it also runs on the server or in a build script
+ * that writes a static file for a strict CSP without nonces. Values that are not `#rrggbb` are
+ * ignored; with neither color set it returns an empty string.
+ */
+export function paletteCss({ accent, ground }: RubyPaletteConfig): string {
+  const brand = isHex(accent) ? accent : null;
+  const neutral = isHex(ground) ? ground : null;
+  if (!brand && !neutral) return '';
+  const changed = (mode: RubyThemeMode) =>
+    new Map([...(neutral ? neutralTokens(neutral, mode) : []), ...(brand ? accentTokens(brand, mode) : [])]);
   const modes = { light: changed('light'), dark: changed('dark') };
   // Both blocks set the same names. `:root` matches the light block too, after the library's dark
   // rule, so a name set only for light would leak into dark.
   const names = [...new Set([...modes.light.keys(), ...modes.dark.keys()])];
-  const block = (mode: Mode) =>
+  // A color equal to the base changes no token: write no tag.
+  if (!names.length) return '';
+  const block = (mode: RubyThemeMode) =>
     names
-      .map((name) => [name, modes[mode].get(name) ?? base[mode].get(name)] as const)
+      .map((name) => [name, modes[mode].get(name) ?? PALETTE_BASE[mode][name]] as const)
       .filter(([, value]) => value)
       .map(([name, value]) => `  ${name}: ${value};`)
       .join('\n');

@@ -219,9 +219,12 @@ combine. All of it scales with the motion speed and does nothing at Instant.
 ## API
 
 ```ts
+import { provideRuby } from '@reazndev/ruby-ui';
 import { RubyIcon, provideRubyIconSet, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
 
 // app.config.ts: start on Hugeicons (Lucide by default)
+providers: [provideRuby({ iconSet: 'hugeicons' })];
+// or on its own; it wins over provideRuby({ iconSet }). Root only: a subtree provider has no effect
 providers: [provideRubyIconSet('hugeicons')];
 
 // switch at run time; every icon morphs to its other drawing

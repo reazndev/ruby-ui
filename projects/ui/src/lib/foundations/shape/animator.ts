@@ -94,6 +94,15 @@ export class RubyShapeAnimator {
     this.schedule();
   }
 
+  /**
+   * Redraws every observed shape in the next batch. A global token such as `--r` or `--smooth`
+   * changes the outline without resizing anything, so no ResizeObserver would notice.
+   */
+  redrawAll(): void {
+    if (!this.watched.size) return;
+    this.queue(...[...this.watched.values()].flatMap((shapes) => [...shapes]));
+  }
+
   /** Measures every shape (reads only), then paints them all (writes only). */
   private paint(shapes: Iterable<RubyDrawable>): void {
     const paints = Array.from(shapes, (shape) => shape.measure());
@@ -101,9 +110,10 @@ export class RubyShapeAnimator {
   }
 
   private schedule(): void {
-    if (this.frame || !this.win) return;
+    // jsdom and some test or server windows have no animation frames.
+    if (this.frame || typeof this.win?.requestAnimationFrame !== 'function') return;
     // Steps get performance.now(), the same clock springs are started with.
-    this.frame = this.win.requestAnimationFrame(() => this.tick(this.win!.performance.now()));
+    this.frame = this.win!.requestAnimationFrame(() => this.tick(this.win!.performance.now()));
   }
 
   private tick(now: number): void {
