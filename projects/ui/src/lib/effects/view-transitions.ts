@@ -6,6 +6,7 @@ import {
   Directive,
   ElementRef,
   Injectable,
+  InjectionToken,
   Injector,
   OnInit,
   PLATFORM_ID,
@@ -30,6 +31,7 @@ import {
   ViewTransitionsFeature,
   withViewTransitions,
 } from '@angular/router';
+import { RUBY_CONFIG, RubyTransitionsConfig } from '../foundations/config/config';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlurFilter } from '../foundations/motion/effects';
 import { RubyRouteReuse, hasComponent } from '../navigation/instant-nav/keep-alive';
@@ -46,6 +48,14 @@ export type RubyRouteTransitionMode = 'x' | 'y' | 'morph';
 const ROUTE_NAME = 'ruby-route';
 /** A click counts as the origin of a navigation that starts within this many ms. */
 const ARM_MS = 1000;
+/** How far sliding route content travels, in px, unless the transitions options set another. */
+const SHIFT = 24;
+
+/** The options passed to `withRubyViewTransitions`, on top of `provideRuby({ transitions })`. */
+const RUBY_VIEW_TRANSITIONS = new InjectionToken<RubyTransitionsConfig>('RUBY_VIEW_TRANSITIONS', {
+  providedIn: 'root',
+  factory: () => ({}),
+});
 
 interface Region {
   el: HTMLElement;
@@ -133,6 +143,12 @@ export class RubyViewTransitions {
   private readonly nonce = inject(CSP_NONCE, { optional: true });
   private readonly router = inject(Router);
   private readonly motion = inject(RubyMotion);
+  private readonly direct = inject(RUBY_VIEW_TRANSITIONS);
+  private readonly options: RubyTransitionsConfig = { ...inject(RUBY_CONFIG).transitions, ...this.direct };
+  private readonly enabled = this.options.enabled ?? true;
+  private readonly shift = this.options.shift ?? SHIFT;
+  /** @internal The mode of a `rubyRouteTransition` region that sets none. */
+  readonly defaultAxis: RubyRouteTransitionMode = this.options.defaultAxis ?? 'x';
   private readonly reuse = ((s) => (s instanceof RubyRouteReuse ? s : undefined))(inject(RouteReuseStrategy));
   private readonly regions = new Set<Region>();
   private readonly holders = new Set<Holder>();
@@ -213,7 +229,7 @@ export class RubyViewTransitions {
     const before = chain(from);
     const after = chain(to);
     // The first page, the browser's own swipe animation and Instant show the new page at once.
-    if (!this.browser || before.length < 2 || uaTransition || this.motion.instant()) {
+    if (!this.browser || before.length < 2 || uaTransition || this.still()) {
       this.origin = undefined;
       return undefined;
     }
@@ -240,7 +256,7 @@ export class RubyViewTransitions {
     const depth = before.slice(1, before.indexOf(leaving) + 1).filter((r) => r.component).length;
     const axis = region?.mode();
     const swap = RouteSwap.measure(this.doc, depth, {
-      slide: axis && axis !== 'morph' ? { axis, sign } : undefined,
+      slide: axis && axis !== 'morph' ? { axis, sign, shift: this.shift } : undefined,
       move: this.motion.ms(RUBY_DURATION.move),
       morph: this.motion.ms(RUBY_DURATION.morph),
     });
@@ -261,7 +277,7 @@ export class RubyViewTransitions {
 
   /** @internal Called by the router feature for every view transition it starts. */
   start({ transition, from, to }: ViewTransitionInfo): void {
-    if (this.motion.instant()) {
+    if (this.still()) {
       transition.skipTransition();
       return;
     }
@@ -288,6 +304,9 @@ export class RubyViewTransitions {
     html.setAttribute('data-ruby-vt-axis', morph ? 'x' : (region?.mode() ?? 'x'));
     if (region) html.setAttribute('data-ruby-vt-region', '');
     if (morph) html.setAttribute('data-ruby-vt-morph', '');
+    // provideRuby({ transitions: { shift } }) reaches the CSS through #ruby-config; a shift passed
+    // to withRubyViewTransitions only through this run.
+    if (this.direct.shift != null) html.style.setProperty('--ruby-vt-shift', `${this.shift}px`);
 
     transition.ready
       .then(() => this.run === run && this.blur(run, region))
@@ -405,6 +424,12 @@ export class RubyViewTransitions {
     this.run = undefined;
     const html = this.doc.documentElement;
     ['data-ruby-vt', 'data-ruby-vt-axis', 'data-ruby-vt-region', 'data-ruby-vt-morph'].forEach((name) => html.removeAttribute(name));
+    if (this.direct.shift != null) html.style.removeProperty('--ruby-vt-shift');
+  }
+
+  /** Transitions are off, or the speed is Instant: pages swap at once. */
+  private still(): boolean {
+    return !this.enabled || this.motion.instant();
   }
 
   private historyIndex(): number | undefined {
@@ -426,15 +451,21 @@ export class RubyViewTransitions {
  * delays the new one by a frame or more. The feature provides the router's `RouteReuseStrategy`
  * (`RubyRouteReuse`); with another strategy every navigation falls back to view transitions.
  *
+ * The options default to `provideRuby({ transitions })`; options passed here win over them.
+ *
  *   provideRouter(routes, withRubyViewTransitions())
  */
-export function withRubyViewTransitions(): ViewTransitionsFeature {
+export function withRubyViewTransitions(options: RubyTransitionsConfig = {}): ViewTransitionsFeature {
+  const own = { provide: RUBY_VIEW_TRANSITIONS, useValue: options };
   const feature = withViewTransitions({
     onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info),
   });
   // Angular's hook that creates the view transition is the one function-valued provider.
   const create = feature.ɵproviders.find((p): p is ValueProvider => typeof (p as ValueProvider).useValue === 'function');
-  if (!create) return withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info) });
+  if (!create) {
+    const fallback = withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info) });
+    return { ...fallback, ɵproviders: [...fallback.ɵproviders, own] };
+  }
   const viewTransition = create.useValue as CreateViewTransition;
   const beforeActivate: CreateViewTransition = (injector, from, to, uaTransition) =>
     injector.get(RubyViewTransitions).beforeActivate(from, to, !!uaTransition, () => viewTransition(injector, from, to, uaTransition));
@@ -444,6 +475,7 @@ export function withRubyViewTransitions(): ViewTransitionsFeature {
       ...feature.ɵproviders.filter((p) => p !== create),
       { provide: create.provide, useValue: beforeActivate },
       { provide: RouteReuseStrategy, useExisting: RubyRouteReuse },
+      own,
     ],
   };
 }
@@ -459,10 +491,14 @@ export function withRubyViewTransitions(): ViewTransitionsFeature {
  */
 @Directive({ selector: '[rubyRouteTransition]' })
 export class RubyRouteTransition {
-  /** `x` for tab-like siblings, `y` for a vertical list of pages, `morph` for one page rearranged into another. */
-  readonly mode = input<RubyRouteTransitionMode, RubyRouteTransitionMode | ''>('x', {
+  private readonly transitions = inject(RubyViewTransitions);
+  /**
+   * `x` for tab-like siblings, `y` for a vertical list of pages, `morph` for one page rearranged
+   * into another. Unset, `provideRuby({ transitions: { defaultAxis } })` decides, else `x`.
+   */
+  readonly mode = input<RubyRouteTransitionMode, RubyRouteTransitionMode | ''>(this.transitions.defaultAxis, {
     alias: 'rubyRouteTransition',
-    transform: (v) => v || 'x',
+    transform: (v) => v || this.transitions.defaultAxis,
   });
   private readonly outlet = contentChild(RouterOutlet);
 
@@ -470,7 +506,7 @@ export class RubyRouteTransition {
     const el: HTMLElement = inject(ElementRef).nativeElement;
     const level = inject(ActivatedRoute).pathFromRoot.length;
     const outlet = () => this.outlet()?.name ?? PRIMARY_OUTLET;
-    inject(DestroyRef).onDestroy(inject(RubyViewTransitions).addRegion({ el, level, mode: this.mode, outlet }));
+    inject(DestroyRef).onDestroy(this.transitions.addRegion({ el, level, mode: this.mode, outlet }));
   }
 }
 

@@ -44,6 +44,18 @@ describe('provideRuby', () => {
     expect(tags()).toHaveLength(0);
   });
 
+  it('writes the route transitions shift with the style options', () => {
+    start({ style: { radius: '10px' }, transitions: { shift: 40 } });
+    expect(css()).toContain('--r: 10px;');
+    expect(css()).toContain('--ruby-vt-shift: 40px;');
+  });
+
+  it('writes the shift alone when no style option is set', () => {
+    start({ transitions: { shift: 0 } });
+    expect(tags()).toHaveLength(1);
+    expect(css()).toBe(':root {\n  --ruby-vt-shift: 0px;\n}');
+  });
+
   it('drops values that could break out of the rule', () => {
     start({ style: { radius: '10px', font: '}</style><script>' } });
     expect(css()).toContain('--r: 10px;');

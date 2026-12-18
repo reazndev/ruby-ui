@@ -1,4 +1,4 @@
-import { Directive, Signal, booleanAttribute, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
+import { Directive, LOCALE_ID, Signal, booleanAttribute, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
 import { ChartPoint } from './paths';
@@ -94,13 +94,15 @@ export abstract class RubyChartBase {
   readonly hidden = signal<ReadonlySet<string>>(new Set());
 
   protected readonly motion = inject(RubyMotion);
+  /** Numbers and dates follow Angular's LOCALE_ID. */
+  protected readonly locale = inject(LOCALE_ID);
   private readonly animator = inject(RubyShapeAnimator);
   /** Ticks every frame while something moves. */
   protected readonly clock = signal(0);
   private until = 0;
   private running = false;
 
-  readonly fmt = computed(() => valueFormat(this.format()));
+  readonly fmt = computed(() => valueFormat(this.format(), this.locale));
   /**
    * The first load (no data yet) shows the auto skeleton: the plot as one bone and the legend's
    * keys and names as bars. A reload with data on screen dims the last render instead.
@@ -216,7 +218,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
 
   /** Axis tick text. */
   private tickText(v: number): string {
-    return axisFormat(this.domain().max)(v);
+    return axisFormat(this.domain().max, this.locale)(v);
   }
 
   private readonly valueLength = computed(() => {
@@ -317,7 +319,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const right = this.endRoom();
     if (this.mini()) return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };
     const left = this.horizontal()
-      ? Math.min(w * 0.4, Math.max(0, ...this.labels().map((l) => textWidth(labelText(l), 12)))) + 12
+      ? Math.min(w * 0.4, Math.max(0, ...this.labels().map((l) => textWidth(labelText(l, this.locale), 12)))) + 12
       : Math.max(0, ...this.domain().ticks.map((t) => textWidth(this.tickText(t)))) + 10;
     const top = 8;
     const bottom = 24;
@@ -386,9 +388,9 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     if (this.time()) {
       const [t0, t1] = this.timeSpan();
       const toX = linearMap(t0, t1, p.x, p.x + p.w);
-      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22))).map(({ t, label }) => ({ pos: toX(t), label, anchor: edge(toX(t), label) }));
+      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22)), this.locale).map(({ t, label }) => ({ pos: toX(t), label, anchor: edge(toX(t), label) }));
     }
-    const texts = labels.map(labelText);
+    const texts = labels.map((l) => labelText(l, this.locale));
     const pos = this.positions();
     if (this.horizontal()) return categoryTicks(labels.length, p.h, 0).map((i) => ({ pos: pos[i], label: texts[i], anchor: 'end' }));
     const widest = Math.max(...texts.map((t) => textWidth(t)));
@@ -441,7 +443,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const fmt = this.fmt();
     return {
       head: ['', ...this.series().map((s) => s.name)],
-      rows: this.labels().map((l, i) => [labelTitle(l), ...this.series().map((s) => fmt(s.values[i] ?? 0))]),
+      rows: this.labels().map((l, i) => [labelTitle(l, this.locale), ...this.series().map((s) => fmt(s.values[i] ?? 0))]),
     };
   });
 
@@ -449,7 +451,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const labels = this.labels();
     const fmt = this.fmt();
     if (this.empty()) return this.t.chartEmptySummary(this.kind);
-    const range = labels.length > 1 ? this.t.chartRange(labelText(labels[0]), labelText(labels.at(-1)!)) : '';
+    const range = labels.length > 1 ? this.t.chartRange(labelText(labels[0], this.locale), labelText(labels.at(-1)!, this.locale)) : '';
     const parts = this.series().filter((s) => s.values.length).map((s) => {
       const v = s.values;
       return this.t.chartSeriesRange(s.name, fmt(Math.min(...v)), fmt(Math.max(...v)), fmt(v.at(-1) ?? 0));
@@ -461,7 +463,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const fmt = this.fmt();
     const vis = this.visible();
     return {
-      title: labelTitle(this.labels()[i] ?? ''),
+      title: labelTitle(this.labels()[i] ?? '', this.locale),
       rows: this.series()
         .map((s, k) => ({ name: s.name, value: fmt(s.values[i] ?? 0), slot: this.slots()[k] }))
         .filter((_, k) => vis[k]),

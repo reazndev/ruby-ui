@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RubyChip } from '../display/chip';
 import { RubyTagInput } from '../extras/tag-input';
+import { provideRuby } from '../foundations/config/config';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyPagination } from '../navigation/pagination/pagination';
 import { RUBY_LABELS_EN, injectRubyLabels, provideRubyLabels } from './labels';
@@ -46,6 +47,29 @@ describe('Labels', () => {
     expect(label(host, '.ruby-page[data-page="2"]')).toBe('Page 2');
     expect(label(host, '.default .ruby-chip-x')).toBe('Remove');
     expect(label(host, 'ruby-tag-input .ruby-chip-x')).toBe('Remove design');
+  });
+
+  describe('with provideRuby', () => {
+    beforeEach(() =>
+      TestBed.configureTestingModule({ providers: [provideRuby({ labels: { previousPage: 'Vorherige Seite', remove: 'Entfernen' } })] }),
+    );
+
+    it('replaces the given labels and keeps English for the rest', () => {
+      const host = render(Host);
+      expect(label(host, '.ruby-page-step')).toBe('Vorherige Seite');
+      expect(label(host, '.ruby-page-step:last-of-type')).toBe('Next page');
+      expect(label(host, '.default .ruby-chip-x')).toBe('Entfernen');
+    });
+
+    it('lets an input on the instance win', () => {
+      expect(label(render(Host), '.own .ruby-chip-x')).toBe('Weg');
+    });
+
+    it('lets provideRubyLabels on a subtree merge over them', () => {
+      const host = render(ChildHost);
+      expect(label(host, '.ruby-page-step')).toBe('Vorherige Seite');
+      expect(label(host, '.ruby-page-step:last-of-type')).toBe('Nächste Seite');
+    });
   });
 
   describe('with provideRubyLabels', () => {

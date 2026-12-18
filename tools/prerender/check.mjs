@@ -6,12 +6,9 @@
  * withRubyPalette.
  *
  *   node tools/prerender/check.mjs
- *
- * Needs @angular/ssr and @angular/platform-server next to @angular/core.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,20 +16,6 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const out = join(root, 'dist/prerender-smoke/browser');
 /** The routes of tools/prerender/app/pages.ts; the root page is named `root`. */
 const routes = ['', 'icons', 'services', 'overlays', 'pickers', 'blocks', 'feedback', 'effects', 'navigation', 'charts'];
-
-const require = createRequire(join(root, 'package.json'));
-const missing = ['@angular/ssr', '@angular/platform-server'].filter((name) => {
-  try {
-    require.resolve(name);
-    return false;
-  } catch {
-    return true;
-  }
-});
-if (missing.length) {
-  console.error(`Install ${missing.join(' and ')} first.`);
-  process.exit(1);
-}
 
 const build = spawnSync(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'build', 'prerender-smoke'], {
   cwd: root,

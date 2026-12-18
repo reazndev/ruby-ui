@@ -1,5 +1,6 @@
 import { FactoryProvider, InjectionToken, inject } from '@angular/core';
 import { NgpDatePickerFirstDayOfWeekNumber, injectDatePickerConfig, provideDatePickerConfig, transformToFirstDayOfWeekNumber } from 'ng-primitives/date-picker';
+import { RUBY_CONFIG } from '../foundations/config/config';
 
 /** Small date helpers for the calendar (native Date, local time). */
 
@@ -7,9 +8,13 @@ type DatePickerConfig = ReturnType<typeof injectDatePickerConfig>;
 /** ng-primitives' config token; the package exports only the provider function. */
 const CONFIG_TOKEN = (provideDatePickerConfig({})[0] as { provide: InjectionToken<DatePickerConfig> }).provide;
 
-/** The app's first day of the week (`provideDatePickerConfig`), else Monday. 1 is Monday … 7 Sunday. */
+/**
+ * The app's first day of the week: `provideDatePickerConfig`, else `provideRuby({ dates })`, else
+ * Monday. 1 is Monday … 7 Sunday.
+ */
 export function appFirstDayOfWeek(): NgpDatePickerFirstDayOfWeekNumber {
-  return transformToFirstDayOfWeekNumber(inject(CONFIG_TOKEN, { optional: true, skipSelf: true })?.firstDayOfWeek ?? 1);
+  const own = inject(CONFIG_TOKEN, { optional: true, skipSelf: true })?.firstDayOfWeek;
+  return transformToFirstDayOfWeekNumber(own ?? inject(RUBY_CONFIG).dates?.firstDayOfWeek ?? 1);
 }
 
 /**

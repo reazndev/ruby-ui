@@ -38,44 +38,46 @@ export function niceDomain(min: number, max: number, count: number): { min: numb
   return { min: start, max: end, ticks };
 }
 
+// Every formatter takes the app's locale (Angular's LOCALE_ID), like the other formatted components.
 const formats = new Map<string, Intl.NumberFormat>();
-function numberFormat(options: Intl.NumberFormatOptions): Intl.NumberFormat {
-  const key = JSON.stringify(options);
+function numberFormat(options: Intl.NumberFormatOptions, locale: string): Intl.NumberFormat {
+  const key = locale + JSON.stringify(options);
   let f = formats.get(key);
-  if (!f) formats.set(key, (f = new Intl.NumberFormat(undefined, options)));
+  if (!f) formats.set(key, (f = new Intl.NumberFormat(locale, options)));
   return f;
 }
 
 /** Axis numbers: in full under 10,000, compact (10K) on an axis that reaches it. */
-export function axisFormat(max: number): (v: number) => string {
-  const f = numberFormat(Math.abs(max) >= 10_000 ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 });
+export function axisFormat(max: number, locale: string): (v: number) => string {
+  const f = numberFormat(Math.abs(max) >= 10_000 ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 }, locale);
   return (v) => f.format(v);
 }
 
 /** Values in tooltips, labels and the data table. */
-export function valueFormat(options: Intl.NumberFormatOptions | undefined): (v: number) => string {
-  const f = numberFormat(options ?? { maximumFractionDigits: 2 });
+export function valueFormat(options: Intl.NumberFormatOptions | undefined, locale: string): (v: number) => string {
+  const f = numberFormat(options ?? { maximumFractionDigits: 2 }, locale);
   return (v) => f.format(v);
 }
 
-export const percentFormat = (v: number) => numberFormat({ style: 'percent', maximumFractionDigits: 0 }).format(v / 100);
+export const percentFormat = (v: number, locale: string) =>
+  numberFormat({ style: 'percent', maximumFractionDigits: 0 }, locale).format(v / 100);
 
 const dates = new Map<string, Intl.DateTimeFormat>();
-function dateFormat(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
-  const key = JSON.stringify(options);
+function dateFormat(options: Intl.DateTimeFormatOptions, locale: string): Intl.DateTimeFormat {
+  const key = locale + JSON.stringify(options);
   let f = dates.get(key);
-  if (!f) dates.set(key, (f = new Intl.DateTimeFormat(undefined, options)));
+  if (!f) dates.set(key, (f = new Intl.DateTimeFormat(locale, options)));
   return f;
 }
 
 /** The short form for axes and legends. */
-export function labelText(label: RubyChartLabel): string {
-  return label instanceof Date ? dateFormat({ month: 'short', day: 'numeric' }).format(label) : String(label);
+export function labelText(label: RubyChartLabel, locale: string): string {
+  return label instanceof Date ? dateFormat({ month: 'short', day: 'numeric' }, locale).format(label) : String(label);
 }
 
 /** The long form for tooltips and the data table. */
-export function labelTitle(label: RubyChartLabel): string {
-  return label instanceof Date ? dateFormat({ weekday: 'short', month: 'short', day: 'numeric' }).format(label) : String(label);
+export function labelTitle(label: RubyChartLabel, locale: string): string {
+  return label instanceof Date ? dateFormat({ weekday: 'short', month: 'short', day: 'numeric' }, locale).format(label) : String(label);
 }
 
 export const isTimeAxis = (labels: readonly RubyChartLabel[]) => labels.length > 1 && labels.every((l) => l instanceof Date);
@@ -114,10 +116,10 @@ const TIME_STEPS: readonly { ms: number; months?: number; format: Intl.DateTimeF
 ];
 
 /** Ticks on round moments (hours, midnights, firsts of the month) between t0 and t1. */
-export function timeTicks(t0: number, t1: number, maxCount: number): { t: number; label: string }[] {
+export function timeTicks(t0: number, t1: number, maxCount: number, locale: string): { t: number; label: string }[] {
   const span = t1 - t0;
   const step = TIME_STEPS.find((s) => span / s.ms <= Math.max(1, maxCount)) ?? TIME_STEPS.at(-1)!;
-  const f = dateFormat(step.format);
+  const f = dateFormat(step.format, locale);
   const d = new Date(t0);
   if (step.months) {
     d.setHours(0, 0, 0, 0);

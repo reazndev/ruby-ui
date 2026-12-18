@@ -37,12 +37,12 @@ import { RubyBreakpoints } from '../services/breakpoints';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
 import { RubyDialogTrigger } from './dialog';
-import { EDGE_PADDING, floatConfig, floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 import { RubyFloatGlide } from './float-glide';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
 /** Where a menu floats from its trigger; triggers that open on other events spread it into theirs. */
-export const RUBY_MENU_FLOAT = { offset: 6, shift: { padding: EDGE_PADDING, crossAxis: true } };
+export const RUBY_MENU_FLOAT = { offset: 6, shift: { crossAxis: true } };
 
 /**
  * Opens a menu from this element (click, Enter, Space, ArrowDown).

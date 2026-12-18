@@ -1,9 +1,13 @@
 import { Injectable, InjectionToken, Provider, inject, signal } from '@angular/core';
+import { RUBY_CONFIG } from '../foundations/config/config';
 import { RubyIconData, RubyIconDrawing, RubyIconSource } from './format';
 
-/** The icon set an app starts with. Lucide unless provided (see `provideRubyIconSet`). */
+/**
+ * The icon set an app starts with: `provideRubyIconSet`, else `provideRuby({ iconSet })`, else
+ * Lucide.
+ */
 export const RUBY_ICON_SET = new InjectionToken<RubyIconSource>('RUBY_ICON_SET', {
-  factory: () => 'lucide',
+  factory: () => inject(RUBY_CONFIG).iconSet ?? 'lucide',
 });
 
 /** Starts the app on an icon set: `providers: [provideRubyIconSet('hugeicons')]`. */

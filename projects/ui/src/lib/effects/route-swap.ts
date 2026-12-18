@@ -7,13 +7,10 @@ import { cancelAnimations } from '../foundations/dom';
 
 /** Marks the old page while it leaves, so lookups for live regions and outlets skip it. */
 const LEAVING = 'data-ruby-route-leaving';
-/** How far swapped content travels; the same as `--ruby-vt-shift` in effects.scss. */
-const SHIFT = 24;
-
 /** How a swap looks: a slide along a region's axis, or a cross-fade in place when there is no region. */
 export interface RouteSwapLook {
-  /** `sign` is 1 forward, -1 back, 0 to fade in place. */
-  slide?: { axis: 'x' | 'y'; sign: number };
+  /** `sign` is 1 forward, -1 back, 0 to fade in place. `shift` is how far content travels, in px. */
+  slide?: { axis: 'x' | 'y'; sign: number; shift: number };
   /** Durations at the current speed. */
   move: number;
   morph: number;
@@ -133,8 +130,8 @@ export class RouteSwap {
     const { slide, move, morph } = this.look;
     if (slide) {
       const ease = RUBY_EASE.io;
-      this.leave({ opacity: 0, translate: axisPair(slide.axis, -SHIFT * slide.sign) }, move * 0.75, ease);
-      this.arrive({ opacity: 0, translate: axisPair(slide.axis, SHIFT * slide.sign) }, move, ease);
+      this.leave({ opacity: 0, translate: axisPair(slide.axis, -slide.shift * slide.sign) }, move * 0.75, ease);
+      this.arrive({ opacity: 0, translate: axisPair(slide.axis, slide.shift * slide.sign) }, move, ease);
       if (slide.sign) this.smear(slide.axis, move);
     } else {
       this.leave({ opacity: 0 }, morph * 0.4, RUBY_EASE.out);

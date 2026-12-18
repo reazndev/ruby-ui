@@ -219,19 +219,25 @@ const GEOMETRY: readonly (keyof RubyStyleConfig)[] = [
 /** A value that could close the rule or the style element is dropped. */
 const safe = (value: string | number) => !/[{};<>]/.test(String(value));
 
-/** The `:root` rule for the options that are set, or an empty string when none is. */
-function styleCss(style: RubyStyleConfig): string {
-  const declarations = Object.entries(STYLE_TOKENS)
-    .map(([key, token]) => [token, style[key as keyof RubyStyleConfig]] as const)
-    .filter(([, value]) => value != null && safe(value))
-    .map(([token, value]) => `  ${token}: ${value};`);
+/**
+ * The `:root` rule for the style options that are set and the route transitions' slide distance,
+ * or an empty string when none is.
+ */
+function configCss(style: RubyStyleConfig, shift: number | undefined): string {
+  const declarations = [
+    ...Object.entries(STYLE_TOKENS)
+      .map(([key, token]) => [token, style[key as keyof RubyStyleConfig]] as const)
+      .filter(([, value]) => value != null && safe(value))
+      .map(([token, value]) => `  ${token}: ${value};`),
+    ...(Number.isFinite(shift) ? [`  --ruby-vt-shift: ${shift}px;`] : []),
+  ];
   return declarations.length ? `:root {\n${declarations.join('\n')}\n}` : '';
 }
 
 /**
- * The app-wide style tokens set through `provideRuby({ style })`, live. Writes them into
- * `<style id="ruby-config">` at the end of `<head>`, created only once an option is set, and redraws
- * every shape when an option that changes outlines does.
+ * The app-wide style tokens set through `provideRuby({ style })`, live. Writes them, with the
+ * route transitions' `shift`, into `<style id="ruby-config">` at the end of `<head>`, created only
+ * once an option is set, and redraws every shape when an option that changes outlines does.
  *
  *   inject(RubyConfig).setStyle({ radius: '10px', density: 0.9 });
  */
@@ -269,6 +275,6 @@ export class RubyConfig {
   }
 
   private write(): void {
-    upsertManagedStyle(this.doc, STYLE_ID, styleCss(this.current()), this.nonce);
+    upsertManagedStyle(this.doc, STYLE_ID, configCss(this.current(), this.options.transitions?.shift), this.nonce);
   }
 }
