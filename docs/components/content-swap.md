@@ -94,6 +94,8 @@ protected readonly rubyCopy = rubyCopy;
 
 ## Gotchas
 
+- The outgoing copy omits embedded media, IDs and form names so it cannot reload a frame or change a radio selection.
+
 - The first key does not animate; only later changes do.
 - Only the content projected inside the component swaps. Anything outside it stays put.
 - Focus on an element that the change removes is lost, as it is in any re-render.

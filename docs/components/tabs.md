@@ -125,6 +125,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
+- Switching panels keeps native radio selections. The outgoing animation omits embedded media.
+
 - `ruby-tab-list` must be a direct child of `ruby-tabs`; the frame projects only that element. Panels
   can sit anywhere inside `ruby-tabs`.
 - A `rubyTab` value must match a `rubyTabPanel` value. A panel without a tab is never shown.

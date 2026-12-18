@@ -66,7 +66,8 @@ function rawBlocks(source: string): RawBlock[] {
     }
     const fence = /^\s*```\s*(\w*)/.exec(line);
     if (fence) {
-      code = { kind: 'code', lang: LANGS[fence[1].toLowerCase()] ?? 'text', lines: [], open: true };
+      const language = fence[1].toLowerCase();
+      code = { kind: 'code', lang: Object.hasOwn(LANGS, language) ? LANGS[language] : 'text', lines: [], open: true };
       blocks.push(code);
       last = null;
       continue;

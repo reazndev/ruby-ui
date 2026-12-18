@@ -136,6 +136,8 @@ still at Instant.
 
 ## Gotchas
 
+- For media on another origin, set `crossorigin="anonymous"` before `src` and allow your site in the server's `Access-Control-Allow-Origin` header. If the browser blocks pixel access, the original media stays visible.
+
 - The media must be a direct child of the host, as for the other pixel effects.
 - The host needs a size.
 - Where WebGL2 is not available, the effect falls back to Canvas 2D. Pixelate, halftone and CRT keep

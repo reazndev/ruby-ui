@@ -92,6 +92,8 @@ There are no inputs. Two things control the look, both set in CSS:
 
 ## Gotchas
 
+- Inputs without text selection, including email and number fields, keep the native caret.
+
 - Only `input` elements match. A textarea or a contenteditable keeps the native caret.
 - The drawn caret is positioned inside the input's parent. Put the input directly inside the
   element that frames it (a `label` or a wrapper) so the caret lines up.
