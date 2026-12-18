@@ -15,10 +15,10 @@ export { type RubyPaletteConfig, paletteCss } from './palette-css';
 
 const STYLE_ID = 'ruby-palette';
 
-/** Only `#rrggbb` colors are kept; anything else stands for the library's default. */
+/** Only `#rrggbb` colors are kept; a key left out stands for the library's default. */
 const valid = ({ accent, ground }: RubyPaletteConfig): RubyPaletteConfig => ({
-  accent: isHex(accent) ? accent : null,
-  ground: isHex(ground) ? ground : null,
+  ...(isHex(accent) && { accent }),
+  ...(isHex(ground) && { ground }),
 });
 
 /** The palette passed to `withRubyPalette`. */

@@ -22,18 +22,26 @@ const TOAST_CONFIG = (provideToastConfig({})[0] as ValueProvider).provide as Pro
 /** The settings are private; the specs read them to compare the two setups and pin the defaults. */
 const field = <T>(token: ProviderToken<T>, name: string): unknown => (TestBed.inject(token) as unknown as Record<string, unknown>)[name];
 
-/** Everything the four features set up, read back from the root injector. */
+/** Everything the four features set up, read back from the root injector; a missing feature reads as null. */
 function setup(...providers: (Provider | EnvironmentProviders)[]) {
   TestBed.configureTestingModule({ providers: [provideRouter([]), ...providers] });
-  const { gap, maxToasts, offsetTop, offsetBottom, offsetLeft, offsetRight, zIndex } = TestBed.inject(TOAST_CONFIG);
+  const toast = TestBed.inject(TOAST_CONFIG, null);
   return {
-    preloading: TestBed.inject(PreloadingStrategy) instanceof RubyInstantNavPreloading,
+    preloading: TestBed.inject(PreloadingStrategy, null) instanceof RubyInstantNavPreloading,
     reuse: TestBed.inject(RouteReuseStrategy) instanceof RubyRouteReuse,
     nav: field(RubyInstantNavLinks, 'options'),
     cacheMaxAge: field(RubyNavCache, 'maxAge'),
     keepAlive: field(RubyRouteReuse, 'max'),
     toaster: TestBed.inject(RUBY_TOASTER_DEFAULTS),
-    stack: { gap, maxToasts, offsetTop, offsetBottom, offsetLeft, offsetRight, zIndex },
+    stack: toast && {
+      gap: toast.gap,
+      maxToasts: toast.maxToasts,
+      offsetTop: toast.offsetTop,
+      offsetBottom: toast.offsetBottom,
+      offsetLeft: toast.offsetLeft,
+      offsetRight: toast.offsetRight,
+      zIndex: toast.zIndex,
+    },
     scroller: TestBed.inject(ViewportScroller).constructor.name,
   };
 }
