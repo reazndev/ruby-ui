@@ -76,6 +76,15 @@ There are no variants. Inputs and what the user can do:
 <ruby-tag-input [value]="tags()" disabled aria-label="Tags" />
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-tag-input name="tags" [(ngModel)]="tags" aria-label="Tags" />
+```
+
 ## Design advice
 
 - The input lines up with the chip labels. Keep tags short so more fit on each row.

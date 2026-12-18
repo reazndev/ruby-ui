@@ -8,10 +8,12 @@ import {
   computed,
   input,
   model,
+  output,
   signal,
   untracked,
   viewChild,
 } from '@angular/core';
+import { uniqueId } from 'ng-primitives/utils';
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { provideValueAccessor } from '../choice/form-control';
@@ -34,13 +36,14 @@ import { injectRubyLabels } from '../services/labels';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyCombobox)],
-  host: { class: 'ruby-combobox' },
+  host: { '[attr.id]': 'null', class: 'ruby-combobox' },
   template: `
     <ruby-field
       #field
       ngpCombobox
       #cb="ngpCombobox"
       [ngpComboboxValue]="value()"
+      [ngpComboboxCompareWith]="compareWith()"
       (ngpComboboxValueChange)="pick($event)"
       (ngpComboboxOpenChange)="opened($event)"
       [ngpComboboxDisabled]="isDisabled()"
@@ -50,6 +53,7 @@ import { injectRubyLabels } from '../services/labels';
       <input
         #input
         ngpComboboxInput
+        [id]="id()"
         class="ruby-input"
         [value]="text()"
         [placeholder]="placeholder()"
@@ -87,6 +91,10 @@ import { injectRubyLabels } from '../services/labels';
 })
 export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   protected readonly labels = injectRubyLabels();
+  readonly id = input(uniqueId('ruby-combobox'));
+  readonly filter = input(true, { transform: booleanAttribute });
+  readonly queryChange = output<string>();
+  readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
   protected readonly control = this.value;
@@ -102,9 +110,9 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   /** What the user typed since the list opened. While not typing, the field shows the picked label. */
   private readonly typing = signal(false);
 
-  private readonly selected = computed(() => this.options().find((o) => o.value === this.value()) ?? null);
+  private readonly selected = computed(() => this.options().find((o) => this.compareWith()(o.value, this.value())) ?? null);
   protected readonly text = computed(() => (this.typing() ? this.query() : (this.selected()?.label ?? '')));
-  protected readonly rows = computed(() => optionRows(this.options(), this.typing() ? this.query() : '', this.loading()));
+  protected readonly rows = computed(() => optionRows(this.options(), this.filter() && this.typing() ? this.query() : '', this.loading()));
 
   private readonly combobox = viewChild.required(NgpCombobox);
 
@@ -133,14 +141,14 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   }
 
   protected typed(event: Event): void {
-    this.query.set((event.target as HTMLInputElement).value);
+    this.setQuery((event.target as HTMLInputElement).value, this.queryChange);
     this.typing.set(true);
   }
 
   protected pick(value: T): void {
     this.commit(value);
     this.typing.set(false);
-    this.query.set('');
+    this.setQuery('', this.queryChange);
     this.selectLabel();
   }
 
@@ -158,6 +166,6 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   protected opened(open: boolean): void {
     if (open) return;
     this.typing.set(false);
-    this.query.set('');
+    this.setQuery('', this.queryChange);
   }
 }

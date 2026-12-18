@@ -33,3 +33,36 @@ it('toggles only rows on the current page and ignores hidden selections in the h
   header.click();
   expect(fixture.componentInstance.selection()).toEqual([first]);
 });
+
+it('keeps server order and selects by key across refetches', () => {
+  TestBed.inject(RubyMotion).setSpeed(0);
+  const fixture = TestBed.createComponent(RubyTable);
+  const host = fixture.nativeElement as HTMLElement;
+  const rows = [{ id: 2 }, { id: 1 }];
+  const activated: unknown[] = [];
+  fixture.componentInstance.rowActivate.subscribe((row) => activated.push(row));
+  fixture.componentRef.setInput('columns', [{ key: 'id', label: 'Id', sortable: true }]);
+  fixture.componentRef.setInput('data', rows);
+  fixture.componentRef.setInput('selection', [{ id: 2 }, { id: 3 }]);
+  fixture.componentRef.setInput('rowKey', (row: { id: number }) => row.id);
+  fixture.componentRef.setInput('sortMode', 'server');
+  fixture.componentRef.setInput('selectable', true);
+  fixture.detectChanges();
+  host.querySelector('button.ruby-table-sort')?.dispatchEvent(new MouseEvent('click'));
+  fixture.detectChanges();
+  expect(fixture.componentInstance.sort()).toEqual({ key: 'id', dir: 'asc' });
+  const first = host.querySelector<HTMLElement>('tbody tr')!;
+  expect(first.textContent?.trim()).toBe('2');
+  expect(first.hasAttribute('data-selected')).toBe(true);
+  first.click();
+  expect(activated).toEqual([rows[0]]);
+  expect(fixture.componentInstance.selection()).toEqual([{ id: 3 }]);
+  const all = host.querySelector<HTMLElement>('th ruby-checkbox')!;
+  fixture.detectChanges();
+  all.click();
+  fixture.componentRef.setInput('data', rows.map((row) => ({ ...row })));
+  fixture.detectChanges();
+  expect(all.getAttribute('aria-checked')).toBe('true');
+  all.click();
+  expect(fixture.componentInstance.selection()).toEqual([{ id: 3 }]);
+});

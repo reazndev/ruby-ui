@@ -44,7 +44,7 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
+| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -61,6 +61,16 @@ picked = signal<string[]>(['bug']);
 
 ## Patterns
 
+### Server search
+
+Listen to `(queryChange)` and set `[filter]="false"` to keep server order. Set `loading` while
+the request runs and ignore stale responses. Clearing the query emits an empty string.
+For object values, compare stable keys with `[compareWith]="sameUser"`, where
+`sameUser = (a?: User, b?: User) => a?.id === b?.id`. Keep selected options in the options
+array so the field can show their labels. Pass `id` for the inner input or call `focus()`
+on the component to send focus there.
+
+
 ```html
 <!-- Chips -->
 <ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
@@ -71,6 +81,15 @@ picked = signal<string[]>(['bug']);
 <!-- Reactive form, or a signal form -->
 <ruby-multi-select [options]="labels" formControlName="labels" aria-label="Labels" />
 <ruby-multi-select [options]="labels" [formField]="issue.labels" aria-label="Labels" />
+```
+
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-multi-select [options]="labels" name="labels" [(ngModel)]="picked" aria-label="Labels" />
 ```
 
 ## Design advice
@@ -108,6 +127,5 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
   value of `null` clears it to an empty list.
 - `value` is an array in pick order. It is never a single value.
 - The query clears after each pick, so the user can type the next label at once.
-- Not a form control. Bind `[(value)]`.
 - Chips use the option's `label` only; an option's `hint` and `icon` are not shown in the field.
 

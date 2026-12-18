@@ -23,8 +23,10 @@ digits that roll to each new value when the user is not typing.
 ## Quick start
 
 ```ts
-import { RubyNumberField } from '@reazndev/ruby-ui/fields';
-// imports: [RubyNumberField]
+import { signal } from '@angular/core';
+import { RubyFormFieldImports, RubyNumberField } from '@reazndev/ruby-ui/fields';
+// imports: [RubyFormFieldImports, RubyNumberField]
+protected readonly qty = signal<number | null>(1);
 ```
 
 ```html
@@ -39,7 +41,7 @@ import { RubyNumberField } from '@reazndev/ruby-ui/fields';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-number-field` | `[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`disabled: boolean = false`<br>`readonly: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
+| `ruby-number-field` | `id = uniqueId('ruby-number-field')`<br>`[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`disabled: boolean = false`<br>`readonly: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
 <!-- api:end -->
 
 ## Options
@@ -74,12 +76,17 @@ The Currency conversion example pairs a number field with a swap button and a [s
   <span class="unit">%</span>
 </ruby-number-field>
 
-<!-- Reactive form with a range error -->
-<ruby-form-field>
-  <label rubyLabel>Days</label>
-  <ruby-number-field [formControl]="days" />
-  <p rubyError="max">Up to 30 days.</p>
-</ruby-form-field>
+<!-- The field clamps the value to 30 on commit. -->
+<ruby-number-field [formControl]="days" [max]="30" aria-label="Days" />
+```
+
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-number-field name="days" [(ngModel)]="days" aria-label="Days" />
 ```
 
 ## Design advice
@@ -117,6 +124,14 @@ The Currency conversion example pairs a number field with a swap button and a [s
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- The field clamps typed values to `min` and `max` before the form receives them. A validator
+  with those same bounds cannot report a range error. For a message instead of clamping,
+  leave the field bounds unset and put `Validators.min` or `Validators.max` on the form control.
+- Typing and pasting use the decimal and grouping separators of Angular's `LOCALE_ID`.
+  With a fractional step, `1,234` means 1.234 in German and 1234 in US English.
+  The field shows a decimal point while you edit.
+- `id` belongs to the inner input. Call `focus()` on the component to focus it from an error summary.
 
 - The value commits on blur, Enter or a step. A step starts from the number you just typed, even before you leave the field.
 - The default `format` has no grouping, so 1234 shows as "1234". Set `format` for thousands.

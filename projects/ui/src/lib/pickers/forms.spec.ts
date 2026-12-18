@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
@@ -207,5 +207,72 @@ describe('Picker forms', () => {
       host.querySelector('ruby-select')!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
       expect(cmp.issue.status().touched()).toBe(true);
     });
+  });
+});
+
+describe('Picker input behavior', () => {
+  it.each([
+    ['de-DE', '2,5', 2.5], ['en-US', '1,234.50', 1234.5], ['de-DE', '1.234,50', 1234.5],
+    ['en-US', '1,234', 1234], ['de-DE', '1,234', 1.234],
+  ] as const)('forwards the number field id and parses %s input %s', (locale, data, expected) => {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: locale }] });
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(RubyNumberField);
+    fixture.componentRef.setInput('id', 'total');
+    fixture.componentRef.setInput('step', 0.001);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const input = host.querySelector<HTMLInputElement>('#total')!;
+    expect(host.id).toBe('');
+    fixture.componentInstance.focus();
+    expect(document.activeElement).toBe(input);
+    input.dispatchEvent(new InputEvent('beforeinput', {
+      bubbles: true, cancelable: true, inputType: 'insertFromPaste', data,
+    }));
+    expect(Number(input.value)).toBe(expected);
+    input.blur();
+    expect(fixture.componentInstance.value()).toBe(expected);
+  });
+
+  it('compares refreshed options by key and reports the combobox query', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(RubyCombobox);
+    const changes: string[] = [];
+    fixture.componentInstance.queryChange.subscribe((q) => changes.push(q));
+    fixture.componentRef.setInput('id', 'owner');
+    fixture.componentRef.setInput('value', { id: 2 });
+    fixture.componentRef.setInput('options', [{ label: 'Ada', value: { id: 2 } }]);
+    fixture.componentRef.setInput('compareWith', (a?: { id: number }, b?: { id: number }) => a?.id === b?.id);
+    fixture.componentRef.setInput('filter', false);
+    fixture.detectChanges();
+    const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('#owner')!;
+    expect(input.value).toBe('Ada');
+    fixture.componentInstance.focus();
+    expect(document.activeElement).toBe(input);
+    input.value = 'admin';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(changes).toEqual(['admin']);
+  });
+
+  it('applies date restrictions to typed segments', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(RubyDatePicker);
+    fixture.componentRef.setInput('look', 'segments');
+    fixture.componentRef.setInput('date', new Date(2027, 0, 2));
+    fixture.componentRef.setInput('min', new Date(2027, 0, 2));
+    fixture.componentRef.setInput('max', new Date(2027, 0, 4));
+    fixture.componentRef.setInput('dateDisabled', (d: Date) => d.getDate() === 3);
+    fixture.detectChanges();
+    const day = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('[aria-label="Day"]')!;
+    const move = (key: string) => {
+      day.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      return fixture.componentInstance.date()?.getDate();
+    };
+    expect(move('ArrowDown')).toBeUndefined();
+    expect(move('ArrowUp')).toBe(2);
+    expect(move('ArrowUp')).toBeUndefined();
+    expect(move('ArrowUp')).toBe(4);
+    expect(move('ArrowUp')).toBeUndefined();
   });
 });

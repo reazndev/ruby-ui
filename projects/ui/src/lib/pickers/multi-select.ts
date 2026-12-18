@@ -6,7 +6,9 @@ import {
   computed,
   input,
   model,
+  output,
 } from '@angular/core';
+import { uniqueId } from 'ng-primitives/utils';
 import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RubySlidingNumber } from '../effects/sliding-number';
@@ -37,7 +39,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyMultiSelect)],
-  host: { class: 'ruby-multi-select', '[attr.data-look]': 'look()' },
+  host: { '[attr.id]': 'null', class: 'ruby-multi-select', '[attr.data-look]': 'look()' },
   template: `
     <ruby-field
       #field
@@ -45,6 +47,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       #cb="ngpCombobox"
       ngpComboboxMultiple
       [ngpComboboxValue]="value()"
+      [ngpComboboxCompareWith]="compareWith()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
@@ -68,6 +71,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
         <div class="ruby-multi-entry" rubyLayout>
           <input
             ngpComboboxInput
+            [id]="id()"
             class="ruby-input"
             [value]="query()"
             [placeholder]="value().length && look() === 'chips' ? '' : placeholder()"
@@ -109,6 +113,10 @@ export type RubyMultiSelectLook = 'chips' | 'count';
 })
 export class RubyMultiSelect<T> extends RubyChipField<T> {
   protected readonly labels = injectRubyLabels();
+  readonly id = input(uniqueId('ruby-multi-select'));
+  readonly filter = input(true, { transform: booleanAttribute });
+  readonly queryChange = output<string>();
+  readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T[]>([]);
   protected readonly control = this.value;
@@ -123,19 +131,23 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
   /** Picked options in the order they were picked. */
   protected readonly chosen = computed(() =>
     this.value()
-      .map((v) => this.options().find((o) => o.value === v))
+      .map((v) => this.options().find((o) => this.same(o.value, v)))
       .filter((o): o is RubyPickOption<T> => !!o),
   );
-  protected readonly rows = computed(() => optionRows(this.options(), this.query(), this.loading()));
+  protected readonly rows = computed(() => optionRows(this.options(), this.filter() ? this.query() : '', this.loading()));
+
+  protected override same(a: T, b: T): boolean {
+    return this.compareWith()(a, b);
+  }
 
   protected typed(event: Event): void {
-    this.query.set((event.target as HTMLInputElement).value);
+    this.setQuery((event.target as HTMLInputElement).value, this.queryChange);
   }
 
   /** A pick from the list clears what was typed, ready for the next one. */
   protected picked(value: T[]): void {
     if (this.isDisabled()) return;
     this.commit(value);
-    this.query.set('');
+    this.setQuery('', this.queryChange);
   }
 }

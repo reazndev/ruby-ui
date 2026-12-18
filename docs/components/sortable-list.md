@@ -47,7 +47,7 @@ taskName = (task: Task) => task.title;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sortable-list` (RubySortableList) | `[(items)]: T[] = required`<br>`look: 'cards' \| 'rows' = 'cards'`<br>`label: (item: T) => string = (item) => String(item)` |
+| `ruby-sortable-list` (RubySortableList) | `[(items)]: T[] = required`<br>`(transfer): { item: T; from: number; to: number }`<br>`look: 'cards' \| 'rows' = 'cards'`<br>`label: (item: T) => string = (item) => String(item)` |
 | `ng-template[rubySortableItem]` (RubySortableItem) | – |
 <!-- api:end -->
 
@@ -61,6 +61,25 @@ taskName = (task: Task) => task.title;
 Either way, the dragged item lifts to the top layer and slides into its slot.
 
 ## Patterns
+
+### Move items between columns
+
+Import `CdkDropListGroup` from `@angular/cdk/drag-drop` and wrap lists of the same item type
+in `cdkDropListGroup`. Each list needs its own writable `items` binding. The receiving list emits
+`transfer` with `item`, `from` and `to` after both arrays change. The indices start at zero.
+Arrow keys reorder within the current list.
+
+```html
+<div cdkDropListGroup>
+  <ruby-sortable-list [(items)]="todo">
+    <ng-template rubySortableItem let-task>{{ task.title }}</ng-template>
+  </ruby-sortable-list>
+  <ruby-sortable-list [(items)]="done" (transfer)="saveMove($event)">
+    <ng-template rubySortableItem let-task>{{ task.title }}</ng-template>
+  </ruby-sortable-list>
+</div>
+```
+
 
 ```html
 <!-- Reorder a playlist; the label names each grip for screen readers -->

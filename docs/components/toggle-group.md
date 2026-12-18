@@ -90,6 +90,18 @@ There are no variants. The behaviour is fixed:
 </ruby-toggle-group>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-toggle-group name="marks" [(ngModel)]="marks" aria-label="Format">
+  <button rubyToggle="bold">Bold</button>
+  <button rubyToggle="italic">Italic</button>
+</ruby-toggle-group>
+```
+
 ## Design advice
 
 - Keep the options that belong together in one row, and only as many as fit a toolbar row.

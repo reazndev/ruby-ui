@@ -16,6 +16,7 @@ import {
   inject,
   input,
   model,
+  output,
 } from '@angular/core';
 import { RubyCheckbox } from '../choice/checkbox';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
@@ -70,6 +71,13 @@ export type RubyTableNarrow = 'scroll' | 'stack';
 export class RubyCell<T = unknown> {
   readonly key = input.required<string>({ alias: 'rubyCell' });
   readonly template = inject<TemplateRef<{ $implicit: T }>>(TemplateRef);
+}
+
+/** The column is the implicit context of a custom header. */
+@Directive({ selector: 'ng-template[rubyHeaderCell]' })
+export class RubyHeaderCell<T = unknown> {
+  readonly key = input.required<string>({ alias: 'rubyHeaderCell' });
+  readonly template = inject<TemplateRef<{ $implicit: RubyColumn<T> }>>(TemplateRef);
 }
 
 type Value = string | number | Date | null | undefined;
@@ -150,16 +158,23 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
               <ng-container [cdkColumnDef]="col.key">
                 <!-- The column names are known while rows load, so they stay as they are. -->
                 <th cdk-header-cell *cdkHeaderCellDef [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)" rubySkeletonSkip>
+                  <ng-template #label>
+                    @if (headerFor(col.key); as header) {
+                      <ng-container *ngTemplateOutlet="header.template; context: { $implicit: col }" />
+                    } @else {
+                      {{ col.label }}
+                    }
+                  </ng-template>
                   @if (col.sortable) {
                     <button
                       type="button"
                       class="ruby-table-sort"
                       [attr.data-active]="sort()?.key === col.key ? '' : null"
                       (click)="sortBy(col)">
-                      {{ col.label }}<ruby-icon [icon]="sortIcon(col)" />
+                      <ng-container *ngTemplateOutlet="label" /><ruby-icon [icon]="sortIcon(col)" />
                     </button>
                   } @else {
-                    {{ col.label }}
+                    <ng-container *ngTemplateOutlet="label" />
                   }
                 </th>
                 <td cdk-cell *cdkCellDef="let row" [attr.data-numeric]="col.numeric ? '' : null" [attr.data-label]="col.label">
@@ -198,9 +213,14 @@ export class RubyTable<T> {
   readonly selectable = input(false, { transform: booleanAttribute });
   /** Identifies a row across data changes; defaults to the row itself. */
   readonly trackBy = input<(index: number, row: T) => unknown>((_, row) => row);
+  /** Stable selection identity when the server returns new row objects. */
+  readonly rowKey = input<(row: T) => unknown>((row) => row);
+  readonly sortMode = input<'client' | 'server'>('client');
+  readonly rowActivate = output<T>();
   readonly selection = model<readonly T[]>([]);
   readonly sort = model<RubySort | null>(null);
 
+  private readonly headers = contentChildren(RubyHeaderCell);
   private readonly cells = contentChildren(RubyCell);
   private readonly skeleton = inject(RubyAutoSkeleton);
 
@@ -214,13 +234,13 @@ export class RubyTable<T> {
     if (this.sampling()) return SAMPLES as unknown as readonly T[];
     const sort = this.sort();
     const col = sort && this.columns().find((c) => c.key === sort.key);
-    if (!sort || !col) return [...this.data()];
+    if (this.sortMode() === 'server' || !sort || !col) return [...this.data()];
     const sign = sort.dir === 'asc' ? 1 : -1;
     return [...this.data()].sort((a, b) => sign * compare(this.raw(col, a), this.raw(col, b)));
   });
 
-  private readonly selected = computed(() => new Set(this.selection()));
-  protected readonly allSelected = computed(() => this.data().length > 0 && this.data().every((r) => this.selected().has(r)));
+  private readonly selected = computed(() => new Set(this.selection().map(this.rowKey())));
+  protected readonly allSelected = computed(() => this.data().length > 0 && this.data().every((r) => this.isSelected(r)));
   protected readonly someSelected = computed(() => !this.allSelected() && this.data().some((row) => this.isSelected(row)));
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -242,11 +262,12 @@ export class RubyTable<T> {
   }
 
   protected isSelected(row: T): boolean {
-    return this.selected().has(row);
+    return !this.sampling() && this.selected().has(this.rowKey()(row));
   }
 
   protected toggle(row: T, on: boolean): void {
-    this.selection.update((sel) => (on ? [...sel, row] : sel.filter((r) => r !== row)));
+    const key = this.rowKey();
+    this.selection.update((sel) => (on ? [...sel, row] : sel.filter((r) => key(r) !== key(row))));
   }
 
   /**
@@ -256,21 +277,24 @@ export class RubyTable<T> {
   protected rowClick(event: MouseEvent, row: T): void {
     const target = event.target as Element;
     const selecting = !!target.ownerDocument.getSelection()?.toString();
-    if (!this.selectable() || selecting || target.closest(ROW_CONTROLS)) return;
-    this.toggle(row, !this.isSelected(row));
+    if (this.sampling() || selecting || target.closest(ROW_CONTROLS)) return;
+    this.rowActivate.emit(row);
+    if (this.selectable()) this.toggle(row, !this.isSelected(row));
   }
 
   protected selectAll(on: boolean): void {
-    const visible = new Set(this.data());
-    this.selection.update((rows) => on ? [...new Set([...rows, ...visible])] : rows.filter((row) => !visible.has(row)));
+    const key = this.rowKey();
+    const visible = new Set(this.data().map(key));
+    const hidden = this.selection().filter((row) => !visible.has(key(row)));
+    this.selection.set(on ? [...hidden, ...this.data()] : hidden);
   }
 
   protected sortBy(col: RubyColumn<T>): void {
     const current = this.sort();
     const dir = NEXT_SORT[current?.key === col.key ? current.dir : 'none'];
-    const before = this.rowBoxes();
+    const before = this.sortMode() === 'client' && !this.motion.instant() ? this.rowBoxes() : null;
     this.sort.set(dir ? { key: col.key, dir } : null);
-    if (!this.motion.instant()) afterNextRender(() => this.glide(before), { injector: this.injector });
+    if (before) afterNextRender(() => this.glide(before), { injector: this.injector });
   }
 
   private rowBoxes(): Map<HTMLElement, DOMRect> {
@@ -315,6 +339,10 @@ export class RubyTable<T> {
     return sort?.key === col.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
   }
 
+  protected headerFor(key: string): RubyHeaderCell | undefined {
+    return this.headers().find((c) => c.key() === key);
+  }
+
   protected cellFor(key: string): RubyCell | undefined {
     return this.cells().find((c) => c.key() === key);
   }
@@ -331,4 +359,4 @@ export class RubyTable<T> {
   }
 }
 
-export const RubyTableImports = [RubyTable, RubyCell] as const;
+export const RubyTableImports = [RubyTable, RubyCell, RubyHeaderCell] as const;

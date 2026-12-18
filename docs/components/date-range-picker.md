@@ -42,7 +42,7 @@ to = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-range-picker` | `[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)` |
+| `ruby-date-range-picker` | `[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`min: Date = –`<br>`max: Date = –`<br>`dateDisabled: (date: Date) => boolean = () => false`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)`<br>`presets: readonly RubyRangePreset[] = –` |
 <!-- api:end -->
 
 ## Options
@@ -58,6 +58,11 @@ to = signal<Date | undefined>(undefined);
 - `placement` sets where the calendars open: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `bottom-start`.
 
 ## Patterns
+
+Set `min` and `max` to inclusive local dates. Use `[dateDisabled]="closed"` with a function
+such as `closed = (date: Date) => date.getDay() === 0` to exclude Sundays.
+Pass `[presets]="shortcuts"` with an array of `{ label, start, end }` objects to replace the built-in
+shortcuts. Presets respect the calendar limits. Both endpoints must be available. A preset with its end before its start is disabled.
 
 ```html
 <!-- Filter with presets -->

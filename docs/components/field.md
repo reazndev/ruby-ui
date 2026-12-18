@@ -25,13 +25,15 @@ A `ruby-field` holds a native input or textarea in a recessed well.
 ## Quick start
 
 ```ts
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
-// imports: [RubyFieldImports]
+// imports: [ReactiveFormsModule, RubyFieldImports]
+readonly email = new FormControl('', { nonNullable: true });
 ```
 
 ```html
 <ruby-field>
-  <input rubyInput type="email" formControlName="email" placeholder="you@company.com" />
+  <input rubyInput type="email" [formControl]="email" aria-label="Email" placeholder="you@company.com" />
 </ruby-field>
 ```
 
@@ -79,6 +81,15 @@ import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 </ruby-field>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-field><input rubyInput name="email" [(ngModel)]="email" type="email" aria-label="Email" /></ruby-field>
+```
+
 ## Design advice
 
 - Default to `well`. Use `floating` only where a single field needs its label inside.
@@ -88,6 +99,7 @@ import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 
 ## Accessibility and motion
 
+- In forced colors a system outline marks the edge of the field.
 - A floating label keeps its position when it finishes returning to an empty field.
 - The caret shows focus in text and number fields. With increased contrast, the field also gets an outline.
   Tabbing to a button inside the field gives that button its own outline.
