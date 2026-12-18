@@ -38,7 +38,7 @@
 .ruby-nf-roll {
   box-sizing: border-box;
   padding-block-start: text.$cap-inset;
-  font: 500 var(--ruby-number-field-font-size, 14px)/1.4 var(--font);
+  font: 500 var(--ruby-number-field-font-size, 0.875rem)/1.4 var(--font);
   font-variant-numeric: tabular-nums;
 }
 

@@ -1,3 +1,4 @@
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,6 +16,7 @@ import { NgpButton } from 'ng-primitives/button';
 import { NgpPassword, NgpPasswordInput, NgpPasswordToggle, injectPasswordState } from 'ng-primitives/password';
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { controlRequired } from '../choice/form-control';
 import { RubyField } from './field';
 import { RubyShape } from '../foundations/shape';
 import { rubyEye, rubyEyeOff } from '../icons';
@@ -51,10 +53,11 @@ export class RubyPassword {
 /** The password input. Keep `type="password"` in the markup so it renders masked from the start. */
 @Directive({
   selector: 'input[rubyPasswordInput]',
-  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RubyScrollFade],
-  host: { class: 'ruby-input', '(input)': 'sync()' },
+  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RubyScrollFade, RubySmoothCaret],
+  host: { class: 'ruby-input', '[attr.aria-required]': 'formRequired()', '(input)': 'sync()' },
 })
 export class RubyPasswordInput implements DoCheck {
+  protected readonly formRequired = controlRequired();
   private readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private readonly password = inject(RubyPassword, { optional: true });
 
@@ -111,7 +114,7 @@ export class RubyPasswordToggle extends RubyButtonFace {
   protected readonly eyeOff = rubyEyeOff;
 }
 
-/** The length that fills the last bar. */
+/** Keep the default goal of 16 characters even when the minimum is shorter. */
 const LONG_LENGTH = 16;
 
 const clamp = (fill: number) => Math.min(1, Math.max(0, fill));
@@ -120,14 +123,14 @@ const clamp = (fill: number) => Math.min(1, Math.max(0, fill));
  * How full each of the three bars is, from 0 to 1. The first, the only required one, grows with
  * each character up to `minLength`. Once it is full, the other two show the sum of two optional
  * goals as one level that fills them in turn: a digit and a symbol (a quarter of the pair each),
- * and the length from `minLength` to 16 characters (the other half).
+ * and the length from `minLength` to at least four characters above it (the other half).
  */
 export function passwordBars(password: string, minLength: number): [number, number, number] {
   const { length } = password;
-  const required = clamp(length / minLength);
+  const required = minLength > 0 ? clamp(length / minLength) : 1;
   if (required < 1) return [required, 0, 0];
   const kinds = [/\d/, /[^a-zA-Z\d]/].filter((kind) => kind.test(password)).length / 2;
-  const extra = kinds + clamp((length - minLength) / (LONG_LENGTH - minLength));
+  const extra = kinds + clamp((length - minLength) / Math.max(4, LONG_LENGTH - minLength));
   return [required, clamp(extra), clamp(extra - 1)];
 }
 

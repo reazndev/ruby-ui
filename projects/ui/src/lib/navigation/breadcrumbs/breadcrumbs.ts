@@ -80,6 +80,10 @@ class RubyCrumbSiblings {
     const preserveFocus = (event: PointerEvent) => {
       const doc = el.ownerDocument;
       const focused = doc.activeElement;
+      if (el.closest('[data-crumb-navigating]')) {
+        event.stopImmediatePropagation();
+        return;
+      }
       if (focused && focused !== doc.body && !focused.closest('.ruby-crumb-menu')) event.stopImmediatePropagation();
     };
     afterNextRender(() => {
@@ -356,8 +360,12 @@ export class RubyBreadcrumbs {
         const [width] = layoutSize(page);
         return () => (thumb.style.width = `${width}px`);
       };
-      rubySizes.observe(page, size);
-      cleanup(() => rubySizes.unobserve(page, size));
+      const resized: RubyMeasure = () => rubySizes.schedule(size);
+      rubySizes.observe(page, resized);
+      cleanup(() => {
+        rubySizes.unobserve(page, resized);
+        rubySizes.cancel(size);
+      });
     });
     afterRenderEffect(() => {
       const items = this.items();
@@ -373,9 +381,20 @@ export class RubyBreadcrumbs {
     });
   }
 
+  private readonly resumeHover = () => {
+    this.host.removeAttribute('data-crumb-navigating');
+    this.host.removeEventListener('pointermove', this.resumeHover);
+    this.host.removeEventListener('pointerleave', this.resumeHover);
+  };
+
   protected activate(crumb: RubyCrumb, event: MouseEvent): void {
     const target = event.currentTarget as HTMLElement;
     const doc = target.ownerDocument;
+    if (event.detail > 0) {
+      this.host.setAttribute('data-crumb-navigating', '');
+      this.host.addEventListener('pointermove', this.resumeHover, { once: true });
+      this.host.addEventListener('pointerleave', this.resumeHover, { once: true });
+    }
     if (event.detail === 0 && doc.activeElement === target) {
       afterNextRender(() => {
         if (!target.isConnected && doc.activeElement === doc.body) {

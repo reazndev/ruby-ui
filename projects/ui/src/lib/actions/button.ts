@@ -18,7 +18,7 @@ import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
 import { RubyIconData } from '../icons';
-import { RubySpinner } from '../feedback/spinner';
+import { RubySpinner } from './spinner';
 import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 import { cancelAnimations } from '../foundations/dom';
 

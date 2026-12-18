@@ -1,6 +1,7 @@
 export * from './motion/motion';
 export * from './motion/effects';
 export * from './theme/theme';
+export * from './theme/preferences';
 export { RubyPalette, type RubyPaletteConfig, paletteCss, withRubyPalette } from './theme/palette';
 export * from './config/config';
 export * from './shape';

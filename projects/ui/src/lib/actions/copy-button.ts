@@ -15,7 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RubyControlShape } from '../foundations/shape/control-shape';
+import { RubyShape } from '../foundations/shape/shape';
 import { RubyContentSwap } from '../effects';
 import { rubyCheck, rubyCopy } from '../icons';
 import { RubyButtonBody, RubyButtonSurface, RubyButtonVariant } from './button-surface';
@@ -41,7 +41,7 @@ const COPIED_MS = 1600;
   imports: [RubyButtonBody, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyControlShape],
+  hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyShape],
   host: {
     class: 'ruby-copy',
     type: 'button',

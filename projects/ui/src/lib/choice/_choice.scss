@@ -56,9 +56,9 @@ $press: ':host([data-press]:not([data-disabled]))';
 // A box or dot without a label still gets a 24px pointer target (WCAG 2.5.8), and 40px on touch.
 // A control with a label passes its guide name, so the label size reads --ruby-<name>-font-size.
 @mixin host($name: null) {
-  $font-size: 14px;
+  $font-size: 0.875rem;
   @if $name {
-    $font-size: var(--ruby-#{$name}-font-size, 14px);
+    $font-size: var(--ruby-#{$name}-font-size, 0.875rem);
   }
   :host {
     @include interactions.hit-area;

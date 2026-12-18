@@ -29,6 +29,10 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyEmptyState, RubyButtonImports]
+
+// In the component
+protected readonly rubyInbox = rubyInbox;
+protected readonly rubyPlus = rubyPlus;
 ```
 
 ```html
@@ -42,7 +46,7 @@ import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-empty-state` | `icon: RubyIconData = –`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` |
+| `ruby-empty-state` | `icon: RubyIconData = –`<br>`text: string = ''`<br>`heading: string = –`<br>`description: string = –`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` |
 <!-- api:end -->
 
 ## Options
@@ -53,9 +57,14 @@ import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 | `badge` | The same stack on the ground, with the icon in a raised disc | An empty page section without a tray |
 | `row` | Icon, line and action on one line | An empty list inside a card |
 
-Only `text` is required. Pass `icon` for a symbol and project a button or link for the action.
+Use `heading` for the main line. The original `text` input still works when you omit `heading`. Add `description` for a short explanation underneath. Pass `icon` for a symbol and project a button or link for the action.
 
 ## Patterns
+
+```ts
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+// imports: [RubyCardImports]
+```
 
 ```html
 <!-- Empty list inside a card: one line, secondary action -->

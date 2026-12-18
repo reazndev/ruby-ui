@@ -52,6 +52,17 @@ import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports]
+
+// In the component
+protected readonly bold = rubyBold;
+protected readonly italic = rubyItalic;
+protected readonly link = rubyLink;
+```
+
 ```html
 <!-- Vertical divider between icon groups in a row with a fixed height -->
 <div class="tools">

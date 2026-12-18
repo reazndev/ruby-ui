@@ -3,7 +3,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
-  afterNextRender,
+  afterRenderEffect,
+  untracked,
   computed,
   input,
   model,
@@ -42,6 +43,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
     <cdk-tree
       #tree
       [dataSource]="roots()"
+      [expansionKey]="nodeKey()"
       [childrenAccessor]="childrenOf"
       [attr.aria-label]="label()">
       <cdk-nested-tree-node
@@ -49,7 +51,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
         class="ruby-tree-node"
         [isExpandable]="expandable(node)"
         [cdkTreeNodeTypeaheadLabel]="node.label"
-        [attr.data-selected]="selected() === node ? '' : null"
+        [attr.data-selected]="selected() && nodeKey()(selected()!) === nodeKey()(node) ? '' : null"
         (expandedChange)="setOpen(node, $event)"
         (activation)="pick(node)"
         (click)="$event.stopPropagation()"
@@ -82,6 +84,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
   styleUrl: './tree.scss',
 })
 export class RubyTree {
+  readonly nodeKey = input<(node: RubyTreeNode) => unknown>((node) => node);
   readonly nodes = input.required<readonly RubyTreeNode[]>();
   readonly label = input<string>('', { alias: 'aria-label' });
   readonly selected = model<RubyTreeNode | null>(null);
@@ -91,27 +94,37 @@ export class RubyTree {
   protected readonly childrenOf = (node: RubyTreeNode) => [...(node.children ?? [])];
   protected readonly expandable = hasChildren;
 
-  private readonly tree = viewChild.required<CdkTree<RubyTreeNode>>('tree');
-  private readonly open = signal<ReadonlySet<RubyTreeNode>>(new Set());
+  private readonly tree = viewChild.required<CdkTree<RubyTreeNode, unknown>>('tree');
+  private readonly open = signal<ReadonlySet<unknown>>(new Set());
 
   constructor() {
-    afterNextRender(() => {
+    let previous = new Map<unknown, boolean | undefined>();
+    afterRenderEffect(() => {
+      const key = this.nodeKey();
       const walk = (nodes: readonly RubyTreeNode[]): RubyTreeNode[] => nodes.flatMap((n) => [n, ...walk(n.children ?? [])]);
-      walk(this.nodes())
-        .filter((n) => n.open && hasChildren(n))
-        .forEach((n) => this.tree().expand(n));
+      const folders = walk(this.nodes()).filter(hasChildren);
+      const tree = this.tree();
+      untracked(() => {
+        for (const node of folders) {
+          if (node.open === undefined || previous.get(key(node)) === node.open) continue;
+          if (node.open) tree.expand(node);
+          else tree.collapse(node);
+        }
+        previous = new Map(folders.map((node) => [key(node), node.open]));
+        this.open.set(new Set(folders.filter((node) => tree.isExpanded(node)).map(key)));
+      });
     });
   }
 
   protected isOpen(node: RubyTreeNode): boolean {
-    return this.open().has(node);
+    return this.open().has(this.nodeKey()(node));
   }
 
   protected setOpen(node: RubyTreeNode, open: boolean): void {
     this.open.update((set) => {
       const next = new Set(set);
-      if (open) next.add(node);
-      else next.delete(node);
+      if (open) next.add(this.nodeKey()(node));
+      else next.delete(this.nodeKey()(node));
       return next;
     });
   }

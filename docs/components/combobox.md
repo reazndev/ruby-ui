@@ -26,6 +26,7 @@ ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching 
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyCombobox]
 
@@ -45,7 +46,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -125,6 +126,11 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Set `emptyText` to change the message shown when there are no matches.
+- Give options unique values. See [grouped options and custom rows](select.md#grouped-options-and-custom-rows).
+- Long labels and queries use exact, prefix, substring and ordered-letter matches to keep search responsive.
+  The literal value `'all'` selects only its own row.
 
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
   value of `null` clears the field.

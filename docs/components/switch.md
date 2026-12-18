@@ -47,7 +47,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 |---|---|
 | `[(checked)]` | On or off. Works with signals, reactive forms and template forms |
 | `disabled` | Locks the switch. A form that disables the control locks it too |
-| `required` | Passed to ng-primitives |
+| `required` | Announces the requirement. Use `Validators.requiredTrue` from `@angular/forms` to reject an unchecked value. |
 | Text content | The label, before the track. No text: set `aria-label` |
 
 ## Patterns

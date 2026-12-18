@@ -7,6 +7,15 @@ import { PAGES } from '../pages/registry';
 import type { DocApiGroup } from './doc-api';
 import type { DocSource } from './doc-example';
 
+export const INSTALL_EXAMPLE = `import { Component } from '@angular/core';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+
+@Component({
+  selector: 'app-save',
+  imports: [RubyButtonImports],
+  template: '<button rubyButton variant="primary">Save changes</button>',
+})
+export class SaveButton {}`;
 export const INSTALL = 'npm install @reazndev/ruby-ui@0.1.0';
 export const STYLES = "@use '@reazndev/ruby-ui/styles/ruby';";
 export const CONFIG = `provideRuby(
@@ -28,7 +37,8 @@ interface ComponentDoc {
 
 const setup = [
   REQUIREMENTS,
-  'Install once per app.',
+  'Run ng add @reazndev/ruby-ui or install manually.',
+  'API reference: https://ui.rubylabs.design/api.md',
   '```bash', INSTALL, '```',
   'Add this to the top of the global styles.scss file.',
   '```scss', STYLES, '```',
@@ -37,7 +47,7 @@ const setup = [
 export function copyText(title: string, guides: string[], example?: DocSource): string {
   const sections = ['# ruby-ui · ' + title, setup];
   for (const guide of guides) {
-    const body = guide.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').replace(/<!-- api:.*?-->(?:\r?\n)?/g, '');
+    const body = guide.replace(/<!-- api:.*?-->(?:\r?\n)?/g, '');
     sections.push(body.trim());
   }
   if (example) {
@@ -91,7 +101,7 @@ export class DocContent {
   readonly canCopy = computed(() => this.route() === 'installation' || !!this.doc());
   readonly forAI = computed(() => {
     const title = this.page()?.title ?? '';
-    if (this.route() === 'installation') return copyText(title, []);
+    if (this.route() === 'installation') return copyText(title, ['## Use a component\n```ts\n' + INSTALL_EXAMPLE + '\n```']);
     const page = this.doc();
     if (!page || this.guides.isLoading()) return '';
     // The compiled example still works when a Markdown file is unavailable.

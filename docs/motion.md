@@ -115,3 +115,13 @@ A sliding number announces its new value politely by default. Set `announce="fal
 element already exposes the value: a slider thumb, a spinbutton (time field segments), a split
 pane divider. The slider takes `valueText`, a function from value to the words a screen reader
 reads (for example "Slow" for 5); unset, it reads the number.
+
+## Using motion in an app
+
+The implementation notes mention internal helpers. `swapContent`, `RubyFloatGlide`,
+`RUBY_STAGGER_BUDGET` and `staggerStep` may change between builds. For app code use
+[content swap](components/content-swap.md), [popover](components/popover.md)
+and [in-view and stagger](components/in-view-and-stagger.md).
+
+For a duration in milliseconds, call `inject(RubyMotion).ms(base)` in an
+injection context. Import `RubyMotion` from `@reazndev/ruby-ui`.

@@ -50,8 +50,7 @@ $round-weights: 300, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900;
   @font-face {
     font-family: 'Paper Mono';
     src: url('../fonts/paper-mono/PaperMono-Variable.woff2') format('woff2');
-    font-style: normal;
     font-weight: 100 800;
-    font-display: swap;
+    @include metrics;
   }
 }

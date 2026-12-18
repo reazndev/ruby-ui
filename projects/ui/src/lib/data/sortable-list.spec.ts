@@ -3,15 +3,19 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { expect, it } from 'vitest';
-import { RubySortableList } from './sortable-list';
+import { RubySortableListImports } from './sortable-list';
 
 @Component({
-  imports: [CdkDropListGroup, RubySortableList],
+  imports: [CdkDropListGroup, RubySortableListImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div cdkDropListGroup>
-      <ruby-sortable-list [(items)]="todo" />
-      <ruby-sortable-list [(items)]="done" (transfer)="moved = $event.item" />
+      <ruby-sortable-list [(items)]="todo">
+        <ng-template rubySortableItem let-task>{{ task }}</ng-template>
+      </ruby-sortable-list>
+      <ruby-sortable-list [(items)]="done" (transfer)="moved = $event.item">
+        <ng-template rubySortableItem let-task>{{ task }}</ng-template>
+      </ruby-sortable-list>
     </div>
   `,
 })
@@ -33,4 +37,13 @@ it('transfers a card to an empty list at the same index', () => {
   expect(fixture.componentInstance.todo).toEqual(['Build']);
   expect(fixture.componentInstance.done).toEqual(['Design']);
   expect(fixture.componentInstance.moved).toBe('Design');
+});
+
+it('uses the current position for consecutive key presses before rendering', () => {
+  const fixture = TestBed.createComponent(Board);
+  fixture.componentInstance.todo = ['Design', 'Build', 'Ship'];
+  fixture.detectChanges();
+  const grip = fixture.nativeElement.querySelector('.ruby-sortable-grip') as HTMLElement;
+  for (let i = 0; i < 2; i++) grip.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+  expect(fixture.componentInstance.todo).toEqual(['Build', 'Ship', 'Design']);
 });

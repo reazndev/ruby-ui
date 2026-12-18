@@ -61,6 +61,25 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/patterns';
 
 ## Patterns
 
+A row reserves 200px for its label and description. A wide control such as a segmented
+control wraps below the label when the row cannot fit both plus the gap and padding.
+The exact width depends on the control and the translated labels. A single switch,
+checkbox or button stays beside the label.
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
+// imports: [RubyButtonImports, RubyAppearanceSettings]
+```
+
+Use the tiles inside a settings section. The compact version draws its own card and fits a menu.
+
+```html
+<ruby-settings-section heading="Appearance">
+  <ruby-appearance-settings look="tiles" />
+</ruby-settings-section>
+```
+
 ```html
 <!-- Loading: the controls become skeleton bones while preferences load -->
 <ruby-settings-section heading="Notifications" [loading]="loading()">

@@ -1,3 +1,4 @@
+import { uniqueId } from 'ng-primitives/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
   ChangeDetectionStrategy,
@@ -8,6 +9,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  contentChild,
   afterRenderEffect,
   inject,
   input,
@@ -24,6 +26,7 @@ import {
   NgpMenuItemRadio,
   NgpMenuItemRadioGroup,
   NgpMenuTrigger,
+  NgpMenuTriggerGroup,
   NgpSubmenuTrigger,
   injectSubmenuTriggerState,
   injectMenuTriggerState,
@@ -39,7 +42,7 @@ import { RubyBreakpoints } from '../services/breakpoints';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
 import { RubyDialogTrigger } from './dialog';
-import { floatConfig, floatMotion, watchFloatOpen } from './float';
+import { floatConfig, floatMotion, reopenOnClick, watchFloatOpen } from './float';
 import { RubyFloatGlide } from './float-glide';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
@@ -69,6 +72,12 @@ export const RUBY_MENU_FLOAT = { offset: 6, shift: { crossAxis: true } };
         'ngpMenuTriggerContainer: rubyMenuTriggerContainer',
         'ngpMenuTriggerFlip: rubyMenuTriggerFlip',
         'ngpMenuTriggerShift: rubyMenuTriggerShift',
+        'ngpMenuTriggerModal: rubyMenuTriggerModal',
+        'ngpMenuTriggerScrollBehavior: rubyMenuTriggerScrollBehavior',
+        'ngpMenuTriggerCooldown: rubyMenuTriggerCooldown',
+        'ngpMenuTriggerOpenTriggers: rubyMenuTriggerOpenTriggers',
+        'ngpMenuTriggerShowDelay: rubyMenuTriggerShowDelay',
+        'ngpMenuTriggerHideDelay: rubyMenuTriggerHideDelay',
       ],
     },
   ],
@@ -78,6 +87,10 @@ export class RubyMenuTrigger {
   private readonly state = injectMenuTriggerState();
 
   constructor() {
+    const trigger = inject(NgpMenuTrigger);
+    reopenOnClick(() => {
+      if (!trigger.disabled() && trigger.triggers().includes('click')) this.show();
+    });
     watchFloatOpen(() => this.state().open(), this.openChange);
   }
 
@@ -132,6 +145,7 @@ export class RubySubmenuTrigger {
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
   selector: '[rubyContextMenuTrigger]',
+  host: { '(pointerup)': 'onRelease($event)' },
   exportAs: 'rubyContextMenuTrigger',
   providers: [floatConfig(provideContextMenuConfig, { offset: 2, shift: { crossAxis: true } })],
   hostDirectives: [
@@ -145,6 +159,7 @@ export class RubySubmenuTrigger {
         'ngpContextMenuTriggerOffset: rubyContextMenuTriggerOffset',
         'ngpContextMenuTriggerFlip: rubyContextMenuTriggerFlip',
         'ngpContextMenuTriggerShift: rubyContextMenuTriggerShift',
+        'ngpContextMenuTriggerScrollBehavior: rubyContextMenuTriggerScrollBehavior',
       ],
     },
   ],
@@ -152,6 +167,30 @@ export class RubySubmenuTrigger {
 export class RubyContextMenuTrigger {
   readonly openChange = output<boolean>({ alias: 'rubyContextMenuTriggerOpenChange' });
   private readonly state = injectContextMenuTriggerState();
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected onRelease(event: PointerEvent): void {
+    const win = (event.currentTarget as HTMLElement).ownerDocument.defaultView;
+    if (!win || event.pointerType !== 'touch' || !this.state().open()) return;
+
+    // A long press opens before release. Its synthetic click would dismiss the new menu.
+    const controller = new AbortController();
+    const options = { capture: true, once: true, signal: controller.signal };
+    const unregister = this.destroyRef.onDestroy(cleanup);
+    const timer = win.setTimeout(cleanup, 500);
+    function cleanup(): void {
+      win?.clearTimeout(timer);
+      controller.abort();
+      unregister();
+    }
+    win.addEventListener('pointerdown', cleanup, options);
+    win.addEventListener('click', (click) => {
+      cleanup();
+      if (!click.detail || click.target !== event.target) return;
+      click.preventDefault();
+      click.stopImmediatePropagation();
+    }, options);
+  }
 
   constructor() {
     watchFloatOpen(() => this.state().open(), this.openChange);
@@ -520,9 +559,10 @@ export class RubyContextMenu extends RubyMenuPanel {
 @Directive({
   selector: '[rubyMenuItem]',
   providers: [provideMenuItemState({ inherit: false }), provideRovingFocusItemState()],
-  host: { class: 'ruby-menu-item' },
+  host: { class: 'ruby-menu-item', '[attr.danger]': 'danger() ? "" : null' },
 })
 export class RubyMenuItem {
+  readonly danger = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   // A dialog needs its trigger to stay mounted for focus return.
   readonly closeOnSelect = input(!inject(RubyDialogTrigger, { self: true, optional: true }), { transform: booleanAttribute });
@@ -575,7 +615,39 @@ export class RubyMenuItemRadioGroup {}
 })
 export class RubyMenuItemRadio {}
 
+@Directive({
+  selector: '[rubyMenuLabel]',
+  host: { '[attr.id]': 'id()' },
+})
+export class RubyMenuLabel {
+  readonly id = input(uniqueId('ruby-menu-label'));
+}
+
+@Directive({
+  selector: '[rubyMenuGroup]',
+  host: { role: 'group', '[attr.aria-labelledby]': 'label()?.id() ?? null' },
+})
+export class RubyMenuGroup {
+  protected readonly label = contentChild(RubyMenuLabel);
+}
+
+/** Groups sibling menu triggers so crossing between them transfers the open menu. */
+@Component({
+  selector: 'ruby-menubar',
+  template: '<ng-content />',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: ':host { display: inline-flex; align-items: center; }',
+  hostDirectives: [
+    { directive: NgpMenuTriggerGroup, inputs: ['ngpMenuTriggerGroupSiblingTracking: siblingTracking'] },
+  ],
+  host: { role: 'group' },
+})
+export class RubyMenubar {}
+
 export const RubyMenuImports = [
+  RubyMenubar,
+  RubyMenuLabel,
+  RubyMenuGroup,
   RubyMenuTrigger,
   RubySubmenuTrigger,
   RubyContextMenuTrigger,

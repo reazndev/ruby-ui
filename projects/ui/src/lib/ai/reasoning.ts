@@ -52,7 +52,7 @@ import { injectRubyLabels } from '../services/labels';
           @if (running()) {
             <span rubyTextShimmer>{{ labels.thinking }}</span>
           } @else {
-            <span>{{ labels.thoughtFor(shownSeconds()) }}</span>
+            <span>{{ shownSeconds() ? labels.thoughtFor(shownSeconds()) : labels.reasoning }}</span>
           }
         </ruby-content-swap>
         <ruby-icon class="ruby-chevron" [icon]="chevron" />

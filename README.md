@@ -13,6 +13,9 @@ Ruby UI is an Angular component library with smooth SVG corners, layered control
 
 ## Install
 
+In an Angular app, run `ng add @reazndev/ruby-ui` to add the global stylesheet,
+app defaults and missing peer packages. For manual setup, follow the steps below.
+
 These docs target 0.1.0. Until it reaches npm, run `npm ci`, `npm run ng -- build ui`
 and `npm pack ./dist/ui` in the repository. Install the resulting tarball in your app.
 Version 0.0.1 uses the old selectors and imports.

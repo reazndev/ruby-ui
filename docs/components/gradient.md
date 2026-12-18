@@ -59,6 +59,11 @@ import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 
 ## Patterns
 
+```ts
+import { RubyDither } from '@reazndev/ruby-ui/pixel';
+// imports: [RubyDither]
+```
+
 ```html
 <!-- A soft wash, 3 stops, for a card -->
 <div class="card">

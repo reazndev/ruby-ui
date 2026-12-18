@@ -48,7 +48,7 @@ tab = 'usage';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-tabs` (RubyTabs) | `variant: 'well' \| 'pill' \| 'ghost' = 'well'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus<br>outputs from primitive: (valueChange) |
+| `ruby-tabs` (RubyTabs) | `variant: 'well' \| 'pill' \| 'ghost' = 'well'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus, orientation, wrap<br>`(valueChange): string \| undefined` |
 | `ruby-tab-list` (RubyTabList) | – |
 | `[rubyTab]` (RubyTab) | from primitive: value, disabled |
 | `[rubyTabPanel]` (RubyTabPanel) | from primitive: value |
@@ -69,6 +69,18 @@ tab = 'usage';
 - `disabled` on a `rubyTab`: the tab stays visible and cannot be selected.
 
 ## Patterns
+
+Set `orientation="vertical"` to put the list beside the panel and move between tabs with Up and Down.
+Set `[wrap]="false"` to stop arrow navigation at either end.
+
+```ts
+import { RubyIcon, rubyGitBranch } from '@reazndev/ruby-ui/icons';
+// imports: [RubyTabsImports, RubyIcon]
+// in the class
+protected readonly rubyGitBranch = rubyGitBranch;
+protected readonly files = ['Draft', 'Review'];
+protected file = this.files[0];
+```
 
 ```html
 <!-- Long list of tabs: the row scrolls and keeps the active tab in view -->
@@ -116,7 +128,7 @@ tab = 'usage';
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-tabs-height` | Tab height, in every variant | `--h-md` (34px); `--h-md` minus 6px (pill); `--h-lg` on phones |
+| `--ruby-tabs-height` | Tab height, in every variant | `--h-md` (34px); `--h-md` minus 6px (pill); `--h-lg` below 640px (pill subtracts twice the tray padding). Coarse pointers get a larger hit area |
 | `--ruby-tabs-padding` | Left and right padding of each tab | 14px |
 | `--ruby-tabs-radius` | Frame corner radius in the `well` variant | `--r-card` capped at 18px |
 | `--ruby-tabs-font-size` | Label size | 13px |

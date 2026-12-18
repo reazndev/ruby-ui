@@ -46,7 +46,7 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyLivingAscii]` | `rubyLivingAscii: 'ascii' \| 'strands' = 'ascii'`<br>`wind: number \| 'auto' = 'auto'`<br>`sway: number = 1`<br>`pointer: boolean = true` |
+| `[rubyLivingAscii]` | `rubyLivingAscii = 'ascii'`<br>`wind = 'auto'`<br>`sway: number = 1`<br>`pointer: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -93,7 +93,7 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 
 - For media on another origin, set `crossorigin="anonymous"` before `src` and allow your site in the server's `Access-Control-Allow-Origin` header. If the browser blocks pixel access, the original media stays visible.
 
-- Needs WebGL2. Without it the picture shows as it is.
+- The original picture stays visible if WebGL2 is unavailable or the browser reports a major performance penalty, such as software rendering.
 - The image must be a direct child of the host, and the host needs a size, as for the other pixel
   effects.
 - A cross-origin image without CORS headers cannot be read: the strands then follow the wind with

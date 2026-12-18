@@ -25,6 +25,7 @@ On short screens you can scroll from the spectrum to the last swatch inside the 
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyColorPicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyColorPicker]
 
@@ -42,7 +43,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-color-picker` | `[(value)]: string = '#a50f18'`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`swatches: readonly string[] = SWATCHES` |
+| `ruby-color-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: string = this.empty`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`swatches: readonly string[] = SWATCHES` |
 <!-- api:end -->
 
 ## Options
@@ -100,6 +101,10 @@ Set them on one element, a container or `:root`. The panel opens in an overlay i
 so set `--ruby-color-picker-width` on `:root` there. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Import `ReactiveFormsModule` from `@angular/forms` for `[formControl]` or `formControlName`.
+  The form receives a hex string. Invalid color values display as black.
+- The picker converts swatches to hex before painting them. Each swatch keeps its own position, even if colors repeat.
 
 - There is no `aria-label` or `disabled` input. Name the picker with the label next to it.
 - The value is always a hex string. Alpha is not emitted: the picker writes `#rrggbb`.

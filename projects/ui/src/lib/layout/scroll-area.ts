@@ -96,9 +96,18 @@ export class RubyScrollArea {
         listen(vp, 'scroll', onScroll, { passive: true, destroyRef });
         listen<WheelEvent>(vp, 'wheel', (e) => this.wheel(e), { passive: false, destroyRef });
         // The first delivery measures before the first paint, after the browser's own layout.
-        const observed = [vp, ...vp.children];
-        observed.forEach((el) => rubySizes.observe(el, this.measure));
-        const mutations = new MutationObserver(schedule);
+        let observed = new Set<Element>();
+        const sync = () => {
+          const next = new Set([vp, ...vp.children]);
+          observed.forEach((el) => next.has(el) || rubySizes.unobserve(el, this.measure));
+          next.forEach((el) => observed.has(el) || rubySizes.observe(el, this.measure));
+          observed = next;
+        };
+        sync();
+        const mutations = new MutationObserver((entries) => {
+          if (entries.some((entry) => entry.target === vp)) sync();
+          schedule();
+        });
         mutations.observe(vp, { childList: true, subtree: true });
         const thumb = this.thumb().nativeElement;
         listen<PointerEvent>(thumb, 'pointerdown', (e) => this.drag(e), { destroyRef });

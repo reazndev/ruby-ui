@@ -24,6 +24,7 @@ range band. Use it directly on a page, or inside a popover or sheet with `bare`.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyCalendarImports } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyCalendarImports]
 
@@ -43,8 +44,8 @@ to = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-calendar` (RubyCalendar) | `view: 'month' \| 'week' = 'month'`<br>`bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: date, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>outputs from primitive: (dateChange), (focusedDateChange) |
-| `ruby-range-calendar` (RubyRangeCalendar) | `bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: startDate, endDate, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>outputs from primitive: (startDateChange), (endDateChange), (focusedDateChange) |
+| `ruby-calendar` (RubyCalendar) | `view: 'month' \| 'week' = 'month'`<br>`bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: date, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>`(dateChange): T \| undefined`<br>`(focusedDateChange): T` |
+| `ruby-range-calendar` (RubyRangeCalendar) | `bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: startDate, endDate, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>`(startDateChange): T \| undefined`<br>`(endDateChange): T \| undefined`<br>`(focusedDateChange): T` |
 <!-- api:end -->
 
 ## Options
@@ -108,6 +109,10 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Day numbers follow Angular's `LOCALE_ID`. In RTL, the previous and next arrows point in the reading direction.
+
+- Import `provideDatePickerConfig` from `ng-primitives/date-picker` to set the first day of the week for the app.
 
 - `firstDayOfWeek` is a number, not a weekday name. `7` is Sunday.
 - `ruby-range-calendar` takes `startDate` and `endDate`. The date range picker uses `start` and `end`.

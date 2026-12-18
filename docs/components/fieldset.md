@@ -60,6 +60,15 @@ There are no variants. Three inputs:
 
 ## Patterns
 
+```ts
+import { signal } from '@angular/core';
+import { RubyNumberField } from '@reazndev/ruby-ui/fields';
+// imports: [RubyNumberField]
+
+// In the component
+readonly locked = signal(false);
+```
+
 ```html
 <!-- Billing, with a hint and a locked state -->
 <ruby-fieldset legend="Billing" hint="Shown on every invoice." [disabled]="locked()">

@@ -77,8 +77,8 @@ export class RubyBarChart extends RubyCartesianChart {
     if (focus !== undefined) return focus;
     if (!this.horizontal()) return this.labels().length - 1;
     const vis = this.visible();
-    const totals = this.labels().map((_, i) => this.series().reduce((n, s, k) => n + (vis[k] ? (s.values[i] ?? 0) : 0), 0));
-    return totals.indexOf(Math.max(...totals));
+    const totals = this.labels().map((_, i) => this.target().reduce((n, row, k) => n + (vis[k] ? row[i] : 0), 0));
+    return totals.indexOf(totals.reduce((max, v) => Math.max(max, v), -Infinity));
   });
 
   /** The category whose bars carry color and a value: the hovered one, else the resting focus. */
@@ -90,8 +90,8 @@ export class RubyBarChart extends RubyCartesianChart {
   protected override endRoom(): number {
     if (!this.horizontal() || !this.labelled()) return 0;
     const fmt = this.fmt();
-    const totals = this.labels().map((_, i) => this.series().reduce((n, s) => n + (s.values[i] ?? 0), 0));
-    return 8 + Math.max(0, ...totals.map((t) => textWidth(fmt(t))));
+    const totals = this.labels().map((_, i) => this.target().reduce((n, row) => n + row[i], 0));
+    return 8 + totals.reduce((max, t) => Math.max(max, textWidth(fmt(t))), 0);
   }
 
   /** Thickness of one bar. */
@@ -132,7 +132,7 @@ export class RubyBarChart extends RubyCartesianChart {
     const anchors: ChartPoint[] = [];
 
     pos.forEach((c, i) => {
-      const muted = i !== focus;
+      const muted = !stacked && i !== focus;
       let run = 0;
       let reach = zero;
       const top = values.reduce((last, row, k) => ((row[i] ?? 0) > 0.0001 ? k : last), -1);
@@ -153,8 +153,8 @@ export class RubyBarChart extends RubyCartesianChart {
         reach = horiz ? Math.max(reach, box.x + box.w) : Math.min(reach, box.y);
       });
 
-      const total = this.series().reduce((sum, s, k) => sum + (this.visible()[k] ? (s.values[i] ?? 0) : 0), 0);
-      const showLabel = this.labelled() && (horiz || i === focus);
+      const total = this.target().reduce((sum, row) => sum + row[i], 0);
+      const showLabel = this.labelled() && (horiz || i === focus) && this.series().some((s, k) => this.visible()[k] && Number.isFinite(s.values[i]));
       if (showLabel) {
         labels.push(horiz ? { x: reach + 8, y: c, text: fmt(total), anchor: 'start' } : { x: c, y: reach - 12, text: fmt(total), anchor: 'middle' });
       }

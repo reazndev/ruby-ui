@@ -58,7 +58,7 @@ export class RubyVirtualItem<T = unknown> {
     } @else if (items().length) {
       <cdk-virtual-scroll-viewport class="ruby-vlist-viewport" [itemSize]="itemSize()" rubyScrollFade="y">
         <div *cdkVirtualFor="let item of items(); let i = index; trackBy: trackBy()" class="ruby-vlist-row">
-          <ng-container *ngTemplateOutlet="row()?.template ?? null; context: { $implicit: item, index: i }" />
+          <ng-container *ngTemplateOutlet="row().template; context: { $implicit: item, index: i }" />
         </div>
       </cdk-virtual-scroll-viewport>
     } @else {
@@ -77,7 +77,7 @@ export class RubyVirtualList<T> {
   readonly look = input<RubyVirtualListLook>('well');
   readonly trackBy = input<(index: number, item: T) => unknown>((i) => i);
 
-  protected readonly row = contentChild(RubyVirtualItem);
+  protected readonly row = contentChild.required(RubyVirtualItem);
   protected readonly emptyIcon = rubyInbox;
   // Enough rows to fill a tall list; the viewport clips the rest.
   protected readonly samples = sampleRows(24);

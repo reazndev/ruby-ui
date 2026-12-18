@@ -144,7 +144,7 @@ export class RubySidebarItem {
     const tooltip = injectTooltipTriggerState();
     tooltip().setPlacement('right');
     // The open sidebar shows the label itself; only the rail needs it in a tooltip.
-    effect(() => tooltip().setDisabled(!this.sidebar.rail()));
+    effect(() => tooltip().setDisabled(!this.sidebar.rail() || !this.label().trim()));
   }
 }
 
@@ -257,6 +257,7 @@ export type RubySidebarScroll = 'panel' | 'page';
         rubyShape
         [style.translate]="swipe() ? swipe()!.x * swipe()!.sign + 'px 0' : null"
         (pointerdown)="press($event)"
+        (transitionstart)="blurDrawer($event)"
         [attr.role]="drawerOpen() ? 'dialog' : null"
         [attr.aria-modal]="drawerOpen() ? 'true' : null"
         [attr.aria-label]="drawerOpen() ? label() : null"
@@ -387,6 +388,10 @@ export class RubySidebar {
 
   constructor() {
     const group = ngpRovingFocusGroup({ orientation: signal('vertical'), inherit: false });
+    effect(() => {
+      const active = this.visibleItems().find((item) => item.active());
+      if (active) untracked(() => group.setTabStop(active.focusItem.id()));
+    });
     // Folding the current tab stop must leave a visible link reachable without stealing focus.
     effect(() => {
       const items = this.visibleItems();
@@ -422,6 +427,7 @@ export class RubySidebar {
         () => {
           // A direction change while hidden can swap corners without resizing the drawer.
           this.drawerShape().redraw();
+          if (aside.contains(aside.ownerDocument.activeElement)) return;
           const target = untracked(this.activeEl) ?? untracked(this.visibleItems)[0]?.el;
           target?.focus({ focusVisible, preventScroll: true } as FocusOptions);
         },
@@ -442,8 +448,20 @@ export class RubySidebar {
   /** Opens or closes the drawer with a sideways motion blur. */
   setOpen(open: boolean): void {
     if (open === this.open()) return;
-    motionBlur(this.aside().nativeElement, this.motion.ms(RUBY_DURATION.enter), 1.8, 'x');
+    if (open && !this.opener) {
+      this.opener = this.aside().nativeElement.ownerDocument.activeElement as HTMLElement | null;
+      this.openedByKeyboard = true;
+    }
     this.open.set(open);
+  }
+
+  /** Match the running slide, including a shortened reversal after a swipe. */
+  protected blurDrawer(event: TransitionEvent): void {
+    const aside = this.aside().nativeElement;
+    if (event.target !== aside || event.propertyName !== 'translate' || !this.drawer()) return;
+    const slide = aside.getAnimations().find((a) => a instanceof CSSTransition && a.transitionProperty === 'translate');
+    const duration = Number(slide?.effect?.getComputedTiming().activeDuration ?? this.motion.ms(RUBY_DURATION.enter));
+    motionBlur(aside, duration, 1.2, 'x');
   }
 
   /**

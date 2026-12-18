@@ -57,6 +57,15 @@ A well inside a −1 surface steps down to −2 automatically. Set the padding i
 
 ## Patterns
 
+```ts
+import { RubyIcon, rubyUpload } from '@reazndev/ruby-ui/icons';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyIcon, RubyButtonImports]
+
+// In the component
+protected readonly upload = rubyUpload;
+```
+
 ```html
 <!-- Tray of controls: the tray is -1, the ghost buttons paint on hover -->
 <div rubySurface="-1" class="tray">

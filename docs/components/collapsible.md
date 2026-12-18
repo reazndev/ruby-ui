@@ -28,6 +28,9 @@ and the height animates through `rubyAnimateHeight`.
 import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
 import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 // imports: [RubyCollapsibleImports, RubyIcon]
+
+// In the component
+protected readonly rubyChevronDown = rubyChevronDown;
 ```
 
 ```html
@@ -42,7 +45,7 @@ import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyCollapsible], ruby-collapsible` (RubyCollapsible) | from primitive: open, defaultOpen, disabled<br>outputs from primitive: (openChange) |
+| `[rubyCollapsible], ruby-collapsible` (RubyCollapsible) | from primitive: open, defaultOpen, disabled<br>`(openChange): boolean` |
 | `[rubyCollapsibleTrigger]` (RubyCollapsibleTrigger) | – |
 | `ruby-collapsible-content, [rubyCollapsibleContent]` (RubyCollapsibleContent) | – |
 <!-- api:end -->
@@ -58,6 +61,13 @@ import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
   keeps it. Use it for heavy content in long lists of closed sections, such as an API reference.
 
 ## Patterns
+
+```ts
+import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+// imports: [RubyCodeBlock]
+
+readonly example = 'const total = items.length;';
+```
 
 ```html
 <!-- Controlled, with a disabled switch -->

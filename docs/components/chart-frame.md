@@ -1,8 +1,8 @@
 ---
 name: Chart frame
 group: Charts
-classes: [RubyChartFrame]
-selectors: [ruby-chart-frame]
+classes: [RubyChartFrame, RubyChartTip]
+selectors: [ruby-chart-frame, ng-template[rubyChartTip]]
 showcase: /chart-states
 summary: The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
 layer: none
@@ -19,10 +19,7 @@ error states. You use it through the charts, not directly.
 
 - Use a chart for showing data: [line-chart](line-chart.md), [area-chart](area-chart.md),
   [bar-chart](bar-chart.md) or [donut-chart](donut-chart.md).
-- The frame is not exported. `RubyChartFrame` is not in the public API (`charts/index.ts` exports only
-  the four charts), so `import { RubyChartFrame } from '@reazndev/ruby-ui/charts'` does not work.
-- Building a new chart kind inside the library is the only case that uses the frame directly. It reads
-  its state from `RubyChartBase`, which each chart provides.
+- Import `RubyChartFrame` and `RubyChartBase` from `@reazndev/ruby-ui/charts` for a custom chart. The frame reads its state from `RubyChartBase`, which each chart provides.
 
 ## Quick start
 
@@ -33,6 +30,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLineChart, RubyButtonImports]
+
+// In the component
+readonly rubyRefreshCw = rubyRefreshCw;
 ```
 
 ```html
@@ -64,6 +64,13 @@ Parts the frame always provides: the legend (two or more series, not in `mini`),
 crosshair or band, and the keyboard focus.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
+// imports: [RubyAreaChart]
+```
 
 ```html
 <!-- Refetch: keep the chart on screen, dim it while loading -->

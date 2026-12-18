@@ -18,6 +18,10 @@
           "options": {
             "tsConfig": "projects/ui/tsconfig.lib.json",
             "assets": [
+              { "glob": "llms*.txt", "input": "projects/showcase/public", "output": "." },
+              { "glob": "*.md", "input": "projects/showcase/public/components", "output": "components" },
+              { "glob": "api.md", "input": "docs", "output": "." },
+              { "glob": "**/*", "input": "projects/ui/schematics", "output": "schematics" },
               { "glob": "*.scss", "input": "projects/ui/styles", "output": "styles" },
               { "glob": "**/*", "input": "projects/ui/fonts", "output": "fonts" },
               { "glob": "LICENSE", "input": ".", "output": "." }
@@ -35,6 +39,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
+            "setupFiles": ["projects/ui/src/test-setup.ts"],
             "tsConfig": "projects/ui/tsconfig.spec.json"
           }
         },
@@ -111,6 +116,9 @@
                 "glob": "*.md",
                 "input": "docs/components",
                 "output": "guides"
+              },
+              {
+                "glob": "api.md", "input": "docs", "output": "/"
               }
             ],
             "styles": [

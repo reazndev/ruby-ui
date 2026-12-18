@@ -1,4 +1,4 @@
-import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, effect, inject, untracked } from '@angular/core';
+import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterNextRender, afterRenderEffect, effect, inject, untracked } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 import { RUBY_CONFIG, RubyOverlaysConfig } from '../foundations/config/config';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
@@ -107,6 +107,23 @@ export function floatConfig<C extends object>(
       return (provide(config) as ValueProvider[])[0].useValue;
     },
   };
+}
+
+/** The primitive keeps data-open until detach, so its own toggle still calls hide during exit. */
+export function reopenOnClick(show: () => void): void {
+  const trigger = inject(ElementRef<HTMLElement>).nativeElement;
+  const destroy = inject(DestroyRef);
+  afterNextRender(() => {
+    const onClick = () => {
+      if (trigger.hasAttribute('data-open') && trigger.getAttribute('aria-expanded') === 'false') {
+        queueMicrotask(() => {
+          if (!destroy.destroyed) show();
+        });
+      }
+    };
+    trigger.addEventListener('click', onClick);
+    destroy.onDestroy(() => trigger.removeEventListener('click', onClick));
+  });
 }
 
 /** @internal Menu and tooltip primitives expose a signal but no change output. */

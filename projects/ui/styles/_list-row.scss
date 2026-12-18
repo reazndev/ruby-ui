@@ -13,13 +13,13 @@
   }
   padding: 6px var(--ruby-list-padding, 12px);
   color: var(--fg-2);
-  font: var(--weight-content) var(--ruby-list-font-size, 14px)/1.3 var(--font);
+  font: var(--weight-content) var(--ruby-list-font-size, 0.875rem)/1.3 var(--font);
 
   &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
 
   > [rubyMeta] {
     flex: none;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--fg-3);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

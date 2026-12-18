@@ -95,6 +95,7 @@ $bar-height: 56px;
 .copy-ai { flex: none; margin-left: auto; min-width: 124px; }
 .variants {
   min-width: 0;
+  scroll-padding-inline: 4px;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 4px;
@@ -117,7 +118,7 @@ $bar-height: 56px;
   .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
   .shell { --page-padding: 16px; }
   // The window scrolls under the bar on phones.
-  .bar { background: var(--page); }
+  .bar { background: var(--page); padding-top: env(safe-area-inset-top); }
   .bar-inner { gap: 6px; }
   .bar .brand { margin-right: auto; padding-right: 6px; }
   .content { padding-block: 8px 64px; }

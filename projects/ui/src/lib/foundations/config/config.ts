@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { RubyMotion } from '../motion/motion';
 import { RubyShapeAnimator } from '../shape/animator';
+import { RubyPreferences } from '../theme/preferences';
 import { RubyTheme } from '../theme/theme';
 import { upsertManagedStyle } from './style-tag';
 import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, RubyConfigOptions, RubyFeature, RubyStyleConfig } from './tokens';
@@ -40,6 +41,7 @@ export function provideRuby(config: RubyConfigOptions = {}, ...features: readonl
       // Writes the style tag, data-theme and data-speed during bootstrap, so server-rendered HTML
       // carries them even before a component reads the theme or the speed.
       inject(RubyConfig);
+      inject(RubyPreferences);
       if (winner.theme) inject(RubyTheme);
       if (winner.motion) inject(RubyMotion);
     }),

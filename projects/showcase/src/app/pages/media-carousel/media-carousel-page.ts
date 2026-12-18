@@ -72,7 +72,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
       .controls { display: flex; flex-wrap: wrap; gap: 8px; }
       .wide { width: 100%; }
       /* The row runs edge to edge in its tile; the deck throws its cards past the tile. */
-      .row ::ng-deep .stage { padding-inline: 0; overflow: hidden; }
+      .row ::ng-deep .stage { padding: 6px 0; overflow: hidden; }
     `,
   ],
 })

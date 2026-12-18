@@ -42,7 +42,7 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyLayer]` | `rubyLayer: -2 \| -1 \| 0 \| 1 = required`<br>`rubyPaint: 'float' \| 'control' \| 'quiet' \| 'primary' = 'float'` |
+| `[rubyLayer]` | `rubyLayer: -2 \| -1 \| 0 \| 1 = -1`<br>`rubyPaint: 'float' \| 'control' \| 'quiet' \| 'primary' = 'float'` |
 <!-- api:end -->
 
 ## Options

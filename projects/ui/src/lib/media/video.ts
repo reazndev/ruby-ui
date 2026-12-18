@@ -22,7 +22,7 @@ import { injectRubyLabels } from '../services/labels';
 const IDLE = 1800;
 
 const clock = (s: number) => {
-  const t = Math.max(0, Math.floor(s || 0));
+  const t = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 };
 
@@ -51,6 +51,8 @@ const clock = (s: number) => {
     <ruby-aspect-frame [ratio]="ratio()">
       <video
         #video
+        [attr.referrerpolicy]="referrerPolicy()"
+        [attr.crossorigin]="crossOrigin()"
         [src]="src()"
         [poster]="poster()"
         [muted]="muted()"
@@ -60,11 +62,12 @@ const clock = (s: number) => {
         [attr.aria-label]="label()"
         (pointerdown)="tapWakes = $event.pointerType !== 'mouse' && playing() && idle()"
         (click)="onVideoClick()"
-        (play)="playing.set(true); wake()"
-        (pause)="playing.set(false); idle.set(false)"
+        (play)="playingState.set(true); wake()"
+        (pause)="playingState.set(false); idle.set(false)"
         (timeupdate)="time.set(video.currentTime)"
-        (loadedmetadata)="duration.set(video.duration)"
-        (volumechange)="muted.set(video.muted)"
+        (durationchange)="setDuration(video.duration)"
+        (emptied)="time.set(0); duration.set(0)"
+        (volumechange)="mutedState.set(video.muted)"
       ></video>
       <div class="ruby-video-pill" rubyShape rubyLayer="1">
         <button
@@ -97,7 +100,7 @@ const clock = (s: number) => {
             ></span>
           </div>
         </div>
-        <span class="ruby-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
+        <span class="ruby-video-time">{{ clock(time()) }}@if (duration()) {<span> / {{ clock(duration()) }}</span>}</span>
         <button
           rubyIconButton
           round
@@ -118,6 +121,8 @@ const clock = (s: number) => {
   styleUrl: './video.scss',
 })
 export class RubyVideo {
+  readonly referrerPolicy = input<ReferrerPolicy>();
+  readonly crossOrigin = input<'anonymous' | 'use-credentials'>();
   protected readonly labels = injectRubyLabels();
   readonly src = input.required<string>();
   readonly poster = input<string>('');
@@ -126,8 +131,10 @@ export class RubyVideo {
   readonly ratio = input<string | number>('16/9');
   readonly loop = input(true, { transform: booleanAttribute });
 
-  readonly playing = signal(false);
-  readonly muted = signal(true);
+  protected readonly playingState = signal(false);
+  protected readonly mutedState = signal(true);
+  readonly playing = this.playingState.asReadonly();
+  readonly muted = this.mutedState.asReadonly();
   protected readonly time = signal(0);
   protected readonly duration = signal(0);
   protected readonly idle = signal(false);
@@ -162,11 +169,16 @@ export class RubyVideo {
 
   toggle(): void {
     const v = this.videoRef().nativeElement;
-    if (v.paused) v.play().catch(() => this.playing.set(false));
+    if (v.paused) v.play().catch(() => this.playingState.set(false));
     else v.pause();
   }
 
+  protected setDuration(seconds: number): void {
+    this.duration.set(Number.isFinite(seconds) ? seconds : 0);
+  }
+
   protected seek(t: number): void {
+    if (!this.duration()) return;
     this.videoRef().nativeElement.currentTime = t;
     this.time.set(t);
   }

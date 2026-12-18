@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyVirtualItem, RubyVirtualList, RubyVirtualListLook } from '@reazndev/ruby-ui/data';
+import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { LOGS } from './demo-logs';
@@ -9,7 +10,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-data-virtual-list-page',
-  imports: [SC_KIT, RubyVirtualList, RubyVirtualItem, RubySwitch, RubySelect, NgTemplateOutlet],
+  imports: [SC_KIT, RubyVirtualList, RubyVirtualItem, RubySwitch, RubySelect, RubyScrollFade, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Virtual list" lede="10,000 rows, a few in the DOM.">
@@ -78,7 +79,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
               <span class="no">{{ log.id }}</span>
               <span class="at">{{ log.at }}</span>
               <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-              <span class="msg">{{ log.message }}</span>
+              <span class="msg" rubyScrollFade>{{ log.message }}</span>
             </ng-template>
           </ruby-virtual-list>
         </ng-container>
@@ -98,7 +99,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
       <span class="no">{{ log.id }}</span>
       <span class="at">{{ log.at }}</span>
       <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-      <span class="msg">{{ log.message }}</span>
+      <span class="msg" rubyScrollFade>{{ log.message }}</span>
     </ng-template>
   `,
   styles: `
@@ -108,7 +109,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
     .at { color: var(--fg-3); }
     .lvl { width: 5ch; color: var(--fg-3); }
     .lvl[data-level='warn'] { color: var(--warning-fg); }
-    .msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+    .msg { min-width: 0; overflow: hidden; color: var(--fg); }
   `,
 })
 export class DataVirtualListPage {

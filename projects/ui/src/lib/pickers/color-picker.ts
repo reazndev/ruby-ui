@@ -25,6 +25,7 @@ import {
   NgpColorSwatchPicker,
   NgpColorSwatchPickerItem,
 } from 'ng-primitives/color';
+import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
 import { RubyField } from '../fields/field';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyLayer, RubyShape } from '../foundations/shape';
@@ -82,13 +83,15 @@ const parse = (hex: string) => {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ruby-color-picker', '[attr.data-look]': 'look()', '[style.--ruby-color]': 'value()' },
+  providers: [provideValueAccessor(() => RubyColorPicker)],
+  host: { class: 'ruby-color-picker', '[attr.data-look]': 'look()', '[style.--ruby-color]': 'color().toHex()' },
   template: `
     <ng-template #panel>
       <!-- The popover portals the panel out of the host, so it sets the color variable itself. -->
       <div
         class="ruby-color-panel"
-        [style.--ruby-color]="value()"
+        [style.--ruby-color]="color().toHex()"
+        [inert]="isDisabled()"
         ngpColorPicker
         [ngpColorPickerValue]="color()"
         (ngpColorPickerValueChange)="set($event)">
@@ -117,14 +120,14 @@ const parse = (hex: string) => {
           </div>
         </div>
         <div class="ruby-color-swatches" ngpColorSwatchPicker [attr.aria-label]="labels.swatches">
-          @for (c of swatchColors(); track c.hex) {
+          @for (c of swatchColors(); track $index) {
             <button
               type="button"
               class="ruby-color-swatch"
               rubyInteractive
               [ngpColorSwatchPickerItem]="c.color"
               [attr.aria-label]="c.hex"
-              [style.--swatch]="c.hex"></button>
+              [style.--swatch]="c.color.toHex()"></button>
           }
           @if (look() === 'swatches') {
             <button
@@ -146,6 +149,7 @@ const parse = (hex: string) => {
       <button
         type="button"
         class="ruby-color-trigger"
+        [disabled]="isDisabled()"
         rubyShape
         rubyInteractive
         rubyLayer="-1"
@@ -164,9 +168,11 @@ const parse = (hex: string) => {
   `,
   styleUrl: './color-picker.scss',
 })
-export class RubyColorPicker {
+export class RubyColorPicker extends RubyFormControl<string> {
   protected readonly labels = injectRubyLabels();
-  readonly value = model('#a50f18');
+  protected readonly empty = '#a50f18';
+  readonly value = model<string>(this.empty);
+  protected readonly control = this.value;
   readonly look = input<RubyColorPickerLook>('popover');
   /** Where the palette opens: a side, plus `-start` or `-end` to align it there (centred without). */
   readonly placement = input<NgpPlacement>('bottom-start');
@@ -185,7 +191,7 @@ export class RubyColorPicker {
   });
   private emitted: string | null = null;
   /** The hex code, one character per cell, so it keeps one width while the color changes. */
-  protected readonly code = computed(() => [...this.value().toUpperCase()]);
+  protected readonly code = computed(() => [...this.color().toHex().toUpperCase()]);
   protected readonly swatchColors = computed(() => this.swatches().map((hex) => ({ hex, color: parse(hex) })));
 
   /**
@@ -199,8 +205,9 @@ export class RubyColorPicker {
   }
 
   protected set(color: Color): void {
+    if (this.isDisabled()) return;
     this.color.set(color);
     this.emitted = color.toHex();
-    this.value.set(this.emitted);
+    this.commit(this.emitted);
   }
 }

@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { RubyMotion } from '../foundations/motion/motion';
+import { bounds, labelText, labelTitle, isTimeAxis, categoryTicks } from './scale';
 import { RubyLineChart } from './line-chart';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
@@ -33,6 +34,55 @@ describe('Chart locale', () => {
       unobserve = ignore;
       disconnect = ignore;
     };
+  });
+
+  it('formats ticks, skips gaps and keeps a real zero in the table', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(RubyLineChart);
+    fixture.componentRef.setInput('labels', ['M', 'T', 'W', 'T', 'F', 'S']);
+    fixture.componentRef.setInput('series', [{ name: 'Rate', values: [0.004, null, 0, NaN, Infinity] }]);
+    fixture.componentRef.setInput('format', { style: 'percent', maximumFractionDigits: 2 });
+    fixture.detectChanges();
+    const chart = fixture.componentInstance;
+    expect(chart.domain().max).toBeLessThan(0.01);
+    expect(chart.valueTicks().every((tick) => tick.label.includes('%'))).toBe(true);
+    expect(chart.table().rows.map((row) => row[1])).toEqual(['0.4%', '', '0%', '', '', '']);
+    expect(chart.tip(1).rows).toEqual([]);
+    expect(chart.summary()).not.toMatch(/NaN|Infinity/);
+    fixture.componentRef.setInput('tickFormat', (v: number) => v + ' ticks');
+    fixture.componentRef.setInput('tipFormat', (v: number) => v + ' units');
+    expect(chart.valueTicks()[0].label).toBe('0 ticks');
+    expect(chart.tip(0).rows[0].value).toBe('0.004 units');
+  });
+
+  it('keeps legend space while series are cleared and drops it when the legend is disabled', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture = TestBed.createComponent(RubyLineChart);
+    fixture.componentRef.setInput('labels', ['Monday']);
+    fixture.componentRef.setInput('series', [{ name: 'A', values: [1] }, { name: 'B', values: [2] }]);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const legend = host.querySelector<HTMLElement>('.ruby-chart-legend');
+    expect(legend?.querySelectorAll('button')).toHaveLength(2);
+    fixture.componentRef.setInput('series', []);
+    fixture.detectChanges();
+    expect(host.querySelector('.ruby-chart-legend')).toBe(legend);
+    expect(legend?.style.visibility).toBe('hidden');
+    fixture.componentRef.setInput('legend', 'none');
+    fixture.detectChanges();
+    expect(host.querySelector('.ruby-chart-legend')).toBeNull();
+  });
+
+  it('ignores invalid dates and scans large datasets without argument spreading', () => {
+    const invalid = new Date(NaN);
+    expect(isTimeAxis([DAY, invalid])).toBe(false);
+    expect(labelText(invalid, 'en')).toBe('');
+    expect(labelTitle(invalid, 'en')).toBe('');
+    const samples = Array.from({ length: 160000 }, (_, i) => i);
+    expect(bounds([null, NaN, ...samples, Infinity])).toEqual([0, 159999]);
+    const ticks = categoryTicks(30, 300, 40);
+    expect(ticks.at(-1)).toBe(29);
+    expect((29 - ticks.at(-2)!) * 300 / 29).toBeGreaterThanOrEqual(68);
   });
 
   it("formats numbers and dates in Angular's LOCALE_ID", () => {

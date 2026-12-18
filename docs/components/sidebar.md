@@ -26,10 +26,13 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { rubyInbox, rubyMenu } from '@reazndev/ruby-ui/icons';
+import { rubyInbox, rubyMenu, rubyStar } from '@reazndev/ruby-ui/icons';
 import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
 // imports: [RubySidebarImports, RubyButtonImports]
+
+protected readonly rubyStar = rubyStar;
 
 readonly rubyInbox = rubyInbox;
 readonly rubyMenu = rubyMenu;
@@ -90,6 +93,35 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
   stays open. `open` (two-way, default true) folds it.
 
 ## Patterns
+
+### Bottom navigation
+
+For three or four phone destinations, keep the labels visible. Put the navigation after the scrolling main panel in a full-height flex column so it never covers the last row. Use it in place of the sidebar on small screens.
+
+```ts
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports, RouterLink, RouterLinkActive]
+```
+
+```html
+<nav class="phone-nav" aria-label="Main">
+  <a rubyButton size="lg" routerLink="/inbox" routerLinkActive="current" ariaCurrentWhenActive="page">Inbox</a>
+  <a rubyButton size="lg" routerLink="/projects" routerLinkActive="current" ariaCurrentWhenActive="page">Projects</a>
+  <a rubyButton size="lg" routerLink="/settings" routerLinkActive="current" ariaCurrentWhenActive="page">Settings</a>
+</nav>
+```
+
+```scss
+.phone-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 4px;
+  padding: 8px 4px max(8px, env(safe-area-inset-bottom));
+}
+.phone-nav .current { color: var(--fg); text-decoration: underline; }
+```
 
 ### Routing with a scrolling panel
 
@@ -239,3 +271,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - `label` is required on every `rubySidebarItem`, even when the sidebar is collapsed to its rail.
   There it shows in a tooltip to the right of the icon. The tooltip glides from item to item as the
   pointer moves down the rail.
+
+- The mobile drawer closes when someone picks a `rubySidebarItem`. For a custom action in `rubySidebarTop` or `rubySidebarFooter`, put `#sidebar` on `ruby-sidebar` and call `sidebar.setOpen(false)` from the action.

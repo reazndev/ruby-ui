@@ -56,7 +56,7 @@ describe('RubyRouteReuse keep-alive', () => {
     Object.assign(root, { component: Page });
     const h = handle();
     expect(reuse.shouldDetach(route)).toBe(true);
-    reuse.release(route, h as unknown as DetachedRouteHandle);
+    reuse.store(route, h as unknown as DetachedRouteHandle);
     expect(reuse.retrieve(visit(a, 'a'))).toBe(h);
 
     const child = visit(b, 'b');
@@ -81,6 +81,21 @@ describe('RubyRouteReuse keep-alive', () => {
     expect(reuse.shouldDetach(visit(optOut, 'x'))).toBe(false);
     const child = visit(b, 'b');
     expect(reuse.shouldDetach(visit(a, 'a', [child]))).toBe(false);
+  });
+
+  it('drops cached pages and does not restore a page still leaving at sign-out', () => {
+    const route = visit(a, 'a');
+    const old = handle();
+    const leaving = handle();
+    reuse.store(visit(b, 'b'), old as unknown as DetachedRouteHandle);
+    reuse.hold(route, vi.fn());
+    reuse.store(route, leaving as unknown as DetachedRouteHandle);
+    reuse.clear();
+    expect(destroyed(old)).toBe(true);
+    reuse.release(route, leaving as unknown as DetachedRouteHandle);
+    vi.runAllTimers();
+    expect(destroyed(leaving)).toBe(true);
+    expect(reuse.shouldAttach(route)).toBe(false);
   });
 
   it('hands a held page to its taker, then keeps it once released', () => {

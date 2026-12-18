@@ -29,9 +29,14 @@ ghost; on rises into a raised control cap.
 
 ```ts
 import { RubyToggleButton } from '@reazndev/ruby-ui/actions';
-import { rubyBell, rubyBellOff } from '@reazndev/ruby-ui/icons';
+import { signal } from '@angular/core';
+import { rubyBell, rubyBellOff, rubyBold } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleButton]
-// in the class: muted = signal(false); protected readonly bell = rubyBell; protected readonly bellOff = rubyBellOff;
+protected readonly muted = signal(false);
+protected readonly isBold = signal(false);
+protected readonly bold = rubyBold;
+protected readonly bell = rubyBell;
+protected readonly bellOff = rubyBellOff;
 ```
 
 ```html
@@ -46,7 +51,7 @@ Bind with `[(selected)]` so clicks update your state.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[rubyToggleButton]` as rubyToggleButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`icon: RubyIconData \| null = null`<br>`iconOn: RubyIconData \| null = null`<br>`iconOnly: boolean = false`<br>from primitive: selected, disabled<br>outputs from primitive: (selectedChange) |
+| `button[rubyToggleButton]` as rubyToggleButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`icon: RubyIconData \| null = null`<br>`iconOn: RubyIconData \| null = null`<br>`iconOnly: boolean = false`<br>from primitive: selected, disabled<br>`(selectedChange): boolean` |
 <!-- api:end -->
 
 ## Options
@@ -63,6 +68,16 @@ Bind with `[(selected)]` so clicks update your state.
 - `size`: `sm`, `md` (default), `lg`.
 
 ## Patterns
+
+```ts
+import { RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { rubyItalic } from '@reazndev/ruby-ui/icons';
+// imports: [RubyToolbarImports]
+
+// In the component
+protected readonly italic = rubyItalic;
+protected readonly isItalic = signal(false);
+```
 
 ```html
 <!-- Formatting toolbar: icon-only toggles fuse when both are on -->

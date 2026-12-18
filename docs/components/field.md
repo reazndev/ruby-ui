@@ -1,8 +1,8 @@
 ---
 name: Field (text input, textarea)
 group: Form controls
-classes: [RubyField, RubyInput, RubyTextarea]
-selectors: [ruby-field, input[rubyInput], textarea[rubyTextarea]]
+classes: [RubyField, RubyInput, RubyTextarea, RubyNativeSelect]
+selectors: [ruby-field, input[rubyInput], textarea[rubyTextarea], select[rubyNativeSelect]]
 showcase: /input
 summary: The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors
 layer: −1
@@ -45,6 +45,7 @@ readonly email = new FormControl('', { nonNullable: true });
 | `ruby-field` (RubyField) | `variant: 'well' \| 'floating' = 'well'` |
 | `input[rubyInput]` (RubyInput) | from primitive: id, disabled |
 | `textarea[rubyTextarea]` (RubyTextarea) | from primitive: id, disabled |
+| `select[rubyNativeSelect]` (RubyNativeSelect) | from primitive: id |
 <!-- api:end -->
 
 ## Options
@@ -59,6 +60,27 @@ readonly email = new FormControl('', { nonNullable: true });
 - Leading content: `ruby-icon`. Trailing content: a button, a `ruby-kbd` hint or a unit.
 
 ## Patterns
+
+For a native menu, use `RubyNativeSelect` inside `RubyField`. Both are in `RubyFieldImports`.
+
+```html
+<ruby-field>
+  <select rubyNativeSelect aria-label="Status">
+    <option value="todo">To do</option>
+    <option value="done">Done</option>
+  </select>
+</ruby-field>
+```
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyLabel } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyMail, rubyX } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports, RubyLabel, RubyIcon]
+
+readonly rubyMail = rubyMail;
+readonly rubyX = rubyX;
+```
 
 ```html
 <!-- Leading icon, trailing clear button -->

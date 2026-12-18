@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, inject, input, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RubySegmented } from '../../choice/segmented';
+import { RubySwitch } from '../../choice/switch';
+import { RubyPreferences } from '../../foundations/theme/preferences';
 import { RubySlider } from '../../choice/slider';
 import { RubyToggle } from '../../choice/toggle';
 import { RubyContentSwap } from '../../effects/content-swap';
@@ -40,7 +42,7 @@ const themeOptions = (labels: RubyLabels): readonly ThemeOption[] => [
  */
 @Component({
   selector: 'ruby-appearance-settings',
-  imports: [NgTemplateOutlet, RubySurface, RubySegmented, RubyToggle, RubySlider, RubyIcon, RubyShape, RubyIndicator, RubyContentSwap, RubyInteractive],
+  imports: [RubySwitch, NgTemplateOutlet, RubySurface, RubySegmented, RubyToggle, RubySlider, RubyIcon, RubyShape, RubyIndicator, RubyContentSwap, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-appearance', '[attr.data-look]': 'look()' },
@@ -50,6 +52,7 @@ const themeOptions = (labels: RubyLabels): readonly ThemeOption[] => [
 export class RubyAppearanceSettings {
   readonly look = input<RubyAppearanceLook>('tiles');
 
+  protected readonly preferences = inject(RubyPreferences);
   protected readonly theme = inject(RubyTheme);
   protected readonly motion = inject(RubyMotion);
   protected readonly labels = injectRubyLabels();

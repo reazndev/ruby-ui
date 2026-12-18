@@ -27,6 +27,7 @@ that slides between rows and follows the pointer.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
@@ -34,7 +35,9 @@ statuses: RubyPickOption<string>[] = [
   { value: 'todo', label: 'Todo', hint: '8' },
   { value: 'progress', label: 'In progress', hint: '5' },
 ];
-status = signal<string[]>(['progress']); // always an array, even for one value
+status = signal<string[]>(['progress']);
+labels = [{ value: 'bug', label: 'Bug' }, { value: 'design', label: 'Design' }];
+picked = signal<string[]>([]);
 ```
 
 ```html
@@ -47,8 +50,8 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-listbox` (RubyListbox) | `options: readonly RubyPickOption<T>[] = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) |
-| `[rubyOption]` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
+| `ruby-listbox` (RubyListbox) | `options: readonly RubyPickOption<T>[] = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
+| `[rubyOption]:not(ng-template)` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -79,7 +82,8 @@ Import `RubyListboxImports` from `@reazndev/ruby-ui/pickers` to use both `RubyLi
 </ruby-listbox>
 ```
 
-Use `rubyOptionLead` for an icon or avatar. Typeahead matches `rubyOptionLabel` and ignores
+For avatars, import `RubyAvatar` from `@reazndev/ruby-ui/display` and add it to the
+component imports alongside `RubyListboxImports`. Put `rubyOptionLead` on the avatar. Typeahead matches `rubyOptionLabel` and ignores
 the lead, hint and trailing metadata. Keep buttons and links outside options.
 
 ### Migrating from Selectable list
@@ -134,6 +138,8 @@ Set them on one element, a container or `:root`. Rows share the [List](list.md#r
 The [option list](option-list.md#restyling) height and radius take precedence when set. See [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Keep option values unique. Selection, keyboard focus and row identity use those values.
 
 - `value` is always an array, even for a single choice. Use `signal<string[]>`, not a string.
 - A listbox is not a form control: there is no `formControl` or `ngModel`. Bind `[(value)]`.

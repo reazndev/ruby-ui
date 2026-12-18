@@ -21,6 +21,7 @@ const { references, guideByClass } = buildReferences();
 const { out, groups } = JSON.parse(fs.readFileSync(new URL('api.json', import.meta.url)));
 const directives = out.filter((item) => item.exported && item.meta.selector).map(({ cls, meta }) => {
   const selectors = meta.selector.slice(1, -1).split(',').map((part) => {
+    if (part.trim().startsWith('ng-template[')) return part.trim();
     const attribute = part.match(/\[(\w+)\]/);
     return attribute ? attribute[1] : part.trim();
   });
@@ -66,6 +67,7 @@ function matchedDirectives(nodes) {
     selectors.add(node.name);
     for (const attr of [...(node.attributes ?? []), ...(node.inputs ?? []), ...(node.templateAttrs ?? [])]) {
       selectors.add(attr.name);
+      if (node.tagName === 'ng-template') selectors.add('ng-template[' + attr.name + ']');
     }
   }
   return { selectors, classes: directives.filter((d) => d.selectors.some((s) => selectors.has(s))).map((d) => d.cls) };
@@ -406,7 +408,7 @@ async function addMemberExamples(api, examples) {
 const docs = {};
 const routeByFolder = showcaseRoutes();
 for (const [folder, page] of documents) {
-  if (['home', 'changelog', 'installation'].includes(folder)) continue;
+  if (['home', 'changelog', 'installation', 'not-found'].includes(folder)) continue;
   const route = routeByFolder.get(folder);
   if (!route) throw new Error('Missing showcase route for ' + folder);
   const required = new Set(references[route]?.api?.flatMap((group) => group.members).filter((m) => m.required).map((m) => m.name));
@@ -425,7 +427,10 @@ for (const [folder, page] of documents) {
   const first = Object.values(examples)[0];
   const { nodes } = parseTemplate((first?.full ?? first)?.html ?? '', 'example.html');
   const used = matchedDirectives(nodes).classes.map((name) => guideByClass.get(name)).filter(Boolean);
-  const guides = [...new Set([...(reference?.guides ?? []), ...used])];
+  const related = reference?.guides ?? [];
+  const primary = related.filter((file) => file === route + '.md');
+  const parents = route === 'prompt-composer' ? ['thread.md'] : [];
+  const guides = [...new Set([...primary, ...parents, ...related, ...used])];
   docs[route] = { examples, ...reference, guides };
 }
 const output = path.join(root, 'public/component-docs.json');

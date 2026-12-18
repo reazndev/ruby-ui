@@ -18,7 +18,7 @@ import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RUBY_DURATION, RUBY_EASE } from '../foundations/motion/motion';
 import { rubyPlus } from '../icons/icons';
-import { RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
+import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
 import { RubyPickOption, rankOptions } from '../pickers/option';
 import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
@@ -52,7 +52,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       ngpCombobox
       #cb="ngpCombobox"
       ngpComboboxMultiple
-      [ngpComboboxValue]="value()"
+      [ngpComboboxValue]="primitiveValue()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
@@ -77,6 +77,8 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
           [value]="query()"
           [placeholder]="value().length ? '' : placeholder()"
           [attr.aria-label]="label()"
+          [attr.aria-required]="formRequired()"
+          [attr.aria-invalid]="showInvalid() || null"
           (input)="typed($event)"
           (paste)="pasted($event)"
           (click)="suggestions().length && cb.openDropdown()"
@@ -103,6 +105,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 export class RubyTagInput extends RubyChipField<string> {
   protected readonly labels = injectRubyLabels();
   readonly value = model<string[]>([]);
+  protected readonly primitiveValue = computed(() => this.value().map(comboValue));
   protected readonly control = this.value;
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
@@ -144,15 +147,28 @@ export class RubyTagInput extends RubyChipField<string> {
 
   /** Adds each tag, skipping blanks. A tag that is already there gets a nudge instead. */
   add(...raw: string[]): void {
+    this.append(raw);
+  }
+
+  private append(raw: string[]): void {
+    if (this.isDisabled()) return;
+    const key = (tag: string) => tag.normalize().toLocaleLowerCase();
+    const current = this.value();
+    const seen = new Map(current.map((tag, i) => [key(tag), i]));
+    const added: string[] = [];
     for (const tag of raw.map((t) => t.trim()).filter(Boolean)) {
-      const at = this.value().findIndex((t) => same(t, tag));
-      if (at >= 0) {
-        this.nudge(at);
+      const id = key(tag);
+      const at = seen.get(id);
+      if (at !== undefined) {
+        if (raw.length === 1) this.nudge(at);
         continue;
       }
-      this.commit([...this.value(), tag]);
-      this.announcer.polite(this.labels.tagAdded(tag));
+      seen.set(id, seen.size);
+      added.push(tag);
     }
+    if (!added.length) return;
+    this.commit([...current, ...added]);
+    this.announcer.polite(added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length));
   }
 
   protected override drop(tag: string): void {
@@ -167,7 +183,7 @@ export class RubyTagInput extends RubyChipField<string> {
     const parts = input.value.split(SEPARATORS);
     const rest = parts.pop() ?? '';
     if (parts.length) {
-      this.add(...parts);
+      this.append(parts);
       input.value = rest;
     }
     this.query.set(rest);
@@ -177,13 +193,13 @@ export class RubyTagInput extends RubyChipField<string> {
     const text = event.clipboardData?.getData('text') ?? '';
     if (!SEPARATORS.test(text)) return;
     event.preventDefault();
-    this.add(...(this.query() + text).split(SEPARATORS));
+    this.append((this.query() + text).split(SEPARATORS));
     this.clearQuery();
   }
 
   /** A pick from the list (Enter on the active option, or a click). */
   protected picked(next: string[]): void {
-    this.add(...next.filter((t) => !this.value().includes(t)));
+    this.append(next.map(optionValue).filter((t) => !this.value().includes(t)));
     this.clearQuery();
   }
 

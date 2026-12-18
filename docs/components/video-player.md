@@ -37,10 +37,12 @@ import { RubyVideo } from '@reazndev/ruby-ui/media';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-video` | `src: string = required`<br>`poster: string = ''`<br>`label: string = required`<br>`ratio: string \| number = '16/9'`<br>`loop: boolean = true` |
+| `ruby-video` | `referrerPolicy: ReferrerPolicy = –`<br>`crossOrigin: 'anonymous' \| 'use-credentials' = –`<br>`src: string = required`<br>`poster: string = ''`<br>`label: string = required`<br>`ratio: string \| number = '16/9'`<br>`loop: boolean = true` |
 <!-- api:end -->
 
 ## Options
+
+Set `crossOrigin` for CORS requests. Ruby forwards `referrerPolicy` as a video attribute, which browsers may ignore. For live streams, the player hides the total until the browser reports a finite duration.
 
 | Input | Default | Use it for |
 |---|---|---|

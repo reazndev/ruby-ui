@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, contentChildren, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, ViewEncapsulation, computed, contentChildren, inject, input } from '@angular/core';
 import { RubyStagger } from '@reazndev/ruby-ui/effects';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyIcon, RubyIconData, rubyCircle } from '../icons';
@@ -28,16 +28,19 @@ export type RubyTimelineLook = 'badges' | 'rail';
       }
     </span>
     <div class="ruby-tl-body"><ng-content /></div>
-    <time class="ruby-tl-time" [attr.datetime]="iso()" [title]="full()">{{ time() | rubyRelativeTime }}</time>
+    @if (iso(); as timestamp) {
+      <time class="ruby-tl-time" [attr.datetime]="timestamp" [title]="full()">{{ time() | rubyRelativeTime }}</time>
+    }
   `,
 })
 export class RubyTimelineItem {
   readonly time = input.required<RubyTimeInput>();
   readonly icon = input<RubyIconData>();
 
+  private readonly locale = inject(LOCALE_ID);
   private readonly date = computed(() => new Date(this.time()));
-  protected readonly iso = computed(() => this.date().toISOString());
-  protected readonly full = computed(() => this.date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }));
+  protected readonly iso = computed(() => Number.isFinite(this.date().getTime()) ? this.date().toISOString() : null);
+  protected readonly full = computed(() => this.date().toLocaleString(this.locale, { dateStyle: 'medium', timeStyle: 'short' }));
 }
 
 /**

@@ -21,7 +21,7 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
   selector: 'ruby-attachment',
   imports: [RubyChip, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { style: 'display: contents', '(animate.leave)': 'leave($event)' },
+  host: { '(animate.leave)': 'leave($event)' },
   template: `
     <ruby-chip
       #chip
@@ -35,6 +35,7 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
     </ruby-chip>
   `,
   styles: `
+    :host { display: contents; }
     .ruby-attachment { max-width: 220px; }
   `,
 })

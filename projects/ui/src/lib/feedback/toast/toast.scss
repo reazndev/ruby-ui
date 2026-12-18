@@ -30,13 +30,13 @@
 }
 
 :host([data-position-y='bottom']) {
-  bottom: 0;
+  bottom: max(0px, env(safe-area-inset-bottom) - var(--ngp-toast-offset-bottom, 24px));
   transform-origin: 50% 0;
   // Before entering: just past the bottom edge.
   --from: calc(100% + 32px);
 }
 :host([data-position-y='top']) {
-  top: 0;
+  top: max(0px, env(safe-area-inset-top) - var(--ngp-toast-offset-top, 24px));
   --lift: 1;
   transform-origin: 50% 100%;
   --from: calc(-100% - 32px);

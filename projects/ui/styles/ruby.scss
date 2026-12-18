@@ -5,6 +5,7 @@
 // Apps that bring their own font skip the bundled @font-face rules:
 // `@use '@reazndev/ruby-ui/styles/ruby' with ($fonts: false);`
 
+@forward 'theme' show $neutrals-light, $neutrals-dark;
 @use 'fonts';
 @use 'tokens';
 @use 'theme';

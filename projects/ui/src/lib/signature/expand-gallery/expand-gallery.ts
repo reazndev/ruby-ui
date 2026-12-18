@@ -53,10 +53,10 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           [rubyShapeTarget]="badge"
           rubyLayer="-1"
           [attr.data-i]="i"
-          [attr.data-active]="active() === i ? '' : null"
+          [attr.data-active]="selected() === i ? '' : null"
           [attr.aria-label]="item.alt"
-          [attr.aria-current]="active() === i ? 'true' : null"
-          (pointerdown)="preview = $event.pointerType === 'touch' && active() !== i"
+          [attr.aria-current]="selected() === i ? 'true' : null"
+          (pointerdown)="preview = $event.pointerType === 'touch' && selected() !== i"
           (pointercancel)="preview = false"
           (focus)="active.set(i)"
           (click)="activate(i, item, $event)"
@@ -92,6 +92,10 @@ export class RubyExpandGallery {
   readonly orientation = input<RubyGalleryOrientation>('auto');
   /** Index of the wide strip. */
   readonly active = model(0);
+  protected readonly selected = computed(() => {
+    const index = this.active();
+    return Number.isInteger(index) && index >= 0 && index < this.items().length ? index : 0;
+  });
   readonly opened = output<RubyGalleryItem>();
 
   private readonly narrow = toSignal(
@@ -118,7 +122,7 @@ export class RubyExpandGallery {
   protected activate(i: number, item: RubyGalleryItem, event: MouseEvent): void {
     const preview = this.preview && event.detail > 0;
     this.preview = false;
-    if (!preview && this.active() === i) this.opened.emit(item);
+    if (!preview && this.selected() === i) this.opened.emit(item);
     else this.active.set(i);
   }
 }

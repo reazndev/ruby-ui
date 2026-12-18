@@ -98,3 +98,8 @@ There are no inputs. Two things control the look, both set in CSS:
 - The drawn caret is positioned inside the input's parent. Put the input directly inside the
   element that frames it (a `label` or a wrapper) so the caret lines up.
 - The component adds one shared style sheet on first use. You don't need to import anything else.
+
+Ruby text fields, password fields, number fields and comboboxes include this
+behavior. Use the directive on a plain input. To turn it off across the app,
+set `preferences: { smoothCaret: false }` in `provideRuby`. The native caret
+stays visible at Instant speed and in forced colors.

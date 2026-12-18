@@ -127,3 +127,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - `items` is read as a whole. Pass a new array when the trail changes; mutating the same array does
   not update the trail.
 - Values of `max` below 2 behave as 2.
+
+- After a click, the hover menu waits for pointer movement before opening again.

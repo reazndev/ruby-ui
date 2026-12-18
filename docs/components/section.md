@@ -54,6 +54,11 @@ CSS: `--sec-gap` is the space between heading and content.
 
 ## Patterns
 
+```ts
+import { RubyStack } from '@reazndev/ruby-ui/layout';
+// imports: [RubyStack]
+```
+
 ```html
 <!-- Page: sections one step apart -->
 <ruby-stack gap="6">

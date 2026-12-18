@@ -24,8 +24,9 @@ Ctrl elsewhere, and a key pushes in while the user holds it.
 ## Quick start
 
 ```ts
+import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
-// imports: [RubyKbd]
+// imports: [RubyButton, RubyKbd]
 ```
 
 ```html
@@ -56,6 +57,13 @@ Key tokens in `keys`, joined with `+`:
 - Letters and digits show in upper case. Any other token shows upper-cased as typed.
 
 ## Patterns
+
+```ts
+import { RubyMenuItem } from '@reazndev/ruby-ui/overlays';
+// imports: [RubyMenuItem]
+```
+
+Key hints in the same app share the document keyboard listeners.
 
 ```html
 <!-- Trailing shortcut in a menu item -->

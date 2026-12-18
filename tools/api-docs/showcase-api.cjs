@@ -132,4 +132,4 @@ function buildReferences() {
   return { references: result, guideByClass };
 }
 
-module.exports = { buildReferences };
+module.exports = { buildReferences, hostMembers };

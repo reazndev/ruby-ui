@@ -28,9 +28,11 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { rubyPencil } from '@reazndev/ruby-ui/icons';
+import { rubyPencil, rubyTrash } from '@reazndev/ruby-ui/icons';
 import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyDialogImports, RubyButtonImports]
+protected readonly pencil = rubyPencil;
+protected readonly trash = rubyTrash;
 ```
 
 ```html
@@ -40,20 +42,23 @@ import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
   <ruby-dialog>
     <h2 rubyDialogTitle>Rename project</h2>
     <p rubyDialogDescription>The new name shows up for everyone on the team.</p>
-    <footer rubyDialogActions>
+    <div rubyDialogActions>
       <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
       <button rubyButton variant="primary" rubyDialogClose>Save</button>
-    </footer>
+    </div>
   </ruby-dialog>
 </ng-template>
 ```
+
+For destructive confirmations, set `role="alertdialog"` and `tone="danger"` on the panel.
+Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone changes only the color.
 
 ## API
 
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyDialogTrigger]` as rubyDialogTrigger (RubyDialogTrigger) | `rubyDialogTrigger: TemplateRef<NgpDialogContext> = required`<br>`rubyDialogTriggerCloseOnOutsideClick: boolean = true`<br>`(rubyDialogTriggerClosed): R \| undefined` |
+| `[rubyDialogTrigger]` as rubyDialogTrigger (RubyDialogTrigger) | `rubyDialogTrigger: TemplateRef<NgpDialogContext> = required`<br>`rubyDialogTriggerCloseOnOutsideClick: boolean = true`<br>`rubyDialogTriggerCloseOnEscape: NgpDismissGuard<KeyboardEvent> = true`<br>`(rubyDialogTriggerOpened): void`<br>`(rubyDialogTriggerClosed): R \| undefined` |
 | `ruby-dialog` (RubyDialog) | `tone: 'neutral' \| 'danger' = 'neutral'`<br>from primitive: role |
 | `[rubyDialogTitle]` (RubyDialogTitle) | – |
 | `[rubyDialogDescription]` (RubyDialogDescription) | – |
@@ -86,18 +91,35 @@ import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
   <ruby-dialog role="alertdialog" tone="danger">
     <h2 rubyDialogTitle>Delete Pesto?</h2>
     <p rubyDialogDescription>Its 48 issues and files go with it. This can't be undone.</p>
-    <footer rubyDialogActions>
+    <div rubyDialogActions>
       <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
       <button rubyButton variant="danger" rubyDialogClose>Delete</button>
-    </footer>
+    </div>
   </ruby-dialog>
 </ng-template>
 ```
 
+### Open from code
+
+Use `RubyDialogs` with either a dialog or a drawer. Inside the template,
+`let-ref` gives you `ref.data` and `ref.close(result)`. The optional `origin` is the
+element the panel opens from and returns focus to.
+
 ```ts
-// Open with no trigger element (a shortcut): NgpDialogManager from 'ng-primitives/dialog'
-this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
+import { TemplateRef, inject } from '@angular/core';
+import { NgpDialogContext } from 'ng-primitives/dialog';
+import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
+
+private readonly dialogs = inject(RubyDialogs);
+open(tpl: TemplateRef<NgpDialogContext<string, boolean>>, origin: HTMLElement) {
+  return this.dialogs.open(tpl, { origin, data: 'Pesto', closeOnOutsideClick: false }).afterClosed;
+}
 ```
+
+For a trigger, `(rubyDialogTriggerOpened)` fires when the panel opens.
+`[rubyDialogTriggerCloseOnEscape]` accepts a boolean or a function that receives the
+keyboard event and returns a boolean or a promise of one. Return false to keep the form open.
+The dialog primitive imports Angular Router, so a standalone consumer may also bundle router code.
 
 ## Design advice
 
@@ -122,7 +144,7 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-dialog-and-alert-dialog-width` | Width of the dialog | 440px |
+| `--ruby-dialog-width` | Width of the dialog | Falls back to `--ruby-dialog-and-alert-dialog-width`, then 440px |
 | `--ruby-dialog-and-alert-dialog-padding` | Padding inside the surface | 22px |
 | `--ruby-dialog-and-alert-dialog-gap` | Space between the title, text and actions | 8px |
 | `--ruby-dialog-and-alert-dialog-radius` | Corner radius; the G2 shape follows it | `--r-card` (20px) |

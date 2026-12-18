@@ -89,10 +89,23 @@ function matcherFor(lang: Exclude<RubyCodeLang, 'text'>): RegExp {
   return matcher;
 }
 
+function oversized(code: string): boolean {
+  return code.length > 65536 || code.split('\n').some((line) => line.length > 4096);
+}
+
+/** @internal A multiline token can keep going after the last completed line. */
+export function canReusePrefix(code: string, lang: RubyCodeLang, start: number): boolean {
+  if (oversized(code)) return false;
+  const prefix = code.slice(0, start);
+  if (lang === 'html') return !prefix.includes('<!--');
+  if (lang === 'ts' || lang === 'scss') return !prefix.includes('/*') && !prefix.includes('`');
+  return lang === 'text';
+}
+
 /** Splits code into tokens, scanning left to right; the first rule that matches wins. */
 function tokenize(code: string, lang: RubyCodeLang): RubyToken[] {
   // Bound work on generated files and on incomplete input while an answer streams.
-  if (lang === 'text' || !Object.hasOwn(RULES, lang) || code.length > 65536 || code.split('\n').some((line) => line.length > 4096)) return [{ text: code, kind: '' }];
+  if (lang === 'text' || !Object.hasOwn(RULES, lang) || oversized(code)) return [{ text: code, kind: '' }];
   const matcher = matcherFor(lang);
   const rules = RULES[lang];
   const out: RubyToken[] = [];

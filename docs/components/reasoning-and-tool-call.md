@@ -65,6 +65,19 @@ import { RubyReasoning, RubyStreamingText, RubyToolCall } from '@reazndev/ruby-u
 
 ## Patterns
 
+For a saved answer, store elapsed seconds with the text. Pass the duration to the
+finished reasoning block when you reopen the conversation.
+
+```ts
+readonly message = { seconds: 4, notes: 'Checked the build and unit tests.' };
+```
+
+```html
+<ruby-reasoning [running]="false" [seconds]="message.seconds">
+  {{ message.notes }}
+</ruby-reasoning>
+```
+
 ```html
 <!-- Open while thinking, the user can close it; the label keeps the time -->
 <ruby-reasoning [running]="thinking()" [(open)]="showThoughts">
@@ -111,5 +124,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - Reasoning is collapsed on first render. Pass `[(open)]` if the app controls it.
-- Without `seconds`, the timer starts when `running` turns on inside this component. Mounted with `running` already off, it shows "Thought for 0s"; pass `seconds` in that case.
+- Without `seconds`, the timer starts when `running` turns on inside this component. For saved answers, bind `[seconds]="message.seconds"`. If the duration is unknown, the heading reads “Reasoning”.
 - `status="error"` only changes the icon and label. The reason belongs in `rubyToolMeta`.

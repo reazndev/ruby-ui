@@ -22,7 +22,7 @@ interface Entry {
  *   // route:  data: { rubyPrefetch: ({ params }) => inject(Users).load(params['id']) }
  *   // service:
  *   load(id: string) {
- *     return this.cache.get(`user:${id}`, () => firstValueFrom(this.http.get<User>(`/api/users/${id}`)));
+ *     return this.cache.get(`user:${id}`, () => firstValueFrom(this.http.get<User>(`/api/users/${encodeURIComponent(id)}`)));
  *   }
  */
 @Injectable({ providedIn: 'root' })
@@ -36,9 +36,10 @@ export class RubyNavCache {
    */
   get<T>(key: string, load: () => Promise<T>, maxAge = this.maxAge): Promise<T> {
     const now = Date.now();
+    this.prune(now);
     const hit = this.entries.get(key);
-    if (hit && now < hit.until) return hit.value as Promise<T>;
-    if (this.entries.size > 200) this.prune(now);
+    if (hit) return hit.value as Promise<T>;
+    if (this.entries.size >= 200) this.entries.delete(this.entries.keys().next().value!);
     const value = load();
     this.entries.set(key, { value, until: now + maxAge });
     value.catch(() => {

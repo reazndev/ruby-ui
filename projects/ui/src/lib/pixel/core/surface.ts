@@ -52,7 +52,7 @@ export interface SurfaceOptions {
   /** Pointer enter/move/leave over the host, in device pixels. */
   pointer?: (event: PointerEventInfo) => void;
   /** Redraw on scroll (for scroll-linked effects). */
-  scroll?: boolean;
+  scroll?: () => boolean;
   /** Most backing pixels per CSS pixel, below the device ratio for soft art that needs fewer. */
   resolution?: number;
   /** Most frames drawn per second; the frames in between are skipped. Read every frame. */
@@ -101,7 +101,9 @@ export class PixelSurface {
 
     if (options.pointer) this.listenPointer(options.pointer);
     if (options.scroll) {
-      const onScroll = () => this.invalidate();
+      const onScroll = (event: Event) => {
+        if (options.scroll?.() && (event.target === doc || (event.target instanceof Element && event.target.contains(this.host)))) this.invalidate();
+      };
       doc.addEventListener('scroll', onScroll, { passive: true, capture: true });
       this.cleanups.push(() => doc.removeEventListener('scroll', onScroll, { capture: true }));
     }
@@ -185,7 +187,7 @@ export class PixelSurface {
     const speed = this.options.speed();
     if (speed > 0) this.time += dt / 1000 / speed;
     const dpr = this.scale;
-    const rect = this.options.scroll ? this.host.getBoundingClientRect() : null;
+    const rect = this.options.scroll?.() ? this.host.getBoundingClientRect() : null;
     const t0 = performance.now();
     const more = this.draw({
       canvas: this.canvas,

@@ -58,6 +58,11 @@ There are no variants. Set the look with `size` and `color`.
 
 ## Patterns
 
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyButtonImports]
+```
+
 ```html
 <!-- Inline status in a chip -->
 <span class="chip"><ruby-spinner [size]="14" />Saving</span>

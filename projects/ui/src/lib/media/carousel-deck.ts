@@ -67,6 +67,10 @@ export class DeckStack implements CarouselEngine {
     const n = slides.length;
     if (n < 2) return;
     const top = this.host.index();
+    if (!this.host.loops() && (top + dir < 0 || top + dir >= n)) {
+      slides[top].el.style.transform = rest(0);
+      return;
+    }
     const next = (top + dir + n) % n;
     // The card that travels: the old top going back, or the back card coming up.
     const card = slides[dir === 1 ? top : next].el;

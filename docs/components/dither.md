@@ -42,7 +42,7 @@ import { RubyDither } from '@reazndev/ruby-ui/pixel';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyDither]` as rubyDither | `rubyDither: 'bayer2' \| 'bayer4' \| 'bayer8' \| 'blue-noise' \| 'floyd-steinberg' \| 'atkinson' = 'atkinson'`<br>`palette: readonly string[] = ['--page', '--gray-600', '--ruby-700', '--fg']`<br>`pixel: number = 2`<br>`trigger: 'none' \| 'view' \| 'hover' \| 'scroll' = 'hover'` |
+| `[rubyDither]` as rubyDither | `rubyDither: 'bayer2' \| 'bayer4' \| 'bayer8' \| 'blue-noise' \| 'floyd-steinberg' \| 'atkinson' = 'atkinson'`<br>`palette = ['--page', '--gray-600', '--ruby-700', '--fg']`<br>`pixel: number = 2`<br>`trigger: 'none' \| 'view' \| 'hover' \| 'scroll' = 'hover'` |
 <!-- api:end -->
 
 ## Options
@@ -57,6 +57,16 @@ import { RubyDither } from '@reazndev/ruby-ui/pixel';
 - `replay()` plays the `view` entrance again. Get the directive with `#ref="rubyDither"`.
 
 ## Patterns
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyGradient } from '@reazndev/ruby-ui/gradient';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+// imports: [RubyButtonImports, RubyGradient]
+
+// In the component
+protected readonly replayIcon = rubyRotateCcw;
+```
 
 ```html
 <!-- Hero image, comes in on view, with a replay button (imports RubyIconButton; replayIcon = rubyRotateCcw) -->

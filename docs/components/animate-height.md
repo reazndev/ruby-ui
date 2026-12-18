@@ -56,6 +56,11 @@ No inputs. What the directive does for each change:
 
 ## Patterns
 
+```ts
+import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
+// imports: [RubyShape, RubyLayer]
+```
+
 ```html
 <!-- Field messages: the wrapper animates, the message appears inside it -->
 <div class="messages" rubyAnimateHeight aria-live="polite">

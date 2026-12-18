@@ -49,6 +49,8 @@ export const FAN_STAGGER = 12;
           ngpRovingFocusItem
           [rubyTooltip]="p.name"
           [name]="p.name"
+          [referrerPolicy]="referrerPolicy()"
+          [crossOrigin]="crossOrigin()"
           [src]="p.src"
           [status]="p.status ?? null"
           [size]="size()"
@@ -83,6 +85,8 @@ export const FAN_STAGGER = 12;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyAvatarGroup {
+  readonly referrerPolicy = input<ReferrerPolicy>();
+  readonly crossOrigin = input<'anonymous' | 'use-credentials'>();
   private readonly t = injectRubyLabels();
   readonly people = input<readonly RubyAvatarPerson[]>([]);
   /** Everyone in the group; the difference to the people shown becomes the "+n" count. */

@@ -38,10 +38,12 @@ import { RubyImage } from '@reazndev/ruby-ui/media';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-image` | `src: string = ''`<br>`alt: string = required`<br>`ratio: string \| number = '7/5'`<br>`lazy: boolean = true` |
+| `ruby-image` | `referrerPolicy: ReferrerPolicy = –`<br>`crossOrigin: 'anonymous' \| 'use-credentials' = –`<br>`src: string = ''`<br>`alt: string = required`<br>`ratio: string \| number = '7/5'`<br>`lazy: boolean = true`<br>`(errored): Event` |
 <!-- api:end -->
 
 ## Options
+
+Set `referrerPolicy` and `crossOrigin` to control the image request. Both `lazy="false"` and `[lazy]="false"` load eagerly. A failed request clears the skeleton and emits `errored`.
 
 | Input | Default | Use it for |
 |---|---|---|
@@ -95,6 +97,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - Changing `src` resets the frame to the skeleton. Do not swap `src` just to show the same photo again.
-- An empty `src` shows only the skeleton; there is no error state.
+- An empty `src` shows only the skeleton.
 - A `ratio` that does not match the file stretches the photo (see design advice).
 - `lazy` is on by default. Photos visible on load, such as a marquee row, should set `[lazy]="false"` so they start at once.

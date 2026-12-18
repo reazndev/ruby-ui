@@ -1,11 +1,15 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  Directive,
+  TemplateRef,
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
   computed,
+  contentChild,
   contentChildren,
   effect,
   inject,
@@ -154,10 +158,15 @@ export class RubyAccordion {
   }
 }
 
+@Directive({ selector: 'ng-template[rubyAccordionTitle]' })
+export class RubyAccordionTitle {
+  readonly template = inject(TemplateRef<unknown>);
+}
+
 /** One accordion item: a title row with an optional leading icon, and a body that springs open. */
 @Component({
   selector: 'ruby-accordion-item',
-  imports: [NgpAccordionTrigger, NgpAccordionContent, RubyIcon, RubyShape, RubyLayer],
+  imports: [NgTemplateOutlet, NgpAccordionTrigger, NgpAccordionContent, RubyIcon, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpAccordionItem, inputs: ['ngpAccordionItemValue: value', 'ngpAccordionItemDisabled: disabled'] }],
@@ -175,7 +184,13 @@ export class RubyAccordion {
         @if (icon(); as icon) {
           <ruby-icon class="ruby-accordion-lead" [icon]="icon" />
         }
-        <span class="ruby-accordion-title">{{ title() }}</span>
+        <span class="ruby-accordion-title">
+          @if (heading(); as heading) {
+            <ng-container *ngTemplateOutlet="heading.template" />
+          } @else {
+            {{ title() }}
+          }
+        </span>
         <ruby-icon #chevron class="ruby-accordion-chevron" [icon]="down" />
       </button>
     </div>
@@ -185,7 +200,8 @@ export class RubyAccordion {
   `,
 })
 export class RubyAccordionItem {
-  readonly title = input.required<string>();
+  readonly title = input('');
+  protected readonly heading = contentChild(RubyAccordionTitle, { descendants: false });
   readonly icon = input<RubyIconData>();
   /** Heading level of the title row (WAI-ARIA accordion pattern). */
   readonly level = input(3);
@@ -256,4 +272,4 @@ export class RubyAccordionItem {
   }
 }
 
-export const RubyAccordionImports = [RubyAccordion, RubyAccordionItem] as const;
+export const RubyAccordionImports = [RubyAccordion, RubyAccordionItem, RubyAccordionTitle] as const;

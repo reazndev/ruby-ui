@@ -41,6 +41,8 @@ import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
 
 ## Options
 
+Append new text to the previous value. The renderer reuses completed blocks and reparses the unfinished part, including an open code fence.
+
 | Input | Meaning |
 |---|---|
 | `text` (required) | Everything received so far. Pass the whole string on every token, not the new part |
@@ -49,6 +51,13 @@ import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
 There is no look option. Code blocks inside an answer use [code-block](code-block.md) without line numbers, with a copy button once the block is closed.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyReasoning } from '@reazndev/ruby-ui/ai';
+// imports: [RubyReasoning]
+```
 
 ```html
 <!-- Thinking first, then the answer -->

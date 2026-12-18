@@ -66,6 +66,7 @@ function leaveGhost(host: HTMLElement): HTMLElement {
  */
 export class RubyFloatGlide {
   private last: Shown | null = null;
+  private expiry?: ReturnType<typeof setTimeout>;
 
   /** Call in the float's constructor; pass the result to `floatMotion` as `enter`. */
   track(parts: FloatGlideParts): (host: HTMLElement) => boolean {
@@ -84,6 +85,8 @@ export class RubyFloatGlide {
     inject(DestroyRef).onDestroy(() => {
       if (!placed) return;
       this.last?.ghost?.remove();
+      clearTimeout(this.expiry);
+      this.expiry = setTimeout(() => this.last = null, 500);
       const body = parts.body();
       const ghost = overlay.instantTransition() && !motion.instant() ? leaveGhost(host) : null;
       this.last = {
@@ -98,6 +101,8 @@ export class RubyFloatGlide {
 
     return (h) => {
       const from = this.last;
+      this.last = null;
+      clearTimeout(this.expiry);
       from?.ghost?.remove();
       if (!from || motion.instant() || !overlay.instantTransition()) return false;
       const { x = 0, y = 0 } = overlay.position();

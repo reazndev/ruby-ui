@@ -16,6 +16,7 @@ for (const c of out) {
   const m = doc.split('\n').map(l => l.replace(/^\s*\*\s?/, '')).find(l => /^\s*<[a-z]/.test(l) && l.length < 150);
   if (m) examples[c.cls] = m.trim().replace(/\s{3,}\S.*$/, '');
 }
+const { hostMembers } = require('./showcase-api.cjs');
 const { typeOf, defOf, hostIO } = require('./members.cjs');
 const esc = s => s.replace(/\|/g, '\\|');
 function inheritedMembers(c) {
@@ -37,7 +38,11 @@ function apiCell(cls) {
   }
   const h = hostIO(c);
   if (h.ins.length) parts.push('from primitive: ' + h.ins.join(', '));
-  if (h.outs.length) parts.push('outputs from primitive: ' + h.outs.map(o => '(' + o + ')').join(', '));
+  const outputs = hostMembers(c).filter((member) => member.kind === 'output');
+  for (const name of h.outs) {
+    const type = outputs.find((field) => field.name === name)?.type;
+    parts.push('(' + name + ')' + (type ? ': ' + esc(type) : ''));
+  }
   return parts.length ? parts.map(p => p.includes('from primitive') ? p : '`' + p + '`').join('<br>') : '–';
 }
 function sel(cls) { const c = byCls[cls]; const s = (c.meta.selector || c.meta.name || '').replace(/^'|'$/g, ''); return '`' + s + '`' + (c.meta.exportAs ? ` as ${c.meta.exportAs.replace(/'/g, '')}` : ''); }
@@ -65,3 +70,9 @@ const missing = out.filter(c => c.kind && !seen.has(c.cls) && (c.meta.selector||
 console.log('unlisted:', missing.join('\n'));
 console.log('examples found', Object.keys(examples).length);
 require('./guides.cjs')({ spec, apiCell, sel });
+
+const labels = fs.readFileSync(path.join(root, 'foundations/config/labels.ts'), 'utf8');
+const labelGuide = path.join(__dirname, '../../docs/labels.md');
+const keys = labels.split('export interface RubyLabels {')[1].split('\n}')[0].trimEnd();
+const intro = fs.readFileSync(labelGuide, 'utf8').split('\n## Label keys')[0].trimEnd();
+fs.writeFileSync(labelGuide, intro + '\n\n## Label keys\n\n```ts\ninterface RubyLabels {' + keys + '\n}\n```\n');

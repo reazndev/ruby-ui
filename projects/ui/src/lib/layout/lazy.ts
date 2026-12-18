@@ -95,7 +95,8 @@ class RubyLazyQueue {
   private readonly units = new WeakMap<Element, LazyUnit>();
   /** Measured heights, so a page visited before reserves the right space (scroll restoration). */
   private readonly heights = new Map<string, number>();
-  private readonly observers = new Map<Element | null, IntersectionObserver[]>();
+  private readonly observers = new WeakMap<Element | Document, IntersectionObserver[]>();
+  private readonly observing = new WeakMap<Element, IntersectionObserver[]>();
   /** Keeps each rendered unit's height current, so it matches the page as the user last saw it. */
   private resizes?: ResizeObserver;
   private readonly owners = new WeakMap<Element, LazyUnit>();
@@ -118,7 +119,8 @@ class RubyLazyQueue {
   remove(unit: LazyUnit): void {
     this.fresh = this.fresh.filter((u) => u !== unit);
     this.pending = this.pending.filter((u) => u !== unit);
-    for (const observer of this.observers.values()) observer.forEach((o) => o.unobserve(unit.box));
+    this.observing.get(unit.box)?.forEach((o) => o.unobserve(unit.box));
+    this.observing.delete(unit.box);
   }
 
   /** The unit left the page: its last measured height stays remembered. */
@@ -213,7 +215,10 @@ class RubyLazyQueue {
     this.resizes ??= new ResizeObserver((entries) => {
       // Layout is current inside the callback, so measuring here costs no extra layout.
       new Set(entries.map((entry) => this.owners.get(entry.target))).forEach((unit) => {
-        if (unit?.nodes) this.heights.set(unit.storeKey!, extent(unit.nodes));
+        if (!unit?.nodes) return;
+        this.heights.delete(unit.storeKey!);
+        this.heights.set(unit.storeKey!, extent(unit.nodes));
+        if (this.heights.size > 512) this.heights.delete(this.heights.keys().next().value!);
       });
     });
     for (const [unit, nodes] of done) {
@@ -228,7 +233,7 @@ class RubyLazyQueue {
   /** Two observers per scroller: one pulls units forward as they come near, one tracks what shows. */
   private observe(unit: LazyUnit): void {
     const root = this.rootOf(unit.box);
-    let observers = this.observers.get(root);
+    let observers = this.observers.get(root ?? this.doc);
     if (!observers) {
       const near = new IntersectionObserver((entries) => {
         let pulled = false;
@@ -247,8 +252,9 @@ class RubyLazyQueue {
         }
       }, { root });
       observers = [near, seen];
-      this.observers.set(root, observers);
+      this.observers.set(root ?? this.doc, observers);
     }
+    this.observing.set(unit.box, observers);
     observers.forEach((o) => o.observe(unit.box));
   }
 

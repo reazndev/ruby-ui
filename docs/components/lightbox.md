@@ -44,12 +44,14 @@ import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui/media';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyLightbox]` as rubyLightbox (RubyLightbox) | `rubyLightbox: string = ''` |
+| `[rubyLightbox]` as rubyLightbox (RubyLightbox) | `rubyLightboxReferrerPolicy: ReferrerPolicy = ''`<br>`rubyLightboxCrossOrigin: 'anonymous' \| 'use-credentials' \| undefined = undefined`<br>`rubyLightbox: string = ''` |
 | `[rubyLightboxGroup]` (RubyLightboxGroup) | – |
 | `ruby-lightbox-view` (RubyLightboxView) | – |
 <!-- api:end -->
 
 ## Options
+
+The full image inherits the thumbnail’s referrer and CORS settings. Override either with `rubyLightboxReferrerPolicy` or `rubyLightboxCrossOrigin`.
 
 | Form | Use it for |
 |---|---|

@@ -56,6 +56,11 @@ import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 
 ## Patterns
 
+```ts
+import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+// imports: [RubyScrollArea]
+```
+
 ```html
 <!-- Nested: a navigation column, and a vertical split on the right -->
 <ruby-split-pane [(size)]="outer" [min]="96">

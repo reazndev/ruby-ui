@@ -87,3 +87,19 @@ An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/
 6. **SSR:** how shaped elements look before hydration (CSS fallback paint).
 8. **Themes:** ship only light and dark, or also the portfolio's other themes (sakura, mocha,
    evergreen)?
+
+## Package imports and dependencies
+
+Consumers can import a component by name or from its category. Both paths export
+the same class. Run `node tools/api-docs/component-paths.cjs` after changing public
+component exports. Keep existing import paths when moving an implementation.
+
+Foundations own shared types, geometry and motion. Services and icons build on
+foundations. Layout and effects provide building blocks for overlays, then actions,
+fields and pickers. Navigation and composed patterns use those controls. The lint
+command checks every folder for cycles, including type imports and re-exports.
+
+When reviewing an overlay wrapper, compare its primitive inputs and outputs with
+the wrapper and the guide. List the forwarded names and defaults. For each fixed
+option, record what behavior or accessibility guarantee depends on it. Check
+keyboard opening, Escape, outside clicks, focus return and viewport collisions.

@@ -59,6 +59,14 @@ import { rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-u
 
 ## Patterns
 
+```ts
+import { rubyArrowLeft, rubyArrowRight } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly prev = rubyArrowLeft;
+protected readonly next = rubyArrowRight;
+```
+
 ```html
 <!-- Pager: ruby surface, icon at the trailing edge for "next" -->
 <ruby-button-group variant="primary" aria-label="Pages">

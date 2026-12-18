@@ -1,8 +1,8 @@
 ---
 name: Accordion
 group: Disclosure and lists
-classes: [RubyAccordion, RubyAccordionItem]
-selectors: [ruby-accordion, ruby-accordion-item]
+classes: [RubyAccordion, RubyAccordionItem, RubyAccordionTitle]
+selectors: [ruby-accordion, ruby-accordion-item, ng-template[rubyAccordionTitle]]
 showcase: /accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
 layer: −1 (stack items), −1 well with a sunken open card (tray)
@@ -28,7 +28,15 @@ splits the stack and rounds every corner it touches.
 
 ```ts
 import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
+import { rubyCreditCard, rubyBell, rubyLock } from '@reazndev/ruby-ui/icons';
 // imports: [RubyAccordionImports]
+
+// In the component
+open: string | string[] | null = [];
+readonly faq = [{ id: 'billing', question: 'When do I pay?', answer: 'On the first day of each month.' }];
+readonly rubyCreditCard = rubyCreditCard;
+readonly rubyBell = rubyBell;
+readonly rubyLock = rubyLock;
 ```
 
 ```html
@@ -47,11 +55,13 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
-| `ruby-accordion-item` (RubyAccordionItem) | `title: string = required`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
+| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' = 'stack'`<br>`bodyAlign: 'start' \| 'title' = 'start'`<br>from primitive: type, value, collapsible, disabled<br>`(valueChange): T \| T[] \| null` |
+| `ruby-accordion-item` (RubyAccordionItem) | `title: string = ''`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
 <!-- api:end -->
 
 ## Options
+
+For a richer heading, project `<ng-template rubyAccordionTitle>Billing</ng-template>` inside the item. It replaces the plain `title`. Keep interactive controls out of the heading button.
 
 | Look | Looks like | Use it for |
 |---|---|---|

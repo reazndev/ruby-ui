@@ -1,8 +1,8 @@
 ---
 name: Select
 group: Pickers
-classes: [RubySelect]
-selectors: [ruby-select]
+classes: [RubySelect, RubyOptionTemplate]
+selectors: [ruby-select, ng-template[rubyOption]]
 showcase: /select
 summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
 layer: −1 trigger (`field`), −2 list well that slides out from under it
@@ -30,6 +30,7 @@ The combobox reports its disabled state to screen readers.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubySelect]
 
@@ -49,7 +50,8 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-select` (RubySelect) | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ng-template[rubyOption]` (RubyOptionTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -69,6 +71,24 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
   When you zoom in and pan, the list stays aligned with the field.
 
 ## Patterns
+
+### Grouped options and custom rows
+
+Give adjacent options a `group` string to show one heading above them. Keep values unique.
+For a custom row, import `RubyOptionTemplate` from `@reazndev/ruby-ui/pickers` alongside
+the picker. The template receives the option and a `selected` boolean. Keep interactive
+controls outside the row so the picker can manage keyboard focus.
+
+```html
+<ruby-select [options]="statuses" [(value)]="status" aria-label="Status">
+  <ng-template rubyOption let-option let-picked="selected">
+    <span [class.active]="picked">{{ option.label }}</span>
+  </ng-template>
+</ruby-select>
+```
+
+The same template and group field work with combobox and multi-select.
+For the platform menu on a phone, use [a native select inside a field](field.md#patterns).
 
 ```html
 <!-- Toolbar: quiet until hovered -->
@@ -133,7 +153,9 @@ list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 ## Gotchas
 
-- `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.
+- A standalone `[(value)]` can use `undefined` for no selection. For Angular signal forms,
+  initialize the model property with `null`, for example `signal({ role: null as string | null })`.
+  An optional property can make `form.role` undefined, which breaks `[formField]`.
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
   that disables the control disables the trigger, and leaving the control marks it touched. Moving into its search field keeps it untouched.
 - For object values, pass `compareWith` so a value from the form matches its option.

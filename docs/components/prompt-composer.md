@@ -27,6 +27,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
 import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPromptComposerImports, RubyButtonImports]
+
+// In the component
+protected readonly rubyPaperclip = rubyPaperclip;
 ```
 
 ```html
@@ -43,11 +46,13 @@ import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-prompt-composer` as rubyPromptComposer (RubyPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>outputs from primitive: (send) |
+| `ruby-prompt-composer` as rubyPromptComposer (RubyPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>`(send): string` |
 | `ruby-attachment` (RubyAttachment) | `name: string = required`<br>`(removed): void` |
 <!-- api:end -->
 
 ## Options
+
+`(send)` emits the prompt as a string. Read attachments from your own file list.
 
 | `look` | Looks like | Use it for |
 |---|---|---|
@@ -62,13 +67,25 @@ import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 
 ## Patterns
 
+Additional imports for these examples
+
+```ts
+import { rubyPencil } from '@reazndev/ruby-ui/icons';
+import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+// imports: [RubyModelPicker]
+
+// In the component
+protected readonly rubyPencil = rubyPencil;
+names = (files: File[]) => files.map(file => file.name);
+```
+
 ```html
 <!-- Model and effort picker beside the text: only in the tray, the pill has no room for it -->
 <ruby-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()" (attach)="chat.attach(names($event))">
   @for (f of chat.files(); track f.id) {
     <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
   }
-  <button rubyIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
+  <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file" (click)="chat.attach()"></button>
   @if (composer.layout() === 'tray') {
     <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
   }
@@ -77,7 +94,7 @@ import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 
 ```html
 <!-- Focus the text box from outside; `composer` is the #composer ref on the same template -->
-<button rubyIconButton aria-label="Edit" (click)="composer.focus()"></button>
+<button rubyIconButton [icon]="rubyPencil" aria-label="Edit" (click)="composer.focus()"></button>
 ```
 
 ## Design advice

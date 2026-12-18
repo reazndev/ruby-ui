@@ -150,7 +150,7 @@ export class RubyCalendarRow {
               ngpDatePickerDateButton
               [attr.autofocus]="autofocus() && isFocused(date) ? '' : null"
               [attr.data-date]="date.getTime()"
-              >{{ date.getDate() }}</button>
+              >{{ digits.format(date.getDate()) }}</button>
             <!-- eslint-enable @angular-eslint/template/no-autofocus -->
           </div>
         </div>
@@ -175,6 +175,7 @@ export class RubyCalendarMonth {
   readonly hover = inject(RUBY_CALENDAR_HOVER);
 
   private readonly locale = inject(LOCALE_ID);
+  protected readonly digits = new Intl.NumberFormat(this.locale);
   private readonly motion = inject(RubyMotion);
   protected readonly prev = rubyChevronLeft;
   protected readonly next = rubyChevronRight;

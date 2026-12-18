@@ -3,6 +3,11 @@
   inset: 0;
   z-index: var(--z-modal);
   background: var(--scrim);
+  :root[data-ruby-reduce-transparency] & {
+    background: var(--page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   @if $blur {
     -webkit-backdrop-filter: blur($blur) saturate(1.1);
     backdrop-filter: blur($blur) saturate(1.1);
@@ -11,6 +16,7 @@
   transition: opacity var(--t-enter) var(--ease-out);
   &[#{$shown}] { opacity: 1; }
   &[data-exit] {
+    pointer-events: none;
     opacity: 0;
     transition-duration: $exit;
   }
@@ -30,4 +36,13 @@
   gap: $gap;
   margin: -4px -4px (-$bottom);
   padding: 4px 4px $bottom;
+}
+
+// A bottom stack would cover the last calendar row or the command menu's actions.
+@media (max-width: 640px) {
+  body:has(.ruby-drawer-backdrop[data-side='bottom'], .ruby-cmd-backdrop) [data-ngp-toast-container^='bottom'] {
+    bottom: auto !important;
+    top: max(env(safe-area-inset-top), var(--ngp-toast-offset-top, 24px));
+    & > ruby-toast { bottom: auto; top: 0; --lift: 1; --from: calc(-100% - 32px); }
+  }
 }

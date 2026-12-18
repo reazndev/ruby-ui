@@ -37,10 +37,12 @@ import { RubySparkline } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sparkline` | `values: readonly number[] = required` |
+| `ruby-sparkline` | `values: readonly (number \| null)[] = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
 <!-- api:end -->
 
 ## Options
+
+Use `tone="neutral"` when a rise or fall has no positive or negative meaning. Missing samples break the line.
 
 There are no variants. Size and color are set in CSS on the host:
 

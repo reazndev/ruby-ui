@@ -3,7 +3,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { RouterOutlet, provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideRuby, withRubyPalette } from '@reazndev/ruby-ui';
 import { RubyPriceTier, RubyPricing } from '@reazndev/ruby-ui/blocks';
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 import { RubyViewTransitionImports, withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
 import { RubyToaster, withRubyToaster } from '@reazndev/ruby-ui/feedback';
 import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';

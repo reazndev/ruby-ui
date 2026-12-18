@@ -7,6 +7,7 @@ import {
   afterRenderEffect,
   booleanAttribute,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -32,7 +33,7 @@ import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
 import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
-import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
+import { RubyOptionTemplate, RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
 import { PICK_OFFSET, RubyPickFloat, RubyPickPlacement } from './pick-float';
 import { injectRubyLabels } from '../services/labels';
 
@@ -138,12 +139,20 @@ export type RubySelectLook = 'field' | 'quiet';
         }
         <ng-template #optionRows>
           @for (o of rows(); track o.value) {
+            @if (o.group && o.group !== rows()[$index - 1]?.group) {
+              <div class="ruby-option-group" aria-hidden="true">{{ o.group }}</div>
+            }
             <div
               class="ruby-option"
               ngpSelectOption
               [ngpSelectOptionValue]="o.value"
+              [attr.aria-label]="o.group ? o.group + ', ' + o.label : null"
               [ngpSelectOptionDisabled]="!!o.disabled">
-              <ruby-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
+              <ruby-option-content
+                [row]="loading() ? undefined : optionTemplate()"
+                [option]="o"
+                [selected]="isSelected(o.value)"
+                [query]="query()" />
             </div>
           } @empty {
             <ruby-option-empty />
@@ -155,6 +164,7 @@ export type RubySelectLook = 'field' | 'quiet';
   styleUrls: ['./select.scss', './pick-panel.scss'],
 })
 export class RubySelect<T> extends RubyFormControl<T | undefined> {
+  protected readonly optionTemplate = contentChild(RubyOptionTemplate);
   private readonly t = injectRubyLabels();
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);

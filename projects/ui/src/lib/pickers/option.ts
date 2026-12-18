@@ -6,6 +6,8 @@ import { commandScore } from './command-score';
 export interface RubyPickOption<T = string> {
   readonly value: T;
   readonly label: string;
+  /** Consecutive options with the same group share one heading. */
+  readonly group?: string;
   readonly icon?: RubyIconData;
   /** Quiet trailing text: a count, a shortcut, a secondary name. */
   readonly hint?: string;
@@ -64,4 +66,4 @@ export function typeahead<T>(options: () => readonly RubyPickOption<T>[], curren
 }
 
 /** A printable key without modifiers, i.e. one that types a character. */
-export const isTypingKey = (e: KeyboardEvent) => e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
+export const isTypingKey = (e: KeyboardEvent) => e.key?.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;

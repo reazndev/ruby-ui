@@ -41,7 +41,7 @@ import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '
   `,
   styles: `
     .lane { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 640px; }
-    .grows { min-height: 360px; }
+    .grows { min-height: 360px; justify-content: space-between; }
   `,
 })
 export class AiStreamingPage {

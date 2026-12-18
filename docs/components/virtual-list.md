@@ -51,6 +51,8 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 
 ## Options
 
+Supply a `rubyVirtualItem` template whenever the list has items. Inside a flex layout, let the list shrink with `min-width: 0`.
+
 | Look | Looks like | Use it for |
 |---|---|---|
 | `well` (default) | Rows inside one recessed well; the top and bottom fade as the list scrolls | A list that is the main content of a panel or card |
@@ -62,6 +64,13 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
   `style="--vlist-h: 480px"`, or in CSS on a wrapper.
 
 ## Patterns
+
+Additional imports for these examples
+
+```ts
+import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+// imports: [RubyEmptyState]
+```
 
 ```html
 <!-- Loading: bones over sample rows until the first items arrive -->

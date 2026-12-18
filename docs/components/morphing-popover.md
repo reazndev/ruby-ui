@@ -24,9 +24,18 @@ fading in after the shape has grown.
 ## Quick start
 
 ```ts
-import { rubyShare } from '@reazndev/ruby-ui/icons';
+import { signal } from '@angular/core';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyShare, rubyPlus, rubyListChecks, rubyFolder } from '@reazndev/ruby-ui/icons';
 import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
-// imports: [RubyMorphPopover]
+// imports: [RubyMorphPopover, RubyButtonImports]
+// in the class
+protected readonly rubyShare = rubyShare;
+protected readonly rubyPlus = rubyPlus;
+protected readonly rubyListChecks = rubyListChecks;
+protected readonly rubyFolder = rubyFolder;
+protected readonly open = signal(false);
+protected readonly newOpen = signal(false);
 ```
 
 ```html
@@ -107,3 +116,5 @@ import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
 - Setting `open` from outside animates the card too; `[(open)]` and `(openChange)` both work.
 - The `pill` card has no close button: it closes on Escape or an outside press only. The `corner`
   card has one. If an action inside should close the card, bind `[(open)]` and set it to false.
+
+- A select inside the card can open its own panel. Choosing an option keeps the card open.

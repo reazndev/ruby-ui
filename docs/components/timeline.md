@@ -24,9 +24,16 @@ time on each item.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyTimelineImports } from '@reazndev/ruby-ui/data';
-import { rubyCheck } from '@reazndev/ruby-ui/icons';
+import { rubyCheck, rubyTag } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTimelineImports]
+
+protected readonly rubyCheck = rubyCheck;
+protected readonly rubyTag = rubyTag;
+protected readonly events = signal([
+  { id: 'deploy', at: new Date(), text: 'Deployed to production' },
+]);
 ```
 
 ```html
@@ -47,6 +54,8 @@ import { rubyCheck } from '@reazndev/ruby-ui/icons';
 <!-- api:end -->
 
 ## Options
+
+Dates follow Angular’s `LOCALE_ID`. An invalid date leaves the time blank.
 
 | Look | Looks like | Use it for |
 |---|---|---|

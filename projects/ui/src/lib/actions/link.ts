@@ -16,8 +16,8 @@ import { RubyIcon, rubyArrowUpRight } from '../icons';
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ruby-link',
-    '[attr.target]': 'external() ? "_blank" : null',
-    '[attr.rel]': 'external() ? "noopener noreferrer" : null',
+    '[attr.target]': 'external() ? "_blank" : target()',
+    '[attr.rel]': 'external() ? "noopener noreferrer" : (rel() ?? (target() === "_blank" ? "noopener noreferrer" : null))',
   },
   template: `
     <span class="ruby-link-text">
@@ -29,6 +29,8 @@ import { RubyIcon, rubyArrowUpRight } from '../icons';
   styleUrl: './link.scss',
 })
 export class RubyLink {
+  readonly target = input<string | null>(null);
+  readonly rel = input<string | null>(null);
   readonly external = input(false, { transform: booleanAttribute });
   protected readonly arrow = rubyArrowUpRight;
   private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');

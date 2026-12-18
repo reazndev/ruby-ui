@@ -2,15 +2,45 @@
 // Light is the default on :root. `data-theme="light|dark"` on <html> (or any element, to theme a
 // subtree) picks one; without it the system setting decides.
 @use 'sass:list';
+@use 'sass:map';
 @use 'palette';
 @use 'layers';
 @use 'tokens';
+
+$neutrals-light: () !default;
+$neutrals-dark: () !default;
+
+// Override gray steps and named surface colors together without replacing the other ramps.
+@mixin neutrals($values) {
+  @each $step, $color in $values {
+    @if $step == ground {
+      --l-0-bg: #{$color};
+      --g0-top: #{$color};
+      --g0-bot: #{$color};
+    } @else if $step == well or $step == deep or $step == raised or $step == raised-deep {
+      $prefix: map.get((well: 'ground-', deep: 'deep-', raised: 'raised-', raised-deep: 'raised-deep-'), $step);
+      --#{$prefix}n1-top: #{$color};
+      --#{$prefix}n1-bot: #{$color};
+      --#{$prefix}l-n1-bg: #{$color};
+      @if $step == well {
+        --n1-top: #{$color};
+        --n1-bot: #{$color};
+        --l-n1-bg: #{$color};
+      }
+    } @else if map.has-key(palette.$palette-light, 'gray-#{$step}') {
+      --gray-#{$step}: #{$color};
+    } @else {
+      @error 'Unknown Ruby neutral: #{$step}';
+    }
+  }
+}
 
 // Roles read the palette, so they are emitted with each theme and resolve inside themed subtrees.
 $roles: (
   'fg': 'var(--gray-1000)',
   'fg-2': 'var(--gray-900)',
-  'accent': 'var(--ruby-700)',
+  'ruby-accent': 'var(--ruby-700)',
+  'accent': 'var(--ruby-accent)',
   'focus': 'var(--gray-800)',
   'page': 'var(--l-0-bg)',
 );
@@ -22,12 +52,14 @@ $roles: (
 // --choice-ring: the edge of unchecked checkboxes, radios and switches, 3:1 against the layers
 // around them. The edge is their only cue, so it is darker than the soft field rings.
 $contrast-light: (
-  'fg-3': 'color-mix(in oklab, var(--gray-800), var(--gray-900) 90%)',
+  'fg-3': 'var(--ruby-muted-fg)',
+  'ruby-muted-fg': 'color-mix(in oklab, var(--gray-800), var(--gray-900) 90%)',
   'choice-ring': 'rgb(var(--ink) / 0.62)',
   'choice-hover-ring': 'rgb(var(--ink) / 0.72)',
 );
 $contrast-dark: (
-  'fg-3': 'color-mix(in oklab, var(--gray-700), var(--gray-900) 15%)',
+  'fg-3': 'var(--ruby-muted-fg)',
+  'ruby-muted-fg': 'color-mix(in oklab, var(--gray-700), var(--gray-900) 15%)',
   'choice-ring': 'rgb(255 255 255 / 0.5)',
   'choice-hover-ring': 'rgb(255 255 255 / 0.6)',
 );
@@ -35,8 +67,8 @@ $contrast-dark: (
 // Ruby marks, icons and text on neutral surfaces (checks, radio dots, active labels). The brand
 // ruby is too dark on the dark layers, so dark lifts the bright ruby: 4.9:1 on the ground,
 // 4.6:1 on +1 and 4.3:1 on +2.
-$accent-fg-light: ('accent-fg': 'var(--ruby-700)');
-$accent-fg-dark: ('accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)');
+$accent-fg-light: ('accent-fg': 'var(--ruby-accent-fg)', 'ruby-accent-fg': 'var(--ruby-700)');
+$accent-fg-dark: ('accent-fg': 'var(--ruby-accent-fg)', 'ruby-accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)');
 
 // Selected rows and pressed toggles: a neutral tint of --fg, one step above --hover-fill, so ruby
 // stays for the primary action and the controls. `-hot` is the selected row under the pointer.
@@ -90,21 +122,28 @@ $status-mute: 40%;
     @if list.length($solid) > 1 {
       $step: list.nth($solid, 2);
     }
-    --#{$role}: #{muted($hue, $step)};
-    --#{$role}-fg: #{muted($hue, 900)};
-    --#{$role}-bg: #{muted($hue, 200)};
-    --#{$role}-line: #{muted($hue, 500)};
-    --#{$role}-on: var(--#{$hue}-on);
+    --#{$role}: var(--ruby-#{$role});
+    --ruby-#{$role}: #{muted($hue, $step)};
+    --#{$role}-fg: var(--ruby-#{$role}-fg);
+    --ruby-#{$role}-fg: #{muted($hue, 900)};
+    --#{$role}-bg: var(--ruby-#{$role}-bg);
+    --ruby-#{$role}-bg: #{muted($hue, 200)};
+    --#{$role}-line: var(--ruby-#{$role}-line);
+    --ruby-#{$role}-line: #{muted($hue, 500)};
+    --#{$role}-on: var(--ruby-#{$role}-on);
+    --ruby-#{$role}-on: var(--#{$hue}-on);
   }
-  --danger-solid: var(--red-800);
+  --danger-solid: var(--ruby-danger-solid);
+  --ruby-danger-solid: var(--red-800);
 }
 
 // Primary action paint: the ruby fill used by primary buttons, checked switches and the like.
 @mixin primary {
   --pri-ink: 118 8 16;
-  --pri-fg: #ffffff;
-  --pri-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 18%));
-  --pri-bot: var(--ruby-700);
+  --ruby-accent-on: #ffffff;
+  --pri-fg: var(--ruby-accent-on);
+  --pri-top: color-mix(in oklab, var(--accent), #fff calc(var(--grad) * 18%));
+  --pri-bot: var(--accent);
   --pri-ring: color-mix(in oklab, var(--ruby-800), #000 20%);
   --pri-hl: rgb(255 255 255 / calc(0.28 * var(--hl)));
   --pri-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
@@ -133,16 +172,25 @@ $hover-dark: (
 // selects, trays) gets the same 3:1 edge as the choice controls.
 @mixin contrast-more {
   @media (prefers-contrast: more) {
-    --focus: var(--fg);
-    --n1-ring: var(--choice-ring);
-    --n1-hover-ring: var(--choice-hover-ring);
+    @include strong-edges;
   }
+  &[data-ruby-contrast], :root[data-ruby-contrast] & {
+    @include strong-edges;
+  }
+}
+
+@mixin strong-edges {
+  --focus: var(--fg);
+  --fg-3: var(--fg);
+  --n1-ring: var(--choice-ring);
+  --n1-hover-ring: var(--choice-hover-ring);
 }
 
 @mixin light {
   color-scheme: light;
   @include tokens.emit(palette.$palette-light);
   @include tokens.emit(layers.$layers-light);
+  @include neutrals($neutrals-light);
   @include tokens.emit($hover-light);
   @include tokens.emit($roles);
   @include tokens.emit($contrast-light);
@@ -159,6 +207,7 @@ $hover-dark: (
   color-scheme: dark;
   @include tokens.emit(palette.$palette-dark);
   @include tokens.emit(layers.$layers-dark);
+  @include neutrals($neutrals-dark);
   @include tokens.emit($hover-dark);
   @include tokens.emit($roles);
   @include tokens.emit($contrast-dark);

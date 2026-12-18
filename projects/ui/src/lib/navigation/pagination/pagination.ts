@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   inject,
   input,
@@ -17,6 +18,8 @@ import {
 import {
   NgpPagination,
   NgpPaginationButton,
+  NgpPaginationFirst,
+  NgpPaginationLast,
   NgpPaginationNext,
   NgpPaginationPrevious,
   injectPaginationState,
@@ -25,7 +28,7 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyIcon } from '../../icons/icon';
-import { rubyChevronLeft, rubyChevronRight } from '../../icons/icons';
+import { rubyChevronLeft, rubyChevronRight, rubyChevronsLeft, rubyChevronsRight } from '../../icons/icons';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
@@ -59,7 +62,7 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
  */
 @Component({
   selector: 'ruby-pagination',
-  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RubyShape, RubyIndicator, RubyIcon],
+  imports: [NgpPaginationButton, NgpPaginationFirst, NgpPaginationLast, NgpPaginationNext, NgpPaginationPrevious, RubyShape, RubyIndicator, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './pagination.scss',
@@ -74,10 +77,25 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
     <div #pages class="ruby-pages" rubyShape>
       <span class="ruby-pages-hover" [rubyIndicator]="hot()"></span>
       <span class="ruby-pages-thumb" rubyShape [rubyIndicator]="currentEl()"></span>
+      @if (showEdges()) {
+        <button class="ruby-page ruby-page-step" ngpPaginationFirst [attr.aria-label]="labels.firstPage"><ruby-icon [icon]="first" /></button>
+      }
       <button class="ruby-page ruby-page-step" ngpPaginationPrevious [attr.aria-label]="labels.previousPage"><ruby-icon [icon]="prev" /></button>
       @for (slot of slots(); track slot ?? 'gap' + $index) {
         @if (slot === null) {
           <span class="ruby-page-gap" aria-hidden="true">…</span>
+        } @else if (hrefFor()?.(slot!); as href) {
+          <a
+            #num
+            class="ruby-page"
+            [attr.href]="state().disabled() ? null : href"
+            [attr.data-page]="slot"
+            [attr.data-disabled]="state().disabled() ? '' : null"
+            [attr.aria-disabled]="state().disabled() ? 'true' : null"
+            [attr.aria-current]="slot === page() ? 'page' : null"
+            [attr.aria-label]="labels.page(slot)">
+            <span class="ruby-page-num">{{ slot }}</span>
+          </a>
         } @else {
           <button
             #num
@@ -91,6 +109,9 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
         }
       }
       <button class="ruby-page ruby-page-step" ngpPaginationNext [attr.aria-label]="labels.nextPage"><ruby-icon [icon]="next" /></button>
+      @if (showEdges()) {
+        <button class="ruby-page ruby-page-step" ngpPaginationLast [attr.aria-label]="labels.lastPage"><ruby-icon [icon]="last" /></button>
+      }
     </div>
   `,
   host: { class: 'ruby-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
@@ -99,19 +120,24 @@ export class RubyPagination {
   protected readonly labels = injectRubyLabels();
   /** Most page slots shown, gaps included. */
   readonly size = input(7);
+  readonly edges = input(false, { transform: booleanAttribute });
+  readonly hrefFor = input<(page: number) => string | null>();
+  protected readonly first = rubyChevronsLeft;
+  protected readonly last = rubyChevronsRight;
   readonly label = input(this.labels.pagination);
 
   protected readonly prev = rubyChevronLeft;
   protected readonly next = rubyChevronRight;
-  private readonly state = injectPaginationState();
+  protected readonly state = injectPaginationState();
   protected readonly page = computed(() => this.state().page());
   protected readonly count = computed(() => Math.max(1, this.state().pageCount()));
   /** Every slot is as wide as the longest page number, so the tray keeps its width from page to page. */
   protected readonly digits = computed(() => String(this.count()).length);
   /** Narrow viewports keep the tray inside 390px even when `size` is large. */
   private readonly fitSize = signal(Infinity);
+  protected readonly showEdges = computed(() => this.edges() && this.fitSize() >= 7);
   protected readonly slots = computed(() => {
-    const want = Math.max(5, Math.min(this.size(), this.fitSize()));
+    const want = Math.max(5, Math.min(this.size(), this.fitSize() - (this.showEdges() ? 2 : 0)));
     return pageWindow(this.page(), this.count(), want);
   });
   private readonly nums = viewChildren<ElementRef<HTMLElement>>('num');

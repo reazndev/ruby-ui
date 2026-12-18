@@ -26,9 +26,19 @@ buttons reads as one piece that stretches and splits with ease-out.
 ## Quick start
 
 ```ts
-import { RubyFuse, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-// imports: [RubyFuse, RubyShape, RubyLayer]
-// boxEls = viewChildren<ElementRef<HTMLElement>>('box') mapped to elements; boxOn = boolean[]
+import { ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { RubyFuse, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyFuse, RubyShape, RubyLayer, RubyInteractive]
+readonly boxes = signal([
+  { id: 'day', label: 'Day', on: true },
+  { id: 'week', label: 'Week', on: false },
+]);
+readonly boxEls = viewChildren<ElementRef<HTMLElement>>('box');
+readonly boxOn = computed(() => this.boxes().map(item => item.on));
+
+toggle(id: string) {
+  this.boxes.update(items => items.map(item => item.id === id ? { ...item, on: !item.on } : item));
+}
 ```
 
 ```html

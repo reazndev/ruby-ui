@@ -1,4 +1,4 @@
-import { commandScore } from '../../pickers/command-score';
+import { commandScore } from '../../foundations/command-score';
 
 // Common names for the same destination. Keep app-specific terms on the item's keywords.
 const concepts = [

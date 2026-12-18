@@ -110,7 +110,7 @@ const SOURCES: readonly { key: RubyIconSource; label: string; short: string }[] 
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Icons" [lede]="lede()" [style.--icon-stroke]="stroke()">
+    <sc-page title="Icons" lede="Icons from Lucide (L) and Hugeicons (H) can morph into one another. Switch sets to see the alternate drawings. Pick an icon for its export." [style.--icon-stroke]="stroke()">
       <div class="demos">
         <sc-section title="Pairs">
           <div class="row" rubyHoverZone=".demo">
@@ -284,7 +284,7 @@ const SOURCES: readonly { key: RubyIconSource; label: string; short: string }[] 
     }
     .settings {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       gap: 12px;
       font-size: 14px;
@@ -566,12 +566,6 @@ export class IconsPage {
   protected readonly limit = signal(PAGE);
   protected readonly selected = signal<RubyIconData | undefined>(undefined);
 
-  protected readonly lede = computed(() => {
-    const all = this.all();
-    if (!all.length) return 'Lucide and Hugeicons, redrawn so any icon morphs into any other.';
-    const both = all.filter(inBoth).length;
-    return `${all.length} icons from Lucide (L) and Hugeicons (H), redrawn so any icon morphs into any other. ${both} exist in both sets: switch the set and every icon morphs into its other drawing. Pick one for its export.`;
-  });
   protected readonly matches = computed(() => {
     const q = this.query().trim().toLowerCase();
     const both = this.bothOnly();

@@ -60,9 +60,11 @@ it('keeps server order and selects by key across refetches', () => {
   const all = host.querySelector<HTMLElement>('th ruby-checkbox')!;
   fixture.detectChanges();
   all.click();
-  fixture.componentRef.setInput('data', rows.map((row) => ({ ...row })));
+  const refreshed = rows.map((row) => ({ ...row }));
+  fixture.componentRef.setInput('data', refreshed);
   fixture.detectChanges();
   expect(all.getAttribute('aria-checked')).toBe('true');
+  expect(fixture.componentInstance.selection()[1]).toBe(refreshed[0]);
   all.click();
   expect(fixture.componentInstance.selection()).toEqual([{ id: 3 }]);
 });

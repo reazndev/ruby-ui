@@ -26,12 +26,16 @@ between items never leaves nothing highlighted.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyHoverZone } from '@reazndev/ruby-ui';
 // imports: [RubyHoverZone]
+
+// In the component
+protected readonly hot = signal<HTMLElement | null>(null);
 ```
 
 ```html
-<div class="row" rubyHoverZone="button" (rubyHoverZoneChange)="tip($event)">
+<div class="row" rubyHoverZone="button" (rubyHoverZoneChange)="hot.set($event)">
   <button>Bold</button>
   <button>Italic</button>
 </div>
@@ -71,7 +75,10 @@ import { RubyHoverZone } from '@reazndev/ruby-ui';
 ```
 
 ```ts
-protected readonly hot = signal<HTMLElement | null>(null);
+import { RubyIndicator, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyHoverZone, RubyIndicator, RubyShape]
+
+protected readonly hovered = signal<number | null>(null);
 ```
 
 ## Design advice

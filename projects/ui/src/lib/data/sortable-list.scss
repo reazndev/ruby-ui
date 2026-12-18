@@ -89,7 +89,7 @@
   --item-r: var(--ruby-sortable-list-row-radius, 10px);
   --tray-pad: 6px;
 
-  .ruby-sortable-list { gap: var(--ruby-sortable-list-gap, 2px); padding: var(--tray-pad); }
+  .ruby-sortable-list { gap: var(--ruby-sortable-list-gap, 0px); padding: var(--tray-pad); }
   .ruby-sortable-tray {
     position: absolute;
     inset: 0;

@@ -30,9 +30,12 @@ When neither side of the trigger has enough room, the panel shifts into view. Ta
 
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { rubyShare } from '@reazndev/ruby-ui/icons';
+import { rubyShare, rubyCopy } from '@reazndev/ruby-ui/icons';
 import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyButtonImports, RubyPopoverImports]
+
+protected readonly share = rubyShare;
+protected readonly copy = rubyCopy;
 ```
 
 ```html
@@ -50,7 +53,7 @@ import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyPopoverTrigger]` as rubyPopoverTrigger (RubyPopoverTrigger) | from primitive: rubyPopoverTrigger, rubyPopoverTriggerPlacement, rubyPopoverTriggerOffset, rubyPopoverTriggerDisabled, rubyPopoverTriggerShowDelay, rubyPopoverTriggerHideDelay, rubyPopoverTriggerContext, rubyPopoverTriggerAnchor, rubyPopoverTriggerContainer, rubyPopoverTriggerFlip, rubyPopoverTriggerShift<br>outputs from primitive: (rubyPopoverTriggerOpenChange) |
+| `[rubyPopoverTrigger]` as rubyPopoverTrigger (RubyPopoverTrigger) | from primitive: rubyPopoverTrigger, rubyPopoverTriggerPlacement, rubyPopoverTriggerOffset, rubyPopoverTriggerDisabled, rubyPopoverTriggerShowDelay, rubyPopoverTriggerHideDelay, rubyPopoverTriggerContext, rubyPopoverTriggerAnchor, rubyPopoverTriggerContainer, rubyPopoverTriggerFlip, rubyPopoverTriggerShift, rubyPopoverTriggerCloseOnEscape, rubyPopoverTriggerCloseOnOutsideClick, rubyPopoverTriggerModal, rubyPopoverTriggerKeepMounted, rubyPopoverTriggerScrollBehavior, rubyPopoverTriggerTrackPosition, rubyPopoverTriggerCooldown<br>`(rubyPopoverTriggerOpenChange): boolean` |
 | `ruby-popover` (RubyPopover) | – |
 <!-- api:end -->
 
@@ -119,3 +122,6 @@ the trigger does not reach it. See [Restyling](../restyling.md).
 - Positioning is ng-primitives' floating-ui. Don't place a popover with your own CSS or a fixed
   `top` and `left`; use the placement input.
 - The `<ruby-popover>` root must sit inside the `<ng-template>` that the trigger names.
+
+- To close from inside the panel, put `#trigger="rubyPopoverTrigger"` on its button and `<button type="button" (click)="trigger.hide()">Done</button>` inside the template.
+- `rubyPopoverTriggerKeepMounted` preserves local state between visits. Use `rubyPopoverTriggerModal` to block interaction with the page and `rubyPopoverTriggerCloseOnEscape` and `rubyPopoverTriggerCloseOnOutsideClick` to control dismissal.

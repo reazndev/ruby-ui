@@ -56,6 +56,11 @@ import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 
 ## Patterns
 
+```ts
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+// imports: [RubyCardImports]
+```
+
 ```html
 <!-- Panel: the area fills the card body at a fixed height -->
 <ruby-card>

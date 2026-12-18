@@ -209,9 +209,8 @@ the same numbers.
 
 ## Shape engine
 
-Use `RubyControlShape` internally for simple controls that need only a rounded face and focus ring.
-CSS follows the host radius without a resize observer. Circles and pills keep their geometry.
-Smaller radii use circular arcs, so changing `--smooth` has no effect on these controls.
+Keep `RubyControlShape` for circles and pills. CSS follows the host radius without a resize observer.
+For square controls such as checkboxes and icon buttons, use the SVG engine so `--smooth` applies.
 
 Use `rubyShape` for G2 corners, notches, fused outlines, media clips and buttons that can switch
 to a reflection or progress fill. The SVG engine draws these with `shapePath` in
@@ -348,3 +347,13 @@ const stop = animator.drive((now) => {
 `--z-toast` 60. Floating elements are positioned by ng-primitives (floating-ui) and portaled, so equal
 values resolve by DOM order. Popups stay on top: a shaped surface that contains an open trigger
 (`data-open` from ng-primitives, or `data-ruby-open`) rises to `--z-lift`.
+
+## Color roles
+
+Choose roles before raw palette steps. Use `--ruby-accent` for a brand fill,
+`--ruby-accent-on` for text on it, `--ruby-accent-fg` for brand text on a neutral
+surface and `--ruby-muted-fg` for secondary text. For feedback, choose
+`--ruby-success`, `--ruby-warning`, `--ruby-info` or `--ruby-danger`.
+Each has an `-on` foreground for its fill, `-fg` for text on a neutral surface,
+`-bg` for a tint and `-line` for a boundary. Destructive buttons use
+`--ruby-danger-solid`. Override the roles on the theme root for both modes.

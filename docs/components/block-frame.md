@@ -40,7 +40,7 @@ import { RubyGrid } from '@reazndev/ruby-ui/layout';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-block` | `options: RubyBlockOptions = –` |
+| `ruby-block` | `options: RubyBlockOptions = –`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 <!-- api:end -->
 
 The heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) come from `RubyBlockOptions`,
@@ -58,6 +58,12 @@ same options and pass them to their inner `ruby-block`.
 | `eyebrow`, `lede` | Short text | Small label above the heading; one line under it |
 
 ## Patterns
+
+```ts
+import { RubyProjectGrid } from '@reazndev/ruby-ui/blocks';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+// imports: [RubyProjectGrid, RubyButtonImports]
+```
 
 ```html
 <!-- Aside layout: heading left, content right, with a button under the heading -->

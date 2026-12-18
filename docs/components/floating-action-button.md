@@ -58,6 +58,13 @@ import { rubyPencil } from '@reazndev/ruby-ui/icons';
 
 ## Patterns
 
+```ts
+import { rubyPlus } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly plus = rubyPlus;
+```
+
 ```html
 <!-- Feed as the scroll target -->
 <div class="feed" #feed>...</div>

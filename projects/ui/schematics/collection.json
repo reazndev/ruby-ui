@@ -1,0 +1,9 @@
+{
+  "schematics": {
+    "ng-add": {
+      "description": "Add Ruby UI styles and app defaults",
+      "factory": "./ng-add#setup",
+      "schema": "./schema.json"
+    }
+  }
+}

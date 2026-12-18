@@ -25,8 +25,9 @@ trail (`ruby-cursor-trail`) of photos or icon chips that drops behind the pointe
 ## Quick start
 
 ```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCursor, RubyCursorTrail } from '@reazndev/ruby-ui/showpiece';
-// imports: [RubyCursor, RubyCursorTrail]
+// imports: [RubyCursor, RubyCursorTrail, RubyButtonImports]
 ```
 
 ```html

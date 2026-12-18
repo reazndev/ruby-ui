@@ -62,6 +62,15 @@ protected readonly qty = signal<number | null>(1);
 
 ## Patterns
 
+```ts
+import { RubyIcon, rubyUsers } from '@reazndev/ruby-ui/icons';
+// imports: [RubyIcon]
+
+// In the component
+readonly rubyUsers = rubyUsers;
+readonly seats = signal<number | null>(12);
+```
+
 The Currency conversion example pairs a number field with a swap button and a [sliding number](sliding-number.md). Format the field with `style: 'currency'` and keep the exchange rate in the app.
 
 ```html

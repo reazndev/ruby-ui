@@ -9,6 +9,7 @@
       </ruby-segmented>
     </div>
     <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: true }" />
+    <ng-container [ngTemplateOutlet]="preferencesPanel" />
   </div>
 } @else {
   <div class="ruby-app-tiles-wrap">
@@ -49,6 +50,7 @@
       </ruby-segmented>
       <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: false }" />
     </div>
+    <ng-container [ngTemplateOutlet]="preferencesPanel" />
   </div>
 }
 
@@ -69,4 +71,10 @@
       [valueText]="speedText"
       [label]="labels.motionSpeed" />
   </div>
+</ng-template>
+
+<ng-template #preferencesPanel>
+  <ruby-switch [(checked)]="preferences.smoothCaret">{{ labels.smoothCaret }}</ruby-switch>
+  <ruby-switch [(checked)]="preferences.moreContrast">{{ labels.moreContrast }}</ruby-switch>
+  <ruby-switch [(checked)]="preferences.reduceTransparency">{{ labels.reduceTransparency }}</ruby-switch>
 </ng-template>

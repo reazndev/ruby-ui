@@ -39,7 +39,7 @@ import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-field[rubyPassword]` (RubyPassword) | from primitive: visible, defaultVisible<br>outputs from primitive: (visibleChange) |
+| `ruby-field[rubyPassword]` (RubyPassword) | from primitive: visible, defaultVisible<br>`(visibleChange): boolean` |
 | `input[rubyPasswordInput]` (RubyPasswordInput) | from primitive: id, disabled |
 | `button[rubyPasswordToggle]` (RubyPasswordToggle) | – |
 | `ruby-password-strength` (RubyPasswordStrength) | `value: string \| null \| undefined = ''`<br>`minLength: number = 12` |
@@ -57,10 +57,20 @@ import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
 
 The first bar fills one step per character up to `minLength`, while the hint counts down "At least
 4 more characters." Once the minimum is met the bars turn ruby and the other two show extra
-strength: a digit and a symbol fill half of them, and length up to 16 characters fills the other
+strength: a digit and a symbol fill half of them, and length up to the larger of 16 or `minLength + 4` fills the other
 half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, not a policy check; enforce rules with validators.
 
 ## Patterns
+
+```ts
+import { signal } from '@angular/core';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/fields';
+// imports: [RubyFormFieldImports]
+
+// In the component
+readonly pw = signal('');
+readonly showPassword = signal(false);
+```
 
 ```html
 <!-- Sign-up with a live strength meter; pw is a signal updated on input -->
