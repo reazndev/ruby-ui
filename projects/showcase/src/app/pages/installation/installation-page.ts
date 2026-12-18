@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
-import { INSTALL, REQUIREMENTS, STYLES } from '../../kit/doc-content';
+import { CONFIG, INSTALL, REQUIREMENTS, STYLES } from '../../kit/doc-content';
 import { ScPage } from '../../kit/kit';
 
 @Component({
@@ -19,6 +19,11 @@ import { ScPage } from '../../kit/kit';
         <h2>Load the styles</h2>
         <p>Add this line at the top of your global styles.scss to load the theme, fonts and motion settings.</p>
         <ruby-code-block lang="scss" [lineNumbers]="false" [code]="styles" />
+      </section>
+      <section>
+        <h2>Configure the app</h2>
+        <p>Set app-wide defaults in one provideRuby() call in app.config.ts. Every option is optional.</p>
+        <ruby-code-block lang="ts" [lineNumbers]="false" [code]="config" />
       </section>
       <section>
         <h2>Use a component</h2>
@@ -39,6 +44,7 @@ import { ScPage } from '../../kit/kit';
 export class InstallationPage {
   protected readonly install = INSTALL;
   protected readonly styles = STYLES;
+  protected readonly config = CONFIG;
   protected readonly requirements = REQUIREMENTS;
   protected readonly example = `import { Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';

@@ -42,7 +42,7 @@ due = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placement: NgpPlacement = –`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
+| `ruby-date-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placement: NgpPlacement = –`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)` |
 <!-- api:end -->
 
 ## Options
@@ -54,7 +54,7 @@ due = signal<Date | undefined>(undefined);
 | `segments` | Day, month and year typed in place, with a calendar button at the end | Users who type dates, or dates far from today |
 
 - `placeholder` defaults to "Pick a date". `aria-label` names the trigger.
-- `firstDayOfWeek` is 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`.
+- `firstDayOfWeek` is 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it.
 - `placement` sets where the calendar opens: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Unset, it opens below, lined up with the calendar button in `segments` and with the start otherwise.
 
 ## Patterns
@@ -110,6 +110,7 @@ the days take the [calendar](calendar.md#restyling) variables. See [Restyling](.
 - In `segments`, a date is set only when day, month and year are all there and valid. Editing a
   segment while a date is set clears the value until the date is complete again.
 - The value is a `Date` or `undefined`. Empty is `undefined`, not `null`.
-- The default first day comes from `provideDatePickerConfig`, which the calendars respect.
+- The default first day comes from `provideRuby({ dates })` or `provideDatePickerConfig`, which the
+  calendars respect too. `provideDatePickerConfig` wins.
 - Under 560px the bottom sheet replaces the popover, so the picker behaves differently on phones; test there.
 

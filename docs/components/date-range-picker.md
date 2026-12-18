@@ -42,7 +42,7 @@ to = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-range-picker` | `[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
+| `ruby-date-range-picker` | `[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)` |
 <!-- api:end -->
 
 ## Options
@@ -53,7 +53,8 @@ to = signal<Date | undefined>(undefined);
 | `field` | A −1 field with a chevron, showing the range as text, in the locale's short format | A range that should read like a value in a form |
 
 - Quick ranges: Last 7 days, Last 30 days, This month, Next 2 weeks. A preset sets both ends and closes.
-- `placeholder` defaults to "Pick dates". `firstDayOfWeek` works as on the date picker.
+- `placeholder` defaults to "Pick dates". `firstDayOfWeek` works as on the date picker, with the same app default from
+  `provideRuby({ dates })` or `provideDatePickerConfig`.
 - `placement` sets where the calendars open: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `bottom-start`.
 
 ## Patterns

@@ -4,15 +4,17 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  PLATFORM_ID,
   TemplateRef,
   ViewEncapsulation,
   contentChild,
   inject,
   linkedSignal,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger, injectCollapsibleState } from 'ng-primitives/collapsible';
 import { RubyAnimateHeight } from '../effects/animate-height';
+import { cancelFrame } from '../foundations/dom';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 
 /**
@@ -149,13 +151,15 @@ export class RubyCollapsibleContent {
   });
 
   constructor() {
+    // The server has no MutationObserver and draws no motion.
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const motion = inject(RubyMotion);
     // Content that starts closed is hidden (until-found) before it is ever drawn, so its CSS
     // transition has no closed style to start from on the first open: fade it in from code.
     let frame = 0;
     const watch = new MutationObserver(() => {
-      cancelAnimationFrame(frame);
+      cancelFrame(frame);
       frame = requestAnimationFrame(() => settled(host));
       const inner = host.firstElementChild;
       const duration = motion.ms(RUBY_DURATION.enter);
@@ -164,7 +168,7 @@ export class RubyCollapsibleContent {
     });
     watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
     inject(DestroyRef).onDestroy(() => {
-      cancelAnimationFrame(frame);
+      cancelFrame(frame);
       watch.disconnect();
     });
   }

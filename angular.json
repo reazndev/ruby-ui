@@ -65,6 +65,26 @@
         }
       }
     },
+    "prerender-smoke": {
+      "projectType": "application",
+      "root": "tools/prerender/app",
+      "sourceRoot": "tools/prerender/app",
+      "prefix": "smoke",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/prerender-smoke",
+            "browser": "tools/prerender/app/main.ts",
+            "server": "tools/prerender/app/main.server.ts",
+            "outputMode": "static",
+            "index": "tools/prerender/app/index.html",
+            "tsConfig": "tools/prerender/app/tsconfig.app.json",
+            "styles": ["tools/prerender/app/styles.scss"]
+          }
+        }
+      }
+    },
     "showcase": {
       "projectType": "application",
       "schematics": {

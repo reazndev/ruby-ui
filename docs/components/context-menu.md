@@ -96,6 +96,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 ## Gotchas
 
 - Context menus close on page scroll by default. Set `provideRubyOverlays({ scrollBehavior: 'reposition' })`
-  for the part of the app where they should follow the surface instead.
+  for the part of the app where they should follow the surface instead, or
+  `provideRuby({ overlays: { scrollBehavior } })` for the whole app.
 - Right-click replaces the browser's menu for everything under the trigger. Don't attach it to text
   inputs or to areas where the browser menu is needed.

@@ -35,13 +35,20 @@ export const resolveRamp = (el: Element, colors: readonly string[]): Rgb[] =>
 const listeners = new Set<() => void>();
 let teardown: (() => void) | null = null;
 
-/** Calls `fn` when the theme changes (`data-theme`/class on <html>, or the system scheme). */
+/**
+ * Calls `fn` when the theme changes (`data-theme`, `data-ruby-palette` or class on <html>, or the
+ * system scheme). On the server, where neither can change, it never calls `fn`.
+ */
 export function onThemeChange(fn: () => void): () => void {
+  if (typeof MutationObserver === 'undefined' || typeof matchMedia === 'undefined') return () => {};
   listeners.add(fn);
   if (!teardown) {
     const notify = () => listeners.forEach((l) => l());
     const mo = new MutationObserver(notify);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-ruby-palette', 'class'],
+    });
     const mq = matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change', notify);
     teardown = () => {

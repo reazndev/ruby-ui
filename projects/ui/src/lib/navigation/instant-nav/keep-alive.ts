@@ -13,6 +13,7 @@ import {
   RouteReuseStrategy,
   destroyDetachedRouteHandle,
 } from '@angular/router';
+import { RubyFeature, makeRubyFeature } from '../../foundations/config/config';
 
 /**
  * Keep-alive: pages you leave stay built for a while, so going back re-attaches them instead of
@@ -156,4 +157,13 @@ export function provideRubyKeepAlive(options: RubyKeepAliveOptions = {}): Enviro
     { provide: KEEP_ALIVE_MAX, useValue: Math.max(0, options.max ?? 5) },
     { provide: RouteReuseStrategy, useExisting: RubyRouteReuse },
   ]);
+}
+
+/**
+ * Keep-alive for `provideRuby`: the same as `provideRubyKeepAlive(options)`.
+ *
+ *   provideRuby({}, withRubyKeepAlive({ max: 3 }))
+ */
+export function withRubyKeepAlive(options: RubyKeepAliveOptions = {}): RubyFeature<'keep-alive'> {
+  return makeRubyFeature('keep-alive', [provideRubyKeepAlive(options)]);
 }

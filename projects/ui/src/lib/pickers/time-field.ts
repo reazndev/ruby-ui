@@ -4,11 +4,13 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  inject,
   input,
   linkedSignal,
   model,
 } from '@angular/core';
 import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
+import { RUBY_CONFIG } from '../foundations/config/config';
 import { RubyField } from '../fields/field';
 import { RubyIcon } from '../icons/icon';
 import { rubyClock } from '../icons/icons';
@@ -72,7 +74,8 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
 })
 export class RubyTimeField extends RubyFormControl<string | null> {
   readonly value = model<string | null>(null);
-  readonly hour12 = input(false, { transform: booleanAttribute });
+  /** 12-hour clock with AM/PM. Defaults to `provideRuby({ dates: { hour12 } })`, else 24-hour. */
+  readonly hour12 = input(inject(RUBY_CONFIG).dates?.hour12 ?? false, { transform: booleanAttribute });
 
   protected readonly clock = rubyClock;
   private readonly labels = injectRubyLabels();

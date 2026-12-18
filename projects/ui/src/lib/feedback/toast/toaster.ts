@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
+import { RubyFeature, makeRubyFeature } from '../../foundations/config/config';
 import { RubyAnnouncer } from '../../services/announcer';
 import { RubyToast, RubyToastContext } from './toast';
 import { RubyToastStatus } from './toast-card';
@@ -50,16 +51,37 @@ export const RUBY_TOASTER_DEFAULTS = new InjectionToken<RubyToasterDefaults>('RU
   factory: () => DEFAULTS,
 });
 
+/** Toaster settings for the app: the defaults of each toast, and the stack's depth and spacing. */
+export interface RubyToasterConfig extends Partial<RubyToasterDefaults> {
+  /** Toasts shown at once; older ones wait. Default `3`. */
+  readonly maxToasts?: number;
+  /** Space between toasts while the stack is open, in px. Default `12`. */
+  readonly gap?: number;
+  /** Distance of the stack from the edges of the screen, in px. Default `24`. */
+  readonly offset?: number;
+}
+
 /**
- * Toaster defaults for the app: the stack sits at `--z-toast`, 24px from the edges, three deep.
+ * Toaster defaults for the app: the stack sits at `--z-toast`, 24px from the edges and three deep
+ * unless `offset` and `maxToasts` say otherwise.
  *
  *   providers: [provideRubyToaster({ placement: 'top-center' })]
  */
-export function provideRubyToaster(defaults: Partial<RubyToasterDefaults> = {}): Provider[] {
+export function provideRubyToaster(config: RubyToasterConfig = {}): Provider[] {
+  const { maxToasts = 3, gap = 12, offset = 24, ...defaults } = config;
   return [
-    ...provideToastConfig({ zIndex: 60, gap: 12, maxToasts: 3, offsetTop: 24, offsetBottom: 24, offsetLeft: 24, offsetRight: 24 }),
+    ...provideToastConfig({ zIndex: 60, gap, maxToasts, offsetTop: offset, offsetBottom: offset, offsetLeft: offset, offsetRight: offset }),
     { provide: RUBY_TOASTER_DEFAULTS, useValue: { ...DEFAULTS, ...defaults } },
   ];
+}
+
+/**
+ * The toaster for `provideRuby`: the same as `provideRubyToaster(config)`.
+ *
+ *   provideRuby({}, withRubyToaster({ placement: 'top-center', maxToasts: 5 }))
+ */
+export function withRubyToaster(config: RubyToasterConfig = {}): RubyFeature<'toaster'> {
+  return makeRubyFeature('toaster', provideRubyToaster(config));
 }
 
 const asData = (v: string | RubyToastData): RubyToastData => (typeof v === 'string' ? { title: v } : v);

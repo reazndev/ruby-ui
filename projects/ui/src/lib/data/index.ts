@@ -10,3 +10,6 @@ export * from './sortable-list';
 export * from './relative-time';
 export * from './timeline';
 export * from './sparkline';
+// Angular imports host directives through the same entry point as the component that uses them.
+export { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+export { RubyStagger } from '../effects/in-view';

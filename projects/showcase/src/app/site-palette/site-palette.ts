@@ -1,17 +1,16 @@
-import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
-import { Mode, Tokens, paletteCss } from './palette-css';
+import { Injectable, effect, inject, signal } from '@angular/core';
+import { RubyPalette } from '@reazndev/ruby-ui';
 
 /** The Worker in `tools/site-palette`: renders a page and returns its ground and accent. */
 const ENDPOINT = 'https://site-palette.reazndev.workers.dev/';
 const STORE_KEY = 'sc-site-palette';
-const STYLE_ID = 'sc-site-palette';
 /** A render takes up to ten seconds on the Worker; past this the request is given up. */
 const TIMEOUT_MS = 15000;
 
 export interface SitePaletteResult {
   readonly url: string;
-  readonly bg: string;
-  readonly accent: string | null;
+  readonly bg: `#${string}`;
+  readonly accent: `#${string}` | null;
 }
 
 export type SitePaletteState =
@@ -20,7 +19,7 @@ export type SitePaletteState =
   | { readonly kind: 'error' | 'note'; readonly message: string };
 
 /** The Worker's answer goes into a stylesheet, so only plain hex colors get through. */
-const isHex = (value: unknown): value is string =>
+const isHex = (value: unknown): value is `#${string}` =>
   typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
 
 const MESSAGES: Record<number, string> = {
@@ -30,13 +29,12 @@ const MESSAGES: Record<number, string> = {
 };
 
 /**
- * Themes the showcase like any website: asks the Worker for the site's colors, then writes a
- * stylesheet that overrides the theme tokens. The pick is kept in localStorage.
+ * Themes the showcase like any website: asks the Worker for the site's colors and hands them to
+ * the library's `RubyPalette` as ground and accent. The pick is kept in localStorage.
  */
 @Injectable({ providedIn: 'root' })
 export class SitePalette {
-  private readonly doc = inject(DOCUMENT);
-  private base: Record<Mode, Tokens> | null = null;
+  private readonly colors = inject(RubyPalette);
   private request: AbortController | null = null;
 
   /** The applied palette, or null for ruby. */
@@ -90,41 +88,14 @@ export class SitePalette {
   }
 
   private write(palette: SitePaletteResult | null): void {
-    this.doc.getElementById(STYLE_ID)?.remove();
     try {
       if (palette) localStorage.setItem(STORE_KEY, JSON.stringify(palette));
       else localStorage.removeItem(STORE_KEY);
     } catch {
       // Storage blocked: the palette lasts for this visit only.
     }
-    if (palette) this.addStyle(palette);
-    // Canvas effects read colors once and redraw when <html> changes, so tell them.
-    const root = this.doc.documentElement;
-    root.setAttribute('class', root.getAttribute('class') ?? '');
-  }
-
-  private addStyle(palette: SitePaletteResult): void {
-    this.base ??= { light: this.read('light'), dark: this.read('dark') };
-    const style = this.doc.createElement('style');
-    style.id = STYLE_ID;
-    style.textContent = paletteCss(this.base, palette.bg, palette.accent);
-    this.doc.head.append(style);
-  }
-
-  /** The theme's own tokens in one mode, read before any override is in the page. */
-  private read(mode: Mode): Tokens {
-    const probe = this.doc.createElement('div');
-    probe.dataset['theme'] = mode;
-    probe.hidden = true;
-    this.doc.body.append(probe);
-    const style = getComputedStyle(probe);
-    const tokens = new Map(
-      Array.from(style)
-        .filter((name) => name.startsWith('--'))
-        .map((name) => [name, style.getPropertyValue(name).trim()] as const),
-    );
-    probe.remove();
-    return tokens;
+    if (palette) this.colors.set({ ground: palette.bg, accent: palette.accent });
+    else this.colors.reset();
   }
 
   private stored(): SitePaletteResult | null {

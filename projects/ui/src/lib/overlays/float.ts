@@ -1,5 +1,6 @@
 import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, inject } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
+import { RUBY_CONFIG, RubyOverlaysConfig } from '../foundations/config/config';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { easeOut } from '../foundations/motion/easing';
@@ -29,7 +30,10 @@ export function provideRubyOverlays(config: RubyOverlayConfig): Provider {
 /** The scale `ruby-float-out` (_float.scss) shrinks to. */
 const EXIT_SCALE = 0.96;
 
-/** Space floating-ui keeps between a shifted float and the screen edge. */
+/**
+ * Space floating-ui keeps between a shifted float and the screen edge, unless
+ * `provideRuby({ overlays: { edgePadding } })` sets another.
+ */
 export const EDGE_PADDING = 8;
 
 /** The part of floating-ui's middleware state that `restingOffset` reads. */
@@ -80,17 +84,26 @@ export function restingOffset(gap: number | ((restSize: number) => number)): num
 
 /**
  * The ng-primitives config provider for one kind of float (`provideMenuConfig`, …) with our own
- * settings, built where the trigger is so it picks up the nearest `provideRubyOverlays`. A plain
- * `provideMenuConfig` on a trigger would replace whatever the app provided above it.
+ * settings, built where the trigger is so it picks up the nearest `provideRubyOverlays` on top of
+ * `provideRuby({ overlays })`. A plain `provideMenuConfig` on a trigger would replace whatever the
+ * app provided above it. `own` may read the overlay settings, for floats with app-wide defaults
+ * such as the tooltip's delays.
  */
-export function floatConfig<C extends object>(provide: (config: Partial<C>) => Provider[], own: Partial<C>): Provider {
+export function floatConfig<C extends object>(
+  provide: (config: Partial<C>) => Provider[],
+  own: Partial<C> | ((overlays: RubyOverlaysConfig) => Partial<C>),
+): Provider {
   const [{ provide: token }] = provide({}) as ValueProvider[];
   return {
     provide: token,
     useFactory: () => {
-      const gap = (own as { offset?: unknown }).offset;
-      const offset = typeof gap === 'number' ? { offset: restingOffset(gap) } : {};
-      const config = { shift: { padding: EDGE_PADDING }, ...own, ...offset, ...inject(RUBY_OVERLAY_CONFIG) } as Partial<C>;
+      const overlays: RubyOverlaysConfig = { ...inject(RUBY_CONFIG).overlays, ...inject(RUBY_OVERLAY_CONFIG) };
+      const settings = typeof own === 'function' ? (own as (overlays: RubyOverlaysConfig) => Partial<C>)(overlays) : own;
+      const mine = settings as { offset?: unknown; shift?: object };
+      const offset = typeof mine.offset === 'number' ? { offset: restingOffset(mine.offset) } : {};
+      const shift = { padding: overlays.edgePadding ?? EDGE_PADDING, ...mine.shift };
+      const scroll = overlays.scrollBehavior ? { scrollBehavior: overlays.scrollBehavior } : {};
+      const config = { ...settings, shift, ...offset, ...scroll } as Partial<C>;
       return (provide(config) as ValueProvider[])[0].useValue;
     },
   };

@@ -40,12 +40,14 @@ start = signal<string | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-time-field` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false` |
+| `ruby-time-field` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false (or the app's provideRuby dates.hour12)` |
 <!-- api:end -->
 
 ## Options
 
 - `hour12`: adds an AM/PM segment and shows hours 1 to 12. The value stays 24-hour ("13:05").
+  Set the app default with `provideRuby({ dates: { hour12: true } })`; `[hour12]="false"` on one
+  field still wins.
 - `disabled`: all segments stop taking input.
 - Reactive and template forms work through `formControl` and `ngModel`.
 

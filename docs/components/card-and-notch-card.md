@@ -75,7 +75,10 @@ readonly rubyPlus = rubyPlus;
 | `notchTarget` | `null` | An element outside the card to notch around, such as a hub shared by two cards |
 
 CSS: `--card-pad`, `--card-gap` space the slots; `--card-action` is the header room kept for a top
-corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
+corner action; `--notch-gap` and `--notch-shoulder` tune the cut. Each card reads its default
+padding from `--card-pad-default` on `:root`, so
+`provideRuby({ style: { cardPadding: '12px 14px 14px' } })` changes every card;
+`--ruby-card-padding` still wins on one card.
 
 ## Patterns
 
@@ -120,7 +123,7 @@ For a stat card, put a [sliding number](sliding-number.md) inside the card. Add 
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-card-padding` | Padding around the slots | `--card-pad` (16px 18px 18px) |
+| `--ruby-card-padding` | Padding around the slots | `--card-pad-default` (16px 18px 18px) |
 | `--ruby-card-gap` | Space between header, body and footer | `--card-gap` (12px) |
 | `--ruby-card-radius` | Corner radius; the G2 shape and the notch follow it | `--r-card` (20px) |
 

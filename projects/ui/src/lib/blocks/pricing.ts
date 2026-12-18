@@ -22,6 +22,7 @@ import { rubyCheck } from '../icons/icons';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { injectRubyLabels } from '../services/labels';
+import { RUBY_CONFIG } from '../foundations/config/config';
 
 export interface RubyPriceTier {
   readonly name: string;
@@ -38,6 +39,9 @@ export interface RubyPriceTier {
 }
 
 export type RubyPricingPeriod = 'month' | 'year';
+
+/** The ISO 4217 currency of prices: `provideRuby({ dates: { currency } })`, else euro. */
+const appCurrency = () => inject(RUBY_CONFIG).dates?.currency ?? 'EUR';
 
 /**
  * One pricing tier: on the ground, or a −1 card with its badge on the middle of the top edge,
@@ -92,7 +96,7 @@ export class RubyPriceTierCard {
   protected readonly labels = injectRubyLabels();
   readonly tier = input.required<RubyPriceTier>();
   readonly period = input<RubyPricingPeriod>('month');
-  readonly currency = input('EUR');
+  readonly currency = input(appCurrency());
   readonly choose = output<void>();
 
   protected readonly check = rubyCheck;
@@ -150,7 +154,7 @@ export class RubyPriceTierCard {
 export class RubyPricing {
   protected readonly labels = injectRubyLabels();
   readonly tiers = input.required<readonly RubyPriceTier[]>();
-  readonly currency = input('EUR');
+  readonly currency = input(appCurrency());
   /** A short note on the yearly option, such as "−20%". */
   readonly yearlyNote = input('');
   readonly period = model<RubyPricingPeriod>('month');

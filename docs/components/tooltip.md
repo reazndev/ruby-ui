@@ -55,6 +55,9 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 | `rubyTooltipDisabled` | boolean | Turns the tooltip off for this trigger |
 | `rubyTooltipShowDelay` | ms, 450ms by default | How long the pointer or focus rests before the tooltip shows |
 
+The app-wide timing (show 450ms, hide 60ms, cooldown 450ms) and the 8px edge padding are set in
+`provideRuby({ overlays: { tooltip, edgePadding } })`. See [configuration.md](../configuration.md).
+
 ## Patterns
 
 ```html

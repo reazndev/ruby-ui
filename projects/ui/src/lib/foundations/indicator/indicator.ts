@@ -5,6 +5,7 @@ import { motionBlur } from '../motion/effects';
 import { layoutSize } from '../shape/box';
 import { lastModality, trackModality } from '../interactions/modality';
 import { RubyMeasure, rubySizes } from '../layout/sizes';
+import { cancelFrame } from '../dom';
 
 /**
  * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
@@ -86,8 +87,8 @@ export class RubyIndicator {
       if (this.mounted) rubySizes.afterLayout(this.follow);
     });
     inject(DestroyRef).onDestroy(() => {
-      cancelAnimationFrame(this.stillFrame);
-      cancelAnimationFrame(this.slideFrame);
+      cancelFrame(this.stillFrame);
+      cancelFrame(this.slideFrame);
       [this.settle, this.follow, this.rewatch].forEach((job) => rubySizes.cancel(job));
       this.watchTrack(null);
       this.observeItem(null);
@@ -143,10 +144,10 @@ export class RubyIndicator {
 
   /** Eases from where the thumb is drawn to wherever the item is on each frame. */
   private startSlide(from: Box, item: HTMLElement, duration: number): void {
-    cancelAnimationFrame(this.stillFrame);
+    cancelFrame(this.stillFrame);
     this.thumb.toggleAttribute('data-still', true);
     this.slide = { from, item, start: performance.now(), duration };
-    cancelAnimationFrame(this.slideFrame);
+    cancelFrame(this.slideFrame);
     const frame = (now: number) => {
       const slide = this.slide;
       const track = this.thumb.offsetParent as HTMLElement | null;
@@ -172,13 +173,13 @@ export class RubyIndicator {
   }
 
   private stopSlide(): void {
-    cancelAnimationFrame(this.slideFrame);
+    cancelFrame(this.slideFrame);
     this.slide = null;
   }
 
   /** Writes the thumb's box with its own transitions off. */
   private draw(box: Box): void {
-    cancelAnimationFrame(this.stillFrame);
+    cancelFrame(this.stillFrame);
     this.thumb.toggleAttribute('data-still', true);
     Object.assign(this.thumb.style, {
       width: `${box.w}px`,

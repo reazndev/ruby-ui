@@ -266,10 +266,6 @@
 // withRubyViewTransitions() sets data-ruby-vt (forward, back or none) and data-ruby-vt-axis on <html> for
 // the length of a route transition, so these rules touch no other view transition on the page.
 
-:root[data-ruby-vt] {
-  --ruby-vt-shift: 24px;
-}
-
 // The live page under the snapshots keeps taking clicks and scrolls.
 :root[data-ruby-vt]::view-transition {
   pointer-events: none;
@@ -312,13 +308,13 @@
 
 @each $dir, $sign in (forward: 1, back: -1, none: 0) {
   :root[data-ruby-vt='#{$dir}'][data-ruby-vt-axis='x'] {
-    --ruby-vt-from: calc(var(--ruby-vt-shift) * #{$sign}) 0;
-    --ruby-vt-to: calc(var(--ruby-vt-shift) * #{-$sign}) 0;
+    --ruby-vt-from: calc(var(--ruby-vt-shift, 24px) * #{$sign}) 0;
+    --ruby-vt-to: calc(var(--ruby-vt-shift, 24px) * #{-$sign}) 0;
   }
 
   :root[data-ruby-vt='#{$dir}'][data-ruby-vt-axis='y'] {
-    --ruby-vt-from: 0 calc(var(--ruby-vt-shift) * #{$sign});
-    --ruby-vt-to: 0 calc(var(--ruby-vt-shift) * #{-$sign});
+    --ruby-vt-from: 0 calc(var(--ruby-vt-shift, 24px) * #{$sign});
+    --ruby-vt-to: 0 calc(var(--ruby-vt-shift, 24px) * #{-$sign});
   }
 }
 

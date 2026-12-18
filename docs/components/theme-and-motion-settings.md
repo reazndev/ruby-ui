@@ -50,6 +50,10 @@ import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
 
 Under the hood: `RubyTheme` holds the theme (`light` or `dark`). It starts from the device setting and follows it until the user picks the other theme, which it stores under `ru-theme`. There is no separate "System" choice: picking the device's own theme goes back to following the device. `RubyMotion` holds the speed index and stores it under `ru-speed`.
 
+The app picks the starting theme and speed in `provideRuby({ theme, motion })`. A configured `light`
+or `dark` mode no longer follows the device, and a stored user pick still wins over it.
+`persist: false` neither reads nor writes the stored picks. See [configuration.md](../configuration.md).
+
 ## Patterns
 
 ```ts

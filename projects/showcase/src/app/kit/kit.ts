@@ -168,7 +168,7 @@ export class ScPage {
     <ng-template #controls><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" /></ng-template>
     @if (!values()) { <ng-container [ngTemplateOutlet]="controls" /> }
     <div class="layout" [class.playground]="values()">
-      <sc-doc-example *rubyLazy="frameHeight; key: 'frame ' + (id() ?? '')" [source]="source()" [changed]="changed()" (reset)="reset.emit()">
+      <sc-doc-example *rubyLazy="frameHeight; key: 'frame ' + (id() ?? '')" [source]="source()" [changed]="changed()" (resetRequested)="resetRequested.emit()">
         <div class="body"><ng-content /></div>
       </sc-doc-example>
       @if (values()) { <div class="aside"><ng-container [ngTemplateOutlet]="controls" /></div> }
@@ -225,9 +225,9 @@ export class ScSection {
   readonly title = input<string>();
   readonly description = input<string>();
   readonly values = input<PlaygroundValues>();
-  /** The demo's state was changed by using it; the stage then offers Reset, which emits `reset`. */
+  /** The demo's state was changed by using it; the stage then offers Reset, which emits `resetRequested`. */
   readonly changed = input(false);
-  readonly reset = output();
+  readonly resetRequested = output();
   protected readonly id = computed(() => {
     const title = this.title();
     return title ? sectionId(title) : null;

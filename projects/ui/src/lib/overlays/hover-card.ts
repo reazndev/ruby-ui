@@ -22,7 +22,7 @@ import { RubyFloatGlide } from './float-glide';
  */
 @Directive({
   selector: '[rubyHoverCardTrigger]',
-  providers: [floatConfig(providePreviewCardConfig, { offset: 8, showDelay: 500, hideDelay: 200 })],
+  providers: [floatConfig(providePreviewCardConfig, ({ hoverCard }) => ({ showDelay: 500, hideDelay: 200, ...hoverCard, offset: 8 }))],
   hostDirectives: [
     {
       directive: NgpPreviewCardTrigger,

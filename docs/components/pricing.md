@@ -49,8 +49,8 @@ period = signal<RubyPricingPeriod>('month');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR'`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier` |
-| `ruby-price-tier` (RubyPriceTierCard) | `tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR'`<br>`(choose): void` |
+| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier` |
+| `ruby-price-tier` (RubyPriceTierCard) | `tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`(choose): void` |
 <!-- api:end -->
 
 `RubyPriceTier` fields: `name`, `monthly`, `yearly` (both per month), `features`, `cta` (button label,

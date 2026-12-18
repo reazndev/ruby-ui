@@ -33,6 +33,8 @@ import {
   defaultUrlMatcher,
 } from '@angular/router';
 import { Observable, defaultIfEmpty, filter, firstValueFrom, of, take } from 'rxjs';
+import { RubyFeature, makeRubyFeature } from '../../foundations/config/config';
+import { NAV_CACHE_DEFAULT_AGE, NAV_CACHE_MAX_AGE } from './nav-cache';
 
 /**
  * Instant navigation: route code (and optionally route data) is fetched before the click, so a
@@ -56,6 +58,8 @@ export interface RubyInstantNavOptions {
   hoverDelay?: number;
   /** Viewport loads in flight at once. Default `2`. */
   concurrency?: number;
+  /** Milliseconds `RubyNavCache` keeps an entry unless a call passes its own. Default `30_000`. */
+  cacheMaxAge?: number;
 }
 
 /** What a route's `rubyPrefetch` hook receives. Params are merged from every matched route. */
@@ -75,14 +79,17 @@ export type RubyPrefetchFn = (ctx: RubyPrefetchContext) => unknown;
 /** The route `data` key for the hook. */
 export const RUBY_PREFETCH = 'rubyPrefetch';
 
-const DEFAULTS: Required<RubyInstantNavOptions> = {
+/** The options the link watcher reads; `cacheMaxAge` goes to `RubyNavCache`. */
+type NavOptions = Required<Omit<RubyInstantNavOptions, 'cacheMaxAge'>>;
+
+const DEFAULTS: NavOptions = {
   enabled: true,
   viewport: true,
   intent: true,
   hoverDelay: 50,
   concurrency: 2,
 };
-const RUBY_INSTANT_NAV_OPTIONS = new InjectionToken<Required<RubyInstantNavOptions>>(
+const RUBY_INSTANT_NAV_OPTIONS = new InjectionToken<NavOptions>(
   'RUBY_INSTANT_NAV_OPTIONS',
   {
     providedIn: 'root',
@@ -248,6 +255,7 @@ export class RubyInstantNavLinks {
   private scanPending = false;
   private io?: IntersectionObserver;
   private mo?: MutationObserver;
+  private claimed = false;
 
   private readonly idle: IdleFn = (cb) => {
     const w = this.doc.defaultView as
@@ -256,6 +264,13 @@ export class RubyInstantNavLinks {
     if (w?.requestIdleCallback) w.requestIdleCallback(cb, { timeout: 1500 });
     else setTimeout(cb, 200);
   };
+
+  /** @internal True only the first time, so instant navigation starts once per app. */
+  claim(): boolean {
+    if (this.claimed) return false;
+    this.claimed = true;
+    return true;
+  }
 
   start(): void {
     if (!this.browser) return;
@@ -426,8 +441,11 @@ export class RubyInstantNavLinks {
  *   providers: [provideRouter(routes), provideRubyInstantNav({ viewport: false })]  // intent only
  */
 export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): EnvironmentProviders {
+  const { cacheMaxAge, ...nav } = options;
   return makeEnvironmentProviders([
-    { provide: RUBY_INSTANT_NAV_OPTIONS, useValue: { ...DEFAULTS, ...options } },
+    { provide: RUBY_INSTANT_NAV_OPTIONS, useValue: { ...DEFAULTS, ...nav } },
+    // Always provided, so the last registration wins, as for the other options.
+    { provide: NAV_CACHE_MAX_AGE, useValue: cacheMaxAge ?? NAV_CACHE_DEFAULT_AGE },
     { provide: PreloadingStrategy, useExisting: RubyInstantNavPreloading },
     provideAppInitializer(() => {
       if (!(inject(PreloadingStrategy) instanceof RubyInstantNavPreloading)) {
@@ -437,11 +455,24 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
           );
         return;
       }
+      const links = inject(RubyInstantNavLinks);
+      // A feature and a provideRubyInstantNav call, or two calls, each add this initializer.
+      if (!links.claim()) return;
       inject(RouterPreloader).setUpPreloading();
-      inject(RubyInstantNavLinks).start();
+      links.start();
     }),
   ]);
 }
 
-export { RUBY_KEEP_ALIVE, RubyRouteReuse, provideRubyKeepAlive } from './keep-alive';
+/**
+ * Instant navigation for `provideRuby`: the same as `provideRubyInstantNav(options)`. Add
+ * `provideRouter` as well; this replaces `withPreloading`.
+ *
+ *   provideRuby({}, withRubyInstantNav({ hoverDelay: 80, cacheMaxAge: 60_000 }))
+ */
+export function withRubyInstantNav(options: RubyInstantNavOptions = {}): RubyFeature<'instant-nav'> {
+  return makeRubyFeature('instant-nav', [provideRubyInstantNav(options)]);
+}
+
+export { RUBY_KEEP_ALIVE, RubyRouteReuse, provideRubyKeepAlive, withRubyKeepAlive } from './keep-alive';
 export type { RubyKeepAliveOptions } from './keep-alive';

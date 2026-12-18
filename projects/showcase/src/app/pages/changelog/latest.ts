@@ -3,6 +3,151 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "table": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "virtual-list": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "timeline": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "suggestions": {
+    "id": "a2fee94",
+    "date": "2026-12-18",
+    "title": "Export host directives from the entry points that use them"
+  },
+  "collapsible": {
+    "id": "40399c9",
+    "date": "2026-12-18",
+    "title": "Prerender collapsibles and form fields"
+  },
+  "form-field": {
+    "id": "40399c9",
+    "date": "2026-12-18",
+    "title": "Prerender collapsibles and form fields"
+  },
+  "segmented-control": {
+    "id": "9dffc29",
+    "date": "2026-12-18",
+    "title": "Prerender pages with sliding indicators"
+  },
+  "tabs": {
+    "id": "9dffc29",
+    "date": "2026-12-18",
+    "title": "Prerender pages with sliding indicators"
+  },
+  "time-field": {
+    "id": "9dffc29",
+    "date": "2026-12-18",
+    "title": "Prerender pages with sliding indicators"
+  },
+  "pricing": {
+    "id": "9dffc29",
+    "date": "2026-12-18",
+    "title": "Prerender pages with sliding indicators"
+  },
+  "appearance": {
+    "id": "fa3eb32",
+    "date": "2026-12-18",
+    "title": "Keep only the set colors in RubyPalette.palette"
+  },
+  "card": {
+    "id": "436ee3c",
+    "date": "2026-12-18",
+    "title": "Correct the configuration docs for card padding, prefetch and icon sets"
+  },
+  "icons": {
+    "id": "436ee3c",
+    "date": "2026-12-18",
+    "title": "Correct the configuration docs for card padding, prefetch and icon sets"
+  },
+  "toast": {
+    "id": "0b225d0",
+    "date": "2026-12-18",
+    "title": "Fix provideRuby start-up, card padding and CSP details"
+  },
+  "view-transitions": {
+    "id": "0b225d0",
+    "date": "2026-12-18",
+    "title": "Fix provideRuby start-up, card padding and CSP details"
+  },
+  "tooltip": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "hover-card": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "popover": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "menu": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "context-menu": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "calendar": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "date-picker": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "date-range-picker": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "line-chart": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "area-chart": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "bar-chart": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "donut-chart": {
+    "id": "43f82c7",
+    "date": "2026-12-18",
+    "title": "Set component defaults in provideRuby"
+  },
+  "gradient": {
+    "id": "55b727a",
+    "date": "2026-12-18",
+    "title": "Render pages and icons on the server"
+  },
   "marquee": {
     "id": "73cba93",
     "date": "2026-12-17",
@@ -33,11 +178,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-17",
     "title": "Round link underlines and leave gaps around descenders"
   },
-  "hover-card": {
-    "id": "65e251e",
-    "date": "2026-12-17",
-    "title": "Give the hover card arrow a shallow curve"
-  },
   "inline-alert": {
     "id": "b1a2b51",
     "date": "2026-12-17",
@@ -49,11 +189,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "breadcrumbs": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "calendar": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -78,11 +213,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "date-range-picker": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "dialog": {
     "id": "db999d4",
     "date": "2026-12-16",
@@ -94,11 +224,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "layout-transition": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "menu": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -118,11 +243,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "sidebar": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "sliding-indicator": {
     "id": "db999d4",
     "date": "2026-12-16",
@@ -138,22 +258,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "tabs": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "tag-input": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "toast": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "tooltip": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -188,11 +293,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
   },
-  "segmented-control": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
   "toggle-group": {
     "id": "16422b9",
     "date": "2026-12-16",
@@ -214,11 +314,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Speed up G2 corners and simplify repeated controls"
   },
   "code-block": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "date-picker": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
@@ -252,36 +347,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "table": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "time-field": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "appearance": {
-    "id": "c74604f",
-    "date": "2026-12-15",
-    "title": "Remove springCurve, springEasing and RUBY_BOUNCE"
-  },
-  "virtual-list": {
-    "id": "343555d",
-    "date": "2026-12-14",
-    "title": "Fix packaged Virtual List and Timeline input bindings"
-  },
-  "timeline": {
-    "id": "343555d",
-    "date": "2026-12-14",
-    "title": "Fix packaged Virtual List and Timeline input bindings"
-  },
-  "collapsible": {
-    "id": "5870bb7",
-    "date": "2026-12-14",
-    "title": "Skip idle disclosure animation inspection"
   },
   "diff-view": {
     "id": "1322c90",
@@ -332,16 +397,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "10549ae",
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "view-transitions": {
-    "id": "0868b07",
-    "date": "2026-12-14",
-    "title": "Show the next page without waiting for a view transition, and keep left pages alive"
-  },
-  "icons": {
-    "id": "953b719",
-    "date": "2026-12-14",
-    "title": "Render icons, buttons and code blocks with far fewer elements"
   },
   "button": {
     "id": "953b719",
@@ -419,31 +474,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "hero": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "pricing": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "area-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "bar-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "donut-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "line-chart": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -553,11 +583,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "card": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "section": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -584,11 +609,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "step-track": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "popover": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -628,11 +648,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "gradient": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "living-ascii": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -653,11 +668,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
-  "form-field": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "spotlight": {
     "id": "17823ec",
     "date": "2026-12-13",
@@ -669,11 +679,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "lightbox": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "context-menu": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -694,11 +699,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "message": {
-    "id": "6c933f4",
-    "date": "2026-12-13",
-    "title": "Restyle any component with --ruby-* variables"
-  },
-  "suggestions": {
     "id": "6c933f4",
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"

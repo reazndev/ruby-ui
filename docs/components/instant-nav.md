@@ -25,17 +25,21 @@ whatever data is still on its way. It is optional and on by default once provide
 ## Quick start
 
 ```ts
-import { provideRubyInstantNav } from '@reazndev/ruby-ui/navigation';
+import { provideRuby } from '@reazndev/ruby-ui';
+import { withRubyInstantNav } from '@reazndev/ruby-ui/navigation';
 
-providers: [provideRouter(routes), provideRubyInstantNav()];
+providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav())];
 ```
+
+`provideRubyInstantNav()` on its own does the same. See [configuration.md](../configuration.md)
+for the whole app setup in one call.
 
 Every same-origin `<a href>` in the document takes part: `routerLink`, `rubyButton` anchors, sidebar
 and nav items. No per-link directive.
 
 ## Options
 
-`provideRubyInstantNav(options)`:
+`withRubyInstantNav(options)` or `provideRubyInstantNav(options)`:
 
 | Option | Default | What it does |
 |---|---|---|
@@ -44,6 +48,7 @@ and nav items. No per-link directive.
 | `intent` | `true` | On hover, focus or press, load the code now and run the route's `rubyPrefetch` hook |
 | `hoverDelay` | `50` | Milliseconds the mouse rests on a link before it counts as intent |
 | `concurrency` | `2` | Viewport loads in flight at once |
+| `cacheMaxAge` | `30_000` | Milliseconds `RubyNavCache` keeps an entry when a call passes no `maxAge` |
 
 Per link or per region, on the link or any ancestor:
 
@@ -64,7 +69,7 @@ Services:
 | Service | Members |
 |---|---|
 | `RubyInstantNav` | `enabled`: signal<br>`prefetch(url, { data? })`: loads the code of the routes `url` lands on (and runs their hooks with `data: true`) |
-| `RubyNavCache` | `get(key, load, maxAge = 30000)`: one shared promise per key while fresh; failures are dropped<br>`invalidate(key?)` |
+| `RubyNavCache` | `get(key, load, maxAge = cacheMaxAge)`: one shared promise per key while fresh; failures are dropped<br>`invalidate(key?)` |
 
 ## Patterns
 
@@ -109,10 +114,13 @@ instead of rendering it again, with its state intact: open tabs, typed text, exp
 creating the component again, not the browser's work: the page is still styled and laid out again.
 
 ```ts
-import { provideRubyInstantNav, provideRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
+import { provideRuby } from '@reazndev/ruby-ui';
+import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
 
-providers: [provideRouter(routes), provideRubyInstantNav(), provideRubyKeepAlive()];
+providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav(), withRubyKeepAlive())];
 ```
+
+`provideRubyKeepAlive()` on its own does the same.
 
 | Option or key | Default | What it does |
 |---|---|---|

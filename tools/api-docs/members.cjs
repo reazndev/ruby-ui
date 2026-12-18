@@ -11,7 +11,10 @@ const expand = (t, depth = 0) => depth > 4 ? t : t.split('|').map(x => x.trim())
 for (const k of Object.keys(aliases)) aliases[k] = expand(aliases[k]);
 const DEFAULTS = {
   '!inject(RubyDialogTrigger, { self: true, optional: true })': 'false for dialog triggers, true otherwise',
-  'appFirstDayOfWeek()': '1 (Monday, or the app\'s provideDatePickerConfig)',
+  'appFirstDayOfWeek()': '1 (Monday, or the app\'s provideRuby dates or provideDatePickerConfig)',
+  'inject(RUBY_CONFIG).dates?.hour12 ?? false': 'false (or the app\'s provideRuby dates.hour12)',
+  'appCurrency()': "'EUR' (or the app's provideRuby dates.currency)",
+  'this.transitions.defaultAxis': "'x' (or the app's provideRuby transitions.defaultAxis)",
   'DITHER_DEFAULTS.algorithm': "'atkinson'",
   'ASCII_DEFAULTS.ramp': 'built-in ramp',
   'ASCII_DEFAULTS.color': "'sampled'",
@@ -66,7 +69,8 @@ function typeOf(m) {
   const DTYPES = { DITHER_DEFAULTS: { algorithm: "DitherAlgorithm" }, PIXEL_FX_DEFAULTS: { mode: "PixelFxMode", color: "string" }, ASCII_DEFAULTS: { ramp: "string", color: "string" }, ASCII_ART_DEFAULTS: { ramp: "string" } };
   const dm = !t && (m.args[0] || '').match(/^(\w+_DEFAULTS)\.(\w+)$/);
   if (dm && DTYPES[dm[1]]?.[dm[2]]) t = aliases[DTYPES[dm[1]][dm[2]]] || DTYPES[dm[1]][dm[2]];
-  if (!t && m.args[0] === 'appFirstDayOfWeek()') t = 'number (1 Monday … 7 Sunday)';
+  const APP_TYPES = { 'appFirstDayOfWeek()': 'number (1 Monday … 7 Sunday)', 'appCurrency()': 'string' };
+  if (!t && APP_TYPES[m.args[0]]) t = APP_TYPES[m.args[0]];
   t = t.replace(/Extract<\w+, ([^>]+)>/g, '$1');
   const e = expand(t);
   if (e !== t && e.split("|").every(x => lit(x.trim()) || ["null", "undefined"].includes(x.trim()))) t = e;

@@ -1,5 +1,7 @@
-import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { RUBY_EASE } from './easing';
+import { RUBY_CONFIG, RubySpeedInput } from '../config/tokens';
 import { listen } from '../dom';
 
 export { RUBY_EASE } from './easing';
@@ -17,6 +19,12 @@ export const RUBY_SPEEDS = [
 /** Index of Default in RUBY_SPEEDS. */
 const DEFAULT_SPEED = 2;
 
+/** The RUBY_SPEEDS index of a speed name (`'swift'`) or index, or Default for anything else. */
+function speedIndex(speed: RubySpeedInput | undefined): number {
+  const index = typeof speed === 'number' ? speed : RUBY_SPEEDS.findIndex((s) => s.name.toLowerCase() === speed);
+  return RUBY_SPEEDS[index] ? index : DEFAULT_SPEED;
+}
+
 /** Base durations in ms at speed ×1. CSS mirrors them as `--t-*` tokens. */
 export const RUBY_DURATION = { press: 90, hover: 150, move: 260, enter: 320, morph: 480 } as const;
 
@@ -29,15 +37,25 @@ const REDUCE = '(prefers-reduced-motion: reduce)';
  * The global motion speed. Every duration in the library is a base value times `factor()`.
  * Writes `data-speed` on <html>, which the SCSS tokens read.
  *
- * `prefers-reduced-motion` wins over a stored speed: with it on, the page starts at Instant
- * until the user picks a speed with `setSpeed()` in this session. Without a pick, the speed
- * follows the system setting when it changes.
+ * `provideRuby({ motion })` sets the starting speed, whether picks are remembered (`persist`) and
+ * whether `prefers-reduced-motion` counts (`respectReducedMotion`, on by default). With it on,
+ * reduced motion wins over a stored speed: the page starts at Instant until the user picks a speed
+ * with `setSpeed()` in this session. Without a pick, the speed follows the system setting when it
+ * changes.
  */
 @Injectable({ providedIn: 'root' })
 export class RubyMotion {
   private readonly doc = inject(DOCUMENT);
-  private readonly win = this.doc.defaultView;
-  private readonly reduce = this.win?.matchMedia?.(REDUCE);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** Null on the server, where there is no media query or storage to read. */
+  private readonly win = this.browser ? this.doc.defaultView : null;
+  private readonly config = inject(RUBY_CONFIG).motion;
+  private readonly start = speedIndex(this.config?.speed);
+  private readonly persist = this.config?.persist ?? true;
+  private readonly respect = this.config?.respectReducedMotion ?? true;
+  private readonly reduce = this.respect ? this.win?.matchMedia?.(REDUCE) : undefined;
+  /** The user picked a speed in this page, also when picks are not remembered. */
+  private picked = false;
   private readonly current = signal(this.systemSpeed());
 
   /** Index into RUBY_SPEEDS. Change it with `setSpeed()`. */
@@ -50,7 +68,10 @@ export class RubyMotion {
 
   constructor() {
     effect(() => {
-      this.doc.documentElement.dataset['speed'] = String(this.speed());
+      // The server cannot see reduced motion, so it leaves data-speed to the CSS media query.
+      if (!this.browser && this.respect) return;
+      // setAttribute, not dataset: the server DOM has no dataset.
+      this.doc.documentElement.setAttribute('data-speed', String(this.speed()));
     });
     if (this.reduce) {
       listen(this.reduce, 'change', () => {
@@ -63,6 +84,8 @@ export class RubyMotion {
   setSpeed(index: number): void {
     if (!RUBY_SPEEDS[index]) return;
     this.current.set(index);
+    this.picked = true;
+    if (!this.persist) return;
     try {
       this.win?.localStorage.setItem(STORE_KEY, String(index));
       this.win?.sessionStorage.setItem(CHOSEN_KEY, '1');
@@ -75,6 +98,8 @@ export class RubyMotion {
   }
 
   private chosen(): boolean {
+    if (this.picked) return true;
+    if (!this.persist) return false;
     try {
       return this.win?.sessionStorage.getItem(CHOSEN_KEY) === '1';
     } catch {
@@ -82,13 +107,18 @@ export class RubyMotion {
     }
   }
 
-  /** Instant under reduced motion (unless picked this session), else the stored speed or Default. */
+  /** Instant under reduced motion (unless picked this session), else the stored or configured speed. */
   private systemSpeed(): number {
     if (this.reduce?.matches && !this.chosen()) return 0;
+    return this.storedSpeed() ?? (this.reduce?.matches ? 0 : this.start);
+  }
+
+  private storedSpeed(): number | null {
+    if (!this.persist) return null;
     try {
       const stored = this.win?.localStorage.getItem(STORE_KEY);
       if (stored != null && stored !== '' && Number.isInteger(+stored) && RUBY_SPEEDS[+stored]) return +stored;
     } catch {}
-    return this.reduce?.matches ? 0 : DEFAULT_SPEED;
+    return null;
   }
 }
