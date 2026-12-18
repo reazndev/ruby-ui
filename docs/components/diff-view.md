@@ -96,6 +96,8 @@ A diff does not read the code block variables. Set them on one element, a contai
 
 ## Gotchas
 
+- Unknown languages render as plain text. Highlighting also turns off for blocks over 65,536 characters or lines over 4,096 characters.
+
 - `diff` must be a unified diff body. Without a hunk header, the line numbers start at 1.
 - Each line is highlighted on its own, so a string or block comment that spans lines is colored
   wrongly after its first line.

@@ -290,6 +290,38 @@ $ring-transition: opacity var(--t-hover) var(--ease-out);
     transition-duration: var(--t-hover);
     transition-timing-function: var(--ease-out);
   }
+  @media (forced-colors: active) {
+    .ruby-select > .ruby-shape .s-ring {
+      forced-color-adjust: none;
+      stroke: CanvasText;
+    }
+
+    .ruby-css-face::before {
+      border: 1px solid CanvasText;
+    }
+
+    :is([data-disabled], :disabled) > .ruby-css-face::before {
+      border-color: GrayText;
+    }
+
+    .ruby-switch[data-checked] .track > .ruby-css-face::before,
+    .ruby-radio[data-checked] .dot,
+    .ruby-toggles-thumb > .ruby-css-face::before {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+
+    .ruby-switch .knob > .ruby-css-face::before {
+      forced-color-adjust: none;
+      background: Canvas;
+    }
+
+    .ruby-segmented .ruby-toggle-item[data-selected] {
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+  }
+
   .ruby-css-ring {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);

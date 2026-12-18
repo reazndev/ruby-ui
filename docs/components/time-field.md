@@ -62,6 +62,15 @@ start = signal<string | null>(null);
 <ruby-time-field hour12 formControlName="start" aria-label="Start" />
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-time-field name="start" [(ngModel)]="start" aria-label="Start" />
+```
+
 ## Design advice
 
 - Each segment centres its digits beside the clock icon. Use `hour12` for audiences that read AM and PM.

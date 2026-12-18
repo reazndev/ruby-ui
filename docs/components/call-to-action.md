@@ -24,8 +24,9 @@ either a recessed band or a raised ruby surface.
 ## Quick start
 
 ```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCtaBand } from '@reazndev/ruby-ui/blocks';
-// imports: [RubyCtaBand, RubyButton]
+// imports: [RubyCtaBand, RubyButtonImports]
 ```
 
 ```html

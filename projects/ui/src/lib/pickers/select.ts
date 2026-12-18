@@ -4,13 +4,13 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   effect,
   inject,
   input,
   model,
-  output,
   signal,
   untracked,
 } from '@angular/core';
@@ -162,7 +162,7 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
   /** Above or below the trigger (see RubyPickPlacement). */
   readonly placement = input<RubyPickPlacement>('bottom-start');
-  readonly openChange = output<boolean>();
+  readonly open = model(false);
   readonly look = input<RubySelectLook>('field');
   /** A quiet name at the start of the field, with the value after it, for a select without a label above it. */
   readonly label = input<string>();
@@ -182,7 +182,7 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     placement: this.placement,
     offset: signal(PICK_OFFSET),
     onValueChange: (value) => this.commit(value),
-    onOpenChange: (open) => this.openChange.emit(open),
+    onOpenChange: (open) => this.open.set(open),
   });
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly chevrons = rubyChevronsUpDown;
@@ -201,6 +201,14 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
 
   constructor() {
     super();
+    afterRenderEffect(() => {
+      const requested = this.open();
+      if (this.state.disabled()) return;
+      untracked(() => {
+        if (requested) void this.state.openDropdown();
+        else this.state.closeDropdown();
+      });
+    });
     // A closed search list starts empty next time.
     let wasOpen = false;
     effect(() => {

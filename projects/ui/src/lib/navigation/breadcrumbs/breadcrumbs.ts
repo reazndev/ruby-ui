@@ -5,6 +5,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  Injector,
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
@@ -32,6 +33,7 @@ import { RubyIcon } from '../../icons/icon';
 import { RubyIconData } from '../../icons/format';
 import { rubyChevronRight, rubyEllipsis } from '../../icons/icons';
 import { NgpMenuTrigger, provideMenuConfig } from 'ng-primitives/menu';
+import { RouterLink, UrlTree } from '@angular/router';
 import { NgTemplateOutlet } from '@angular/common';
 import { RUBY_MENU_FLOAT, RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { floatConfig } from '../../overlays/float';
@@ -43,6 +45,8 @@ import { injectRubyLabels } from '../../services/labels';
 export interface RubyCrumb {
   readonly label: string;
   readonly href?: string;
+  /** Angular router commands or a URL tree, for navigation within the current app. */
+  readonly link?: readonly unknown[] | UrlTree | string;
   readonly icon?: RubyIconData;
   /** The other places at this level. Hovering the crumb (or ArrowDown on it) lists them in a menu. */
   readonly siblings?: readonly RubyCrumb[];
@@ -67,7 +71,23 @@ export interface RubyCrumb {
   ],
   hostDirectives: [{ directive: NgpMenuTrigger, inputs: ['ngpMenuTrigger: rubyCrumbSiblings', 'ngpMenuTriggerContext: rubyCrumbSiblingsOf'] }],
 })
-class RubyCrumbSiblings {}
+class RubyCrumbSiblings {
+  constructor() {
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const destroy = inject(DestroyRef);
+    // The menu primitive always traps focus. Preserve the active control unless the user
+    // is already moving between sibling menus. Arrow keys still open the menu on purpose.
+    const preserveFocus = (event: PointerEvent) => {
+      const doc = el.ownerDocument;
+      const focused = doc.activeElement;
+      if (focused && focused !== doc.body && !focused.closest('.ruby-crumb-menu')) event.stopImmediatePropagation();
+    };
+    afterNextRender(() => {
+      el.addEventListener('pointerenter', preserveFocus, true);
+      destroy.onDestroy(() => el.removeEventListener('pointerenter', preserveFocus, true));
+    });
+  }
+}
 
 /** A crumb on screen, or the fold that holds the hidden middle (no crumb). */
 interface RubyShownCrumb {
@@ -118,6 +138,7 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
     RubyMenuTrigger,
     RubyCrumbSiblings,
     NgTemplateOutlet,
+    RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -159,7 +180,27 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
                     [rubyCrumbSiblings]="menu"
                     [rubyCrumbSiblingsOf]="c.siblings">{{ c.label }}</button>
                 } @else {
-                  <span #page class="ruby-crumb-link ruby-crumb-page" ngpBreadcrumbPage>{{ c.label }}</span>
+                  <span
+                    #page
+                    tabindex="-1"
+                    class="ruby-crumb-link ruby-crumb-page"
+                    ngpBreadcrumbPage>{{ c.label }}</span>
+                }
+              } @else if (c.link) {
+                @if (c.siblings?.length) {
+                  <a
+                    class="ruby-crumb-link"
+                    ngpBreadcrumbLink
+                    [routerLink]="c.link"
+                    [rubyCrumbSiblings]="menu"
+                    [rubyCrumbSiblingsOf]="c.siblings"
+                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
+                } @else {
+                  <a
+                    class="ruby-crumb-link"
+                    ngpBreadcrumbLink
+                    [routerLink]="c.link"
+                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
                 }
               } @else if (c.href) {
                 @if (c.siblings?.length) {
@@ -169,13 +210,13 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
                     [href]="c.href"
                     [rubyCrumbSiblings]="menu"
                     [rubyCrumbSiblingsOf]="c.siblings"
-                    (click)="navigate.emit(c)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
+                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
                 } @else {
                   <a
                     class="ruby-crumb-link"
                     ngpBreadcrumbLink
                     [href]="c.href"
-                    (click)="navigate.emit(c)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
+                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
                 }
               } @else if (c.siblings?.length) {
                 <button
@@ -184,13 +225,13 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
                   ngpBreadcrumbLink
                   [rubyCrumbSiblings]="menu"
                   [rubyCrumbSiblingsOf]="c.siblings"
-                  (click)="navigate.emit(c)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></button>
+                  (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></button>
               } @else {
                 <button
                   type="button"
                   class="ruby-crumb-link"
                   ngpBreadcrumbLink
-                  (click)="navigate.emit(c)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></button>
+                  (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></button>
               }
             } @else {
               <button
@@ -214,16 +255,22 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
     </ng-template>
     <!-- The fold's hidden crumbs, or a crumb's siblings: the trigger's context, as a signal. -->
     <ng-template #menu let-crumbs>
-      <ruby-menu>
+      <ruby-menu class="ruby-crumb-menu">
         @for (c of crumbs(); track c.label + $index) {
-          @if (c.href) {
+          @if (c.link) {
+            <a
+              class="ruby-crumb-menu-item"
+              rubyMenuItem
+              [routerLink]="c.link"
+              (click)="activate(c, $event)">{{ c.label }}</a>
+          } @else if (c.href) {
             <a
               class="ruby-crumb-menu-item"
               rubyMenuItem
               [href]="c.href"
-              (click)="navigate.emit(c)">{{ c.label }}</a>
+              (click)="activate(c, $event)">{{ c.label }}</a>
           } @else {
-            <button type="button" rubyMenuItem (click)="navigate.emit(c)">{{ c.label }}</button>
+            <button type="button" rubyMenuItem (click)="activate(c, $event)">{{ c.label }}</button>
           }
         }
       </ruby-menu>
@@ -243,6 +290,7 @@ export class RubyBreadcrumbs {
   protected readonly chevronRight = rubyChevronRight;
   protected readonly ellipsis = rubyEllipsis;
   protected readonly hot = signal<HTMLElement | null>(null);
+  private readonly injector = inject(Injector);
   private readonly page = viewChild<ElementRef<HTMLElement>>('page');
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
@@ -323,6 +371,19 @@ export class RubyBreadcrumbs {
       this.max();
       untracked(() => this.refit());
     });
+  }
+
+  protected activate(crumb: RubyCrumb, event: MouseEvent): void {
+    const target = event.currentTarget as HTMLElement;
+    const doc = target.ownerDocument;
+    if (event.detail === 0 && doc.activeElement === target) {
+      afterNextRender(() => {
+        if (!target.isConnected && doc.activeElement === doc.body) {
+          this.page()?.nativeElement.focus({ preventScroll: true });
+        }
+      }, { injector: this.injector });
+    }
+    this.navigate.emit(crumb);
   }
 
   protected enter(event: AnimationCallbackEvent): void {

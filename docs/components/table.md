@@ -1,8 +1,8 @@
 ---
 name: Table
 group: Data display
-classes: [RubyTable, RubyCell]
-selectors: [ruby-table, ng-template[rubyCell]]
+classes: [RubyTable, RubyCell, RubyHeaderCell]
+selectors: [ruby-table, ng-template[rubyCell], ng-template[rubyHeaderCell]]
 showcase: /table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
 layer: 0 ground (lines, pills); −1 panel with a −2 header well (panel)
@@ -27,8 +27,20 @@ and a loading state.
 ## Quick start
 
 ```ts
+import { CurrencyPipe } from '@angular/common';
+import { signal } from '@angular/core';
 import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
-// imports: [RubyTableImports]
+// imports: [RubyTableImports, CurrencyPipe]
+
+interface Usage {
+  provider: string;
+  tokens: number;
+  cost: number;
+}
+
+// In the component
+protected readonly rows: Usage[] = [{ provider: 'Example', tokens: 420, cost: 1.25 }];
+protected readonly picked = signal<readonly Usage[]>([]);
 
 protected readonly columns: RubyColumn<Usage>[] = [
   { key: 'provider', label: 'Provider', sortable: true },
@@ -49,7 +61,7 @@ protected readonly sort = signal<RubySort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: readonly RubyColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: readonly RubyColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
 | `ng-template[rubyCell]` (RubyCell) | `rubyCell: string = required` |
 <!-- api:end -->
 
@@ -66,7 +78,7 @@ protected readonly sort = signal<RubySort | null>(null);
   row into label and value blocks. Use `stack` when few columns matter on a phone.
 - `selectable`: adds a checkbox column. `selection` holds the selected row objects; the header box
   toggles only rows in the current `data` array. Selections on other pages stay intact.
-  Keep the same row objects across pages. The header shows a mixed state only when some of
+  Set `rowKey` to a stable ID function when a request returns fresh objects. The header shows a mixed state only when some of
   the current rows are selected. A click anywhere on a row selects it too, except on a link,
   button or field inside the row, or at the end of a text selection.
 - `sort`: `{ key, dir }`. A header click cycles ascending, descending, none. Only columns with
@@ -76,6 +88,27 @@ protected readonly sort = signal<RubySort | null>(null);
   `--table-max-h` CSS variable caps the height and scrolls the body under a sticky header.
 
 ## Patterns
+
+### Server paging
+
+Import `RubyPagination` from `@reazndev/ruby-ui/navigation` beside `RubyTableImports`.
+With `sortMode="server"`, clicking a header emits `sortChange` and keeps the supplied order.
+Load a page when either the sort or the page changes. Use a stable `rowKey` such as
+`rowId = (row: Order) => row.id`. Returning to a page keeps its rows checked.
+
+```html
+<ruby-table [columns]="columns" [data]="orders()" [rowKey]="rowId"
+  selectable [(selection)]="picked" sortMode="server"
+  [sort]="sort()" (sortChange)="loadPage(1, $event)">
+  <ng-template rubyHeaderCell="cost" let-column>{{ column.label }} (USD)</ng-template>
+</ruby-table>
+<ruby-pagination [page]="page()" [pageCount]="pageCount()" (pageChange)="loadPage($event, sort())" />
+```
+
+`(rowActivate)` emits the row when someone clicks outside its controls without selecting text.
+Keep a link or button in a cell for keyboard users. With `selectable`, the same row click also
+toggles selection.
+
 
 ```html
 <!-- Selection with a bulk action: the model holds the row objects -->
@@ -134,11 +167,9 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 
 ## Gotchas
 
-- Selection matches row objects by identity. Reloading `data` with new objects unchecks them. Keep
-  the same objects, or select by a stable key in your own code. `trackBy` only changes row rendering,
-  not selection.
-- Sorting always runs in the table, on the data it receives. The `sort` model reports the order; it
-  does not ask a server to sort.
+- Selection uses object identity by default. `rowKey` controls selection and `trackBy` controls
+  row rendering. After a refetch, `selection` still contains the objects originally selected.
+- Client sorting applies only to the rows in `data`. For server paging, set `sortMode="server"`.
 - Without a `rubyCell`, numbers print with `toLocaleString()` and dates with `toLocaleDateString()`. Use
   a `rubyCell` for currency or other formats.
 - A `rubyCell` only applies to a column whose `key` matches its `rubyCell` name; other names are ignored.

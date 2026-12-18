@@ -4,6 +4,12 @@
 @include float.keyframes;
 @include float.surface-rules;
 
+// Keep the trigger mounted for focus return and leave the dialog's own popups above it.
+.ruby-menu:has(.ruby-menu-item[data-ruby-open]) {
+  z-index: calc(var(--z-modal) - 1);
+  pointer-events: none;
+}
+
 // Public knobs (docs/restyling.md): --ruby-menu-min-width, -radius, -padding, -row-height, -row-radius (the
 // highlight follows it). The context menu reads them too.
 .ruby-menu-surface {

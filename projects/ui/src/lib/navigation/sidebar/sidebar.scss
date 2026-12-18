@@ -327,7 +327,7 @@
 // Rail on phones: no expand toggle, so the header has nothing to hold.
 .ruby-sidebar[data-mobile='rail'] .ruby-side-top { padding-left: 0; }
 
-// Drawer (phones): the main panel is the whole screen; the sidebar is a +1 sheet from the left.
+// Drawer (phones): the main panel is the whole screen; the sidebar is a +1 sheet from the inline start.
 .ruby-sidebar[data-mobile='drawer'] {
   --item-h: var(--ruby-sidebar-row-height, var(--h-lg));
   --s-top: transparent;
@@ -352,12 +352,16 @@
     z-index: var(--z-modal);
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: min(288px, calc(100vw - 56px));
     padding: max(12px, env(safe-area-inset-top)) 10px 12px;
     border-radius: 0 var(--r-card) var(--r-card) 0;
     outline: none;
-    translate: -100% 0;
+    translate: var(--drawer-offscreen, -100%) 0;
+    &:dir(rtl) {
+      --drawer-offscreen: 100%;
+      border-radius: var(--r-card) 0 0 var(--r-card);
+    }
     visibility: hidden;
     // Vertical drags scroll the nav; sideways ones swipe the drawer shut.
     touch-action: pan-y;

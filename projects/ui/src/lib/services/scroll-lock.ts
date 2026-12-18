@@ -35,8 +35,8 @@ export class RubyScrollLock {
     const style = this.root.style;
     this.saved = { overflow: style.overflow, gutter: style.scrollbarGutter };
     // A stable gutter only where a scrollbar was showing; adding one to a short page would shift it.
-    const scrolls = this.root.scrollHeight > this.root.clientHeight;
-    if (scrolls) style.scrollbarGutter = 'stable';
+    const win = this.root.ownerDocument.defaultView;
+    if (win && win.innerWidth > this.root.clientWidth) style.scrollbarGutter = 'stable';
     style.overflow = 'hidden';
     this.root.setAttribute('data-scroll-locked', '');
   }

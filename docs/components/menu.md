@@ -54,7 +54,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyMenuTrigger]` as rubyMenuTrigger (RubyMenuTrigger) | from primitive: rubyMenuTrigger, rubyMenuTriggerPlacement, rubyMenuTriggerOffset, rubyMenuTriggerDisabled, rubyMenuTriggerContext |
+| `[rubyMenuTrigger]` as rubyMenuTrigger (RubyMenuTrigger) | `(rubyMenuTriggerOpenChange): boolean`<br>from primitive: rubyMenuTrigger, rubyMenuTriggerPlacement, rubyMenuTriggerOffset, rubyMenuTriggerDisabled, rubyMenuTriggerContext, rubyMenuTriggerAnchor, rubyMenuTriggerContainer, rubyMenuTriggerFlip, rubyMenuTriggerShift |
 | `[rubySubmenuTrigger]` (RubySubmenuTrigger) | `rubySubmenuTriggerPlacement: NgpPlacement = 'right-start'`<br>from primitive: rubySubmenuTrigger |
 | `ruby-menu` (RubyMenu) | – |
 | `[rubyMenuItem]` (RubyMenuItem) | `disabled: boolean = false`<br>`closeOnSelect: boolean = false for dialog triggers, true otherwise` |
@@ -76,8 +76,8 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 
 ## Patterns
 
-Put `[rubyDialogTrigger]="confirm"` on a menu item to keep the menu mounted while the dialog
-is open. Escape returns focus to the item. Press Escape again to return to the menu trigger.
+Put `[rubyDialogTrigger]="confirm"` on a menu item to keep the menu behind the scrim while the dialog
+is open. The menu ignores clicks until the dialog closes. Escape returns focus to the item. Press Escape again to return to the menu trigger.
 To close the menu first, open the dialog from a persistent trigger outside the menu.
 
 On short screens the menu shifts to fit. Long menus scroll to keep keyboard focus in view.
@@ -142,6 +142,9 @@ trigger does not reach it. The context menu reads the same variables. See
 [Restyling](../restyling.md).
 
 ## Gotchas
+
+- Set `#trigger="rubyMenuTrigger"` on the trigger. Call `trigger.show()` or `trigger.hide()` and
+  listen to `(rubyMenuTriggerOpenChange)` for changes.
 
 - `danger` and `rubyMenuLabel` are plain attributes. They are styling hooks, not inputs, so they take
   no binding.

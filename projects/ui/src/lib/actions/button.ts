@@ -8,6 +8,7 @@ import {
   ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
+  effect,
   inject,
   input,
   linkedSignal,
@@ -21,7 +22,7 @@ import { RubySpinner } from '../feedback/spinner';
 import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 import { cancelAnimations } from '../foundations/dom';
 
-export { buttonPaint } from './button-surface';
+export { buttonPaint, RubyButtonBody } from './button-surface';
 export type { RubyButtonSize, RubyButtonVariant } from './button-surface';
 
 /** Spinner size per button size: the icon size, so loading never changes the width. */
@@ -54,9 +55,10 @@ function swapLoading(host: HTMLElement, pending: boolean, duration: number): Ani
   ];
 }
 
-/** Inputs shared by RubyButton and RubyIconButton. */
+/** Shared native host for a button, an icon button or an app's own button. */
 @Directive({ host: LOADING_BUTTON_HOST })
-export abstract class RubyButtonBase extends RubyButtonSurface {
+abstract class RubyButtonHost extends RubyButtonSurface {
+  readonly el: HTMLButtonElement | HTMLAnchorElement = inject(ElementRef).nativeElement;
   /** primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap. */
   readonly variant = input<RubyButtonVariant>('secondary');
   /** `type` on a <button>; ignored on links. */
@@ -65,6 +67,26 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
   protected readonly faceVariant = () => this.variant();
   protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
+}
+
+/** Pair with a rubyButtonBody span in the host component's template. */
+@Directive({
+  selector: 'button[rubyButtonStyle], a[rubyButtonStyle]',
+  hostDirectives: [NgpButton, RubyShape],
+})
+export class RubyButtonStyle extends RubyButtonHost {
+  // Angular only lets a wrapper forward inputs declared on its immediate host directive.
+  readonly disabled = input(false, { transform: (value: unknown): boolean | 'soft' => value === 'soft' ? 'soft' : booleanAttribute(value) });
+
+  constructor() {
+    super();
+    effect(() => this.ngp.setDisabled(this.disabled()));
+  }
+}
+
+/** Inputs shared by RubyButton and RubyIconButton. */
+@Directive()
+export abstract class RubyButtonBase extends RubyButtonHost {
   /** The spinner mounts on the first `loading` and stays, so idle buttons carry no spinner. */
   protected readonly hasSpinner = linkedSignal<boolean, boolean>({
     source: () => this.ngp.pending(),
@@ -73,7 +95,7 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
 
   constructor() {
     super();
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host = this.el;
     const motion = inject(RubyMotion);
     let shown: boolean | undefined;
     let running: Animation[] | undefined;

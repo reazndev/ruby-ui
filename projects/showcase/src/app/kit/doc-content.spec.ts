@@ -28,17 +28,17 @@ describe('Copy for AI', () => {
     expect(text).toContain('<ruby-thread />');
   });
 
-  it('gives AI the runnable short example without the playground or abbreviated imports', () => {
+  it('copies the full files shown on screen when a short example also exists', () => {
     const text = copyText('Card', [], {
       html: '<ruby-card>Credits</ruby-card>',
       ts: 'import { RubyCardImports } from "@reazndev/ruby-ui";\nexport class Example {}',
       snippet: '// imports: [RubyCardImports]',
       full: { html: '<ruby-slider label="Width" />', ts: 'export class Playground {}' },
     });
-    expect(text).toContain('<ruby-card>Credits</ruby-card>');
-    expect(text).toContain('export class Example');
-    expect(text).not.toContain('ruby-slider');
-    expect(text).not.toContain('Playground');
+    expect(text).not.toContain('<ruby-card>Credits</ruby-card>');
+    expect(text).not.toContain('export class Example');
+    expect(text).toContain('ruby-slider');
+    expect(text).toContain('Playground');
     expect(text).not.toContain('// imports:');
   });
 

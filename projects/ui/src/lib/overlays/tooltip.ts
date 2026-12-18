@@ -8,6 +8,7 @@ import {
   effect,
   inject,
   input,
+  output,
   viewChild,
 } from '@angular/core';
 import {
@@ -18,7 +19,7 @@ import {
   provideTooltipConfig,
 } from 'ng-primitives/tooltip';
 import { RubyShape } from '../foundations/shape';
-import { floatConfig, floatMotion } from './float';
+import { floatConfig, floatMotion, watchFloatOpen } from './float';
 import { RubyFloatGlide } from './float-glide';
 import { RubyKbd } from '../fields/kbd';
 
@@ -43,6 +44,7 @@ const TOUCH_LINGER = 1500;
  */
 @Directive({
   selector: '[rubyTooltip]',
+  exportAs: 'rubyTooltip',
   providers: [
     floatConfig(provideTooltipConfig, ({ tooltip }) => ({ showDelay: 450, hideDelay: 60, cooldown: 450, ...tooltip, offset: 8 })),
   ],
@@ -53,6 +55,13 @@ const TOUCH_LINGER = 1500;
         'ngpTooltipTriggerPlacement: rubyTooltipPlacement',
         'ngpTooltipTriggerDisabled: rubyTooltipDisabled',
         'ngpTooltipTriggerShowDelay: rubyTooltipShowDelay',
+        'ngpTooltipTriggerHideDelay: rubyTooltipHideDelay',
+        'ngpTooltipTriggerOffset: rubyTooltipOffset',
+        'ngpTooltipTriggerAnchor: rubyTooltipAnchor',
+        'ngpTooltipTriggerContainer: rubyTooltipContainer',
+        'ngpTooltipTriggerShowOnOverflow: rubyTooltipShowOnOverflow',
+        'ngpTooltipTriggerFlip: rubyTooltipFlip',
+        'ngpTooltipTriggerShift: rubyTooltipShift',
       ],
     },
   ],
@@ -70,6 +79,7 @@ export class RubyTooltipTrigger {
   /** A second, quieter line under the label; switches to the rich form. */
   readonly description = input('', { alias: 'rubyTooltipDescription' });
 
+  readonly openChange = output<boolean>({ alias: 'rubyTooltipOpenChange' });
   private readonly state = injectTooltipTriggerState<RubyTooltipContent>();
   /** When the last touch lifted, to tell the mouse events a phone sends after a tap from a real pointer. */
   private touchEnd = -Infinity;
@@ -78,10 +88,19 @@ export class RubyTooltipTrigger {
   constructor() {
     const state = this.state;
     state().setTooltip(RubyTooltip);
+    watchFloatOpen(() => state().open(), this.openChange);
     effect(() =>
       state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }),
     );
     inject(DestroyRef).onDestroy(() => clearTimeout(this.lift));
+  }
+
+  show(): void {
+    this.state().show();
+  }
+
+  hide(): void {
+    this.state().hide(true);
   }
 
   // Touch has no hover: a long press shows the tooltip (after the usual delay) and it stays a moment

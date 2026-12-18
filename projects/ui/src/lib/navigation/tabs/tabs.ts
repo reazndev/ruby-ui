@@ -311,7 +311,6 @@ export class RubyTabs {
     const host = this.panels().nativeElement;
     const [, height] = layoutSize(host);
     const snap = snapshotSwap(host, old.el);
-    snap.ghost.removeAttribute('id');
     afterNextRender(
       {
         // ng-primitives switches data-active in its after-render effect. Measure after that switch.

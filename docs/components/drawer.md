@@ -57,7 +57,7 @@ import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
 | --- | --- | --- |
 | `side` | `bottom` (default), `right` | `bottom` attaches to the edge with a handle. `right` floats with a margin |
 | `snapPoints` | `[1]` (default), `[0.45, 1]`, `[0.3, 0.6, 1]` | Visible fractions of the panel, smallest first. `1` is fully open |
-| `label` | string | The accessible name. Required unless the content has a `rubyDialogTitle` |
+| `label` | string | The accessible name. Set this even if the drawer has a visible heading |
 
 - `[1]` is a plain sheet: drag down to close.
 - Each snap point is a fraction of the panel's height (bottom) or width (right), not pixels.
@@ -124,4 +124,5 @@ the trigger does not reach it. See [Restyling](../restyling.md).
 - A drag does not start while the content is scrolled down. Scroll first.
 - One finger drags. A second finger on the sheet is ignored until the first lets go.
 - Write snap points smallest first. The drawer snaps through them in the order given.
-- Give the sheet a name: either `label` or a `rubyDialogTitle` inside it.
+- Set `label` to the visible heading text. Use a plain heading inside a drawer.
+  `rubyDialogTitle` requires a `ruby-dialog` parent.

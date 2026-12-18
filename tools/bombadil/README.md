@@ -65,6 +65,10 @@ tab lets you start either scheduled check manually.
 | Weekly                                      | 8 hours                                                   | Every registered page across two parallel four-hour jobs     |
 
 Builds, trace decoding and comparisons add time. Each job rotates theme, viewport and speed.
+If the time limit expires before the first browser state, the runner retries once in a
+`retry/` subfolder with twice the time or 30 seconds, whichever is longer. A second timeout
+or an unreadable trace fails the job.
+
 A narrow viewport exercises layout. The context menu action dispatches a synthetic event.
 Neither covers a physical long press.
 

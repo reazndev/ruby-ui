@@ -102,6 +102,8 @@ readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-700', '--ruby-bright'
 
 ## Gotchas
 
+- For media on another origin, set `crossorigin="anonymous"` before `src` and allow your site in the server's `Access-Control-Allow-Origin` header. If the browser blocks pixel access, the original media stays visible.
+
 - The media must be a direct child of the host (`img`, `video` or `canvas`). A wrapper around it
   is not found and nothing is dithered.
 - The host needs a size. A figure with no height shows nothing.

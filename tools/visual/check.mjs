@@ -76,9 +76,10 @@ const MASK = '#ff00ff';
 
 // The clock controls demo timers, but lazy imports and scheduler.postTask use real time.
 // Give the browser time to finish those tasks while Angular advances through its frames.
-async function waitForRender(page, locator) {
-  const deadline = Date.now() + 10_000;
-  while (!(await locator.count())) {
+const RENDER_TIMEOUT_MS = 30_000;
+async function waitForRender(page, ready) {
+  const deadline = Date.now() + RENDER_TIMEOUT_MS;
+  while (!(await ready())) {
     if (Date.now() >= deadline) return false;
     await page.clock.runFor(50);
     await page.waitForTimeout(50);
@@ -88,7 +89,8 @@ async function waitForRender(page, locator) {
 
 /** Scrolls one example into view and marks it. Returns false when the page has no such example. */
 async function revealExample(page, key, keys) {
-  const found = await page.evaluate(([key, keys]) => {
+  // A route can show its first section before the requested section has mounted.
+  const findHost = () => page.evaluate(([key, keys]) => {
     const topLevel = (el) => !el.parentElement?.closest('sc-section, sc-versions');
     const sections = [...document.querySelectorAll('sc-section')];
     const titleOf = (s) => s.querySelector(':scope > header h2')?.textContent.trim();
@@ -105,10 +107,10 @@ async function revealExample(page, key, keys) {
     host.setAttribute('data-visual-host', '');
     return true;
   }, [key, keys]);
-  if (!found) return false;
+  if (!(await waitForRender(page, findHost))) return false;
   // Sections render lazily once they are near the viewport.
   const preview = page.locator('[data-visual-host] sc-doc-example .preview').first();
-  if (await waitForRender(page, preview)) return true;
+  if (await waitForRender(page, () => preview.count())) return true;
   await page.locator('[data-visual-host]').evaluateAll((hosts) => {
     for (const host of hosts) host.removeAttribute('data-visual-host');
   });
@@ -196,8 +198,9 @@ async function prepareRoute(page, route) {
   await page.clock.pauseAt(CLOCK_START);
   await page.goto(`http://127.0.0.1:${PORT}/${route}`, { waitUntil: 'networkidle' });
   await page.clock.runFor(BOOT_MS);
-  if (!(await waitForRender(page, page.locator('sc-section, sc-versions')))) {
-    throw Error('The route did not render any example sections within 10 seconds.');
+  const sections = page.locator('sc-section, sc-versions');
+  if (!(await waitForRender(page, () => sections.count()))) {
+    throw Error(`The route did not render any example sections within ${RENDER_TIMEOUT_MS / 1000} seconds.`);
   }
   // Load the code font before lazy examples measure overflow and set their edge fades.
   await page.evaluate(async () => {

@@ -54,10 +54,32 @@ The app picks the starting theme and speed in `provideRuby({ theme, motion })`. 
 or `dark` mode no longer follows the device, and a stored user pick still wins over it.
 `persist: false` neither reads nor writes the stored picks. See [configuration.md](../configuration.md).
 
+## Paint the saved theme before Angular starts
+
+When the app follows the device and remembers a user's choice, put this script in the head
+before the stylesheet. Give it a nonce or hash if your content security policy requires one.
+Skip the script if you set `persist: false`.
+
+```html
+<script>
+  try {
+    const theme = localStorage.getItem('ru-theme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>
+```
+
+If the first frame still flashes light in system dark mode, set
+`optimization.styles.inlineCritical` to `false` in the production build options in `angular.json`.
+The browser then waits for the full theme stylesheet, including the dark media query, before it paints.
+
 ## Patterns
 
 ```ts
-// Read or set the same state from your own code
+import { inject } from '@angular/core';
+import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
+
+// In your component
 readonly theme = inject(RubyTheme);
 readonly motion = inject(RubyMotion);
 

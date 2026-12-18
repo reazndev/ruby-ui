@@ -213,3 +213,48 @@ test('the stylesheet defaults stand without config, and a wrapper cannot pad nes
     await tab.close();
   }
 });
+
+for (const colorScheme of ['light', 'dark']) {
+  test(`one global stylesheet paints body and accepts :root overrides in ${colorScheme} mode`, async () => {
+    const tab = await browser.newPage({ colorScheme });
+    try {
+      await tab.goto(origin + '/plain');
+      const body = await tab.evaluate(() => {
+        const style = getComputedStyle(document.body);
+        const sample = document.createElement('div');
+        sample.style.color = 'var(--fg)';
+        sample.style.backgroundColor = 'var(--page)';
+        document.body.append(sample);
+        const expected = getComputedStyle(sample);
+        return {
+          font: style.fontFamily,
+          foreground: style.color === expected.color,
+          background: style.backgroundColor === expected.backgroundColor,
+        };
+      });
+      assert.match(body.font, /Figtree Round/);
+      assert.ok(body.foreground && body.background);
+      await tab.addStyleTag({ content: ':root { --ruby-700: #2458ba; }' });
+      assert.equal((await read(tab, 'html'))['--ruby-700'], '#2458ba');
+    } finally {
+      await tab.close();
+    }
+  });
+}
+
+test('forced colors keep a boundary around CSS-painted controls', async () => {
+  const tab = await browser.newPage({ forcedColors: 'active' });
+  try {
+    await tab.goto(origin + '/plain');
+    const face = await tab.evaluate(() => {
+      const span = document.createElement('span');
+      span.className = 'ruby-css-face';
+      document.body.append(span);
+      const before = getComputedStyle(span, '::before');
+      return [before.borderTopStyle, before.borderTopWidth];
+    });
+    assert.deepEqual(face, ['solid', '1px']);
+  } finally {
+    await tab.close();
+  }
+});

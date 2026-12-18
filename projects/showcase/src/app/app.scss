@@ -36,6 +36,11 @@ $bar-height: 56px;
   flex-wrap: wrap;
   gap: 8px;
 
+  .side-controls-space {
+    width: 100%;
+    height: calc(2 * var(--h-md) + 8px);
+  }
+
   .side-speed {
     --ruby-select-font-size: 13px;
     width: 100%;

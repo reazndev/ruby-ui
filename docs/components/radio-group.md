@@ -74,6 +74,11 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
 <ruby-radio value="never" disabled>Never</ruby-radio>
 ```
 
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
 ## Design advice
 
 - Put the default or most common option first, and preselect it when a sensible default exists.
@@ -83,6 +88,7 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
 
 ## Accessibility and motion
 
+- In forced colors the ring stays visible and the selected dot uses the system highlight color.
 - Arrow keys move focus and the pick. All four arrows work in both orientations; the cross arrows
   are mapped to the group's direction.
 - Give the group an `aria-label`, or wrap it in a fieldset with a legend.

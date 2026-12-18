@@ -45,20 +45,20 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   min-width: var(--rail-h);
   overflow: hidden;
   border-radius: var(--ruby-slider-radius, var(--r));
   --s-drop: drop-shadow(0 0 0 transparent);
   transition:
     width var(--t-move) var(--ease-spring),
-    left var(--t-move) var(--ease-spring);
+    inset-inline-start var(--t-move) var(--ease-spring);
 }
 // The range fill runs from --low to --high (percent), kept inside the track when its minimum
 // width would push it past the end.
 :host(.ruby-range-slider) .fill {
   --start: min(var(--low) * 1%, 100% - var(--rail-h));
-  left: var(--start);
+  inset-inline-start: var(--start);
   width: calc(var(--high) * 1% - var(--start));
 }
 @include interactions.hover {
@@ -72,7 +72,7 @@
   content: '';
   position: absolute;
   top: 50%;
-  right: var(--grip-inset);
+  inset-inline-end: var(--grip-inset);
   width: var(--grip-w);
   height: 12px;
   border-radius: var(--r);
@@ -81,8 +81,8 @@
   transition: scale var(--t-move) var(--ease-bounce);
 }
 :host(.ruby-range-slider) .fill::before {
-  right: auto;
-  left: var(--grip-inset);
+  inset-inline-end: auto;
+  inset-inline-start: var(--grip-inset);
 }
 .track:has(.thumb[data-press]) .fill::after,
 .track:has(.thumb[data-press]) .fill::before,
@@ -99,7 +99,8 @@
   z-index: 1;
   width: var(--rail-h);
   height: var(--rail-h);
-  translate: -50% -50%;
+  --center: -50%;
+  translate: var(--center) -50%;
   cursor: ew-resize;
   outline: none;
   transition: inset-inline-start var(--t-move) var(--ease-spring);
@@ -123,7 +124,7 @@
 .readout {
   position: absolute;
   top: 0;
-  left: var(--readout-x, var(--readout-inset));
+  inset-inline-start: var(--readout-x, var(--readout-inset));
   display: grid;
   align-items: center;
   height: var(--rail-h);
@@ -141,7 +142,7 @@
 .tip {
   position: absolute;
   bottom: calc(100% + var(--inset) + 8px);
-  left: 50%;
+  inset-inline-start: 50%;
   z-index: var(--z-tooltip);
   padding: 4px 8px;
   border-radius: min(var(--r), 8px);
@@ -152,7 +153,8 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  translate: -50% 4px;
+  --center: -50%;
+  translate: var(--center) 4px;
   scale: 0.85;
   transform-origin: 50% 100%;
   transition:
@@ -160,29 +162,33 @@
     translate var(--t-move) var(--ease-spring),
     scale var(--t-move) var(--ease-spring);
 }
+.thumb:dir(rtl),
+.tip:dir(rtl) {
+  --center: 50%;
+}
 .thumb .tip {
   --tip-shift: calc(var(--grip-inset) + var(--grip-w) / 2);
 }
 .thumb[data-end='minimum'] .tip {
-  left: calc(50% + var(--tip-shift));
+  inset-inline-start: calc(50% + var(--tip-shift));
 }
 .thumb[data-end='maximum'] .tip {
-  left: calc(50% - var(--tip-shift));
+  inset-inline-start: calc(50% - var(--tip-shift));
 }
 .both {
-  left: var(--both-x);
+  inset-inline-start: var(--both-x);
   transition:
     opacity var(--t-hover) var(--ease-out),
     translate var(--t-move) var(--ease-spring),
     scale var(--t-move) var(--ease-spring),
-    left var(--t-move) var(--ease-spring);
+    inset-inline-start var(--t-move) var(--ease-spring);
 }
 :host(:not([data-merged])) .thumb:is([data-hover], [data-press], [data-focus-visible]) .tip,
 :host(:not([data-merged])[data-dragging]) .thumb:focus .tip,
 :host([data-merged]) .track:has(.thumb:is([data-hover], [data-press], [data-focus-visible])) .both,
 :host([data-merged][data-dragging]) .both {
   opacity: 1;
-  translate: -50% 0;
+  translate: var(--center) 0;
   scale: 1;
 }
 

@@ -22,6 +22,13 @@ try {
   write('package.json', JSON.stringify({ name: 'ruby-consumer', private: true, dependencies }));
   run('npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund');
   const pkg = JSON.parse(read(path.join(app, 'node_modules/@reazndev/ruby-ui/package.json')));
+  assert.equal(pkg.version, JSON.parse(read('projects/ui/package.json')).version);
+  assert.equal(pkg.license, 'MIT');
+  assert.equal(read(path.join(app, 'node_modules/@reazndev/ruby-ui/LICENSE')), read('LICENSE'));
+  const install = `npm install ${pkg.name}@${pkg.version}`;
+  for (const file of ['README.md', 'projects/ui/README.md', 'projects/showcase/src/app/kit/doc-content.ts']) {
+    assert.ok(read(file).includes(install), `${file} must document ${install}`);
+  }
   assert.ok(pkg.peerDependencies['@angular/router']);
 
   const sample = (file) => read(file).split('```ts\n')[1].split('\n```')[0];

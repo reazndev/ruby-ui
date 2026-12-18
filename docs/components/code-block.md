@@ -114,6 +114,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
+- Unknown languages render as plain text. Highlighting also turns off for blocks over 65,536 characters or lines over 4,096 characters.
+
 - Indentation is normalised: the indent shared by every line is removed, and tabs become two spaces.
 - The copy button copies the dedented source, not the raw string you passed in.
 - Lines past `maxLines` are not in the page at all, so find in page cannot reach them until you

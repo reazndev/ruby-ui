@@ -88,6 +88,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
+- Unknown languages render as plain text. Highlighting also turns off for blocks over 65,536 characters or lines over 4,096 characters.
+
 - A value that does not start with the previous text is treated as a new answer: the reveal restarts from the first word.
 - `streaming` with empty `text` shows skeleton lines, not an empty element.
 - Text already there when the component appears shows at once, as the docs say; only words that arrive later reveal.

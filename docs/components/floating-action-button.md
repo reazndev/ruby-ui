@@ -11,7 +11,7 @@ related: [button, icon-button, dock]
 
 # Floating action button
 
-A ruby pill fixed to the bottom right of the viewport. Scroll a feed down and its label folds away
+A ruby pill fixed to the bottom corner of the viewport. Scroll a feed down and its label folds away
 into a round icon; scroll up and it unfolds.
 
 ## Use it when / not when
@@ -91,6 +91,8 @@ import { rubyPencil } from '@reazndev/ruby-ui/icons';
 
 | Variable | Changes | Default |
 |---|---|---|
+| `--ruby-floating-action-button-inset-bottom` | Gap below the button | 20px plus the bottom safe area |
+| `--ruby-floating-action-button-inset-inline` | Gap at the inline end | 20px plus the safe area on that side |
 | `--ruby-floating-action-button-height` | Height, and the width when tucked or icon only | 52px |
 | `--ruby-floating-action-button-padding` | Left and right padding | 18px |
 | `--ruby-floating-action-button-font-size` | Label size | 15px |
@@ -101,7 +103,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - `icon` is required. There is no variant input; the button is always primary.
-- Position comes from CSS: `position: fixed`, 20px from the right and bottom, above the content.
-  To move it, override `.ruby-fab` in CSS. The showcase's phone frame sets `position: absolute`.
+- The button sits at the bottom right in left-to-right layouts and the bottom left in RTL.
+  To clear a bottom bar, add a class such as `.compose { bottom: calc(96px + env(safe-area-inset-bottom)); }`.
 - `scrollTarget` must be the element that scrolls. If the feed is inside a container and you leave
   it `null`, the fold never reacts.

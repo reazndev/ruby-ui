@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, effect, untracked } from '@angular/core';
 import { NgpDescription, NgpError, NgpFormField, NgpLabel, injectErrorState, injectFormFieldState } from 'ng-primitives/form-field';
 import { RubyAnimateHeight } from '../effects/animate-height';
 
@@ -65,6 +65,17 @@ export class RubyDescription {}
 export class RubyError {
   private readonly error = injectErrorState();
   private readonly field = injectFormFieldState({ optional: true });
+
+  constructor() {
+    // NgpError registers every failing validator, even while its message is hidden.
+    effect(() => {
+      const field = this.field();
+      const id = this.error().id();
+      // A new failure can register its ID while shown() stays false.
+      const shown = this.error().hasError() && this.shown();
+      untracked(() => shown ? field?.addDescription(id) : field?.removeDescription(id));
+    });
+  }
 
   protected readonly shown = computed(() => {
     const field = this.field();

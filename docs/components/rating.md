@@ -24,8 +24,11 @@ previews a value, a click sets it.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyRating } from '@reazndev/ruby-ui/choice';
-// imports: [RubyRating]
+// imports: [RubyRating, ReactiveFormsModule]
+protected readonly effort = new FormControl(3, { nonNullable: true });
 protected readonly score = signal(3);
 ```
 
@@ -64,6 +67,15 @@ There are no variants. The scale is set with inputs:
 
 <!-- Count from state -->
 <ruby-rating [(value)]="score" [count]="count()" aria-label="Score" />
+```
+
+### Angular forms
+
+Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
+`@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+```html
+<ruby-rating name="effort" [(ngModel)]="score" aria-label="Effort" />
 ```
 
 ## Design advice

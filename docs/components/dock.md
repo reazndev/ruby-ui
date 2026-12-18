@@ -25,19 +25,24 @@ between them.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { rubyHouse, rubyMail, rubySettings } from '@reazndev/ruby-ui/icons';
 import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyDock]
 
-apps: RubyDockItem[] = [
+readonly apps = signal<RubyDockItem[]>([
   { id: 'home', label: 'Home', icon: rubyHouse },
   { id: 'mail', label: 'Mail', icon: rubyMail, running: true },
   { id: 'settings', label: 'Settings', icon: rubySettings },
-];
+]);
+
+launch(item: RubyDockItem) {
+  this.apps.update((apps) => apps.map((a) => (a.id === item.id ? { ...a, running: true } : a)));
+}
 ```
 
 ```html
-<ruby-dock [items]="apps" aria-label="Apps" (activate)="launch($event)" />
+<ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
 ```
 
 ## API
@@ -62,14 +67,9 @@ apps: RubyDockItem[] = [
 <ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
 
 <!-- Smaller icons and tighter spacing -->
-<ruby-dock [items]="apps" aria-label="Apps" style="--ruby-dock-size: 36px; --ruby-dock-gap: 4px" />
+<ruby-dock [items]="apps()" aria-label="Apps" style="--ruby-dock-size: 36px; --ruby-dock-gap: 4px" />
 ```
 
-```ts
-launch(item: RubyDockItem) {
-  this.apps.update((apps) => apps.map((a) => (a.id === item.id ? { ...a, running: true } : a)));
-}
-```
 
 ## Design advice
 

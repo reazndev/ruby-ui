@@ -250,8 +250,7 @@ export class AsciiEffect extends AsciiBase {
     const src = this.source();
     const failed = !!src && sourceFailed(src);
     this.surface.hide(failed);
-    // The media stays in the DOM for its size and alt text; it shows only when it failed.
-    if (src) src.style.opacity = failed ? '' : '0';
+    if (src && failed) src.style.opacity = '';
     if (!src || failed || !sourceReady(src)) return false;
     const { ramp, cell, color, trigger, pointer } = this.options;
     if (this.grid(f, cell, ramp)) {
@@ -261,7 +260,9 @@ export class AsciiEffect extends AsciiBase {
     const { cols, rows, density, painter } = this;
     const polled = sourcePolled(src);
     if (this.dirty || polled) {
+      src.style.opacity = '';
       this.rgba = this.sampler.sample(src, cols, rows, cols * painter.cellW, rows * painter.cellH);
+      src.style.opacity = '0';
       luminance(this.rgba, density);
       subjectCoverage(density, cols, rows);
       if (color === 'sampled') fitToPaper(this.rgba, this.paperIsLight);

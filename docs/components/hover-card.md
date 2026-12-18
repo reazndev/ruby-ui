@@ -46,7 +46,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyHoverCardTrigger]` (RubyHoverCardTrigger) | from primitive: rubyHoverCardTrigger, rubyHoverCardTriggerPlacement |
+| `[rubyHoverCardTrigger]` as rubyHoverCardTrigger (RubyHoverCardTrigger) | from primitive: rubyHoverCardTrigger, rubyHoverCardTriggerPlacement, rubyHoverCardTriggerOffset, rubyHoverCardTriggerAnchor, rubyHoverCardTriggerContainer, rubyHoverCardTriggerDisabled, rubyHoverCardTriggerShowDelay, rubyHoverCardTriggerHideDelay, rubyHoverCardTriggerFlip, rubyHoverCardTriggerShift<br>outputs from primitive: (rubyHoverCardTriggerOpenChange) |
 | `ruby-hover-card` (RubyHoverCard) | `arrow: boolean = true` |
 <!-- api:end -->
 
@@ -58,7 +58,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 | `rubyHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side the card opens on |
 
 - The card opens after 500ms and closes after 200ms. Change it app-wide with
-  `provideRuby({ overlays: { hoverCard: { showDelay, hideDelay } } })`. The trigger has no input for it.
+  `provideRuby({ overlays: { hoverCard: { showDelay, hideDelay } } })`. Set `rubyHoverCardTriggerShowDelay` or `rubyHoverCardTriggerHideDelay` on one trigger to override those defaults.
 
 ## Patterns
 
@@ -106,8 +106,10 @@ around the trigger does not reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
 
-- The delays are 500ms to open and 200ms to close, unless `provideRuby({ overlays: { hoverCard } })`
-  sets others. The trigger has no input for them.
+- Set `#trigger="rubyHoverCardTrigger"` on the trigger. Call `trigger.show()` or `trigger.hide()` and
+  listen to `(rubyHoverCardTriggerOpenChange)` for changes.
+
+- A card that has no room beside its trigger shifts into the viewport, including on a phone.
 - Moving from one trigger to the next within 300ms of leaving the first one opens the next card at
   once. The card glides over and its content swaps, as in a list of people.
 - Set `[rubyHoverCardTrigger]` on the element that is hovered, not on a wrapper around it.

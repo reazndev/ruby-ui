@@ -184,8 +184,6 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
       if (!body || !old || this.motion.instant()) return;
       const [, height] = layoutSize(body);
       const snap = snapshotSwap(body, old);
-      snap.ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-      snap.ghost.removeAttribute('id');
       afterNextRender(
         {
           write: () => {

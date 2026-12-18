@@ -94,6 +94,8 @@ readonly blocks = ' .·:░▒▓█';
 
 ## Gotchas
 
+- For media on another origin, set `crossorigin="anonymous"` before `src` and allow your site in the server's `Access-Control-Allow-Origin` header. If the browser blocks pixel access, the original media stays visible.
+
 - The media must be a direct child of the host. A wrapper around it is not found.
 - The host needs a size, like any pixel effect.
 - `pointer` needs a binding for `false` (`[pointer]="false"`); a bare `pointer` attribute is `true`.

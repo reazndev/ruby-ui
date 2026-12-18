@@ -94,7 +94,7 @@ export class RubySmoothCaret {
   private readonly input: HTMLInputElement = inject(ElementRef<HTMLInputElement>).nativeElement;
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(RubyMotion);
-  protected readonly on = () => !this.motion.instant();
+  protected readonly on = () => !this.motion.instant() && this.input.selectionStart != null;
 
   private caret: HTMLElement | null = null;
   private mirror: HTMLElement | null = null;

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, input, output, viewChild } from '@angular/core';
-import { RubyButton, RubyIconButton } from '../../actions';
+import { RubyButton, RubyIconButton } from '../../actions/button';
 import { RubyLayer, RubyShape } from '../../foundations/shape';
 import { RubyIcon, rubyCircleAlert, rubyX } from '../../icons';
 import { spinWhile } from '../spin';

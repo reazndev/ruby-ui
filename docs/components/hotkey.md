@@ -27,12 +27,16 @@ the page's while it is open.
 ## Quick start
 
 ```ts
+import { inject, signal } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyHotkeyImports, injectHotkey } from '@reazndev/ruby-ui/patterns';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyHotkeyImports, RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyHotkeyImports, RubyButtonImports]
-// in the component's constructor:
+// Add RubyKbd to imports for the shortcut list below.
+readonly searchOpen = signal(false);
+
 constructor() {
-  injectHotkey('mod+k', () => this.openSearch());
+  injectHotkey('mod+k', () => this.searchOpen.set(true));
 }
 ```
 
@@ -67,7 +71,7 @@ on Apple and `Ctrl+K` elsewhere.
 
 ```ts
 // Unbind by hand when the binding is not tied to the component's lifetime
-private readonly hotkeys = inject(RubyHotkeys);
+protected readonly hotkeys = inject(RubyHotkeys);
 private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: 'Copy link' });
 ```
 

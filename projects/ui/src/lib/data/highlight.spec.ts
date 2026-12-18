@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { highlightLines, RubyToken } from './highlight';
+import { parseAnswer } from '../ai/markdown';
+import { highlightLines, RubyCodeLang, RubyToken } from './highlight';
 
 const token = (text: string, kind: RubyToken['kind'] = '') => ({ text, kind });
 
@@ -43,4 +44,20 @@ describe('highlightLines', () => {
     ]]);
     expect(highlightLines('🦊 <script>\n', 'text')).toEqual([[token('🦊 <script>')], []]);
   });
+});
+
+it.each(['constructor', '__proto__', 'unknown'])('renders %s as plain text', (lang) => {
+  expect(parseAnswer(['```' + lang, '42', '```'].join('\n'))[0]).toMatchObject({ kind: 'code', lang: 'text' });
+  expect(highlightLines('42', lang as RubyCodeLang)).toEqual([[{ text: '42', kind: '' }]]);
+});
+
+it.each(['ts', 'scss', 'html', 'bash'] as const)('keeps oversized %s input intact without parsing it', (lang) => {
+  const line = 'a'.repeat(100000) + '()';
+  expect(highlightLines(line + '\n', lang)).toEqual([[{ text: line, kind: '' }], []]);
+});
+
+it.each([['ts', '/*a'], ['scss', '/*a'], ['html', '<!--a']] as const)('keeps an open %s comment across lines', (lang, opener) => {
+  const line = opener.repeat(800);
+  const lines = Array<string>(16).fill(line);
+  expect(highlightLines(lines.join('\n'), lang)).toEqual(lines.map((text) => [token(text, 'comment')]));
 });

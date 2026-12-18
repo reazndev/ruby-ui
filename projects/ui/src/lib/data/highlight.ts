@@ -19,7 +19,7 @@ type Rule = readonly [RegExp, RubyTokenKind];
 const words = (list: string) => new RegExp(`\\b(?:${list.split(' ').join('|')})\\b`);
 
 const STRING = /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/;
-const C_COMMENT = /\/\/.*|\/\*[\s\S]*?\*\//;
+const C_COMMENT = /\/\/.*|\/\*[\s\S]*?(?:\*\/|(?![\s\S]))/;
 
 const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
   ts: [
@@ -35,13 +35,13 @@ const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
     ],
     [/\b(?:0x[\da-fA-F]+|\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?n?)\b/, 'number'],
     [/\b[A-Z][\w$]*/, 'type'],
-    [/[A-Za-z_$][\w$]*(?=\s*\()/, 'fn'],
+    [/(?<![\w$])[A-Za-z_$][\w$]*(?=\s*\()/, 'fn'],
     [/[{}()[\];,.<>=!?:+\-*/&|]+/, 'punct'],
   ],
   html: [
-    [/<!--[\s\S]*?-->/, 'comment'],
+    [/<!--[\s\S]*?(?:-->|(?![\s\S]))/, 'comment'],
     [/<\/?[A-Za-z][\w:-]*|\/?>/, 'tag'],
-    [/[\w:@.[\]()*#-]+(?==)/, 'attr'],
+    [/(?<![\w:@.[\]()*#-])[\w:@.[\]()*#-]+(?==)/, 'attr'],
     [STRING, 'string'],
     [/\{\{|\}\}|@(?:if|for|else|switch|case)\b/, 'keyword'],
   ],
@@ -51,8 +51,8 @@ const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
     [/@[\w-]+/, 'keyword'],
     [/\$[\w-]+|--[\w-]+/, 'var'],
     [/#[\da-fA-F]{3,8}\b/, 'number'],
-    [/[\w-]+(?=:\s)/, 'prop'],
-    [/[\w-]+(?=\()/, 'fn'],
+    [/(?<![\w-])[\w-]+(?=:\s)/, 'prop'],
+    [/(?<![\w-])[\w-]+(?=\()/, 'fn'],
     [/-?(?:\d*\.)?\d+(?:px|em|rem|%|ms|s|deg|fr|vh|vw)?/, 'number'],
     [/[.&][\w-]+|::?[\w-]+/, 'tag'],
     [/[{}();:,]/, 'punct'],
@@ -69,7 +69,7 @@ const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
     [STRING, 'string'],
     [/\$\{?\w+\}?/, 'var'],
     [words('if then else elif fi for while do done case esac function export local in return'), 'keyword'],
-    [/(?<=^\s*|[|;&]\s*)[\w./-]+/, 'fn'],
+    [/(?=[\w./-])(?<=^\s*|[|;&]\s*)[\w./-]+/, 'fn'],
     [/(?<=\s)--?[\w-]+/, 'attr'],
     [/\b\d+\b/, 'number'],
     [/[|&;<>]+/, 'punct'],
@@ -91,7 +91,8 @@ function matcherFor(lang: Exclude<RubyCodeLang, 'text'>): RegExp {
 
 /** Splits code into tokens, scanning left to right; the first rule that matches wins. */
 function tokenize(code: string, lang: RubyCodeLang): RubyToken[] {
-  if (lang === 'text') return [{ text: code, kind: '' }];
+  // Bound work on generated files and on incomplete input while an answer streams.
+  if (lang === 'text' || !Object.hasOwn(RULES, lang) || code.length > 65536 || code.split('\n').some((line) => line.length > 4096)) return [{ text: code, kind: '' }];
   const matcher = matcherFor(lang);
   const rules = RULES[lang];
   const out: RubyToken[] = [];

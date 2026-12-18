@@ -44,7 +44,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 | Input | Use it for |
 |---|---|
 | `format` | Any `Intl.NumberFormatOptions`: currency, percent, compact, unit. Unset shows plain digits. |
-| `locale` | Defaults to the app's `LOCALE_ID`. Set it when one view shows another locale. |
+| `locale` | Defaults to the app's `LOCALE_ID`. The columns use the locale's digits. Set `format.numberingSystem` to override them. |
 | `direction` | Forces the roll: 1 up, -1 down, 0 jump with no roll. Unset follows the value. |
 | `max` | The largest value. Caps the leading digit so minutes (max 59) roll 5 to 0 in one step. |
 | `announce` | Polite screen reader announcement on each change. Default true. |
