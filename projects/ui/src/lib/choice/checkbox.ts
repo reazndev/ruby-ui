@@ -23,7 +23,11 @@ import { nameFromWrappingLabel } from './wrapping-label';
   providers: [provideCheckboxState(), provideValueAccessor(() => RubyCheckbox)],
   host: { class: 'ruby-checkbox' },
   template: `
-    <ruby-check-mark class="box" [checked]="checked()" [indeterminate]="indeterminate()" />
+    <ruby-check-mark
+      class="box"
+      [checked]="checked()"
+      [indeterminate]="indeterminate()"
+    />
     <span class="label"><ng-content /></span>
   `,
   styleUrl: './checkbox.scss',

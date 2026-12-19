@@ -9,9 +9,14 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL(`../../projects/ui/${path}`, import.meta.url), 'utf8');
 
 test('$speeds in _tokens.scss matches the RUBY_SPEEDS factors', () => {
-  const table = read('src/lib/foundations/motion/motion.ts').match(/RUBY_SPEEDS = \[([\s\S]*?)\] as const/)[1];
+  const table = read('src/lib/foundations/motion/motion.ts').match(
+    /RUBY_SPEEDS = \[([\s\S]*?)\] as const/,
+  )[1];
   const factors = [...table.matchAll(/factor: ([\d.]+)/g)].map(([, factor]) => Number(factor));
-  const speeds = read('styles/_tokens.scss').match(/\$speeds: \(([^)]*)\)/)[1].split(',').map(Number);
+  const speeds = read('styles/_tokens.scss')
+    .match(/\$speeds: \(([^)]*)\)/)[1]
+    .split(',')
+    .map(Number);
   assert.equal(factors.length, 4);
   assert.deepEqual(speeds, factors);
 });

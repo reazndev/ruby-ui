@@ -17,10 +17,16 @@ import { RubyShape } from '../foundations/shape/shape';
   selector: 'ruby-aspect-frame',
   imports: [RubyShapeClip],
   template: `
-    <div class="ruby-frame-media" rubyShapeClip><ng-content /></div>
+    <div
+      class="ruby-frame-media"
+      rubyShapeClip
+      ><ng-content
+    /></div>
     <ng-content select="[rubyFrameAction]" />
   `,
-  hostDirectives: [{ directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }],
+  hostDirectives: [
+    { directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] },
+  ],
   host: { class: 'ruby-aspect-frame', 'data-layer': '-1', '[style.aspect-ratio]': 'ratio()' },
   styles: `
     /* Public knob (docs/restyling.md): --ruby-aspect-frame-radius, read with today's value as the fallback. */
@@ -42,7 +48,12 @@ import { RubyShape } from '../foundations/shape/shape';
       object-fit: cover;
       border: 0;
     }
-    [rubyFrameAction] { position: absolute; top: 0; right: 0; z-index: var(--z-raised); }
+    [rubyFrameAction] {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: var(--z-raised);
+    }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

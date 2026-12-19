@@ -22,9 +22,21 @@ afterEach(() => {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-pagination [pageCount]="3" />
-    <ruby-chip class="default" removable>Design</ruby-chip>
-    <ruby-chip class="own" removable removeLabel="Weg">Design</ruby-chip>
-    <ruby-tag-input [value]="['design']" aria-label="Tags" />
+    <ruby-chip
+      class="default"
+      removable
+      >Design</ruby-chip
+    >
+    <ruby-chip
+      class="own"
+      removable
+      removeLabel="Weg"
+      >Design</ruby-chip
+    >
+    <ruby-tag-input
+      [value]="['design']"
+      aria-label="Tags"
+    />
   `,
 })
 class Host {}
@@ -46,7 +58,8 @@ function render<T>(type: new () => T): HTMLElement {
   return fixtureHost(fixture);
 }
 
-const label = (host: HTMLElement, selector: string) => host.querySelector(selector)?.getAttribute('aria-label');
+const label = (host: HTMLElement, selector: string) =>
+  host.querySelector(selector)?.getAttribute('aria-label');
 
 describe('Labels', () => {
   it('are English by default', () => {
@@ -60,7 +73,11 @@ describe('Labels', () => {
 
   describe('with provideRuby', () => {
     beforeEach(() =>
-      TestBed.configureTestingModule({ providers: [provideRuby({ labels: { previousPage: 'Vorherige Seite', remove: 'Entfernen' } })] }),
+      TestBed.configureTestingModule({
+        providers: [
+          provideRuby({ labels: { previousPage: 'Vorherige Seite', remove: 'Entfernen' } }),
+        ],
+      }),
     );
 
     it('replaces the given labels and keeps English for the rest', () => {

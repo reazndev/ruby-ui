@@ -57,12 +57,12 @@ Adding or removing that label restarts Bombadil with the new budget. Other label
 the current run alone. For a local release check, run
 `BOMBADIL_MAJOR_RELEASE=true bun run bombadil:changed`.
 
-| Run | Browser time | What it exercises |
-| --- | --- | --- |
-| Pull request | 3 minutes | Changed examples and pages first, then their consumers |
-| Pull request labeled `major-release` | 30 minutes | Changed targets first, then the rest of the registry |
-| Nightly at 01:17 UTC | 2 hours | Edits from the past 24 hours, then common interaction flows |
-| Sunday at 04:17 UTC | 8 hours | Every registered page across two parallel four-hour jobs |
+| Run                                  | Browser time | What it exercises                                           |
+| ------------------------------------ | ------------ | ----------------------------------------------------------- |
+| Pull request                         | 3 minutes    | Changed examples and pages first, then their consumers      |
+| Pull request labeled `major-release` | 30 minutes   | Changed targets first, then the rest of the registry        |
+| Nightly at 01:17 UTC                 | 2 hours      | Edits from the past 24 hours, then common interaction flows |
+| Sunday at 04:17 UTC                  | 8 hours      | Every registered page across two parallel four-hour jobs    |
 
 Both scheduled checks can also run manually from the Actions tab.
 

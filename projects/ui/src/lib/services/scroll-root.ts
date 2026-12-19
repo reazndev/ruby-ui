@@ -36,7 +36,8 @@ class RubyPanelViewportScroller implements ViewportScroller {
   }
 
   scrollToAnchor(anchor: string, options?: ScrollOptions): void {
-    const el = this.doc.getElementById(anchor) ?? Array.from(this.doc.getElementsByName(anchor)).at(0);
+    const el =
+      this.doc.getElementById(anchor) ?? Array.from(this.doc.getElementsByName(anchor)).at(0);
     if (!el) {
       return;
     }

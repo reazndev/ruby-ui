@@ -40,7 +40,8 @@ function streamSteps(text: string, set: (soFar: string) => void): PreviewStep[] 
 }
 
 const QUESTION = 'Where should the composer sit?';
-const ANSWER = 'Ground it on a **−1 tray** and raise the card one step, so send can sit in the notch.';
+const ANSWER =
+  'Ground it on a **−1 tray** and raise the card one step, so send can sit in the notch.';
 const THOUGHTS = 'Start with the layers, then the notch.';
 
 /** A question gets its answer: thinking, a tool call, then the reply streams in word by word. */
@@ -52,20 +53,34 @@ const THOUGHTS = 'Start with the layers, then the notch.';
     <ruby-thread class="fit">
       <ruby-message from="user">{{ question }}</ruby-message>
       <ruby-message [streaming]="streaming()">
-        <ruby-reasoning [running]="thinking()" [seconds]="2">
+        <ruby-reasoning
+          [running]="thinking()"
+          [seconds]="2"
+        >
           <ruby-streaming-text [text]="thoughts" />
         </ruby-reasoning>
-        <ruby-tool-call [status]="tool()">Read design.md <span rubyToolMeta>{{ tool() === 'running' ? '' : '0.9s' }}</span></ruby-tool-call>
-        <ruby-streaming-text [text]="answer()" [streaming]="streaming()" />
+        <ruby-tool-call [status]="tool()"
+          >Read design.md
+          <span rubyToolMeta>{{ tool() === 'running' ? '' : '0.9s' }}</span></ruby-tool-call
+        >
+        <ruby-streaming-text
+          [text]="answer()"
+          [streaming]="streaming()"
+        />
       </ruby-message>
     </ruby-thread>
   `,
   styles: [
     FIT,
     `
-    ruby-thread { width: min(100% - 40px, 460px); height: calc(100% - 28px); }
-    ruby-streaming-text { font-size: 14px; }
-  `,
+      ruby-thread {
+        width: min(100% - 40px, 460px);
+        height: calc(100% - 28px);
+      }
+      ruby-streaming-text {
+        font-size: 14px;
+      }
+    `,
   ],
 })
 export class ChatPreview {
@@ -118,17 +133,28 @@ const REPLY = 'Raise the user bubble one step; answers sit on the ground.';
       <ruby-message from="user">Which layer for messages?</ruby-message>
       <ruby-message class="shown">
         <ruby-streaming-text [text]="reply" />
-        <ruby-message-actions [look]="look()" [text]="reply" [rating]="rating()" />
+        <ruby-message-actions
+          [look]="look()"
+          [text]="reply"
+          [rating]="rating()"
+        />
       </ruby-message>
     </ruby-thread>
   `,
   styles: [
     FIT,
     `
-    ruby-thread { width: calc(100% - 28px); height: calc(100% - 28px); }
-    ruby-streaming-text { font-size: 14px; }
-    ruby-message.shown > ruby-message-actions { opacity: 1; }
-  `,
+      ruby-thread {
+        width: calc(100% - 28px);
+        height: calc(100% - 28px);
+      }
+      ruby-streaming-text {
+        font-size: 14px;
+      }
+      ruby-message.shown > ruby-message-actions {
+        opacity: 1;
+      }
+    `,
   ],
 })
 export class MessagePreview {
@@ -152,15 +178,20 @@ export class MessagePreview {
   }
 }
 
-const STREAM = 'New words come in from a soft blur, one by one. Words already on screen never move or re-render.';
+const STREAM =
+  'New words come in from a soft blur, one by one. Words already on screen never move or re-render.';
 
 /** An answer streams in: each new word arrives from a soft blur, the rest stay put. */
 @Component({
   selector: 'sc-streaming-preview',
   imports: [RubyStreamingText],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-streaming-text [text]="text()" [streaming]="streaming()" />`,
-  styles: ':host { width: min(100%, 250px); align-self: start; margin-top: 12px; } ruby-streaming-text { font-size: 14px; }',
+  template: `<ruby-streaming-text
+    [text]="text()"
+    [streaming]="streaming()"
+  />`,
+  styles:
+    ':host { width: min(100%, 250px); align-self: start; margin-top: 12px; } ruby-streaming-text { font-size: 14px; }',
 })
 export class StreamingPreview {
   protected readonly text = signal(STREAM);
@@ -198,18 +229,31 @@ const TOOLS = [
   imports: [RubyReasoning, RubyStreamingText, RubyToolCall],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-reasoning [running]="thinking()" [seconds]="4">
+    <ruby-reasoning
+      [running]="thinking()"
+      [seconds]="4"
+    >
       <ruby-streaming-text [text]="thoughts" />
     </ruby-reasoning>
     <div class="tools">
       @for (t of tools; track t.label; let i = $index) {
-        <ruby-tool-call [status]="statuses()[i]">{{ t.label }} <span rubyToolMeta>{{ statuses()[i] === 'running' ? '' : t.meta }}</span></ruby-tool-call>
+        <ruby-tool-call [status]="statuses()[i]"
+          >{{ t.label }}
+          <span rubyToolMeta>{{ statuses()[i] === 'running' ? '' : t.meta }}</span></ruby-tool-call
+        >
       }
     </div>
   `,
   styles: `
-    :host { display: grid; gap: 8px; width: min(100%, 250px); }
-    .tools { display: grid; gap: 2px; }
+    :host {
+      display: grid;
+      gap: 8px;
+      width: min(100%, 250px);
+    }
+    .tools {
+      display: grid;
+      gap: 2px;
+    }
   `,
 })
 export class ReasoningPreview {
@@ -250,7 +294,11 @@ const STARTERS = [
     { icon: rubyCode, label: 'Explain code', prompt: 'Explain what this function does.' },
   ],
   [
-    { icon: rubyPaperclip, label: 'Attachments', prompt: 'How should the composer handle attachments?' },
+    {
+      icon: rubyPaperclip,
+      label: 'Attachments',
+      prompt: 'How should the composer handle attachments?',
+    },
     { icon: rubyLayers, label: 'Layers', prompt: 'Which layer should a floating composer use?' },
     { icon: rubyFileText, label: 'Write docs', prompt: 'Draft the docs for the composer.' },
   ],
@@ -273,13 +321,19 @@ const STARTERS = [
     </ruby-thread>
   `,
   styles: `
-    :host { width: min(100%, 260px); }
-    ruby-suggestions { justify-content: center; }
+    :host {
+      width: min(100%, 260px);
+    }
+    ruby-suggestions {
+      justify-content: center;
+    }
   `,
 })
 export class SuggestionsPreview {
   private readonly key = signal(0);
-  protected readonly shown = computed(() => [{ key: this.key(), items: STARTERS[this.key() % STARTERS.length] }]);
+  protected readonly shown = computed(() => [
+    { key: this.key(), items: STARTERS[this.key() % STARTERS.length] },
+  ]);
 
   constructor() {
     previewLoop(STARTERS.map(() => () => this.key.update((k) => k + 1)));

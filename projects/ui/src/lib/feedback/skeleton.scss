@@ -13,17 +13,24 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
+    background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%)
+      no-repeat;
     opacity: 0.8;
-    animation: ruby-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
+    animation: ruby-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms)
+      infinite;
   }
 }
 .ruby-skeleton-sweep {
   border-radius: inherit;
 }
 @keyframes ruby-skeleton-sweep {
-  0% { translate: -100% 0; }
-  75%, 100% { translate: 100% 0; }
+  0% {
+    translate: -100% 0;
+  }
+  75%,
+  100% {
+    translate: 100% 0;
+  }
 }
 
 // A block placed by hand.
@@ -50,7 +57,9 @@
     height: 40px;
     border-radius: 50%;
   }
-  &[data-still] > .ruby-skeleton-sweep { display: none; }
+  &[data-still] > .ruby-skeleton-sweep {
+    display: none;
+  }
 }
 
 // Initial mount delay: hides placeholder sample data before bones appear, so fake text never flashes
@@ -74,7 +83,24 @@
   pointer-events: none;
   user-select: none;
   @include clear-text;
-  & :is(img, video, canvas, iframe, ruby-icon, ruby-avatar, ruby-status-dot, button, input, textarea, select, progress, meter, svg:not(.ruby-shape, .ruby-shape-ring), [rubybone]):not([rubyskeletonskip], [rubyskeletonskip] *) {
+  &
+    :is(
+      img,
+      video,
+      canvas,
+      iframe,
+      ruby-icon,
+      ruby-avatar,
+      ruby-status-dot,
+      button,
+      input,
+      textarea,
+      select,
+      progress,
+      meter,
+      svg:not(.ruby-shape, .ruby-shape-ring),
+      [rubybone]
+    ):not([rubyskeletonskip], [rubyskeletonskip] *) {
     visibility: hidden !important;
   }
   & [rubyskeletonskip],

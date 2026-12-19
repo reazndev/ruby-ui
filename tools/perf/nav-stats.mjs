@@ -1,6 +1,8 @@
 /** Nearest-rank p90. Failed attempts rank last rather than disappearing from a tail. */
 export function summarize(samples) {
-  if (!samples.length) {throw new Error('No navigation samples');}
+  if (!samples.length) {
+    throw new Error('No navigation samples');
+  }
   const valid = samples.filter((sample) => Number.isFinite(sample.paint) && !sample.error);
   const times = valid.map((sample) => sample.paint).sort((a, b) => a - b);
   const n = samples.length;

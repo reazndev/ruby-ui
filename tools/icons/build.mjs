@@ -24,11 +24,19 @@ import {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const [lucideDir, hugeDir] = process.argv.slice(2);
-if (!lucideDir || !hugeDir || !fs.existsSync(path.join(lucideDir, 'icons')) || !fs.existsSync(path.join(hugeDir, 'dist/esm'))) {
-  console.error('Usage: node tools/icons/build.mjs <unpacked lucide-static dir> <unpacked @hugeicons/core-free-icons dir>');
+if (
+  !lucideDir ||
+  !hugeDir ||
+  !fs.existsSync(path.join(lucideDir, 'icons')) ||
+  !fs.existsSync(path.join(hugeDir, 'dist/esm'))
+) {
+  console.error(
+    'Usage: node tools/icons/build.mjs <unpacked lucide-static dir> <unpacked @hugeicons/core-free-icons dir>',
+  );
   process.exit(1);
 }
-const version = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).version;
+const version = (dir) =>
+  JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).version;
 const versions = { lucide: version(lucideDir), hugeicons: version(hugeDir) };
 
 // ---------------------------------------------------------------------------------------------
@@ -60,7 +68,9 @@ function orient(input, closed) {
     const key = (p) => p[0] + p[1] + p[1] * 1e-3;
     return key(segs.at(-1)[3]) < key(segs[0][0]) ? reverse(segs) : segs;
   }
-  if (signedArea(anchors(segs)) < 0) {segs = reverse(segs);}
+  if (signedArea(anchors(segs)) < 0) {
+    segs = reverse(segs);
+  }
   const c = centroid(anchors(segs).slice(1));
   const fromTop = (p) => {
     const a = Math.atan2(p[1] - c[1], p[0] - c[0]) + Math.PI / 2;
@@ -103,7 +113,9 @@ function dropDotFills(subpaths) {
     return s.closed && x1 - x0 <= 3 && y1 - y0 <= 3;
   });
   return subpaths.filter((s) => {
-    if (s.closed) {return true;}
+    if (s.closed) {
+      return true;
+    }
     const [x0, y0, x1, y1] = bounds(s.segs);
     return !rings.some((r) => {
       const [a0, b0, a1, b1] = bounds(r.segs);
@@ -115,7 +127,9 @@ function dropDotFills(subpaths) {
 /** Packed stroke data for an SVG, or the reason it does not fit the format. */
 function draw(svg) {
   const subpaths = dropDotFills(svgToSubpaths(svg));
-  if (subpaths.length > RUBY_ICON_STROKES) {return { skip: `${subpaths.length} strokes` };}
+  if (subpaths.length > RUBY_ICON_STROKES) {
+    return { skip: `${subpaths.length} strokes` };
+  }
   const strokes = order(
     subpaths.map((s) => {
       const segs = resample(s.segs, RUBY_ICON_SEGMENTS);
@@ -140,13 +154,18 @@ function readLucide() {
   for (const file of fs.readdirSync(path.join(lucideDir, 'icons'))) {
     const n = file.slice(0, -4);
     const c = !aliases.has(n) && canonical.get(body(n));
-    if (c) {aliases.get(c).push(n);}
+    if (c) {
+      aliases.get(c).push(n);
+    }
   }
   const icons = new Map();
   for (const name of names) {
     const d = draw(svg(name));
-    if (d.skip) {skipped.lucide.push(`${name} (${d.skip})`);}
-    else {icons.set(name, { ref: name, data: d.data, aliases: aliases.get(name) });}
+    if (d.skip) {
+      skipped.lucide.push(`${name} (${d.skip})`);
+    } else {
+      icons.set(name, { ref: name, data: d.data, aliases: aliases.get(name) });
+    }
   }
   return icons;
 }
@@ -172,7 +191,9 @@ function readHugeicons() {
   const byBase = new Map();
   for (const file of fs.readdirSync(dir).filter((f) => /Icon\.js$/.test(f))) {
     const src = fs.readFileSync(path.join(dir, file), 'utf8').match(/= (\[[\s\S]*\]);\n/);
-    if (!src) {continue;}
+    if (!src) {
+      continue;
+    }
     const name = kebab(file.replace(/Icon\.js$/, ''));
     const nodes = Function(`return ${src[1]}`)();
     if (nodes.some(([, a]) => a.fill && a.fill !== 'none')) {
@@ -181,7 +202,13 @@ function readHugeicons() {
     }
     const attr = (k, v) => `${kebab(k)}="${v}"`;
     const svg = nodes
-      .map(([tag, a]) => `<${tag} ${Object.entries(a).filter(([k]) => k !== 'key').map(([k, v]) => attr(k, v)).join(' ')}/>`)
+      .map(
+        ([tag, a]) =>
+          `<${tag} ${Object.entries(a)
+            .filter(([k]) => k !== 'key')
+            .map(([k, v]) => attr(k, v))
+            .join(' ')}/>`,
+      )
       .join('');
     const d = draw(svg);
     if (d.skip) {
@@ -189,10 +216,14 @@ function readHugeicons() {
       continue;
     }
     const { base, n } = variantOf(name);
-    if (!byBase.has(base)) {byBase.set(base, []);}
+    if (!byBase.has(base)) {
+      byBase.set(base, []);
+    }
     byBase.get(base).push({ base, ref: name, data: d.data, n });
   }
-  for (const variants of byBase.values()) {variants.sort((a, b) => a.n - b.n);}
+  for (const variants of byBase.values()) {
+    variants.sort((a, b) => a.n - b.n);
+  }
   return byBase;
 }
 
@@ -254,21 +285,29 @@ const hugeByCompact = new Map([...huge].map(([base, variants]) => [compact(base)
  */
 function candidates(name, icon) {
   const manual = pairs.get(name);
-  if (manual === '-') {return undefined;}
+  if (manual === '-') {
+    return undefined;
+  }
   if (manual) {
     const exact = hugeByRef.get(manual);
     const found = exact ? [exact] : huge.get(manual);
-    if (!found) {throw new Error(`pairs.txt: Hugeicons has no usable icon ${manual} (for ${name})`);}
+    if (!found) {
+      throw new Error(`pairs.txt: Hugeicons has no usable icon ${manual} (for ${name})`);
+    }
     return found;
   }
   for (const n of [name, ...icon.aliases]) {
     const found = hugeByCompact.get(compact(n));
-    if (found) {return found;}
+    if (found) {
+      return found;
+    }
   }
   for (const n of [name, ...icon.aliases]) {
     const { base, n: num } = variantOf(n);
     const found = num && hugeByCompact.get(compact(base));
-    if (found) {return found;}
+    if (found) {
+      return found;
+    }
   }
   return undefined;
 }
@@ -279,7 +318,9 @@ const used = new Set();
 for (const [name, icon] of lucide) {
   const found = candidates(name, icon);
   const h = found && pick(found, icon.data);
-  if (h) {used.add(h.base);}
+  if (h) {
+    used.add(h.base);
+  }
   concepts.set(name, { name, lucide: icon, hugeicons: h });
 }
 // Lucide's names and aliases (ellipsis is also more-horizontal) belong to Lucide's concepts.
@@ -287,14 +328,19 @@ const lucideNames = new Set([...lucide].flatMap(([n, i]) => [n, ...i.aliases]).m
 for (const [base, variants] of huge) {
   // A Hugeicons icon named like a Lucide one or its alias is another drawing of that concept,
   // which already has its Hugeicons drawing: one per set.
-  if (used.has(base) || lucideNames.has(compact(base))) {continue;}
+  if (used.has(base) || lucideNames.has(compact(base))) {
+    continue;
+  }
   // A Hugeicons-only concept takes its base name, unless Lucide already uses it for another icon.
   const name = concepts.has(base) ? `${base}-hugeicons` : base;
   concepts.set(name, { name, hugeicons: pick(variants) });
 }
 
-for (const [l] of pairs)
-  {if (!lucide.has(l)) {throw new Error(`pairs.txt: Lucide has no usable icon ${l}`);}}
+for (const [l] of pairs) {
+  if (!lucide.has(l)) {
+    throw new Error(`pairs.txt: Lucide has no usable icon ${l}`);
+  }
+}
 
 // ---------------------------------------------------------------------------------------------
 // Output: one file per icon (with its aliases). Bundlers split chunks by file, so this keeps an
@@ -318,8 +364,12 @@ fs.rmSync(setDir, { recursive: true, force: true });
 fs.mkdirSync(setDir);
 for (const c of sorted) {
   const parts = [`name: '${c.name}'`];
-  if (c.lucide) {parts.push(`lucide: ${drawing('lucide', c.lucide)}`);}
-  if (c.hugeicons) {parts.push(`hugeicons: ${drawing('hugeicons', c.hugeicons)}`);}
+  if (c.lucide) {
+    parts.push(`lucide: ${drawing('lucide', c.lucide)}`);
+  }
+  if (c.hugeicons) {
+    parts.push(`hugeicons: ${drawing('hugeicons', c.hugeicons)}`);
+  }
   fs.writeFileSync(
     path.join(setDir, `${c.name}.ts`),
     [
@@ -342,7 +392,12 @@ const summary = [
 ];
 fs.writeFileSync(
   path.join(lib, 'icons.ts'),
-  [...summary, ...sorted.map((c) => `export * from './set/${c.name}';`), `export { RUBY_ICONS } from './all';`, ''].join('\n'),
+  [
+    ...summary,
+    ...sorted.map((c) => `export * from './set/${c.name}';`),
+    `export { RUBY_ICONS } from './all';`,
+    '',
+  ].join('\n'),
 );
 const ids = sorted.map((c) => exportName(c.name));
 fs.writeFileSync(
@@ -366,7 +421,9 @@ fs.writeFileSync(
 const json = sorted.map((c) => ({
   name: c.name,
   ...(c.lucide && { lucide: { source: 'lucide', ref: c.lucide.ref, data: c.lucide.data } }),
-  ...(c.hugeicons && { hugeicons: { source: 'hugeicons', ref: c.hugeicons.ref, data: c.hugeicons.data } }),
+  ...(c.hugeicons && {
+    hugeicons: { source: 'hugeicons', ref: c.hugeicons.ref, data: c.hugeicons.data },
+  }),
 }));
 fs.writeFileSync(path.join(root, 'projects/showcase/public/icons.json'), JSON.stringify(json));
 

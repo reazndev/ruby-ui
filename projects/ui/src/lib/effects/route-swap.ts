@@ -5,11 +5,17 @@ import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlurFilter } from '../foundations/motion/effects';
 
 function detachedHost(handle: DetachedRouteHandle): unknown {
-  if (!('componentRef' in handle)) {return undefined;}
+  if (!('componentRef' in handle)) {
+    return undefined;
+  }
   const ref = handle.componentRef;
-  if (ref === null || typeof ref !== 'object' || !('location' in ref)) {return undefined;}
+  if (ref === null || typeof ref !== 'object' || !('location' in ref)) {
+    return undefined;
+  }
   const location = ref.location;
-  if (typeof location !== 'object' || location === null || !('nativeElement' in location)) {return undefined;}
+  if (typeof location !== 'object' || location === null || !('nativeElement' in location)) {
+    return undefined;
+  }
   return location.nativeElement;
 }
 
@@ -40,10 +46,13 @@ function outletAt(doc: Document, depth: number): Element | null {
   let outlet: Element | undefined;
   for (let k = 1; k <= depth; k++) {
     outlet = [...scope.querySelectorAll('router-outlet')].find(
-      (o) => (o.getAttribute('name') ?? PRIMARY_OUTLET) === PRIMARY_OUTLET && !o.closest(`[${LEAVING}]`),
+      (o) =>
+        (o.getAttribute('name') ?? PRIMARY_OUTLET) === PRIMARY_OUTLET && !o.closest(`[${LEAVING}]`),
     );
     const host = outlet?.nextElementSibling;
-    if (!host) {return null;}
+    if (!host) {
+      return null;
+    }
     scope = host;
   }
   return outlet ?? null;
@@ -60,19 +69,21 @@ const axisPair = (axis: 'x' | 'y', px: number) => (axis === 'x' ? `${px}px 0px` 
  * over, `play` once the new page is in, and `finish` when the motion ends or a newer swap starts.
  */
 export class RouteSwap {
-
   /** Finds the page that renders at `depth` and measures its box, or null when it can't be shown leaving. */
   static measure(doc: Document, depth: number, look: RouteSwapLook): RouteSwap | null {
     const outlet = outletAt(doc, depth);
     const host = outlet?.nextElementSibling;
     // Angular keeps a comment after the outlet's views; the old page goes right after it.
     const anchor = host?.nextSibling;
-    if (!outlet || !(host instanceof HTMLElement) || !(anchor instanceof Comment)) {return null;}
+    if (!outlet || !(host instanceof HTMLElement) || !(anchor instanceof Comment)) {
+      return null;
+    }
     // A zero-size marker at the containing block's origin: the old page is placed relative to it,
     // and it shows how far the page scrolls under the old page while it leaves.
     const probe = doc.createElement('span');
     probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none';
+    probe.style.cssText =
+      'position:absolute;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none';
     anchor.after(probe);
     const r = host.getBoundingClientRect();
     const p = probe.getBoundingClientRect();
@@ -130,17 +141,33 @@ export class RouteSwap {
 
   /** The new page is in: run the leave and arrive motion. */
   play(): void {
-    if (this.done || this.animations.length > 0) {return;}
-    if (!this.handle) { this.finish(); return;}
+    if (this.done || this.animations.length > 0) {
+      return;
+    }
+    if (!this.handle) {
+      this.finish();
+      return;
+    }
     const arriving = this.outlet.nextElementSibling;
-    this.arriving = arriving instanceof HTMLElement && arriving !== this.host ? arriving : undefined;
+    this.arriving =
+      arriving instanceof HTMLElement && arriving !== this.host ? arriving : undefined;
 
     const { slide, move, morph } = this.look;
     if (slide) {
       const ease = RUBY_EASE.io;
-      this.leave({ opacity: 0, translate: axisPair(slide.axis, -slide.shift * slide.sign) }, move * 0.75, ease);
-      this.arrive({ opacity: 0, translate: axisPair(slide.axis, slide.shift * slide.sign) }, move, ease);
-      if (slide.sign !== 0) {this.smear(slide.axis, move);}
+      this.leave(
+        { opacity: 0, translate: axisPair(slide.axis, -slide.shift * slide.sign) },
+        move * 0.75,
+        ease,
+      );
+      this.arrive(
+        { opacity: 0, translate: axisPair(slide.axis, slide.shift * slide.sign) },
+        move,
+        ease,
+      );
+      if (slide.sign !== 0) {
+        this.smear(slide.axis, move);
+      }
     } else {
       this.leave({ opacity: 0 }, morph * 0.4, RUBY_EASE.out);
       this.arrive({ opacity: 0 }, move, RUBY_EASE.out);
@@ -156,18 +183,25 @@ export class RouteSwap {
 
   /** Ends the swap now: the new page stays, the old one goes back to the router's strategy. */
   finish(): void {
-    if (this.done) {return;}
+    if (this.done) {
+      return;
+    }
     this.done = true;
     cancelAnimations(this.animations);
     this.unblur();
     this.probe.remove();
-    if (!this.handle) {return;}
+    if (!this.handle) {
+      return;
+    }
     const el = this.host;
     el.remove();
     el.inert = false;
     el.removeAttribute(LEAVING);
-    if (this.style === null) {el.removeAttribute('style');}
-    else {el.style.cssText = this.style;}
+    if (this.style === null) {
+      el.removeAttribute('style');
+    } else {
+      el.style.cssText = this.style;
+    }
     this.release?.();
   }
 
@@ -176,24 +210,36 @@ export class RouteSwap {
   }
 
   private arrive(from: Keyframe, duration: number, easing: string): void {
-    if (this.arriving) {this.animations.push(this.arriving.animate([{ ...from, offset: 0 }], { duration, easing, fill: 'backwards' }));}
+    if (this.arriving) {
+      this.animations.push(
+        this.arriving.animate([{ ...from, offset: 0 }], { duration, easing, fill: 'backwards' }),
+      );
+    }
   }
 
   /** Motion rule 3: both pages smear along the axis of travel, peaking mid-way. */
   private smear(axis: 'x' | 'y', duration: number): void {
     const blur = motionBlurFilter(this.doc, duration, 1.2, axis, () => this.unblur());
-    if ((blur === null || blur === '')) {return;}
+    if (blur === null || blur === '') {
+      return;
+    }
     this.host.style.filter = blur;
-    if (this.arriving) {this.arriving.style.filter = blur;}
+    if (this.arriving) {
+      this.arriving.style.filter = blur;
+    }
     // Read back: the browser stores the url quoted, and cleanup compares against that.
     this.blur = this.host.style.filter;
   }
 
   private unblur(): void {
     for (const el of [this.host, this.arriving]) {
-      if ((this.blur === undefined || this.blur === '') || el?.style.filter !== this.blur) {continue;}
+      if (this.blur === undefined || this.blur === '' || el?.style.filter !== this.blur) {
+        continue;
+      }
       el.style.filter = '';
-      if ((el.getAttribute('style') ?? '') === '') {el.removeAttribute('style');}
+      if ((el.getAttribute('style') ?? '') === '') {
+        el.removeAttribute('style');
+      }
     }
     this.blur = undefined;
   }
@@ -202,7 +248,9 @@ export class RouteSwap {
   private follow(): void {
     const view = this.doc.defaultView;
     const step = () => {
-      if (this.done) {return;}
+      if (this.done) {
+        return;
+      }
       const p = this.probe.getBoundingClientRect();
       this.host.style.top = `${this.box.top - (p.top - this.origin.top)}px`;
       this.host.style.left = `${this.box.left - (p.left - this.origin.left)}px`;

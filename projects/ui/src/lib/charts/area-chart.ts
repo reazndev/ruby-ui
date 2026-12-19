@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  ViewEncapsulation,
+} from '@angular/core';
 
 import { chartColor, RubyCartesianChart, RubyChartBase } from './chart';
 import { RubyChartFrame } from './frame';
@@ -23,14 +29,19 @@ let uid = 0;
   host: { class: 'ruby-chart', '[attr.data-mini]': 'mini() || null' },
   template: `
     <ruby-chart-frame [rubySkeleton]="bones()">
-      <svg:g rubyChartMarks class="ruby-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
+      <svg:g
+        rubyChartMarks
+        class="ruby-chart-marks"
+        [attr.clip-path]="'url(#' + id + '-clip)'"
+      >
         <svg:defs>
           <svg:clipPath [attr.id]="id + '-clip'">
             <svg:rect
               [attr.x]="drawIn().x"
               y="0"
               [attr.width]="drawIn().w"
-              [attr.height]="drawIn().h" />
+              [attr.height]="drawIn().h"
+            />
           </svg:clipPath>
           @for (s of bands(); track $index) {
             <svg:linearGradient
@@ -38,9 +49,18 @@ let uid = 0;
               x1="0"
               y1="0"
               x2="0"
-              y2="1">
-              <svg:stop offset="0" [style.stop-color]="s.color" stop-opacity="0.22" />
-              <svg:stop offset="1" [style.stop-color]="s.color" stop-opacity="0.02" />
+              y2="1"
+            >
+              <svg:stop
+                offset="0"
+                [style.stop-color]="s.color"
+                stop-opacity="0.22"
+              />
+              <svg:stop
+                offset="1"
+                [style.stop-color]="s.color"
+                stop-opacity="0.02"
+              />
             </svg:linearGradient>
           }
         </svg:defs>
@@ -49,14 +69,16 @@ let uid = 0;
             class="ruby-chart-band-fill"
             [attr.d]="s.area"
             [attr.fill]="'url(#' + id + '-fill-' + s.slot + ')'"
-            [style.opacity]="s.alpha" />
+            [style.opacity]="s.alpha"
+          />
         }
         @for (s of bands(); track $index) {
           <svg:path
             class="ruby-chart-line"
             [attr.d]="s.line"
             [style.--c]="s.color"
-            [style.opacity]="s.alpha" />
+            [style.opacity]="s.alpha"
+          />
         }
       </svg:g>
       <ng-content />

@@ -18,7 +18,15 @@ $neutrals-dark: () !default;
       --g0-top: #{$color};
       --g0-bot: #{$color};
     } @else if $step == well or $step == deep or $step == raised or $step == raised-deep {
-      $prefix: map.get((well: 'ground-', deep: 'deep-', raised: 'raised-', raised-deep: 'raised-deep-'), $step);
+      $prefix: map.get(
+        (
+          well: 'ground-',
+          deep: 'deep-',
+          raised: 'raised-',
+          raised-deep: 'raised-deep-',
+        ),
+        $step
+      );
       --#{$prefix}n1-top: #{$color};
       --#{$prefix}n1-bot: #{$color};
       --#{$prefix}l-n1-bg: #{$color};
@@ -67,8 +75,14 @@ $contrast-dark: (
 // Ruby marks, icons and text on neutral surfaces (checks, radio dots, active labels). The brand
 // ruby is too dark on the dark layers, so dark lifts the bright ruby: 4.9:1 on the ground,
 // 4.6:1 on +1 and 4.3:1 on +2.
-$accent-fg-light: ('accent-fg': 'var(--ruby-accent-fg)', 'ruby-accent-fg': 'var(--ruby-700)');
-$accent-fg-dark: ('accent-fg': 'var(--ruby-accent-fg)', 'ruby-accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)');
+$accent-fg-light: (
+  'accent-fg': 'var(--ruby-accent-fg)',
+  'ruby-accent-fg': 'var(--ruby-700)',
+);
+$accent-fg-dark: (
+  'accent-fg': 'var(--ruby-accent-fg)',
+  'ruby-accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)',
+);
 
 // Selected rows and pressed toggles: a neutral tint of --fg, one step above --hover-fill, so ruby
 // stays for the primary action and the controls. `-hot` is the selected row under the pointer.
@@ -99,10 +113,22 @@ $scrim-dark: (
 // The solid step is the one that keeps the -on text at 4.5:1: white needs the -800 step on red and
 // blue (5.6:1), the dark -on text reads fine on the brighter -700 green and amber.
 $status: (
-  'success': ('green', 700),
-  'warning': ('amber', 700),
-  'info': ('blue', 800),
-  'danger': ('red', 800),
+  'success': (
+    'green',
+    700,
+  ),
+  'warning': (
+    'amber',
+    700,
+  ),
+  'info': (
+    'blue',
+    800,
+  ),
+  'danger': (
+    'red',
+    800,
+  ),
 );
 
 // Status parts are mixed toward the gray of the same step, so dots, tints, icons and error text
@@ -174,7 +200,8 @@ $hover-dark: (
   @media (prefers-contrast: more) {
     @include strong-edges;
   }
-  &[data-ruby-contrast], :root[data-ruby-contrast] & {
+  &[data-ruby-contrast],
+  :root[data-ruby-contrast] & {
     @include strong-edges;
   }
 }

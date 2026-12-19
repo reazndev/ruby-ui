@@ -1,7 +1,5 @@
 {
-  "plugins": [
-    "typescript"
-  ],
+  "plugins": ["typescript"],
   "categories": {
     "correctness": "off"
   },
@@ -137,16 +135,12 @@
     "typescript/no-empty-function": [
       "error",
       {
-        "allow": [
-          "arrowFunctions"
-        ]
+        "allow": ["arrowFunctions"]
       }
     ],
     "typescript/no-inferrable-types": "error",
     "typescript/prefer-for-of": "error",
     "typescript/prefer-function-type": "error"
   },
-  "ignorePatterns": [
-    "projects/ui/src/lib/icons/set/**"
-  ]
+  "ignorePatterns": ["projects/ui/src/lib/icons/set/**"]
 }

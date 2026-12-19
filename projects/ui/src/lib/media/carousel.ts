@@ -43,7 +43,11 @@ export type RubyCarouselLook = 'peek' | 'deck';
 /** One slide. Put it directly inside `ruby-carousel`. */
 @Directive({
   selector: '[rubySlide]',
-  host: { class: 'ruby-slide', '[attr.role]': "action ? null : 'group'", '[attr.aria-roledescription]': "action ? null : 'slide'" },
+  host: {
+    class: 'ruby-slide',
+    '[attr.role]': "action ? null : 'group'",
+    '[attr.aria-roledescription]': "action ? null : 'slide'",
+  },
 })
 export class RubySlide {
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -71,7 +75,10 @@ export interface CarouselEngine {
   destroy(): void;
 }
 
-const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngine> = { peek: PeekTrack, deck: DeckStack };
+const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngine> = {
+  peek: PeekTrack,
+  deck: DeckStack,
+};
 
 /**
  * A carousel of slides. Arrow keys, Home and End move by one slide, and the buttons and the
@@ -109,7 +116,8 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
         tabindex="0"
         aria-live="polite"
         (keydown)="onKey($event)"
-        (dragstart)="$event.preventDefault()">
+        (dragstart)="$event.preventDefault()"
+      >
         <ng-content />
       </div>
     </div>
@@ -130,13 +138,15 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           #dots
           class="ruby-carousel-dots"
           rubyShape
-          rubyLayer="-1">
+          rubyLayer="-1"
+        >
           <span
             class="ruby-carousel-thumb"
             rubyShape
             rubyLayer="1"
             rubyPaint="control"
-            [rubyIndicator]="activeDot()"></span>
+            [rubyIndicator]="activeDot()"
+          ></span>
           @for (s of slides(); track s; let i = $index) {
             <button
               #dot
@@ -150,7 +160,12 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           }
         </div>
       } @else {
-        <span class="ruby-carousel-count"><ruby-sliding-number centered [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
+        <span class="ruby-carousel-count"
+          ><ruby-sliding-number
+            centered
+            [value]="index() + 1"
+          /><span>/ {{ slides().length }}</span></span
+        >
       }
       <button
         rubyIconButton
@@ -226,7 +241,13 @@ export class RubyCarousel {
     afterRenderEffect((onCleanup) => {
       const delay = this.autoplay();
       const i = this.index();
-      if (!Number.isFinite(delay) || delay <= 0 || this.motion.instant() || this.focused() || this.hovered()) {
+      if (
+        !Number.isFinite(delay) ||
+        delay <= 0 ||
+        this.motion.instant() ||
+        this.focused() ||
+        this.hovered()
+      ) {
         return;
       }
       if (this.slides().length < 2 || (!this.loops() && i === this.slides().length - 1)) {

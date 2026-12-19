@@ -15,11 +15,14 @@ describe('RubySlidingNumber', () => {
       for (const value of [1234.5, 9876.5]) {
         fixture.componentRef.setInput('value', value);
         fixture.detectChanges();
-        const visible = Array.from(host.querySelectorAll<HTMLElement>('.ruby-num-strip'), (strip) => {
-          const position = strip.style.transform.match(/-(\d+)/);
-          expect(position).toBeTruthy();
-          return strip.textContent.split('\n')[Number(position![1])];
-        });
+        const visible = Array.from(
+          host.querySelectorAll<HTMLElement>('.ruby-num-strip'),
+          (strip) => {
+            const position = strip.style.transform.match(/-(\d+)/);
+            expect(position).toBeTruthy();
+            return strip.textContent.split('\n')[Number(position![1])];
+          },
+        );
         const expected = new Intl.NumberFormat(locale).format(value).match(/\p{Nd}/gu);
         expect(visible).toEqual(expected);
       }

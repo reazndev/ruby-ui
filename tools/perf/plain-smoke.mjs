@@ -12,7 +12,9 @@ try {
     const errors = [];
     p.on('pageerror', (err) => errors.push(err.message));
     p.on('response', (r) => {
-      if (!r.ok()) {errors.push(r.url() + ':' + r.status());}
+      if (!r.ok()) {
+        errors.push(r.url() + ':' + r.status());
+      }
     });
     const capture = async (route, sel) => {
       const el = p.locator(sel).first();

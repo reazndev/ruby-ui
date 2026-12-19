@@ -31,10 +31,17 @@
   // theirs. Transforms only, so nothing around the cells moves.
   &[data-busy] {
     .ruby-otp-cell {
-      translate: calc(var(--pull-gaps) * var(--gap) + var(--pull-seps) * (var(--sep-w) + var(--gap))) 0;
+      translate: calc(
+          var(--pull-gaps) * var(--gap) + var(--pull-seps) * (var(--sep-w) + var(--gap))
+        )
+        0;
     }
-    .ruby-otp-well { opacity: 0; }
-    .ruby-otp-bar { opacity: 1; }
+    .ruby-otp-well {
+      opacity: 0;
+    }
+    .ruby-otp-bar {
+      opacity: 1;
+    }
     .ruby-otp-sep {
       opacity: 0;
       scale: 0;
@@ -44,9 +51,13 @@
   &[data-invalid] {
     --focus: var(--danger);
     color: var(--danger-fg);
-    .ruby-otp-well { --s-ring: var(--danger-line); }
+    .ruby-otp-well {
+      --s-ring: var(--danger-line);
+    }
   }
-  &:not([data-busy]):has(input:disabled) { opacity: var(--disabled-opacity); }
+  &:not([data-busy]):has(input:disabled) {
+    opacity: var(--disabled-opacity);
+  }
 }
 
 .ruby-otp-cell {
@@ -116,7 +127,9 @@
   .ruby-otp &[data-empty] {
     visibility: visible;
     opacity: 0;
-    > :is(.ruby-shape, .ruby-shape-ring) { scale: 0.85; }
+    > :is(.ruby-shape, .ruby-shape-ring) {
+      scale: 0.85;
+    }
   }
 }
 
@@ -130,9 +143,15 @@
   font: 600 var(--ruby-otp-input-font-size, 1.25rem)/1 var(--font);
   font-variant-numeric: tabular-nums;
 
-  &:not([data-caret]) { padding-block-start: text.$cap-inset; }
-  &[data-filled] { animation: ruby-otp-pop var(--t-enter) var(--ease-out); }
-  &[data-placeholder] { color: var(--fg-3); }
+  &:not([data-caret]) {
+    padding-block-start: text.$cap-inset;
+  }
+  &[data-filled] {
+    animation: ruby-otp-pop var(--t-enter) var(--ease-out);
+  }
+  &[data-placeholder] {
+    color: var(--fg-3);
+  }
   &[data-caret]::after {
     content: '';
     display: block;
@@ -142,8 +161,14 @@
     background: currentColor;
     // A caret blink is a system cadence, not motion: fixed 1s, and steady at Instant.
     animation: ruby-otp-blink 1s steps(1) infinite;
-    :root[data-speed='0'] & { animation: none; }
-    @media (prefers-reduced-motion: reduce) { :root:not([data-speed]) & { animation: none; } }
+    :root[data-speed='0'] & {
+      animation: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root:not([data-speed]) & {
+        animation: none;
+      }
+    }
   }
 }
 
@@ -168,5 +193,7 @@
 }
 
 @keyframes ruby-otp-blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }

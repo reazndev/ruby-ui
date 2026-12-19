@@ -8,11 +8,14 @@ import { RubyFormFieldImports } from './form-field';
 import { fixtureHost } from '../../fixture-host';
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -21,9 +24,21 @@ afterEach(() => vi.unstubAllGlobals());
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-form-field>
-      <ruby-field><input rubyInput [formControl]="name" /></ruby-field>
-      <p rubyDescription id="help">Display name</p>
-      <p rubyError="required" id="missing">Enter a name.</p>
+      <ruby-field
+        ><input
+          rubyInput
+          [formControl]="name"
+      /></ruby-field>
+      <p
+        rubyDescription
+        id="help"
+        >Display name</p
+      >
+      <p
+        rubyError="required"
+        id="missing"
+        >Enter a name.</p
+      >
     </ruby-form-field>
   `,
 })
@@ -36,7 +51,10 @@ it('only describes a field with an error while its message is shown', () => {
   const name = fixture.componentInstance.name;
   const descriptions = () => {
     fixture.detectChanges();
-    return fixtureHost(fixture).querySelector('input')!.getAttribute('aria-describedby')?.split(' ');
+    return fixtureHost(fixture)
+      .querySelector('input')!
+      .getAttribute('aria-describedby')
+      ?.split(' ');
   };
   expect(descriptions()).toEqual(['help']);
   name.markAsTouched();

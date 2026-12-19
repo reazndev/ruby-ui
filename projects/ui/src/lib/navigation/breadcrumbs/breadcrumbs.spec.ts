@@ -8,11 +8,14 @@ import { RubyMotion } from '../../foundations/motion/motion';
 
 describe('RubyBreadcrumbs', () => {
   beforeEach(() => {
-    vi.stubGlobal('ResizeObserver', class {
-      observe = vi.fn();
-      unobserve = vi.fn();
-      disconnect = vi.fn();
-    });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     TestBed.inject(RubyMotion).setSpeed(0);
   });
@@ -46,7 +49,9 @@ describe('RubyBreadcrumbs', () => {
   it('keeps keyboard focus on a crumb when it becomes the current page', () => {
     const projects = { label: 'Projects' };
     const { fixture, host } = render([projects, { label: 'Edit' }]);
-    fixture.componentInstance.navigate.subscribe((crumb) => fixture.componentRef.setInput('items', [crumb]));
+    fixture.componentInstance.navigate.subscribe((crumb) =>
+      fixture.componentRef.setInput('items', [crumb]),
+    );
     const button = host.querySelector('button')!;
     button.focus();
     button.click();

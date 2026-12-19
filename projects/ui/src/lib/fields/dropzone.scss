@@ -35,12 +35,16 @@ $march-lap: 700ms;
 
   &[data-hover]:not([data-disabled]) {
     --s-ring: var(--n1-hover-ring);
-    .ruby-dropzone-icon { color: var(--fg-2); }
+    .ruby-dropzone-icon {
+      color: var(--fg-2);
+    }
   }
   &[data-dragover] {
     --s-focus: 1;
     color: var(--fg);
-    .ruby-dropzone-icon { color: var(--accent-fg); }
+    .ruby-dropzone-icon {
+      color: var(--accent-fg);
+    }
     .ruby-shape-ring {
       stroke-dasharray: 6 5;
       animation: ruby-dropzone-march calc(#{$march-lap} * var(--speed)) linear infinite;
@@ -62,9 +66,13 @@ $march-lap: 700ms;
   border-radius: var(--ruby-file-upload-radius, var(--r));
   text-align: left;
 
-  .ruby-dropzone-icon { font-size: 18px; }
+  .ruby-dropzone-icon {
+    font-size: 18px;
+  }
 }
 
 @keyframes ruby-dropzone-march {
-  to { stroke-dashoffset: -11; }
+  to {
+    stroke-dashoffset: -11;
+  }
 }

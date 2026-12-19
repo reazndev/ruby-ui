@@ -15,7 +15,16 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 
-import { crossOverlaps, type Footprint, initializePrints, runs, sameSlots, type Slot, type Span, updatePrints } from './footprints';
+import {
+  crossOverlaps,
+  type Footprint,
+  initializePrints,
+  runs,
+  sameSlots,
+  type Slot,
+  type Span,
+  updatePrints,
+} from './footprints';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { nonZeroOr } from '../numeric';
 import { RubyShapeAnimator } from '../shape/animator';
@@ -37,7 +46,14 @@ export type RubyFuseOrientation = 'auto' | 'horizontal' | 'vertical';
 type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
 
 /** Transient interaction attributes ignored by the selector observer unless the selector mentions them. */
-const TRANSIENT_ATTRS = new Set(['data-hover', 'data-hot', 'data-press', 'data-focus-visible', 'tabindex', 'style']);
+const TRANSIENT_ATTRS = new Set([
+  'data-hover',
+  'data-hot',
+  'data-press',
+  'data-focus-visible',
+  'tabindex',
+  'style',
+]);
 
 interface Seam {
   readonly pos: number;
@@ -46,14 +62,24 @@ interface Seam {
   readonly vertical: boolean;
 }
 
-const unwrap = (t: ElementInput): HTMLElement | null => (t instanceof ElementRef ? t.nativeElement : (t ?? null));
+const unwrap = (t: ElementInput): HTMLElement | null =>
+  t instanceof ElementRef ? t.nativeElement : (t ?? null);
 
-const resolvePx = (value: string | undefined, size: number): number =>
-  { if ((value === undefined || value === '')) { return 0; } if (value.endsWith('%')) { return (parseFloat(value) / 100) * size; } return nonZeroOr(parseFloat(value), 0); };
+const resolvePx = (value: string | undefined, size: number): number => {
+  if (value === undefined || value === '') {
+    return 0;
+  }
+  if (value.endsWith('%')) {
+    return (parseFloat(value) / 100) * size;
+  }
+  return nonZeroOr(parseFloat(value), 0);
+};
 
 /** An element's own `scale` per axis: the push-in of motion rule 6, or 1 at rest. */
 function ownScale(cs: CSSStyleDeclaration): [number, number] {
-  if (cs.scale === '' || cs.scale === 'none') {return [1, 1];}
+  if (cs.scale === '' || cs.scale === 'none') {
+    return [1, 1];
+  }
   const [sx, sy = sx] = cs.scale.split(' ').map((v) => nonZeroOr(parseFloat(v), 1));
   return [sx, sy];
 }
@@ -109,7 +135,8 @@ function ownOffset(cs: CSSStyleDeclaration, w: number, h: number): [number, numb
       class="ruby-fuse-surface"
       [rubyShape]="kind"
       [attr.data-layer]="layer()"
-      [attr.data-paint]="paintAttr()"></span>
+      [attr.data-paint]="paintAttr()"
+    ></span>
     @if (seam()) {
       @for (s of seams(); track $index) {
         <span
@@ -188,7 +215,13 @@ export class RubyFuse {
 
   protected readonly layer = computed(() => {
     const p = this.paint();
-    if (p === 'tint' || p === 'none') { return null; } if (p === 'well') { return -1; } return 1;
+    if (p === 'tint' || p === 'none') {
+      return null;
+    }
+    if (p === 'well') {
+      return -1;
+    }
+    return 1;
   });
   protected readonly paintAttr = computed(() => {
     const p = this.paint();
@@ -220,15 +253,21 @@ export class RubyFuse {
     let mounted = false;
 
     const syncObservers = (els: readonly HTMLElement[]) => {
-      if (!resize) {return;}
+      if (!resize) {
+        return;
+      }
       const keep = new Set<HTMLElement>([this.host, ...els]);
       observed.forEach((el) => {
-        if (keep.has(el)) {return;}
+        if (keep.has(el)) {
+          return;
+        }
         resize!.unobserve(el);
         observed.delete(el);
       });
       keep.forEach((el) => {
-        if (observed.has(el)) {return;}
+        if (observed.has(el)) {
+          return;
+        }
         resize!.observe(el);
         observed.add(el);
       });
@@ -240,7 +279,9 @@ export class RubyFuse {
       const parent = this.host.parentElement;
       const itemsInput = this.items();
       const onInput = this.on();
-      if (!mounted || !parent || (typeof itemsInput !== 'string' && typeof onInput !== 'string')) {return;}
+      if (!mounted || !parent || (typeof itemsInput !== 'string' && typeof onInput !== 'string')) {
+        return;
+      }
       const watchAttrs = typeof onInput === 'string';
       const watchChildren = typeof itemsInput === 'string';
       const selectorText = `${typeof itemsInput === 'string' ? itemsInput : ''} ${typeof onInput === 'string' ? onInput : ''}`;
@@ -248,18 +289,35 @@ export class RubyFuse {
         const relevant = records.some((r) => {
           // Shape surfaces inside the items rewrite their paths on every redraw; that never
           // changes which items exist or are on.
-          if (this.host.contains(r.target) || r.target instanceof SVGElement) {return false;}
-          if (r.type === 'childList') {return watchChildren;}
+          if (this.host.contains(r.target) || r.target instanceof SVGElement) {
+            return false;
+          }
+          if (r.type === 'childList') {
+            return watchChildren;
+          }
           if (r.type === 'attributes') {
-            if (!watchAttrs) {return false;}
+            if (!watchAttrs) {
+              return false;
+            }
             const attr = r.attributeName;
-            return (attr === null || attr === '') || !TRANSIENT_ATTRS.has(attr) || selectorText.includes(attr);
+            return (
+              attr === null ||
+              attr === '' ||
+              !TRANSIENT_ATTRS.has(attr) ||
+              selectorText.includes(attr)
+            );
           }
           return false;
         });
-        if (relevant) {this.update(syncObservers);}
+        if (relevant) {
+          this.update(syncObservers);
+        }
       });
-      mutations.observe(parent, { subtree: true, childList: watchChildren, attributes: watchAttrs });
+      mutations.observe(parent, {
+        subtree: true,
+        childList: watchChildren,
+        attributes: watchAttrs,
+      });
     };
 
     afterNextRender(() => {
@@ -276,7 +334,9 @@ export class RubyFuse {
       this.maxGap();
       this.seam();
       untracked(() => {
-        if (!mounted) {return;}
+        if (!mounted) {
+          return;
+        }
         syncMutations();
         this.update(syncObservers);
       });
@@ -289,7 +349,8 @@ export class RubyFuse {
     });
   }
 
-  protected readonly kind: ShapeKind = (ctx) => (this.boxes.length > 0 ? groupShape({ ...ctx, targets: this.boxes }) : null);
+  protected readonly kind: ShapeKind = (ctx) =>
+    this.boxes.length > 0 ? groupShape({ ...ctx, targets: this.boxes }) : null;
 
   /** Re-measures items and updates the fused surface immediately. */
   redraw(): void {
@@ -300,7 +361,9 @@ export class RubyFuse {
     const raw = this.items();
     if (typeof raw === 'string') {
       const parent = this.host.parentElement;
-      if (!parent || raw.trim() === '') {return [];}
+      if (!parent || raw.trim() === '') {
+        return [];
+      }
       return [...parent.querySelectorAll<HTMLElement>(raw)].filter((el) => !this.host.contains(el));
     }
     return raw.map(unwrap).filter((el): el is HTMLElement => !!el && el.isConnected);
@@ -312,7 +375,9 @@ export class RubyFuse {
     for (const [el, print] of this.prints) {
       print.spans(now, spans);
       if (print.settled(now)) {
-        if (print.leaving) {this.prints.delete(el);}
+        if (print.leaving) {
+          this.prints.delete(el);
+        }
       } else {
         active = true;
       }
@@ -324,7 +389,9 @@ export class RubyFuse {
   private measureSlots(els: readonly HTMLElement[]) {
     const hostCs = getComputedStyle(this.host);
     const [W, H] = layoutSize(this.host, hostCs);
-    if (W === 0 || H === 0) {return;}
+    if (W === 0 || H === 0) {
+      return;
+    }
 
     const frame = this.host.getBoundingClientRect();
     const k = nonZeroOr(frame.width / W, 1);
@@ -332,7 +399,10 @@ export class RubyFuse {
     const frameLeft = frame.left - hx * k;
     const frameTop = frame.top - hy * k;
     const rawRadius = hostCs.getPropertyValue('--fuse-radius').trim();
-    const edgeInset = Math.max(0, nonZeroOr(parseFloat(hostCs.getPropertyValue('--fuse-inset')), 0));
+    const edgeInset = Math.max(
+      0,
+      nonZeroOr(parseFloat(hostCs.getPropertyValue('--fuse-inset')), 0),
+    );
     const maxGap = this.maxGap();
     const origin = this.origin();
     const showSeam = this.seam();
@@ -347,35 +417,51 @@ export class RubyFuse {
       const [ex, ey] = ownOffset(cs, w, h);
       const x = (r.left + r.width / 2 - frameLeft) / k - w / 2 - this.host.clientLeft - ex;
       const y = (r.top + r.height / 2 - frameTop) / k - h / 2 - this.host.clientTop - ey;
-      const radius = (rawRadius !== '')
-        ? resolvePx(rawRadius, Math.min(w, h))
-        : resolvePx(cs.borderTopLeftRadius.split(' ')[0], Math.min(w, h));
+      const radius =
+        rawRadius !== ''
+          ? resolvePx(rawRadius, Math.min(w, h))
+          : resolvePx(cs.borderTopLeftRadius.split(' ')[0], Math.min(w, h));
       return { el, x, y, w, h, radius };
     });
 
     const vertical = this.detectVertical(rawBoxes);
     const onInput = this.on();
     const slots: Slot[] = rawBoxes.map((b, i) => {
-      const [start, size, cross, crossSize] = vertical ? [b.y, b.h, b.x, b.w] : [b.x, b.w, b.y, b.h];
+      const [start, size, cross, crossSize] = vertical
+        ? [b.y, b.h, b.x, b.w]
+        : [b.x, b.w, b.y, b.h];
       let on = true;
-      if (typeof onInput === 'string') {on = b.el.matches(onInput);}
-      else if (onInput !== null) {on = Boolean(onInput[i]);}
+      if (typeof onInput === 'string') {
+        on = b.el.matches(onInput);
+      } else if (onInput !== null) {
+        on = Boolean(onInput[i]);
+      }
       return { el: b.el, start, end: start + size, cross, crossSize, radius: b.radius, on };
     });
 
     return { slots, vertical, edgeInset, showSeam, maxGap, origin };
   }
 
-  private updateSeams(slots: readonly Slot[], joinable: readonly boolean[], vertical: boolean, showSeam: boolean): void {
+  private updateSeams(
+    slots: readonly Slot[],
+    joinable: readonly boolean[],
+    vertical: boolean,
+    showSeam: boolean,
+  ): void {
     const n = slots.length;
     if (showSeam) {
       const nextSeams: Seam[] = [];
       for (let i = 0; i < n - 1; i++) {
-        if (!joinable[i] || !slots[i].on || !slots[i + 1].on) {continue;}
+        if (!joinable[i] || !slots[i].on || !slots[i + 1].on) {
+          continue;
+        }
         const a = slots[i];
         const b = slots[i + 1];
         const cross = Math.max(a.cross, b.cross);
-        const crossSize = Math.max(0, Math.min(a.cross + a.crossSize, b.cross + b.crossSize) - cross);
+        const crossSize = Math.max(
+          0,
+          Math.min(a.cross + a.crossSize, b.cross + b.crossSize) - cross,
+        );
         nextSeams.push({ pos: (a.end + b.start) / 2, cross, crossSize, vertical });
       }
       this.seams.set(nextSeams);
@@ -389,7 +475,9 @@ export class RubyFuse {
     onElements?.(els);
 
     const measured = this.measureSlots(els);
-    if (!measured) {return;}
+    if (!measured) {
+      return;
+    }
     const { slots, vertical, edgeInset, showSeam, maxGap, origin } = measured;
     if (
       this.initialized &&
@@ -419,8 +507,12 @@ export class RubyFuse {
     });
 
     this.updateSeams(slots, joinable, vertical, showSeam);
-    const tStart = slots.map((s, i) => (i > 0 && joinable[i - 1] && slots[i - 1].on ? (slots[i - 1].end + s.start) / 2 : s.start));
-    const tEnd = slots.map((s, i) => (i < n - 1 && joinable[i] && slots[i + 1].on ? (s.end + slots[i + 1].start) / 2 : s.end));
+    const tStart = slots.map((s, i) =>
+      i > 0 && joinable[i - 1] && slots[i - 1].on ? (slots[i - 1].end + s.start) / 2 : s.start,
+    );
+    const tEnd = slots.map((s, i) =>
+      i < n - 1 && joinable[i] && slots[i + 1].on ? (s.end + slots[i + 1].start) / 2 : s.end,
+    );
     const now = performance.now();
     const targets = { slots, tStart, tEnd, edgeInset, origin };
 
@@ -433,10 +525,17 @@ export class RubyFuse {
     }
 
     updatePrints(this.prints, {
-      ...targets, joinable, maxGap, now, lastIndex, ms: this.motion.ms(this.duration()),
+      ...targets,
+      joinable,
+      maxGap,
+      now,
+      lastIndex,
+      ms: this.motion.ms(this.duration()),
     });
 
-    if (this.running) {return;}
+    if (this.running) {
+      return;
+    }
     if ([...this.prints.values()].some((p) => !p.settled(now))) {
       this.running = true;
       this.stop = this.animator.drive(
@@ -449,18 +548,28 @@ export class RubyFuse {
     }
   }
 
-  private detectVertical(boxes: ReadonlyArray<{ x: number; y: number; w: number; h: number }>): boolean {
+  private detectVertical(
+    boxes: ReadonlyArray<{ x: number; y: number; w: number; h: number }>,
+  ): boolean {
     const mode = this.orientation();
-    if (mode === 'vertical') {return true;}
-    if (mode === 'horizontal') {return false;}
+    if (mode === 'vertical') {
+      return true;
+    }
+    if (mode === 'horizontal') {
+      return false;
+    }
     if (boxes.length >= 2) {
       const cx = boxes.map((b) => b.x + b.w / 2);
       const cy = boxes.map((b) => b.y + b.h / 2);
       return Math.max(...cy) - Math.min(...cy) > Math.max(...cx) - Math.min(...cx);
     }
     const parent = this.host.parentElement;
-    if (!parent) {return false;}
-    if (parent.getAttribute('data-orientation') === 'vertical') {return true;}
+    if (!parent) {
+      return false;
+    }
+    if (parent.getAttribute('data-orientation') === 'vertical') {
+      return true;
+    }
     return getComputedStyle(parent).flexDirection.startsWith('column');
   }
 }

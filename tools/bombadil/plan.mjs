@@ -33,21 +33,28 @@ export function changedFiles(base) {
 function importSymbols(node) {
   const bindings = node.importClause?.namedBindings;
   return bindings && ts.isNamedImports(bindings)
-      ? bindings.elements.filter((b) => !b.isTypeOnly).map((b) => b.name)
-      : [node.moduleSpecifier];
+    ? bindings.elements.filter((b) => !b.isTypeOnly).map((b) => b.name)
+    : [node.moduleSpecifier];
 }
 
 function linkSymbol(checker, symbol, link, file) {
   let entry = checker.getSymbolAtLocation(symbol);
-  if (entry && entry.flags & ts.SymbolFlags.Alias) {entry = checker.getAliasedSymbol(entry);}
-  for (const decl of entry?.declarations ?? [])
-    {link(local(decl.getSourceFile().fileName), file);}
+  if (entry && entry.flags & ts.SymbolFlags.Alias) {
+    entry = checker.getAliasedSymbol(entry);
+  }
+  for (const decl of entry?.declarations ?? []) {
+    link(local(decl.getSourceFile().fileName), file);
+  }
 }
 
 function linkImports(src, file, checker, classes, link) {
   for (const node of src.statements) {
-    if (ts.isClassDeclaration(node) && node.name) {classes.set(node.name.text, file);}
-    if (!ts.isImportDeclaration(node) || node.importClause?.isTypeOnly) {continue;}
+    if (ts.isClassDeclaration(node) && node.name) {
+      classes.set(node.name.text, file);
+    }
+    if (!ts.isImportDeclaration(node) || node.importClause?.isTypeOnly) {
+      continue;
+    }
     const symbols = importSymbols(node);
     for (const symbol of symbols) {
       linkSymbol(checker, symbol, link, file);
@@ -68,24 +75,32 @@ export function dependencies() {
   const users = new Map();
   const classes = new Map();
   function link(source, consumer) {
-    if (!users.has(source)) {users.set(source, new Set());}
+    if (!users.has(source)) {
+      users.set(source, new Set());
+    }
     users.get(source).add(consumer);
   }
   for (const src of program.getSourceFiles()) {
     const file = local(src.fileName);
-    if (!file.startsWith('projects/') || src.isDeclarationFile) {continue;}
+    if (!file.startsWith('projects/') || src.isDeclarationFile) {
+      continue;
+    }
     linkImports(src, file, checker, classes, link);
-    for (const [, asset] of src.text.matchAll(/['"]([.\w/-]+\.(?:scss|css|html))['"]/g))
-      {link(local(resolve(dirname(file), asset)), file);}
+    for (const [, asset] of src.text.matchAll(/['"]([.\w/-]+\.(?:scss|css|html))['"]/g)) {
+      link(local(resolve(dirname(file), asset)), file);
+    }
   }
   for (const name of readdirSync('docs/components').filter((n) => n.endsWith('.md'))) {
     const guide = parseFront(read('docs/components/' + name));
     const page = pages.find((p) => '/' + p.route === guide.showcase);
-    if (page)
-      {for (const symbol of guide.classes?.match(/\w+/g) ?? []) {
+    if (page) {
+      for (const symbol of guide.classes?.match(/\w+/g) ?? []) {
         const file = classes.get(symbol);
-        if (file) {link(file, page.file);}
-      }}
+        if (file) {
+          link(file, page.file);
+        }
+      }
+    }
   }
   return users;
 }
@@ -94,9 +109,14 @@ export function affected(files, users) {
   const distance = new Map(files.map((file) => [file, 0]));
   for (const [file, depth] of distance) {
     // Shared example chrome appears on every page. Follow it only for direct edits to the kit.
-    if (file.includes('/app/kit/') && !files.some((f) => f.includes('/app/kit/'))) {continue;}
-    for (const next of users.get(file) ?? [])
-      {if (!distance.has(next)) {distance.set(next, depth + 1);}}
+    if (file.includes('/app/kit/') && !files.some((f) => f.includes('/app/kit/'))) {
+      continue;
+    }
+    for (const next of users.get(file) ?? []) {
+      if (!distance.has(next)) {
+        distance.set(next, depth + 1);
+      }
+    }
   }
   return distance;
 }
@@ -119,13 +139,19 @@ function oldFile(base, file) {
 }
 
 function changeReason(depth) {
-  if (depth === 0) {return 'changed page';}
+  if (depth === 0) {
+    return 'changed page';
+  }
   return depth === 1 ? 'direct use' : 'consumer';
 }
 
 function budget(nightly, majorRelease, targets) {
-  if (nightly) {return 120;}
-  if (majorRelease) {return 30;}
+  if (nightly) {
+    return 120;
+  }
+  if (majorRelease) {
+    return 30;
+  }
   return targets.length ? 3 : 0;
 }
 
@@ -134,17 +160,21 @@ function changedTargets(distance, previous, base) {
   for (const { file, route } of pages) {
     const depth = distance.get(file);
     const added = previous !== null && !previous.includes("path: '" + route + "'");
-    if (depth === undefined && !added) {continue;}
+    if (depth === undefined && !added) {
+      continue;
+    }
     const sections = depth === 0 ? changedSections(oldFile(base, file), read(file)) : [];
-    if (sections.length)
-      {for (const section of sections)
-        {targets.push({ route, section, reason: 'changed example', depth: 0 });}}
-    else
-      {targets.push({
+    if (sections.length) {
+      for (const section of sections) {
+        targets.push({ route, section, reason: 'changed example', depth: 0 });
+      }
+    } else {
+      targets.push({
         route,
         reason: added ? 'new page' : changeReason(depth),
         depth: depth ?? 0,
-      });}
+      });
+    }
   }
   targets.sort((a, b) => a.depth - b.depth);
   return targets;
@@ -162,26 +192,33 @@ function broadChange(files) {
     (f) =>
       f.includes('/foundations/') || f.includes('/tokens/') || /\/styles?\.(scss|css)$/.test(f),
   );
-  return shared ||
+  return (
+    shared ||
     files.some(
       (f) =>
         /\/(index|public-api)\.ts$/.test(f) ||
         !existsSync(f) ||
         f.includes('/app/kit/') ||
         f.endsWith('/app/app.ts'),
-    );
+    )
+  );
 }
 
 function addFallback(targets, nightly) {
   const fallback = nightly
     ? ['dialog', 'menu', 'combobox', 'auth', 'file-upload', 'multi-select', '']
     : routes;
-  for (const route of fallback)
-    {if (!targets.some((t) => t.route === route)) {targets.push({ route, reason: 'fallback' });}}
+  for (const route of fallback) {
+    if (!targets.some((t) => t.route === route)) {
+      targets.push({ route, reason: 'fallback' });
+    }
+  }
 }
 
 export function plan(mode, base, shard = 0, majorRelease = false) {
-  if (mode === 'weekly') {return weeklyPlan(shard);}
+  if (mode === 'weekly') {
+    return weeklyPlan(shard);
+  }
   const nightly = mode === 'nightly';
   const files = changedFiles(base);
   const distance = files.length ? affected(files, dependencies()) : new Map();
@@ -200,11 +237,13 @@ export function plan(mode, base, shard = 0, majorRelease = false) {
 }
 
 function planBase(mode) {
-  if (mode === 'weekly') {return null;}
+  if (mode === 'weekly') {
+    return null;
+  }
   return mode === 'nightly'
-        ? git('rev-list', '-1', '--before=24 hours ago', 'HEAD') ||
-          git('rev-list', '--max-parents=0', 'HEAD').split('\n')[0]
-        : git('merge-base', process.env.BOMBADIL_BASE ?? 'origin/main', 'HEAD');
+    ? git('rev-list', '-1', '--before=24 hours ago', 'HEAD') ||
+        git('rev-list', '--max-parents=0', 'HEAD').split('\n')[0]
+    : git('merge-base', process.env.BOMBADIL_BASE ?? 'origin/main', 'HEAD');
 }
 
 export function currentPlan(mode) {
@@ -216,5 +255,6 @@ export function currentPlan(mode) {
     mode === 'changed' && process.env.BOMBADIL_MAJOR_RELEASE === 'true',
   );
 }
-if (import.meta.main)
-  {console.log(JSON.stringify(currentPlan(process.argv[2] ?? 'changed'), null, 2));}
+if (import.meta.main) {
+  console.log(JSON.stringify(currentPlan(process.argv[2] ?? 'changed'), null, 2));
+}

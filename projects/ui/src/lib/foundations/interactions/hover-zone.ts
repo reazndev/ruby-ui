@@ -1,4 +1,12 @@
-import { afterNextRender, DestroyRef, Directive, ElementRef, inject, input, output } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 
 export interface HoverZone {
   /** Marks an item as the hot one (or none), as if the pointer were nearest to it. */
@@ -6,10 +14,13 @@ export interface HoverZone {
   destroy(): void;
 }
 
-const usable = (el: HTMLElement) => el.getClientRects().length > 0 && !el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
+const usable = (el: HTMLElement) =>
+  el.getClientRects().length > 0 &&
+  !el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
 
 /** Items that do something when clicked, so a click in the gap beside them can stand in. */
-const ACTIONABLE = 'a[href], button, summary, [role="option"], [role^="menuitem"], [role="tab"], [role="treeitem"]';
+const ACTIONABLE =
+  'a[href], button, summary, [role="option"], [role^="menuitem"], [role="tab"], [role="treeitem"]';
 /** Parts of a group that are not content: separators and decorative layers count as gap. */
 const NOT_CONTENT = 'hr, [role="separator"], [aria-hidden="true"], svg';
 
@@ -38,7 +49,11 @@ export function hoverZone(
     onHot?.(el, prev);
   };
   const items = () =>
-    [...group.querySelectorAll<HTMLElement>(typeof itemSelector === 'string' ? itemSelector : itemSelector())].filter(usable);
+    [
+      ...group.querySelectorAll<HTMLElement>(
+        typeof itemSelector === 'string' ? itemSelector : itemSelector(),
+      ),
+    ].filter(usable);
   const inGap = (on: boolean) => {
     group.style.setProperty('cursor', on && hot?.matches(ACTIONABLE) === true ? 'pointer' : '');
   };
@@ -60,7 +75,10 @@ export function hoverZone(
         const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
         return { item, d: dx * dx + dy * dy };
       })
-      .reduce<{ item: HTMLElement | null; d: number }>((best, c) => (c.d < best.d ? c : best), { item: null, d: Infinity });
+      .reduce<{ item: HTMLElement | null; d: number }>((best, c) => (c.d < best.d ? c : best), {
+        item: null,
+        d: Infinity,
+      });
     set(nearest.item);
     inGap(true);
   };
@@ -69,7 +87,12 @@ export function hoverZone(
   let pressedInGap = false;
   const down = (e: PointerEvent) => (pressedInGap = under(group, e.target, items()) === 'gap');
   const click = (e: MouseEvent) => {
-    if (e.defaultPrevented || !pressedInGap || hot?.matches(ACTIONABLE) !== true || under(group, e.target, items()) !== 'gap') {
+    if (
+      e.defaultPrevented ||
+      !pressedInGap ||
+      hot?.matches(ACTIONABLE) !== true ||
+      under(group, e.target, items()) !== 'gap'
+    ) {
       return;
     }
     hot.click();
@@ -136,7 +159,11 @@ export class RubyHoverZone {
 }
 
 /** The item under the pointer, 'gap' when it is between items, or null over other content. */
-function under(group: HTMLElement, target: EventTarget | null, all: HTMLElement[]): HTMLElement | 'gap' | null {
+function under(
+  group: HTMLElement,
+  target: EventTarget | null,
+  all: HTMLElement[],
+): HTMLElement | 'gap' | null {
   if (!(target instanceof Element) || !group.contains(target)) {
     return null;
   }
@@ -144,6 +171,7 @@ function under(group: HTMLElement, target: EventTarget | null, all: HTMLElement[
   if (item) {
     return item;
   }
-  const gap = target === group || target.closest(NOT_CONTENT) !== null || all.some((i) => target.contains(i));
+  const gap =
+    target === group || target.closest(NOT_CONTENT) !== null || all.some((i) => target.contains(i));
   return gap ? 'gap' : null;
 }

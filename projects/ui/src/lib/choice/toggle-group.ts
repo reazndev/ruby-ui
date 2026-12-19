@@ -44,7 +44,11 @@ import { RubyControlShape } from '../foundations/shape/control-shape';
   ],
   host: { class: 'ruby-toggle-group ruby-toggles', 'data-layer': '-1' },
   template: `
-    <ruby-fuse [items]="items()" [on]="picked()" paint="quiet" />
+    <ruby-fuse
+      [items]="items()"
+      [on]="picked()"
+      paint="quiet"
+    />
     <ng-content />
   `,
   styleUrl: './toggles.scss',

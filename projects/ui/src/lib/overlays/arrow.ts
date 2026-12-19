@@ -13,7 +13,9 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
  */
 export const arrowShape: ShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) {return rectShape(ctx);}
+  if (!target) {
+    return rectShape(ctx);
+  }
   const cx = target.x + target.width / 2;
   const cy = target.y + target.height / 2;
   const side = (
@@ -43,28 +45,60 @@ export const arrowShape: ShapeKind = (ctx) => {
     top: () => {
       const x = along(cx, W, tl, tr);
       return {
-        points: [[0, 0], [x - half, 0], [x, -h], [x + half, 0], [W, 0], [W, H], [0, H]],
+        points: [
+          [0, 0],
+          [x - half, 0],
+          [x, -h],
+          [x + half, 0],
+          [W, 0],
+          [W, H],
+          [0, H],
+        ],
         radii: [tl, join, tip, join, tr, br, bl],
       };
     },
     right: () => {
       const y = along(cy, H, tr, br);
       return {
-        points: [[0, 0], [W, 0], [W, y - half], [W + h, y], [W, y + half], [W, H], [0, H]],
+        points: [
+          [0, 0],
+          [W, 0],
+          [W, y - half],
+          [W + h, y],
+          [W, y + half],
+          [W, H],
+          [0, H],
+        ],
         radii: [tl, tr, join, tip, join, br, bl],
       };
     },
     bottom: () => {
       const x = along(cx, W, bl, br);
       return {
-        points: [[0, 0], [W, 0], [W, H], [x + half, H], [x, H + h], [x - half, H], [0, H]],
+        points: [
+          [0, 0],
+          [W, 0],
+          [W, H],
+          [x + half, H],
+          [x, H + h],
+          [x - half, H],
+          [0, H],
+        ],
         radii: [tl, tr, br, join, tip, join, bl],
       };
     },
     left: () => {
       const y = along(cy, H, tl, bl);
       return {
-        points: [[0, 0], [W, 0], [W, H], [0, H], [0, y + half], [-h, y], [0, y - half]],
+        points: [
+          [0, 0],
+          [W, 0],
+          [W, H],
+          [0, H],
+          [0, y + half],
+          [-h, y],
+          [0, y - half],
+        ],
         radii: [tl, tr, br, bl, join, tip, join],
       };
     },

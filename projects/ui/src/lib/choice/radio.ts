@@ -1,6 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { type NgpOrientation } from 'ng-primitives/common';
-import { injectRadioItemState, ngpRadioGroup, NgpRadioItem, provideRadioGroupState } from 'ng-primitives/radio';
+import {
+  injectRadioItemState,
+  ngpRadioGroup,
+  NgpRadioItem,
+  provideRadioGroupState,
+} from 'ng-primitives/radio';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 
 import { provideValueAccessor, RubyFormControl } from './form-control';
@@ -24,12 +29,25 @@ import { RubyLayer } from '../foundations/shape/layer';
 @Component({
   selector: 'ruby-radio-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideRadioGroupState(), provideRovingFocusGroupState(), provideValueAccessor(() => RubyRadioGroup)],
+  providers: [
+    provideRadioGroupState(),
+    provideRovingFocusGroupState(),
+    provideValueAccessor(() => RubyRadioGroup),
+  ],
   host: { class: 'ruby-radio-group', '(keydown)': 'crossArrows($event)' },
   template: `<ng-content />`,
   styles: `
-    :host { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ruby-radio-group-gap, 12px); }
-    :host([data-orientation='horizontal']) { flex-direction: row; flex-wrap: wrap; gap: var(--ruby-radio-group-gap, 12px 20px); }
+    :host {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--ruby-radio-group-gap, 12px);
+    }
+    :host([data-orientation='horizontal']) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--ruby-radio-group-gap, 12px 20px);
+    }
   `,
 })
 export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
@@ -65,7 +83,9 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
     }
     event.preventDefault();
     event.stopPropagation();
-    event.target?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    event.target?.dispatchEvent(
+      new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+    );
   }
 }
 
@@ -76,10 +96,20 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
   selector: 'ruby-radio',
   imports: [RubyControlShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [{ directive: NgpRadioItem, inputs: ['ngpRadioItemValue: value', 'ngpRadioItemDisabled: disabled'] }],
+  hostDirectives: [
+    {
+      directive: NgpRadioItem,
+      inputs: ['ngpRadioItemValue: value', 'ngpRadioItemDisabled: disabled'],
+    },
+  ],
   host: { class: 'ruby-radio' },
   template: `
-    <span class="mark" rubyControlShape rubyLayer="-1"><span class="dot"></span></span>
+    <span
+      class="mark"
+      rubyControlShape
+      rubyLayer="-1"
+      ><span class="dot"></span
+    ></span>
     <span class="label"><ng-content /></span>
   `,
   styleUrl: './radio.scss',

@@ -19,7 +19,10 @@ const DEFAULT_SPEED = 2;
 
 /** The RUBY_SPEEDS index of a speed name (`'swift'`) or index, or Default for anything else. */
 function speedIndex(speed: RubySpeedInput | undefined): number {
-  const index = typeof speed === 'number' ? speed : RUBY_SPEEDS.findIndex((s) => s.name.toLowerCase() === speed);
+  const index =
+    typeof speed === 'number'
+      ? speed
+      : RUBY_SPEEDS.findIndex((s) => s.name.toLowerCase() === speed);
   return Object.hasOwn(RUBY_SPEEDS, index) ? index : DEFAULT_SPEED;
 }
 
@@ -138,7 +141,12 @@ export class RubyMotion {
     return withFallback(
       () => {
         const stored = this.win?.localStorage?.getItem(STORE_KEY);
-        if (stored != null && stored !== '' && Number.isInteger(+stored) && Boolean(RUBY_SPEEDS[+stored])) {
+        if (
+          stored != null &&
+          stored !== '' &&
+          Number.isInteger(+stored) &&
+          Boolean(RUBY_SPEEDS[+stored])
+        ) {
           return +stored;
         }
         return null;

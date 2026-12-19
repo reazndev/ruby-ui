@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { type RubyDescriptionLayout, RubyDescriptionList, type RubyDescriptionSurface } from '@reazndev/ruby-ui/display';
+import {
+  type RubyDescriptionLayout,
+  RubyDescriptionList,
+  type RubyDescriptionSurface,
+} from '@reazndev/ruby-ui/display';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
@@ -24,12 +28,21 @@ const PAIRS: Pair[] = [
   imports: [DISP_IMPORTS, RubyDescriptionList, RubyCard, RubyAutoSkeleton, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Description list" lede="Label and value pairs.">
+    <sc-page
+      title="Description list"
+      lede="Label and value pairs."
+    >
       <sc-versions>
-        <sc-version name="well" label="Rows in well · default">
+        <sc-version
+          name="well"
+          label="Rows in well · default"
+        >
           <ruby-description-list class="demo">
             @for (p of pairs; track p.k) {
-              <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+              <div
+                ><dt>{{ p.k }}</dt
+                ><dd>{{ p.v }}</dd></div
+              >
             }
           </ruby-description-list>
         </sc-version>
@@ -40,7 +53,10 @@ const PAIRS: Pair[] = [
           <ruby-card class="demo">
             <ruby-description-list surface="none">
               @for (p of pairs; track p.k) {
-                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+                <div
+                  ><dt>{{ p.k }}</dt
+                  ><dd>{{ p.v }}</dd></div
+                >
               }
             </ruby-description-list>
           </ruby-card>
@@ -50,9 +66,15 @@ const PAIRS: Pair[] = [
       <sc-section title="Tiles">
         <ng-container *rubyLazy>
           <ruby-card class="demo">
-            <ruby-description-list layout="tiles" surface="none">
+            <ruby-description-list
+              layout="tiles"
+              surface="none"
+            >
               @for (p of pairs; track p.k) {
-                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+                <div
+                  ><dt>{{ p.k }}</dt
+                  ><dd>{{ p.v }}</dd></div
+                >
               }
             </ruby-description-list>
           </ruby-card>
@@ -61,9 +83,15 @@ const PAIRS: Pair[] = [
 
       <sc-section title="Loading">
         <ng-container *rubyLazy>
-          <ruby-description-list class="demo" [rubySkeleton]="true">
+          <ruby-description-list
+            class="demo"
+            [rubySkeleton]="true"
+          >
             @for (p of pairs; track p.k) {
-              <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+              <div
+                ><dt>{{ p.k }}</dt
+                ><dd>{{ p.v }}</dd></div
+              >
             }
           </ruby-description-list>
         </ng-container>
@@ -72,8 +100,13 @@ const PAIRS: Pair[] = [
       <sc-section title="Long values and one pair">
         <ng-container *rubyLazy>
           <ruby-description-list class="demo">
-            <div><dt>Webhook</dt><dd>https://hooks.example.com/workspaces/ruby-labs/deployments/production</dd></div>
-            <div><dt>Owner</dt><dd>{{ reviewer.name }}, Design engineering, Lisbon office</dd></div>
+            <div
+              ><dt>Webhook</dt
+              ><dd>https://hooks.example.com/workspaces/ruby-labs/deployments/production</dd></div
+            >
+            <div
+              ><dt>Owner</dt><dd>{{ reviewer.name }}, Design engineering, Lisbon office</dd></div
+            >
           </ruby-description-list>
           <ruby-description-list class="demo">
             <div><dt>Status</dt><dd>Active</dd></div>
@@ -81,18 +114,30 @@ const PAIRS: Pair[] = [
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ layout: layout(), surface: surface(), loading: loading() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Layout <ruby-select
-            [options]="layoutOptions"
-            [value]="layout()"
-            (valueChange)="layout.set($event ?? 'rows')"
-            aria-label="Layout" /></label>
-          <label class="ctrl">Surface <ruby-select
-            [options]="surfaceOptions"
-            [value]="surface()"
-            (valueChange)="surface.set($event ?? 'well')"
-            aria-label="Surface" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ layout: layout(), surface: surface(), loading: loading() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Layout
+            <ruby-select
+              [options]="layoutOptions"
+              [value]="layout()"
+              (valueChange)="layout.set($event ?? 'rows')"
+              aria-label="Layout"
+          /></label>
+          <label class="ctrl"
+            >Surface
+            <ruby-select
+              [options]="surfaceOptions"
+              [value]="surface()"
+              (valueChange)="surface.set($event ?? 'well')"
+              aria-label="Surface"
+          /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -100,7 +145,8 @@ const PAIRS: Pair[] = [
             class="demo"
             [layout]="layout()"
             [surface]="surface()"
-            [rubySkeleton]="loading()">
+            [rubySkeleton]="loading()"
+          >
             <div><dt>Plan</dt><dd>Pro, yearly</dd></div>
             <div><dt>Seats</dt><dd>18 of 25</dd></div>
             <div><dt>Region</dt><dd>Frankfurt</dd></div>

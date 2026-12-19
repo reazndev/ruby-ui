@@ -17,7 +17,13 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ngpInputOtp, NgpInputOtpInput, type NgpInputOtpInputMode, NgpInputOtpSlot, provideInputOtpState } from 'ng-primitives/input-otp';
+import {
+  ngpInputOtp,
+  NgpInputOtpInput,
+  type NgpInputOtpInputMode,
+  NgpInputOtpSlot,
+  provideInputOtpState,
+} from 'ng-primitives/input-otp';
 
 import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
 import { RubyIndicator } from '../foundations/indicator/indicator';
@@ -40,7 +46,10 @@ import { injectRubyLabels } from '../services/labels';
   imports: [NgpInputOtpInput, NgpInputOtpSlot, RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideInputOtpState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyOtp), multi: true }],
+  providers: [
+    provideInputOtpState(),
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyOtp), multi: true },
+  ],
   host: {
     class: 'ruby-otp',
     '[attr.data-complete]': 'value().length === length() ? "" : null',
@@ -59,8 +68,13 @@ import { injectRubyLabels } from '../services/labels';
       ngpInputOtpInput
       [readOnly]="busy()"
       [attr.aria-label]="ariaLabel()"
-      [attr.aria-invalid]="invalid() || null" />
-    <span class="ruby-otp-bar" rubyShape rubyLayer="-1">
+      [attr.aria-invalid]="invalid() || null"
+    />
+    <span
+      class="ruby-otp-bar"
+      rubyShape
+      rubyLayer="-1"
+    >
       @if (busy()) {
         <span class="ruby-skeleton-sweep"></span>
       }
@@ -70,15 +84,34 @@ import { injectRubyLabels } from '../services/labels';
       [rubyIndicator]="activeCell()"
       rubyShape
       rubyLayer="1"
-      rubyPaint="quiet"></span>
+      rubyPaint="quiet"
+    ></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
-        <span class="ruby-otp-sep" aria-hidden="true" (pointerdown)="code.focus(); $event.preventDefault()"></span>
+        <span
+          class="ruby-otp-sep"
+          aria-hidden="true"
+          (pointerdown)="code.focus(); $event.preventDefault()"
+        ></span>
       }
-      <div class="ruby-otp-cell" [style.--pull-gaps]="(length() - 1) / 2 - i" [style.--pull-seps]="separators() / 2 - separatorsBefore(i)">
-        <span class="ruby-otp-well" rubyShape rubyLayer="-1"></span>
-        <span #slot class="ruby-otp-slot"></span>
-        <span ngpInputOtpSlot class="ruby-otp-char"></span>
+      <div
+        class="ruby-otp-cell"
+        [style.--pull-gaps]="(length() - 1) / 2 - i"
+        [style.--pull-seps]="separators() / 2 - separatorsBefore(i)"
+      >
+        <span
+          class="ruby-otp-well"
+          rubyShape
+          rubyLayer="-1"
+        ></span>
+        <span
+          #slot
+          class="ruby-otp-slot"
+        ></span>
+        <span
+          ngpInputOtpSlot
+          class="ruby-otp-char"
+        ></span>
       </div>
     }
   `,
@@ -125,7 +158,9 @@ export class RubyOtp implements ControlValueAccessor {
     value: this.value,
     pattern: computed(() => (this.pattern() !== '' ? `(?:${this.pattern()})+` : '')),
     placeholder: this.placeholder,
-    inputMode: computed(() => this.inputMode() ?? (['[0-9]', '\\d'].includes(this.pattern()) ? 'numeric' : 'text')),
+    inputMode: computed(
+      () => this.inputMode() ?? (['[0-9]', '\\d'].includes(this.pattern()) ? 'numeric' : 'text'),
+    ),
     disabled: computed(() => this.busy() || this.disabled() || this.formDisabled()),
     onValueChange: (value) => {
       this.value.set(value);

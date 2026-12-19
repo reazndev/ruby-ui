@@ -50,7 +50,9 @@ export function isApplePlatform(): boolean {
     return false;
   }
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
-  return /mac|iphone|ipad|ipod/i.test(nonEmpty(nav.userAgentData?.platform) ?? nonEmpty(nav.platform) ?? nav.userAgent);
+  return /mac|iphone|ipad|ipod/i.test(
+    nonEmpty(nav.userAgentData?.platform) ?? nonEmpty(nav.platform) ?? nav.userAgent,
+  );
 }
 
 /** Splits `mod+shift+k` into its keys, lower case. */
@@ -105,7 +107,11 @@ export function eventKeyName(event: KeyboardEvent, apple = isApplePlatform()): s
 }
 
 /** Whether a keydown is exactly this shortcut (modifiers included). */
-export function matchesShortcut(event: KeyboardEvent, shortcut: string, apple = isApplePlatform()): boolean {
+export function matchesShortcut(
+  event: KeyboardEvent,
+  shortcut: string,
+  apple = isApplePlatform(),
+): boolean {
   const keys = shortcutKeys(shortcut);
   const key = keys.find((k) => !MODIFIERS.includes(k));
   if (key === undefined || key === '' || event.key.toLowerCase() !== (EVENT_KEYS[key] ?? key)) {
@@ -114,5 +120,10 @@ export function matchesShortcut(event: KeyboardEvent, shortcut: string, apple = 
   const wants = (m: string) => keys.includes(m);
   const meta = wants('mod') && apple;
   const ctrl = wants('ctrl') || (wants('mod') && !apple);
-  return event.metaKey === meta && event.ctrlKey === ctrl && event.altKey === wants('alt') && event.shiftKey === wants('shift');
+  return (
+    event.metaKey === meta &&
+    event.ctrlKey === ctrl &&
+    event.altKey === wants('alt') &&
+    event.shiftKey === wants('shift')
+  );
 }

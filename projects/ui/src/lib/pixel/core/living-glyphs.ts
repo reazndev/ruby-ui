@@ -53,14 +53,19 @@ function stroke(theta: number, halfLen: number, halfThick: number): Bitmap {
   const dy = Math.sin(theta);
   return Array.from({ length: GLYPH_H }, (_, y) =>
     Array.from({ length: GLYPH_W }, (_, x) => {
-      if (x === GLYPH_W - 1 || y === 0) {return '.';}
+      if (x === GLYPH_W - 1 || y === 0) {
+        return '.';
+      }
       let hit = 0;
-      for (let sy = 0; sy < 4; sy++)
-        {for (let sx = 0; sx < 4; sx++) {
+      for (let sy = 0; sy < 4; sy++) {
+        for (let sx = 0; sx < 4; sx++) {
           const px = x + (sx + 0.5) / 4 - 1.5;
           const py = y + (sy + 0.5) / 4 - 3.5;
-          if (Math.abs(-px * dy + py * dx) <= halfThick && Math.abs(px * dx + py * dy) <= halfLen) {hit++;}
-        }}
+          if (Math.abs(-px * dy + py * dx) <= halfThick && Math.abs(px * dx + py * dy) <= halfLen) {
+            hit++;
+          }
+        }
+      }
       return hit >= 5 ? '#' : '.';
     }).join(''),
   );
@@ -72,12 +77,15 @@ const lit = (g: Bitmap): number => g.join('').split('#').length - 1;
 function fitStroke(theta: number, halfLen: number, target: number): Bitmap {
   let best = stroke(theta, halfLen, 0.2);
   let bestCost = Infinity;
-  for (let hl = 0.8; hl <= 4.6; hl += 0.1)
-    {for (let ht = 0.2; ht <= hl * 0.5; ht += 0.05) {
+  for (let hl = 0.8; hl <= 4.6; hl += 0.1) {
+    for (let ht = 0.2; ht <= hl * 0.5; ht += 0.05) {
       const g = stroke(theta, hl, ht);
       const cost = Math.abs(lit(g) - target) * 10 + Math.abs(hl - halfLen) + ht * 0.1;
-      if (cost < bestCost) {[best, bestCost] = [g, cost];}
-    }}
+      if (cost < bestCost) {
+        [best, bestCost] = [g, cost];
+      }
+    }
+  }
   return best;
 }
 
@@ -85,15 +93,21 @@ let cached: GlyphAtlas | null = null;
 
 /** Builds the atlas once (about 20 ms) and shares it between every instance. */
 export function glyphAtlas(): GlyphAtlas {
-  if (cached) {return cached;}
+  if (cached) {
+    return cached;
+  }
   const strokes = WEIGHTS.flatMap(([halfLen, target]) =>
-    Array.from({ length: STROKE_ANGLES }, (_, b) => fitStroke((b / STROKE_ANGLES) * Math.PI, halfLen, target)),
+    Array.from({ length: STROKE_ANGLES }, (_, b) =>
+      fitStroke((b / STROKE_ANGLES) * Math.PI, halfLen, target),
+    ),
   );
   const glyphs = [...RAMP.map((g) => [...g].reverse()), ...strokes];
   const width = GLYPH_W * glyphs.length;
   const bytes = new Uint8Array(width * GLYPH_H);
   glyphs.forEach((g, gi) =>
-    g.forEach((row, y) => [...row].forEach((c, x) => c === '#' && (bytes[y * width + gi * GLYPH_W + x] = 255))),
+    g.forEach((row, y) =>
+      [...row].forEach((c, x) => c === '#' && (bytes[y * width + gi * GLYPH_W + x] = 255)),
+    ),
   );
   cached = {
     bytes,

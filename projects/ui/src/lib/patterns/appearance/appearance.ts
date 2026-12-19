@@ -85,7 +85,9 @@ export class RubyAppearanceSettings {
   private readonly tiles = viewChildren<ElementRef<HTMLElement>>('tile');
   /** The picked theme tile, for the sliding ring. */
   protected readonly pickedTile = computed(
-    () => this.tiles()[this.themes.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ?? null,
+    () =>
+      this.tiles()[this.themes.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ??
+      null,
   );
   protected readonly name = `ruby-appearance-${nextId++}`;
 

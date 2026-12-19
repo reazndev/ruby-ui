@@ -10,11 +10,14 @@ import { RubyPopoverTrigger } from '../overlays/popover';
 
 // jsdom has no layout observer for the button shape.
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
@@ -28,7 +31,11 @@ afterEach(() => {
 @Component({
   imports: [RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<button rubyButton [loading]="loading()">Save</button>`,
+  template: `<button
+    rubyButton
+    [loading]="loading()"
+    >Save</button
+  >`,
 })
 class Host {
   readonly loading = signal(false);
@@ -49,13 +56,17 @@ class AppButton {}
       rubyAppButton
       variant="primary"
       disabled
-      [rubyPopoverTrigger]="panel">Save</button>
+      [rubyPopoverTrigger]="panel"
+      >Save</button
+    >
     <ng-template #panel />
     <button
       rubyButton
       #native="rubyButton"
       [attr.aria-controls]="native.el.id"
-      id="action">Action</button>
+      id="action"
+      >Action</button
+    >
   `,
 })
 class CustomHost {}

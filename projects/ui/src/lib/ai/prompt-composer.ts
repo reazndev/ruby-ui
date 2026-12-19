@@ -14,7 +14,12 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { injectPromptComposerState, NgpPromptComposer, NgpPromptComposerDictation, NgpPromptComposerInput } from 'ng-primitives/ai';
+import {
+  injectPromptComposerState,
+  NgpPromptComposer,
+  NgpPromptComposerDictation,
+  NgpPromptComposerInput,
+} from 'ng-primitives/ai';
 
 import { RubyButton, RubyIconButton } from '../actions/button';
 import { RubyTextarea } from '../fields/field';
@@ -70,10 +75,21 @@ const NOTCH = cornerNotchShape('bottom-right');
 @Component({
   selector: 'ruby-prompt-composer',
   exportAs: 'rubyPromptComposer',
-  imports: [NgpPromptComposerInput, NgpPromptComposerDictation, RubyTextarea, RubyShape, RubyButton, RubyIconButton, RubyAnimateHeight],
+  imports: [
+    NgpPromptComposerInput,
+    NgpPromptComposerDictation,
+    RubyTextarea,
+    RubyShape,
+    RubyButton,
+    RubyIconButton,
+    RubyAnimateHeight,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RubyShape],
+  hostDirectives: [
+    { directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] },
+    RubyShape,
+  ],
   host: {
     class: 'ruby-composer',
     '[attr.data-look]': 'layout()',
@@ -95,7 +111,11 @@ const NOTCH = cornerNotchShape('bottom-right');
       data-layer="-1"
       (click)="focusText($event)"
     >
-      <div class="ruby-composer-files" rubyAnimateHeight><ng-content select="ruby-attachment" /></div>
+      <div
+        class="ruby-composer-files"
+        rubyAnimateHeight
+        ><ng-content select="ruby-attachment"
+      /></div>
       <textarea
         #text
         class="ruby-composer-text"
@@ -119,7 +139,10 @@ const NOTCH = cornerNotchShape('bottom-right');
           [attr.aria-label]="composer().isDictating() ? labels.stopDictation : labels.dictate"
           [attr.aria-pressed]="composer().isDictating()"
         >
-          <span class="ruby-composer-level" aria-hidden="true">
+          <span
+            class="ruby-composer-level"
+            aria-hidden="true"
+          >
             @for (bar of bars; track bar) {
               <span></span>
             }
@@ -163,7 +186,9 @@ export class RubyPromptComposer {
   /** The layout on screen. */
   readonly layout = computed<RubyComposerLayout>(() => {
     const look = this.look();
-    if (look !== 'auto') {return look;}
+    if (look !== 'auto') {
+      return look;
+    }
     const width = this.width();
     return width !== null && width < PILL_BELOW ? 'pill' : 'tray';
   });
@@ -177,9 +202,15 @@ export class RubyPromptComposer {
   protected readonly bars = Array.from({ length: LEVEL_BARS }, (_, i) => i);
   /** Files are dragged over the composer. */
   protected readonly dropping = signal(false);
-  private readonly micRef = viewChild<unknown, ElementRef<HTMLButtonElement>>('mic', { read: ElementRef });
-  private readonly sendRef = viewChild.required<unknown, ElementRef<HTMLButtonElement>>('send', { read: ElementRef });
-  private readonly textRef = viewChild.required<unknown, ElementRef<HTMLTextAreaElement>>('text', { read: ElementRef });
+  private readonly micRef = viewChild<unknown, ElementRef<HTMLButtonElement>>('mic', {
+    read: ElementRef,
+  });
+  private readonly sendRef = viewChild.required<unknown, ElementRef<HTMLButtonElement>>('send', {
+    read: ElementRef,
+  });
+  private readonly textRef = viewChild.required<unknown, ElementRef<HTMLTextAreaElement>>('text', {
+    read: ElementRef,
+  });
 
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -188,8 +219,17 @@ export class RubyPromptComposer {
     // Runs before the primitive's own Enter handler on the textarea: hold Enter while an answer
     // streams, and while an IME is composing (Enter then confirms the word, it must not send).
     const guard = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.shiftKey || !requireElement(e.target, Element).matches('.ruby-composer-text')) {return;}
-      if (e.isComposing || e.keyCode === 229) { e.stopImmediatePropagation();; return;}
+      if (
+        e.key !== 'Enter' ||
+        e.shiftKey ||
+        !requireElement(e.target, Element).matches('.ruby-composer-text')
+      ) {
+        return;
+      }
+      if (e.isComposing || e.keyCode === 229) {
+        e.stopImmediatePropagation();
+        return;
+      }
       if (this.streaming()) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -201,7 +241,9 @@ export class RubyPromptComposer {
     // The level meter listens only while dictating, so the microphone is released as soon as it stops.
     effect((onCleanup) => {
       const mic = this.micRef()?.nativeElement;
-      if (!mic || !this.composer().isDictating()) {return;}
+      if (!mic || !this.composer().isDictating()) {
+        return;
+      }
       onCleanup(watchMicLevel(mic, LEVEL_BARS));
     });
 
@@ -211,7 +253,8 @@ export class RubyPromptComposer {
       earlyRead: () => host.getBoundingClientRect().width,
       write: (width) => {
         this.width.set(width);
-        const resized: RubyMeasure = ([entry]) => this.width.set(entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width);
+        const resized: RubyMeasure = ([entry]) =>
+          this.width.set(entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width);
         rubySizes.observe(host, resized);
         destroyRef.onDestroy(() => rubySizes.unobserve(host, resized));
       },
@@ -224,34 +267,48 @@ export class RubyPromptComposer {
   }
 
   protected onSendClick(): void {
-    if (this.streaming()) {this.stop.emit();}
-    else {this.composer().submitPrompt();}
+    if (this.streaming()) {
+      this.stop.emit();
+    } else {
+      this.composer().submitPrompt();
+    }
   }
 
   /** Pasted files go to `attach`; text that came with them still pastes. */
   protected onPaste(event: ClipboardEvent): void {
     const data = event.clipboardData;
     const files = Array.from(data?.files ?? []);
-    if (files.length === 0) {return;}
-    if ((data?.types.includes('text/plain') !== true)) {event.preventDefault();}
+    if (files.length === 0) {
+      return;
+    }
+    if (data?.types.includes('text/plain') !== true) {
+      event.preventDefault();
+    }
     this.attach.emit(files);
   }
 
   protected onDrag(event: DragEvent): void {
-    if ((event.dataTransfer?.types.includes('Files') !== true)) {return;}
+    if (event.dataTransfer?.types.includes('Files') !== true) {
+      return;
+    }
     event.preventDefault();
-    const {dataTransfer} = event; dataTransfer.dropEffect = 'copy';
+    const { dataTransfer } = event;
+    dataTransfer.dropEffect = 'copy';
     this.dropping.set(true);
   }
 
   protected onDragLeave(event: DragEvent): void {
-    if (!requireElement(event.currentTarget, Element).contains(relatedNode(event.relatedTarget))) {this.dropping.set(false);}
+    if (!requireElement(event.currentTarget, Element).contains(relatedNode(event.relatedTarget))) {
+      this.dropping.set(false);
+    }
   }
 
   protected onDrop(event: DragEvent): void {
     this.dropping.set(false);
     const files = Array.from(event.dataTransfer?.files ?? []);
-    if (files.length === 0) {return;}
+    if (files.length === 0) {
+      return;
+    }
     event.preventDefault();
     this.attach.emit(files);
     this.focus();
@@ -259,7 +316,13 @@ export class RubyPromptComposer {
 
   /** A click on the frame's empty space lands in the text box, as in a field. */
   protected focusText(event: MouseEvent): void {
-    if (!requireElement(event.target, Element).closest('button, a, input, textarea, [tabindex], [role="combobox"]')) {this.focus();}
+    if (
+      !requireElement(event.target, Element).closest(
+        'button, a, input, textarea, [tabindex], [role="combobox"]',
+      )
+    ) {
+      this.focus();
+    }
   }
 }
 

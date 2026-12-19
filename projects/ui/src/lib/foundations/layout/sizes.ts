@@ -41,9 +41,17 @@ export class RubySizes {
     this.observer ??= new ResizeObserver((entries) => {
       const batch = new Map<RubyMeasure, ResizeObserverEntry[]>();
       for (const entry of entries) {
-        this.jobs.get(entry.target)?.forEach((job) => batch.set(job, [...(batch.get(job) ?? []), entry]));
+        this.jobs
+          .get(entry.target)
+          ?.forEach((job) => batch.set(job, [...(batch.get(job) ?? []), entry]));
       }
-      run([...batch].map(([job, own]) => () => job(own)));
+      run(
+        [...batch].map(
+          ([job, own]) =>
+            () =>
+              job(own),
+        ),
+      );
     });
     this.observer.observe(target);
   }
@@ -51,7 +59,9 @@ export class RubySizes {
   unobserve(target: Element, measure: RubyMeasure): void {
     const set = this.jobs.get(target);
     set?.delete(measure);
-    if (((set?.size ?? 0) > 0)) {return;}
+    if ((set?.size ?? 0) > 0) {
+      return;
+    }
     this.jobs.delete(target);
     this.observer?.unobserve(target);
   }
@@ -63,7 +73,9 @@ export class RubySizes {
    */
   afterLayout(measure: RubyMeasure): void {
     this.next.add(measure);
-    if (this.next.size > 1) {return;}
+    if (this.next.size > 1) {
+      return;
+    }
     this.sentinel ??= document.createElement('div');
     this.observe(this.sentinel, this.flush);
   }

@@ -1,5 +1,13 @@
 import { isPlatformBrowser } from '@angular/common';
-import { DestroyRef, DOCUMENT, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import {
+  DestroyRef,
+  DOCUMENT,
+  effect,
+  inject,
+  Injectable,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 
 import { RUBY_CONFIG } from '../config/tokens';
 import { nonEmpty } from '../text';
@@ -9,7 +17,8 @@ export type RubyThemeMode = 'light' | 'dark';
 
 const STORE_KEY = 'ru-theme';
 
-const fixedMode = (mode?: RubyThemeMode | 'system'): RubyThemeMode | null => (mode === 'light' || mode === 'dark' ? mode : null);
+const fixedMode = (mode?: RubyThemeMode | 'system'): RubyThemeMode | null =>
+  mode === 'light' || mode === 'dark' ? mode : null;
 
 /**
  * Light or dark, starting from `provideRuby({ theme: { mode } })` or, by default, the device
@@ -22,7 +31,9 @@ const fixedMode = (mode?: RubyThemeMode | 'system'): RubyThemeMode | null => (mo
 export class RubyTheme {
   private readonly doc = inject(DOCUMENT);
   /** Null on the server, where there is no media query or storage to read. */
-  private readonly win: Partial<Window> | null = isPlatformBrowser(inject(PLATFORM_ID)) ? this.doc.defaultView : null;
+  private readonly win: Partial<Window> | null = isPlatformBrowser(inject(PLATFORM_ID))
+    ? this.doc.defaultView
+    : null;
   private readonly config = inject(RUBY_CONFIG).theme;
   /** The configured mode; null when the theme follows the device. */
   private readonly fixed = fixedMode(this.config?.mode);

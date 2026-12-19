@@ -19,9 +19,15 @@ import { HERO_WORDS } from './blk-data';
         pattern="noise"
         cell="12"
         [color]="mist"
-        label="Drifting noise" />
+        label="Drifting noise"
+      />
       <p rubyHeroEyebrow>Ruby UI</p>
-      <h1 rubyHeroTitle>Interfaces that feel <ruby-text-loop class="word" [words]="words" /></h1>
+      <h1 rubyHeroTitle
+        >Interfaces that feel
+        <ruby-text-loop
+          class="word"
+          [words]="words"
+      /></h1>
       <p rubyHeroLede>Angular components with G2 corners, soft depth and one global speed.</p>
       <div rubyHeroActions>
         <a
@@ -29,18 +35,26 @@ import { HERO_WORDS } from './blk-data';
           variant="primary"
           size="lg"
           href="#"
-          [iconEnd]="arrow">Get started</a>
+          [iconEnd]="arrow"
+          >Get started</a
+        >
         <a
           rubyButton
           variant="ghost"
           size="lg"
-          href="#">Read the docs</a>
+          href="#"
+          >Read the docs</a
+        >
       </div>
     </ruby-hero>
   `,
   styles: `
-    :host { display: block; }
-    .word { color: var(--accent-fg); }
+    :host {
+      display: block;
+    }
+    .word {
+      color: var(--accent-fg);
+    }
   `,
 })
 export class ScHeroDemo {

@@ -127,7 +127,8 @@ export interface RubyConfigOptions {
   readonly transitions?: RubyTransitionsConfig;
 }
 
-export type RubyFeatureKind = 'palette' | 'instant-nav' | 'keep-alive' | 'toaster' | 'panel-scrolling';
+export type RubyFeatureKind =
+  'palette' | 'instant-nav' | 'keep-alive' | 'toaster' | 'panel-scrolling';
 
 /** An opt-in subsystem for `provideRuby`, made by one of the `withRuby*` functions. */
 export interface RubyFeature<Kind extends RubyFeatureKind = RubyFeatureKind> {
@@ -145,10 +146,13 @@ export const RUBY_CONFIG = new InjectionToken<RubyConfigOptions>('RUBY_CONFIG', 
  * @internal The `labels` passed to `provideRuby`, kept apart so the English labels stay out of
  * apps that never show one.
  */
-export const RUBY_LABELS_OVERRIDE = new InjectionToken<Partial<RubyLabels>>('RUBY_LABELS_OVERRIDE', {
-  providedIn: 'root',
-  factory: () => ({}),
-});
+export const RUBY_LABELS_OVERRIDE = new InjectionToken<Partial<RubyLabels>>(
+  'RUBY_LABELS_OVERRIDE',
+  {
+    providedIn: 'root',
+    factory: () => ({}),
+  },
+);
 
 /** @internal Builds a feature for `provideRuby` out of the providers of one subsystem. */
 export function makeRubyFeature<Kind extends RubyFeatureKind>(

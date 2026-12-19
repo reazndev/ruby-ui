@@ -12,19 +12,25 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   imports: [SC_KIT, RubyEmptyState, RubyButton, RubyCard, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Empty state" lede="One icon, one line, one action.">
+    <sc-page
+      title="Empty state"
+      lede="One icon, one line, one action."
+    >
       @for (v of variants; track v.variant) {
         <sc-section [title]="v.title">
           <ruby-empty-state
             class="demo"
             [variant]="v.variant"
             [icon]="inbox"
-            text="No issues yet">
+            text="No issues yet"
+          >
             <button
               rubyButton
               size="sm"
               [variant]="v.variant === 'row' ? 'secondary' : 'primary'"
-              [icon]="plus">New issue</button>
+              [icon]="plus"
+              >New issue</button
+            >
           </ruby-empty-state>
         </sc-section>
       }
@@ -36,12 +42,15 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               class="demo"
               variant="row"
               [icon]="inbox"
-              text="No deployments match this filter yet">
+              text="No deployments match this filter yet"
+            >
               <button
                 rubyButton
                 size="sm"
                 variant="secondary"
-                [icon]="plus">New deploy</button>
+                [icon]="plus"
+                >New deploy</button
+              >
             </ruby-empty-state>
           </ruby-card>
         </ng-container>
@@ -53,36 +62,51 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             class="demo"
             variant="row"
             [icon]="inbox"
-            text="No issues yet" />
+            text="No issues yet"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ variant: variant() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Variant <ruby-select
-            [options]="variantOptions"
-            [value]="variant()"
-            (valueChange)="variant.set($event ?? 'well')"
-            aria-label="Variant" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ variant: variant() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'well')"
+              aria-label="Variant"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-empty-state
             class="demo"
             [variant]="variant()"
             [icon]="inbox"
-            text="No issues yet">
+            text="No issues yet"
+          >
             <button
               rubyButton
               size="sm"
               variant="primary"
-              [icon]="plus">New issue</button>
+              [icon]="plus"
+              >New issue</button
+            >
           </ruby-empty-state>
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .demo { width: 100%; }
+    .demo {
+      width: 100%;
+    }
   `,
 })
 export class FbEmptyStatePage {

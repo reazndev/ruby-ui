@@ -4,7 +4,8 @@
       class="ruby-side-scrim"
       aria-hidden="true"
       [style.opacity]="scrimShown()"
-      (click)="setOpen(false)"></div>
+      (click)="setOpen(false)"
+    ></div>
   }
   <!-- template-disable-next-line interactive-supports-focus -- swipe-to-close gesture; Escape and the links cover the keyboard -->
   <aside
@@ -31,7 +32,8 @@
           class="ruby-side-toggle"
           [icon]="close"
           [aria-label]="labels.closeNavigation"
-          (click)="setOpen(false)"></button>
+          (click)="setOpen(false)"
+        ></button>
       } @else if (collapsible() && !forcedRail()) {
         <button
           rubyIconButton
@@ -41,7 +43,8 @@
           [icon]="panel"
           [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar"
           [attr.aria-expanded]="!collapsed()"
-          (click)="collapsed.set(!collapsed())"></button>
+          (click)="collapsed.set(!collapsed())"
+        ></button>
       }
     </div>
     <ng-content select="[rubySidebarTop]" />
@@ -57,22 +60,34 @@
       (keydown)="zone.set(null)"
     >
       <div class="ruby-side-track">
-        <span class="ruby-side-hover" rubyShape [rubyIndicator]="hoveredEl()"></span>
+        <span
+          class="ruby-side-hover"
+          rubyShape
+          [rubyIndicator]="hoveredEl()"
+        ></span>
         @if (activeEl(); as active) {
-          <span class="ruby-side-thumb" rubyShape [rubyIndicator]="active"></span>
+          <span
+            class="ruby-side-thumb"
+            rubyShape
+            [rubyIndicator]="active"
+          ></span>
         }
         <ng-content />
       </div>
     </nav>
     <ng-content select="[rubySidebarFooter]" />
   </aside>
-  <div class="ruby-side-main" rubyShape>
+  <div
+    class="ruby-side-main"
+    rubyShape
+  >
     <ng-content select="[rubySidebarBar]" />
     <div
       #scroller
       class="ruby-side-scroll"
       rubyScrollFade="y"
-      [rubyScrollFadeMask]="panelScroll()">
+      [rubyScrollFadeMask]="panelScroll()"
+    >
       <ng-content select="[rubySidebarMain]" />
     </div>
   </div>

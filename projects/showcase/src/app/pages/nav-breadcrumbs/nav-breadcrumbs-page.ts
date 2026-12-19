@@ -35,7 +35,9 @@ class Trail {
         .slice(0, this.depth())
         .map((pick, i) => ({ ...pick, siblings: levels[i].filter((c) => c !== pick) })),
     );
-    this.changed = computed(() => this.depth() < levels.length || this.picks().some((pick, i) => pick !== levels[i][0]));
+    this.changed = computed(
+      () => this.depth() < levels.length || this.picks().some((pick, i) => pick !== levels[i][0]),
+    );
   }
 
   go(crumb: RubyCrumb): void {
@@ -56,23 +58,56 @@ class Trail {
   imports: [SC_KIT, RubyBreadcrumbs, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Breadcrumbs" lede="The path here; the middle folds into a menu.">
-      <sc-section title="Trail" [changed]="trail.changed()" (resetRequested)="trail.reset()">
-        <ruby-breadcrumbs [items]="trail.crumbs()" (navigate)="trail.go($event)" />
+    <sc-page
+      title="Breadcrumbs"
+      lede="The path here; the middle folds into a menu."
+    >
+      <sc-section
+        title="Trail"
+        [changed]="trail.changed()"
+        (resetRequested)="trail.reset()"
+      >
+        <ruby-breadcrumbs
+          [items]="trail.crumbs()"
+          (navigate)="trail.go($event)"
+        />
       </sc-section>
-      <sc-section title="Short trail" [changed]="short.changed()" (resetRequested)="short.reset()">
+      <sc-section
+        title="Short trail"
+        [changed]="short.changed()"
+        (resetRequested)="short.reset()"
+      >
         <ng-container *rubyLazy>
-          <ruby-breadcrumbs [items]="short.crumbs()" (navigate)="short.go($event)" />
+          <ruby-breadcrumbs
+            [items]="short.crumbs()"
+            (navigate)="short.go($event)"
+          />
         </ng-container>
       </sc-section>
-      <sc-section title="Folded into a menu" [changed]="folded.changed()" (resetRequested)="folded.reset()">
+      <sc-section
+        title="Folded into a menu"
+        [changed]="folded.changed()"
+        (resetRequested)="folded.reset()"
+      >
         <ng-container *rubyLazy>
-          <ruby-breadcrumbs [items]="folded.crumbs()" [max]="3" (navigate)="folded.go($event)" />
+          <ruby-breadcrumbs
+            [items]="folded.crumbs()"
+            [max]="3"
+            (navigate)="folded.go($event)"
+          />
         </ng-container>
       </sc-section>
-      <sc-section title="Folded to two" [changed]="foldedToTwo.changed()" (resetRequested)="foldedToTwo.reset()">
+      <sc-section
+        title="Folded to two"
+        [changed]="foldedToTwo.changed()"
+        (resetRequested)="foldedToTwo.reset()"
+      >
         <ng-container *rubyLazy>
-          <ruby-breadcrumbs [items]="foldedToTwo.crumbs()" [max]="2" (navigate)="foldedToTwo.go($event)" />
+          <ruby-breadcrumbs
+            [items]="foldedToTwo.crumbs()"
+            [max]="2"
+            (navigate)="foldedToTwo.go($event)"
+          />
         </ng-container>
       </sc-section>
 
@@ -80,29 +115,52 @@ class Trail {
         title="Playground"
         [values]="{ max: max(), depth: playground.depth() }"
         [changed]="playground.changed()"
-        (resetRequested)="playground.reset()">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Max <ruby-select
-            [options]="maxOptions"
-            [value]="max()"
-            (valueChange)="max.set($event ?? 4)"
-            aria-label="Max" /></label>
-          <label class="ctrl">Depth <ruby-select
-            [options]="depthOptions"
-            [value]="playground.depth()"
-            (valueChange)="playground.depth.set($event ?? depthOptions.length)"
-            aria-label="Depth" /></label>
+        (resetRequested)="playground.reset()"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Max
+            <ruby-select
+              [options]="maxOptions"
+              [value]="max()"
+              (valueChange)="max.set($event ?? 4)"
+              aria-label="Max"
+          /></label>
+          <label class="ctrl"
+            >Depth
+            <ruby-select
+              [options]="depthOptions"
+              [value]="playground.depth()"
+              (valueChange)="playground.depth.set($event ?? depthOptions.length)"
+              aria-label="Depth"
+          /></label>
         </div>
         <ng-container *rubyLazy>
-          <ruby-breadcrumbs [items]="playground.crumbs()" [max]="max()" (navigate)="playground.go($event)" />
+          <ruby-breadcrumbs
+            [items]="playground.crumbs()"
+            [max]="max()"
+            (navigate)="playground.go($event)"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
     /* Left, as in an app, so the trail stays put while it gets shorter instead of re-centring. */
-    ruby-breadcrumbs { max-width: 100%; margin-inline-end: auto; }
-    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
+    ruby-breadcrumbs {
+      max-width: 100%;
+      margin-inline-end: auto;
+    }
+    .ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--fg-2);
+    }
   `,
 })
 export class NavBreadcrumbsPage {
@@ -113,5 +171,8 @@ export class NavBreadcrumbsPage {
   protected readonly playground = new Trail(LEVELS);
   protected readonly max = signal(4);
   protected readonly maxOptions = [2, 3, 4, 6].map((value) => ({ value, label: String(value) }));
-  protected readonly depthOptions = LEVELS.slice(1).map((_, i) => ({ value: i + 2, label: String(i + 2) }));
+  protected readonly depthOptions = LEVELS.slice(1).map((_, i) => ({
+    value: i + 2,
+    label: String(i + 2),
+  }));
 }

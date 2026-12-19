@@ -1,4 +1,13 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute, ViewEncapsulation } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  numberAttribute,
+  ViewEncapsulation,
+} from '@angular/core';
 
 import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyAvatar } from '../display/avatar';
@@ -37,7 +46,9 @@ export interface RubyLogo {
   host: { class: 'ruby-logo-strip' },
   template: `
     <ruby-block [options]="options">
-      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
+      <ng-container ngProjectAs="[rubyBlockHead]"
+        ><ng-content select="[rubyBlockHead]"
+      /></ng-container>
       <ruby-marquee [speed]="speed()">
         @for (logo of logos(); track logo.label) {
           <span class="ruby-logo">
@@ -46,7 +57,8 @@ export interface RubyLogo {
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
-                focusable="false">
+                focusable="false"
+              >
                 <path [attr.d]="logo.path" />
               </svg>
             } @else if (logo.icon) {
@@ -82,17 +94,33 @@ export class RubyLogoStrip {
   host: { class: 'ruby-quotes' },
   template: `
     <ruby-block [options]="options">
-      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
-      <div class="ruby-quotes-rows" [class.ruby-quotes-equal]="equalHeight()">
+      <ng-container ngProjectAs="[rubyBlockHead]"
+        ><ng-content select="[rubyBlockHead]"
+      /></ng-container>
+      <div
+        class="ruby-quotes-rows"
+        [class.ruby-quotes-equal]="equalHeight()"
+      >
         @for (row of rows(); track $index) {
-          <ruby-marquee class="ruby-quotes-row" [speed]="speed()" [reverse]="$odd">
+          <ruby-marquee
+            class="ruby-quotes-row"
+            [speed]="speed()"
+            [reverse]="$odd"
+          >
             @for (q of row; track q.name) {
               <ruby-card class="ruby-quote-card">
                 <figure>
                   <blockquote>{{ q.text }}</blockquote>
                   <figcaption>
-                    <ruby-avatar [name]="q.name" [src]="q.avatar" [size]="28" />
-                    <span><b>{{ q.name }}</b>{{ q.role }}</span>
+                    <ruby-avatar
+                      [name]="q.name"
+                      [src]="q.avatar"
+                      [size]="28"
+                    />
+                    <span
+                      ><b>{{ q.name }}</b
+                      >{{ q.role }}</span
+                    >
                   </figcaption>
                 </figure>
               </ruby-card>

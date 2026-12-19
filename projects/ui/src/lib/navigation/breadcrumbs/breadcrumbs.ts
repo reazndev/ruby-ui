@@ -72,7 +72,12 @@ export interface RubyCrumb {
       cooldown: 300,
     }),
   ],
-  hostDirectives: [{ directive: NgpMenuTrigger, inputs: ['ngpMenuTrigger: rubyCrumbSiblings', 'ngpMenuTriggerContext: rubyCrumbSiblingsOf'] }],
+  hostDirectives: [
+    {
+      directive: NgpMenuTrigger,
+      inputs: ['ngpMenuTrigger: rubyCrumbSiblings', 'ngpMenuTriggerContext: rubyCrumbSiblingsOf'],
+    },
+  ],
 })
 class RubyCrumbSiblings {
   constructor() {
@@ -87,7 +92,9 @@ class RubyCrumbSiblings {
         event.stopImmediatePropagation();
         return;
       }
-      if (focused && focused !== doc.body && !focused.closest('.ruby-crumb-menu')) {event.stopImmediatePropagation();}
+      if (focused && focused !== doc.body && !focused.closest('.ruby-crumb-menu')) {
+        event.stopImmediatePropagation();
+      }
     };
     afterNextRender(() => {
       el.addEventListener('pointerenter', preserveFocus, true);
@@ -184,7 +191,9 @@ export class RubyBreadcrumbs {
   private readonly shown = computed(() => Math.max(2, Math.min(this.max(), this.fit())));
   private readonly folds = computed(() => this.trail().length > this.shown() - 1);
   private readonly tailLength = computed(() => (this.folds() ? Math.max(0, this.shown() - 2) : 0));
-  protected readonly hidden = computed(() => (this.folds() ? this.trail().slice(1, this.trail().length - this.tailLength()) : []));
+  protected readonly hidden = computed(() =>
+    this.folds() ? this.trail().slice(1, this.trail().length - this.tailLength()) : [],
+  );
   /** The crumbs on screen in order: the first, the fold, the last few and the current page. */
   protected readonly visible = computed<readonly RubyShownCrumb[]>(() => {
     const items = this.items();
@@ -192,7 +201,12 @@ export class RubyBreadcrumbs {
     const all = items.map((crumb, i): RubyShownCrumb => {
       const page = i === items.length - 1;
       // Folded, only the first crumb keeps its icon.
-      return { key: crumbKey(crumb, i), crumb, page, icon: page || (folds && i > 0) ? undefined : crumb.icon };
+      return {
+        key: crumbKey(crumb, i),
+        crumb,
+        page,
+        icon: page || (folds && i > 0) ? undefined : crumb.icon,
+      };
     });
     const hidden = this.hidden().length;
     return hidden !== 0 ? [all[0], { key: FOLD_KEY, page: false }, ...all.slice(1 + hidden)] : all;
@@ -203,13 +217,17 @@ export class RubyBreadcrumbs {
     afterNextRender(() => {
       const list = this.list().nativeElement;
       // The current page has its own sunken pill, also when it is a button that lists its siblings.
-      const zone = hoverZone(list, ':is(a, button).ruby-crumb-link:not(.ruby-crumb-page)', (item) => this.hot.set(item));
+      const zone = hoverZone(list, ':is(a, button).ruby-crumb-link:not(.ruby-crumb-page)', (item) =>
+        this.hot.set(item),
+      );
       // The container, not the host: the host may shrink to fit the crumbs it shows.
       const container = this.host.parentElement ?? this.host;
       let width = 0;
       const refit: RubyMeasure = () => this.refit();
       const resized: RubyMeasure = ([entry]) => {
-        if (entry.contentRect.width === width) {return;}
+        if (entry.contentRect.width === width) {
+          return;
+        }
         width = entry.contentRect.width;
         rubySizes.schedule(refit);
       };
@@ -242,7 +260,9 @@ export class RubyBreadcrumbs {
       const items = this.items();
       const visible = this.visible();
       untracked(() => this.resize(visible));
-      if (this.navigating()) {this.refit(false);}
+      if (this.navigating()) {
+        this.refit(false);
+      }
       // Angular runs enter and leave after this effect.
       requestAnimationFrame(() => (this.rendered = items));
     });
@@ -267,11 +287,14 @@ export class RubyBreadcrumbs {
       this.host.addEventListener('pointerleave', this.resumeHover, { once: true });
     }
     if (event.detail === 0 && doc.activeElement === target) {
-      afterNextRender(() => {
-        if (!target.isConnected && doc.activeElement === doc.body) {
-          this.page()?.nativeElement.focus({ preventScroll: true });
-        }
-      }, { injector: this.injector });
+      afterNextRender(
+        () => {
+          if (!target.isConnected && doc.activeElement === doc.body) {
+            this.page()?.nativeElement.focus({ preventScroll: true });
+          }
+        },
+        { injector: this.injector },
+      );
     }
     this.navigate.emit(crumb);
   }
@@ -286,26 +309,43 @@ export class RubyBreadcrumbs {
 
   private fold(event: AnimationCallbackEvent, animate: typeof foldChip): void {
     const el = requireElement(event.target, HTMLElement);
-    if (this.motion.instant() || !this.navigating()) { event.animationComplete();; return;}
-    this.play(el, () => animate(el, this.motion.ms(RUBY_DURATION.move)), () => event.animationComplete());
+    if (this.motion.instant() || !this.navigating()) {
+      event.animationComplete();
+      return;
+    }
+    this.play(
+      el,
+      () => animate(el, this.motion.ms(RUBY_DURATION.move)),
+      () => event.animationComplete(),
+    );
   }
 
   /** A link becoming the page changes padding and can lose its icon even if its label stays the same. */
-  private resizeLink(el: HTMLElement, link: HTMLElement, before: DrawnCrumb | undefined, animate: boolean, duration: number) {
+  private resizeLink(
+    el: HTMLElement,
+    link: HTMLElement,
+    before: DrawnCrumb | undefined,
+    animate: boolean,
+    duration: number,
+  ) {
     // On a second pick, start at the width on screen and measure the new label unconstrained.
     const interrupted = before?.resize?.playState === 'running';
     const start = interrupted ? layoutSize(link)[0] : before?.width;
     before?.resize?.cancel();
     const [width] = layoutSize(link);
-    const resize = animate && start !== undefined && start !== width
-      ? this.play(el, () => resizeChip(link, start, width, duration))
-      : undefined;
+    const resize =
+      animate && start !== undefined && start !== width
+        ? this.play(el, () => resizeChip(link, start, width, duration))
+        : undefined;
     return { width, resize };
   }
 
   private resizeThumb(thumb: HTMLElement, from: number, width: number, duration: number): void {
     if (Boolean(from) && from !== width) {
-      this.thumbResize = thumb.animate([{ width: `${from}px` }, { width: `${width}px` }], { duration, easing: RUBY_EASE.io });
+      this.thumbResize = thumb.animate([{ width: `${from}px` }, { width: `${width}px` }], {
+        duration,
+        easing: RUBY_EASE.io,
+      });
     }
   }
 
@@ -321,12 +361,18 @@ export class RubyBreadcrumbs {
     for (const e of visible) {
       const el = list.querySelector<HTMLElement>(`.ruby-crumb[data-key="${e.key}"]`);
       const link = el?.firstElementChild;
-      if (!e.crumb || !el || !(link instanceof HTMLElement)) {continue;}
+      if (!e.crumb || !el || !(link instanceof HTMLElement)) {
+        continue;
+      }
       const before = this.drawn.get(e.key);
       const { width, resize } = this.resizeLink(el, link, before, animate, duration);
       drawn.set(e.key, { label: e.crumb.label, width, resize });
-      if (!animate) {continue;}
-      if (e.page) {this.resizeThumb(thumb, from, width, duration);}
+      if (!animate) {
+        continue;
+      }
+      if (e.page) {
+        this.resizeThumb(thumb, from, width, duration);
+      }
       if (before && before.label !== e.crumb.label) {
         link.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: RUBY_EASE.out });
       }
@@ -358,16 +404,28 @@ export class RubyBreadcrumbs {
   /** Shows as many crumbs as fit: starts from `max` and folds one more while a label is cut off. */
   private refit(expand = true): void {
     const win = this.host.ownerDocument.defaultView;
-    if (!win) {return;}
+    if (!win) {
+      return;
+    }
     const token = ++this.fitting;
-    if (expand) {this.fit.set(Infinity);}
+    if (expand) {
+      this.fit.set(Infinity);
+    }
     const check = () => {
-      if (token !== this.fitting) {return;}
+      if (token !== this.fitting) {
+        return;
+      }
       // Crumbs folding or unfolding are narrow on purpose: measure once they have settled.
-      if (this.host.querySelector('[data-moving]')) {return void win.requestAnimationFrame(check);}
-      const labels = this.host.querySelectorAll<HTMLElement>('.ruby-crumb :is(.ruby-crumb-link > span, .ruby-crumb-page)');
+      if (this.host.querySelector('[data-moving]')) {
+        return void win.requestAnimationFrame(check);
+      }
+      const labels = this.host.querySelectorAll<HTMLElement>(
+        '.ruby-crumb :is(.ruby-crumb-link > span, .ruby-crumb-page)',
+      );
       const cut = [...labels].some((el) => el.scrollWidth > el.clientWidth + 1);
-      if (!cut || this.shown() <= 2) {return;}
+      if (!cut || this.shown() <= 2) {
+        return;
+      }
       this.fit.set(this.shown() - 1);
       // Two frames: one for the view to update, one to measure it.
       win.requestAnimationFrame(() => win.requestAnimationFrame(check));

@@ -9,9 +9,18 @@ export function scrollMetrics(
   const size = x ? viewport.clientWidth : viewport.clientHeight;
   const full = x ? viewport.scrollWidth : viewport.scrollHeight;
   const max = Math.max(0, full - size);
-  const raw = x ? viewport.scrollLeft + (viewport.matches(':dir(rtl)') ? max : 0) : viewport.scrollTop;
+  const raw = x
+    ? viewport.scrollLeft + (viewport.matches(':dir(rtl)') ? max : 0)
+    : viewport.scrollTop;
   const pos = Math.min(max, Math.max(0, raw));
-  return { size, full, max, pos, start: Math.min(pos, RUBY_SCROLL_FADE), end: Math.min(max - pos, RUBY_SCROLL_FADE) };
+  return {
+    size,
+    full,
+    max,
+    pos,
+    start: Math.min(pos, RUBY_SCROLL_FADE),
+    end: Math.min(max - pos, RUBY_SCROLL_FADE),
+  };
 }
 
 export function fadeGradient(x: boolean, prefix = '--fade'): string {

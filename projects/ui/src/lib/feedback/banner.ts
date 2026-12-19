@@ -26,18 +26,31 @@ import { injectRubyLabels } from '../services/labels';
  */
 function collapseGap(host: HTMLElement): { top: number; bottom: number } {
   const parent = host.parentElement;
-  if (!parent) {return { top: 0, bottom: 0 };}
+  if (!parent) {
+    return { top: 0, bottom: 0 };
+  }
   const pcs = getComputedStyle(parent);
-  const column = (pcs.display.includes('flex') && pcs.flexDirection.startsWith('column')) || pcs.display.includes('grid');
-  if (!column) {return { top: 0, bottom: 0 };}
+  const column =
+    (pcs.display.includes('flex') && pcs.flexDirection.startsWith('column')) ||
+    pcs.display.includes('grid');
+  if (!column) {
+    return { top: 0, bottom: 0 };
+  }
   const gap = nonZeroOr(parseFloat(pcs.rowGap), 0);
-  if (gap === 0) {return { top: 0, bottom: 0 };}
-  const visible = (el: Element | null) => el instanceof HTMLElement && el.hidden === false && getComputedStyle(el).display !== 'none';
+  if (gap === 0) {
+    return { top: 0, bottom: 0 };
+  }
+  const visible = (el: Element | null) =>
+    el instanceof HTMLElement && el.hidden === false && getComputedStyle(el).display !== 'none';
   for (let s = host.nextElementSibling; s; s = s.nextElementSibling) {
-    if (visible(s)) {return { top: 0, bottom: -gap };}
+    if (visible(s)) {
+      return { top: 0, bottom: -gap };
+    }
   }
   for (let s = host.previousElementSibling; s; s = s.previousElementSibling) {
-    if (visible(s)) {return { top: -gap, bottom: 0 };}
+    if (visible(s)) {
+      return { top: -gap, bottom: 0 };
+    }
   }
   return { top: 0, bottom: 0 };
 }
@@ -56,9 +69,14 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
   imports: [RubyNoticeBody, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-notice-body [icon]="shownIcon()" variant="banner">
+    <ruby-notice-body
+      [icon]="shownIcon()"
+      variant="banner"
+    >
       <ng-content />
-      <ng-container ngProjectAs="[rubyNoticeAction]"><ng-content select="[rubyBannerAction]" /></ng-container>
+      <ng-container ngProjectAs="[rubyNoticeAction]"
+        ><ng-content select="[rubyBannerAction]"
+      /></ng-container>
       <ng-container ngProjectAs="[rubyNoticeClose]">
         @if (dismissible()) {
           <button
@@ -68,7 +86,8 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
             class="close"
             [icon]="closeIcon"
             [aria-label]="labels.dismiss"
-            (click)="dismiss()"></button>
+            (click)="dismiss()"
+          ></button>
         }
       </ng-container>
     </ruby-notice-body>
@@ -103,16 +122,21 @@ export class RubyBanner extends RubyNotice {
   /** Closes the banner; focus inside it moves on to what follows, never down to the page body. */
   protected dismiss(): void {
     const doc = this.host.ownerDocument;
-    if (this.host.contains(doc.activeElement)) {this.neighbour()?.focus({ preventScroll: true });}
+    if (this.host.contains(doc.activeElement)) {
+      this.neighbour()?.focus({ preventScroll: true });
+    }
     this.open.set(false);
   }
 
   /** The first tabbable element after the banner, or the last one before it. */
   private neighbour(): HTMLElement | null {
-    const tabbable = [...this.host.ownerDocument.body.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')].filter(
-      (el) => !this.host.contains(el) && this.checker.isTabbable(el),
-    );
-    const after = (el: HTMLElement) => (this.host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    const tabbable = [
+      ...this.host.ownerDocument.body.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, [tabindex]',
+      ),
+    ].filter((el) => !this.host.contains(el) && this.checker.isTabbable(el));
+    const after = (el: HTMLElement) =>
+      (this.host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
     return tabbable.find(after) ?? tabbable.filter((el) => !after(el)).at(-1) ?? null;
   }
 
@@ -123,7 +147,9 @@ export class RubyBanner extends RubyNotice {
       this.host.hidden = !open;
       return;
     }
-    if (open === this.shown) {return;}
+    if (open === this.shown) {
+      return;
+    }
     this.shown = open;
     // Mid-way through a previous toggle: start from where it is now.
     const frame = (cs: CSSStyleDeclaration, height: string, opacity: string) => ({
@@ -139,7 +165,12 @@ export class RubyBanner extends RubyNotice {
     const base = getComputedStyle(this.host);
     const full = frame(base, `${this.host.offsetHeight}px`, '1');
     const gap = collapseGap(this.host);
-    const gone = { height: '0px', marginTop: `${gap.top}px`, marginBottom: `${gap.bottom}px`, opacity: '0' };
+    const gone = {
+      height: '0px',
+      marginTop: `${gap.top}px`,
+      marginBottom: `${gap.bottom}px`,
+      opacity: '0',
+    };
     const duration = this.motion.ms(RUBY_DURATION.move);
     if (duration === 0) {
       this.host.hidden = !open;
@@ -147,7 +178,10 @@ export class RubyBanner extends RubyNotice {
     }
     this.host.style.overflowX = 'visible';
     this.host.style.overflowY = 'clip';
-    this.anim = this.host.animate(open ? [start ?? gone, full] : [start ?? full, gone], { duration, easing: RUBY_EASE.out });
+    this.anim = this.host.animate(open ? [start ?? gone, full] : [start ?? full, gone], {
+      duration,
+      easing: RUBY_EASE.out,
+    });
     this.anim.onfinish = () => {
       this.host.hidden = !open;
       this.host.style.overflowX = '';

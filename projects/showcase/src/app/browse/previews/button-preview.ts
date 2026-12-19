@@ -12,7 +12,8 @@ import { rubyCheck, rubyPlus } from '@reazndev/ruby-ui/icons';
       variant="primary"
       (click)="deploy()"
       [icon]="done() ? check : plus"
-      [loading]="loading()">
+      [loading]="loading()"
+    >
       {{ done() ? 'Deployed' : 'Deploy' }}
     </button>
   `,
@@ -50,7 +51,11 @@ export class DeployButton {
   imports: [RubyButton, DeployButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button rubyButton (click)="deploy.cancel()">Cancel</button>
+    <button
+      rubyButton
+      (click)="deploy.cancel()"
+      >Cancel</button
+    >
     <sc-deploy-button #deploy />
   `,
   styles: ':host { display: flex; gap: 8px; }',

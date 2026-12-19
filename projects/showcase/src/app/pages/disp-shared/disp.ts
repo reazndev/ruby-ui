@@ -1,4 +1,11 @@
-import { computed, DestroyRef, inject, type Signal, signal, type WritableSignal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  inject,
+  type Signal,
+  signal,
+  type WritableSignal,
+} from '@angular/core';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';

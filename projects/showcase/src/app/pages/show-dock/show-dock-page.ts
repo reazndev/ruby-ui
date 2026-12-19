@@ -1,5 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { rubyCalendar, rubyHouse, rubyImage, rubyMail, rubyMessageCircle, rubyMusic, rubySettings } from '@reazndev/ruby-ui/icons';
+import {
+  rubyCalendar,
+  rubyHouse,
+  rubyImage,
+  rubyMail,
+  rubyMessageCircle,
+  rubyMusic,
+  rubySettings,
+} from '@reazndev/ruby-ui/icons';
 import { RubyDock, type RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 import { SC_KIT } from '@showcase/kit/kit';
 
@@ -18,13 +26,24 @@ const APPS: RubyDockItem[] = [
   imports: [SC_KIT, RubyDock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Dock" lede="Icons grow as the pointer approaches.">
+    <sc-page
+      title="Dock"
+      lede="Icons grow as the pointer approaches."
+    >
       <sc-section>
-        <ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+        <ruby-dock
+          [items]="apps()"
+          aria-label="Apps"
+          (activate)="launch($event)"
+        />
       </sc-section>
     </sc-page>
   `,
-  styles: `sc-section { width: 100%; }`,
+  styles: `
+    sc-section {
+      width: 100%;
+    }
+  `,
 })
 export class ShowDockPage {
   protected readonly apps = signal(APPS);

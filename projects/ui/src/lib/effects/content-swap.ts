@@ -28,7 +28,11 @@ import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 @Component({
   selector: 'ruby-content-swap',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span #body class="ruby-swap-body"><ng-content /></span>`,
+  template: `<span
+    #body
+    class="ruby-swap-body"
+    ><ng-content
+  /></span>`,
   host: { class: 'ruby-content-swap', '[attr.data-axis]': 'axis()' },
 })
 export class RubyContentSwap implements OnChanges {
@@ -49,7 +53,9 @@ export class RubyContentSwap implements OnChanges {
 
   /** Runs before the projected content updates, so the old content can still be cloned. */
   ngOnChanges(changes: SimpleChanges): void {
-    if (!Object.hasOwn(changes, 'key') || changes['key'].firstChange || this.motion.instant()) {return;}
+    if (!Object.hasOwn(changes, 'key') || changes['key'].firstChange || this.motion.instant()) {
+      return;
+    }
     const body = this.body().nativeElement;
     const snap = snapshotSwap(this.host, body);
     afterNextRender(

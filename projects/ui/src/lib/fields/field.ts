@@ -81,7 +81,13 @@ export class RubyField {
 
   protected focusControl(event: PointerEvent): void {
     const control = this.control();
-    if (!control || control.disabled || requireElement(event.target, Element).closest('input, textarea, select, button, a, [tabindex]')) {
+    if (
+      !control ||
+      control.disabled ||
+      requireElement(event.target, Element).closest(
+        'input, textarea, select, button, a, [tabindex]',
+      )
+    ) {
       return;
     }
     event.preventDefault();
@@ -99,7 +105,11 @@ export class RubyField {
  */
 @Directive({
   selector: 'input[rubyInput]',
-  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }, RubyScrollFade, RubySmoothCaret],
+  hostDirectives: [
+    { directive: NgpInput, inputs: ['id', 'disabled'] },
+    RubyScrollFade,
+    RubySmoothCaret,
+  ],
   host: { class: 'ruby-input', '[attr.aria-required]': 'formRequired()' },
 })
 export class RubyInput {
@@ -115,11 +125,17 @@ export class RubyInput {
 @Directive({
   selector: 'textarea[rubyTextarea]',
   hostDirectives: [{ directive: NgpTextarea, inputs: ['id', 'disabled'] }],
-  host: { class: 'ruby-textarea', '[attr.aria-required]': 'formRequired()', rows: '1', '(input)': 'fit(true)' },
+  host: {
+    class: 'ruby-textarea',
+    '[attr.aria-required]': 'formRequired()',
+    rows: '1',
+    '(input)': 'fit(true)',
+  },
 })
 export class RubyTextarea {
   protected readonly formRequired = controlRequired();
-  private readonly el: HTMLTextAreaElement = inject<ElementRef<HTMLTextAreaElement>>(ElementRef).nativeElement;
+  private readonly el: HTMLTextAreaElement =
+    inject<ElementRef<HTMLTextAreaElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private measuredRows = 0;
   private measuredValue = '';

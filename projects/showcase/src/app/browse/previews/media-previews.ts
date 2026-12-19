@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import {
   rubyBox,
   RubyIcon,
@@ -20,7 +29,11 @@ import {
   RubySlide,
   RubyVideo,
 } from '@reazndev/ruby-ui/media';
-import { RubyExpandGallery, type RubyGalleryItem, RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
+import {
+  RubyExpandGallery,
+  type RubyGalleryItem,
+  RubySlideOutPlayer,
+} from '@reazndev/ruby-ui/signature';
 import { previewLoop, PreviewState } from '@showcase/browse/preview';
 import { COVERS } from '@showcase/pages/media-shared/media';
 
@@ -31,8 +44,13 @@ import { FIT } from './fit';
   selector: 'sc-gallery-preview',
   imports: [RubyExpandGallery],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-expand-gallery orientation="horizontal" [items]="items" [(active)]="active" />`,
-  styles: ':host { position: absolute; inset: 14px; } ruby-expand-gallery { --gallery-h: 100%; height: 100%; }',
+  template: `<ruby-expand-gallery
+    orientation="horizontal"
+    [items]="items"
+    [(active)]="active"
+  />`,
+  styles:
+    ':host { position: absolute; inset: 14px; } ruby-expand-gallery { --gallery-h: 100%; height: 100%; }',
 })
 export class GalleryPreview {
   protected readonly items: RubyGalleryItem[] = COVERS.slice(0, 5);
@@ -51,8 +69,13 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   selector: 'sc-player-preview',
   imports: [RubySlideOutPlayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-slide-out-player [(playing)]="playing" [progress]="seconds() / length" [time]="time()" />`,
-  styles: ':host { display: flex; justify-content: center; width: 100%; } ruby-slide-out-player { --bar: 140px; }',
+  template: `<ruby-slide-out-player
+    [(playing)]="playing"
+    [progress]="seconds() / length"
+    [time]="time()"
+  />`,
+  styles:
+    ':host { display: flex; justify-content: center; width: 100%; } ruby-slide-out-player { --bar: 140px; }',
 })
 export class PlayerPreview {
   protected readonly length = LENGTH;
@@ -63,7 +86,9 @@ export class PlayerPreview {
   constructor() {
     const state = inject(PreviewState);
     effect((cleanup) => {
-      if (!this.playing() || !state.visible()) {return;}
+      if (!this.playing() || !state.visible()) {
+        return;
+      }
       const timer = setInterval(() => this.seconds.update((s) => (s + 1) % LENGTH), 1000);
       cleanup(() => clearInterval(timer));
     });
@@ -76,10 +101,11 @@ export class PlayerPreview {
   imports: [RubyImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-image
-  [src]="src()"
-  alt=""
-  ratio="3/2"
-  [lazy]="false" />`,
+    [src]="src()"
+    alt=""
+    ratio="3/2"
+    [lazy]="false"
+  />`,
   styles: ':host { width: min(100%, 220px); }',
 })
 export class ImagePreview {
@@ -105,24 +131,36 @@ export class ImagePreview {
   imports: [RubyCarousel, RubyImage, RubySlide],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-carousel class="fit" label="Covers" [(index)]="index">
+    <ruby-carousel
+      class="fit"
+      label="Covers"
+      [(index)]="index"
+    >
       @for (c of covers; track c.src) {
         <ruby-image
           rubySlide
           [src]="c.src"
           [alt]="c.alt"
           ratio="4/5"
-          [lazy]="false" />
+          [lazy]="false"
+        />
       }
     </ruby-carousel>
   `,
   styles: [
     FIT,
     `
-    ruby-carousel { width: 100%; }
-    :host ::ng-deep .ruby-carousel[data-look='peek'] .ruby-carousel-track { --slide-w: 104px; --slide-gap: 10px; }
-    ruby-image { --r-card: 14px; }
-  `,
+      ruby-carousel {
+        width: 100%;
+      }
+      :host ::ng-deep .ruby-carousel[data-look='peek'] .ruby-carousel-track {
+        --slide-w: 104px;
+        --slide-gap: 10px;
+      }
+      ruby-image {
+        --r-card: 14px;
+      }
+    `,
   ],
 })
 export class CarouselPreview {
@@ -139,22 +177,42 @@ export class CarouselPreview {
   imports: [RubyImage, RubyLightbox, RubyLightboxGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="thumbs" rubyLightboxGroup>
+    <div
+      class="thumbs"
+      rubyLightboxGroup
+    >
       @for (c of covers; track c.src) {
-        <button rubyLightbox [attr.aria-label]="'Open ' + c.alt">
+        <button
+          rubyLightbox
+          [attr.aria-label]="'Open ' + c.alt"
+        >
           <ruby-image
             [src]="c.src"
             [alt]="c.alt"
             ratio="4/5"
-            [lazy]="false" />
+            [lazy]="false"
+          />
         </button>
       }
     </div>
   `,
   styles: `
-    .thumbs { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; --r-card: 12px; }
-    button { padding: 0; border: 0; background: none; border-radius: var(--r-card); cursor: zoom-in; }
-    button:focus-visible ruby-image ::ng-deep [data-shape] { --s-focus: 1; }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      gap: 8px;
+      --r-card: 12px;
+    }
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      border-radius: var(--r-card);
+      cursor: zoom-in;
+    }
+    button:focus-visible ruby-image ::ng-deep [data-shape] {
+      --s-focus: 1;
+    }
   `,
 })
 export class LightboxPreview {
@@ -167,13 +225,26 @@ export class LightboxPreview {
   imports: [RubyCompare, RubyBefore, RubyAfter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-compare label="Colour grade" [(value)]="split">
-      <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
-      <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
+    <ruby-compare
+      label="Colour grade"
+      [(value)]="split"
+    >
+      <img
+        rubyBefore
+        src="media/lake-before.jpg"
+        alt="Before: flat grey"
+      />
+      <img
+        rubyAfter
+        src="media/lake-after.jpg"
+        alt="After: graded"
+      />
     </ruby-compare>
   `,
   styles: `
-    :host { width: min(100%, 240px); }
+    :host {
+      width: min(100%, 240px);
+    }
   `,
 })
 export class ComparePreview {
@@ -204,22 +275,44 @@ const LOGOS = [
         <span class="logo"><ruby-icon [icon]="l.icon" />{{ l.word }}</span>
       }
     </ruby-marquee>
-    <ruby-marquee look="rail" speed="28" reverse>
+    <ruby-marquee
+      look="rail"
+      speed="28"
+      reverse
+    >
       @for (c of covers; track c.src) {
         <ruby-image
           class="card"
           [lazy]="false"
           [src]="c.src"
           [alt]="c.alt"
-          ratio="4/3" />
+          ratio="4/3"
+        />
       }
     </ruby-marquee>
   `,
   styles: `
-    :host { display: grid; gap: 14px; width: 100%; }
-    .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; color: var(--fg-3); white-space: nowrap; }
-    .logo ruby-icon { font-size: 18px; }
-    .card { width: 104px; --r-card: 12px; }
+    :host {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--fg-3);
+      white-space: nowrap;
+    }
+    .logo ruby-icon {
+      font-size: 18px;
+    }
+    .card {
+      width: 104px;
+      --r-card: 12px;
+    }
   `,
 })
 export class MarqueePreview {
@@ -243,15 +336,23 @@ export class MarqueePreview {
   imports: [RubyVideo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-video
-  src="media/fog-loop.webm"
-  poster="media/wide-1.jpg"
-  label="Peaks in drifting fog"
-  ratio="16/10" />`,
+    src="media/fog-loop.webm"
+    poster="media/wide-1.jpg"
+    label="Peaks in drifting fog"
+    ratio="16/10"
+  />`,
   styles: `
-    :host { width: min(100%, 260px); container-type: inline-size; }
+    :host {
+      width: min(100%, 260px);
+      container-type: inline-size;
+    }
     @container (max-width: 255px) {
-      :host ::ng-deep .ruby-video-time > span { display: none; }
-      :host ::ng-deep .ruby-video-scrub { min-width: 0; }
+      :host ::ng-deep .ruby-video-time > span {
+        display: none;
+      }
+      :host ::ng-deep .ruby-video-scrub {
+        min-width: 0;
+      }
     }
   `,
 })
@@ -261,13 +362,17 @@ export class VideoPreview {
 
   constructor() {
     const set = (play: boolean) => () => {
-      if (this.video().playing() !== play) {this.video().toggle();}
+      if (this.video().playing() !== play) {
+        this.video().toggle();
+      }
       return play ? 3600 : undefined;
     };
     previewLoop([set(false), set(true)]);
     const state = inject(PreviewState);
     effect(() => {
-      if (!state.visible()) {this.host.querySelector('video')?.pause();}
+      if (!state.visible()) {
+        this.host.querySelector('video')?.pause();
+      }
     });
   }
 }

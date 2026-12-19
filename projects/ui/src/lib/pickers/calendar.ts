@@ -64,7 +64,9 @@ export type RubyCalendarView = 'month' | 'week';
 export class RubyCalendarRow {
   private readonly week = injectDatePickerWeek<Date>();
   private readonly month = inject(RubyCalendarMonth);
-  protected readonly current = computed(() => this.week.some((d) => sameDay(d, this.month.focused())));
+  protected readonly current = computed(() =>
+    this.week.some((d) => sameDay(d, this.month.focused())),
+  );
 }
 
 /**
@@ -97,8 +99,16 @@ export class RubyCalendarRow {
   host: { class: 'ruby-cal', '[attr.data-view]': 'view()' },
   template: `
     <header class="ruby-cal-head">
-      <h2 class="ruby-cal-title" ngpDatePickerLabel>
-        <ruby-content-swap [key]="title()" [direction]="dir()" distance="14px">{{ title() }}</ruby-content-swap>
+      <h2
+        class="ruby-cal-title"
+        ngpDatePickerLabel
+      >
+        <ruby-content-swap
+          [key]="title()"
+          [direction]="dir()"
+          distance="14px"
+          >{{ title() }}</ruby-content-swap
+        >
       </h2>
       @if (view() === 'week') {
         <button
@@ -106,32 +116,46 @@ export class RubyCalendarRow {
           class="ruby-cal-nav"
           rubyInteractive
           [attr.aria-label]="labels.previousWeek"
-          (click)="shiftWeek(-1)"><ruby-icon [icon]="prev" /></button>
+          (click)="shiftWeek(-1)"
+          ><ruby-icon [icon]="prev"
+        /></button>
         <button
           type="button"
           class="ruby-cal-nav"
           rubyInteractive
           [attr.aria-label]="labels.nextWeek"
-          (click)="shiftWeek(1)"><ruby-icon [icon]="next" /></button>
+          (click)="shiftWeek(1)"
+          ><ruby-icon [icon]="next"
+        /></button>
       } @else {
         <button
           type="button"
           class="ruby-cal-nav"
           ngpDatePickerPreviousMonth
-          [attr.aria-label]="labels.previousMonth"><ruby-icon [icon]="prev" /></button>
+          [attr.aria-label]="labels.previousMonth"
+          ><ruby-icon [icon]="prev"
+        /></button>
         <button
           type="button"
           class="ruby-cal-nav"
           ngpDatePickerNextMonth
-          [attr.aria-label]="labels.nextMonth"><ruby-icon [icon]="next" /></button>
+          [attr.aria-label]="labels.nextMonth"
+          ><ruby-icon [icon]="next"
+        /></button>
       }
     </header>
-    <div class="ruby-cal-weekdays" aria-hidden="true">
+    <div
+      class="ruby-cal-weekdays"
+      aria-hidden="true"
+    >
       @for (day of weekdays(); track $index) {
         <span>{{ day }}</span>
       }
     </div>
-    <div class="ruby-cal-viewport" #viewport>
+    <div
+      class="ruby-cal-viewport"
+      #viewport
+    >
       <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- delegated clicks from the day buttons; ng-primitives handles their keys -->
       <div
         class="ruby-cal-grid"
@@ -140,12 +164,21 @@ export class RubyCalendarRow {
         (pointerover)="hoverDay($event)"
         (pointerleave)="hover.set(null)"
         (click)="pick($event)"
-        (animationend)="picked($event)">
+        (animationend)="picked($event)"
+      >
         @if (isRange) {
           <ruby-range-band [rows]="rangeRows()" />
         }
-        <div *ngpDatePickerRowRender rubyCalendarRow rubyRangeRow>
-          <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
+        <div
+          *ngpDatePickerRowRender
+          rubyCalendarRow
+          rubyRangeRow
+        >
+          <div
+            class="ruby-cal-cell"
+            *ngpDatePickerCellRender="let date"
+            ngpDatePickerCell
+          >
             <!-- template-disable no-autofocus -- the user opened a focus trap on the selected day -->
             <button
               type="button"
@@ -153,7 +186,8 @@ export class RubyCalendarRow {
               ngpDatePickerDateButton
               [attr.autofocus]="autofocus() && isFocused(date) ? '' : null"
               [attr.data-date]="date.getTime()"
-              >{{ digits.format(date.getDate()) }}</button>
+              >{{ digits.format(date.getDate()) }}</button
+            >
             <!-- template-enable no-autofocus -->
           </div>
         </div>
@@ -190,7 +224,9 @@ export class RubyCalendarMonth {
     const first = this.state().firstDayOfWeek() % 7;
     const format = new Intl.DateTimeFormat(this.locale, { weekday: 'narrow' });
     // 2026-01-04 is a Sunday.
-    return Array.from({ length: 7 }, (_, i) => format.format(new Date(2026, 0, 4 + ((first + i) % 7))));
+    return Array.from({ length: 7 }, (_, i) =>
+      format.format(new Date(2026, 0, 4 + ((first + i) % 7))),
+    );
   });
 
   /** What the grid shows: a month, or one week in the strip. Changes play the swap. */
@@ -208,7 +244,9 @@ export class RubyCalendarMonth {
   });
 
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
-  private readonly grid = viewChild.required<unknown, ElementRef<HTMLElement>>('grid', { read: ElementRef });
+  private readonly grid = viewChild.required<unknown, ElementRef<HTMLElement>>('grid', {
+    read: ElementRef,
+  });
   protected readonly rangeRows = viewChildren(RubyRangeRow);
 
   constructor() {
@@ -220,7 +258,10 @@ export class RubyCalendarMonth {
         this.grid().nativeElement,
         'keydown',
         (e) => {
-          if ((e.key === 'Enter' || e.key === ' ') && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) {
+          if (
+            (e.key === 'Enter' || e.key === ' ') &&
+            !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)
+          ) {
             this.mark(e.target);
           }
         },
@@ -268,7 +309,11 @@ export class RubyCalendarMonth {
   }
 
   protected shiftWeek(step: number): void {
-    this.state().setFocusedDate(addDays(this.focused(), 7 * step), 'mouse', step > 0 ? 'forward' : 'backward');
+    this.state().setFocusedDate(
+      addDays(this.focused(), 7 * step),
+      'mouse',
+      step > 0 ? 'forward' : 'backward',
+    );
   }
 
   protected isFocused(date: Date): boolean {
@@ -281,7 +326,8 @@ export class RubyCalendarMonth {
 
   /** Marks a day the user picked (click, Enter or Space), so only that day plays the pick. */
   private mark(target: EventTarget | null): void {
-    const day = target instanceof Element ? target.closest('.ruby-cal-day:not([data-disabled])') : null;
+    const day =
+      target instanceof Element ? target.closest('.ruby-cal-day:not([data-disabled])') : null;
     if (!day) {
       return;
     }
@@ -334,12 +380,18 @@ export class RubyCalendarMonth {
         'ngpDatePickerFocusedDate: focusedDate',
         'ngpDatePickerFirstDayOfWeek: firstDayOfWeek',
       ],
-      outputs: ['ngpDatePickerDateChange: dateChange', 'ngpDatePickerFocusedDateChange: focusedDateChange'],
+      outputs: [
+        'ngpDatePickerDateChange: dateChange',
+        'ngpDatePickerFocusedDateChange: focusedDateChange',
+      ],
     },
     RubyShape,
   ],
   host: { class: 'ruby-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
-  template: `<ruby-calendar-month [view]="view()" [autofocus]="autofocus()" />`,
+  template: `<ruby-calendar-month
+    [view]="view()"
+    [autofocus]="autofocus()"
+  />`,
   styleUrl: './calendar.scss',
 })
 export class RubyCalendar {

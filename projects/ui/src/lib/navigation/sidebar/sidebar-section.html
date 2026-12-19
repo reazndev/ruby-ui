@@ -1,6 +1,14 @@
 @if (label()) {
-  <button class="ruby-side-heading" ngpCollapsibleTrigger>
-    <span>{{ label() }}</span><ruby-icon [icon]="chevron" />
+  <button
+    class="ruby-side-heading"
+    ngpCollapsibleTrigger
+  >
+    <span>{{ label() }}</span
+    ><ruby-icon [icon]="chevron" />
   </button>
 }
-<div class="ruby-side-body" rubyCollapsibleContent><ng-content /></div>
+<div
+  class="ruby-side-body"
+  rubyCollapsibleContent
+  ><ng-content
+/></div>

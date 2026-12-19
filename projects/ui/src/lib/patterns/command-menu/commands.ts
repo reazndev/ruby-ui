@@ -51,8 +51,14 @@ interface Scored extends RubyCommandHit {
 }
 
 /** Every command under `commands`, nested ones with the pages on the way. */
-function flatten(commands: readonly RubyCommand[], path: readonly RubyCommand[] = []): Array<{ command: RubyCommand; path: readonly RubyCommand[] }> {
-  return commands.flatMap((command) => [{ command, path }, ...flatten(command.children ?? [], [...path, command])]);
+function flatten(
+  commands: readonly RubyCommand[],
+  path: readonly RubyCommand[] = [],
+): Array<{ command: RubyCommand; path: readonly RubyCommand[] }> {
+  return commands.flatMap((command) => [
+    { command, path },
+    ...flatten(command.children ?? [], [...path, command]),
+  ]);
 }
 
 /** Finds a command anywhere in the tree, with the pages above it. */
@@ -73,10 +79,20 @@ function sectionize(hits: ReadonlyArray<RubyCommandHit & { group: string }>): Ru
  * is found from the top; it keeps the group of the top-level page it lives under and shows that
  * page path. Sections follow their best hit.
  */
-export function rankCommands(commands: readonly RubyCommand[], query: string): RubyCommandSection[] {
+export function rankCommands(
+  commands: readonly RubyCommand[],
+  query: string,
+): RubyCommandSection[] {
   const q = query.trim();
-  if ((q === '')) {
-    return sectionize(commands.map((command) => ({ key: command.id, command, path: [], group: command.group ?? UNGROUPED })));
+  if (q === '') {
+    return sectionize(
+      commands.map((command) => ({
+        key: command.id,
+        command,
+        path: [],
+        group: command.group ?? UNGROUPED,
+      })),
+    );
   }
   const scored: Scored[] = flatten(commands)
     .map(({ command, path }) => ({
@@ -89,5 +105,9 @@ export function rankCommands(commands: readonly RubyCommand[], query: string): R
     .filter((s) => s.score > 0);
   const best = new Map<string, number>();
   scored.forEach((s) => best.set(s.group, Math.max(best.get(s.group) ?? 0, s.score)));
-  return sectionize([...scored].sort((a, b) => nonZeroOr(best.get(b.group)! - best.get(a.group)!, b.score - a.score)));
+  return sectionize(
+    [...scored].sort((a, b) =>
+      nonZeroOr(best.get(b.group)! - best.get(a.group)!, b.score - a.score),
+    ),
+  );
 }

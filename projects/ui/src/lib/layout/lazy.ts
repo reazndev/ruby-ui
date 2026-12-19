@@ -55,14 +55,19 @@ interface LazyUnit {
 type Rendered = readonly [LazyUnit, Element[]];
 
 interface PostTaskScheduler {
-  postTask(callback: () => void, options: { priority: 'user-visible' | 'background' }): Promise<void>;
+  postTask(
+    callback: () => void,
+    options: { priority: 'user-visible' | 'background' },
+  ): Promise<void>;
 }
 
 /** Runs `callback` in its own task, after higher priority work such as input and rendering. */
 function postTask(callback: () => void, urgent: boolean): void {
   const scheduler = (globalThis as { scheduler?: PostTaskScheduler }).scheduler;
   if (scheduler?.postTask) {
-    scheduler.postTask(callback, { priority: urgent ? 'user-visible' : 'background' }).catch((error: unknown) => reportError(error));
+    scheduler
+      .postTask(callback, { priority: urgent ? 'user-visible' : 'background' })
+      .catch((error: unknown) => reportError(error));
   } else if (!urgent && typeof requestIdleCallback === 'function') {
     requestIdleCallback(callback, { timeout: 500 });
   } else {
@@ -75,8 +80,12 @@ const byDocumentOrder = (a: LazyUnit, b: LazyUnit) =>
 
 /** Height from the top of the highest element to the bottom of the lowest. */
 function extent(nodes: Element[]): number {
-  const rects = nodes.map((node) => node.getBoundingClientRect()).filter((rect) => rect.width !== 0 || rect.height !== 0);
-  return rects.length > 0 ? Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top)) : 0;
+  const rects = nodes
+    .map((node) => node.getBoundingClientRect())
+    .filter((rect) => rect.width !== 0 || rect.height !== 0);
+  return rects.length > 0
+    ? Math.max(...rects.map((r) => r.bottom)) - Math.min(...rects.map((r) => r.top))
+    : 0;
 }
 
 /** Holds a lazy unit's place: reserved height, no content, never picked as a scroll anchor. */
@@ -97,7 +106,8 @@ class RubyLazyQueue {
   private readonly motion = inject(RubyMotion);
   private readonly scrollRoot = inject(RubyScrollRoot);
   /** On the server, and in browsers without IntersectionObserver, templates render at once. */
-  readonly enabled = isPlatformBrowser(inject(PLATFORM_ID)) && typeof IntersectionObserver === 'function';
+  readonly enabled =
+    isPlatformBrowser(inject(PLATFORM_ID)) && typeof IntersectionObserver === 'function';
 
   /** Units added since the last render; they settle together once the page around them is laid out. */
   private fresh: LazyUnit[] = [];
@@ -116,13 +126,19 @@ class RubyLazyQueue {
   /** Called once the unit's inputs are set: it reserves its height right away, before any layout. */
   add(unit: LazyUnit): void {
     if (this.fresh.length === 0) {
-      afterNextRender({ earlyRead: () => this.due(), write: (due) => this.settle(due) }, { injector: this.injector });
+      afterNextRender(
+        { earlyRead: () => this.due(), write: (due) => this.settle(due) },
+        { injector: this.injector },
+      );
     }
     // Registration order repeats on every visit, so it keys units without a key of their own.
     // Keyed units do not count: they may come and go with data (an API table once it loads).
     const key = nonEmpty(unit.key()) ?? `#${this.fresh.filter((u) => u.key() === '').length}`;
     unit.remember(`${this.doc.location.pathname} ${key}`);
-    unit.box.style.setProperty('height', `${this.heights.get(unit.storeKey!) ?? unit.estimate()}px`);
+    unit.box.style.setProperty(
+      'height',
+      `${this.heights.get(unit.storeKey!) ?? unit.estimate()}px`,
+    );
     this.fresh.push(unit);
     this.units.set(unit.box, unit);
   }
@@ -148,7 +164,13 @@ class RubyLazyQueue {
   private due(): Set<LazyUnit> {
     const target = this.fragmentTarget();
     const screen = target ? this.screenOf(target) : null;
-    const range = target && screen ? { top: -Infinity, bottom: target.getBoundingClientRect().top + screen.bottom - screen.top } : null;
+    const range =
+      target && screen
+        ? {
+            top: -Infinity,
+            bottom: target.getBoundingClientRect().top + screen.bottom - screen.top,
+          }
+        : null;
     return new Set(
       this.fresh.filter((unit) => {
         const rect = unit.box.getBoundingClientRect();
@@ -220,7 +242,10 @@ class RubyLazyQueue {
     this.zone.run(() => {
       do {
         const unit =
-          this.first((u) => u.seen === true) ?? this.first((u) => u.near === true) ?? this.first(() => true) ?? this.pending.at(0);
+          this.first((u) => u.seen === true) ??
+          this.first((u) => u.near === true) ??
+          this.first(() => true) ??
+          this.pending.at(0);
         if (!unit) {
           break;
         }
@@ -229,7 +254,9 @@ class RubyLazyQueue {
         done.push(...tree);
         // Only content seen as a placeholder fades in; below the fold it is simply there.
         if (unit.seen === true && Boolean(duration)) {
-          tree[0][1].forEach((node) => node.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: RUBY_EASE.out }));
+          tree[0][1].forEach((node) =>
+            node.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: RUBY_EASE.out }),
+          );
         }
       } while (performance.now() < end);
     });
@@ -242,7 +269,9 @@ class RubyLazyQueue {
   /** The first waiting unit in document order that passes `test`; units nested in one not rendered yet are skipped. */
   private first(test: (unit: LazyUnit) => boolean): LazyUnit | undefined {
     const placed = this.pending.filter((unit) => unit.box.isConnected && test(unit));
-    return placed.length > 0 ? placed.reduce((a, b) => (byDocumentOrder(a, b) < 0 ? a : b)) : undefined;
+    return placed.length > 0
+      ? placed.reduce((a, b) => (byDocumentOrder(a, b) < 0 ? a : b))
+      : undefined;
   }
 
   private remember(done: Rendered[]): void {
@@ -354,7 +383,10 @@ class RubyLazyQueue {
 @Directive({ selector: '[rubyLazy]' })
 export class RubyLazy implements OnInit {
   /** Height in px to reserve until the content has been measured once. */
-  readonly height = input(0, { alias: 'rubyLazy', transform: (value: unknown) => numberAttribute(value, 0) });
+  readonly height = input(0, {
+    alias: 'rubyLazy',
+    transform: (value: unknown) => numberAttribute(value, 0),
+  });
   /** The key the measured height is remembered under. */
   readonly key = input('', { alias: 'rubyLazyKey' });
 

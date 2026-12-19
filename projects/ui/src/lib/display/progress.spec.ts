@@ -10,7 +10,10 @@ it('passes the clamped value and range to the progress label and clears it when 
   fixture.componentRef.setInput('min', 2);
   fixture.componentRef.setInput('max', 8);
   fixture.componentRef.setInput('value', 10);
-  fixture.componentRef.setInput('valueLabel', (n: number, max: number, min: number) => `${n - min} of ${max - min} files`);
+  fixture.componentRef.setInput(
+    'valueLabel',
+    (n: number, max: number, min: number) => `${n - min} of ${max - min} files`,
+  );
   fixture.detectChanges();
   expect(host.getAttribute('aria-valuetext')).toBe('6 of 6 files');
   fixture.componentRef.setInput('value', null);

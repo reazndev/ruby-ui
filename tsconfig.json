@@ -16,11 +16,10 @@
     "module": "preserve",
     "paths": {
       "@showcase/*": ["./projects/showcase/src/app/*"],
-      "@reazndev/ruby-ui": [
-        "./projects/ui/src/public-api.ts"
-      ],
+      "@reazndev/ruby-ui": ["./projects/ui/src/public-api.ts"],
       "@reazndev/ruby-ui/*": [
-        "./projects/ui/src/lib/*/index.ts", "./projects/ui/src/components/*.ts"
+        "./projects/ui/src/lib/*/index.ts",
+        "./projects/ui/src/components/*.ts"
       ]
     }
   },

@@ -6,7 +6,18 @@
 export type RubyCodeLang = 'ts' | 'html' | 'scss' | 'json' | 'bash' | 'text';
 
 /** Token classes; the code styles color each one. */
-export type RubyTokenKind = 'comment' | 'string' | 'keyword' | 'number' | 'fn' | 'type' | 'tag' | 'attr' | 'prop' | 'var' | 'punct';
+export type RubyTokenKind =
+  | 'comment'
+  | 'string'
+  | 'keyword'
+  | 'number'
+  | 'fn'
+  | 'type'
+  | 'tag'
+  | 'attr'
+  | 'prop'
+  | 'var'
+  | 'punct';
 
 export interface RubyToken {
   readonly text: string;
@@ -68,7 +79,10 @@ const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
     [/(?<=^|\s)#.*/, 'comment'],
     [STRING, 'string'],
     [/\$\{?\w+\}?/, 'var'],
-    [words('if then else elif fi for while do done case esac function export local in return'), 'keyword'],
+    [
+      words('if then else elif fi for while do done case esac function export local in return'),
+      'keyword',
+    ],
     [/(?=[\w./-])(?<=^\s*|[|;&]\s*)[\w./-]+/, 'fn'],
     [/(?<=\s)--?[\w-]+/, 'attr'],
     [/\b\d+\b/, 'number'],

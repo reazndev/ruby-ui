@@ -23,7 +23,12 @@ import { RubyShape } from '../foundations/shape/shape';
   styles: `
     /* Public knobs (docs/restyling.md): --ruby-suggestions-height, -padding, -radius, -gap,
        -font-size. Each is only read, with today's value as the fallback. */
-    .ruby-suggestions { display: flex; flex-wrap: wrap; gap: var(--ruby-suggestions-gap, 8px); min-width: 0; }
+    .ruby-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ruby-suggestions-gap, 8px);
+      min-width: 0;
+    }
 
     .ruby-suggestion {
       position: relative;
@@ -43,11 +48,24 @@ import { RubyShape } from '../foundations/shape/shape';
       cursor: pointer;
       outline: none;
     }
-    .ruby-suggestion:has(> ruby-icon) { padding-left: calc(var(--ruby-suggestions-padding, 14px) - 3px); }
-    .ruby-suggestion[data-focus-visible] { --s-focus: 1; }
-    .ruby-suggestion > ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
-    .ruby-suggestion:is([data-hover], [data-focus-visible]) > ruby-icon { color: var(--fg); }
-    .ruby-suggestion-text { min-width: 0; }
+    .ruby-suggestion:has(> ruby-icon) {
+      padding-left: calc(var(--ruby-suggestions-padding, 14px) - 3px);
+    }
+    .ruby-suggestion[data-focus-visible] {
+      --s-focus: 1;
+    }
+    .ruby-suggestion > ruby-icon {
+      flex: none;
+      font-size: 16px;
+      color: var(--fg-3);
+      transition: color var(--t-hover) var(--ease-out);
+    }
+    .ruby-suggestion:is([data-hover], [data-focus-visible]) > ruby-icon {
+      color: var(--fg);
+    }
+    .ruby-suggestion-text {
+      min-width: 0;
+    }
   `,
 })
 export class RubySuggestions {}
@@ -59,7 +77,11 @@ export class RubySuggestions {}
 @Component({
   selector: 'button[rubySuggestion]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [{ directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: rubySuggestion'] }, RubyShape, RubyInteractive],
+  hostDirectives: [
+    { directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: rubySuggestion'] },
+    RubyShape,
+    RubyInteractive,
+  ],
   host: { class: 'ruby-suggestion ruby-touch', type: 'button', 'data-layer': '-1' },
   template: `
     <ng-content select="ruby-icon" />

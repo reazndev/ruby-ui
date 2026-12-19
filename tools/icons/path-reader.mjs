@@ -13,6 +13,6 @@ export function pathReader(d) {
     return +t;
   };
   const more = () => i < tokens.length;
-  const command = (current) => /[a-zA-Z]/.test(tokens[i]) ? tokens[i++] : current;
+  const command = (current) => (/[a-zA-Z]/.test(tokens[i]) ? tokens[i++] : current);
   return { num, flag, more, command };
 }

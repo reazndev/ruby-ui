@@ -6,14 +6,29 @@
 import { bayer, blueNoise, thresholdAt, type ThresholdMap } from './noise';
 import { resolveRamp, type Rgb } from './palette';
 import { edgeAmount, type PixelTrigger, RevealMask } from './reveal';
-import { findSource, Luminance, onSourceChange, type PixelSource, Sampler, sourceLive, sourcePolled } from './source';
+import {
+  findSource,
+  Luminance,
+  onSourceChange,
+  type PixelSource,
+  Sampler,
+  sourceLive,
+  sourcePolled,
+} from './source';
 import { type PixelFrame, PixelSurface, type PointerEventInfo } from './surface';
 import { RUBY_DURATION } from '../../foundations/motion/motion';
 
-export type DitherAlgorithm = 'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson';
+export type DitherAlgorithm =
+  'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson';
 
 /** Maps luminance (0..1) to palette indices with a tiled threshold map. */
-export function ditherOrdered(lum: Float32Array, cols: number, levels: number, map: ThresholdMap, out: Uint8Array): void {
+export function ditherOrdered(
+  lum: Float32Array,
+  cols: number,
+  levels: number,
+  map: ThresholdMap,
+  out: Uint8Array,
+): void {
   const top = levels - 1;
   for (let i = 0; i < lum.length; i++) {
     const v = lum[i] * top;
@@ -24,7 +39,13 @@ export function ditherOrdered(lum: Float32Array, cols: number, levels: number, m
 }
 
 /** Error diffusion in place on `work` (luminance 0..1). Floyd–Steinberg runs serpentine. */
-export function ditherDiffuse(work: Float32Array, cols: number, levels: number, kernel: 'floyd-steinberg' | 'atkinson', out: Uint8Array): void {
+export function ditherDiffuse(
+  work: Float32Array,
+  cols: number,
+  levels: number,
+  kernel: 'floyd-steinberg' | 'atkinson',
+  out: Uint8Array,
+): void {
   const rows = work.length / cols;
   const top = levels - 1;
   const push = (x: number, y: number, e: number) => {
@@ -194,7 +215,12 @@ export class DitherEffect {
   private stepMask(f: PixelFrame): RevealMask {
     const { cols, rows } = this;
     const { algorithm, trigger } = this.options;
-    const mask = (this.mask ??= new RevealMask(cols, rows, thresholdMapFor(algorithm), trigger === 'view' ? 0 : 1));
+    const mask = (this.mask ??= new RevealMask(
+      cols,
+      rows,
+      thresholdMapFor(algorithm),
+      trigger === 'view' ? 0 : 1,
+    ));
     if (trigger === 'scroll') {
       mask.scrub(edgeAmount(f), null);
     } else if (trigger === 'view' && !this.entered) {
@@ -262,7 +288,8 @@ export class DitherEffect {
   }
 
   private loadPalette(theme: number): void {
-    const palette = this.options.palette.length >= 2 ? this.options.palette.slice(0, 4) : DITHER_DEFAULTS.palette;
+    const palette =
+      this.options.palette.length >= 2 ? this.options.palette.slice(0, 4) : DITHER_DEFAULTS.palette;
     const ramp = resolveRamp(this.surface.host, palette);
     this.colors = Uint32Array.from(ramp, packRgb);
     this.theme = theme;

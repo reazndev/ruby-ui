@@ -9,7 +9,10 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
   imports: [FIELD_IMPORTS, RubySearch, RubySearchClear, RubyKbd, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Search field" lede="Escape clears. The clear button takes the shortcut's place.">
+    <sc-page
+      title="Search field"
+      lede="Escape clears. The clear button takes the shortcut's place."
+    >
       <sc-section title="States">
         <div class="states">
           <div class="state">
@@ -20,7 +23,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 rubyInput
                 type="search"
                 placeholder="Search"
-                aria-label="Search" />
+                aria-label="Search"
+              />
               <button rubySearchClear></button>
               <ruby-kbd keys="mod+k" />
             </ruby-field>
@@ -33,7 +37,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 rubyInput
                 type="search"
                 value="segmented"
-                aria-label="Search" />
+                aria-label="Search"
+              />
               <button rubySearchClear></button>
               <ruby-kbd keys="mod+k" />
             </ruby-field>
@@ -46,7 +51,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 rubyInput
                 type="search"
                 value="tabs"
-                aria-label="Search" />
+                aria-label="Search"
+              />
               <button rubySearchClear></button>
             </ruby-field>
           </div>
@@ -63,15 +69,22 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 type="search"
                 placeholder="Search"
                 aria-label="Search"
-                disabled />
+                disabled
+              />
               <ruby-kbd keys="mod+k" />
             </ruby-field>
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -83,7 +96,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 type="search"
                 placeholder="Find a component"
                 aria-label="Find a component"
-                [disabled]="disabled()" />
+                [disabled]="disabled()"
+              />
               <button rubySearchClear></button>
               <ruby-kbd keys="mod+k" />
             </ruby-field>

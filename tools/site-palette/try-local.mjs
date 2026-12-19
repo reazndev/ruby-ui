@@ -8,9 +8,7 @@ import { extractPalette } from './src/extract.js';
 
 const exe =
   process.env.CHROME ??
-  globSync(
-    `${process.env.HOME}/.cache/ms-playwright/chromium-*/chrome-linux64/chrome`,
-  )[0];
+  globSync(`${process.env.HOME}/.cache/ms-playwright/chromium-*/chrome-linux64/chrome`)[0];
 const browser = await chromium.launch({ executablePath: exe });
 for (const url of process.argv.slice(2)) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

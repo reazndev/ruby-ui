@@ -1,4 +1,13 @@
-import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyAttachment,
@@ -50,7 +59,7 @@ export const EFFORTS: RubyPickOption[] = [
     RubyPromptComposer,
     RubyModelPicker,
     RubyAttachment,
-      RubySuggestions,
+    RubySuggestions,
     RubySuggestion,
     RubyIcon,
     RubyIconButton,
@@ -60,23 +69,34 @@ export const EFFORTS: RubyPickOption[] = [
   template: `
     <ruby-thread>
       @for (m of chat.messages(); track m.id) {
-        <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+        <ruby-message
+          [from]="m.from"
+          [streaming]="!!m.streaming"
+        >
           @if (m.from === 'user') {
             {{ m.text }}
           } @else {
             @if (m.thoughts !== undefined) {
               <ruby-reasoning [running]="!!m.thinking">
-                <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+                <ruby-streaming-text
+                  [text]="m.thoughts"
+                  [streaming]="!!m.thinking"
+                />
               </ruby-reasoning>
             }
             @if (m.tools?.length) {
               <div class="tools">
                 @for (t of m.tools; track t.label) {
-                  <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+                  <ruby-tool-call [status]="t.status"
+                    >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+                  >
                 }
               </div>
             }
-            <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+            <ruby-streaming-text
+              [text]="m.text"
+              [streaming]="!!m.streaming && !m.thinking"
+            />
           }
           <ruby-message-actions
             [look]="actions()"
@@ -87,12 +107,21 @@ export const EFFORTS: RubyPickOption[] = [
           />
         </ruby-message>
       }
-      <div rubyThreadFooter class="foot">
+      <div
+        rubyThreadFooter
+        class="foot"
+      >
         @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
           <ruby-suggestions>
-            <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-            <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-            <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+            <button rubySuggestion="How should the composer handle attachments?"
+              ><ruby-icon [icon]="icons.clip" />Attachments</button
+            >
+            <button rubySuggestion="Which layer should a floating composer use?"
+              ><ruby-icon [icon]="icons.layers" />Layers</button
+            >
+            <button rubySuggestion="Show the composer API in Angular."
+              ><ruby-icon [icon]="icons.code" />API</button
+            >
           </ruby-suggestions>
         }
         <ruby-prompt-composer
@@ -101,32 +130,54 @@ export const EFFORTS: RubyPickOption[] = [
           [streaming]="chat.busy()"
           (send)="send($event)"
           (stop)="chat.stop()"
-          (attach)="chat.attach(names($event))">
+          (attach)="chat.attach(names($event))"
+        >
           @for (f of chat.files(); track f.id) {
-            <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+            <ruby-attachment
+              [name]="f.name"
+              (removed)="chat.detach(f.id)"
+            />
           }
           <button
             rubyIconButton
             round
             [icon]="icons.clip"
             aria-label="Attach a file"
-            (click)="chat.attach()"></button>
+            (click)="chat.attach()"
+          ></button>
           @if (composer.layout() === 'tray') {
             <ruby-model-picker
               [models]="models"
               [(model)]="model"
               [efforts]="efforts"
-              [(effort)]="effort" />
+              [(effort)]="effort"
+            />
           }
         </ruby-prompt-composer>
       </div>
     </ruby-thread>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; width: 100%; min-width: 0; }
-    ruby-thread { flex: 1; min-height: 0; }
-    .tools { display: flex; flex-direction: column; gap: 2px; }
-    .foot { display: flex; flex-direction: column; gap: 10px; }
+    :host {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-width: 0;
+    }
+    ruby-thread {
+      flex: 1;
+      min-height: 0;
+    }
+    .tools {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .foot {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
   `,
 })
 export class ScDemoChat {
@@ -152,16 +203,20 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt !== null && prompt !== '') {timer = setTimeout(() => this.send(prompt), 700);}
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
 
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name === '' ? 'pasted.png' : f.name);
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
 
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT }).catch(reportError);
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }

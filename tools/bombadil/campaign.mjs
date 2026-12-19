@@ -8,7 +8,9 @@ export async function exploreTarget(run, options) {
   try {
     return await run(options);
   } catch (error) {
-    if (!(error instanceof StartupTimeout)) {throw error;}
+    if (!(error instanceof StartupTimeout)) {
+      throw error;
+    }
     console.warn(error.message, 'Retrying once with a longer time limit.');
     return run({
       ...options,
@@ -42,7 +44,9 @@ async function compareFindings(findings, baseBuild, run) {
       status = classify(issue, head, base);
     }
     decisions.set(issue, status);
-    if (status === 'regression') {failed = true;}
+    if (status === 'regression') {
+      failed = true;
+    }
   }
   return { failed, decisions };
 }
@@ -76,23 +80,34 @@ export async function campaign(plan, root, run, baseBuild) {
     const row = { target, folder, ...result, results: [] };
     rows.push(row);
     // Keep the first counterexample and let later visits run past known errors.
-    if (row.issues.length) {flagged.add(target);}
-    if (row.issues.every((issue) => findings.has(issue))) {rmSync(trace);}
+    if (row.issues.length) {
+      flagged.add(target);
+    }
+    if (row.issues.every((issue) => findings.has(issue))) {
+      rmSync(trace);
+    }
     for (const issue of row.issues) {
-      if (!findings.has(issue)) {findings.set(issue, { config, trace, dir });}
+      if (!findings.has(issue)) {
+        findings.set(issue, { config, trace, dir });
+      }
     }
     row.results = row.issues.map((issue) => JSON.parse(issue)[1] + ' (observed)');
     writeFileSync(join(root, 'summary.md'), report(plan, rows));
   }
   const { failed, decisions } = await compareFindings(findings, baseBuild, run);
-  for (const row of rows)
-    {row.results = row.issues.map(
+  for (const row of rows) {
+    row.results = row.issues.map(
       (issue) => JSON.parse(issue)[1] + ' (' + decisions.get(issue) + ')',
-    );}
+    );
+  }
   const summary = report(plan, rows);
   writeFileSync(join(root, 'summary.md'), summary);
   writeFileSync(join(root, 'results.json'), JSON.stringify(rows, null, 2));
-  if (process.env.GITHUB_STEP_SUMMARY) {appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);}
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+  }
   console.log(summary);
-  if (failed) {process.exitCode = 2;}
+  if (failed) {
+    process.exitCode = 2;
+  }
 }

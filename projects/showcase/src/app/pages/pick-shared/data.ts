@@ -1,4 +1,10 @@
-import { rubyCircle, rubyCircleCheck, rubyCircleX, rubyClock, rubyLoaderCircle } from '@reazndev/ruby-ui/icons';
+import {
+  rubyCircle,
+  rubyCircleCheck,
+  rubyCircleX,
+  rubyClock,
+  rubyLoaderCircle,
+} from '@reazndev/ruby-ui/icons';
 import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { TEAM } from '@showcase/pages/demo-people';
 
@@ -11,9 +17,10 @@ export const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'canceled', label: 'Canceled', icon: rubyCircleX, hint: '2', disabled: true },
 ];
 
-export const PEOPLE: Array<RubyPickOption<string>> = TEAM
-  .map(({ id, name }) => ({ value: id, label: name }))
-  .sort((a, b) => a.label.localeCompare(b.label));
+export const PEOPLE: Array<RubyPickOption<string>> = TEAM.map(({ id, name }) => ({
+  value: id,
+  label: name,
+})).sort((a, b) => a.label.localeCompare(b.label));
 
 export const LABELS: Array<RubyPickOption<string>> = [
   { value: 'bug', label: 'Bug', keywords: ['defect', 'broken'] },

@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { notchShape, RubyShape } from '@reazndev/ruby-ui';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyChip, RubyDescriptionList } from '@reazndev/ruby-ui/display';
@@ -42,16 +49,46 @@ const LAYERS = [
   imports: [RubySurface, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tile" [rubySurface]="layer().n">
-      <ruby-content-swap [key]="layer().n" [direction]="dir()" axis="y">
-        <span class="label"><b>{{ layer().n > 0 ? '+' + layer().n : layer().n }}</b>{{ layer().name }}</span>
+    <div
+      class="tile"
+      [rubySurface]="layer().n"
+    >
+      <ruby-content-swap
+        [key]="layer().n"
+        [direction]="dir()"
+        axis="y"
+      >
+        <span class="label"
+          ><b>{{ layer().n > 0 ? '+' + layer().n : layer().n }}</b
+          >{{ layer().name }}</span
+        >
       </ruby-content-swap>
     </div>
   `,
   styles: `
-    .tile { display: grid; align-items: end; width: 140px; height: 112px; padding: 12px 14px; box-sizing: border-box; border-radius: 16px; }
-    .label { display: flex; align-items: baseline; gap: 6px; padding: 4px 0; font-size: 12px; color: var(--fg-3); }
-    b { font-size: 20px; font-weight: 650; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .tile {
+      display: grid;
+      align-items: end;
+      width: 140px;
+      height: 112px;
+      padding: 12px 14px;
+      box-sizing: border-box;
+      border-radius: 16px;
+    }
+    .label {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 4px 0;
+      font-size: 12px;
+      color: var(--fg-3);
+    }
+    b {
+      font-size: 20px;
+      font-weight: 650;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+    }
   `,
 })
 export class SurfacePreview {
@@ -75,23 +112,45 @@ export class SurfacePreview {
   imports: [RubyStack, RubyCluster, RubyChip, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="all" [style.--density]="density()">
+    <div
+      class="all"
+      [style.--density]="density()"
+    >
       <ruby-stack gap="3">
         @for (w of bars; track $index) {
-          <span class="bar" rubyLayout [style.width.%]="w"></span>
+          <span
+            class="bar"
+            rubyLayout
+            [style.width.%]="w"
+          ></span>
         }
       </ruby-stack>
       <ruby-cluster gap="2">
         @for (t of tags; track t) {
-          <ruby-chip variant="sunken" rubyLayout>{{ t }}</ruby-chip>
+          <ruby-chip
+            variant="sunken"
+            rubyLayout
+            >{{ t }}</ruby-chip
+          >
         }
       </ruby-cluster>
     </div>
   `,
   styles: `
-    :host { width: min(100%, 250px); }
-    .all { display: grid; gap: calc(16px * var(--density)); }
-    .bar { display: block; height: 18px; border-radius: 7px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
+    :host {
+      width: min(100%, 250px);
+    }
+    .all {
+      display: grid;
+      gap: calc(16px * var(--density));
+    }
+    .bar {
+      display: block;
+      height: 18px;
+      border-radius: 7px;
+      background: var(--l-n1-bg);
+      box-shadow: var(--l-n1);
+    }
   `,
 })
 export class StackPreview {
@@ -111,33 +170,81 @@ export class StackPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-card>
-      <ruby-content-swap [key]="topic().title" axis="y">
+      <ruby-content-swap
+        [key]="topic().title"
+        axis="y"
+      >
         <span class="t">{{ topic().title }}</span>
       </ruby-content-swap>
       <ruby-separator />
-      <ruby-content-swap [key]="topic().line" axis="y">
+      <ruby-content-swap
+        [key]="topic().line"
+        axis="y"
+      >
         <span class="m">{{ topic().line }}</span>
       </ruby-content-swap>
     </ruby-card>
     <div class="tools">
-      <button rubyIconButton [icon]="icons.bold" aria-label="Bold"></button>
-      <button rubyIconButton [icon]="icons.italic" aria-label="Italic"></button>
+      <button
+        rubyIconButton
+        [icon]="icons.bold"
+        aria-label="Bold"
+      ></button>
+      <button
+        rubyIconButton
+        [icon]="icons.italic"
+        aria-label="Italic"
+      ></button>
       <ruby-separator orientation="vertical" />
-      <button rubyIconButton [icon]="icons.underline" aria-label="Underline"></button>
-      <button rubyIconButton [icon]="icons.link" aria-label="Link"></button>
+      <button
+        rubyIconButton
+        [icon]="icons.underline"
+        aria-label="Underline"
+      ></button>
+      <button
+        rubyIconButton
+        [icon]="icons.link"
+        aria-label="Link"
+      ></button>
     </div>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 14px; width: min(100%, 240px); }
-    ruby-card { width: 100%; }
-    .t { font-size: 15px; font-weight: 600; color: var(--fg); }
-    .m { font-size: 13px; color: var(--fg-2); }
-    .tools { display: flex; align-items: center; gap: 2px; height: 34px; }
-    .tools ruby-separator { margin: 6px; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      width: min(100%, 240px);
+    }
+    ruby-card {
+      width: 100%;
+    }
+    .t {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .m {
+      font-size: 13px;
+      color: var(--fg-2);
+    }
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 34px;
+    }
+    .tools ruby-separator {
+      margin: 6px;
+    }
   `,
 })
 export class SeparatorPreview {
-  protected readonly icons = { bold: rubyBold, italic: rubyItalic, underline: rubyUnderline, link: rubyLink };
+  protected readonly icons = {
+    bold: rubyBold,
+    italic: rubyItalic,
+    underline: rubyUnderline,
+    link: rubyLink,
+  };
   private readonly topics = [
     { title: 'Notifications', line: 'Mentions and replies' },
     { title: 'Security', line: 'Two-factor is on' },
@@ -149,7 +256,20 @@ export class SeparatorPreview {
   }
 }
 
-const FOLDERS = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Design review', 'Roadmap', 'Billing', 'Changelog', 'Releases', 'Incidents', 'Hiring', 'Docs'];
+const FOLDERS = [
+  'Inbox',
+  'Drafts',
+  'Sent',
+  'Archive',
+  'Design review',
+  'Roadmap',
+  'Billing',
+  'Changelog',
+  'Releases',
+  'Incidents',
+  'Hiring',
+  'Docs',
+];
 
 /** The list scrolls by itself; the edges fade (then blur) only where there is more. */
 @Component({
@@ -158,20 +278,47 @@ const FOLDERS = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Design review', 'Roadmap
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-card class="box">
-      <ruby-scroll-area class="area" [edge]="edge()">
+      <ruby-scroll-area
+        class="area"
+        [edge]="edge()"
+      >
         @for (f of folders; track f; let i = $index) {
-          <div class="r"><span>{{ f }}</span><span class="n">{{ (i * 7 + 3) % 40 }}</span></div>
+          <div class="r"
+            ><span>{{ f }}</span
+            ><span class="n">{{ (i * 7 + 3) % 40 }}</span></div
+          >
         }
       </ruby-scroll-area>
     </ruby-card>
   `,
   styles: `
-    :host { width: min(100%, 230px); }
-    .box { --card-pad: 6px; }
-    .area { height: 150px; border-radius: 14px; }
-    .r { display: flex; justify-content: space-between; align-items: center; height: 36px; padding: 0 12px; font-size: 13px; color: var(--fg); }
-    .r + .r { border-top: 1px solid var(--row-line); }
-    .n { font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+    :host {
+      width: min(100%, 230px);
+    }
+    .box {
+      --card-pad: 6px;
+    }
+    .area {
+      height: 150px;
+      border-radius: 14px;
+    }
+    .r {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--fg);
+    }
+    .r + .r {
+      border-top: 1px solid var(--row-line);
+    }
+    .n {
+      font-size: 12px;
+      color: var(--fg-3);
+      font-variant-numeric: tabular-nums;
+    }
   `,
 })
 export class ScrollAreaPreview {
@@ -183,11 +330,20 @@ export class ScrollAreaPreview {
     const scroll = (to: 'top' | 'middle' | 'end', edge: RubyScrollEdge) => () => {
       this.edge.set(edge);
       const vp = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
-      if (!vp) {return;}
+      if (!vp) {
+        return;
+      }
       const max = vp.scrollHeight - vp.clientHeight;
-      vp.scrollTo({ top: ({ top: 0, end: max, middle: max / 2 })[to], behavior: 'smooth' });
+      vp.scrollTo({ top: { top: 0, end: max, middle: max / 2 }[to], behavior: 'smooth' });
     };
-    previewLoop([scroll('top', 'fade'), scroll('middle', 'fade'), scroll('end', 'fade'), scroll('middle', 'blur'), scroll('top', 'blur'), scroll('middle', 'none')]);
+    previewLoop([
+      scroll('top', 'fade'),
+      scroll('middle', 'fade'),
+      scroll('end', 'fade'),
+      scroll('middle', 'blur'),
+      scroll('top', 'blur'),
+      scroll('middle', 'none'),
+    ]);
   }
 }
 
@@ -204,27 +360,51 @@ const PHOTOS = ['media/wide-1.jpg', 'media/hills-after.jpg', 'sig/cover-3.jpg'];
       rubyLayout
       [ratio]="ratio()"
       [shape]="notched() ? notch : undefined"
-      [shapeTarget]="notched() ? open : null">
-      <img [src]="photo()" alt="" />
+      [shapeTarget]="notched() ? open : null"
+    >
+      <img
+        [src]="photo()"
+        alt=""
+      />
       <span
         #open
         rubyFrameAction
         class="act"
-        [class.on]="notched()">
+        [class.on]="notched()"
+      >
         <button
           rubyIconButton
           round
           variant="float"
           [icon]="expand"
-          aria-label="Open"></button>
+          aria-label="Open"
+        ></button>
       </span>
     </ruby-aspect-frame>
   `,
   styles: `
-    :host { display: grid; place-items: center; height: 100%; }
-    ruby-aspect-frame { height: min(112px, 100%); --r-card: 18px; }
-    .act { display: grid; border-radius: 50%; opacity: 0; transform: scale(0.6); transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-spring); }
-    .act.on { opacity: 1; transform: none; }
+    :host {
+      display: grid;
+      place-items: center;
+      height: 100%;
+    }
+    ruby-aspect-frame {
+      height: min(112px, 100%);
+      --r-card: 18px;
+    }
+    .act {
+      display: grid;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.6);
+      transition:
+        opacity var(--t-enter) var(--ease-out),
+        transform var(--t-enter) var(--ease-spring);
+    }
+    .act.on {
+      opacity: 1;
+      transform: none;
+    }
   `,
 })
 export class AspectFramePreview {
@@ -246,12 +426,18 @@ export class AspectFramePreview {
   imports: [RubySection, RubyCard, RubyDescriptionList, RubySlidingNumber, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-section class="fit" heading="Billing" description="Plan, seats and invoices.">
+    <ruby-section
+      class="fit"
+      heading="Billing"
+      description="Plan, seats and invoices."
+    >
       <ruby-card>
         <ruby-description-list surface="none">
           <div>
             <dt>Plan</dt>
-            <dd><ruby-content-swap [key]="plan()">{{ plan() }}</ruby-content-swap></dd>
+            <dd
+              ><ruby-content-swap [key]="plan()">{{ plan() }}</ruby-content-swap></dd
+            >
           </div>
           <div>
             <dt>Seats</dt>
@@ -264,10 +450,17 @@ export class AspectFramePreview {
   styles: [
     FIT,
     `
-    ruby-section { width: min(100% - 32px, 250px); --sec-gap: 12px; }
-    ruby-section ::ng-deep h2 { font-size: 18px; }
-    ruby-section ::ng-deep .ruby-section-head p { font-size: 13px; }
-  `,
+      ruby-section {
+        width: min(100% - 32px, 250px);
+        --sec-gap: 12px;
+      }
+      ruby-section ::ng-deep h2 {
+        font-size: 18px;
+      }
+      ruby-section ::ng-deep .ruby-section-head p {
+        font-size: 13px;
+      }
+    `,
   ],
 })
 export class SectionPreview {
@@ -295,16 +488,30 @@ const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts'];
   imports: [RubySplitPane, RubyShape, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="frame" rubyShape data-layer="-1">
-      <ruby-split-pane [size]="size()" [min]="72" [snaps]="snaps">
-        <div rubyStart class="pane">
+    <div
+      class="frame"
+      rubyShape
+      data-layer="-1"
+    >
+      <ruby-split-pane
+        [size]="size()"
+        [min]="72"
+        [snaps]="snaps"
+      >
+        <div
+          rubyStart
+          class="pane"
+        >
           <ul class="files">
             @for (f of files; track f) {
               <li><ruby-icon [icon]="folder" /> {{ f }}</li>
             }
           </ul>
         </div>
-        <div rubyEnd class="pane doc">
+        <div
+          rubyEnd
+          class="pane doc"
+        >
           <ruby-icon [icon]="file" />
           <p>Both sides keep their minimum size, also when the window shrinks.</p>
         </div>
@@ -312,15 +519,59 @@ const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts'];
     </div>
   `,
   styles: `
-    :host { position: absolute; inset: 14px; display: flex; }
-    .frame { display: flex; flex: 1; border-radius: calc(var(--r-card) - 4px); overflow: clip; }
-    .pane { box-sizing: border-box; padding: 12px; overflow: hidden; }
-    .files { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-    .files li { display: flex; align-items: center; gap: 8px; height: 26px; color: var(--fg-2); font-size: 13px; white-space: nowrap; overflow: hidden; }
-    .files ruby-icon { flex: none; color: var(--fg-3); font-size: 15px; }
-    .doc { display: flex; flex-direction: column; gap: 8px; color: var(--fg-2); font-size: 13px; line-height: 1.5; }
-    .doc ruby-icon { color: var(--fg-3); font-size: 17px; }
-    .doc p { margin: 0; }
+    :host {
+      position: absolute;
+      inset: 14px;
+      display: flex;
+    }
+    .frame {
+      display: flex;
+      flex: 1;
+      border-radius: calc(var(--r-card) - 4px);
+      overflow: clip;
+    }
+    .pane {
+      box-sizing: border-box;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .files {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .files li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 26px;
+      color: var(--fg-2);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .files ruby-icon {
+      flex: none;
+      color: var(--fg-3);
+      font-size: 15px;
+    }
+    .doc {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--fg-2);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .doc ruby-icon {
+      color: var(--fg-3);
+      font-size: 17px;
+    }
+    .doc p {
+      margin: 0;
+    }
   `,
 })
 export class SplitPanePreview {

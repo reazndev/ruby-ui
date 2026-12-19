@@ -13,33 +13,49 @@ const WIND_LABELS: Record<Wind, string> = {
   '180': 'Wind blows left',
 };
 
-
 @Component({
   selector: 'sc-pixel-living-ascii-page',
   imports: [PIXEL_IMPORTS, RubyLivingAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Living ASCII" lede="A still picture rebuilt as swaying strands, drawn as strokes that turn with the strands.">
+    <sc-page
+      title="Living ASCII"
+      lede="A still picture rebuilt as swaying strands, drawn as strokes that turn with the strands."
+    >
       <sc-versions>
-        <sc-version name="Grass" label="default">
+        <sc-version
+          name="Grass"
+          label="default"
+        >
           <ruby-aspect-frame ratio="4/5">
-            <figure class="px-media" rubyLivingAscii>
+            <figure
+              class="px-media"
+              rubyLivingAscii
+            >
               <img
                 [src]="demo.grass"
                 alt="A meadow of tall grass"
                 width="640"
-                height="1050" />
+                height="1050"
+              />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Strands" label='rubyLivingAscii="strands"'>
+        <sc-version
+          name="Strands"
+          label='rubyLivingAscii="strands"'
+        >
           <ruby-aspect-frame ratio="4/5">
-            <figure class="px-media" rubyLivingAscii="strands">
+            <figure
+              class="px-media"
+              rubyLivingAscii="strands"
+            >
               <img
                 [src]="demo.grass"
                 alt="A meadow of tall grass"
                 width="640"
-                height="1050" />
+                height="1050"
+              />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -52,12 +68,14 @@ const WIND_LABELS: Record<Wind, string> = {
               class="px-media"
               rubyLivingAscii
               wind="20"
-              sway="0.6">
+              sway="0.6"
+            >
               <img
                 [src]="demo.valley"
                 alt="Valley in evening light"
                 width="960"
-                height="640" />
+                height="640"
+              />
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -73,12 +91,14 @@ const WIND_LABELS: Record<Wind, string> = {
                     class="px-media"
                     rubyLivingAscii
                     [wind]="w"
-                    [pointer]="false">
+                    [pointer]="false"
+                  >
                     <img
                       [src]="demo.grass"
                       alt="A meadow of tall grass"
                       width="640"
-                      height="1050" />
+                      height="1050"
+                    />
                   </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ windLabels[w] }}</div>
@@ -98,12 +118,14 @@ const WIND_LABELS: Record<Wind, string> = {
                     class="px-media"
                     rubyLivingAscii
                     [sway]="amount"
-                    [pointer]="false">
+                    [pointer]="false"
+                  >
                     <img
                       [src]="demo.grass"
                       alt="A meadow of tall grass"
                       width="640"
-                      height="1050" />
+                      height="1050"
+                    />
                   </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ amount }}</div>
@@ -113,18 +135,30 @@ const WIND_LABELS: Record<Wind, string> = {
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ sway: sway(), wind: wind(), pointer: pointer() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Sway <ruby-select
-            [options]="swayOptions"
-            [value]="sway()"
-            (valueChange)="sway.set($event ?? '1')"
-            aria-label="Sway" /></label>
-          <label class="ctrl">Wind <ruby-select
-            [options]="windOptions"
-            [value]="wind()"
-            (valueChange)="wind.set($event ?? 'auto')"
-            aria-label="Wind" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ sway: sway(), wind: wind(), pointer: pointer() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Sway
+            <ruby-select
+              [options]="swayOptions"
+              [value]="sway()"
+              (valueChange)="sway.set($event ?? '1')"
+              aria-label="Sway"
+          /></label>
+          <label class="ctrl"
+            >Wind
+            <ruby-select
+              [options]="windOptions"
+              [value]="wind()"
+              (valueChange)="wind.set($event ?? 'auto')"
+              aria-label="Wind"
+          /></label>
           <ruby-switch [(checked)]="pointer">Pointer brushes</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -134,12 +168,14 @@ const WIND_LABELS: Record<Wind, string> = {
               rubyLivingAscii
               [sway]="sway()"
               [wind]="wind()"
-              [pointer]="pointer()">
+              [pointer]="pointer()"
+            >
               <img
                 [src]="demo.grass"
                 alt="A meadow of tall grass"
                 width="640"
-                height="1050" />
+                height="1050"
+              />
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -151,7 +187,9 @@ const WIND_LABELS: Record<Wind, string> = {
 export class PixelLivingAsciiPage {
   protected readonly demo = DEMO;
   protected readonly windLabels = WIND_LABELS;
-  protected readonly winds: Wind[] = WINDS.filter((wind) => wind === '0' || wind === '90' || wind === '180');
+  protected readonly winds: Wind[] = WINDS.filter(
+    (wind) => wind === '0' || wind === '90' || wind === '180',
+  );
   protected readonly swayAmounts = [0.3, 1, 2];
   protected readonly windOptions = pickOptions(WINDS, (w) => WIND_LABELS[w]);
   protected readonly swayOptions = pickOptions(['0', '0.5', '1', '1.5', '2']);

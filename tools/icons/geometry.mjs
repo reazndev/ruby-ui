@@ -13,8 +13,12 @@ export const line = (a, b) => [a, lerp(a, b, 1 / 3), lerp(a, b, 2 / 3), b];
 function arcToCubics(p0, radiusX, radiusY, phiDeg, largeArc, sweep, p1) {
   let rx = Math.abs(radiusX);
   let ry = Math.abs(radiusY);
-  if (dist(p0, p1) < 1e-9) {return [];}
-  if (!rx || !ry) {return [line(p0, p1)];}
+  if (dist(p0, p1) < 1e-9) {
+    return [];
+  }
+  if (!rx || !ry) {
+    return [line(p0, p1)];
+  }
   const phi = (phiDeg * Math.PI) / 180;
   const cos = Math.cos(phi);
   const sin = Math.sin(phi);
@@ -40,8 +44,12 @@ function arcToCubics(p0, radiusX, radiusY, phiDeg, largeArc, sweep, p1) {
   };
   const t1 = angle(1, 0, (x1 - cx1) / rx, (y1 - cy1) / ry);
   let dt = angle((x1 - cx1) / rx, (y1 - cy1) / ry, (-x1 - cx1) / rx, (-y1 - cy1) / ry);
-  if (!sweep && dt > 0) {dt -= 2 * Math.PI;}
-  if (sweep && dt < 0) {dt += 2 * Math.PI;}
+  if (!sweep && dt > 0) {
+    dt -= 2 * Math.PI;
+  }
+  if (sweep && dt < 0) {
+    dt += 2 * Math.PI;
+  }
   const n = Math.max(1, Math.ceil(Math.abs(dt) / (Math.PI / 2) - 1e-6));
   const step = dt / n;
   const kappa = (4 / 3) * Math.tan(step / 4);
@@ -161,13 +169,17 @@ export function parsePath(d) {
     start = p;
   };
   const push = (seg) => {
-    if (!cur) {begin(pos);}
+    if (!cur) {
+      begin(pos);
+    }
     cur.segs.push(seg);
     pos = seg[3];
   };
   const close = () => {
     if (cur) {
-      if (dist(pos, start) > 1e-6) {push(line(pos, start));}
+      if (dist(pos, start) > 1e-6) {
+        push(line(pos, start));
+      }
       cur.closed = true;
     }
     pos = start;
@@ -184,10 +196,16 @@ export function parsePath(d) {
       return [o[0] + x, o[1] + y];
     };
     const draw = commands[cmd.toUpperCase()];
-    if (!draw) {throw new Error(`Unknown path command ${cmd} in ${d}`);}
+    if (!draw) {
+      throw new Error(`Unknown path command ${cmd} in ${d}`);
+    }
     draw(pt, rel);
-    if (cmd === 'M') {cmd = 'L';}
-    if (cmd === 'm') {cmd = 'l';}
+    if (cmd === 'M') {
+      cmd = 'L';
+    }
+    if (cmd === 'm') {
+      cmd = 'l';
+    }
   }
   return subpaths.filter((s) => s.segs.length);
 }
@@ -324,7 +342,9 @@ export function jointAngle(a, b) {
   const out = dir(a[2], a[3], a[1]);
   const inn = dir(b[0], b[1], b[2]);
   let d = Math.abs(out - inn) * (180 / Math.PI);
-  if (d > 180) {d = 360 - d;}
+  if (d > 180) {
+    d = 360 - d;
+  }
   return d;
 }
 
@@ -338,8 +358,9 @@ function fitRun(run) {
   const total = lens.reduce((a, b) => a + b, 0);
   let acc = 0;
   run.forEach((seg, i) => {
-    for (let j = i === 0 ? 0 : 1; j <= 16; j++)
-      {samples.push({ p: pointAt(seg, j / 16), u: (acc + (lens[i] * j) / 16) / total });}
+    for (let j = i === 0 ? 0 : 1; j <= 16; j++) {
+      samples.push({ p: pointAt(seg, j / 16), u: (acc + (lens[i] * j) / 16) / total });
+    }
     acc += lens[i];
   });
   const p0 = run[0][0];
@@ -377,7 +398,9 @@ function fitRun(run) {
   const det = c00 * c11 - c01 * c01;
   let al = det ? (x0 * c11 - x1 * c01) / det : total / 3;
   let ar = det ? (c00 * x1 - c01 * x0) / det : total / 3;
-  if (!(al > 0) || !(ar > 0)) {al = ar = total / 3;}
+  if (!(al > 0) || !(ar > 0)) {
+    al = ar = total / 3;
+  }
   return [
     p0,
     [p0[0] + t0[0] * al, p0[1] + t0[1] * al],
@@ -422,7 +445,9 @@ export function resample(input, count) {
   const segs = input.length > count ? reduce(input, count) : input;
   const lens = segs.map(segLength);
   const total = lens.reduce((a, b) => a + b, 0);
-  if (total < 1e-6) {return Array.from({ length: count }, () => segs[0].slice());}
+  if (total < 1e-6) {
+    return Array.from({ length: count }, () => segs[0].slice());
+  }
   // Each native segment gets at least one piece; the rest go by largest remainder of arc length.
   const extra = count - segs.length;
   const ideal = lens.map((l) => (l / total) * extra);

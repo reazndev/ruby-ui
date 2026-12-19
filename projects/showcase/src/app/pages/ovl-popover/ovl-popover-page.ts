@@ -10,24 +10,43 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-ovl-popover-page',
-  imports: [SC_KIT, RubyButton, RubyIconButton, RubyPopover, RubyPopoverTrigger, RubySelect, RubySwitch],
+  imports: [
+    SC_KIT,
+    RubyButton,
+    RubyIconButton,
+    RubyPopover,
+    RubyPopoverTrigger,
+    RubySelect,
+    RubySwitch,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Popover" lede="The panel opens from its trigger.">
+    <sc-page
+      title="Popover"
+      lede="The panel opens from its trigger."
+    >
       <sc-section title="Popover">
         <div class="row">
-          <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
+          <button
+            rubyButton
+            [icon]="share"
+            [rubyPopoverTrigger]="sharePanel"
+            >Share</button
+          >
           <button
             rubyIconButton
             variant="secondary"
             [icon]="settings"
             aria-label="Invite settings"
-            [rubyPopoverTrigger]="invitePanel"></button>
+            [rubyPopoverTrigger]="invitePanel"
+          ></button>
           <button
             rubyButton
             disabled
             [icon]="invite"
-            [rubyPopoverTrigger]="invitePanel">Invite</button>
+            [rubyPopoverTrigger]="invitePanel"
+            >Invite</button
+          >
         </div>
       </sc-section>
 
@@ -39,19 +58,30 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
                 rubyButton
                 variant="ghost"
                 [rubyPopoverTrigger]="sidePanel"
-                [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
+                [rubyPopoverTriggerPlacement]="side"
+                >{{ side }}</button
+              >
             }
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Placement <ruby-select
-            [options]="placementOptions"
-            [value]="placement()"
-            (valueChange)="placement.set($event ?? 'bottom')"
-            aria-label="Placement" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ placement: placement(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Placement
+            <ruby-select
+              [options]="placementOptions"
+              [value]="placement()"
+              (valueChange)="placement.set($event ?? 'bottom')"
+              aria-label="Placement"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -59,7 +89,9 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             rubyButton
             [rubyPopoverTrigger]="playPanel"
             [rubyPopoverTriggerPlacement]="placement()"
-            [rubyPopoverTriggerDisabled]="disabled()">Share</button>
+            [rubyPopoverTriggerDisabled]="disabled()"
+            >Share</button
+          >
           <ng-template #playPanel>
             <ruby-popover>
               <div class="stack">
@@ -85,7 +117,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               rubyIconButton
               [icon]="copy"
               aria-label="Copy link"
-              variant="secondary"></button>
+              variant="secondary"
+            ></button>
           </div>
         </div>
       </ruby-popover>
@@ -95,7 +128,12 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
         <div class="stack">
           <p class="title">Invite people</p>
           <p class="muted">They join as editors.</p>
-          <button rubyButton variant="primary" [icon]="link">Copy invite link</button>
+          <button
+            rubyButton
+            variant="primary"
+            [icon]="link"
+            >Copy invite link</button
+          >
         </div>
       </ruby-popover>
     </ng-template>
@@ -105,8 +143,20 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   `,
   styles: `
     ${OVL_STYLES}
-    .link { justify-content: space-between; flex-wrap: nowrap; padding: 4px 4px 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--row-line); }
-    .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--fg-2); }
+    .link {
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      padding: 4px 4px 4px 12px;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--row-line);
+    }
+    .url {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      color: var(--fg-2);
+    }
   `,
 })
 export class OvlPopoverPage {

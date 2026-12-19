@@ -16,7 +16,11 @@ afterEach(() => {
 @Component({
   imports: [RubyCodeBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-code-block lang="html" [code]="code()" [maxLines]="maxLines()" />`,
+  template: `<ruby-code-block
+    lang="html"
+    [code]="code()"
+    [maxLines]="maxLines()"
+  />`,
 })
 class Host {
   readonly code = signal('<b>one</b>\ntwo\nthree');
@@ -43,7 +47,11 @@ describe('RubyCodeBlock', () => {
   it('renders each line with its number and highlighted tokens as text', () => {
     const { lines } = render();
     expect(lines().map(text)).toEqual(['<b>one</b>', 'two', 'three']);
-    expect(lines().map((l) => l.querySelector('.ruby-code-no')!.textContent)).toEqual(['1', '2', '3']);
+    expect(lines().map((l) => l.querySelector('.ruby-code-no')!.textContent)).toEqual([
+      '1',
+      '2',
+      '3',
+    ]);
     const first = lines()[0];
     expect(first.querySelector('b')).toBeNull();
     expect(first.querySelector('.t-tag')!.textContent).toBe('<b');

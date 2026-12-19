@@ -1,4 +1,14 @@
-import { afterNextRender, afterRenderEffect, DestroyRef, Directive, DOCUMENT, ElementRef, inject, input, numberAttribute } from '@angular/core';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  DestroyRef,
+  Directive,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  input,
+  numberAttribute,
+} from '@angular/core';
 
 import { nonZeroOr } from '../../foundations/numeric';
 import { nonEmpty } from '../../foundations/text';
@@ -33,15 +43,21 @@ export class RubyAutoFit {
   constructor() {
     let observer: ResizeObserver | null = null;
     const onInput = () => {
-      if (this.el instanceof HTMLInputElement) {this.fit(this.el.value);}
+      if (this.el instanceof HTMLInputElement) {
+        this.fit(this.el.value);
+      }
     };
     afterNextRender(() => {
       const box = this.box();
-      if (!box) {return;}
+      if (!box) {
+        return;
+      }
       observer = new ResizeObserver(() => this.fit(this.text()));
       observer.observe(box);
       // An input shows a typed character before the next render: fit it in the same frame.
-      if (this.el instanceof HTMLInputElement) {this.el.addEventListener('input', onInput);}
+      if (this.el instanceof HTMLInputElement) {
+        this.el.addEventListener('input', onInput);
+      }
     });
     afterRenderEffect(() => this.fit(this.text()));
     inject(DestroyRef).onDestroy(() => {
@@ -58,15 +74,22 @@ export class RubyAutoFit {
 
   private fit(text: string): void {
     const box = this.box();
-    if (!box) {return;}
+    if (!box) {
+      return;
+    }
     const cs = getComputedStyle(box);
     const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const max = this.max();
     const width = this.measure(nonEmpty(text) ?? '0', max);
-    if (room === 0 || width === 0) {return;}
+    if (room === 0 || width === 0) {
+      return;
+    }
     // A hair of slack, so the caret after the last digit still fits.
-    const next = Math.round(Math.max(this.min(), Math.min(max, (max * room * 0.97) / width)) * 4) / 4;
-    if (next === this.size) {return;}
+    const next =
+      Math.round(Math.max(this.min(), Math.min(max, (max * room * 0.97) / width)) * 4) / 4;
+    if (next === this.size) {
+      return;
+    }
     // Written straight to the element, so the size changes in the frame the text does.
     this.el.dataset['fit'] = Boolean(this.size) && next > this.size ? 'glide' : 'snap';
     this.el.style.fontSize = `${next}px`;
@@ -78,7 +101,8 @@ export class RubyAutoFit {
     if (!this.mirror) {
       this.mirror = this.doc.createElement('span');
       this.mirror.setAttribute('aria-hidden', 'true');
-      this.mirror.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none';
+      this.mirror.style.cssText =
+        'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none';
       this.doc.body.append(this.mirror);
     }
     const cs = getComputedStyle(this.el);

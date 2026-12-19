@@ -1,4 +1,15 @@
-import { afterNextRender, computed, DestroyRef, Directive, effect, inject, input, output, signal, untracked } from '@angular/core';
+import {
+  afterNextRender,
+  computed,
+  DestroyRef,
+  Directive,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 
 import { RubyMotion } from '../../foundations/motion/motion';
 import { injectRubyLabels } from '../../services/labels';
@@ -59,7 +70,9 @@ export abstract class RubyPreloader {
     afterNextRender(() => this.play());
     effect(() => {
       const bound = this.progress();
-      if (bound === null) {return;}
+      if (bound === null) {
+        return;
+      }
       this.value.set(Number.isFinite(bound) ? Math.min(1, Math.max(0, bound)) : 1);
       untracked(() => this.phase() === 'wait' && this.value() >= 1 && this.exit());
     });
@@ -70,21 +83,31 @@ export abstract class RubyPreloader {
   play(): void {
     this.clear();
     const bound = this.progress() !== null;
-    if (!bound) {this.value.set(0);}
+    if (!bound) {
+      this.value.set(0);
+    }
     if (this.motion.instant()) {
       this.phase.set('wait');
       this.onStill();
-      if (!bound) {this.value.set(1);}
-      if (this.value() >= 1) {this.finish();}
+      if (!bound) {
+        this.value.set(1);
+      }
+      if (this.value() >= 1) {
+        this.finish();
+      }
       return;
     }
     this.phase.set('intro');
     const intro = this.motion.ms(this.introBase);
     this.onIntro(intro);
-    if (!bound) {SIMULATED.forEach(([at, v]) => this.after(intro * at, () => this.value.set(v)));}
+    if (!bound) {
+      SIMULATED.forEach(([at, v]) => this.after(intro * at, () => this.value.set(v)));
+    }
     this.after(intro, () => {
       this.phase.set('wait');
-      if (this.value() >= 1) {this.exit();}
+      if (this.value() >= 1) {
+        this.exit();
+      }
     });
   }
 
@@ -107,7 +130,9 @@ export abstract class RubyPreloader {
   }
 
   private exit(): void {
-    if (this.leaving) {return;}
+    if (this.leaving) {
+      return;
+    }
     this.leaving = true;
     this.after(this.motion.ms(this.holdBase), () => {
       this.phase.set('exit');

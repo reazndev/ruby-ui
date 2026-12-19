@@ -12,11 +12,18 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   imports: [SC_KIT, RubyCard, RubyLineChart, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Line chart" lede="Trends over time. Hover or arrow through the points.">
+    <sc-page
+      title="Line chart"
+      lede="Trends over time. Hover or arrow through the points."
+    >
       <sc-section title="Two series">
         <ruby-card class="card wide">
           <span class="title">Requests</span>
-          <ruby-line-chart [labels]="labels" [series]="series" aria-label="Requests per day" />
+          <ruby-line-chart
+            [labels]="labels"
+            [series]="series"
+            aria-label="Requests per day"
+          />
         </ruby-card>
       </sc-section>
 
@@ -24,7 +31,11 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
         <ng-container *rubyLazy>
           <ruby-card class="card wide">
             <span class="title">Requests</span>
-            <ruby-line-chart [labels]="labels" [series]="single" aria-label="Requests per day" />
+            <ruby-line-chart
+              [labels]="labels"
+              [series]="single"
+              aria-label="Requests per day"
+            />
           </ruby-card>
         </ng-container>
       </sc-section>
@@ -35,17 +46,27 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             mini
             [labels]="labels"
             [series]="single"
-            aria-label="Requests trend" />
+            aria-label="Requests trend"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ state: state(), mini: mini() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">State <ruby-select
-            [options]="stateOptions"
-            [value]="state()"
-            (valueChange)="state.set($event ?? 'ready')"
-            aria-label="State" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ state: state(), mini: mini() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >State
+            <ruby-select
+              [options]="stateOptions"
+              [value]="state()"
+              (valueChange)="state.set($event ?? 'ready')"
+              aria-label="State"
+          /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -56,16 +77,28 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               [mini]="mini()"
               [labels]="labels"
               [series]="series"
-              aria-label="Requests per day" />
+              aria-label="Requests per day"
+            />
           </ruby-card>
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .card { display: flex; flex-direction: column; gap: 10px; width: 100%; box-sizing: border-box; }
-    .wide { max-width: 720px; }
-    .title { color: var(--fg-2); font-size: 13px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .wide {
+      max-width: 720px;
+    }
+    .title {
+      color: var(--fg-2);
+      font-size: 13px;
+    }
   `,
 })
 export class ChartLinePage {
@@ -74,5 +107,10 @@ export class ChartLinePage {
   protected readonly single = this.series.slice(0, 1);
   protected readonly state = signal<RubyChartState>('ready');
   protected readonly mini = signal(false);
-  protected readonly stateOptions = pickOptions<RubyChartState>(['ready', 'loading', 'empty', 'error']);
+  protected readonly stateOptions = pickOptions<RubyChartState>([
+    'ready',
+    'loading',
+    'empty',
+    'error',
+  ]);
 }

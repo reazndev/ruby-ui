@@ -37,5 +37,7 @@ export const REPLAY_ICON = rubyRotateCcw;
 export const NOTCH = notchShape;
 
 /** Options for a `ruby-select` from plain values, labelled by `label` or the value itself. */
-export const pickOptions = <T extends string>(values: readonly T[], label: (v: T) => string = (v) => v): Array<RubyPickOption<T>> =>
-  values.map((value) => ({ value, label: label(value) }));
+export const pickOptions = <T extends string>(
+  values: readonly T[],
+  label: (v: T) => string = (v) => v,
+): Array<RubyPickOption<T>> => values.map((value) => ({ value, label: label(value) }));

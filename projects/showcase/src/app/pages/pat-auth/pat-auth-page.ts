@@ -12,7 +12,13 @@ interface Demo {
 }
 
 function demo(surface: ScAuthSurface, label: string): Demo {
-  return { surface, label, step: signal<ScAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
+  return {
+    surface,
+    label,
+    step: signal<ScAuthStep>('details'),
+    busy: signal(false),
+    error: signal<string | null>(null),
+  };
 }
 
 @Component({
@@ -20,11 +26,17 @@ function demo(surface: ScAuthSurface, label: string): Demo {
   imports: [SC_KIT, ScAuthForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
+    <sc-page
+      title="Sign in or sign up"
+      lede="Try an email code. Use all zeros to see an error."
+    >
       <sc-section title="Six-digit code">
         <sc-versions>
           @for (d of demos; track d.surface) {
-            <sc-version [name]="d.surface" [label]="d.label">
+            <sc-version
+              [name]="d.surface"
+              [label]="d.label"
+            >
               <app-auth-form
                 [surface]="d.surface"
                 [codeLength]="6"
@@ -43,7 +55,10 @@ function demo(surface: ScAuthSurface, label: string): Demo {
         <ng-container *rubyLazy>
           <sc-versions>
             @for (d of shortDemos; track d.surface) {
-              <sc-version [name]="d.surface" [label]="d.label">
+              <sc-version
+                [name]="d.surface"
+                [label]="d.label"
+              >
                 <app-auth-form
                   [surface]="d.surface"
                   [codeLength]="4"
@@ -73,7 +88,9 @@ export class PatAuthPage {
       d.busy.set(false);
       d.error.set(null);
       d.step.set('code');
-      if (resent) {this.toaster.show('We sent a new code');}
+      if (resent) {
+        this.toaster.show('We sent a new code');
+      }
     }, 900);
   }
 
@@ -82,7 +99,10 @@ export class PatAuthPage {
     d.busy.set(true);
     setTimeout(() => {
       d.busy.set(false);
-      if (/^0+$/.test(code)) {d.error.set('That code didn’t work.'); return;}
+      if (/^0+$/.test(code)) {
+        d.error.set('That code didn’t work.');
+        return;
+      }
       d.step.set('details');
       this.toaster.show({ title: 'Signed in', status: 'success' });
     }, 900);

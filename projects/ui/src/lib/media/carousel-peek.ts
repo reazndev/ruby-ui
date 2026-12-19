@@ -61,7 +61,10 @@ export class PeekTrack implements CarouselEngine {
     this.host.settle(to);
     // A held arrow key repeats faster than a long move lands: keys take short moves, and a move
     // that takes over a running one keeps going instead of braking to zero speed first.
-    const base = lastModality() === 'keyboard' ? RUBY_DURATION.move : RUBY_DURATION.move * (1.3 + 0.2 * Math.min(3, distance));
+    const base =
+      lastModality() === 'keyboard'
+        ? RUBY_DURATION.move
+        : RUBY_DURATION.move * (1.3 + 0.2 * Math.min(3, distance));
     this.scrollTo(this.snapLeft(to), this.host.motion.ms(base), this.stopScroll ? easeOut : easeIo);
   }
 
@@ -114,7 +117,9 @@ export class PeekTrack implements CarouselEngine {
       const left = this.clamp(want);
       track.scrollLeft = left;
       this.setStretch(rubberBand(left - want, track.clientWidth * STRETCH));
-      samples = [...samples, [e.timeStamp, e.clientX] satisfies [number, number]].filter(([t]) => e.timeStamp - t < 90);
+      samples = [...samples, [e.timeStamp, e.clientX] satisfies [number, number]].filter(
+        ([t]) => e.timeStamp - t < 90,
+      );
     };
     const up = (e: PointerEvent) => {
       if (e.pointerId !== id) {
@@ -138,7 +143,10 @@ export class PeekTrack implements CarouselEngine {
         target = from + Math.sign(scrollVelocity) * (track.matches(':dir(rtl)') ? -1 : 1);
       }
       const count = this.host.slides().length;
-      target = this.host.loops() && Boolean(count) ? (target + count) % count : Math.max(0, Math.min(count - 1, target));
+      target =
+        this.host.loops() && Boolean(count)
+          ? (target + count) % count
+          : Math.max(0, Math.min(count - 1, target));
       this.shown = target;
       this.host.settle(target);
       this.scrollTo(this.snapLeft(target), this.host.motion.ms(RUBY_DURATION.enter * 1.2), easeOut);
@@ -181,7 +189,10 @@ export class PeekTrack implements CarouselEngine {
     this.blur.set(this.host.motion.instant() ? 0 : Math.abs(this.velocity) * 0.9);
     this.host.slides().forEach((s, i) => {
       const step = nonZeroOr(s.el.offsetWidth, 1);
-      s.el.style.setProperty('--peek', `${Math.min(1, Math.abs(x - this.snapLeft(i)) / step).toFixed(3)}`);
+      s.el.style.setProperty(
+        '--peek',
+        `${Math.min(1, Math.abs(x - this.snapLeft(i)) / step).toFixed(3)}`,
+      );
     });
   }
 
@@ -198,11 +209,19 @@ export class PeekTrack implements CarouselEngine {
   private clamp(left: number): number {
     const track = this.host.stage;
     const end = track.scrollWidth - track.clientWidth;
-    return track.matches(':dir(rtl)') ? Math.max(-end, Math.min(0, left)) : Math.max(0, Math.min(end, left));
+    return track.matches(':dir(rtl)')
+      ? Math.max(-end, Math.min(0, left))
+      : Math.max(0, Math.min(end, left));
   }
 
   private nearest(x: number): number {
-    return this.host.slides().reduce((best, _, i) => (Math.abs(this.snapLeft(i) - x) < Math.abs(this.snapLeft(best) - x) ? i : best), 0);
+    return this.host
+      .slides()
+      .reduce(
+        (best, _, i) =>
+          Math.abs(this.snapLeft(i) - x) < Math.abs(this.snapLeft(best) - x) ? i : best,
+        0,
+      );
   }
 
   /** Tweens scrollLeft with snapping paused; at Instant it jumps. */

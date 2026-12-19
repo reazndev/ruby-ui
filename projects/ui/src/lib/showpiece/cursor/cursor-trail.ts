@@ -52,15 +52,25 @@ const SPEC: Record<RubyCursorTrailVariant, { every: number; w: number; h: number
         #item
         class="item"
         [style.width.px]="spec().w"
-        [style.height.px]="spec().h">
+        [style.height.px]="spec().h"
+      >
         @switch (variant()) {
           @case ('photo') {
             <img
               [src]="slot.image"
               alt=""
               draggable="false"
-              [style.clip-path]="clip()" />
-            <svg class="edge" [attr.viewBox]="'0 0 ' + spec().w + ' ' + spec().h"><path transform="translate(.75 .75)" [attr.d]="edge()" /></svg>
+              [style.clip-path]="clip()"
+            />
+            <svg
+              class="edge"
+              [attr.viewBox]="'0 0 ' + spec().w + ' ' + spec().h"
+            >
+              <path
+                transform="translate(.75 .75)"
+                [attr.d]="edge()"
+              />
+            </svg>
           }
           @default {
             <span
@@ -68,7 +78,8 @@ const SPEC: Record<RubyCursorTrailVariant, { every: number; w: number; h: number
               rubyShape
               rubyLayer="1"
               rubyPaint="control"
-              [class.ruby]="$index % 3 === 0">
+              [class.ruby]="$index % 3 === 0"
+            >
               @if (slot.icon) {
                 <ruby-icon [icon]="slot.icon" />
               }
@@ -96,7 +107,9 @@ export class RubyCursorTrail {
       icon: this.icons()[i % Math.max(1, this.icons().length)],
     })),
   );
-  protected readonly clip = computed(() => `path('${g2Box(this.spec().w, this.spec().h, this.spec().r)}')`);
+  protected readonly clip = computed(
+    () => `path('${g2Box(this.spec().w, this.spec().h, this.spec().r)}')`,
+  );
   /** The edge light drawn over a photo, inset half a stroke. */
   protected readonly edge = computed(() => {
     const { w, h, r } = this.spec();
@@ -115,7 +128,9 @@ export class RubyCursorTrail {
     let z = 0;
 
     const move = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || this.motion.instant()) {return;}
+      if (e.pointerType === 'touch' || this.motion.instant()) {
+        return;
+      }
       const box = host.getBoundingClientRect();
       const x = e.clientX - box.left;
       const y = e.clientY - box.top;
@@ -125,18 +140,24 @@ export class RubyCursorTrail {
       }
       const dx = x - last.x;
       travelled += Math.hypot(dx, y - last.y);
-      if (travelled < this.spec().every) {return;}
+      if (travelled < this.spec().every) {
+        return;
+      }
       travelled = 0;
       const items = this.items();
       const item = items.at(next++ % items.length)?.nativeElement;
-      if (item) {this.drop(item, x, y, x - last.x, ++z);}
+      if (item) {
+        this.drop(item, x, y, x - last.x, ++z);
+      }
       last = { x, y };
     };
     const leave = () => (last = null);
 
     afterNextRender(() => {
       const region = host.parentElement;
-      if (!region) {return;}
+      if (!region) {
+        return;
+      }
       region.addEventListener('pointermove', move, { passive: true });
       region.addEventListener('pointerleave', leave, { passive: true });
       destroyRef.onDestroy(() => {

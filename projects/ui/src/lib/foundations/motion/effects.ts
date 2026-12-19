@@ -25,7 +25,12 @@ function blurDefs(doc: Document): SVGSVGElement {
  * Motion rule 3: a directional blur along the axis of travel, peaking mid-way, for `duration` ms.
  * Keep `amount` a smear: about 1.2px on text and up to 1.8px on moving surfaces.
  */
-export function motionBlur(el: HTMLElement, duration: number, amount: number, axis: 'x' | 'y' = 'x'): void {
+export function motionBlur(
+  el: HTMLElement,
+  duration: number,
+  amount: number,
+  axis: 'x' | 'y' = 'x',
+): void {
   const value = motionBlurFilter(el.ownerDocument, duration, amount, axis, () => {
     // A newer blur may have replaced this one; only clear our own.
     if (el.style.filter.replaceAll('"', '') === value) {
@@ -42,16 +47,27 @@ export function motionBlur(el: HTMLElement, duration: number, amount: number, ax
  * as view transition pseudo-elements. Returns a CSS `url(#…)` that blurs for `duration` ms and
  * then removes itself (calling `done`), or null when there is nothing to blur.
  */
-export function motionBlurFilter(doc: Document, duration: number, amount: number, axis: 'x' | 'y', done?: () => void): string | null {
+export function motionBlurFilter(
+  doc: Document,
+  duration: number,
+  amount: number,
+  axis: 'x' | 'y',
+  done?: () => void,
+): string | null {
   const view = doc.defaultView;
   if (!isNonZero(duration) || amount < 0.3 || !view) {
     return null;
   }
   const id = `ruby-mb${++blurId}`;
   const filter = doc.createElementNS(SVG, 'filter');
-  Object.entries({ id, x: '-30%', y: '-30%', width: '160%', height: '160%', 'color-interpolation-filters': 'sRGB' }).forEach(([k, v]) =>
-    filter.setAttribute(k, v),
-  );
+  Object.entries({
+    id,
+    x: '-30%',
+    y: '-30%',
+    width: '160%',
+    height: '160%',
+    'color-interpolation-filters': 'sRGB',
+  }).forEach(([k, v]) => filter.setAttribute(k, v));
   const blur = doc.createElementNS(SVG, 'feGaussianBlur');
   blur.setAttribute('stdDeviation', '0 0');
   filter.append(blur);
@@ -81,7 +97,10 @@ export function originFrom(trigger: Element, popup: HTMLElement): void {
   const p = popup.getBoundingClientRect();
   const sx = nonZeroOr(p.width / popup.offsetWidth, 1);
   const sy = nonZeroOr(p.height / popup.offsetHeight, 1);
-  popup.style.setProperty('transform-origin', `${(t.left + t.width / 2 - p.left) / sx}px ${(t.top + t.height / 2 - p.top) / sy}px`);
+  popup.style.setProperty(
+    'transform-origin',
+    `${(t.left + t.width / 2 - p.left) / sx}px ${(t.top + t.height / 2 - p.top) / sy}px`,
+  );
 }
 
 /**

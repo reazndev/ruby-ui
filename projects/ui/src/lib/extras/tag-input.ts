@@ -30,7 +30,8 @@ import { injectRubyLabels } from '../services/labels';
 /** Characters that end a tag when typed or pasted. */
 const SEPARATORS = /[,;\n\t]+/;
 
-const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'accent' }) === 0;
+const same = (a: string, b: string) =>
+  a.localeCompare(b, undefined, { sensitivity: 'accent' }) === 0;
 
 /**
  * A field that turns entries into removable chips, on ng-primitives combobox. The chips sit in the
@@ -61,7 +62,10 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
     >
-      <div #track class="ruby-chip-track ruby-tag-track">
+      <div
+        #track
+        class="ruby-chip-track ruby-tag-track"
+      >
         @for (tag of value(); track tag) {
           <ruby-chip
             rubyLayout
@@ -70,7 +74,9 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
             [removeLabel]="labels.removeItem(tag)"
             (removed)="drop(tag)"
             animate.enter="ruby-chip-in"
-            (animate.leave)="fold($event)">{{ tag }}</ruby-chip>
+            (animate.leave)="fold($event)"
+            >{{ tag }}</ruby-chip
+          >
         }
         <input
           #input
@@ -91,7 +97,11 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
         />
       </div>
 
-      <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
+      <div
+        *ngpComboboxPortal
+        ngpComboboxDropdown
+        [rubyPickFloat]="fieldEl().nativeElement"
+      >
         @if (shown().length) {
           <div
             rubyComboPanel
@@ -99,12 +109,18 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
             rubyLayer="-2"
             [combo]="cb"
             [rows]="shown()"
-            [query]="query()"></div>
+            [query]="query()"
+          ></div>
         }
       </div>
     </ruby-field>
   `,
-  styleUrls: ['./tag-input.scss', '../pickers/combobox.scss', '../pickers/pick-panel.scss', '../pickers/multi-select.scss'],
+  styleUrls: [
+    './tag-input.scss',
+    '../pickers/combobox.scss',
+    '../pickers/pick-panel.scss',
+    '../pickers/multi-select.scss',
+  ],
 })
 export class RubyTagInput extends RubyChipField<string> {
   protected readonly labels = injectRubyLabels();
@@ -132,8 +148,12 @@ export class RubyTagInput extends RubyChipField<string> {
   });
 
   private readonly combobox = viewChild.required(NgpCombobox);
-  private readonly inputEl = viewChild.required<unknown, ElementRef<HTMLInputElement>>('input', { read: ElementRef });
-  private readonly chipEls = viewChildren<unknown, ElementRef<HTMLElement>>(RubyChip, { read: ElementRef<HTMLElement> });
+  private readonly inputEl = viewChild.required<unknown, ElementRef<HTMLInputElement>>('input', {
+    read: ElementRef,
+  });
+  private readonly chipEls = viewChildren<unknown, ElementRef<HTMLElement>>(RubyChip, {
+    read: ElementRef<HTMLElement>,
+  });
   private readonly announcer = inject(RubyAnnouncer);
 
   constructor() {
@@ -186,7 +206,9 @@ export class RubyTagInput extends RubyChipField<string> {
     }
     this.commit([...current, ...added]);
     this.announcer
-      .polite(added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length))
+      .polite(
+        added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length),
+      )
       .catch((error: unknown) => reportError(error));
   }
 
@@ -195,7 +217,9 @@ export class RubyTagInput extends RubyChipField<string> {
       return;
     }
     super.drop(tag);
-    this.announcer.polite(this.labels.tagRemoved(tag)).catch((error: unknown) => reportError(error));
+    this.announcer
+      .polite(this.labels.tagRemoved(tag))
+      .catch((error: unknown) => reportError(error));
   }
 
   /** A comma (typed, or from a phone keyboard that sends no key name) ends the tag before it. */
@@ -248,6 +272,9 @@ export class RubyTagInput extends RubyChipField<string> {
       return;
     }
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    el.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out });
+    el.animate([{ opacity: 0.5 }, { opacity: 1 }], {
+      duration: this.motion.ms(RUBY_DURATION.enter),
+      easing: RUBY_EASE.out,
+    });
   }
 }

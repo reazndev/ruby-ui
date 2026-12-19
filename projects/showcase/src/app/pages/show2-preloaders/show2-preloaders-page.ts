@@ -1,7 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
-import { RubyCounterPreloader, type RubyCounterPreloaderVariant, type RubyPreloader } from '@reazndev/ruby-ui/showpiece';
+import {
+  RubyCounterPreloader,
+  type RubyCounterPreloaderVariant,
+  type RubyPreloader,
+} from '@reazndev/ruby-ui/showpiece';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
 
@@ -10,8 +14,19 @@ import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
   imports: [SHOW2_IMPORTS, NgTemplateOutlet, RubyShapeClip, RubyCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ng-template #mock let-pre let-i="i">
-      <span class="cover" rubyShape><img rubyShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
+    <ng-template
+      #mock
+      let-pre
+      let-i="i"
+    >
+      <span
+        class="cover"
+        rubyShape
+        ><img
+          rubyShapeClip
+          [src]="'sig/cover-' + (i + 2) + '.jpg'"
+          alt=""
+      /></span>
       <div class="foot">
         <b>Ruby Labs</b>
         <button
@@ -20,18 +35,33 @@ import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
           size="sm"
           [icon]="replayIcon"
           aria-label="Replay"
-          (click)="replay(pre)"></button>
+          (click)="replay(pre)"
+        ></button>
       </div>
     </ng-template>
 
-    <sc-page title="Preloaders" lede="Cover a page while it loads, then reveal it. Each takes progress and emits done; Instant skips them.">
+    <sc-page
+      title="Preloaders"
+      lede="Cover a page while it loads, then reveal it. Each takes progress and emits done; Instant skips them."
+    >
       <sc-section title="Counter">
         <sc-versions id="counter">
           @for (v of counters; track v.variant; let i = $index) {
-            <sc-version [name]="v.variant" [label]="v.label">
-              <div class="page" rubyShape rubyLayer="-1">
+            <sc-version
+              [name]="v.variant"
+              [label]="v.label"
+            >
+              <div
+                class="page"
+                rubyShape
+                rubyLayer="-1"
+              >
                 <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
-                <ruby-counter-preloader #pre rubyShapeClip [variant]="v.variant" />
+                <ruby-counter-preloader
+                  #pre
+                  rubyShapeClip
+                  [variant]="v.variant"
+                />
               </div>
             </sc-version>
           }
@@ -41,10 +71,21 @@ import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
       <sc-section title="Rising fill">
         <ng-container *rubyLazy>
           <sc-versions>
-            <sc-version name="rise" label="Rising fill">
-              <div class="page" rubyShape rubyLayer="-1">
+            <sc-version
+              name="rise"
+              label="Rising fill"
+            >
+              <div
+                class="page"
+                rubyShape
+                rubyLayer="-1"
+              >
                 <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i: 2 }" />
-                <ruby-counter-preloader #pre rubyShapeClip variant="rise" />
+                <ruby-counter-preloader
+                  #pre
+                  rubyShapeClip
+                  variant="rise"
+                />
               </div>
             </sc-version>
           </sc-versions>
@@ -53,8 +94,12 @@ import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
     </sc-page>
   `,
   styles: `
-    sc-section { width: 100%; }
-    sc-versions { width: 100%; }
+    sc-section {
+      width: 100%;
+    }
+    sc-versions {
+      width: 100%;
+    }
     .page {
       position: relative;
       display: flex;
@@ -67,13 +112,21 @@ import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
       box-sizing: border-box;
       border-radius: var(--r-card);
     }
-    sc-version .page { max-width: none; }
+    sc-version .page {
+      max-width: none;
+    }
     .cover {
       position: relative;
       flex: 1;
       border-radius: calc(var(--r-card) - 10px);
     }
-    .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .foot {
       display: flex;
       align-items: center;

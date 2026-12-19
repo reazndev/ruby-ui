@@ -61,19 +61,30 @@ const ARM_MS = 4000;
       [attr.data-shown]="dirty() ? '' : null"
       [inert]="!dirty()"
     >
-      <span class="ruby-save-bar-note" [attr.data-armed]="armed() ? '' : null">
-        <ruby-content-swap [key]="armed()" [direction]="0">{{ armed() ? labels.discardAsk : note() }}</ruby-content-swap>
+      <span
+        class="ruby-save-bar-note"
+        [attr.data-armed]="armed() ? '' : null"
+      >
+        <ruby-content-swap
+          [key]="armed()"
+          [direction]="0"
+          >{{ armed() ? labels.discardAsk : note() }}</ruby-content-swap
+        >
       </span>
       <button
         rubyButton
         [variant]="armed() ? 'danger' : 'ghost'"
         [disabled]="saving()"
-        (click)="discardNow()">{{ labels.discard }}</button>
+        (click)="discardNow()"
+        >{{ labels.discard }}</button
+      >
       <button
         rubyButton
         variant="primary"
         [loading]="saving()"
-        (click)="saveNow()">{{ labels.save }}</button>
+        (click)="saveNow()"
+        >{{ labels.save }}</button
+      >
     </div>
   `,
 })
@@ -107,7 +118,9 @@ export class RubySaveBar {
         this.outcome = undefined;
         return;
       }
-      untracked(() => this.announcer.polite(this.note())).catch((error: unknown) => reportError(error));
+      untracked(() => this.announcer.polite(this.note())).catch((error: unknown) =>
+        reportError(error),
+      );
       afterNextRender(
         () => {
           const el = this.body()?.nativeElement;
@@ -117,8 +130,12 @@ export class RubySaveBar {
         },
         { injector: this.injector },
       );
-      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.saveNow(), { label: this.labels.saveChanges });
-      const offDiscard = hotkeys.bind('esc', () => this.escape(), { label: this.labels.discardChanges });
+      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.saveNow(), {
+        label: this.labels.saveChanges,
+      });
+      const offDiscard = hotkeys.bind('esc', () => this.escape(), {
+        label: this.labels.discardChanges,
+      });
       onCleanup(() => {
         offSave();
         offDiscard();
@@ -164,7 +181,9 @@ export class RubySaveBar {
       return;
     }
     this.setArmed(true);
-    this.announcer.polite(this.labels.discardAskAgain).catch((error: unknown) => reportError(error));
+    this.announcer
+      .polite(this.labels.discardAskAgain)
+      .catch((error: unknown) => reportError(error));
   }
 
   private setArmed(armed: boolean): void {

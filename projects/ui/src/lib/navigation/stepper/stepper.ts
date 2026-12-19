@@ -71,7 +71,8 @@ export class RubyStep extends CdkStep {}
       role="tablist"
       aria-orientation="horizontal"
       [attr.aria-label]="label()"
-      (keydown)="_onKeydown($event)">
+      (keydown)="_onKeydown($event)"
+    >
       @for (step of steps; track step; let i = $index) {
         <button
           cdkStepHeader
@@ -90,15 +91,24 @@ export class RubyStep extends CdkStep {}
         ></button>
       }
     </div>
-    <p class="ruby-steps-caption" aria-live="polite" aria-atomic="true">{{ labels.stepPosition(selectedIndex + 1, steps.length) }} · {{ selected?.label }}</p>
-    <div #body class="ruby-steps-body">
+    <p
+      class="ruby-steps-caption"
+      aria-live="polite"
+      aria-atomic="true"
+      >{{ labels.stepPosition(selectedIndex + 1, steps.length) }} · {{ selected?.label }}</p
+    >
+    <div
+      #body
+      class="ruby-steps-body"
+    >
       @for (step of steps; track step; let i = $index) {
         @if (i === selectedIndex) {
           <div
             class="ruby-step-panel"
             role="tabpanel"
             [id]="_getStepContentId(i)"
-            [attr.aria-labelledby]="_getStepLabelId(i)">
+            [attr.aria-labelledby]="_getStepLabelId(i)"
+          >
             <ng-container [ngTemplateOutlet]="step.content" />
           </div>
         }
@@ -112,7 +122,8 @@ export class RubyStep extends CdkStep {}
             class="ruby-steps-back"
             animate.enter="ruby-steps-arrive"
             animate.leave="ruby-steps-leave"
-            (click)="back($event)">
+            (click)="back($event)"
+          >
             {{ backLabel() }}
           </button>
         }
@@ -120,10 +131,19 @@ export class RubyStep extends CdkStep {}
           rubyButton
           variant="primary"
           class="ruby-steps-next"
-          (click)="advance($event)">
+          (click)="advance($event)"
+        >
           <span class="ruby-steps-labels">
-            <span [attr.data-on]="onLast() ? null : ''" [attr.aria-hidden]="onLast()">{{ nextLabel() }}</span>
-            <span [attr.data-on]="onLast() ? '' : null" [attr.aria-hidden]="!onLast()">{{ finishLabel() }}</span>
+            <span
+              [attr.data-on]="onLast() ? null : ''"
+              [attr.aria-hidden]="onLast()"
+              >{{ nextLabel() }}</span
+            >
+            <span
+              [attr.data-on]="onLast() ? '' : null"
+              [attr.aria-hidden]="!onLast()"
+              >{{ finishLabel() }}</span
+            >
           </span>
         </button>
       </div>
@@ -154,7 +174,9 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
     if (current !== index) {
       // The parent can still be checking a two-way binding when CDK refuses this index.
       queueMicrotask(() => {
-        if (this.selectedIndex === current) {this.selectedIndexChange.emit(current);}
+        if (this.selectedIndex === current) {
+          this.selectedIndexChange.emit(current);
+        }
       });
     }
   }
@@ -172,7 +194,10 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
     loadEffectStyles();
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(this.host.querySelector<HTMLElement>('.ruby-steps-head')!, '.ruby-step-head');
+      const zone = hoverZone(
+        this.host.querySelector<HTMLElement>('.ruby-steps-head')!,
+        '.ruby-step-head',
+      );
       destroy.onDestroy(() => zone.destroy());
     });
   }
@@ -192,63 +217,103 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
   protected advance(event: Event): void {
     const { btn, hadFocus, focusVisible } = this.buttonFocus(event);
     const step = this.selected;
-    if (!step) {return;}
+    if (!step) {
+      return;
+    }
     const before = this.selectedIndex;
     const last = this.onLast();
-    if (last) {step._markAsInteracted();}
-    else {this.next();}
-    if (last && (!this.linear || step.optional || step.completed)) {this.finish.emit();}
-    else if (this.selectedIndex === before) {
+    if (last) {
+      step._markAsInteracted();
+    } else {
+      this.next();
+    }
+    if (last && (!this.linear || step.optional || step.completed)) {
+      this.finish.emit();
+    } else if (this.selectedIndex === before) {
       this.markBlocked(step.stepControl, before);
       return;
     }
-    if (hadFocus && btn?.isConnected === true) {btn.focus({ preventScroll: true, focusVisible });}
+    if (hadFocus && btn?.isConnected === true) {
+      btn.focus({ preventScroll: true, focusVisible });
+    }
   }
 
   private markBlocked(control: CdkStep['stepControl'] | undefined, before: number): void {
-    if (typeof control === 'function') {control().markAsTouched();}
-    else {control?.markAllAsTouched();}
+    if (typeof control === 'function') {
+      control().markAsTouched();
+    } else {
+      control?.markAllAsTouched();
+    }
     this.blocked.emit(before);
-    afterNextRender(() => {
-      const field = this.host.querySelector<HTMLElement>('.ruby-step-panel :is([aria-invalid="true"], .ng-invalid):not(form, fieldset, [formGroupName])');
-      const target = (field?.matches('input, select, textarea, button, [tabindex]') === true) ? field :
-        field?.querySelector<HTMLElement>('input, select, textarea, button, [tabindex="0"]');
-      target?.focus();
-    }, { injector: this.injector });
+    afterNextRender(
+      () => {
+        const field = this.host.querySelector<HTMLElement>(
+          '.ruby-step-panel :is([aria-invalid="true"], .ng-invalid):not(form, fieldset, [formGroupName])',
+        );
+        const target =
+          field?.matches('input, select, textarea, button, [tabindex]') === true
+            ? field
+            : field?.querySelector<HTMLElement>('input, select, textarea, button, [tabindex="0"]');
+        target?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   /** Steps back, keeping focus on Back (or moving it to Continue when Back leaves on the first step). */
   protected back(event: Event): void {
     const { btn, hadFocus, focusVisible } = this.buttonFocus(event);
     this.previous();
-    if (!hadFocus) {return;}
-    const target = this.selectedIndex === 0 ? this.host.querySelector<HTMLElement>('.ruby-steps-next') : btn;
+    if (!hadFocus) {
+      return;
+    }
+    const target =
+      this.selectedIndex === 0 ? this.host.querySelector<HTMLElement>('.ruby-steps-next') : btn;
     target?.focus({ preventScroll: true, focusVisible });
   }
 
   override ngAfterContentInit(): void {
     super.ngAfterContentInit();
     // Emitted before the view updates: the old panel is still there to clone.
-    this.selectionChange.pipe(takeUntil(this._destroyed)).subscribe(({ selectedIndex, previouslySelectedIndex }) => {
-      const body = this.host.querySelector<HTMLElement>('.ruby-steps-body');
-      const old = body?.querySelector<HTMLElement>('.ruby-step-panel:not(.ruby-swap-ghost)');
-      if (!body || !old || this.motion.instant()) {return;}
-      const [, height] = layoutSize(body);
-      const snap = snapshotSwap(body, old);
-      afterNextRender(
-        {
-          write: () => {
-            const next = body.querySelector<HTMLElement>('.ruby-step-panel:not(.ruby-swap-ghost)');
-            if (!next) {return;}
-            const duration = this.motion.ms(RUBY_DURATION.move);
-            playSwap(body, next, snap, { dir: Math.sign(selectedIndex - previouslySelectedIndex), axis: 'x', distance: '28px', duration, easing: RUBY_EASE.io });
-            const [, to] = layoutSize(body);
-            if (Math.abs(to - height) > 0.5) {body.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });}
+    this.selectionChange
+      .pipe(takeUntil(this._destroyed))
+      .subscribe(({ selectedIndex, previouslySelectedIndex }) => {
+        const body = this.host.querySelector<HTMLElement>('.ruby-steps-body');
+        const old = body?.querySelector<HTMLElement>('.ruby-step-panel:not(.ruby-swap-ghost)');
+        if (!body || !old || this.motion.instant()) {
+          return;
+        }
+        const [, height] = layoutSize(body);
+        const snap = snapshotSwap(body, old);
+        afterNextRender(
+          {
+            write: () => {
+              const next = body.querySelector<HTMLElement>(
+                '.ruby-step-panel:not(.ruby-swap-ghost)',
+              );
+              if (!next) {
+                return;
+              }
+              const duration = this.motion.ms(RUBY_DURATION.move);
+              playSwap(body, next, snap, {
+                dir: Math.sign(selectedIndex - previouslySelectedIndex),
+                axis: 'x',
+                distance: '28px',
+                duration,
+                easing: RUBY_EASE.io,
+              });
+              const [, to] = layoutSize(body);
+              if (Math.abs(to - height) > 0.5) {
+                body.animate([{ height: `${height}px` }, { height: `${to}px` }], {
+                  duration,
+                  easing: RUBY_EASE.io,
+                });
+              }
+            },
           },
-        },
-        { injector: this.injector },
-      );
-    });
+          { injector: this.injector },
+        );
+      });
   }
 }
 

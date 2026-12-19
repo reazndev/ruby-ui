@@ -6,7 +6,9 @@
 .ruby-sparkline {
   --draw: calc(var(--t-morph) * 2);
   min-width: 0;
-  &[data-tone='neutral'] { color: var(--ruby-sparkline-color, var(--fg-2)); }
+  &[data-tone='neutral'] {
+    color: var(--ruby-sparkline-color, var(--fg-2));
+  }
   position: relative;
   display: inline-block;
   width: var(--ruby-sparkline-width, 96px);
@@ -57,13 +59,24 @@
 
 // The negative insets leave room for the stroke and its round caps outside the drawing box.
 @keyframes ruby-spark-draw {
-  from { clip-path: inset(-4px 100% -4px -4px); }
-  to { clip-path: inset(-4px -4px -4px -4px); }
+  from {
+    clip-path: inset(-4px 100% -4px -4px);
+  }
+  to {
+    clip-path: inset(-4px -4px -4px -4px);
+  }
 }
 @keyframes ruby-spark-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes ruby-spark-pop {
-  from { scale: 0.4; opacity: 0; }
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
 }

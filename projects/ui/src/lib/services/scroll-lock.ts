@@ -20,14 +20,20 @@ export class RubyScrollLock {
 
   /** Takes one lock. The returned function releases it; calling it again does nothing. */
   lock(): () => void {
-    if (this.count() === 0) {this.apply();}
+    if (this.count() === 0) {
+      this.apply();
+    }
     this.count.update((n) => n + 1);
     let held = true;
     return () => {
-      if (!held) {return;}
+      if (!held) {
+        return;
+      }
       held = false;
       this.count.update((n) => n - 1);
-      if (this.count() === 0) {this.restore();}
+      if (this.count() === 0) {
+        this.restore();
+      }
     };
   }
 
@@ -36,7 +42,9 @@ export class RubyScrollLock {
     this.saved = { overflow: style.overflow, gutter: style.scrollbarGutter };
     // A stable gutter only where a scrollbar was showing; adding one to a short page would shift it.
     const win = this.root.ownerDocument.defaultView;
-    if (win && win.innerWidth > this.root.clientWidth) {style.scrollbarGutter = 'stable';}
+    if (win && win.innerWidth > this.root.clientWidth) {
+      style.scrollbarGutter = 'stable';
+    }
     style.overflow = 'hidden';
     this.root.setAttribute('data-scroll-locked', '');
   }

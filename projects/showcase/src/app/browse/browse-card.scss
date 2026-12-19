@@ -21,7 +21,9 @@ sc-browse-card {
   }
 
   // Keep keyboard focus clear of the sticky install button.
-  :focus { scroll-margin-bottom: 100px; }
+  :focus {
+    scroll-margin-bottom: 100px;
+  }
 
   .play {
     position: absolute;
@@ -31,8 +33,12 @@ sc-browse-card {
     place-items: center;
     padding: 12px;
 
-    > * { min-width: 0; }
-    &[hidden] { display: none; }
+    > * {
+      min-width: 0;
+    }
+    &[hidden] {
+      display: none;
+    }
   }
 
   > .tile > .ruby-card-surface > .name {
@@ -47,10 +53,20 @@ sc-browse-card {
     font-weight: 550;
     text-decoration: none;
 
-    ruby-icon { font-size: 15px; }
-    &:focus-visible { color: var(--accent-fg); }
+    ruby-icon {
+      font-size: 15px;
+    }
+    &:focus-visible {
+      color: var(--accent-fg);
+    }
   }
 
-  .play > .loading { width: 36%; height: var(--h-md); }
-  .play > .glyph { font-size: 32px; color: var(--fg-3); }
+  .play > .loading {
+    width: 36%;
+    height: var(--h-md);
+  }
+  .play > .glyph {
+    font-size: 32px;
+    color: var(--fg-3);
+  }
 }

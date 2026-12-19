@@ -23,7 +23,12 @@ export interface RubySegment {
 export type RubyBlock =
   | { readonly kind: 'p' | 'h'; readonly line: readonly RubySegment[] }
   | { readonly kind: 'ul' | 'ol'; readonly items: ReadonlyArray<readonly RubySegment[]> }
-  | { readonly kind: 'code'; readonly lang: RubyCodeLang; readonly code: string; readonly open: boolean };
+  | {
+      readonly kind: 'code';
+      readonly lang: RubyCodeLang;
+      readonly code: string;
+      readonly open: boolean;
+    };
 
 const LANGS: Record<string, RubyCodeLang> = {
   ts: 'ts',
@@ -64,9 +69,14 @@ function rawBlocks(source: string, starts: number[]): RawBlock[] {
       const kind = item[1] === '-' || item[1] === '*' ? 'ul' : 'ol';
       const body = line.slice(item[0].length);
       // A bare marker is an item still arriving; draw it once it has a word.
-      if (body.trim() === '') {return;}
-      if (last?.kind === kind) {last.items.push(body);}
-      else {push((last = { kind, items: [body] }), start);}
+      if (body.trim() === '') {
+        return;
+      }
+      if (last?.kind === kind) {
+        last.items.push(body);
+      } else {
+        push((last = { kind, items: [body] }), start);
+      }
       return;
     }
     if (HEADING.test(line)) {
@@ -75,9 +85,13 @@ function rawBlocks(source: string, starts: number[]): RawBlock[] {
       return;
     }
     // A plain line continues the open paragraph or the last list item.
-    if (last?.kind === 'p') {last.text += ' ' + line.trim();}
-    else if (last && 'items' in last) {last.items[last.items.length - 1] += ' ' + line.trim();}
-    else {push((last = { kind: 'p', text: line.trim() }), start);}
+    if (last?.kind === 'p') {
+      last.text += ' ' + line.trim();
+    } else if (last && 'items' in last) {
+      last.items[last.items.length - 1] += ' ' + line.trim();
+    } else {
+      push((last = { kind: 'p', text: line.trim() }), start);
+    }
   }
   for (const line of source.split('\n')) {
     const start = offset;
@@ -95,7 +109,12 @@ function rawBlocks(source: string, starts: number[]): RawBlock[] {
     const fence = /^\s*```\s*(\w*)/.exec(line);
     if (fence) {
       const language = fence[1].toLowerCase();
-      code = { kind: 'code', lang: Object.hasOwn(LANGS, language) ? LANGS[language] : 'text', lines: [], open: true };
+      code = {
+        kind: 'code',
+        lang: Object.hasOwn(LANGS, language) ? LANGS[language] : 'text',
+        lines: [],
+        open: true,
+      };
       push(code, start);
       last = null;
       continue;
@@ -119,14 +138,23 @@ class WordCounter {
   }
 }
 
-function retainWords(text: string, previous: Extract<RubyBlock, { kind: 'p' | 'h' }> | undefined, segments: RubySegment[], counter: WordCounter): number {
+function retainWords(
+  text: string,
+  previous: Extract<RubyBlock, { kind: 'p' | 'h' }> | undefined,
+  segments: RubySegment[],
+  counter: WordCounter,
+): number {
   let offset = 0;
   // Keep complete plain-text chunks. Appending can still change the final word or marker.
   if (previous && !/[`*]/.test(text)) {
     for (const segment of previous.line.slice(0, -1)) {
-      if (segment.style !== 'text') {break;}
+      if (segment.style !== 'text') {
+        break;
+      }
       segments.push(segment);
-      offset += segment.lead.length + segment.words.reduce((n, word) => n + word.text.length + word.space.length, 0);
+      offset +=
+        segment.lead.length +
+        segment.words.reduce((n, word) => n + word.text.length + word.space.length, 0);
       counter.advance(segment.words.length);
     }
   }
@@ -136,12 +164,20 @@ function retainWords(text: string, previous: Extract<RubyBlock, { kind: 'p' | 'h
 function appendWords(segments: RubySegment[], segment: RubySegment): void {
   const { style, lead, words } = segment;
   if (style === 'text' && words.length > 64) {
-    for (let i = 0; i < words.length; i += 64) {segments.push({ style, lead: i !== 0 ? '' : lead, words: words.slice(i, i + 64) });}
-  } else {segments.push(segment);}
+    for (let i = 0; i < words.length; i += 64) {
+      segments.push({ style, lead: i !== 0 ? '' : lead, words: words.slice(i, i + 64) });
+    }
+  } else {
+    segments.push(segment);
+  }
 }
 
 /** Splits a line into styled segments of words; `counter` numbers the words across blocks. */
-function inline(text: string, counter: WordCounter, previous?: Extract<RubyBlock, { kind: 'p' | 'h' }>): RubySegment[] {
+function inline(
+  text: string,
+  counter: WordCounter,
+  previous?: Extract<RubyBlock, { kind: 'p' | 'h' }>,
+): RubySegment[] {
   // A lone trailing star is probably the first half of `**`; hold it back until the next token.
   const body = text.replace(/(^|[^*])\*$/, '$1');
   const segments: RubySegment[] = [];
@@ -156,9 +192,15 @@ function inline(text: string, counter: WordCounter, previous?: Extract<RubyBlock
       style = style === 'strong' ? 'text' : 'strong';
       continue;
     }
-    if ((part === '')) {continue;}
+    if (part === '') {
+      continue;
+    }
     const lead = /^\s*/.exec(part)![0];
-    const words = [...part.slice(lead.length).matchAll(/(\S+)(\s*)/g)].map(([, t, s]) => ({ text: t, space: s, i: counter.advance() }));
+    const words = [...part.slice(lead.length).matchAll(/(\S+)(\s*)/g)].map(([, t, s]) => ({
+      text: t,
+      space: s,
+      i: counter.advance(),
+    }));
     appendWords(segments, { style, lead, words });
   }
   return segments;
@@ -190,7 +232,14 @@ export function answerParser() {
       if ('items' in b) {
         return { kind: b.kind, items: b.items.map((t) => inline(t, counter)) };
       }
-      return { kind: b.kind, line: inline(b.text, counter, index === 0 && previous?.kind === b.kind ? previous : undefined) };
+      return {
+        kind: b.kind,
+        line: inline(
+          b.text,
+          counter,
+          index === 0 && previous?.kind === b.kind ? previous : undefined,
+        ),
+      };
     });
     source = tail.length > 0 ? text : undefined;
     parsed = [...parsed.slice(0, -1), ...tail];

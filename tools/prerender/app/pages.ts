@@ -36,7 +36,9 @@ class SmokePage {
 @Component({
   imports: [SmokePage],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<smoke-page name="root">Speed {{ motion.speed() }}, {{ theme.mode() }} theme</smoke-page>`,
+  template: `<smoke-page name="root"
+    >Speed {{ motion.speed() }}, {{ theme.mode() }} theme</smoke-page
+  >`,
 })
 class RootPage {
   protected readonly motion = inject(RubyMotion);
@@ -62,7 +64,13 @@ class ServicesPage {
 @Component({
   imports: [SmokePage, RubyTooltipTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<smoke-page name="overlays"><button type="button" rubyTooltip="Save the draft">Save</button></smoke-page>`,
+  template: `<smoke-page name="overlays"
+    ><button
+      type="button"
+      rubyTooltip="Save the draft"
+      >Save</button
+    ></smoke-page
+  >`,
 })
 class OverlaysPage {}
 
@@ -81,21 +89,36 @@ class PickersPage {}
 class BlocksPage {
   protected readonly tiers: readonly RubyPriceTier[] = [
     { name: 'Starter', monthly: 9, yearly: 7, features: ['One project'], cta: 'Start free' },
-    { name: 'Team', monthly: 29, yearly: 24, features: ['Ten projects'], cta: 'Start trial', badge: 'Popular' },
+    {
+      name: 'Team',
+      monthly: 29,
+      yearly: 24,
+      features: ['Ten projects'],
+      cta: 'Start trial',
+      badge: 'Popular',
+    },
   ];
 }
 
 @Component({
   imports: [SmokePage, RubyAlert],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<smoke-page name="feedback"><ruby-alert heading="Saved">Your changes are saved.</ruby-alert></smoke-page>`,
+  template: `<smoke-page name="feedback"
+    ><ruby-alert heading="Saved">Your changes are saved.</ruby-alert></smoke-page
+  >`,
 })
 class FeedbackPage {}
 
 @Component({
   imports: [SmokePage, RubyTransitionName],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<smoke-page name="effects"><a rubyTransitionName="card" href="/">Card</a></smoke-page>`,
+  template: `<smoke-page name="effects"
+    ><a
+      rubyTransitionName="card"
+      href="/"
+      >Card</a
+    ></smoke-page
+  >`,
 })
 class EffectsPage {}
 
@@ -105,13 +128,24 @@ class EffectsPage {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <smoke-page name="animate-height">
-      <div rubyCollapsible [defaultOpen]="true">
-        <button type="button" rubyCollapsibleTrigger>Advanced</button>
+      <div
+        rubyCollapsible
+        [defaultOpen]="true"
+      >
+        <button
+          type="button"
+          rubyCollapsibleTrigger
+          >Advanced</button
+        >
         <ruby-collapsible-content>Retries and timeouts.</ruby-collapsible-content>
       </div>
       <ruby-form-field>
         <label rubyLabel>Email</label>
-        <ruby-field><input rubyInput type="email" /></ruby-field>
+        <ruby-field
+          ><input
+            rubyInput
+            type="email"
+        /></ruby-field>
         <p rubyError>Enter your email.</p>
       </ruby-form-field>
     </smoke-page>
@@ -131,7 +165,11 @@ class NavigationPage {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <smoke-page name="charts">
-      <ruby-line-chart aria-label="Visits" [labels]="labels" [series]="series" />
+      <ruby-line-chart
+        aria-label="Visits"
+        [labels]="labels"
+        [series]="series"
+      />
     </smoke-page>
   `,
 })

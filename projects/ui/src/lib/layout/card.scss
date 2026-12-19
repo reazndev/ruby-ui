@@ -42,20 +42,40 @@
 }
 
 // The header keeps clear of a top corner action.
-.ruby-card[data-notch='top-right'] [rubyCardHeader] { padding-right: calc(var(--card-action, 38px) - 4px); }
-.ruby-card[data-notch='top-left'] [rubyCardHeader] { padding-left: calc(var(--card-action, 38px) - 4px); }
+.ruby-card[data-notch='top-right'] [rubyCardHeader] {
+  padding-right: calc(var(--card-action, 38px) - 4px);
+}
+.ruby-card[data-notch='top-left'] [rubyCardHeader] {
+  padding-left: calc(var(--card-action, 38px) - 4px);
+}
 
-.ruby-card[data-notch='bottom-right'] [rubyCardFooter] { padding-right: calc(var(--card-action, 38px) - 4px); }
-.ruby-card[data-notch='bottom-left'] [rubyCardFooter] { padding-left: calc(var(--card-action, 38px) - 4px); }
+.ruby-card[data-notch='bottom-right'] [rubyCardFooter] {
+  padding-right: calc(var(--card-action, 38px) - 4px);
+}
+.ruby-card[data-notch='bottom-left'] [rubyCardFooter] {
+  padding-left: calc(var(--card-action, 38px) - 4px);
+}
 
 .ruby-card > .ruby-card-action {
   position: absolute;
   z-index: var(--z-raised);
 }
-.ruby-card[data-notch='top-right'] > .ruby-card-action { top: 0; right: 0; }
-.ruby-card[data-notch='top-left'] > .ruby-card-action { top: 0; left: 0; }
-.ruby-card[data-notch='bottom-right'] > .ruby-card-action { bottom: 0; right: 0; }
-.ruby-card[data-notch='bottom-left'] > .ruby-card-action { bottom: 0; left: 0; }
+.ruby-card[data-notch='top-right'] > .ruby-card-action {
+  top: 0;
+  right: 0;
+}
+.ruby-card[data-notch='top-left'] > .ruby-card-action {
+  top: 0;
+  left: 0;
+}
+.ruby-card[data-notch='bottom-right'] > .ruby-card-action {
+  bottom: 0;
+  right: 0;
+}
+.ruby-card[data-notch='bottom-left'] > .ruby-card-action {
+  bottom: 0;
+  left: 0;
+}
 
 // Clickable: hover changes the paint on the inner surface without moving; press pushes in a little.
 $on: ':is([data-hover], [data-hot]):not([data-disabled])';
@@ -65,8 +85,12 @@ $on: ':is([data-hover], [data-hot]):not([data-disabled])';
 .ruby-card.ruby-interactive {
   cursor: pointer;
 
-  &#{$on} > [data-layer='0'] { --s-ring: var(--n1-hover-ring); }
-  &#{$on} > [data-layer='-1'] { --s-ring: var(--n1-hover-ring); }
+  &#{$on} > [data-layer='0'] {
+    --s-ring: var(--n1-hover-ring);
+  }
+  &#{$on} > [data-layer='-1'] {
+    --s-ring: var(--n1-hover-ring);
+  }
   &[data-press] > .ruby-card-surface {
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;
@@ -77,5 +101,7 @@ $on: ':is([data-hover], [data-hot]):not([data-disabled])';
 // Keyboard focus draws the surface's G2 ring instead of the host's plain CSS outline.
 .ruby-card:focus-visible {
   outline: none;
-  > .ruby-card-surface { --s-focus: 1; }
+  > .ruby-card-surface {
+    --s-focus: 1;
+  }
 }

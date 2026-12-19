@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubySlideOutPlayer, type RubySlideOutPlayerPaint } from '@reazndev/ruby-ui/signature';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
@@ -11,9 +18,16 @@ const LENGTH = 214; // seconds
   imports: [SIG_IMPORTS, RubySlideOutPlayer, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Slide-out player" lede="The bar slides out from under the button you pressed.">
+    <sc-page
+      title="Slide-out player"
+      lede="The bar slides out from under the button you pressed."
+    >
       <sc-section title="Player">
-        <ruby-slide-out-player [(playing)]="a" [progress]="progress()" [time]="time()" />
+        <ruby-slide-out-player
+          [(playing)]="a"
+          [progress]="progress()"
+          [time]="time()"
+        />
       </sc-section>
 
       <sc-section title="Neutral button">
@@ -22,7 +36,8 @@ const LENGTH = 214; // seconds
             buttonPaint="control"
             [(playing)]="b"
             [progress]="progress()"
-            [time]="time()" />
+            [time]="time()"
+          />
         </ng-container>
       </sc-section>
 
@@ -32,7 +47,8 @@ const LENGTH = 214; // seconds
             [(playing)]="c"
             [progress]="progress()"
             [time]="time()"
-            [style.--bar.px]="160" />
+            [style.--bar.px]="160"
+          />
         </ng-container>
       </sc-section>
 
@@ -42,17 +58,27 @@ const LENGTH = 214; // seconds
             [(playing)]="d"
             [progress]="progress()"
             [time]="time()"
-            [style.--bar.px]="300" />
+            [style.--bar.px]="300"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ buttonPaint: buttonPaint(), playing: playing() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Button paint <ruby-select
-            [options]="paintOptions"
-            [value]="buttonPaint()"
-            (valueChange)="buttonPaint.set($event ?? 'primary')"
-            aria-label="Button paint" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ buttonPaint: buttonPaint(), playing: playing() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Button paint
+            <ruby-select
+              [options]="paintOptions"
+              [value]="buttonPaint()"
+              (valueChange)="buttonPaint.set($event ?? 'primary')"
+              aria-label="Button paint"
+          /></label>
           <ruby-switch [(checked)]="playing">Playing</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -60,14 +86,24 @@ const LENGTH = 214; // seconds
             [buttonPaint]="buttonPaint()"
             [(playing)]="playing"
             [progress]="progress()"
-            [time]="time()" />
+            [time]="time()"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
   `,
-  styles: [SIG_STYLES, `
-    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
-  `],
+  styles: [
+    SIG_STYLES,
+    `
+      .ctrl {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--fg-2);
+      }
+    `,
+  ],
 })
 export class SigPlayerPage {
   protected readonly paintOptions = pickOptions<RubySlideOutPlayerPaint>(['primary', 'control']);
@@ -86,7 +122,9 @@ export class SigPlayerPage {
 
   constructor() {
     const timer = setInterval(() => {
-      if (this.playing() || this.a() || this.b() || this.c() || this.d()) {this.seconds.update((s) => (s + 1) % LENGTH);}
+      if (this.playing() || this.a() || this.b() || this.c() || this.d()) {
+        this.seconds.update((s) => (s + 1) % LENGTH);
+      }
     }, 1000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }

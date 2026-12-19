@@ -43,7 +43,9 @@ const [library] = (
 ).outputFiles;
 let sheet;
 before(async () => {
-  const { paletteCss } = await import(`data:text/javascript;base64,${Buffer.from(library.text).toString('base64')}`);
+  const { paletteCss } = await import(
+    `data:text/javascript;base64,${Buffer.from(library.text).toString('base64')}`
+  );
   sheet = paletteCss(PALETTE);
 });
 const loadPaths = [join(root, 'projects/ui/styles'), join(root, 'node_modules')];
@@ -98,7 +100,9 @@ const files = {
 const csp = `default-src 'self'; style-src 'self' 'nonce-${NONCE}'; script-src 'self' 'nonce-${NONCE}'`;
 const server = createServer((req, res) => {
   const file = files[req.url ?? '/'];
-  if (!file) {return res.writeHead(404).end();}
+  if (!file) {
+    return res.writeHead(404).end();
+  }
   // The plain page sets --card-pad inline on a wrapper, which the strict policy would block.
   const policy = req.url === '/plain' ? {} : { 'content-security-policy': csp };
   res.writeHead(200, { 'content-type': file[0], ...policy }).end(file[1]);
@@ -121,21 +125,37 @@ async function open(colorScheme, { html, section } = {}) {
   const tab = await browser.newPage({ colorScheme });
   await tab.addInitScript(() => {
     window.violations = [];
-    document.addEventListener('securitypolicyviolation', (e) => window.violations.push(e.violatedDirective));
+    document.addEventListener('securitypolicyviolation', (e) =>
+      window.violations.push(e.violatedDirective),
+    );
   });
   await tab.goto(origin + '/');
   await tab.locator('html[data-ready]').waitFor({ state: 'attached' });
   await tab.evaluate(
     ([htmlTheme, sectionTheme]) => {
-      if (htmlTheme) {document.documentElement.setAttribute('data-theme', htmlTheme);}
-      if (sectionTheme) {document.querySelector('section').setAttribute('data-theme', sectionTheme);}
+      if (htmlTheme) {
+        document.documentElement.setAttribute('data-theme', htmlTheme);
+      }
+      if (sectionTheme) {
+        document.querySelector('section').setAttribute('data-theme', sectionTheme);
+      }
     },
     [html, section],
   );
   return tab;
 }
 
-const NAMES = ['--ruby-700', '--ruby-bright', '--ruby-deep', '--pri-ink', '--accent-fg', '--page', '--n1-top', '--ink', '--r'];
+const NAMES = [
+  '--ruby-700',
+  '--ruby-bright',
+  '--ruby-deep',
+  '--pri-ink',
+  '--accent-fg',
+  '--page',
+  '--n1-top',
+  '--ink',
+  '--r',
+];
 const read = (tab, selector) =>
   tab.evaluate(
     ([sel, names]) => {
@@ -148,12 +168,23 @@ const read = (tab, selector) =>
 /** The computed tokens match the palette's block for the mode. */
 function assertMode(computed, selector) {
   const expected = tokens(selector);
-  for (const name of ['--ruby-700', '--ruby-bright', '--ruby-deep', '--pri-ink', '--n1-top', '--ink'])
-    {assert.equal(computed[name], expected.get(name), name);}
+  for (const name of [
+    '--ruby-700',
+    '--ruby-bright',
+    '--ruby-deep',
+    '--pri-ink',
+    '--n1-top',
+    '--ink',
+  ]) {
+    assert.equal(computed[name], expected.get(name), name);
+  }
   assert.equal(computed['--page'], expected.get('--l-0-bg'), '--page');
   // Light accent text is ruby 700 itself; dark mixes the bright step with white.
-  if (selector === LIGHT) {assert.equal(computed['--accent-fg'], expected.get('--ruby-700'), '--accent-fg');}
-  else {assert.ok(computed['--accent-fg'].includes(expected.get('--ruby-bright')), '--accent-fg');}
+  if (selector === LIGHT) {
+    assert.equal(computed['--accent-fg'], expected.get('--ruby-700'), '--accent-fg');
+  } else {
+    assert.ok(computed['--accent-fg'].includes(expected.get('--ruby-bright')), '--accent-fg');
+  }
 }
 
 const cases = [
@@ -181,7 +212,9 @@ test('the managed style tags apply under a strict CSP with a nonce', async () =>
     assert.equal(computed['--r'], '10px');
     assert.equal(computed['--ruby-700'], PALETTE.accent);
     assert.deepEqual(
-      await tab.evaluate(() => ['ruby-config', 'ruby-palette'].map((id) => document.getElementById(id)?.nonce)),
+      await tab.evaluate(() =>
+        ['ruby-config', 'ruby-palette'].map((id) => document.getElementById(id)?.nonce),
+      ),
       [NONCE, NONCE],
     );
   } finally {
@@ -195,7 +228,8 @@ test('the stylesheet defaults stand without config, and a wrapper cannot pad nes
     await tab.goto(origin + '/plain');
     const computed = await tab.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
-      const padding = (id) => getComputedStyle(document.querySelector(`#${id} .ruby-card-surface`)).padding;
+      const padding = (id) =>
+        getComputedStyle(document.querySelector(`#${id} .ruby-card-surface`)).padding;
       return {
         radius: root.getPropertyValue('--r').trim(),
         cardRadius: root.getPropertyValue('--r-card').trim(),

@@ -70,7 +70,10 @@ const REPEAT_DELAY = 400;
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true }],
+  providers: [
+    provideNumberFieldState(),
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true },
+  ],
   host: {
     class: 'ruby-number-field',
     '[attr.id]': 'null',
@@ -85,7 +88,8 @@ const REPEAT_DELAY = 400;
       class="ruby-nf"
       rubyShape
       rubyLayer="-1"
-      (pointerdown)="focusInput($event)">
+      (pointerdown)="focusInput($event)"
+    >
       @if (buttons() === 'split') {
         <button
           ngpNumberFieldDecrement
@@ -94,7 +98,8 @@ const REPEAT_DELAY = 400;
           rubyShape
           rubyLayer="1"
           rubyPaint="control"
-          [attr.aria-label]="decreaseLabel()">
+          [attr.aria-label]="decreaseLabel()"
+        >
           <ruby-icon [icon]="minus" />
         </button>
       }
@@ -119,7 +124,8 @@ const REPEAT_DELAY = 400;
             aria-hidden="true"
             [value]="value() ?? 0"
             [format]="displayFormat()"
-            [direction]="repeating() ? 0 : undefined" />
+            [direction]="repeating() ? 0 : undefined"
+          />
         }
       </span>
       <ng-content />
@@ -131,18 +137,23 @@ const REPEAT_DELAY = 400;
           rubyShape
           rubyLayer="1"
           rubyPaint="control"
-          [attr.aria-label]="increaseLabel()">
+          [attr.aria-label]="increaseLabel()"
+        >
           <ruby-icon [icon]="plus" />
         </button>
       } @else {
         <span class="ruby-nf-pair">
-          <ruby-fuse [items]="[dec, inc]" seam />
+          <ruby-fuse
+            [items]="[dec, inc]"
+            seam
+          />
           <button
             #dec
             ngpNumberFieldDecrement
             (pointerdown)="hold()"
             class="ruby-nf-btn ruby-nf-seg"
-            [attr.aria-label]="decreaseLabel()">
+            [attr.aria-label]="decreaseLabel()"
+          >
             <ruby-icon [icon]="minus" />
           </button>
           <button
@@ -150,7 +161,8 @@ const REPEAT_DELAY = 400;
             ngpNumberFieldIncrement
             (pointerdown)="hold()"
             class="ruby-nf-btn ruby-nf-seg"
-            [attr.aria-label]="increaseLabel()">
+            [attr.aria-label]="increaseLabel()"
+          >
             <ruby-icon [icon]="plus" />
           </button>
         </span>
@@ -185,7 +197,9 @@ export class RubyNumberField implements ControlValueAccessor {
   /** True between the first keystroke and the commit (blur, Enter, a step). */
   protected readonly typing = signal(false);
   protected readonly rolling = computed(() => !this.typing() && this.value() !== null);
-  protected readonly displayFormat = computed(() => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 });
+  protected readonly displayFormat = computed(
+    () => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 },
+  );
   /**
    * A held key or step button repeats fast. The digits then jump instead of rolling, so they never
    * trail behind the value. A single step still rolls.
@@ -228,7 +242,8 @@ export class RubyNumberField implements ControlValueAccessor {
       if (event.target !== input || input.disabled || input.readOnly) {
         return;
       }
-      const digits = group !== undefined && group !== '' ? event.data.replaceAll(group, '') : event.data;
+      const digits =
+        group !== undefined && group !== '' ? event.data.replaceAll(group, '') : event.data;
       const data = digits.replaceAll(decimal, '.');
       if (data === event.data) {
         return;

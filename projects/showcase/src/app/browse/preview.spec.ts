@@ -17,8 +17,12 @@ describe('Gallery autoplay', () => {
     value = 'initial';
     TestBed.runInInjectionContext(() => {
       previewLoop([
-        () => { value = 'initial'; },
-        () => { value = 'next'; },
+        () => {
+          value = 'initial';
+        },
+        () => {
+          value = 'next';
+        },
       ]);
     });
     TestBed.tick();

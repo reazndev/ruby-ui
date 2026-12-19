@@ -18,7 +18,10 @@ afterEach(() => {
   imports: [RubyCollapsibleImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div rubyCollapsible [(open)]="open">
+    <div
+      rubyCollapsible
+      [(open)]="open"
+    >
       <button rubyCollapsibleTrigger>Details</button>
       <ruby-collapsible-content>
         <p class="eager">Always here</p>
@@ -36,11 +39,10 @@ describe('RubyCollapsibleLazy', () => {
   beforeAll(() => {
     const browser: Partial<typeof globalThis> = globalThis;
     browser.AnimationEvent ??= class extends Event {
-      readonly animationName = "";
+      readonly animationName = '';
       readonly elapsedTime = 0;
-      readonly pseudoElement = "";
+      readonly pseudoElement = '';
     };
-
   });
 
   it('builds lazy content on the first open and keeps it', () => {
@@ -98,8 +100,12 @@ describe('RubyCollapsibleLazy', () => {
     fixture.detectChanges();
     const panel = fixtureHost(fixture).querySelector<HTMLElement>('ruby-collapsible-content')!;
     const query = vi.fn((): Animation[] => []);
-    Object.defineProperty(panel, 'getAnimations', { configurable: true, writable: true, value: query });
-    (requireElement(panel.firstElementChild, HTMLElement)).getAnimations = query;
+    Object.defineProperty(panel, 'getAnimations', {
+      configurable: true,
+      writable: true,
+      value: query,
+    });
+    requireElement(panel.firstElementChild, HTMLElement).getAnimations = query;
     await Promise.resolve();
     await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     expect(panel.hasAttribute('data-open')).toBe(true);
@@ -114,8 +120,12 @@ describe('RubyCollapsibleLazy', () => {
     let finish!: () => void;
     const finished = new Promise<void>((resolve) => (finish = resolve));
     const query = vi.fn(() => [{ finished }]);
-    Object.defineProperty(panel, 'getAnimations', { configurable: true, writable: true, value: query });
-    (requireElement(panel.firstElementChild, HTMLElement)).getAnimations = () => [];
+    Object.defineProperty(panel, 'getAnimations', {
+      configurable: true,
+      writable: true,
+      value: query,
+    });
+    requireElement(panel.firstElementChild, HTMLElement).getAnimations = () => [];
 
     fixture.componentInstance.open.set(true);
     fixture.detectChanges();

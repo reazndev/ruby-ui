@@ -99,7 +99,9 @@
   grid-area: mic;
   align-self: center;
   // A pill radius, so the circle stays round at rest and the ends stay round as it widens.
-  &[data-round] { border-radius: calc(var(--h) / 2); }
+  &[data-round] {
+    border-radius: calc(var(--h) / 2);
+  }
   width: auto;
   min-width: var(--h);
   // The padding widens with the meter, so the pill grows in one move.
@@ -108,7 +110,9 @@
     padding-inline var(--t-morph) var(--ease-spring),
     interactions.$push-transition;
 
-  .ruby-btn-body { gap: 0; }
+  .ruby-btn-body {
+    gap: 0;
+  }
 }
 .ruby-composer-level {
   display: inline-flex;
@@ -134,7 +138,9 @@
     transform: scaleY(calc(0.2 + var(--v, 0) * 0.8));
   }
   @for $i from 0 through 4 {
-    span:nth-child(#{$i + 1}) { --v: var(--ruby-level-#{$i}, 0); }
+    span:nth-child(#{$i + 1}) {
+      --v: var(--ruby-level-#{$i}, 0);
+    }
   }
 }
 .ruby-composer[data-dictating] {
@@ -148,7 +154,9 @@
     opacity: 1;
   }
   // The card's ring takes the accent while listening, so the whole composer says "recording".
-  .ruby-composer-frame { --s-ring: color-mix(in srgb, var(--accent-fg) 45%, transparent); }
+  .ruby-composer-frame {
+    --s-ring: color-mix(in srgb, var(--accent-fg) 45%, transparent);
+  }
 }
 
 // Files dragged over the composer: the card lights its focus ring as the drop target.
@@ -173,7 +181,9 @@
   .ruby-composer-files {
     grid-area: files;
     margin: 0 -6px;
-    &:not(:empty) { padding-bottom: 8px; }
+    &:not(:empty) {
+      padding-bottom: 8px;
+    }
   }
   .ruby-composer-text {
     grid-area: text;
@@ -215,7 +225,9 @@
   }
   .ruby-composer-files {
     grid-area: files;
-    &:not(:empty) { padding: 2px 2px 8px; }
+    &:not(:empty) {
+      padding: 2px 2px 8px;
+    }
   }
   .ruby-composer-tools {
     grid-area: tools;
@@ -233,4 +245,3 @@
     grid-area: send;
   }
 }
-

@@ -30,7 +30,6 @@
   }
 }
 
-
 // Rules shared by every float with a shaped +1 surface and an optional bump arrow. The host is
 // what floating-ui positions; the surface inside it is what the shape engine paints.
 @mixin surface-rules {
@@ -56,10 +55,18 @@
   }
   // The bump is drawn into the host's padding on the side that faces the trigger.
   .ruby-float-arrowed {
-    &[data-placement^='bottom'] { padding-top: var(--arrow-h); }
-    &[data-placement^='top'] { padding-bottom: var(--arrow-h); }
-    &[data-placement^='right'] { padding-left: var(--arrow-h); }
-    &[data-placement^='left'] { padding-right: var(--arrow-h); }
+    &[data-placement^='bottom'] {
+      padding-top: var(--arrow-h);
+    }
+    &[data-placement^='top'] {
+      padding-bottom: var(--arrow-h);
+    }
+    &[data-placement^='right'] {
+      padding-left: var(--arrow-h);
+    }
+    &[data-placement^='left'] {
+      padding-right: var(--arrow-h);
+    }
   }
   // An invisible marker that floating-ui slides along the edge; the shape reads its centre.
   .ruby-float-arrow {
@@ -69,8 +76,16 @@
     pointer-events: none;
     visibility: hidden;
   }
-  [data-placement^='bottom'] > * > .ruby-float-arrow { top: -9px; }
-  [data-placement^='top'] > * > .ruby-float-arrow { bottom: -9px; }
-  [data-placement^='right'] > * > .ruby-float-arrow { left: -9px; }
-  [data-placement^='left'] > * > .ruby-float-arrow { right: -9px; }
+  [data-placement^='bottom'] > * > .ruby-float-arrow {
+    top: -9px;
+  }
+  [data-placement^='top'] > * > .ruby-float-arrow {
+    bottom: -9px;
+  }
+  [data-placement^='right'] > * > .ruby-float-arrow {
+    left: -9px;
+  }
+  [data-placement^='left'] > * > .ruby-float-arrow {
+    right: -9px;
+  }
 }

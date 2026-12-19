@@ -10,12 +10,12 @@ Read `docs/README.md` first. To use or compose components, start at `docs/compon
 
 ## Workspace
 
-| Path | What it is |
-| --- | --- |
-| `projects/ui` | The library (`@reazndev/ruby-ui`). Each folder of `src/lib` is an entry point (`@reazndev/ruby-ui/<folder>`): export every public piece from its `index.ts`. The root (`src/public-api.ts`) exports only the foundations. |
-| `projects/showcase` | App that shows the components. `bun run start` serves it. |
-| `tools/` | Generators: color and layer tokens (`tokens/`), API docs (`api-docs/`), changelog, icons, favicon, screenshots. |
-| `docs/` | Design rules, motion rules, references, decisions and the v1 component list. |
+| Path                | What it is                                                                                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `projects/ui`       | The library (`@reazndev/ruby-ui`). Each folder of `src/lib` is an entry point (`@reazndev/ruby-ui/<folder>`): export every public piece from its `index.ts`. The root (`src/public-api.ts`) exports only the foundations. |
+| `projects/showcase` | App that shows the components. `bun run start` serves it.                                                                                                                                                                 |
+| `tools/`            | Generators: color and layer tokens (`tokens/`), API docs (`api-docs/`), changelog, icons, favicon, screenshots.                                                                                                           |
+| `docs/`             | Design rules, motion rules, references, decisions and the v1 component list.                                                                                                                                              |
 
 Commands:
 

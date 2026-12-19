@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, contentChildren, inject, input, LOCALE_ID, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  inject,
+  input,
+  LOCALE_ID,
+  ViewEncapsulation,
+} from '@angular/core';
 import { RubyStagger } from '@reazndev/ruby-ui/effects';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 
@@ -23,14 +32,22 @@ export type RubyTimelineLook = 'badges' | 'rail';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ruby-tl-item', role: 'listitem' },
   template: `
-    <span class="ruby-tl-marker" aria-hidden="true">
+    <span
+      class="ruby-tl-marker"
+      aria-hidden="true"
+    >
       @if (icon(); as i) {
         <ruby-icon [icon]="i" />
       }
     </span>
     <div class="ruby-tl-body"><ng-content /></div>
     @if (iso(); as timestamp) {
-      <time class="ruby-tl-time" [attr.datetime]="timestamp" [title]="full()">{{ time() | rubyRelativeTime }}</time>
+      <time
+        class="ruby-tl-time"
+        [attr.datetime]="timestamp"
+        [title]="full()"
+        >{{ time() | rubyRelativeTime }}</time
+      >
     }
   `,
 })
@@ -40,8 +57,12 @@ export class RubyTimelineItem {
 
   private readonly locale = inject(LOCALE_ID);
   private readonly date = computed(() => new Date(this.time()));
-  protected readonly iso = computed(() => Number.isFinite(this.date().getTime()) ? this.date().toISOString() : null);
-  protected readonly full = computed(() => this.date().toLocaleString(this.locale, { dateStyle: 'medium', timeStyle: 'short' }));
+  protected readonly iso = computed(() =>
+    Number.isFinite(this.date().getTime()) ? this.date().toISOString() : null,
+  );
+  protected readonly full = computed(() =>
+    this.date().toLocaleString(this.locale, { dateStyle: 'medium', timeStyle: 'short' }),
+  );
 }
 
 /**
@@ -61,14 +82,26 @@ export class RubyTimelineItem {
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
     { directive: RubyStagger, inputs: ['rubyStaggerStep: step'] },
-    { directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] },
+    {
+      directive: RubyAutoSkeleton,
+      inputs: [
+        'rubySkeleton: loading',
+        'rubySkeletonDelay',
+        'rubySkeletonMinDuration',
+        'rubySkeletonFrom',
+      ],
+    },
   ],
   host: { class: 'ruby-timeline', role: 'list', '[attr.data-look]': 'look()' },
   template: `
     <ng-content />
     @if (sampling()) {
       @for (i of samples; track i) {
-        <ruby-timeline-item [time]="now" [icon]="sampleIcon">{{ sample(i, 2) }}</ruby-timeline-item>
+        <ruby-timeline-item
+          [time]="now"
+          [icon]="sampleIcon"
+          >{{ sample(i, 2) }}</ruby-timeline-item
+        >
       }
     }
   `,
@@ -80,7 +113,9 @@ export class RubyTimeline {
   private readonly items = contentChildren(RubyTimelineItem);
   private readonly skeleton = inject(RubyAutoSkeleton);
   /** Loading with no events yet: sample events lay the list out for the bones. */
-  protected readonly sampling = computed(() => this.skeleton.loading() && this.items().length === 0);
+  protected readonly sampling = computed(
+    () => this.skeleton.loading() && this.items().length === 0,
+  );
   protected readonly samples = sampleRows();
   protected readonly sample = sampleText;
   protected readonly sampleIcon = rubyCircle;

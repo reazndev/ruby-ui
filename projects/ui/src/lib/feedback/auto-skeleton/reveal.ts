@@ -27,7 +27,14 @@ export function revealAt(box: Rect, from: RubySkeletonFrom, width: number, heigh
  * The mask that clears the bones: a linear front from a side, or a growing hole from the middle.
  * Its leading edge travels the region in `spread`, and each bone is gone `fade` after it reaches it.
  */
-export function sweepFront(layer: HTMLElement, from: RubySkeletonFrom, width: number, height: number, spread: number, fade: number): Animation {
+export function sweepFront(
+  layer: HTMLElement,
+  from: RubySkeletonFrom,
+  width: number,
+  height: number,
+  spread: number,
+  fade: number,
+): Animation {
   const timing = { duration: spread + fade, easing: 'linear', fill: 'forwards' as const };
   if (from === 'center') {
     const reach = Math.hypot(width, height) / 2;
@@ -40,7 +47,10 @@ export function sweepFront(layer: HTMLElement, from: RubySkeletonFrom, width: nu
       maskRepeat: 'no-repeat',
       maskPosition: 'center',
     });
-    return layer.animate([{ maskSize: '100% 100%, 0px 0px' }, { maskSize: `100% 100%, ${end}px ${end}px` }], timing);
+    return layer.animate(
+      [{ maskSize: '100% 100%, 0px 0px' }, { maskSize: `100% 100%, ${end}px ${end}px` }],
+      timing,
+    );
   }
   const vertical = from === 'top' || from === 'bottom';
   const length = vertical ? height : width;

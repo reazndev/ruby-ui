@@ -51,9 +51,16 @@ const BASH = `
   imports: [SC_KIT, RubyCodeBlock, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Code block" lede="Highlighted, numbered, one tap to copy.">
+    <sc-page
+      title="Code block"
+      lede="Highlighted, numbered, one tap to copy."
+    >
       <sc-section title="Joined tab">
-        <ruby-code-block class="demo" filename="approach.ts" [code]="ts" />
+        <ruby-code-block
+          class="demo"
+          filename="approach.ts"
+          [code]="ts"
+        />
       </sc-section>
       <sc-section title="Without line numbers">
         <ng-container *rubyLazy>
@@ -61,7 +68,8 @@ const BASH = `
             class="demo"
             filename="approach.ts"
             [lineNumbers]="false"
-            [code]="ts" />
+            [code]="ts"
+          />
         </ng-container>
       </sc-section>
       <sc-section title="Without a copy button">
@@ -70,33 +78,61 @@ const BASH = `
             class="demo"
             filename="approach.ts"
             [copyable]="false"
-            [code]="ts" />
+            [code]="ts"
+          />
         </ng-container>
       </sc-section>
       <sc-section title="No file name, no copy">
         <ng-container *rubyLazy>
           <div class="grid">
-            <ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+            <ruby-code-block
+              lang="bash"
+              [lineNumbers]="false"
+              code="npm i @reazndev/ruby-ui"
+            />
             <ruby-code-block
               lang="bash"
               [lineNumbers]="false"
               [copyable]="false"
-              code="npx ng build ui" />
+              code="npx ng build ui"
+            />
           </div>
         </ng-container>
       </sc-section>
       <sc-section title="Languages">
         <ng-container *rubyLazy>
           <div class="grid">
-            <ruby-code-block filename="card.html" lang="html" [code]="html" />
-            <ruby-code-block filename="card.scss" lang="scss" [code]="scss" />
-            <ruby-code-block filename="package.json" lang="json" [code]="json" />
-            <ruby-code-block lang="bash" [lineNumbers]="false" [code]="bash" />
+            <ruby-code-block
+              filename="card.html"
+              lang="html"
+              [code]="html"
+            />
+            <ruby-code-block
+              filename="card.scss"
+              lang="scss"
+              [code]="scss"
+            />
+            <ruby-code-block
+              filename="package.json"
+              lang="json"
+              [code]="json"
+            />
+            <ruby-code-block
+              lang="bash"
+              [lineNumbers]="false"
+              [code]="bash"
+            />
           </div>
         </ng-container>
       </sc-section>
-      <sc-section title="Playground" [values]="{ lineNumbers: lineNumbers(), copyable: copyable() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ lineNumbers: lineNumbers(), copyable: copyable() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="lineNumbers">Line numbers</ruby-switch>
           <ruby-switch [(checked)]="copyable">Copy button</ruby-switch>
         </div>
@@ -106,15 +142,29 @@ const BASH = `
             filename="approach.ts"
             [lineNumbers]="lineNumbers()"
             [copyable]="copyable()"
-            [code]="ts" />
+            [code]="ts"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .demo { width: 100%; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; width: 100%; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; width: 100%; }
+    .demo {
+      width: 100%;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      width: 100%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 16px;
+      width: 100%;
+    }
   `,
 })
 export class DataCodePage {

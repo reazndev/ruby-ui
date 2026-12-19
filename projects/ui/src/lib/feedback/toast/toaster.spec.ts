@@ -24,7 +24,9 @@ describe('RubyToaster', () => {
     const { toaster, dismiss } = setup();
     const result = toaster.promise(Promise.resolve(42), {
       loading: 'Saving',
-      success: () => { throw new Error('formatter'); },
+      success: () => {
+        throw new Error('formatter');
+      },
       error: 'Save failed',
     });
     await expect(result).resolves.toBe(42);
@@ -34,9 +36,16 @@ describe('RubyToaster', () => {
   it('keeps the heading and description together and forgets dismissed toasts', async () => {
     const { toaster, show, update, dismiss } = setup();
     const first = toaster.show({ heading: 'Saving', description: 'Project', closable: false });
-    expect(show.mock.calls[0][1].context.data).toMatchObject({ title: 'Saving', description: 'Project', closable: false });
+    expect(show.mock.calls[0][1].context.data).toMatchObject({
+      title: 'Saving',
+      description: 'Project',
+      closable: false,
+    });
     first.update({ heading: 'Saved' });
-    expect(update.mock.calls[0][0].context.data).toMatchObject({ title: 'Saved', description: 'Project' });
+    expect(update.mock.calls[0][0].context.data).toMatchObject({
+      title: 'Saved',
+      description: 'Project',
+    });
     first.dismiss();
     await first.dismissed;
     const second = toaster.show('Sent');

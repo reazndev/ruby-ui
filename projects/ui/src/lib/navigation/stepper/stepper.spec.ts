@@ -9,11 +9,14 @@ import { fixtureHost } from '../../../fixture-host';
 import { RubyMotion } from '../../foundations/motion/motion';
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -41,7 +44,9 @@ it('tracks live direction changes through the CDK Dir wrapper', () => {
   fixture.detectChanges();
   const steps = fixtureHost(fixture).querySelectorAll<HTMLElement>('[role="tab"]');
   steps[0].focus();
-  steps[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', keyCode: 37, bubbles: true }));
+  steps[0].dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'ArrowLeft', keyCode: 37, bubbles: true }),
+  );
   expect(document.activeElement).toBe(steps[1]);
 });
 
@@ -53,9 +58,16 @@ it('tracks live direction changes through the CDK Dir wrapper', () => {
       linear
       [(selectedIndex)]="index"
       (finish)="finished = finished + 1"
-      (blocked)="blocked = $event">
-      <ruby-step label="Details" [stepControl]="first" />
-      <ruby-step label="Confirm" [stepControl]="last" />
+      (blocked)="blocked = $event"
+    >
+      <ruby-step
+        label="Details"
+        [stepControl]="first"
+      />
+      <ruby-step
+        label="Confirm"
+        [stepControl]="last"
+      />
     </ruby-stepper>
   `,
 })

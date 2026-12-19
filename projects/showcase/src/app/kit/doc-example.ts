@@ -1,5 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, type OnDestroy, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  type OnDestroy,
+  output,
+  signal,
+} from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
@@ -28,15 +37,30 @@ export interface DocSource extends ExampleFiles {
 
 @Component({
   selector: 'sc-doc-example',
-  imports: [RubyAnimateHeight, RubyButton, RubyCodeBlock, RubyCopyButton, RubyLayer, RubySegmentedImports, RubyShape, RubyMenuImports, NgTemplateOutlet],
+  imports: [
+    RubyAnimateHeight,
+    RubyButton,
+    RubyCodeBlock,
+    RubyCopyButton,
+    RubyLayer,
+    RubySegmentedImports,
+    RubyShape,
+    RubyMenuImports,
+    NgTemplateOutlet,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="frame" rubyShape rubyLayer="0">
+    <div
+      class="frame"
+      rubyShape
+      rubyLayer="0"
+    >
       <div
         class="preview"
         rubyShape
         [attr.data-layer]="layer()"
-        [attr.data-dots]="layer() === null ? '' : null">
+        [attr.data-dots]="layer() === null ? '' : null"
+      >
         <ng-content />
         <button
           class="reset"
@@ -46,7 +70,9 @@ export interface DocSource extends ExampleFiles {
           variant="ghost"
           size="sm"
           [icon]="resetIcon"
-          (click)="resetRequested.emit()">Reset</button>
+          (click)="resetRequested.emit()"
+          >Reset</button
+        >
         <button
           class="surfaces"
           [class.pinned]="layer() !== null"
@@ -56,61 +82,104 @@ export interface DocSource extends ExampleFiles {
           [iconEnd]="chevron"
           [rubyMenuTrigger]="surfaceMenu"
           rubyMenuTriggerPlacement="top-end"
-          aria-label="Stage background">
-          <ng-container [ngTemplateOutlet]="swatch" [ngTemplateOutletContext]="{ $implicit: surface.current().value }" />
+          aria-label="Stage background"
+        >
+          <ng-container
+            [ngTemplateOutlet]="swatch"
+            [ngTemplateOutletContext]="{ $implicit: surface.current().value }"
+          />
           {{ surface.current().label }}
         </button>
         <ng-template #surfaceMenu>
           <ruby-menu style="--ruby-menu-min-width: 0">
-            <div rubyMenuItemRadioGroup [value]="surface.current().key" (valueChange)="surface.set($event)">
+            <div
+              rubyMenuItemRadioGroup
+              [value]="surface.current().key"
+              (valueChange)="surface.set($event)"
+            >
               @for (s of surfaces; track s.value) {
-                <button rubyMenuItemRadio [value]="s.key">
-                  <ng-container [ngTemplateOutlet]="swatch" [ngTemplateOutletContext]="{ $implicit: s.value }" />
+                <button
+                  rubyMenuItemRadio
+                  [value]="s.key"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="swatch"
+                    [ngTemplateOutletContext]="{ $implicit: s.value }"
+                  />
                   {{ s.label }}
                 </button>
               }
             </div>
           </ruby-menu>
         </ng-template>
-        <ng-template #swatch let-value>
+        <ng-template
+          #swatch
+          let-value
+        >
           @if (value === 'dots') {
-            <span class="swatch" data-dots></span>
+            <span
+              class="swatch"
+              data-dots
+            ></span>
           } @else {
-            <span class="swatch" rubyShape [rubyLayer]="value"></span>
+            <span
+              class="swatch"
+              rubyShape
+              [rubyLayer]="value"
+            ></span>
           }
         </ng-template>
       </div>
       @if (source()) {
-        <div class="source" rubyShape rubyLayer="-1">
+        <div
+          class="source"
+          rubyShape
+          rubyLayer="-1"
+        >
           <div class="tools">
-            <ruby-segmented [value]="lang()" (valueChange)="select($event)" aria-label="Example code">
-              <button rubyToggle="html"><img
-                ngProjectAs="ruby-icon"
-                src="logos/html5.svg"
-                alt=""
-                width="16"
-                height="16" />Template</button>
-              <button rubyToggle="ts"><img
-                ngProjectAs="ruby-icon"
-                src="logos/typescript.svg"
-                alt=""
-                width="14"
-                height="14" />TypeScript</button>
+            <ruby-segmented
+              [value]="lang()"
+              (valueChange)="select($event)"
+              aria-label="Example code"
+            >
+              <button rubyToggle="html"
+                ><img
+                  ngProjectAs="ruby-icon"
+                  src="logos/html5.svg"
+                  alt=""
+                  width="16"
+                  height="16"
+                />Template</button
+              >
+              <button rubyToggle="ts"
+                ><img
+                  ngProjectAs="ruby-icon"
+                  src="logos/typescript.svg"
+                  alt=""
+                  width="14"
+                  height="14"
+                />TypeScript</button
+              >
             </ruby-segmented>
             <button
               rubyCopyButton
               size="sm"
               [value]="code()"
-              aria-label="Copy code"></button>
+              aria-label="Copy code"
+            ></button>
           </div>
-          <div #codeArea rubyAnimateHeight>
+          <div
+            #codeArea
+            rubyAnimateHeight
+          >
             <ruby-code-block
               [class.folded]="!expanded()"
               [class.long]="long()"
               [code]="code()"
               [lang]="lang()"
               [maxLines]="expanded() ? undefined : previewLines"
-              [copyable]="false" />
+              [copyable]="false"
+            />
             <div class="more-slot">
               @if (long()) {
                 <div class="more">
@@ -119,7 +188,9 @@ export interface DocSource extends ExampleFiles {
                     size="sm"
                     [iconEnd]="chevron"
                     [attr.aria-expanded]="expanded()"
-                    (click)="toggle($event, codeArea)">{{ expanded() ? 'Show less' : 'Show more' }}</button>
+                    (click)="toggle($event, codeArea)"
+                    >{{ expanded() ? 'Show less' : 'Show more' }}</button
+                  >
                 </div>
               }
             </div>
@@ -162,8 +233,12 @@ export class ScDocExample implements OnDestroy {
     const top = button.getBoundingClientRect().top;
     const observer = new ResizeObserver(() => {
       const delta = button.getBoundingClientRect().top - top;
-      if (Math.abs(delta) >= 1) {window.scrollBy({ top: delta, behavior: 'instant' });}
-      if (!area.getAnimations().some((animation) => animation.playState === 'running')) {observer.disconnect();}
+      if (Math.abs(delta) >= 1) {
+        window.scrollBy({ top: delta, behavior: 'instant' });
+      }
+      if (!area.getAnimations().some((animation) => animation.playState === 'running')) {
+        observer.disconnect();
+      }
     });
     this.anchor = observer;
     observer.observe(area);
@@ -172,11 +247,20 @@ export class ScDocExample implements OnDestroy {
   protected toggle(event: MouseEvent, area: HTMLElement): void {
     this.repeat?.abort();
     this.anchor?.disconnect();
-    if (this.expanded() && event.currentTarget instanceof HTMLElement) {this.anchorButton(event.currentTarget, area);}
+    if (this.expanded() && event.currentTarget instanceof HTMLElement) {
+      this.anchorButton(event.currentTarget, area);
+    }
     this.expanded.update((open) => !open);
-    if (!this.expanded() || event.detail === 0 || event.button !== 0) {return;}
-    const mouse = event instanceof PointerEvent ? event.pointerType === 'mouse' : matchMedia('(hover: hover)').matches;
-    if (!mouse) {return;}
+    if (!this.expanded() || event.detail === 0 || event.button !== 0) {
+      return;
+    }
+    const mouse =
+      event instanceof PointerEvent
+        ? event.pointerType === 'mouse'
+        : matchMedia('(hover: hover)').matches;
+    if (!mouse) {
+      return;
+    }
 
     // Firefox rounds click coordinates but reports fractional pixels on pointermove.
     const x = Math.round(event.clientX);
@@ -197,16 +281,39 @@ export class ScDocExample implements OnDestroy {
       this.repeat = undefined;
     });
 
-    area.addEventListener('pointermove', (e) => {
-      if (!nearby(e)) {clear();}
-    }, { signal });
-    area.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || !nearby(e)) {clear();}
-    }, { signal });
-    area.addEventListener('click', (e) => {
-      clear();
-      if (e.detail !== 0 && nearby(e) && e.target instanceof Element && !e.target.closest('button')) {this.expanded.set(false);}
-    }, { signal, capture: true });
+    area.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!nearby(e)) {
+          clear();
+        }
+      },
+      { signal },
+    );
+    area.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || !nearby(e)) {
+          clear();
+        }
+      },
+      { signal },
+    );
+    area.addEventListener(
+      'click',
+      (e) => {
+        clear();
+        if (
+          e.detail !== 0 &&
+          nearby(e) &&
+          e.target instanceof Element &&
+          !e.target.closest('button')
+        ) {
+          this.expanded.set(false);
+        }
+      },
+      { signal, capture: true },
+    );
     area.addEventListener('pointerleave', clear, { signal });
     area.addEventListener('pointercancel', clear, { signal });
     window.addEventListener('scroll', clear, { signal, capture: true });
@@ -221,7 +328,9 @@ export class ScDocExample implements OnDestroy {
   }
 
   protected select(lang: 'html' | 'ts' | null): void {
-    if (lang === null || this.lang() === lang) {return;}
+    if (lang === null || this.lang() === lang) {
+      return;
+    }
     this.repeat?.abort();
     this.lang.set(lang);
     this.expanded.set(false);

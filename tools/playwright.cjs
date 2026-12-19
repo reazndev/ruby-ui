@@ -8,12 +8,21 @@ function launch() {
 }
 
 /** A page in the given color scheme. `speed` (0..3) is the motion speed the showcase reads from localStorage `ru-speed`; empty keeps the default. */
-async function newPage(browser, { mode = 'light', width = 1280, height = 900, speed = '', dpr = 1 } = {}) {
-  const page = await browser.newPage({ viewport: { width: +width, height: +height }, colorScheme: mode, deviceScaleFactor: +dpr });
+async function newPage(
+  browser,
+  { mode = 'light', width = 1280, height = 900, speed = '', dpr = 1 } = {},
+) {
+  const page = await browser.newPage({
+    viewport: { width: +width, height: +height },
+    colorScheme: mode,
+    deviceScaleFactor: +dpr,
+  });
   await page.addInitScript((value) => {
     try {
       localStorage.clear();
-      if (value !== '') {localStorage.setItem('ru-speed', value);}
+      if (value !== '') {
+        localStorage.setItem('ru-speed', value);
+      }
     } catch (error) {
       console.debug('Storage unavailable for screenshot preferences', error);
     }

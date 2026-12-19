@@ -26,7 +26,12 @@ const toSpan = (b: ShapeBox, swap: boolean): Span =>
 
 /** Back out of the stacking frame. Mirroring flips the winding, so the outline is reversed to stay clockwise. */
 const fromFrame = (g: ShapeGeometry, swap: boolean): ShapeGeometry =>
-  swap ? { points: g.points.map(([x, y]) => [y, x] satisfies Point).reverse(), radii: [...g.radii].reverse() } : g;
+  swap
+    ? {
+        points: g.points.map(([x, y]) => [y, x] satisfies Point).reverse(),
+        radii: [...g.radii].reverse(),
+      }
+    : g;
 
 /** Whether the boxes spread more along x than along y, so they stack side by side. */
 function sideBySide(boxes: readonly ShapeBox[]): boolean {
@@ -49,7 +54,12 @@ const spanRect = ({ x0, y0, x1, y1, r }: Span): ShapeGeometry => ({
  * One outline around boxes that touch, top to bottom. Joins are straight where the widths match and
  * step with a concave `join` corner where they don't. `top` and `bottom` scale the outer corners.
  */
-function runOutline(run: readonly Span[], top: number, bottom: number, join: number): ShapeGeometry {
+function runOutline(
+  run: readonly Span[],
+  top: number,
+  bottom: number,
+  join: number,
+): ShapeGeometry {
   const first = run[0];
   const last = run[run.length - 1];
   const right: Array<[Point, number]> = [[[first.x1, first.y0], first.r * top]];
@@ -176,9 +186,24 @@ const EDGE_FRAMES: Record<
   }
 > = {
   bottom: { swap: false, to: (p) => p, from: (p) => p, corners: [0, 1, 2, 3] },
-  top: { swap: false, to: ([x, y], w, h) => [w - x, h - y], from: ([x, y], w, h) => [w - x, h - y], corners: [2, 3, 0, 1] },
-  right: { swap: true, to: ([x, y], w) => [y, w - x], from: ([x, y], w) => [w - y, x], corners: [3, 0, 1, 2] },
-  left: { swap: true, to: ([x, y], _w, h) => [h - y, x], from: ([x, y], _w, h) => [y, h - x], corners: [1, 2, 3, 0] },
+  top: {
+    swap: false,
+    to: ([x, y], w, h) => [w - x, h - y],
+    from: ([x, y], w, h) => [w - x, h - y],
+    corners: [2, 3, 0, 1],
+  },
+  right: {
+    swap: true,
+    to: ([x, y], w) => [y, w - x],
+    from: ([x, y], w) => [w - y, x],
+    corners: [3, 0, 1, 2],
+  },
+  left: {
+    swap: true,
+    to: ([x, y], _w, h) => [h - y, x],
+    from: ([x, y], _w, h) => [y, h - x],
+    corners: [1, 2, 3, 0],
+  },
 };
 
 /**
@@ -204,7 +229,10 @@ export const edgeNotchShape: SingleShapeKind = (ctx) => {
   const edge = distances.reduce((best, d) => (d[1] < best[1] ? d : best))[0];
   const frame = EDGE_FRAMES[edge];
   const [w, h] = frame.swap ? [H, W] : [W, H];
-  const [p, q] = [frame.from([target.x, target.y], w, h), frame.from([target.x + target.width, target.y + target.height], w, h)];
+  const [p, q] = [
+    frame.from([target.x, target.y], w, h),
+    frame.from([target.x + target.width, target.y + target.height], w, h),
+  ];
   const t = { x0: Math.min(p[0], q[0]), x1: Math.max(p[0], q[0]), y0: Math.min(p[1], q[1]) };
   const gap = ctx.length('--notch-gap', 6);
   const shoulder = ctx.length('--notch-shoulder', 10);
@@ -215,7 +243,8 @@ export const edgeNotchShape: SingleShapeKind = (ctx) => {
     return rectShape(ctx);
   }
   // The steepest wall that leaves room for the arc and the shoulder along it.
-  const fits = (psi: number) => depth / Math.sin(psi) >= Math.tan(psi / 2) * (R + shoulder * (1 + ctx.smooth));
+  const fits = (psi: number) =>
+    depth / Math.sin(psi) >= Math.tan(psi / 2) * (R + shoulder * (1 + ctx.smooth));
   let psi = Math.PI / 2;
   if (!fits(psi)) {
     let lo = Math.PI / 9;

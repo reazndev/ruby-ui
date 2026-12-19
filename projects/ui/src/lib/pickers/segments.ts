@@ -51,7 +51,8 @@ export interface SegmentStep {
   dir: number;
 }
 
-const wrap = (v: number, min: number, max: number) => min + ((((v - min) % (max - min + 1)) + (max - min + 1)) % (max - min + 1));
+const wrap = (v: number, min: number, max: number) =>
+  min + ((((v - min) % (max - min + 1)) + (max - min + 1)) % (max - min + 1));
 
 /**
  * The keyboard model of one segment, shared by every segmented field. Arrows step and wrap,
@@ -59,7 +60,12 @@ const wrap = (v: number, min: number, max: number) => min + ((((v - min) % (max 
  * segment moves on once no further digit could fit), Backspace clears. Returns null for keys the
  * segment does not handle.
  */
-export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: string, key: string): SegmentStep | null {
+export function segmentKey(
+  spec: RubySegmentSpec,
+  value: number | null,
+  buffer: string,
+  key: string,
+): SegmentStep | null {
   const step = (by: number): SegmentStep => ({
     value: wrap((value ?? (by > 0 ? spec.min - 1 : spec.max + 1)) + by, spec.min, spec.max),
     buffer: '',
@@ -88,7 +94,12 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
     const index = spec.names.findIndex((n) => n.toLowerCase().startsWith(key.toLowerCase()));
     return index < 0
       ? null
-      : { value: spec.min + index, buffer: '', advance: true, dir: Math.sign(index - ((value ?? spec.min) - spec.min)) };
+      : {
+          value: spec.min + index,
+          buffer: '',
+          advance: true,
+          dir: Math.sign(index - ((value ?? spec.min) - spec.min)),
+        };
   }
   if (!/^\d$/.test(key)) {
     return null;
@@ -98,10 +109,20 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
   if (n > spec.max) {
     // Too big with the old digits: start over with this one.
     const fresh = Number(key);
-    return { value: Math.max(spec.min, fresh), buffer: key, advance: fresh * 10 > spec.max, dir: 0 };
+    return {
+      value: Math.max(spec.min, fresh),
+      buffer: key,
+      advance: fresh * 10 > spec.max,
+      dir: 0,
+    };
   }
   const full = typed.length >= spec.digits || n * 10 > spec.max;
-  return { value: n < spec.min && full ? spec.min : n, buffer: full ? '' : typed, advance: full, dir: 0 };
+  return {
+    value: n < spec.min && full ? spec.min : n,
+    buffer: full ? '' : typed,
+    advance: full,
+    dir: 0,
+  };
 }
 
 /**
@@ -129,7 +150,8 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
         [rubyIndicator]="focusedEl()"
         rubyShape
         data-layer="1"
-        data-paint="quiet"></span>
+        data-paint="quiet"
+      ></span>
     }
     @for (spec of specs(); track spec.key; let i = $index) {
       <span
@@ -147,22 +169,33 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
         (keydown)="key($event, i)"
-        >@if (values()[i] === null) {<span>{{ spec.placeholder }}</span>} @else if (spec.names) {<ruby-content-swap
-          [key]="values()[i]"
-          [direction]="roll() ?? 1"
-          axis="y"
-          distance="0.7em"
+      >
+        @if (values()[i] === null) {
+          <span>{{ spec.placeholder }}</span>
+        } @else if (spec.names) {
+          <ruby-content-swap
+            [key]="values()[i]"
+            [direction]="roll() ?? 1"
+            axis="y"
+            distance="0.7em"
             >{{ text(spec, values()[i]) }}</ruby-content-swap
-          >} @else {<ruby-sliding-number
+          >
+        } @else {
+          <ruby-sliding-number
             [value]="values()[i]!"
             [direction]="roll()"
             [max]="spec.max"
             [announce]="false"
             [format]="{ minimumIntegerDigits: spec.digits, useGrouping: false }"
-          />}</span
-      >
+          />
+        }
+      </span>
       @if (spec.separator) {
-        <span class="ruby-segment-sep" aria-hidden="true">{{ spec.separator }}</span>
+        <span
+          class="ruby-segment-sep"
+          aria-hidden="true"
+          >{{ spec.separator }}</span
+        >
       }
     }
   `,

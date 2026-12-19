@@ -38,7 +38,10 @@ import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyScrollFade } from '../layout/scroll-fade';
 
-export interface RubyDialogOptions<T> extends Pick<NgpDialogConfig<T>, 'closeOnEscape' | 'closeOnOutsideClick' | 'viewContainerRef'> {
+export interface RubyDialogOptions<T> extends Pick<
+  NgpDialogConfig<T>,
+  'closeOnEscape' | 'closeOnOutsideClick' | 'viewContainerRef'
+> {
   origin?: HTMLElement;
   data?: T;
 }
@@ -49,7 +52,10 @@ export class RubyDialogs {
   private readonly manager = inject(NgpDialogManager);
   private readonly scroll = inject(ScrollStrategyOptions);
 
-  open<T = unknown, R = unknown>(template: TemplateRef<NgpDialogContext<T, R>>, options: RubyDialogOptions<T> = {}): NgpDialogRef<T, R> {
+  open<T = unknown, R = unknown>(
+    template: TemplateRef<NgpDialogContext<T, R>>,
+    options: RubyDialogOptions<T> = {},
+  ): NgpDialogRef<T, R> {
     const { origin, data, ...config } = options;
     return this.manager.open<T, R>(template, {
       ...config,
@@ -82,8 +88,14 @@ export class RubyDialogs {
 export class RubyDialogTrigger<R = unknown> {
   readonly template = input.required<TemplateRef<NgpDialogContext>>({ alias: 'rubyDialogTrigger' });
   /** Close on a click outside the panel. Turn it off for alert dialogs. */
-  readonly closeOnOutsideClick = input(true, { alias: 'rubyDialogTriggerCloseOnOutsideClick', transform: booleanAttribute });
-  readonly closeOnEscape = input<NgpDismissGuard<KeyboardEvent>, NgpDismissGuard<KeyboardEvent> | string>(true, {
+  readonly closeOnOutsideClick = input(true, {
+    alias: 'rubyDialogTriggerCloseOnOutsideClick',
+    transform: booleanAttribute,
+  });
+  readonly closeOnEscape = input<
+    NgpDismissGuard<KeyboardEvent>,
+    NgpDismissGuard<KeyboardEvent> | string
+  >(true, {
     alias: 'rubyDialogTriggerCloseOnEscape',
     transform: dismissGuardAttribute<KeyboardEvent>,
   });
@@ -145,8 +157,16 @@ export class RubyDialogTrigger<R = unknown> {
     '[attr.data-tone]': 'tone()',
   },
   template: `
-    <div class="ruby-dialog-surface" rubyShape rubyLayer="1">
-      <div class="ruby-dialog-body" rubyScrollFade="y"><ng-content /></div>
+    <div
+      class="ruby-dialog-surface"
+      rubyShape
+      rubyLayer="1"
+    >
+      <div
+        class="ruby-dialog-body"
+        rubyScrollFade="y"
+        ><ng-content
+      /></div>
       <ng-content select="[rubyDialogActions]" />
     </div>
   `,
@@ -211,7 +231,12 @@ export class RubyDialog {
     }
     const t = trigger.getBoundingClientRect();
     // The layout box, not the bounding box: the CSS entrance has already scaled the panel down.
-    const p = { left: panel.offsetLeft, top: panel.offsetTop, width: panel.offsetWidth, height: panel.offsetHeight };
+    const p = {
+      left: panel.offsetLeft,
+      top: panel.offsetTop,
+      width: panel.offsetWidth,
+      height: panel.offsetHeight,
+    };
     const duration = this.speed.ms(RUBY_DURATION.morph);
     const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
     panel.style.setProperty('transform-origin', '0 0');
@@ -223,7 +248,9 @@ export class RubyDialog {
       ],
       { duration, easing: this.speed.spring },
     );
-    const content = [...(panel.firstElementChild?.children ?? [])].filter((el) => !(el instanceof SVGElement));
+    const content = [...(panel.firstElementChild?.children ?? [])].filter(
+      (el) => !(el instanceof SVGElement),
+    );
     // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
     // the text while the panel is still squashed.
     const fades = content.map((el) =>
@@ -272,11 +299,19 @@ export class RubyDialog {
 }
 
 /** The dialog's title; labels the dialog. */
-@Directive({ selector: '[rubyDialogTitle]', hostDirectives: [NgpDialogTitle], host: { class: 'ruby-dialog-title' } })
+@Directive({
+  selector: '[rubyDialogTitle]',
+  hostDirectives: [NgpDialogTitle],
+  host: { class: 'ruby-dialog-title' },
+})
 export class RubyDialogTitle {}
 
 /** The dialog's description; describes the dialog. */
-@Directive({ selector: '[rubyDialogDescription]', hostDirectives: [NgpDialogDescription], host: { class: 'ruby-dialog-description' } })
+@Directive({
+  selector: '[rubyDialogDescription]',
+  hostDirectives: [NgpDialogDescription],
+  host: { class: 'ruby-dialog-description' },
+})
 export class RubyDialogDescription {}
 
 /** The action row. The primary action goes last, on the right. */

@@ -2,7 +2,13 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { rubyColumns2, RubyIcon, rubyLayoutGrid, rubyLayoutList, rubyTable } from '@reazndev/ruby-ui/icons';
+import {
+  rubyColumns2,
+  RubyIcon,
+  rubyLayoutGrid,
+  rubyLayoutList,
+  rubyTable,
+} from '@reazndev/ruby-ui/icons';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
@@ -11,12 +17,28 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-choice-segmented-page',
-  imports: [SC_KIT, RubyScrollFade, RubySegmented, RubyToggle, RubySwitch, RubySelect, RubyIcon, ReactiveFormsModule, ScReadout],
+  imports: [
+    SC_KIT,
+    RubyScrollFade,
+    RubySegmented,
+    RubyToggle,
+    RubySwitch,
+    RubySelect,
+    RubyIcon,
+    ReactiveFormsModule,
+    ScReadout,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Segmented control" lede="The thumb slides to the selected option.">
+    <sc-page
+      title="Segmented control"
+      lede="The thumb slides to the selected option."
+    >
       <sc-section title="Text">
-        <ruby-segmented value="week" aria-label="Range">
+        <ruby-segmented
+          value="week"
+          aria-label="Range"
+        >
           @for (r of ranges; track r) {
             <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
           }
@@ -25,9 +47,16 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section title="Icons">
         <ng-container *rubyLazy>
-          <ruby-segmented value="list" aria-label="View">
+          <ruby-segmented
+            value="list"
+            aria-label="View"
+          >
             @for (v of views; track v.value) {
-              <button [rubyToggle]="v.value" [attr.aria-label]="v.label"><ruby-icon [icon]="v.icon" /></button>
+              <button
+                [rubyToggle]="v.value"
+                [attr.aria-label]="v.label"
+                ><ruby-icon [icon]="v.icon"
+              /></button>
             }
           </ruby-segmented>
         </ng-container>
@@ -35,7 +64,10 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section title="Two options">
         <ng-container *rubyLazy>
-          <ruby-segmented value="1" aria-label="Options">
+          <ruby-segmented
+            value="1"
+            aria-label="Options"
+          >
             @for (o of options.slice(0, 2); track o) {
               <button [rubyToggle]="o">Option {{ o }}</button>
             }
@@ -45,8 +77,14 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section title="Five options">
         <ng-container *rubyLazy>
-          <div class="choices" rubyScrollFade>
-            <ruby-segmented value="1" aria-label="Options">
+          <div
+            class="choices"
+            rubyScrollFade
+          >
+            <ruby-segmented
+              value="1"
+              aria-label="Options"
+            >
               @for (o of options; track o) {
                 <button [rubyToggle]="o">Option {{ o }}</button>
               }
@@ -58,12 +96,23 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-segmented value="day" aria-label="Range">
+            <ruby-segmented
+              value="day"
+              aria-label="Range"
+            >
               <button rubyToggle="day">Day</button>
-              <button rubyToggle="week" disabled>Week</button>
+              <button
+                rubyToggle="week"
+                disabled
+                >Week</button
+              >
               <button rubyToggle="month">Month</button>
             </ruby-segmented>
-            <ruby-segmented value="month" disabled aria-label="Range">
+            <ruby-segmented
+              value="month"
+              disabled
+              aria-label="Range"
+            >
               @for (r of ranges; track r) {
                 <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
               }
@@ -75,7 +124,10 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
       <sc-section title="Form control">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-segmented [formControl]="range" aria-label="Range">
+            <ruby-segmented
+              [formControl]="range"
+              aria-label="Range"
+            >
               @for (r of ranges; track r) {
                 <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
               }
@@ -85,17 +137,30 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ pick: pick(), off: off() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Value <ruby-select
-            [options]="rangeOptions"
-            [value]="pick()"
-            (valueChange)="pick.set($event ?? 'week')"
-            aria-label="Value" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ pick: pick(), off: off() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Value
+            <ruby-select
+              [options]="rangeOptions"
+              [value]="pick()"
+              (valueChange)="pick.set($event ?? 'week')"
+              aria-label="Value"
+          /></label>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
-          <ruby-segmented [(value)]="pick" [disabled]="off()" aria-label="Range">
+          <ruby-segmented
+            [(value)]="pick"
+            [disabled]="off()"
+            aria-label="Range"
+          >
             <button rubyToggle="day">Day</button>
             <button rubyToggle="week">Week</button>
             <button rubyToggle="month">Month</button>
@@ -114,7 +179,9 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
       padding: 4px;
       margin: -4px;
     }
-    .choices ruby-segmented { min-width: max-content; }
+    .choices ruby-segmented {
+      min-width: max-content;
+    }
   `,
   styleUrls: ['../choice-shared/choice.scss'],
 })

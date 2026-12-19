@@ -51,7 +51,14 @@ function isRectangle(points: readonly Point[]): boolean {
     return false;
   }
   const [a, b, c, d] = points;
-  return a[1] === b[1] && b[0] === c[0] && c[1] === d[1] && d[0] === a[0] && b[0] - a[0] >= 0.5 && c[1] - b[1] >= 0.5;
+  return (
+    a[1] === b[1] &&
+    b[0] === c[0] &&
+    c[1] === d[1] &&
+    d[0] === a[0] &&
+    b[0] - a[0] >= 0.5 &&
+    c[1] - b[1] >= 0.5
+  );
 }
 
 /** Merges repeated points and drops points on a straight line, keeping the larger radius. */
@@ -194,7 +201,8 @@ function drawCorner(corner: Turn): Segment {
   const b = Math.max(0, (P - arcLen - c - d) / 3);
   const a = 2 * b;
   const S: Point = [p[0] - u[0] * P, p[1] - u[1] * P];
-  const at = (du: number, dv: number) => `${fx(S[0] + u[0] * du + v[0] * dv)} ${fx(S[1] + u[1] * du + v[1] * dv)}`;
+  const at = (du: number, dv: number) =>
+    `${fx(S[0] + u[0] * du + v[0] * dv)} ${fx(S[1] + u[1] * du + v[1] * dv)}`;
   let path = `L${at(0, 0)}`;
   if (b > 0.01) {
     path += `C${at(a, 0)} ${at(a + b, 0)} ${at(a + b + c, d)}`;
@@ -245,7 +253,8 @@ function turnPath({ p, u, convex, tan, r, s }: Turn): Segment {
   return { start: world(S), d: path };
 }
 
-const share = (len: number, mine: number, theirs: number) => (mine + theirs <= len ? mine : (len * mine) / nonZeroOr(mine + theirs, 1));
+const share = (len: number, mine: number, theirs: number) =>
+  mine + theirs <= len ? mine : (len * mine) / nonZeroOr(mine + theirs, 1);
 
 const up: Point = [0, -1];
 const right: Point = [1, 0];
@@ -259,8 +268,15 @@ function rectanglePath(points: readonly Point[], radius: number, smooth: number)
   const limit = share(Math.min(b[0] - a[0], d[1] - a[1]), reach, reach);
   const r = Math.min(radius, limit);
   const s = reach > limit && radius > 0 ? Math.max(0, limit / radius - 1) : smooth;
-  const draw = (p: Point, u: Point, v: Point) => cornerPath({ p, u, v, convex: true, tan: 1, r, s });
-  return startPath(draw(a, up, right)) + draw(b, right, down).d + draw(c, down, left).d + draw(d, left, up).d + 'Z';
+  const draw = (p: Point, u: Point, v: Point) =>
+    cornerPath({ p, u, v, convex: true, tan: 1, r, s });
+  return (
+    startPath(draw(a, up, right)) +
+    draw(b, right, down).d +
+    draw(c, down, left).d +
+    draw(d, left, up).d +
+    'Z'
+  );
 }
 
 function startPath({ start, d }: Segment): string {
@@ -275,7 +291,14 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
   const rect = isRectangle(geometry.points);
   const { radii, points } = geometry;
   const radius = radii[0];
-  if (rect && radius >= 0 && radius === radii[1] && radius === radii[2] && radius === radii[3] && smooth >= 0) {
+  if (
+    rect &&
+    radius >= 0 &&
+    radius === radii[1] &&
+    radius === radii[2] &&
+    radius === radii[3] &&
+    smooth >= 0
+  ) {
     return rectanglePath(points, radius, smooth);
   }
   const clean = rect ? geometry : cleanGeometry(geometry);
@@ -289,7 +312,10 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
   cs.forEach((c, i) => {
     const prev = cs[(i - 1 + n) % n];
     const next = cs[(i + 1) % n];
-    const maxP = Math.min(share(c.lin, wantP(c), wantP(prev)), share(c.lout, wantP(c), wantP(next)));
+    const maxP = Math.min(
+      share(c.lin, wantP(c), wantP(prev)),
+      share(c.lout, wantP(c), wantP(next)),
+    );
     let r = c.want;
     let s = smooth;
     if (r * (1 + s) * c.tan > maxP) {
@@ -404,7 +430,9 @@ function meet(a: OffsetLine, b: OffsetLine): Point | null {
 function dropLine(lines: readonly OffsetLine[], i: number): OffsetLine[] {
   const n = lines.length;
   const next = (i + 1) % n;
-  const rest = lines.map((line, j) => (j === next ? { ...line, want: Math.max(line.want, lines[i].want) } : line));
+  const rest = lines.map((line, j) =>
+    j === next ? { ...line, want: Math.max(line.want, lines[i].want) } : line,
+  );
   rest.splice(i, 1);
   const at = i % rest.length;
   const prev = rest[(at - 1 + rest.length) % rest.length];

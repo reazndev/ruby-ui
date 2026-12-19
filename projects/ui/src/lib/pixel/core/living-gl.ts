@@ -1,14 +1,37 @@
 import { type GlProgram, glProgram } from './gl';
 import { GLYPH_H, glyphAtlas } from './living-glyphs';
 import type { LivingMaps } from './living-maps';
-import { ATTR, DIR_FRAG, GLYPH_FRAG, GRADE_FRAG, GROUND_FRAG, REDUCE_FRAG, SEGMENTS, STRAND_FRAG, STRAND_VERT } from './living-shaders';
+import {
+  ATTR,
+  DIR_FRAG,
+  GLYPH_FRAG,
+  GRADE_FRAG,
+  GROUND_FRAG,
+  REDUCE_FRAG,
+  SEGMENTS,
+  STRAND_FRAG,
+  STRAND_VERT,
+} from './living-shaders';
 import { mulberry32 } from './noise';
 import type { PixelSource } from './source';
 
 /** Strands per square unit, as tuned on the original 1080×1772 frame (160k strands). */
 const DENSITY = 160000 / (1080 * 1772);
 
-const FIELD_UNIFORMS = ['uImg', 'uMap', 'uRes', 'uView', 'uCrop', 'uWind', 'uSheen', 'uT', 'uLight', 'uAmp', 'uGust', 'uGustDir'];
+const FIELD_UNIFORMS = [
+  'uImg',
+  'uMap',
+  'uRes',
+  'uView',
+  'uCrop',
+  'uWind',
+  'uSheen',
+  'uT',
+  'uLight',
+  'uAmp',
+  'uGust',
+  'uGustDir',
+];
 
 /** A color target, optionally multisampled with a depth buffer, resolved into `tex`. */
 class Target {
@@ -32,7 +55,8 @@ class Target {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    this.ms = options.samples > 1 ? { fbo: gl.createFramebuffer(), color: gl.createRenderbuffer() } : null;
+    this.ms =
+      options.samples > 1 ? { fbo: gl.createFramebuffer(), color: gl.createRenderbuffer() } : null;
     this.depth = options.depth ? gl.createRenderbuffer() : null;
     this.samples = options.samples;
   }
@@ -45,19 +69,40 @@ class Target {
     Object.assign(this, { width, height });
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
     const half = this.format === gl.RGBA16F;
-    gl.texImage2D(gl.TEXTURE_2D, 0, this.format, width, height, 0, gl.RGBA, half ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      this.format,
+      width,
+      height,
+      0,
+      gl.RGBA,
+      half ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE,
+      null,
+    );
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tex, 0);
     if (this.ms) {
       gl.bindRenderbuffer(gl.RENDERBUFFER, this.ms.color);
       gl.renderbufferStorageMultisample(gl.RENDERBUFFER, this.samples, this.format, width, height);
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.ms.fbo);
-      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, this.ms.color);
+      gl.framebufferRenderbuffer(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.RENDERBUFFER,
+        this.ms.color,
+      );
     }
     if (this.depth) {
       gl.bindRenderbuffer(gl.RENDERBUFFER, this.depth);
       if (this.ms) {
-        gl.renderbufferStorageMultisample(gl.RENDERBUFFER, this.samples, gl.DEPTH_COMPONENT24, width, height);
+        gl.renderbufferStorageMultisample(
+          gl.RENDERBUFFER,
+          this.samples,
+          gl.DEPTH_COMPONENT24,
+          width,
+          height,
+        );
       } else {
         gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, width, height);
       }
@@ -82,7 +127,18 @@ class Target {
     const gl = this.gl;
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.fbo);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fbo);
-    gl.blitFramebuffer(0, 0, this.width, this.height, 0, 0, this.width, this.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.blitFramebuffer(
+      0,
+      0,
+      this.width,
+      this.height,
+      0,
+      0,
+      this.width,
+      this.height,
+      gl.COLOR_BUFFER_BIT,
+      gl.NEAREST,
+    );
   }
 }
 
@@ -110,21 +166,39 @@ export class LivingGl {
     const float = gl.getExtension('EXT_color_buffer_float') !== null;
     const format = float ? gl.RGBA16F : gl.RGBA8;
     const maxSamples: unknown = gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES);
-    const samples = Math.min(4, maxSamples instanceof Int32Array && maxSamples.length > 0 ? maxSamples[0] : 0);
+    const samples = Math.min(
+      4,
+      maxSamples instanceof Int32Array && maxSamples.length > 0 ? maxSamples[0] : 0,
+    );
 
     this.ground = glProgram(gl, GROUND_FRAG, FIELD_UNIFORMS, 'rubyLivingAscii:ground');
     this.strand = glProgram(gl, STRAND_FRAG, FIELD_UNIFORMS, 'rubyLivingAscii:strand', STRAND_VERT);
     this.dir = glProgram(gl, DIR_FRAG, FIELD_UNIFORMS, 'rubyLivingAscii:dir', STRAND_VERT);
     this.grade = glProgram(gl, GRADE_FRAG, ['uField', 'uFrame'], 'rubyLivingAscii:grade');
     this.reduce = glProgram(gl, REDUCE_FRAG, ['uField', 'uDir'], 'rubyLivingAscii:reduce');
-    this.glyphs = glProgram(gl, GLYPH_FRAG, ['uCells', 'uAtlas', 'uRes', 'uScale', 'uCover'], 'rubyLivingAscii:glyphs');
+    this.glyphs = glProgram(
+      gl,
+      GLYPH_FRAG,
+      ['uCells', 'uAtlas', 'uRes', 'uScale', 'uCover'],
+      'rubyLivingAscii:glyphs',
+    );
 
     this.img = this.texture(gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR);
     this.map = this.texture(gl.LINEAR, gl.LINEAR);
     this.atlas = this.texture(gl.NEAREST, gl.NEAREST);
     const atlas = glyphAtlas();
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, atlas.width, GLYPH_H, 0, gl.RED, gl.UNSIGNED_BYTE, atlas.bytes);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.R8,
+      atlas.width,
+      GLYPH_H,
+      0,
+      gl.RED,
+      gl.UNSIGNED_BYTE,
+      atlas.bytes,
+    );
 
     this.field = new Target(gl, format, { samples, depth: true });
     this.dirTarget = new Target(gl, gl.RGBA8, { samples: 0, depth: true });
@@ -134,7 +208,9 @@ export class LivingGl {
     this.vao = gl.createVertexArray()!;
     gl.bindVertexArray(this.vao);
     const base = Array.from({ length: SEGMENTS + 1 }, (_, i) => [-1, i, 1, i]).flat();
-    const index = Array.from({ length: SEGMENTS }, (_, i) => [0, 1, 2, 1, 3, 2].map((k) => k + i * 2)).flat();
+    const index = Array.from({ length: SEGMENTS }, (_, i) =>
+      [0, 1, 2, 1, 3, 2].map((k) => k + i * 2),
+    ).flat();
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(base), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(ATTR.strand);
@@ -204,7 +280,17 @@ export class LivingGl {
     const gl = this.gl;
     gl.bindTexture(gl.TEXTURE_2D, this.map);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, maps.width, maps.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, maps.bytes);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA8,
+      maps.width,
+      maps.height,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      maps.bytes,
+    );
   }
 
   uploadImage(src: PixelSource): void {

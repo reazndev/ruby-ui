@@ -26,7 +26,8 @@ export interface RubyStepTrackStep {
         class="ruby-step-seg"
         role="listitem"
         [attr.data-state]="step.state"
-        [attr.aria-label]="step.label ?? null"></span>
+        [attr.aria-label]="step.label ?? null"
+      ></span>
     }
   `,
   styleUrl: './step-track.scss',

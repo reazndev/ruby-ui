@@ -37,8 +37,13 @@ import { type RubyIconData } from '../icons';
     '[attr.data-tucked]': 'tucked() ? "" : null',
   },
   template: `
-    <span rubyButtonBody [icon]="icon()">
-      <span class="ruby-fab-slot"><span class="ruby-fab-label ruby-btn-label"><ng-content /></span></span>
+    <span
+      rubyButtonBody
+      [icon]="icon()"
+    >
+      <span class="ruby-fab-slot"
+        ><span class="ruby-fab-label ruby-btn-label"><ng-content /></span
+      ></span>
     </span>
   `,
   styleUrl: './fab.scss',
@@ -52,9 +57,13 @@ export class RubyFab extends RubyButtonFace {
 
   constructor() {
     super();
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) {return;}
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
+      return;
+    }
     effect((onCleanup) => {
-      onCleanup(trackScrollDirection(this.scrollTarget() ?? window, (down) => this.tucked.set(down)));
+      onCleanup(
+        trackScrollDirection(this.scrollTarget() ?? window, (down) => this.tucked.set(down)),
+      );
     });
   }
 

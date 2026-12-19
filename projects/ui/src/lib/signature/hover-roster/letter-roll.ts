@@ -1,4 +1,12 @@
-import { afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, inject, input, untracked } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  untracked,
+} from '@angular/core';
 
 import { staggerStep } from '../../effects/enter';
 import { cancelAnimations } from '../../foundations/dom';
@@ -25,8 +33,12 @@ import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
       overflow-clip-margin: 0.1em;
       white-space: pre;
     }
-    :host ::ng-deep .ruby-roll-line { grid-area: 1 / 1; }
-    :host ::ng-deep .ruby-roll-ch { display: inline-block; }
+    :host ::ng-deep .ruby-roll-line {
+      grid-area: 1 / 1;
+    }
+    :host ::ng-deep .ruby-roll-ch {
+      display: inline-block;
+    }
   `,
   host: { 'aria-hidden': 'true' },
 })
@@ -50,7 +62,9 @@ export class RubyLetterRoll {
 
   private render(text: string, dir: number): void {
     const old = this.line;
-    if (old?.dataset['text'] === text) {return;}
+    if (old?.dataset['text'] === text) {
+      return;
+    }
     const line = this.host.ownerDocument.createElement('span');
     line.className = 'ruby-roll-line';
     line.dataset['text'] = text;
@@ -58,7 +72,10 @@ export class RubyLetterRoll {
     // (a copied or restyled preview), so words would run together: draw it as a no-break space.
     line.append(
       ...[...text].map((c) =>
-        Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ruby-roll-ch', textContent: c === ' ' ? ' ' : c }),
+        Object.assign(this.host.ownerDocument.createElement('span'), {
+          className: 'ruby-roll-ch',
+          textContent: c === ' ' ? ' ' : c,
+        }),
       ),
     );
     // Lines already leaving are dropped, so fast moves never stack more than two lines.
@@ -74,17 +91,32 @@ export class RubyLetterRoll {
     // The leaving line keeps its size if the new text changes the host's (a name fitted to width).
     old.style.fontSize = getComputedStyle(old).fontSize;
     // Long names close the gaps up, so the last letter never trails the pointer across the row.
-    const stagger = this.motion.ms(staggerStep(24, Math.max(old.children.length, line.children.length)));
+    const stagger = this.motion.ms(
+      staggerStep(24, Math.max(old.children.length, line.children.length)),
+    );
     const order = (i: number, n: number) => (dir > 0 ? i : n - 1 - i);
     // Leaving letters fade as they go, so the two lines read apart where they cross.
-    const play = (chars: HTMLElement[], from: (ch: HTMLElement) => string, to: string, duration: number, easing: string, fade: [number, number]) =>
+    const play = (
+      chars: HTMLElement[],
+      from: (ch: HTMLElement) => string,
+      to: string,
+      duration: number,
+      easing: string,
+      fade: [number, number],
+    ) =>
       chars.map((ch, i) =>
-        ch.animate([{ transform: from(ch), opacity: fade[0] }, { transform: to, opacity: fade[1] }], {
-          duration,
-          easing,
-          delay: order(i, chars.length) * stagger,
-          fill: 'both',
-        }),
+        ch.animate(
+          [
+            { transform: from(ch), opacity: fade[0] },
+            { transform: to, opacity: fade[1] },
+          ],
+          {
+            duration,
+            easing,
+            delay: order(i, chars.length) * stagger,
+            fill: 'both',
+          },
+        ),
       );
     const outgoing = Array.from(old.querySelectorAll<HTMLElement>(':scope > *'));
     const incoming = Array.from(line.querySelectorAll<HTMLElement>(':scope > *'));
@@ -94,8 +126,22 @@ export class RubyLetterRoll {
       cancelAnimations(ch);
       ch.style.setProperty('transform', `translateY(${y}px)`);
     });
-    const leaving = play(outgoing, (ch) => ch.style.transform, 'translateY(-110%)', this.motion.ms(RUBY_DURATION.move), RUBY_EASE.io, [1, 0]);
-    play(incoming, () => 'translateY(110%)', 'none', this.motion.ms(RUBY_DURATION.enter), RUBY_EASE.out, [0.4, 1]);
+    const leaving = play(
+      outgoing,
+      (ch) => ch.style.transform,
+      'translateY(-110%)',
+      this.motion.ms(RUBY_DURATION.move),
+      RUBY_EASE.io,
+      [1, 0],
+    );
+    play(
+      incoming,
+      () => 'translateY(110%)',
+      'none',
+      this.motion.ms(RUBY_DURATION.enter),
+      RUBY_EASE.out,
+      [0.4, 1],
+    );
     motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1, 'y');
     Promise.all(leaving.map((a) => a.finished)).then(
       () => old.remove(),

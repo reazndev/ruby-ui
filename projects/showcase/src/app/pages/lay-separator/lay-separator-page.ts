@@ -8,7 +8,10 @@ import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
   imports: [LAY_IMPORTS, RubySeparator, RubyCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Separator" lede="A hairline. Use rarely; spacing separates first.">
+    <sc-page
+      title="Separator"
+      lede="A hairline. Use rarely; spacing separates first."
+    >
       <sc-section title="Horizontal">
         <ruby-card class="demo">
           <span class="t">Notifications</span>
@@ -20,11 +23,27 @@ import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
       <sc-section title="Vertical">
         <ng-container *rubyLazy>
           <div class="tools">
-            <button rubyIconButton [icon]="rubyBold" aria-label="Bold"></button>
-            <button rubyIconButton [icon]="rubyItalic" aria-label="Italic"></button>
+            <button
+              rubyIconButton
+              [icon]="rubyBold"
+              aria-label="Bold"
+            ></button>
+            <button
+              rubyIconButton
+              [icon]="rubyItalic"
+              aria-label="Italic"
+            ></button>
             <ruby-separator orientation="vertical" />
-            <button rubyIconButton [icon]="rubyUnderline" aria-label="Underline"></button>
-            <button rubyIconButton [icon]="rubyLink" aria-label="Link"></button>
+            <button
+              rubyIconButton
+              [icon]="rubyUnderline"
+              aria-label="Underline"
+            ></button>
+            <button
+              rubyIconButton
+              [icon]="rubyLink"
+              aria-label="Link"
+            ></button>
           </div>
         </ng-container>
       </sc-section>
@@ -33,8 +52,15 @@ import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
   styles: [
     LAY_STYLES,
     `
-      .tools { display: flex; align-items: center; gap: 2px; height: 34px; }
-      .tools ruby-separator { margin: 6px 6px; }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 34px;
+      }
+      .tools ruby-separator {
+        margin: 6px 6px;
+      }
     `,
   ],
 })

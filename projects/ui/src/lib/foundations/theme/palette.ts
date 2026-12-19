@@ -12,8 +12,6 @@ import { isHex, paletteCss, type RubyPaletteConfig } from './palette-css';
 import { upsertManagedStyle } from '../config/style-tag';
 import { makeRubyFeature, type RubyFeature } from '../config/tokens';
 
-
-
 const STYLE_ID = 'ruby-palette';
 
 /** Only `#rrggbb` colors are kept; a key left out stands for the library's default. */
@@ -23,7 +21,10 @@ const valid = ({ accent, ground }: RubyPaletteConfig): RubyPaletteConfig => ({
 });
 
 /** The palette passed to `withRubyPalette`. */
-const RUBY_PALETTE = new InjectionToken<RubyPaletteConfig>('RUBY_PALETTE', { providedIn: 'root', factory: () => ({}) });
+const RUBY_PALETTE = new InjectionToken<RubyPaletteConfig>('RUBY_PALETTE', {
+  providedIn: 'root',
+  factory: () => ({}),
+});
 
 /**
  * The brand and ground colors, live. Writes them into `<style id="ruby-palette">` at the end of

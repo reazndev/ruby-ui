@@ -63,7 +63,10 @@ function isEditable(target: EventTarget | null): boolean {
   if (target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) {
     return true;
   }
-  return target instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'range', 'color'].includes(target.type);
+  return (
+    target instanceof HTMLInputElement &&
+    !['checkbox', 'radio', 'button', 'submit', 'range', 'color'].includes(target.type)
+  );
 }
 
 /**
@@ -85,7 +88,9 @@ export class RubyHotkeys {
   readonly apple = isApplePlatform();
 
   private readonly entries = signal<readonly Entry[]>([]);
-  private readonly scopes = signal<readonly Scope[]>([{ id: 0, name: RUBY_GLOBAL_SCOPE, modal: false }]);
+  private readonly scopes = signal<readonly Scope[]>([
+    { id: 0, name: RUBY_GLOBAL_SCOPE, modal: false },
+  ]);
   private nextId = 1;
 
   /** The top scope's name. */
@@ -133,7 +138,10 @@ export class RubyHotkeys {
       if (popup?.dismissPolicy.escapeKey !== true) {
         return;
       }
-      if (popup.escapeKeyInsideOnly === true && !popup.getElements().some((el) => e.composedPath().includes(el))) {
+      if (
+        popup.escapeKeyInsideOnly === true &&
+        !popup.getElements().some((el) => e.composedPath().includes(el))
+      ) {
         return;
       }
       popupEscapes.add(e);
@@ -152,13 +160,18 @@ export class RubyHotkeys {
   }
 
   /** Binds one shortcut or several to a handler. Returns the function that unbinds it. */
-  bind(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options: RubyHotkeyOptions = {}): () => void {
+  bind(
+    shortcut: string | readonly string[],
+    handler: (event: KeyboardEvent) => void,
+    options: RubyHotkeyOptions = {},
+  ): () => void {
     const added = (typeof shortcut === 'string' ? [shortcut] : shortcut).map((s): Entry => ({
       id: this.nextId++,
       shortcut: s,
       scope: options.scope ?? RUBY_GLOBAL_SCOPE,
       label: options.label,
-      inInputs: options.inInputs ?? (s === 'esc' || shortcutKeys(s).some((k) => MODIFIED.includes(k))),
+      inInputs:
+        options.inInputs ?? (s === 'esc' || shortcutKeys(s).some((k) => MODIFIED.includes(k))),
       handler,
     }));
     this.entries.update((list) => [...list, ...added]);
@@ -218,7 +231,11 @@ export function injectHotkey(
  *
  *   <button rubyButton rubyHotkey="mod+enter">Send</button>
  */
-@Directive({ selector: '[rubyHotkey]', exportAs: 'rubyHotkey', host: { '[attr.aria-keyshortcuts]': 'aria()' } })
+@Directive({
+  selector: '[rubyHotkey]',
+  exportAs: 'rubyHotkey',
+  host: { '[attr.aria-keyshortcuts]': 'aria()' },
+})
 export class RubyHotkey {
   readonly shortcut = input.required<string>({ alias: 'rubyHotkey' });
   readonly scope = input<string>(RUBY_GLOBAL_SCOPE, { alias: 'rubyHotkeyIn' });
@@ -245,7 +262,11 @@ export class RubyHotkey {
 
   constructor() {
     effect((onCleanup) => {
-      const off = this.hotkeys.bind(this.shortcut(), () => !this.host.matches(':disabled') && this.host.click(), { scope: this.scope() });
+      const off = this.hotkeys.bind(
+        this.shortcut(),
+        () => !this.host.matches(':disabled') && this.host.click(),
+        { scope: this.scope() },
+      );
       onCleanup(off);
     });
   }

@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, signal, viewChildren } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  signal,
+  viewChildren,
+} from '@angular/core';
 import {
   notchShape,
   RubyFuse,
@@ -49,9 +56,25 @@ import { hot, press } from './sim';
     <ruby-badge [tone]="status().tone">{{ status().label }}</ruby-badge>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 18px; min-width: 0; width: min(100%, 240px); }
-    .ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
-    i { height: 26px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--row-line); transition: background-color var(--t-morph) var(--ease-io); }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      min-width: 0;
+      width: min(100%, 240px);
+    }
+    .ramp {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      width: 100%;
+    }
+    i {
+      height: 26px;
+      border-radius: 7px;
+      box-shadow: inset 0 0 0 1px var(--row-line);
+      transition: background-color var(--t-morph) var(--ease-io);
+    }
   `,
 })
 export class ColorsPreview {
@@ -84,14 +107,29 @@ export class ColorsPreview {
           class="level"
           rubyShape
           [rubyLayer]="t.level"
-          [class.on]="at() === i">{{ t.sign }}</span>
+          [class.on]="at() === i"
+          >{{ t.sign }}</span
+        >
       }
     </div>
-    <ruby-content-swap class="caption" [key]="at()" [direction]="1">{{ tiles[at()].name }}</ruby-content-swap>
+    <ruby-content-swap
+      class="caption"
+      [key]="at()"
+      [direction]="1"
+      >{{ tiles[at()].name }}</ruby-content-swap
+    >
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 14px; }
-    .levels { display: flex; align-items: center; gap: 8px; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+    .levels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .level {
       display: grid;
       place-items: center;
@@ -104,8 +142,15 @@ export class ColorsPreview {
       font-variant-numeric: tabular-nums;
       transition: color var(--t-hover) var(--ease-out);
     }
-    .level.on { --s-focus: 1; color: var(--fg); }
-    .caption { font-size: 13px; font-weight: 500; color: var(--fg-2); }
+    .level.on {
+      --s-focus: 1;
+      color: var(--fg);
+    }
+    .caption {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-2);
+    }
   `,
 })
 export class LayersPreview {
@@ -118,7 +163,10 @@ export class LayersPreview {
   protected readonly at = signal(2);
 
   constructor() {
-    previewLoop([2, 3, 0, 1].map((i) => () => this.at.set(i)), 1800);
+    previewLoop(
+      [2, 3, 0, 1].map((i) => () => this.at.set(i)),
+      1800,
+    );
   }
 }
 
@@ -133,23 +181,49 @@ export class LayersPreview {
       class="card"
       [rubyShape]="notch"
       [rubyShapeTarget]="corner"
-      rubyLayer="-1">
+      rubyLayer="-1"
+    >
       <span class="label">Credits</span>
-      <ruby-sliding-number class="num" [value]="wide() ? 12480 : 96" />
+      <ruby-sliding-number
+        class="num"
+        [value]="wide() ? 12480 : 96"
+      />
     </div>
     <span
       #corner
       class="corner"
       rubyShape
       rubyLayer="1"
-      rubyPaint="control"><ruby-icon [icon]="plus" /></span>
+      rubyPaint="control"
+      ><ruby-icon [icon]="plus"
+    /></span>
   `,
   styles: `
-    :host { position: relative; display: block; width: 150px; transition: width var(--t-morph) var(--ease-io); }
-    :host(.wide) { width: 220px; }
-    .card { display: grid; gap: 2px; padding: 16px 18px 18px; border-radius: var(--r-card); }
-    .label { font-size: 13px; color: var(--fg-2); }
-    .num { font-size: 30px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    :host {
+      position: relative;
+      display: block;
+      width: 150px;
+      transition: width var(--t-morph) var(--ease-io);
+    }
+    :host(.wide) {
+      width: 220px;
+    }
+    .card {
+      display: grid;
+      gap: 2px;
+      padding: 16px 18px 18px;
+      border-radius: var(--r-card);
+    }
+    .label {
+      font-size: 13px;
+      color: var(--fg-2);
+    }
+    .num {
+      font-size: 30px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
     .corner {
       position: absolute;
       top: 0;
@@ -161,9 +235,14 @@ export class LayersPreview {
       border-radius: var(--r);
       color: var(--fg);
       font-size: 16px;
-      transition: width var(--t-morph) var(--ease-io), height var(--t-morph) var(--ease-io);
+      transition:
+        width var(--t-morph) var(--ease-io),
+        height var(--t-morph) var(--ease-io);
     }
-    :host(.wide) .corner { width: 42px; height: 42px; }
+    :host(.wide) .corner {
+      width: 42px;
+      height: 42px;
+    }
   `,
 })
 export class ShapePreview {
@@ -187,38 +266,77 @@ export class ShapePreview {
       rubyShape
       rubyInteractive
       rubyLayer="1"
-      rubyPaint="control">Save</span>
+      rubyPaint="control"
+      >Save</span
+    >
     <span
       class="pill primary"
       rubyShape
       rubyInteractive
       rubyLayer="1"
-      rubyPaint="primary">Publish</span>
+      rubyPaint="primary"
+      >Publish</span
+    >
     <span
       class="pill field"
       rubyShape
       rubyInteractive
-      rubyLayer="-1">Field</span>
+      rubyLayer="-1"
+      >Field</span
+    >
   `,
   styles: `
-    :host { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .pill { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: var(--r); font-size: 13px; font-weight: 500; color: var(--fg); }
-    .primary { color: var(--pri-fg); }
-    .field { color: var(--fg-3); }
+    :host {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .primary {
+      color: var(--pri-fg);
+    }
+    .field {
+      color: var(--fg-3);
+    }
   `,
 })
 export class InteractionsPreview {
-  private readonly pills = viewChildren<RubyInteractive, ElementRef<HTMLElement>>(RubyInteractive, { read: ElementRef });
+  private readonly pills = viewChildren<RubyInteractive, ElementRef<HTMLElement>>(RubyInteractive, {
+    read: ElementRef,
+  });
 
   constructor() {
-    const show = (i: number | null, down = false) => () => {
-      this.pills().forEach((p, j) => {
-        hot(p.nativeElement, i === j);
-        press(p.nativeElement, down && i === j);
-      });
-      return down ? 500 : 1100;
-    };
-    previewLoop([show(null), show(0), show(0, true), show(0), show(1), show(1, true), show(1), show(2), show(2, true), show(2)]);
+    const show =
+      (i: number | null, down = false) =>
+      () => {
+        this.pills().forEach((p, j) => {
+          hot(p.nativeElement, i === j);
+          press(p.nativeElement, down && i === j);
+        });
+        return down ? 500 : 1100;
+      };
+    previewLoop([
+      show(null),
+      show(0),
+      show(0, true),
+      show(0),
+      show(1),
+      show(1, true),
+      show(1),
+      show(2),
+      show(2, true),
+      show(2),
+    ]);
   }
 }
 
@@ -228,23 +346,53 @@ export class InteractionsPreview {
   imports: [RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="track" rubyShape rubyLayer="-1">
+    <div
+      class="track"
+      rubyShape
+      rubyLayer="-1"
+    >
       <span
         class="thumb"
         [rubyIndicator]="items()[at()]"
         rubyShape
         rubyLayer="1"
-        rubyPaint="control"></span>
+        rubyPaint="control"
+      ></span>
       @for (o of options; track o; let i = $index) {
-        <span #item class="item" [class.on]="at() === i">{{ o }}</span>
+        <span
+          #item
+          class="item"
+          [class.on]="at() === i"
+          >{{ o }}</span
+        >
       }
     </div>
   `,
   styles: `
-    .track { position: relative; display: inline-flex; padding: 3px; border-radius: var(--r); }
-    .thumb { border-radius: var(--r); }
-    .item { position: relative; z-index: 1; display: grid; place-items: center; height: 30px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--fg-2); transition: color var(--t-hover) var(--ease-out); }
-    .item.on { color: var(--fg); }
+    .track {
+      position: relative;
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--r);
+    }
+    .thumb {
+      border-radius: var(--r);
+    }
+    .item {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-2);
+      transition: color var(--t-hover) var(--ease-out);
+    }
+    .item.on {
+      color: var(--fg);
+    }
   `,
 })
 export class SlidingIndicatorPreview {
@@ -253,7 +401,10 @@ export class SlidingIndicatorPreview {
   protected readonly items = viewChildren<ElementRef<HTMLElement>>('item');
 
   constructor() {
-    previewLoop([0, 2, 1, 3].map((i) => () => this.at.set(i)), 1600);
+    previewLoop(
+      [0, 2, 1, 3].map((i) => () => this.at.set(i)),
+      1600,
+    );
   }
 }
 
@@ -263,17 +414,51 @@ export class SlidingIndicatorPreview {
   imports: [RubyShape, RubyLayer, RubyFuse],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tray" rubyShape rubyLayer="-1">
-      <ruby-fuse [items]="boxes()" [on]="on()" />
+    <div
+      class="tray"
+      rubyShape
+      rubyLayer="-1"
+    >
+      <ruby-fuse
+        [items]="boxes()"
+        [on]="on()"
+      />
       @for (label of labels; track $index; let i = $index) {
-        <span #box class="box" [class.on]="on()[i]">{{ label }}</span>
+        <span
+          #box
+          class="box"
+          [class.on]="on()[i]"
+          >{{ label }}</span
+        >
       }
     </div>
   `,
   styles: `
-    .tray { position: relative; display: inline-flex; gap: 4px; padding: 4px; border-radius: calc(var(--r-tip) + 4px); }
-    .box { position: relative; z-index: 1; display: grid; place-items: center; min-width: 36px; height: 34px; padding: 0 8px; box-sizing: border-box; border-radius: var(--r-tip); font-size: 13px; font-weight: 600; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
-    .box.on { color: var(--fg); }
+    .tray {
+      position: relative;
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: calc(var(--r-tip) + 4px);
+    }
+    .box {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      min-width: 36px;
+      height: 34px;
+      padding: 0 8px;
+      box-sizing: border-box;
+      border-radius: var(--r-tip);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg-3);
+      transition: color var(--t-hover) var(--ease-out);
+    }
+    .box.on {
+      color: var(--fg);
+    }
   `,
 })
 export class FusePreview {
@@ -299,13 +484,37 @@ export class FusePreview {
   imports: [RubySlidingNumber, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-sliding-number class="num" [value]="at() + 1" [direction]="dir()" />
-    <ruby-content-swap class="label" [key]="at()" [direction]="dir()">{{ stages[at()] }}</ruby-content-swap>
+    <ruby-sliding-number
+      class="num"
+      [value]="at() + 1"
+      [direction]="dir()"
+    />
+    <ruby-content-swap
+      class="label"
+      [key]="at()"
+      [direction]="dir()"
+      >{{ stages[at()] }}</ruby-content-swap
+    >
   `,
   styles: `
-    :host { display: flex; align-items: baseline; gap: 12px; }
-    .num { font-size: 40px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--fg); }
-    .label { font-size: 17px; font-weight: 500; color: var(--fg-2); min-width: 72px; }
+    :host {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .num {
+      font-size: 40px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+    }
+    .label {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--fg-2);
+      min-width: 72px;
+    }
   `,
 })
 export class MotionPreview {
@@ -328,21 +537,53 @@ export class MotionPreview {
   imports: [RubyShape, RubyLayer, RubyIcon, RubyBadge, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="well" rubyShape rubyLayer="-1">
-      <ruby-icon class="icon" [icon]="said().urgent ? alert : bell" />
+    <div
+      class="well"
+      rubyShape
+      rubyLayer="-1"
+    >
+      <ruby-icon
+        class="icon"
+        [icon]="said().urgent ? alert : bell"
+      />
       <ruby-content-swap
         class="text"
         [key]="at()"
         axis="y"
-        [direction]="1">{{ said().text }}</ruby-content-swap>
-      <ruby-badge [tone]="said().urgent ? 'danger' : 'neutral'">{{ said().urgent ? 'Assertive' : 'Polite' }}</ruby-badge>
+        [direction]="1"
+        >{{ said().text }}</ruby-content-swap
+      >
+      <ruby-badge [tone]="said().urgent ? 'danger' : 'neutral'">{{
+        said().urgent ? 'Assertive' : 'Polite'
+      }}</ruby-badge>
     </div>
   `,
   styles: `
-    :host { min-width: 0; width: min(100%, 250px); }
-    .well { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 14px; border-radius: var(--r); }
-    .icon { flex: none; font-size: 16px; color: var(--fg-2); }
-    .text { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; color: var(--fg); white-space: nowrap; }
+    :host {
+      min-width: 0;
+      width: min(100%, 250px);
+    }
+    .well {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 10px 0 14px;
+      border-radius: var(--r);
+    }
+    .icon {
+      flex: none;
+      font-size: 16px;
+      color: var(--fg-2);
+    }
+    .text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      font-size: 13px;
+      color: var(--fg);
+      white-space: nowrap;
+    }
   `,
 })
 export class ServicesPreview {
@@ -367,7 +608,10 @@ export class ServicesPreview {
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-icon class="hero" [icon]="hero()" />
+    <ruby-icon
+      class="hero"
+      [icon]="hero()"
+    />
     <div class="pairs">
       @for (pair of pairs; track $index; let i = $index) {
         <ruby-icon [icon]="pair[flipped()[i] ? 1 : 0]" />
@@ -375,9 +619,21 @@ export class ServicesPreview {
     </div>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 18px; color: var(--fg); }
-    .hero { font-size: 52px; }
-    .pairs { display: flex; gap: 22px; font-size: 20px; color: var(--fg-2); }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      color: var(--fg);
+    }
+    .hero {
+      font-size: 52px;
+    }
+    .pairs {
+      display: flex;
+      gap: 22px;
+      font-size: 20px;
+      color: var(--fg-2);
+    }
   `,
 })
 export class IconsPreview {

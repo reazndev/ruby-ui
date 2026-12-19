@@ -48,7 +48,13 @@ const TOUCH_LINGER = 1500;
   selector: '[rubyTooltip]',
   exportAs: 'rubyTooltip',
   providers: [
-    floatConfig(provideTooltipConfig, ({ tooltip }) => ({ showDelay: 450, hideDelay: 60, cooldown: 450, ...tooltip, offset: 8 })),
+    floatConfig(provideTooltipConfig, ({ tooltip }) => ({
+      showDelay: 450,
+      hideDelay: 60,
+      cooldown: 450,
+      ...tooltip,
+      offset: 8,
+    })),
   ],
   hostDirectives: [
     {
@@ -95,14 +101,17 @@ export class RubyTooltipTrigger {
     const state = this.state;
     state().setTooltip(RubyTooltip);
     effect(() => {
-      const disabled = this.disabled() || (this.label().trim() === '' && this.description().trim() === '');
+      const disabled =
+        this.disabled() || (this.label().trim() === '' && this.description().trim() === '');
       state().setDisabled(disabled);
       if (disabled) {
         state().hide(true);
       }
     });
     watchFloatOpen(() => state().open(), this.openChange);
-    effect(() => state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }));
+    effect(() =>
+      state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }),
+    );
     inject(DestroyRef).onDestroy(() => clearTimeout(this.lift));
   }
 
@@ -158,9 +167,19 @@ const glide = new RubyFloatGlide();
     '[class.ruby-tooltip-rich]': '!!content().description',
   },
   template: `
-    <div #surface class="ruby-float-surface" rubyShape>
-      <span #clip class="ruby-tooltip-clip">
-        <span #body class="ruby-tooltip-body">
+    <div
+      #surface
+      class="ruby-float-surface"
+      rubyShape
+    >
+      <span
+        #clip
+        class="ruby-tooltip-clip"
+      >
+        <span
+          #body
+          class="ruby-tooltip-body"
+        >
           <span class="ruby-tooltip-text">
             <span class="ruby-tooltip-label">{{ content().label }}</span>
             @if (content().description) {

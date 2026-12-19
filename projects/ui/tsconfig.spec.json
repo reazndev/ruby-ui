@@ -5,13 +5,7 @@
   "compilerOptions": {
     "rootDir": "../..",
     "outDir": "../../out-tsc/spec",
-    "types": [
-      "vitest/globals"
-    ]
+    "types": ["vitest/globals"]
   },
-  "include": [
-    "src/test-setup.ts",
-    "**/*.d.ts",
-    "**/*.spec.ts"
-  ]
+  "include": ["src/test-setup.ts", "**/*.d.ts", "**/*.spec.ts"]
 }

@@ -32,7 +32,7 @@ ignorePatterns = [
   "projects/showcase/public/**",
   "projects/showcase/src/app/pages/changelog/latest.ts",
   "tools/visual/baselines/**",
-  "tools/bun-angular/vendor/**"
+  "tools/bun-angular/vendor/**",
 ]
 
 [[fmt.overrides]]

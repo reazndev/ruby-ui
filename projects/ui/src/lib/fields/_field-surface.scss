@@ -3,7 +3,9 @@
 // $name is the control's guide name: the frame reads --ruby-<name>-height and -radius.
 @mixin frame($name) {
   position: relative;
-  @media (pointer: coarse) { min-height: interactions.$touch-size; }
+  @media (pointer: coarse) {
+    min-height: interactions.$touch-size;
+  }
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -19,7 +21,9 @@
     color: var(--fg-3);
     transition: color var(--t-hover) var(--ease-out);
   }
-  &:focus-within > ruby-icon:first-of-type { color: var(--fg-2); }
+  &:focus-within > ruby-icon:first-of-type {
+    color: var(--fg-2);
+  }
   $disabled: ':has(:is(.ruby-input, .ruby-textarea, .ruby-native-select, .ruby-nf-input):disabled)';
   &#{$disabled} {
     opacity: var(--disabled-opacity);

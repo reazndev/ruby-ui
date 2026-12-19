@@ -18,34 +18,57 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
   imports: [SC_KIT, RubySettingsImports, RubyField, RubyInput, RubySaveBar, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Save bar" lede="Change a setting. ⌘S saves, Esc twice discards.">
+    <sc-page
+      title="Save bar"
+      lede="Change a setting. ⌘S saves, Esc twice discards."
+    >
       <sc-section>
         <div class="scroller">
           <ruby-settings-section heading="Workspace">
             <ruby-settings-row label="Name">
-              <ruby-field class="text"><input
-                rubyInput
-                aria-label="Name"
-                [value]="draft().name"
-                (input)="set('name', $any($event.target).value)" /></ruby-field>
+              <ruby-field class="text"
+                ><input
+                  rubyInput
+                  aria-label="Name"
+                  [value]="draft().name"
+                  (input)="set('name', $any($event.target).value)"
+              /></ruby-field>
             </ruby-settings-row>
-            <ruby-settings-row label="Daily digest" description="Usage and spend, every morning.">
-              <ruby-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
+            <ruby-settings-row
+              label="Daily digest"
+              description="Usage and spend, every morning."
+            >
+              <ruby-switch
+                aria-label="Daily digest"
+                [checked]="draft().digest"
+                (checkedChange)="set('digest', $event)"
+              />
             </ruby-settings-row>
             <ruby-settings-row label="Mentions">
-              <ruby-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
+              <ruby-switch
+                aria-label="Mentions"
+                [checked]="draft().mentions"
+                (checkedChange)="set('mentions', $event)"
+              />
             </ruby-settings-row>
           </ruby-settings-section>
           <ruby-save-bar
             [dirty]="dirty()"
             [saving]="saving()"
             (save)="save()"
-            (discard)="draft.set(saved())" />
+            (discard)="draft.set(saved())"
+          />
         </div>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ barDirty: barDirty(), barSaving: barSaving(), barConfirm: barConfirm() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ barDirty: barDirty(), barSaving: barSaving(), barConfirm: barConfirm() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="barDirty">Dirty</ruby-switch>
           <ruby-switch [(checked)]="barSaving">Saving</ruby-switch>
           <ruby-switch [(checked)]="barConfirm">Ask before discarding</ruby-switch>
@@ -57,16 +80,28 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
               [saving]="barSaving()"
               [confirmDiscard]="barConfirm()"
               (save)="barDirty.set(false)"
-              (discard)="barDirty.set(false)" />
+              (discard)="barDirty.set(false)"
+            />
           </div>
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .scroller { box-sizing: border-box; width: min(560px, 100%); height: 340px; padding: 4px 4px 24px; overflow-y: auto; }
-    .short { height: 140px; }
-    .text { width: 200px; max-width: 100%; }
+    .scroller {
+      box-sizing: border-box;
+      width: min(560px, 100%);
+      height: 340px;
+      padding: 4px 4px 24px;
+      overflow-y: auto;
+    }
+    .short {
+      height: 140px;
+    }
+    .text {
+      width: 200px;
+      max-width: 100%;
+    }
   `,
 })
 export class PatSaveBarPage {
@@ -77,7 +112,9 @@ export class PatSaveBarPage {
   protected readonly barDirty = signal(true);
   protected readonly barSaving = signal(false);
   protected readonly barConfirm = signal(true);
-  protected readonly dirty = computed(() => JSON.stringify(this.saved()) !== JSON.stringify(this.draft()));
+  protected readonly dirty = computed(
+    () => JSON.stringify(this.saved()) !== JSON.stringify(this.draft()),
+  );
 
   protected set<K extends keyof Prefs>(key: K, value: Prefs[K]): void {
     this.draft.update((d) => ({ ...d, [key]: value }));

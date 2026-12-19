@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, numberAttribute } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  numberAttribute,
+} from '@angular/core';
 
 import { GRADIENT_DEFAULTS, MeltGradient } from './core';
 import { hostPixelEffect } from '../pixel/effect';
@@ -29,7 +36,9 @@ export class RubyGradient {
   /** Fine film grain at device-pixel size, 0 to 1. */
   readonly grain = input(GRADIENT_DEFAULTS.grain, { transform: numberAttribute });
   /** Optional cap on backing pixels per CSS pixel; omit for full device resolution. */
-  readonly resolution = input<number | undefined, number | string | null | undefined>(undefined, { transform: optionalNumber });
+  readonly resolution = input<number | undefined, number | string | null | undefined>(undefined, {
+    transform: optionalNumber,
+  });
 
   constructor() {
     const canvas = inject<ElementRef<HTMLCanvasElement>>(ElementRef).nativeElement;

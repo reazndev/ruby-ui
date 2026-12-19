@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, Directive, inject, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  inject,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
 
 import { floatConfig, floatMotion, reopenOnClick } from './float';
@@ -74,7 +80,11 @@ export class RubyPopoverTrigger {
   hostDirectives: [NgpPopover],
   host: { class: 'ruby-popover ruby-float' },
   template: `
-    <div class="ruby-float-surface" rubyShape rubyLayer="1">
+    <div
+      class="ruby-float-surface"
+      rubyShape
+      rubyLayer="1"
+    >
       <div class="ruby-popover-content"><ng-content /></div>
     </div>
   `,

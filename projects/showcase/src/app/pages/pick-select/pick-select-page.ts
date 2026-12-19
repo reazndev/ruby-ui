@@ -11,10 +11,17 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   imports: [SC_KIT, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Select" lede="A pill that opens a list from where you clicked.">
+    <sc-page
+      title="Select"
+      lede="A pill that opens a list from where you clicked."
+    >
       <sc-section title="Default">
         <div class="col">
-          <ruby-select [options]="statuses" [(value)]="status" aria-label="Status" />
+          <ruby-select
+            [options]="statuses"
+            [(value)]="status"
+            aria-label="Status"
+          />
           <p class="note">{{ status() }}</p>
         </div>
       </sc-section>
@@ -27,7 +34,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               [options]="people"
               [(value)]="owner"
               placeholder="Owner"
-              aria-label="Owner" />
+              aria-label="Owner"
+            />
             <p class="note">{{ owner() ?? '—' }}</p>
           </div>
         </ng-container>
@@ -39,7 +47,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [options]="people"
             [(value)]="owner"
             placeholder="Owner"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
 
@@ -48,7 +57,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
           label="Status"
           [options]="statuses"
           [(value)]="status"
-          aria-label="Status" />
+          aria-label="Status"
+        />
       </sc-section>
 
       <sc-section title="Quiet, for toolbars and dense rows">
@@ -57,7 +67,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             look="quiet"
             [options]="statuses"
             [(value)]="status"
-            aria-label="Status" />
+            aria-label="Status"
+          />
         </ng-container>
       </sc-section>
 
@@ -67,7 +78,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             loading
             [options]="statuses"
             placeholder="Status"
-            aria-label="Status" />
+            aria-label="Status"
+          />
         </ng-container>
       </sc-section>
 
@@ -77,29 +89,49 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             disabled
             [options]="statuses"
             [value]="status()"
-            aria-label="Status" />
+            aria-label="Status"
+          />
           <ruby-select
             search
             disabled
             [options]="people"
             [value]="owner()"
             placeholder="Owner"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), search: search(), loading: loading(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Side <ruby-select
-            [options]="sides"
-            [value]="side()"
-            (valueChange)="side.set($event ?? 'bottom')"
-            aria-label="Side" /></label>
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'field')"
-            aria-label="Look" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{
+          placement: placement(),
+          look: look(),
+          search: search(),
+          loading: loading(),
+          disabled: disabled(),
+        }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sides"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'bottom')"
+              aria-label="Side"
+          /></label>
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'field')"
+              aria-label="Look"
+          /></label>
           <ruby-switch [(checked)]="search">Search</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
@@ -114,7 +146,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [options]="statuses"
             [(value)]="tweaked"
             placeholder="Pick one"
-            aria-label="Status" />
+            aria-label="Status"
+          />
         </ng-container>
       </sc-section>
     </sc-page>

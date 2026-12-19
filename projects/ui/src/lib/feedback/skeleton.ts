@@ -21,7 +21,10 @@ export type RubySkeletonShape = 'text' | 'pill' | 'card' | 'circle';
   selector: 'ruby-skeleton',
   template: `
     @if (!motion.instant()) {
-      <span class="ruby-skeleton-sweep" [style.--phase.ms]="phase()"></span>
+      <span
+        class="ruby-skeleton-sweep"
+        [style.--phase.ms]="phase()"
+      ></span>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

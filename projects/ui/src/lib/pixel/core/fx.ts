@@ -8,7 +8,15 @@ import { glDraw, type GlProgram, glProgram } from './gl';
 import { blueNoise } from './noise';
 import { luma, resolveColor, type Rgb } from './palette';
 import { edgeAmount, type PixelTrigger, RevealMask } from './reveal';
-import { coverCrop, findSource, onSourceChange, type PixelSource, Sampler, sourcePolled, sourceSize } from './source';
+import {
+  coverCrop,
+  findSource,
+  onSourceChange,
+  type PixelSource,
+  Sampler,
+  sourcePolled,
+  sourceSize,
+} from './source';
 import { type PixelFrame, PixelSurface, type PointerEventInfo } from './surface';
 import { RUBY_DURATION } from '../../foundations/motion/motion';
 
@@ -27,7 +35,13 @@ export interface PixelFxOptions {
   trigger: Exclude<PixelTrigger, 'view'>;
 }
 
-export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'halftone', cell: 7, color: '--fg', pointer: true, trigger: 'none' };
+export const PIXEL_FX_DEFAULTS: PixelFxOptions = {
+  mode: 'halftone',
+  cell: 7,
+  color: '--fg',
+  pointer: true,
+  trigger: 'none',
+};
 
 const UNIFORMS = [
   'uTex',
@@ -74,7 +88,11 @@ class GlState {
     const t = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter === gl.NEAREST ? gl.NEAREST : gl.LINEAR);
+    gl.texParameteri(
+      gl.TEXTURE_2D,
+      gl.TEXTURE_MAG_FILTER,
+      filter === gl.NEAREST ? gl.NEAREST : gl.LINEAR,
+    );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
@@ -187,14 +205,22 @@ export class PixelFx {
       this.draw2d(f, src, cell, mask);
     }
     this.dirty = false;
-    return polled || mask.busy || easing || (FX_LOOKS[mode].animated === true && !!this.gl && f.speed > 0);
+    return (
+      polled ||
+      mask.busy ||
+      easing ||
+      (FX_LOOKS[mode].animated === true && !!this.gl && f.speed > 0)
+    );
   }
 
   private stepLens(f: PixelFrame): boolean {
     const { pointer } = this.options;
     const span = f.speed * RUBY_DURATION.enter;
     const target = pointer && this.aim.on ? 1 : 0;
-    this.lensStrength = span > 0 ? this.lensStrength + (target - this.lensStrength) * Math.min(1, f.dt / span) : target;
+    this.lensStrength =
+      span > 0
+        ? this.lensStrength + (target - this.lensStrength) * Math.min(1, f.dt / span)
+        : target;
 
     return Math.abs(target - this.lensStrength) > 0.002;
   }
@@ -217,7 +243,14 @@ export class PixelFx {
     return mask;
   }
 
-  private drawGl(state: GlState, f: PixelFrame, src: PixelSource, polled: boolean, cell: number, mask: RevealMask): void {
+  private drawGl(
+    state: GlState,
+    f: PixelFrame,
+    src: PixelSource,
+    polled: boolean,
+    cell: number,
+    mask: RevealMask,
+  ): void {
     const { mode, color, trigger } = this.options;
     const prog = state.program(mode);
     if (!prog) {
@@ -244,7 +277,17 @@ export class PixelFx {
         this.maskBytes[i] = mask.state[i] * 255;
       }
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, mask.cols, mask.rows, 0, gl.RED, gl.UNSIGNED_BYTE, this.maskBytes);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.R8,
+        mask.cols,
+        mask.rows,
+        0,
+        gl.RED,
+        gl.UNSIGNED_BYTE,
+        this.maskBytes,
+      );
     }
     const [sw, sh] = sourceSize(src);
     const [sx, sy, cw, ch] = coverCrop(sw, sh, f.width, f.height);
@@ -325,7 +368,10 @@ export class PixelFx {
         const cover = v * v * (3 - 2 * v);
         ctx.fillStyle = `rgb(${pr} ${pg} ${pb})`;
         ctx.fillRect(x * cell, y * cell, cell, cell);
-        ctx.fillStyle = color === 'sampled' ? `rgb(${rgba[p]} ${rgba[p + 1]} ${rgba[p + 2]})` : `rgb(${this.ink.join(' ')})`;
+        ctx.fillStyle =
+          color === 'sampled'
+            ? `rgb(${rgba[p]} ${rgba[p + 1]} ${rgba[p + 2]})`
+            : `rgb(${this.ink.join(' ')})`;
         ctx.beginPath();
         ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, Math.sqrt(cover) * cell * 0.6, 0, Math.PI * 2);
         ctx.fill();

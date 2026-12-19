@@ -98,7 +98,12 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
         ></button>
       }
 
-      <div *ngpComboboxPortal ngpComboboxDropdown class="ruby-auto-suggestions" [inert]="!cb.open()">
+      <div
+        *ngpComboboxPortal
+        ngpComboboxDropdown
+        class="ruby-auto-suggestions"
+        [inert]="!cb.open()"
+      >
         @if (visiblePanel(); as panel) {
           <div
             rubyComboPanel
@@ -108,12 +113,17 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
             [loading]="panel.loading"
             [selection]="[panel.selected]"
             [query]="panel.query"
-            [emptyText]="panel.emptyText">
+            [emptyText]="panel.emptyText"
+          >
           </div>
         }
       </div>
     </ruby-field>
-    <div rubyAnimateHeight class="ruby-auto-tray"><div #tray></div></div>
+    <div
+      rubyAnimateHeight
+      class="ruby-auto-tray"
+      ><div #tray></div
+    ></div>
   `,
   styleUrls: ['./autocomplete.scss', './combobox.scss', './pick-panel.scss'],
 })
@@ -165,13 +175,17 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   });
   protected readonly selected = computed(() => this.normalized().get(this.value()));
   // Use objects as keys because ng-primitives reserves the string "all" for select-all.
-  private readonly optionsForPanel = computed(() => Array.from(this.normalized().values(), (option) => ({ ...option, value: option })));
+  private readonly optionsForPanel = computed(() =>
+    Array.from(this.normalized().values(), (option) => ({ ...option, value: option })),
+  );
   private readonly panel = computed(() => {
     const query = this.value();
     const loading = this.loading();
     const emptyText = this.emptyText();
     const rows = optionRows(this.optionsForPanel(), this.filter() ? query : '', loading);
-    return rows.length > 0 || Boolean(emptyText) ? { rows, query, loading, emptyText, selected: this.selected() } : null;
+    return rows.length > 0 || Boolean(emptyText)
+      ? { rows, query, loading, emptyText, selected: this.selected() }
+      : null;
   });
   // A pick changes the query before the portal closes. Keep the last visible
   // results during exit, including when typing removes the final match.

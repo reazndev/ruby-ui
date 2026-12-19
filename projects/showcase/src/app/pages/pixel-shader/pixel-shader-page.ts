@@ -14,32 +14,47 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
   imports: [PIXEL_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Shaders" lede="Eighteen looks over any image, video or canvas: pixel art, tape and film, colour maps and distortions.">
+    <sc-page
+      title="Shaders"
+      lede="Eighteen looks over any image, video or canvas: pixel art, tape and film, colour maps and distortions."
+    >
       <sc-versions>
-        <sc-version name="Halftone lens" label="default">
+        <sc-version
+          name="Halftone lens"
+          label="default"
+        >
           <ruby-aspect-frame ratio="1">
-            <figure class="px-media" rubyPixelFx>
+            <figure
+              class="px-media"
+              rubyPixelFx
+            >
               <img
                 [src]="demo.peak"
                 alt="Snow peak at dusk"
                 width="720"
-                height="900" />
+                height="900"
+              />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Pixelate hover" label='rubyPixelFx="pixelate" trigger="hover"'>
+        <sc-version
+          name="Pixelate hover"
+          label='rubyPixelFx="pixelate" trigger="hover"'
+        >
           <ruby-aspect-frame ratio="3/2">
             <figure
               class="px-media"
               rubyPixelFx="pixelate"
               cell="14"
               trigger="hover"
-              [pointer]="false">
+              [pointer]="false"
+            >
               <img
                 [src]="demo.lake"
                 alt="Boat on a glacier lake"
                 width="960"
-                height="640" />
+                height="640"
+              />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
@@ -48,14 +63,19 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
       <sc-section title="CRT bulge">
         <ng-container *rubyLazy>
           <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyPixelFx="crt" cell="4">
+            <figure
+              class="px-media"
+              rubyPixelFx="crt"
+              cell="4"
+            >
               <video
                 [src]="demo.loop"
                 autoplay
                 [muted]="true"
                 loop
                 playsinline
-                aria-label="Drifting light blobs"></video>
+                aria-label="Drifting light blobs"
+              ></video>
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -64,14 +84,19 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
       <sc-section title="VHS tape">
         <ng-container *rubyLazy>
           <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyPixelFx="vhs" cell="4">
+            <figure
+              class="px-media"
+              rubyPixelFx="vhs"
+              cell="4"
+            >
               <video
                 [src]="demo.loop"
                 autoplay
                 [muted]="true"
                 loop
                 playsinline
-                aria-label="Drifting light blobs"></video>
+                aria-label="Drifting light blobs"
+              ></video>
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -80,12 +105,17 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
       <sc-section title="Glitch">
         <ng-container *rubyLazy>
           <ruby-aspect-frame ratio="3/2">
-            <figure class="px-media" rubyPixelFx="glitch" cell="5">
+            <figure
+              class="px-media"
+              rubyPixelFx="glitch"
+              cell="5"
+            >
               <img
                 [src]="demo.lake"
                 alt="Boat on a glacier lake"
                 width="960"
-                height="640" />
+                height="640"
+              />
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -94,12 +124,16 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
       <sc-section title="Liquid ripple">
         <ng-container *rubyLazy>
           <ruby-aspect-frame ratio="1">
-            <figure class="px-media" rubyPixelFx="liquid">
+            <figure
+              class="px-media"
+              rubyPixelFx="liquid"
+            >
               <img
                 [src]="demo.peak"
                 alt="Snow peak at dusk"
                 width="720"
-                height="900" />
+                height="900"
+              />
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -115,12 +149,14 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
                     class="px-media"
                     [rubyPixelFx]="look.mode"
                     [cell]="look.cell"
-                    [pointer]="false">
+                    [pointer]="false"
+                  >
                     <img
                       [src]="demo.lake"
                       alt=""
                       width="960"
-                      height="640" />
+                      height="640"
+                    />
                   </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ look.label }}</div>
@@ -140,12 +176,14 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
                     class="px-media"
                     rubyPixelFx
                     [color]="ink.value"
-                    [pointer]="false">
+                    [pointer]="false"
+                  >
                     <img
                       [src]="demo.lake"
                       alt=""
                       width="960"
-                      height="640" />
+                      height="640"
+                    />
                   </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ ink.label }}</div>
@@ -164,12 +202,14 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
                 rubyPixelFx="pixelate"
                 cell="16"
                 trigger="scroll"
-                [pointer]="false">
+                [pointer]="false"
+              >
                 <img
                   [src]="demo.valley"
                   alt="Valley in evening light"
                   width="960"
-                  height="640" />
+                  height="640"
+                />
               </figure>
             </ruby-aspect-frame>
             <ruby-aspect-frame ratio="3/2">
@@ -179,35 +219,52 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
                 cell="8"
                 color="sampled"
                 trigger="scroll"
-                [pointer]="false">
+                [pointer]="false"
+              >
                 <img
                   [src]="demo.lake"
                   alt="Boat on a glacier lake"
                   width="960"
-                  height="640" />
+                  height="640"
+                />
               </figure>
             </ruby-aspect-frame>
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ color: color(), trigger: trigger(), cell: cell(), pointer: pointer() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Ink <ruby-select
-            [options]="inkOptions"
-            [value]="color()"
-            (valueChange)="color.set($event ?? '--fg')"
-            aria-label="Ink" /></label>
-          <label class="ctrl">Trigger <ruby-select
-            [options]="triggerOptions"
-            [value]="trigger()"
-            (valueChange)="trigger.set($event ?? 'none')"
-            aria-label="Trigger" /></label>
-          <label class="ctrl">Cell <ruby-select
-            [options]="cellOptions"
-            [value]="cell()"
-            (valueChange)="cell.set($event ?? '7')"
-            aria-label="Cell" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ color: color(), trigger: trigger(), cell: cell(), pointer: pointer() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Ink
+            <ruby-select
+              [options]="inkOptions"
+              [value]="color()"
+              (valueChange)="color.set($event ?? '--fg')"
+              aria-label="Ink"
+          /></label>
+          <label class="ctrl"
+            >Trigger
+            <ruby-select
+              [options]="triggerOptions"
+              [value]="trigger()"
+              (valueChange)="trigger.set($event ?? 'none')"
+              aria-label="Trigger"
+          /></label>
+          <label class="ctrl"
+            >Cell
+            <ruby-select
+              [options]="cellOptions"
+              [value]="cell()"
+              (valueChange)="cell.set($event ?? '7')"
+              aria-label="Cell"
+          /></label>
           <ruby-switch [(checked)]="pointer">Pointer lens</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -218,12 +275,14 @@ const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
               [color]="color()"
               [trigger]="trigger()"
               [cell]="cell()"
-              [pointer]="pointer()">
+              [pointer]="pointer()"
+            >
               <img
                 [src]="demo.lake"
                 alt="Boat on a glacier lake"
                 width="960"
-                height="640" />
+                height="640"
+              />
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -240,8 +299,15 @@ export class PixelShaderPage {
     { value: '--ruby-700', label: 'Ruby' },
     { value: 'sampled', label: 'Sampled' },
   ];
-  protected readonly inkOptions = pickOptions(this.inks.map((i) => i.value), (v) => this.inks.find((i) => i.value === v)!.label);
-  protected readonly triggerOptions = pickOptions<NonNullable<PixelFxOptions['trigger']>>(['none', 'hover', 'scroll']);
+  protected readonly inkOptions = pickOptions(
+    this.inks.map((i) => i.value),
+    (v) => this.inks.find((i) => i.value === v)!.label,
+  );
+  protected readonly triggerOptions = pickOptions<NonNullable<PixelFxOptions['trigger']>>([
+    'none',
+    'hover',
+    'scroll',
+  ]);
   protected readonly cellOptions = pickOptions(['3', '4', '7', '10', '14', '20']);
   protected readonly color = signal('--fg');
   protected readonly trigger = signal<PixelFxOptions['trigger']>('none');

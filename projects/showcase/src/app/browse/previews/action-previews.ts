@@ -42,7 +42,11 @@ import { previewLoop } from '@showcase/browse/preview';
   template: `
     <div class="row">
       @for (i of ghosts; track i.label) {
-        <button rubyIconButton [icon]="i.icon" [aria-label]="i.label"></button>
+        <button
+          rubyIconButton
+          [icon]="i.icon"
+          [aria-label]="i.label"
+        ></button>
       }
     </div>
     <div class="row">
@@ -51,16 +55,19 @@ import { previewLoop } from '@showcase/browse/preview';
         variant="secondary"
         round
         [icon]="share"
-        aria-label="Share"></button>
+        aria-label="Share"
+      ></button>
       <button
         rubyIconButton
         variant="primary"
         round
         [icon]="plus"
-        aria-label="New"></button>
+        aria-label="New"
+      ></button>
     </div>
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 14px; } .row { display: flex; gap: 6px; }',
+  styles:
+    ':host { display: grid; justify-items: center; gap: 14px; } .row { display: flex; gap: 6px; }',
 })
 export class IconButtonPreview {
   protected readonly ghosts = [
@@ -85,19 +92,39 @@ export class IconButtonPreview {
           size="sm"
           [icon]="option.icon"
           [attr.aria-pressed]="alignment() === i"
-          (click)="alignment.set(i)">
+          (click)="alignment.set(i)"
+        >
           {{ option.label }}
         </button>
       }
     </ruby-button-group>
-    <ruby-button-group variant="primary" aria-label="Change alignment">
-      <button rubyButton [icon]="prev" (click)="move(-1)">Back</button>
-      <button rubyButton [iconEnd]="next" (click)="move(1)">Next</button>
+    <ruby-button-group
+      variant="primary"
+      aria-label="Change alignment"
+    >
+      <button
+        rubyButton
+        [icon]="prev"
+        (click)="move(-1)"
+        >Back</button
+      >
+      <button
+        rubyButton
+        [iconEnd]="next"
+        (click)="move(1)"
+        >Next</button
+      >
     </ruby-button-group>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 14px; }
-    button[aria-pressed="true"] { color: var(--accent-fg); }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+    button[aria-pressed='true'] {
+      color: var(--accent-fg);
+    }
   `,
 })
 export class ButtonGroupPreview {
@@ -128,16 +155,20 @@ export class ButtonGroupPreview {
           iconOnly
           [icon]="m.icon"
           [aria-label]="m.label"
-          [selected]="on()[i]"></button>
+          [selected]="on()[i]"
+        ></button>
       }
     </div>
     <button
       rubyToggleButton
       [icon]="bell"
       [iconOn]="bellOff"
-      [selected]="muted()">Mute</button>
+      [selected]="muted()"
+      >Mute</button
+    >
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 12px; } .row { display: flex; gap: 6px; }',
+  styles:
+    ':host { display: grid; justify-items: center; gap: 12px; } .row { display: flex; gap: 6px; }',
 })
 export class ToggleButtonPreview {
   protected readonly marks = [
@@ -170,16 +201,42 @@ export class ToggleButtonPreview {
   imports: [RubyCopyButton, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="snippet" rubyShape rubyLayer="-1">
+    <div
+      class="snippet"
+      rubyShape
+      rubyLayer="-1"
+    >
       <code>npm i &#64;reazndev/ruby-ui</code>
-      <button rubyCopyButton value="npm i @reazndev/ruby-ui" aria-label="Copy command"></button>
+      <button
+        rubyCopyButton
+        value="npm i @reazndev/ruby-ui"
+        aria-label="Copy command"
+      ></button>
     </div>
-    <button rubyCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
+    <button
+      rubyCopyButton
+      value="https://ruby.dev/r/8f2a"
+      >Copy link</button
+    >
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 14px; }
-    .snippet { display: inline-flex; align-items: center; gap: 10px; padding: 4px 4px 4px 14px; border-radius: 14px; }
-    code { font: 500 12px var(--font-mono); color: var(--fg-2); white-space: nowrap; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+    .snippet {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 4px 4px 14px;
+      border-radius: 14px;
+    }
+    code {
+      font: 500 12px var(--font-mono);
+      color: var(--fg-2);
+      white-space: nowrap;
+    }
   `,
 })
 export class CopyButtonPreview {}
@@ -190,23 +247,45 @@ export class CopyButtonPreview {}
   imports: [RubyLink, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p>Read the <a rubyLink routerLink="/changelog" [style.--link-line]="lit() === 0 ? 'currentColor' : null">changelog</a> first.</p>
+    <p
+      >Read the
+      <a
+        rubyLink
+        routerLink="/changelog"
+        [style.--link-line]="lit() === 0 ? 'currentColor' : null"
+        >changelog</a
+      >
+      first.</p
+    >
     <a
       rubyLink
       external
       href="https://angular.dev"
-      [style.--link-line]="lit() === 1 ? 'currentColor' : null">Angular docs</a>
+      [style.--link-line]="lit() === 1 ? 'currentColor' : null"
+      >Angular docs</a
+    >
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 12px; font-size: 14px; }
-    p { margin: 0; color: var(--fg-2); }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    p {
+      margin: 0;
+      color: var(--fg-2);
+    }
   `,
 })
 export class LinkPreview {
   protected readonly lit = signal<number | null>(null);
 
   constructor() {
-    previewLoop([null, 0, null, 1].map((i) => () => this.lit.set(i)), 1500);
+    previewLoop(
+      [null, 0, null, 1].map((i) => () => this.lit.set(i)),
+      1500,
+    );
   }
 }
 
@@ -224,16 +303,22 @@ export class LinkPreview {
           iconOnly
           [icon]="m.icon"
           [aria-label]="m.label"
-          [selected]="marked()[i]"></button>
+          [selected]="marked()[i]"
+        ></button>
       }
       <ruby-separator orientation="vertical" />
-      <ruby-toolbar-group type="single" [(value)]="align" aria-label="Align">
+      <ruby-toolbar-group
+        type="single"
+        [(value)]="align"
+        aria-label="Align"
+      >
         @for (a of aligns; track a.label) {
           <button
             [rubyToolbarToggle]="a.label"
             iconOnly
             [icon]="a.icon"
-            [aria-label]="a.label"></button>
+            [aria-label]="a.label"
+          ></button>
         }
       </ruby-toolbar-group>
     </ruby-toolbar>
@@ -273,7 +358,12 @@ export class ToolbarPreview {
   selector: 'sc-hold-button-preview',
   imports: [RubyHoldButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<button rubyHoldButton [icon]="done() ? check : trash" (confirm)="done.set(true)">{{ done() ? 'Deleted' : 'Delete' }}</button>`,
+  template: `<button
+    rubyHoldButton
+    [icon]="done() ? check : trash"
+    (confirm)="done.set(true)"
+    >{{ done() ? 'Deleted' : 'Delete' }}</button
+  >`,
 })
 export class HoldButtonPreview {
   protected readonly trash = rubyTrash2;
@@ -287,23 +377,51 @@ export class HoldButtonPreview {
   imports: [RubyFab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="feed" [class.down]="tucked()">
+    <div
+      class="feed"
+      [class.down]="tucked()"
+    >
       @for (w of lines; track $index) {
-        <span class="line" [style.width.%]="w"></span>
+        <span
+          class="line"
+          [style.width.%]="w"
+        ></span>
       }
     </div>
     <button
       class="fab"
       rubyFab
       [icon]="pencil"
-      [tucked]="tucked()">Compose</button>
+      [tucked]="tucked()"
+      >Compose</button
+    >
   `,
   styles: `
-    :host { position: absolute; inset: 0; overflow: hidden; }
-    .feed { display: grid; gap: 12px; padding: 22px 24px; transition: transform var(--t-morph) var(--ease-io); }
-    .feed.down { transform: translateY(-40px); }
-    .line { height: 8px; border-radius: 4px; background: var(--fg-3); opacity: 0.25; }
-    :host .fab { position: absolute; right: 16px; bottom: 16px; }
+    :host {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .feed {
+      display: grid;
+      gap: 12px;
+      padding: 22px 24px;
+      transition: transform var(--t-morph) var(--ease-io);
+    }
+    .feed.down {
+      transform: translateY(-40px);
+    }
+    .line {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--fg-3);
+      opacity: 0.25;
+    }
+    :host .fab {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+    }
   `,
 })
 export class FabPreview {

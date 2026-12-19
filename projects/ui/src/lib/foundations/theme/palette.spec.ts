@@ -23,7 +23,9 @@ const css = () => tags()[0]?.textContent ?? '';
 const block = (sheet: string, selector: string) => sheet.split(selector)[1]?.split('}')[0] ?? '';
 
 function start(palette: RubyPaletteConfig, ...providers: Provider[]): RubyPalette {
-  TestBed.configureTestingModule({ providers: [provideRuby({}, withRubyPalette(palette)), ...providers] });
+  TestBed.configureTestingModule({
+    providers: [provideRuby({}, withRubyPalette(palette)), ...providers],
+  });
   return TestBed.inject(RubyPalette);
 }
 
@@ -32,7 +34,9 @@ describe('paletteCss', () => {
     const sheet = paletteCss(BLUE);
     expect(sheet).toContain(":root, [data-theme='light'] {");
     expect(sheet).toContain("[data-theme='dark'] {");
-    expect(sheet).toContain("@media (prefers-color-scheme: dark) {\n  :root:not(:where([data-theme='light'])) {");
+    expect(sheet).toContain(
+      "@media (prefers-color-scheme: dark) {\n  :root:not(:where([data-theme='light'])) {",
+    );
   });
 
   it('sets every accent token and every neutral source in both modes', () => {
@@ -55,7 +59,7 @@ describe('paletteCss', () => {
   it('ignores values that are not #rrggbb', () => {
     expect(paletteCss({ accent: '#zzzzzz', ground: '#fff' })).toBe('');
     // @ts-expect-error -- Verify the runtime fallback for non-hex input from JavaScript.
-  expect(paletteCss({ accent: 'red' })).toBe('');
+    expect(paletteCss({ accent: 'red' })).toBe('');
     expect(paletteCss({ accent: '#0271f3}</style>' })).toBe('');
     expect(paletteCss({})).toBe('');
   });

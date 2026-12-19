@@ -49,19 +49,25 @@ import { RubyLayer } from '../foundations/shape/layer';
       [rubyIndicator]="active()"
       rubyControlShape
       rubyLayer="1"
-      rubyPaint="quiet"></span>
+      rubyPaint="quiet"
+    ></span>
     <ng-content />
   `,
   styleUrl: './toggles.scss',
 })
-export class RubySegmented<T = unknown> extends RubyFormControl<T | null> implements RubyToggleHost {
+export class RubySegmented<T = unknown>
+  extends RubyFormControl<T | null>
+  implements RubyToggleHost
+{
   readonly value = model<T | null>(null);
 
   protected readonly control = this.value;
   protected readonly empty = null;
 
   private readonly toggles = contentChildren(RubyToggle, { descendants: true });
-  protected readonly active = computed(() => this.toggles().find((t) => t.selected())?.element ?? null);
+  protected readonly active = computed(
+    () => this.toggles().find((t) => t.selected())?.element ?? null,
+  );
 
   readonly selectOnFocus = true;
 

@@ -7,9 +7,15 @@ export type Matrix = ReadonlyArray<readonly number[]>;
 
 /** A row resampled to `n` values along its length, so a 7-point series can morph into a 30-point one. */
 function resample(row: readonly number[], n: number): number[] {
-  if (row.length === n) {return [...row];}
-  if (row.length === 0) {return Array<number>(n).fill(0);}
-  if (row.length === 1 || n === 1) {return Array<number>(n).fill(row[0]);}
+  if (row.length === n) {
+    return [...row];
+  }
+  if (row.length === 0) {
+    return Array<number>(n).fill(0);
+  }
+  if (row.length === 1 || n === 1) {
+    return Array<number>(n).fill(row[0]);
+  }
   return Array.from({ length: n }, (_, i) => {
     const t = (i / (n - 1)) * (row.length - 1);
     const k = Math.min(row.length - 2, Math.floor(t));
@@ -31,7 +37,12 @@ export class MatrixTween {
   constructor(private readonly curve: (t: number) => number) {}
 
   /** Starts a move to `to` over `duration` ms (already scaled by the motion speed). */
-  set(to: Matrix, now: number, duration: number, options: { from?: Matrix; stagger?: number } = {}): void {
+  set(
+    to: Matrix,
+    now: number,
+    duration: number,
+    options: { from?: Matrix; stagger?: number } = {},
+  ): void {
     const current = options.from ?? this.at(now);
     this.from = to.map((row, i) => resample(current[i] ?? row.map(() => 0), row.length));
     this.to = to;
@@ -47,7 +58,9 @@ export class MatrixTween {
   }
 
   at(now: number): Matrix {
-    if (this.duration <= 0 || now >= this.end) {return this.to;}
+    if (this.duration <= 0 || now >= this.end) {
+      return this.to;
+    }
     return this.to.map((row, r) =>
       row.map((v, i) => {
         const t = Math.min(1, Math.max(0, (now - this.start - this.stagger * i) / this.duration));

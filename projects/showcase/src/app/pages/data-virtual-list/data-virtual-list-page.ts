@@ -11,34 +11,75 @@ import { LOGS } from './demo-logs';
 
 @Component({
   selector: 'sc-data-virtual-list-page',
-  imports: [SC_KIT, RubyVirtualList, RubyVirtualItem, RubySwitch, RubySelect, RubyScrollFade, NgTemplateOutlet],
+  imports: [
+    SC_KIT,
+    RubyVirtualList,
+    RubyVirtualItem,
+    RubySwitch,
+    RubySelect,
+    RubyScrollFade,
+    NgTemplateOutlet,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Virtual list" lede="10,000 rows, a few in the DOM.">
+    <sc-page
+      title="Virtual list"
+      lede="10,000 rows, a few in the DOM."
+    >
       <sc-versions>
-        <sc-version name="Fading well" label='look="well", default'>
+        <sc-version
+          name="Fading well"
+          label='look="well", default'
+        >
           <ng-container *ngTemplateOutlet="list; context: { look: 'well' }" />
         </sc-version>
-        <sc-version name="Ground lines" label='look="lines"'>
+        <sc-version
+          name="Ground lines"
+          label='look="lines"'
+        >
           <ng-container *ngTemplateOutlet="list; context: { look: 'lines' }" />
         </sc-version>
       </sc-versions>
 
       <sc-section title="Row heights">
         <ng-container *rubyLazy>
-          <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="28">
-            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          <ruby-virtual-list
+            class="demo try"
+            [items]="logs"
+            [itemSize]="28"
+          >
+            <ng-template
+              rubyVirtualItem
+              let-log
+              ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+            /></ng-template>
           </ruby-virtual-list>
-          <ruby-virtual-list class="demo try" [items]="logs" [itemSize]="44">
-            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          <ruby-virtual-list
+            class="demo try"
+            [items]="logs"
+            [itemSize]="44"
+          >
+            <ng-template
+              rubyVirtualItem
+              let-log
+              ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+            /></ng-template>
           </ruby-virtual-list>
         </ng-container>
       </sc-section>
 
       <sc-section title="Empty">
         <ng-container *rubyLazy>
-          <ruby-virtual-list class="demo try" [items]="[]" [itemSize]="34">
-            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+          <ruby-virtual-list
+            class="demo try"
+            [items]="[]"
+            [itemSize]="34"
+          >
+            <ng-template
+              rubyVirtualItem
+              let-log
+              ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+            /></ng-template>
           </ruby-virtual-list>
         </ng-container>
       </sc-section>
@@ -49,24 +90,41 @@ import { LOGS } from './demo-logs';
             class="demo try"
             [items]="logs"
             [itemSize]="34"
-            loading>
-            <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+            loading
+          >
+            <ng-template
+              rubyVirtualItem
+              let-log
+              ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+            /></ng-template>
           </ruby-virtual-list>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), itemSize: itemSize(), loading: loading() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'well')"
-            aria-label="Look" /></label>
-          <label class="ctrl">Row height <ruby-select
-            [options]="sizeOptions"
-            [value]="itemSize()"
-            (valueChange)="itemSize.set($event ?? 34)"
-            aria-label="Row height" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ look: look(), itemSize: itemSize(), loading: loading() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'well')"
+              aria-label="Look"
+          /></label>
+          <label class="ctrl"
+            >Row height
+            <ruby-select
+              [options]="sizeOptions"
+              [value]="itemSize()"
+              (valueChange)="itemSize.set($event ?? 34)"
+              aria-label="Row height"
+          /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -75,42 +133,92 @@ import { LOGS } from './demo-logs';
             [items]="logs"
             [look]="look()"
             [itemSize]="itemSize()"
-            [loading]="loading()">
-            <ng-template rubyVirtualItem let-log>
+            [loading]="loading()"
+          >
+            <ng-template
+              rubyVirtualItem
+              let-log
+            >
               <span class="no">{{ log.id }}</span>
               <span class="at">{{ log.at }}</span>
-              <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-              <span class="msg" rubyScrollFade>{{ log.message }}</span>
+              <span
+                class="lvl"
+                [attr.data-level]="log.level"
+                >{{ log.level }}</span
+              >
+              <span
+                class="msg"
+                rubyScrollFade
+                >{{ log.message }}</span
+              >
             </ng-template>
           </ruby-virtual-list>
         </ng-container>
       </sc-section>
     </sc-page>
 
-    <ng-template #list let-look="look">
+    <ng-template
+      #list
+      let-look="look"
+    >
       <ruby-virtual-list
         class="demo"
         [look]="look"
         [items]="logs"
-        [itemSize]="34">
-        <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+        [itemSize]="34"
+      >
+        <ng-template
+          rubyVirtualItem
+          let-log
+          ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+        /></ng-template>
       </ruby-virtual-list>
     </ng-template>
-    <ng-template #row let-log>
+    <ng-template
+      #row
+      let-log
+    >
       <span class="no">{{ log.id }}</span>
       <span class="at">{{ log.at }}</span>
-      <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-      <span class="msg" rubyScrollFade>{{ log.message }}</span>
+      <span
+        class="lvl"
+        [attr.data-level]="log.level"
+        >{{ log.level }}</span
+      >
+      <span
+        class="msg"
+        rubyScrollFade
+        >{{ log.message }}</span
+      >
     </ng-template>
   `,
   styles: `
-    .demo { width: 100%; }
-    .try { max-width: 560px; }
-    .no { width: 5ch; color: var(--fg-3); text-align: right; }
-    .at { color: var(--fg-3); }
-    .lvl { width: 5ch; color: var(--fg-3); }
-    .lvl[data-level='warn'] { color: var(--warning-fg); }
-    .msg { min-width: 0; overflow: hidden; color: var(--fg); }
+    .demo {
+      width: 100%;
+    }
+    .try {
+      max-width: 560px;
+    }
+    .no {
+      width: 5ch;
+      color: var(--fg-3);
+      text-align: right;
+    }
+    .at {
+      color: var(--fg-3);
+    }
+    .lvl {
+      width: 5ch;
+      color: var(--fg-3);
+    }
+    .lvl[data-level='warn'] {
+      color: var(--warning-fg);
+    }
+    .msg {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--fg);
+    }
   `,
 })
 export class DataVirtualListPage {

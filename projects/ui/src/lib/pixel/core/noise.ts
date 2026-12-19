@@ -17,18 +17,21 @@ const bayerCache = new Map<number, ThresholdMap>();
 /** The ordered-dither Bayer matrix of size 2, 4 or 8, built recursively. */
 export function bayer(size: 2 | 4 | 8): ThresholdMap {
   const cached = bayerCache.get(size);
-  if (cached) {return cached;}
+  if (cached) {
+    return cached;
+  }
   let m = [0];
   for (let n = 1; n < size; n *= 2) {
     const next = new Array<number>(4 * n * n);
-    for (let y = 0; y < n; y++)
-      {for (let x = 0; x < n; x++) {
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
         const v = 4 * m[y * n + x];
         next[y * 2 * n + x] = v;
         next[y * 2 * n + x + n] = v + 2;
         next[(y + n) * 2 * n + x] = v + 3;
         next[(y + n) * 2 * n + x + n] = v + 1;
-      }}
+      }
+    }
     m = next;
   }
   const map = { size, data: Float32Array.from(m, (v) => (v + 0.5) / (size * size)) };
@@ -43,17 +46,20 @@ let blue: ThresholdMap | null = null;
  * (toroidal Gaussian energy, sigma 1.9). Takes ~50 ms the first time it is used.
  */
 export function blueNoise(): ThresholdMap {
-  if (blue) {return blue;}
+  if (blue) {
+    return blue;
+  }
   const N = 64;
   const S = N * N;
   const sigma = 1.9;
   const lut = new Float32Array(S);
-  for (let dy = 0; dy < N; dy++)
-    {for (let dx = 0; dx < N; dx++) {
+  for (let dy = 0; dy < N; dy++) {
+    for (let dx = 0; dx < N; dx++) {
       const wx = Math.min(dx, N - dx);
       const wy = Math.min(dy, N - dy);
       lut[dy * N + dx] = Math.exp(-(wx * wx + wy * wy) / (2 * sigma * sigma));
-    }}
+    }
+  }
   const bits = new Uint8Array(S);
   const energy = new Float32Array(S);
   const splat = (i: number, sign: number) => {
@@ -62,7 +68,9 @@ export function blueNoise(): ThresholdMap {
     for (let yy = 0; yy < N; yy++) {
       const row = ((yy - y + N) % N) * N;
       const base = yy * N;
-      for (let xx = 0; xx < N; xx++) {energy[base + xx] += sign * lut[row + ((xx - x + N) % N)];}
+      for (let xx = 0; xx < N; xx++) {
+        energy[base + xx] += sign * lut[row + ((xx - x + N) % N)];
+      }
     }
   };
   /** Tightest cluster among set bits, or largest void among empty ones. */
@@ -70,7 +78,9 @@ export function blueNoise(): ThresholdMap {
     let best = -1;
     let bestE = want !== 0 ? -Infinity : Infinity;
     for (let i = 0; i < S; i++) {
-      if (bits[i] !== want) {continue;}
+      if (bits[i] !== want) {
+        continue;
+      }
       const e = energy[i];
       if (want !== 0 ? e > bestE : e < bestE) {
         bestE = e;
@@ -82,9 +92,11 @@ export function blueNoise(): ThresholdMap {
 
   const random = mulberry32(7);
   const ones = S / 10;
-  for (let placed = 0; placed < ones; ) {
+  for (let placed = 0; placed < ones;) {
     const i = (random() * S) | 0;
-    if (bits[i] !== 0) {continue;}
+    if (bits[i] !== 0) {
+      continue;
+    }
     bits[i] = 1;
     splat(i, 1);
     placed++;
@@ -96,7 +108,9 @@ export function blueNoise(): ThresholdMap {
     const hole = extreme(0);
     bits[hole] = 1;
     splat(hole, 1);
-    if (hole === cluster) {break;}
+    if (hole === cluster) {
+      break;
+    }
   }
 
   const rank = new Float32Array(S);
@@ -135,7 +149,8 @@ export function mulberry32(initialSeed: number): () => number {
 
 /** Integer hash of a cell and a step, in [0, 1). */
 export function hash3(x: number, y: number, z: number): number {
-  let h = Math.imul(x | 0, 0x27d4eb2d) ^ Math.imul(y | 0, 0x165667b1) ^ Math.imul(z | 0, 0x9e3779b1);
+  let h =
+    Math.imul(x | 0, 0x27d4eb2d) ^ Math.imul(y | 0, 0x165667b1) ^ Math.imul(z | 0, 0x9e3779b1);
   h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
   h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;

@@ -11,7 +11,17 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }), withRubyViewTransitions()),
-    provideRuby({ preferences: { persist: true } }, withRubyInstantNav(), withRubyKeepAlive(), withRubyToaster(), withRubyPanelScrolling()),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+      withRubyViewTransitions(),
+    ),
+    provideRuby(
+      { preferences: { persist: true } },
+      withRubyInstantNav(),
+      withRubyKeepAlive(),
+      withRubyToaster(),
+      withRubyPanelScrolling(),
+    ),
   ],
 };

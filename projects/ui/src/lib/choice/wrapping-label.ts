@@ -16,7 +16,10 @@ export function nameFromWrappingLabel(): void {
   const destroyRef = inject(DestroyRef);
   afterNextRender(() => {
     const label = host.closest('label');
-    const named = host.hasAttribute('aria-label') || host.hasAttribute('aria-labelledby') || Boolean(host.textContent.trim());
+    const named =
+      host.hasAttribute('aria-label') ||
+      host.hasAttribute('aria-labelledby') ||
+      Boolean(host.textContent.trim());
     if (!label || named) {
       return;
     }
@@ -41,14 +44,21 @@ export function nameFromWrappingLabel(): void {
       if (event.defaultPrevented || !(target instanceof Element) || host.contains(target)) {
         return;
       }
-      if (!target.closest('a[href], button, input, select, textarea, [role="button"], [role="link"], [contenteditable]')) {
+      if (
+        !target.closest(
+          'a[href], button, input, select, textarea, [role="button"], [role="link"], [contenteditable]',
+        )
+      ) {
         host.click();
       }
     };
     // ng-primitives clears data-hover when the pointer leaves the host for the text, so the next
     // move over the label puts it back.
     const hover = (event: PointerEvent) => {
-      const off = event.type === 'pointerleave' || event.pointerType === 'touch' || host.hasAttribute('data-disabled');
+      const off =
+        event.type === 'pointerleave' ||
+        event.pointerType === 'touch' ||
+        host.hasAttribute('data-disabled');
       host.toggleAttribute('data-hover', !off);
       label.style.cursor = host.hasAttribute('data-disabled') ? 'not-allowed' : 'pointer';
     };

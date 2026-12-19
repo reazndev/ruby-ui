@@ -11,11 +11,19 @@ import { RubyMotion } from '../foundations/motion/motion';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-accordion [(value)]="expanded">
-      <ruby-accordion-item value="billing" title="Fallback" [keepMounted]="keep()">
+      <ruby-accordion-item
+        value="billing"
+        title="Fallback"
+        [keepMounted]="keep()"
+      >
         <ng-template rubyAccordionTitle>Billing <strong>2</strong></ng-template>
         <ng-template rubyAccordionBody><input aria-label="Notes" /></ng-template>
       </ruby-accordion-item>
-      <ruby-accordion-item value="other" title="Other"><p>Details</p></ruby-accordion-item>
+      <ruby-accordion-item
+        value="other"
+        title="Other"
+        ><p>Details</p></ruby-accordion-item
+      >
     </ruby-accordion>
   `,
 })
@@ -25,11 +33,14 @@ class Host {
 }
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
   vi.stubGlobal('AnimationEvent', class extends Event {});
   TestBed.inject(RubyMotion).setSpeed(0);
 });

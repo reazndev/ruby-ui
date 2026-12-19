@@ -11,7 +11,9 @@ afterEach(() => {
 });
 
 it('applies app defaults without storing user choices by default', () => {
-  TestBed.configureTestingModule({ providers: [provideRuby({ preferences: { moreContrast: true } })] });
+  TestBed.configureTestingModule({
+    providers: [provideRuby({ preferences: { moreContrast: true } })],
+  });
   const prefs = TestBed.inject(RubyPreferences);
   prefs.reduceTransparency.set(true);
   TestBed.tick();

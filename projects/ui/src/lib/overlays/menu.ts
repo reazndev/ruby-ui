@@ -12,7 +12,12 @@ import {
   output,
   ViewEncapsulation,
 } from '@angular/core';
-import { injectContextMenuTriggerState, NgpContextMenu, NgpContextMenuTrigger, provideContextMenuConfig } from 'ng-primitives/context-menu';
+import {
+  injectContextMenuTriggerState,
+  NgpContextMenu,
+  NgpContextMenuTrigger,
+  provideContextMenuConfig,
+} from 'ng-primitives/context-menu';
 import {
   injectMenuTriggerState,
   injectSubmenuTriggerState,
@@ -110,7 +115,9 @@ export class RubyMenuTrigger {
  */
 @Directive({
   selector: '[rubySubmenuTrigger]',
-  hostDirectives: [{ directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: rubySubmenuTrigger'] }],
+  hostDirectives: [
+    { directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: rubySubmenuTrigger'] },
+  ],
   host: { class: 'ruby-menu-sub' },
 })
 export class RubySubmenuTrigger {
@@ -137,7 +144,10 @@ export class RubySubmenuTrigger {
       }
       const pad = getComputedStyle(surface);
       state().setPlacement(this.placement());
-      state().setOffset({ mainAxis: nonZeroOr(parseFloat(pad.paddingRight), 0), alignmentAxis: -nonZeroOr(parseFloat(pad.paddingTop), 0) });
+      state().setOffset({
+        mainAxis: nonZeroOr(parseFloat(pad.paddingRight), 0),
+        alignmentAxis: -nonZeroOr(parseFloat(pad.paddingTop), 0),
+      });
       state().setFlip(true);
     });
   }
@@ -289,7 +299,9 @@ export class RubyMenuItem {
   readonly danger = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   // A dialog needs its trigger to stay mounted for focus return.
-  readonly closeOnSelect = input(!inject(RubyDialogTrigger, { self: true, optional: true }), { transform: booleanAttribute });
+  readonly closeOnSelect = input(!inject(RubyDialogTrigger, { self: true, optional: true }), {
+    transform: booleanAttribute,
+  });
 
   constructor() {
     ngpMenuItem({ disabled: this.disabled, closeOnSelect: this.closeOnSelect });
@@ -333,7 +345,12 @@ export class RubyMenuItemRadioGroup {}
 @Component({
   selector: '[rubyMenuItemRadio]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [{ directive: NgpMenuItemRadio, inputs: ['ngpMenuItemRadioValue: value', 'ngpMenuItemRadioDisabled: disabled'] }],
+  hostDirectives: [
+    {
+      directive: NgpMenuItemRadio,
+      inputs: ['ngpMenuItemRadioValue: value', 'ngpMenuItemRadioDisabled: disabled'],
+    },
+  ],
   host: { class: 'ruby-menu-item ruby-menu-checkable' },
   template: `<ng-content />`,
 })
@@ -361,7 +378,12 @@ export class RubyMenuGroup {
   template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: ':host { display: inline-flex; align-items: center; }',
-  hostDirectives: [{ directive: NgpMenuTriggerGroup, inputs: ['ngpMenuTriggerGroupSiblingTracking: siblingTracking'] }],
+  hostDirectives: [
+    {
+      directive: NgpMenuTriggerGroup,
+      inputs: ['ngpMenuTriggerGroupSiblingTracking: siblingTracking'],
+    },
+  ],
   host: { role: 'group' },
 })
 export class RubyMenubar {}

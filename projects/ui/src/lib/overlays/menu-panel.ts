@@ -1,5 +1,14 @@
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { afterNextRender, afterRenderEffect, DestroyRef, Directive, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 
 import { floatMotion } from './float';
@@ -69,7 +78,8 @@ export abstract class RubyMenuPanel {
   /** Submenus fused into this (root) panel, open or folding away. */
   private readonly parts: FusedPart[] = [];
   /** The surface's outline: this panel, plus the submenus fused into it when this is the root. */
-  protected readonly surfaceShape: ShapeKind = (ctx) => fusedShape(ctx, this.surfaceEl().nativeElement, this.parts);
+  protected readonly surfaceShape: ShapeKind = (ctx) =>
+    fusedShape(ctx, this.surfaceEl().nativeElement, this.parts);
 
   /** Call from the subclass constructor. */
   protected setup(fromTrigger: boolean): void {
@@ -137,7 +147,8 @@ export abstract class RubyMenuPanel {
 
   private trackActiveRow(host: HTMLElement): void {
     // Keep the highlight on a submenu's trigger while the pointer is inside that submenu.
-    const settle = () => this.active.set(host.querySelector<HTMLElement>(`${ITEMS}[aria-expanded="true"]`));
+    const settle = () =>
+      this.active.set(host.querySelector<HTMLElement>(`${ITEMS}[aria-expanded="true"]`));
     const onFocus = (e: FocusEvent) => {
       // Only keyboard focus moves the highlight; ng-primitives also focuses a submenu's first row
       // when the pointer opens it, which would light up a row the pointer isn't on.
@@ -329,7 +340,9 @@ export abstract class RubyMenuPanel {
     this.parts.push(part);
     const shape = this.surface();
     shape.setVars({ [part.progress]: 0 });
-    shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter }).catch((error: unknown) => reportError(error));
+    shape
+      .animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter })
+      .catch((error: unknown) => reportError(error));
     // Draw the first frame now: the submenu's own paint is already off.
     shape.redraw();
     return part;
@@ -347,7 +360,9 @@ export abstract class RubyMenuPanel {
     part.setFolding(away);
     const shape = this.surface();
     if (!away) {
-      shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter }).catch((error: unknown) => reportError(error));
+      shape
+        .animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter })
+        .catch((error: unknown) => reportError(error));
       return;
     }
     const forget = () => {

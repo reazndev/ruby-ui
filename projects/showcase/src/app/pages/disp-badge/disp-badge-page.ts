@@ -10,18 +10,34 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   imports: [LAY_IMPORTS, RubyBadge, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Badge" lede="A raised pill for a count or a status. Counts roll.">
+    <sc-page
+      title="Badge"
+      lede="A raised pill for a count or a status. Counts roll."
+    >
       <sc-section title="Counts">
         @for (t of tones; track t.tone) {
-          <ruby-badge [tone]="t.tone" [count]="8" />
+          <ruby-badge
+            [tone]="t.tone"
+            [count]="8"
+          />
         }
       </sc-section>
 
       <sc-section title="Large counts">
         <ng-container *rubyLazy>
-          <ruby-badge tone="accent" [count]="99" />
-          <ruby-badge tone="accent" [count]="120" />
-          <ruby-badge tone="accent" [count]="120" [max]="999" />
+          <ruby-badge
+            tone="accent"
+            [count]="99"
+          />
+          <ruby-badge
+            tone="accent"
+            [count]="120"
+          />
+          <ruby-badge
+            tone="accent"
+            [count]="120"
+            [max]="999"
+          />
         </ng-container>
       </sc-section>
 
@@ -35,26 +51,52 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section title="On an icon">
         <ng-container *rubyLazy>
-          <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="8" /></span>
-          <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="128" /></span>
+          <span class="bell"
+            ><ruby-icon [icon]="rubyBell" /><ruby-badge
+              class="on-icon"
+              tone="accent"
+              [count]="8"
+          /></span>
+          <span class="bell"
+            ><ruby-icon [icon]="rubyBell" /><ruby-badge
+              class="on-icon"
+              tone="accent"
+              [count]="128"
+          /></span>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ tone: tone(), max: max() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Tone <ruby-select
-            [options]="toneOptions"
-            [value]="tone()"
-            (valueChange)="tone.set($event ?? 'neutral')"
-            aria-label="Tone" /></label>
-          <label class="ctrl">Max <ruby-select
-            [options]="maxOptions"
-            [value]="max()"
-            (valueChange)="max.set($event ?? 99)"
-            aria-label="Max" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ tone: tone(), max: max() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Tone
+            <ruby-select
+              [options]="toneOptions"
+              [value]="tone()"
+              (valueChange)="tone.set($event ?? 'neutral')"
+              aria-label="Tone"
+          /></label>
+          <label class="ctrl"
+            >Max
+            <ruby-select
+              [options]="maxOptions"
+              [value]="max()"
+              (valueChange)="max.set($event ?? 99)"
+              aria-label="Max"
+          /></label>
         </div>
         <ng-container *rubyLazy>
-          <ruby-badge [count]="120" [tone]="tone()" [max]="max()" />
+          <ruby-badge
+            [count]="120"
+            [tone]="tone()"
+            [max]="max()"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -62,8 +104,20 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   styles: [
     LAY_STYLES,
     `
-      .bell { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; font-size: 20px; color: var(--fg-2); }
-      .on-icon { position: absolute; top: -2px; left: 18px; }
+      .bell {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        color: var(--fg-2);
+      }
+      .on-icon {
+        position: absolute;
+        top: -2px;
+        left: 18px;
+      }
     `,
   ],
 })
@@ -79,6 +133,13 @@ export class DispBadgePage {
     { tone: 'info', label: 'Queued' },
     { tone: 'danger', label: 'Failed' },
   ];
-  protected readonly toneOptions = pickOptions<RubyTone>(['neutral', 'accent', 'success', 'warning', 'info', 'danger']);
+  protected readonly toneOptions = pickOptions<RubyTone>([
+    'neutral',
+    'accent',
+    'success',
+    'warning',
+    'info',
+    'danger',
+  ]);
   protected readonly rubyBell = rubyBell;
 }

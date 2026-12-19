@@ -13,7 +13,9 @@ export function fitWidth(width: number, max = 1): void {
   host.style.flex = 'none';
   afterNextRender(() => {
     const box = host.parentElement;
-    if (!box) {return;}
+    if (!box) {
+      return;
+    }
     const observer = new ResizeObserver(() => {
       const cs = getComputedStyle(box);
       const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);

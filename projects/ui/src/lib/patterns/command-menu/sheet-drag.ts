@@ -42,7 +42,12 @@ export class RubySheetDrag {
 
   protected press(down: PointerEvent): void {
     const win = this.host.ownerDocument.defaultView;
-    if (this.endPress || !down.isPrimary || down.button !== 0 || win?.matchMedia(SHEET).matches !== true) {
+    if (
+      this.endPress ||
+      !down.isPrimary ||
+      down.button !== 0 ||
+      win?.matchMedia(SHEET).matches !== true
+    ) {
       return;
     }
     if (requireElement(down.target, Element).closest(NO_DRAG)) {
@@ -78,7 +83,10 @@ export class RubySheetDrag {
       }
       // Above its resting place the sheet resists, never past STRETCH.
       offset = dy >= 0 ? dy : rubberBand(dy, STRETCH);
-      samples = [...samples.filter(([t]) => e.timeStamp - t < SAMPLE_WINDOW), [e.timeStamp, e.clientY]];
+      samples = [
+        ...samples.filter(([t]) => e.timeStamp - t < SAMPLE_WINDOW),
+        [e.timeStamp, e.clientY],
+      ];
       this.sheet().style.transform = `translateY(${offset}px)`;
     };
     const up = (e: PointerEvent) => {
@@ -89,7 +97,10 @@ export class RubySheetDrag {
       if (!dragging) {
         return;
       }
-      if (e.type === 'pointerup' && (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)) {
+      if (
+        e.type === 'pointerup' &&
+        (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)
+      ) {
         this.dismiss();
       } else {
         this.settle();
@@ -114,7 +125,10 @@ export class RubySheetDrag {
 
   /** Slides out from where it was let go. The dialog waits for this transition before it closes. */
   private dismiss(): void {
-    Object.assign(this.sheet().style, { transition: 'transform var(--t-move) var(--ease-out)', transform: 'translateY(100%)' });
+    Object.assign(this.sheet().style, {
+      transition: 'transform var(--t-move) var(--ease-out)',
+      transform: 'translateY(100%)',
+    });
     this.dismissed.emit();
   }
 }

@@ -111,7 +111,11 @@ export class PixelSurface {
     }
     if (options.scroll) {
       const onScroll = (event: Event) => {
-        if (options.scroll?.() === true && (event.target === doc || (event.target instanceof Element && event.target.contains(this.host)))) {
+        if (
+          options.scroll?.() === true &&
+          (event.target === doc ||
+            (event.target instanceof Element && event.target.contains(this.host)))
+        ) {
           this.invalidate();
         }
       };
@@ -274,6 +278,8 @@ export class PixelSurface {
       ['pointerleave', handle('leave')],
     ] as const;
     events.forEach(([name, fn]) => this.host.addEventListener(name, fn, { passive: true }));
-    this.cleanups.push(() => events.forEach(([name, fn]) => this.host.removeEventListener(name, fn)));
+    this.cleanups.push(() =>
+      events.forEach(([name, fn]) => this.host.removeEventListener(name, fn)),
+    );
   }
 }

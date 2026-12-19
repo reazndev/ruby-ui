@@ -18,18 +18,27 @@ export class RubyShapeClip {
     let observer: MutationObserver | null = null;
     afterNextRender(() => {
       const host = media.parentElement?.closest<HTMLElement>('[data-shape]');
-      if (!host) {return;}
+      if (!host) {
+        return;
+      }
       // Watch the host for the engine's SVG (it draws after first render), then only that SVG's
       // fill paths: icons inside the host redraw their own paths every frame of a morph. A kind
       // with several outlines has one fill per outline, added and removed as the count changes.
       let watched: Element | null = null;
       const sync = () => {
         const surface = host.querySelector(':scope > .ruby-shape');
-        const d = [...(surface?.querySelectorAll('.s-fill') ?? [])].map((fill) => fill.getAttribute('d') ?? '').join('');
-        media.style.clipPath = (d !== '') ? `path('${d}')` : '';
+        const d = [...(surface?.querySelectorAll('.s-fill') ?? [])]
+          .map((fill) => fill.getAttribute('d') ?? '')
+          .join('');
+        media.style.clipPath = d !== '' ? `path('${d}')` : '';
         if (surface && surface !== watched) {
           watched = surface;
-          observer!.observe(surface, { subtree: true, childList: true, attributes: true, attributeFilter: ['d'] });
+          observer!.observe(surface, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['d'],
+          });
         }
       };
       observer = new MutationObserver(sync);

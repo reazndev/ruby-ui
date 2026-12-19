@@ -47,7 +47,11 @@ export class HeroPreview {
   selector: 'sc-projects-preview',
   imports: [RubyProjectGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-project-grid heading="Selected work" [projects]="projects" [look]="look()" />`,
+  template: `<ruby-project-grid
+    heading="Selected work"
+    [projects]="projects"
+    [look]="look()"
+  />`,
   styles: ':host { align-self: start; }',
 })
 export class ProjectsPreview {
@@ -56,7 +60,10 @@ export class ProjectsPreview {
 
   constructor() {
     fitWidth(1040, 0.5);
-    previewLoop((['gallery', 'covers', 'index'] as const).map((l) => () => this.look.set(l)), 3000);
+    previewLoop(
+      (['gallery', 'covers', 'index'] as const).map((l) => () => this.look.set(l)),
+      3000,
+    );
   }
 }
 
@@ -66,11 +73,12 @@ export class ProjectsPreview {
   imports: [RubyPricing],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-pricing
-  heading="Pick a plan"
-  lede="Change or cancel any time."
-  [tiers]="tiers"
-  [period]="period()"
-  yearlyNote="−20%" />`,
+    heading="Pick a plan"
+    lede="Change or cancel any time."
+    [tiers]="tiers"
+    [period]="period()"
+    yearlyNote="−20%"
+  />`,
   styles: ':host { align-self: start; }',
 })
 export class PricingPreview {
@@ -89,12 +97,18 @@ export class PricingPreview {
   imports: [RubyCtaBand, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed." [look]="look()">
+    <ruby-cta-band
+      heading="Start building today"
+      lede="Free while you try it. No card needed."
+      [look]="look()"
+    >
       <button
         rubyButton
         [variant]="look() === 'ruby' ? 'secondary' : 'primary'"
         size="lg"
-        [iconEnd]="arrow">Get started</button>
+        [iconEnd]="arrow"
+        >Get started</button
+      >
     </ruby-cta-band>
   `,
   styles: ':host { align-self: center; }',
@@ -105,7 +119,10 @@ export class CtaPreview {
 
   constructor() {
     fitWidth(1040, 0.5);
-    previewLoop((['well', 'ruby'] as const).map((l) => () => this.look.set(l)), 3000);
+    previewLoop(
+      (['well', 'ruby'] as const).map((l) => () => this.look.set(l)),
+      3000,
+    );
   }
 }
 
@@ -115,14 +132,33 @@ export class CtaPreview {
   imports: [RubySiteFooter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-site-footer [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
-      <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+    <ruby-site-footer
+      [columns]="columns"
+      note="© 2026 Ruby Labs"
+      [layout]="layout()"
+    >
+      <span
+        rubyFooterBrand
+        class="brand"
+        ><i></i>Ruby</span
+      >
     </ruby-site-footer>
   `,
   styles: `
-    :host { align-self: start; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; }
-    .brand i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(var(--pri-top), var(--pri-bot)); }
+    :host {
+      align-self: start;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand i {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(var(--pri-top), var(--pri-bot));
+    }
   `,
 })
 export class FooterPreview {
@@ -131,6 +167,9 @@ export class FooterPreview {
 
   constructor() {
     fitWidth(1040, 0.5);
-    previewLoop(layouts((l) => this.layout.set(l), 'aside'), 3000);
+    previewLoop(
+      layouts((l) => this.layout.set(l), 'aside'),
+      3000,
+    );
   }
 }

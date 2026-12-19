@@ -13,34 +13,75 @@ const SERIES = [
   imports: [SC_KIT, RubySparkline],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Sparkline" lede="A trend in a line of text.">
+    <sc-page
+      title="Sparkline"
+      lede="A trend in a line of text."
+    >
       <sc-section title="Soft area">
         <div class="stats">
           @for (s of stats; track s.label) {
             <div class="stat">
               <span class="label">{{ s.label }}</span>
               <span class="value">{{ s.value }}</span>
-              <ruby-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
+              <ruby-sparkline
+                [values]="s.values"
+                [class.down]="s.down"
+                [attr.aria-label]="s.label + ' trend'"
+              />
             </div>
           }
         </div>
       </sc-section>
       <sc-section title="Sizes">
         <ng-container *rubyLazy>
-          <ruby-sparkline class="small" [values]="stats[0].values" aria-label="Tokens trend, small" />
-          <ruby-sparkline class="large" [values]="stats[2].values" aria-label="Sessions trend, large" />
+          <ruby-sparkline
+            class="small"
+            [values]="stats[0].values"
+            aria-label="Tokens trend, small"
+          />
+          <ruby-sparkline
+            class="large"
+            [values]="stats[2].values"
+            aria-label="Sessions trend, large"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .stats { display: grid; gap: 14px; width: 100%; max-width: 300px; }
-    .stat { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; }
-    .label { color: var(--fg-2); font-size: 13px; }
-    .value { color: var(--fg); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    ruby-sparkline.down { color: var(--fg-3); }
-    ruby-sparkline.small { width: 64px; height: 18px; }
-    ruby-sparkline.large { width: 240px; height: 64px; }
+    .stats {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .stat {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 14px;
+    }
+    .label {
+      color: var(--fg-2);
+      font-size: 13px;
+    }
+    .value {
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    ruby-sparkline.down {
+      color: var(--fg-3);
+    }
+    ruby-sparkline.small {
+      width: 64px;
+      height: 18px;
+    }
+    ruby-sparkline.large {
+      width: 240px;
+      height: 64px;
+    }
   `,
 })
 export class DataSparklinePage {

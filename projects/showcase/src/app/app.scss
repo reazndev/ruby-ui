@@ -1,6 +1,9 @@
 $bar-height: 56px;
 
-:host { display: block; min-height: 100dvh; }
+:host {
+  display: block;
+  min-height: 100dvh;
+}
 
 // Wide screens scroll the panel inside a still frame; phones scroll the window under the drawer.
 .shell {
@@ -13,7 +16,9 @@ $bar-height: 56px;
   border-radius: 0;
 }
 :host ::ng-deep .shell {
-  > .ruby-side-frame { min-height: 100dvh; }
+  > .ruby-side-frame {
+    min-height: 100dvh;
+  }
 }
 
 .brand {
@@ -27,9 +32,20 @@ $bar-height: 56px;
   text-decoration: none;
 }
 
-.none { margin: 0; padding: 6px 10px; color: var(--fg-3); font-size: 13px; }
+.none {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--fg-3);
+  font-size: 13px;
+}
 
-.footer { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; font-size: 13px; }
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+}
 
 .side-controls {
   display: flex;
@@ -46,13 +62,22 @@ $bar-height: 56px;
     width: 100%;
     color: var(--fg-2);
     font-weight: 500;
-    &[data-hover] { color: var(--fg); }
+    &[data-hover] {
+      color: var(--fg);
+    }
   }
 }
 
 .side-row,
-.side-links { display: flex; gap: 8px; width: 100%; }
-.side-row .side-field { flex: 1; min-width: 0; }
+.side-links {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.side-row .side-field {
+  flex: 1;
+  min-width: 0;
+}
 
 .side-field {
   position: relative;
@@ -71,17 +96,34 @@ $bar-height: 56px;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
+  transition:
+    color var(--t-hover) var(--ease-out),
+    scale var(--t-move) var(--ease-out);
 
-  ruby-icon { font-size: 16px; }
-  .brand-icon { width: 16px; height: 16px; fill: currentColor; }
-  &[data-hover] { color: var(--fg-2); --s-ring: var(--n1-hover-ring); }
-  &[aria-expanded='true'] { color: var(--fg); }
+  ruby-icon {
+    font-size: 16px;
+  }
+  .brand-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  &[data-hover] {
+    color: var(--fg-2);
+    --s-ring: var(--n1-hover-ring);
+  }
+  &[aria-expanded='true'] {
+    color: var(--fg);
+  }
 }
 
-.main { min-height: 100%; }
+.main {
+  min-height: 100%;
+}
 
-.bar { padding: 0 var(--page-padding); }
+.bar {
+  padding: 0 var(--page-padding);
+}
 
 .bar-inner {
   display: flex;
@@ -92,7 +134,11 @@ $bar-height: 56px;
   margin-inline: auto;
 }
 
-.copy-ai { flex: none; margin-left: auto; min-width: 124px; }
+.copy-ai {
+  flex: none;
+  margin-left: auto;
+  min-width: 124px;
+}
 .variants {
   min-width: 0;
   scroll-padding-inline: 4px;
@@ -100,7 +146,9 @@ $bar-height: 56px;
   scrollbar-width: none;
   padding: 4px;
   margin: -4px;
-  ruby-segmented { min-width: max-content; }
+  ruby-segmented {
+    min-width: max-content;
+  }
 }
 
 // Raised controls inside examples must scroll under the sticky toolbar.
@@ -115,14 +163,31 @@ $bar-height: 56px;
 }
 
 :host(.narrow) {
-  .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
-  .shell { --page-padding: 16px; }
+  .shell {
+    --ruby-panel-pad-x: 0;
+    --ruby-panel-pad-y: 0;
+  }
+  .shell {
+    --page-padding: 16px;
+  }
   // The window scrolls under the bar on phones.
-  .bar { background: var(--page); padding-top: env(safe-area-inset-top); }
-  .bar-inner { gap: 6px; }
-  .bar .brand { margin-right: auto; padding-right: 6px; }
-  .content { padding-block: 8px 64px; }
-  .variants { margin-bottom: 24px; }
+  .bar {
+    background: var(--page);
+    padding-top: env(safe-area-inset-top);
+  }
+  .bar-inner {
+    gap: 6px;
+  }
+  .bar .brand {
+    margin-right: auto;
+    padding-right: 6px;
+  }
+  .content {
+    padding-block: 8px 64px;
+  }
+  .variants {
+    margin-bottom: 24px;
+  }
 }
 
 // Skip link: invisible until focused, then shown in the top-left corner.
@@ -143,10 +208,20 @@ $bar-height: 56px;
     pointer-events: none;
   }
 }
-.content:focus { outline: none; }
+.content:focus {
+  outline: none;
+}
 
 :host(.home) {
-  .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
-  .content { padding: 0; }
-  .bar .filter { flex: 1; min-width: 0; }
+  .shell {
+    --ruby-panel-pad-x: 0;
+    --ruby-panel-pad-y: 0;
+  }
+  .content {
+    padding: 0;
+  }
+  .bar .filter {
+    flex: 1;
+    min-width: 0;
+  }
 }

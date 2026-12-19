@@ -74,16 +74,27 @@ export class RubyChartFrame {
   protected readonly status = computed(() => {
     const state = this.chart.state();
     const empty = this.chart.empty();
-    if (state === 'loading') {return empty ? 'loading' : 'busy';}
-    if (state === 'ready' && empty) {return 'empty';}
+    if (state === 'loading') {
+      return empty ? 'loading' : 'busy';
+    }
+    if (state === 'ready' && empty) {
+      return 'empty';
+    }
     return state;
   });
-  protected readonly message = computed(() => this.status() === 'empty' || this.status() === 'error');
+  protected readonly message = computed(
+    () => this.status() === 'empty' || this.status() === 'error',
+  );
   // Keep the last legend's wrapping and height if a request clears the series.
-  protected readonly legendRows = linkedSignal<readonly ChartLegendItem[], readonly ChartLegendItem[]>({
+  protected readonly legendRows = linkedSignal<
+    readonly ChartLegendItem[],
+    readonly ChartLegendItem[]
+  >({
     source: this.chart.legendItems,
     computation: (items, previous) =>
-      items.length === 0 && this.message() && !this.chart.mini() && this.chart.legend() === 'auto' ? previous?.value ?? items : items,
+      items.length === 0 && this.message() && !this.chart.mini() && this.chart.legend() === 'auto'
+        ? (previous?.value ?? items)
+        : items,
   });
   protected readonly cover = computed(() => this.message() || this.status() === 'loading');
   protected readonly interactive = computed(() => !this.cover());
@@ -103,14 +114,29 @@ export class RubyChartFrame {
   protected readonly tip = computed(() => {
     const a = this.anchor();
     const i = this.chart.active();
-    if (!a || i === null || this.chart.hover === 'none') {return null;}
+    if (!a || i === null || this.chart.hover === 'none') {
+      return null;
+    }
     const { title, rows } = this.chart.tip(i);
     const { w, h } = this.size();
     const measured = this.tipSize();
-    const width = measured?.w ?? 28 + rows.reduce((max, r) => Math.max(max, textWidth(`${r.value} ${r.name}`, 12) + 18), textWidth(title, 12));
+    const width =
+      measured?.w ??
+      28 +
+        rows.reduce(
+          (max, r) => Math.max(max, textWidth(`${r.value} ${r.name}`, 12) + 18),
+          textWidth(title, 12),
+        );
     const height = measured?.h ?? 35 + rows.length * 20;
     if (height + 4 > h || width > w) {
-      return { title, rows, flip: false, nudge: -TIP_GAP - width / 2, x: w / 2, y: -TIP_GAP - height / 2 };
+      return {
+        title,
+        rows,
+        flip: false,
+        nudge: -TIP_GAP - width / 2,
+        x: w / 2,
+        y: -TIP_GAP - height / 2,
+      };
     }
     const right = a[0] + TIP_GAP + width;
     const flip = right > w && a[0] - TIP_GAP - width >= 0;
@@ -122,7 +148,9 @@ export class RubyChartFrame {
 
   protected readonly announcement = computed(() => {
     const i = this.chart.active();
-    if (i === null || !this.focused()) {return '';}
+    if (i === null || !this.focused()) {
+      return '';
+    }
     const { title, rows } = this.chart.tip(i);
     return `${title}: ${rows.map((r) => `${r.name} ${r.value}`).join(', ')}`;
   });
@@ -133,7 +161,9 @@ export class RubyChartFrame {
     return { x: 8, y: 12, w: Math.max(0, w - 16), h: Math.max(0, h - 36) };
   });
   protected readonly rows = computed(() => {
-    if (this.chart.mini() || !this.chart.grid) {return [];}
+    if (this.chart.mini() || !this.chart.grid) {
+      return [];
+    }
     const g = this.empty();
     return [0, 1, 2, 3].map((k) => g.y + (g.h * k) / 3);
   });
@@ -151,7 +181,9 @@ export class RubyChartFrame {
       };
       rubySizes.observe(body, resized);
       const smooth = parseFloat(getComputedStyle(body).getPropertyValue('--smooth'));
-      if (Number.isFinite(smooth)) {this.chart.smooth.set(smooth);}
+      if (Number.isFinite(smooth)) {
+        this.chart.smooth.set(smooth);
+      }
       destroy.onDestroy(() => rubySizes.unobserve(body, resized));
 
       if (motion.instant() || typeof IntersectionObserver === 'undefined') {
@@ -160,7 +192,9 @@ export class RubyChartFrame {
       }
       const io = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) {return;}
+          if (!entry.isIntersecting) {
+            return;
+          }
           io.disconnect();
           this.chart.seen.set(true);
         },
@@ -174,7 +208,10 @@ export class RubyChartFrame {
       this.tip();
       const surface = this.tipEl()?.nativeElement.firstElementChild;
       const size = untracked(this.tipSize);
-      if (surface instanceof HTMLElement && (!size || surface.offsetWidth !== size.w || surface.offsetHeight !== size.h)) {
+      if (
+        surface instanceof HTMLElement &&
+        (!size || surface.offsetWidth !== size.w || surface.offsetHeight !== size.h)
+      ) {
         this.tipSize.set({ w: surface.offsetWidth, h: surface.offsetHeight });
       }
     });
@@ -186,7 +223,12 @@ export class RubyChartFrame {
       const el = this.tipEl()?.nativeElement;
       untracked(() => {
         if (t && el && lastX !== null && Math.abs(t.x - lastX) > 12 && !motion.instant()) {
-          motionBlur(el, motion.ms(RUBY_DURATION.move), Math.min(1.2, Math.abs(t.x - lastX) / 40), 'x');
+          motionBlur(
+            el,
+            motion.ms(RUBY_DURATION.move),
+            Math.min(1.2, Math.abs(t.x - lastX) / 40),
+            'x',
+          );
         }
         lastX = t?.x ?? null;
       });
@@ -194,18 +236,24 @@ export class RubyChartFrame {
   }
 
   protected point(e: PointerEvent): void {
-    if (!this.interactive()) {return;}
+    if (!this.interactive()) {
+      return;
+    }
     const r = this.body().nativeElement.getBoundingClientRect();
     this.chart.active.set(this.chart.pick(e.clientX - r.left, e.clientY - r.top));
   }
 
   protected leave(): void {
-    if (!this.focused()) {this.chart.active.set(null);}
+    if (!this.focused()) {
+      this.chart.active.set(null);
+    }
   }
 
   protected focus(): void {
     this.focused.set(true);
-    if (this.chart.active() === null && this.chart.anchors().length > 0) {this.chart.active.set(0);}
+    if (this.chart.active() === null && this.chart.anchors().length > 0) {
+      this.chart.active.set(0);
+    }
   }
 
   protected blur(): void {
@@ -215,7 +263,9 @@ export class RubyChartFrame {
 
   protected key(e: KeyboardEvent): void {
     const n = this.chart.anchors().length;
-    if (n === 0) {return;}
+    if (n === 0) {
+      return;
+    }
     const i = this.chart.active() ?? -1;
     const next: Record<string, number> = {
       ArrowRight: Math.min(n - 1, i + 1),
@@ -229,7 +279,9 @@ export class RubyChartFrame {
       this.chart.active.set(null);
       return;
     }
-    if (!(e.key in next)) {return;}
+    if (!(e.key in next)) {
+      return;
+    }
     e.preventDefault();
     this.chart.active.set(next[e.key]);
   }

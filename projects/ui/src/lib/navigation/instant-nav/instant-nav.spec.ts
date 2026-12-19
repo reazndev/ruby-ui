@@ -32,7 +32,14 @@ describe('instant navigation', () => {
   });
 
   it('leaves navigation to the router if a custom matcher throws', async () => {
-    const nav = setup([{ matcher: () => { throw new Error('invalid'); }, children: [] }]);
+    const nav = setup([
+      {
+        matcher: () => {
+          throw new Error('invalid');
+        },
+        children: [],
+      },
+    ]);
     await expect(nav.prefetch('/bad')).resolves.toBeUndefined();
   });
 

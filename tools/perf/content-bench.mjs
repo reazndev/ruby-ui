@@ -89,7 +89,9 @@ function arm({ root, path, selector, passive }) {
   const entries = [];
   const observers = [];
   for (const type of ['soft-navigation', 'event', 'longtask', 'long-animation-frame']) {
-    if (!PerformanceObserver.supportedEntryTypes.includes(type)) {continue;}
+    if (!PerformanceObserver.supportedEntryTypes.includes(type)) {
+      continue;
+    }
     const observer = new PerformanceObserver((list) => entries.push(...list.getEntries()));
     observer.observe(type === 'event' ? { type, durationThreshold: 16 } : { type });
     observers.push(observer);
@@ -100,29 +102,39 @@ function arm({ root, path, selector, passive }) {
   addEventListener('pointerover', (e) => (hover = e.timeStamp), once);
   const io = new IntersectionObserver((changes) => {
     for (const change of changes) {
-      if (change.target === tracked)
-        {intersection = change.intersectionRatio > 0 ? change.time : null;}
+      if (change.target === tracked) {
+        intersection = change.intersectionRatio > 0 ? change.time : null;
+      }
     }
   });
   function currentTarget() {
     const route = document.querySelector(root);
-    return route && route !== previous && location.pathname === path && route.querySelector(selector);
+    return (
+      route && route !== previous && location.pathname === path && route.querySelector(selector)
+    );
   }
   function active(el) {
     // The decorative chart SVG is aria-hidden. Its accessible host must remain visible.
-    return el && !el.closest('[hidden],[inert],[aria-busy=true],[data-ruby-route-leaving]') &&
-      !(el.closest('ruby-line-chart') ?? el).closest('[aria-hidden=true]');
+    return (
+      el &&
+      !el.closest('[hidden],[inert],[aria-busy=true],[data-ruby-route-leaving]') &&
+      !(el.closest('ruby-line-chart') ?? el).closest('[aria-hidden=true]')
+    );
   }
   function describe(el) {
     const text = el.textContent.trim();
     const cells = el.querySelectorAll('td').length;
     const d = el.getAttribute('d');
-    if (d ? d.length <= 12 : text.length < 2 || (el.matches('tr') && cells < 2)) {return null;}
+    if (d ? d.length <= 12 : text.length < 2 || (el.matches('tr') && cells < 2)) {
+      return null;
+    }
     return { text: text.slice(0, 80), cells, pathLength: d?.length, tag: el.localName };
   }
   function visible(el) {
     return (el.ownerSVGElement ?? el).checkVisibility({
-      opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true,
+      opacityProperty: true,
+      visibilityProperty: true,
+      contentVisibilityAuto: true,
     });
   }
   const ready = new Promise((resolve) => {
@@ -130,7 +142,9 @@ function arm({ root, path, selector, passive }) {
     addEventListener(
       'click',
       (e) => {
-        if (e.target.closest('a')?.pathname !== path) {return resolve('Incorrect click');}
+        if (e.target.closest('a')?.pathname !== path) {
+          return resolve('Incorrect click');
+        }
         click = e.timeStamp;
         if (passive) {
           clearTimeout(timeout);
@@ -143,7 +157,9 @@ function arm({ root, path, selector, passive }) {
             io.disconnect();
             tracked = el;
             intersection = null;
-            if (el) {io.observe(el);}
+            if (el) {
+              io.observe(el);
+            }
           }
           const sample = intersection && active(el) ? describe(el) : null;
           if (sample && visible(el)) {
@@ -154,7 +170,9 @@ function arm({ root, path, selector, passive }) {
               return resolve(null);
             }
             audit = sample;
-          } else {audit = null;}
+          } else {
+            audit = null;
+          }
           requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
@@ -162,42 +180,42 @@ function arm({ root, path, selector, passive }) {
       once,
     );
   });
-function timingSummary() {
-  const event = entries.find(
-    (e) => e.entryType === 'event' && e.name === 'click' && Math.abs(e.startTime - click) < 1,
-  );
-  const soft = entries.find(
-    (e) =>
-      e.entryType === 'soft-navigation' &&
-      new URL(e.name).pathname === path &&
-      e.presentationTime >= click &&
-      (event?.interactionId
-        ? e.interactionId === event.interactionId
-        : Math.abs(e.startTime - click) < 1),
-  );
-  const t0 = hover ?? down;
-  const tasks = entries.filter((e) => e.entryType === 'longtask');
-  const sum = (start, end) =>
-    tasks.reduce(
-      (total, e) =>
-        total +
-        Math.max(0, Math.min(end, e.startTime + e.duration) - Math.max(e.startTime, start)),
-      0,
+  function timingSummary() {
+    const event = entries.find(
+      (e) => e.entryType === 'event' && e.name === 'click' && Math.abs(e.startTime - click) < 1,
     );
-  return {
-    audit,
-    rect: tracked.getBoundingClientRect().toJSON(),
-    epoch: performance.timeOrigin + click,
-    pointerLead: click - down,
-    pointerOverLead: hover == null ? null : click - hover,
-    intersection: passive ? null : intersection - click,
-    frameProxy: passive ? null : proxy - click,
-    softPresentation: soft ? soft.presentationTime - click : null,
-    preClickLongTaskMs: sum(t0, click),
-    postClickLongTaskMs: sum(click, proxy ?? performance.now()),
-    inputDelay: event ? event.processingStart - click : null,
-  };
-}
+    const soft = entries.find(
+      (e) =>
+        e.entryType === 'soft-navigation' &&
+        new URL(e.name).pathname === path &&
+        e.presentationTime >= click &&
+        (event?.interactionId
+          ? e.interactionId === event.interactionId
+          : Math.abs(e.startTime - click) < 1),
+    );
+    const t0 = hover ?? down;
+    const tasks = entries.filter((e) => e.entryType === 'longtask');
+    const sum = (start, end) =>
+      tasks.reduce(
+        (total, e) =>
+          total +
+          Math.max(0, Math.min(end, e.startTime + e.duration) - Math.max(e.startTime, start)),
+        0,
+      );
+    return {
+      audit,
+      rect: tracked.getBoundingClientRect().toJSON(),
+      epoch: performance.timeOrigin + click,
+      pointerLead: click - down,
+      pointerOverLead: hover == null ? null : click - hover,
+      intersection: passive ? null : intersection - click,
+      frameProxy: passive ? null : proxy - click,
+      softPresentation: soft ? soft.presentationTime - click : null,
+      preClickLongTaskMs: sum(t0, click),
+      postClickLongTaskMs: sum(click, proxy ?? performance.now()),
+      inputDelay: event ? event.processingStart - click : null,
+    };
+  }
 
   window.__contentBench = {
     ready,
@@ -208,11 +226,19 @@ function timingSummary() {
       }
       if (passive) {
         tracked = currentTarget();
-        if (!active(tracked)) {throw Error('No active target after passive capture');}
+        if (!active(tracked)) {
+          throw Error('No active target after passive capture');
+        }
         audit = describe(tracked);
-        if (!audit) {throw Error('Empty target after passive capture');}
+        if (!audit) {
+          throw Error('Empty target after passive capture');
+        }
       }
-      if (!tracked.isConnected || tracked !== document.querySelector(root)?.querySelector(selector) || !visible(tracked)) {
+      if (
+        !tracked.isConnected ||
+        tracked !== document.querySelector(root)?.querySelector(selector) ||
+        !visible(tracked)
+      ) {
         throw Error('Target changed or hidden before settlement');
       }
       return timingSummary();
@@ -221,13 +247,19 @@ function timingSummary() {
 }
 
 async function openTarget({ page, cdp, cpu, mode, base, target }) {
-  if (cpu > 1) {await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });}
-  if (mode === 'cold')
-    {await page.addInitScript(() => {
+  if (cpu > 1) {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
+  }
+  if (mode === 'cold') {
+    await page.addInitScript(() => {
       const disable = () => document.documentElement.setAttribute('data-ruby-prefetch', 'off');
-      if (document.documentElement) {disable();}
-      else {document.addEventListener('readystatechange', disable, { once: true });}
-    });}
+      if (document.documentElement) {
+        disable();
+      } else {
+        document.addEventListener('readystatechange', disable, { once: true });
+      }
+    });
+  }
   const neutral = target === 'installation' ? 'table' : 'installation';
   const link = (p) => page.locator(links + '[href="/' + p + '"]').first();
   await page.goto(base + '/' + neutral, { waitUntil: 'domcontentloaded' });
@@ -280,19 +312,29 @@ async function measure({ base, page: target, cpu, mode, id }) {
       await page.waitForTimeout(250);
       await page.mouse.down();
       await page.mouse.up();
-    } else {await control.click();}
+    } else {
+      await control.click();
+    }
     const error = await page.evaluate(() => window.__contentBench.ready);
-    if (error) {throw Error(error);}
+    if (error) {
+      throw Error(error);
+    }
     await page.waitForTimeout(opts.passive ? 2000 * cpu : 500);
-    if (opts.pixels && opts.passive) {await cdp.send('Page.stopScreencast');}
+    if (opts.pixels && opts.passive) {
+      await cdp.send('Page.stopScreencast');
+    }
     const sample = await page.evaluate(() => window.__contentBench.read());
     if (opts.pixels) {
-      if (!opts.passive) {await cdp.send('Page.stopScreencast');}
+      if (!opts.passive) {
+        await cdp.send('Page.stopScreencast');
+      }
       const after = await page.screenshot();
       const match = identify(before, after, sample.rect, frames, sample.epoch);
       sample.pixelMatch = match.time;
       sample.pixelAudit = match.audit;
-      if (match.image) {writeFileSync(join(out, id + '.png'), match.image);}
+      if (match.image) {
+        writeFileSync(join(out, id + '.png'), match.image);
+      }
     }
     return sample;
   } finally {
@@ -314,11 +356,9 @@ function save() {
       softPresentation: metric((s) => s.softPresentation),
       frameProxy: metric((s) => s.frameProxy),
       ...(opts.pixels && {
-            pixelMatch: metric((s) => s.pixelMatch),
-            downToPixel: metric((s) =>
-              s.pixelMatch == null ? null : s.pixelMatch + s.pointerLead,
-            ),
-          }),
+        pixelMatch: metric((s) => s.pixelMatch),
+        downToPixel: metric((s) => (s.pixelMatch == null ? null : s.pixelMatch + s.pointerLead)),
+      }),
     };
   });
   writeFileSync(join(out, 'results.json'), JSON.stringify({ config, rows, samples }, null, 2));
@@ -354,18 +394,21 @@ async function measureRounds(cpu, mode, page) {
           pixel: item.pixelMatch,
         },
       );
-      if (item.error || (opts.pixels ? item.pixelMatch : item.softPresentation) == null)
-        {process.exitCode = 1;}
+      if (item.error || (opts.pixels ? item.pixelMatch : item.softPresentation) == null) {
+        process.exitCode = 1;
+      }
     }
   }
 }
 
 try {
-  for (const cpu of cpus)
-    {for (const mode of modes)
-      {for (const page of pages) {
+  for (const cpu of cpus) {
+    for (const mode of modes) {
+      for (const page of pages) {
         await measureRounds(cpu, mode, page);
-      }}}
+      }
+    }
+  }
 } finally {
   await browser.close();
 }

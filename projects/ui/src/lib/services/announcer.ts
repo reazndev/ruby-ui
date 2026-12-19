@@ -30,7 +30,9 @@ export class RubyAnnouncer {
   announce(message: string, politeness: RubyPoliteness = 'polite'): Promise<void> {
     const key = `${politeness}:${message}`;
     const now = Date.now();
-    if ((message === '') || (key === this.last.key && now - this.last.at < REPEAT_MS)) {return Promise.resolve();}
+    if (message === '' || (key === this.last.key && now - this.last.at < REPEAT_MS)) {
+      return Promise.resolve();
+    }
     this.last = { key, at: now };
     return this.live.announce(message, politeness);
   }

@@ -1,5 +1,13 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject, input, model, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  model,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 import { map } from 'rxjs';
@@ -19,7 +27,15 @@ import type { RubyGalleryItem } from '../expand-gallery/expand-gallery';
  */
 @Component({
   selector: 'ruby-hover-expand-gallery',
-  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RubyHoverZone, RubyInteractive, RubyLayer, RubyShape, RubyShapeClip],
+  imports: [
+    NgpRovingFocusGroup,
+    NgpRovingFocusItem,
+    RubyHoverZone,
+    RubyInteractive,
+    RubyLayer,
+    RubyShape,
+    RubyShapeClip,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'ruby-hover-expand-gallery',
@@ -51,8 +67,16 @@ import type { RubyGalleryItem } from '../expand-gallery/expand-gallery';
           (focus)="tile.matches(':focus-visible') && select(i, true)"
           (click)="select(i, $event.detail === 0)"
         >
-          <span class="media" rubyShapeClip aria-hidden="true">
-            <img [src]="item.src" alt="" draggable="false" />
+          <span
+            class="media"
+            rubyShapeClip
+            aria-hidden="true"
+          >
+            <img
+              [src]="item.src"
+              alt=""
+              draggable="false"
+            />
             <span class="caption">{{ item.label ?? number(i) }}</span>
           </span>
         </button>
@@ -80,7 +104,9 @@ export class RubyHoverExpandGallery {
   );
 
   protected hover(tile: HTMLElement | null): void {
-    if (tile) {this.select(Number(tile.dataset['index']), false);}
+    if (tile) {
+      this.select(Number(tile.dataset['index']), false);
+    }
   }
 
   protected select(index: number, keyboard: boolean): void {

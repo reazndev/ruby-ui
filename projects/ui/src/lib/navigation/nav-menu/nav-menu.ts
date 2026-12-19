@@ -59,7 +59,9 @@ export type RubyNavMenuVariant = 'slide' | 'morph';
 /** A link inside a nav panel; arrow keys move between them. */
 @Directive({
   selector: '[rubyNavLink]',
-  hostDirectives: [{ directive: NgpNavigationMenuLink, inputs: ['ngpNavigationMenuLinkActive: current'] }],
+  hostDirectives: [
+    { directive: NgpNavigationMenuLink, inputs: ['ngpNavigationMenuLinkActive: current'] },
+  ],
   host: { class: 'ruby-nav-link' },
 })
 export class RubyNavLink {}
@@ -103,25 +105,52 @@ export class RubyNavScope {
   encapsulation: ViewEncapsulation.None,
   styleUrl: './nav-menu.scss',
   providers: [provideNavigationMenuConfig({ showDelay: 90, hideDelay: 220 })],
-  hostDirectives: [{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value', 'ngpNavigationMenuShowDelay: showDelay', 'ngpNavigationMenuHideDelay: hideDelay'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }],
+  hostDirectives: [
+    {
+      directive: NgpNavigationMenu,
+      inputs: [
+        'ngpNavigationMenuValue: value',
+        'ngpNavigationMenuShowDelay: showDelay',
+        'ngpNavigationMenuHideDelay: hideDelay',
+      ],
+      outputs: ['ngpNavigationMenuValueChange: valueChange'],
+    },
+  ],
   template: `
     <div
       #list
       class="ruby-nav-list"
       ngpNavigationMenuList
-      [attr.aria-label]="label">
-      <span class="ruby-nav-hover" [rubyIndicator]="hot()"></span>
-      <span #join class="ruby-nav-join" [rubyIndicator]="joinTo()"></span>
+      [attr.aria-label]="label"
+    >
+      <span
+        class="ruby-nav-hover"
+        [rubyIndicator]="hot()"
+      ></span>
+      <span
+        #join
+        class="ruby-nav-join"
+        [rubyIndicator]="joinTo()"
+      ></span>
       @for (item of items(); track item.key()) {
-        <div class="ruby-nav-entry" ngpNavigationMenuItem [ngpNavigationMenuItemValue]="item.key()">
+        <div
+          class="ruby-nav-entry"
+          ngpNavigationMenuItem
+          [ngpNavigationMenuItemValue]="item.key()"
+        >
           @if (item.content()) {
             <button
               class="ruby-nav-trigger"
               [ngpNavigationMenuTrigger]="undefined"
               [ngpNavigationMenuTriggerDisabled]="item.disabled()"
               [disabled]="item.disabled()"
-              [rubyNavScope]="item">
-              {{ item.label() }}<ruby-icon class="ruby-nav-chevron" [icon]="chevron" />
+              [rubyNavScope]="item"
+            >
+              {{ item.label()
+              }}<ruby-icon
+                class="ruby-nav-chevron"
+                [icon]="chevron"
+              />
             </button>
           } @else {
             <a
@@ -130,7 +159,9 @@ export class RubyNavScope {
               [ngpNavigationMenuLinkActive]="item.current()"
               [attr.aria-disabled]="item.disabled() ? 'true' : null"
               [attr.data-disabled]="item.disabled() ? '' : null"
-              [attr.href]="item.disabled() ? null : item.href()">{{ item.label() }}</a>
+              [attr.href]="item.disabled() ? null : item.href()"
+              >{{ item.label() }}</a
+            >
           }
         </div>
       }
@@ -139,27 +170,45 @@ export class RubyNavScope {
       #viewport
       class="ruby-nav-viewport"
       [attr.data-open]="open() ? '' : null"
-      [attr.data-variant]="variant()">
+      [attr.data-variant]="variant()"
+    >
       <div
         #surface
         class="ruby-nav-surface"
         [rubyShape]="kind()"
-        [rubyShapeTarget]="morph() ? join : null">
-        <div #clip class="ruby-nav-clip">
-          <div #body class="ruby-nav-body">
+        [rubyShapeTarget]="morph() ? join : null"
+      >
+        <div
+          #clip
+          class="ruby-nav-clip"
+        >
+          <div
+            #body
+            class="ruby-nav-body"
+          >
             @if (shownScope(); as scope) {
-              <ng-container *ngTemplateOutlet="panel; context: { $implicit: scope.item() }; injector: scope.injector" />
+              <ng-container
+                *ngTemplateOutlet="
+                  panel;
+                  context: { $implicit: scope.item() };
+                  injector: scope.injector
+                "
+              />
             }
           </div>
         </div>
       </div>
     </div>
-    <ng-template #panel let-item>
+    <ng-template
+      #panel
+      let-item
+    >
       <div
         class="ruby-nav-content"
         ngpNavigationMenuContent
         [rubyNavScope]="item"
-        #content="rubyNavScope">
+        #content="rubyNavScope"
+      >
         <ng-container *ngTemplateOutlet="item.content().template; injector: content.injector" />
       </div>
     </ng-template>
@@ -185,7 +234,10 @@ export class RubyNavMenu {
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly shape = viewChild.required(RubyShape);
   private readonly join = viewChild.required<ElementRef<HTMLElement>>('join');
-  private readonly follow = shapeFollower(this.shape, () => [this.viewport().nativeElement, this.join().nativeElement]);
+  private readonly follow = shapeFollower(this.shape, () => [
+    this.viewport().nativeElement,
+    this.join().nativeElement,
+  ]);
 
   protected readonly hot = signal<HTMLElement | null>(null);
   /** The item whose panel is shown; kept while the panel closes so it can animate out. */
@@ -193,9 +245,15 @@ export class RubyNavMenu {
   protected readonly open = computed(() => this.state().activeItem() !== null);
   protected readonly morph = computed(() => this.variant() === 'morph');
   protected readonly kind = computed<ShapeKind>(() => (this.morph() ? tabsShape : rectShape));
-  private readonly triggers = computed(() => this.scopes().filter((s) => s.el.matches('.ruby-nav-trigger')));
-  protected readonly shownScope = computed(() => this.triggers().find((s) => s.item()?.key() === this.shown()) ?? null);
-  protected readonly joinTo = computed(() => (this.open() ? (this.shownScope()?.el ?? null) : null));
+  private readonly triggers = computed(() =>
+    this.scopes().filter((s) => s.el.matches('.ruby-nav-trigger')),
+  );
+  protected readonly shownScope = computed(
+    () => this.triggers().find((s) => s.item()?.key() === this.shown()) ?? null,
+  );
+  protected readonly joinTo = computed(() =>
+    this.open() ? (this.shownScope()?.el ?? null) : null,
+  );
 
   constructor() {
     loadEffectStyles();
@@ -212,7 +270,9 @@ export class RubyNavMenu {
       ),
     );
     afterNextRender(() => {
-      const zone = hoverZone(this.list().nativeElement, '.ruby-nav-trigger', (item) => this.hot.set(item));
+      const zone = hoverZone(this.list().nativeElement, '.ruby-nav-trigger', (item) =>
+        this.hot.set(item),
+      );
       const links = hoverZone(this.body().nativeElement, '.ruby-nav-link');
       // The bar resized (window, container): place the panel again, a frame later.
       const relayout: RubyMeasure = () => this.layout(this.open());
@@ -233,18 +293,26 @@ export class RubyNavMenu {
     // The shared viewport replaces ng-primitives' per-trigger overlay, so Escape and outside clicks
     // close the active item here regardless of which trigger holds focus.
     effect((onCleanup) => {
-      if (!this.open()) {return;}
+      if (!this.open()) {
+        return;
+      }
       const doc = this.host.ownerDocument;
       const onKey = (e: KeyboardEvent) => {
-        if (e.key !== 'Escape') {return;}
+        if (e.key !== 'Escape') {
+          return;
+        }
         e.preventDefault();
         const trigger = untracked(this.shownScope)?.el;
         const focusInside = this.host.contains(doc.activeElement);
         this.state().setActiveItem(null);
-        if (focusInside) {trigger?.focus();}
+        if (focusInside) {
+          trigger?.focus();
+        }
       };
       const onDown = (e: PointerEvent) => {
-        if (!this.host.contains(relatedNode(e.target))) {this.state().setActiveItem(null);}
+        if (!this.host.contains(relatedNode(e.target))) {
+          this.state().setActiveItem(null);
+        }
       };
       doc.addEventListener('keydown', onKey);
       doc.addEventListener('pointerdown', onDown);
@@ -257,7 +325,9 @@ export class RubyNavMenu {
 
   /** Runs when the open item changes, before the DOM updates. */
   private change(next: string | null): void {
-    if (next === null) {return;}
+    if (next === null) {
+      return;
+    }
     const prev = this.shown();
     const vp = this.viewport().nativeElement;
     // A panel still fading out counts as open, so reopening it turns the fade around instead of
@@ -274,8 +344,16 @@ export class RubyNavMenu {
           this.layout(swap);
           if (snap) {
             const duration = this.motion.ms(RUBY_DURATION.move);
-            playSwap(this.clip().nativeElement, this.body().nativeElement, snap, { dir, axis: 'x', distance: '40px', duration, easing: RUBY_EASE.io });
-          } else if (!wasOpen) {this.enter();}
+            playSwap(this.clip().nativeElement, this.body().nativeElement, snap, {
+              dir,
+              axis: 'x',
+              distance: '40px',
+              duration,
+              easing: RUBY_EASE.io,
+            });
+          } else if (!wasOpen) {
+            this.enter();
+          }
         },
       },
       { injector: this.injector },
@@ -285,7 +363,9 @@ export class RubyNavMenu {
   /** Places and sizes the panel under the open trigger; `animate` false snaps it. */
   private layout(animate: boolean): void {
     const trigger = this.shownScope()?.el;
-    if (!trigger) {return;}
+    if (!trigger) {
+      return;
+    }
     const vp = this.viewport().nativeElement;
     const body = this.body().nativeElement;
     const host = this.host.getBoundingClientRect();
@@ -298,12 +378,17 @@ export class RubyNavMenu {
     let x = t.left + t.width / 2 - w / 2;
     if (this.morph()) {
       // Keep room for the concave joins on both sides of the trigger.
-      const reach = nonZeroOr(parseFloat(getComputedStyle(vp).getPropertyValue('--nav-join')) + 6, 20);
+      const reach = nonZeroOr(
+        parseFloat(getComputedStyle(vp).getPropertyValue('--nav-join')) + 6,
+        20,
+      );
       x = Math.min(Math.max(x, t.right + reach - w), t.left - reach);
     }
     x = Math.min(Math.max(x, margin), page - margin - w) - host.left;
     vp.toggleAttribute('data-still', !animate || this.motion.instant());
-    Object.entries({ '--x': x, '--w': w, '--h': h, '--band': band }).forEach(([k, v]) => vp.style.setProperty(k, `${v}px`));
+    Object.entries({ '--x': x, '--w': w, '--h': h, '--band': band }).forEach(([k, v]) =>
+      vp.style.setProperty(k, `${v}px`),
+    );
     if (vp.hasAttribute('data-still')) {
       void vp.offsetWidth;
       vp.removeAttribute('data-still');
@@ -320,7 +405,9 @@ export class RubyNavMenu {
     join.setAttribute('data-still', '');
     void join.offsetWidth;
     join.removeAttribute('data-still');
-    if (!trigger || this.motion.instant()) {return;}
+    if (!trigger || this.motion.instant()) {
+      return;
+    }
     originFrom(trigger, surface);
     surface.animate(
       [
@@ -330,7 +417,12 @@ export class RubyNavMenu {
       { duration: this.motion.ms(RUBY_DURATION.enter), easing: this.motion.spring },
     );
   }
-
 }
 
-export const RubyNavMenuImports = [RubyNavMenu, RubyNavItem, RubyNavContent, RubyNavLink, RubyNavScope] as const;
+export const RubyNavMenuImports = [
+  RubyNavMenu,
+  RubyNavItem,
+  RubyNavContent,
+  RubyNavLink,
+  RubyNavScope,
+] as const;

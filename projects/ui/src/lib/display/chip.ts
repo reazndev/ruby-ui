@@ -1,4 +1,13 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, inject, input, output, ViewEncapsulation } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  output,
+  ViewEncapsulation,
+} from '@angular/core';
 
 import { RUBY_TONE_STYLES, type RubyTone } from './badge';
 import { RUBY_EASE } from '../foundations/motion/easing';
@@ -19,8 +28,16 @@ const CLIPPED_EDGE = 'linear-gradient(to right, black calc(100% - 6px), transpar
  * Eases a chip from its old width to the width of its new content, so the chips after it slide
  * along instead of jumping. The cut edge fades while the content is wider than the chip.
  */
-export function resizeChip(chip: HTMLElement, from: number, to: number, duration: number): Animation {
-  return chip.animate({ width: [`${from}px`, `${to}px`], maskImage: [CLIPPED_EDGE, CLIPPED_EDGE] }, { duration, easing: RUBY_EASE.io });
+export function resizeChip(
+  chip: HTMLElement,
+  from: number,
+  to: number,
+  duration: number,
+): Animation {
+  return chip.animate(
+    { width: [`${from}px`, `${to}px`], maskImage: [CLIPPED_EDGE, CLIPPED_EDGE] },
+    { duration, easing: RUBY_EASE.io },
+  );
 }
 
 /**
@@ -86,7 +103,8 @@ export type RubyChipVariant = 'sunken' | 'tint';
         type="button"
         class="ruby-chip-x ruby-touch"
         [attr.aria-label]="removeLabel()"
-        (click)="remove()">
+        (click)="remove()"
+      >
         <ruby-icon [icon]="x" />
       </button>
     }
@@ -117,9 +135,15 @@ export type RubyChipVariant = 'sunken' | 'tint';
         white-space: nowrap;
         vertical-align: middle;
       }
-      .ruby-chip[data-removable] { padding-right: 4px; }
-      .ruby-chip:has(> [rubyLead]) { padding-left: 4px; }
-      .ruby-chip[data-variant='sunken'] { color: var(--fg-2); }
+      .ruby-chip[data-removable] {
+        padding-right: 4px;
+      }
+      .ruby-chip:has(> [rubyLead]) {
+        padding-left: 4px;
+      }
+      .ruby-chip[data-variant='sunken'] {
+        color: var(--fg-2);
+      }
       .ruby-chip[data-variant='tint'] {
         --s-top: var(--t-bg);
         --s-bot: var(--t-bg);
@@ -134,7 +158,9 @@ export type RubyChipVariant = 'sunken' | 'tint';
         border-radius: 50%;
         font-size: 14px;
       }
-      .ruby-chip-label { min-width: 0; }
+      .ruby-chip-label {
+        min-width: 0;
+      }
       .ruby-chip-x {
         position: relative;
         display: inline-grid;
@@ -154,11 +180,26 @@ export type RubyChipVariant = 'sunken' | 'tint';
           background-color var(--t-hover) var(--ease-out);
       }
       /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
-      .ruby-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
-      @media (hover: hover) and (pointer: fine) {
-        .ruby-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+      .ruby-chip-x::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 24px;
+        height: 24px;
+        translate: -50% -50%;
       }
-      .ruby-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+      @media (hover: hover) and (pointer: fine) {
+        .ruby-chip-x:hover {
+          opacity: 1;
+          background-color: var(--hover-fill);
+        }
+      }
+      .ruby-chip-x:focus-visible {
+        opacity: 1;
+        outline: var(--focus-width) solid var(--focus);
+        outline-offset: var(--focus-offset);
+      }
     `,
   ],
   encapsulation: ViewEncapsulation.None,
@@ -211,7 +252,10 @@ export class RubyChip {
 
   /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */
   private focusNeighbour(): void {
-    const sibling = (el: Element | null, step: (e: Element) => Element | null): HTMLElement | null => {
+    const sibling = (
+      el: Element | null,
+      step: (e: Element) => Element | null,
+    ): HTMLElement | null => {
       for (let e = el && step(el); e; e = step(e)) {
         const x = e.matches('.ruby-chip') ? e.querySelector<HTMLElement>('.ruby-chip-x') : null;
         if (x) {
@@ -220,6 +264,9 @@ export class RubyChip {
       }
       return null;
     };
-    (sibling(this.host, (e) => e.nextElementSibling) ?? sibling(this.host, (e) => e.previousElementSibling))?.focus();
+    (
+      sibling(this.host, (e) => e.nextElementSibling) ??
+      sibling(this.host, (e) => e.previousElementSibling)
+    )?.focus();
   }
 }

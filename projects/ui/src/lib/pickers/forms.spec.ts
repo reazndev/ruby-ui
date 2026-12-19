@@ -93,7 +93,10 @@ describe('Picker input behavior', () => {
     fixture.componentRef.setInput('id', 'owner');
     fixture.componentRef.setInput('value', { id: 2 });
     fixture.componentRef.setInput('options', [{ label: 'Ada', value: { id: 2 } }]);
-    fixture.componentRef.setInput('compareWith', (a?: { id: number }, b?: { id: number }) => a?.id === b?.id);
+    fixture.componentRef.setInput(
+      'compareWith',
+      (a?: { id: number }, b?: { id: number }) => a?.id === b?.id,
+    );
     fixture.componentRef.setInput('filter', false);
     fixture.detectChanges();
     const input = fixtureHost(fixture).querySelector<HTMLInputElement>('#owner')!;
@@ -133,11 +136,26 @@ function reactiveForms() {
     imports: [ReactiveFormsModule, RubySelect, RubyCombobox, RubyMultiSelect, RubyTagInput],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <ruby-select [options]="statuses" [formControl]="status" aria-label="Status" />
-        <ruby-combobox [options]="statuses" [formControl]="owner" aria-label="Owner" />
-        <ruby-multi-select [options]="statuses" [formControl]="labels" aria-label="Labels" />
-        <ruby-tag-input [formControl]="tags" aria-label="Tags" />
-      `,
+      <ruby-select
+        [options]="statuses"
+        [formControl]="status"
+        aria-label="Status"
+      />
+      <ruby-combobox
+        [options]="statuses"
+        [formControl]="owner"
+        aria-label="Owner"
+      />
+      <ruby-multi-select
+        [options]="statuses"
+        [formControl]="labels"
+        aria-label="Labels"
+      />
+      <ruby-tag-input
+        [formControl]="tags"
+        aria-label="Tags"
+      />
+    `,
   })
   class Host {
     readonly statuses = STATUSES;
@@ -151,7 +169,10 @@ function reactiveForms() {
     const { host } = render(Host);
     expect(text(host.querySelector('ruby-select .ruby-select-value'))).toBe('In progress');
     expect(host.querySelector<HTMLInputElement>('ruby-combobox input')!.value).toBe('Done');
-    expect([...host.querySelectorAll('ruby-multi-select ruby-chip')].map(text)).toEqual(['Todo', 'Done']);
+    expect([...host.querySelectorAll('ruby-multi-select ruby-chip')].map(text)).toEqual([
+      'Todo',
+      'Done',
+    ]);
     expect([...host.querySelectorAll('ruby-tag-input ruby-chip')].map(text)).toEqual(['design']);
   });
 
@@ -167,7 +188,9 @@ function reactiveForms() {
   it('reports a user pick to the form', () => {
     const { fixture, host, cmp } = render(Host);
     // Type-ahead on a closed select picks the match, like a native select.
-    host.querySelector('ruby-select')!.dispatchEvent(new KeyboardEvent('keydown', { key: 't', bubbles: true }));
+    host
+      .querySelector('ruby-select')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 't', bubbles: true }));
     fixture.detectChanges();
     expect(cmp.status.value).toBe('todo');
     expect(cmp.status.dirty).toBe(true);
@@ -175,14 +198,18 @@ function reactiveForms() {
 
   it('reports a removed chip to the form', () => {
     const { fixture, host, cmp } = render(Host);
-    host.querySelector('ruby-multi-select input')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
+    host
+      .querySelector('ruby-multi-select input')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
     fixture.detectChanges();
     expect(cmp.labels.value).toEqual(['todo']);
   });
 
   it('marks the control touched when focus leaves it', () => {
     const { host, cmp } = render(Host);
-    host.querySelector('ruby-combobox')!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    host
+      .querySelector('ruby-combobox')!
+      .dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
     expect(cmp.owner.touched).toBe(true);
   });
 
@@ -201,10 +228,14 @@ function editingBeforeBlur() {
     imports: [ReactiveFormsModule, RubyNumberField, RubyDatePicker, RubyTimeField],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <ruby-number-field [formControl]="days" />
-        <ruby-date-picker look="segments" aria-label="Start date" [formControl]="date" />
-        <ruby-time-field [formControl]="time" />
-      `,
+      <ruby-number-field [formControl]="days" />
+      <ruby-date-picker
+        look="segments"
+        aria-label="Start date"
+        [formControl]="date"
+      />
+      <ruby-time-field [formControl]="time" />
+    `,
   })
   class Editor {
     readonly days = new FormControl(7);
@@ -214,7 +245,8 @@ function editingBeforeBlur() {
 
   function edit() {
     const { host, fixture, cmp } = render(Editor);
-    const segment = (name: string) => host.querySelector<HTMLElement>(`[role="spinbutton"][aria-label="${name}"]`)!;
+    const segment = (name: string) =>
+      host.querySelector<HTMLElement>(`[role="spinbutton"][aria-label="${name}"]`)!;
     const press = (el: HTMLElement, key: string) => {
       el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
       fixture.detectChanges();
@@ -273,9 +305,17 @@ function signalForms() {
     imports: [FormField, RubySelect, RubyMultiSelect],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <ruby-select [options]="statuses" [formField]="issue.status" aria-label="Status" />
-        <ruby-multi-select [options]="statuses" [formField]="issue.labels" aria-label="Labels" />
-      `,
+      <ruby-select
+        [options]="statuses"
+        [formField]="issue.status"
+        aria-label="Status"
+      />
+      <ruby-multi-select
+        [options]="statuses"
+        [formField]="issue.labels"
+        aria-label="Labels"
+      />
+    `,
   })
   class Host {
     readonly statuses = STATUSES;
@@ -286,9 +326,13 @@ function signalForms() {
   it('binds the value both ways', () => {
     const { fixture, host, cmp } = render(Host);
     expect(text(host.querySelector('ruby-select .ruby-select-value'))).toBe('Todo');
-    expect([...host.querySelectorAll('ruby-multi-select ruby-chip')].map(text)).toEqual(['In progress']);
+    expect([...host.querySelectorAll('ruby-multi-select ruby-chip')].map(text)).toEqual([
+      'In progress',
+    ]);
 
-    host.querySelector('ruby-select')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'i', bubbles: true }));
+    host
+      .querySelector('ruby-select')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'i', bubbles: true }));
     fixture.detectChanges();
     expect(cmp.model().status).toBe('doing');
 

@@ -43,7 +43,11 @@ const STAGGER_STRETCH = 1.25;
 @Component({
   selector: 'ruby-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<svg #svg viewBox="0 0 24 24" focusable="false"></svg>`,
+  template: `<svg
+    #svg
+    viewBox="0 0 24 24"
+    focusable="false"
+  ></svg>`,
   styles: `
     :host {
       display: inline-block;
@@ -95,7 +99,9 @@ export class RubyIcon {
 
   private readonly iconSet = inject(RubyIconSet);
   /** The drawing on its way to the screen; `data-source` on the host names where it is from. */
-  protected readonly drawing = computed(() => iconDrawing(this.icon(), this.set() ?? this.iconSet.set()));
+  protected readonly drawing = computed(() =>
+    iconDrawing(this.icon(), this.set() ?? this.iconSet.set()),
+  );
 
   private readonly motion = inject(RubyMotion);
   /** The server has no animation frames: icons render at rest there. */
@@ -134,7 +140,10 @@ export class RubyIcon {
     const style = this.morph();
     // Hints name strokes of the Lucide drawings, so they apply only between those.
     const from = this.resting;
-    const hint = from?.drawing.source === 'lucide' && drawing.source === 'lucide' ? hintFor(from.icon.name, icon.name) : undefined;
+    const hint =
+      from?.drawing.source === 'lucide' && drawing.source === 'lucide'
+        ? hintFor(from.icon.name, icon.name)
+        : undefined;
     const morph = planMorph(this.current, target, style, hint);
     const ease = style === 'ease' ? easeIo : easeOut;
     const length = style === 'stagger' ? duration * STAGGER_STRETCH : duration;

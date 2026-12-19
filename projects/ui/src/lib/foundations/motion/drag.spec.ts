@@ -16,14 +16,30 @@ describe('Drag helpers', () => {
   it('reads the speed from the first and last sample', () => {
     expect(dragVelocity([])).toBe(0);
     expect(dragVelocity([[0, 0]])).toBe(0);
-    expect(dragVelocity([[0, 10], [40, 30], [80, 50]])).toBe(0.5);
-    expect(dragVelocity([[0, 50], [50, 0]])).toBe(-1);
+    expect(
+      dragVelocity([
+        [0, 10],
+        [40, 30],
+        [80, 50],
+      ]),
+    ).toBe(0.5);
+    expect(
+      dragVelocity([
+        [0, 50],
+        [50, 0],
+      ]),
+    ).toBe(-1);
   });
 
   it('lands at once at Instant', () => {
     const seen: number[] = [];
     let done = false;
-    tween(0, easeOut, (p) => seen.push(p), () => (done = true));
+    tween(
+      0,
+      easeOut,
+      (p) => seen.push(p),
+      () => (done = true),
+    );
     expect(seen).toEqual([1]);
     expect(done).toBe(true);
   });

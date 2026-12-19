@@ -68,7 +68,11 @@ function uniformRect({ points, radii }: ShapeGeometry): boolean {
   );
 }
 
-export function drawingKey(outlines: readonly ShapeGeometry[], smooth: number, ringOffset: number): string {
+export function drawingKey(
+  outlines: readonly ShapeGeometry[],
+  smooth: number,
+  ringOffset: number,
+): string {
   if (outlines.length !== 1 || !uniformRect(outlines[0])) {
     return `${smooth} ${ringOffset} ${outlines.map(outlineKey).join(' | ')}`;
   }

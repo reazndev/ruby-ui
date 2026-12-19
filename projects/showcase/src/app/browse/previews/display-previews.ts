@@ -1,6 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
-import { RubyAccordion, RubyAccordionItem, RubyAvatarGroup, RubyProgress } from '@reazndev/ruby-ui/display';
+import {
+  RubyAccordion,
+  RubyAccordionItem,
+  RubyAvatarGroup,
+  RubyProgress,
+} from '@reazndev/ruby-ui/display';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
 import { RubyCard, RubyCardAction } from '@reazndev/ruby-ui/layout';
@@ -17,22 +22,43 @@ import { TEAM } from '@showcase/pages/demo-people';
     <ruby-tabs [(value)]="tab">
       <ruby-tab-list aria-label="Files">
         @for (t of tabs; track t.name) {
-          <button rubyTab [value]="t.name">{{ t.name }}</button>
+          <button
+            rubyTab
+            [value]="t.name"
+            >{{ t.name }}</button
+          >
         }
       </ruby-tab-list>
       @for (t of tabs; track t.name) {
-        <div rubyTabPanel [value]="t.name">
+        <div
+          rubyTabPanel
+          [value]="t.name"
+        >
           @for (line of t.lines; track $index) {
-            <span class="line" [style.width.%]="line"></span>
+            <span
+              class="line"
+              [style.width.%]="line"
+            ></span>
           }
         </div>
       }
     </ruby-tabs>
   `,
   styles: `
-    :host { width: min(100%, 280px); }
-    [rubyTabPanel] { display: grid; gap: 8px; padding: 14px; }
-    .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.35; }
+    :host {
+      width: min(100%, 280px);
+    }
+    [rubyTabPanel] {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+    }
+    .line {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--fg-3);
+      opacity: 0.35;
+    }
   `,
 })
 export class JoinedTabsPreview {
@@ -56,7 +82,11 @@ export class JoinedTabsPreview {
   template: `
     <ruby-accordion [value]="open()">
       @for (item of items; track item.id) {
-        <ruby-accordion-item [value]="item.id" [title]="item.title">{{ item.body }}</ruby-accordion-item>
+        <ruby-accordion-item
+          [value]="item.id"
+          [title]="item.title"
+          >{{ item.body }}</ruby-accordion-item
+        >
       }
     </ruby-accordion>
   `,
@@ -81,7 +111,11 @@ export class AccordionPreview {
   imports: [RubyAvatarGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-avatar-group [people]="people.slice(0, count())" [total]="count() + 4" [size]="44" />
+    <ruby-avatar-group
+      [people]="people.slice(0, count())"
+      [total]="count() + 4"
+      [size]="44"
+    />
   `,
 })
 export class AvatarPreview {
@@ -99,15 +133,20 @@ export class AvatarPreview {
   imports: [RubyProgress],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-progress [value]="value()" aria-label="Upload" />
+    <ruby-progress
+      [value]="value()"
+      aria-label="Upload"
+    />
     <ruby-progress
       variant="ring"
       [value]="value()"
       [size]="56"
       showValue
-      aria-label="Upload" />
+      aria-label="Upload"
+    />
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 18px; width: min(100%, 240px); } ruby-progress:first-child { width: 100%; }',
+  styles:
+    ':host { display: grid; justify-items: center; gap: 18px; width: min(100%, 240px); } ruby-progress:first-child { width: 100%; }',
 })
 export class ProgressPreview {
   protected readonly value = signal(12);
@@ -123,7 +162,8 @@ export class ProgressPreview {
   imports: [RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-sliding-number [value]="value()" />`,
-  styles: ':host { font-size: 44px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }',
+  styles:
+    ':host { font-size: 44px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }',
 })
 export class SlidingNumberPreview {
   protected readonly value = signal(1284);
@@ -141,7 +181,10 @@ export class SlidingNumberPreview {
   template: `
     <ruby-card>
       <div rubyCardHeader>Credits</div>
-      <ruby-sliding-number class="num" [value]="credits()" />
+      <ruby-sliding-number
+        class="num"
+        [value]="credits()"
+      />
       <button
         rubyCardAction
         rubyIconButton
@@ -150,10 +193,12 @@ export class SlidingNumberPreview {
         size="lg"
         [icon]="plus"
         aria-label="Add credits"
-        (click)="credits.update(addCredits)"></button>
+        (click)="credits.update(addCredits)"
+      ></button>
     </ruby-card>
   `,
-  styles: ':host { width: min(100%, 220px); } .num { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }',
+  styles:
+    ':host { width: min(100%, 220px); } .num { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }',
 })
 export class NotchCardPreview {
   protected readonly plus = rubyPlus;

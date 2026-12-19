@@ -13,7 +13,12 @@ import {
   viewChildren,
   ViewEncapsulation,
 } from '@angular/core';
-import { injectListboxState, NgpListbox, ngpListboxOption, provideListboxOptionState } from 'ng-primitives/listbox';
+import {
+  injectListboxState,
+  NgpListbox,
+  ngpListboxOption,
+  provideListboxOptionState,
+} from 'ng-primitives/listbox';
 
 import { type RubyPickOption } from './option';
 import { RubyOptionList } from './option-list';
@@ -40,10 +45,17 @@ import { RubyIcon } from '../icons/icon';
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
-  host: { class: 'ruby-option ruby-listbox-row', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
+  host: {
+    class: 'ruby-option ruby-listbox-row',
+    '[attr.aria-selected]': 'state.selected() ? "true" : "false"',
+  },
   template: `
     <ng-content select="[rubyOptionLead]" />
-    <span #label class="ruby-option-label"><ng-content /></span>
+    <span
+      #label
+      class="ruby-option-label"
+      ><ng-content
+    /></span>
     <ng-content select="[rubyMeta]" />
   `,
 })
@@ -113,11 +125,19 @@ export type RubyListboxLook = 'thumb' | 'pill';
       [quiet]="!state().isFocused()"
       [active]="state().activeDescendantManager.id()"
       [rest]="rest()"
-      (activate)="activate($event)">
+      (activate)="activate($event)"
+    >
       @for (o of options(); track o.value) {
-        <div rubyOption [value]="o.value" [disabled]="!!o.disabled">
+        <div
+          rubyOption
+          [value]="o.value"
+          [disabled]="!!o.disabled"
+        >
           @if (o.icon; as icon) {
-            <ruby-icon rubyOptionLead [icon]="icon" />
+            <ruby-icon
+              rubyOptionLead
+              [icon]="icon"
+            />
           }
           {{ o.label }}
           @if (o.hint) {
@@ -217,9 +237,14 @@ export class RubyListbox<T> {
     if (from < 0 || to < 0) {
       return;
     }
-    const range = rows.slice(Math.min(from, to), Math.max(from, to) + 1).map((item) => item.value());
+    const range = rows
+      .slice(Math.min(from, to), Math.max(from, to) + 1)
+      .map((item) => item.value());
     const same = this.listbox.compareWith();
-    this.state().setValue([...this.base.filter((value) => !range.some((item) => same(value, item))), ...range]);
+    this.state().setValue([
+      ...this.base.filter((value) => !range.some((item) => same(value, item))),
+      ...range,
+    ]);
   }
 
   private clicked(event: MouseEvent) {

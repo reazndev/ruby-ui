@@ -22,7 +22,11 @@ const DAY = new Date(2026, 2, 30);
 @Component({
   imports: [RubyLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-line-chart aria-label="Revenue" [labels]="labels" [series]="series" />`,
+  template: `<ruby-line-chart
+    aria-label="Revenue"
+    [labels]="labels"
+    [series]="series"
+  />`,
 })
 class Host {
   readonly labels = [DAY, new Date(2026, 2, 31)];
@@ -33,21 +37,38 @@ class Host {
   imports: [RubyLineChart, RubyChartTip, RubyChartLegend],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-line-chart [labels]="['Week']" [series]="series" [active]="0">
-      <ng-template rubyChartLegend let-item><strong>{{ item.name }} {{ item.hidden }}</strong></ng-template>
-      <ng-template rubyChartTip let-tip><em>{{ tip.title }} {{ tip.rows[0]?.value }}</em></ng-template>
+    <ruby-line-chart
+      [labels]="['Week']"
+      [series]="series"
+      [active]="0"
+    >
+      <ng-template
+        rubyChartLegend
+        let-item
+        ><strong>{{ item.name }} {{ item.hidden }}</strong></ng-template
+      >
+      <ng-template
+        rubyChartTip
+        let-tip
+        ><em>{{ tip.title }} {{ tip.rows[0]?.value }}</em></ng-template
+      >
     </ruby-line-chart>
   `,
 })
 class TemplateHost {
-  readonly series = [{ name: 'One', values: [10] }, { name: 'Two', values: [20] }];
+  readonly series = [
+    { name: 'One', values: [10] },
+    { name: 'Two', values: [20] },
+  ];
 }
 
 describe('Chart locale', () => {
   beforeAll(() => {
     // jsdom has no ResizeObserver, which the chart frame measures with.
     const ignore = (): void => undefined;
-    if (typeof ResizeObserver !== 'undefined') {return;}
+    if (typeof ResizeObserver !== 'undefined') {
+      return;
+    }
     globalThis.ResizeObserver = class {
       observe = ignore;
       unobserve = ignore;
@@ -73,7 +94,9 @@ describe('Chart locale', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(RubyLineChart);
     fixture.componentRef.setInput('labels', ['M', 'T', 'W', 'T', 'F', 'S']);
-    fixture.componentRef.setInput('series', [{ name: 'Rate', values: [0.004, null, 0, NaN, Infinity] }]);
+    fixture.componentRef.setInput('series', [
+      { name: 'Rate', values: [0.004, null, 0, NaN, Infinity] },
+    ]);
     fixture.componentRef.setInput('format', { style: 'percent', maximumFractionDigits: 2 });
     fixture.detectChanges();
     const chart = fixture.componentInstance;
@@ -92,7 +115,10 @@ describe('Chart locale', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(RubyLineChart);
     fixture.componentRef.setInput('labels', ['Monday']);
-    fixture.componentRef.setInput('series', [{ name: 'A', values: [1] }, { name: 'B', values: [2] }]);
+    fixture.componentRef.setInput('series', [
+      { name: 'A', values: [1] },
+      { name: 'B', values: [2] },
+    ]);
     fixture.detectChanges();
     const host: HTMLElement = fixtureHost(fixture);
     const legend = host.querySelector<HTMLElement>('.ruby-chart-legend');
@@ -115,7 +141,7 @@ describe('Chart locale', () => {
     expect(bounds([null, NaN, ...samples, Infinity])).toEqual([0, 159999]);
     const ticks = categoryTicks(30, 300, 40);
     expect(ticks.at(-1)).toBe(29);
-    expect((29 - ticks.at(-2)!) * 300 / 29).toBeGreaterThanOrEqual(68);
+    expect(((29 - ticks.at(-2)!) * 300) / 29).toBeGreaterThanOrEqual(68);
   });
 
   it("formats numbers and dates in Angular's LOCALE_ID", () => {
@@ -124,11 +150,19 @@ describe('Chart locale', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
-    const chart: RubyLineChart = fixture.debugElement.query(By.directive(RubyLineChart)).injector.get(RubyLineChart);
+    const chart: RubyLineChart = fixture.debugElement
+      .query(By.directive(RubyLineChart))
+      .injector.get(RubyLineChart);
 
-    const day = new Intl.DateTimeFormat('de-CH', { weekday: 'short', month: 'short', day: 'numeric' }).format(DAY);
+    const day = new Intl.DateTimeFormat('de-CH', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    }).format(DAY);
     const value = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 2 }).format(1234.5);
-    expect(value).not.toBe(new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(1234.5));
+    expect(value).not.toBe(
+      new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(1234.5),
+    );
     expect(chart.table().rows[0]).toEqual([day, value]);
   });
 });

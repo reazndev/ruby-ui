@@ -13,7 +13,11 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { type NgpFileRejection, ngpFileUpload, provideFileUploadState } from 'ng-primitives/file-upload';
+import {
+  type NgpFileRejection,
+  ngpFileUpload,
+  provideFileUploadState,
+} from 'ng-primitives/file-upload';
 
 import { RubyIconButton } from '../actions/button';
 import { RubyAnimateHeight } from '../effects/animate-height';
@@ -61,7 +65,10 @@ export type RubyDropzoneVariant = 'well' | 'row';
   },
   template: `
     <ng-content>
-      <ruby-icon class="ruby-dropzone-icon" [icon]="uploadIcon" />
+      <ruby-icon
+        class="ruby-dropzone-icon"
+        [icon]="uploadIcon"
+      />
       <span class="ruby-dropzone-label">{{ label() }}</span>
     </ng-content>
   `,
@@ -124,7 +131,10 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
     return '';
   }
   const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
-  const exp = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log(nonZeroOr(bytes, 1)) / Math.log(1000))));
+  const exp = Math.min(
+    units.length - 1,
+    Math.max(0, Math.floor(Math.log(nonZeroOr(bytes, 1)) / Math.log(1000))),
+  );
   return new Intl.NumberFormat(locale, {
     style: 'unit',
     unit: units[exp],
@@ -151,11 +161,23 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
     '(animate.leave)': 'leave($event)',
   },
   template: `
-    <div class="ruby-file" rubyShape rubyLayer="-1">
-      <ruby-icon class="ruby-file-icon" [icon]="icon()" morph="spring" />
+    <div
+      class="ruby-file"
+      rubyShape
+      rubyLayer="-1"
+    >
+      <ruby-icon
+        class="ruby-file-icon"
+        [icon]="icon()"
+        morph="spring"
+      />
       <span class="ruby-file-main">
         <span class="ruby-file-line">
-          <span class="ruby-file-name" [title]="name()">{{ name() }}</span>
+          <span
+            class="ruby-file-name"
+            [title]="name()"
+            >{{ name() }}</span
+          >
           <span class="ruby-file-meta">
             @if (error(); as e) {
               {{ e }}
@@ -167,7 +189,11 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
           </span>
         </span>
         <span class="ruby-file-fold">
-          <span class="ruby-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
+          <span
+            class="ruby-file-bar"
+            [style.--p]="progress() ?? 1"
+            aria-hidden="true"
+          ></span>
         </span>
       </span>
       <button
@@ -209,9 +235,13 @@ export class RubyFileItem {
     }
     return 'done';
   });
-  protected readonly icon = computed(() => ({ error: rubyCircleAlert, uploading: rubyFile, done: rubyCircleCheck })[this.state()]);
+  protected readonly icon = computed(
+    () => ({ error: rubyCircleAlert, uploading: rubyFile, done: rubyCircleCheck })[this.state()],
+  );
   protected readonly sizeText = computed(() => formatFileSize(this.size() ?? 0, this.locale));
-  protected readonly percentText = computed(() => new Intl.NumberFormat(this.locale, { style: 'percent' }).format(this.progress() ?? 0));
+  protected readonly percentText = computed(() =>
+    new Intl.NumberFormat(this.locale, { style: 'percent' }).format(this.progress() ?? 0),
+  );
 
   /**
    * A removed file fades out while its row and the list gap below it fold to nothing, so the rows
@@ -248,7 +278,17 @@ export class RubyFileItem {
   hostDirectives: [RubyAnimateHeight],
   host: { class: 'ruby-file-list', role: 'list' },
   template: `<ng-content />`,
-  styles: `.ruby-file-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; } .ruby-file-list > * { flex: none; }`,
+  styles: `
+    .ruby-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ruby-file-list > * {
+      flex: none;
+    }
+  `,
 })
 export class RubyFileList {}
 

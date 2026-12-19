@@ -1,4 +1,13 @@
-import { afterRenderEffect, contentChild, DestroyRef, Directive, effect, ElementRef, inject, input } from '@angular/core';
+import {
+  afterRenderEffect,
+  contentChild,
+  DestroyRef,
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 
 import { cancelAnimations } from '../foundations/dom';
@@ -19,7 +28,8 @@ import { restingOffset } from '../overlays/float';
  * Where a pick list opens: above or below its field. The list is as wide as the field, so the
  * alignment shows only when the field is narrower than the list's minimum width.
  */
-export type RubyPickPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
+export type RubyPickPlacement =
+  'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
 
 export const PICK_OFFSET = restingOffset((trigger) => -trigger / 2);
 
@@ -165,7 +175,11 @@ export class RubyPickFloat {
     }
     this.host.style.height = `${Math.max(from, to)}px`;
     this.host.setAttribute('data-ruby-sliding', '');
-    const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.out, fill: 'both' });
+    const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+      duration,
+      easing: RUBY_EASE.out,
+      fill: 'both',
+    });
     this.running.push(grow);
     // The frame timestamp can predate the portal mount. Count only time spent revealing the list.
     if (to > from) {

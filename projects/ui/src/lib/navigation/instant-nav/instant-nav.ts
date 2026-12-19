@@ -90,13 +90,10 @@ const DEFAULTS: NavOptions = {
   hoverDelay: 50,
   concurrency: 2,
 };
-const RUBY_INSTANT_NAV_OPTIONS = new InjectionToken<NavOptions>(
-  'RUBY_INSTANT_NAV_OPTIONS',
-  {
-    providedIn: 'root',
-    factory: () => DEFAULTS,
-  },
-);
+const RUBY_INSTANT_NAV_OPTIONS = new InjectionToken<NavOptions>('RUBY_INSTANT_NAV_OPTIONS', {
+  providedIn: 'root',
+  factory: () => DEFAULTS,
+});
 /** Hover, focus and press repeat; run a route's data hook at most once per URL in this window. */
 const DATA_REPEAT_MS = 2000;
 const MAX_URLS = 200;
@@ -112,7 +109,9 @@ export class RubyInstantNavPreloading implements PreloadingStrategy {
   private readonly loaders = new WeakMap<Route, () => Observable<unknown>>();
 
   preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {
-    if (route.data?.[RUBY_PREFETCH] !== false) {this.loaders.set(route, load);}
+    if (route.data?.[RUBY_PREFETCH] !== false) {
+      this.loaders.set(route, load);
+    }
     return of(null);
   }
 
@@ -145,8 +144,8 @@ export class RubyInstantNav {
    */
   async prefetch(url: string | UrlTree, options: { data?: boolean } = {}): Promise<void> {
     try {
-      await this.load(url, (options.data === true));
-    // oxlint-disable-next-line preserve-caught-error -- A failed speculative load must resolve. Navigation retries through the router.
+      await this.load(url, options.data === true);
+      // oxlint-disable-next-line preserve-caught-error -- A failed speculative load must resolve. Navigation retries through the router.
     } catch {
       // Ignore this hint.
     }
@@ -160,17 +159,23 @@ export class RubyInstantNav {
     // Each pass loads one more lazy level; real configs are a few levels deep.
     for (let depth = 0; depth < 8; depth++) {
       const chain = matchChain(this.router.config, group.segments, group);
-      if (!chain) {return;}
+      if (!chain) {
+        return;
+      }
       if (data && chain.every(safeSegments) && !chain.some(guarded)) {
         const params = Object.fromEntries(chain.flatMap((hit) => Object.entries(hit.params)));
         for (const hit of chain) {
-          if (ran.has(hit.route)) {continue;}
+          if (ran.has(hit.route)) {
+            continue;
+          }
           ran.add(hit.route);
           this.runData(hit.route, { url: key, params, queryParams: tree.queryParams });
         }
       }
       const loads = chain.map((h) => this.strategy.take(h.route)).filter((l) => !!l);
-      if (loads.length === 0) {return;}
+      if (loads.length === 0) {
+        return;
+      }
       await Promise.all(
         loads.map((load) => firstValueFrom(load().pipe(defaultIfEmpty(null))).catch(() => null)),
       );
@@ -179,18 +184,28 @@ export class RubyInstantNav {
 
   private runData(route: Route, ctx: RubyPrefetchContext): void {
     const hook: unknown = route.data?.[RUBY_PREFETCH];
-    if (!isPrefetch(hook)) {return;}
+    if (!isPrefetch(hook)) {
+      return;
+    }
     let runs = this.dataRuns.get(route);
-    if (!runs) {this.dataRuns.set(route, (runs = new Map<string, number>()));}
+    if (!runs) {
+      this.dataRuns.set(route, (runs = new Map<string, number>()));
+    }
     const now = Date.now();
-    if (now - (runs.get(ctx.url) ?? -Infinity) < DATA_REPEAT_MS) {return;}
+    if (now - (runs.get(ctx.url) ?? -Infinity) < DATA_REPEAT_MS) {
+      return;
+    }
     runs.delete(ctx.url);
-    if (runs.size >= MAX_URLS) {runs.delete(runs.keys().next().value!);}
+    if (runs.size >= MAX_URLS) {
+      runs.delete(runs.keys().next().value!);
+    }
     runs.set(ctx.url, now);
     try {
       const out = runInInjectionContext(this.injector, () => hook(ctx));
-      if (out instanceof Promise) {out.catch(() => undefined);}
-    // oxlint-disable-next-line preserve-caught-error -- Prefetch hooks can throw synchronously. The page still loads its own data.
+      if (out instanceof Promise) {
+        out.catch(() => undefined);
+      }
+      // oxlint-disable-next-line preserve-caught-error -- Prefetch hooks can throw synchronously. The page still loads its own data.
     } catch {
       // Ignore this hint.
     }
@@ -223,7 +238,9 @@ export class RubyInstantNavLinks {
 
   constructor() {
     effect(() => {
-      if (this.nav.enabled()) {this.pump();}
+      if (this.nav.enabled()) {
+        this.pump();
+      }
     });
   }
 
@@ -231,21 +248,30 @@ export class RubyInstantNavLinks {
     const w = this.doc.defaultView as
       | (Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
       | null;
-    if (w?.requestIdleCallback) {w.requestIdleCallback(cb, { timeout: 1500 });}
-    else {setTimeout(cb, 200);}
+    if (w?.requestIdleCallback) {
+      w.requestIdleCallback(cb, { timeout: 1500 });
+    } else {
+      setTimeout(cb, 200);
+    }
   };
 
   /** @internal True only the first time, so instant navigation starts once per app. */
   claim(): boolean {
-    if (this.claimed) {return false;}
+    if (this.claimed) {
+      return false;
+    }
     this.claimed = true;
     return true;
   }
 
   start(): void {
-    if (!this.browser) {return;}
+    if (!this.browser) {
+      return;
+    }
     const { intent, viewport } = this.options;
-    if (intent) {this.listenIntent();}
+    if (intent) {
+      this.listenIntent();
+    }
     if (viewport && !this.saveData()) {
       // After the first page settles: that navigation also hands the strategy its loaders.
       this.router.events
@@ -272,12 +298,18 @@ export class RubyInstantNavLinks {
       this.destroyRef.onDestroy(() => this.doc.removeEventListener(type, fn, opts));
     };
     on('pointerover', (e) => {
-      if (e.pointerType !== 'mouse') {return;} // touch: pointerdown covers it
+      if (e.pointerType !== 'mouse') {
+        return;
+      } // touch: pointerdown covers it
       const a = this.anchorOf(e.target);
-      if (a === this.hovered) {return;}
+      if (a === this.hovered) {
+        return;
+      }
       clearTimeout(this.hoverTimer);
       this.hovered = a;
-      if (a) {this.hoverTimer = setTimeout(() => this.intent(a), this.options.hoverDelay);}
+      if (a) {
+        this.hoverTimer = setTimeout(() => this.intent(a), this.options.hoverDelay);
+      }
     });
     on('pointerout', (e) => {
       if (this.hovered && !this.hovered.contains(relatedNode(e.relatedTarget))) {
@@ -290,21 +322,33 @@ export class RubyInstantNavLinks {
   }
 
   private intent(a: HTMLAnchorElement | null): void {
-    if (!a || !this.nav.enabled() || this.modeOf(a) === 'off') {return;}
+    if (!a || !this.nav.enabled() || this.modeOf(a) === 'off') {
+      return;
+    }
     const url = this.urlOf(a);
-    if ((url !== null && url !== '') && url !== this.router.url) {this.nav.prefetch(url, { data: true }).catch((error: unknown) => reportError(error));}
+    if (url !== null && url !== '' && url !== this.router.url) {
+      this.nav.prefetch(url, { data: true }).catch((error: unknown) => reportError(error));
+    }
   }
 
   private watchViewport(): void {
     const W = this.doc.defaultView;
-    if (!W || !('IntersectionObserver' in W)) {return;}
+    if (!W || !('IntersectionObserver' in W)) {
+      return;
+    }
     this.io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) {continue;}
+        if (!entry.isIntersecting) {
+          continue;
+        }
         this.io!.unobserve(entry.target);
-        if (!(entry.target instanceof HTMLAnchorElement)) {continue;}
+        if (!(entry.target instanceof HTMLAnchorElement)) {
+          continue;
+        }
         const url = this.urlOf(entry.target);
-        if ((url !== null && url !== '')) {this.enqueue(url);}
+        if (url !== null && url !== '') {
+          this.enqueue(url);
+        }
       }
     });
     this.mo = new MutationObserver(() => this.scheduleScan());
@@ -318,7 +362,9 @@ export class RubyInstantNavLinks {
   }
 
   private scheduleScan(): void {
-    if (this.scanPending) {return;}
+    if (this.scanPending) {
+      return;
+    }
     this.scanPending = true;
     this.idle(() => {
       this.scanPending = false;
@@ -329,16 +375,22 @@ export class RubyInstantNavLinks {
   private scan(): void {
     for (const a of Array.from(this.doc.querySelectorAll<HTMLAnchorElement>('a[href]'))) {
       const href = a.getAttribute('href') ?? '';
-      if (this.watched.get(a) === href) {continue;}
+      if (this.watched.get(a) === href) {
+        continue;
+      }
       this.watched.set(a, href);
-      if (this.modeOf(a) !== 'all' || (this.urlOf(a) ?? '') === '') {continue;}
+      if (this.modeOf(a) !== 'all' || (this.urlOf(a) ?? '') === '') {
+        continue;
+      }
       this.io!.unobserve(a);
       this.io!.observe(a);
     }
   }
 
   private enqueue(url: string): void {
-    if (this.queued.has(url) || this.queued.size >= MAX_URLS) {return;}
+    if (this.queued.has(url) || this.queued.size >= MAX_URLS) {
+      return;
+    }
     this.queued.add(url);
     this.queue.push(url);
     this.pump();
@@ -355,11 +407,13 @@ export class RubyInstantNavLinks {
           return;
         }
         const run = this.nav.prefetch(url);
-        run.finally(() => {
-          this.queued.delete(url);
-          this.active--;
-          this.pump();
-        }).catch((error: unknown) => reportError(error));
+        run
+          .finally(() => {
+            this.queued.delete(url);
+            this.active--;
+            this.pump();
+          })
+          .catch((error: unknown) => reportError(error));
       });
     }
   }
@@ -377,17 +431,25 @@ export class RubyInstantNavLinks {
 
   /** The in-app URL a link points to, or null for other origins, new tabs and downloads. */
   private urlOf(a: HTMLAnchorElement): string | null {
-    if (a.hasAttribute('download')) {return null;}
+    if (a.hasAttribute('download')) {
+      return null;
+    }
     const target = a.getAttribute('target');
-    if (![null, '', '_self'].includes(target)) {return null;}
+    if (![null, '', '_self'].includes(target)) {
+      return null;
+    }
     let u: URL;
     try {
       u = new URL(a.href, this.doc.baseURI);
     } catch (error) {
-      if (!(error instanceof TypeError)) {throw error;}
+      if (!(error instanceof TypeError)) {
+        throw error;
+      }
       return null;
     }
-    if (u.origin !== this.doc.location.origin) {return null;}
+    if (u.origin !== this.doc.location.origin) {
+      return null;
+    }
     if (this.locationStrategy instanceof HashLocationStrategy) {
       return u.hash.startsWith('#/') ? u.hash.slice(1) : null;
     }
@@ -395,7 +457,9 @@ export class RubyInstantNavLinks {
     const prefix = base.endsWith('/') ? base : base + '/';
     let path = u.pathname;
     if (prefix !== '/') {
-      if (!(path + '/').startsWith(prefix)) {return null;}
+      if (!(path + '/').startsWith(prefix)) {
+        return null;
+      }
       path = '/' + path.slice(prefix.length);
     }
     return path + u.search;
@@ -403,11 +467,21 @@ export class RubyInstantNavLinks {
 
   private saveData(): boolean {
     const nav = this.doc.defaultView?.navigator;
-    if (!nav || !('connection' in nav)) {return false;}
+    if (!nav || !('connection' in nav)) {
+      return false;
+    }
     const c = nav.connection;
-    if (typeof c !== 'object' || c === null) {return false;}
-    if ('saveData' in c && c.saveData === true) {return true;}
-    return 'effectiveType' in c && typeof c.effectiveType === 'string' && /(^|-)2g$/.test(c.effectiveType);
+    if (typeof c !== 'object' || c === null) {
+      return false;
+    }
+    if ('saveData' in c && c.saveData === true) {
+      return true;
+    }
+    return (
+      'effectiveType' in c &&
+      typeof c.effectiveType === 'string' &&
+      /(^|-)2g$/.test(c.effectiveType)
+    );
   }
 }
 
@@ -428,15 +502,19 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
     provideAppInitializer(() => {
       if (!(inject(PreloadingStrategy) instanceof RubyInstantNavPreloading)) {
         if (isDevMode())
-          // oxlint-disable-next-line no-console -- Development builds warn when another router provider disables the feature.
-          {console.warn(
+        // oxlint-disable-next-line no-console -- Development builds warn when another router provider disables the feature.
+        {
+          console.warn(
             '[ruby-ui] provideRubyInstantNav: another PreloadingStrategy wins (withPreloading?). Instant navigation is off.',
-          );}
+          );
+        }
         return;
       }
       const links = inject(RubyInstantNavLinks);
       // A feature and a provideRubyInstantNav call, or two calls, each add this initializer.
-      if (!links.claim()) {return;}
+      if (!links.claim()) {
+        return;
+      }
       inject(RouterPreloader).setUpPreloading();
       links.start();
     }),
@@ -449,6 +527,8 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
  *
  *   provideRuby({}, withRubyInstantNav({ hoverDelay: 80, cacheMaxAge: 60_000 }))
  */
-export function withRubyInstantNav(options: RubyInstantNavOptions = {}): RubyFeature<'instant-nav'> {
+export function withRubyInstantNav(
+  options: RubyInstantNavOptions = {},
+): RubyFeature<'instant-nav'> {
   return makeRubyFeature('instant-nav', [provideRubyInstantNav(options)]);
 }

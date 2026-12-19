@@ -1,4 +1,13 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, Directive, input, type Signal, ViewEncapsulation } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  Directive,
+  input,
+  type Signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { injectToggleState, NgpToggle } from 'ng-primitives/toggle';
 
 import { RubyShape } from '../foundations/shape/shape';

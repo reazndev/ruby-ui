@@ -13,10 +13,14 @@
   display: inline-block;
   max-width: 100%;
 
-  @media (max-width: 639.98px) { --trig-h: var(--ruby-navigation-menu-height, var(--h-lg)); }
+  @media (max-width: 639.98px) {
+    --trig-h: var(--ruby-navigation-menu-height, var(--h-lg));
+  }
 
   // Popups stay on top of sibling surfaces.
-  &:has(.ruby-nav-viewport[data-open]) { z-index: var(--z-popover); }
+  &:has(.ruby-nav-viewport[data-open]) {
+    z-index: var(--z-popover);
+  }
 }
 
 .ruby-nav-list {
@@ -28,7 +32,9 @@
   padding: 4px;
 }
 
-.ruby-nav-entry { display: flex; }
+.ruby-nav-entry {
+  display: flex;
+}
 
 .ruby-nav-trigger {
   position: relative;
@@ -49,15 +55,22 @@
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t-hover) var(--ease-out);
 
-  &:is([data-hot], [data-open], [data-active]) { color: var(--fg); }
-  &:is(:disabled, [data-disabled]) { opacity: var(--disabled-opacity); cursor: not-allowed; }
+  &:is([data-hot], [data-open], [data-active]) {
+    color: var(--fg);
+  }
+  &:is(:disabled, [data-disabled]) {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
 }
 
 .ruby-nav-chevron {
   font-size: 13px;
   color: var(--fg-3);
   transition: transform var(--t-move) var(--ease-spring);
-  [data-open] > & { transform: rotate(180deg); }
+  [data-open] > & {
+    transform: rotate(180deg);
+  }
 }
 
 .ruby-nav-hover {
@@ -65,13 +78,18 @@
   border-radius: var(--r);
   background: var(--hover-fill);
   transition-property: transform, width, height, opacity;
-  &[data-empty] { visibility: visible; opacity: 0; }
+  &[data-empty] {
+    visibility: visible;
+    opacity: 0;
+  }
 }
 
 // Invisible: the morph panel's join follows it from trigger to trigger.
 .ruby-nav-join {
   border-radius: calc(var(--trig-h) / 2) calc(var(--trig-h) / 2) 0 0;
-  &[data-empty] { visibility: visible; }
+  &[data-empty] {
+    visibility: visible;
+  }
 }
 
 .ruby-nav-viewport {
@@ -97,7 +115,9 @@
     visibility: visible;
     transition-delay: 0s;
   }
-  &[data-still] { transition: none; }
+  &[data-still] {
+    transition: none;
+  }
 }
 
 .ruby-nav-surface {
@@ -106,15 +126,20 @@
   inset: 0;
   border-radius: var(--ruby-navigation-menu-radius, var(--r-card));
   transition: transform var(--t-hover) var(--ease-out);
-  :not([data-open]) > & { transform: scale(0.97); }
+  :not([data-open]) > & {
+    transform: scale(0.97);
+  }
 }
 
 .ruby-nav-clip {
   position: absolute;
   inset: var(--band, 0) 0 0 0;
   overflow: clip;
-  border-radius: 0 0 var(--ruby-navigation-menu-radius, var(--r-card)) var(--ruby-navigation-menu-radius, var(--r-card));
-  [data-open] & { pointer-events: auto; }
+  border-radius: 0 0 var(--ruby-navigation-menu-radius, var(--r-card))
+    var(--ruby-navigation-menu-radius, var(--r-card));
+  [data-open] & {
+    pointer-events: auto;
+  }
 }
 
 .ruby-nav-body {
@@ -129,7 +154,9 @@
   padding: var(--nav-pad);
 }
 
-.ruby-nav-content { outline: none; }
+.ruby-nav-content {
+  outline: none;
+}
 
 .ruby-nav-link {
   display: flex;
@@ -143,14 +170,26 @@
   outline-offset: calc(-1 * var(--focus-width));
   transition: background-color var(--t-hover) var(--ease-out);
 
-  &:is([data-hot], :focus-visible) { background: var(--hover-fill); }
-  &[data-active] { background: var(--selected-fill); }
-  &[data-active]:is([data-hot], :focus-visible) { background: var(--selected-fill-hot); }
+  &:is([data-hot], :focus-visible) {
+    background: var(--hover-fill);
+  }
+  &[data-active] {
+    background: var(--selected-fill);
+  }
+  &[data-active]:is([data-hot], :focus-visible) {
+    background: var(--selected-fill-hot);
+  }
 }
 
 // Morph: the panel grows out of the open trigger.
 .ruby-nav-menu[data-variant='morph'] {
-  .ruby-nav-viewport { top: 0; }
-  .ruby-nav-surface { transform-origin: top center; }
-  &:has(.ruby-nav-viewport[data-open]) .ruby-nav-hover { opacity: 0; }
+  .ruby-nav-viewport {
+    top: 0;
+  }
+  .ruby-nav-surface {
+    transform-origin: top center;
+  }
+  &:has(.ruby-nav-viewport[data-open]) .ruby-nav-hover {
+    opacity: 0;
+  }
 }

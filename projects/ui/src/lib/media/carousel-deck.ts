@@ -61,7 +61,9 @@ export class DeckStack implements CarouselEngine {
   destroy(): void {
     this.listeners.abort();
     this.host.slides().forEach((s) => {
-      ['z-index', 'opacity', 'transform', 'pointer-events'].forEach((p) => s.el.style.removeProperty(p));
+      ['z-index', 'opacity', 'transform', 'pointer-events'].forEach((p) =>
+        s.el.style.removeProperty(p),
+      );
       s.el.removeAttribute('inert');
     });
   }
@@ -96,7 +98,10 @@ export class DeckStack implements CarouselEngine {
       }
       // Previous plays only the arriving half of next's path, so it takes the same share of time.
       const flightMs = dir === 1 ? duration : duration * 0.55;
-      const flight = card.animate(keyframes, { duration: flightMs, easing: side !== undefined ? this.host.motion.spring : 'linear' });
+      const flight = card.animate(keyframes, {
+        duration: flightMs,
+        easing: side !== undefined ? this.host.motion.spring : 'linear',
+      });
       // A card in flight must not catch the clicks of a quick second step.
       card.style.pointerEvents = 'none';
       flight.finished.then(
@@ -105,7 +110,12 @@ export class DeckStack implements CarouselEngine {
       );
       // The blur peaks halfway through its run. Previous eases out, so it is fast early: the blur
       // fits the first half of the flight and is gone before the card settles.
-      motionBlur(card, dir === 1 ? duration * 0.7 : flightMs * 0.6, 1.8, side !== undefined ? 'x' : 'y');
+      motionBlur(
+        card,
+        dir === 1 ? duration * 0.7 : flightMs * 0.6,
+        1.8,
+        side !== undefined ? 'x' : 'y',
+      );
     }
     this.host.settle(next);
   }
@@ -134,7 +144,9 @@ export class DeckStack implements CarouselEngine {
         card.setAttribute('data-dragging', '');
       }
       card.style.transform = dragged(dx);
-      samples = [...samples, [e.timeStamp, e.clientX] satisfies [number, number]].filter(([t]) => e.timeStamp - t < 90);
+      samples = [...samples, [e.timeStamp, e.clientX] satisfies [number, number]].filter(
+        ([t]) => e.timeStamp - t < 90,
+      );
     };
     const up = () => {
       stack.removeEventListener('pointermove', move);
@@ -161,7 +173,10 @@ export class DeckStack implements CarouselEngine {
 function deckFrames(dir: 1 | -1, n: number, side?: 1 | -1, from?: string): Keyframe[] {
   // The card changes layer at `out`, where it is clear of the deck (thrown) or faded out (dropped),
   // so the swap never shows. A drop eases out of the deck and settles at its new place.
-  const out = side !== undefined ? `translate(${side * 115}%, 4%) rotate(${side * 16}deg)` : 'translateY(8%) scale(0.92)';
+  const out =
+    side !== undefined
+      ? `translate(${side * 115}%, 4%) rotate(${side * 16}deg)`
+      : 'translateY(8%) scale(0.92)';
   const outOpacity = side !== undefined ? 1 : 0;
   const leave = side !== undefined ? {} : { easing: RUBY_EASE.io };
   const arrive = side !== undefined ? {} : { easing: RUBY_EASE.out };

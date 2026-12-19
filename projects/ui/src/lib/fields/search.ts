@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, inject, input, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpSearch, NgpSearchClear } from 'ng-primitives/search';
 
@@ -43,7 +51,9 @@ export class RubySearch {
   protected focusOnShortcut(event: KeyboardEvent): void {
     const shortcut = this.shortcut();
     const control = this.host.querySelector('input');
-    if ((shortcut === '') || !control || control.disabled || !matchesShortcut(event, shortcut)) {return;}
+    if (shortcut === '' || !control || control.disabled || !matchesShortcut(event, shortcut)) {
+      return;
+    }
     event.preventDefault();
     control.focus();
     control.select();
@@ -68,7 +78,10 @@ export class RubySearch {
     '(mousedown)': '$event.preventDefault()',
     '(click)': 'search?.focus()',
   },
-  template: `<span rubyButtonBody [icon]="icon"></span>`,
+  template: `<span
+    rubyButtonBody
+    [icon]="icon"
+  ></span>`,
 })
 export class RubySearchClear extends RubyButtonFace {
   private readonly t = injectRubyLabels();

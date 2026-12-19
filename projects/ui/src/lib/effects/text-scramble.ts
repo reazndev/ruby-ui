@@ -29,7 +29,11 @@ const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
     <span class="ruby-sr-only">{{ text() }}</span>
     <span aria-hidden="true">
       @for (char of chars(); track $index) {
-        <span #char class="ruby-scr-ch">{{ char }}</span>
+        <span
+          #char
+          class="ruby-scr-ch"
+          >{{ char }}</span
+        >
       }
     </span>
   `,
@@ -70,14 +74,23 @@ export class RubyTextScramble {
     const tick = (now: number) => {
       const t = (now - start) / duration;
       const swap = now - last > 45;
-      if (swap) {last = now;}
+      if (swap) {
+        last = now;
+      }
       active.forEach((c) => {
-        if (t >= settle.get(c)!) {c.removeAttribute('data-glyph');}
-        else if (swap) {c.setAttribute('data-glyph', GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);}
+        if (t >= settle.get(c)!) {
+          c.removeAttribute('data-glyph');
+        } else if (swap) {
+          c.setAttribute('data-glyph', GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+        }
       });
-      if (t < 1) {this.frame = requestAnimationFrame(tick);}
+      if (t < 1) {
+        this.frame = requestAnimationFrame(tick);
+      }
     };
-    active.forEach((c) => (c.setAttribute('data-glyph', GLYPHS[Math.floor(Math.random() * GLYPHS.length)])));
+    active.forEach((c) =>
+      c.setAttribute('data-glyph', GLYPHS[Math.floor(Math.random() * GLYPHS.length)]),
+    );
     this.frame = requestAnimationFrame(tick);
   }
 }

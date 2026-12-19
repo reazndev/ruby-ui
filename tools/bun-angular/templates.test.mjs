@@ -3,21 +3,21 @@ import { expect, test } from 'bun:test';
 import { checkTemplate } from './templates.mjs';
 
 const fixtures = {
-  "banana-in-box": "<input ([value])=\"v\">",
-  "eqeqeq": "{{ a == b }}",
-  "no-negated-async": "{{ !(items | async) }}",
-  "prefer-control-flow": "<p *ngIf=\"show\">Hi</p>",
-  "alt-text": "<img>",
-  "click-events-have-key-events": "<div (click)=\"save()\">Save</div>",
-  "elements-content": "<button type=\"button\"></button>",
-  "interactive-supports-focus": "<div (click)=\"save()\">Save</div>",
-  "mouse-events-have-key-events": "<div (mouseover)=\"show()\"></div>",
-  "no-autofocus": "<input autofocus>",
-  "no-distracting-elements": "<marquee>Breaking</marquee>",
-  "role-has-required-aria": "<div role=\"checkbox\">Save</div>",
-  "table-scope": "<div scope=\"row\"></div>",
-  "valid-aria": "<div aria-unknown=\"foo\"></div>",
-  "prefer-self-closing-tags": "<app-item></app-item>"
+  'banana-in-box': '<input ([value])="v">',
+  eqeqeq: '{{ a == b }}',
+  'no-negated-async': '{{ !(items | async) }}',
+  'prefer-control-flow': '<p *ngIf="show">Hi</p>',
+  'alt-text': '<img>',
+  'click-events-have-key-events': '<div (click)="save()">Save</div>',
+  'elements-content': '<button type="button"></button>',
+  'interactive-supports-focus': '<div (click)="save()">Save</div>',
+  'mouse-events-have-key-events': '<div (mouseover)="show()"></div>',
+  'no-autofocus': '<input autofocus>',
+  'no-distracting-elements': '<marquee>Breaking</marquee>',
+  'role-has-required-aria': '<div role="checkbox">Save</div>',
+  'table-scope': '<div scope="row"></div>',
+  'valid-aria': '<div aria-unknown="foo"></div>',
+  'prefer-self-closing-tags': '<app-item></app-item>',
 };
 
 function check(html) {
@@ -26,7 +26,7 @@ function check(html) {
 
 for (const [rule, html] of Object.entries(fixtures)) {
   test(rule, () => {
-    expect(check(html).some(message => message.includes(' ' + rule + ' '))).toBe(true);
+    expect(check(html).some((message) => message.includes(' ' + rule + ' '))).toBe(true);
   });
 }
 
@@ -39,7 +39,8 @@ test('rejects broken templates', () => {
 });
 
 test('keeps named exceptions on the next line', () => {
-  const html = '<!-- template-disable-next-line no-autofocus -- focus trap -->\n<input autofocus>\n<input autofocus>';
+  const html =
+    '<!-- template-disable-next-line no-autofocus -- focus trap -->\n<input autofocus>\n<input autofocus>';
   expect(check(html)).toHaveLength(1);
   expect(check(html)[0]).toContain('fixture.html:3:');
 });

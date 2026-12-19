@@ -82,7 +82,10 @@ const GROUP_GLYPHS: Record<string, RubyIconData> = {
   encapsulation: ViewEncapsulation.None,
   providers: [PreviewState],
   template: `
-    <ruby-card class="tile" layer="0">
+    <ruby-card
+      class="tile"
+      layer="0"
+    >
       <div
         class="stage"
         (pointerdown)="state.interacted.set(true)"
@@ -90,20 +93,36 @@ const GROUP_GLYPHS: Record<string, RubyIconData> = {
         (pointerenter)="state.hovered.set(true)"
         (pointerleave)="state.hovered.set(false)"
       >
-        <div class="play" [hidden]="!near()">
+        <div
+          class="play"
+          [hidden]="!near()"
+        >
           @if (preview(); as type) {
             <ng-container [ngComponentOutlet]="type" />
           } @else if (near()) {
             @if (loading()) {
-              <ruby-skeleton shape="pill" class="loading" />
+              <ruby-skeleton
+                shape="pill"
+                class="loading"
+              />
             } @else {
-              <ruby-icon class="glyph" [icon]="glyph()" />
+              <ruby-icon
+                class="glyph"
+                [icon]="glyph()"
+              />
             }
           }
         </div>
       </div>
-      <a class="name" [routerLink]="'/' + page().path">
-        {{ page().title }} <ruby-icon [icon]="arrow" aria-hidden="true" />
+      <a
+        class="name"
+        [routerLink]="'/' + page().path"
+      >
+        {{ page().title }}
+        <ruby-icon
+          [icon]="arrow"
+          aria-hidden="true"
+        />
       </a>
     </ruby-card>
   `,
@@ -130,7 +149,9 @@ export class BrowseCard {
       const stops = [
         watchInView(host, '100% 0px', (near) => {
           this.near.set(near);
-          if (near) {this.mount();}
+          if (near) {
+            this.mount();
+          }
         }),
         watchInView(host, '0px', (visible) => this.state.visible.set(visible)),
       ];
@@ -140,11 +161,14 @@ export class BrowseCard {
 
   private mount(): void {
     const entry = this.entry();
-    if (this.mounted || !entry) {return;}
+    if (this.mounted || !entry) {
+      return;
+    }
     this.mounted = true;
     this.loading.set(true);
     // A missing preview falls back to the category icon. The link still opens the demo.
-    void entry.load()
+    void entry
+      .load()
       .then((type) => this.preview.set(type))
       .catch(() => this.preview.set(null))
       .finally(() => this.loading.set(false));

@@ -12,7 +12,12 @@ import {
   TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { injectCollapsibleState, NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger } from 'ng-primitives/collapsible';
+import {
+  injectCollapsibleState,
+  NgpCollapsible,
+  NgpCollapsibleContent,
+  NgpCollapsibleTrigger,
+} from 'ng-primitives/collapsible';
 
 import { RubyAnimateHeight } from '../effects/animate-height';
 import { cancelFrame } from '../foundations/dom';
@@ -37,7 +42,11 @@ import { isNonZero } from '../foundations/numeric';
   hostDirectives: [
     {
       directive: NgpCollapsible,
-      inputs: ['ngpCollapsibleOpen: open', 'ngpCollapsibleDefaultOpen: defaultOpen', 'ngpCollapsibleDisabled: disabled'],
+      inputs: [
+        'ngpCollapsibleOpen: open',
+        'ngpCollapsibleDefaultOpen: defaultOpen',
+        'ngpCollapsibleDisabled: disabled',
+      ],
       outputs: ['ngpCollapsibleOpenChange: openChange'],
     },
   ],
@@ -137,7 +146,12 @@ export class RubyCollapsibleLazy {
 @Component({
   selector: 'ruby-collapsible-content, [rubyCollapsibleContent]',
   imports: [NgTemplateOutlet],
-  template: `<div class="ruby-disclosure-inner"><ng-content />@if (opened() && lazy(); as lazy) {<ng-container [ngTemplateOutlet]="lazy.template" />}</div>`,
+  template: `<div class="ruby-disclosure-inner"
+    ><ng-content />
+    @if (opened() && lazy(); as lazy) {
+      <ng-container [ngTemplateOutlet]="lazy.template" />
+    }
+  </div>`,
   hostDirectives: [NgpCollapsibleContent, RubyAnimateHeight],
   host: { class: 'ruby-disclosure-content' },
   styles: RUBY_DISCLOSURE_STYLES,
@@ -171,7 +185,10 @@ export class RubyCollapsibleContent {
       if (host.hasAttribute('data-closed') || !inner || !isNonZero(duration)) {
         return;
       }
-      inner.animate([{ opacity: 0, filter: 'blur(1.2px)' }, {}], { duration, easing: RUBY_EASE.out });
+      inner.animate([{ opacity: 0, filter: 'blur(1.2px)' }, {}], {
+        duration,
+        easing: RUBY_EASE.out,
+      });
     });
     watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
     inject(DestroyRef).onDestroy(() => {
@@ -206,4 +223,9 @@ function settled(host: HTMLElement): void {
     .catch((error: unknown) => reportError(error));
 }
 
-export const RubyCollapsibleImports = [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyCollapsibleLazy] as const;
+export const RubyCollapsibleImports = [
+  RubyCollapsible,
+  RubyCollapsibleTrigger,
+  RubyCollapsibleContent,
+  RubyCollapsibleLazy,
+] as const;

@@ -75,11 +75,16 @@ import { injectRubyLabels } from '../services/labels';
         class="ruby-combo-button"
         rubyInteractive
         tabindex="-1"
-        [attr.aria-label]="labels.showSuggestions">
+        [attr.aria-label]="labels.showSuggestions"
+      >
         <ruby-icon [icon]="chevrons" />
       </button>
 
-      <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
+      <div
+        *ngpComboboxPortal
+        ngpComboboxDropdown
+        [rubyPickFloat]="fieldEl().nativeElement"
+      >
         <div
           rubyComboPanel
           [rubyShape]="cup"
@@ -90,7 +95,8 @@ import { injectRubyLabels } from '../services/labels';
           [row]="optionTemplate()"
           [loading]="loading()"
           [selection]="[value()]"
-          [query]="query()">
+          [query]="query()"
+        >
         </div>
       </div>
     </ruby-field>
@@ -120,9 +126,15 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   /** What the user typed since the list opened. While not typing, the field shows the picked label. */
   private readonly typing = signal(false);
 
-  private readonly selected = computed(() => this.options().find((o) => this.compareWith()(o.value, this.value())) ?? null);
-  protected readonly text = computed(() => (this.typing() ? this.query() : (this.selected()?.label ?? '')));
-  protected readonly rows = computed(() => optionRows(this.options(), this.filter() && this.typing() ? this.query() : '', this.loading()));
+  private readonly selected = computed(
+    () => this.options().find((o) => this.compareWith()(o.value, this.value())) ?? null,
+  );
+  protected readonly text = computed(() =>
+    this.typing() ? this.query() : (this.selected()?.label ?? ''),
+  );
+  protected readonly rows = computed(() =>
+    optionRows(this.options(), this.filter() && this.typing() ? this.query() : '', this.loading()),
+  );
 
   private readonly combobox = viewChild.required(NgpCombobox);
 
@@ -142,7 +154,8 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
       });
     });
   }
-  protected readonly compareOptions = (a: T | undefined, b: T | undefined): boolean => this.compareWith()(optionValue(a), optionValue(b));
+  protected readonly compareOptions = (a: T | undefined, b: T | undefined): boolean =>
+    this.compareWith()(optionValue(a), optionValue(b));
 
   /**
    * Focus and a pick select the picked label, so typing replaces it. A frame later: the click
@@ -175,7 +188,12 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
    */
   protected enter(cb: NgpCombobox): void {
     const best = this.rows().at(0);
-    if (!this.typing() || !best || best.disabled === true || Boolean(cb.activeDescendantManager.id())) {
+    if (
+      !this.typing() ||
+      !best ||
+      best.disabled === true ||
+      Boolean(cb.activeDescendantManager.id())
+    ) {
       return;
     }
     this.pick(best.value);

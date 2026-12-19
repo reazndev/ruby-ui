@@ -12,4 +12,6 @@ class App {
   protected readonly motion = inject(RubyMotion);
 }
 
-bootstrapApplication(App, { providers: [provideRuby({ motion: { speed: 'swift' } })] }).catch(console.error);
+bootstrapApplication(App, { providers: [provideRuby({ motion: { speed: 'swift' } })] }).catch(
+  console.error,
+);

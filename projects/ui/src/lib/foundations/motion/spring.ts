@@ -23,7 +23,9 @@ export class RubySpring {
   }
 
   at(now: number): number {
-    if (this.settled(now)) {return this.goal;}
+    if (this.settled(now)) {
+      return this.goal;
+    }
     const progress = easeOut((now - this.start) / this.duration);
     return this.origin + (this.goal - this.origin) * progress;
   }

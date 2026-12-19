@@ -9,20 +9,32 @@ import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (layouts()) {
-      <ruby-segmented [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Heading layout">
+      <ruby-segmented
+        [value]="layout()"
+        (valueChange)="layout.set($event ?? 'stacked')"
+        aria-label="Heading layout"
+      >
         <button rubyToggle="stacked">Stacked</button>
         <button rubyToggle="aside">Aside</button>
       </ruby-segmented>
     }
     @if (alignable()) {
-      <ruby-segmented [value]="align()" (valueChange)="align.set($event ?? 'center')" aria-label="Heading alignment">
+      <ruby-segmented
+        [value]="align()"
+        (valueChange)="align.set($event ?? 'center')"
+        aria-label="Heading alignment"
+      >
         <button rubyToggle="center">Center</button>
         <button rubyToggle="start">Start</button>
       </ruby-segmented>
     }
   `,
   styles: `
-    :host { display: flex; flex-wrap: wrap; gap: 8px; }
+    :host {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
   `,
 })
 export class ScBlockSettings {

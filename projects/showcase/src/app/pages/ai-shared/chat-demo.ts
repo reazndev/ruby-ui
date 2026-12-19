@@ -57,14 +57,23 @@ export class ChatDemo implements OnDestroy {
     this.messages.update((list) => [
       ...list,
       { id: this.id++, from: 'user', text: prompt },
-      { id: this.id++, from: 'assistant', text: '', streaming: true, ...(steps && { thoughts: '', thinking: true, tools: [] }) },
+      {
+        id: this.id++,
+        from: 'assistant',
+        text: '',
+        streaming: true,
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
+      },
     ]);
-    const patch = (p: Partial<DemoMessage>) => this.messages.update((list) => list.map((m) => (m.id === id ? { ...m, ...p } : m)));
+    const patch = (p: Partial<DemoMessage>) =>
+      this.messages.update((list) => list.map((m) => (m.id === id ? { ...m, ...p } : m)));
 
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) {return;}
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -73,13 +82,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) {return;}
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) {patch({ streaming: false });}
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -88,7 +101,16 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming === true ? { ...m, streaming: false, thinking: false, tools: m.tools?.map((t) => (t.status === 'running' ? { ...t, status: 'error' as const } : t)) } : m,
+        m.streaming === true
+          ? {
+              ...m,
+              streaming: false,
+              thinking: false,
+              tools: m.tools?.map((t) =>
+                t.status === 'running' ? { ...t, status: 'error' as const } : t,
+              ),
+            }
+          : m,
       ),
     );
   }
@@ -101,9 +123,13 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    if (at <= 0) {return;}
+    if (at <= 0) {
+      return;
+    }
     const prompt = list[at - 1].text;
-    if (prompt === '') {return;}
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
     this.ask(prompt).catch(reportError);

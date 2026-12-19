@@ -1,5 +1,10 @@
 import { DOCUMENT, inject, Injectable, InjectionToken, type Provider } from '@angular/core';
-import { type NgpToastConfig, NgpToastManager, type NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
+import {
+  type NgpToastConfig,
+  NgpToastManager,
+  type NgpToastRef,
+  provideToastConfig,
+} from 'ng-primitives/toast';
 
 import { RubyToast, type RubyToastContext } from './toast';
 import { type RubyToastStatus } from './toast-card';
@@ -55,9 +60,12 @@ const DEFAULTS: RubyToasterDefaults = { placement: 'bottom-end', duration: 4000 
 /** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
 const ACTION_MIN_DURATION = 10_000;
 
-export const RUBY_TOASTER_DEFAULTS = new InjectionToken<RubyToasterDefaults>('RUBY_TOASTER_DEFAULTS', {
-  factory: () => DEFAULTS,
-});
+export const RUBY_TOASTER_DEFAULTS = new InjectionToken<RubyToasterDefaults>(
+  'RUBY_TOASTER_DEFAULTS',
+  {
+    factory: () => DEFAULTS,
+  },
+);
 
 /** Toaster settings for the app: the defaults of each toast, and the stack's depth and spacing. */
 export interface RubyToasterConfig extends Partial<RubyToasterDefaults> {
@@ -78,7 +86,15 @@ export interface RubyToasterConfig extends Partial<RubyToasterDefaults> {
 export function provideRubyToaster(config: RubyToasterConfig = {}): Provider[] {
   const { maxToasts = 3, gap = 12, offset = 24, ...defaults } = config;
   return [
-    ...provideToastConfig({ zIndex: 60, gap, maxToasts, offsetTop: offset, offsetBottom: offset, offsetLeft: offset, offsetRight: offset }),
+    ...provideToastConfig({
+      zIndex: 60,
+      gap,
+      maxToasts,
+      offsetTop: offset,
+      offsetBottom: offset,
+      offsetLeft: offset,
+      offsetRight: offset,
+    }),
     { provide: RUBY_TOASTER_DEFAULTS, useValue: { ...DEFAULTS, ...defaults } },
   ];
 }
@@ -93,8 +109,12 @@ export function withRubyToaster(config: RubyToasterConfig = {}): RubyFeature<'to
 }
 
 function asData(v: ToastMessage): RubyToastData {
-  if (typeof v === 'string') {return { title: v };}
-  if (!('heading' in v)) {return v;}
+  if (typeof v === 'string') {
+    return { title: v };
+  }
+  if (!('heading' in v)) {
+    return v;
+  }
   const { heading, ...data } = v;
   return { ...data, title: heading };
 }
@@ -103,8 +123,12 @@ function asData(v: ToastMessage): RubyToastData {
 function swipeDirections(placement: RubyToastPlacement): SwipeDirection[] {
   const [y, x] = placement.split('-');
   const vertical = y === 'top' ? 'top' : 'bottom';
-  if (x === 'end') {return [vertical, 'right'];}
-  if (x === 'start') {return [vertical, 'left'];}
+  if (x === 'end') {
+    return [vertical, 'right'];
+  }
+  if (x === 'start') {
+    return [vertical, 'left'];
+  }
   return [vertical];
 }
 
@@ -131,11 +155,21 @@ export class RubyToaster {
   }
 
   show(input: string | RubyToastOptions | WithHeading<RubyToastOptions>): RubyToastRef {
-    const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RubyToastOptions;
-    const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
+    const {
+      placement = this.defaults.placement,
+      duration: asked,
+      ...data
+    } = asData(input) as RubyToastOptions;
+    const duration =
+      asked ??
+      (data.action
+        ? Math.max(this.defaults.duration, ACTION_MIN_DURATION)
+        : this.defaults.duration);
     const loading = data.status === 'loading';
     let resolve!: () => void;
-    const dismissed = new Promise<void>((done) => { resolve = done; });
+    const dismissed = new Promise<void>((done) => {
+      resolve = done;
+    });
     let context: RubyToastContext = { data, dismissed: resolve };
     const ref: NgpToastRef<RubyToastContext> = this.manager.show(RubyToast, {
       context,
@@ -153,9 +187,15 @@ export class RubyToaster {
         const update = heading === undefined ? changes : { ...changes, title: heading };
         const persistent = (changes.status ?? context.data.status) === 'loading';
         context = { ...context, data: { ...context.data, ...update } };
-        const nextDuration = asked ?? (context.data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
+        const nextDuration =
+          asked ??
+          (context.data.action
+            ? Math.max(this.defaults.duration, ACTION_MIN_DURATION)
+            : this.defaults.duration);
         ref.update({ context, persistent, duration: nextDuration });
-        if ((changes.status !== undefined)) {this.announceDanger(context.data);}
+        if (changes.status !== undefined) {
+          this.announceDanger(context.data);
+        }
       },
     };
     this.active.add(toast);
@@ -165,22 +205,34 @@ export class RubyToaster {
 
   /** The toast regions are polite; a failure interrupts the screen reader as well. */
   private announceDanger(data: RubyToastData): void {
-    if (data.status === 'danger') {this.announcer.assertive(data.title).catch((error: unknown) => reportError(error));}
+    if (data.status === 'danger') {
+      this.announcer.assertive(data.title).catch((error: unknown) => reportError(error));
+    }
   }
 
   /** F6 lands on a toast region, so each one gets a name. */
   private nameRegions(): void {
-    this.doc.querySelectorAll('[data-ngp-toast-container]:not([aria-label])').forEach((region) => region.setAttribute('aria-label', this.labels.notifications));
+    this.doc
+      .querySelectorAll('[data-ngp-toast-container]:not([aria-label])')
+      .forEach((region) => region.setAttribute('aria-label', this.labels.notifications));
   }
 
   /** A loading toast that turns into success or error when the task settles. Returns the task. */
-  promise<T>(task: Promise<T>, messages: RubyToastPromiseMessages<T>, options: Omit<RubyToastOptions, keyof RubyToastData> = {}): Promise<T> {
+  promise<T>(
+    task: Promise<T>,
+    messages: RubyToastPromiseMessages<T>,
+    options: Omit<RubyToastOptions, keyof RubyToastData> = {},
+  ): Promise<T> {
     const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
-    const settle = <V>(message: ToastMessage | ((value: V) => ToastMessage), value: V, status: RubyToastStatus) => {
+    const settle = <V>(
+      message: ToastMessage | ((value: V) => ToastMessage),
+      value: V,
+      status: RubyToastStatus,
+    ) => {
       try {
         const resolved = typeof message === 'function' ? message(value) : message;
         ref.update({ status, ...asData(resolved) });
-      // oxlint-disable-next-line preserve-caught-error -- A formatter cannot replace the original task result or keep a loading toast open.
+        // oxlint-disable-next-line preserve-caught-error -- A formatter cannot replace the original task result or keep a loading toast open.
       } catch {
         ref.dismiss();
       }

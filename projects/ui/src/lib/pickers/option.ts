@@ -33,19 +33,30 @@ function loadingOptions<T>(): Array<RubyPickOption<T>> {
 }
 
 /** Loading rows never take part in filtering or selection. */
-export function optionRows<T>(options: ReadonlyArray<RubyPickOption<T>>, query: string, loading: boolean): ReadonlyArray<RubyPickOption<T>> {
-  if (loading) {return loadingOptions<T>();}
-  return (query !== '') ? rankOptions(options, query) : options;
+export function optionRows<T>(
+  options: ReadonlyArray<RubyPickOption<T>>,
+  query: string,
+  loading: boolean,
+): ReadonlyArray<RubyPickOption<T>> {
+  if (loading) {
+    return loadingOptions<T>();
+  }
+  return query !== '' ? rankOptions(options, query) : options;
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */
-export function rankOptions<T>(options: ReadonlyArray<RubyPickOption<T>>, query: string): Array<RubyPickOption<T>> {
+export function rankOptions<T>(
+  options: ReadonlyArray<RubyPickOption<T>>,
+  query: string,
+): Array<RubyPickOption<T>> {
   const q = query.trim();
-  if ((q === '')) {return [...options];}
+  if (q === '') {
+    return [...options];
+  }
   return options
     .map((option, i) => ({ option, i, score: commandScore(option.label, q, option.keywords) }))
     .filter((r) => r.score > 0)
-    .sort((a, b) => a.score === b.score ? a.i - b.i : b.score - a.score)
+    .sort((a, b) => (a.score === b.score ? a.i - b.i : b.score - a.score))
     .map((r) => r.option);
 }
 
@@ -53,7 +64,10 @@ export function rankOptions<T>(options: ReadonlyArray<RubyPickOption<T>>, query:
  * Type-ahead: typing letters quickly jumps to the next option whose label starts with them.
  * Returns a key handler that gives back the matched option, or null.
  */
-export function typeahead<T>(options: () => ReadonlyArray<RubyPickOption<T>>, current: () => T | null | undefined): (key: string) => RubyPickOption<T> | null {
+export function typeahead<T>(
+  options: () => ReadonlyArray<RubyPickOption<T>>,
+  current: () => T | null | undefined,
+): (key: string) => RubyPickOption<T> | null {
   let buffer = '';
   let timer: ReturnType<typeof setTimeout> | undefined;
   return (key) => {
@@ -70,4 +84,5 @@ export function typeahead<T>(options: () => ReadonlyArray<RubyPickOption<T>>, cu
 }
 
 /** A printable key without modifiers, i.e. one that types a character. */
-export const isTypingKey = (e: KeyboardEvent): boolean => e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
+export const isTypingKey = (e: KeyboardEvent): boolean =>
+  e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;

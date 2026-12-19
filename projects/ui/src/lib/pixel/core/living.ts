@@ -13,7 +13,14 @@ import { glDraw, type GlProgram } from './gl';
 import { LivingGl } from './living-gl';
 import { GLYPH_H, GLYPH_W, glyphAtlas } from './living-glyphs';
 import { deriveMaps, type LivingMaps } from './living-maps';
-import { coverCrop, findSource, onSourceChange, type PixelSource, sourcePolled, sourceSize } from './source';
+import {
+  coverCrop,
+  findSource,
+  onSourceChange,
+  type PixelSource,
+  sourcePolled,
+  sourceSize,
+} from './source';
 import { type PixelFrame, PixelSurface, type PointerEventInfo } from './surface';
 import { RUBY_DURATION } from '../../foundations/motion/motion';
 
@@ -30,7 +37,12 @@ export interface LivingAsciiOptions {
   pointer: boolean;
 }
 
-export const LIVING_ASCII_DEFAULTS: LivingAsciiOptions = { mode: 'ascii', wind: 'auto', sway: 1, pointer: true };
+export const LIVING_ASCII_DEFAULTS: LivingAsciiOptions = {
+  mode: 'ascii',
+  wind: 'auto',
+  sway: 1,
+  pointer: true,
+};
 
 /** Seconds per loop. Every moving term repeats a whole number of times in it. */
 const LOOP = 12;
@@ -69,7 +81,11 @@ export class LivingAscii {
       pointer: (e) => this.onPointer(e),
     });
     const canvas = this.surface.canvas;
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, failIfMajorPerformanceCaveat: true });
+    const gl = canvas.getContext('webgl2', {
+      antialias: false,
+      alpha: true,
+      failIfMajorPerformanceCaveat: true,
+    });
     this.gl = gl ? new LivingGl(gl) : null;
     const { signal } = this.listeners;
     canvas.addEventListener('webglcontextlost', (e) => e.preventDefault(), { signal });
@@ -177,7 +193,12 @@ export class LivingAscii {
   }
 
   /** The undergrowth, then the strands, into the multisampled field target. */
-  private drawField(state: LivingGl, f: PixelFrame, src: PixelSource, units: readonly [number, number]): void {
+  private drawField(
+    state: LivingGl,
+    f: PixelFrame,
+    src: PixelSource,
+    units: readonly [number, number],
+  ): void {
     const { gl, field } = state;
     const maps = this.maps!;
     const wind = this.options.wind === 'auto' ? maps.dominant : (this.options.wind * Math.PI) / 180;

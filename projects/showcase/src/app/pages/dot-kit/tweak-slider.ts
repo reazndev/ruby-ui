@@ -7,18 +7,35 @@ import { RubySlider } from '@reazndev/ruby-ui/choice';
   imports: [RubySlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="name" aria-hidden="true">{{ label() }}</span>
+    <span
+      class="name"
+      aria-hidden="true"
+      >{{ label() }}</span
+    >
     <ruby-slider
       [label]="label()"
       [min]="min()"
       [max]="max()"
       [step]="step()"
-      [(value)]="value" />
+      [(value)]="value"
+    />
   `,
   styles: `
-    :host { display: inline-flex; align-items: center; gap: 10px; width: min(260px, 100%); }
-    .name { flex: none; font-size: 13px; color: var(--fg-2); }
-    ruby-slider { flex: 1; min-width: 0; }
+    :host {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: min(260px, 100%);
+    }
+    .name {
+      flex: none;
+      font-size: 13px;
+      color: var(--fg-2);
+    }
+    ruby-slider {
+      flex: 1;
+      min-width: 0;
+    }
   `,
 })
 export class TweakSlider {

@@ -1,38 +1,63 @@
-<sc-vt-head title="Billing" text="Your plan, what you use and what you paid.">
+<sc-vt-head
+  title="Billing"
+  text="Your plan, what you use and what you paid."
+>
   <button
     rubyButton
     variant="primary"
     size="sm"
-    [icon]="card">Upgrade</button>
+    [icon]="card"
+    >Upgrade</button
+  >
 </sc-vt-head>
 <div class="cols">
-  <section class="card" rubyShape rubyLayer="-1">
+  <section
+    class="card"
+    rubyShape
+    rubyLayer="-1"
+  >
     <h3>Team plan</h3>
     <ruby-description-list>
       <div><dt>Price</dt><dd>$120 a month</dd></div>
       <div><dt>Renews</dt><dd>Jan 1, 2027</dd></div>
     </ruby-description-list>
   </section>
-  <section class="card" rubyShape rubyLayer="-1">
+  <section
+    class="card"
+    rubyShape
+    rubyLayer="-1"
+  >
     <h3>Usage</h3>
     @for (use of usage; track use.label) {
       <div class="use">
-        <span class="use-head"><span>{{ use.label }}</span><small>{{ use.value }} of {{ use.max }} {{ use.unit }}</small></span>
+        <span class="use-head"
+          ><span>{{ use.label }}</span
+          ><small>{{ use.value }} of {{ use.max }} {{ use.unit }}</small></span
+        >
         <ruby-meter
           [value]="use.value"
           [max]="use.max"
           [warn]="use.max * 0.75"
           [showValue]="false"
-          [attr.aria-label]="use.label" />
+          [attr.aria-label]="use.label"
+        />
       </div>
     }
   </section>
 </div>
 <section class="section">
   <h3>Invoices</h3>
-  <ruby-table [data]="invoices" [columns]="columns">
-    <ng-template rubyCell="status" let-row>
-      <span class="state"><ruby-status-dot [status]="row.status.tone" />{{ row.status.label }}</span>
+  <ruby-table
+    [data]="invoices"
+    [columns]="columns"
+  >
+    <ng-template
+      rubyCell="status"
+      let-row
+    >
+      <span class="state"
+        ><ruby-status-dot [status]="row.status.tone" />{{ row.status.label }}</span
+      >
     </ng-template>
   </ruby-table>
 </section>

@@ -16,7 +16,10 @@
   inset: 0;
   z-index: var(--z-modal);
   box-sizing: border-box;
-  width: min(var(--ruby-dialog-width, var(--ruby-dialog-and-alert-dialog-width, 440px)), calc(100% - 32px));
+  width: min(
+    var(--ruby-dialog-width, var(--ruby-dialog-and-alert-dialog-width, 440px)),
+    calc(100% - 32px)
+  );
   height: fit-content;
   max-height: calc(100dvh - 32px);
   margin: auto;

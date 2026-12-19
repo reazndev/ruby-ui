@@ -13,7 +13,14 @@ import {
 } from '@angular/core';
 
 import { RubyInteractive } from '../foundations/interactions/interactive';
-import { rubyChevronRight, rubyFile, rubyFolder, rubyFolderOpen, RubyIcon, type RubyIconData } from '../icons';
+import {
+  rubyChevronRight,
+  rubyFile,
+  rubyFolder,
+  rubyFolderOpen,
+  RubyIcon,
+  type RubyIconData,
+} from '../icons';
 
 export interface RubyTreeNode {
   readonly label: string;
@@ -46,7 +53,8 @@ const hasChildren = (node: RubyTreeNode) => Boolean(node.children?.length);
       [dataSource]="roots()"
       [expansionKey]="nodeKey()"
       [childrenAccessor]="childrenOf"
-      [attr.aria-label]="label()">
+      [attr.aria-label]="label()"
+    >
       <cdk-nested-tree-node
         *cdkTreeNodeDef="let node"
         class="ruby-tree-node"
@@ -58,13 +66,23 @@ const hasChildren = (node: RubyTreeNode) => Boolean(node.children?.length);
         (click)="$event.stopPropagation()"
       >
         <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- the treeitem host handles the keyboard -->
-        <div class="ruby-tree-row" rubyInteractive (click)="pick(node)">
-          <span class="ruby-tree-chevron" aria-hidden="true">
+        <div
+          class="ruby-tree-row"
+          rubyInteractive
+          (click)="pick(node)"
+        >
+          <span
+            class="ruby-tree-chevron"
+            aria-hidden="true"
+          >
             @if (expandable(node)) {
               <ruby-icon [icon]="chevron" />
             }
           </span>
-          <ruby-icon class="ruby-tree-icon" [icon]="iconOf(node)" />
+          <ruby-icon
+            class="ruby-tree-icon"
+            [icon]="iconOf(node)"
+          />
           <span class="ruby-tree-label">{{ node.label }}</span>
           @if (node.meta) {
             <span class="ruby-tree-meta">{{ node.meta }}</span>
@@ -75,7 +93,8 @@ const hasChildren = (node: RubyTreeNode) => Boolean(node.children?.length);
             class="ruby-tree-group"
             role="group"
             [attr.data-open]="isOpen(node) ? '' : null"
-            [attr.inert]="isOpen(node) ? null : ''">
+            [attr.inert]="isOpen(node) ? null : ''"
+          >
             <div class="ruby-tree-group-inner"><ng-container cdkTreeNodeOutlet /></div>
           </div>
         }
@@ -101,7 +120,8 @@ export class RubyTree {
     let previous = new Map<unknown, boolean | undefined>();
     afterRenderEffect(() => {
       const key = this.nodeKey();
-      const walk = (nodes: readonly RubyTreeNode[]): RubyTreeNode[] => nodes.flatMap((n) => [n, ...walk(n.children ?? [])]);
+      const walk = (nodes: readonly RubyTreeNode[]): RubyTreeNode[] =>
+        nodes.flatMap((n) => [n, ...walk(n.children ?? [])]);
       const folders = walk(this.nodes()).filter(hasChildren);
       const tree = this.tree();
       untracked(() => {
@@ -120,7 +140,9 @@ export class RubyTree {
       });
     });
   }
-  protected readonly childrenOf = (node: RubyTreeNode): RubyTreeNode[] => [...(node.children ?? [])];
+  protected readonly childrenOf = (node: RubyTreeNode): RubyTreeNode[] => [
+    ...(node.children ?? []),
+  ];
 
   protected isOpen(node: RubyTreeNode): boolean {
     return this.open().has(this.nodeKey()(node));

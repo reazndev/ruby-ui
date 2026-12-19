@@ -94,7 +94,9 @@ test('only a driver startup timeout gets one longer attempt in a separate folder
   const attempts = [];
   const run = async (slot) => {
     attempts.push(slot);
-    if (attempts.length === 1) {throw new StartupTimeout('Driver timed out');}
+    if (attempts.length === 1) {
+      throw new StartupTimeout('Driver timed out');
+    }
     return 'recorded';
   };
   assert.equal(await exploreTarget(run, options), 'recorded');

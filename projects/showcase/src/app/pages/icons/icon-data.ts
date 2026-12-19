@@ -33,7 +33,9 @@ export function drawingPaths(drawing: RubyIconDrawing): string[] {
     out = Array.from({ length: data.length / PER_STROKE }, (_, s) => {
       const base = s * PER_STROKE;
       let d = `M${r(at(base))} ${r(at(base + 2))}C`;
-      for (let i = 4; i < PER_STROKE; i += 4) {d += `${r(at(base + i))} ${r(at(base + i + 2))} `;}
+      for (let i = 4; i < PER_STROKE; i += 4) {
+        d += `${r(at(base + i))} ${r(at(base + i + 2))} `;
+      }
       return d.trimEnd();
     });
     paths.set(drawing, out);

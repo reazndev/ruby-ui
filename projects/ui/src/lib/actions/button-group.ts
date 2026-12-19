@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
 
 import { buttonPaint, type RubyButtonVariant } from './button-surface';
 import { RubyShape } from '../foundations/shape/shape';
@@ -30,7 +36,8 @@ export type RubyButtonGroupVariant = Extract<RubyButtonVariant, 'primary' | 'sec
       class="ruby-btn-group-surface"
       rubyShape
       data-layer="1"
-      [attr.data-paint]="paint()">
+      [attr.data-paint]="paint()"
+    >
       <ng-content />
     </span>
   `,

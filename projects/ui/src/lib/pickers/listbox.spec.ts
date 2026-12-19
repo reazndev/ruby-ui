@@ -22,10 +22,15 @@ afterEach(() => {
       [mode]="mode()"
       [options]="custom() ? [] : files"
       [disabled]="disabled()"
-      [(value)]="picked">
+      [(value)]="picked"
+    >
       @if (custom()) {
         @for (file of files; track file.value) {
-          <div rubyOption [value]="file.value" [disabled]="file.disabled">
+          <div
+            rubyOption
+            [value]="file.value"
+            [disabled]="file.disabled"
+          >
             <span rubyOptionLead>X</span>
             <span rubyOptionLabel>{{ file.label }}</span>
             <span rubyOptionHint>Yesterday</span>
@@ -37,14 +42,18 @@ afterEach(() => {
   `,
 })
 class Host {
-  readonly files = ['Alpha', 'Beta', 'Gamma', 'Delta'].map((label, value) => ({ label, value, disabled: value === 1 }));
+  readonly files = ['Alpha', 'Beta', 'Gamma', 'Delta'].map((label, value) => ({
+    label,
+    value,
+    disabled: value === 1,
+  }));
   readonly custom = signal(false);
   readonly disabled = signal(false);
   readonly mode = signal<'single' | 'multiple'>('multiple');
   readonly picked = signal<number[]>([]);
 }
 
-describe.each([false, true])('Listbox with projected rows: %s', custom => {
+describe.each([false, true])('Listbox with projected rows: %s', (custom) => {
   beforeEach(() => TestBed.inject(RubyMotion).setSpeed(0));
 
   function render() {

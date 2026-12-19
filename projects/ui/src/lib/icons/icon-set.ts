@@ -29,6 +29,8 @@ export class RubyIconSet {
 /** The drawing of an icon in a set, or in the other set when the icon has none there. */
 export function iconDrawing(icon: RubyIconData, set: RubyIconSource): RubyIconDrawing {
   const drawing = icon[set] ?? icon.lucide ?? icon.hugeicons;
-  if (!drawing) {throw new Error(`Icon ${icon.name} has no drawing`);}
+  if (!drawing) {
+    throw new Error(`Icon ${icon.name} has no drawing`);
+  }
   return drawing;
 }

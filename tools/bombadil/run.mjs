@@ -23,7 +23,8 @@ const replay = mode === '--replay';
 const registry = readFileSync('projects/showcase/src/app/pages/registry.ts', 'utf8');
 const planned = ['changed', 'weekly', 'nightly'].includes(mode);
 const root =
-  process.env.BOMBADIL_OUTPUT || join(homedir(), '.cache/ruby-ui', 'bombadil-' + crypto.randomUUID());
+  process.env.BOMBADIL_OUTPUT ||
+  join(homedir(), '.cache/ruby-ui', 'bombadil-' + crypto.randomUUID());
 const site = join(root, 'site');
 const start = Date.now();
 // One cycle allocates four slots to overlays, three each to menus and pickers, and two to each remaining group.
@@ -60,10 +61,12 @@ function validateTarget({ route, section }) {
     typeof route !== 'string' ||
     !/^[a-z0-9-]*$/.test(route) ||
     !registry.includes("path: '" + route + "'")
-  )
-    {throw Error('Unknown showcase route');}
-  if (section !== undefined && (typeof section !== 'string' || !/^[a-z0-9-]+$/.test(section)))
-    {throw Error('Invalid example anchor');}
+  ) {
+    throw Error('Unknown showcase route');
+  }
+  if (section !== undefined && (typeof section !== 'string' || !/^[a-z0-9-]+$/.test(section))) {
+    throw Error('Invalid example anchor');
+  }
 }
 
 function scenario(route, round) {
@@ -76,7 +79,9 @@ function scenario(route, round) {
 }
 
 function replayScenario() {
-  if (!file) {throw Error('Pass the path to a trace file.');}
+  if (!file) {
+    throw Error('Pass the path to a trace file.');
+  }
   const path = join(dirname(resolve(file)), 'scenario.json');
   const { route, theme, speed, width, section } = JSON.parse(readFileSync(path, 'utf8'));
   if (
@@ -84,8 +89,9 @@ function replayScenario() {
     !['dark', 'light'].includes(theme) ||
     ![0, 2, 3].includes(speed) ||
     ![390, 1280].includes(width)
-  )
-    {throw Error('Invalid scenario in ' + path);}
+  ) {
+    throw Error('Invalid scenario in ' + path);
+  }
   validateTarget({ route, section });
   return { ...scenario(route, 0), theme, speed, width, section };
 }
@@ -112,23 +118,34 @@ function exploreOptions(settings, dir) {
   const options = replay
     ? ['--reproduce', resolve(file)]
     : ['--output-path', join(dir, 'trace.bin')];
-  if (settings.trace) {options.push('--reproduce', settings.trace);}
-  else if (planned) {
-    if (settings.stopEarly) {options.push('--exit-on-violation');}
+  if (settings.trace) {
+    options.push('--reproduce', settings.trace);
+  } else if (planned) {
+    if (settings.stopEarly) {
+      options.push('--exit-on-violation');
+    }
     options.push('--time-limit', settings.seconds + 's');
-  } else if (overnight)
-    {options.push('--time-limit-fuzz', '4m', '--time-limit-run', '45s', '--parallelism', '1');}
-  else if (!replay) {options.push('--time-limit', '2m');}
+  } else if (overnight) {
+    options.push('--time-limit-fuzz', '4m', '--time-limit-run', '45s', '--parallelism', '1');
+  } else if (!replay) {
+    options.push('--time-limit', '2m');
+  }
   return options;
 }
 
 async function explorationResult({ code, output, config, settings, dir }) {
   if (planned) {
-    if (code === 0 || code === 2) {return config;}
-    if (settings.trace && output.includes('diverged')) {return null;}
+    if (code === 0 || code === 2) {
+      return config;
+    }
+    if (settings.trace && output.includes('diverged')) {
+      return null;
+    }
     throw Error('Bombadil failed in ' + dir + ' ' + output.slice(-500));
   }
-  if (code !== 0) {process.exitCode = code ?? 1;}
+  if (code !== 0) {
+    process.exitCode = code ?? 1;
+  }
   if (overnight && !readdirSync(dir).some((name) => name.endsWith('.bin'))) {
     console.error(output.slice(-500));
     await new Promise((resolve) => setTimeout(resolve, 10000));
@@ -143,10 +160,14 @@ async function explore(config, index, settings = {}) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'scenario.json'), JSON.stringify(config));
   const url = new URL('/' + route, origin);
-  if (url.origin !== origin) {throw Error('Expected a local showcase route.');}
+  if (url.origin !== origin) {
+    throw Error('Expected a local showcase route.');
+  }
   url.searchParams.set('ru-theme', theme);
   url.searchParams.set('ru-speed', speed);
-  if (config.section) {url.hash = config.section;}
+  if (config.section) {
+    url.hash = config.section;
+  }
   const options = exploreOptions(settings, dir);
   console.log(new Date().toISOString(), dir, theme, speed, width);
   const child = spawn(
@@ -176,14 +197,19 @@ async function explore(config, index, settings = {}) {
 }
 
 function selectedPlan() {
-  if (!planned) {return null;}
-  if (process.env.BOMBADIL_PLAN) {return JSON.parse(readFileSync(process.env.BOMBADIL_PLAN, 'utf8'));}
+  if (!planned) {
+    return null;
+  }
+  if (process.env.BOMBADIL_PLAN) {
+    return JSON.parse(readFileSync(process.env.BOMBADIL_PLAN, 'utf8'));
+  }
   return currentPlan(mode);
 }
 const plan = selectedPlan();
 if (plan) {
-  if (!Number.isFinite(plan.minutes) || plan.minutes < 0 || plan.minutes > 480)
-    {throw Error('Invalid browser budget');}
+  if (!Number.isFinite(plan.minutes) || plan.minutes < 0 || plan.minutes > 480) {
+    throw Error('Invalid browser budget');
+  }
   plan.targets.forEach(validateTarget);
 }
 if (plan && !plan.targets.length) {
@@ -195,7 +221,7 @@ mkdirSync(root, { mode: 0o700 });
 const headBuild = 'dist/showcase/browser';
 let activeBuild = headBuild;
 prepare(activeBuild);
-const {origin,stop,server} = await startShowcase(site);
+const { origin, stop, server } = await startShowcase(site);
 try {
   if (plan) {
     writeFileSync(join(root, 'plan.json'), JSON.stringify(plan, null, 2));
@@ -208,7 +234,9 @@ try {
           prepare(build);
           activeBuild = build;
         }
-        if (!server.listening) {throw Error('Showcase server stopped.');}
+        if (!server.listening) {
+          throw Error('Showcase server stopped.');
+        }
         const config = trace
           ? target
           : { ...scenario(target.route, round), section: target.section };
@@ -219,7 +247,9 @@ try {
   } else if (overnight) {
     let bytes = 0;
     for (let i = 0; Date.now() - start < 5 * 3600_000 && bytes < 8 * 1024 ** 3; i++) {
-      if (!server.listening) {throw Error('Showcase server stopped.');}
+      if (!server.listening) {
+        throw Error('Showcase server stopped.');
+      }
       const round = Math.floor(i / routes.length);
       const route = routes[i % routes.length];
       bytes += await explore(scenario(route, round + (i % routes.length)), i);

@@ -29,7 +29,9 @@ $cap-inset: 0.1em;
     animation: ruby-truncate-fade linear both;
     animation-timeline: scroll(self inline);
   }
-  &:dir(rtl) { --truncate-side: left; }
+  &:dir(rtl) {
+    --truncate-side: left;
+  }
 }
 
 // Emitted once, by ruby.scss.
@@ -49,23 +51,48 @@ $cap-inset: 0.1em;
       line-height: 1.25;
       text-wrap: balance;
     }
-    :where(h1) { font-size: 2rem; }
-    :where(h2) { font-size: 1.5rem; }
-    :where(h3) { font-size: 1.25rem; }
-    :where(p, ul, ol) { margin-block: 0 1em; }
-    :where(ul, ol) { padding-inline-start: 1.5em; }
-    :where(li + li, li > ul, li > ol) { margin-block-start: 0.25em; }
-    :where(li > ul, li > ol) { margin-block-end: 0; }
-    :where(a[href]) { color: var(--accent-fg); text-decoration: underline; text-underline-offset: 0.15em; }
-    > :first-child { margin-block-start: 0; }
-    > :last-child { margin-block-end: 0; }
+    :where(h1) {
+      font-size: 2rem;
+    }
+    :where(h2) {
+      font-size: 1.5rem;
+    }
+    :where(h3) {
+      font-size: 1.25rem;
+    }
+    :where(p, ul, ol) {
+      margin-block: 0 1em;
+    }
+    :where(ul, ol) {
+      padding-inline-start: 1.5em;
+    }
+    :where(li + li, li > ul, li > ol) {
+      margin-block-start: 0.25em;
+    }
+    :where(li > ul, li > ol) {
+      margin-block-end: 0;
+    }
+    :where(a[href]) {
+      color: var(--accent-fg);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    > :first-child {
+      margin-block-start: 0;
+    }
+    > :last-child {
+      margin-block-end: 0;
+    }
   }
-
 
   @keyframes ruby-truncate-fade {
     from,
     to {
-      mask-image: linear-gradient(to var(--truncate-side, right), #000 calc(100% - var(--truncate-fade, 2em)), transparent);
+      mask-image: linear-gradient(
+        to var(--truncate-side, right),
+        #000 calc(100% - var(--truncate-fade, 2em)),
+        transparent
+      );
     }
   }
   .ruby-truncate {

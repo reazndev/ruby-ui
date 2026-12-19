@@ -14,7 +14,12 @@ import {
   type Type,
   type WritableSignal,
 } from '@angular/core';
-import { type ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl, Validators } from '@angular/forms';
+import {
+  type ControlValueAccessor,
+  NG_VALUE_ACCESSOR,
+  NgControl,
+  Validators,
+} from '@angular/forms';
 import { controlStatus } from 'ng-primitives/utils';
 
 import { relatedNode, requireElement } from '../foundations/targets';
@@ -25,7 +30,9 @@ export function controlRequired(status = controlStatus()): Signal<true | null> {
   return computed(() => {
     status();
     const control = injector.get(NgControl, null, { self: true })?.control;
-    const required = control?.hasValidator(Validators.required) === true || control?.hasValidator(Validators.requiredTrue) === true;
+    const required =
+      control?.hasValidator(Validators.required) === true ||
+      control?.hasValidator(Validators.requiredTrue) === true;
     return required ? true : null;
   });
 }
@@ -63,7 +70,8 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
     return status.invalid === true && (status.dirty === true || status.touched === true);
   });
 
-  private readonly controlHost: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly controlHost: HTMLElement =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   private readonly formDisabled = signal(false);
   /** Disabled by the input or by the form. */
@@ -79,7 +87,9 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
     const host = this.controlHost;
     const target = host.matches('button, input, [tabindex="0"]')
       ? host
-      : host.querySelector<HTMLElement>('input:not([type="hidden"]), [tabindex="0"], button:not([disabled]):not([tabindex="-1"])');
+      : host.querySelector<HTMLElement>(
+          'input:not([type="hidden"]), [tabindex="0"], button:not([disabled]):not([tabindex="-1"])',
+        );
     target?.focus(options);
   }
 

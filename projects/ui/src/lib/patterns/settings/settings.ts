@@ -1,4 +1,10 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpDescription, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
 
 import { RubyAutoSkeleton } from '../../feedback/auto-skeleton/auto-skeleton';
@@ -30,8 +36,14 @@ export type RubySettingsLayout = 'stacked' | 'aside';
       size="sm"
       [heading]="heading()"
       [description]="description()"
-      [layout]="layout()">
-      <div class="ruby-settings-card" rubySurface="-1" [rubySkeleton]="loading()"><ng-content /></div>
+      [layout]="layout()"
+    >
+      <div
+        class="ruby-settings-card"
+        rubySurface="-1"
+        [rubySkeleton]="loading()"
+        ><ng-content
+      /></div>
     </ruby-section>
   `,
   styleUrl: './settings.scss',
@@ -61,10 +73,21 @@ export class RubySettingsSection {
   hostDirectives: [NgpFormField],
   host: { class: 'ruby-settings-row' },
   template: `
-    <div class="ruby-settings-text" rubySkeletonSkip>
-      <span ngpLabel class="ruby-settings-label">{{ label() }}</span>
+    <div
+      class="ruby-settings-text"
+      rubySkeletonSkip
+    >
+      <span
+        ngpLabel
+        class="ruby-settings-label"
+        >{{ label() }}</span
+      >
       @if (description()) {
-        <span ngpDescription class="ruby-settings-desc">{{ description() }}</span>
+        <span
+          ngpDescription
+          class="ruby-settings-desc"
+          >{{ description() }}</span
+        >
       }
     </div>
     <div class="ruby-settings-control"><ng-content /></div>

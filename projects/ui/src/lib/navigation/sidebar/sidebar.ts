@@ -20,7 +20,11 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { ngpCollapsible, NgpCollapsibleTrigger, provideCollapsibleState } from 'ng-primitives/collapsible';
+import {
+  ngpCollapsible,
+  NgpCollapsibleTrigger,
+  provideCollapsibleState,
+} from 'ng-primitives/collapsible';
 import {
   injectRovingFocusGroupState,
   ngpRovingFocusGroup,
@@ -55,7 +59,6 @@ import { injectRubyLabels } from '../../services/labels';
 import { RubyScrollLock } from '../../services/scroll-lock';
 import { RubyScrollRoot } from '../../services/scroll-root';
 
-
 /** A titled group of items that folds away (ng-primitives collapsible). */
 @Component({
   selector: 'ruby-sidebar-section',
@@ -77,11 +80,16 @@ export class RubySidebarSection {
   protected readonly parent = inject(RubySidebarSection, { skipSelf: true, optional: true });
   private readonly sidebar = inject(RubySidebar);
   private readonly items = contentChildren(RubySidebarItem, { descendants: true });
-  protected readonly filtered = computed(() => !!this.sidebar.search() && !this.items().some((item) => !item.filtered()));
+  protected readonly filtered = computed(
+    () => !!this.sidebar.search() && !this.items().some((item) => !item.filtered()),
+  );
   // Folding results lasts for this query only. Clearing the search restores the original sections.
-  private readonly searchOpen = linkedSignal({ source: this.sidebar.search, computation: () => true });
+  private readonly searchOpen = linkedSignal({
+    source: this.sidebar.search,
+    computation: () => true,
+  });
   /** @internal */
-  readonly expanded = computed(() => this.sidebar.search() ? this.searchOpen() : this.open());
+  readonly expanded = computed(() => (this.sidebar.search() ? this.searchOpen() : this.open()));
 
   constructor() {
     ngpCollapsible({
@@ -104,7 +112,10 @@ export class RubySidebarSection {
   selector: 'a[rubySidebarItem], button[rubySidebarItem]',
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [RubyInteractive, { directive: RubyTooltipTrigger, inputs: ['rubyTooltip: label'] }],
+  hostDirectives: [
+    RubyInteractive,
+    { directive: RubyTooltipTrigger, inputs: ['rubyTooltip: label'] },
+  ],
   providers: [
     provideRovingFocusItemState(),
     { provide: NgpRovingFocusGroupStateToken, useFactory: () => inject(RubySidebar).focusGroup },
@@ -131,7 +142,14 @@ export class RubySidebarItem {
   readonly filtered = computed(() => {
     const search = this.sidebar.search();
     const section = this.section?.label();
-    return search != null && search(this.label(), this.keywords(), (section !== undefined && section !== '') ? [section] : []) === 0;
+    return (
+      search != null &&
+      search(
+        this.label(),
+        this.keywords(),
+        section !== undefined && section !== '' ? [section] : [],
+      ) === 0
+    );
   });
   /** @internal */
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
@@ -176,7 +194,12 @@ export class RubySidebarTrigger {
   // An event, not DI: the trigger is usually projected through other components, so the sidebar
   // is not among its injectors. A click from Enter or Space has detail 0.
   protected open(click: MouseEvent): void {
-    this.el.dispatchEvent(new CustomEvent<RubySidebarOpen>(OPEN_EVENT, { bubbles: true, detail: { keyboard: click.detail === 0 } }));
+    this.el.dispatchEvent(
+      new CustomEvent<RubySidebarOpen>(OPEN_EVENT, {
+        bubbles: true,
+        detail: { keyboard: click.detail === 0 },
+      }),
+    );
   }
 }
 
@@ -267,7 +290,8 @@ export type RubySidebarScroll = 'panel' | 'page';
 export class RubySidebar {
   protected readonly labels = injectRubyLabels();
   /** @internal */
-  readonly focusGroup: ReturnType<typeof injectRovingFocusGroupState> = injectRovingFocusGroupState();
+  readonly focusGroup: ReturnType<typeof injectRovingFocusGroupState> =
+    injectRovingFocusGroupState();
   readonly collapsed = model(false);
   readonly side = input<'start' | 'end' | 'left' | 'right'>('start');
   readonly collapseMode = input<'rail' | 'offscreen'>('rail');
@@ -281,7 +305,9 @@ export class RubySidebar {
   /** Filter by destination, related terms, keywords or section name. */
   readonly query = input('');
   /** @internal */
-  readonly search = computed(() => this.query().trim() !== '' ? sidebarSearch(this.query()) : null);
+  readonly search = computed(() =>
+    this.query().trim() !== '' ? sidebarSearch(this.query()) : null,
+  );
   readonly mobile = input<RubySidebarMobile>('drawer');
   readonly scroll = input<RubySidebarScroll>('panel');
   /** Whether the phone drawer is open. */
@@ -304,17 +330,27 @@ export class RubySidebar {
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   /** @internal */
-  readonly rail = computed(() => this.forcedRail() || (this.desktopCollapsed() && this.collapseMode() === 'rail'));
-  private readonly desktopCollapsed = computed(() => !this.narrow() && this.collapsible() && this.collapsed());
+  readonly rail = computed(
+    () => this.forcedRail() || (this.desktopCollapsed() && this.collapseMode() === 'rail'),
+  );
+  private readonly desktopCollapsed = computed(
+    () => !this.narrow() && this.collapsible() && this.collapsed(),
+  );
   /** @internal */
-  readonly offscreen = computed(() => this.desktopCollapsed() && this.collapseMode() === 'offscreen');
-  private readonly visibleItems = computed(() => this.items().filter((item) => !item.focusItem.disabled()));
+  readonly offscreen = computed(
+    () => this.desktopCollapsed() && this.collapseMode() === 'offscreen',
+  );
+  private readonly visibleItems = computed(() =>
+    this.items().filter((item) => !item.focusItem.disabled()),
+  );
   protected readonly hot = signal<HTMLElement | null>(null);
   protected readonly hoveredEl = computed(() => {
     const hot = this.hot();
     return hot && this.visibleItems().some((item) => item.el === hot) ? hot : null;
   });
-  protected readonly activeEl = computed(() => this.visibleItems().find((item) => item.active())?.el ?? null);
+  protected readonly activeEl = computed(
+    () => this.visibleItems().find((item) => item.active())?.el ?? null,
+  );
   /** Where focus goes back to when the drawer closes. */
   private opener: HTMLElement | null = null;
   private openedByKeyboard = true;
@@ -332,7 +368,9 @@ export class RubySidebar {
     const group = ngpRovingFocusGroup({ orientation: signal('vertical'), inherit: false });
     effect(() => {
       const active = this.visibleItems().find((item) => item.active());
-      if (active) {untracked(() => group.setTabStop(active.focusItem.id()));}
+      if (active) {
+        untracked(() => group.setTabStop(active.focusItem.id()));
+      }
     });
     // Folding the current tab stop must leave a visible link reachable without stealing focus.
     effect(() => {
@@ -351,37 +389,63 @@ export class RubySidebar {
     effect(() => {
       const hidden = this.offscreen();
       const active = host.ownerDocument.activeElement;
-      if (!active || !host.contains(active)) {return;}
+      if (!active || !host.contains(active)) {
+        return;
+      }
       const aside = this.aside().nativeElement;
-      if (hidden ? !aside.contains(active) : !active.matches('.ruby-side-trigger')) {return;}
-      afterNextRender(() => {
-        const selector = hidden ? '.ruby-side-trigger' : '.ruby-side-toggle';
-        host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
-      }, { injector: this.injector });
+      if (hidden ? !aside.contains(active) : !active.matches('.ruby-side-trigger')) {
+        return;
+      }
+      afterNextRender(
+        () => {
+          const selector = hidden ? '.ruby-side-trigger' : '.ruby-side-toggle';
+          host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+        },
+        { injector: this.injector },
+      );
     });
     const hotkeys = inject(RubyHotkeys);
     effect((onCleanup) => {
       const shortcut = this.shortcut();
-      if ((shortcut === '') || this.forcedRail() || (!this.drawer() && !this.collapsible())) {return;}
-      onCleanup(hotkeys.bind(shortcut, (event) => {
-        if (event.repeat) {return;}
-        if (this.drawer()) {this.setOpen(!this.open());}
-        else {this.collapsed.update((value) => !value);}
-      }, { inInputs: false, label: this.label() }));
+      if (shortcut === '' || this.forcedRail() || (!this.drawer() && !this.collapsible())) {
+        return;
+      }
+      onCleanup(
+        hotkeys.bind(
+          shortcut,
+          (event) => {
+            if (event.repeat) {
+              return;
+            }
+            if (this.drawer()) {
+              this.setOpen(!this.open());
+            } else {
+              this.collapsed.update((value) => !value);
+            }
+          },
+          { inInputs: false, label: this.label() },
+        ),
+      );
     });
     persistSidebar(host, this.persist, this.collapsed);
     effect((onCleanup) => {
-      if (!this.panelScroll() || host.parentElement?.closest('.ruby-side-scroll')) {return;}
+      if (!this.panelScroll() || host.parentElement?.closest('.ruby-side-scroll')) {
+        return;
+      }
       const panel = this.scroller().nativeElement;
       scrollRoot.panel.set(panel);
       onCleanup(() => scrollRoot.panel.update((current) => (current === panel ? null : current)));
     });
     // Leaving the phone layout closes the drawer, so it doesn't pop open when the window narrows again.
     effect(() => {
-      if (!this.drawer()) {untracked(() => this.open.set(false));}
+      if (!this.drawer()) {
+        untracked(() => this.open.set(false));
+      }
     });
     effect((onCleanup) => {
-      if (!this.drawerOpen()) {return;}
+      if (!this.drawerOpen()) {
+        return;
+      }
       const aside = untracked(this.aside).nativeElement;
       // lock() reads its own counter; tracked, this effect would re-run on every lock.
       const release = untracked(() => this.scrollLock.lock());
@@ -392,7 +456,9 @@ export class RubySidebar {
         () => {
           // A direction change while hidden can swap corners without resizing the drawer.
           this.drawerShape().redraw();
-          if (aside.contains(aside.ownerDocument.activeElement)) {return;}
+          if (aside.contains(aside.ownerDocument.activeElement)) {
+            return;
+          }
           const target = untracked(this.activeEl) ?? untracked(this.visibleItems).at(0)?.el;
           target?.focus({ focusVisible, preventScroll: true });
         },
@@ -404,7 +470,9 @@ export class RubySidebar {
         this.swipe.set(null);
         release();
         trap.destroy();
-        if (this.opener?.isConnected === true) {this.opener.focus({ preventScroll: true });}
+        if (this.opener?.isConnected === true) {
+          this.opener.focus({ preventScroll: true });
+        }
         this.opener = null;
       });
     });
@@ -412,7 +480,9 @@ export class RubySidebar {
 
   /** Opens or closes the drawer with a sideways motion blur. */
   setOpen(open: boolean): void {
-    if (open === this.open()) {return;}
+    if (open === this.open()) {
+      return;
+    }
     if (open && !this.opener) {
       const active = this.aside().nativeElement.ownerDocument.activeElement;
       this.opener = active instanceof HTMLElement ? active : null;
@@ -424,9 +494,15 @@ export class RubySidebar {
   /** Match the running slide, including a shortened reversal after a swipe. */
   protected blurDrawer(event: TransitionEvent): void {
     const aside = this.aside().nativeElement;
-    if (event.target !== aside || event.propertyName !== 'translate' || !this.drawer()) {return;}
-    const slide = aside.getAnimations().find((a) => a instanceof CSSTransition && a.transitionProperty === 'translate');
-    const duration = Number(slide?.effect?.getComputedTiming().activeDuration ?? this.motion.ms(RUBY_DURATION.enter));
+    if (event.target !== aside || event.propertyName !== 'translate' || !this.drawer()) {
+      return;
+    }
+    const slide = aside
+      .getAnimations()
+      .find((a) => a instanceof CSSTransition && a.transitionProperty === 'translate');
+    const duration = Number(
+      slide?.effect?.getComputedTiming().activeDuration ?? this.motion.ms(RUBY_DURATION.enter),
+    );
     motionBlur(aside, duration, 1.2, 'x');
   }
 
@@ -436,11 +512,17 @@ export class RubySidebar {
    * edge. Otherwise it eases back. A second finger is ignored.
    */
   protected press(down: PointerEvent): void {
-    if (!this.drawerOpen() || this.endPress || !down.isPrimary || down.button !== 0) {return;}
-    if (requireElement(down.target, Element).closest(NO_DRAG)) {return;}
+    if (!this.drawerOpen() || this.endPress || !down.isPrimary || down.button !== 0) {
+      return;
+    }
+    if (requireElement(down.target, Element).closest(NO_DRAG)) {
+      return;
+    }
     const aside = this.aside().nativeElement;
     const win = aside.ownerDocument.defaultView;
-    if (!win) {return;}
+    if (!win) {
+      return;
+    }
     const width = nonZeroOr(aside.offsetWidth, 1);
     const rtl = aside.matches(':dir(rtl)');
     const sign = this.side() === 'right' || this.side() === (rtl ? 'start' : 'end') ? -1 : 1;
@@ -448,28 +530,43 @@ export class RubySidebar {
     let samples: Array<readonly [number, number]> = [[down.timeStamp, x0]];
 
     const move = (e: PointerEvent) => {
-      if (e.pointerId !== pointerId) {return;}
+      if (e.pointerId !== pointerId) {
+        return;
+      }
       const dx = (e.clientX - x0) * sign;
       if (!this.swipe()) {
-        if (Math.hypot(dx, e.clientY - y0) < SWIPE_SLOP) {return;}
+        if (Math.hypot(dx, e.clientY - y0) < SWIPE_SLOP) {
+          return;
+        }
         // A mostly vertical drag scrolls the nav instead.
-        if (Math.abs(e.clientY - y0) > Math.abs(dx)) { end();; return;}
+        if (Math.abs(e.clientY - y0) > Math.abs(dx)) {
+          end();
+          return;
+        }
         // Captured, the release lands on the drawer, so it never clicks the item under the finger.
-        if (aside.isConnected) {aside.setPointerCapture(pointerId);}
+        if (aside.isConnected) {
+          aside.setPointerCapture(pointerId);
+        }
       }
       // Past fully open the drawer resists, like pulling a rubber band.
       this.swipe.set({ x: dx < 0 ? dx : rubberBand(dx, OVERPULL), width, sign });
       samples = [...samples.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, e.clientX]];
     };
     const up = (e: PointerEvent) => {
-      if (e.pointerId !== pointerId) {return;}
+      if (e.pointerId !== pointerId) {
+        return;
+      }
       end();
       const swipe = this.swipe();
-      if (!swipe) {return;}
+      if (!swipe) {
+        return;
+      }
       const velocity = sign * dragVelocity(samples);
       // Both land in one render, so the drawer eases on from where the finger let go.
       this.swipe.set(null);
-      if (-swipe.x > width * CLOSE_AT || velocity < -FLICK) {this.setOpen(false);}
+      if (-swipe.x > width * CLOSE_AT || velocity < -FLICK) {
+        this.setOpen(false);
+      }
     };
     const end = () => {
       win.removeEventListener('pointermove', move);
@@ -489,18 +586,26 @@ export class RubySidebar {
       this.collapsed.set(false);
       return;
     }
-    if (!this.drawer()) {return;}
+    if (!this.drawer()) {
+      return;
+    }
     // A sidebar nested in another one's main panel opens alone.
     event.stopPropagation();
     this.opener = requireElement(event.target, HTMLElement);
     const detail: unknown = event instanceof CustomEvent ? event.detail : null;
-    this.openedByKeyboard = typeof detail === 'object' && detail !== null && 'keyboard' in detail && detail.keyboard === true;
+    this.openedByKeyboard =
+      typeof detail === 'object' &&
+      detail !== null &&
+      'keyboard' in detail &&
+      detail.keyboard === true;
     this.setOpen(true);
   }
 
   /** Picking a destination in the drawer closes it. */
   protected picked(event: Event): void {
-    if (!this.drawerOpen()) {return;}
+    if (!this.drawerOpen()) {
+      return;
+    }
     const target = requireElement(event.target, Element);
     if (target.closest('.ruby-side-item')) {
       this.setOpen(false);
@@ -508,10 +613,21 @@ export class RubySidebar {
     }
     // Angular can project an ng-container into a slot, leaving no slot attribute in the DOM.
     const action = target.closest('a, button, [role="button"], [role="link"]');
-    if (action && !action.closest('.ruby-side-nav, .ruby-side-top, [aria-haspopup], [aria-pressed], [rubySearchClear], ruby-field')) {
+    if (
+      action &&
+      !action.closest(
+        '.ruby-side-nav, .ruby-side-top, [aria-haspopup], [aria-pressed], [rubySearchClear], ruby-field',
+      )
+    ) {
       this.setOpen(false);
     }
   }
 }
 
-export const RubySidebarImports = [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarItemAction, RubySidebarTrigger] as const;
+export const RubySidebarImports = [
+  RubySidebar,
+  RubySidebarSection,
+  RubySidebarItem,
+  RubySidebarItemAction,
+  RubySidebarTrigger,
+] as const;

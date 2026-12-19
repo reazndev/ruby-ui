@@ -25,8 +25,17 @@ const isHex = (value: unknown): value is `#${string}` =>
 
 function publicAddress(url: string): boolean {
   const address = URL.parse(/^[a-z][a-z\d+.-]*:\/\//i.test(url) ? url : 'https://' + url);
-  return !(!address || !/^https?:$/.test(address.protocol) || address.username !== '' || address.password !== '' || address.port !== '' ||
-        !address.hostname.includes('.') || /^[\d.]+$/.test(address.hostname) || /\.(local|localhost|internal|lan|home|arpa)\.?$/.test(address.hostname) || url.length > 2048);
+  return !(
+    !address ||
+    !/^https?:$/.test(address.protocol) ||
+    address.username !== '' ||
+    address.password !== '' ||
+    address.port !== '' ||
+    !address.hostname.includes('.') ||
+    /^[\d.]+$/.test(address.hostname) ||
+    /\.(local|localhost|internal|lan|home|arpa)\.?$/.test(address.hostname) ||
+    url.length > 2048
+  );
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -34,7 +43,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function readPalette(value: unknown, url: string): SitePaletteResult | null {
-  if (!isRecord(value) || !isHex(value['bg'])) {return null;}
+  if (!isRecord(value) || !isHex(value['bg'])) {
+    return null;
+  }
   const accent = value['accent'];
   return { url, bg: value['bg'], accent: isHex(accent) ? accent : null };
 }
@@ -48,8 +59,8 @@ const MESSAGES: Record<number, string> = {
 
 function errorMessage(e: unknown): string {
   return e instanceof Error && Object.values(MESSAGES).includes(e.message)
-      ? e.message
-      : "Couldn't load that page";
+    ? e.message
+    : "Couldn't load that page";
 }
 
 /**
@@ -80,12 +91,22 @@ export class SitePalette {
     this.state.set({ kind: 'loading', url });
     try {
       const signal = AbortSignal.any([request.signal, AbortSignal.timeout(TIMEOUT_MS)]);
-      const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ url, token }), signal });
-      if (!res.ok) {throw new Error(MESSAGES[res.status] ?? "Couldn't load that page");}
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        body: new URLSearchParams({ url, token }),
+        signal,
+      });
+      if (!res.ok) {
+        throw new Error(MESSAGES[res.status] ?? "Couldn't load that page");
+      }
       const palette = readPalette(await res.json(), url);
       // A reset or a newer link may have come in while the body was read.
-      if (request.signal.aborted) {return;}
-      if (!palette) {throw new Error();}
+      if (request.signal.aborted) {
+        return;
+      }
+      if (!palette) {
+        throw new Error();
+      }
       this.palette.set(palette);
       this.state.set(
         palette.accent !== null
@@ -93,11 +114,15 @@ export class SitePalette {
           : { kind: 'note', message: 'No accent color found, so ruby stays' },
       );
     } catch (e) {
-      if (request.signal.aborted) {return;}
+      if (request.signal.aborted) {
+        return;
+      }
       const message = errorMessage(e);
       this.state.set({ kind: 'error', message });
     } finally {
-      if (this.request === request) {this.request = null;}
+      if (this.request === request) {
+        this.request = null;
+      }
     }
   }
 
@@ -109,21 +134,33 @@ export class SitePalette {
 
   /** Drops an old error or note, so a reopened field starts clean. A running request stays. */
   dismissMessage(): void {
-    if (this.state().kind !== 'loading') {this.state.set({ kind: 'idle' });}
+    if (this.state().kind !== 'loading') {
+      this.state.set({ kind: 'idle' });
+    }
   }
 
   private write(palette: SitePaletteResult | null): void {
     withStorage((storage) => {
-      if (palette) {storage.setItem(STORE_KEY, JSON.stringify(palette));}
-      else {storage.removeItem(STORE_KEY);}
+      if (palette) {
+        storage.setItem(STORE_KEY, JSON.stringify(palette));
+      } else {
+        storage.removeItem(STORE_KEY);
+      }
     });
-    if (palette) {this.colors.set({ ground: palette.bg, accent: palette.accent });}
-    else {this.colors.reset();}
+    if (palette) {
+      this.colors.set({ ground: palette.bg, accent: palette.accent });
+    } else {
+      this.colors.reset();
+    }
   }
 
   private stored(): SitePaletteResult | null {
-    const value = withStorage((storage): unknown => JSON.parse(storage.getItem(STORE_KEY) ?? 'null'));
-    if (!isRecord(value) || typeof value['url'] !== 'string') {return null;}
+    const value = withStorage((storage): unknown =>
+      JSON.parse(storage.getItem(STORE_KEY) ?? 'null'),
+    );
+    if (!isRecord(value) || typeof value['url'] !== 'string') {
+      return null;
+    }
     return readPalette(value, value['url']);
   }
 }

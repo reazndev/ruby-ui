@@ -1,4 +1,12 @@
-import { afterNextRender, DestroyRef, Directive, ElementRef, inject, input, numberAttribute } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+  numberAttribute,
+} from '@angular/core';
 
 import { loadEffectStyles } from './styles';
 import { RUBY_EASE } from '../foundations/motion/easing';
@@ -28,12 +36,18 @@ const PUSH = 'scale var(--t-move) var(--ease-out)';
 
 /** Moves `el` with a quick follow while tracking, and springs it back on release. */
 function follow(el: HTMLElement, motion: RubyMotion, transform: string): void {
-  el.style.setProperty('transition', `transform ${motion.ms(RUBY_DURATION.hover)}ms ${RUBY_EASE.out}, ${PUSH}`);
+  el.style.setProperty(
+    'transition',
+    `transform ${motion.ms(RUBY_DURATION.hover)}ms ${RUBY_EASE.out}, ${PUSH}`,
+  );
   el.style.setProperty('transform', transform);
 }
 
 function release(el: HTMLElement, motion: RubyMotion): void {
-  el.style.setProperty('transition', `transform ${motion.ms(RUBY_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`);
+  el.style.setProperty(
+    'transition',
+    `transform ${motion.ms(RUBY_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`,
+  );
   el.style.setProperty('transform', '');
 }
 
@@ -51,11 +65,17 @@ export class RubyTilt {
     const motion = inject(RubyMotion);
     listen(el, {
       pointermove: (e) => {
-        if (e.pointerType === 'touch' || motion.instant() || this.max() === 0) {return;}
+        if (e.pointerType === 'touch' || motion.instant() || this.max() === 0) {
+          return;
+        }
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        follow(el, motion, `perspective(800px) rotateX(${-y * this.max()}deg) rotateY(${x * this.max()}deg)`);
+        follow(
+          el,
+          motion,
+          `perspective(800px) rotateX(${-y * this.max()}deg) rotateY(${x * this.max()}deg)`,
+        );
       },
       pointerleave: () => release(el, motion),
     });
@@ -79,7 +99,9 @@ export class RubySpotlight {
     const el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     listen(el, {
       pointermove: (e) => {
-        if (e.pointerType === 'touch') {return;}
+        if (e.pointerType === 'touch') {
+          return;
+        }
         const r = el.getBoundingClientRect();
         el.style.setProperty('--ruby-spot-x', `${e.clientX - r.left}px`);
         el.style.setProperty('--ruby-spot-y', `${e.clientY - r.top}px`);

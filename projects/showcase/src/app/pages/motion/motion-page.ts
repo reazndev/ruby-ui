@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { RUBY_DURATION, RUBY_SPEEDS, RubyLayer, RubyMotion, RubyShape } from '@reazndev/ruby-ui';
 import {
-  RUBY_DURATION,
-  RUBY_SPEEDS,
-  RubyLayer,
-  RubyMotion,
-  RubyShape,
-} from '@reazndev/ruby-ui';
-import { RubyButton, RubyIconButton, RubyToolbar, RubyToolbarItem } from '@reazndev/ruby-ui/actions';
+  RubyButton,
+  RubyIconButton,
+  RubyToolbar,
+  RubyToolbarItem,
+} from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyContentSwap, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import {
@@ -49,7 +48,10 @@ const CURVES = [
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Motion" lede="One speed controls every animation. Each move stops at its target.">
+    <sc-page
+      title="Motion"
+      lede="One speed controls every animation. Each move stops at its target."
+    >
       <sc-section title="Speed">
         <div class="speed-block">
           <ruby-segmented
@@ -62,7 +64,10 @@ const CURVES = [
               <button [rubyToggle]="'' + i">{{ s.name }}</button>
             }
           </ruby-segmented>
-          <div class="table-wrap" rubyScrollFade>
+          <div
+            class="table-wrap"
+            rubyScrollFade
+          >
             <table>
               <thead>
                 <tr>
@@ -91,8 +96,18 @@ const CURVES = [
         <ng-container *rubyLazy>
           <div class="rule-demo">
             <div class="row">
-              <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-start">From left</button>
-              <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-end">From right</button>
+              <button
+                rubyButton
+                [rubyPopoverTrigger]="originPop"
+                rubyPopoverTriggerPlacement="bottom-start"
+                >From left</button
+              >
+              <button
+                rubyButton
+                [rubyPopoverTrigger]="originPop"
+                rubyPopoverTriggerPlacement="bottom-end"
+                >From right</button
+              >
             </div>
             <ng-template #originPop>
               <ruby-popover>
@@ -111,10 +126,18 @@ const CURVES = [
                 rubyIconButton
                 [icon]="prevIcon"
                 aria-label="Previous"
-                (click)="step(-1)"></button>
+                (click)="step(-1)"
+              ></button>
               <span class="step-read">
-                <ruby-sliding-number [value]="stepIndex() + 1" [direction]="stepDir()" />
-                <ruby-content-swap class="step-label" [key]="stepIndex()" [direction]="stepDir()">
+                <ruby-sliding-number
+                  [value]="stepIndex() + 1"
+                  [direction]="stepDir()"
+                />
+                <ruby-content-swap
+                  class="step-label"
+                  [key]="stepIndex()"
+                  [direction]="stepDir()"
+                >
                   {{ steps[stepIndex()] }}
                 </ruby-content-swap>
               </span>
@@ -122,7 +145,8 @@ const CURVES = [
                 rubyIconButton
                 [icon]="nextIcon"
                 aria-label="Next"
-                (click)="step(1)"></button>
+                (click)="step(1)"
+              ></button>
             </div>
           </div>
         </ng-container>
@@ -131,7 +155,10 @@ const CURVES = [
       <sc-section title="3 · Motion blur">
         <ng-container *rubyLazy>
           <div class="rule-demo">
-            <ruby-segmented [(value)]="range" aria-label="Range">
+            <ruby-segmented
+              [(value)]="range"
+              aria-label="Range"
+            >
               @for (opt of ranges; track opt) {
                 <button [rubyToggle]="opt">{{ opt }}</button>
               }
@@ -148,13 +175,22 @@ const CURVES = [
                 rubyButton
                 size="sm"
                 [icon]="replayIcon"
-                (click)="raced.set(!raced())">Play</button>
+                (click)="raced.set(!raced())"
+                >Play</button
+              >
             </div>
-            <div class="tracks" [class.end]="raced()">
+            <div
+              class="tracks"
+              [class.end]="raced()"
+            >
               @for (c of curves; track c.name) {
                 <div class="curve-row">
                   <span class="curve-name">{{ c.name }}</span>
-                  <div class="curve-track" rubyShape rubyLayer="-1">
+                  <div
+                    class="curve-track"
+                    rubyShape
+                    rubyLayer="-1"
+                  >
                     <span
                       class="puck"
                       rubyShape
@@ -180,7 +216,8 @@ const CURVES = [
                   rubyIconButton
                   rubyToolbarItem
                   [icon]="tool.icon"
-                  [aria-label]="tool.label"></button>
+                  [aria-label]="tool.label"
+                ></button>
               }
             </ruby-toolbar>
           </div>
@@ -191,10 +228,22 @@ const CURVES = [
         <ng-container *rubyLazy>
           <div class="rule-demo">
             <div class="row">
-              <button rubyButton variant="primary">Primary</button>
+              <button
+                rubyButton
+                variant="primary"
+                >Primary</button
+              >
               <button rubyButton>Secondary</button>
-              <button rubyButton variant="danger">Danger</button>
-              <button rubyButton disabled>Disabled</button>
+              <button
+                rubyButton
+                variant="danger"
+                >Danger</button
+              >
+              <button
+                rubyButton
+                disabled
+                >Disabled</button
+              >
             </div>
           </div>
         </ng-container>
@@ -204,7 +253,10 @@ const CURVES = [
         <ng-container *rubyLazy>
           <div class="rule-demo">
             <div class="stack-cards">
-              <div class="stack-card" rubyCard>
+              <div
+                class="stack-card"
+                rubyCard
+              >
                 <span class="stack-title">Card A</span>
                 <button
                   rubyButton
@@ -215,10 +267,18 @@ const CURVES = [
                   {{ stackOpen() ? 'Close' : 'Open menu' }}
                 </button>
                 @if (stackOpen()) {
-                  <div class="inline-pop" rubyShape rubyLayer="1">Rises above Card B</div>
+                  <div
+                    class="inline-pop"
+                    rubyShape
+                    rubyLayer="1"
+                    >Rises above Card B</div
+                  >
                 }
               </div>
-              <div class="stack-card sibling" rubyCard>
+              <div
+                class="stack-card sibling"
+                rubyCard
+              >
                 <span class="stack-title">Card B</span>
                 <span class="stack-sub">Later sibling in DOM</span>
               </div>
@@ -236,12 +296,32 @@ const CURVES = [
       gap: 16px;
       width: 100%;
     }
-    .speed-pick { max-width: 100%; }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-    th, td { padding: 6px 14px; text-align: left; white-space: nowrap; }
-    th { color: var(--fg-3); font-weight: 600; }
-    tr.current td { color: var(--accent-fg); font-weight: 600; }
+    .speed-pick {
+      max-width: 100%;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      padding: 6px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--fg-3);
+      font-weight: 600;
+    }
+    tr.current td {
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
 
     .rule-demo {
       display: flex;
@@ -250,8 +330,18 @@ const CURVES = [
       gap: 12px;
       width: 100%;
     }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .pop-body { padding: 10px 14px; font-size: 13px; color: var(--fg); white-space: nowrap; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pop-body {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--fg);
+      white-space: nowrap;
+    }
 
     .step-read {
       display: inline-flex;
@@ -262,11 +352,24 @@ const CURVES = [
       font-size: 14px;
       font-weight: 600;
     }
-    .step-label { color: var(--fg-2); font-weight: 500; }
+    .step-label {
+      color: var(--fg-2);
+      font-weight: 500;
+    }
 
-    .ease-demo { max-width: 440px; }
-    .ease-head { display: flex; align-items: center; gap: 16px; }
-    .tracks { display: grid; gap: 10px; width: 100%; }
+    .ease-demo {
+      max-width: 440px;
+    }
+    .ease-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .tracks {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+    }
     .curve-row {
       display: grid;
       grid-template-columns: 64px 1fr 48px;
@@ -274,8 +377,14 @@ const CURVES = [
       gap: 10px;
       font-size: 12px;
     }
-    .curve-name { color: var(--fg-2); font-variant-numeric: tabular-nums; }
-    .curve-use { color: var(--fg-3); text-align: right; }
+    .curve-name {
+      color: var(--fg-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .curve-use {
+      color: var(--fg-3);
+      text-align: right;
+    }
     .curve-track {
       position: relative;
       height: 28px;
@@ -312,8 +421,15 @@ const CURVES = [
       margin-left: -24px;
       margin-top: 24px;
     }
-    .stack-title { font-size: 14px; font-weight: 600; color: var(--fg); }
-    .stack-sub { font-size: 12px; color: var(--fg-3); }
+    .stack-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .stack-sub {
+      font-size: 12px;
+      color: var(--fg-3);
+    }
     .inline-pop {
       position: absolute;
       left: 72px;
@@ -326,11 +442,25 @@ const CURVES = [
     }
 
     @media (max-width: 480px) {
-      .speed-pick { width: 100%; box-sizing: border-box; }
-      .speed-pick button { flex: 1; padding-inline: 4px; }
-      .tracks.end .puck { transform: translateX(96px); }
-      .stack-card.sibling { margin-left: 0; margin-top: 0; }
-      .inline-pop { left: 16px; top: 82px; }
+      .speed-pick {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .speed-pick button {
+        flex: 1;
+        padding-inline: 4px;
+      }
+      .tracks.end .puck {
+        transform: translateX(96px);
+      }
+      .stack-card.sibling {
+        margin-left: 0;
+        margin-top: 0;
+      }
+      .inline-pop {
+        left: 16px;
+        top: 82px;
+      }
     }
   `,
 })
@@ -361,7 +491,9 @@ export class MotionPage {
   protected readonly stackOpen = signal(false);
 
   protected setSpeed(value: string | null): void {
-    if (value != null) {this.motion.setSpeed(+value);}
+    if (value != null) {
+      this.motion.setSpeed(+value);
+    }
   }
 
   protected step(dir: number): void {

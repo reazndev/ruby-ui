@@ -38,7 +38,16 @@ export const BONE_ATTR = 'rubyBone';
 /** Set on elements drawn as one block while loading, so CSS can hide their own paint. */
 export const COVERED_ATTR = 'data-ruby-bone';
 
-const MEDIA = new Set(['img', 'svg', 'video', 'canvas', 'picture', 'iframe', 'object', 'ruby-icon']);
+const MEDIA = new Set([
+  'img',
+  'svg',
+  'video',
+  'canvas',
+  'picture',
+  'iframe',
+  'object',
+  'ruby-icon',
+]);
 const CONTROLS = new Set(['input', 'textarea', 'select', 'progress', 'meter']);
 /** Table parts are always read inside: a painted header cell is a cell, not a control. */
 const TABLE_PARTS = new Set(['table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td']);
@@ -75,7 +84,9 @@ function metricsOf(cs: CSSStyleDeclaration): Metrics | null {
   const font = fontSpec(cs);
   if (!fontMetrics.has(font)) {
     context ??= document.createElement('canvas').getContext('2d');
-    if (!context) {return null;}
+    if (!context) {
+      return null;
+    }
     context.font = font;
     const box = context.measureText('Hg');
     const ascent = box.fontBoundingBoxAscent;
@@ -96,27 +107,49 @@ function metricsOf(cs: CSSStyleDeclaration): Metrics | null {
 }
 
 const TRANSPARENT = /^transparent$|[,/]\s*0\)$/;
-const isColor = (value: string) => (value !== '') && !TRANSPARENT.test(value.trim());
+const isColor = (value: string) => value !== '' && !TRANSPARENT.test(value.trim());
 
 /** A one-sided inset hairline (a row divider drawn as a shadow) separates; it does not make a box. */
 function shadowPaints(boxShadow: string): boolean {
-  if ((boxShadow === '') || boxShadow === 'none') {return false;}
+  if (boxShadow === '' || boxShadow === 'none') {
+    return false;
+  }
   return boxShadow.split(/,(?![^(]*\))/).some((shadow) => {
-    const [x = 0, y = 0, blur = 0, spread = 0] = (shadow.replace(/rgba?\([^)]*\)|color-mix\(.*\)|#\w+/g, '').match(/-?[\d.]+px/g) ?? []).map(parseFloat);
-    const divider = shadow.includes('inset') && blur === 0 && spread === 0 && (x === 0) !== (y === 0);
-    const invisible = TRANSPARENT.test(shadow.replace(/\s*-?[\d.]+px/g, '').replace('inset', '').trim());
+    const [x = 0, y = 0, blur = 0, spread = 0] = (
+      shadow.replace(/rgba?\([^)]*\)|color-mix\(.*\)|#\w+/g, '').match(/-?[\d.]+px/g) ?? []
+    ).map(parseFloat);
+    const divider =
+      shadow.includes('inset') && blur === 0 && spread === 0 && (x === 0) !== (y === 0);
+    const invisible = TRANSPARENT.test(
+      shadow
+        .replace(/\s*-?[\d.]+px/g, '')
+        .replace('inset', '')
+        .trim(),
+    );
     return !divider && !invisible;
   });
 }
 
 const SIDES = ['Top', 'Right', 'Bottom', 'Left'] as const;
 const bordered = (cs: CSSStyleDeclaration) =>
-  SIDES.every((side) => cs[`border${side}Style`] !== 'none' && parseFloat(cs[`border${side}Width`]) > 0 && isColor(cs[`border${side}Color`]));
+  SIDES.every(
+    (side) =>
+      cs[`border${side}Style`] !== 'none' &&
+      parseFloat(cs[`border${side}Width`]) > 0 &&
+      isColor(cs[`border${side}Color`]),
+  );
 
 /** Whether the box paints a surface of its own: fill, image, shadow, full border, or shape-engine paint. */
 function isPainted(el: Element, cs: CSSStyleDeclaration): boolean {
-  if (el.hasAttribute('data-shaped')) {return ['--s-top', '--s-bot', '--s-ring'].some((v) => isColor(cs.getPropertyValue(v)));}
-  return isColor(cs.backgroundColor) || cs.backgroundImage !== 'none' || shadowPaints(cs.boxShadow) || bordered(cs);
+  if (el.hasAttribute('data-shaped')) {
+    return ['--s-top', '--s-bot', '--s-ring'].some((v) => isColor(cs.getPropertyValue(v)));
+  }
+  return (
+    isColor(cs.backgroundColor) ||
+    cs.backgroundImage !== 'none' ||
+    shadowPaints(cs.boxShadow) ||
+    bordered(cs)
+  );
 }
 
 const tagOf = (el: Element) => el.localName;
@@ -125,19 +158,30 @@ const isPaintLayer = (el: Element) => [...el.classList].some((c) => PAINT_LAYERS
 /** Non-empty text rects of one text node, trimmed of the whitespace around it. */
 function textRects(node: Text, range: Range): DOMRect[] {
   const start = node.data.search(/\S/);
-  if (start < 0) {return [];}
+  if (start < 0) {
+    return [];
+  }
   range.setStart(node, start);
   range.setEnd(node, node.data.trimEnd().length);
   return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
 }
 
 function labelHidden(cs: CSSStyleDeclaration): boolean {
-  return cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0 || cs.clipPath === 'inset(50%)';
+  return (
+    cs.display === 'none' ||
+    cs.visibility === 'hidden' ||
+    parseFloat(cs.opacity) === 0 ||
+    cs.clipPath === 'inset(50%)'
+  );
 }
 
 function sameLabel(label: Rect, r: Rect, fontSize: number): boolean {
-  const sameLine = Math.min(label.bottom, r.bottom) - Math.max(label.top, r.top) >= Math.min(label.bottom - label.top, r.bottom - r.top) / 2;
-  const near = r.left - label.right <= fontSize * SAME_LABEL_GAP && label.left - r.right <= fontSize * SAME_LABEL_GAP;
+  const sameLine =
+    Math.min(label.bottom, r.bottom) - Math.max(label.top, r.top) >=
+    Math.min(label.bottom - label.top, r.bottom - r.top) / 2;
+  const near =
+    r.left - label.right <= fontSize * SAME_LABEL_GAP &&
+    label.left - r.right <= fontSize * SAME_LABEL_GAP;
   return sameLine && near;
 }
 
@@ -147,53 +191,90 @@ function labelCount(el: Element, range: Range): number {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   let label: Rect | null = null;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!(node instanceof Text)) {continue;}
+    if (!(node instanceof Text)) {
+      continue;
+    }
     const parent = node.parentElement;
-    if (parent && labelHidden(getComputedStyle(parent))) {continue;}
+    if (parent && labelHidden(getComputedStyle(parent))) {
+      continue;
+    }
     const clip = parent ? clipWithin(parent, el) : null;
     for (const raw of textRects(node, range)) {
       // Lines scrolled out of an overflow window (a sliding number's other digits) are not labels.
       const r = intersect(raw, clip);
-      if (!r || r.bottom - r.top < raw.height * 0.4) {continue;}
+      if (!r || r.bottom - r.top < raw.height * 0.4) {
+        continue;
+      }
       if (!label) {
         label = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
         continue;
       }
-      if (!sameLabel(label, r, fontSize)) {return 2;}
-      label = { left: Math.min(label.left, r.left), top: Math.min(label.top, r.top), right: Math.max(label.right, r.right), bottom: Math.max(label.bottom, r.bottom) };
+      if (!sameLabel(label, r, fontSize)) {
+        return 2;
+      }
+      label = {
+        left: Math.min(label.left, r.left),
+        top: Math.min(label.top, r.top),
+        right: Math.max(label.right, r.right),
+        bottom: Math.max(label.bottom, r.bottom),
+      };
     }
   }
   return label ? 1 : 0;
 }
 
-const px = (value: string, size: number) => (value.endsWith('%') ? (parseFloat(value) / 100) * size : nonZeroOr(parseFloat(value), 0));
+const px = (value: string, size: number) =>
+  value.endsWith('%') ? (parseFloat(value) / 100) * size : nonZeroOr(parseFloat(value), 0);
 
-function radiiOf(cs: CSSStyleDeclaration, width: number, height: number): [number, number, number, number] {
+function radiiOf(
+  cs: CSSStyleDeclaration,
+  width: number,
+  height: number,
+): [number, number, number, number] {
   const side = Math.min(width, height);
   const r = (v: string) => Math.min(px(v.split(' ')[0], side), side / 2);
-  return [r(cs.borderTopLeftRadius), r(cs.borderTopRightRadius), r(cs.borderBottomRightRadius), r(cs.borderBottomLeftRadius)];
+  return [
+    r(cs.borderTopLeftRadius),
+    r(cs.borderTopRightRadius),
+    r(cs.borderBottomRightRadius),
+    r(cs.borderBottomLeftRadius),
+  ];
 }
 
 /** Corners for a block: the `rubyBone` value, its own radius, a same-sized parent's radius, or round for an icon. */
-function blockRadii(el: Element, cs: CSSStyleDeclaration, rect: DOMRect): [number, number, number, number] {
+function blockRadii(
+  el: Element,
+  cs: CSSStyleDeclaration,
+  rect: DOMRect,
+): [number, number, number, number] {
   const side = Math.min(rect.width, rect.height);
   const asked = el.getAttribute(BONE_ATTR);
-  if ((asked !== null && asked !== '')) {
+  if (asked !== null && asked !== '') {
     const r = Math.min(px(asked, side), side / 2);
     return [r, r, r, r];
   }
   const own = radiiOf(cs, rect.width, rect.height);
-  if (own.some(Boolean) || !MEDIA.has(tagOf(el))) {return own;}
+  if (own.some(Boolean) || !MEDIA.has(tagOf(el))) {
+    return own;
+  }
   for (let parent = el.parentElement; parent; parent = parent.parentElement) {
     const box = parent.getBoundingClientRect();
-    if (Math.abs(box.width - rect.width) >= 1.5 || Math.abs(box.height - rect.height) >= 1.5) {break;}
+    if (Math.abs(box.width - rect.width) >= 1.5 || Math.abs(box.height - rect.height) >= 1.5) {
+      break;
+    }
     const pcs = getComputedStyle(parent);
     const pr = radiiOf(pcs, rect.width, rect.height);
-    if (pr.some(Boolean)) {return pr;}
+    if (pr.some(Boolean)) {
+      return pr;
+    }
   }
-  if (side <= ICON_MAX) {return [side / 2, side / 2, side / 2, side / 2];}
+  if (side <= ICON_MAX) {
+    return [side / 2, side / 2, side / 2, side / 2];
+  }
   // A canvas draws its own picture (a chart, a dot matrix) on a plain box: soften the bone's corners.
-  if (tagOf(el) === 'canvas') {return [CANVAS_RADIUS, CANVAS_RADIUS, CANVAS_RADIUS, CANVAS_RADIUS];}
+  if (tagOf(el) === 'canvas') {
+    return [CANVAS_RADIUS, CANVAS_RADIUS, CANVAS_RADIUS, CANVAS_RADIUS];
+  }
   return own;
 }
 
@@ -203,12 +284,21 @@ function blockRadii(el: Element, cs: CSSStyleDeclaration, rect: DOMRect): [numbe
  */
 function layoutBox(el: Element, cs: CSSStyleDeclaration): DOMRect {
   const parent = el.parentElement;
-  return parent && cs.position === 'absolute' && MEDIA.has(tagOf(el)) ? parent.getBoundingClientRect() : el.getBoundingClientRect();
+  return parent && cs.position === 'absolute' && MEDIA.has(tagOf(el))
+    ? parent.getBoundingClientRect()
+    : el.getBoundingClientRect();
 }
 
 function intersect(a: Rect, b: Rect | null): Rect | null {
-  if (!b) {return a;}
-  const r = { left: Math.max(a.left, b.left), top: Math.max(a.top, b.top), right: Math.min(a.right, b.right), bottom: Math.min(a.bottom, b.bottom) };
+  if (!b) {
+    return a;
+  }
+  const r = {
+    left: Math.max(a.left, b.left),
+    top: Math.max(a.top, b.top),
+    right: Math.min(a.right, b.right),
+    bottom: Math.min(a.bottom, b.bottom),
+  };
   return r.right - r.left >= 1 && r.bottom - r.top >= 1 ? r : null;
 }
 
@@ -234,7 +324,9 @@ function clipWithin(from: Element, root: Element): Rect | null {
   let clip: Rect | null = null;
   for (let el: Element | null = from; el && el !== root; el = el.parentElement) {
     const cs = getComputedStyle(el);
-    if (cs.overflowX === 'visible' && cs.overflowY === 'visible') {continue;}
+    if (cs.overflowX === 'visible' && cs.overflowY === 'visible') {
+      continue;
+    }
     const box = innerClipBox(el.getBoundingClientRect(), cs);
     clip = clip ? (intersect(clip, box) ?? { ...box, right: box.left, bottom: box.top }) : box;
   }
@@ -244,9 +336,17 @@ function clipWithin(from: Element, root: Element): Rect | null {
 /** Nearest block/cell/number-group ancestor so separate flex/grid/table cells never merge into one bar. */
 function textGroup(el: Element | null): Element | null {
   for (let cur = el; cur; cur = cur.parentElement) {
-    if (cur.classList.contains('ruby-num-cells')) {return cur;}
+    if (cur.classList.contains('ruby-num-cells')) {
+      return cur;
+    }
     const d = getComputedStyle(cur).display;
-    if (d !== 'inline' && d !== 'contents' && !cur.classList.contains('ruby-num-strip') && !cur.classList.contains('ruby-num-dg') && !cur.classList.contains('ruby-num-ch')) {
+    if (
+      d !== 'inline' &&
+      d !== 'contents' &&
+      !cur.classList.contains('ruby-num-strip') &&
+      !cur.classList.contains('ruby-num-dg') &&
+      !cur.classList.contains('ruby-num-ch')
+    ) {
       return cur;
     }
   }
@@ -266,7 +366,8 @@ function joinLines(lines: Line[]): Line[] {
     const bar = bars.find(
       (b) =>
         b.group === line.group &&
-        Math.min(b.bottom, line.bottom) - Math.max(b.top, line.top) >= Math.min(b.bottom - b.top, line.bottom - line.top) / 2 &&
+        Math.min(b.bottom, line.bottom) - Math.max(b.top, line.top) >=
+          Math.min(b.bottom - b.top, line.bottom - line.top) / 2 &&
         line.left - b.right <= Math.max(b.fontSize, line.fontSize) * SAME_LABEL_GAP,
     );
     if (!bar) {
@@ -293,7 +394,9 @@ interface Visitor {
 }
 
 function visibleStyle(el: Element): CSSStyleDeclaration | null {
-  if (el.hasAttribute(SKIP_ATTR) || isPaintLayer(el)) {return null;}
+  if (el.hasAttribute(SKIP_ATTR) || isPaintLayer(el)) {
+    return null;
+  }
   const cs = getComputedStyle(el);
   if (
     cs.display === 'none' ||
@@ -310,8 +413,12 @@ function visibleStyle(el: Element): CSSStyleDeclaration | null {
 function walk(root: HTMLElement, layer: Element | null, visitor: Visitor): void {
   const range = document.createRange();
   const isBlock = (el: Element, cs: CSSStyleDeclaration, rect: DOMRect) => {
-    if (el.hasAttribute(BONE_ATTR) || MEDIA.has(tagOf(el)) || CONTROLS.has(tagOf(el))) {return true;}
-    if (TABLE_PARTS.has(tagOf(el)) || !isPainted(el, cs)) {return false;}
+    if (el.hasAttribute(BONE_ATTR) || MEDIA.has(tagOf(el)) || CONTROLS.has(tagOf(el))) {
+      return true;
+    }
+    if (TABLE_PARTS.has(tagOf(el)) || !isPainted(el, cs)) {
+      return false;
+    }
     const labels = labelCount(el, range);
     return labels === 0 || (labels === 1 && rect.height <= CONTROL_MAX_HEIGHT);
   };
@@ -319,12 +426,18 @@ function walk(root: HTMLElement, layer: Element | null, visitor: Visitor): void 
     const hits: TextHit[] = [];
     for (const raw of textRects(node, range)) {
       const visible = intersect(raw, clip);
-      if (!visible) {continue;}
+      if (!visible) {
+        continue;
+      }
       // Skip lines barely peeking into an overflow window (such as adjacent digits in a sliding number).
-      if (clip && visible.bottom - visible.top < (raw.bottom - raw.top) * 0.4) {continue;}
+      if (clip && visible.bottom - visible.top < (raw.bottom - raw.top) * 0.4) {
+        continue;
+      }
       hits.push({ raw, visible });
     }
-    if (hits.length > 0) {visitor.text(node, getComputedStyle(parent), hits);}
+    if (hits.length > 0) {
+      visitor.text(node, getComputedStyle(parent), hits);
+    }
   };
   const visit = (parent: Element, clip: Rect | null) => {
     for (const node of parent.childNodes) {
@@ -332,10 +445,14 @@ function walk(root: HTMLElement, layer: Element | null, visitor: Visitor): void 
         visitText(node, parent, clip);
         continue;
       }
-      if (!(node instanceof HTMLElement || node instanceof SVGElement) || node === layer) {continue;}
+      if (!(node instanceof HTMLElement || node instanceof SVGElement) || node === layer) {
+        continue;
+      }
       const el = node;
       const cs = visibleStyle(el);
-      if (!cs) {continue;}
+      if (!cs) {
+        continue;
+      }
       if (cs.display === 'contents') {
         visit(el, clip);
         continue;
@@ -347,21 +464,30 @@ function walk(root: HTMLElement, layer: Element | null, visitor: Visitor): void 
     const rect = el.getBoundingClientRect();
     const clips = cs.overflowX !== 'visible' || cs.overflowY !== 'visible';
     // Visually hidden text, for screen readers only.
-    if (clips && (rect.width <= 1 || rect.height <= 1)) {return;}
+    if (clips && (rect.width <= 1 || rect.height <= 1)) {
+      return;
+    }
     if (isBlock(el, cs, rect)) {
       const visible = intersect(layoutBox(el, cs), clip);
-      if (visible && rect.width >= 1 && rect.height >= 1) {visitor.block(el, cs, visible);}
+      if (visible && rect.width >= 1 && rect.height >= 1) {
+        visitor.block(el, cs, visible);
+      }
       return;
     }
     const inner = clips ? intersect(innerClipBox(rect, cs), clip) : clip;
     // Clipped away entirely: nothing inside shows.
-    if (clips && !inner) {return;}
+    if (clips && !inner) {
+      return;
+    }
     visit(el, inner);
   };
   const cs = getComputedStyle(root);
   const rootRect = root.getBoundingClientRect();
-  if (isBlock(root, cs, rootRect)) {visitor.block(root, cs, rootRect);}
-  else {visit(root, null);}
+  if (isBlock(root, cs, rootRect)) {
+    visitor.block(root, cs, rootRect);
+  } else {
+    visit(root, null);
+  }
 }
 
 /** Converts viewport rects to the layer's own pixels, undoing any scale on the way. */
@@ -378,7 +504,10 @@ function toLayer(layer: HTMLElement) {
 }
 
 /** Measures what `root` holds into bones in `layer`, and returns the elements drawn as blocks. */
-export function measureBones(root: HTMLElement, layer: HTMLElement): { bones: Bone[]; covered: Element[] } {
+export function measureBones(
+  root: HTMLElement,
+  layer: HTMLElement,
+): { bones: Bone[]; covered: Element[] } {
   const local = toLayer(layer);
   const blockEntries: BlockEntry[] = [];
   const covered: Element[] = [];
@@ -418,7 +547,9 @@ export function measureBones(root: HTMLElement, layer: HTMLElement): { bones: Bo
         }
         top = Math.max(top, v.top);
         bottom = Math.min(bottom, v.bottom);
-        if (bottom - top < 2) {continue;}
+        if (bottom - top < 2) {
+          continue;
+        }
         lines.push({ left: v.left, right: v.right, top, bottom, fontSize, group });
       }
     },
@@ -442,7 +573,9 @@ export function revealPieces(root: HTMLElement, layer: HTMLElement): RevealPiece
     },
     text(node, _cs, hits) {
       const el = node.parentElement;
-      if (!el || pieces.has(el)) {return;}
+      if (!el || pieces.has(el)) {
+        return;
+      }
       const boxes = hits.map((h) => local(h.visible));
       pieces.set(el, {
         el,

@@ -48,7 +48,9 @@ const PASSWORD_DOT = '•';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    input[data-ruby-caret] { caret-color: transparent; }
+    input[data-ruby-caret] {
+      caret-color: transparent;
+    }
     .ruby-caret {
       position: absolute;
       left: 0;
@@ -60,9 +62,13 @@ const PASSWORD_DOT = '•';
       pointer-events: none;
       opacity: 0;
       will-change: transform, width;
-      transition: background-color var(--t-hover) var(--ease-out), opacity var(--t-hover) var(--ease-out);
+      transition:
+        background-color var(--t-hover) var(--ease-out),
+        opacity var(--t-hover) var(--ease-out);
     }
-    .ruby-caret[data-on] { opacity: 1; }
+    .ruby-caret[data-on] {
+      opacity: 1;
+    }
   `,
 })
 class RubySmoothCaretStyles {}
@@ -97,7 +103,8 @@ class RubySmoothCaretStyleLoader {
   host: { '[attr.data-ruby-caret]': 'on() ? "" : null' },
 })
 export class RubySmoothCaret {
-  private readonly input: HTMLInputElement = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
+  private readonly input: HTMLInputElement =
+    inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(RubyMotion);
   private readonly preferences = inject(RubyPreferences);
@@ -145,8 +152,11 @@ export class RubySmoothCaret {
       schedule();
     };
     const destroyRef = inject(DestroyRef);
-    const on = <E extends Event>(type: string, handler: (event: E) => void, target: EventTarget = this.input) =>
-      listen(target, type, handler, { destroyRef });
+    const on = <E extends Event>(
+      type: string,
+      handler: (event: E) => void,
+      target: EventTarget = this.input,
+    ) => listen(target, type, handler, { destroyRef });
 
     afterNextRender(() => {
       const parent = this.input.parentElement;
@@ -162,7 +172,8 @@ export class RubySmoothCaret {
       this.caret.setAttribute('data-transient', '');
       this.mirror = this.doc.createElement('span');
       this.mirror.setAttribute('aria-hidden', 'true');
-      this.mirror.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
+      this.mirror.style.cssText =
+        'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
       this.input.after(this.caret, this.mirror);
       CARET_EVENTS.forEach((e) => on(e, schedule));
       on('pointerdown', onPointer);
@@ -200,7 +211,10 @@ export class RubySmoothCaret {
     });
   }
   protected readonly on = (): boolean =>
-    this.preferences.smoothCaret() && !this.preferences.forcedColors() && !this.motion.instant() && this.input.selectionStart != null;
+    this.preferences.smoothCaret() &&
+    !this.preferences.forcedColors() &&
+    !this.motion.instant() &&
+    this.input.selectionStart != null;
 
   private schedule(win: Window): void {
     if (Boolean(this.queued) || !this.caret) {
@@ -215,7 +229,8 @@ export class RubySmoothCaret {
   /** Reads the caret position and moves the spring's target there. */
   private update(): void {
     const caret = this.caret!;
-    const focused = this.doc.activeElement === this.input && !this.input.readOnly && !this.input.disabled;
+    const focused =
+      this.doc.activeElement === this.input && !this.input.readOnly && !this.input.disabled;
     const metrics = this.on() && focused ? this.measure() : null;
     if (!metrics) {
       this.hide();
@@ -245,7 +260,11 @@ export class RubySmoothCaret {
       }
       return;
     }
-    this.x.to(metrics.x, this.travel(now, Math.abs(metrics.x - previous.x) / (metrics.size * KEY_MOVE.em)), now);
+    this.x.to(
+      metrics.x,
+      this.travel(now, Math.abs(metrics.x - previous.x) / (metrics.size * KEY_MOVE.em)),
+      now,
+    );
     this.movedAt = now;
     // In a burst the first frame already shows the move: the new text paints in this frame too.
     this.run(isNonZero(this.smear) ? now : now + FRAME);
@@ -317,7 +336,8 @@ export class RubySmoothCaret {
     const parent = el.parentElement!.getBoundingClientRect();
     const box = el.getBoundingClientRect();
     const contentLeft = (box.left - parent.left) / k + el.clientLeft + parseFloat(cs.paddingLeft);
-    const contentRight = (box.left - parent.left) / k + el.clientLeft + el.clientWidth - parseFloat(cs.paddingRight);
+    const contentRight =
+      (box.left - parent.left) / k + el.clientLeft + el.clientWidth - parseFloat(cs.paddingRight);
     const position = cs.direction === 'rtl' ? contentRight - width : contentLeft + width;
     const x = Math.min(contentRight, Math.max(contentLeft, position - el.scrollLeft));
 
@@ -378,10 +398,13 @@ export class RubySmoothCaret {
     }
     clearTimeout(this.blinkTimer);
     this.blinkTimer = setTimeout(() => {
-      this.blink = this.caret!.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.55 }, { opacity: 0 }], {
-        duration: 1060,
-        iterations: Infinity,
-      });
+      this.blink = this.caret!.animate(
+        [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.55 }, { opacity: 0 }],
+        {
+          duration: 1060,
+          iterations: Infinity,
+        },
+      );
     }, BLINK_AFTER);
   }
 
@@ -407,5 +430,7 @@ const CARET_EVENTS = [
 ];
 
 function cancelCaretFrames(view: Partial<Window> | null, ...frames: number[]): void {
-  for (const frame of frames) {view?.cancelAnimationFrame?.(frame);}
+  for (const frame of frames) {
+    view?.cancelAnimationFrame?.(frame);
+  }
 }

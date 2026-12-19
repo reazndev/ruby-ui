@@ -138,7 +138,12 @@ function glide(
   const dx = from.left - to.x;
   const dy = from.top - to.y;
   const [width, height] = layoutSize(host);
-  if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(from.width - width) < 1 && Math.abs(from.height - height) < 1) {
+  if (
+    Math.abs(dx) < 1 &&
+    Math.abs(dy) < 1 &&
+    Math.abs(from.width - width) < 1 &&
+    Math.abs(from.height - height) < 1
+  ) {
     return;
   }
   const easing = RUBY_EASE.io;
@@ -149,7 +154,11 @@ function glide(
   surface
     .animate(
       [
-        { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px`, height: `${from.height}px` },
+        {
+          transform: `translate(${dx}px, ${dy}px)`,
+          width: `${from.width}px`,
+          height: `${from.height}px`,
+        },
         { transform: 'none', width: `${width}px`, height: `${height}px` },
       ],
       { duration, easing },
@@ -163,7 +172,13 @@ function glide(
 
   const a = from.trigger?.getBoundingClientRect();
   const b = trigger?.getBoundingClientRect();
-  const travel = a && b ? [b.left + b.width / 2 - (a.left + a.width / 2), b.top + b.height / 2 - (a.top + a.height / 2)] : [-dx, -dy];
+  const travel =
+    a && b
+      ? [
+          b.left + b.width / 2 - (a.left + a.width / 2),
+          b.top + b.height / 2 - (a.top + a.height / 2),
+        ]
+      : [-dx, -dy];
   const horizontal = Math.abs(travel[0]) >= Math.abs(travel[1]);
   const dir = nonZeroOr(Math.sign(horizontal ? travel[0] : travel[1]), 1);
   const shift = (n: number) => (horizontal ? `translateX(${n}px)` : `translateY(${n}px)`);

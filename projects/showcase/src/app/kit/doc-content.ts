@@ -28,7 +28,8 @@ export const CONFIG = `provideRuby(
   withRubyPalette({ accent: '#a50f18' }),
   withRubyToaster(),
 )`;
-export const REQUIREMENTS = 'This version uses Angular 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.';
+export const REQUIREMENTS =
+  'This version uses Angular 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.';
 
 interface ComponentDoc {
   examples: Record<string, DocSource>;
@@ -37,9 +38,16 @@ interface ComponentDoc {
 }
 
 function isDocIndex(value: unknown): value is Record<string, ComponentDoc> {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) {return false;}
-  return Object.values(value).every((doc: unknown) =>
-    doc !== null && typeof doc === 'object' && 'examples' in doc && doc.examples !== null && typeof doc.examples === 'object',
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    return false;
+  }
+  return Object.values(value).every(
+    (doc: unknown) =>
+      doc !== null &&
+      typeof doc === 'object' &&
+      'examples' in doc &&
+      doc.examples !== null &&
+      typeof doc.examples === 'object',
   );
 }
 
@@ -47,9 +55,13 @@ const setup = [
   REQUIREMENTS,
   'Run ng add @reazndev/ruby-ui or install manually.',
   'API reference: https://ui.rubylabs.design/api.md',
-  '```bash', INSTALL, '```',
+  '```bash',
+  INSTALL,
+  '```',
   'Add this to the top of the global styles.scss file.',
-  '```scss', STYLES, '```',
+  '```scss',
+  STYLES,
+  '```',
 ].join('\n');
 
 export function copyText(title: string, guides: string[], example?: DocSource): string {
@@ -73,48 +85,78 @@ const pathOf = (url: string) => url.split(/[?#]/)[0].replace(/^\//, '');
 
 @Injectable({ providedIn: 'root' })
 export class DocContent {
-  readonly current = toSignal(inject(Router).events.pipe(
-    filter((event) => event instanceof NavigationEnd),
-    map((event) => pathOf(event.urlAfterRedirects)),
-  ), { initialValue: pathOf(inject(Location).path()) });
+  readonly current = toSignal(
+    inject(Router).events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => pathOf(event.urlAfterRedirects)),
+    ),
+    { initialValue: pathOf(inject(Location).path()) },
+  );
   private readonly route = computed(() => this.current().split('/')[0]);
   readonly page = computed(() => PAGES.find((page) => page.path === this.route()));
 
-  readonly needsReference = computed(() => this.route() !== '' && !['changelog', 'installation'].includes(this.route()));
+  readonly needsReference = computed(
+    () => this.route() !== '' && !['changelog', 'installation'].includes(this.route()),
+  );
   // Don't fetch on a landing page. Once requested, keep the static index alive across those
   // pages too: setting resource params back to undefined discards the parsed index, making
   // retained routes tear down their examples and API before the same JSON arrives again.
   private readonly indexRequested = linkedSignal<boolean, true | undefined>({
     source: this.needsReference,
-    computation: (needed, previous) => needed ? true : previous?.value,
+    computation: (needed, previous) => (needed ? true : previous?.value),
   });
   readonly reference = resource({
     params: this.indexRequested,
     loader: async ({ abortSignal }) => {
-      const response = await fetch(new URL('component-docs.json', document.baseURI), { signal: abortSignal });
-      if (!response.ok) {throw new Error('Unable to load component docs');}
+      const response = await fetch(new URL('component-docs.json', document.baseURI), {
+        signal: abortSignal,
+      });
+      if (!response.ok) {
+        throw new Error('Unable to load component docs');
+      }
       const index: unknown = await response.json();
-      if (!isDocIndex(index)) {throw new Error('Invalid component docs');}
+      if (!isDocIndex(index)) {
+        throw new Error('Invalid component docs');
+      }
       return index;
     },
   });
-  readonly doc = computed(() => this.needsReference() && this.reference.hasValue() ? this.reference.value()[this.route()] : undefined);
+  readonly doc = computed(() =>
+    this.needsReference() && this.reference.hasValue()
+      ? this.reference.value()[this.route()]
+      : undefined,
+  );
   private readonly guides = resource({
     params: () => this.doc()?.guides,
-    loader: ({ params, abortSignal }) => Promise.all(params.map(async (file) => {
-      const response = await fetch(new URL('guides/' + file, document.baseURI), { signal: abortSignal });
-      if (!response.ok) {throw new Error('Unable to load component guide');}
-      return response.text();
-    })),
+    loader: ({ params, abortSignal }) =>
+      Promise.all(
+        params.map(async (file) => {
+          const response = await fetch(new URL('guides/' + file, document.baseURI), {
+            signal: abortSignal,
+          });
+          if (!response.ok) {
+            throw new Error('Unable to load component guide');
+          }
+          return response.text();
+        }),
+      ),
   });
 
   readonly canCopy = computed(() => this.route() === 'installation' || !!this.doc());
   readonly forAI = computed(() => {
     const title = this.page()?.title ?? '';
-    if (this.route() === 'installation') {return copyText(title, ['## Use a component\n```ts\n' + INSTALL_EXAMPLE + '\n```']);}
+    if (this.route() === 'installation') {
+      return copyText(title, ['## Use a component\n```ts\n' + INSTALL_EXAMPLE + '\n```']);
+    }
     const page = this.doc();
-    if (!page || this.guides.isLoading()) {return '';}
+    if (!page || this.guides.isLoading()) {
+      return '';
+    }
     // The compiled example still works when a Markdown file is unavailable.
-    return copyText(title, this.guides.hasValue() ? this.guides.value() : [], Object.values(page.examples)[0]);
+    return copyText(
+      title,
+      this.guides.hasValue() ? this.guides.value() : [],
+      Object.values(page.examples)[0],
+    );
   });
 }

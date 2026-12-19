@@ -13,7 +13,9 @@
 }
 
 @container (min-width: 720px) {
-  .ruby-cta-surface { padding-inline: var(--ruby-call-to-action-padding-x, 40px); }
+  .ruby-cta-surface {
+    padding-inline: var(--ruby-call-to-action-padding-x, 40px);
+  }
 }
 
 .ruby-cta-block {
@@ -31,7 +33,9 @@
 // Aside: the actions sit on the right, level with the heading. The query names the block's own
 // parts: the body is a size container, so anything inside it would query the body instead.
 @container (min-width: 760px) {
-  .ruby-cta-band .ruby-cta-block[data-layout='aside'] > .ruby-block-inner { align-items: center; }
+  .ruby-cta-band .ruby-cta-block[data-layout='aside'] > .ruby-block-inner {
+    align-items: center;
+  }
   .ruby-cta-block[data-layout='aside'] > .ruby-block-inner > .ruby-block-body {
     display: flex;
     justify-content: flex-end;
@@ -43,8 +47,12 @@
 .ruby-cta-band[data-look='ruby'] .ruby-cta-surface {
   color: var(--ruby-on);
 
-  :is(.ruby-block-heading, .ruby-block-eyebrow) { color: var(--ruby-on); }
-  .ruby-block-lede { color: color-mix(in oklab, var(--ruby-on) 78%, transparent); }
+  :is(.ruby-block-heading, .ruby-block-eyebrow) {
+    color: var(--ruby-on);
+  }
+  .ruby-block-lede {
+    color: color-mix(in oklab, var(--ruby-on) 78%, transparent);
+  }
 
   // The quiet button tints with the text color, which on ruby reads as a dark smear: here it is
   // a light pill with ruby text, the one bright thing on the band.

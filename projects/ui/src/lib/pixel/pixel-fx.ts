@@ -15,10 +15,12 @@ import { hostPixelEffect } from './effect';
 export class RubyPixelFx {
   readonly mode = input(PIXEL_FX_DEFAULTS.mode, {
     alias: 'rubyPixelFx',
-    transform: (v: PixelFxMode | '') => v === '' ? PIXEL_FX_DEFAULTS.mode : v,
+    transform: (v: PixelFxMode | '') => (v === '' ? PIXEL_FX_DEFAULTS.mode : v),
   });
   /** The look's scale in CSS pixels: a pixel, dot, scanline, grain or brush. Kaleidoscope: the slice count. */
-  readonly cell = input(PIXEL_FX_DEFAULTS.cell, { transform: (v: unknown) => numberAttribute(v, PIXEL_FX_DEFAULTS.cell) });
+  readonly cell = input(PIXEL_FX_DEFAULTS.cell, {
+    transform: (v: unknown) => numberAttribute(v, PIXEL_FX_DEFAULTS.cell),
+  });
   /** Ink for halftone, duotone and sketch: a token, a CSS color or `sampled`. */
   readonly color = input(PIXEL_FX_DEFAULTS.color);
   readonly pointer = input(PIXEL_FX_DEFAULTS.pointer, { transform: booleanAttribute });
@@ -27,7 +29,13 @@ export class RubyPixelFx {
   constructor() {
     hostPixelEffect(
       (host, speed) => new PixelFx(host, speed),
-      () => ({ mode: this.mode(), cell: this.cell(), color: this.color(), pointer: this.pointer(), trigger: this.trigger() }),
+      () => ({
+        mode: this.mode(),
+        cell: this.cell(),
+        color: this.color(),
+        pointer: this.pointer(),
+        trigger: this.trigger(),
+      }),
     );
   }
 }

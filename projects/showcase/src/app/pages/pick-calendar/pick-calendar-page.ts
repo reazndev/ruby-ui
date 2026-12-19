@@ -1,12 +1,19 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyCalendar, type RubyCalendarView, type RubyPickOption, RubyRangeCalendar, RubySelect } from '@reazndev/ruby-ui/pickers';
+import {
+  RubyCalendar,
+  type RubyCalendarView,
+  type RubyPickOption,
+  RubyRangeCalendar,
+  RubySelect,
+} from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const today = new Date();
-const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+const day = (offset: number) =>
+  new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
 const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 @Component({
@@ -14,17 +21,29 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
   imports: [SC_KIT, RubyCalendar, RubyRangeCalendar, DatePipe, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Calendar" lede="Months slide the way you travel. Today has a dot.">
+    <sc-page
+      title="Calendar"
+      lede="Months slide the way you travel. Today has a dot."
+    >
       <sc-versions>
-        <sc-version name="month" label="Default">
+        <sc-version
+          name="month"
+          label="Default"
+        >
           <div class="col">
             <ruby-calendar [(date)]="month" />
             <p class="note">{{ month() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
-        <sc-version name="week" label="Week strip">
+        <sc-version
+          name="week"
+          label="Week strip"
+        >
           <div class="col">
-            <ruby-calendar view="week" [(date)]="week" />
+            <ruby-calendar
+              view="week"
+              [(date)]="week"
+            />
             <p class="note">{{ week() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
@@ -32,14 +51,20 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
       <sc-section title="Week starts on Sunday">
         <ng-container *rubyLazy>
-          <ruby-calendar [firstDayOfWeek]="7" [(date)]="sunday" />
+          <ruby-calendar
+            [firstDayOfWeek]="7"
+            [(date)]="sunday"
+          />
         </ng-container>
       </sc-section>
 
       <sc-section title="Range">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-range-calendar [(startDate)]="from" [(endDate)]="to" />
+            <ruby-range-calendar
+              [(startDate)]="from"
+              [(endDate)]="to"
+            />
             <p class="note">{{ from() | date: 'MMM d' }} → {{ to() | date: 'MMM d' }}</p>
           </div>
         </ng-container>
@@ -48,7 +73,11 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
       <sc-section title="Disabled days">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-calendar [dateDisabled]="weekend" [min]="min" [(date)]="workday" />
+            <ruby-calendar
+              [dateDisabled]="weekend"
+              [min]="min"
+              [(date)]="workday"
+            />
             <p class="note">Weekdays from yesterday on</p>
           </div>
         </ng-container>
@@ -56,23 +85,42 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
-          <ruby-calendar disabled [date]="month()" />
-          <ruby-range-calendar disabled [startDate]="from()" [endDate]="to()" />
+          <ruby-calendar
+            disabled
+            [date]="month()"
+          />
+          <ruby-range-calendar
+            disabled
+            [startDate]="from()"
+            [endDate]="to()"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ view: view(), firstDay: firstDay(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">View <ruby-select
-            [options]="viewOptions"
-            [value]="view()"
-            (valueChange)="view.set($event ?? 'month')"
-            aria-label="View" /></label>
-          <label class="ctrl">First day <ruby-select
-            [options]="dayOptions"
-            [value]="firstDay()"
-            (valueChange)="firstDay.set($event ?? 1)"
-            aria-label="Week starts on" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ view: view(), firstDay: firstDay(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >View
+            <ruby-select
+              [options]="viewOptions"
+              [value]="view()"
+              (valueChange)="view.set($event ?? 'month')"
+              aria-label="View"
+          /></label>
+          <label class="ctrl"
+            >First day
+            <ruby-select
+              [options]="dayOptions"
+              [value]="firstDay()"
+              (valueChange)="firstDay.set($event ?? 1)"
+              aria-label="Week starts on"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -80,7 +128,8 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
             [view]="view()"
             [firstDayOfWeek]="firstDay()"
             [disabled]="disabled()"
-            [(date)]="tweaked" />
+            [(date)]="tweaked"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -98,7 +147,10 @@ export class PickCalendarPage {
 
   protected readonly sunday = signal<Date | undefined>(day(0));
   protected readonly viewOptions = pickOptions<RubyCalendarView>(['month', 'week']);
-  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
+  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [
+    { value: 1, label: 'Monday' },
+    { value: 7, label: 'Sunday' },
+  ];
   protected readonly tweaked = signal<Date | undefined>(day(0));
   protected readonly view = signal<RubyCalendarView>('month');
   protected readonly firstDay = signal<1 | 7>(1);

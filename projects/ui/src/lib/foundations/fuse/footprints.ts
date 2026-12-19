@@ -31,7 +31,6 @@ export interface Span {
  * touching so `runs()` merges them into one box.
  */
 export class Footprint {
-
   static folded(slot: Slot, f: Fold): Footprint {
     return new Footprint(slot, f.a, f.a, f.b, f.b, f.inset, false);
   }
@@ -64,7 +63,15 @@ export class Footprint {
     this.to(f.a, f.a, f.b, f.b, f.inset, duration, now);
   }
 
-  to(a0: number, a1: number, b0: number, b1: number, inset: number, duration: number, now: number): void {
+  to(
+    a0: number,
+    a1: number,
+    b0: number,
+    b1: number,
+    inset: number,
+    duration: number,
+    now: number,
+  ): void {
     this.aStart.to(a0, duration, now);
     this.aEnd.to(a1, duration, now);
     this.bStart.to(b0, duration, now);
@@ -83,23 +90,35 @@ export class Footprint {
   }
 
   isInvisible(now: number): boolean {
-    const cross = this.slot.crossSize - 2 * clamp(this.crossInset.at(now), 0, this.slot.crossSize / 2);
-    if (cross <= MIN_SIZE) {return true;}
-    return this.aEnd.at(now) - this.aStart.at(now) <= MIN_SIZE && this.bEnd.at(now) - this.bStart.at(now) <= MIN_SIZE;
+    const cross =
+      this.slot.crossSize - 2 * clamp(this.crossInset.at(now), 0, this.slot.crossSize / 2);
+    if (cross <= MIN_SIZE) {
+      return true;
+    }
+    return (
+      this.aEnd.at(now) - this.aStart.at(now) <= MIN_SIZE &&
+      this.bEnd.at(now) - this.bStart.at(now) <= MIN_SIZE
+    );
   }
 
   spans(now: number, out: Span[]): void {
     const { cross, crossSize, radius } = this.slot;
     const inset = clamp(this.crossInset.at(now), 0, crossSize / 2);
     const size = crossSize - 2 * inset;
-    if (size <= MIN_SIZE) {return;}
+    if (size <= MIN_SIZE) {
+      return;
+    }
     const c = cross + inset;
     const a0 = this.aStart.at(now);
     const a1 = this.aEnd.at(now);
-    if (a1 - a0 > MIN_SIZE) {out.push({ start: a0, end: a1, cross: c, crossSize: size, radius });}
+    if (a1 - a0 > MIN_SIZE) {
+      out.push({ start: a0, end: a1, cross: c, crossSize: size, radius });
+    }
     const b0 = this.bStart.at(now);
     const b1 = this.bEnd.at(now);
-    if (b1 - b0 > MIN_SIZE) {out.push({ start: b0, end: b1, cross: c, crossSize: size, radius });}
+    if (b1 - b0 > MIN_SIZE) {
+      out.push({ start: b0, end: b1, cross: c, crossSize: size, radius });
+    }
   }
 }
 
@@ -131,22 +150,31 @@ function foldPoint(
 ): Fold {
   const mid = (i + j) / 2;
   if (left !== null && right !== null) {
-    if (k === mid) {return { a: left, b: right, inset: edgeInset };}
+    if (k === mid) {
+      return { a: left, b: right, inset: edgeInset };
+    }
     const edge = k < mid ? left : right;
     return { a: edge, b: edge, inset: edgeInset };
   }
   const edge = left ?? right;
-  if (edge !== null) {return { a: edge, b: edge, inset: edgeInset };}
-  if (origin === 'start') {return { a: run.start, b: run.start, inset: edgeInset };}
+  if (edge !== null) {
+    return { a: edge, b: edge, inset: edgeInset };
+  }
+  if (origin === 'start') {
+    return { a: run.start, b: run.start, inset: edgeInset };
+  }
   const centre = (run.start + run.end) / 2;
   return { a: centre, b: centre, inset: run.crossSize / 2 };
 }
 
-export const crossOverlaps = (a: Pick<Slot, 'cross' | 'crossSize'>, b: Pick<Slot, 'cross' | 'crossSize'>): boolean =>
-  Math.min(a.cross + a.crossSize, b.cross + b.crossSize) > Math.max(a.cross, b.cross);
+export const crossOverlaps = (
+  a: Pick<Slot, 'cross' | 'crossSize'>,
+  b: Pick<Slot, 'cross' | 'crossSize'>,
+): boolean => Math.min(a.cross + a.crossSize, b.cross + b.crossSize) > Math.max(a.cross, b.cross);
 
 /** Whether two slots sit in the same place (more than a pixel of overlap on both axes). */
-const covers = (a: Slot, b: Slot) => b.start < a.end - 1 && b.end > a.start + 1 && crossOverlaps(a, b);
+const covers = (a: Slot, b: Slot) =>
+  b.start < a.end - 1 && b.end > a.start + 1 && crossOverlaps(a, b);
 
 const sameCross = (a: Span, b: Span) =>
   Math.abs(a.cross - b.cross) < MIN_SIZE && Math.abs(a.crossSize - b.crossSize) < MIN_SIZE;
@@ -158,7 +186,7 @@ const sameCross = (a: Span, b: Span) =>
  */
 export function runs(spans: Span[], vertical: boolean): ShapeBox[] {
   return spans
-    .sort((a, b) => a.start === b.start ? a.end - b.end : a.start - b.start)
+    .sort((a, b) => (a.start === b.start ? a.end - b.end : a.start - b.start))
     .reduce<Span[]>((acc, s) => {
       const last = acc[acc.length - 1];
       if (Boolean(last) && sameCross(last, s) && s.start <= last.end + MIN_SIZE) {
@@ -179,12 +207,20 @@ export function runs(spans: Span[], vertical: boolean): ShapeBox[] {
 }
 
 /** Index ranges [i, j] of consecutive joinable items that all match `changed`. */
-function changedRuns(slots: readonly Slot[], joinable: readonly boolean[], changed: (k: number) => boolean): Array<[number, number]> {
+function changedRuns(
+  slots: readonly Slot[],
+  joinable: readonly boolean[],
+  changed: (k: number) => boolean,
+): Array<[number, number]> {
   const runs: Array<[number, number]> = [];
   for (let i = 0; i < slots.length; i++) {
-    if (!changed(i)) {continue;}
+    if (!changed(i)) {
+      continue;
+    }
     let j = i;
-    while (j + 1 < slots.length && joinable[j] && changed(j + 1)) {j++;}
+    while (j + 1 < slots.length && joinable[j] && changed(j + 1)) {
+      j++;
+    }
     runs.push([i, j]);
     i = j;
   }
@@ -192,7 +228,9 @@ function changedRuns(slots: readonly Slot[], joinable: readonly boolean[], chang
 }
 
 export function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
-  if (a.length !== b.length) {return false;}
+  if (a.length !== b.length) {
+    return false;
+  }
   for (let i = 0; i < a.length; i++) {
     const p = a[i];
     const q = b[i];
@@ -221,13 +259,18 @@ interface FuseTargets {
 
 type Prints = Map<HTMLElement, Footprint>;
 
-export function initializePrints(prints: Prints, { slots, tStart, tEnd, edgeInset, origin }: FuseTargets): void {
+export function initializePrints(
+  prints: Prints,
+  { slots, tStart, tEnd, edgeInset, origin }: FuseTargets,
+): void {
   for (let i = 0; i < slots.length; i++) {
     const s = slots[i];
     const mid = (tStart[i] + tEnd[i]) / 2;
     prints.set(
       s.el,
-      s.on ? new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true) : Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)),
+      s.on
+        ? new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true)
+        : Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)),
     );
   }
 }
@@ -247,9 +290,13 @@ export function updatePrints(prints: Prints, transition: Transition): void {
   const present = new Set(slots.map((s) => s.el));
   const orphans = [...prints].filter(([el, p]) => !present.has(el) && !p.leaving);
   for (const s of slots) {
-    if (prints.has(s.el)) {continue;}
+    if (prints.has(s.el)) {
+      continue;
+    }
     const at = orphans.findIndex(([, p]) => covers(p.slot, s));
-    if (at < 0) {continue;}
+    if (at < 0) {
+      continue;
+    }
     const [[old, print]] = orphans.splice(at, 1);
     prints.delete(old);
     prints.set(s.el, print);
@@ -267,7 +314,13 @@ function neighbour(i: number, edge: number, { slots, joinable }: Transition): Sl
   return joinable[edge] && slots[i].on ? slots[i] : undefined;
 }
 
-function growthEdges(i: number, j: number, prints: Prints, transition: Transition, wasOn: readonly boolean[]) {
+function growthEdges(
+  i: number,
+  j: number,
+  prints: Prints,
+  transition: Transition,
+  wasOn: readonly boolean[],
+) {
   const { now } = transition;
   const prev = neighbour(i - 1, i - 1, transition);
   const next = neighbour(j + 1, j, transition);
@@ -286,8 +339,11 @@ function grow(prints: Prints, transition: Transition, wasOn: readonly boolean[])
       const s = slots[k];
       const from = foldPoint(k, i, j, left, right, run, edgeInset, origin);
       let print = prints.get(s.el);
-      if (!print) {prints.set(s.el, (print = Footprint.folded(s, from)));}
-      else if (print.isInvisible(now)) {print.fold(from, 0, now);}
+      if (!print) {
+        prints.set(s.el, (print = Footprint.folded(s, from)));
+      } else if (print.isInvisible(now)) {
+        print.fold(from, 0, now);
+      }
       const tMid = (tStart[k] + tEnd[k]) / 2;
       print.slot = s;
       print.wasOn = true;
@@ -306,7 +362,9 @@ function shrink(prints: Prints, transition: Transition, wasOn: readonly boolean[
     const run = { ...slots[i], end: slots[j].end };
     for (let k = i; k <= j; k++) {
       const print = prints.get(slots[k].el);
-      if (!print) {continue;}
+      if (!print) {
+        continue;
+      }
       print.slot = slots[k];
       print.wasOn = false;
       print.leaving = false;
@@ -315,7 +373,12 @@ function shrink(prints: Prints, transition: Transition, wasOn: readonly boolean[
   }
 }
 
-function durationFor(i: number, print: Footprint, transition: Transition, wasOn: readonly boolean[]): number {
+function durationFor(
+  i: number,
+  print: Footprint,
+  transition: Transition,
+  wasOn: readonly boolean[],
+): number {
   const { slots, joinable, now, ms, lastIndex } = transition;
   const n = slots.length;
   const s = slots[i];
@@ -342,8 +405,11 @@ function retain(prints: Prints, transition: Transition, wasOn: readonly boolean[
       print.to(tStart[i], tMid, tMid, tEnd[i], 0, dur, now);
     } else if (!s.on && !wasOn[i]) {
       const print = prints.get(s.el);
-      if (print) {print.slot = s;}
-      else {prints.set(s.el, Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)));}
+      if (print) {
+        print.slot = s;
+      } else {
+        prints.set(s.el, Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)));
+      }
     }
   }
 }
@@ -352,7 +418,9 @@ function remove(prints: Prints, transition: Transition, present: ReadonlySet<HTM
   const { slots, now, ms, edgeInset, origin, maxGap } = transition;
   // 4. Items removed from DOM.
   for (const [el, print] of prints) {
-    if (present.has(el)) {continue;}
+    if (present.has(el)) {
+      continue;
+    }
     const old = print.slot;
     const overlapped = slots.some((s) => covers(old, s));
     if (overlapped || ms <= 0 || (!print.wasOn && !print.leaving)) {
@@ -362,9 +430,19 @@ function remove(prints: Prints, transition: Transition, present: ReadonlySet<HTM
     if (!print.leaving) {
       print.leaving = true;
       print.wasOn = false;
-      const left = slots.find((s) => s.on && crossOverlaps(s, old) && old.start - s.end >= -1 && old.start - s.end <= maxGap);
-      const right = slots.find((s) => s.on && crossOverlaps(s, old) && s.start - old.end >= -1 && s.start - old.end <= maxGap);
-      print.fold(foldPoint(0, 0, 0, left?.end ?? null, right?.start ?? null, old, edgeInset, origin), ms, now);
+      const left = slots.find(
+        (s) =>
+          s.on && crossOverlaps(s, old) && old.start - s.end >= -1 && old.start - s.end <= maxGap,
+      );
+      const right = slots.find(
+        (s) =>
+          s.on && crossOverlaps(s, old) && s.start - old.end >= -1 && s.start - old.end <= maxGap,
+      );
+      print.fold(
+        foldPoint(0, 0, 0, left?.end ?? null, right?.start ?? null, old, edgeInset, origin),
+        ms,
+        now,
+      );
     }
   }
 }

@@ -3,7 +3,8 @@
     class="ruby-chart-legend"
     [style.visibility]="message() ? 'hidden' : null"
     role="group"
-    [attr.aria-label]="labels.chartSeries">
+    [attr.aria-label]="labels.chartSeries"
+  >
     @for (item of legendRows(); track $index) {
       <button
         rubyButton
@@ -14,9 +15,16 @@
         [attr.data-off]="item.hidden || null"
         (click)="chart.toggle(item.name)"
       >
-        <span class="ruby-chart-key" [attr.data-key]="chart.key" [style.--c]="color(item.slot)"></span>
+        <span
+          class="ruby-chart-key"
+          [attr.data-key]="chart.key"
+          [style.--c]="color(item.slot)"
+        ></span>
         @if (chart.legendTemplate(); as legend) {
-          <ng-container [ngTemplateOutlet]="legend.template" [ngTemplateOutletContext]="{ $implicit: item }" />
+          <ng-container
+            [ngTemplateOutlet]="legend.template"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          />
         } @else {
           <span class="ruby-chart-legend-name">{{ item.name }}</span>
           @if (item.value) {
@@ -47,7 +55,8 @@
     [attr.width]="size().w"
     [attr.height]="size().h"
     aria-hidden="true"
-    focusable="false">
+    focusable="false"
+  >
     @if (!chart.mini()) {
       <g class="ruby-chart-grid">
         @for (t of valueTicks(); track t.value) {
@@ -56,19 +65,30 @@
               [attr.x1]="t.pos"
               [attr.x2]="t.pos"
               [attr.y1]="plot().y"
-              [attr.y2]="plot().y + plot().h" />
-            <text [attr.x]="t.pos" [attr.y]="plot().y + plot().h + 17" text-anchor="middle">{{ t.label }}</text>
+              [attr.y2]="plot().y + plot().h"
+            />
+            <text
+              [attr.x]="t.pos"
+              [attr.y]="plot().y + plot().h + 17"
+              text-anchor="middle"
+            >
+              {{ t.label }}
+            </text>
           } @else {
             <line
               [attr.x1]="plot().x"
               [attr.x2]="plot().x + plot().w"
               [attr.y1]="t.pos"
-              [attr.y2]="t.pos" />
+              [attr.y2]="t.pos"
+            />
             <text
               [attr.x]="plot().x - 10"
               [attr.y]="t.pos"
               dy=".34em"
-              text-anchor="end">{{ t.label }}</text>
+              text-anchor="end"
+            >
+              {{ t.label }}
+            </text>
           }
         }
         @for (t of chart.categoryTicks(); track $index) {
@@ -78,9 +98,18 @@
               [attr.x]="plot().x - 12"
               [attr.y]="t.pos"
               dy=".34em"
-              text-anchor="end">{{ t.label }}</text>
+              text-anchor="end"
+            >
+              {{ t.label }}
+            </text>
           } @else {
-            <text [attr.x]="t.pos" [attr.y]="plot().y + plot().h + 17" [attr.text-anchor]="t.anchor">{{ t.label }}</text>
+            <text
+              [attr.x]="t.pos"
+              [attr.y]="plot().y + plot().h + 17"
+              [attr.text-anchor]="t.anchor"
+            >
+              {{ t.label }}
+            </text>
           }
         }
       </g>
@@ -92,7 +121,8 @@
         [attr.y]="b.y"
         [attr.width]="b.w"
         [attr.height]="b.h"
-        rx="8" />
+        rx="8"
+      />
     }
     <ng-content select="[rubyChartMarks]" />
     @if (chart.hover === 'x' && anchor(); as a) {
@@ -102,14 +132,16 @@
         x2="0"
         [attr.y1]="plot().y"
         [attr.y2]="plot().y + plot().h"
-        [style.translate]="a[0] + 'px 0'" />
+        [style.translate]="a[0] + 'px 0'"
+      />
     }
     @for (d of chart.cursor(); track $index) {
       <circle
         class="ruby-chart-cursor"
         r="4"
         [style.translate]="d.x + 'px ' + d.y + 'px'"
-        [style.--c]="color(d.slot)" />
+        [style.--c]="color(d.slot)"
+      />
     }
   </svg>
   <ng-content select="[rubyChartOverlay]" />
@@ -123,14 +155,23 @@
       [style.--tip-nudge.px]="t.nudge"
       aria-hidden="true"
     >
-      <div class="ruby-chart-tip-surface" rubyShape>
+      <div
+        class="ruby-chart-tip-surface"
+        rubyShape
+      >
         @if (chart.tipTemplate(); as tip) {
-          <ng-container [ngTemplateOutlet]="tip.template" [ngTemplateOutletContext]="{ $implicit: t }" />
+          <ng-container
+            [ngTemplateOutlet]="tip.template"
+            [ngTemplateOutletContext]="{ $implicit: t }"
+          />
         } @else {
           <div class="ruby-chart-tip-title">{{ t.title }}</div>
           @for (r of t.rows; track $index) {
             <div class="ruby-chart-tip-row">
-              <span class="ruby-chart-tip-key" [style.--c]="color(r.slot)"></span>
+              <span
+                class="ruby-chart-tip-key"
+                [style.--c]="color(r.slot)"
+              ></span>
               <b>{{ r.value }}</b>
               <span>{{ r.name }}</span>
             </div>
@@ -147,37 +188,48 @@
         [attr.width]="size().w"
         [attr.height]="size().h"
         aria-hidden="true"
-        focusable="false">
+        focusable="false"
+      >
         @for (y of rows(); track $index) {
           <line
             [attr.x1]="empty().x"
             [attr.x2]="empty().x + empty().w"
             [attr.y1]="y"
-            [attr.y2]="y" />
+            [attr.y2]="y"
+          />
         }
       </svg>
       @if (chart.mini()) {
         @if (status() === 'error') {
-          <ruby-icon class="ruby-chart-mini-alert" [icon]="icons.alert" />
+          <ruby-icon
+            class="ruby-chart-mini-alert"
+            [icon]="icons.alert"
+          />
         }
       } @else if (status() === 'empty') {
         <ruby-empty-state
           class="ruby-chart-message"
           [variant]="size().w < 300 ? 'badge' : 'row'"
           [icon]="icons.empty"
-          [text]="labels.chartNoData" />
+          [text]="labels.chartNoData"
+        />
       } @else {
         <ruby-empty-state
           class="ruby-chart-message"
           data-error
           [variant]="size().w < 300 ? 'badge' : 'row'"
           [icon]="icons.alert"
-          [text]="labels.chartLoadError"><ng-content /></ruby-empty-state>
+          [text]="labels.chartLoadError"
+          ><ng-content
+        /></ruby-empty-state>
       }
     </div>
   }
 </div>
-<div class="ruby-chart-sr" [id]="srId">
+<div
+  class="ruby-chart-sr"
+  [id]="srId"
+>
   <p>{{ chart.summary() }}</p>
   @if (!chart.empty()) {
     <table>
@@ -204,4 +256,8 @@
     </table>
   }
 </div>
-<span class="ruby-chart-sr" aria-live="polite">{{ announcement() }}</span>
+<span
+  class="ruby-chart-sr"
+  aria-live="polite"
+  >{{ announcement() }}</span
+>

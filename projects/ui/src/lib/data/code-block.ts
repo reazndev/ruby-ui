@@ -22,7 +22,10 @@ export function dedent(code: string): string {
   const first = lines.findIndex((l) => l.trim() !== '');
   const last = lines.length - [...lines].reverse().findIndex((l) => l.trim() !== '');
   const body = first < 0 ? [] : lines.slice(first, last);
-  const indent = body.reduce((n, line) => (line.trim() !== '' ? Math.min(n, line.length - line.trimStart().length) : n), Infinity);
+  const indent = body.reduce(
+    (n, line) => (line.trim() !== '' ? Math.min(n, line.length - line.trimStart().length) : n),
+    Infinity,
+  );
   return body.map((l) => l.slice(indent)).join('\n');
 }
 
@@ -39,7 +42,8 @@ function appendTokens(parent: Element, tokens: readonly RubyToken[]): void {
 }
 
 const sameTokens = (a: readonly RubyToken[] | undefined, b: readonly RubyToken[]) =>
-  a === b || (a?.length === b.length && a.every((t, i) => t.text === b[i].text && t.kind === b[i].kind));
+  a === b ||
+  (a?.length === b.length && a.every((t, i) => t.text === b[i].text && t.kind === b[i].kind));
 
 function codeLine(doc: Document, tokens: readonly RubyToken[], index: number): HTMLElement {
   const line = doc.createElement('span');
@@ -86,8 +90,15 @@ export class RubyCodeTokens {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-code-block', '[attr.lang]': 'null' },
   template: `
-    <ruby-code-frame [filename]="filename()" [languageIcon]="languageIcon()" [copy]="copyable() ? source() : undefined">
-      <pre class="ruby-code" [attr.data-numbers]="lineNumbers() ? '' : null"><code #code></code></pre>
+    <ruby-code-frame
+      [filename]="filename()"
+      [languageIcon]="languageIcon()"
+      [copy]="copyable() ? source() : undefined"
+    >
+      <pre
+        class="ruby-code"
+        [attr.data-numbers]="lineNumbers() ? '' : null"
+      ><code #code></code></pre>
     </ruby-code-frame>
   `,
 })
@@ -108,12 +119,17 @@ export class RubyCodeBlock {
     const source = this.source();
     const lang = this.lang();
     const cached = this.cached;
-    const start = cached?.lang === lang && source.startsWith(cached.source) ? cached.source.lastIndexOf('\n') + 1 : 0;
+    const start =
+      cached?.lang === lang && source.startsWith(cached.source)
+        ? cached.source.lastIndexOf('\n') + 1
+        : 0;
     // Multiline strings and comments can recolor earlier lines. Fall back to the full
     // highlighter for those languages' openers and when its size guard changes.
     const reuse = start > 0 && cached && canReusePrefix(source, lang, start);
     const lines =
-      reuse === true ? [...cached.lines.slice(0, -1), ...highlightLines(source.slice(start), lang)] : highlightLines(source, lang);
+      reuse === true
+        ? [...cached.lines.slice(0, -1), ...highlightLines(source.slice(start), lang)]
+        : highlightLines(source, lang);
     this.cached = { source, lang, lines };
     return lines;
   });
@@ -124,7 +140,10 @@ export class RubyCodeBlock {
     effect(() => {
       const code = this.codeEl().nativeElement;
       const lines = this.lines();
-      const count = nonZeroOr(Math.max(0, Math.min(lines.length, Math.floor(this.maxLines() ?? Infinity))), 0);
+      const count = nonZeroOr(
+        Math.max(0, Math.min(lines.length, Math.floor(this.maxLines() ?? Infinity))),
+        0,
+      );
       // Unchanged lines keep their elements: unfolding adds only the hidden lines, and streamed
       // code redraws only the lines that grew.
       while (code.childElementCount > count) {

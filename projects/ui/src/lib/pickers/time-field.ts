@@ -31,8 +31,23 @@ function timeSpecs(labels: RubyLabels, hour12: boolean): RubySegmentSpec[] {
     placeholder: '––',
     separator: ':',
   };
-  const minutes: RubySegmentSpec = { key: 'm', label: labels.minutes, min: 0, max: 59, digits: 2, placeholder: '––' };
-  const period: RubySegmentSpec = { key: 'p', label: labels.dayPeriod, min: 0, max: 1, digits: 2, names: ['AM', 'PM'], placeholder: '––' };
+  const minutes: RubySegmentSpec = {
+    key: 'm',
+    label: labels.minutes,
+    min: 0,
+    max: 59,
+    digits: 2,
+    placeholder: '––',
+  };
+  const period: RubySegmentSpec = {
+    key: 'p',
+    label: labels.dayPeriod,
+    min: 0,
+    max: 1,
+    digits: 2,
+    names: ['AM', 'PM'],
+    placeholder: '––',
+  };
   return hour12 ? [hours, minutes, period] : [hours, minutes];
 }
 
@@ -80,19 +95,30 @@ function toSegments(value: string | null, hour12: boolean): Array<number | null>
         [values]="parts()"
         (valuesChange)="change($event)"
         look="thumb"
-        [disabled]="isDisabled()" />
+        [disabled]="isDisabled()"
+      />
     </ruby-field>
   `,
   styles: `
-    .ruby-time-field { display: inline-block; vertical-align: top; }
-    .ruby-time-field > .ruby-field { gap: 6px; padding-left: 12px; padding-right: 5px; cursor: default; }
+    .ruby-time-field {
+      display: inline-block;
+      vertical-align: top;
+    }
+    .ruby-time-field > .ruby-field {
+      gap: 6px;
+      padding-left: 12px;
+      padding-right: 5px;
+      cursor: default;
+    }
   `,
 })
 export class RubyTimeField extends RubyFormControl<string | null> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly value = model<string | null>(null);
   /** 12-hour clock with AM/PM. Defaults to `provideRuby({ dates: { hour12 } })`, else 24-hour. */
-  readonly hour12 = input(inject(RUBY_CONFIG).dates?.hour12 ?? false, { transform: booleanAttribute });
+  readonly hour12 = input(inject(RUBY_CONFIG).dates?.hour12 ?? false, {
+    transform: booleanAttribute,
+  });
 
   protected readonly clock = rubyClock;
   private readonly labels = injectRubyLabels();

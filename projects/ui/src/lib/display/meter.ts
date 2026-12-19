@@ -1,4 +1,12 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, numberAttribute, ViewEncapsulation } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  numberAttribute,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ngpMeter } from 'ng-primitives/meter';
 
 import { rangeFraction } from './progress';
@@ -21,21 +29,37 @@ export type RubyMeterVariant = 'bar' | 'gauge';
   imports: [RubySlidingNumber],
   template: `
     @if (variant() === 'gauge') {
-      <svg class="ruby-gauge" viewBox="0 0 100 56" aria-hidden="true">
-        <path class="ruby-gauge-track" d="M8 50 A42 42 0 0 1 92 50" pathLength="100" />
-        <path class="ruby-gauge-fill" d="M8 50 A42 42 0 0 1 92 50" pathLength="100" />
+      <svg
+        class="ruby-gauge"
+        viewBox="0 0 100 56"
+        aria-hidden="true"
+      >
+        <path
+          class="ruby-gauge-track"
+          d="M8 50 A42 42 0 0 1 92 50"
+          pathLength="100"
+        />
+        <path
+          class="ruby-gauge-fill"
+          d="M8 50 A42 42 0 0 1 92 50"
+          pathLength="100"
+        />
       </svg>
       @if (showValue()) {
         <ruby-sliding-number
           class="ruby-meter-value"
           [value]="fraction()"
           [format]="percent"
-          aria-hidden="true" />
+          aria-hidden="true"
+        />
       }
     } @else {
       <span class="ruby-meter-clip"><span class="ruby-meter-fill"></span></span>
       @for (t of ticks(); track $index) {
-        <span class="ruby-meter-tick" [style.left.%]="t * 100"></span>
+        <span
+          class="ruby-meter-tick"
+          [style.left.%]="t * 100"
+        ></span>
       }
     }
   `,
@@ -54,19 +78,32 @@ export class RubyMeter {
   readonly value = input(0, { transform: numberAttribute });
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
-  readonly warn = input<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) });
-  readonly danger = input<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) });
+  readonly warn = input<number | undefined, unknown>(undefined, {
+    transform: (v) => (v == null ? undefined : numberAttribute(v)),
+  });
+  readonly danger = input<number | undefined, unknown>(undefined, {
+    transform: (v) => (v == null ? undefined : numberAttribute(v)),
+  });
   readonly variant = input<RubyMeterVariant>('bar');
   readonly showValue = input(true, { transform: booleanAttribute });
 
-  protected readonly percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 0 };
-  protected readonly fraction = computed(() => rangeFraction(this.value(), this.min(), this.max()) ?? 0);
+  protected readonly percent: Intl.NumberFormatOptions = {
+    style: 'percent',
+    maximumFractionDigits: 0,
+  };
+  protected readonly fraction = computed(
+    () => rangeFraction(this.value(), this.min(), this.max()) ?? 0,
+  );
   protected readonly level = computed(() => {
     const v = this.value();
     const danger = this.danger();
     const warn = this.warn();
-    if (danger !== undefined && v >= danger) {return 'danger';}
-    if (warn !== undefined && v >= warn) {return 'warning';}
+    if (danger !== undefined && v >= danger) {
+      return 'danger';
+    }
+    if (warn !== undefined && v >= warn) {
+      return 'warning';
+    }
     return 'normal';
   });
   protected readonly ticks = computed(() =>

@@ -4,7 +4,12 @@ import { offsetGeometry, type ShapeGeometry, shapePath } from './geometry';
 import { drawingKey } from './memo';
 
 const rectangle = (width: number, height: number, radius: number): ShapeGeometry => ({
-  points: [[0, 0], [width, 0], [width, height], [0, height]],
+  points: [
+    [0, 0],
+    [width, 0],
+    [width, height],
+    [0, height],
+  ],
   radii: [radius, radius, radius, radius],
 });
 

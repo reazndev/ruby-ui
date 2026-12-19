@@ -24,12 +24,29 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 
 @Component({
   selector: 'sc-ovl-menu-page',
-  imports: [SC_KIT, RubyMenuImports, RubyButton, RubyIconButton, RubyIcon, RubyKbd, RubySelect, RubySwitch],
+  imports: [
+    SC_KIT,
+    RubyMenuImports,
+    RubyButton,
+    RubyIconButton,
+    RubyIcon,
+    RubyKbd,
+    RubySelect,
+    RubySwitch,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Menu" lede="The highlight follows the pointer to the nearest item. A submenu grows out of its row as part of the same surface.">
+    <sc-page
+      title="Menu"
+      lede="The highlight follows the pointer to the nearest item. A submenu grows out of its row as part of the same surface."
+    >
       <sc-section title="Menu with a submenu">
-        <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="actions">Actions</button>
+        <button
+          rubyButton
+          [iconEnd]="chevronDown"
+          [rubyMenuTrigger]="actions"
+          >Actions</button
+        >
       </sc-section>
 
       <sc-section title="Labels, radio rows and a disabled row">
@@ -39,7 +56,8 @@ import type { NgpPlacement } from 'ng-primitives/portal';
             variant="secondary"
             [icon]="more"
             aria-label="More"
-            [rubyMenuTrigger]="issue"></button>
+            [rubyMenuTrigger]="issue"
+          ></button>
         </ng-container>
       </sc-section>
 
@@ -50,18 +68,29 @@ import type { NgpPlacement } from 'ng-primitives/portal';
               rubyButton
               [iconEnd]="chevronDown"
               [rubyMenuTrigger]="leftward"
-              rubyMenuTriggerPlacement="bottom-end">Move</button>
+              rubyMenuTriggerPlacement="bottom-end"
+              >Move</button
+            >
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Placement <ruby-select
-            [options]="placementOptions"
-            [value]="placement()"
-            (valueChange)="placement.set($event ?? 'bottom-start')"
-            aria-label="Placement" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ placement: placement(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Placement
+            <ruby-select
+              [options]="placementOptions"
+              [value]="placement()"
+              (valueChange)="placement.set($event ?? 'bottom-start')"
+              aria-label="Placement"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -70,13 +99,19 @@ import type { NgpPlacement } from 'ng-primitives/portal';
             [iconEnd]="chevronDown"
             [rubyMenuTrigger]="playMenu"
             [rubyMenuTriggerPlacement]="placement()"
-            [rubyMenuTriggerDisabled]="disabled()">Actions</button>
+            [rubyMenuTriggerDisabled]="disabled()"
+            >Actions</button
+          >
           <ng-template #playMenu>
             <ruby-menu>
               <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
               <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate</button>
               <hr />
-              <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
+              <button
+                rubyMenuItem
+                danger
+                ><ruby-icon [icon]="trash" />Delete</button
+              >
             </ruby-menu>
           </ng-template>
         </ng-container>
@@ -87,12 +122,28 @@ import type { NgpPlacement } from 'ng-primitives/portal';
       <ruby-menu>
         <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename<ruby-kbd keys="r" /></button>
         <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate<ruby-kbd keys="mod+d" /></button>
-        <button rubyMenuItem [rubySubmenuTrigger]="moveTo"><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight" /></button>
+        <button
+          rubyMenuItem
+          [rubySubmenuTrigger]="moveTo"
+          ><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight"
+        /></button>
         <hr />
-        <button rubyMenuItemCheckbox [(checked)]="starred">Starred</button>
-        <button rubyMenuItemCheckbox [(checked)]="pinned">Pinned</button>
+        <button
+          rubyMenuItemCheckbox
+          [(checked)]="starred"
+          >Starred</button
+        >
+        <button
+          rubyMenuItemCheckbox
+          [(checked)]="pinned"
+          >Pinned</button
+        >
         <hr />
-        <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+        <button
+          rubyMenuItem
+          danger
+          ><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace"
+        /></button>
       </ruby-menu>
     </ng-template>
 
@@ -107,14 +158,37 @@ import type { NgpPlacement } from 'ng-primitives/portal';
     <ng-template #issue>
       <ruby-menu>
         <div rubyMenuLabel>Issue</div>
-        <button rubyMenuItem><ruby-icon [icon]="link" />Copy link<ruby-kbd keys="mod+shift+c" /></button>
-        <button rubyMenuItem><ruby-icon [icon]="star" />Add to favorites<ruby-kbd keys="f" /></button>
-        <button rubyMenuItem disabled><ruby-icon [icon]="archive" />Archive<ruby-kbd keys="e" /></button>
+        <button rubyMenuItem
+          ><ruby-icon [icon]="link" />Copy link<ruby-kbd keys="mod+shift+c"
+        /></button>
+        <button rubyMenuItem
+          ><ruby-icon [icon]="star" />Add to favorites<ruby-kbd keys="f"
+        /></button>
+        <button
+          rubyMenuItem
+          disabled
+          ><ruby-icon [icon]="archive" />Archive<ruby-kbd keys="e"
+        /></button>
         <div rubyMenuLabel>Sort by</div>
-        <div rubyMenuItemRadioGroup [(value)]="sort">
-          <button rubyMenuItemRadio value="updated">Updated</button>
-          <button rubyMenuItemRadio value="created">Created</button>
-          <button rubyMenuItemRadio value="priority">Priority</button>
+        <div
+          rubyMenuItemRadioGroup
+          [(value)]="sort"
+        >
+          <button
+            rubyMenuItemRadio
+            value="updated"
+            >Updated</button
+          >
+          <button
+            rubyMenuItemRadio
+            value="created"
+            >Created</button
+          >
+          <button
+            rubyMenuItemRadio
+            value="priority"
+            >Priority</button
+          >
         </div>
       </ruby-menu>
     </ng-template>
@@ -122,17 +196,29 @@ import type { NgpPlacement } from 'ng-primitives/portal';
     <ng-template #leftward>
       <ruby-menu>
         <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
-        <button rubyMenuItem [rubySubmenuTrigger]="folders" rubySubmenuTriggerPlacement="left-start">
+        <button
+          rubyMenuItem
+          [rubySubmenuTrigger]="folders"
+          rubySubmenuTriggerPlacement="left-start"
+        >
           <ruby-icon [icon]="chevronLeft" />Move to
         </button>
-        <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
+        <button
+          rubyMenuItem
+          danger
+          ><ruby-icon [icon]="trash" />Delete</button
+        >
       </ruby-menu>
     </ng-template>
 
     <ng-template #folders>
       <ruby-menu>
         <button rubyMenuItem><ruby-icon [icon]="folder" />Pesto</button>
-        <button rubyMenuItem [rubySubmenuTrigger]="years" rubySubmenuTriggerPlacement="left-start">
+        <button
+          rubyMenuItem
+          [rubySubmenuTrigger]="years"
+          rubySubmenuTriggerPlacement="left-start"
+        >
           <ruby-icon [icon]="chevronLeft" />Archive
         </button>
         <button rubyMenuItem><ruby-icon [icon]="folder" />Billing</button>
@@ -149,13 +235,24 @@ import type { NgpPlacement } from 'ng-primitives/portal';
     </ng-template>
   `,
   styles: `
-    .end { display: flex; justify-content: flex-end; width: 100%; }
+    .end {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
   `,
 })
 export class OvlMenuPage {
   protected readonly placement = signal<NgpPlacement>('bottom-start');
   protected readonly disabled = signal(false);
-  protected readonly placementOptions = pickOptions<NgpPlacement>(['top-start', 'top-end', 'bottom-start', 'bottom-end', 'right-start', 'left-start']);
+  protected readonly placementOptions = pickOptions<NgpPlacement>([
+    'top-start',
+    'top-end',
+    'bottom-start',
+    'bottom-end',
+    'right-start',
+    'left-start',
+  ]);
   protected readonly starred = signal(true);
   protected readonly pinned = signal(false);
   protected readonly sort = signal('updated');

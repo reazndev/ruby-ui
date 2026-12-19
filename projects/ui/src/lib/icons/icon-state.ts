@@ -97,7 +97,11 @@ const REACTIONS: Record<RubyIconReaction, { frames: Keyframes; ms: number; easin
   selector: 'ruby-icon-state',
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-icon #glyph [icon]="shown()" [morph]="morph()" />`,
+  template: `<ruby-icon
+    #glyph
+    [icon]="shown()"
+    [morph]="morph()"
+  />`,
   styles: `
     :host {
       display: inline-block;
@@ -127,7 +131,9 @@ export class RubyIconState {
   });
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly glyph = viewChild.required<unknown, ElementRef<HTMLElement>>('glyph', { read: ElementRef });
+  private readonly glyph = viewChild.required<unknown, ElementRef<HTMLElement>>('glyph', {
+    read: ElementRef,
+  });
   private readonly motion = inject(RubyMotion);
   private spinning?: Animation;
   private reacting?: Animation;
@@ -214,9 +220,12 @@ export class RubyIconState {
     const end = angle < 180 ? 360 : 720;
     // Initial slope of the curve = spin speed × duration / distance, so the speed carries over.
     const slope = ((360 / period) * duration) / (end - angle);
-    this.glyph().nativeElement.animate([{ transform: `rotate(${angle}deg)` }, { transform: `rotate(${end}deg)` }], {
-      duration,
-      easing: `cubic-bezier(0.3, ${Math.min(1, 0.3 * slope).toFixed(3)}, 0.4, 1)`,
-    });
+    this.glyph().nativeElement.animate(
+      [{ transform: `rotate(${angle}deg)` }, { transform: `rotate(${end}deg)` }],
+      {
+        duration,
+        easing: `cubic-bezier(0.3, ${Math.min(1, 0.3 * slope).toFixed(3)}, 0.4, 1)`,
+      },
+    );
   }
 }

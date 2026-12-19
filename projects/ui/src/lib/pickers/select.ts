@@ -27,7 +27,12 @@ import {
 import { uniqueId } from 'ng-primitives/utils';
 
 import { isTypingKey, optionRows, type RubyPickOption, typeahead } from './option';
-import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionTemplate } from './option-list';
+import {
+  RubyOptionContent,
+  RubyOptionEmpty,
+  RubyOptionList,
+  RubyOptionTemplate,
+} from './option-list';
 import { PICK_OFFSET, RubyPickFloat, type RubyPickPlacement } from './pick-float';
 import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
@@ -104,20 +109,39 @@ export type RubySelectLook = 'field' | 'quiet';
     }
     @if (selected(); as o) {
       @if (o.icon; as icon) {
-        <ruby-icon class="ruby-select-icon" [icon]="icon" />
+        <ruby-icon
+          class="ruby-select-icon"
+          [icon]="icon"
+        />
       }
       <span class="ruby-select-value">{{ o.label }}</span>
     } @else {
       <span class="ruby-select-value ruby-select-placeholder">{{ placeholder() }}</span>
     }
-    <ruby-icon class="ruby-select-chevron" [icon]="chevrons" />
+    <ruby-icon
+      class="ruby-select-chevron"
+      [icon]="chevrons"
+    />
 
-    <div *ngpSelectPortal ngpSelectDropdown (focusout)="leaveDropdown($event)" [rubyPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
-      <div class="ruby-float-surface ruby-pick-surface" [rubyShape]="cup" rubyLayer="-2">
+    <div
+      *ngpSelectPortal
+      ngpSelectDropdown
+      (focusout)="leaveDropdown($event)"
+      [rubyPickFloat]="host"
+      [attr.aria-label]="search() ? null : host.getAttribute('aria-label')"
+    >
+      <div
+        class="ruby-float-surface ruby-pick-surface"
+        [rubyShape]="cup"
+        rubyLayer="-2"
+      >
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
-          <ruby-field class="ruby-pick-search" rubySearch>
+          <ruby-field
+            class="ruby-pick-search"
+            rubySearch
+          >
             <ruby-icon [icon]="searchIcon" />
             <input
               rubyInput
@@ -125,7 +149,8 @@ export type RubySelectLook = 'field' | 'quiet';
               [id]="searchId"
               [placeholder]="searchPlaceholder()"
               [value]="query()"
-              (input)="filter($event)" />
+              (input)="filter($event)"
+            />
             <button rubySearchClear></button>
           </ruby-field>
           <ruby-option-list
@@ -133,30 +158,41 @@ export type RubySelectLook = 'field' | 'quiet';
             [rubySkeleton]="loading()"
             [attr.aria-label]="host.getAttribute('aria-label')"
             [active]="state.activeDescendantManager.id()"
-            (activate)="activate($event)">
+            (activate)="activate($event)"
+          >
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ruby-option-list>
         } @else {
-          <ruby-option-list [rubySkeleton]="loading()" [active]="state.activeDescendantManager.id()" (activate)="activate($event)">
+          <ruby-option-list
+            [rubySkeleton]="loading()"
+            [active]="state.activeDescendantManager.id()"
+            (activate)="activate($event)"
+          >
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ruby-option-list>
         }
         <ng-template #optionRows>
           @for (o of rows(); track o.value) {
             @if (o.group && o.group !== rows()[$index - 1]?.group) {
-              <div class="ruby-option-group" aria-hidden="true">{{ o.group }}</div>
+              <div
+                class="ruby-option-group"
+                aria-hidden="true"
+                >{{ o.group }}</div
+              >
             }
             <div
               class="ruby-option"
               ngpSelectOption
               [ngpSelectOptionValue]="o.value"
               [attr.aria-label]="o.group ? o.group + ', ' + o.label : null"
-              [ngpSelectOptionDisabled]="!!o.disabled">
+              [ngpSelectOptionDisabled]="!!o.disabled"
+            >
               <ruby-option-content
                 [row]="loading() ? undefined : optionTemplate()"
                 [option]="o"
                 [selected]="isSelected(o.value)"
-                [query]="query()" />
+                [query]="query()"
+              />
             </div>
           } @empty {
             <ruby-option-empty />
@@ -209,9 +245,13 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   protected readonly selected = computed(() => {
     const value = this.state.value();
     const same = this.state.compareWith();
-    return value === undefined || value === null ? null : (this.options().find((o) => same(o.value, value)) ?? null);
+    return value === undefined || value === null
+      ? null
+      : (this.options().find((o) => same(o.value, value)) ?? null);
   });
-  protected readonly rows = computed(() => optionRows(this.options(), this.search() ? this.query() : '', this.loading()));
+  protected readonly rows = computed(() =>
+    optionRows(this.options(), this.search() ? this.query() : '', this.loading()),
+  );
 
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);
 
@@ -249,7 +289,10 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   }
 
   protected override focusLeft(event: FocusEvent): void {
-    if (this.state.dropdown()?.elementRef.nativeElement.contains(relatedNode(event.relatedTarget)) === true) {
+    if (
+      this.state.dropdown()?.elementRef.nativeElement.contains(relatedNode(event.relatedTarget)) ===
+      true
+    ) {
       return;
     }
     super.focusLeft(event);
@@ -286,7 +329,9 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
       return;
     }
     if (this.state.open()) {
-      this.state.activeDescendantManager.activateByIndex(this.rows().indexOf(match), { origin: 'keyboard' });
+      this.state.activeDescendantManager.activateByIndex(this.rows().indexOf(match), {
+        origin: 'keyboard',
+      });
     } else {
       this.state.setValue(match.value);
     }

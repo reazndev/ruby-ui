@@ -32,10 +32,19 @@ import { RubyShapeClip } from '../layout/shape-clip';
         class="ruby-hero-stage"
         rubyShape
         rubyLayer="-1"
-        aria-hidden="true">
-        <div class="ruby-hero-art" rubyShapeClip><ng-content select="[rubyHeroArt]" /></div>
+        aria-hidden="true"
+      >
+        <div
+          class="ruby-hero-art"
+          rubyShapeClip
+          ><ng-content select="[rubyHeroArt]"
+        /></div>
       </div>
-      <div class="ruby-hero-copy" rubyStagger [rubyStaggerStep]="80">
+      <div
+        class="ruby-hero-copy"
+        rubyStagger
+        [rubyStaggerStep]="80"
+      >
         <ng-content select="[rubyHeroEyebrow]" />
         <ng-content select="[rubyHeroTitle]" />
         <ng-content select="[rubyHeroLede]" />

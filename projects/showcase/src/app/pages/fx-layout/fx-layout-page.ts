@@ -10,7 +10,10 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
   imports: [FX_IMPORTS, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Layout transition" lede="Elements glide to their new place and size.">
+    <sc-page
+      title="Layout transition"
+      lede="Elements glide to their new place and size."
+    >
       <sc-section title="Reorder">
         <div class="demo">
           <div class="actions">
@@ -18,7 +21,9 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
               rubyButton
               variant="secondary"
               [icon]="rubyShuffle"
-              (click)="shuffle()">Shuffle</button>
+              (click)="shuffle()"
+              >Shuffle</button
+            >
           </div>
           <div class="chips">
             @for (chip of chips(); track chip) {
@@ -26,7 +31,9 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
                 class="chip"
                 rubyShape
                 rubyLayer="-1"
-                rubyLayout>{{ chip }}</span>
+                rubyLayout
+                >{{ chip }}</span
+              >
             }
           </div>
         </div>
@@ -40,14 +47,20 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
                 rubyButton
                 variant="secondary"
                 [icon]="rubyBell"
-                (click)="open.set(!open())">Expand</button>
+                (click)="open.set(!open())"
+                >Expand</button
+              >
             </div>
-            <div class="dock" [class.open]="open()">
+            <div
+              class="dock"
+              [class.open]="open()"
+            >
               <div
                 class="note"
                 rubyShape
                 rubyLayer="-1"
-                rubyLayout>
+                rubyLayout
+              >
                 <ruby-icon [icon]="rubyBell" />
                 @if (open()) {
                   <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>
@@ -64,12 +77,38 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
   styleUrls: ['../fx-shared/fx.scss'],
   styles: [
     `
-      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-      .demo { display: flex; flex-direction: column; gap: 20px; width: 100%; }
-      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-      .chip { padding: 5px 12px; border-radius: var(--r); font-size: 13px; color: var(--fg-2); }
-      .dock { display: flex; justify-content: flex-end; min-height: 64px; align-items: flex-start; }
-      .dock.open { justify-content: flex-start; }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .demo {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        padding: 5px 12px;
+        border-radius: var(--r);
+        font-size: 13px;
+        color: var(--fg-2);
+      }
+      .dock {
+        display: flex;
+        justify-content: flex-end;
+        min-height: 64px;
+        align-items: flex-start;
+      }
+      .dock.open {
+        justify-content: flex-start;
+      }
       .note {
         box-sizing: border-box;
         display: flex;
@@ -79,9 +118,21 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
         border-radius: var(--r-card);
         font-size: 14px;
       }
-      .dock.open .note { max-width: 100%; padding: 14px 16px; }
-      .note ruby-icon { flex: none; color: var(--accent-fg); font-size: 16px; }
-      .note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dock.open .note {
+        max-width: 100%;
+        padding: 14px 16px;
+      }
+      .note ruby-icon {
+        flex: none;
+        color: var(--accent-fg);
+        font-size: 16px;
+      }
+      .note span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
     `,
   ],
 })

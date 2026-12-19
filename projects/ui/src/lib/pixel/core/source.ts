@@ -6,7 +6,9 @@ export type PixelSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElemen
 
 /** The media element an effect reads: the first img/video/canvas child of the host. */
 export const findSource = (host: HTMLElement): PixelSource | null =>
-  host.querySelector<PixelSource>(':scope > img, :scope > video, :scope > canvas:not(.ruby-pixel-canvas)');
+  host.querySelector<PixelSource>(
+    ':scope > img, :scope > video, :scope > canvas:not(.ruby-pixel-canvas)',
+  );
 
 export function sourceSize(src: PixelSource): readonly [number, number] {
   if (src instanceof HTMLImageElement) {
@@ -18,7 +20,8 @@ export function sourceSize(src: PixelSource): readonly [number, number] {
   return [src.width, src.height];
 }
 
-export const sourceReady = (src: PixelSource): boolean => (src instanceof HTMLVideoElement ? src.readyState >= 2 : sourceSize(src)[0] > 0);
+export const sourceReady = (src: PixelSource): boolean =>
+  src instanceof HTMLVideoElement ? src.readyState >= 2 : sourceSize(src)[0] > 0;
 
 // A blocked frame stays unreadable until the browser loads new media into this element.
 const blocked = new WeakSet<PixelSource>();
@@ -29,7 +32,9 @@ export function blockSource(src: PixelSource): void {
 
 export const sourceFailed = (src: PixelSource): boolean =>
   blocked.has(src) ||
-  (src instanceof HTMLImageElement ? src.complete && src.naturalWidth === 0 : src instanceof HTMLVideoElement && src.error !== null);
+  (src instanceof HTMLImageElement
+    ? src.complete && src.naturalWidth === 0
+    : src instanceof HTMLVideoElement && src.error !== null);
 
 /**
  * A canvas that draws a still frame sets this attribute, so effects reading it stop polling, and
@@ -46,10 +51,13 @@ export const PIXEL_PUSH_ATTR = 'data-ruby-push';
 
 /** True when the source changes by itself: a playing video or a canvas that is not still. */
 export const sourceLive = (src: PixelSource): boolean =>
-  src instanceof HTMLVideoElement ? !src.paused && !src.ended : src instanceof HTMLCanvasElement && !src.hasAttribute(PIXEL_STILL_ATTR);
+  src instanceof HTMLVideoElement
+    ? !src.paused && !src.ended
+    : src instanceof HTMLCanvasElement && !src.hasAttribute(PIXEL_STILL_ATTR);
 
 /** True when an effect has to copy the source on every frame to keep up: it is live and does not push its frames. */
-export const sourcePolled = (src: PixelSource): boolean => sourceLive(src) && !src.hasAttribute(PIXEL_PUSH_ATTR);
+export const sourcePolled = (src: PixelSource): boolean =>
+  sourceLive(src) && !src.hasAttribute(PIXEL_PUSH_ATTR);
 
 function sourceEvents(src: PixelSource): string[] {
   if (src instanceof HTMLVideoElement) {
@@ -72,7 +80,12 @@ export function onSourceChange(src: PixelSource, fn: () => void): () => void {
 }
 
 /** The part of a `sw`×`sh` source that `object-fit: cover` shows in a `dw`×`dh` box. */
-export function coverCrop(sw: number, sh: number, dw: number, dh: number): readonly [number, number, number, number] {
+export function coverCrop(
+  sw: number,
+  sh: number,
+  dw: number,
+  dh: number,
+): readonly [number, number, number, number] {
   const scale = Math.max(dw / sw, dh / sh);
   const w = dw / scale;
   const h = dh / scale;
@@ -85,7 +98,13 @@ export class Sampler {
   private readonly ctx = this.canvas.getContext('2d', { willReadFrequently: true })!;
 
   /** RGBA bytes of the source covered into `cols`×`rows`, cropped like a `boxW`×`boxH` cover box. */
-  sample(src: PixelSource, cols: number, rows: number, boxW = cols, boxH = rows): Uint8ClampedArray {
+  sample(
+    src: PixelSource,
+    cols: number,
+    rows: number,
+    boxW = cols,
+    boxH = rows,
+  ): Uint8ClampedArray {
     if (this.canvas.width !== cols || this.canvas.height !== rows) {
       this.canvas.width = cols;
       this.canvas.height = rows;

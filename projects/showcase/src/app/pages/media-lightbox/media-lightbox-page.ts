@@ -7,16 +7,27 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/med
   imports: [MEDIA_IMPORTS, RubyImage, RubyLightbox, RubyLightboxGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Lightbox" lede="Opens from the thumbnail and closes back into it. Swipe sideways to page, swipe down or press Escape to close.">
+    <sc-page
+      title="Lightbox"
+      lede="Opens from the thumbnail and closes back into it. Swipe sideways to page, swipe down or press Escape to close."
+    >
       <sc-section title="Gallery">
-        <div class="grid" rubyLightboxGroup>
+        <div
+          class="grid"
+          rubyLightboxGroup
+        >
           @for (c of covers; track c.src) {
-            <button class="thumb" rubyLightbox [attr.aria-label]="'Open ' + c.alt">
+            <button
+              class="thumb"
+              rubyLightbox
+              [attr.aria-label]="'Open ' + c.alt"
+            >
               <ruby-image
                 [src]="c.src"
                 [alt]="c.alt"
                 ratio="4/5"
-                [lazy]="false" />
+                [lazy]="false"
+              />
             </button>
           }
         </div>
@@ -24,12 +35,17 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/med
 
       <sc-section title="One photo">
         <ng-container *rubyLazy>
-          <button class="thumb demo" [rubyLightbox]="scenes[0].src" [attr.aria-label]="'Open ' + scenes[0].alt">
+          <button
+            class="thumb demo"
+            [rubyLightbox]="scenes[0].src"
+            [attr.aria-label]="'Open ' + scenes[0].alt"
+          >
             <ruby-image
               [src]="scenes[0].src"
               [alt]="scenes[0].alt"
               ratio="3/2"
-              [lazy]="false" />
+              [lazy]="false"
+            />
           </button>
         </ng-container>
       </sc-section>
@@ -47,8 +63,17 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/med
         cursor: zoom-in;
         outline: none;
       }
-      .thumb:focus-visible ruby-image ::ng-deep [data-shape] { --s-focus: 1; }
-      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 300px; --r-card: 14px; }
+      .thumb:focus-visible ruby-image ::ng-deep [data-shape] {
+        --s-focus: 1;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+        max-width: 300px;
+        --r-card: 14px;
+      }
     `,
   ],
 })

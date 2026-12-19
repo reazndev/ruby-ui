@@ -28,25 +28,51 @@ interface Tool {
 
 @Component({
   selector: 'sc-ovl-tooltip-page',
-  imports: [SC_KIT, RubyIconButton, RubyShape, RubyLayer, RubyTooltipTrigger, RubySelect, RubySwitch],
+  imports: [
+    SC_KIT,
+    RubyIconButton,
+    RubyShape,
+    RubyLayer,
+    RubyTooltipTrigger,
+    RubySelect,
+    RubySwitch,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Tooltip" lede="Inverted labels with a key hint. Moving between triggers is instant and the tooltip glides.">
+    <sc-page
+      title="Tooltip"
+      lede="Inverted labels with a key hint. Moving between triggers is instant and the tooltip glides."
+    >
       <sc-versions>
-        <sc-version name="Label" label="rubyTooltip, default">
-          <div class="tray" rubyShape rubyLayer="-1">
+        <sc-version
+          name="Label"
+          label="rubyTooltip, default"
+        >
+          <div
+            class="tray"
+            rubyShape
+            rubyLayer="-1"
+          >
             @for (t of mail; track t.label) {
               <button
                 rubyIconButton
                 [icon]="t.icon"
                 [aria-label]="t.label"
                 [rubyTooltip]="t.label"
-                [rubyTooltipKbd]="t.kbd"></button>
+                [rubyTooltipKbd]="t.kbd"
+              ></button>
             }
           </div>
         </sc-version>
-        <sc-version name="Rich" label="+ rubyTooltipDescription">
-          <div class="tray" rubyShape rubyLayer="-1">
+        <sc-version
+          name="Rich"
+          label="+ rubyTooltipDescription"
+        >
+          <div
+            class="tray"
+            rubyShape
+            rubyLayer="-1"
+          >
             @for (t of rich; track t.label) {
               <button
                 rubyIconButton
@@ -63,7 +89,11 @@ interface Tool {
 
       <sc-section title="Placements and a disabled trigger">
         <ng-container *rubyLazy>
-          <div class="tray" rubyShape rubyLayer="-1">
+          <div
+            class="tray"
+            rubyShape
+            rubyLayer="-1"
+          >
             @for (t of format; track t.label; let i = $index) {
               <button
                 rubyIconButton
@@ -81,7 +111,11 @@ interface Tool {
 
       <sc-section title="Long text">
         <ng-container *rubyLazy>
-          <div class="tray" rubyShape rubyLayer="-1">
+          <div
+            class="tray"
+            rubyShape
+            rubyLayer="-1"
+          >
             <button
               rubyIconButton
               [icon]="send"
@@ -94,27 +128,51 @@ interface Tool {
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), kbd: kbd(), description: description(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Placement <ruby-select
-            [options]="placementOptions"
-            [value]="placement()"
-            (valueChange)="placement.set($event ?? 'top')"
-            aria-label="Placement" /></label>
-          <label class="ctrl">Key hint <ruby-select
-            [options]="kbdOptions"
-            [value]="kbd()"
-            (valueChange)="kbd.set($event ?? 'f')"
-            aria-label="Key hint" /></label>
-          <label class="ctrl">Description <ruby-select
-            [options]="descriptionOptions"
-            [value]="description()"
-            (valueChange)="description.set($event ?? '')"
-            aria-label="Description" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{
+          placement: placement(),
+          kbd: kbd(),
+          description: description(),
+          disabled: disabled(),
+        }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Placement
+            <ruby-select
+              [options]="placementOptions"
+              [value]="placement()"
+              (valueChange)="placement.set($event ?? 'top')"
+              aria-label="Placement"
+          /></label>
+          <label class="ctrl"
+            >Key hint
+            <ruby-select
+              [options]="kbdOptions"
+              [value]="kbd()"
+              (valueChange)="kbd.set($event ?? 'f')"
+              aria-label="Key hint"
+          /></label>
+          <label class="ctrl"
+            >Description
+            <ruby-select
+              [options]="descriptionOptions"
+              [value]="description()"
+              (valueChange)="description.set($event ?? '')"
+              aria-label="Description"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
-          <div class="tray" rubyShape rubyLayer="-1">
+          <div
+            class="tray"
+            rubyShape
+            rubyLayer="-1"
+          >
             <button
               rubyIconButton
               [icon]="send"
@@ -132,7 +190,12 @@ interface Tool {
   `,
   styles: `
     ${OVL_STYLES}
-    .tray { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; }
+    .tray {
+      display: inline-flex;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+    }
   `,
 })
 export class OvlTooltipPage {
@@ -161,9 +224,24 @@ export class OvlTooltipPage {
   ];
   protected readonly rich: Tool[] = [
     { icon: rubySend, label: 'Forward', kbd: 'f' },
-    { icon: rubyArchive, label: 'Archive', kbd: 'e', description: 'Moves the thread out of the inbox. Replies bring it back.' },
-    { icon: rubyClock, label: 'Snooze', kbd: 'h', description: 'Hides the thread until the time you pick.' },
-    { icon: rubyTrash2, label: 'Delete', kbd: '#', description: 'Moves the thread to the bin for 30 days.' },
+    {
+      icon: rubyArchive,
+      label: 'Archive',
+      kbd: 'e',
+      description: 'Moves the thread out of the inbox. Replies bring it back.',
+    },
+    {
+      icon: rubyClock,
+      label: 'Snooze',
+      kbd: 'h',
+      description: 'Hides the thread until the time you pick.',
+    },
+    {
+      icon: rubyTrash2,
+      label: 'Delete',
+      kbd: '#',
+      description: 'Moves the thread to the bin for 30 days.',
+    },
   ];
   protected readonly format: Tool[] = [
     { icon: rubyBold, label: 'Bold', kbd: 'mod+b' },

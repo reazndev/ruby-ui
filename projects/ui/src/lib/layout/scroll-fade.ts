@@ -1,8 +1,18 @@
-import { afterEveryRender, afterNextRender, booleanAttribute, computed, DestroyRef, Directive, ElementRef, inject, input, signal } from '@angular/core';
+import {
+  afterEveryRender,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 
 import { fadeGradient, scrollMetrics } from './scroll-metrics';
 import { rubySizes } from '../foundations/layout/sizes';
-
 
 function watchInput(el: HTMLInputElement, readFades: () => () => void): void {
   // Values set by forms or bindings, and a revealed password's wider letters, move the cut edge
@@ -12,8 +22,12 @@ function watchInput(el: HTMLInputElement, readFades: () => () => void): void {
   let seen: string | null = null;
   afterEveryRender(() => {
     const value = `${el.type}\u0000${el.value}`;
-    if (value === seen) {return;}
-    if (seen !== null) {rubySizes.afterLayout(readFades);}
+    if (value === seen) {
+      return;
+    }
+    if (seen !== null) {
+      rubySizes.afterLayout(readFades);
+    }
     seen = value;
   });
 }
@@ -41,7 +55,10 @@ function watchInput(el: HTMLInputElement, readFades: () => () => void): void {
   },
 })
 export class RubyScrollFade {
-  readonly axis = input<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'rubyScrollFade', transform: (v) => v === '' ? 'x' : v });
+  readonly axis = input<'x' | 'y', 'x' | 'y' | ''>('x', {
+    alias: 'rubyScrollFade',
+    transform: (v) => (v === '' ? 'x' : v),
+  });
   /** Off: measure only, no mask (a scroll area with `edge="none"`). */
   readonly masked = input(true, { alias: 'rubyScrollFadeMask', transform: booleanAttribute });
 
@@ -57,13 +74,25 @@ export class RubyScrollFade {
    * `--fade-gutter`) so the scrollbar never fades with the content. Overlay scrollbars take no room.
    */
   protected readonly mask = computed(() => {
-    if (!this.masked()) {return null;}
+    if (!this.masked()) {
+      return null;
+    }
     const x = this.axis() === 'x';
     const gutter = 'var(--fade-gutter, 0px)';
     const fade = fadeGradient(x);
-    if (x) {return { image: `${fade}, linear-gradient(#000 0 0)`, size: `100% calc(100% - ${gutter}), 100% ${gutter}`, position: 'left top, left bottom' };}
+    if (x) {
+      return {
+        image: `${fade}, linear-gradient(#000 0 0)`,
+        size: `100% calc(100% - ${gutter}), 100% ${gutter}`,
+        position: 'left top, left bottom',
+      };
+    }
     const [content, bar] = this.gutterLeft() ? ['right', 'left'] : ['left', 'right'];
-    return { image: `${fade}, linear-gradient(#000 0 0)`, size: `calc(100% - ${gutter}) 100%, ${gutter} 100%`, position: `${content} top, ${bar} top` };
+    return {
+      image: `${fade}, linear-gradient(#000 0 0)`,
+      size: `calc(100% - ${gutter}) 100%, ${gutter} 100%`,
+      position: `${content} top, ${bar} top`,
+    };
   });
 
   constructor() {
@@ -77,7 +106,9 @@ export class RubyScrollFade {
       const { start, end } = scrollMetrics(el, x);
       return () => {
         const key = `${start} ${end}`;
-        if (key === last) {return;}
+        if (key === last) {
+          return;
+        }
         last = key;
         el.style.setProperty('--fade-start', `${start}px`);
         el.style.setProperty('--fade-end', `${end}px`);
@@ -94,15 +125,24 @@ export class RubyScrollFade {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
-    if (el instanceof HTMLInputElement) {watchInput(el, readFades);}
+    if (el instanceof HTMLInputElement) {
+      watchInput(el, readFades);
+    }
     // Measured on resize only: reading styles on every scroll would cost a layout per frame.
     let gutterSeen = -1;
     /** Reads the host's scrollbar gutter and fades; the returned call writes them. */
     const measure = () => {
       const cs = getComputedStyle(el);
-      const gutter = this.axis() === 'x'
-        ? el.offsetHeight - el.clientHeight - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth)
-        : el.offsetWidth - el.clientWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+      const gutter =
+        this.axis() === 'x'
+          ? el.offsetHeight -
+            el.clientHeight -
+            parseFloat(cs.borderTopWidth) -
+            parseFloat(cs.borderBottomWidth)
+          : el.offsetWidth -
+            el.clientWidth -
+            parseFloat(cs.borderLeftWidth) -
+            parseFloat(cs.borderRightWidth);
       const px = Math.max(0, Math.round(gutter));
       const rtl = cs.direction === 'rtl';
       const writeFades = readFades();
@@ -120,7 +160,9 @@ export class RubyScrollFade {
       const observed = new Set<Element>();
       const observe = () => {
         for (const target of [el, ...el.children]) {
-          if (observed.has(target)) {continue;}
+          if (observed.has(target)) {
+            continue;
+          }
           observed.add(target);
           rubySizes.observe(target, measure);
         }
@@ -136,12 +178,16 @@ export class RubyScrollFade {
       });
       mutations.observe(el, { childList: true });
       el.addEventListener('scroll', update, { passive: true });
-      for (const type of ['input', 'focus', 'blur']) {el.addEventListener(type, later);}
+      for (const type of ['input', 'focus', 'blur']) {
+        el.addEventListener(type, later);
+      }
       destroyRef.onDestroy(() => {
         observed.forEach(forget);
         mutations.disconnect();
         el.removeEventListener('scroll', update);
-        for (const type of ['input', 'focus', 'blur']) {el.removeEventListener(type, later);}
+        for (const type of ['input', 'focus', 'blur']) {
+          el.removeEventListener(type, later);
+        }
         cancelAnimationFrame(frame);
         rubySizes.cancel(readFades);
       });

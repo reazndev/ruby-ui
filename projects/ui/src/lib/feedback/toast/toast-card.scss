@@ -27,7 +27,10 @@
   height: var(--ruby-toast-h, var(--ruby-toast-h, auto));
   box-sizing: border-box;
   padding: var(--toast-pad) 8px var(--toast-pad) 18px;
-  border-radius: var(--ruby-toast-card-radius, calc(min(var(--r), var(--h-sm) / 2) + var(--action-inset)));
+  border-radius: var(
+    --ruby-toast-card-radius,
+    calc(min(var(--r), var(--h-sm) / 2) + var(--action-inset))
+  );
   // Tucking behind the front toast and fanning out change the height with the stack's spring, so
   // the outline grows with the move instead of jumping. Browsers without size interpolation snap.
   interpolate-size: allow-keywords;
@@ -41,8 +44,12 @@
   color: var(--st-fg);
   transition: color var(--t-morph) var(--ease-out);
 }
-:host([data-status='neutral']) .glyph { color: var(--fg-3); }
-:host([data-status='loading']) .glyph { color: var(--fg-2); }
+:host([data-status='neutral']) .glyph {
+  color: var(--fg-3);
+}
+:host([data-status='loading']) .glyph {
+  color: var(--fg-2);
+}
 
 .detail {
   display: block;
@@ -65,28 +72,43 @@
 .glyph,
 .text {
   opacity: var(--ruby-toast-content, 1);
-  transition: opacity var(--t-hover) var(--ease-out), color var(--t-morph) var(--ease-out);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    color var(--t-morph) var(--ease-out);
 }
-.action { flex: none; opacity: var(--ruby-toast-content, 1); }
+.action {
+  flex: none;
+  opacity: var(--ruby-toast-content, 1);
+}
 .action,
-button.close.ruby-btn { margin-top: calc((var(--row) - var(--h)) / 2); }
+button.close.ruby-btn {
+  margin-top: calc((var(--row) - var(--h)) / 2);
+}
 
 // The dismiss button keeps its place at the end, so nothing moves when it shows on hover or focus.
 button.close.ruby-btn {
   flex: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--t-hover) var(--ease-out), interactions.$push-transition;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
 }
 @mixin close-shown {
   opacity: var(--ruby-toast-content, 1);
   pointer-events: auto;
 }
-button.close.ruby-btn:focus-visible { @include close-shown; }
+button.close.ruby-btn:focus-visible {
+  @include close-shown;
+}
 @include interactions.hover {
-  :host(:hover) button.close.ruby-btn { @include close-shown; }
+  :host(:hover) button.close.ruby-btn {
+    @include close-shown;
+  }
 }
 // Touch has no hover to reveal it, so the button stays in view.
 @media (pointer: coarse) {
-  button.close.ruby-btn { @include close-shown; }
+  button.close.ruby-btn {
+    @include close-shown;
+  }
 }

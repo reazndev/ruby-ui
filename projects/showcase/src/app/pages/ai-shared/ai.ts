@@ -27,7 +27,7 @@ export const DEMO_THOUGHTS =
 function chunks(text: string): string[] {
   const tokens = text.match(/\s*[^\s]{1,5}|\s+/g) ?? [];
   const out: string[] = [];
-  for (let i = 0; i < tokens.length; ) {
+  for (let i = 0; i < tokens.length;) {
     const n = 1 + Math.floor(Math.random() * 3);
     out.push(tokens.slice(i, i + n).join(''));
     i += n;
@@ -52,12 +52,17 @@ export function fakeStream(text: string, onText: (soFar: string) => void, pace =
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) {finish(); return;}
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
     let gap = 0;
-    if (r >= 0.12) {gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;}
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);

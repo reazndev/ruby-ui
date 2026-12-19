@@ -14,12 +14,16 @@ const words = {
 };
 const narrow = new Map();
 for (const [key, source] of Object.entries(pkg.exports)) {
-  if (!source.startsWith('./src/components/') || key.startsWith('./icons/')) {continue;}
+  if (!source.startsWith('./src/components/') || key.startsWith('./icons/')) {
+    continue;
+  }
   const code = readFileSync(resolve('projects/ui', source), 'utf8');
   for (const entry of code.matchAll(/export \{([^}]+)\}/g)) {
     for (const raw of entry[1].split(',')) {
       const name = raw.trim().split(/\s+/).at(-1);
-      if (!narrow.has(name)) {narrow.set(name, []);}
+      if (!narrow.has(name)) {
+        narrow.set(name, []);
+      }
       narrow.get(name).push(pkg.name + key.slice(1));
     }
   }
@@ -53,9 +57,13 @@ export async function generateCatalog(references, pages) {
           imports: [owner.get(name), ...(narrow.get(name) ?? [])],
         };
       });
-    if (!page || !symbols.length || !example) {unmatched.push(id);}
+    if (!page || !symbols.length || !example) {
+      unmatched.push(id);
+    }
     const path = 'components/' + file;
-    if (!existsSync('projects/showcase/public/' + path)) {throw Error('Missing guide ' + path);}
+    if (!existsSync('projects/showcase/public/' + path)) {
+      throw Error('Missing guide ' + path);
+    }
     return {
       id,
       name: meta.name,
@@ -78,5 +86,11 @@ export async function generateCatalog(references, pages) {
     };
   });
   await publishLocal(process.cwd(), components, unmatched);
-  console.log('Cataloged', components.length, 'guides with', unmatched.length, 'unmatched entries.');
+  console.log(
+    'Cataloged',
+    components.length,
+    'guides with',
+    unmatched.length,
+    'unmatched entries.',
+  );
 }

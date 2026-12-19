@@ -1,6 +1,11 @@
 import { actions, extract, weighted } from '@antithesishq/bombadil/browser';
 import { clicks, inputs, scroll, waitOnce } from '@antithesishq/bombadil/browser/defaults/actions';
-import { noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections } from '@antithesishq/bombadil/browser/defaults/properties';
+import {
+  noConsoleErrors,
+  noHttpErrorCodes,
+  noUncaughtExceptions,
+  noUnhandledPromiseRejections,
+} from '@antithesishq/bombadil/browser/defaults/properties';
 
 export { noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections };
 
@@ -16,7 +21,9 @@ const targets = extract(({ document, window }) => {
   )
     .filter(
       (el) =>
-        section === '' || !el.matches('.preview, .stage') || el.closest('sc-section')?.id === section,
+        section === '' ||
+        !el.matches('.preview, .stage') ||
+        el.closest('sc-section')?.id === section,
     )
     .map((el) => {
       const { left, top, right, bottom } = el.getBoundingClientRect();
@@ -37,16 +44,22 @@ const demoStates = extract(({ document, window }) => {
     (section === '' ||
       !focused.matches('.preview, .stage') ||
       focused.closest('sc-section')?.id === section)
-  )
-    {states.push('focus');}
-  if (document.querySelector('ruby-dialog, ruby-drawer, [role="menu"], [role="listbox"]'))
-    {states.push('open');}
-  if (document.querySelector('[role="option"][aria-selected="true"]')) {states.push('selection');}
+  ) {
+    states.push('focus');
+  }
+  if (document.querySelector('ruby-dialog, ruby-drawer, [role="menu"], [role="listbox"]')) {
+    states.push('open');
+  }
+  if (document.querySelector('[role="option"][aria-selected="true"]')) {
+    states.push('selection');
+  }
   return states;
 });
 
 const demos = clicks.filter((action) => {
-  if (typeof action === 'string' || !('Click' in action)) {return false;}
+  if (typeof action === 'string' || !('Click' in action)) {
+    return false;
+  }
   const {
     point: { x, y },
     fingerprint,
@@ -56,8 +69,9 @@ const demos = clicks.filter((action) => {
     (fingerprint.href ?? '') !== '' ||
     typeof x !== 'number' ||
     typeof y !== 'number'
-  )
-    {return false;}
+  ) {
+    return false;
+  }
   return targets.current.some(
     (box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
   );

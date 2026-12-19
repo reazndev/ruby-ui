@@ -25,7 +25,13 @@ import {
 } from 'ng-primitives/combobox';
 
 import { type RubyPickOption } from './option';
-import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, type RubyOptionLook, RubyOptionTemplate } from './option-list';
+import {
+  RubyOptionContent,
+  RubyOptionEmpty,
+  RubyOptionList,
+  type RubyOptionLook,
+  RubyOptionTemplate,
+} from './option-list';
 import { RubyPickFloat, type RubyPickPlacement } from './pick-float';
 import { RubyFormControl } from '../choice/form-control';
 import { foldChip, RubyChip } from '../display/chip';
@@ -57,7 +63,9 @@ export function optionValue<T>(value: T | symbol): T {
 export abstract class RubyComboField<V> extends RubyFormControl<V> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   protected readonly optionTemplate = contentChild(RubyOptionTemplate);
-  protected readonly fieldEl = viewChild.required<unknown, ElementRef<HTMLElement>>('field', { read: ElementRef });
+  protected readonly fieldEl = viewChild.required<unknown, ElementRef<HTMLElement>>('field', {
+    read: ElementRef,
+  });
   protected readonly query = signal('');
 
   /** Above or below the field (see RubyPickPlacement). */
@@ -80,7 +88,9 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
   protected readonly empty: T[] = [];
   protected readonly motion = inject(RubyMotion);
   private readonly chips = viewChildren(RubyChip);
-  private readonly track = viewChild.required<unknown, ElementRef<HTMLElement>>('track', { read: ElementRef });
+  private readonly track = viewChild.required<unknown, ElementRef<HTMLElement>>('track', {
+    read: ElementRef,
+  });
 
   constructor() {
     super();
@@ -127,7 +137,10 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
       event.animationComplete();
       return;
     }
-    foldChip(chip, this.motion.ms(RUBY_DURATION.move)).finished.then(event.animationComplete, event.animationComplete);
+    foldChip(chip, this.motion.ms(RUBY_DURATION.move)).finished.then(
+      event.animationComplete,
+      event.animationComplete,
+    );
   }
 
   protected same(a: T, b: T): boolean {
@@ -158,7 +171,13 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
 /** Keep the options inside the combobox portal so ng-primitives owns focus and selection. */
 @Component({
   selector: 'div[rubyComboPanel]',
-  imports: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, NgpComboboxOption, RubyAutoSkeleton],
+  imports: [
+    RubyOptionList,
+    RubyOptionContent,
+    RubyOptionEmpty,
+    NgpComboboxOption,
+    RubyAutoSkeleton,
+  ],
   hostDirectives: [
     { directive: RubyShape, inputs: ['rubyShape'] },
     { directive: RubyLayer, inputs: ['rubyLayer'] },
@@ -171,12 +190,18 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
       [look]="look()"
       [multiple]="multiple()"
       [active]="combo().activeDescendantManager.id()"
-      (activate)="combo().activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
+      (activate)="
+        combo().activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })
+      "
     >
       <!-- Ranking can move a row without changing its identity. Keep keyboard order in sync. -->
       @for (o of rows(); track o.value) {
         @if (o.group && o.group !== rows()[$index - 1]?.group) {
-          <div class="ruby-option-group" aria-hidden="true">{{ o.group }}</div>
+          <div
+            class="ruby-option-group"
+            aria-hidden="true"
+            >{{ o.group }}</div
+          >
         }
         <div
           class="ruby-option"
@@ -184,12 +209,14 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
           [ngpComboboxOptionIndex]="$index"
           [ngpComboboxOptionValue]="comboValue(o.value)"
           [attr.aria-label]="o.group ? o.group + ', ' + o.label : null"
-          [ngpComboboxOptionDisabled]="!!o.disabled">
+          [ngpComboboxOptionDisabled]="!!o.disabled"
+        >
           <ruby-option-content
             [row]="loading() ? undefined : row()"
             [option]="o"
             [selected]="selected(o.value)"
-            [query]="query()" />
+            [query]="query()"
+          />
         </div>
       } @empty {
         <ruby-option-empty [text]="emptyText()" />
@@ -210,7 +237,12 @@ export class RubyComboPanel<T> {
   readonly look = input<RubyOptionLook>('pill');
 
   protected selected(value: T): boolean {
-    return !this.loading() && this.selection().some((v) => v !== undefined && this.combo().compareWith()(comboValue(v), comboValue(value)));
+    return (
+      !this.loading() &&
+      this.selection().some(
+        (v) => v !== undefined && this.combo().compareWith()(comboValue(v), comboValue(value)),
+      )
+    );
   }
 }
 
@@ -224,4 +256,9 @@ export const RUBY_COMBO_INPUT_IMPORTS = [
   RubyComboPanel,
 ] as const;
 
-export const RUBY_COMBO_IMPORTS = [RUBY_COMBO_INPUT_IMPORTS, RubyIcon, NgpComboboxButton, RubyInteractive] as const;
+export const RUBY_COMBO_IMPORTS = [
+  RUBY_COMBO_INPUT_IMPORTS,
+  RubyIcon,
+  NgpComboboxButton,
+  RubyInteractive,
+] as const;

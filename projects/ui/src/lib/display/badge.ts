@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input, numberAttribute, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  numberAttribute,
+  ViewEncapsulation,
+} from '@angular/core';
 
 import { RubySlidingNumber } from '../effects/sliding-number';
 
@@ -28,7 +35,10 @@ export const RUBY_TONE_STYLES = `
   template: `
     @if (count() !== undefined) {
       <span class="ruby-badge-count">
-        <ruby-sliding-number centered [value]="shown()" />
+        <ruby-sliding-number
+          centered
+          [value]="shown()"
+        />
         @if (over()) {
           <span>+</span>
         }
@@ -56,7 +66,10 @@ export const RUBY_TONE_STYLES = `
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
         vertical-align: middle;
-        background: linear-gradient(color-mix(in oklab, var(--t-solid), #fff calc(var(--grad) * 30%)), var(--t-solid));
+        background: linear-gradient(
+          color-mix(in oklab, var(--t-solid), #fff calc(var(--grad) * 30%)),
+          var(--t-solid)
+        );
         color: var(--t-on);
         box-shadow:
           inset 0 1px 0 rgb(255 255 255 / calc(0.3 * var(--hl))),
@@ -64,12 +77,21 @@ export const RUBY_TONE_STYLES = `
           0 0 0 0.5px color-mix(in oklab, var(--t-solid), #000 30%),
           0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
       }
-      .ruby-badge-count { display: inline-flex; align-items: center; }
-      .ruby-badge-count > span { text-box: trim-both cap alphabetic; }
+      .ruby-badge-count {
+        display: inline-flex;
+        align-items: center;
+      }
+      .ruby-badge-count > span {
+        text-box: trim-both cap alphabetic;
+      }
       /* Trim to cap height so the capitals sit centred in the pill whatever ascent and descent the
          loaded font reports. Without it a fallback font (Figtree blocked) sits 1.5px high. */
-      .ruby-badge-label { text-box: trim-both cap alphabetic; }
-      .ruby-badge-label:empty { display: none; }
+      .ruby-badge-label {
+        text-box: trim-both cap alphabetic;
+      }
+      .ruby-badge-label:empty {
+        display: none;
+      }
     `,
   ],
   encapsulation: ViewEncapsulation.None,
@@ -77,7 +99,8 @@ export const RUBY_TONE_STYLES = `
 })
 export class RubyBadge {
   readonly count = input<number | undefined, unknown>(undefined, {
-    transform: (v) => (v === undefined || v === null || v === '' ? undefined : numberAttribute(v, 0)),
+    transform: (v) =>
+      v === undefined || v === null || v === '' ? undefined : numberAttribute(v, 0),
   });
   readonly max = input(99, { transform: numberAttribute });
   readonly tone = input<RubyTone>('neutral');

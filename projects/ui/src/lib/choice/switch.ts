@@ -26,13 +26,22 @@ import { rubyCheck, rubyX } from '../icons/icons';
   host: { class: 'ruby-switch' },
   template: `
     <span class="label"><ng-content /></span>
-    <span class="track" rubyControlShape rubyLayer="-1">
+    <span
+      class="track"
+      rubyControlShape
+      rubyLayer="-1"
+    >
       <span
         class="knob"
         rubyControlShape
         rubyLayer="1"
-        rubyPaint="control">
-        <ruby-icon class="glyph" [icon]="checked() ? check : cross" morph="spring" />
+        rubyPaint="control"
+      >
+        <ruby-icon
+          class="glyph"
+          [icon]="checked() ? check : cross"
+          morph="spring"
+        />
       </span>
     </span>
   `,

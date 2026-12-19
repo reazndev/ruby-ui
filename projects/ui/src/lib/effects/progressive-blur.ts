@@ -24,7 +24,11 @@ const TOWARD: Record<RubyProgressiveBlurSide, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (layer of layers(); track $index) {
-      <span class="ruby-pblur-layer" [style.backdrop-filter]="layer.filter" [style.mask-image]="layer.mask"></span>
+      <span
+        class="ruby-pblur-layer"
+        [style.backdrop-filter]="layer.filter"
+        [style.mask-image]="layer.mask"
+      ></span>
     }
   `,
   host: {

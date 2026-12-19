@@ -13,7 +13,8 @@ export const SIDE_OPTIONS: Array<RubyPickOption<ScSide>> = [
 
 /** Pick lists slide out from under their field, so they open above or below it only. */
 export const PICK_SIDE_OPTIONS = SIDE_OPTIONS.filter(
-  (option): option is RubyPickOption<'top' | 'bottom'> => option.value === 'top' || option.value === 'bottom',
+  (option): option is RubyPickOption<'top' | 'bottom'> =>
+    option.value === 'top' || option.value === 'bottom',
 );
 
 export const ALIGN_OPTIONS: Array<RubyPickOption<ScAlign>> = [
@@ -23,6 +24,9 @@ export const ALIGN_OPTIONS: Array<RubyPickOption<ScAlign>> = [
 ];
 
 /** The placement string the components take: `bottom-start`, `top`, `right-end` and so on. */
-export function placementOf<S extends ScSide>(side: S, align: ScAlign): S | `${S}-start` | `${S}-end` {
+export function placementOf<S extends ScSide>(
+  side: S,
+  align: ScAlign,
+): S | `${S}-start` | `${S}-end` {
   return align === 'center' ? side : `${side}-${align}`;
 }

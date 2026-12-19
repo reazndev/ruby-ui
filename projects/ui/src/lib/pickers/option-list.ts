@@ -61,10 +61,17 @@ const PICKED = '.ruby-listbox-row[data-selected], :has(> .ruby-option-content[da
     '(pointerleave)': 'pointer.set(false)',
   },
   template: `
-    <ruby-scroll-area edge="fade" [focusable]="false">
+    <ruby-scroll-area
+      edge="fade"
+      [focusable]="false"
+    >
       <div class="ruby-option-track">
         @if (multiple()) {
-          <ruby-fuse [items]="option" [on]="picked" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
+          <ruby-fuse
+            [items]="option"
+            [on]="picked"
+            [paint]="look() === 'thumb' ? 'well' : 'tint'"
+          />
         }
         <span
           class="ruby-option-highlight"
@@ -133,7 +140,10 @@ export class RubyOptionList {
       read: () => {
         const engaged = !this.quiet() || this.pointer();
         const id = engaged ? (this.active() ?? this.rest()) : this.rest();
-        const el = id !== null && id !== '' ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+        const el =
+          id !== null && id !== ''
+            ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`)
+            : null;
         this.highlight.set(el);
         if (el && engaged) {
           this.clearFade(el);
@@ -212,17 +222,25 @@ export class RubyOptionTemplate {
   },
   template: `
     @if (row(); as custom) {
-      <ng-container [ngTemplateOutlet]="custom.template" [ngTemplateOutletContext]="{ $implicit: option(), selected: selected() }" />
+      <ng-container
+        [ngTemplateOutlet]="custom.template"
+        [ngTemplateOutletContext]="{ $implicit: option(), selected: selected() }"
+      />
     } @else {
-    @if (option().icon; as icon) {
-      <ruby-icon class="ruby-option-icon" [icon]="icon" />
-    }
-    <span class="ruby-option-label"
-      >@for (part of parts(); track $index) {<span [class.ruby-option-hit]="part.hit">{{ part.text }}</span>}</span
-    >
-    @if (option().hint; as hint) {
-      <span class="ruby-option-hint">{{ hint }}</span>
-    }
+      @if (option().icon; as icon) {
+        <ruby-icon
+          class="ruby-option-icon"
+          [icon]="icon"
+        />
+      }
+      <span class="ruby-option-label">
+        @for (part of parts(); track $index) {
+          <span [class.ruby-option-hit]="part.hit">{{ part.text }}</span>
+        }
+      </span>
+      @if (option().hint; as hint) {
+        <span class="ruby-option-hint">{{ hint }}</span>
+      }
     }
   `,
   styleUrl: './option-list.scss',

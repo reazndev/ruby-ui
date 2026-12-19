@@ -7,8 +7,12 @@
   display: block;
   border-radius: var(--ruby-video-player-radius, var(--r-card));
 
-  > .ruby-aspect-frame { border-radius: inherit; }
-  video { cursor: pointer; }
+  > .ruby-aspect-frame {
+    border-radius: inherit;
+  }
+  video {
+    cursor: pointer;
+  }
 }
 
 // The controls fade and sink a little while a playing video rests.
@@ -17,7 +21,9 @@
   translate: 0 6px;
   pointer-events: none;
 }
-.ruby-video[data-idle] video { cursor: none; }
+.ruby-video[data-idle] video {
+  cursor: none;
+}
 
 .ruby-video-pill {
   position: absolute;
@@ -43,7 +49,9 @@
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  > span { color: var(--fg-3); }
+  > span {
+    color: var(--fg-3);
+  }
 }
 
 // Scrubber: a −1 groove with a ruby fill; the thumb shows on hover, focus and drag.
@@ -62,7 +70,9 @@
   height: 4px;
   border-radius: var(--r);
   background: linear-gradient(var(--n1-top), var(--n1-bot));
-  box-shadow: inset 0 0 0 1px var(--n1-ring), inset 0 1px 1px var(--n1-inset);
+  box-shadow:
+    inset 0 0 0 1px var(--n1-ring),
+    inset 0 1px 1px var(--n1-inset);
 }
 .ruby-video-fill {
   position: absolute;
@@ -80,7 +90,9 @@
   translate: -50% -50%;
   border-radius: 50%;
   background: linear-gradient(var(--p1-top), var(--p1-bot));
-  box-shadow: 0 0 0 1px var(--p1-ring), 0 1px 2px var(--p1-shade);
+  box-shadow:
+    0 0 0 1px var(--p1-ring),
+    0 1px 2px var(--p1-shade);
   // Grows from half size while it fades in, so it appears without a pop.
   scale: 0.5;
   opacity: 0;
@@ -101,10 +113,14 @@
 }
 // The slider focuses the thumb from code on a click, which the browser counts as :focus-visible.
 .ruby-video-thumb:is([data-focus-visible], [data-keyed]) {
-  box-shadow: 0 0 0 1px var(--p1-ring), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--focus);
+  box-shadow:
+    0 0 0 1px var(--p1-ring),
+    0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--focus);
 }
 
 // Touch: the scrubber reaches 40px.
 @media (pointer: coarse) {
-  .ruby-video-scrub { height: interactions.$touch-size; }
+  .ruby-video-scrub {
+    height: interactions.$touch-size;
+  }
 }

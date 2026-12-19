@@ -33,13 +33,24 @@ import { previewLoop } from '@showcase/browse/preview';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (row of rows; track row.title; let i = $index) {
-      <div rubyCollapsible [open]="open() === i">
-        <button rubyCollapsibleTrigger>{{ row.title }} <ruby-icon class="ruby-chevron" [icon]="chevron" /></button>
-        <ruby-collapsible-content><p>{{ row.body }}</p></ruby-collapsible-content>
+      <div
+        rubyCollapsible
+        [open]="open() === i"
+      >
+        <button rubyCollapsibleTrigger
+          >{{ row.title }}
+          <ruby-icon
+            class="ruby-chevron"
+            [icon]="chevron"
+        /></button>
+        <ruby-collapsible-content
+          ><p>{{ row.body }}</p></ruby-collapsible-content
+        >
       </div>
     }
   `,
-  styles: ':host { display: grid; gap: 6px; width: min(100%, 240px); align-self: start; font-size: 13px; } p { margin: 6px 0 0; color: var(--fg-2); }',
+  styles:
+    ':host { display: grid; gap: 6px; width: min(100%, 240px); align-self: start; font-size: 13px; } p { margin: 6px 0 0; color: var(--fg-2); }',
 })
 export class CollapsiblePreview {
   protected readonly chevron = rubyChevronDown;
@@ -62,7 +73,15 @@ export class CollapsiblePreview {
   template: `
     <ruby-list>
       @for (n of rows; track n.title; let i = $index) {
-        <button rubyListItem [selected]="selected() === i" (click)="selected.set(i)"><ruby-icon rubyLead [icon]="n.icon" />{{ n.title }}<span rubyMeta>{{ n.count }}</span></button>
+        <button
+          rubyListItem
+          [selected]="selected() === i"
+          (click)="selected.set(i)"
+          ><ruby-icon
+            rubyLead
+            [icon]="n.icon"
+          />{{ n.title }}<span rubyMeta>{{ n.count }}</span></button
+        >
       }
     </ruby-list>
   `,
@@ -90,7 +109,10 @@ export class ListPreview {
   template: `
     <ruby-description-list>
       @for (p of plans[plan()]; track p.k) {
-        <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+        <div
+          ><dt>{{ p.k }}</dt
+          ><dd>{{ p.v }}</dd></div
+        >
       }
     </ruby-description-list>
   `,
@@ -126,9 +148,14 @@ export class DescriptionListPreview {
       bare
       mode="multiple"
       [(value)]="picked"
-      aria-label="Files">
+      aria-label="Files"
+    >
       @for (f of files; track f.id) {
-        <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
+        <div
+          rubyOption
+          [value]="f.id"
+          >{{ f.name }}<span rubyMeta>{{ f.size }}</span></div
+        >
       }
     </ruby-listbox>
   `,
@@ -144,7 +171,9 @@ export class SelectableListPreview {
   protected readonly picked = signal<string[]>(['b']);
 
   constructor() {
-    previewLoop([['b'], ['b', 'c'], ['a', 'b', 'c'], ['a', 'd'], []].map((v) => () => this.picked.set(v)));
+    previewLoop(
+      [['b'], ['b', 'c'], ['a', 'b', 'c'], ['a', 'd'], []].map((v) => () => this.picked.set(v)),
+    );
   }
 }
 
@@ -154,24 +183,59 @@ export class SelectableListPreview {
   imports: [RubyVirtualList, RubyVirtualItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-virtual-list [items]="logs" [itemSize]="30">
-      <ng-template rubyVirtualItem let-log>
+    <ruby-virtual-list
+      [items]="logs"
+      [itemSize]="30"
+    >
+      <ng-template
+        rubyVirtualItem
+        let-log
+      >
         <span class="no">{{ log.id }}</span>
-        <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
+        <span
+          class="lvl"
+          [attr.data-level]="log.level"
+          >{{ log.level }}</span
+        >
         <span class="msg">{{ log.message }}</span>
       </ng-template>
     </ruby-virtual-list>
   `,
   styles: `
-    :host { width: 100%; --vlist-h: 180px; font-size: 12px; font-variant-numeric: tabular-nums; }
-    .no { width: 5ch; color: var(--fg-3); text-align: right; }
-    .lvl { width: 4ch; color: var(--fg-3); }
-    .lvl[data-level='warn'] { color: var(--warning-fg); }
-    .msg { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    :host {
+      width: 100%;
+      --vlist-h: 180px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .no {
+      width: 5ch;
+      color: var(--fg-3);
+      text-align: right;
+    }
+    .lvl {
+      width: 4ch;
+      color: var(--fg-3);
+    }
+    .lvl[data-level='warn'] {
+      color: var(--warning-fg);
+    }
+    .msg {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
   `,
 })
 export class VirtualListPreview {
-  private readonly messages = ['GET /users', 'cache miss', 'POST /deploy', 'slow query', 'GET /health'];
+  private readonly messages = [
+    'GET /users',
+    'cache miss',
+    'POST /deploy',
+    'slow query',
+    'GET /health',
+  ];
   protected readonly logs = Array.from({ length: 10000 }, (_, i) => ({
     id: i + 1,
     level: i % 7 === 3 ? 'warn' : 'info',
@@ -180,7 +244,8 @@ export class VirtualListPreview {
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
-    const scroll = (top: number) => () => this.host.querySelector('.ruby-vlist-viewport')?.scrollTo({ top, behavior: 'smooth' });
+    const scroll = (top: number) => () =>
+      this.host.querySelector('.ruby-vlist-viewport')?.scrollTo({ top, behavior: 'smooth' });
     previewLoop([scroll(0), scroll(240), scroll(600), scroll(1200)]);
   }
 }
@@ -189,8 +254,12 @@ export class VirtualListPreview {
   selector: 'sc-tree-preview',
   imports: [RubyTree],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-tree [nodes]="files" aria-label="Files" />`,
-  styles: ':host { width: min(100%, 240px); align-self: start; max-height: 100%; overflow: auto; font-size: 13px; }',
+  template: `<ruby-tree
+    [nodes]="files"
+    aria-label="Files"
+  />`,
+  styles:
+    ':host { width: min(100%, 240px); align-self: start; max-height: 100%; overflow: auto; font-size: 13px; }',
 })
 export class TreePreview {
   protected readonly files: RubyTreeNode[] = [
@@ -212,14 +281,33 @@ export class TreePreview {
   imports: [RubySortableList, RubySortableItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-sortable-list [(items)]="tasks" [label]="title">
-      <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+    <ruby-sortable-list
+      [(items)]="tasks"
+      [label]="title"
+    >
+      <ng-template
+        rubySortableItem
+        let-t
+        ><span class="row"
+          >{{ t.title }}<span class="due">{{ t.due }}</span></span
+        ></ng-template
+      >
     </ruby-sortable-list>
   `,
   styles: `
-    :host { width: min(100%, 250px); font-size: 13px; }
-    .row { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
-    .due { color: var(--fg-3); }
+    :host {
+      width: min(100%, 250px);
+      font-size: 13px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .due {
+      color: var(--fg-3);
+    }
   `,
 })
 export class SortableListPreview {
@@ -231,7 +319,10 @@ export class SortableListPreview {
   protected readonly tasks = signal(this.all);
 
   constructor() {
-    const order = (...i: number[]) => () => this.tasks.set(i.map((n) => this.all[n]));
+    const order =
+      (...i: number[]) =>
+      () =>
+        this.tasks.set(i.map((n) => this.all[n]));
     previewLoop([order(0, 1, 2), order(2, 0, 1), order(2, 1, 0)]);
   }
   protected readonly title = (t: { title: string }): string => t.title;

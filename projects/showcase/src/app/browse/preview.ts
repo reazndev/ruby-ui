@@ -31,7 +31,9 @@ export function previewLoop(steps: readonly PreviewStep[], hold = PREVIEW_HOLD):
   const motion = inject(RubyMotion);
   let index = 0;
   effect((onCleanup) => {
-    if (state.interacted() || state.hovered()) {return;}
+    if (state.interacted() || state.hovered()) {
+      return;
+    }
     if (!state.playing()) {
       if (index !== 0) {
         index = 0;

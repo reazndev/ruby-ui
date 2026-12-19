@@ -19,19 +19,29 @@ export interface GlProgram {
 }
 
 /** Compiles a fragment shader, over the full-screen triangle unless another vertex shader is given. Null when it does not link. */
-export function glProgram(gl: WebGL2RenderingContext, frag: string, uniforms: readonly string[], tag: string, vert = FULLSCREEN_VERT): GlProgram | null {
+export function glProgram(
+  gl: WebGL2RenderingContext,
+  frag: string,
+  uniforms: readonly string[],
+  tag: string,
+  vert = FULLSCREEN_VERT,
+): GlProgram | null {
   const shader = (type: number, src: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (gl.getShaderParameter(s, gl.COMPILE_STATUS) !== true) {reportError(new Error(`[${tag}] ${gl.getShaderInfoLog(s) ?? 'Shader compilation failed.'}`));}
+    if (gl.getShaderParameter(s, gl.COMPILE_STATUS) !== true) {
+      reportError(new Error(`[${tag}] ${gl.getShaderInfoLog(s) ?? 'Shader compilation failed.'}`));
+    }
     return s;
   };
   const program = gl.createProgram();
   gl.attachShader(program, shader(gl.VERTEX_SHADER, vert));
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, frag));
   gl.linkProgram(program);
-  if (gl.getProgramParameter(program, gl.LINK_STATUS) !== true) {return null;}
+  if (gl.getProgramParameter(program, gl.LINK_STATUS) !== true) {
+    return null;
+  }
   return {
     gl,
     program,

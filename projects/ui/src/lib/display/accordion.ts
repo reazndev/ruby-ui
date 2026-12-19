@@ -96,7 +96,11 @@ function splitShare(a: number, b: number): number {
     },
   ],
   providers: [provideAccordionConfig({ collapsible: true })],
-  host: { class: 'ruby-accordion', '[attr.data-look]': 'look()', '[attr.data-body-align]': 'bodyAlign()' },
+  host: {
+    class: 'ruby-accordion',
+    '[attr.data-look]': 'look()',
+    '[attr.data-body-align]': 'bodyAlign()',
+  },
   template: `
     <div
       #stack
@@ -118,8 +122,12 @@ export class RubyAccordion {
   protected readonly group = groupShape;
   protected readonly rect = rectShape;
   private readonly items = contentChildren(RubyAccordionItem);
-  protected readonly parts = computed(() => (this.look() === 'tray' ? [] : this.items().map((item) => item.host)));
-  private readonly stack = viewChild.required<unknown, ElementRef<HTMLElement>>('stack', { read: ElementRef });
+  protected readonly parts = computed(() =>
+    this.look() === 'tray' ? [] : this.items().map((item) => item.host),
+  );
+  private readonly stack = viewChild.required<unknown, ElementRef<HTMLElement>>('stack', {
+    read: ElementRef,
+  });
   private readonly shape = viewChild.required('stack', { read: RubyShape });
   private readonly motion = inject(RubyMotion);
   private readonly animator = inject(RubyShapeAnimator);
@@ -139,14 +147,21 @@ export class RubyAccordion {
   }
 
   /** Points every spring at its item's state and starts the frame loop if anything moves. */
-  private retarget(items: readonly RubyAccordionItem[], open: readonly boolean[], animate: boolean): void {
+  private retarget(
+    items: readonly RubyAccordionItem[],
+    open: readonly boolean[],
+    animate: boolean,
+  ): void {
     const now = performance.now();
     const duration = animate ? this.motion.ms(RUBY_DURATION.morph) : 0;
     const moved = items.filter((item, i) => item.springTo(open[i] ? 1 : 0, duration, now));
     if (moved.length === 0 || !isNonZero(duration)) {
       return;
     }
-    this.gap = nonZeroOr(parseFloat(getComputedStyle(this.stack().nativeElement).getPropertyValue('--split-gap')), 0);
+    this.gap = nonZeroOr(
+      parseFloat(getComputedStyle(this.stack().nativeElement).getPropertyValue('--split-gap')),
+      0,
+    );
     if (this.driving) {
       return;
     }
@@ -184,10 +199,22 @@ export class RubyAccordionBody {
 /** One accordion item: a title row with an optional leading icon, and a body that springs open. */
 @Component({
   selector: 'ruby-accordion-item',
-  imports: [NgTemplateOutlet, NgpAccordionTrigger, NgpAccordionContent, RubyIcon, RubyShape, RubyLayer],
+  imports: [
+    NgTemplateOutlet,
+    NgpAccordionTrigger,
+    NgpAccordionContent,
+    RubyIcon,
+    RubyShape,
+    RubyLayer,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpAccordionItem, inputs: ['ngpAccordionItemValue: value', 'ngpAccordionItemDisabled: disabled'] }],
+  hostDirectives: [
+    {
+      directive: NgpAccordionItem,
+      inputs: ['ngpAccordionItemValue: value', 'ngpAccordionItemDisabled: disabled'],
+    },
+  ],
   host: { class: 'ruby-accordion-item' },
   template: `
     @if (look() === 'tray') {
@@ -195,12 +222,24 @@ export class RubyAccordionBody {
         #card
         class="ruby-accordion-card"
         rubyShape
-        rubyLayer="-1"></div>
+        rubyLayer="-1"
+      ></div>
     }
-    <div class="ruby-accordion-head" role="heading" [attr.aria-level]="level()">
-      <button class="ruby-accordion-trigger" ngpAccordionTrigger rubyShape>
+    <div
+      class="ruby-accordion-head"
+      role="heading"
+      [attr.aria-level]="level()"
+    >
+      <button
+        class="ruby-accordion-trigger"
+        ngpAccordionTrigger
+        rubyShape
+      >
         @if (icon(); as icon) {
-          <ruby-icon class="ruby-accordion-lead" [icon]="icon" />
+          <ruby-icon
+            class="ruby-accordion-lead"
+            [icon]="icon"
+          />
         }
         <span class="ruby-accordion-title">
           @if (heading(); as heading) {
@@ -209,11 +248,22 @@ export class RubyAccordionBody {
             {{ title() }}
           }
         </span>
-        <ruby-icon #chevron class="ruby-accordion-chevron" [icon]="down" />
+        <ruby-icon
+          #chevron
+          class="ruby-accordion-chevron"
+          [icon]="down"
+        />
       </button>
     </div>
-    <div #content class="ruby-accordion-content" ngpAccordionContent>
-      <div #body class="ruby-accordion-body">
+    <div
+      #content
+      class="ruby-accordion-content"
+      ngpAccordionContent
+    >
+      <div
+        #body
+        class="ruby-accordion-body"
+      >
         <ng-content />
         @if ((keepMounted() || open() || closing()) && bodyTemplate(); as content) {
           <ng-container [ngTemplateOutlet]="content.template" />
@@ -241,20 +291,30 @@ export class RubyAccordionItem {
   readonly spring = new RubySpring(0);
   /** The sunken card behind the open item in the tray look (selection is never raised). */
   readonly card = viewChild('card', { read: RubyShape });
-  private readonly cardEl = viewChild<unknown, ElementRef<HTMLElement>>('card', { read: ElementRef });
+  private readonly cardEl = viewChild<unknown, ElementRef<HTMLElement>>('card', {
+    read: ElementRef,
+  });
 
   protected readonly look = this.accordion.look;
   protected readonly down = rubyChevronDown;
-  private readonly content = viewChild.required<unknown, ElementRef<HTMLElement>>('content', { read: ElementRef });
-  private readonly body = viewChild.required<unknown, ElementRef<HTMLElement>>('body', { read: ElementRef });
-  private readonly chevronEl = viewChild.required<unknown, ElementRef<HTMLElement>>('chevron', { read: ElementRef });
+  private readonly content = viewChild.required<unknown, ElementRef<HTMLElement>>('content', {
+    read: ElementRef,
+  });
+  private readonly body = viewChild.required<unknown, ElementRef<HTMLElement>>('body', {
+    read: ElementRef,
+  });
+  private readonly chevronEl = viewChild.required<unknown, ElementRef<HTMLElement>>('chevron', {
+    read: ElementRef,
+  });
   /** The body's natural height, kept by the shared ResizeObserver so frames never read layout. */
   private natural = 0;
 
   constructor() {
     // The first delivery, before the first paint, brings the size the body was born with.
     let body: HTMLElement | undefined;
-    afterNextRender({ write: () => rubySizes.observe((body = this.body().nativeElement), this.measured) });
+    afterNextRender({
+      write: () => rubySizes.observe((body = this.body().nativeElement), this.measured),
+    });
     inject(DestroyRef).onDestroy(() => body && rubySizes.unobserve(body, this.measured));
   }
   private readonly measured: RubyMeasure = (entries) => {
@@ -306,4 +366,9 @@ export class RubyAccordionItem {
   }
 }
 
-export const RubyAccordionImports = [RubyAccordion, RubyAccordionItem, RubyAccordionTitle, RubyAccordionBody] as const;
+export const RubyAccordionImports = [
+  RubyAccordion,
+  RubyAccordionItem,
+  RubyAccordionTitle,
+  RubyAccordionBody,
+] as const;

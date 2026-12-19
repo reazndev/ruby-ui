@@ -32,7 +32,9 @@ export interface RubyOverlayConfig {
   readonly scrollBehavior?: 'block' | 'reposition' | 'close';
 }
 
-const RUBY_OVERLAY_CONFIG = new InjectionToken<RubyOverlayConfig>('RubyOverlayConfig', { factory: () => ({}) });
+const RUBY_OVERLAY_CONFIG = new InjectionToken<RubyOverlayConfig>('RubyOverlayConfig', {
+  factory: () => ({}),
+});
 
 /**
  * Sets the overlay settings for a part of the app; floats opened inside it read them.
@@ -92,7 +94,8 @@ export function restingOffset(gap: number | ((restSize: number) => number)): num
     }
     // How far each edge moved in: half the size the push took away.
     const inMain = (main * (1 - s)) / 2;
-    const inCross = (((vertical ? rects.reference.width : rects.reference.height) / s) * (1 - s)) / 2;
+    const inCross =
+      (((vertical ? rects.reference.width : rects.reference.height) / s) * (1 - s)) / 2;
     // RTL mirrors both start/end and the cross axis, so the signs hold in either direction.
     let cross;
     if (align === 'start') {
@@ -128,12 +131,18 @@ export function floatConfig<C extends object>(
   return {
     provide: token,
     useFactory: () => {
-      const overlays: RubyOverlaysConfig = { ...inject(RUBY_CONFIG).overlays, ...inject(RUBY_OVERLAY_CONFIG) };
+      const overlays: RubyOverlaysConfig = {
+        ...inject(RUBY_CONFIG).overlays,
+        ...inject(RUBY_OVERLAY_CONFIG),
+      };
       const settings = typeof own === 'function' ? own(overlays) : own;
       const mine = settings as { offset?: unknown; shift?: object };
       const offset = typeof mine.offset === 'number' ? { offset: restingOffset(mine.offset) } : {};
       const shift = { padding: overlays.edgePadding ?? EDGE_PADDING, ...mine.shift };
-      const scroll = nonEmpty(overlays.scrollBehavior) !== undefined ? { scrollBehavior: overlays.scrollBehavior } : {};
+      const scroll =
+        nonEmpty(overlays.scrollBehavior) !== undefined
+          ? { scrollBehavior: overlays.scrollBehavior }
+          : {};
       const config: Partial<C> = { ...settings, shift, ...offset, ...scroll };
       return configValue(provide(config));
     },
@@ -223,7 +232,10 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
       return;
     }
     running = [
-      host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motion.ms(RUBY_DURATION.hover), easing: RUBY_EASE.out }),
+      host.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: motion.ms(RUBY_DURATION.hover),
+        easing: RUBY_EASE.out,
+      }),
       host.animate([{ transform: `scale(${options.from ?? 0.92})` }, { transform: 'none' }], {
         duration: motion.ms(RUBY_DURATION.enter),
         easing: motion.spring,

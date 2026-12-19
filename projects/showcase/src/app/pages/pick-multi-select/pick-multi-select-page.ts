@@ -11,22 +11,33 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   imports: [SC_KIT, RubyMultiSelect, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Multi-select" lede="Pick several; chips come and go with motion.">
+    <sc-page
+      title="Multi-select"
+      lede="Pick several; chips come and go with motion."
+    >
       <sc-versions>
-        <sc-version name="chips" label="Chips inside, default">
+        <sc-version
+          name="chips"
+          label="Chips inside, default"
+        >
           <ruby-multi-select
             [options]="labels"
             [(value)]="chips"
             placeholder="Labels"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </sc-version>
-        <sc-version name="count" label="Rolling count">
+        <sc-version
+          name="count"
+          label="Rolling count"
+        >
           <ruby-multi-select
             look="count"
             [options]="labels"
             [(value)]="count"
             placeholder="Labels"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </sc-version>
       </sc-versions>
 
@@ -36,7 +47,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [options]="labels"
             [(value)]="many"
             placeholder="Labels"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </ng-container>
       </sc-section>
 
@@ -46,7 +58,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             loading
             [options]="labels"
             placeholder="Labels"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </ng-container>
       </sc-section>
 
@@ -57,14 +70,16 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [options]="labels"
             [value]="chips()"
             placeholder="Labels"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
           <ruby-multi-select
             look="count"
             disabled
             [options]="labels"
             [value]="count()"
             placeholder="Labels"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </ng-container>
       </sc-section>
 
@@ -74,22 +89,40 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [options]="people"
             [(value)]="owners"
             placeholder="Owners"
-            aria-label="Owners" />
+            aria-label="Owners"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), loading: loading(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Side <ruby-select
-            [options]="sides"
-            [value]="side()"
-            (valueChange)="side.set($event ?? 'bottom')"
-            aria-label="Side" /></label>
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'chips')"
-            aria-label="Look" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{
+          placement: placement(),
+          look: look(),
+          loading: loading(),
+          disabled: disabled(),
+        }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sides"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'bottom')"
+              aria-label="Side"
+          /></label>
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'chips')"
+              aria-label="Look"
+          /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -102,7 +135,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [loading]="loading()"
             [disabled]="disabled()"
             placeholder="Add"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </ng-container>
       </sc-section>
     </sc-page>

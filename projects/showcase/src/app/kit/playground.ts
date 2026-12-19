@@ -11,16 +11,21 @@ const MAX_ATTRIBUTES = 3;
 const PRINT_WIDTH = 100;
 
 function literal(input: string, value: unknown): string {
-  return typeof value === 'string' ? `${input}="${value}"` : `[${input}]="${JSON.stringify(value)}"`;
+  return typeof value === 'string'
+    ? `${input}="${value}"`
+    : `[${input}]="${JSON.stringify(value)}"`;
 }
 
 /** Puts a wrapped tag back on one line once leaving out defaults drops it to the limit. */
 function unwrapShortTags(code: string): string {
-  return code.replace(WRAPPED_TAG, (tag, indent: string, name: string, attributes: string, end: string) => {
-    const list = attributes.trim().split(/\s*\n\s*/);
-    const line = `${indent}<${name} ${list.join(' ')}${end}`;
-    return list.length <= MAX_ATTRIBUTES && line.length <= PRINT_WIDTH ? line : tag;
-  });
+  return code.replace(
+    WRAPPED_TAG,
+    (tag, indent: string, name: string, attributes: string, end: string) => {
+      const list = attributes.trim().split(/\s*\n\s*/);
+      const line = `${indent}<${name} ${list.join(' ')}${end}`;
+      return list.length <= MAX_ATTRIBUTES && line.length <= PRINT_WIDTH ? line : tag;
+    },
+  );
 }
 
 /**
@@ -29,10 +34,15 @@ function unwrapShortTags(code: string): string {
  * unless its input is required.
  */
 export function playgroundCode(
-  template: string, values: PlaygroundValues, defaults: PlaygroundValues, required: ReadonlySet<string> = new Set(),
+  template: string,
+  values: PlaygroundValues,
+  defaults: PlaygroundValues,
+  required: ReadonlySet<string> = new Set(),
 ): string {
   const code = template.replace(BINDING, (binding, space: string, input: string, name: string) => {
-    if (!(name in values)) {return binding;}
+    if (!(name in values)) {
+      return binding;
+    }
     const value = values[name];
     return value === defaults[name] && !required.has(input) ? '' : space + literal(input, value);
   });

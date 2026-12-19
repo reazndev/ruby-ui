@@ -49,7 +49,11 @@ export function blocked(limits: DateLimits, date: Date | undefined): boolean {
   }
   const min = limits.min();
   const max = limits.max();
-  return (!!min && dayKey(date) < dayKey(min)) || (!!max && dayKey(date) > dayKey(max)) || limits.dateDisabled()(date);
+  return (
+    (!!min && dayKey(date) < dayKey(min)) ||
+    (!!max && dayKey(date) > dayKey(max)) ||
+    limits.dateDisabled()(date)
+  );
 }
 
 export const OVERLAY_IMPORTS = [

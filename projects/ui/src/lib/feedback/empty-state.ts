@@ -24,13 +24,23 @@ export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
   imports: [RubyIcon, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="box" rubyShape [rubyLayer]="variant() === 'well' ? -1 : 0">
+    <div
+      class="box"
+      rubyShape
+      [rubyLayer]="variant() === 'well' ? -1 : 0"
+    >
       @if (icon(); as symbol) {
-        <ruby-icon class="icon" [icon]="symbol" [badge]="variant() !== 'well'" />
+        <ruby-icon
+          class="icon"
+          [icon]="symbol"
+          [badge]="variant() !== 'well'"
+        />
       }
       <p class="text">
         {{ heading() ?? text() }}
-        @if (description(); as detail) { <span class="detail">{{ detail }}</span> }
+        @if (description(); as detail) {
+          <span class="detail">{{ detail }}</span>
+        }
       </p>
       <span class="action"><ng-content /></span>
     </div>

@@ -71,7 +71,14 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly trackRef = viewChild.required<ElementRef<HTMLElement>>('track');
-  protected readonly metrics = signal<Metrics>({ track: 0, rail: 0, gripInset: 0, gripWidth: 0, readoutInset: 0, parts: [] });
+  protected readonly metrics = signal<Metrics>({
+    track: 0,
+    rail: 0,
+    gripInset: 0,
+    gripWidth: 0,
+    readoutInset: 0,
+    parts: [],
+  });
 
   private readonly dragFrom = signal<string | null>(null);
   protected readonly repeating = signal(false);
@@ -89,7 +96,10 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     const destroyRef = inject(DestroyRef);
     afterNextRender({
       write: () => {
-        const watched = [this.trackRef().nativeElement, ...this.host.querySelectorAll('[data-measure]')];
+        const watched = [
+          this.trackRef().nativeElement,
+          ...this.host.querySelectorAll('[data-measure]'),
+        ];
         watched.forEach((el) => rubySizes.observe(el, this.measure));
         destroyRef.onDestroy(() => watched.forEach((el) => rubySizes.unobserve(el, this.measure)));
       },
@@ -161,7 +171,9 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
       gripInset: px('--grip-inset'),
       gripWidth: px('--grip-w'),
       readoutInset: px('--readout-inset'),
-      parts: [...this.host.querySelectorAll<HTMLElement>('[data-measure]')].map((el) => el.offsetWidth),
+      parts: [...this.host.querySelectorAll<HTMLElement>('[data-measure]')].map(
+        (el) => el.offsetWidth,
+      ),
     });
   };
 }
@@ -179,36 +191,58 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
  */
 @Component({
   selector: 'ruby-slider',
-  imports: [NgpSliderTrack, NgpSliderRange, NgpSliderThumb, RubyShape, RubyLayer, RubySlidingNumber],
+  imports: [
+    NgpSliderTrack,
+    NgpSliderRange,
+    NgpSliderThumb,
+    RubyShape,
+    RubyLayer,
+    RubySlidingNumber,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideSliderState(), provideValueAccessor(() => RubySlider)],
   host: { class: 'ruby-slider', '[style.--readout-x]': 'readoutX()' },
   template: `
-    <div class="well" rubyShape rubyLayer="-1">
+    <div
+      class="well"
+      rubyShape
+      rubyLayer="-1"
+    >
       <div
         #track
         class="track"
         ngpSliderTrack
-        (pointerdown)="pressTrack($event)">
-        <span class="readout" data-measure aria-hidden="true">
+        (pointerdown)="pressTrack($event)"
+      >
+        <span
+          class="readout"
+          data-measure
+          aria-hidden="true"
+        >
           <ruby-sliding-number
             centered
             [value]="value()"
             [direction]="scrubbing() ? 0 : undefined"
-            [announce]="false" />
+            [announce]="false"
+          />
         </span>
         <div
           class="fill"
           ngpSliderRange
           rubyShape
           rubyLayer="1"
-          rubyPaint="primary">
-          <span class="readout" aria-hidden="true">
+          rubyPaint="primary"
+        >
+          <span
+            class="readout"
+            aria-hidden="true"
+          >
             <ruby-sliding-number
               centered
               [value]="value()"
               [direction]="scrubbing() ? 0 : undefined"
-              [announce]="false" />
+              [announce]="false"
+            />
           </span>
         </div>
         <span
@@ -272,17 +306,23 @@ export class RubySlider extends RubySliderBase<number> {
     '[style.--both-x]': 'bothX()',
   },
   template: `
-    <div class="well" rubyShape rubyLayer="-1">
+    <div
+      class="well"
+      rubyShape
+      rubyLayer="-1"
+    >
       <div
         #track
         class="track"
         ngpRangeSliderTrack
-        (pointerdown)="pressTrack($event)">
+        (pointerdown)="pressTrack($event)"
+      >
         <div
           class="fill"
           rubyShape
           rubyLayer="1"
-          rubyPaint="primary"></div>
+          rubyPaint="primary"
+        ></div>
         @for (end of ends; track end.index) {
           <span
             class="thumb"
@@ -295,15 +335,35 @@ export class RubySlider extends RubySliderBase<number> {
             (ngpRangeSliderThumbDragStart)="dragStart()"
             (ngpRangeSliderThumbDragEnd)="dragEnd()"
           >
-            <span class="tip" data-measure aria-hidden="true">
-              <ruby-sliding-number [value]="value()[end.index]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+            <span
+              class="tip"
+              data-measure
+              aria-hidden="true"
+            >
+              <ruby-sliding-number
+                [value]="value()[end.index]"
+                [direction]="scrubbing() ? 0 : undefined"
+                [announce]="false"
+              />
             </span>
           </span>
         }
-        <span class="tip both" data-measure aria-hidden="true">
-          <ruby-sliding-number [value]="value()[0]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+        <span
+          class="tip both"
+          data-measure
+          aria-hidden="true"
+        >
+          <ruby-sliding-number
+            [value]="value()[0]"
+            [direction]="scrubbing() ? 0 : undefined"
+            [announce]="false"
+          />
           –
-          <ruby-sliding-number [value]="value()[1]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          <ruby-sliding-number
+            [value]="value()[1]"
+            [direction]="scrubbing() ? 0 : undefined"
+            [announce]="false"
+          />
         </span>
       </div>
     </div>

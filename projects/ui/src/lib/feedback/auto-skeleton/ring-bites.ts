@@ -84,7 +84,12 @@ export function applyRingBites(entries: BlockEntry[]): Bone[] {
   const badgeOn = (small: number, large: number) => {
     const s = circles[small];
     const l = circles[large];
-    return !!s && !!l && s.r < l.r * 0.65 && entries[small].el.parentElement === entries[large].el.parentElement;
+    return (
+      !!s &&
+      !!l &&
+      s.r < l.r * 0.65 &&
+      entries[small].el.parentElement === entries[large].el.parentElement
+    );
   };
   const findCutter = (i: number, a: Circle, gap: number): Circle | null => {
     // 1. A badge on this circle cuts it.

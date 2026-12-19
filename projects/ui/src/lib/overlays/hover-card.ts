@@ -9,7 +9,12 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { NgpPreviewCard, NgpPreviewCardArrow, NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
+import {
+  NgpPreviewCard,
+  NgpPreviewCardArrow,
+  NgpPreviewCardTrigger,
+  providePreviewCardConfig,
+} from 'ng-primitives/preview-card';
 
 import { arrowShape, redrawOnArrowMove } from './arrow';
 import { floatConfig, floatMotion } from './float';
@@ -26,7 +31,15 @@ import { RubyShape } from '../foundations/shape/shape';
 @Directive({
   selector: '[rubyHoverCardTrigger]',
   exportAs: 'rubyHoverCardTrigger',
-  providers: [floatConfig(providePreviewCardConfig, ({ hoverCard }) => ({ showDelay: 500, hideDelay: 200, ...hoverCard, offset: 8, shift: { crossAxis: true } }))],
+  providers: [
+    floatConfig(providePreviewCardConfig, ({ hoverCard }) => ({
+      showDelay: 500,
+      hideDelay: 200,
+      ...hoverCard,
+      offset: 8,
+      shift: { crossAxis: true },
+    })),
+  ],
   hostDirectives: [
     {
       directive: NgpPreviewCardTrigger,
@@ -53,11 +66,11 @@ export class RubyHoverCardTrigger {
   private readonly trigger = inject(NgpPreviewCardTrigger);
 
   show(): void {
-     this.trigger.show();
+    this.trigger.show();
   }
 
   hide(): void {
-     this.trigger.hide();
+    this.trigger.hide();
   }
 }
 
@@ -84,12 +97,24 @@ const glide = new RubyFloatGlide();
       class="ruby-float-surface"
       [rubyShape]="arrow() ? arrowShape : ''"
       [rubyShapeTarget]="marker()?.nativeElement"
-      rubyLayer="1">
+      rubyLayer="1"
+    >
       @if (arrow()) {
-        <span #marker class="ruby-float-arrow" ngpPreviewCardArrow></span>
+        <span
+          #marker
+          class="ruby-float-arrow"
+          ngpPreviewCardArrow
+        ></span>
       }
-      <div #clip class="ruby-hover-card-clip">
-        <div #body class="ruby-hover-card-body"><ng-content /></div>
+      <div
+        #clip
+        class="ruby-hover-card-clip"
+      >
+        <div
+          #body
+          class="ruby-hover-card-body"
+          ><ng-content
+        /></div>
       </div>
     </div>
   `,

@@ -12,7 +12,12 @@ import { enterOnView, RISE_IN } from './enter';
 export class RubyInView {
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    enterOnView(host, () => [host], RISE_IN, () => 0);
+    enterOnView(
+      host,
+      () => [host],
+      RISE_IN,
+      () => 0,
+    );
   }
 }
 
@@ -35,7 +40,7 @@ export class RubyStagger {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const items = () => {
       const selector = this.target();
-      const found = (selector !== '') ? [...host.querySelectorAll(selector)] : [...host.children];
+      const found = selector !== '' ? [...host.querySelectorAll(selector)] : [...host.children];
       return found.filter((el): el is HTMLElement => el instanceof HTMLElement);
     };
     enterOnView(host, items, RISE_IN, this.step);

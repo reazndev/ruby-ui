@@ -46,15 +46,24 @@ interface RangePreset {
 
 const rangePresets = (labels: RubyLabels): readonly RangePreset[] => [
   { label: labels.presetLast7Days, range: () => [addDays(new Date(), -6), startOfDay(new Date())] },
-  { label: labels.presetLast30Days, range: () => [addDays(new Date(), -29), startOfDay(new Date())] },
+  {
+    label: labels.presetLast30Days,
+    range: () => [addDays(new Date(), -29), startOfDay(new Date())],
+  },
   {
     label: labels.presetThisMonth,
     range: () => {
       const now = new Date();
-      return [new Date(now.getFullYear(), now.getMonth(), 1), new Date(now.getFullYear(), now.getMonth() + 1, 0)];
+      return [
+        new Date(now.getFullYear(), now.getMonth(), 1),
+        new Date(now.getFullYear(), now.getMonth() + 1, 0),
+      ];
     },
   },
-  { label: labels.presetNext2Weeks, range: () => [startOfDay(new Date()), addDays(new Date(), 13)] },
+  {
+    label: labels.presetNext2Weeks,
+    range: () => [startOfDay(new Date()), addDays(new Date(), 13)],
+  },
 ];
 
 /**
@@ -71,7 +80,15 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
  */
 @Component({
   selector: 'ruby-date-range-picker',
-  imports: [OVERLAY_IMPORTS, NgpFormControl, RubyButton, RubyShape, RubyLayer, RubyInteractive, RubyRangeCalendar],
+  imports: [
+    OVERLAY_IMPORTS,
+    NgpFormControl,
+    RubyButton,
+    RubyShape,
+    RubyLayer,
+    RubyInteractive,
+    RubyRangeCalendar,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyDateRangePicker)],
@@ -79,7 +96,11 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
   template: `
     <ng-template #face>
       <ruby-icon [icon]="calendarIcon" />
-      <span class="ruby-date-text" [class.ruby-date-placeholder]="!start()">{{ text() || placeholder() }}</span>
+      <span
+        class="ruby-date-text"
+        [class.ruby-date-placeholder]="!start()"
+        >{{ text() || placeholder() }}</span
+      >
     </ng-template>
 
     @if (look() === 'presets') {
@@ -92,7 +113,9 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [attr.aria-label]="label()"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
-          [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyDialogTrigger]="sheet"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       } @else {
         <button
           rubyButton
@@ -103,7 +126,9 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           [rubyPopoverTrigger]="pop"
-          [rubyPopoverTriggerPlacement]="placement()"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement()"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       }
     } @else {
       @if (narrow()) {
@@ -119,7 +144,9 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [attr.aria-label]="label()"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
-          [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyDialogTrigger]="sheet"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       } @else {
         <button
           type="button"
@@ -134,21 +161,32 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           [rubyPopoverTrigger]="pop"
-          [rubyPopoverTriggerPlacement]="placement()"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement()"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       }
     }
 
-    <ng-template #body let-done="done">
+    <ng-template
+      #body
+      let-done="done"
+    >
       <div class="ruby-date-panel">
         @if (look() === 'presets') {
-          <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickRanges">
+          <ruby-list
+            class="ruby-date-presets"
+            role="group"
+            [attr.aria-label]="labels.quickRanges"
+          >
             @for (p of quickPicks(); track p.label) {
               <button
                 type="button"
                 rubyListItem
                 [selected]="isPicked(p)"
                 [disabled]="isBlocked(p)"
-                (click)="preset(p); done()">{{ p.label }}</button>
+                (click)="preset(p); done()"
+                >{{ p.label }}</button
+              >
             }
           </ruby-list>
         }
@@ -167,10 +205,23 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
       </div>
     </ng-template>
     <ng-template #pop>
-      <ruby-popover class="ruby-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ruby-popover>
+      <ruby-popover class="ruby-date-pop"
+        ><ng-container
+          [ngTemplateOutlet]="body"
+          [ngTemplateOutletContext]="{ done: hide }"
+      /></ruby-popover>
     </ng-template>
-    <ng-template #sheet let-close="close">
-      <ruby-drawer class="ruby-date-sheet" [label]="label() || labels.pickDate"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
+    <ng-template
+      #sheet
+      let-close="close"
+    >
+      <ruby-drawer
+        class="ruby-date-sheet"
+        [label]="label() || labels.pickDate"
+        ><ng-container
+          [ngTemplateOutlet]="body"
+          [ngTemplateOutletContext]="{ done: close }"
+      /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
@@ -191,13 +242,19 @@ export class RubyDateRangePicker extends RubyFormControl<RubyDateRange | null> {
   readonly max = input<Date>();
   readonly dateDisabled = input<(date: Date) => boolean>(() => false);
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
-  readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
+  readonly firstDayOfWeek = input(appFirstDayOfWeek(), {
+    transform: transformToFirstDayOfWeekNumber,
+  });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
   readonly presets = input<readonly RubyRangePreset[]>();
   protected readonly quickPicks = computed<readonly RangePreset[]>(
-    () => this.presets()?.map(({ label, start, end }) => ({ label, range: (): [Date, Date] => [start, end] })) ?? rangePresets(this.labels),
+    () =>
+      this.presets()?.map(({ label, start, end }) => ({
+        label,
+        range: (): [Date, Date] => [start, end],
+      })) ?? rangePresets(this.labels),
   );
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);

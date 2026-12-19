@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, viewChild, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  viewChild,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import type { NgpPlacement } from 'ng-primitives/portal';
 
@@ -23,7 +31,15 @@ import { injectRubyLabels } from '../services/labels';
  */
 @Component({
   selector: 'ruby-model-picker',
-  imports: [RubyButton, RubyPopover, RubyPopoverTrigger, RubyListbox, RubySegmented, RubyToggle, RubyContentSwap],
+  imports: [
+    RubyButton,
+    RubyPopover,
+    RubyPopoverTrigger,
+    RubyListbox,
+    RubySegmented,
+    RubyToggle,
+    RubyContentSwap,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-model-picker' },
@@ -38,11 +54,21 @@ import { injectRubyLabels } from '../services/labels';
       [rubyPopoverTriggerPlacement]="placement()"
       [attr.aria-label]="label() + ': ' + summary()"
     >
-      <ruby-content-swap [key]="current()?.label" [direction]="0">{{ current()?.label ?? placeholder() }}</ruby-content-swap>
+      <ruby-content-swap
+        [key]="current()?.label"
+        [direction]="0"
+        >{{ current()?.label ?? placeholder() }}</ruby-content-swap
+      >
       @if (efforts().length) {
-        <span class="ruby-effort-gauge" aria-hidden="true">
+        <span
+          class="ruby-effort-gauge"
+          aria-hidden="true"
+        >
           @for (e of efforts(); track e.value; let i = $index) {
-            <span [attr.data-on]="i <= effortIndex() ? '' : null" [style.height.%]="35 + (65 * (i + 1)) / efforts().length"></span>
+            <span
+              [attr.data-on]="i <= effortIndex() ? '' : null"
+              [style.height.%]="35 + (65 * (i + 1)) / efforts().length"
+            ></span>
           }
         </span>
       }
@@ -56,11 +82,20 @@ import { injectRubyLabels } from '../services/labels';
           [options]="models()"
           [value]="[model()]"
           (valueChange)="pick($event)"
-          [attr.aria-label]="label()" />
+          [attr.aria-label]="label()"
+        />
         @if (efforts().length) {
           <div class="ruby-model-effort">
-            <span class="ruby-model-effort-label" [id]="effortId">{{ labels.effort }}</span>
-            <ruby-segmented [value]="effort()" (valueChange)="effort.set($event)" [attr.aria-labelledby]="effortId">
+            <span
+              class="ruby-model-effort-label"
+              [id]="effortId"
+              >{{ labels.effort }}</span
+            >
+            <ruby-segmented
+              [value]="effort()"
+              (valueChange)="effort.set($event)"
+              [attr.aria-labelledby]="effortId"
+            >
               @for (e of efforts(); track e.value) {
                 <button [rubyToggle]="e.value">{{ e.label }}</button>
               }
@@ -88,7 +123,9 @@ export class RubyModelPicker<M = string, E = string> {
   protected readonly chevron = rubyChevronDown;
   protected readonly effortId = `ruby-model-effort-${nextId++}`;
   protected readonly current = computed(() => this.models().find((m) => m.value === this.model()));
-  protected readonly effortIndex = computed(() => this.efforts().findIndex((e) => e.value === this.effort()));
+  protected readonly effortIndex = computed(() =>
+    this.efforts().findIndex((e) => e.value === this.effort()),
+  );
   /** What the trigger reads out: the model, and the effort when there is one. */
   protected readonly summary = computed(() => {
     const index = this.effortIndex();
@@ -100,9 +137,15 @@ export class RubyModelPicker<M = string, E = string> {
 
   protected pick(values: ReadonlyArray<M | null>): void {
     const [value] = values;
-    if (value === undefined || value === null) {return;}
+    if (value === undefined || value === null) {
+      return;
+    }
     this.model.set(value);
-    if (this.efforts().length === 0) {this.trigger().hide().catch((error: unknown) => reportError(error));}
+    if (this.efforts().length === 0) {
+      this.trigger()
+        .hide()
+        .catch((error: unknown) => reportError(error));
+    }
   }
 }
 

@@ -5,7 +5,12 @@
  * a prerendered or cached page carries the nonce of another response. A new element gets the nonce
  * before it joins the page, and empty CSS creates none. Uses only DOM methods the server DOM has.
  */
-export function upsertManagedStyle(doc: Document, id: string, css: string, nonce: string | null): void {
+export function upsertManagedStyle(
+  doc: Document,
+  id: string,
+  css: string,
+  nonce: string | null,
+): void {
   const existing = doc.getElementById(id);
   if (!existing && css === '') {
     return;

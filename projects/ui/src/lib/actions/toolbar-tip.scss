@@ -43,8 +43,16 @@
     transform-origin: left center;
     transform: translateX(-4px) scale(0.96);
   }
-  &.on { --tip-fade: var(--t-hover); opacity: 1; transform: none; }
-  &.jump { transition: opacity var(--tip-fade) var(--ease-out), transform var(--tip-fade) var(--ease-out); }
+  &.on {
+    --tip-fade: var(--t-hover);
+    opacity: 1;
+    transform: none;
+  }
+  &.jump {
+    transition:
+      opacity var(--tip-fade) var(--ease-out),
+      transform var(--tip-fade) var(--ease-out);
+  }
 
   // The padding sits inside the swapped content, so the width tween covers it and the old label
   // keeps its own padding while it leaves. A key cap sits as far from the end as from the top.
@@ -53,7 +61,9 @@
     align-items: center;
     gap: 8px;
     padding-inline: 10px;
-    &:has(kbd) { padding-inline-end: calc((var(--tip-h) - var(--tip-kbd)) / 2); }
+    &:has(kbd) {
+      padding-inline-end: calc((var(--tip-h) - var(--tip-kbd)) / 2);
+    }
   }
   // The track follows the tweened width instead of holding the widest label, so text stays inside
   // the bubble and fades out at its edges while it travels.
@@ -61,14 +71,23 @@
     grid-template-columns: minmax(0, 1fr);
     overflow-x: clip;
     // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
-    --tip-edges: linear-gradient(to right, transparent, #000 4px, #000 calc(100% - 4px), transparent);
+    --tip-edges: linear-gradient(
+      to right,
+      transparent,
+      #000 4px,
+      #000 calc(100% - 4px),
+      transparent
+    );
     mask-image: var(--tip-edges);
   }
   // A row tip is centred on its item, so the label stays centred while the width eases to the new
   // one, and the old label leaves from the centre too (playSwap pins it to the left).
   .ruby-content-swap[data-axis='x'] {
     justify-items: center;
-    > .ruby-swap-ghost { left: 50% !important; translate: -50% 0; }
+    > .ruby-swap-ghost {
+      left: 50% !important;
+      translate: -50% 0;
+    }
   }
   // A column tip keeps the vertical fade of the swap as well.
   .ruby-content-swap[data-axis='y'] {
@@ -88,6 +107,8 @@
     color: inherit;
     font: 500 11px/1 var(--font);
     // Centre letters by their caps, as ruby-kbd does.
-    > span { text-box: trim-both cap alphabetic; }
+    > span {
+      text-box: trim-both cap alphabetic;
+    }
   }
 }

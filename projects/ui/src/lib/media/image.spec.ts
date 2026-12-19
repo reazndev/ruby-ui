@@ -5,11 +5,14 @@ import { RubyImage } from './image';
 import { fixtureHost } from '../../fixture-host';
 
 it('forwards image request settings, reports failure and retries on a new source', () => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
   const fixture = TestBed.createComponent(RubyImage);
   try {
     const error = vi.fn();

@@ -1,4 +1,12 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { injectToastContextSignal, NgpToast, NgpToastManager } from 'ng-primitives/toast';
 
 import { RubyToastCard } from './toast-card';
@@ -48,16 +56,27 @@ export class RubyToast {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.context().dismissed());
-    if (!this.host.ownerDocument.defaultView?.MutationObserver) {return;}
+    if (!this.host.ownerDocument.defaultView?.MutationObserver) {
+      return;
+    }
     afterNextRender(() => motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1.6, 'y'));
-    const spread = new MutationObserver(() => this.expanded.set(this.host.getAttribute('data-expanded') === 'true'));
+    const spread = new MutationObserver(() =>
+      this.expanded.set(this.host.getAttribute('data-expanded') === 'true'),
+    );
     spread.observe(this.host, { attributes: true, attributeFilter: ['data-expanded'] });
     // Blur along the way out: sideways after a sideways swipe, otherwise toward the edge.
     const exits = new MutationObserver(() => {
-      if (!this.host.hasAttribute('data-exit')) {return;}
+      if (!this.host.hasAttribute('data-exit')) {
+        return;
+      }
       exits.disconnect();
       const dir = this.host.getAttribute('data-swipe-direction');
-      motionBlur(this.host, this.motion.ms(RUBY_DURATION.move), 1.6, dir === 'left' || dir === 'right' ? 'x' : 'y');
+      motionBlur(
+        this.host,
+        this.motion.ms(RUBY_DURATION.move),
+        1.6,
+        dir === 'left' || dir === 'right' ? 'x' : 'y',
+      );
     });
     exits.observe(this.host, { attributes: true, attributeFilter: ['data-exit'] });
     // Keyboard focus inside a toast spreads the stack like hover does, which shows every toast's
@@ -65,7 +84,9 @@ export class RubyToast {
     // send its container the same events.
     const container = () => this.host.closest('[data-ngp-toast-container]');
     const onFocusIn = () => {
-      if (!this.expanded()) {container()?.dispatchEvent(new MouseEvent('mouseenter'));}
+      if (!this.expanded()) {
+        container()?.dispatchEvent(new MouseEvent('mouseenter'));
+      }
     };
     const onFocusOut = (event: FocusEvent) => {
       const stack = container();

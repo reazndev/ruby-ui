@@ -13,10 +13,21 @@ import { fixtureHost } from '../../fixture-host';
   template: `
     <div cdkDropListGroup>
       <ruby-sortable-list [(items)]="todo">
-        <ng-template rubySortableItem let-task>{{ task }}</ng-template>
+        <ng-template
+          rubySortableItem
+          let-task
+          >{{ task }}</ng-template
+        >
       </ruby-sortable-list>
-      <ruby-sortable-list [(items)]="done" (transfer)="moved = $event.item">
-        <ng-template rubySortableItem let-task>{{ task }}</ng-template>
+      <ruby-sortable-list
+        [(items)]="done"
+        (transfer)="moved = $event.item"
+      >
+        <ng-template
+          rubySortableItem
+          let-task
+          >{{ task }}</ng-template
+        >
       </ruby-sortable-list>
     </div>
   `,

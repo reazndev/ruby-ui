@@ -17,7 +17,12 @@ import {
   ViewEncapsulation,
   type WritableSignal,
 } from '@angular/core';
-import { injectDialogRef, NgpDialog, NgpDialogManager, NgpDialogOverlay } from 'ng-primitives/dialog';
+import {
+  injectDialogRef,
+  NgpDialog,
+  NgpDialogManager,
+  NgpDialogOverlay,
+} from 'ng-primitives/dialog';
 
 import { roundedClip } from './kinds';
 import { RubyIconButton } from '../actions/button';
@@ -70,7 +75,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export class RubyLightbox {
   /** The full-size source; empty uses the thumbnail's. */
   readonly referrerPolicy = input<ReferrerPolicy>('', { alias: 'rubyLightboxReferrerPolicy' });
-  readonly crossOrigin = input<'anonymous' | 'use-credentials' | undefined>(undefined, { alias: 'rubyLightboxCrossOrigin' });
+  readonly crossOrigin = input<'anonymous' | 'use-credentials' | undefined>(undefined, {
+    alias: 'rubyLightboxCrossOrigin',
+  });
   readonly src = input<string>('', { alias: 'rubyLightbox' });
 
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -82,16 +89,27 @@ export class RubyLightbox {
 
   /** The thumbnail image: a `ruby-image` photo, any img inside, or the host itself. */
   image(): HTMLImageElement | null {
-    if (this.el instanceof HTMLImageElement) {return this.el;}
-    return this.el.querySelector<HTMLImageElement>('.ruby-image-photo') ?? this.el.querySelector('img');
+    if (this.el instanceof HTMLImageElement) {
+      return this.el;
+    }
+    return (
+      this.el.querySelector<HTMLImageElement>('.ruby-image-photo') ?? this.el.querySelector('img')
+    );
   }
 
   fullSrc(): string {
-    return nonEmpty(this.src()) ?? nonEmpty(this.image()?.currentSrc) ?? nonEmpty(this.image()?.src) ?? '';
+    return (
+      nonEmpty(this.src()) ??
+      nonEmpty(this.image()?.currentSrc) ??
+      nonEmpty(this.image()?.src) ??
+      ''
+    );
   }
 
   show(): void {
-    if (this.open()) {return;}
+    if (this.open()) {
+      return;
+    }
     const items = this.group?.items() ?? [this];
     const data: LightboxData = { items, index: signal(Math.max(0, items.indexOf(this))) };
     const ref = this.manager.open(RubyLightboxView, {
@@ -106,7 +124,9 @@ export class RubyLightbox {
       this.open.set(false);
       // After paging, focus goes to the thumbnail the viewer closed on.
       const current = items[data.index()];
-      if (current !== this) {setTimeout(() => current.el.focus());}
+      if (current !== this) {
+        setTimeout(() => current.el.focus());
+      }
     });
   }
 }
@@ -124,9 +144,12 @@ export class RubyLightboxGroup {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
-host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
+  host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
   template: `
-    <div #backdrop class="ruby-lightbox-backdrop"></div>
+    <div
+      #backdrop
+      class="ruby-lightbox-backdrop"
+    ></div>
     <!-- template-disable-next-line interactive-supports-focus -- the dialog holds focus; a stage click is the pointer version of Escape -->
     <div
       class="ruby-lightbox-stage"
@@ -139,11 +162,14 @@ host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
       <img
         #img
         class="ruby-lightbox-img"
-        [attr.referrerpolicy]="current().referrerPolicy() || current().image()?.referrerPolicy || null"
+        [attr.referrerpolicy]="
+          current().referrerPolicy() || current().image()?.referrerPolicy || null
+        "
         [attr.crossorigin]="current().crossOrigin() ?? current().image()?.crossOrigin ?? null"
         [src]="current().fullSrc()"
         [alt]="alt()"
-        draggable="false" />
+        draggable="false"
+      />
       <button
         rubyIconButton
         round
@@ -151,24 +177,35 @@ host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
         class="ruby-lightbox-close"
         [icon]="closeIcon"
         [aria-label]="labels.close"
-        (click)="close()"></button>
+        (click)="close()"
+      ></button>
       @if (data.items.length > 1) {
-        <div class="ruby-lightbox-pager" rubyShape rubyLayer="1">
+        <div
+          class="ruby-lightbox-pager"
+          rubyShape
+          rubyLayer="1"
+        >
           <button
             rubyIconButton
             round
             size="sm"
             [icon]="prevIcon"
             [aria-label]="labels.previousImage"
-            (click)="page(-1)"></button>
-          <span class="ruby-lightbox-count"><ruby-sliding-number [value]="data.index() + 1" /><span>/ {{ data.items.length }}</span></span>
+            (click)="page(-1)"
+          ></button>
+          <span class="ruby-lightbox-count"
+            ><ruby-sliding-number [value]="data.index() + 1" /><span
+              >/ {{ data.items.length }}</span
+            ></span
+          >
           <button
             rubyIconButton
             round
             size="sm"
             [icon]="nextIcon"
             [aria-label]="labels.nextImage"
-            (click)="page(1)"></button>
+            (click)="page(1)"
+          ></button>
         </div>
       }
     </div>
@@ -200,7 +237,10 @@ export class RubyLightboxView {
 
   constructor() {
     afterNextRender(() => {
-      this.smooth = nonZeroOr(parseFloat(getComputedStyle(this.host).getPropertyValue('--smooth')), 0.6);
+      this.smooth = nonZeroOr(
+        parseFloat(getComputedStyle(this.host).getPropertyValue('--smooth')),
+        0.6,
+      );
       this.hideThumb(this.current(), true);
       this.morph(this.thumbBox(this.current()), this.fitBox(this.current()), [0, 1]);
     });
@@ -223,7 +263,9 @@ export class RubyLightboxView {
   /** Shows the next (`1`) or previous (`-1`) photo; the old one leaves the other way. */
   page(dir: 1 | -1, fromOffset = 0): void {
     const n = this.data.items.length;
-    if (n < 2) {return;}
+    if (n < 2) {
+      return;
+    }
     const old = this.current();
     const el = this.img().nativeElement;
     const duration = this.motion.ms(RUBY_DURATION.morph);
@@ -241,12 +283,19 @@ export class RubyLightboxView {
           ],
           { duration: duration * 0.8, easing: RUBY_EASE.io, fill: 'forwards' },
         )
-        .finished.finally(() => ghost.remove()).catch((error: unknown) => reportError(error));
+        .finished.finally(() => ghost.remove())
+        .catch((error: unknown) => reportError(error));
       motionBlur(ghost, duration * 0.6, 1.8, 'x');
-      el.animate([{ transform: `translateX(${dir * shift}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], {
-        duration,
-        easing: this.motion.spring,
-      });
+      el.animate(
+        [
+          { transform: `translateX(${dir * shift}px)`, opacity: 0 },
+          { transform: 'none', opacity: 1 },
+        ],
+        {
+          duration,
+          easing: this.motion.spring,
+        },
+      );
       motionBlur(el, duration * 0.6, 1.8, 'x');
     }
     this.hideThumb(old, false);
@@ -259,15 +308,21 @@ export class RubyLightboxView {
     const fit = () => {
       this.cancelFit = null;
       const [from, to] = [this.placedBox(), this.fitBox(this.current())];
-      if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) {this.place(to, 1);}
-      else {this.morph(from, to, [1, 1]);}
+      if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) {
+        this.place(to, 1);
+      } else {
+        this.morph(from, to, [1, 1]);
+      }
     };
     // Checked after render: until then the img still holds the previous, already loaded photo.
     let raf = 0;
     const rendered = afterNextRender(
       () => {
-        if (el.complete) {raf = requestAnimationFrame(fit);}
-        else {el.addEventListener('load', fit, { once: true });}
+        if (el.complete) {
+          raf = requestAnimationFrame(fit);
+        } else {
+          el.addEventListener('load', fit, { once: true });
+        }
       },
       { injector: this.injector },
     );
@@ -280,22 +335,37 @@ export class RubyLightboxView {
   }
 
   protected onKey(event: KeyboardEvent): void {
-    const dir = new Map<string, 1 | -1>([['ArrowRight', 1], ['ArrowLeft', -1]]).get(event.key);
-    if (dir === undefined || this.data.items.length < 2) {return;}
+    const dir = new Map<string, 1 | -1>([
+      ['ArrowRight', 1],
+      ['ArrowLeft', -1],
+    ]).get(event.key);
+    if (dir === undefined || this.data.items.length < 2) {
+      return;
+    }
     event.preventDefault();
     this.page(dir);
   }
 
   protected onStageClick(event: MouseEvent): void {
-    if (this.dragged) {return;}
+    if (this.dragged) {
+      return;
+    }
     const target = requireElement(event.target, HTMLElement);
-    if (target.closest('button, .ruby-lightbox-pager') || target === this.img().nativeElement) {return;}
+    if (target.closest('button, .ruby-lightbox-pager') || target === this.img().nativeElement) {
+      return;
+    }
     this.close();
   }
 
   /** A vertical swipe dismisses; a sideways swipe pages through a group. */
   protected onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || this.pointer !== null || requireElement(event.target, Element).closest('button, .ruby-lightbox-pager')) {return;}
+    if (
+      event.button !== 0 ||
+      this.pointer !== null ||
+      requireElement(event.target, Element).closest('button, .ruby-lightbox-pager')
+    ) {
+      return;
+    }
     const id = (this.pointer = event.pointerId);
     const stage = requireElement(event.currentTarget, HTMLElement);
     const el = this.img().nativeElement;
@@ -306,15 +376,22 @@ export class RubyLightboxView {
     let [dx, dy] = [0, 0];
     this.dragged = false;
     const move = (e: PointerEvent) => {
-      if (e.pointerId !== id) {return;}
+      if (e.pointerId !== id) {
+        return;
+      }
       [dx, dy] = [e.clientX - x0, e.clientY - y0];
-      if ((nonEmpty(axis) === undefined)) {
-        if (Math.hypot(dx, dy) < 6) {return;}
+      if (nonEmpty(axis) === undefined) {
+        if (Math.hypot(dx, dy) < 6) {
+          return;
+        }
         axis = Math.abs(dx) > Math.abs(dy) && this.data.items.length > 1 ? 'x' : 'y';
         this.dragged = true;
         stage.setPointerCapture(e.pointerId);
       }
-      samples = [...samples, [e.timeStamp, e.clientX, e.clientY] satisfies [number, number, number]].filter(([t]) => e.timeStamp - t < 90);
+      samples = [
+        ...samples,
+        [e.timeStamp, e.clientX, e.clientY] satisfies [number, number, number],
+      ].filter(([t]) => e.timeStamp - t < 90);
       if (axis === 'x') {
         el.style.transform = `translateX(${dx}px)`;
         return;
@@ -324,14 +401,18 @@ export class RubyLightboxView {
       backdrop.style.opacity = `${1 - Math.min(1, Math.abs(dy) / (window.innerHeight * 0.45))}`;
     };
     const up = (e: PointerEvent) => {
-      if (e.pointerId !== id) {return;}
+      if (e.pointerId !== id) {
+        return;
+      }
       this.pointer = null;
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerup', up);
       stage.removeEventListener('pointercancel', up);
       // The click that ends a drag is not a click beside the photo.
       setTimeout(() => (this.dragged = false));
-      if ((nonEmpty(axis) === undefined)) {return;}
+      if (nonEmpty(axis) === undefined) {
+        return;
+      }
       const [t0, ax, ay] = samples[0];
       const [t1, bx, by] = samples[samples.length - 1];
       const dt = Math.max(1, t1 - t0);
@@ -350,9 +431,17 @@ export class RubyLightboxView {
       const fade = nonEmpty(backdrop.style.opacity) ?? '1';
       el.style.transform = '';
       backdrop.style.opacity = '1';
-      if (!isNonZero(duration)) {return;}
-      el.animate([{ transform: from }, { transform: 'none' }], { duration, easing: this.motion.spring });
-      backdrop.animate([{ opacity: fade }, { opacity: 1 }], { duration, easing: this.motion.spring });
+      if (!isNonZero(duration)) {
+        return;
+      }
+      el.animate([{ transform: from }, { transform: 'none' }], {
+        duration,
+        easing: this.motion.spring,
+      });
+      backdrop.animate([{ opacity: fade }, { opacity: 1 }], {
+        duration,
+        easing: this.motion.spring,
+      });
     };
     stage.addEventListener('pointermove', move);
     stage.addEventListener('pointerup', up);
@@ -369,16 +458,25 @@ export class RubyLightboxView {
     const backdrop = this.backdrop().nativeElement;
     const fade = parseFloat(nonEmpty(backdrop.style.opacity) ?? '1');
     const item = this.current();
-    const duration = this.morph(from, this.thumbBox(item), [fade, 0], () => this.hideThumb(item, false));
+    const duration = this.morph(from, this.thumbBox(item), [fade, 0], () =>
+      this.hideThumb(item, false),
+    );
     // ng-primitives waits for the overlay's animations before it removes the viewer.
-    if (isNonZero(duration)) {this.host.animate([{ opacity: 1 }, { opacity: 1 }], { duration });}
+    if (isNonZero(duration)) {
+      this.host.animate([{ opacity: 1 }, { opacity: 1 }], { duration });
+    }
   }
 
   /**
    * Springs the photo from one box to another (position, size and corner radius together) and
    * fades the backdrop between the two `fade` values. Returns the duration; 0 at Instant.
    */
-  private morph(from: Box, to: Box, [fadeFrom, fadeTo]: [number, number], done?: () => void): number {
+  private morph(
+    from: Box,
+    to: Box,
+    [fadeFrom, fadeTo]: [number, number],
+    done?: () => void,
+  ): number {
     this.stop?.();
     const duration = this.motion.ms(RUBY_DURATION.morph * 1.1);
     if (!isNonZero(duration)) {
@@ -392,7 +490,13 @@ export class RubyLightboxView {
     const frame = (now: number) => {
       const p = spring.at(now);
       this.place(
-        { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), w: lerp(from.w, to.w, p), h: lerp(from.h, to.h, p), r: lerp(from.r, to.r, p) },
+        {
+          x: lerp(from.x, to.x, p),
+          y: lerp(from.y, to.y, p),
+          w: lerp(from.w, to.w, p),
+          h: lerp(from.h, to.h, p),
+          r: lerp(from.r, to.r, p),
+        },
         lerp(fadeFrom, fadeTo, Math.min(1, p)),
       );
       if (!spring.settled(now)) {
@@ -407,13 +511,23 @@ export class RubyLightboxView {
     this.stop = () => cancelAnimationFrame(raf);
     // Fast travel: blur along the longer axis of the move.
     const [mx, my] = [Math.abs(to.x - from.x), Math.abs(to.y - from.y)];
-    motionBlur(this.img().nativeElement, duration * 0.5, Math.min(1.8, Math.hypot(mx, my) / 160), mx >= my ? 'x' : 'y');
+    motionBlur(
+      this.img().nativeElement,
+      duration * 0.5,
+      Math.min(1.8, Math.hypot(mx, my) / 160),
+      mx >= my ? 'x' : 'y',
+    );
     return duration;
   }
 
   private place(box: Box, fade: number): void {
     const el = this.img().nativeElement;
-    Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
+    Object.assign(el.style, {
+      left: `${box.x}px`,
+      top: `${box.y}px`,
+      width: `${box.w}px`,
+      height: `${box.h}px`,
+    });
     el.style.clipPath = box.r > 0.5 ? roundedClip(box.w, box.h, box.r, this.smooth) : '';
     this.backdrop().nativeElement.style.opacity = `${Math.max(0, Math.min(1, fade))}`;
   }
@@ -429,14 +543,22 @@ export class RubyLightboxView {
     const r = (img ?? item.el).getBoundingClientRect();
     const shaped = (img ?? item.el).closest<HTMLElement>('[data-shape]') ?? item.el;
     const radius = nonZeroOr(parseFloat(getComputedStyle(shaped).borderTopLeftRadius), 0);
-    return { x: r.left, y: r.top, w: r.width, h: r.height, r: Math.min(radius, r.width / 2, r.height / 2) };
+    return {
+      x: r.left,
+      y: r.top,
+      w: r.width,
+      h: r.height,
+      r: Math.min(radius, r.width / 2, r.height / 2),
+    };
   }
 
   /** The photo fitted into the screen, edge to edge. */
   private fitBox(item: RubyLightbox): Box {
     const thumb = item.image();
     const full = this.img().nativeElement;
-    const [nw, nh] = isNonZero(full.naturalWidth) ? [full.naturalWidth, full.naturalHeight] : [nonZeroOr(thumb?.naturalWidth, 4), nonZeroOr(thumb?.naturalHeight, 3)];
+    const [nw, nh] = isNonZero(full.naturalWidth)
+      ? [full.naturalWidth, full.naturalHeight]
+      : [nonZeroOr(thumb?.naturalWidth, 4), nonZeroOr(thumb?.naturalHeight, 3)];
     const [vw, vh] = [window.innerWidth, window.innerHeight];
     const s = Math.min(vw / nw, vh / nh);
     return { x: (vw - nw * s) / 2, y: (vh - nh * s) / 2, w: nw * s, h: nh * s, r: 0 };
@@ -444,7 +566,9 @@ export class RubyLightboxView {
 
   private hideThumb(item: RubyLightbox, hidden: boolean): void {
     const img = item.image();
-    if (img) {img.style.visibility = hidden ? 'hidden' : '';}
+    if (img) {
+      img.style.visibility = hidden ? 'hidden' : '';
+    }
   }
 }
 

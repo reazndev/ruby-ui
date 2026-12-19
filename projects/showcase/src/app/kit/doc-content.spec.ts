@@ -8,10 +8,14 @@ import { copyText, DocContent, INSTALL, STYLES } from './doc-content';
 
 describe('Copy for AI', () => {
   it('includes all the matching guides and both example files without generation metadata', () => {
-    const text = copyText('Avatar', [
-      '---\nname: Avatar\nshowcase: /avatar\n---\n# Avatar\n<!-- api:start (generated) -->\nAPI table\n<!-- api:end -->',
-      '# Avatar group\nUse the group for a team.',
-    ], { html: '<ruby-avatar />', ts: 'export class Example {}' });
+    const text = copyText(
+      'Avatar',
+      [
+        '---\nname: Avatar\nshowcase: /avatar\n---\n# Avatar\n<!-- api:start (generated) -->\nAPI table\n<!-- api:end -->',
+        '# Avatar group\nUse the group for a team.',
+      ],
+      { html: '<ruby-avatar />', ts: 'export class Example {}' },
+    );
 
     expect(text).toContain(INSTALL);
     expect(text).toContain(STYLES);
@@ -24,7 +28,10 @@ describe('Copy for AI', () => {
   });
 
   it('preserves examples that contain their own code fences when the page has no guide', () => {
-    const text = copyText('Chat', [], { html: '<ruby-thread />', ts: "const message = '```html';" });
+    const text = copyText('Chat', [], {
+      html: '<ruby-thread />',
+      ts: "const message = '```html';",
+    });
     expect(text).toContain('````ts');
     expect(text).toContain('<ruby-thread />');
   });
@@ -65,7 +72,9 @@ describe('DocContent index lifetime', () => {
     });
     const table = { examples: {} };
     const index = { table, button: { examples: {} } };
-    const fetchIndex = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(index) }));
+    const fetchIndex = vi.fn(() =>
+      Promise.resolve({ ok: true, json: () => Promise.resolve(index) }),
+    );
     vi.stubGlobal('fetch', fetchIndex);
     const docs = TestBed.inject(DocContent);
     const visit = (url: string) => {

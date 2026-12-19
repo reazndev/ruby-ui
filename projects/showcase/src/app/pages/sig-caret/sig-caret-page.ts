@@ -8,16 +8,24 @@ import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
   imports: [SIG_IMPORTS, RubySmoothCaret],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Smooth caret" lede="The caret smears to where it goes and keeps up with typing.">
+    <sc-page
+      title="Smooth caret"
+      lede="The caret smears to where it goes and keeps up with typing."
+    >
       <sc-section title="Sizes">
         @for (size of sizes; track size) {
           <label
             class="sig-field sized"
             rubyShape
             rubyLayer="-1"
-            [style.--size.px]="size">
+            [style.--size.px]="size"
+          >
             <ruby-icon [icon]="rubyAtSign" />
-            <input rubySmoothCaret value="smooth caret" [attr.aria-label]="'Size ' + size" />
+            <input
+              rubySmoothCaret
+              value="smooth caret"
+              [attr.aria-label]="'Size ' + size"
+            />
           </label>
         }
       </sc-section>
@@ -28,9 +36,14 @@ import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
             class="sig-field sized"
             rubyShape
             rubyLayer="-1"
-            style="--size: 48px">
+            style="--size: 48px"
+          >
             <ruby-icon [icon]="rubyAtSign" />
-            <input rubySmoothCaret value="smooth caret" aria-label="Size 48" />
+            <input
+              rubySmoothCaret
+              value="smooth caret"
+              aria-label="Size 48"
+            />
           </label>
         </ng-container>
       </sc-section>
@@ -41,70 +54,109 @@ import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
             class="sig-field sized"
             rubyShape
             rubyLayer="-1"
-            style="--size: 15px; --caret: var(--accent)">
+            style="--size: 15px; --caret: var(--accent)"
+          >
             <ruby-icon [icon]="rubyAtSign" />
-            <input rubySmoothCaret value="smooth caret" aria-label="Accent caret" />
+            <input
+              rubySmoothCaret
+              value="smooth caret"
+              aria-label="Accent caret"
+            />
           </label>
         </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
-          <label class="sig-field" rubyShape rubyLayer="-1">
+          <label
+            class="sig-field"
+            rubyShape
+            rubyLayer="-1"
+          >
             <ruby-icon [icon]="rubyAtSign" />
             <input
               rubySmoothCaret
               value="smooth caret"
               aria-label="Disabled"
-              disabled />
+              disabled
+            />
           </label>
         </ng-container>
       </sc-section>
 
       <sc-section title="Read only">
         <ng-container *rubyLazy>
-          <label class="sig-field" rubyShape rubyLayer="-1">
+          <label
+            class="sig-field"
+            rubyShape
+            rubyLayer="-1"
+          >
             <ruby-icon [icon]="rubyAtSign" />
             <input
               rubySmoothCaret
               value="smooth caret"
               aria-label="Read only"
-              readonly />
+              readonly
+            />
           </label>
         </ng-container>
       </sc-section>
 
       <sc-section title="Long value and password">
         <ng-container *rubyLazy>
-          <label class="sig-field" rubyShape rubyLayer="-1">
+          <label
+            class="sig-field"
+            rubyShape
+            rubyLayer="-1"
+          >
             <ruby-icon [icon]="rubySearch" />
-            <input rubySmoothCaret value="a value much longer than the field so it scrolls sideways" aria-label="Long value" />
+            <input
+              rubySmoothCaret
+              value="a value much longer than the field so it scrolls sideways"
+              aria-label="Long value"
+            />
           </label>
-          <label class="sig-field" rubyShape rubyLayer="-1">
+          <label
+            class="sig-field"
+            rubyShape
+            rubyLayer="-1"
+          >
             <ruby-icon [icon]="rubyLock" />
             <input
               rubySmoothCaret
               type="password"
               value="hunter22"
-              aria-label="Password" />
+              aria-label="Password"
+            />
           </label>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ disabled: disabled(), readOnly: readOnly() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ disabled: disabled(), readOnly: readOnly() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
           <ruby-switch [(checked)]="readOnly">Read only</ruby-switch>
         </div>
         <ng-container *rubyLazy>
-          <label class="sig-field" rubyShape rubyLayer="-1">
+          <label
+            class="sig-field"
+            rubyShape
+            rubyLayer="-1"
+          >
             <ruby-icon [icon]="rubyAtSign" />
             <input
               rubySmoothCaret
               value="smooth caret"
               aria-label="Smooth caret"
               [disabled]="disabled()"
-              [readOnly]="readOnly()" />
+              [readOnly]="readOnly()"
+            />
           </label>
         </ng-container>
       </sc-section>
@@ -113,8 +165,13 @@ import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
   styles: [
     SIG_STYLES,
     `
-      .sized { width: min(100%, calc(var(--size) * 18)); height: calc(var(--size) * 2.2 + 4px); }
-      .sized input { font-size: var(--size); }
+      .sized {
+        width: min(100%, calc(var(--size) * 18));
+        height: calc(var(--size) * 2.2 + 4px);
+      }
+      .sized input {
+        font-size: var(--size);
+      }
     `,
   ],
 })

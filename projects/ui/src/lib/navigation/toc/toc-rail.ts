@@ -1,4 +1,12 @@
-import { afterNextRender, afterRenderEffect, DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
 import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
@@ -32,8 +40,9 @@ export function tocRailPath(stops: readonly TocRailStop[]): { d: string; ends: n
     const x = RAIL_X[stop.level];
     const top = stop.top + JOG;
     const bottom = Math.max(top, stop.bottom - JOG);
-    if (!at) {d = `M${x} ${top}`;}
-    else if (at[0] === x) {
+    if (!at) {
+      d = `M${x} ${top}`;
+    } else if (at[0] === x) {
       d += ` L${x} ${top}`;
       length += top - at[1];
     } else {
@@ -81,7 +90,9 @@ function sCurveLength([x0, y0]: [number, number], [x1, y1]: [number, number]): n
 })
 export class RubyTocRail {
   /** The links, in order, with their levels. */
-  readonly links = input.required<ReadonlyArray<{ el: HTMLElement; level: 1 | 2 }>>({ alias: 'rubyTocRail' });
+  readonly links = input.required<ReadonlyArray<{ el: HTMLElement; level: 1 | 2 }>>({
+    alias: 'rubyTocRail',
+  });
   /** Index of the current link; the fill ends beside its label. */
   readonly current = input(-1);
 
@@ -102,7 +113,9 @@ export class RubyTocRail {
     afterNextRender({
       write: () => {
         list = this.svg.parentElement;
-        if (list) {rubySizes.observe(list, resized);}
+        if (list) {
+          rubySizes.observe(list, resized);
+        }
       },
     });
     afterRenderEffect({
@@ -114,7 +127,9 @@ export class RubyTocRail {
       write: (draw) => draw()?.(),
     });
     destroyRef.onDestroy(() => {
-      if (list) {rubySizes.unobserve(list, resized);}
+      if (list) {
+        rubySizes.unobserve(list, resized);
+      }
       this.stop?.();
     });
   }
@@ -122,7 +137,11 @@ export class RubyTocRail {
   /** Reads where the links are; the returned call draws the rail and moves the fill. */
   private draw(animate: boolean): () => void {
     const links = this.links();
-    const boxes = links.map(({ el, level }) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, level }));
+    const boxes = links.map(({ el, level }) => ({
+      top: el.offsetTop,
+      bottom: el.offsetTop + el.offsetHeight,
+      level,
+    }));
     return () => {
       const { d, ends } = tocRailPath(boxes);
       this.ends = ends;
@@ -136,7 +155,9 @@ export class RubyTocRail {
         this.paint(target);
         return;
       }
-      this.stop = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) => this.paint(from + (target - from) * p));
+      this.stop = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) =>
+        this.paint(from + (target - from) * p),
+      );
     };
   }
 
@@ -144,7 +165,9 @@ export class RubyTocRail {
     this.shown = length;
     const fill = this.svg.querySelector<SVGPathElement>('.ruby-toc-fill');
     const dot = this.svg.querySelector<SVGCircleElement>('.ruby-toc-dot');
-    if (!fill || !dot) {return;}
+    if (!fill || !dot) {
+      return;
+    }
     // A dash as long as the fill, then a gap past the end of the path.
     fill.style.strokeDasharray = `${length} ${(this.ends.at(-1) ?? 0) + 1}`;
     const end = fill.getTotalLength() !== 0 ? fill.getPointAtLength(length) : { x: 0, y: 0 };

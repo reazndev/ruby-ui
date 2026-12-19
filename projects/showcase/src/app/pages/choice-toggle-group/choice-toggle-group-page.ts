@@ -17,14 +17,32 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-toggle-group-page',
-  imports: [SC_KIT, RubyToggleGroup, RubyToggle, RubyIcon, RubySwitch, ReactiveFormsModule, ScReadout],
+  imports: [
+    SC_KIT,
+    RubyToggleGroup,
+    RubyToggle,
+    RubyIcon,
+    RubySwitch,
+    ReactiveFormsModule,
+    ScReadout,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Toggle group" lede="Pick several; picked neighbours fuse into one pill that stretches and splits.">
+    <sc-page
+      title="Toggle group"
+      lede="Pick several; picked neighbours fuse into one pill that stretches and splits."
+    >
       <sc-section title="Icons">
-        <ruby-toggle-group [value]="['bold', 'italic']" aria-label="Format">
+        <ruby-toggle-group
+          [value]="['bold', 'italic']"
+          aria-label="Format"
+        >
           @for (m of marks; track m.value) {
-            <button [rubyToggle]="m.value" [attr.aria-label]="m.label"><ruby-icon [icon]="m.icon" /></button>
+            <button
+              [rubyToggle]="m.value"
+              [attr.aria-label]="m.label"
+              ><ruby-icon [icon]="m.icon"
+            /></button>
           }
         </ruby-toggle-group>
       </sc-section>
@@ -32,7 +50,10 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
       <sc-section title="Text">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-toggle-group [(value)]="picked" aria-label="Days">
+            <ruby-toggle-group
+              [(value)]="picked"
+              aria-label="Days"
+            >
               @for (d of days; track d) {
                 <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
               }
@@ -45,12 +66,24 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-toggle-group [value]="['bold']" aria-label="Format">
+            <ruby-toggle-group
+              [value]="['bold']"
+              aria-label="Format"
+            >
               @for (m of marks; track m.value) {
-                <button [rubyToggle]="m.value" [attr.aria-label]="m.label" [disabled]="m.value === 'code'"><ruby-icon [icon]="m.icon" /></button>
+                <button
+                  [rubyToggle]="m.value"
+                  [attr.aria-label]="m.label"
+                  [disabled]="m.value === 'code'"
+                  ><ruby-icon [icon]="m.icon"
+                /></button>
               }
             </ruby-toggle-group>
-            <ruby-toggle-group [value]="['tue', 'wed']" disabled aria-label="Days">
+            <ruby-toggle-group
+              [value]="['tue', 'wed']"
+              disabled
+              aria-label="Days"
+            >
               @for (d of days; track d) {
                 <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
               }
@@ -62,21 +95,38 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
       <sc-section title="Form control">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-toggle-group [formControl]="align" aria-label="Align">
+            <ruby-toggle-group
+              [formControl]="align"
+              aria-label="Align"
+            >
               @for (a of aligns; track a.value) {
-                <button [rubyToggle]="a.value" [attr.aria-label]="a.value"><ruby-icon [icon]="a.icon" /></button>
+                <button
+                  [rubyToggle]="a.value"
+                  [attr.aria-label]="a.value"
+                  ><ruby-icon [icon]="a.icon"
+                /></button>
               }
             </ruby-toggle-group>
             <sc-readout [value]="value()" />
           </div>
         </ng-container>
       </sc-section>
-      <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
-          <ruby-toggle-group [value]="['tue', 'wed']" [disabled]="disabled()" aria-label="Days">
+          <ruby-toggle-group
+            [value]="['tue', 'wed']"
+            [disabled]="disabled()"
+            aria-label="Days"
+          >
             @for (d of days; track d) {
               <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
             }

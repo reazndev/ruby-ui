@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
 
 import { type Bone } from './measure';
 import { RubyMotion } from '../../foundations/motion/motion';
@@ -30,7 +37,11 @@ const geometry = (bone: Bone): ShapeGeometry =>
   hostDirectives: [{ directive: RubyShape, inputs: ['rubyShape'] }],
   template: `
     @if (!motion.instant() && clip()) {
-      <span class="ruby-bones-sweep" [style.clip-path]="clip()" [style.--phase.ms]="phase()"></span>
+      <span
+        class="ruby-bones-sweep"
+        [style.clip-path]="clip()"
+        [style.--phase.ms]="phase()"
+      ></span>
     }
   `,
   host: {
@@ -49,8 +60,13 @@ export class RubyBones {
 
   protected readonly clip = computed(() => {
     const outlines = this.outlines();
-    if (outlines.length === 0) {return '';}
-    const smooth = nonZeroOr(parseFloat(getComputedStyle(this.host).getPropertyValue('--smooth')), 0);
+    if (outlines.length === 0) {
+      return '';
+    }
+    const smooth = nonZeroOr(
+      parseFloat(getComputedStyle(this.host).getPropertyValue('--smooth')),
+      0,
+    );
     return `path('${shapesPath(outlines, smooth)}')`;
   });
 

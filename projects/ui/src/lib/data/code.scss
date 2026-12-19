@@ -7,7 +7,15 @@
 // unset knob changes nothing. A diff reads only its own knobs.
 
 .ruby-code-frame {
-  --code-font: var(--font-mono, ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace);
+  --code-font: var(
+    --font-mono,
+    ui-monospace,
+    'SF Mono',
+    'JetBrains Mono',
+    Menlo,
+    Consolas,
+    monospace
+  );
   --code-pad: 16px;
   --tab-h: #{tokens.dense(30px)};
   --tab-join: 10px;
@@ -112,7 +120,8 @@
 .ruby-code-line {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  padding-inline: var(--ruby-code-block-padding, var(--code-pad)) calc(var(--ruby-code-block-padding, var(--code-pad)) + 8px);
+  padding-inline: var(--ruby-code-block-padding, var(--code-pad))
+    calc(var(--ruby-code-block-padding, var(--code-pad)) + 8px);
 }
 
 .ruby-code-no {
@@ -123,27 +132,56 @@
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
-.ruby-code:not([data-numbers], .ruby-diff-unified) .ruby-code-no { display: none; }
-.ruby-code:not([data-numbers], .ruby-diff-unified) .ruby-code-line { grid-template-columns: minmax(0, 1fr); }
+.ruby-code:not([data-numbers], .ruby-diff-unified) .ruby-code-no {
+  display: none;
+}
+.ruby-code:not([data-numbers], .ruby-diff-unified) .ruby-code-line {
+  grid-template-columns: minmax(0, 1fr);
+}
 
 .ruby-code-text {
   white-space: pre;
-  &:empty::before { content: '\200b'; }
+  &:empty::before {
+    content: '\200b';
+  }
 }
 
 // Tokens. The 900 steps pass 4.5:1 on the well in both themes.
 .ruby-code-text {
-  .t-comment { color: var(--fg-3); font-style: italic; }
-  .t-keyword { color: var(--ruby-900); }
-  .t-string { color: var(--green-900); }
-  .t-number { color: var(--orange-900); }
-  .t-fn { color: var(--blue-900); }
-  .t-type { color: var(--teal-900); }
-  .t-tag { color: var(--pink-900); }
-  .t-attr { color: var(--amber-900); }
-  .t-prop { color: var(--indigo-900); }
-  .t-var { color: var(--violet-900); }
-  .t-punct { color: var(--fg-2); }
+  .t-comment {
+    color: var(--fg-3);
+    font-style: italic;
+  }
+  .t-keyword {
+    color: var(--ruby-900);
+  }
+  .t-string {
+    color: var(--green-900);
+  }
+  .t-number {
+    color: var(--orange-900);
+  }
+  .t-fn {
+    color: var(--blue-900);
+  }
+  .t-type {
+    color: var(--teal-900);
+  }
+  .t-tag {
+    color: var(--pink-900);
+  }
+  .t-attr {
+    color: var(--amber-900);
+  }
+  .t-prop {
+    color: var(--indigo-900);
+  }
+  .t-var {
+    color: var(--violet-900);
+  }
+  .t-punct {
+    color: var(--fg-2);
+  }
 }
 
 // Diff rows: changed rows get a tinted fill.
@@ -153,8 +191,12 @@
   display: block;
   min-width: 0;
 
-  .ruby-code-well { border-radius: var(--ruby-diff-view-radius, calc(var(--r-card) - 4px)); }
-  .ruby-code { font-size: var(--ruby-diff-view-font-size, 13px); }
+  .ruby-code-well {
+    border-radius: var(--ruby-diff-view-radius, calc(var(--r-card) - 4px));
+  }
+  .ruby-code {
+    font-size: var(--ruby-diff-view-font-size, 13px);
+  }
 }
 
 .ruby-diff-unified .ruby-code-line {
@@ -168,14 +210,24 @@
   color: var(--fg-3);
   user-select: none;
 }
-.ruby-code-line[data-kind='add'] .ruby-diff-mark { color: var(--success-fg); }
-.ruby-code-line[data-kind='del'] .ruby-diff-mark { color: var(--danger-fg); }
+.ruby-code-line[data-kind='add'] .ruby-diff-mark {
+  color: var(--success-fg);
+}
+.ruby-code-line[data-kind='del'] .ruby-diff-mark {
+  color: var(--danger-fg);
+}
 
 .ruby-diff {
-  .ruby-code-line[data-kind='add'] { background: color-mix(in oklab, var(--add) 8%, transparent); }
-  .ruby-code-line[data-kind='del'] { background: color-mix(in oklab, var(--del) 8%, transparent); }
+  .ruby-code-line[data-kind='add'] {
+    background: color-mix(in oklab, var(--add) 8%, transparent);
+  }
+  .ruby-code-line[data-kind='del'] {
+    background: color-mix(in oklab, var(--del) 8%, transparent);
+  }
   // Comments on a tinted row step up a level to keep 4.5:1.
-  .ruby-code-line:is([data-kind='add'], [data-kind='del']) .t-comment { color: var(--fg-2); }
+  .ruby-code-line:is([data-kind='add'], [data-kind='del']) .t-comment {
+    color: var(--fg-2);
+  }
 }
 
 .ruby-diff-hunk {
@@ -187,7 +239,9 @@
   // --fg-3 drops under 4.5:1 on the hover fill over the well.
   color: var(--fg-2);
 
-  .ruby-code-text { font: 450 12px/1.7 var(--code-font); }
+  .ruby-code-text {
+    font: 450 12px/1.7 var(--code-font);
+  }
 }
 
 // Split view: two columns that wrap long lines instead of scrolling.
@@ -197,8 +251,13 @@
   font: 450 var(--ruby-diff-view-font-size, 13px)/1.7 var(--code-font);
   font-variant-ligatures: none;
 
-  .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .ruby-diff-hunk .ruby-code-text { white-space: pre; }
+  .ruby-code-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ruby-diff-hunk .ruby-code-text {
+    white-space: pre;
+  }
 }
 
 .ruby-diff-pair {
@@ -219,5 +278,9 @@
 
 // A scrolling body takes keyboard focus; the scroll-fade mask clips its outline, so the well
 // draws the focus ring instead.
-.ruby-code-body:focus-visible { outline: none; }
-.ruby-code-well:has(> .ruby-code-body:focus-visible) { --s-focus: 1; }
+.ruby-code-body:focus-visible {
+  outline: none;
+}
+.ruby-code-well:has(> .ruby-code-body:focus-visible) {
+  --s-focus: 1;
+}

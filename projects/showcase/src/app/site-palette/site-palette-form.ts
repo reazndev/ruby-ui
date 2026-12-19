@@ -1,4 +1,15 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, DOCUMENT, type ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  DOCUMENT,
+  type ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { RubySpinner } from '@reazndev/ruby-ui/feedback';
@@ -29,7 +40,10 @@ declare global {
     <form (submit)="submit($event)">
       <ruby-field>
         @if (palette(); as p) {
-          <span class="swatches" aria-hidden="true">
+          <span
+            class="swatches"
+            aria-hidden="true"
+          >
             <i [style.background]="p.bg"></i>
             <i [style.background]="p.accent ?? 'var(--ruby-700)'"></i>
           </span>
@@ -65,9 +79,16 @@ declare global {
         <div #challenge></div>
       }
     </form>
-    <div rubyAnimateHeight role="status">
+    <div
+      rubyAnimateHeight
+      role="status"
+    >
       @if (message(); as m) {
-        <p class="message" [class.error]="m.kind === 'error'">{{ m.message }}</p>
+        <p
+          class="message"
+          [class.error]="m.kind === 'error'"
+          >{{ m.message }}</p
+        >
       }
     </div>
   `,
@@ -115,9 +136,10 @@ export class SitePaletteForm {
   });
 
   private readonly doc = inject(DOCUMENT);
-  protected readonly siteKey = this.doc.location.hostname === 'ui.rubylabs.design'
-    ? this.doc.querySelector<HTMLMetaElement>('meta[name="turnstile-site-key"]')?.content
-    : undefined;
+  protected readonly siteKey =
+    this.doc.location.hostname === 'ui.rubylabs.design'
+      ? this.doc.querySelector<HTMLMetaElement>('meta[name="turnstile-site-key"]')?.content
+      : undefined;
   private readonly challenge = viewChild<ElementRef<HTMLElement>>('challenge');
   private token?: string;
   private resetChallenge?: () => void;
@@ -127,25 +149,44 @@ export class SitePaletteForm {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
       const element = this.challenge()?.nativeElement;
-      if (!element || (this.siteKey ?? '') === '') {return;}
+      if (!element || (this.siteKey ?? '') === '') {
+        return;
+      }
       const win = this.doc.defaultView;
-      if (!win) {return;}
+      if (!win) {
+        return;
+      }
       const render = () => {
         const api = win.turnstile;
-        if (!api || destroy.destroyed) {return;}
+        if (!api || destroy.destroyed) {
+          return;
+        }
         const id = api.render(element, {
-          sitekey: this.siteKey, action: 'palette', size: 'flexible',
-          callback: (token: string) => { this.token = token; },
-          'expired-callback': () => { this.token = undefined; },
+          sitekey: this.siteKey,
+          action: 'palette',
+          size: 'flexible',
+          callback: (token: string) => {
+            this.token = token;
+          },
+          'expired-callback': () => {
+            this.token = undefined;
+          },
         });
-        this.resetChallenge = () => { this.token = undefined; api.reset(id); };
+        this.resetChallenge = () => {
+          this.token = undefined;
+          api.reset(id);
+        };
         destroy.onDestroy(() => api.remove(id));
       };
-      if (win.turnstile) {render(); return;}
+      if (win.turnstile) {
+        render();
+        return;
+      }
       const script = this.doc.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.onload = render;
-      script.onerror = () => this.site.state.set({ kind: 'error', message: 'Could not load verification' });
+      script.onerror = () =>
+        this.site.state.set({ kind: 'error', message: 'Could not load verification' });
       this.doc.head.append(script);
       destroy.onDestroy(() => script.remove());
     });
@@ -153,9 +194,17 @@ export class SitePaletteForm {
 
   protected submit(event: Event): void {
     event.preventDefault();
-    if (this.draft().trim() === '' || this.loading()) {return;}
+    if (this.draft().trim() === '' || this.loading()) {
+      return;
+    }
     if (this.token === undefined || this.token === '') {
-      this.site.state.set({ kind: 'error', message: (this.siteKey ?? '') !== '' ? 'Complete verification to continue' : 'Could not load verification' });
+      this.site.state.set({
+        kind: 'error',
+        message:
+          (this.siteKey ?? '') !== ''
+            ? 'Complete verification to continue'
+            : 'Could not load verification',
+      });
       return;
     }
     this.site.apply(this.draft(), this.token).catch(reportError);

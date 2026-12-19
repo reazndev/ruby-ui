@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 
 import { RubyShape } from '../../foundations/shape/shape';
@@ -28,7 +34,10 @@ import { injectRubyLabels } from '../../services/labels';
     '[attr.aria-pressed]': 'dark()',
     '(click)': 'toggle()',
   },
-  template: `<ruby-icon [icon]="dark() ? moon : sun" morph="spring" />`,
+  template: `<ruby-icon
+    [icon]="dark() ? moon : sun"
+    morph="spring"
+  />`,
   styleUrl: './theme-toggle.scss',
 })
 export class RubyThemeToggle {

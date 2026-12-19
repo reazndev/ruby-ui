@@ -13,7 +13,13 @@ import {
 } from '@angular/core';
 
 import { upsertManagedStyle } from './style-tag';
-import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, type RubyConfigOptions, type RubyFeature, type RubyStyleConfig } from './tokens';
+import {
+  RUBY_CONFIG,
+  RUBY_LABELS_OVERRIDE,
+  type RubyConfigOptions,
+  type RubyFeature,
+  type RubyStyleConfig,
+} from './tokens';
 import { RubyMotion } from '../motion/motion';
 import { RubyShapeAnimator } from '../shape/animator';
 import { RubyPreferences } from '../theme/preferences';
@@ -25,7 +31,10 @@ import { RubyTheme } from '../theme/theme';
  *
  *   providers: [provideRuby({ style: { radius: '10px', density: 0.9 } })]
  */
-export function provideRuby(config: RubyConfigOptions = {}, ...features: readonly RubyFeature[]): EnvironmentProviders {
+export function provideRuby(
+  config: RubyConfigOptions = {},
+  ...features: readonly RubyFeature[]
+): EnvironmentProviders {
   return makeEnvironmentProviders([
     { provide: RUBY_CONFIG, useValue: config },
     // Always provided, so a later call without labels drops the labels of an earlier one.
@@ -36,7 +45,9 @@ export function provideRuby(config: RubyConfigOptions = {}, ...features: readonl
       if (winner !== config) {
         if (isDevMode()) {
           // oxlint-disable-next-line no-console -- Warn library consumers about invalid configuration only in Angular development mode.
-          console.warn('[ruby-ui] provideRuby() is called more than once; the last call wins. Merge them into one call.');
+          console.warn(
+            '[ruby-ui] provideRuby() is called more than once; the last call wins. Merge them into one call.',
+          );
         }
         return;
       }
@@ -126,7 +137,9 @@ function configCss(style: RubyStyleConfig, shift: number | undefined): string {
   const declarations = [
     ...Object.entries(STYLE_TOKENS)
       .map(([key, token]) => [token, styleValue(style, key)] as const)
-      .filter(([, value]) => (typeof value === 'string' || typeof value === 'number') && safe(value))
+      .filter(
+        ([, value]) => (typeof value === 'string' || typeof value === 'number') && safe(value),
+      )
       .map(([token, value]) => `  ${token}: ${String(value)};`),
     ...(shift !== undefined && Number.isFinite(shift) ? [`  --ruby-vt-shift: ${shift}px;`] : []),
   ];
@@ -176,7 +189,12 @@ export class RubyConfig {
   }
 
   private write(): void {
-    upsertManagedStyle(this.doc, STYLE_ID, configCss(this.current(), this.options.transitions?.shift), this.nonce);
+    upsertManagedStyle(
+      this.doc,
+      STYLE_ID,
+      configCss(this.current(), this.options.transitions?.shift),
+      this.nonce,
+    );
   }
 }
 

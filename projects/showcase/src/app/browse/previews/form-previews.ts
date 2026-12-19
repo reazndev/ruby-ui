@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyRadio, RubyRadioGroup, RubyRating } from '@reazndev/ruby-ui/choice';
@@ -38,19 +45,43 @@ import { press, typeInto } from './sim';
   imports: [RubyShape, RubyLayer, RubyIcon, RubySmoothCaret],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <label class="field" rubyShape rubyLayer="-1">
+    <label
+      class="field"
+      rubyShape
+      rubyLayer="-1"
+    >
       <ruby-icon [icon]="at" />
       <input
         #input
         rubySmoothCaret="smear"
         value="smooth caret"
-        aria-label="Caret" />
+        aria-label="Caret"
+      />
     </label>
   `,
   styles: `
-    :host { min-width: 0; width: min(100%, 230px); }
-    .field { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--r); color: var(--fg-3); }
-    input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: 500 14px var(--font); color: var(--fg); }
+    :host {
+      min-width: 0;
+      width: min(100%, 230px);
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--r);
+      color: var(--fg-3);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: none;
+      outline: none;
+      font: 500 14px var(--font);
+      color: var(--fg);
+    }
   `,
 })
 export class CaretPreview {
@@ -69,7 +100,10 @@ export class CaretPreview {
   imports: [RubyRadioGroup, RubyRadio],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-radio-group [(value)]="digest" aria-label="Digest">
+    <ruby-radio-group
+      [(value)]="digest"
+      aria-label="Digest"
+    >
       @for (o of options; track o.value) {
         <ruby-radio [value]="o.value">{{ o.label }}</ruby-radio>
       }
@@ -86,7 +120,10 @@ export class RadioPreview {
   protected readonly digest = signal<string | null>('week');
 
   constructor() {
-    previewLoop(['week', 'month', 'day'].map((v) => () => this.digest.set(v)), 1800);
+    previewLoop(
+      ['week', 'month', 'day'].map((v) => () => this.digest.set(v)),
+      1800,
+    );
   }
 }
 
@@ -95,21 +132,36 @@ export class RadioPreview {
   selector: 'sc-rating-preview',
   imports: [RubyRating],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-rating [(value)]="stars" aria-label="Rating" />`,
+  template: `<ruby-rating
+    [(value)]="stars"
+    aria-label="Rating"
+  />`,
   styles: ':host { zoom: 1.5; }',
 })
 export class RatingPreview {
   protected readonly stars = signal(3);
 
   constructor() {
-    previewLoop([3, 5, 1, 4, 2].map((n) => () => this.stars.set(n)), 1600);
+    previewLoop(
+      [3, 5, 1, 4, 2].map((n) => () => this.stars.set(n)),
+      1600,
+    );
   }
 }
 
 /** A wrong email swaps the help text for an error; fixing it brings the help back. */
 @Component({
   selector: 'sc-form-field-preview',
-  imports: [RubyFormField, RubyLabel, RubyDescription, RubyError, RubyField, RubyInput, RubyIcon, ReactiveFormsModule],
+  imports: [
+    RubyFormField,
+    RubyLabel,
+    RubyDescription,
+    RubyError,
+    RubyField,
+    RubyInput,
+    RubyIcon,
+    ReactiveFormsModule,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-form-field>
@@ -120,7 +172,8 @@ export class RatingPreview {
           rubyInput
           type="email"
           [formControl]="email"
-          placeholder="you@company.com" />
+          placeholder="you@company.com"
+        />
       </ruby-field>
       <p rubyDescription>We never share it.</p>
       <p rubyError="email">Not an email address.</p>
@@ -130,13 +183,19 @@ export class RatingPreview {
 })
 export class FormFieldPreview {
   protected readonly at = rubyAtSign;
-  protected readonly email = new FormControl(GUEST.email, { nonNullable: true, validators: [Validators.email] });
+  protected readonly email = new FormControl(GUEST.email, {
+    nonNullable: true,
+    validators: [Validators.email],
+  });
 
   constructor() {
     const set = (v: string) => {
       this.email.setValue(v);
-      if (v !== '') {this.email.markAsDirty();}
-      else {this.email.markAsPristine();}
+      if (v !== '') {
+        this.email.markAsDirty();
+      } else {
+        this.email.markAsPristine();
+      }
     };
     const steps = typing(GUEST.email, set, 130);
     // Pause on the unfinished address so the error has time to read.
@@ -153,13 +212,16 @@ export class FormFieldPreview {
   selector: 'sc-textarea-preview',
   imports: [RubyField, RubyTextarea],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-field><textarea
-  #area
-  rubyTextarea
-  rows="1"
-  placeholder="What changed?"
-  [value]="notes.join('\\n')"
-  aria-label="Description"></textarea></ruby-field>`,
+  template: `<ruby-field>
+    <textarea
+      #area
+      rubyTextarea
+      rows="1"
+      placeholder="What changed?"
+      [value]="notes.join('\\n')"
+      aria-label="Description"
+    ></textarea>
+  </ruby-field>`,
   styles: ':host { min-width: 0; width: min(100%, 230px); }',
 })
 export class TextareaPreview {
@@ -190,7 +252,8 @@ export class TextareaPreview {
         type="search"
         value="segmented"
         placeholder="Search"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
       <ruby-kbd keys="mod+k" />
     </ruby-field>
@@ -210,18 +273,30 @@ export class SearchPreview {
 /** The strength meter climbs as the password gets longer; the eye shows it, then hides it. */
 @Component({
   selector: 'sc-password-preview',
-  imports: [RubyFormField, RubyLabel, RubyField, RubyPassword, RubyPasswordInput, RubyPasswordToggle, RubyPasswordStrength],
+  imports: [
+    RubyFormField,
+    RubyLabel,
+    RubyField,
+    RubyPassword,
+    RubyPasswordInput,
+    RubyPasswordToggle,
+    RubyPasswordStrength,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-form-field>
       <label rubyLabel>New password</label>
-      <ruby-field rubyPassword [visible]="shown()">
+      <ruby-field
+        rubyPassword
+        [visible]="shown()"
+      >
         <input
           rubyPasswordInput
           #password
           type="password"
           [value]="pw()"
-          (input)="pw.set(password.value)" />
+          (input)="pw.set(password.value)"
+        />
         <button rubyPasswordToggle></button>
       </ruby-field>
       <ruby-password-strength [value]="pw()" />
@@ -234,11 +309,23 @@ export class PasswordPreview {
   protected readonly shown = signal(false);
 
   constructor() {
-    const set = (pw: string, shown = false) => () => {
-      this.pw.set(pw);
-      this.shown.set(shown);
-    };
-    previewLoop([set('Ruby-2026!north'), set(''), set('ruby'), set('ruby2026'), set('Ruby-2026!'), set('Ruby-2026!', true)], 1500);
+    const set =
+      (pw: string, shown = false) =>
+      () => {
+        this.pw.set(pw);
+        this.shown.set(shown);
+      };
+    previewLoop(
+      [
+        set('Ruby-2026!north'),
+        set(''),
+        set('ruby'),
+        set('ruby2026'),
+        set('Ruby-2026!'),
+        set('Ruby-2026!', true),
+      ],
+      1500,
+    );
   }
 }
 
@@ -251,13 +338,15 @@ export class PasswordPreview {
       [(value)]="qty"
       [min]="0"
       [max]="99"
-      aria-label="Quantity" />
+      aria-label="Quantity"
+    />
     <ruby-number-field
       buttons="end"
       [(value)]="opacity"
       [min]="0"
       [max]="100"
-      aria-label="Opacity" />
+      aria-label="Opacity"
+    />
   `,
   styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 180px); }',
 })
@@ -275,17 +364,28 @@ export class NumberPreview {
   imports: [RubyDropzone, RubyFileItem, RubyFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-dropzone variant="row" (selected)="file.set($event?.item(0) ?? null)" />
+    <ruby-dropzone
+      variant="row"
+      (selected)="file.set($event?.item(0) ?? null)"
+    />
     <ruby-file-list>
       @if (file(); as item) {
-        <ruby-file-item [name]="item.name" [size]="item.size" (remove)="file.set(null)" />
+        <ruby-file-item
+          [name]="item.name"
+          [size]="item.size"
+          (remove)="file.set(null)"
+        />
       }
     </ruby-file-list>
   `,
-  styles: ':host { display: grid; align-content: start; gap: 10px; min-width: 0; width: min(100%, 250px); min-height: 112px; }',
+  styles:
+    ':host { display: grid; align-content: start; gap: 10px; min-width: 0; width: min(100%, 250px); min-height: 112px; }',
 })
 export class UploadPreview {
-  protected readonly file = signal<Pick<File, 'name' | 'size'> | null>({ name: 'brief.pdf', size: 482000 });
+  protected readonly file = signal<Pick<File, 'name' | 'size'> | null>({
+    name: 'brief.pdf',
+    size: 482000,
+  });
 }
 
 /** A billing group of fields fills in. */
@@ -294,14 +394,27 @@ export class UploadPreview {
   imports: [RubyFieldset, RubyFormField, RubyLabel, RubyField, RubyInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-fieldset legend="Billing" hint="Shown on every invoice.">
+    <ruby-fieldset
+      legend="Billing"
+      hint="Shown on every invoice."
+    >
       <ruby-form-field>
         <label rubyLabel>Company</label>
-        <ruby-field><input rubyInput [value]="company()" placeholder="Company name" /></ruby-field>
+        <ruby-field
+          ><input
+            rubyInput
+            [value]="company()"
+            placeholder="Company name"
+        /></ruby-field>
       </ruby-form-field>
       <ruby-form-field>
         <label rubyLabel>VAT number</label>
-        <ruby-field><input rubyInput [value]="vat()" placeholder="CH-123.456.789" /></ruby-field>
+        <ruby-field
+          ><input
+            rubyInput
+            [value]="vat()"
+            placeholder="CH-123.456.789"
+        /></ruby-field>
       </ruby-form-field>
     </ruby-fieldset>
   `,
@@ -333,7 +446,10 @@ export class FieldsetPreview {
   selector: 'sc-kbd-preview',
   imports: [RubyKbd],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-kbd [keys]="keys()" platform="apple" />`,
+  template: `<ruby-kbd
+    [keys]="keys()"
+    platform="apple"
+  />`,
   styles: ':host { zoom: 1.6; }',
 })
 export class KbdPreview {
@@ -380,19 +496,25 @@ export class AmountPreview {}
   selector: 'sc-tag-input-preview',
   imports: [RubyTagInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-tag-input [(value)]="tags" aria-label="Tags" />`,
+  template: `<ruby-tag-input
+    [(value)]="tags"
+    aria-label="Tags"
+  />`,
   styles: ':host { min-width: 0; width: min(100%, 250px); }',
 })
 export class TagInputPreview {
   protected readonly tags = signal(['design', 'motion']);
 
   constructor() {
-    previewLoop([
-      () => this.tags.set(['design', 'motion']),
-      () => this.tags.set(['design', 'motion', 'a11y']),
-      () => this.tags.set(['design', 'motion', 'a11y', 'docs']),
-      () => this.tags.set(['design', 'a11y', 'docs']),
-      () => this.tags.set(['design']),
-    ], 1600);
+    previewLoop(
+      [
+        () => this.tags.set(['design', 'motion']),
+        () => this.tags.set(['design', 'motion', 'a11y']),
+        () => this.tags.set(['design', 'motion', 'a11y', 'docs']),
+        () => this.tags.set(['design', 'a11y', 'docs']),
+        () => this.tags.set(['design']),
+      ],
+      1600,
+    );
   }
 }

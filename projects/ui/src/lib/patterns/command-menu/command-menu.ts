@@ -23,10 +23,22 @@ import {
   ViewContainerRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { NgpDialog, type NgpDialogContext, NgpDialogManager, NgpDialogOverlay, type NgpDialogRef } from 'ng-primitives/dialog';
+import {
+  NgpDialog,
+  type NgpDialogContext,
+  NgpDialogManager,
+  NgpDialogOverlay,
+  type NgpDialogRef,
+} from 'ng-primitives/dialog';
 import { NgpMenuTrigger } from 'ng-primitives/menu';
 
-import { findCommand, rankCommands, type RubyCommand, type RubyCommandHit, type RubyCommandSection } from './commands';
+import {
+  findCommand,
+  rankCommands,
+  type RubyCommand,
+  type RubyCommandHit,
+  type RubyCommandSection,
+} from './commands';
 import { RubySheetDrag, SHEET } from './sheet-drag';
 import { RubyButton, RubyIconButton } from '../../actions/button';
 import { RubyAnimateHeight } from '../../effects/animate-height';
@@ -36,7 +48,14 @@ import { isNonZero } from '../../foundations/numeric';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { withFallback } from '../../foundations/with-fallback';
-import { rubyChevronLeft, rubyChevronRight, rubyCornerDownLeft, RubyIcon, rubySearch, rubyX } from '../../icons';
+import {
+  rubyChevronLeft,
+  rubyChevronRight,
+  rubyCornerDownLeft,
+  RubyIcon,
+  rubySearch,
+  rubyX,
+} from '../../icons';
 import { injectHotkey, RubyHotkeys, RubyHotkeyScope } from '../../overlays/hotkeys';
 import { RubyKbd } from '../../overlays/kbd';
 import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
@@ -132,7 +151,13 @@ export class RubyCommandMenu {
   /** Emits each command that ran, primary or secondary. */
   readonly ran = output<RubyCommand>();
 
-  protected readonly icons = { search: rubySearch, back: rubyChevronLeft, open: rubyChevronRight, enter: rubyCornerDownLeft, close: rubyX };
+  protected readonly icons = {
+    search: rubySearch,
+    back: rubyChevronLeft,
+    open: rubyChevronRight,
+    enter: rubyCornerDownLeft,
+    close: rubyX,
+  };
   protected readonly uid = nextId++;
   protected readonly listId = `ruby-cmd-list-${this.uid}`;
   protected readonly scope = `ruby-command-${this.uid}`;
@@ -159,7 +184,9 @@ export class RubyCommandMenu {
       .filter((hit): hit is RubyCommandHit => !!hit)
       .slice(0, this.recents())
       .map((hit) => ({ ...hit, key: `recent:${hit.key}` }));
-    return recent.length > 0 ? [{ name: this.labels.commandRecent, hits: recent }, ...ranked] : ranked;
+    return recent.length > 0
+      ? [{ name: this.labels.commandRecent, hits: recent }, ...ranked]
+      : ranked;
   });
 
   private readonly options = viewChildren(RubyCommandOption);
@@ -179,7 +206,9 @@ export class RubyCommandMenu {
   private readonly injector = inject(Injector);
   private readonly hotkeys = inject(RubyHotkeys);
   private readonly win = inject(DOCUMENT).defaultView;
-  private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector).withWrap().withVerticalOrientation();
+  private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector)
+    .withWrap()
+    .withVerticalOrientation();
   private ref: NgpDialogRef | null = null;
   /** Focus that comes back to the actions button after its panel closes goes on to the search field. */
   private refocus = false;
@@ -202,18 +231,33 @@ export class RubyCommandMenu {
     afterRenderEffect(() => {
       this.sections();
       const options = this.options();
-      untracked(() => (options.length > 0 ? this.keys.setFirstItemActive() : this.activeOption.set(null)));
+      untracked(() =>
+        options.length > 0 ? this.keys.setFirstItemActive() : this.activeOption.set(null),
+      );
     });
 
     // The menu's own keys, live only while its scope is on top.
-    injectHotkey('esc', () => this.escape(), { scope: this.scope, label: this.labels.commandEscape });
-    injectHotkey('mod+k', () => this.toggleActions(), { scope: this.scope, label: this.labels.commandActions });
-    injectHotkey('mod+k', () => this.toggleActions(), { scope: `${this.scope}-actions`, label: this.labels.commandCloseActions });
+    injectHotkey('esc', () => this.escape(), {
+      scope: this.scope,
+      label: this.labels.commandEscape,
+    });
+    injectHotkey('mod+k', () => this.toggleActions(), {
+      scope: this.scope,
+      label: this.labels.commandActions,
+    });
+    injectHotkey('mod+k', () => this.toggleActions(), {
+      scope: `${this.scope}-actions`,
+      label: this.labels.commandCloseActions,
+    });
 
     effect((onCleanup) => {
       const shortcut = this.shortcut();
       if (shortcut !== '') {
-        onCleanup(this.hotkeys.bind(shortcut, () => (this.isOpen() ? this.close() : this.show()), { label: this.labels.commandOpenMenu }));
+        onCleanup(
+          this.hotkeys.bind(shortcut, () => (this.isOpen() ? this.close() : this.show()), {
+            label: this.labels.commandOpenMenu,
+          }),
+        );
       }
     });
 
@@ -223,7 +267,10 @@ export class RubyCommandMenu {
       const actions = (hit?.command.actions ?? []).filter((a) => Boolean(a.shortcut));
       const offs = actions.flatMap((action) =>
         [this.scope, `${this.scope}-actions`].map((scope) =>
-          this.hotkeys.bind(action.shortcut!, () => this.runAction(hit!.command, action), { scope, label: action.label }),
+          this.hotkeys.bind(action.shortcut!, () => this.runAction(hit!.command, action), {
+            scope,
+            label: action.label,
+          }),
         ),
       );
       onCleanup(() => offs.forEach((off) => off()));
@@ -428,4 +475,8 @@ export class RubyCommandTrigger {
   protected readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 }
 
-export const RubyCommandMenuImports = [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption] as const;
+export const RubyCommandMenuImports = [
+  RubyCommandMenu,
+  RubyCommandTrigger,
+  RubyCommandOption,
+] as const;

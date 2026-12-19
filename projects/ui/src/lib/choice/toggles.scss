@@ -88,7 +88,9 @@
 
 .ruby-toggle-label {
   min-width: 0;
-  &:empty { display: none; }
+  &:empty {
+    display: none;
+  }
 }
 
 // In a segmented control that outgrows its container, options shrink and their labels fade out at

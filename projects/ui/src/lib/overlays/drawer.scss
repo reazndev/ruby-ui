@@ -15,15 +15,21 @@
     opacity var(--t-enter) var(--ease-out),
     background-color var(--t-morph) var(--ease-out);
 
-  &[data-side='top'] { align-items: flex-start; }
+  &[data-side='top'] {
+    align-items: flex-start;
+  }
 
   &:is([data-side='left'], [data-side='right'], [data-side='start'], [data-side='end']) {
     align-items: stretch;
     justify-content: flex-end;
     padding: 8px;
 
-    &:is([data-side='left']:dir(ltr), [data-side='right']:dir(rtl), [data-side='start']) { justify-content: flex-start; }
-    &:is([data-side='left'], [data-side='start']:dir(ltr), [data-side='end']:dir(rtl)) { --drawer-sign: -1; }
+    &:is([data-side='left']:dir(ltr), [data-side='right']:dir(rtl), [data-side='start']) {
+      justify-content: flex-start;
+    }
+    &:is([data-side='left'], [data-side='start']:dir(ltr), [data-side='end']:dir(rtl)) {
+      --drawer-sign: -1;
+    }
   }
 }
 
@@ -35,8 +41,10 @@
   flex-direction: column;
   width: min(var(--ruby-drawer-width, 640px), 100%);
   max-height: 88dvh;
-  padding: 10px var(--ruby-drawer-padding, 20px) max(var(--ruby-drawer-padding, 20px), env(safe-area-inset-bottom));
-  border-radius: var(--ruby-drawer-radius, var(--r-card)) var(--ruby-drawer-radius, var(--r-card)) 0 0;
+  padding: 10px var(--ruby-drawer-padding, 20px)
+    max(var(--ruby-drawer-padding, 20px), env(safe-area-inset-bottom));
+  border-radius: var(--ruby-drawer-radius, var(--r-card)) var(--ruby-drawer-radius, var(--r-card)) 0
+    0;
   color: var(--fg);
   font: 400 14px/1.5 var(--font);
   outline: none;
@@ -55,7 +63,9 @@
 }
 .ruby-drawer-backdrop[data-dragging] {
   transition: none;
-  .ruby-drawer { transition: none; }
+  .ruby-drawer {
+    transition: none;
+  }
 }
 
 .ruby-drawer-handle {
@@ -88,7 +98,13 @@
 }
 
 // Side sheet: floats inside the margin with every corner rounded.
-.ruby-drawer-backdrop:is([data-side='left'], [data-side='right'], [data-side='start'], [data-side='end']) .ruby-drawer {
+.ruby-drawer-backdrop:is(
+    [data-side='left'],
+    [data-side='right'],
+    [data-side='start'],
+    [data-side='end']
+  )
+  .ruby-drawer {
   width: min(var(--ruby-drawer-width, 400px), 100%);
   max-height: none;
   padding: var(--ruby-drawer-padding, 20px);
@@ -105,9 +121,18 @@
 
 .ruby-drawer-backdrop[data-side='top'] .ruby-drawer {
   padding-block: max(var(--ruby-drawer-padding, 20px), env(safe-area-inset-top)) 10px;
-  border-radius: 0 0 var(--ruby-drawer-radius, var(--r-card)) var(--ruby-drawer-radius, var(--r-card));
+  border-radius: 0 0 var(--ruby-drawer-radius, var(--r-card))
+    var(--ruby-drawer-radius, var(--r-card));
   transform: translateY(-100%);
-  &[data-enter] { transform: translateY(calc(-1 * var(--drawer-offset, 0px))); }
-  &[data-exit] { transform: translateY(-100%); }
-  .ruby-drawer-handle { order: 1; margin-block: 14px 0; rotate: 180deg; }
+  &[data-enter] {
+    transform: translateY(calc(-1 * var(--drawer-offset, 0px)));
+  }
+  &[data-exit] {
+    transform: translateY(-100%);
+  }
+  .ruby-drawer-handle {
+    order: 1;
+    margin-block: 14px 0;
+    rotate: 180deg;
+  }
 }

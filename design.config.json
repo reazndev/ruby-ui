@@ -2,9 +2,7 @@
   "project": "ruby-ui",
   "groups": [
     {
-      "roots": [
-        "projects/"
-      ],
+      "roots": ["projects/"],
       "definitions": [
         "projects/ui/styles/_tokens.scss",
         "projects/ui/styles/_theme.scss",
@@ -15,9 +13,7 @@
       "roles": {
         "--space-0": {
           "description": "Spacing scale, step 0. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -26,9 +22,7 @@
         },
         "--space-1": {
           "description": "Spacing scale, step 1. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -37,9 +31,7 @@
         },
         "--space-2": {
           "description": "Spacing scale, step 2. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -48,9 +40,7 @@
         },
         "--space-3": {
           "description": "Spacing scale, step 3. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -59,9 +49,7 @@
         },
         "--space-4": {
           "description": "Spacing scale, step 4. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -70,9 +58,7 @@
         },
         "--space-5": {
           "description": "Spacing scale, step 5. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -81,9 +67,7 @@
         },
         "--space-6": {
           "description": "Spacing scale, step 6. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -92,9 +76,7 @@
         },
         "--space-7": {
           "description": "Spacing scale, step 7. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -103,9 +85,7 @@
         },
         "--space-8": {
           "description": "Spacing scale, step 8. Check whether density should scale this gap.",
-          "properties": [
-            "spacing"
-          ],
+          "properties": ["spacing"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -114,9 +94,7 @@
         },
         "--weight": {
           "description": "Control labels",
-          "properties": [
-            "font-weight"
-          ],
+          "properties": ["font-weight"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -125,9 +103,7 @@
         },
         "--weight-content": {
           "description": "Reading text and rows",
-          "properties": [
-            "font-weight"
-          ],
+          "properties": ["font-weight"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -136,9 +112,7 @@
         },
         "--r-card": {
           "description": "Card corners",
-          "properties": [
-            "radius"
-          ],
+          "properties": ["radius"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -147,9 +121,7 @@
         },
         "--r": {
           "description": "Pill controls",
-          "properties": [
-            "radius"
-          ],
+          "properties": ["radius"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -158,9 +130,7 @@
         },
         "--disabled-opacity": {
           "description": "Disabled state",
-          "properties": [
-            "opacity"
-          ],
+          "properties": ["opacity"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -169,16 +139,12 @@
         },
         "--fg": {
           "description": "Default foreground",
-          "properties": [
-            "color"
-          ],
+          "properties": ["color"],
           "public": true
         },
         "--t-press": {
           "description": "press duration at the active speed",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -187,9 +153,7 @@
         },
         "--t-hover": {
           "description": "hover duration at the active speed",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -198,9 +162,7 @@
         },
         "--t-move": {
           "description": "move duration at the active speed",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -209,9 +171,7 @@
         },
         "--t-enter": {
           "description": "enter duration at the active speed",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -220,9 +180,7 @@
         },
         "--t-morph": {
           "description": "morph duration at the active speed",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -231,9 +189,7 @@
         },
         "--ease-out": {
           "description": "out easing",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -242,9 +198,7 @@
         },
         "--ease-io": {
           "description": "io easing",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -253,9 +207,7 @@
         },
         "--ease-drawer": {
           "description": "drawer easing",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -264,9 +216,7 @@
         },
         "--ease-spring": {
           "description": "spring easing",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -275,9 +225,7 @@
         },
         "--ease-bounce": {
           "description": "bounce easing",
-          "properties": [
-            "motion"
-          ],
+          "properties": ["motion"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -286,9 +234,7 @@
         },
         "--z-raised": {
           "description": "raised layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -297,9 +243,7 @@
         },
         "--z-sticky": {
           "description": "sticky layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -308,9 +252,7 @@
         },
         "--z-popover": {
           "description": "popover layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -319,9 +261,7 @@
         },
         "--z-toast": {
           "description": "toast layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -330,9 +270,7 @@
         },
         "--z-lift": {
           "description": "lift layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -341,9 +279,7 @@
         },
         "--z-modal": {
           "description": "modal layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -352,9 +288,7 @@
         },
         "--z-tooltip": {
           "description": "tooltip layer",
-          "properties": [
-            "stacking"
-          ],
+          "properties": ["stacking"],
           "public": true,
           "origin": {
             "file": "projects/ui/styles/_tokens.scss",
@@ -367,48 +301,13 @@
   ],
   "library": "source",
   "checks": {
-    "lint": [
-      "bun",
-      "run",
-      "lint"
-    ],
-    "types": [
-      "bun",
-      "run",
-      "typecheck"
-    ],
-    "tests": [
-      "bun",
-      "run",
-      "ng",
-      "test",
-      "ui",
-      "--watch=false"
-    ],
-    "showcaseTests": [
-      "bun",
-      "run",
-      "ng",
-      "test",
-      "showcase",
-      "--watch=false"
-    ],
-    "examples": [
-      "bun",
-      "run",
-      "docs:check"
-    ],
-    "build": [
-      "bun",
-      "run",
-      "ng",
-      "build",
-      "showcase"
-    ],
-    "visual": [
-      "bun",
-      "tools/visual/affected.mjs"
-    ]
+    "lint": ["bun", "run", "lint"],
+    "types": ["bun", "run", "typecheck"],
+    "tests": ["bun", "run", "ng", "test", "ui", "--watch=false"],
+    "showcaseTests": ["bun", "run", "ng", "test", "showcase", "--watch=false"],
+    "examples": ["bun", "run", "docs:check"],
+    "build": ["bun", "run", "ng", "build", "showcase"],
+    "visual": ["bun", "tools/visual/affected.mjs"]
   },
   "manual": [
     "Inspect affected states, keyboard focus, both themes and reduced motion.",

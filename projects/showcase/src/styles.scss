@@ -1,6 +1,9 @@
 @use '../../ui/styles/ruby';
 
-html, body { margin: 0; }
+html,
+body {
+  margin: 0;
+}
 html {
   --font-ascii: ui-monospace, monospace;
 }

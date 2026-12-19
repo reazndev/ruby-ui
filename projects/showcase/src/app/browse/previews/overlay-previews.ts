@@ -14,7 +14,12 @@ import {
   rubyPencil,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
-import { RubyMenu, RubyMenuItem, RubyMenuTrigger, RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import {
+  RubyMenu,
+  RubyMenuItem,
+  RubyMenuTrigger,
+  RubyTooltipTrigger,
+} from '@reazndev/ruby-ui/overlays';
 import { previewLoop } from '@showcase/browse/preview';
 import { GUEST } from '@showcase/pages/demo-people';
 
@@ -24,7 +29,12 @@ import { GUEST } from '@showcase/pages/demo-people';
   imports: [RubyButton, RubyMenu, RubyMenuItem, RubyMenuTrigger, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button rubyButton [iconEnd]="chevron" [rubyMenuTrigger]="menu">Actions</button>
+    <button
+      rubyButton
+      [iconEnd]="chevron"
+      [rubyMenuTrigger]="menu"
+      >Actions</button
+    >
     <ng-template #menu>
       <ruby-menu>
         <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
@@ -49,14 +59,19 @@ export class MenuPreview {
   imports: [RubyIconButton, RubyTooltipTrigger, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tray" rubyShape rubyLayer="-1">
+    <div
+      class="tray"
+      rubyShape
+      rubyLayer="-1"
+    >
       @for (t of tools; track t.label) {
         <button
           rubyIconButton
           [icon]="t.icon"
           [aria-label]="t.label"
           [rubyTooltip]="t.label"
-          rubyTooltipPlacement="bottom"></button>
+          rubyTooltipPlacement="bottom"
+        ></button>
       }
     </div>
   `,
@@ -77,7 +92,11 @@ export class TooltipPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (t of shown(); track t.key) {
-      <ruby-toast-card rubyInView [status]="t.status" [heading]="t.heading" />
+      <ruby-toast-card
+        rubyInView
+        [status]="t.status"
+        [heading]="t.heading"
+      />
     }
   `,
   styles: ':host { width: min(100%, 300px); }',
@@ -102,11 +121,19 @@ export class ToastPreview {
   imports: [RubySplitButton, RubyMenu, RubyMenuItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-split-button [menu]="menu" menuLabel="More deploy options">{{ action() }}</ruby-split-button>
+    <ruby-split-button
+      [menu]="menu"
+      menuLabel="More deploy options"
+      >{{ action() }}</ruby-split-button
+    >
     <ng-template #menu>
       <ruby-menu>
         @for (a of actions; track a) {
-          <button rubyMenuItem (click)="action.set(a)">{{ a }}</button>
+          <button
+            rubyMenuItem
+            (click)="action.set(a)"
+            >{{ a }}</button
+          >
         }
       </ruby-menu>
     </ng-template>

@@ -19,7 +19,9 @@ it('reuses complete blocks and chunks of a long plain paragraph', () => {
   const before = parse(text);
   const after = parse(text + 'again');
   expect(after[0]).toBe(before[0]);
-  if (before[1].kind !== 'p' || after[1].kind !== 'p') {throw Error('Expected paragraphs');}
+  if (before[1].kind !== 'p' || after[1].kind !== 'p') {
+    throw Error('Expected paragraphs');
+  }
   expect(after[1].line[0]).toBe(before[1].line[0]);
   expect(after).toEqual(parseAnswer(text + 'again'));
 });

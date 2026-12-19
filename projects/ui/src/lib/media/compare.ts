@@ -50,7 +50,16 @@ export class RubyAfter {}
  */
 @Component({
   selector: 'ruby-compare',
-  imports: [NgpSlider, NgpSliderTrack, NgpSliderThumb, RubyShape, RubyShapeClip, RubyLayer, RubyInteractive, RubyIcon],
+  imports: [
+    NgpSlider,
+    NgpSliderTrack,
+    NgpSliderThumb,
+    RubyShape,
+    RubyShapeClip,
+    RubyLayer,
+    RubyInteractive,
+    RubyIcon,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -75,15 +84,25 @@ export class RubyAfter {}
         class="ruby-compare-layer ruby-compare-after"
         [rubyShape]="kind"
         [rubyShapeTarget]="grip"
-        (pointerdown)="start($event)">
-        <div class="ruby-compare-media" rubyShapeClip><ng-content select="[rubyAfter]" /></div>
+        (pointerdown)="start($event)"
+      >
+        <div
+          class="ruby-compare-media"
+          rubyShapeClip
+          ><ng-content select="[rubyAfter]"
+        /></div>
       </div>
       <div
         class="ruby-compare-layer ruby-compare-before"
         [rubyShape]="kind"
         [rubyShapeTarget]="grip"
-        (pointerdown)="start($event)">
-        <div class="ruby-compare-media" rubyShapeClip><ng-content select="[rubyBefore]" /></div>
+        (pointerdown)="start($event)"
+      >
+        <div
+          class="ruby-compare-media"
+          rubyShapeClip
+          ><ng-content select="[rubyBefore]"
+        /></div>
       </div>
       <span
         #grip
@@ -95,7 +114,8 @@ export class RubyAfter {}
         rubyShape
         rubyLayer="1"
         rubyPaint="control"
-        [attr.aria-label]="label()">
+        [attr.aria-label]="label()"
+      >
         <ruby-icon [icon]="gripIcon" />
       </span>
     </div>
@@ -191,7 +211,9 @@ export class RubyCompare {
       return;
     }
     this.grip().nativeElement.focus({ preventScroll: true });
-    this.value.set(Math.max(0, Math.min(100, Math.round((100 * (event.clientX - rect.left)) / rect.width))));
+    this.value.set(
+      Math.max(0, Math.min(100, Math.round((100 * (event.clientX - rect.left)) / rect.width))),
+    );
   }
 
   /** Springs the drawn split to `to` (or jumps there), keeping its speed when retargeted mid-glide. */

@@ -80,7 +80,8 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
       #tray
       class="ruby-dock-tray"
       rubyShape
-      rubyLayer="1">
+      rubyLayer="1"
+    >
       @for (item of items(); track item.id) {
         <button
           type="button"
@@ -95,7 +96,9 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
             class="ruby-dock-icon"
             rubyShape
             rubyLayer="1"
-            rubyPaint="control"><ruby-icon [icon]="item.icon" /></span>
+            rubyPaint="control"
+            ><ruby-icon [icon]="item.icon"
+          /></span>
         </button>
       }
       <span
@@ -103,10 +106,15 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
         class="ruby-dock-tip"
         rubyShape
         aria-hidden="true"
-        [class.on]="tipOn()">
+        [class.on]="tipOn()"
+      >
         @for (s of [tipSession()]; track 'run:' + s) {
           @if (tip()) {
-            <ruby-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ruby-content-swap>
+            <ruby-content-swap
+              [key]="tip()"
+              [direction]="tipDir()"
+              >{{ tip() }}</ruby-content-swap
+            >
           }
         }
       </span>
@@ -161,15 +169,21 @@ export class RubyDock {
   }
 
   protected focusItem(event: FocusEvent): void {
-    if (requireElement(event.target, Element).matches(':focus-visible')) {this.track(null);}
+    if (requireElement(event.target, Element).matches(':focus-visible')) {
+      this.track(null);
+    }
   }
 
   protected leaveFocus(event: FocusEvent): void {
-    if (this.pointer === null && !this.host.contains(relatedNode(event.relatedTarget))) {this.onHot(null);}
+    if (this.pointer === null && !this.host.contains(relatedNode(event.relatedTarget))) {
+      this.onHot(null);
+    }
   }
 
   protected track(e: PointerEvent | null): void {
-    if (e?.pointerType === 'touch') {return;}
+    if (e?.pointerType === 'touch') {
+      return;
+    }
     if (e) {
       const r = this.host.getBoundingClientRect();
       this.pointer = e.clientX - (r.left + r.width / 2);
@@ -196,13 +210,17 @@ export class RubyDock {
       this.tipSession.update((s) => s + 1);
     }
     this.hot = index;
-    if (index >= 0) {this.tip.set(items[index].getAttribute('aria-label') ?? '');}
+    if (index >= 0) {
+      this.tip.set(items[index].getAttribute('aria-label') ?? '');
+    }
     this.tipOn.set(index >= 0);
     this.kick();
   }
 
   private kick(): void {
-    if (this.running) {return;}
+    if (this.running) {
+      return;
+    }
     this.last = 0;
     // drive() runs the first step at once, so the flag is set before it can finish.
     this.running = true;
@@ -214,14 +232,24 @@ export class RubyDock {
 
   private measure(): Metrics {
     const cs = getComputedStyle(this.tray().nativeElement);
-    const len = (name: string, fallback: number) => nonZeroOr(parseFloat(cs.getPropertyValue(name)), fallback);
+    const len = (name: string, fallback: number) =>
+      nonZeroOr(parseFloat(cs.getPropertyValue(name)), fallback);
     // --dock-size is a min() of the container width; an item's height (never written) resolves it.
-    const size = nonZeroOr(this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item')?.offsetHeight, 44);
+    const size = nonZeroOr(
+      this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item')?.offsetHeight,
+      44,
+    );
     const gap = len('--dock-gap', 6);
     const n = this.items().length;
     const padX = nonZeroOr(parseFloat(cs.paddingLeft), 0);
     const base = size * n + gap * (n - 1) + padX * 2;
-    return { size, gap, padX, radius: len('--dock-icon-r', 12), room: Math.max(0, this.host.clientWidth - base) };
+    return {
+      size,
+      gap,
+      padX,
+      radius: len('--dock-icon-r', 12),
+      room: Math.max(0, this.host.clientWidth - base),
+    };
   }
 
   /**
@@ -239,28 +267,38 @@ export class RubyDock {
     const rest = (n * m.size + m.gap * (n - 1)) / 2;
     for (let i = 0; i < n; i++) {
       const w = widths[i];
-      if (at < w + m.gap / 2 || i === n - 1) {return i * (m.size + m.gap) + (at / w) * m.size - rest;}
+      if (at < w + m.gap / 2 || i === n - 1) {
+        return i * (m.size + m.gap) + (at / w) * m.size - rest;
+      }
       at -= w + m.gap;
     }
     return x;
   }
 
   private swellCentre(n: number, m: Metrics, pitch: number): number | null {
-    if (this.pointer !== null) {return this.unswell(this.pointer, m);}
-    if (this.hot < 0 || !this.host.querySelector('.ruby-dock-item:focus-visible')) {return null;}
+    if (this.pointer !== null) {
+      return this.unswell(this.pointer, m);
+    }
+    if (this.hot < 0 || !this.host.querySelector('.ruby-dock-item:focus-visible')) {
+      return null;
+    }
     return (this.hot - (n - 1) / 2) * pitch;
   }
 
   private swellTargets(n: number, m: Metrics, pitch: number, centre: number | null): number[] {
     const swell = !this.motion.instant() && centre !== null;
     let targets = Array.from({ length: n }, (_, i) => {
-      if (!swell) {return 1;}
+      if (!swell) {
+        return 1;
+      }
       const d = ((i - (n - 1) / 2) * pitch - centre) / (m.size * REACH);
       return 1 + (PEAK - 1) * Math.exp(-d * d);
     });
     // Never grow wider than the room around the dock.
     const extra = sum(targets.map((t) => (t - 1) * m.size));
-    if (extra > m.room) {targets = targets.map((t) => 1 + ((t - 1) * m.room) / extra);}
+    if (extra > m.room) {
+      targets = targets.map((t) => 1 + ((t - 1) * m.room) / extra);
+    }
     return targets;
   }
 
@@ -269,7 +307,9 @@ export class RubyDock {
       const under = Math.round(centre / pitch + (n - 1) / 2);
       // The nearest-item hover only measures on pointer moves; let it measure the new layout.
       if (under !== this.hot && under >= 0 && under < n) {
-        this.host.dispatchEvent(new PointerEvent('pointermove', { ...this.client, pointerType: 'mouse' }));
+        this.host.dispatchEvent(
+          new PointerEvent('pointermove', { ...this.client, pointerType: 'mouse' }),
+        );
       }
     }
   }
@@ -287,11 +327,15 @@ export class RubyDock {
     const pitch = m.size + m.gap;
     const centre = this.swellCentre(n, m, pitch);
     const targets = this.swellTargets(n, m, pitch, centre);
-    if (this.scales.length !== n) {this.scales = targets.slice();}
+    if (this.scales.length !== n) {
+      this.scales = targets.slice();
+    }
     let busy = false;
     this.scales = this.scales.map((s, i) => {
       const next = s + (targets[i] - s) * k;
-      if (Math.abs(targets[i] - next) <= 0.002) {return targets[i];}
+      if (Math.abs(targets[i] - next) <= 0.002) {
+        return targets[i];
+      }
       busy = true;
       return next;
     });
@@ -306,16 +350,22 @@ export class RubyDock {
     });
 
     // The hot icon's centre from the widths just written (no layout read).
-    const lefts = this.scales.map((_, i) => m.padX + sum(this.scales.slice(0, i).map((s) => s * m.size)) + i * m.gap);
+    const lefts = this.scales.map(
+      (_, i) => m.padX + sum(this.scales.slice(0, i).map((s) => s * m.size)) + i * m.gap,
+    );
     this.refreshHover(centre, pitch, n);
     const f = this.follow;
     if (this.hot >= 0) {
       const x = lefts[this.hot] + (m.size * this.scales[this.hot]) / 2;
       const s = this.scales[this.hot];
-      if (Number.isNaN(f.x)) {Object.assign(f, { x, s });}
+      if (Number.isNaN(f.x)) {
+        Object.assign(f, { x, s });
+      }
       f.x += (x - f.x) * k;
       f.s += (s - f.s) * k;
-      if (Math.abs(x - f.x) > 0.3 || Math.abs(s - f.s) > 0.002) {busy = true;}
+      if (Math.abs(x - f.x) > 0.3 || Math.abs(s - f.s) > 0.002) {
+        busy = true;
+      }
     }
 
     const lift = m.size * (f.s - 1);

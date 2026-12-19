@@ -11,13 +11,19 @@ const f = (n: number) => Math.round(n * 100) / 100;
 /** Tangents for a monotone cubic through the points (Fritsch–Carlson, as in d3's curveMonotoneX). */
 function monotoneTangents(p: readonly ChartPoint[]): number[] {
   const n = p.length;
-  const d = p.slice(1).map(([x, y], i) => (y - p[i][1]) / (nonZeroOr(x - p[i][0], 1)));
+  const d = p.slice(1).map(([x, y], i) => (y - p[i][1]) / nonZeroOr(x - p[i][0], 1));
   return p.map((_, i) => {
-    if (i === 0) {return d[0];}
-    if (i === n - 1) {return d[n - 2];}
+    if (i === 0) {
+      return d[0];
+    }
+    if (i === n - 1) {
+      return d[n - 2];
+    }
     const a = d[i - 1];
     const b = d[i];
-    if (a * b <= 0) {return 0;}
+    if (a * b <= 0) {
+      return 0;
+    }
     const h0 = p[i][0] - p[i - 1][0];
     const h1 = p[i + 1][0] - p[i][0];
     // Points that share an x (a plot with no width yet) have no slope.
@@ -31,7 +37,9 @@ function monotoneTangents(p: readonly ChartPoint[]): number[] {
  * cubic, so the line never overshoots a value it passes through.
  */
 function segments(p: readonly ChartPoint[]): string {
-  if (p.length < 2) {return '';}
+  if (p.length < 2) {
+    return '';
+  }
   const m = monotoneTangents(p);
   return p
     .slice(1)
@@ -44,17 +52,26 @@ function segments(p: readonly ChartPoint[]): string {
 }
 
 /** Reuse the curve for the stroke and its fill. Inline charts have a flat baseline. */
-export function lineMarks(top: readonly ChartPoint[], bottom: readonly ChartPoint[] | number): { line: string; area: string; end: ChartPoint | undefined; } {
-  if (top.every(([, y]) => Number.isFinite(y))) {return segmentMarks(top, bottom);}
+export function lineMarks(
+  top: readonly ChartPoint[],
+  bottom: readonly ChartPoint[] | number,
+): { line: string; area: string; end: ChartPoint | undefined } {
+  if (top.every(([, y]) => Number.isFinite(y))) {
+    return segmentMarks(top, bottom);
+  }
   const runs = [];
   let start = 0;
   for (let i = 0; i <= top.length; i++) {
-    if (i < top.length && Number.isFinite(top[i][1])) {continue;}
+    if (i < top.length && Number.isFinite(top[i][1])) {
+      continue;
+    }
     if (i > start) {
       const base = typeof bottom === 'number' ? bottom : bottom.slice(start, i);
       const marks = segmentMarks(top.slice(start, i), base);
       // A single point needs a zero-length stroke to draw its round cap.
-      if (i - start === 1) {marks.line += 'h0';}
+      if (i - start === 1) {
+        marks.line += 'h0';
+      }
       runs.push(marks);
     }
     start = i + 1;
@@ -68,9 +85,13 @@ export function lineMarks(top: readonly ChartPoint[], bottom: readonly ChartPoin
 
 function segmentMarks(top: readonly ChartPoint[], bottom: readonly ChartPoint[] | number) {
   const end = top.at(-1);
-  if (!end) {return { line: '', area: '', end };}
+  if (!end) {
+    return { line: '', area: '', end };
+  }
   const line = `M${f(top[0][0])},${f(top[0][1])}${segments(top)}`;
-  if (top.length === 1) {return { line, area: '', end };}
+  if (top.length === 1) {
+    return { line, area: '', end };
+  }
 
   if (typeof bottom === 'number') {
     return { line, area: `${line}L${f(end[0])},${bottom}L${f(top[0][0])},${bottom}Z`, end };
@@ -87,8 +108,18 @@ export type BarEnd = 'top' | 'bottom' | 'right' | 'left' | 'both' | 'none';
  * A bar with G2-rounded corners on its data end and square corners at the baseline, drawn by the
  * shape engine's path function. A bar too short for its radius gets a smaller one.
  */
-export function barPath(x: number, y: number, w: number, h: number, end: BarEnd, r: number, smooth: number): string {
-  if (w <= 0.1 || h <= 0.1) {return '';}
+export function barPath(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  end: BarEnd,
+  r: number,
+  smooth: number,
+): string {
+  if (w <= 0.1 || h <= 0.1) {
+    return '';
+  }
   const on = (edge: boolean) => (edge ? r : 0);
   const top = end === 'top' || end === 'both';
   const bottom = end === 'bottom' || end === 'both';
@@ -110,7 +141,9 @@ export function barPath(x: number, y: number, w: number, h: number, end: BarEnd,
 
 /** A circular arc along the centre line of a ring, clockwise from angle a0 to a1 (radians, 0 = 12 o'clock). */
 export function arcPath(cx: number, cy: number, r: number, a0: number, a1: number): string {
-  if (a1 - a0 <= 1e-4) {return '';}
+  if (a1 - a0 <= 1e-4) {
+    return '';
+  }
   const span = Math.min(a1 - a0, Math.PI * 2 - 1e-4);
   const at = (a: number) => `${f(cx + r * Math.sin(a))},${f(cy - r * Math.cos(a))}`;
   return `M${at(a0)}A${f(r)},${f(r)} 0 ${span > Math.PI ? 1 : 0} 1 ${at(a0 + span)}`;

@@ -76,7 +76,9 @@ export function pairDiff(lines: readonly RubyDiffLine[]): RubyDiffPair[] {
   let dels: RubyDiffLine[] = [];
   let adds: RubyDiffLine[] = [];
   const flush = () => {
-    Array.from({ length: Math.max(dels.length, adds.length) }, (_, i) => pairs.push({ left: dels[i], right: adds[i] }));
+    Array.from({ length: Math.max(dels.length, adds.length) }, (_, i) =>
+      pairs.push({ left: dels[i], right: adds[i] }),
+    );
     dels = [];
     adds = [];
   };
@@ -115,29 +117,68 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-diff' },
   template: `
-    <ruby-code-frame [filename]="filename()" [languageIcon]="languageIcon()">
+    <ruby-code-frame
+      [filename]="filename()"
+      [languageIcon]="languageIcon()"
+    >
       @if (split()) {
-        <div class="ruby-diff-split" role="table" [attr.aria-label]="labels.diffSideBySide">
+        <div
+          class="ruby-diff-split"
+          role="table"
+          [attr.aria-label]="labels.diffSideBySide"
+        >
           @for (pair of pairs(); track $index) {
             @if (pair.hunk; as h) {
-              <div class="ruby-diff-hunk" role="row"><span class="ruby-code-text" role="cell" [rubyCodeTokens]="h.tokens"></span></div>
+              <div
+                class="ruby-diff-hunk"
+                role="row"
+                ><span
+                  class="ruby-code-text"
+                  role="cell"
+                  [rubyCodeTokens]="h.tokens"
+                ></span
+              ></div>
             } @else {
-              <div class="ruby-diff-pair" role="row">
-                <ng-container *ngTemplateOutlet="side; context: { $implicit: pair.left, no: pair.left?.old }" />
-                <ng-container *ngTemplateOutlet="side; context: { $implicit: pair.right, no: pair.right?.new }" />
+              <div
+                class="ruby-diff-pair"
+                role="row"
+              >
+                <ng-container
+                  *ngTemplateOutlet="side; context: { $implicit: pair.left, no: pair.left?.old }"
+                />
+                <ng-container
+                  *ngTemplateOutlet="side; context: { $implicit: pair.right, no: pair.right?.new }"
+                />
               </div>
             }
           }
         </div>
       } @else {
-        <pre class="ruby-code ruby-diff-unified"><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ruby-diff-hunk"><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>} @else {<span class="ruby-code-line" [attr.data-kind]="line.kind"><span class="ruby-code-no" aria-hidden="true">{{ line.old }}</span><span class="ruby-code-no" aria-hidden="true">{{ line.new }}</span><span class="ruby-diff-mark">{{ mark(line) }}</span><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>}}</code></pre>
+        <pre
+          class="ruby-code ruby-diff-unified"
+        ><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ruby-diff-hunk"><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>} @else {<span class="ruby-code-line" [attr.data-kind]="line.kind"><span class="ruby-code-no" aria-hidden="true">{{ line.old }}</span><span class="ruby-code-no" aria-hidden="true">{{ line.new }}</span><span class="ruby-diff-mark">{{ mark(line) }}</span><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>}}</code></pre>
       }
     </ruby-code-frame>
-    <ng-template #side let-line let-no="no">
-      <span class="ruby-code-line" role="cell" [attr.data-kind]="line?.kind ?? 'empty'">
-        <span class="ruby-code-no" aria-hidden="true">{{ no }}</span>
+    <ng-template
+      #side
+      let-line
+      let-no="no"
+    >
+      <span
+        class="ruby-code-line"
+        role="cell"
+        [attr.data-kind]="line?.kind ?? 'empty'"
+      >
+        <span
+          class="ruby-code-no"
+          aria-hidden="true"
+          >{{ no }}</span
+        >
         <span class="ruby-diff-mark">{{ mark(line) }}</span>
-        <span class="ruby-code-text" [rubyCodeTokens]="line?.tokens ?? []"></span>
+        <span
+          class="ruby-code-text"
+          [rubyCodeTokens]="line?.tokens ?? []"
+        ></span>
       </span>
     </ng-template>
   `,

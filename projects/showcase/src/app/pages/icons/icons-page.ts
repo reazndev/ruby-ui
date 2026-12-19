@@ -147,7 +147,10 @@ export class IconsPage {
     return this.all().filter(
       (i) =>
         (!both || inBoth(i)) &&
-        (q === '' || i.name.includes(q) || i.lucide?.ref.includes(q) === true || i.hugeicons?.ref.includes(q) === true),
+        (q === '' ||
+          i.name.includes(q) ||
+          i.lucide?.ref.includes(q) === true ||
+          i.hugeicons?.ref.includes(q) === true),
     );
   });
   protected readonly shown = computed(() => this.matches().slice(0, this.limit()));
@@ -155,7 +158,9 @@ export class IconsPage {
   protected readonly shownSet = computed<RubyIconSource>(() => {
     const icon = this.selected();
     const set = this.iconSet.set();
-    if (!icon || icon[set]) {return set;}
+    if (!icon || icon[set]) {
+      return set;
+    }
     return set === 'lucide' ? 'hugeicons' : 'lucide';
   });
 
@@ -165,7 +170,9 @@ export class IconsPage {
    */
   protected readonly usage = computed(() => {
     const icon = this.selected();
-    if (!icon) {return '';}
+    if (!icon) {
+      return '';
+    }
     const set = this.shownSet();
     const attrs = [
       `[icon]="${exportName(icon.name)}"`,
@@ -182,11 +189,15 @@ export class IconsPage {
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor() {
-    loadIcons().then((icons) => {
-      this.all.set(icons);
-      const name = this.route.snapshot.queryParamMap.get('icon');
-      this.selected.set(icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'));
-    }).catch(reportError);
+    loadIcons()
+      .then((icons) => {
+        this.all.set(icons);
+        const name = this.route.snapshot.queryParamMap.get('icon');
+        this.selected.set(
+          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
+        );
+      })
+      .catch(reportError);
 
     // Adds a page of tiles whenever the end of the grid comes near the viewport.
     const observer =
@@ -194,15 +205,18 @@ export class IconsPage {
         ? undefined
         : new IntersectionObserver(
             (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length)
-                {this.limit.update((n) => n + PAGE);}
+              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
+                this.limit.update((n) => n + PAGE);
+              }
             },
             { rootMargin: '600px' },
           );
     effect(() => {
       const el = this.more()?.nativeElement;
       observer?.disconnect();
-      if (el) {observer?.observe(el);}
+      if (el) {
+        observer?.observe(el);
+      }
     });
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();
@@ -219,11 +233,15 @@ export class IconsPage {
 
   /** Runs a state demo: busy for a while (unless it finishes at once), then its end, then idle. */
   protected start(i: number): void {
-    if (this.states()[i] !== 'idle') {return;}
+    if (this.states()[i] !== 'idle') {
+      return;
+    }
     const { ends, wait } = RUNS[i];
     const set = (state: RubyIconStatus) =>
       this.states.update((s) => s.map((v, j) => (j === i ? state : v)));
-    if (wait !== 0) {set('busy');}
+    if (wait !== 0) {
+      set('busy');
+    }
     this.later(() => {
       set(ends);
       this.later(() => set('idle'), SETTLE_MS);
@@ -240,12 +258,16 @@ export class IconsPage {
 
   protected select(icon: RubyIconData): void {
     this.selected.set(icon);
-    this.router.navigate([], { queryParams: { icon: icon.name }, replaceUrl: true }).catch(reportError);
+    this.router
+      .navigate([], { queryParams: { icon: icon.name }, replaceUrl: true })
+      .catch(reportError);
   }
 
   /** The panel's switch is the page's set switch: the preview and the demos morph together. */
   protected setSet(value: unknown): void {
-    if (value === 'lucide' || value === 'hugeicons') {this.iconSet.set.set(value);}
+    if (value === 'lucide' || value === 'hugeicons') {
+      this.iconSet.set.set(value);
+    }
   }
 
   protected setQuery(value: string): void {

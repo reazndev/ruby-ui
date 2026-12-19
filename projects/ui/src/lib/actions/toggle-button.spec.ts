@@ -19,11 +19,14 @@ afterEach(() => {
 });
 
 it('keeps the pressed state in sync with both the parent and the user', async () => {
-  vi.stubGlobal('ResizeObserver', class {
-    public observe = vi.fn();
-    public unobserve = vi.fn();
-    public disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      public observe = vi.fn();
+      public unobserve = vi.fn();
+      public disconnect = vi.fn();
+    },
+  );
   const fixture = TestBed.createComponent(Host);
   await fixture.whenStable();
   const element: unknown = fixture.debugElement.query(By.directive(RubyToggleButton)).nativeElement;

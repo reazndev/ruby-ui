@@ -38,8 +38,8 @@ export function gearRenderer(ctx: CanvasRenderingContext2D): (time: number) => v
     ctx.rotate(angle);
     // The matrix's second row gives screen-down in the rotated, mirrored gear's axes.
     const { b, d } = ctx.getTransform();
-    const x = radius * b / unit;
-    const y = radius * d / unit;
+    const x = (radius * b) / unit;
+    const y = (radius * d) / unit;
     const light = ctx.createLinearGradient(-x, -y, x, y);
     light.addColorStop(0, '#fff');
     light.addColorStop(0.55, '#aaa');
@@ -64,7 +64,9 @@ export function gearRenderer(ctx: CanvasRenderingContext2D): (time: number) => v
   }
 
   return (time) => {
-    if (unit === 0) {return;}
+    if (unit === 0) {
+      return;
+    }
     Object.assign(ctx, { fillStyle: 'black' });
     ctx.fillRect(0, 0, width, height);
     ctx.save();

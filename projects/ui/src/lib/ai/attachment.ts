@@ -1,4 +1,15 @@
-import { afterNextRender, type AnimationCallbackEvent, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  type AnimationCallbackEvent,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 
 import { foldChip, RubyChip } from '../display/chip';
 import { RUBY_EASE } from '../foundations/motion/easing';
@@ -32,14 +43,19 @@ const KIND_ICONS: Array<[RegExp, RubyIconData]> = [
       variant="sunken"
       removable
       [removeLabel]="labels.removeItem(name())"
-      (removed)="removed.emit()">
+      (removed)="removed.emit()"
+    >
       <span rubyLead><ruby-icon [icon]="icon()" /></span>
       {{ name() }}
     </ruby-chip>
   `,
   styles: `
-    :host { display: contents; }
-    .ruby-attachment { max-width: 220px; }
+    :host {
+      display: contents;
+    }
+    .ruby-attachment {
+      max-width: 220px;
+    }
   `,
 })
 export class RubyAttachment {
@@ -47,20 +63,42 @@ export class RubyAttachment {
   readonly name = input.required<string>();
   readonly removed = output<void>();
 
-  protected readonly icon = computed(() => KIND_ICONS.find(([re]) => re.test(this.name()))?.[1] ?? rubyFileText);
-  private readonly chip = viewChild.required<unknown, ElementRef<HTMLElement>>('chip', { read: ElementRef });
+  protected readonly icon = computed(
+    () => KIND_ICONS.find(([re]) => re.test(this.name()))?.[1] ?? rubyFileText,
+  );
+  private readonly chip = viewChild.required<unknown, ElementRef<HTMLElement>>('chip', {
+    read: ElementRef,
+  });
   private readonly motion = inject(RubyMotion);
 
   constructor() {
     afterNextRender(() => {
-      if (this.motion.instant()) {return;}
+      if (this.motion.instant()) {
+        return;
+      }
       const el: HTMLElement = this.chip().nativeElement;
       const width = el.getBoundingClientRect().width;
       const gap = nonZeroOr(parseFloat(getComputedStyle(el.parentElement ?? el).columnGap), 0);
       el.animate(
         [
-          { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)', overflow: 'clip' },
-          { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)', overflow: 'clip' },
+          {
+            width: '0px',
+            paddingLeft: '0px',
+            paddingRight: '0px',
+            marginRight: `${-gap}px`,
+            opacity: 0,
+            transform: 'scale(0.85)',
+            filter: 'blur(1.2px)',
+            overflow: 'clip',
+          },
+          {
+            width: `${width}px`,
+            marginRight: '0px',
+            opacity: 1,
+            transform: 'none',
+            filter: 'blur(0)',
+            overflow: 'clip',
+          },
         ],
         { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
       );
@@ -70,7 +108,13 @@ export class RubyAttachment {
   /** A chip removed with its own button has folded away already. */
   protected leave(event: AnimationCallbackEvent): void {
     const chip: HTMLElement = this.chip().nativeElement;
-    if (this.motion.instant() || chip.getBoundingClientRect().width < 1) { event.animationComplete();; return;}
-    foldChip(chip, this.motion.ms(RUBY_DURATION.hover)).finished.then(event.animationComplete, event.animationComplete);
+    if (this.motion.instant() || chip.getBoundingClientRect().width < 1) {
+      event.animationComplete();
+      return;
+    }
+    foldChip(chip, this.motion.ms(RUBY_DURATION.hover)).finished.then(
+      event.animationComplete,
+      event.animationComplete,
+    );
   }
 }

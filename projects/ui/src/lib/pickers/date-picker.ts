@@ -69,7 +69,17 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
  */
 @Component({
   selector: 'ruby-date-picker',
-  imports: [OVERLAY_IMPORTS, NgpFormControl, RubyButton, RubyField, RubyShape, RubyLayer, RubyInteractive, RubyCalendar, RubySegments],
+  imports: [
+    OVERLAY_IMPORTS,
+    NgpFormControl,
+    RubyButton,
+    RubyField,
+    RubyShape,
+    RubyLayer,
+    RubyInteractive,
+    RubyCalendar,
+    RubySegments,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyDatePicker)],
@@ -78,7 +88,11 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
     <ng-template #face>
       @if (look() !== 'segments') {
         <ruby-icon [icon]="calendarIcon" />
-        <span class="ruby-date-text" [class.ruby-date-placeholder]="!validDate()">{{ text() || placeholder() }}</span>
+        <span
+          class="ruby-date-text"
+          [class.ruby-date-placeholder]="!validDate()"
+          >{{ text() || placeholder() }}</span
+        >
       } @else {
         <ruby-icon [icon]="calendarIcon" />
       }
@@ -94,7 +108,8 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [specs]="specs()"
           [values]="parts()"
           (valuesChange)="typed($event)"
-          [disabled]="isDisabled()" />
+          [disabled]="isDisabled()"
+        />
         @if (narrow()) {
           <button
             type="button"
@@ -103,7 +118,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
             [rubyInteractiveDisabled]="isDisabled()"
             [attr.aria-label]="calendarLabel()"
             [disabled]="isDisabled()"
-            [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+            [rubyDialogTrigger]="sheet"
+            ><ng-container [ngTemplateOutlet]="face"
+          /></button>
         } @else {
           <button
             type="button"
@@ -113,7 +130,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
             [attr.aria-label]="calendarLabel()"
             [disabled]="isDisabled()"
             [rubyPopoverTrigger]="pop"
-            [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-end'"><ng-container [ngTemplateOutlet]="face" /></button>
+            [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-end'"
+            ><ng-container [ngTemplateOutlet]="face"
+          /></button>
         }
       </ruby-field>
     } @else if (look() === 'presets') {
@@ -126,7 +145,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
-          [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyDialogTrigger]="sheet"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       } @else {
         <button
           rubyButton
@@ -137,7 +158,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
           [rubyPopoverTrigger]="pop"
-          [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       }
     } @else {
       @if (narrow()) {
@@ -154,7 +177,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
-          [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyDialogTrigger]="sheet"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       } @else {
         <button
           type="button"
@@ -170,21 +195,36 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
           [rubyPopoverTrigger]="pop"
-          [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"
+          ><ng-container [ngTemplateOutlet]="face"
+        /></button>
       }
     }
 
-    <ng-template #body let-done="done">
-      <div #panel class="ruby-date-panel" (focusout)="focusLeft($event)">
+    <ng-template
+      #body
+      let-done="done"
+    >
+      <div
+        #panel
+        class="ruby-date-panel"
+        (focusout)="focusLeft($event)"
+      >
         @if (look() === 'presets') {
-          <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickPicks">
+          <ruby-list
+            class="ruby-date-presets"
+            role="group"
+            [attr.aria-label]="labels.quickPicks"
+          >
             @for (p of quickPicks(); track p.label) {
               <button
                 type="button"
                 rubyListItem
                 [selected]="isPicked(p)"
                 [disabled]="isBlocked(p)"
-                (click)="pick(p.date()); done()">{{ p.label }}</button>
+                (click)="pick(p.date()); done()"
+                >{{ p.label }}</button
+              >
             }
           </ruby-list>
         }
@@ -196,14 +236,28 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [max]="max()"
           [dateDisabled]="dateDisabled()"
           [date]="validDate()"
-          (dateChange)="pick($event); done()" />
+          (dateChange)="pick($event); done()"
+        />
       </div>
     </ng-template>
     <ng-template #pop>
-      <ruby-popover class="ruby-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ruby-popover>
+      <ruby-popover class="ruby-date-pop"
+        ><ng-container
+          [ngTemplateOutlet]="body"
+          [ngTemplateOutletContext]="{ done: hide }"
+      /></ruby-popover>
     </ng-template>
-    <ng-template #sheet let-close="close">
-      <ruby-drawer class="ruby-date-sheet" [label]="label() || labels.pickDate"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
+    <ng-template
+      #sheet
+      let-close="close"
+    >
+      <ruby-drawer
+        class="ruby-date-sheet"
+        [label]="label() || labels.pickDate"
+        ><ng-container
+          [ngTemplateOutlet]="body"
+          [ngTemplateOutletContext]="{ done: close }"
+      /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
@@ -223,23 +277,35 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
   readonly max = input<Date>();
   readonly dateDisabled = input<(date: Date) => boolean>(() => false);
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
-  readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
+  readonly firstDayOfWeek = input(appFirstDayOfWeek(), {
+    transform: transformToFirstDayOfWeekNumber,
+  });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
   readonly presets = input<readonly RubyDatePreset[]>();
   protected readonly quickPicks = computed<readonly Preset[]>(
-    () => this.presets()?.map(({ label, date }) => ({ label, date: () => date })) ?? presets(this.labels),
+    () =>
+      this.presets()?.map(({ label, date }) => ({ label, date: () => date })) ??
+      presets(this.labels),
   );
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);
 
-  protected readonly calendarLabel = computed(() => [this.labels.openCalendar, this.label()].filter(Boolean).join(', '));
+  protected readonly calendarLabel = computed(() =>
+    [this.labels.openCalendar, this.label()].filter(Boolean).join(', '),
+  );
 
   protected readonly validDate = computed(() => formDate(this.date()));
   protected readonly text = computed(() => {
     const d = this.validDate();
-    return d ? new Intl.DateTimeFormat(this.locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(d) : '';
+    return d
+      ? new Intl.DateTimeFormat(this.locale, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+        }).format(d)
+      : '';
   });
 
   /** Day, month and year segments in the locale's order. */
@@ -312,21 +378,60 @@ function partOf(d: Date, key: string): number {
 }
 
 function dateSpecs(locale: string, labels: RubyLabels): RubySegmentSpec[] {
-  const parts = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(
-    new Date(2026, 10, 19),
-  );
-  const order = parts.filter((p) => p.type === 'day' || p.type === 'month' || p.type === 'year').map((p) => p.type);
+  const parts = new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).formatToParts(new Date(2026, 10, 19));
+  const order = parts
+    .filter((p) => p.type === 'day' || p.type === 'month' || p.type === 'year')
+    .map((p) => p.type);
   const sep = nonEmpty(parts.find((p) => p.type === 'literal')?.value.trim()) ?? '/';
   const spec: Record<string, RubySegmentSpec> = {
-    day: { key: 'd', label: labels.day, min: 1, max: 31, digits: 2, placeholder: labels.dayPlaceholder },
-    month: { key: 'm', label: labels.month, min: 1, max: 12, digits: 2, placeholder: labels.monthPlaceholder },
-    year: { key: 'y', label: labels.year, min: 1, max: 9999, digits: 4, placeholder: labels.yearPlaceholder },
+    day: {
+      key: 'd',
+      label: labels.day,
+      min: 1,
+      max: 31,
+      digits: 2,
+      placeholder: labels.dayPlaceholder,
+    },
+    month: {
+      key: 'm',
+      label: labels.month,
+      min: 1,
+      max: 12,
+      digits: 2,
+      placeholder: labels.monthPlaceholder,
+    },
+    year: {
+      key: 'y',
+      label: labels.year,
+      min: 1,
+      max: 9999,
+      digits: 4,
+      placeholder: labels.yearPlaceholder,
+    },
   };
-  return order.map((type, i) => ({ ...spec[type], separator: i < order.length - 1 ? sep : undefined }));
+  return order.map((type, i) => ({
+    ...spec[type],
+    separator: i < order.length - 1 ? sep : undefined,
+  }));
 }
 
-function segmentDate(day: number | null, month: number | null, year: number | null): Date | undefined {
-  if (year === null || year < 1000 || day === null || month === null || !isNonZero(day) || !isNonZero(month)) {
+function segmentDate(
+  day: number | null,
+  month: number | null,
+  year: number | null,
+): Date | undefined {
+  if (
+    year === null ||
+    year < 1000 ||
+    day === null ||
+    month === null ||
+    !isNonZero(day) ||
+    !isNonZero(month)
+  ) {
     return undefined;
   }
   return new Date(year, month - 1, day);

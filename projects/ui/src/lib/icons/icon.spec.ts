@@ -18,7 +18,10 @@ afterEach(() => {
 @Component({
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-icon [icon]="icon()" set="lucide" />`,
+  template: `<ruby-icon
+    [icon]="icon()"
+    set="lucide"
+  />`,
 })
 class Host {
   readonly icon = signal<RubyIconData>(rubyCheck);
@@ -35,7 +38,9 @@ describe('RubyIcon', () => {
     const paths = () => [...fixtureHost(fixture).querySelectorAll('ruby-icon path')];
 
     expect(paths()).toHaveLength(strokes(rubyCheck));
-    expect(paths().every((p) => Boolean(p.getAttribute('d')) && p.getAttribute('pathLength') === '1')).toBe(true);
+    expect(
+      paths().every((p) => Boolean(p.getAttribute('d')) && p.getAttribute('pathLength') === '1'),
+    ).toBe(true);
 
     fixture.componentInstance.icon.set(rubyEyeOff);
     fixture.detectChanges();

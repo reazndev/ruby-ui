@@ -69,15 +69,22 @@ export interface ScAuthDetails {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'sc-auth', '[attr.data-surface]': 'surface()' },
   template: `
-    <div class="sc-auth-shell" rubyShape [attr.data-layer]="layer()">
-
-      <div class="sc-auth-main" rubyAnimateHeight>
+    <div
+      class="sc-auth-shell"
+      rubyShape
+      [attr.data-layer]="layer()"
+    >
+      <div
+        class="sc-auth-main"
+        rubyAnimateHeight
+      >
         @if (step() === 'details') {
           <ruby-segmented
             class="sc-auth-mode"
             [disabled]="pending()"
             [(value)]="mode"
-            aria-label="Account">
+            aria-label="Account"
+          >
             <button rubyToggle="sign-in">Sign in</button>
             <button rubyToggle="sign-up">Sign up</button>
           </ruby-segmented>
@@ -87,12 +94,20 @@ export interface ScAuthDetails {
           class="sc-auth-steps"
           [key]="step()"
           [direction]="direction()"
-          distance="40px">
+          distance="40px"
+        >
           <h2 class="sc-auth-title">{{ title() }}</h2>
           @if (step() === 'details') {
-            <form class="app-auth-form" novalidate (submit)="submitDetails($event)">
+            <form
+              class="app-auth-form"
+              novalidate
+              (submit)="submitDetails($event)"
+            >
               <!-- Its own height tween, so the fields below slide as the name field opens and closes. -->
-              <div class="sc-auth-name" rubyAnimateHeight>
+              <div
+                class="sc-auth-name"
+                rubyAnimateHeight
+              >
                 @if (mode() === 'sign-up') {
                   <ruby-form-field>
                     <label rubyLabel>Name</label>
@@ -103,7 +118,8 @@ export interface ScAuthDetails {
                         autocomplete="name"
                         [readOnly]="pending()"
                         [value]="name()"
-                        (input)="name.set($any($event.target).value)" />
+                        (input)="name.set($any($event.target).value)"
+                      />
                     </ruby-field>
                   </ruby-form-field>
                 }
@@ -129,25 +145,40 @@ export interface ScAuthDetails {
                 variant="primary"
                 type="submit"
                 [loading]="pending()"
-                [disabled]="!canContinue()">Continue</button>
+                [disabled]="!canContinue()"
+                >Continue</button
+              >
             </form>
           } @else {
-            <form class="app-auth-form" (submit)="submitCode($event)">
-              <p class="sc-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
+            <form
+              class="app-auth-form"
+              (submit)="submitCode($event)"
+            >
+              <p class="sc-auth-sub"
+                >Enter the code we sent to <b>{{ email() }}</b></p
+              >
               <ruby-otp
                 [busy]="pending()"
                 [(value)]="code"
                 [length]="codeLength()"
                 [invalid]="!!error()"
                 (complete)="submitCode()"
-                aria-label="Code" />
-              <div class="sc-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ lastError() }}</p></div>
+                aria-label="Code"
+              />
+              <div
+                class="sc-auth-error"
+                aria-live="polite"
+                [attr.data-shown]="error() ? '' : null"
+                ><p>{{ lastError() }}</p></div
+              >
               <button
                 rubyButton
                 variant="primary"
                 type="submit"
                 [loading]="pending()"
-                [disabled]="code().length < codeLength()">Verify</button>
+                [disabled]="code().length < codeLength()"
+                >Verify</button
+              >
               <div class="sc-auth-alt">
                 <button
                   rubyButton
@@ -156,14 +187,18 @@ export interface ScAuthDetails {
                   type="button"
                   [disabled]="pending()"
                   [icon]="icons.back"
-                  (click)="step.set('details')">Use another email</button>
+                  (click)="step.set('details')"
+                  >Use another email</button
+                >
                 <button
                   rubyButton
                   variant="ghost"
                   size="sm"
                   type="button"
                   [disabled]="pending()"
-                  (click)="resend()">Resend code</button>
+                  (click)="resend()"
+                  >Resend code</button
+                >
               </div>
             </form>
           }
@@ -223,7 +258,10 @@ export interface ScAuthDetails {
       color: var(--fg-2);
       overflow-wrap: anywhere;
 
-      b { color: var(--fg); font-weight: 600; }
+      b {
+        color: var(--fg);
+        font-weight: 600;
+      }
     }
 
     .app-auth-form {
@@ -233,7 +271,9 @@ export interface ScAuthDetails {
       gap: var(--auth-gap);
       margin: 0;
 
-      > .ruby-btn { width: 100%; }
+      > .ruby-btn {
+        width: 100%;
+      }
     }
 
     .sc-auth-name {
@@ -242,7 +282,9 @@ export interface ScAuthDetails {
       flex-direction: column;
       margin-bottom: calc(var(--auth-gap) * -1);
 
-      > ruby-form-field { margin-bottom: var(--auth-gap); }
+      > ruby-form-field {
+        margin-bottom: var(--auth-gap);
+      }
     }
 
     .sc-auth-error {
@@ -277,7 +319,9 @@ export interface ScAuthDetails {
     .sc-auth:not([data-surface='bare']) {
       max-width: 388px;
 
-      .sc-auth-shell { padding: 24px; }
+      .sc-auth-shell {
+        padding: 24px;
+      }
     }
   `,
 })
@@ -309,12 +353,14 @@ export class ScAuthForm {
   /** The error, or the last one while it fades out after it clears. */
   protected readonly lastError = linkedSignal<string | null, string>({
     source: this.error,
-    computation: (error, prev) => error !== null && error !== '' ? error : (prev?.value ?? ''),
+    computation: (error, prev) => (error !== null && error !== '' ? error : (prev?.value ?? '')),
   });
   protected readonly layer = computed(() => LAYER[this.surface()]);
   protected readonly direction = computed(() => (this.step() === 'code' ? 1 : -1));
   protected readonly title = computed(() => {
-    if (this.step() === 'code') {return 'Check your email';}
+    if (this.step() === 'code') {
+      return 'Check your email';
+    }
     return this.mode() === 'sign-in' ? 'Sign in' : 'Create your account';
   });
   /** Continue stays on once both fields hold text; a bad address shows its error on submit. */
@@ -327,7 +373,9 @@ export class ScAuthForm {
 
   constructor() {
     effect(() => {
-      if ((this.error() ?? '') !== '') {this.resetCode();}
+      if ((this.error() ?? '') !== '') {
+        this.resetCode();
+      }
     });
 
     // A new step starts empty and takes the focus (not on first render).
@@ -335,8 +383,12 @@ export class ScAuthForm {
     effect(() => {
       const step = this.step();
       untracked(() => {
-        if (step === 'details') {this.code.set('');}
-        if (first) {return void (first = false);}
+        if (step === 'details') {
+          this.code.set('');
+        }
+        if (first) {
+          return void (first = false);
+        }
         afterNextRender(
           () =>
             this.host
@@ -354,7 +406,9 @@ export class ScAuthForm {
 
   protected submitDetails(event: Event): void {
     event.preventDefault();
-    if (!this.canContinue() || this.pending()) {return;}
+    if (!this.canContinue() || this.pending()) {
+      return;
+    }
     if (this.emailField().invalid()) {
       this.emailField().markAsTouched();
       return;
@@ -364,7 +418,9 @@ export class ScAuthForm {
 
   /** Asks the parent for a new code with the same details; the old code is cleared. */
   protected resend(): void {
-    if (this.pending()) {return;}
+    if (this.pending()) {
+      return;
+    }
     this.resetCode();
     this.emitDetails();
   }
@@ -389,7 +445,9 @@ export class ScAuthForm {
 
   protected submitCode(event?: Event): void {
     event?.preventDefault();
-    if (this.code().length < this.codeLength() || this.pending()) {return;}
+    if (this.code().length < this.codeLength() || this.pending()) {
+      return;
+    }
     this.verify.emit({ email: this.email().trim(), code: this.code() });
   }
 }

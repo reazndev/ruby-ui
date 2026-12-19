@@ -17,7 +17,14 @@ import {
 
 import { RubyBones } from './bones';
 import { COVERED_ATTR, measureBones, revealPieces, SKIP_ATTR } from './measure';
-import { type Placement, readStacking, showNextFrame, type Stacking, track, untrack } from './placement';
+import {
+  type Placement,
+  readStacking,
+  showNextFrame,
+  type Stacking,
+  track,
+  untrack,
+} from './placement';
 import { revealAt, sweepFront } from './reveal';
 import { cancelAnimations } from '../../foundations/dom';
 import { RUBY_EASE } from '../../foundations/motion/easing';
@@ -52,7 +59,9 @@ function layerOf(bones: ComponentRef<RubyBones>): HTMLElement {
  *   rows = computed(() => this.data() ?? skeletonSamples(5, (i) => ({ name: 'Deniz Wiker', role: 'Design engineer' })));
  */
 export function skeletonSamples<T>(count: number, sample: T | ((index: number) => T)): T[] {
-  if (isSampleFactory(sample)) {return Array.from({ length: count }, (_, i) => sample(i));}
+  if (isSampleFactory(sample)) {
+    return Array.from({ length: count }, (_, i) => sample(i));
+  }
   return Array.from({ length: count }, () => sample);
 }
 
@@ -85,7 +94,10 @@ export class RubyAutoSkeleton {
   /** Wait this long (ms) before showing bones, so fast loads never flash. */
   readonly delay = input(150, { alias: 'rubySkeletonDelay', transform: numberAttribute });
   /** Once bones appear, keep them at least this long (ms) so they never blink. */
-  readonly minDuration = input(400, { alias: 'rubySkeletonMinDuration', transform: numberAttribute });
+  readonly minDuration = input(400, {
+    alias: 'rubySkeletonMinDuration',
+    transform: numberAttribute,
+  });
   /** Where the content comes in from when loading ends: a side, or `center` to spread out from the middle. */
   readonly from = input<RubySkeletonFrom>('top', { alias: 'rubySkeletonFrom' });
 
@@ -136,17 +148,27 @@ export class RubyAutoSkeleton {
     return state === 'loading' || state === 'cover';
   }
 
-  private setState(state: 'pending' | 'cover' | 'loading' | 'reveal-measure' | 'reveal' | null): void {
-    if ((state !== null)) {this.host.setAttribute(STATE_ATTR, state);}
-    else {this.host.removeAttribute(STATE_ATTR);}
-    if (state === 'pending' || state === 'cover' || state === 'loading') {this.host.setAttribute('aria-busy', 'true');}
-    else {this.host.removeAttribute('aria-busy');}
+  private setState(
+    state: 'pending' | 'cover' | 'loading' | 'reveal-measure' | 'reveal' | null,
+  ): void {
+    if (state !== null) {
+      this.host.setAttribute(STATE_ATTR, state);
+    } else {
+      this.host.removeAttribute(STATE_ATTR);
+    }
+    if (state === 'pending' || state === 'cover' || state === 'loading') {
+      this.host.setAttribute('aria-busy', 'true');
+    } else {
+      this.host.removeAttribute('aria-busy');
+    }
   }
 
   private startLoad(): void {
     this.clearMinTimer();
     const cur = this.state;
-    if (this.boned) {return;}
+    if (this.boned) {
+      return;
+    }
     if (cur === 'reveal') {
       // Mid-reveal: bones are still on screen, so go straight back to loading without a delay.
       this.showBones(false);
@@ -157,7 +179,9 @@ export class RubyAutoSkeleton {
       this.showBones(!this.initial);
       return;
     }
-    if (this.delayTimer !== undefined) {return;}
+    if (this.delayTimer !== undefined) {
+      return;
+    }
     // Initial mount likely renders placeholder sample data: hide it during the delay so fake text never flashes.
     // Later reloads keep the already-shown real content calm until the delay elapses.
     const fadeIn = !this.initial;
@@ -172,9 +196,13 @@ export class RubyAutoSkeleton {
     const timer = setTimeout(
       () =>
         showNextFrame(() => {
-          if (this.delayTimer !== timer) {return;}
+          if (this.delayTimer !== timer) {
+            return;
+          }
           this.delayTimer = undefined;
-          if (this.loading()) {this.showBones(fadeIn);}
+          if (this.loading()) {
+            this.showBones(fadeIn);
+          }
         }),
       wait,
     );
@@ -188,14 +216,18 @@ export class RubyAutoSkeleton {
       this.setState(null);
       return;
     }
-    if (!this.boned) {return;}
+    if (!this.boned) {
+      return;
+    }
     const min = Math.max(0, this.minDuration());
     const remaining = min - (performance.now() - this.shownAt);
     if (remaining > 0) {
       this.clearMinTimer();
       this.minTimer = setTimeout(() => {
         this.minTimer = undefined;
-        if (!this.loading()) {this.reveal();}
+        if (!this.loading()) {
+          this.reveal();
+        }
       }, remaining);
       return;
     }
@@ -212,9 +244,19 @@ export class RubyAutoSkeleton {
     track(this);
     this.measure();
     (this.resize ??= new ResizeObserver(() => this.schedule())).observe(this.host);
-    (this.mutations ??= new MutationObserver(() => this.schedule())).observe(this.host, { childList: true, subtree: true, characterData: true });
-    if ('fonts' in document) {document.fonts.ready.then(() => this.schedule()).catch((error: unknown) => reportError(error));}
-    if (fade !== 0) {this.crossFade(layerOf(this.bones), fade);}
+    (this.mutations ??= new MutationObserver(() => this.schedule())).observe(this.host, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    if ('fonts' in document) {
+      document.fonts.ready
+        .then(() => this.schedule())
+        .catch((error: unknown) => reportError(error));
+    }
+    if (fade !== 0) {
+      this.crossFade(layerOf(this.bones), fade);
+    }
   }
 
   /**
@@ -227,18 +269,34 @@ export class RubyAutoSkeleton {
     const bones = layer.animate([{ opacity: 0 }, {}], options);
     this.track(bones);
     revealPieces(this.host, layer).forEach((piece) =>
-      this.track(piece.el.animate(piece.block ? [{}, { opacity: 0 }] : [{}, { color: 'transparent' }], options)),
+      this.track(
+        piece.el.animate(
+          piece.block ? [{}, { opacity: 0 }] : [{}, { color: 'transparent' }],
+          options,
+        ),
+      ),
     );
-    bones.finished.then(() => {
-      if (this.state !== 'cover') {return;}
-      this.setState('loading');
-      this.stopAnimations();
-    }, () => { /* A cancelled animation has no completion work. */ });
+    bones.finished.then(
+      () => {
+        if (this.state !== 'cover') {
+          return;
+        }
+        this.setState('loading');
+        this.stopAnimations();
+      },
+      () => {
+        /* A cancelled animation has no completion work. */
+      },
+    );
   }
 
   private createBones(): ComponentRef<RubyBones> {
     const el = document.createElement('ruby-bones');
-    const ref = createComponent(RubyBones, { environmentInjector: this.environmentInjector, elementInjector: this.injector, hostElement: el });
+    const ref = createComponent(RubyBones, {
+      environmentInjector: this.environmentInjector,
+      elementInjector: this.injector,
+      hostElement: el,
+    });
     ref.setInput('rubyShape', ref.instance.kind);
     this.appRef.attachView(ref.hostView);
     document.body.append(el);
@@ -248,9 +306,13 @@ export class RubyAutoSkeleton {
 
   /** @internal Where the layer goes now: the host's box, cut by clipping ancestors. Reads layout only. */
   readPlacement(): Placement {
-    if (!this.bones || !this.host.isConnected) {return null;}
+    if (!this.bones || !this.host.isConnected) {
+      return null;
+    }
     const rect = this.host.getBoundingClientRect();
-    if (rect.width < 1 || rect.height < 1) {return null;}
+    if (rect.width < 1 || rect.height < 1) {
+      return null;
+    }
     let left = rect.left;
     let top = rect.top;
     let right = rect.right;
@@ -262,9 +324,13 @@ export class RubyAutoSkeleton {
       right = Math.min(right, r.right);
       bottom = Math.min(bottom, r.bottom);
     }
-    if (right <= left || bottom <= top) {return null;}
+    if (right <= left || bottom <= top) {
+      return null;
+    }
     const inset = [top - rect.top, rect.right - right, rect.bottom - bottom, left - rect.left];
-    const clipPath = inset.some((v) => v > 0) ? `inset(${inset.map((v) => `${v}px`).join(' ')})` : '';
+    const clipPath = inset.some((v) => v > 0)
+      ? `inset(${inset.map((v) => `${v}px`).join(' ')})`
+      : '';
     return { rect, clipPath };
   }
 
@@ -274,7 +340,9 @@ export class RubyAutoSkeleton {
    */
   writePlacement(placement: Placement): void {
     const layer = this.bones ? layerOf(this.bones) : undefined;
-    if (!layer) {return;}
+    if (!layer) {
+      return;
+    }
     if (!placement) {
       this.setLayerStyle(layer, 'visibility', 'hidden');
       return;
@@ -290,12 +358,19 @@ export class RubyAutoSkeleton {
     this.setLayerStyle(layer, 'z-index', `${this.stacking?.zIndex ?? 1}`);
     this.setLayerStyle(layer, 'clip-path', clipPath);
     const theme = this.stacking?.theme ?? null;
-    if (layer.getAttribute('data-theme') === theme) {return;}
-    if ((theme !== null && theme !== '')) {layer.setAttribute('data-theme', theme);}
-    else {layer.removeAttribute('data-theme');}
+    if (layer.getAttribute('data-theme') === theme) {
+      return;
+    }
+    if (theme !== null && theme !== '') {
+      layer.setAttribute('data-theme', theme);
+    } else {
+      layer.removeAttribute('data-theme');
+    }
   }
   private setLayerStyle(layer: HTMLElement, property: string, value: string): void {
-    if (this.layerStyle.get(property) === value) {return;}
+    if (this.layerStyle.get(property) === value) {
+      return;
+    }
     this.layerStyle.set(property, value);
     layer.style.setProperty(property, value);
   }
@@ -306,16 +381,22 @@ export class RubyAutoSkeleton {
 
   /** @internal Re-reads the content on the next frame; several changes in one frame cost one read. */
   schedule(): void {
-    if (this.frame !== 0 || this.state !== 'loading') {return;}
+    if (this.frame !== 0 || this.state !== 'loading') {
+      return;
+    }
     this.frame = requestAnimationFrame(() => {
       this.frame = 0;
-      if (this.state === 'loading') {this.measure();}
+      if (this.state === 'loading') {
+        this.measure();
+      }
     });
   }
 
   private measure(): void {
     const bones = this.bones;
-    if (!bones) {return;}
+    if (!bones) {
+      return;
+    }
     this.stacking = readStacking(this.host);
     this.syncLayer();
     // Unmark first, so blocks hidden by the last read are read as they are now.
@@ -342,8 +423,12 @@ export class RubyAutoSkeleton {
     }
     const mark = (parent: Element) => {
       for (const child of parent.children) {
-        if (!(child instanceof HTMLElement) || child.inert) {continue;}
-        if (child.hasAttribute(SKIP_ATTR)) {continue;}
+        if (!(child instanceof HTMLElement) || child.inert) {
+          continue;
+        }
+        if (child.hasAttribute(SKIP_ATTR)) {
+          continue;
+        }
         if (child.querySelector(`[${SKIP_ATTR}]`)) {
           mark(child);
           continue;
@@ -357,7 +442,9 @@ export class RubyAutoSkeleton {
 
   /** Loading ended: the bones dissolve from the `from` side while the content sharpens in behind them. */
   private reveal(): void {
-    if (!this.boned) {return;}
+    if (!this.boned) {
+      return;
+    }
     // Loading may end while the bones still fade in: their cross-fade gives way to the reveal.
     this.stopAnimations();
     this.release();
@@ -379,9 +466,17 @@ export class RubyAutoSkeleton {
     const colors = pieces.map((p) => (p.block ? '' : getComputedStyle(p.el).color));
     this.setState('reveal');
     const arrivals = pieces.map((piece, i) => {
-      const options = { duration: enter, delay: spread * revealAt(piece.box, from, width, height), easing: RUBY_EASE.out, fill: 'backwards' as const };
+      const options = {
+        duration: enter,
+        delay: spread * revealAt(piece.box, from, width, height),
+        easing: RUBY_EASE.out,
+        fill: 'backwards' as const,
+      };
       const keyframes = piece.block
-        ? [{ opacity: 0, filter: `blur(${BLOCK_BLUR}px)` }, { opacity: 1, filter: 'blur(0px)' }]
+        ? [
+            { opacity: 0, filter: `blur(${BLOCK_BLUR}px)` },
+            { opacity: 1, filter: 'blur(0px)' },
+          ]
         : [
             { color: 'transparent', textShadow: `0 0 ${TEXT_BLUR}px transparent` },
             { offset: 0.25, color: 'transparent', textShadow: `0 0 ${TEXT_BLUR}px ${colors[i]}` },
@@ -398,22 +493,34 @@ export class RubyAutoSkeleton {
     this.track(front);
     // Finish only once the last piece has eased in: finishing cancels whatever is still running.
     // A cancel (loading again) rejects, and the new state owns the region.
-    Promise.all([front, ...arrivals].map((a) => a.finished)).then(() => this.finish(), () => { /* A cancelled animation has no completion work. */ });
+    Promise.all([front, ...arrivals].map((a) => a.finished)).then(
+      () => this.finish(),
+      () => {
+        /* A cancelled animation has no completion work. */
+      },
+    );
   }
 
   /** Lifts the loading state from the content: marks, inert and observers. */
   private release(): void {
-    if (this.frame !== 0) {cancelAnimationFrame(this.frame);}
+    if (this.frame !== 0) {
+      cancelAnimationFrame(this.frame);
+    }
     this.frame = 0;
     this.resize?.disconnect();
     this.mutations?.disconnect();
     this.covered.forEach((el) => el.removeAttribute(COVERED_ATTR));
     this.covered = [];
-    for (const el of this.inert) {el.inert = false;}
+    for (const el of this.inert) {
+      el.inert = false;
+    }
     this.inert = [];
     if (this.savedTabIndex !== undefined) {
-      if (this.savedTabIndex === null) {this.host.removeAttribute('tabindex');}
-      else {this.host.setAttribute('tabindex', this.savedTabIndex);}
+      if (this.savedTabIndex === null) {
+        this.host.removeAttribute('tabindex');
+      } else {
+        this.host.setAttribute('tabindex', this.savedTabIndex);
+      }
       this.savedTabIndex = undefined;
     }
   }
@@ -436,13 +543,17 @@ export class RubyAutoSkeleton {
   }
 
   private clearDelayTimer(): void {
-    if (this.delayTimer === undefined) {return;}
+    if (this.delayTimer === undefined) {
+      return;
+    }
     clearTimeout(this.delayTimer);
     this.delayTimer = undefined;
   }
 
   private clearMinTimer(): void {
-    if (this.minTimer === undefined) {return;}
+    if (this.minTimer === undefined) {
+      return;
+    }
     clearTimeout(this.minTimer);
     this.minTimer = undefined;
   }
@@ -452,7 +563,12 @@ export class RubyAutoSkeleton {
     const fill = animation.effect?.getTiming().fill;
     // Keep forward-filling animations tracked so `stopAnimations()` always cancels their held end state.
     if (fill !== 'forwards' && fill !== 'both') {
-      animation.finished.then(() => (this.animations = this.animations.filter((a) => a !== animation)), () => { /* A cancelled animation has no completion work. */ });
+      animation.finished.then(
+        () => (this.animations = this.animations.filter((a) => a !== animation)),
+        () => {
+          /* A cancelled animation has no completion work. */
+        },
+      );
     }
   }
 
@@ -460,6 +576,14 @@ export class RubyAutoSkeleton {
     cancelAnimations(this.animations);
     this.animations = [];
     const layer = this.bones ? layerOf(this.bones) : undefined;
-    if (layer) {Object.assign(layer.style, { maskImage: '', maskSize: '', maskRepeat: '', maskPosition: '', maskComposite: '' });}
+    if (layer) {
+      Object.assign(layer.style, {
+        maskImage: '',
+        maskSize: '',
+        maskRepeat: '',
+        maskPosition: '',
+        maskComposite: '',
+      });
+    }
   }
 }

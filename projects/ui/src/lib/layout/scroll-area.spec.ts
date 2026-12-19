@@ -10,11 +10,14 @@ import { RubySplitPane } from '../extras/split-pane';
 import { rubySizes } from '../foundations/layout/sizes';
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 
 afterEach(() => {
@@ -25,8 +28,10 @@ afterEach(() => {
 it('measures both axes, including RTL and elastic overscroll', () => {
   const viewport = document.createElement('div');
   Object.defineProperties(viewport, {
-    scrollHeight: { value: 350 }, clientHeight: { value: 150 },
-    scrollWidth: { value: 400 }, clientWidth: { value: 100 },
+    scrollHeight: { value: 350 },
+    clientHeight: { value: 150 },
+    scrollWidth: { value: 400 },
+    clientWidth: { value: 100 },
   });
   viewport.dir = 'rtl';
   viewport.scrollLeft = -290;
@@ -49,8 +54,10 @@ it('keeps a single viewport and separate thumbs when switching directions', () =
   expect(viewport.tabIndex).toBe(0);
   expect(host.querySelectorAll('ruby-progressive-blur')).toHaveLength(4);
   Object.defineProperties(viewport, {
-    scrollHeight: { value: 200 }, clientHeight: { value: 100 },
-    scrollWidth: { value: 600 }, clientWidth: { value: 200 },
+    scrollHeight: { value: 200 },
+    clientHeight: { value: 100 },
+    scrollWidth: { value: 600 },
+    clientWidth: { value: 200 },
   });
   const [x, y] = host.querySelectorAll<HTMLElement>('.ruby-scroll-track');
   Object.defineProperty(x, 'clientWidth', { value: 180 });
@@ -59,7 +66,9 @@ it('keeps a single viewport and separate thumbs when switching directions', () =
   viewport.scrollTop = 50;
   const measure = schedule.mock.lastCall![0];
   const write = measure([]);
-  if (write) {write();}
+  if (write) {
+    write();
+  }
   expect(x.style.getPropertyValue('--thumb-size')).toBe('60px');
   expect(x.style.getPropertyValue('--thumb-pos')).toBe('120px');
   expect(y.style.getPropertyValue('--thumb-size')).toBe('50px');
@@ -85,9 +94,17 @@ it('keeps a single viewport and separate thumbs when switching directions', () =
       [collapsible]="enabled()"
       [(collapsed)]="hidden"
       [(size)]="size"
-      [snaps]="[20, 40, 60]">
+      [snaps]="[20, 40, 60]"
+    >
       <nav rubyStart>Files</nav>
-      <article rubyEnd rubyProse><h2>Project</h2><ul><li>Docs</li></ul></article>
+      <article
+        rubyEnd
+        rubyProse
+        ><h2>Project</h2
+        ><ul
+          ><li>Docs</li></ul
+        ></article
+      >
     </ruby-split-pane>
   `,
 })

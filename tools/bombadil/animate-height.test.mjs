@@ -8,10 +8,13 @@ import { startShowcase } from '../perf/serve.mjs';
 let browser;
 let site;
 before(async () => {
-  site = await startShowcase("dist/showcase/browser");
+  site = await startShowcase('dist/showcase/browser');
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 });
-after(() => { site?.stop(); return browser?.close(); });
+after(() => {
+  site?.stop();
+  return browser?.close();
+});
 
 async function checkResize(route, exercise) {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -20,7 +23,9 @@ async function checkResize(route, exercise) {
       localStorage.setItem('ru-speed', '3');
       window.resizeErrors = [];
       window.addEventListener('error', (event) => {
-        if (event.message.includes('ResizeObserver')) {window.resizeErrors.push(event.message);}
+        if (event.message.includes('ResizeObserver')) {
+          window.resizeErrors.push(event.message);
+        }
       });
     });
     await page.goto(site.origin + '/' + route);

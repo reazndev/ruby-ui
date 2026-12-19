@@ -59,11 +59,19 @@ export type RubyMarqueeLook = 'strip' | 'rail' | 'tray';
         class="ruby-marquee-well"
         rubyShape
         rubyLayer="-1"
-        aria-hidden="true"></span>
+        aria-hidden="true"
+      ></span>
     }
     <div class="ruby-marquee-viewport">
-      <div #track class="ruby-marquee-track">
-        <div #group class="ruby-marquee-group"><ng-content /></div>
+      <div
+        #track
+        class="ruby-marquee-track"
+      >
+        <div
+          #group
+          class="ruby-marquee-group"
+          ><ng-content
+        /></div>
       </div>
     </div>
   `,
@@ -174,7 +182,9 @@ export class RubyMarquee {
       copy.inert = true;
       // Clones never run Angular's image load or skeleton leave handlers.
       copy.querySelectorAll('.ruby-image-skeleton').forEach((skeleton) => skeleton.remove());
-      copy.querySelectorAll('.ruby-image').forEach((image) => image.setAttribute('data-loaded', ''));
+      copy
+        .querySelectorAll('.ruby-image')
+        .forEach((image) => image.setAttribute('data-loaded', ''));
       return copy;
     }).forEach((copy) => track.append(copy));
     const progress = this.anim?.effect?.getComputedTiming().progress ?? 0;
@@ -184,11 +194,14 @@ export class RubyMarquee {
     if (!Number.isFinite(duration) || duration <= 0) {
       return;
     }
-    this.anim = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-span}px)` }], {
-      duration,
-      iterations: Infinity,
-      direction: this.reverse() ? 'reverse' : 'normal',
-    });
+    this.anim = track.animate(
+      [{ transform: 'translateX(0)' }, { transform: `translateX(${-span}px)` }],
+      {
+        duration,
+        iterations: Infinity,
+        direction: this.reverse() ? 'reverse' : 'normal',
+      },
+    );
     this.anim.currentTime = progress * duration;
     this.anim.updatePlaybackRate(Math.max(0.0001, this.rate));
     if (!untracked(this.visible)) {

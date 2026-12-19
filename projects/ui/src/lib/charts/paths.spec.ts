@@ -4,9 +4,17 @@ import { lineMarks } from './paths';
 
 describe('Line and fill geometry', () => {
   it('uses the same stroke and end point for a sparkline and a chart', () => {
-    const points = [[0, 9], [5, 2], [10, 4]] as const;
+    const points = [
+      [0, 9],
+      [5, 2],
+      [10, 4],
+    ] as const;
     const spark = lineMarks(points, 12);
-    const chart = lineMarks(points, [[0, 12], [5, 11], [10, 10]]);
+    const chart = lineMarks(points, [
+      [0, 12],
+      [5, 11],
+      [10, 10],
+    ]);
     expect(spark.line).toBe(chart.line);
     expect(spark.end).toEqual([10, 4]);
     expect(spark.area).toBe(spark.line + 'L10,12L0,12Z');
@@ -21,7 +29,14 @@ describe('Line and fill geometry', () => {
 });
 
 it('leaves a gap in the stroke and its fill without interpolating a missing last sample', () => {
-  const points = [[0, 9], [1, 8], [2, NaN], [3, 4], [4, 7], [5, Infinity]] as const;
+  const points = [
+    [0, 9],
+    [1, 8],
+    [2, NaN],
+    [3, 4],
+    [4, 7],
+    [5, Infinity],
+  ] as const;
   const marks = lineMarks(points, 12);
   expect(marks.line.match(/M/g)).toHaveLength(2);
   expect(marks.area.match(/Z/g)).toHaveLength(2);

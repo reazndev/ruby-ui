@@ -59,7 +59,9 @@ export const rectShape: SingleShapeKind = ({ width: W, height: H, radii }) => ({
  */
 export const notchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) {return rectShape(ctx);}
+  if (!target) {
+    return rectShape(ctx);
+  }
   const gap = ctx.length('--notch-gap', 6);
   const [tl, , br, bl] = radii;
   const nw = Math.min(W - target.x + gap, W * 0.6);
@@ -96,7 +98,9 @@ export const cupShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii } = ctx;
   const top = ctx.length('--cup-top', 0);
   const depth = Math.min(top !== 0 ? top : ctx.length('--cup-bottom', 0), H);
-  if (depth < 0.5) {return rectShape(ctx);}
+  if (depth < 0.5) {
+    return rectShape(ctx);
+  }
   const r = Math.min(ctx.length('--cup-r', depth), depth, W / 2);
   const [tl, tr, br, bl] = radii;
   // Built with the cut on top; a well that opens upward is the same outline mirrored.
@@ -110,9 +114,14 @@ export const cupShape: SingleShapeKind = (ctx) => {
     [0, H],
   ];
   const cut = [0, r, r, 0, ...far];
-  if (isNonZero(top)) {return { points, radii: cut };}
+  if (isNonZero(top)) {
+    return { points, radii: cut };
+  }
   // Mirroring flips the winding, so the outline is reversed to stay clockwise.
-  return { points: points.map(([x, y]) => [x, H - y] satisfies Point).reverse(), radii: cut.reverse() };
+  return {
+    points: points.map(([x, y]) => [x, H - y] satisfies Point).reverse(),
+    radii: cut.reverse(),
+  };
 };
 
 /**
@@ -121,7 +130,9 @@ export const cupShape: SingleShapeKind = (ctx) => {
  */
 export const tabsShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) {return rectShape(ctx);}
+  if (!target) {
+    return rectShape(ctx);
+  }
   const [tl, tr, br, bl] = radii;
   const top = target.y + target.height;
   const x0 = target.x;
@@ -148,7 +159,9 @@ export const tabsShape: SingleShapeKind = (ctx) => {
  */
 export const badgeNotchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) {return rectShape(ctx);}
+  if (!target) {
+    return rectShape(ctx);
+  }
   const gap = ctx.length('--notch-gap', 5);
   const shoulder = ctx.length('--notch-shoulder', 8);
   const x = target.x + target.width + gap;

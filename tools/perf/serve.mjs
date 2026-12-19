@@ -8,7 +8,9 @@ import { extname, join, resolve, sep } from 'node:path';
 
 export async function startShowcase(directory, requested = 0) {
   const root = resolve(directory);
-  if (!existsSync(join(root, 'index.html'))) {throw new Error('Missing index.html in ' + root);}
+  if (!existsSync(join(root, 'index.html'))) {
+    throw new Error('Missing index.html in ' + root);
+  }
   const id = randomUUID();
   const types = {
     '.js': 'text/javascript',
@@ -32,15 +34,21 @@ export async function startShowcase(directory, requested = 0) {
     try {
       file = join(root, decodeURIComponent((req.url ?? '/').split('?')[0]));
     } catch (error) {
-      if (!(error instanceof URIError)) {throw error;}
+      if (!(error instanceof URIError)) {
+        throw error;
+      }
       return res.writeHead(400).end();
     }
-    if (file !== root && !file.startsWith(root + sep)) {return res.writeHead(403).end();}
+    if (file !== root && !file.startsWith(root + sep)) {
+      return res.writeHead(403).end();
+    }
     if (!existsSync(file) || statSync(file).isDirectory()) {
       const html = join(file, 'index.html');
       file = existsSync(html) ? html : join(root, 'index.html');
     }
-    if (!existsSync(file)) {return res.writeHead(404).end();}
+    if (!existsSync(file)) {
+      return res.writeHead(404).end();
+    }
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
     const stream = createReadStream(file);
     stream.on('error', (error) => res.destroy(error));
@@ -56,8 +64,9 @@ export async function startShowcase(directory, requested = 0) {
   }
   try {
     const response = await fetch(origin, { method: 'HEAD', signal: AbortSignal.timeout(5000) });
-    if (!response.ok || response.headers.get('x-showcase-run') !== id)
-      {throw Error('Wrong showcase build');}
+    if (!response.ok || response.headers.get('x-showcase-run') !== id) {
+      throw Error('Wrong showcase build');
+    }
     server.unref();
     return { origin, stop, server, id };
   } catch (error) {

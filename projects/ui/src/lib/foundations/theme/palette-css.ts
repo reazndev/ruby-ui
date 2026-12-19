@@ -45,9 +45,13 @@ const LAYER = /^--((ground|deep|raised|raised-deep)-)?(l-|bg-|[pnsf][12]-|g0-)/;
 const HEX = /#[\da-f]{6}\b/gi;
 
 /** Only plain `#rrggbb` reaches the stylesheet. */
-export const isHex = (value: unknown): value is `#${string}` => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
+export const isHex = (value: unknown): value is `#${string}` =>
+  typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
 
-const toLin = (channel: number) => {const c = channel / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;};
+const toLin = (channel: number) => {
+  const c = channel / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
 const fromLin = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 
@@ -80,7 +84,9 @@ function rgb([L, C, H]: Lch): number[] {
 function toHex([L, C, H]: Lch): string {
   let c = C;
   let out = rgb([L, c, H]);
-  while (c > 0 && !out.every((v) => v >= -1e-4 && v <= 1 + 1e-4)) {out = rgb([L, (c = Math.max(0, c - 0.002)), H]);}
+  while (c > 0 && !out.every((v) => v >= -1e-4 && v <= 1 + 1e-4)) {
+    out = rgb([L, (c = Math.max(0, c - 0.002)), H]);
+  }
   return (
     '#' +
     out
@@ -99,15 +105,22 @@ const luminance = (hex: string) => {
 };
 
 /** `#rrggbb` as the space-separated channels that `rgb(var(--ink) / a)` takes. */
-const toTriplet = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+const toTriplet = (hex: string) =>
+  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
 const fromTriplet = (triplet: string) =>
-  '#' + triplet.split(' ').map((n) => Number(n).toString(16).padStart(2, '0')).join('');
+  '#' +
+  triplet
+    .split(' ')
+    .map((n) => Number(n).toString(16).padStart(2, '0'))
+    .join('');
 
 /** The ruby tokens rebuilt from the accent for one mode. */
 function accentTokens(accent: string, mode: RubyThemeMode): Array<[string, string]> {
   const [L, C, H] = toLch(accent);
   const scale = STEPS.map((step, i): [string, string] => {
-    if (step === 700) {return [`--ruby-${step}`, accent];}
+    if (step === 700) {
+      return [`--ruby-${step}`, accent];
+    }
     const l = step === 800 ? L - (L > 0.75 ? 0.04 : 0.06) : STEP_L[mode][i]!;
     return [`--ruby-${step}`, toHex([l, C * STEP_C[mode][i], H])];
   });
@@ -138,7 +151,9 @@ function neutralTokens(ground: string, mode: RubyThemeMode): Array<[string, stri
   return Object.entries(base)
     .map(([name, value]): [string, string] => {
       // Light shadows and hairlines are a warm ink; dark ones stay black.
-      if (name === '--ink') {return [name, mode === 'light' ? toTriplet(lean(fromTriplet(value), false)) : value];}
+      if (name === '--ink') {
+        return [name, mode === 'light' ? toTriplet(lean(fromTriplet(value), false)) : value];
+      }
       return [name, value.replace(HEX, (hex) => lean(hex, LAYER.test(name)))];
     })
     .filter(([name, value]) => value !== base[name]);
@@ -153,15 +168,22 @@ function neutralTokens(ground: string, mode: RubyThemeMode): Array<[string, stri
 export function paletteCss({ accent, ground }: RubyPaletteConfig): string {
   const brand = isHex(accent) ? accent : null;
   const neutral = isHex(ground) ? ground : null;
-  if ((brand === null) && (neutral === null)) {return '';}
+  if (brand === null && neutral === null) {
+    return '';
+  }
   const changed = (mode: RubyThemeMode) =>
-    new Map([...((neutral !== null) ? neutralTokens(neutral, mode) : []), ...((brand !== null) ? accentTokens(brand, mode) : [])]);
+    new Map([
+      ...(neutral !== null ? neutralTokens(neutral, mode) : []),
+      ...(brand !== null ? accentTokens(brand, mode) : []),
+    ]);
   const modes = { light: changed('light'), dark: changed('dark') };
   // Both blocks set the same names. `:root` matches the light block too, after the library's dark
   // rule, so a name set only for light would leak into dark.
   const names = [...new Set([...modes.light.keys(), ...modes.dark.keys()])];
   // A color equal to the base changes no token: write no tag.
-  if (names.length === 0) {return '';}
+  if (names.length === 0) {
+    return '';
+  }
   const block = (mode: RubyThemeMode) =>
     names
       .map((name) => [name, modes[mode].get(name) ?? PALETTE_BASE[mode][name]] as const)

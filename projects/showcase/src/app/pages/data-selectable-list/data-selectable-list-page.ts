@@ -1,7 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyAvatar } from '@reazndev/ruby-ui/display';
-import { RubyListbox, type RubyListboxLook, RubyOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import {
+  RubyListbox,
+  type RubyListboxLook,
+  RubyOption,
+  RubySelect,
+} from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { FILES } from '@showcase/pages/data-shared/demo-data';
 import { GUEST, OWNER, REVIEWER } from '@showcase/pages/demo-people';
@@ -15,19 +20,30 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
   imports: [SC_KIT, RubyListbox, RubyOption, RubyAvatar, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Custom rows" lede="Use rubyOption to put your own content in a listbox.">
+    <sc-page
+      title="Custom rows"
+      lede="Use rubyOption to put your own content in a listbox."
+    >
       <sc-versions>
         @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
+          <sc-version
+            [name]="v.name"
+            [label]="v.label"
+          >
             <ruby-listbox
               class="demo"
               mode="multiple"
               bare
               [look]="v.look"
               [(value)]="v.picked"
-              aria-label="Files">
+              aria-label="Files"
+            >
               @for (f of files; track f.id) {
-                <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
+                <div
+                  rubyOption
+                  [value]="f.id"
+                  >{{ f.name }}<span rubyMeta>{{ f.size }}</span></div
+                >
               }
             </ruby-listbox>
           </sc-version>
@@ -40,9 +56,15 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
             bare
             class="demo"
             [(value)]="withDisabled"
-            aria-label="Files with a locked one">
+            aria-label="Files with a locked one"
+          >
             @for (f of files.slice(0, 4); track f.id) {
-              <div rubyOption [value]="f.id" [disabled]="f.id === 'b'">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
+              <div
+                rubyOption
+                [value]="f.id"
+                [disabled]="f.id === 'b'"
+                >{{ f.name }}<span rubyMeta>{{ f.size }}</span></div
+              >
             }
           </ruby-listbox>
         </ng-container>
@@ -53,10 +75,18 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
             class="demo"
             bare
             [(value)]="person"
-            aria-label="Owner">
+            aria-label="Owner"
+          >
             @for (p of people; track p.id) {
-              <div rubyOption [value]="p.id">
-                <ruby-avatar rubyOptionLead [name]="p.name" [size]="28" />
+              <div
+                rubyOption
+                [value]="p.id"
+              >
+                <ruby-avatar
+                  rubyOptionLead
+                  [name]="p.name"
+                  [size]="28"
+                />
                 <span rubyOptionLabel>{{ p.name }}</span>
                 <span rubyOptionHint>{{ p.role }}</span>
               </div>
@@ -64,14 +94,23 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
           </ruby-listbox>
         </ng-container>
       </sc-section>
-      <sc-section title="Playground" [values]="{ multiple: multiple(), look: look() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ multiple: multiple(), look: look() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
-          <label class="ctrl">Look <ruby-select
-            [options]="looks"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'pill')"
-            aria-label="Look" /></label>
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="looks"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'pill')"
+              aria-label="Look"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-listbox
@@ -80,9 +119,14 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
             [mode]="multiple() ? 'multiple' : 'single'"
             [look]="look()"
             [(value)]="played"
-            aria-label="Playground files">
+            aria-label="Playground files"
+          >
             @for (f of files; track f.id) {
-              <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
+              <div
+                rubyOption
+                [value]="f.id"
+                >{{ f.name }}<span rubyMeta>{{ f.size }}</span></div
+              >
             }
           </ruby-listbox>
         </ng-container>
@@ -90,8 +134,17 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
     </sc-page>
   `,
   styles: `
-    .demo { width: 100%; max-width: 320px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .demo {
+      width: 100%;
+      max-width: 320px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
   `,
 })
 export class DataSelectableListPage {

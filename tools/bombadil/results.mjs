@@ -14,7 +14,9 @@ function hitDemo(previous, hit) {
 }
 
 function interacted(previous, action, target) {
-  if (!action) {return false;}
+  if (!action) {
+    return false;
+  }
   const hit = action.Click?.point;
   const onDemo = hitDemo(previous, hit);
   return (
@@ -27,14 +29,22 @@ function interacted(previous, action, target) {
 }
 
 function issueDetails(name, cells) {
-  if (name === 'noConsoleErrors') {return cells.consoleErrors?.map((e) => e.message);}
-  if (name === 'noUncaughtExceptions') {return cells.uncaughtExceptions?.map((e) => e.text);}
+  if (name === 'noConsoleErrors') {
+    return cells.consoleErrors?.map((e) => e.message);
+  }
+  if (name === 'noUncaughtExceptions') {
+    return cells.uncaughtExceptions?.map((e) => e.text);
+  }
   return null;
 }
 
 function checkTrace(previous, timedOut, file) {
-  if (!previous && timedOut) {throw new StartupTimeout('No browser state before timeout in ' + file);}
-  if (!previous) {throw Error('Empty trace ' + file);}
+  if (!previous && timedOut) {
+    throw new StartupTimeout('No browser state before timeout in ' + file);
+  }
+  if (!previous) {
+    throw Error('Empty trace ' + file);
+  }
 }
 
 export async function inspect(file, target) {
@@ -47,14 +57,22 @@ export async function inspect(file, target) {
   let timedOut = false;
   for await (const line of createInterface({ input: child.stdout })) {
     const { metadata: current, error } = JSON.parse(line);
-    if (error?.kind === 'time_limit') {timedOut = true;}
-    if (!current) {continue;}
+    if (error?.kind === 'time_limit') {
+      timedOut = true;
+    }
+    if (!current) {
+      continue;
+    }
     const { action, state, snapshots, violations } = current;
     const path = new URL(state.url).pathname;
     const cells = Object.fromEntries(snapshots.map((s) => [s.name, s.value]));
-    if (interacted(previous, action, target)) {interactions++;}
+    if (interacted(previous, action, target)) {
+      interactions++;
+    }
     if (path === '/' + target.route) {
-      for (const name of cells.demoStates ?? []) {states.add(name);}
+      for (const name of cells.demoStates ?? []) {
+        states.add(name);
+      }
     }
     previous = { path, targets: cells.targets, focused: cells.demoStates?.includes('focus') };
     for (const { name } of violations) {
@@ -62,15 +80,23 @@ export async function inspect(file, target) {
       issues.add(JSON.stringify([path, name, detail]));
     }
   }
-  if ((await done)[0] !== 0) {throw Error('Unreadable trace ' + file);}
+  if ((await done)[0] !== 0) {
+    throw Error('Unreadable trace ' + file);
+  }
   checkTrace(previous, timedOut, file);
   return { interactions, states: [...states], issues: [...issues] };
 }
 
 export function classify(issue, head, base) {
-  if (!head?.issues.includes(issue)) {return 'unconfirmed';}
-  if (base?.issues.includes(issue)) {return 'existing';}
-  if (!base || base.issues.length || !base.interactions || !head.interactions) {return 'unconfirmed';}
+  if (!head?.issues.includes(issue)) {
+    return 'unconfirmed';
+  }
+  if (base?.issues.includes(issue)) {
+    return 'existing';
+  }
+  if (!base || base.issues.length || !base.interactions || !head.interactions) {
+    return 'unconfirmed';
+  }
   return 'regression';
 }
 

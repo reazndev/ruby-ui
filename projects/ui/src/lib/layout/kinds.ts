@@ -49,10 +49,19 @@ export function cornerNotchShape(corner: RubyCorner = 'top-right'): ShapeKind {
       [W, H],
       [0, H],
     ];
-    const cornerRadii = [r(true, true), shoulder, target.radius + gap, shoulder, r(false, false), r(true, false)];
+    const cornerRadii = [
+      r(true, true),
+      shoulder,
+      target.radius + gap,
+      shoulder,
+      r(false, false),
+      r(true, false),
+    ];
     const mapped = points.map(([x, y]): Point => [flipX ? W - x : x, flipY ? H - y : y]);
     // One mirror turns the outline counter-clockwise; reverse it to keep it clockwise.
-    return flipX !== flipY ? { points: mapped.reverse(), radii: cornerRadii.reverse() } : { points: mapped, radii: cornerRadii };
+    return flipX !== flipY
+      ? { points: mapped.reverse(), radii: cornerRadii.reverse() }
+      : { points: mapped, radii: cornerRadii };
   };
 }
 

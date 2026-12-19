@@ -63,11 +63,16 @@ export type RubyListLook = 'plain' | 'tray';
       class="ruby-list-thumb"
       rubyShape
       rubyLayer="-1"
-      [rubyIndicator]="selected()"></span>
+      [rubyIndicator]="selected()"
+    ></span>
     <ng-content />
   `,
   hostDirectives: [RubyShape],
-  host: { class: 'ruby-list', '[attr.data-look]': 'look()', '[attr.data-layer]': 'look() === "tray" ? -1 : null' },
+  host: {
+    class: 'ruby-list',
+    '[attr.data-look]': 'look()',
+    '[attr.data-layer]': 'look() === "tray" ? -1 : null',
+  },
   styleUrl: './list.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

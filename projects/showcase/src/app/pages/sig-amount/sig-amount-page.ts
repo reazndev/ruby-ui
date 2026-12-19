@@ -7,7 +7,10 @@ import { ScCurrencyConversion } from '@showcase/pages/blocks/currency-conversion
   imports: [SC_KIT, ScCurrencyConversion],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Currency conversion" lede="Enter an amount or swap currencies. This example uses a fixed exchange rate.">
+    <sc-page
+      title="Currency conversion"
+      lede="Enter an amount or swap currencies. This example uses a fixed exchange rate."
+    >
       <sc-section>
         <sc-currency-conversion />
       </sc-section>

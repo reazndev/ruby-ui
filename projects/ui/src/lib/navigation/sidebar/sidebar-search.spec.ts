@@ -11,15 +11,25 @@ import { fixtureHost } from '../../../fixture-host';
   template: `
     <ruby-sidebar [query]="query()">
       <ruby-sidebar-section label="People">
-        <button rubySidebarItem label="Team"></button>
+        <button
+          rubySidebarItem
+          label="Team"
+        ></button>
       </ruby-sidebar-section>
-      <ruby-sidebar-section label="Account" [(open)]="account">
+      <ruby-sidebar-section
+        label="Account"
+        [(open)]="account"
+      >
         <a
           rubySidebarItem
           href="/billing"
           label="Billing"
-          [keywords]="['renewal']"></a>
-        <button rubySidebarItem label="Settings"></button>
+          [keywords]="['renewal']"
+        ></a>
+        <button
+          rubySidebarItem
+          label="Settings"
+        ></button>
       </ruby-sidebar-section>
     </ruby-sidebar>
   `,
@@ -53,7 +63,9 @@ describe('Sidebar search', () => {
     const search = (query: string) => {
       host.query.set(query);
       fixture.detectChanges();
-      return [...root.querySelectorAll('.ruby-side-item:not([data-filtered])')].map((item) => item.textContent.trim());
+      return [...root.querySelectorAll('.ruby-side-item:not([data-filtered])')].map((item) =>
+        item.textContent.trim(),
+      );
     };
     expect(search('invoices')).toEqual(['Billing']);
     expect(root.querySelectorAll('.ruby-side-section[data-filtered]')).toHaveLength(1);

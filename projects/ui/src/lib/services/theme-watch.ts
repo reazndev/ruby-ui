@@ -20,7 +20,10 @@ export class RubyThemeWatch {
     const destroyRef = inject(DestroyRef);
     const bump = () => this.version.update((v) => v + 1);
     const themes = new MutationObserver(bump);
-    themes.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ruby-palette', 'class', 'style'] });
+    themes.observe(doc.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-ruby-palette', 'class', 'style'],
+    });
     destroyRef.onDestroy(() => themes.disconnect());
     if (typeof win.matchMedia !== 'function') {
       return;

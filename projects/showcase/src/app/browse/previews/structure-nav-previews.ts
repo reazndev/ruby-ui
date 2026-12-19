@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, type ElementRef, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  type ElementRef,
+  signal,
+  viewChild,
+} from '@angular/core';
 import {
   rubyBookmark,
   rubyBox,
@@ -44,7 +51,10 @@ import { trackSteps } from '@showcase/pages/nav-step-track/step-track-data';
             @for (p of products; track p.title) {
               <a rubyNavLink>
                 <ruby-icon [icon]="p.icon" />
-                <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                <span class="text"
+                  ><b>{{ p.title }}</b
+                  ><small>{{ p.text }}</small></span
+                >
               </a>
             }
           </div>
@@ -59,23 +69,58 @@ import { trackSteps } from '@showcase/pages/nav-step-track/step-track-data';
           </div>
         </ng-template>
       </ruby-nav-item>
-      <ruby-nav-item label="Pricing" href="#" (click)="$event.preventDefault()" />
+      <ruby-nav-item
+        label="Pricing"
+        href="#"
+        (click)="$event.preventDefault()"
+      />
     </ruby-nav-menu>
   `,
   styles: `
-    :host { width: 100%; align-self: start; margin-top: 32px; container-type: inline-size; }
-    ruby-nav-menu { width: 100%; }
-    :host ::ng-deep .ruby-nav-list { justify-content: center; }
-    :host ::ng-deep .ruby-nav-viewport { transform: translateX(clamp(0px, var(--x, 0px), 100cqi - 100%)); }
-    .grid { display: grid; grid-template-columns: repeat(2, min(168px, 50cqi - 9px)); gap: 2px; }
-    @container (max-width: 305px) {
-      :host ::ng-deep .ruby-nav-trigger { padding-inline: 7px; }
-      .grid a { gap: 5px; padding-inline: 5px; }
-      .text small { display: none; }
+    :host {
+      width: 100%;
+      align-self: start;
+      margin-top: 32px;
+      container-type: inline-size;
     }
-    .col { display: grid; gap: 2px; width: 150px; }
-    .text { display: grid; }
-    small { color: var(--fg-2); font-size: 11px; }
+    ruby-nav-menu {
+      width: 100%;
+    }
+    :host ::ng-deep .ruby-nav-list {
+      justify-content: center;
+    }
+    :host ::ng-deep .ruby-nav-viewport {
+      transform: translateX(clamp(0px, var(--x, 0px), 100cqi - 100%));
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, min(168px, 50cqi - 9px));
+      gap: 2px;
+    }
+    @container (max-width: 305px) {
+      :host ::ng-deep .ruby-nav-trigger {
+        padding-inline: 7px;
+      }
+      .grid a {
+        gap: 5px;
+        padding-inline: 5px;
+      }
+      .text small {
+        display: none;
+      }
+    }
+    .col {
+      display: grid;
+      gap: 2px;
+      width: 150px;
+    }
+    .text {
+      display: grid;
+    }
+    small {
+      color: var(--fg-2);
+      font-size: 11px;
+    }
   `,
 })
 export class NavMenuPreview {
@@ -97,8 +142,16 @@ export class NavMenuPreview {
   imports: [RubySidebar, RubySidebarSection, RubySidebarItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-sidebar [(collapsed)]="collapsed" mobile="rail" label="Workspace">
-      <span rubySidebarHeader class="brand">Ruby Labs</span>
+    <ruby-sidebar
+      [(collapsed)]="collapsed"
+      mobile="rail"
+      label="Workspace"
+    >
+      <span
+        rubySidebarHeader
+        class="brand"
+        >Ruby Labs</span
+      >
       <ruby-sidebar-section>
         @for (i of items; track i.label) {
           <button
@@ -107,23 +160,55 @@ export class NavMenuPreview {
             [icon]="i.icon"
             [badge]="i.badge"
             [active]="active() === i.label"
-            (click)="active.set(i.label)"></button>
+            (click)="active.set(i.label)"
+          ></button>
         }
       </ruby-sidebar-section>
-      <div rubySidebarMain class="main">
+      <div
+        rubySidebarMain
+        class="main"
+      >
         <b>{{ active() }}</b>
-        <span class="line" style="width: 80%"></span>
-        <span class="line" style="width: 55%"></span>
-        <span class="line" style="width: 68%"></span>
+        <span
+          class="line"
+          style="width: 80%"
+        ></span>
+        <span
+          class="line"
+          style="width: 55%"
+        ></span>
+        <span
+          class="line"
+          style="width: 68%"
+        ></span>
       </div>
     </ruby-sidebar>
   `,
   styles: `
-    :host { position: absolute; inset: 10px; }
-    ruby-sidebar { --side-w: 146px; height: 100%; font-size: 13px; }
-    .brand { font-weight: 650; }
-    .main { display: grid; align-content: start; gap: 10px; padding: 14px; }
-    .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.3; }
+    :host {
+      position: absolute;
+      inset: 10px;
+    }
+    ruby-sidebar {
+      --side-w: 146px;
+      height: 100%;
+      font-size: 13px;
+    }
+    .brand {
+      font-weight: 650;
+    }
+    .main {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      padding: 14px;
+    }
+    .line {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--fg-3);
+      opacity: 0.3;
+    }
   `,
 })
 export class SidebarPreview {
@@ -154,11 +239,20 @@ export class SidebarPreview {
   selector: 'sc-breadcrumbs-preview',
   imports: [RubyBreadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-breadcrumbs [items]="crumbs()" (navigate)="depth.set(path.indexOf($event) + 1)" />`,
+  template: `<ruby-breadcrumbs
+    [items]="crumbs()"
+    (navigate)="depth.set(path.indexOf($event) + 1)"
+  />`,
   styles: ':host { font-size: 13px; }',
 })
 export class BreadcrumbsPreview {
-  protected readonly path: RubyCrumb[] = [{ label: 'Home', icon: rubyHouse }, { label: 'Ruby' }, { label: 'Docs' }, { label: 'Motion' }, { label: 'Blur' }];
+  protected readonly path: RubyCrumb[] = [
+    { label: 'Home', icon: rubyHouse },
+    { label: 'Ruby' },
+    { label: 'Docs' },
+    { label: 'Motion' },
+    { label: 'Blur' },
+  ];
   protected readonly depth = signal(2);
   protected readonly crumbs = computed(() => this.path.slice(0, this.depth()));
 
@@ -172,7 +266,11 @@ export class BreadcrumbsPreview {
   selector: 'sc-pagination-preview',
   imports: [RubyPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-pagination [pageCount]="12" [size]="5" [(page)]="page" />`,
+  template: `<ruby-pagination
+    [pageCount]="12"
+    [size]="5"
+    [(page)]="page"
+  />`,
 })
 export class PaginationPreview {
   protected readonly page = signal(1);
@@ -188,13 +286,19 @@ export class PaginationPreview {
   imports: [RubyStepper, RubyStep],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-stepper [(selectedIndex)]="step" (finish)="step.set(0)">
+    <ruby-stepper
+      [(selectedIndex)]="step"
+      (finish)="step.set(0)"
+    >
       @for (s of steps; track s.label) {
-        <ruby-step [label]="s.label"><p>{{ s.text }}</p></ruby-step>
+        <ruby-step [label]="s.label"
+          ><p>{{ s.text }}</p></ruby-step
+        >
       }
     </ruby-stepper>
   `,
-  styles: ':host { width: min(100%, 260px); font-size: 13px; } p { margin: 0; color: var(--fg-2); }',
+  styles:
+    ':host { width: min(100%, 260px); font-size: 13px; } p { margin: 0; color: var(--fg-2); }',
 })
 export class StepperPreview {
   protected readonly steps = [
@@ -215,22 +319,59 @@ export class StepperPreview {
   imports: [RubyToc],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div #article class="article">
+    <div
+      #article
+      class="article"
+    >
       @for (s of sections; track s.id) {
-        <p class="h" [id]="s.id">{{ s.label }}</p>
+        <p
+          class="h"
+          [id]="s.id"
+          >{{ s.label }}</p
+        >
         @for (w of [90, 70, 82, 60, 76]; track $index) {
-          <span class="line" [style.width.%]="w"></span>
+          <span
+            class="line"
+            [style.width.%]="w"
+          ></span>
         }
       }
     </div>
-    <ruby-toc [items]="sections" [scrollRoot]="article" />
+    <ruby-toc
+      [items]="sections"
+      [scrollRoot]="article"
+    />
   `,
   styles: `
-    :host { position: absolute; inset: 16px; display: grid; grid-template: minmax(0, 1fr) / 1fr auto; gap: 14px; font-size: 12px; }
-    .article { display: grid; align-content: start; gap: 7px; overflow: auto; padding-bottom: 120px; }
-    .h { margin: 6px 0 0; font-weight: 650; color: var(--fg); }
-    .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.3; }
-    ruby-toc { align-self: start; }
+    :host {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      grid-template: minmax(0, 1fr) / 1fr auto;
+      gap: 14px;
+      font-size: 12px;
+    }
+    .article {
+      display: grid;
+      align-content: start;
+      gap: 7px;
+      overflow: auto;
+      padding-bottom: 120px;
+    }
+    .h {
+      margin: 6px 0 0;
+      font-weight: 650;
+      color: var(--fg);
+    }
+    .line {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--fg-3);
+      opacity: 0.3;
+    }
+    ruby-toc {
+      align-self: start;
+    }
   `,
 })
 export class TocPreview {
@@ -246,7 +387,10 @@ export class TocPreview {
     const to = (i: number) => () => {
       const article = this.article().nativeElement;
       const heading = article.querySelector<HTMLElement>(`#${this.sections[i].id}`);
-      article.scrollTo({ top: i === 0 ? 0 : (heading?.offsetTop ?? 0) - article.offsetTop - 6, behavior: 'smooth' });
+      article.scrollTo({
+        top: i === 0 ? 0 : (heading?.offsetTop ?? 0) - article.offsetTop - 6,
+        behavior: 'smooth',
+      });
     };
     previewLoop([to(0), to(1), to(2), to(3)]);
   }
@@ -257,7 +401,10 @@ export class TocPreview {
   selector: 'sc-step-track-preview',
   imports: [RubyStepTrack],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-step-track [steps]="steps()" aria-label="Setup steps" />`,
+  template: `<ruby-step-track
+    [steps]="steps()"
+    aria-label="Setup steps"
+  />`,
   styles: ':host { width: min(100%, 220px); }',
 })
 export class StepTrackPreview {

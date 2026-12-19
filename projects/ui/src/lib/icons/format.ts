@@ -16,7 +16,6 @@ export const RUBY_ICON_POINTS = RUBY_ICON_SEGMENTS * 3 + 1;
 
 /** Where a drawing comes from. */
 
-
 /** One drawing of an icon. `data` holds only the used strokes, packed; empty strokes are implied. */
 export interface RubyIconDrawing {
   readonly source: RubyIconSource;
@@ -47,7 +46,9 @@ export function encodeStrokes(strokes: ReadonlyArray<readonly number[]>): string
     .flat()
     .map((v) => {
       const q = Math.round((v + OFFSET) * SCALE);
-      if (q < 0 || q > 4095) {throw new Error(`Coordinate ${v} is outside the icon range`);}
+      if (q < 0 || q > 4095) {
+        throw new Error(`Coordinate ${v} is outside the icon range`);
+      }
       return ALPHABET[q >> 6] + ALPHABET[q & 63];
     })
     .join('');

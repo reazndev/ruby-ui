@@ -18,7 +18,11 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const gridLines = (values: readonly number[]) =>
   [...values]
     .sort((a, b) => a - b)
-    .reduce<number[]>((lines, v) => (lines.length > 0 && v - lines[lines.length - 1] < SNAP ? lines : [...lines, v]), []);
+    .reduce<number[]>(
+      (lines, v) =>
+        lines.length > 0 && v - lines[lines.length - 1] < SNAP ? lines : [...lines, v],
+      [],
+    );
 
 /** The index of the grid line nearest to v. */
 const lineOf = (lines: readonly number[], v: number) =>
@@ -31,11 +35,21 @@ const lineOf = (lines: readonly number[], v: number) =>
  * The boxes are cut into a grid along all their edges; the outline is the walk along the grid
  * edges that have a filled cell on one side and an empty one on the other.
  */
-export function unionOutline(boxes: readonly Rect[], radius: number, join: number): ShapeGeometry[] {
+export function unionOutline(
+  boxes: readonly Rect[],
+  radius: number,
+  join: number,
+): ShapeGeometry[] {
   const xs = gridLines(boxes.flatMap((b) => [b.x0, b.x1]));
   const ys = gridLines(boxes.flatMap((b) => [b.y0, b.y1]));
-  const cells = boxes.map((b) => ({ i0: lineOf(xs, b.x0), i1: lineOf(xs, b.x1), j0: lineOf(ys, b.y0), j1: lineOf(ys, b.y1) }));
-  const filled = (i: number, j: number) => cells.some((c) => c.i0 <= i && i < c.i1 && c.j0 <= j && j < c.j1);
+  const cells = boxes.map((b) => ({
+    i0: lineOf(xs, b.x0),
+    i1: lineOf(xs, b.x1),
+    j0: lineOf(ys, b.y0),
+    j1: lineOf(ys, b.y1),
+  }));
+  const filled = (i: number, j: number) =>
+    cells.some((c) => c.i0 <= i && i < c.i1 && c.j0 <= j && j < c.j1);
 
   // Directed boundary edges between grid vertices, with the filled side on the right (clockwise).
   const next = new Map<string, string[]>();
@@ -61,7 +75,11 @@ export function unionOutline(boxes: readonly Rect[], radius: number, join: numbe
   );
 
   const outlines: ShapeGeometry[] = [];
-  for (let start = next.keys().next().value; start !== undefined; start = next.keys().next().value) {
+  for (
+    let start = next.keys().next().value;
+    start !== undefined;
+    start = next.keys().next().value
+  ) {
     const loop: string[] = [];
     let at = start;
     while (next.has(at)) {
@@ -74,13 +92,22 @@ export function unionOutline(boxes: readonly Rect[], radius: number, join: numbe
       }
       at = to;
     }
-    const points = loop.map((key) => key.split(',').map(Number)).map(([i, j]) => [xs[i], ys[j]] satisfies Point);
+    const points = loop
+      .map((key) => key.split(',').map(Number))
+      .map(([i, j]) => [xs[i], ys[j]] satisfies Point);
     const turn = (k: number) => {
-      const [a, b, c] = [points[(k - 1 + points.length) % points.length], points[k], points[(k + 1) % points.length]];
+      const [a, b, c] = [
+        points[(k - 1 + points.length) % points.length],
+        points[k],
+        points[(k + 1) % points.length],
+      ];
       return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
     };
     const corners = points.map((p, k) => ({ p, turn: turn(k) })).filter((c) => c.turn !== 0);
-    outlines.push({ points: corners.map((c) => c.p), radii: corners.map((c) => (c.turn > 0 ? radius : join)) });
+    outlines.push({
+      points: corners.map((c) => c.p),
+      radii: corners.map((c) => (c.turn > 0 ? radius : join)),
+    });
   }
   return outlines;
 }
@@ -123,12 +150,21 @@ export const fusedPart = (row: HTMLElement, panel: HTMLElement): FusedPart => ({
  * submenu morphing out of the row that opened it as its progress runs 0 → 1. One outline, so one
  * fill, one edge light and one shadow. CSS: `--join-radius` is the concave radius of the joins.
  */
-export function fusedShape(ctx: ShapeContext, host: HTMLElement, parts: readonly FusedPart[]): ShapeGeometry[] {
+export function fusedShape(
+  ctx: ShapeContext,
+  host: HTMLElement,
+  parts: readonly FusedPart[],
+): ShapeGeometry[] {
   const own = host.getBoundingClientRect();
   const k = nonZeroOr(own.width / ctx.width, 1);
   const box = (el: HTMLElement): Rect => {
     const r = el.getBoundingClientRect();
-    return { x0: (r.left - own.left) / k, y0: (r.top - own.top) / k, x1: (r.right - own.left) / k, y1: (r.bottom - own.top) / k };
+    return {
+      x0: (r.left - own.left) / k,
+      y0: (r.top - own.top) / k,
+      x1: (r.right - own.left) / k,
+      y1: (r.bottom - own.top) / k,
+    };
   };
   const grown = parts
     .map((part) => {
@@ -140,7 +176,16 @@ export function fusedShape(ctx: ShapeContext, host: HTMLElement, parts: readonly
     .filter((p): p is { part: FusedPart; boxes: NonNullable<FusedPart['boxes']> } => !!p.boxes)
     .map(({ part, boxes: { row, panel } }) => {
       const t = ctx.length(part.progress, 1);
-      return { x0: lerp(row.x0, panel.x0, t), y0: lerp(row.y0, panel.y0, t), x1: lerp(row.x1, panel.x1, t), y1: lerp(row.y1, panel.y1, t) };
+      return {
+        x0: lerp(row.x0, panel.x0, t),
+        y0: lerp(row.y0, panel.y0, t),
+        x1: lerp(row.x1, panel.x1, t),
+        y1: lerp(row.y1, panel.y1, t),
+      };
     });
-  return unionOutline([{ x0: 0, y0: 0, x1: ctx.width, y1: ctx.height }, ...grown], ctx.radii[0], ctx.length('--join-radius', 10));
+  return unionOutline(
+    [{ x0: 0, y0: 0, x1: ctx.width, y1: ctx.height }, ...grown],
+    ctx.radii[0],
+    ctx.length('--join-radius', 10),
+  );
 }

@@ -25,12 +25,16 @@ function load(): StageSurface {
 @Injectable({ providedIn: 'root' })
 export class ScStageSurface {
   readonly value = signal<StageSurface>(load());
-  readonly current = computed(() => STAGE_SURFACES.find((s) => s.value === this.value()) ?? STAGE_SURFACES[0]);
+  readonly current = computed(
+    () => STAGE_SURFACES.find((s) => s.value === this.value()) ?? STAGE_SURFACES[0],
+  );
 
   /** Picks a surface by its key. */
   set(key: string | null | undefined): void {
     const surface = STAGE_SURFACES.find((s) => s.key === key);
-    if (!surface) {return;}
+    if (!surface) {
+      return;
+    }
     this.value.set(surface.value);
     withStorage((storage) => storage.setItem(KEY, surface.key));
   }

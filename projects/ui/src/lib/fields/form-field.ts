@@ -12,7 +12,14 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
-import { injectErrorState, injectFormFieldState, NgpDescription, NgpError, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
+import {
+  injectErrorState,
+  injectFormFieldState,
+  NgpDescription,
+  NgpError,
+  NgpFormField,
+  NgpLabel,
+} from 'ng-primitives/form-field';
 
 import { RubyAnimateHeight } from '../effects/animate-height';
 import { nonEmpty } from '../foundations/text';
@@ -41,7 +48,10 @@ import { nonEmpty } from '../foundations/text';
   host: { class: 'ruby-form-field', '[attr.data-orientation]': 'orientation()' },
   template: `
     <ng-content />
-    <div class="ruby-form-field-messages" rubyAnimateHeight>
+    <div
+      class="ruby-form-field-messages"
+      rubyAnimateHeight
+    >
       <ng-content select="[rubyDescription], [rubyError]" />
     </div>
   `,
@@ -98,7 +108,10 @@ export class RubyError {
     effect(() => {
       const errors = this.field()?.errors();
       const validator = nonEmpty(this.validator()) ?? errors?.[0];
-      const detail: unknown = validator !== undefined && validator !== '' ? this.owner?.formControl()?.errors?.[validator] : undefined;
+      const detail: unknown =
+        validator !== undefined && validator !== ''
+          ? this.owner?.formControl()?.errors?.[validator]
+          : undefined;
       if (!fallback.parentNode && !this.host.hasChildNodes()) {
         this.host.appendChild(fallback);
       }
@@ -118,7 +131,12 @@ export class RubyError {
 export const RubyFormFieldImports = [RubyFormField, RubyLabel, RubyDescription, RubyError] as const;
 
 function errorMessage(detail: unknown): string {
-  if (typeof detail === 'object' && detail !== null && 'message' in detail && typeof detail.message === 'string') {
+  if (
+    typeof detail === 'object' &&
+    detail !== null &&
+    'message' in detail &&
+    typeof detail.message === 'string'
+  ) {
     return detail.message;
   }
   return '';

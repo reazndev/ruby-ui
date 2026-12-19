@@ -11,22 +11,33 @@ function attributeSpans(...groups) {
 
 function gapsToFix(node, text, max) {
   const spans = nodeSpans(node);
-  if (!spans.length) {return;}
+  if (!spans.length) {
+    return;
+  }
 
   const tagStart = node.startSourceSpan.start.offset;
   const lineStart = text.lastIndexOf('\n', tagStart - 1) + 1;
   // Read the name from the source: the AST names SVG children `:svg:path`.
   const nameEnd = tagStart + (text.slice(tagStart).match(/^<[^\s/>]+/)?.[0].length ?? 0);
   // The gap before each attribute: from the tag name, or from the previous attribute.
-  const gaps = spans.map((span, i) => [i === 0 ? nameEnd : spans[i - 1].end.offset, span.start.offset]);
-  if (gaps.some(([from, to]) => text.slice(from, to).trim())) {return;}
+  const gaps = spans.map((span, i) => [
+    i === 0 ? nameEnd : spans[i - 1].end.offset,
+    span.start.offset,
+  ]);
+  if (gaps.some(([from, to]) => text.slice(from, to).trim())) {
+    return;
+  }
 
   const indent = text.slice(lineStart, tagStart).match(/^\s*/)?.[0] ?? '';
   const wrap = spans.length > max;
   const gap = wrap ? `\n${indent}  ` : ' ';
   const wrong = gaps.filter(([from, to]) => text.slice(from, to) !== gap);
-  if (!wrong.length) {return;}
-  if (!wrap && !canJoin(spans, lineStart, nameEnd, text)) {return;}
+  if (!wrong.length) {
+    return;
+  }
+  if (!wrap && !canJoin(spans, lineStart, nameEnd, text)) {
+    return;
+  }
 
   return { gap, wrong, wrap };
 }
@@ -35,8 +46,10 @@ function canJoin(spans, lineStart, nameEnd, text) {
   const lastEnd = spans.at(-1).end.offset;
   const lineEnd = text.indexOf('\n', lastEnd);
   const tail = text.slice(lastEnd, lineEnd < 0 ? undefined : lineEnd);
-  const joined = text.slice(lineStart, nameEnd).length
-    + spans.reduce((n, s) => n + 1 + s.end.offset - s.start.offset, 0) + tail.length;
+  const joined =
+    text.slice(lineStart, nameEnd).length +
+    spans.reduce((n, s) => n + 1 + s.end.offset - s.start.offset, 0) +
+    tail.length;
   // Keep it wrapped when `>` sits on its own line or the joined line would be too long.
   return /^\s*\/?>/.test(tail) && joined <= PRINT_WIDTH;
 }
@@ -57,9 +70,13 @@ export function attributes(nodes, text, filename) {
   const max = 3;
   function check(node) {
     const fix = gapsToFix(node, text, max);
-    if (!fix) {return;}
+    if (!fix) {
+      return;
+    }
     const { line, col } = node.startSourceSpan.start;
-    const hint = fix.wrap ? 'Put each attribute on its own line.' : 'Join these attributes on one line.';
+    const hint = fix.wrap
+      ? 'Put each attribute on its own line.'
+      : 'Join these attributes on one line.';
     messages.push(filename + ':' + (line + 1) + ':' + (col + 1) + ' attributes-per-line ' + hint);
     for (const [from, to] of fix.wrong) {
       changes.push({ from, to, gap: fix.gap });
@@ -71,7 +88,9 @@ export function attributes(nodes, text, filename) {
       super.visitElement(node);
     }
     visitTemplate(node) {
-      if (node.tagName === 'ng-template') {check(node);}
+      if (node.tagName === 'ng-template') {
+        check(node);
+      }
       super.visitTemplate(node);
     }
   }
@@ -82,7 +101,7 @@ export function attributes(nodes, text, filename) {
 export function formatAttributes(text) {
   const { nodes } = parseTemplate(text, 'example.html', { preserveWhitespaces: true });
   const { changes } = attributes(nodes, text, 'example.html');
-  return changes.sort((a, b) => b.from - a.from).reduce(
-    (code, { from, to, gap }) => code.slice(0, from) + gap + code.slice(to), text,
-  );
+  return changes
+    .sort((a, b) => b.from - a.from)
+    .reduce((code, { from, to, gap }) => code.slice(0, from) + gap + code.slice(to), text);
 }

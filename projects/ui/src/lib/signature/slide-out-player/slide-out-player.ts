@@ -43,9 +43,15 @@ export type RubySlideOutPlayerPaint = 'primary' | 'control';
       class="track"
       rubyShape
       data-layer="-1"
-      aria-hidden="true">
+      aria-hidden="true"
+    >
       <div class="content">
-        <span class="bar"><span class="fill" [style.--p]="progress()"></span></span>
+        <span class="bar"
+          ><span
+            class="fill"
+            [style.--p]="progress()"
+          ></span
+        ></span>
         @if (time()) {
           <span class="time">{{ time() }}</span>
         }
@@ -117,12 +123,16 @@ export class RubySlideOutPlayer {
     }
     this.open.to(target, this.motion.ms(RUBY_DURATION.morph), now);
     // A drive already running follows the retargeted spring.
-    if (this.stop) {return;}
+    if (this.stop) {
+      return;
+    }
     const drive = { running: true };
     const stop = this.animator.drive(
       (t) => {
         this.layout(this.open.at(t));
-        if (!this.open.settled(t)) {return true;}
+        if (!this.open.settled(t)) {
+          return true;
+        }
         drive.running = false;
         this.stop = null;
         return false;
@@ -130,7 +140,9 @@ export class RubySlideOutPlayer {
       () => [this.trackShape()],
     );
     // At Instant the first step settles inside drive(), before there is a drive to remember.
-    if (drive.running) {this.stop = stop;}
+    if (drive.running) {
+      this.stop = stop;
+    }
   }
 
   /**
@@ -143,7 +155,9 @@ export class RubySlideOutPlayer {
   }
 
   private showContent(on: boolean): void {
-    if (on === this.contentOn) {return;}
+    if (on === this.contentOn) {
+      return;
+    }
     this.contentOn = on;
     this.host.querySelector('.content')?.toggleAttribute('data-on', on);
   }

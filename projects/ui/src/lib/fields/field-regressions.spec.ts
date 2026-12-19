@@ -21,11 +21,14 @@ import { RubyTimeField } from '../pickers/time-field';
 import { RubyAnnouncer } from '../services/announcer';
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -92,20 +95,35 @@ it('paints only parsed colors on the picker and its swatches', () => {
   fixture.detectChanges();
   const host: HTMLElement = fixtureHost(fixture);
   expect(host.style.getPropertyValue('--ruby-color')).toBe('#000000');
-  expect(host.querySelector<HTMLElement>('.ruby-color-swatch')!.style.getPropertyValue('--swatch')).toBe('#000000');
+  expect(
+    host.querySelector<HTMLElement>('.ruby-color-swatch')!.style.getPropertyValue('--swatch'),
+  ).toBe('#000000');
 });
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RubyFormFieldImports, RubyDatePicker, RubyDateRangePicker, RubyMultiSelect],
+  imports: [
+    ReactiveFormsModule,
+    RubyFormFieldImports,
+    RubyDatePicker,
+    RubyDateRangePicker,
+    RubyMultiSelect,
+  ],
   template: `
     <ruby-form-field>
-      <label rubyLabel id="due-label">Due</label>
+      <label
+        rubyLabel
+        id="due-label"
+        >Due</label
+      >
       <ruby-date-picker [formControl]="date" />
       <p rubyError="server"></p>
     </ruby-form-field>
     <ruby-form-field>
-      <ruby-multi-select [options]="[]" [formControl]="tags" />
+      <ruby-multi-select
+        [options]="[]"
+        [formControl]="tags"
+      />
     </ruby-form-field>
     <ruby-date-range-picker [formControl]="range" />
   `,
@@ -148,8 +166,9 @@ it('leaves invalid times empty and accepts single digits', () => {
   const parts = (value: string) => {
     fixture.componentRef.setInput('value', value);
     fixture.detectChanges();
-    return Array.from(fixtureHost(fixture).querySelectorAll('[role="spinbutton"]'),
-      (segment) => segment.getAttribute('aria-valuenow'));
+    return Array.from(fixtureHost(fixture).querySelectorAll('[role="spinbutton"]'), (segment) =>
+      segment.getAttribute('aria-valuenow'),
+    );
   };
   expect(parts('99:99')).toEqual([null, null]);
   expect(parts('9:5')).toEqual(['9', '5']);

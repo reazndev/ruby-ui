@@ -45,7 +45,11 @@ export const FAN_STAGGER = 12;
   selector: 'ruby-avatar-group',
   imports: [RubyAvatar, RubyTooltipTrigger, NgpRovingFocusGroup, NgpRovingFocusItem],
   template: `
-    <div class="ruby-avatar-group-row" ngpRovingFocusGroup ngpRovingFocusGroupOrientation="horizontal">
+    <div
+      class="ruby-avatar-group-row"
+      ngpRovingFocusGroup
+      ngpRovingFocusGroupOrientation="horizontal"
+    >
       @for (p of people(); track p.name; let i = $index) {
         <ruby-avatar
           ngpRovingFocusItem
@@ -120,7 +124,8 @@ export class RubyAvatarGroup {
       untracked(() => {
         const count = this.avatars().length;
         stop?.();
-        const end = performance.now() + this.motion.ms(RUBY_DURATION.move + FAN_STAGGER * count) + 60;
+        const end =
+          performance.now() + this.motion.ms(RUBY_DURATION.move + FAN_STAGGER * count) + 60;
         stop = this.animator.drive(
           (now) => now < end,
           () => this.avatars().map((a) => a.outline()),
@@ -140,7 +145,10 @@ export class RubyAvatarGroup {
       return;
     }
     const style = getComputedStyle(parent);
-    const right = parent.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+    const right =
+      parent.getBoundingClientRect().right -
+      parseFloat(style.paddingRight) -
+      parseFloat(style.borderRightWidth);
     const room = right - this.host.getBoundingClientRect().left;
     this.fanGap.set(Math.min(full, (room - count * size) / (count - 1)));
   }

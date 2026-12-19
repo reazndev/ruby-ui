@@ -9,5 +9,12 @@ import { RubyAnnouncer } from '@reazndev/ruby-ui/services';
  */
 export const MUTED: Provider[] = [
   { provide: RubyHotkeys, useValue: { bind: () => () => undefined } },
-  { provide: RubyAnnouncer, useValue: { polite: () => Promise.resolve(), assertive: () => Promise.resolve(), announce: () => Promise.resolve() } },
+  {
+    provide: RubyAnnouncer,
+    useValue: {
+      polite: () => Promise.resolve(),
+      assertive: () => Promise.resolve(),
+      announce: () => Promise.resolve(),
+    },
+  },
 ];

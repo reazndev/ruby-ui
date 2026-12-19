@@ -15,23 +15,41 @@ import { RubyBreakpoints } from '../../services/breakpoints';
       [persist]="key()"
       [shortcut]="shortcut()"
       [collapseMode]="mode()"
-      side="right">
+      side="right"
+    >
       <ng-container rubySidebarTop>
         <button id="new"><span>New</span></button>
         <input />
       </ng-container>
       <ruby-sidebar-section label="Work">
         <div>
-          <button rubySidebarItem label="Inbox"></button>
+          <button
+            rubySidebarItem
+            label="Inbox"
+          ></button>
           <button rubySidebarItemAction>Compose</button>
         </div>
-        <ruby-sidebar-section label="Projects" [(open)]="projects">
-          <button rubySidebarItem label="Web"></button>
+        <ruby-sidebar-section
+          label="Projects"
+          [(open)]="projects"
+        >
+          <button
+            rubySidebarItem
+            label="Web"
+          ></button>
         </ruby-sidebar-section>
       </ruby-sidebar-section>
       <div rubySidebarFooter>
-        <button id="popup" aria-haspopup="menu">Options</button>
-        <a id="account" href="#account">Account</a>
+        <button
+          id="popup"
+          aria-haspopup="menu"
+          >Options</button
+        >
+        <a
+          id="account"
+          href="#account"
+          >Account</a
+        >
       </div>
       <div rubySidebarMain>
         <button rubySidebarTrigger>Open</button>
@@ -50,7 +68,15 @@ class Host {
 
 function press(target: EventTarget = document): void {
   const apple = TestBed.inject(RubyHotkeys).apple;
-  target.dispatchEvent(new KeyboardEvent('keydown', { key: 'b', ctrlKey: !apple, metaKey: apple, bubbles: true, cancelable: true }));
+  target.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'b',
+      ctrlKey: !apple,
+      metaKey: apple,
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
 }
 
 const narrow = signal(false);
@@ -58,11 +84,14 @@ const narrow = signal(false);
 function setupSidebar(): void {
   beforeEach(() => {
     narrow.set(false);
-    vi.stubGlobal('ResizeObserver', class {
-      observe = vi.fn();
-      unobserve = vi.fn();
-      disconnect = vi.fn();
-    });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
     TestBed.overrideProvider(RubyBreakpoints, { useValue: { isNarrowShell: narrow } });
     TestBed.inject(RubyMotion).setSpeed(0);
   });

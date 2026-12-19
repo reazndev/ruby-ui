@@ -10,7 +10,12 @@ export * from './stepper/step-track';
 export * from './stepper/stepper';
 export * from './toc/toc';
 export * from './instant-nav/instant-nav';
-export { provideRubyKeepAlive, RUBY_KEEP_ALIVE, RubyRouteReuse, withRubyKeepAlive } from '../effects/keep-alive';
+export {
+  provideRubyKeepAlive,
+  RUBY_KEEP_ALIVE,
+  RubyRouteReuse,
+  withRubyKeepAlive,
+} from '../effects/keep-alive';
 export type { RubyKeepAliveOptions } from '../effects/keep-alive';
 export { RubyNavCache } from './instant-nav/nav-cache';
 // Angular imports host directives through the same entry point as the component that uses them.

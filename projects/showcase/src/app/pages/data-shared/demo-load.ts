@@ -1,4 +1,11 @@
-import { computed, DestroyRef, inject, type Signal, signal, type WritableSignal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  inject,
+  type Signal,
+  signal,
+  type WritableSignal,
+} from '@angular/core';
 
 /** How long a demo load takes. */
 const LOAD_MS = 1600;

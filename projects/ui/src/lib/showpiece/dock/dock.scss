@@ -31,7 +31,10 @@
 
 .ruby-dock-tray {
   // Icons shrink to fit a narrow container (--dock-n is the item count).
-  --dock-size: min(var(--dock-max), calc((100cqw - 2 * var(--dock-pad-x) - (var(--dock-n) - 1) * var(--dock-gap)) / var(--dock-n)));
+  --dock-size: min(
+    var(--dock-max),
+    calc((100cqw - 2 * var(--dock-pad-x) - (var(--dock-n) - 1) * var(--dock-gap)) / var(--dock-n))
+  );
   display: flex;
   align-items: flex-end;
   gap: var(--dock-gap);
@@ -142,4 +145,3 @@
     transition-property: opacity, scale;
   }
 }
-

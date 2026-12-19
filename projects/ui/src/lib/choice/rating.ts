@@ -31,12 +31,20 @@ import { RubyFuse } from '../foundations/fuse/fuse';
   providers: [provideRatingState(), provideValueAccessor(() => RubyRating)],
   host: { class: 'ruby-rating' },
   template: `
-    <span *ngpRatingItem class="item"><span #pill class="pill"></span></span>
+    <span
+      *ngpRatingItem
+      class="item"
+      ><span
+        #pill
+        class="pill"
+      ></span
+    ></span>
     <ruby-fuse
       [items]="pills()"
       [on]="filled()"
       paint="primary"
-      origin="start" />
+      origin="start"
+    />
   `,
   styleUrl: './rating.scss',
 })

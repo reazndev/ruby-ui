@@ -17,7 +17,12 @@ import { RubyIconButton } from '../actions/button';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RubyShape } from '../foundations/shape/shape';
 import { requireElement } from '../foundations/targets';
-import { rubyPanelLeftClose, rubyPanelLeftOpen, rubyPanelTopClose, rubyPanelTopOpen } from '../icons';
+import {
+  rubyPanelLeftClose,
+  rubyPanelLeftOpen,
+  rubyPanelTopClose,
+  rubyPanelTopOpen,
+} from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
 /** `horizontal` puts the panes side by side; `vertical` stacks them. */
@@ -32,7 +37,11 @@ export type RubySplitPaneTicks = 'start' | 'end' | 'none';
 /** Keyboard step in percent; Shift takes a big step. */
 const STEP = 2;
 const BIG_STEP = 10;
-const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maximumFractionDigits: 0 };
+const PERCENT: Intl.NumberFormatOptions = {
+  style: 'unit',
+  unit: 'percent',
+  maximumFractionDigits: 0,
+};
 
 /**
  * Two panes with a hairline divider. Mark the panes `rubyStart` and `rubyEnd`. `size` is the start
@@ -88,13 +97,21 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
         (focus)="$any($event.target).matches(':focus-visible') && gripAt.set('50%')"
         (blur)="keyed.set(false)"
       >
-        <span class="ruby-split-grip" rubyShape data-layer="-1">
-          <span class="ruby-split-readout" aria-hidden="true">
+        <span
+          class="ruby-split-grip"
+          rubyShape
+          data-layer="-1"
+        >
+          <span
+            class="ruby-split-readout"
+            aria-hidden="true"
+          >
             <ruby-sliding-number
               centered
               [value]="rounded()"
               [format]="percent"
-              [announce]="false" />
+              [announce]="false"
+            />
           </span>
         </span>
       </div>
@@ -108,14 +125,22 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
           [icon]="toggleIcon()"
           [aria-label]="closed() ? t.restorePane : t.collapsePane"
           [attr.aria-expanded]="!closed()"
-          (click)="toggle()"></button>
+          (click)="toggle()"
+        ></button>
       }
     </div>
     <ng-content select="[rubyEnd]" />
     @if (!closed() && snaps().length && ticks() !== 'none') {
-      <div class="ruby-split-ticks" [attr.data-edge]="ticks()" aria-hidden="true">
+      <div
+        class="ruby-split-ticks"
+        [attr.data-edge]="ticks()"
+        aria-hidden="true"
+      >
         @for (stop of snaps(); track stop) {
-          <i [style.--at]="stop" [attr.data-on]="stop === landing() ? '' : null"></i>
+          <i
+            [style.--at]="stop"
+            [attr.data-on]="stop === landing() ? '' : null"
+          ></i>
         }
       </div>
     }
@@ -223,7 +248,9 @@ export class RubySplitPane {
     if (!this.dragging()) {
       return;
     }
-    this.size.set(this.clamp(this.sizeAt(box, (h ? event.clientX : event.clientY) - this.grabOffset)));
+    this.size.set(
+      this.clamp(this.sizeAt(box, (h ? event.clientX : event.clientY) - this.grabOffset)),
+    );
   }
 
   /** The start pane's share that puts the divider's centre at `centre` (a client coordinate). */
@@ -267,10 +294,18 @@ export class RubySplitPane {
     if (!this.horizontal()) {
       return ['ArrowUp', 'ArrowDown'];
     }
-    return this.host.matches(':dir(rtl)') ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
+    return this.host.matches(':dir(rtl)')
+      ? ['ArrowRight', 'ArrowLeft']
+      : ['ArrowLeft', 'ArrowRight'];
   }
 
-  private snapTarget(key: string, stops: readonly number[], now: number, back: string, fwd: string): number | undefined {
+  private snapTarget(
+    key: string,
+    stops: readonly number[],
+    now: number,
+    back: string,
+    fwd: string,
+  ): number | undefined {
     if (key === back) {
       return [...stops].reverse().find((s) => s < now - 0.5) ?? stops[0];
     }
@@ -314,7 +349,9 @@ export class RubySplitPane {
 
   /** Keeps both panes at least `min` pixels. */
   private clamp(pct: number): number {
-    const handle = this.host.querySelector<HTMLElement>(':scope > .ruby-split-bar > .ruby-split-handle');
+    const handle = this.host.querySelector<HTMLElement>(
+      ':scope > .ruby-split-bar > .ruby-split-handle',
+    );
     const area = this.horizontal()
       ? this.host.clientWidth - (handle?.offsetWidth ?? 0)
       : this.host.clientHeight - (handle?.offsetHeight ?? 0);

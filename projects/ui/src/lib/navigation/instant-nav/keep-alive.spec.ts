@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, type Route, RouteReuseStrategy, UrlSegment } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  type Route,
+  RouteReuseStrategy,
+  UrlSegment,
+} from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { provideRubyKeepAlive, RubyRouteReuse } from '../../effects/keep-alive';
@@ -9,8 +14,17 @@ import { provideRubyKeepAlive, RubyRouteReuse } from '../../effects/keep-alive';
 class Page {}
 
 /** A routed snapshot one level under the root, enough for the strategy's checks. */
-function visit(route: Route, path: string, children: ActivatedRouteSnapshot[] = []): ActivatedRouteSnapshot {
-  const root = Object.assign(new ActivatedRouteSnapshot(), { component: null, outlet: 'primary', url: [], data: {} });
+function visit(
+  route: Route,
+  path: string,
+  children: ActivatedRouteSnapshot[] = [],
+): ActivatedRouteSnapshot {
+  const root = Object.assign(new ActivatedRouteSnapshot(), {
+    component: null,
+    outlet: 'primary',
+    url: [],
+    data: {},
+  });
   Object.defineProperties(root, { children: { value: [] }, pathFromRoot: { value: [root] } });
   const snap = Object.assign(new ActivatedRouteSnapshot(), {
     component: route.component ?? null,
@@ -19,7 +33,10 @@ function visit(route: Route, path: string, children: ActivatedRouteSnapshot[] = 
     url: path.split('/').map((p) => new UrlSegment(p, {})),
     data: route.data ?? {},
   });
-  Object.defineProperties(snap, { children: { value: children }, pathFromRoot: { value: [root, snap], writable: true } });
+  Object.defineProperties(snap, {
+    children: { value: children },
+    pathFromRoot: { value: [root, snap], writable: true },
+  });
   return snap;
 }
 
@@ -36,7 +53,9 @@ describe('RubyRouteReuse keep-alive', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'requestIdleCallback'] });
     TestBed.configureTestingModule({ providers: [provideRubyKeepAlive({ max: 2 })] });
     const strategy = TestBed.inject(RouteReuseStrategy);
-    if (!(strategy instanceof RubyRouteReuse)) {throw new Error('Missing RubyRouteReuse provider');}
+    if (!(strategy instanceof RubyRouteReuse)) {
+      throw new Error('Missing RubyRouteReuse provider');
+    }
     reuse = strategy;
   });
 

@@ -1,4 +1,12 @@
-import { afterNextRender, afterRenderEffect, DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 
 import { cancelFrame } from '../dom';
 import { lastModality, trackModality } from '../interactions/modality';
@@ -32,7 +40,9 @@ import { layoutSize } from '../shape/box';
 })
 export class RubyIndicator {
   /** The active item, or null to hide the thumb. */
-  readonly item = input<HTMLElement | ElementRef<HTMLElement> | null | undefined>(null, { alias: 'rubyIndicator' });
+  readonly item = input<HTMLElement | ElementRef<HTMLElement> | null | undefined>(null, {
+    alias: 'rubyIndicator',
+  });
 
   private readonly thumb: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
@@ -87,7 +97,8 @@ export class RubyIndicator {
     return this.measure(this.at !== null && unwrap(this.item()) !== this.placed);
   };
   /** Hidden, the thumb has no offset parent: keep watching the old track until it shows again. */
-  private readonly rewatch: RubyMeasure = () => this.watchTrack(this.thumb.offsetParent ?? this.track);
+  private readonly rewatch: RubyMeasure = () =>
+    this.watchTrack(this.thumb.offsetParent ?? this.track);
   /** The item's own size changes are deferred a frame: the thumb is its sibling, so writing it here would be a loop. */
   private readonly itemResized: RubyMeasure = (entries) => {
     const entry: Partial<ResizeObserverEntry> | undefined = entries.at(0);
@@ -96,7 +107,13 @@ export class RubyIndicator {
     const size = entry?.borderBoxSize?.[0];
     const at = this.at;
     // The first delivery after observing an item usually reports the size the thumb already has.
-    if (first && size && at && Math.abs(size.inlineSize - at.w) < 0.01 && Math.abs(size.blockSize - at.h) < 0.01) {
+    if (
+      first &&
+      size &&
+      at &&
+      Math.abs(size.inlineSize - at.w) < 0.01 &&
+      Math.abs(size.blockSize - at.h) < 0.01
+    ) {
       return;
     }
     rubySizes.schedule(this.settle);
@@ -179,7 +196,12 @@ export class RubyIndicator {
       const t = Math.min(1, Math.max(0, (now - slide.start) / slide.duration));
       const p = easeOut(t);
       const lerp = (a: number, b: number) => a + (b - a) * p;
-      this.draw({ x: lerp(slide.from.x, to.x), y: lerp(slide.from.y, to.y), w: lerp(slide.from.w, to.w), h: lerp(slide.from.h, to.h) });
+      this.draw({
+        x: lerp(slide.from.x, to.x),
+        y: lerp(slide.from.y, to.y),
+        w: lerp(slide.from.w, to.w),
+        h: lerp(slide.from.h, to.h),
+      });
       this.at = to;
       if (t < 1) {
         this.slideFrame = requestAnimationFrame(frame);
@@ -260,7 +282,8 @@ function boxIn(track: HTMLElement, item: HTMLElement): Box {
   };
 }
 
-const near = (a: Box, b: Box) => [a.x - b.x, a.y - b.y, a.w - b.w, a.h - b.h].every((d) => Math.abs(d) < 0.5);
+const near = (a: Box, b: Box) =>
+  [a.x - b.x, a.y - b.y, a.w - b.w, a.h - b.h].every((d) => Math.abs(d) < 0.5);
 
 const unwrap = (item: HTMLElement | ElementRef<HTMLElement> | null | undefined) =>
   item instanceof ElementRef ? item.nativeElement : (item ?? null);

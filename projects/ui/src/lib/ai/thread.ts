@@ -1,4 +1,12 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, type ElementRef, inject, viewChild, ViewEncapsulation } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  type ElementRef,
+  inject,
+  viewChild,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 
 import { RubyInteractive } from '../foundations/interactions/interactive';
@@ -113,8 +121,12 @@ import { injectRubyLabels } from '../services/labels';
         visibility 0s linear 0s;
     }
     /* Focus lands here after the jump button hides itself; the log needs no ring. */
-    .ruby-thread-viewport:focus { outline: none; }
-    .ruby-thread-jump > ruby-icon { font-size: 16px; }
+    .ruby-thread-viewport:focus {
+      outline: none;
+    }
+    .ruby-thread-jump > ruby-icon {
+      font-size: 16px;
+    }
     .ruby-thread-jump:not(.on) {
       opacity: 0;
       scale: 0.9;
@@ -124,7 +136,9 @@ import { injectRubyLabels } from '../services/labels';
       transition-duration: var(--t-hover), var(--t-hover), var(--t-hover), 0s;
       transition-delay: 0s, 0s, 0s, var(--t-hover);
     }
-    .ruby-thread-jump[data-focus-visible] { --s-focus: 1; }
+    .ruby-thread-jump[data-focus-visible] {
+      --s-focus: 1;
+    }
   `,
 })
 export class RubyThread {
@@ -144,8 +158,11 @@ export class RubyThread {
   toLatest(): void {
     const log = this.log().nativeElement;
     // The button hides once at the bottom; focus on it moves to the log instead of the page.
-    const hadFocus = log.parentElement?.querySelector('.ruby-thread-jump') === document.activeElement;
+    const hadFocus =
+      log.parentElement?.querySelector('.ruby-thread-jump') === document.activeElement;
     this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
-    if (hadFocus) {log.focus({ preventScroll: true });}
+    if (hadFocus) {
+      log.focus({ preventScroll: true });
+    }
   }
 }

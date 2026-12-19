@@ -56,7 +56,13 @@ export class GlyphPainter {
    * Paints `glyphs` (ramp indices, 0 = empty) with optional per-cell alpha, tinted by `ink`
    * (one color) or by `colors` (RGBA per cell).
    */
-  paint(cols: number, rows: number, glyphs: Uint8Array, alpha: Float32Array | null, ink: Rgb | Uint8ClampedArray): void {
+  paint(
+    cols: number,
+    rows: number,
+    glyphs: Uint8Array,
+    alpha: Float32Array | null,
+    ink: Rgb | Uint8ClampedArray,
+  ): void {
     const { cellW, cellH, atlas, layer, layerCtx } = this;
     const { width, height } = this.ctx.canvas;
     if (layer.width !== width || layer.height !== height || this.painted.length !== glyphs.length) {

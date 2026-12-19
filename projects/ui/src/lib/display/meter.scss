@@ -17,8 +17,12 @@
 
   transition: --ruby-meter-fill var(--t-hover) var(--ease-out);
 
-  &[data-level='warning'] { --ruby-meter-fill: var(--warning); }
-  &[data-level='danger'] { --ruby-meter-fill: var(--danger); }
+  &[data-level='warning'] {
+    --ruby-meter-fill: var(--warning);
+  }
+  &[data-level='danger'] {
+    --ruby-meter-fill: var(--danger);
+  }
 }
 
 .ruby-meter[data-variant='bar'] {
@@ -60,9 +64,16 @@
   height: 100%;
   overflow: visible;
 
-  path { fill: none; stroke-width: 9; stroke-linecap: round; }
+  path {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
 }
-.ruby-gauge-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
+.ruby-gauge-track {
+  stroke: var(--n1-bot);
+  filter: drop-shadow(0 1px 0 var(--n1-ring));
+}
 .ruby-gauge-fill {
   @include track.arc;
 }
@@ -75,4 +86,6 @@
   color: var(--fg);
 }
 
-.ruby-meter[data-empty] :is(.ruby-meter-fill, .ruby-gauge-fill) { opacity: 0; }
+.ruby-meter[data-empty] :is(.ruby-meter-fill, .ruby-gauge-fill) {
+  opacity: 0;
+}

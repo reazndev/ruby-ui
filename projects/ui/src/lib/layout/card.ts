@@ -63,7 +63,8 @@ function toCardLayer(value: unknown): -1 | 0 {
       class="ruby-card-surface"
       [rubyShape]="kind()"
       [rubyShapeTarget]="target()"
-      [rubyLayer]="layer()">
+      [rubyLayer]="layer()"
+    >
       <ng-content select="[rubyCardHeader]" />
       <ng-content />
       <ng-content select="[rubyCardFooter]" />
@@ -90,7 +91,12 @@ export class RubyCard {
   protected readonly kind = computed(() => NOTCH[this.notch()]);
 
   constructor() {
-    setupInteractions({ hover: true, press: true, focusVisible: true, disabled: computed(() => !this.interactive()) });
+    setupInteractions({
+      hover: true,
+      press: true,
+      focusVisible: true,
+      disabled: computed(() => !this.interactive()),
+    });
   }
 }
 

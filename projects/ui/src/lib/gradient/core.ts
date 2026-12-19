@@ -207,20 +207,35 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function sculptField(u: number, v: number, aspect: number, t: number, lightMode: number): readonly [number, number] {
+function sculptField(
+  u: number,
+  v: number,
+  aspect: number,
+  t: number,
+  lightMode: number,
+): readonly [number, number] {
   const x = (u - 0.5) * (1 + (Math.min(aspect, 2.3) - 1) * 0.62);
   const wx = 0.3 * Math.sin(v * 2.2 - t * 0.11 + 0.7) + 0.16 * Math.cos(x * 1.15 + t * 0.08 + 0.25);
-  const wy = 0.075 * Math.sin(x * 1.4 + t * 0.13 + 0.45) + 0.042 * Math.cos(x * 2.25 - t * 0.09 + 2.1);
+  const wy =
+    0.075 * Math.sin(x * 1.4 + t * 0.13 + 0.45) + 0.042 * Math.cos(x * 2.25 - t * 0.09 + 2.1);
   const qx = x + wx;
   const qy = v + wy;
 
   const shift = lightMode * -0.08;
-  const spine1 = 0.36 + shift + 0.195 * Math.sin(qx * 1.55 - 0.45 + t * 0.14) + 0.065 * Math.cos(qx * 2.6 + 1.25 - t * 0.1);
+  const spine1 =
+    0.36 +
+    shift +
+    0.195 * Math.sin(qx * 1.55 - 0.45 + t * 0.14) +
+    0.065 * Math.cos(qx * 2.6 + 1.25 - t * 0.1);
   const w1 = 1.0 + 0.28 * Math.sin(qx * 1.1 - 0.6 + t * 0.09);
   const d1 = (qy - spine1) / w1;
   const lobe1 = Math.exp(-d1 * d1 * (d1 > 0 ? 19.0 : 26.0));
 
-  const spine2 = 0.27 + shift + 0.17 * Math.sin(qx * 1.25 + 1.9 - t * 0.11) + 0.055 * Math.sin(qx * 2.15 - 0.8 + t * 0.15);
+  const spine2 =
+    0.27 +
+    shift +
+    0.17 * Math.sin(qx * 1.25 + 1.9 - t * 0.11) +
+    0.055 * Math.sin(qx * 2.15 - 0.8 + t * 0.15);
   const w2 = 1.0 + 0.24 * Math.cos(qx * 0.95 + 0.8 - t * 0.08);
   const d2 = (qy - spine2) / w2;
   const lobe2 = Math.exp(-d2 * d2 * 22.0);
@@ -229,10 +244,14 @@ function sculptField(u: number, v: number, aspect: number, t: number, lightMode:
   const d3 = qy - spine3;
   const veil = 0.34 * Math.exp(-d3 * d3 * 9.0);
 
-  const rawCover = Math.min(1, Math.max(0, Math.max(lobe1, lobe2 * 0.88) + 0.2 * lobe1 * lobe2 + veil * 0.3));
+  const rawCover = Math.min(
+    1,
+    Math.max(0, Math.max(lobe1, lobe2 * 0.88) + 0.2 * lobe1 * lobe2 + veil * 0.3),
+  );
   const foot = smoothstep(0.0, 0.22, v);
   const crown = smoothstep(1.0, lightMode > 0.5 ? 0.57 : 0.73, v);
-  const headClear = lightMode > 0.5 ? 1.0 - smoothstep(0.45, 0.6, v) * Math.exp(-x * x * 1.15) : 1.0;
+  const headClear =
+    lightMode > 0.5 ? 1.0 - smoothstep(0.45, 0.6, v) * Math.exp(-x * x * 1.15) : 1.0;
   const coverage = smoothstep(0.03, 0.96, rawCover) * foot * crown * headClear;
 
   const beam1 = 0.45 + 0.55 * Math.cos(qx * 1.5 - 0.45 - t * 0.16);
@@ -241,7 +260,8 @@ function sculptField(u: number, v: number, aspect: number, t: number, lightMode:
   const beam2 = 0.42 + 0.58 * Math.sin(qx * 1.3 + 1.05 + t * 0.13);
   const rim2 = Math.exp(-(((d2 - 0.02) * 12.5) ** 2)) * beam2 * 0.58;
 
-  const bodyTone = 0.22 + 0.32 * smoothstep(-0.16, 0.06, d1) + 0.16 * lobe1 - 0.26 * lobe2 * (1.0 - lobe1);
+  const bodyTone =
+    0.22 + 0.32 * smoothstep(-0.16, 0.06, d1) + 0.16 * lobe1 - 0.26 * lobe2 * (1.0 - lobe1);
   let shade = Math.min(1, Math.max(0, bodyTone + rim1 * 0.46 + rim2 * 0.26));
   const lightEdge = lightMode * smoothstep(0.92, 0.12, coverage);
   shade = shade + (Math.max(shade, 0.84) - shade) * lightEdge;
@@ -277,7 +297,11 @@ export class MeltGradient {
     this.surface = new PixelSurface(canvas, 'gradient', this.surfaceOptions);
     canvas.setAttribute(PIXEL_PUSH_ATTR, '');
     // Kept, so effects reading this canvas from their own frame never see a cleared buffer.
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true });
+    const gl = canvas.getContext('webgl2', {
+      antialias: false,
+      alpha: false,
+      preserveDrawingBuffer: true,
+    });
     this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'rubyGradient') : null;
     if (!gl) {
       this.ctx2d = canvas.getContext('2d');
@@ -317,7 +341,9 @@ export class MeltGradient {
 
   private targetScale(): number | undefined {
     const userCap =
-      this.options.resolution !== undefined && Boolean(this.options.resolution) && this.options.resolution > 0
+      this.options.resolution !== undefined &&
+      Boolean(this.options.resolution) &&
+      this.options.resolution > 0
         ? this.options.resolution
         : Infinity;
     const cw = this.canvas.clientWidth;
@@ -337,7 +363,10 @@ export class MeltGradient {
 
   private syncBackingSize(f: PixelFrame): { width: number; height: number } {
     this.updateResolutionCap();
-    const dpr = Math.min(nonZeroOr(devicePixelRatio, 1), this.surfaceOptions.resolution ?? Infinity);
+    const dpr = Math.min(
+      nonZeroOr(devicePixelRatio, 1),
+      this.surfaceOptions.resolution ?? Infinity,
+    );
     const w = Math.round(this.canvas.clientWidth * dpr);
     const h = Math.round(this.canvas.clientHeight * dpr);
     if (w > 0 && h > 0 && (w !== this.canvas.width || h !== this.canvas.height)) {
@@ -349,7 +378,11 @@ export class MeltGradient {
   }
 
   private adaptPerformance(f: PixelFrame): void {
-    if (f.speed <= 0 || f.dt <= 0 || (this.options.resolution !== undefined && Boolean(this.options.resolution))) {
+    if (
+      f.speed <= 0 ||
+      f.dt <= 0 ||
+      (this.options.resolution !== undefined && Boolean(this.options.resolution))
+    ) {
       return;
     }
     this.animFrames++;
@@ -384,7 +417,11 @@ export class MeltGradient {
     if (!isNonZero(f.width) || !isNonZero(f.height)) {
       return false;
     }
-    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(':scope > .ruby-pixel-canvas') ? STACKED_FPS : undefined;
+    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(
+      ':scope > .ruby-pixel-canvas',
+    )
+      ? STACKED_FPS
+      : undefined;
     this.adaptPerformance(f);
     const size = this.syncBackingSize(f);
     if (!isNonZero(size.width) || !isNonZero(size.height)) {
@@ -421,7 +458,12 @@ export class MeltGradient {
   }
 
   /** Fallback: the same OKLab sculpture on a smoothed grid. */
-  private draw2d(ctx: CanvasRenderingContext2D, f: PixelFrame, width: number, height: number): void {
+  private draw2d(
+    ctx: CanvasRenderingContext2D,
+    f: PixelFrame,
+    width: number,
+    height: number,
+  ): void {
     const cols = Math.max(2, Math.ceil(width / FALLBACK_STEP));
     const rows = Math.max(2, Math.ceil(height / FALLBACK_STEP));
     const small = (this.small ??= document.createElement('canvas'));

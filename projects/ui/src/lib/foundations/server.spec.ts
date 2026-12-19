@@ -17,7 +17,10 @@ import { RubyTheme } from './theme/theme';
 @Component({
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-icon [icon]="icon()" set="lucide" />`,
+  template: `<ruby-icon
+    [icon]="icon()"
+    set="lucide"
+  />`,
 })
 class IconHost {
   readonly icon = signal<RubyIconData>(rubyCheck);
@@ -71,7 +74,9 @@ describe('On the server', () => {
   });
 
   it('RubyMotion writes the configured speed when reduced motion does not count', () => {
-    TestBed.configureTestingModule({ providers: [provideRuby({ motion: { speed: 'swift', respectReducedMotion: false } })] });
+    TestBed.configureTestingModule({
+      providers: [provideRuby({ motion: { speed: 'swift', respectReducedMotion: false } })],
+    });
     TestBed.inject(RubyMotion);
     TestBed.tick();
     expect(html().getAttribute('data-speed')).toBe('1');
@@ -134,7 +139,9 @@ describe('On the server', () => {
   });
 
   it('onThemeChange subscribes to nothing', () => {
-    const unsubscribe = onThemeChange(() => { /* The server has no theme events. */ });
+    const unsubscribe = onThemeChange(() => {
+      /* The server has no theme events. */
+    });
     expect(() => unsubscribe()).not.toThrow();
   });
 });

@@ -1,4 +1,10 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
 
 let uid = 0;
 
@@ -17,16 +23,27 @@ let uid = 0;
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-fieldset-host' },
   template: `
-    <fieldset class="ruby-fieldset" [disabled]="disabled()" [attr.aria-describedby]="hint() ? hintId : null">
+    <fieldset
+      class="ruby-fieldset"
+      [disabled]="disabled()"
+      [attr.aria-describedby]="hint() ? hintId : null"
+    >
       <legend class="ruby-fieldset-legend">{{ legend() }}</legend>
-      <div class="ruby-fieldset-head" aria-hidden="true">
+      <div
+        class="ruby-fieldset-head"
+        aria-hidden="true"
+      >
         <span class="ruby-fieldset-title">{{ legend() }}</span>
         @if (hint()) {
           <p class="ruby-fieldset-hint">{{ hint() }}</p>
         }
       </div>
       @if (hint()) {
-        <p class="ruby-fieldset-hint-sr" [id]="hintId">{{ hint() }}</p>
+        <p
+          class="ruby-fieldset-hint-sr"
+          [id]="hintId"
+          >{{ hint() }}</p
+        >
       }
       <div class="ruby-fieldset-body"><ng-content /></div>
     </fieldset>

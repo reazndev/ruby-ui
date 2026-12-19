@@ -1,5 +1,13 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 import { map } from 'rxjs';
@@ -34,7 +42,16 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
  */
 @Component({
   selector: 'ruby-expand-gallery',
-  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RubyHoverZone, RubyInteractive, RubyShape, RubyLayer, RubyShapeClip, RubyIcon],
+  imports: [
+    NgpRovingFocusGroup,
+    NgpRovingFocusItem,
+    RubyHoverZone,
+    RubyInteractive,
+    RubyShape,
+    RubyLayer,
+    RubyShapeClip,
+    RubyIcon,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -66,16 +83,24 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
             rubyShapeClip
             [src]="item.src"
             alt=""
-            draggable="false" />
-          <span class="scrim" rubyShapeClip></span>
-          <span class="sheen" rubyShapeClip></span>
+            draggable="false"
+          />
+          <span
+            class="scrim"
+            rubyShapeClip
+          ></span>
+          <span
+            class="sheen"
+            rubyShapeClip
+          ></span>
           <span class="label">{{ item.label ?? number(i) }}</span>
           <span
             #badge
             class="badge"
             rubyShape
             rubyLayer="1"
-            rubyPaint="control">
+            rubyPaint="control"
+          >
             <ruby-icon [icon]="rubyArrowUpRight" />
           </span>
         </button>
@@ -123,7 +148,10 @@ export class RubyExpandGallery {
   protected activate(i: number, item: RubyGalleryItem, event: MouseEvent): void {
     const preview = this.preview && event.detail > 0;
     this.preview = false;
-    if (!preview && this.selected() === i) {this.opened.emit(item);}
-    else {this.active.set(i);}
+    if (!preview && this.selected() === i) {
+      this.opened.emit(item);
+    } else {
+      this.active.set(i);
+    }
   }
 }

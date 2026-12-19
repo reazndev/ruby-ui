@@ -1,9 +1,19 @@
-<sc-page title="Skeleton" lede="Loading content draws itself as bones of its own size and corners, so nothing moves when the data lands.">
+<sc-page
+  title="Skeleton"
+  lede="Loading content draws itself as bones of its own size and corners, so nothing moves when the data lands."
+>
   <sc-section title="Auto skeleton">
     <div class="grid">
-      <ruby-card class="profile" [rubySkeleton]="loading()">
+      <ruby-card
+        class="profile"
+        [rubySkeleton]="loading()"
+      >
         <div class="head">
-          <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+          <ruby-avatar
+            [name]="reviewer.name"
+            [size]="44"
+            status="online"
+          />
           <div class="who">
             <b>{{ reviewer.name }}</b>
             <small>Design engineer, Ruby Labs</small>
@@ -11,25 +21,49 @@
         </div>
         <p>Ships the shape engine and keeps the motion rules honest. Lives in Lisbon.</p>
         <div class="actions">
-          <button rubyButton size="sm" variant="primary">Follow</button>
-          <button rubyButton size="sm">Message</button>
+          <button
+            rubyButton
+            size="sm"
+            variant="primary"
+            >Follow</button
+          >
+          <button
+            rubyButton
+            size="sm"
+            >Message</button
+          >
         </div>
       </ruby-card>
 
       <div class="stats">
         @for (s of stats; track s.label) {
           <ruby-card [rubySkeleton]="loading()">
-            <app-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+            <app-stat
+              [label]="s.label"
+              [value]="s.value"
+              [trend]="s.trend"
+            />
           </ruby-card>
         }
       </div>
 
       <ruby-card class="team">
-        <span class="title" rubySkeletonSkip>Team</span>
+        <span
+          class="title"
+          rubySkeletonSkip
+          >Team</span
+        >
         <ruby-list [rubySkeleton]="loading()">
           @for (p of people(); track $index) {
-            <div rubyListItem role="listitem">
-              <ruby-avatar rubyLead [name]="p.name" [size]="28" />
+            <div
+              rubyListItem
+              role="listitem"
+            >
+              <ruby-avatar
+                rubyLead
+                [name]="p.name"
+                [size]="28"
+              />
               {{ p.name }}
               <span rubyMeta>{{ p.seen }}</span>
             </div>
@@ -38,24 +72,38 @@
       </ruby-card>
 
       <ruby-card class="crew">
-        <div class="avatars" [rubySkeleton]="loading()">
-          <ruby-avatar-group [people]="people()" [total]="12" [size]="32" />
+        <div
+          class="avatars"
+          [rubySkeleton]="loading()"
+        >
+          <ruby-avatar-group
+            [people]="people()"
+            [total]="12"
+            [size]="32"
+          />
           <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
         </div>
       </ruby-card>
 
-      <ruby-description-list class="details" [rubySkeleton]="loading()">
+      <ruby-description-list
+        class="details"
+        [rubySkeleton]="loading()"
+      >
         <div><dt>Plan</dt><dd>Pro</dd></div>
         <div><dt>Seats</dt><dd>12 / 20</dd></div>
         <div><dt>Region</dt><dd>eu-central-1</dd></div>
       </ruby-description-list>
 
-      <ruby-card class="media-card" [rubySkeleton]="loading()">
+      <ruby-card
+        class="media-card"
+        [rubySkeleton]="loading()"
+      >
         <ruby-image
           [src]="cover"
           alt="Abstract ruby landscape"
           ratio="16/9"
-          [lazy]="false" />
+          [lazy]="false"
+        />
         <div class="media-meta">
           <b>Release 2.4</b>
           <small>Auto skeleton and ring-cut bones</small>
@@ -64,27 +112,49 @@
     </div>
 
     <div class="grid wide">
-      <ruby-card class="chart-card" [rubySkeleton]="loading()">
-        <span class="title" rubySkeletonSkip>Requests</span>
+      <ruby-card
+        class="chart-card"
+        [rubySkeleton]="loading()"
+      >
+        <span
+          class="title"
+          rubySkeletonSkip
+          >Requests</span
+        >
         <ruby-line-chart
           class="chart"
           [labels]="chartLabels"
           [series]="chartSeries"
-          aria-label="Requests per day" />
+          aria-label="Requests per day"
+        />
       </ruby-card>
 
       <ruby-card class="options-card">
-        <span class="title" rubySkeletonSkip>Select options</span>
+        <span
+          class="title"
+          rubySkeletonSkip
+          >Select options</span
+        >
         <ruby-option-list [rubySkeleton]="loading()">
           @for (o of regions(); track o.value) {
-            <div class="ruby-option" role="option" [attr.aria-selected]="o.value === 'fra'">
-              <ruby-option-content [option]="o" [selected]="o.value === 'fra'" />
+            <div
+              class="ruby-option"
+              role="option"
+              [attr.aria-selected]="o.value === 'fra'"
+            >
+              <ruby-option-content
+                [option]="o"
+                [selected]="o.value === 'fra'"
+              />
             </div>
           }
         </ruby-option-list>
       </ruby-card>
 
-      <ruby-card class="type-card" [rubySkeleton]="loading()">
+      <ruby-card
+        class="type-card"
+        [rubySkeleton]="loading()"
+      >
         <span class="t-36">36px Display</span>
         <span class="t-24">24px Heading</span>
         <span class="t-16">16px Lead line</span>
@@ -97,8 +167,12 @@
       class="deploys"
       [data]="deploys()"
       [columns]="columns"
-      [loading]="loading()">
-      <ng-template rubyCell="status" let-row>
+      [loading]="loading()"
+    >
+      <ng-template
+        rubyCell="status"
+        let-row
+      >
         <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
       </ng-template>
     </ruby-table>
@@ -114,7 +188,8 @@
               [lang]="u.lang"
               [filename]="u.filename"
               [code]="u.code"
-              [lineNumbers]="false" />
+              [lineNumbers]="false"
+            />
           </div>
         }
       </div>
@@ -131,29 +206,47 @@
             <ruby-skeleton style="width: 80%; height: 10px" />
           </div>
         </div>
-        <ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
+        <ruby-skeleton
+          shape="card"
+          style="height: 88px; border-radius: min(var(--r-card), 14px)"
+        />
         <ruby-skeleton shape="pill" />
       </ruby-card>
     </ng-container>
   </sc-section>
-  <sc-section title="Playground" [values]="{ held: held(), delay: delay(), minDuration: minDuration(), from: from() }">
-    <div *rubyLazy class="controls">
+  <sc-section
+    title="Playground"
+    [values]="{ held: held(), delay: delay(), minDuration: minDuration(), from: from() }"
+  >
+    <div
+      *rubyLazy
+      class="controls"
+    >
       <ruby-switch [(checked)]="held">Loading</ruby-switch>
-      <label class="ctrl">Delay <ruby-select
-        [options]="delayOptions"
-        [value]="delay()"
-        (valueChange)="delay.set($event ?? 150)"
-        aria-label="Delay" /></label>
-      <label class="ctrl">Min duration <ruby-select
-        [options]="minOptions"
-        [value]="minDuration()"
-        (valueChange)="minDuration.set($event ?? 400)"
-        aria-label="Minimum duration" /></label>
-      <label class="ctrl">From <ruby-select
-        [options]="fromOptions"
-        [value]="from()"
-        (valueChange)="from.set($event ?? 'top')"
-        aria-label="Reveal direction" /></label>
+      <label class="ctrl"
+        >Delay
+        <ruby-select
+          [options]="delayOptions"
+          [value]="delay()"
+          (valueChange)="delay.set($event ?? 150)"
+          aria-label="Delay"
+      /></label>
+      <label class="ctrl"
+        >Min duration
+        <ruby-select
+          [options]="minOptions"
+          [value]="minDuration()"
+          (valueChange)="minDuration.set($event ?? 400)"
+          aria-label="Minimum duration"
+      /></label>
+      <label class="ctrl"
+        >From
+        <ruby-select
+          [options]="fromOptions"
+          [value]="from()"
+          (valueChange)="from.set($event ?? 'top')"
+          aria-label="Reveal direction"
+      /></label>
     </div>
     <ng-container *rubyLazy>
       <ruby-card
@@ -161,16 +254,26 @@
         [rubySkeleton]="held()"
         [rubySkeletonDelay]="delay()"
         [rubySkeletonMinDuration]="minDuration()"
-        [rubySkeletonFrom]="from()">
+        [rubySkeletonFrom]="from()"
+      >
         <div class="head">
-          <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+          <ruby-avatar
+            [name]="reviewer.name"
+            [size]="44"
+            status="online"
+          />
           <div class="who">
             <b>{{ reviewer.name }}</b>
             <small>Design engineer, Ruby Labs</small>
           </div>
         </div>
         <p class="bio">Ships the shape engine and keeps the motion rules honest.</p>
-        <button rubyButton size="sm" variant="primary">Follow</button>
+        <button
+          rubyButton
+          size="sm"
+          variant="primary"
+          >Follow</button
+        >
       </ruby-card>
     </ng-container>
   </sc-section>

@@ -12,13 +12,18 @@ class EntryHost {}
 it('cancels an offscreen entry before its page is discarded', () => {
   const disconnect = vi.fn();
   const animation = { pause: vi.fn(), cancel: vi.fn() };
-  vi.stubGlobal('IntersectionObserver', class {
-    observe = vi.fn();
-    disconnect = disconnect;
-  });
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe = vi.fn();
+      disconnect = disconnect;
+    },
+  );
   try {
     TestBed.configureTestingModule({
-      providers: [{ provide: RubyMotion, useValue: { instant: () => false, ms: (n: number) => n } }],
+      providers: [
+        { provide: RubyMotion, useValue: { instant: () => false, ms: (n: number) => n } },
+      ],
     });
     const fixture = TestBed.createComponent(EntryHost);
     const host: HTMLElement = fixtureHost(fixture);

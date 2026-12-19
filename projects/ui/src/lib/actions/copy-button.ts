@@ -51,13 +51,23 @@ const COPIED_MS = 1600;
     '(click)': 'copy()',
   },
   template: `
-    <span rubyButtonBody [icon]="copied() ? check : copyIcon" morph="spring">
+    <span
+      rubyButtonBody
+      [icon]="copied() ? check : copyIcon"
+      morph="spring"
+    >
       <ruby-content-swap
         class="ruby-copy-label"
         [key]="copied()"
         axis="y"
-        [direction]="copied() ? 1 : -1">
-        <span #text class="ruby-btn-label" [hidden]="copied()"><ng-content /></span>
+        [direction]="copied() ? 1 : -1"
+      >
+        <span
+          #text
+          class="ruby-btn-label"
+          [hidden]="copied()"
+          ><ng-content
+        /></span>
         @if (copied()) {
           <span class="ruby-btn-label">{{ copiedLabel() }}</span>
         }
@@ -79,7 +89,9 @@ export class RubyCopyButton extends RubyButtonSurface {
 
   readonly copied = signal(false);
   protected readonly hasText = signal(false);
-  protected readonly faceVariant = computed(() => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'));
+  protected readonly faceVariant = computed(
+    () => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'),
+  );
   protected readonly check = rubyCheck;
   protected readonly copyIcon = rubyCopy;
 
@@ -95,9 +107,13 @@ export class RubyCopyButton extends RubyButtonSurface {
   }
 
   copy(): void {
-    if (!this.clipboard.copy(this.value())) {return;}
+    if (!this.clipboard.copy(this.value())) {
+      return;
+    }
     this.set(true);
-    this.announcer.announce(this.announce(), 'polite').catch((error: unknown) => reportError(error));
+    this.announcer
+      .announce(this.announce(), 'polite')
+      .catch((error: unknown) => reportError(error));
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.set(false), COPIED_MS);
   }

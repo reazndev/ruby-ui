@@ -20,7 +20,11 @@
             "assets": [
               { "glob": "design-catalog.json", "input": "projects/ui", "output": "." },
               { "glob": "llms*.txt", "input": "projects/showcase/public", "output": "." },
-              { "glob": "*.md", "input": "projects/showcase/public/components", "output": "components" },
+              {
+                "glob": "*.md",
+                "input": "projects/showcase/public/components",
+                "output": "components"
+              },
               { "glob": "api.md", "input": "docs", "output": "." },
               { "glob": "**/*", "input": "projects/ui/schematics", "output": "schematics" },
               { "glob": "*.scss", "input": "projects/ui/styles", "output": "styles" },
@@ -115,12 +119,12 @@
                 "output": "guides"
               },
               {
-                "glob": "api.md", "input": "docs", "output": "/"
+                "glob": "api.md",
+                "input": "docs",
+                "output": "/"
               }
             ],
-            "styles": [
-              "projects/showcase/src/styles.scss"
-            ]
+            "styles": ["projects/showcase/src/styles.scss"]
           },
           "configurations": {
             "production": {

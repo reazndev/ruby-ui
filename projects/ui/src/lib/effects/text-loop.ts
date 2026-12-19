@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 
 import { RubyContentSwap } from './content-swap';
 import { onScreen } from './on-screen';
@@ -18,9 +27,17 @@ import { RubyMotion } from '../foundations/motion/motion';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="ruby-sr-only">{{ words().join(', ') }}</span>
-    <ruby-content-swap aria-hidden="true" [key]="index()" [direction]="0">
+    <ruby-content-swap
+      aria-hidden="true"
+      [key]="index()"
+      [direction]="0"
+    >
       @for (letter of letters(); track letter.id) {
-        <span class="ruby-loop-letter" [style.--i]="$index">{{ letter.char }}</span>
+        <span
+          class="ruby-loop-letter"
+          [style.--i]="$index"
+          >{{ letter.char }}</span
+        >
       }
     </ruby-content-swap>
   `,
@@ -33,15 +50,27 @@ export class RubyTextLoop {
 
   protected readonly index = signal(0);
   protected readonly word = computed(() => this.words()[this.index() % this.words().length] ?? '');
-  protected readonly letters = computed(() => [...this.word()].map((char, i) => ({ char, id: `${this.index()}:${i}` })));
+  protected readonly letters = computed(() =>
+    [...this.word()].map((char, i) => ({ char, id: `${this.index()}:${i}` })),
+  );
 
   constructor() {
     loadEffectStyles();
     const motion = inject(RubyMotion);
     const visible = onScreen(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
     effect((onCleanup) => {
-      if (motion.instant() || !visible() || !Number.isFinite(this.interval()) || this.interval() <= 0) {return;}
-      const timer = setInterval(() => this.index.update((i) => (i + 1) % Math.max(1, this.words().length)), this.interval());
+      if (
+        motion.instant() ||
+        !visible() ||
+        !Number.isFinite(this.interval()) ||
+        this.interval() <= 0
+      ) {
+        return;
+      }
+      const timer = setInterval(
+        () => this.index.update((i) => (i + 1) % Math.max(1, this.words().length)),
+        this.interval(),
+      );
       onCleanup(() => clearInterval(timer));
     });
   }

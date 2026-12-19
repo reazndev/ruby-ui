@@ -92,7 +92,15 @@ function commandScoreInner(
   let highScore = 0;
 
   while (index >= 0) {
-    let score = commandScoreInner(string, abbreviation, lowerString, lowerAbbreviation, index + 1, abbreviationIndex + 1, memo);
+    let score = commandScoreInner(
+      string,
+      abbreviation,
+      lowerString,
+      lowerAbbreviation,
+      index + 1,
+      abbreviationIndex + 1,
+      memo,
+    );
     if (score > highScore) {
       score = gapScore(string, stringIndex, index, score);
       if (string.charAt(index) !== abbreviation.charAt(abbreviationIndex)) {
@@ -101,11 +109,21 @@ function commandScoreInner(
     }
 
     if (
-      (score < SCORE_TRANSPOSITION && lowerString.charAt(index - 1) === lowerAbbreviation.charAt(abbreviationIndex + 1)) ||
-      (lowerAbbreviation.charAt(abbreviationIndex + 1) === lowerAbbreviation.charAt(abbreviationIndex) &&
+      (score < SCORE_TRANSPOSITION &&
+        lowerString.charAt(index - 1) === lowerAbbreviation.charAt(abbreviationIndex + 1)) ||
+      (lowerAbbreviation.charAt(abbreviationIndex + 1) ===
+        lowerAbbreviation.charAt(abbreviationIndex) &&
         lowerString.charAt(index - 1) !== lowerAbbreviation.charAt(abbreviationIndex))
     ) {
-      const transposed = commandScoreInner(string, abbreviation, lowerString, lowerAbbreviation, index + 1, abbreviationIndex + 2, memo);
+      const transposed = commandScoreInner(
+        string,
+        abbreviation,
+        lowerString,
+        lowerAbbreviation,
+        index + 1,
+        abbreviationIndex + 2,
+        memo,
+      );
       if (transposed * SCORE_TRANSPOSITION > score) {
         score = transposed * SCORE_TRANSPOSITION;
       }
@@ -126,7 +144,11 @@ const formatInput = (value: string) => value.toLowerCase().replace(COUNT_SPACE_R
  * How well `abbreviation` (what the user typed) matches `string`, from 0 (no match) to 1 (exact).
  * `aliases` are extra words that also match, e.g. keywords that are not in the label.
  */
-export function commandScore(string: string, abbreviation: string, aliases: readonly string[] = []): number {
+export function commandScore(
+  string: string,
+  abbreviation: string,
+  aliases: readonly string[] = [],
+): number {
   const full = aliases.length > 0 ? `${string} ${aliases.join(' ')}` : string;
   const text = formatInput(full);
   const query = formatInput(abbreviation);

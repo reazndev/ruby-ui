@@ -35,12 +35,20 @@ import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { requireElement } from '../foundations/targets';
-import { rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, RubyIcon, type RubyIconData, rubyInbox } from '../icons';
+import {
+  rubyArrowDown,
+  rubyArrowUp,
+  rubyChevronsUpDown,
+  RubyIcon,
+  type RubyIconData,
+  rubyInbox,
+} from '../icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
 
 /** Elements inside a row that handle their own clicks. */
-const ROW_CONTROLS = 'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
+const ROW_CONTROLS =
+  'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
 
 export interface RubyColumn<T> {
   readonly key: Extract<keyof T, string>;
@@ -83,7 +91,10 @@ export class RubyCell<T = unknown> {
 
 @Directive({ selector: 'ng-template[rubyCell][rubyCellOf]' })
 export class RubyCellOf<T> {
-  static ngTemplateContextGuard<T>(_dir: RubyCellOf<T>, _context: unknown): _context is { $implicit: T } {
+  static ngTemplateContextGuard<T>(
+    _dir: RubyCellOf<T>,
+    _context: unknown,
+  ): _context is { $implicit: T } {
     return true;
   }
   readonly rows = input.required<readonly T[]>({ alias: 'rubyCellOf' });
@@ -116,7 +127,11 @@ const compare = (a: Value, b: Value, locale: string): number => {
 
 const SAMPLES = sampleRows();
 
-const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { none: 'asc', asc: 'desc', desc: null };
+const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
+  none: 'asc',
+  asc: 'desc',
+  desc: null,
+};
 
 /**
  * A data table on the CDK table: sticky header, sortable columns, row selection and tabular numbers.
@@ -135,11 +150,29 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
  */
 @Component({
   selector: 'ruby-table',
-  imports: [CdkTableModule, NgTemplateOutlet, RubyCheckbox, RubyFuse, RubyIcon, RubyShape, RubyLayer, RubyScrollFade, RubyEmptyState],
+  imports: [
+    CdkTableModule,
+    NgTemplateOutlet,
+    RubyCheckbox,
+    RubyFuse,
+    RubyIcon,
+    RubyShape,
+    RubyLayer,
+    RubyScrollFade,
+    RubyEmptyState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
-    { directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] },
+    {
+      directive: RubyAutoSkeleton,
+      inputs: [
+        'rubySkeleton: loading',
+        'rubySkeletonDelay',
+        'rubySkeletonMinDuration',
+        'rubySkeletonFrom',
+      ],
+    },
   ],
   host: {
     class: 'ruby-table',
@@ -150,26 +183,47 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
   },
   template: `
     @if (look() === 'panel') {
-      <div class="ruby-table-panel" rubyShape rubyLayer="-1"><ng-container *ngTemplateOutlet="table" /></div>
+      <div
+        class="ruby-table-panel"
+        rubyShape
+        rubyLayer="-1"
+        ><ng-container *ngTemplateOutlet="table"
+      /></div>
     } @else {
       <ng-container *ngTemplateOutlet="table" />
     }
 
     <ng-template #table>
-      <div class="ruby-table-scroll" rubyScrollFade>
+      <div
+        class="ruby-table-scroll"
+        rubyScrollFade
+      >
         <div class="ruby-table-inner">
           @if (look() === 'panel') {
             <div
               class="ruby-table-well"
               rubyShape
               rubyLayer="-1"
-              aria-hidden="true"></div>
+              aria-hidden="true"
+            ></div>
           } @else if (look() === 'pills') {
-            <ruby-fuse items="tr.ruby-table-row" on="[data-selected]" paint="tint" />
+            <ruby-fuse
+              items="tr.ruby-table-row"
+              on="[data-selected]"
+              paint="tint"
+            />
           }
-          <table cdk-table [dataSource]="rows()" [trackBy]="trackBy()">
+          <table
+            cdk-table
+            [dataSource]="rows()"
+            [trackBy]="trackBy()"
+          >
             <ng-container cdkColumnDef="ruby-select">
-              <th cdk-header-cell *cdkHeaderCellDef class="ruby-table-select">
+              <th
+                cdk-header-cell
+                *cdkHeaderCellDef
+                class="ruby-table-select"
+              >
                 <ruby-checkbox
                   [attr.aria-label]="labels.selectAllRows"
                   [checked]="allSelected()"
@@ -177,18 +231,35 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
                   (checkedChange)="selectAll($event)"
                 />
               </th>
-              <td cdk-cell *cdkCellDef="let row" class="ruby-table-select">
-                <ruby-checkbox [attr.aria-label]="labels.selectRow" [checked]="isSelected(row)" (checkedChange)="toggle(row, $event)" />
+              <td
+                cdk-cell
+                *cdkCellDef="let row"
+                class="ruby-table-select"
+              >
+                <ruby-checkbox
+                  [attr.aria-label]="labels.selectRow"
+                  [checked]="isSelected(row)"
+                  (checkedChange)="toggle(row, $event)"
+                />
               </td>
             </ng-container>
 
             @for (col of columns(); track col.key; let c = $index) {
               <ng-container [cdkColumnDef]="col.key">
                 <!-- The column names are known while rows load, so they stay as they are. -->
-                <th cdk-header-cell *cdkHeaderCellDef [style.width]="col.width" [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)" rubySkeletonSkip>
+                <th
+                  cdk-header-cell
+                  *cdkHeaderCellDef
+                  [style.width]="col.width"
+                  [attr.data-numeric]="col.numeric ? '' : null"
+                  [attr.aria-sort]="ariaSort(col)"
+                  rubySkeletonSkip
+                >
                   <ng-template #label>
                     @if (headerFor(col.key); as header) {
-                      <ng-container *ngTemplateOutlet="header.template; context: { $implicit: col }" />
+                      <ng-container
+                        *ngTemplateOutlet="header.template; context: { $implicit: col }"
+                      />
                     } @else {
                       {{ col.label }}
                     }
@@ -198,14 +269,20 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
                       type="button"
                       class="ruby-table-sort"
                       [attr.data-active]="sort()?.key === col.key ? '' : null"
-                      (click)="sortBy(col)">
+                      (click)="sortBy(col)"
+                    >
                       <ng-container *ngTemplateOutlet="label" /><ruby-icon [icon]="sortIcon(col)" />
                     </button>
                   } @else {
                     <ng-container *ngTemplateOutlet="label" />
                   }
                 </th>
-                <td cdk-cell *cdkCellDef="let row" [attr.data-numeric]="col.numeric ? '' : null" [attr.data-label]="col.label">
+                <td
+                  cdk-cell
+                  *cdkCellDef="let row"
+                  [attr.data-numeric]="col.numeric ? '' : null"
+                  [attr.data-label]="col.label"
+                >
                   @if (sampling()) {
                     {{ sample(row, c, col) }}
                   } @else if (cellFor(col.key); as cell) {
@@ -217,11 +294,29 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
               </ng-container>
             }
 
-            <tr cdk-header-row rubySkeletonSkip *cdkHeaderRowDef="shown(); sticky: true"></tr>
-            <tr cdk-row *cdkRowDef="let row; columns: shown()" class="ruby-table-row" [attr.data-selected]="isSelected(row) ? '' : null" (click)="rowClick($event, row)"></tr>
-            <tr *cdkNoDataRow class="ruby-table-empty">
+            <tr
+              cdk-header-row
+              rubySkeletonSkip
+              *cdkHeaderRowDef="shown(); sticky: true"
+            ></tr>
+            <tr
+              cdk-row
+              *cdkRowDef="let row; columns: shown()"
+              class="ruby-table-row"
+              [attr.data-selected]="isSelected(row) ? '' : null"
+              (click)="rowClick($event, row)"
+            ></tr>
+            <tr
+              *cdkNoDataRow
+              class="ruby-table-empty"
+            >
               <td [attr.colspan]="shown().length">
-                <ng-content select="ruby-empty-state"><ruby-empty-state variant="row" [icon]="emptyIcon" [text]="labels.noRows" /></ng-content>
+                <ng-content select="ruby-empty-state"
+                  ><ruby-empty-state
+                    variant="row"
+                    [icon]="emptyIcon"
+                    [text]="labels.noRows"
+                /></ng-content>
               </td>
             </tr>
           </table>
@@ -254,7 +349,10 @@ export class RubyTable<T> {
   private readonly skeleton = inject(RubyAutoSkeleton);
 
   protected readonly emptyIcon = rubyInbox;
-  protected readonly shown = computed(() => [...(this.selectable() ? ['ruby-select'] : []), ...this.columns().map((c) => c.key)]);
+  protected readonly shown = computed(() => [
+    ...(this.selectable() ? ['ruby-select'] : []),
+    ...this.columns().map((c) => c.key),
+  ]);
 
   /** Loading with no rows yet: the table lays out sample rows (their indexes) for the bones. */
   protected readonly sampling = computed(() => this.skeleton.loading() && this.data().length === 0);
@@ -271,12 +369,18 @@ export class RubyTable<T> {
       return [...this.data()];
     }
     const sign = sort.dir === 'asc' ? 1 : -1;
-    return [...this.data()].sort((a, b) => sign * compare(this.raw(col, a), this.raw(col, b), this.locale));
+    return [...this.data()].sort(
+      (a, b) => sign * compare(this.raw(col, a), this.raw(col, b), this.locale),
+    );
   });
 
   private readonly selected = computed(() => new Set(this.selection().map(this.rowKey())));
-  protected readonly allSelected = computed(() => this.data().length > 0 && this.data().every((r) => this.isSelected(r)));
-  protected readonly someSelected = computed(() => !this.allSelected() && this.data().some((row) => this.isSelected(row)));
+  protected readonly allSelected = computed(
+    () => this.data().length > 0 && this.data().every((r) => this.isSelected(r)),
+  );
+  protected readonly someSelected = computed(
+    () => !this.allSelected() && this.data().some((row) => this.isSelected(row)),
+  );
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
@@ -370,13 +474,21 @@ export class RubyTable<T> {
     const duration = this.motion.ms(RUBY_DURATION.move);
     rows
       .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))
-      .filter(({ old, now }) => Math.abs(old.top - now.top) >= 1 || Math.abs(old.left - now.left) >= 1)
+      .filter(
+        ({ old, now }) => Math.abs(old.top - now.top) >= 1 || Math.abs(old.left - now.left) >= 1,
+      )
       .forEach(({ tr, old, now }) => {
         tr.setAttribute('data-gliding', '');
-        const glide = tr.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], {
-          duration,
-          easing: RUBY_EASE.io,
-        });
+        const glide = tr.animate(
+          [
+            { transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` },
+            { transform: 'none' },
+          ],
+          {
+            duration,
+            easing: RUBY_EASE.io,
+          },
+        );
         // A cancelled glide is replaced by the next one, which clears the mark when it finishes.
         glide.onfinish = () => tr.removeAttribute('data-gliding');
         motionBlur(tr, duration, 1.2, 'y');
@@ -429,7 +541,12 @@ export class RubyTable<T> {
       return col.value(row);
     }
     const value: unknown = Reflect.get(Object(row), col.key);
-    if (value == null || typeof value === 'string' || typeof value === 'number' || value instanceof Date) {
+    if (
+      value == null ||
+      typeof value === 'string' ||
+      typeof value === 'number' ||
+      value instanceof Date
+    ) {
       return value;
     }
     return String(value);

@@ -38,7 +38,16 @@ const clock = (s: number) => {
  */
 @Component({
   selector: 'ruby-video',
-  imports: [RubyAspectFrame, RubyIconButton, RubyShape, RubyLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
+  imports: [
+    RubyAspectFrame,
+    RubyIconButton,
+    RubyShape,
+    RubyLayer,
+    NgpSlider,
+    NgpSliderTrack,
+    NgpSliderRange,
+    NgpSliderThumb,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -71,14 +80,19 @@ const clock = (s: number) => {
         (emptied)="time.set(0); duration.set(0)"
         (volumechange)="mutedState.set(video.muted)"
       ></video>
-      <div class="ruby-video-pill" rubyShape rubyLayer="1">
+      <div
+        class="ruby-video-pill"
+        rubyShape
+        rubyLayer="1"
+      >
         <button
           rubyIconButton
           round
           size="sm"
           [icon]="playing() ? pauseIcon : playIcon"
           [aria-label]="playing() ? labels.pause : labels.play"
-          (click)="toggle()"></button>
+          (click)="toggle()"
+        ></button>
         <div
           class="ruby-video-scrub"
           ngpSlider
@@ -88,8 +102,14 @@ const clock = (s: number) => {
           (ngpSliderValueChange)="seek($event)"
           (pointerdown)="keyed.set(false)"
         >
-          <div class="ruby-video-track" ngpSliderTrack>
-            <div class="ruby-video-fill" ngpSliderRange></div>
+          <div
+            class="ruby-video-track"
+            ngpSliderTrack
+          >
+            <div
+              class="ruby-video-fill"
+              ngpSliderRange
+            ></div>
             <!-- template-disable-next-line interactive-supports-focus -- ngpSliderThumb makes it focusable -->
             <span
               class="ruby-video-thumb"
@@ -102,21 +122,28 @@ const clock = (s: number) => {
             ></span>
           </div>
         </div>
-        <span class="ruby-video-time">{{ clock(time()) }}@if (duration()) {<span> / {{ clock(duration()) }}</span>}</span>
+        <span class="ruby-video-time"
+          >{{ clock(time()) }}
+          @if (duration()) {
+            <span> / {{ clock(duration()) }}</span>
+          }
+        </span>
         <button
           rubyIconButton
           round
           size="sm"
           [icon]="muted() ? mutedIcon : soundIcon"
           [aria-label]="muted() ? labels.unmute : labels.mute"
-          (click)="video.muted = !video.muted"></button>
+          (click)="video.muted = !video.muted"
+        ></button>
         <button
           rubyIconButton
           round
           size="sm"
           [icon]="fullIcon"
           [aria-label]="labels.fullScreen"
-          (click)="fullscreen()"></button>
+          (click)="fullscreen()"
+        ></button>
       </div>
     </ruby-aspect-frame>
   `,
@@ -206,7 +233,10 @@ export class RubyVideo {
     this.idle.set(false);
     clearTimeout(this.timer);
     if (this.playing()) {
-      this.timer = setTimeout(() => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true), IDLE);
+      this.timer = setTimeout(
+        () => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true),
+        IDLE,
+      );
     }
   }
 }

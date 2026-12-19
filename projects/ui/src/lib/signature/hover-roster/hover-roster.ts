@@ -58,7 +58,18 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
  */
 @Component({
   selector: 'ruby-roster',
-  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RubyShape, RubyInteractive, RubyHoverZone, RubyIndicator, RubyShapeClip, RubyLetterRoll, RubyContentSwap, RubyAutoFit],
+  imports: [
+    NgpRovingFocusGroup,
+    NgpRovingFocusItem,
+    RubyShape,
+    RubyInteractive,
+    RubyHoverZone,
+    RubyIndicator,
+    RubyShapeClip,
+    RubyLetterRoll,
+    RubyContentSwap,
+    RubyAutoFit,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -76,7 +87,10 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       (focusout)="leaveFocus($event, zone)"
     >
       @if (variant() === 'display') {
-        <span class="dot" [rubyIndicator]="activeItem()"></span>
+        <span
+          class="dot"
+          [rubyIndicator]="activeItem()"
+        ></span>
       }
       @for (p of shown(); track p.name; let i = $index) {
         <button
@@ -98,9 +112,14 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
             [rubyShape]="biteKind()"
             [rubyShapeTarget]="biteOf(i)"
             [style.--face]="'var(--' + hue(p, i) + '-700)'"
-            [style.color]="'var(--' + hue(p, i) + '-on)'">
+            [style.color]="'var(--' + hue(p, i) + '-on)'"
+          >
             @if (p.image) {
-              <img rubyShapeClip [src]="p.image" alt="" />
+              <img
+                rubyShapeClip
+                [src]="p.image"
+                alt=""
+              />
             } @else {
               {{ initials(p.name) }}
             }
@@ -115,8 +134,14 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           [attr.aria-label]="moreName()"
           [attr.data-i]="shown().length"
           [attr.data-active]="active() === shown().length ? '' : null"
-          [style.--i]="shown().length">
-          <span #face class="face" [rubyShape]="biteKind()">+{{ more() }}</span>
+          [style.--i]="shown().length"
+        >
+          <span
+            #face
+            class="face"
+            [rubyShape]="biteKind()"
+            >+{{ more() }}</span
+          >
         </span>
       }
       @if (variant() === 'stack') {
@@ -125,9 +150,18 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           class="tip-anchor"
           aria-hidden="true"
           [attr.data-on]="active() !== null ? '' : null"
-          [style.--at]="tipAt()">
-          <span class="tip" rubyShape data-layer="1">
-            <ruby-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ruby-content-swap>
+          [style.--at]="tipAt()"
+        >
+          <span
+            class="tip"
+            rubyShape
+            data-layer="1"
+          >
+            <ruby-content-swap
+              [key]="tipKey()"
+              [direction]="direction()"
+              >{{ nameAt(tipAt()) }}</ruby-content-swap
+            >
           </span>
         </span>
       }
@@ -140,14 +174,16 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
         [text]="name()"
         [direction]="direction()"
         [rubyAutoFit]="name()"
-        [rubyAutoFitMax]="60" />
+        [rubyAutoFitMax]="60"
+      />
     } @else if (variant() === 'tray') {
       <ruby-letter-roll
         class="name"
         rubySkeletonSkip
         [class.idle]="active() === null"
         [text]="name()"
-        [direction]="direction()" />
+        [direction]="direction()"
+      />
     }
   `,
   styleUrl: './hover-roster.scss',
@@ -178,7 +214,9 @@ export class RubyRoster {
     source: this.active,
     computation: (next, prev) => {
       const from = prev?.source;
-      if (next === null || from === null || from === undefined) {return prev?.value ?? 1;}
+      if (next === null || from === null || from === undefined) {
+        return prev?.value ?? 1;
+      }
       return nonZeroOr(Math.sign(next - from), prev!.value);
     },
   });
@@ -191,7 +229,10 @@ export class RubyRoster {
   /** Changes only between avatars, so the tooltip appears with its name instead of swapping it in. */
   protected readonly tipKey = linkedSignal<number | null, number>({
     source: this.active,
-    computation: (next, prev) => (next === null || prev?.source === null || prev?.source === undefined ? (prev?.value ?? 0) : next),
+    computation: (next, prev) =>
+      next === null || prev?.source === null || prev?.source === undefined
+        ? (prev?.value ?? 0)
+        : next,
   });
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
@@ -206,7 +247,9 @@ export class RubyRoster {
   /** Hovered or focused: the stack fans out. */
   private readonly open = computed(() => this.active() !== null);
   protected readonly biteKind = computed(() => (this.variant() === 'stack' ? ringBiteShape : ''));
-  private readonly faces = viewChildren<unknown, ElementRef<HTMLElement>>('face', { read: ElementRef });
+  private readonly faces = viewChildren<unknown, ElementRef<HTMLElement>>('face', {
+    read: ElementRef,
+  });
   private readonly faceShapes = viewChildren('face', { read: RubyShape });
   private readonly animator = inject(RubyShapeAnimator);
 
@@ -214,12 +257,20 @@ export class RubyRoster {
     // The faces move without resizing while the stack fans, so redraw their cuts every frame.
     let stop: (() => void) | null = null;
     afterRenderEffect(() => {
-      if (this.variant() !== 'stack') {return;}
+      if (this.variant() !== 'stack') {
+        return;
+      }
       this.open();
       untracked(() => {
         stop?.();
-        const end = performance.now() + this.motion.ms(RUBY_DURATION.move + FAN_STAGGER * this.faceShapes().length) + 60;
-        stop = this.animator.drive((now) => now < end, () => this.faceShapes());
+        const end =
+          performance.now() +
+          this.motion.ms(RUBY_DURATION.move + FAN_STAGGER * this.faceShapes().length) +
+          60;
+        stop = this.animator.drive(
+          (now) => now < end,
+          () => this.faceShapes(),
+        );
       });
     });
     // The tooltip slides between avatars with a light blur; it appears in place without sliding.
@@ -229,14 +280,21 @@ export class RubyRoster {
         const at = this.active();
         const tip = this.tip()?.nativeElement;
         untracked(() => {
-          if (!tip) {return;}
+          if (!tip) {
+            return;
+          }
           if (at !== null && shownAt === null) {
             // The new position is in the DOM but not yet styled: snap to it with transitions off.
             tip.setAttribute('data-still', '');
             void tip.offsetWidth;
             tip.removeAttribute('data-still');
           } else if (at !== null && shownAt !== null && at !== shownAt) {
-            motionBlur(tip, this.motion.ms(RUBY_DURATION.move), Math.min(1.6, Math.abs(at - shownAt) * 0.9), 'x');
+            motionBlur(
+              tip,
+              this.motion.ms(RUBY_DURATION.move),
+              Math.min(1.6, Math.abs(at - shownAt) * 0.9),
+              'x',
+            );
           }
           shownAt = at;
         });
@@ -250,7 +308,9 @@ export class RubyRoster {
 
   /** The name for an item: a person's, or the `+N` chip's. */
   protected nameAt(i: number): string {
-    return i === this.shown().length && Boolean(this.more()) ? this.moreName() : (this.shown()[i]?.name ?? '');
+    return i === this.shown().length && Boolean(this.more())
+      ? this.moreName()
+      : (this.shown()[i]?.name ?? '');
   }
 
   protected hue(p: RubyRosterPerson, i: number): string {
@@ -268,8 +328,12 @@ export class RubyRoster {
 
   protected leaveFocus(e: FocusEvent, zone: RubyHoverZone): void {
     const row = requireElement(e.currentTarget, HTMLElement);
-    if (row.contains(relatedNode(e.relatedTarget))) {return;}
-    if (this.hovered() === this.focused()) {zone.set(null);}
+    if (row.contains(relatedNode(e.relatedTarget))) {
+      return;
+    }
+    if (this.hovered() === this.focused()) {
+      zone.set(null);
+    }
     this.focused.set(null);
   }
 }

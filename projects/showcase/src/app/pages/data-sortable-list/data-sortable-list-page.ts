@@ -21,43 +21,97 @@ const TASKS: Task[] = [
   imports: [SC_KIT, RubySortableList, RubySortableItem, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Sortable list" lede="Drag the grip, or focus it and use the arrows, Home and End.">
+    <sc-page
+      title="Sortable list"
+      lede="Drag the grip, or focus it and use the arrows, Home and End."
+    >
       <sc-versions>
-        <sc-version name="Raised cards" label='look="cards", default'>
-          <ruby-sortable-list class="demo" [(items)]="a" [label]="title">
-            <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+        <sc-version
+          name="Raised cards"
+          label='look="cards", default'
+        >
+          <ruby-sortable-list
+            class="demo"
+            [(items)]="a"
+            [label]="title"
+          >
+            <ng-template
+              rubySortableItem
+              let-t
+              ><span class="row"
+                >{{ t.title }}<span class="due">{{ t.due }}</span></span
+              ></ng-template
+            >
           </ruby-sortable-list>
         </sc-version>
-        <sc-version name="Tray rows" label='look="rows"'>
+        <sc-version
+          name="Tray rows"
+          label='look="rows"'
+        >
           <ruby-sortable-list
             class="demo"
             look="rows"
             [(items)]="b"
-            [label]="title">
-            <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+            [label]="title"
+          >
+            <ng-template
+              rubySortableItem
+              let-t
+              ><span class="row"
+                >{{ t.title }}<span class="due">{{ t.due }}</span></span
+              ></ng-template
+            >
           </ruby-sortable-list>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Empty">
         <ng-container *rubyLazy>
-          <ruby-sortable-list class="demo" [(items)]="none" [label]="title">
-            <ng-template rubySortableItem let-t>{{ t.title }}</ng-template>
+          <ruby-sortable-list
+            class="demo"
+            [(items)]="none"
+            [label]="title"
+          >
+            <ng-template
+              rubySortableItem
+              let-t
+              >{{ t.title }}</ng-template
+            >
           </ruby-sortable-list>
         </ng-container>
       </sc-section>
 
       <sc-section title="One item">
         <ng-container *rubyLazy>
-          <ruby-sortable-list class="demo" [(items)]="one" [label]="title">
-            <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+          <ruby-sortable-list
+            class="demo"
+            [(items)]="one"
+            [label]="title"
+          >
+            <ng-template
+              rubySortableItem
+              let-t
+              ><span class="row"
+                >{{ t.title }}<span class="due">{{ t.due }}</span></span
+              ></ng-template
+            >
           </ruby-sortable-list>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look() }">
-        <div *rubyLazy class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'cards')" aria-label="Look">
+      <sc-section
+        title="Playground"
+        [values]="{ look: look() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <ruby-segmented
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'cards')"
+            aria-label="Look"
+          >
             <button rubyToggle="cards">Cards</button>
             <button rubyToggle="rows">Rows</button>
           </ruby-segmented>
@@ -67,18 +121,44 @@ const TASKS: Task[] = [
             class="demo"
             [look]="look()"
             [(items)]="c"
-            [label]="title">
-            <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+            [label]="title"
+          >
+            <ng-template
+              rubySortableItem
+              let-t
+              ><span class="row"
+                >{{ t.title }}<span class="due">{{ t.due }}</span></span
+              ></ng-template
+            >
           </ruby-sortable-list>
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .demo { width: 100%; max-width: 360px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; }
-    .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-    .due { flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .demo {
+      width: 100%;
+      max-width: 360px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .due {
+      flex: none;
+      color: var(--fg-3);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
   `,
 })
 export class DataSortableListPage {

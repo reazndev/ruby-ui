@@ -28,7 +28,9 @@
   column-gap: 10px;
   padding-bottom: var(--gap);
 
-  &:last-child { padding-bottom: 0; }
+  &:last-child {
+    padding-bottom: 0;
+  }
 
   // The connector, from below this marker to above the next one.
   &:not(:last-child)::before {
@@ -55,9 +57,13 @@
   background: var(--fg-3);
   box-shadow: 0 0 0 3px var(--page);
 
-  ruby-icon { display: none; }
+  ruby-icon {
+    display: none;
+  }
 }
-.ruby-tl-item:first-child .ruby-tl-marker { background: var(--accent); }
+.ruby-tl-item:first-child .ruby-tl-marker {
+  background: var(--accent);
+}
 
 .ruby-tl-body {
   grid-area: body;
@@ -85,7 +91,9 @@
     grid-template-columns: 28px minmax(0, 1fr);
     grid-template-areas: 'mark body' 'mark time';
     column-gap: 12px;
-    &::before { left: calc(14px - 0.5px); }
+    &::before {
+      left: calc(14px - 0.5px);
+    }
   }
   .ruby-tl-marker {
     margin-top: 0;
@@ -98,7 +106,9 @@
     color: var(--fg-2);
     font-size: 14px;
 
-    ruby-icon { display: block; }
+    ruby-icon {
+      display: block;
+    }
   }
   .ruby-tl-item:first-child .ruby-tl-marker {
     background: linear-gradient(var(--pri-top), var(--pri-bot));
@@ -108,6 +118,10 @@
     filter: var(--pri-drop);
     color: var(--pri-fg);
   }
-  .ruby-tl-body { padding-top: 4px; }
-  .ruby-tl-time { line-height: 1.5; }
+  .ruby-tl-body {
+    padding-top: 4px;
+  }
+  .ruby-tl-time {
+    line-height: 1.5;
+  }
 }

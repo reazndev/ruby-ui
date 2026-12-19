@@ -1,4 +1,11 @@
-import { afterEveryRender, afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
+import {
+  afterEveryRender,
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+} from '@angular/core';
 
 import { resumeAnimation } from './resume-animation';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
@@ -18,7 +25,9 @@ function watchGroup(parent: Element) {
       const size = entry.contentRect.width + entry.contentRect.height;
       const before = sizes.get(entry.target);
       sizes.set(entry.target, size);
-      return before !== undefined && entry.target.getAnimations().length > 0 ? sum + Math.abs(size - before) : sum;
+      return before !== undefined && entry.target.getAnimations().length > 0
+        ? sum + Math.abs(size - before)
+        : sum;
     }, 0);
     listeners.forEach((follow) => follow(shift));
   };
@@ -36,7 +45,9 @@ function watchGroup(parent: Element) {
     listeners.add(follow);
     return () => {
       listeners.delete(follow);
-      if (listeners.size !== 0) {return;}
+      if (listeners.size !== 0) {
+        return;
+      }
       mutations.disconnect();
       watched.forEach((el) => rubySizes.unobserve(el, resize));
       groups.delete(parent);
@@ -44,7 +55,12 @@ function watchGroup(parent: Element) {
   };
 }
 
-interface Flight { from: Box; to: Box; duration: number; following: boolean }
+interface Flight {
+  from: Box;
+  to: Box;
+  duration: number;
+  following: boolean;
+}
 
 interface Box {
   x: number;
@@ -59,7 +75,10 @@ function layoutBox(el: HTMLElement): Box {
 }
 
 const sameBox = (a: Box, b: Box) =>
-  Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
+  Math.abs(a.x - b.x) < 1 &&
+  Math.abs(a.y - b.y) < 1 &&
+  Math.abs(a.w - b.w) < 1 &&
+  Math.abs(a.h - b.h) < 1;
 
 const resizes = (a: Box, b: Box) => Math.abs(a.w - b.w) >= 1 || Math.abs(a.h - b.h) >= 1;
 
@@ -119,43 +138,60 @@ export class RubyLayout {
   private follow(shift: number): void {
     const el = this.host;
     const prev = this.box;
-    if (!prev || el.offsetParent !== this.parent) {return;}
+    if (!prev || el.offsetParent !== this.parent) {
+      return;
+    }
     const anim = this.running();
     const flight = anim && this.flight;
-    if (anim && (!flight || resizes(flight.from, flight.to))) {return;}
+    if (anim && (!flight || resizes(flight.from, flight.to))) {
+      return;
+    }
     const next = layoutBox(el);
     this.box = next;
     if (flight) {
       // A flexible neighbour can change width as it travels. Only position animates here.
       flight.from = { ...flight.from, w: next.w, h: next.h };
       flight.to = next;
-      if (!(anim.effect instanceof KeyframeEffect)) {return;}
+      if (!(anim.effect instanceof KeyframeEffect)) {
+        return;
+      }
       anim.effect.setKeyframes(this.travel(flight.from, next));
       return;
     }
     const jumped = Math.abs(next.x - prev.x) + Math.abs(next.y - prev.y) > shift + 1;
-    if (!jumped || this.motion.instant() || el.getAnimations().length > 0) {return;}
+    if (!jumped || this.motion.instant() || el.getAnimations().length > 0) {
+      return;
+    }
     this.play({ ...prev, w: next.w, h: next.h }, next, [], true);
   }
 
   /** Keyframes that carry the element from one box to another of the same size. */
   private travel(from: Box, to: Box): Keyframe[] {
-    return [{ transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` }, { transform: 'none' }];
+    return [
+      { transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` },
+      { transform: 'none' },
+    ];
   }
 
   private watchNeighbours(): void {
     const parent = this.host.parentElement;
-    if (parent === this.watching) {return;}
+    if (parent === this.watching) {
+      return;
+    }
     this.leave?.();
     this.watching = parent;
-    if (!parent) {return;}
+    if (!parent) {
+      return;
+    }
     const group = groups.get(parent) ?? watchGroup(parent);
     groups.set(parent, group);
     this.leave = group((shift) => this.follow(shift));
   }
 
   private measure(): void {
-    if (typeof ResizeObserver !== 'undefined') {this.watchNeighbours();}
+    if (typeof ResizeObserver !== 'undefined') {
+      this.watchNeighbours();
+    }
     const el = this.host;
     const prev = this.box;
     const anim = this.running();
@@ -179,7 +215,11 @@ export class RubyLayout {
   }
 
   private following(flight: Flight | undefined): boolean {
-    return flight?.following === true && this.host.offsetParent === this.parent && this.host.offsetTop === flight.to.y;
+    return (
+      flight?.following === true &&
+      this.host.offsetParent === this.parent &&
+      this.host.offsetTop === flight.to.y
+    );
   }
 
   private running(): Animation | undefined {
@@ -190,7 +230,8 @@ export class RubyLayout {
     const { startTime: start, currentTime: time } = animation;
     let visual = prev;
     if (flight) {
-      const t = flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
+      const t =
+        flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
       const e = easeOut(t);
       visual = {
         x: flight.from.x + (flight.to.x - flight.from.x) * e,
@@ -204,7 +245,12 @@ export class RubyLayout {
     return { animation, start, time, visual };
   }
 
-  private update(prev: Box | undefined, next: Box, sameParent: boolean, visual: Box | undefined): void {
+  private update(
+    prev: Box | undefined,
+    next: Box,
+    sameParent: boolean,
+    visual: Box | undefined,
+  ): void {
     const el = this.host;
     const content = this.content();
     const fresh = content.filter((c) => !this.seen.has(c));
@@ -213,7 +259,9 @@ export class RubyLayout {
     this.parent = el.offsetParent;
     this.anim = undefined;
     this.flight = undefined;
-    if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) {return;}
+    if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) {
+      return;
+    }
     this.play(visual, next, fresh);
   }
 
@@ -262,7 +310,12 @@ export class RubyLayout {
       : {};
     const frames: Keyframe[] = resizing
       ? [
-          { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, ...hold },
+          {
+            transform: `translate(${dx}px, ${dy}px)`,
+            width: `${from.w}px`,
+            height: `${from.h}px`,
+            ...hold,
+          },
           { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, ...hold },
         ]
       : this.travel(from, to);
@@ -270,20 +323,32 @@ export class RubyLayout {
     this.flight = { from, to, duration, following };
     this.anim = el.animate(frames, { duration, easing: this.motion.spring, fill: 'backwards' });
 
-    if (resizing) {this.fadeIn(fresh, duration);}
+    if (resizing) {
+      this.fadeIn(fresh, duration);
+    }
 
     // Only travel smears. Blurring a resize reads as the content stretching, and text stays sharper
     // than a bare surface (motion rule 3).
     const spanX = Math.abs(from.x + from.w / 2 - (to.x + to.w / 2));
     const spanY = Math.abs(from.y + from.h / 2 - (to.y + to.h / 2));
     const cap = el.textContent.trim() !== '' ? 1.2 : 1.8;
-    motionBlur(el, duration * 0.6, Math.min(cap, Math.hypot(spanX, spanY) / 60), spanX >= spanY ? 'x' : 'y');
+    motionBlur(
+      el,
+      duration * 0.6,
+      Math.min(cap, Math.hypot(spanX, spanY) / 60),
+      spanX >= spanY ? 'x' : 'y',
+    );
   }
 
   /** Content that arrived with this layout change fades in, so it is not shown squeezed into the old box. */
   private fadeIn(nodes: Element[], duration: number): void {
     nodes.forEach((n) =>
-      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.5, delay: duration * 0.1, easing: RUBY_EASE.out, fill: 'backwards' }),
+      n.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: duration * 0.5,
+        delay: duration * 0.1,
+        easing: RUBY_EASE.out,
+        fill: 'backwards',
+      }),
     );
   }
 

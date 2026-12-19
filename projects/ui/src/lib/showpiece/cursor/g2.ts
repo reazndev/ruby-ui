@@ -36,7 +36,9 @@ export function cursorOutline(path: SVGPathElement): (w: number, h: number, r: n
   let height: number;
   let radius: number;
   return (w: number, h: number, r: number) => {
-    if (w === width && h === height && r === radius) {return;}
+    if (w === width && h === height && r === radius) {
+      return;
+    }
     path.setAttribute('d', g2Rect(w, h, r));
     width = w;
     height = h;

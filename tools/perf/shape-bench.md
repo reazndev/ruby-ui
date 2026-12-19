@@ -9,18 +9,18 @@ first argument to change the baseline. Set `CHROMIUM_PATH` to use a local Chromi
 Each column gives the median of three runs in Chromium 156.0.8078.4, in microseconds per call.
 Lower is faster.
 
-| Workload | 37c450e9 | Optimized |
-| --- | ---: | ---: |
-| Resizing card | 13.965 | 6.738 |
-| Resizing pill | 7.617 | 3.027 |
-| Chart bar | 4.541 | 3.564 |
-| Moving tab | 30.176 | 20.898 |
-| Edge notch | 31.250 | 22.949 |
-| Cache hit, 16 sizes | 1.102 | 0.430 |
-| Cache hit, same size | 1.151 | 0.095 |
-| Cursor resizing and moving | 9.912 | 8.447 |
-| Cursor moving at fixed size | 8.398 | 1.009 |
-| Unchanged cursor outline alone | 7.129 | 0.028 |
+| Workload                       | 37c450e9 | Optimized |
+| ------------------------------ | -------: | --------: |
+| Resizing card                  |   13.965 |     6.738 |
+| Resizing pill                  |    7.617 |     3.027 |
+| Chart bar                      |    4.541 |     3.564 |
+| Moving tab                     |   30.176 |    20.898 |
+| Edge notch                     |   31.250 |    22.949 |
+| Cache hit, 16 sizes            |    1.102 |     0.430 |
+| Cache hit, same size           |    1.151 |     0.095 |
+| Cursor resizing and moving     |    9.912 |     8.447 |
+| Cursor moving at fixed size    |    8.398 |     1.009 |
+| Unchanged cursor outline alone |    7.129 |     0.028 |
 
 The first five rows measure SVG path generation with smoothing set to 0.6. Shapes include
 a focus ring at a 2px offset except for chart bars. Each batch uses 1,024 changing outlines.
@@ -49,9 +49,9 @@ Each batch uses 1,024 different shapes. The third version prepares all strings b
 so the loop only fetches them, writes them and reads a character for the checksum.
 
 | Median µs per update across three Chromium runs | 37c450e9 | Optimized | Precomputed | Budget for 1,000× |
-| --- | ---: | ---: | ---: | ---: |
-| Resizing card | 19.043 | 8.496 | 0.488 | 0.019 |
-| Moving tab | 33.301 | 25.488 | 0.518 | 0.033 |
+| ----------------------------------------------- | -------: | --------: | ----------: | ----------------: |
+| Resizing card                                   |   19.043 |     8.496 |       0.488 |             0.019 |
+| Moving tab                                      |   33.301 |    25.488 |       0.518 |             0.033 |
 
 Even with all geometry prepared in advance, the two writes and loop overhead took about
 26 times the card budget and 16 times the tab budget. This control can benefit from browser
@@ -92,12 +92,12 @@ use a development build and exclude the cost of the post-run comparisons.
 Times are means in ms per switch. Default combines three runs. Each other speed has one.
 The baseline uses the optimized engine already in the working tree.
 
-| Speed | Switches per version | Live shape time | With predictions | Live page CPU | With predictions |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Instant | 8 | 1.48 | 1.96 | 39.37 | 41.34 |
-| Swift | 8 | 8.24 | 10.09 | 152.43 | 151.56 |
-| Default | 24 | 11.93 | 14.17 | 200.23 | 204.96 |
-| Calm | 8 | 18.30 | 22.18 | 286.02 | 291.10 |
+| Speed   | Switches per version | Live shape time | With predictions | Live page CPU | With predictions |
+| ------- | -------------------: | --------------: | ---------------: | ------------: | ---------------: |
+| Instant |                    8 |            1.48 |             1.96 |         39.37 |            41.34 |
+| Swift   |                    8 |            8.24 |            10.09 |        152.43 |           151.56 |
+| Default |                   24 |           11.93 |            14.17 |        200.23 |           204.96 |
+| Calm    |                    8 |           18.30 |            22.18 |        286.02 |           291.10 |
 
 At Default, preparing 14 drawings took 2.39 ms per switch. The 95th percentile frame
 interval stayed between 33.3 and 33.4 ms in both versions. Instant still paid for the
@@ -120,10 +120,10 @@ The [navigation benchmark](content-bench.md) ran in Chromium 156 with default mo
 ten cold visits per build per route, alternating order, no CPU throttling and frame capture.
 Use `--pages table,tabs --modes cold --cpus 1 --runs 10 --pixels` with the two builds.
 
-| First matching frame after click | SVG median | CSS controls median | SVG p90 | CSS controls p90 |
-| --- | ---: | ---: | ---: | ---: |
-| First populated table row | 423.5 ms | 415.3 ms | 456.9 ms | 438.0 ms |
-| Active tab panel | 340.1 ms | 339.7 ms | 353.2 ms | 357.3 ms |
+| First matching frame after click | SVG median | CSS controls median |  SVG p90 | CSS controls p90 |
+| -------------------------------- | ---------: | ------------------: | -------: | ---------------: |
+| First populated table row        |   423.5 ms |            415.3 ms | 456.9 ms |         438.0 ms |
+| Active tab panel                 |   340.1 ms |            339.7 ms | 353.2 ms |         357.3 ms |
 
 All 40 captures matched the intended content. CSS won five table pairs and six tab pairs.
 The differences are within the variation between visits. The clearer saving was in DOM size.

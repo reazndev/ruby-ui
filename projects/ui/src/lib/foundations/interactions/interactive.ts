@@ -18,7 +18,10 @@ import { setupInteractions } from 'ng-primitives/interactions';
   },
 })
 export class RubyInteractive {
-  readonly disabled = input(false, { alias: 'rubyInteractiveDisabled', transform: booleanAttribute });
+  readonly disabled = input(false, {
+    alias: 'rubyInteractiveDisabled',
+    transform: booleanAttribute,
+  });
 
   constructor() {
     setupInteractions({ hover: true, press: true, focusVisible: true, disabled: this.disabled });

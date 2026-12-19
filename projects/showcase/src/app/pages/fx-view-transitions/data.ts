@@ -4,7 +4,10 @@ import { type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 
 export type Tone = 'neutral' | 'success' | 'warning' | 'info' | 'danger';
 
-const person = (name: string, status?: RubyAvatarPerson['status']): RubyAvatarPerson => ({ name, status });
+const person = (name: string, status?: RubyAvatarPerson['status']): RubyAvatarPerson => ({
+  name,
+  status,
+});
 
 export const PEOPLE = {
   tess: person('Tess Ruby', 'online'),
@@ -107,11 +110,41 @@ export interface Member {
 }
 
 export const MEMBERS: Member[] = [
-  { name: 'Tess Ruby', email: 'tess@ruby.dev', role: 'Owner', status: { label: 'Active', tone: 'success' }, active: 'Now' },
-  { name: 'Noah Kim', email: 'noah@ruby.dev', role: 'Admin', status: { label: 'Active', tone: 'success' }, active: '5 min ago' },
-  { name: 'Ivy Park', email: 'ivy@ruby.dev', role: 'Editor', status: { label: 'Away', tone: 'warning' }, active: '2 h ago' },
-  { name: 'Deniz Wiker', email: 'deniz@ruby.dev', role: 'Editor', status: { label: 'Active', tone: 'success' }, active: 'Yesterday' },
-  { name: 'Mara Lind', email: 'mara@ruby.dev', role: 'Viewer', status: { label: 'Invited', tone: 'info' }, active: '–' },
+  {
+    name: 'Tess Ruby',
+    email: 'tess@ruby.dev',
+    role: 'Owner',
+    status: { label: 'Active', tone: 'success' },
+    active: 'Now',
+  },
+  {
+    name: 'Noah Kim',
+    email: 'noah@ruby.dev',
+    role: 'Admin',
+    status: { label: 'Active', tone: 'success' },
+    active: '5 min ago',
+  },
+  {
+    name: 'Ivy Park',
+    email: 'ivy@ruby.dev',
+    role: 'Editor',
+    status: { label: 'Away', tone: 'warning' },
+    active: '2 h ago',
+  },
+  {
+    name: 'Deniz Wiker',
+    email: 'deniz@ruby.dev',
+    role: 'Editor',
+    status: { label: 'Active', tone: 'success' },
+    active: 'Yesterday',
+  },
+  {
+    name: 'Mara Lind',
+    email: 'mara@ruby.dev',
+    role: 'Viewer',
+    status: { label: 'Invited', tone: 'info' },
+    active: '–',
+  },
 ];
 
 export interface Invoice {

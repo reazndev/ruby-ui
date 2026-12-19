@@ -14,19 +14,25 @@ function rank(path: string): number {
 export class BrowseState {
   readonly query = signal('');
   private readonly collection = signal<Collection>('Core');
-  readonly active = computed(() => this.query().trim() !== '' ? null : this.collection());
+  readonly active = computed(() => (this.query().trim() !== '' ? null : this.collection()));
   readonly matches = computed(() => catalogPages(this.query()));
   readonly pages = computed(() => {
     const collection = this.active();
     const pages = this.matches()
-      .filter((item) => collection !== null ? item.collection === collection : item.page.path !== '')
+      .filter((item) =>
+        collection !== null ? item.collection === collection : item.page.path !== '',
+      )
       .map((item) => item.page);
-    if (collection === 'Core') {pages.sort((a, b) => rank(a.path) - rank(b.path));}
+    if (collection === 'Core') {
+      pages.sort((a, b) => rank(a.path) - rank(b.path));
+    }
     return pages;
   });
 
   choose(value: Collection | null): void {
-    if (value === null) {return;}
+    if (value === null) {
+      return;
+    }
     this.query.set('');
     this.collection.set(value);
   }

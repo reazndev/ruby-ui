@@ -52,7 +52,10 @@ const CONFIRM_WINDOW_MS = 3000;
     '(blur)': 'cancel(); arming.set(false)',
   },
   template: `
-    <span rubyButtonBody [icon]="icon()">
+    <span
+      rubyButtonBody
+      [icon]="icon()"
+    >
       <span class="ruby-hold-label">
         <span class="ruby-hold-idle ruby-btn-label"><ng-content /></span>
         @if (motion.instant() || arming()) {
@@ -67,7 +70,7 @@ export class RubyHoldButton extends RubyButtonSurface {
   private readonly t = injectRubyLabels();
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
   readonly duration = input(1200, {
-    transform: (value: number) => Number.isFinite(value) ? Math.max(300, value) : 1200,
+    transform: (value: number) => (Number.isFinite(value) ? Math.max(300, value) : 1200),
   });
   readonly icon = input<RubyIconData | null>(null);
   /** Label of the confirm step at Instant speed. */
@@ -92,14 +95,18 @@ export class RubyHoldButton extends RubyButtonSurface {
   protected readonly faceVariant = () => 'danger' as const;
 
   protected start(e?: PointerEvent): void {
-    if (this.ngp.disabled() === true || this.motion.instant() || (e && e.button !== 0)) {return;}
+    if (this.ngp.disabled() === true || this.motion.instant() || (e && e.button !== 0)) {
+      return;
+    }
     this.holding.set(true);
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.full.set(true), this.motion.ms(this.duration()));
   }
 
   protected release(): void {
-    if (this.full()) {this.confirm.emit();}
+    if (this.full()) {
+      this.confirm.emit();
+    }
     this.cancel();
   }
 
@@ -110,16 +117,26 @@ export class RubyHoldButton extends RubyButtonSurface {
   }
 
   protected key(e: KeyboardEvent, down: boolean): void {
-    if (e.key !== ' ' && e.key !== 'Enter') {return;}
-    if (this.ngp.disabled() === true || this.motion.instant()) {return;}
+    if (e.key !== ' ' && e.key !== 'Enter') {
+      return;
+    }
+    if (this.ngp.disabled() === true || this.motion.instant()) {
+      return;
+    }
     e.preventDefault();
-    if (down && !e.repeat) {this.start();}
-    if (!down) {this.release();}
+    if (down && !e.repeat) {
+      this.start();
+    }
+    if (!down) {
+      this.release();
+    }
   }
 
   /** Assistive technology can send a click without a press to time. */
   protected click(event: MouseEvent): void {
-    if (this.ngp.disabled() === true || (!this.motion.instant() && event.detail !== 0)) {return;}
+    if (this.ngp.disabled() === true || (!this.motion.instant() && event.detail !== 0)) {
+      return;
+    }
     clearTimeout(this.armTimer);
     if (this.arming()) {
       this.arming.set(false);

@@ -1,5 +1,14 @@
 import { isPlatformBrowser } from '@angular/common';
-import { DestroyRef, inject, Injectable, LOCALE_ID, Pipe, type PipeTransform, PLATFORM_ID, signal } from '@angular/core';
+import {
+  DestroyRef,
+  inject,
+  Injectable,
+  LOCALE_ID,
+  Pipe,
+  type PipeTransform,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 
 import { isNonZero } from '../foundations/numeric';
 
@@ -19,7 +28,12 @@ const UNITS: ReadonlyArray<readonly [Intl.RelativeTimeFormatUnit, number]> = [
 const formatters = new Map<string, Intl.RelativeTimeFormat>();
 
 /** "2h ago", "yesterday", "in 3 days": the largest unit that fits, rounded. */
-export function relativeTime(value: RubyTimeInput, now = Date.now(), style: RubyRelativeStyle = 'narrow', locale = 'en'): string {
+export function relativeTime(
+  value: RubyTimeInput,
+  now = Date.now(),
+  style: RubyRelativeStyle = 'narrow',
+  locale = 'en',
+): string {
   const seconds = (new Date(value).getTime() - now) / 1000;
   if (!Number.isFinite(seconds)) {
     return '';
@@ -29,7 +43,10 @@ export function relativeTime(value: RubyTimeInput, now = Date.now(), style: Ruby
   const key = locale + ':' + style;
   let formatter = formatters.get(key);
   if (!formatter) {
-    formatters.set(key, (formatter = new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' })));
+    formatters.set(
+      key,
+      (formatter = new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' })),
+    );
   }
   return formatter.format(amount, unit);
 }

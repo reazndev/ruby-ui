@@ -25,7 +25,8 @@ const invalid = {
   'use-lifecycle-interface': '@Component({}) class A { ngOnDestroy() { this.close() } }',
   'use-pipe-transform-interface': '@Pipe({}) class A {}',
   'prefer-inject': '@Injectable() class A { constructor(private dep: Dep) {} }',
-  'prefer-on-push-component-change-detection': '@Component({changeDetection:ChangeDetectionStrategy.Eager}) class A {}',
+  'prefer-on-push-component-change-detection':
+    '@Component({changeDetection:ChangeDetectionStrategy.Eager}) class A {}',
   'prefer-standalone': '@Directive({standalone:false}) class A {}',
   'no-inputs-metadata-property': '@Directive({inputs:["x"]}) class A {}',
   'no-outputs-metadata-property': '@Directive({outputs:["x"]}) class A {}',
@@ -46,11 +47,16 @@ for (const [rule, code] of Object.entries(invalid)) {
 it('checks the actual template and its location', () => {
   const code = '@Component({template:"<p>OK</p>"}) class A {}';
   const checkTemplate = (text, file, start) => [text, file, start];
-  expect(inspect(code, { checkTemplate })).toEqual(['<p>OK</p>', 'fixture.ts', code.indexOf('<p>')]);
+  expect(inspect(code, { checkTemplate })).toEqual([
+    '<p>OK</p>',
+    'fixture.ts',
+    code.indexOf('<p>'),
+  ]);
 });
 
 it('accepts signal components and standalone defaults', () => {
-  expect(inspect(`
+  expect(
+    inspect(`
     @Component({selector:'app-tab'}) class Tab implements OnInit {
       readonly open = input.required<boolean>();
       readonly done = output<void>();
@@ -58,5 +64,6 @@ it('accepts signal components and standalone defaults', () => {
     }
     @Directive({selector:'[appMenu]'}) class Menu {}
     @Pipe({name:'date'}) class DatePipe implements PipeTransform {}
-  `)).toEqual([]);
+  `),
+  ).toEqual([]);
 });

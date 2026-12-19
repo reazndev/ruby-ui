@@ -29,7 +29,8 @@ const first = {
   <button rubyButton>Right</button>
 </ruby-button-group>`,
   'act-button': '<button rubyButton variant="primary">Save</button>',
-  'act-copy-button': '<button rubyCopyButton value="npm install &#64;reazndev/ruby-ui" aria-label="Copy command"></button>',
+  'act-copy-button':
+    '<button rubyCopyButton value="npm install &#64;reazndev/ruby-ui" aria-label="Copy command"></button>',
   'act-fab': '<button rubyFab [icon]="pencil">New post</button>',
   'act-hold-button': '<button rubyHoldButton>Delete project</button>',
   'act-icon-button': '<button rubyIconButton [icon]="rubyCopy" aria-label="Copy"></button>',
@@ -48,13 +49,15 @@ ${menu}`,
 </ruby-thread>`,
   'ai-composer': '<ruby-prompt-composer />',
   'ai-message': '<ruby-message from="assistant">Your export is ready.</ruby-message>',
-  'ai-reasoning': '<ruby-reasoning [running]="false" [seconds]="4">Checked the timetable.</ruby-reasoning>',
+  'ai-reasoning':
+    '<ruby-reasoning [running]="false" [seconds]="4">Checked the timetable.</ruby-reasoning>',
   'ai-streaming': '<ruby-streaming-text text="Your export is ready." />',
   'ai-suggestions': `<ruby-suggestions>
   <button rubySuggestion="Summarize this document">Summarize</button>
   <button rubySuggestion="List the open questions">Open questions</button>
 </ruby-suggestions>`,
-  'blk-cta': '<ruby-cta-band heading="Start building today"><button rubyButton>Get started</button></ruby-cta-band>',
+  'blk-cta':
+    '<ruby-cta-band heading="Start building today"><button rubyButton>Get started</button></ruby-cta-band>',
   'blk-footer': `<ruby-site-footer [columns]="[
   { heading: 'Product', links: [{ label: 'Pricing', href: '/pricing' }] }
 ]" />`,
@@ -94,7 +97,8 @@ ${menu}`,
 </ruby-toggle-group>`,
   colors: '<ruby-badge tone="success">Build passed</ruby-badge>',
   'data-code': `<ruby-code-block lang="ts" code="const count = 3;" />`,
-  'data-diff': '<ruby-diff filename="limit.ts" diff="@@ -1 +1 @@&#10;-const limit = 5;&#10;+const limit = 10;" />',
+  'data-diff':
+    '<ruby-diff filename="limit.ts" diff="@@ -1 +1 @@&#10;-const limit = 5;&#10;+const limit = 10;" />',
   'data-selectable-list': `<ruby-listbox mode="multiple" bare aria-label="Files">
   <div rubyOption value="notes">Notes</div>
   <div rubyOption value="draft">Draft</div>
@@ -147,7 +151,8 @@ ${menu}`,
   'fb-spinner': '<ruby-spinner />',
   'fb-status-dot': '<ruby-status-dot status="success" />',
   'fb-toast': '<button rubyButton (click)="toaster.show({ title: \'Saved\' })">Save</button>',
-  'field-fieldset': '<ruby-fieldset legend="Updates"><ruby-switch>Email</ruby-switch></ruby-fieldset>',
+  'field-fieldset':
+    '<ruby-fieldset legend="Updates"><ruby-switch>Email</ruby-switch></ruby-fieldset>',
   'field-form-field': `<ruby-form-field>
   <label rubyLabel>Email</label>
   <ruby-field><input rubyInput type="email" /></ruby-field>
@@ -164,7 +169,8 @@ ${menu}`,
   <input rubyInput type="search" aria-label="Search" />
   <button rubySearchClear></button>
 </ruby-field>`,
-  'field-textarea': '<ruby-field><textarea rubyTextarea rows="3" aria-label="Notes"></textarea></ruby-field>',
+  'field-textarea':
+    '<ruby-field><textarea rubyTextarea rows="3" aria-label="Notes"></textarea></ruby-field>',
   'field-upload': '<ruby-dropzone />',
   fuse: `<div style="position: relative">
   <ruby-fuse [items]="[prev, next]" seam />
@@ -188,13 +194,15 @@ ${menu}`,
   'fx-view-transitions': '<main rubyRouteTransition><router-outlet /></main>',
   icons: '<ruby-icon [icon]="rubyPlus" />',
   interactions: '<button rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</button>',
-  'lay-aspect-frame': '<ruby-aspect-frame ratio="4/5"><img src="sig/cover-2.jpg" alt="Peak above the clouds" /></ruby-aspect-frame>',
+  'lay-aspect-frame':
+    '<ruby-aspect-frame ratio="4/5"><img src="sig/cover-2.jpg" alt="Peak above the clouds" /></ruby-aspect-frame>',
   'lay-card': `<ruby-card>
   <div rubyCardHeader>Usage</div>
   <span>12,480 of 20,000 credits</span>
 </ruby-card>`,
   'lay-scroll-area': '<ruby-scroll-area>Activity</ruby-scroll-area>',
-  'lay-section': '<ruby-section heading="Billing">Your next invoice is due on May 6.</ruby-section>',
+  'lay-section':
+    '<ruby-section heading="Billing">Your next invoice is due on May 6.</ruby-section>',
   'lay-separator': '<ruby-separator />',
   'lay-stack': `<ruby-stack>
   <ruby-switch>Comments</ruby-switch>
@@ -277,7 +285,8 @@ ${menu}`,
 <ng-template #share>
   <ruby-popover>Anyone with the link can view.</ruby-popover>
 </ng-template>`,
-  'ovl-tooltip': '<button rubyButton rubyTooltip="Save changes" rubyTooltipKbd="mod+s">Save</button>',
+  'ovl-tooltip':
+    '<button rubyButton rubyTooltip="Save changes" rubyTooltipKbd="mod+s">Save</button>',
   'pat-appearance': '<ruby-appearance-settings />',
   'pat-command-menu': `<button rubyButton [rubyCommandTrigger]="menu">Search</button>
 <ruby-command-menu #menu [commands]="[{ id: 'new', label: 'New file' }]" />`,
@@ -287,7 +296,8 @@ ${menu}`,
 </ruby-settings-section>`,
   'pick-calendar': '<ruby-calendar />',
   'pick-color': '<ruby-color-picker />',
-  'pick-autocomplete': '<ruby-autocomplete [options]="cities" [(value)]="city" [icon]="searchIcon" aria-label="Destination city" />',
+  'pick-autocomplete':
+    '<ruby-autocomplete [options]="cities" [(value)]="city" [icon]="searchIcon" aria-label="Destination city" />',
   'pick-combobox': picker('combobox'),
   'pick-date-picker': '<ruby-date-picker aria-label="Due date" />',
   'pick-date-range': '<ruby-date-range-picker aria-label="Travel dates" />',
@@ -296,11 +306,15 @@ ${menu}`,
   'pick-select': picker('select'),
   'pick-time-field': '<ruby-time-field aria-label="Start time" />',
   'pixel-ascii-art': '<ruby-ascii-art label="Drifting noise" />',
-  'pixel-ascii': '<figure rubyAscii><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
-  'pixel-dither': '<figure rubyDither><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
+  'pixel-ascii':
+    '<figure rubyAscii><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
+  'pixel-dither':
+    '<figure rubyDither><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
   'pixel-gradient': '<canvas rubyGradient></canvas>',
-  'pixel-living-ascii': '<figure rubyLivingAscii><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
-  'pixel-shader': '<figure rubyPixelFx><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
+  'pixel-living-ascii':
+    '<figure rubyLivingAscii><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
+  'pixel-shader':
+    '<figure rubyPixelFx><img src="media/wide-1.jpg" alt="Peaks above the fog" /></figure>',
   shape: '<div rubyShape rubyLayer="-1">Project details</div>',
   'show-dock': `<ruby-dock [items]="[{ id: 'home', label: 'Home', icon: rubyHouse }]" />`,
   'show-morph-dialog': '<ruby-morph-dialog src="sig/cover-2.jpg" title="Summit" />',

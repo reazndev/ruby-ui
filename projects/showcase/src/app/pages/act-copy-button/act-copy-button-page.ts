@@ -11,13 +11,28 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   imports: [SC_KIT, RubyCopyButton, RubyShape, RubyLayer, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Copy button" lede="Copies, then morphs to a check. The look follows the content: an icon alone stays a ghost, with text the label swaps too.">
+    <sc-page
+      title="Copy button"
+      lede="Copies, then morphs to a check. The look follows the content: an icon alone stays a ghost, with text the label swaps too."
+    >
       <sc-section title="Icon only and with text">
-        <div class="snippet" rubyShape rubyLayer="-1">
+        <div
+          class="snippet"
+          rubyShape
+          rubyLayer="-1"
+        >
           <code>npm i &#64;reazndev/ruby-ui</code>
-          <button rubyCopyButton value="npm i @reazndev/ruby-ui" aria-label="Copy command"></button>
+          <button
+            rubyCopyButton
+            value="npm i @reazndev/ruby-ui"
+            aria-label="Copy command"
+          ></button>
         </div>
-        <button rubyCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
+        <button
+          rubyCopyButton
+          value="https://ruby.dev/r/8f2a"
+          >Copy link</button
+        >
       </sc-section>
 
       <sc-section title="Sizes">
@@ -26,15 +41,31 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             rubyCopyButton
             size="sm"
             value="sm"
-            aria-label="Copy"></button>
-          <button rubyCopyButton value="md" aria-label="Copy"></button>
+            aria-label="Copy"
+          ></button>
+          <button
+            rubyCopyButton
+            value="md"
+            aria-label="Copy"
+          ></button>
           <button
             rubyCopyButton
             size="lg"
             value="lg"
-            aria-label="Copy"></button>
-          <button rubyCopyButton size="sm" value="sm">Copy</button>
-          <button rubyCopyButton size="lg" value="lg">Copy</button>
+            aria-label="Copy"
+          ></button>
+          <button
+            rubyCopyButton
+            size="sm"
+            value="sm"
+            >Copy</button
+          >
+          <button
+            rubyCopyButton
+            size="lg"
+            value="lg"
+            >Copy</button
+          >
         </ng-container>
       </sc-section>
 
@@ -44,29 +75,53 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             rubyCopyButton
             variant="secondary"
             value="secondary"
-            aria-label="Copy quiet"></button>
-          <button rubyCopyButton variant="secondary" value="token">Copy token</button>
+            aria-label="Copy quiet"
+          ></button>
+          <button
+            rubyCopyButton
+            variant="secondary"
+            value="token"
+            >Copy token</button
+          >
           <button
             rubyCopyButton
             value="off"
             aria-label="Copy"
-            disabled></button>
-          <button rubyCopyButton value="off" disabled>Copy link</button>
+            disabled
+          ></button>
+          <button
+            rubyCopyButton
+            value="off"
+            disabled
+            >Copy link</button
+          >
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Variant <ruby-select
-            [options]="variantOptions"
-            [value]="variant()"
-            (valueChange)="variant.set($event ?? 'secondary')"
-            aria-label="Variant" /></label>
-          <label class="ctrl">Size <ruby-select
-            [options]="sizeOptions"
-            [value]="size()"
-            (valueChange)="size.set($event ?? 'md')"
-            aria-label="Size" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ variant: variant(), size: size(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'secondary')"
+              aria-label="Variant"
+          /></label>
+          <label class="ctrl"
+            >Size
+            <ruby-select
+              [options]="sizeOptions"
+              [value]="size()"
+              (valueChange)="size.set($event ?? 'md')"
+              aria-label="Size"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -75,14 +130,27 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [variant]="variant()"
             [size]="size()"
             [disabled]="disabled()"
-            value="https://ruby.dev/r/8f2a">Copy link</button>
+            value="https://ruby.dev/r/8f2a"
+            >Copy link</button
+          >
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .snippet { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 4px 4px 4px 16px; border-radius: 14px; }
-    code { font: 500 13px var(--font-mono); color: var(--fg-2); white-space: nowrap; }
+    .snippet {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 100%;
+      padding: 4px 4px 4px 16px;
+      border-radius: 14px;
+    }
+    code {
+      font: 500 13px var(--font-mono);
+      color: var(--fg-2);
+      white-space: nowrap;
+    }
   `,
 })
 export class ActCopyButtonPage {

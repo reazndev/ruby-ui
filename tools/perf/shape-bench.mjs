@@ -68,11 +68,14 @@ try {
       const checkKey = (outlines, smooth, offset) => {
         const key = window.after.drawingKey(outlines, smooth, offset);
         const reference = originalKey(outlines, smooth, offset);
-        if (keys.has(key) && keys.get(key) !== reference)
-          {throw Error(`Drawing key collision: ${key}`);}
+        if (keys.has(key) && keys.get(key) !== reference) {
+          throw Error(`Drawing key collision: ${key}`);
+        }
         keys.set(key, reference);
       };
-      for (const g of Object.values(cases).flat()) {checkKey([g], 0.6, 2);}
+      for (const g of Object.values(cases).flat()) {
+        checkKey([g], 0.6, 2);
+      }
       const card = cases.card[0];
       for (const delta of [0, 0.0001]) {
         checkKey([card], 0.6 + delta, 2);
@@ -107,9 +110,13 @@ try {
           const ring = offsetGeometry(g, offset);
           return JSON.stringify([ring, shapePath(g, smooth), shapePath(ring, smooth)]);
         };
-        if (check(window.before) !== check(window.after)) {throw Error(`Offset mismatch at ${i}`);}
+        if (check(window.before) !== check(window.after)) {
+          throw Error(`Offset mismatch at ${i}`);
+        }
         g.radii.fill((i % 37) / 13);
-        if (check(window.before) !== check(window.after)) {throw Error(`Rectangle mismatch at ${i}`);}
+        if (check(window.before) !== check(window.after)) {
+          throw Error(`Rectangle mismatch at ${i}`);
+        }
       }
     }
     checkOffsets();
@@ -133,7 +140,9 @@ try {
             elapsed = performance.now() - start;
           } while (elapsed < 5);
           window.checksum = checksum;
-          if (round >= 3) {samples[index].push((elapsed * 1000) / count);}
+          if (round >= 3) {
+            samples[index].push((elapsed * 1000) / count);
+          }
         }
       }
       results[name] = samples;
@@ -154,8 +163,9 @@ try {
       };
       const draw = [make(window.before), make(window.after)];
       for (const g of inputs) {
-        if (draw[0](g) !== draw[1](g))
-          {throw Error(`Path mismatch for ${name} ${JSON.stringify(g)}`);}
+        if (draw[0](g) !== draw[1](g)) {
+          throw Error(`Path mismatch for ${name} ${JSON.stringify(g)}`);
+        }
       }
       const batch = cached ? Array(32).fill(inputs).flat() : inputs;
       time(name, batch, draw);
@@ -218,7 +228,9 @@ try {
         { w: 120, h: 48, r: 8 },
         { w: 120, h: 36, r: 8 },
       ]) {
-        for (const c of cursors) {c.outline(frame.w, frame.h, frame.r);}
+        for (const c of cursors) {
+          c.outline(frame.w, frame.h, frame.r);
+        }
         if (cursors[0].path.getAttribute('d') !== cursors[1].path.getAttribute('d')) {
           throw Error(`Cursor mismatch ${JSON.stringify(frame)}`);
         }
@@ -226,20 +238,28 @@ try {
       const observer = new MutationObserver(() => {});
       observer.observe(cursors[1].path, { attributes: true, attributeFilter: ['d'] });
       cursors[1].outline(120, 36, 8);
-      if (observer.takeRecords().length) {throw Error('Unchanged cursor rewrote its path');}
+      if (observer.takeRecords().length) {
+        throw Error('Unchanged cursor rewrote its path');
+      }
       observer.disconnect();
       const update = (move) =>
         cursors.map(({ path, outline }) => ({ x, y, w, h, r }) => {
           outline(w, h, r);
-          if (move)
-            {path.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.000)`);}
+          if (move) {
+            path.setAttribute(
+              'transform',
+              `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.000)`,
+            );
+          }
           return 'ok';
         });
       time('cursor-resize', morph, update(true));
       time('cursor-move', frames, update(true));
       time('cursor-outline', frames, update(false));
       for (const { path } of cursors) {
-        if (path.getBBox().width !== 120) {throw Error('Unexpected cursor width');}
+        if (path.getBBox().width !== 120) {
+          throw Error('Unexpected cursor width');
+        }
       }
     }
     measureCursor();
@@ -253,8 +273,9 @@ try {
       (times) => summarize(times.map((paint) => ({ paint }))).median,
     );
     console.log(name, before.toFixed(3), after.toFixed(3), (before / after).toFixed(2) + 'x');
-    if (ready !== undefined)
-      {console.log('  precomputed paths', ready.toFixed(3), (before / ready).toFixed(2) + 'x');}
+    if (ready !== undefined) {
+      console.log('  precomputed paths', ready.toFixed(3), (before / ready).toFixed(2) + 'x');
+    }
   }
 } finally {
   await browser.close();

@@ -4,7 +4,13 @@ import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { RubyImage } from '@reazndev/ruby-ui/media';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { COVERS, type DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/media-shared/media';
+import {
+  COVERS,
+  type DemoPhoto,
+  MEDIA_IMPORTS,
+  MEDIA_STYLES,
+  SCENES,
+} from '@showcase/pages/media-shared/media';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
@@ -14,20 +20,26 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
   imports: [MEDIA_IMPORTS, RubyImage, RubyAutoSkeleton, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Image" lede="G2-clipped photos. A skeleton holds the frame while they load, then the photo settles in.">
+    <sc-page
+      title="Image"
+      lede="G2-clipped photos. A skeleton holds the frame while they load, then the photo settles in."
+    >
       <sc-section title="Loading to loaded">
         <div class="col">
           <ruby-image
             class="demo"
             [src]="shown()"
             [alt]="photo.alt"
-            ratio="3/2" />
+            ratio="3/2"
+          />
           <button
             rubyButton
             variant="ghost"
             size="sm"
             [icon]="replay"
-            (click)="reload()">Reload</button>
+            (click)="reload()"
+            >Reload</button
+          >
         </div>
       </sc-section>
 
@@ -37,27 +49,37 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
             class="tile"
             [src]="photo.src"
             [alt]="photo.alt"
-            ratio="1" />
+            ratio="1"
+          />
           <ruby-image
             class="tile"
             [src]="photo.src"
             [alt]="photo.alt"
-            ratio="4/5" />
+            ratio="4/5"
+          />
           <ruby-image
             class="tile"
             [src]="photo.src"
             [alt]="photo.alt"
-            ratio="3/2" />
+            ratio="3/2"
+          />
         </ng-container>
       </sc-section>
 
       <sc-section title="Grid">
         <ng-container *rubyLazy>
           <div class="col">
-            <div class="grid" [rubySkeleton]="loading()">
+            <div
+              class="grid"
+              [rubySkeleton]="loading()"
+            >
               @for (c of covers(); track $index) {
                 <figure>
-                  <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
+                  <ruby-image
+                    [src]="c.src"
+                    [alt]="c.alt"
+                    ratio="4/5"
+                  />
                   <figcaption class="ruby-truncate">{{ c.alt }}</figcaption>
                 </figure>
               }
@@ -67,19 +89,30 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
               variant="ghost"
               size="sm"
               [icon]="replay"
-              (click)="reloadGrid()">Reload</button>
+              (click)="reloadGrid()"
+              >Reload</button
+            >
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ ratio: ratio(), lazy: lazy() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ ratio: ratio(), lazy: lazy() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="lazy">Lazy</ruby-switch>
-          <label class="ctrl">Ratio <ruby-select
-            [options]="ratioOptions"
-            [value]="ratio()"
-            (valueChange)="ratio.set($event ?? '7/5')"
-            aria-label="Ratio" /></label>
+          <label class="ctrl"
+            >Ratio
+            <ruby-select
+              [options]="ratioOptions"
+              [value]="ratio()"
+              (valueChange)="ratio.set($event ?? '7/5')"
+              aria-label="Ratio"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-image
@@ -87,7 +120,8 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
             src="sig/cover-3.jpg"
             alt="Snow peak at dusk"
             [ratio]="ratio()"
-            [lazy]="lazy()" />
+            [lazy]="lazy()"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -95,11 +129,33 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
   styles: [
     MEDIA_STYLES,
     `
-      .controls { display: flex; flex-wrap: wrap; gap: 8px; }
-      .tile { width: 110px; }
-      .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 360px; --r-card: 14px; }
-      figure { display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
-      figcaption { font-size: 12px; color: var(--fg-2); }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tile {
+        width: 110px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+        max-width: 360px;
+        --r-card: 14px;
+      }
+      figure {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        font-size: 12px;
+        color: var(--fg-2);
+      }
     `,
   ],
 })
@@ -111,7 +167,9 @@ export class MediaImagePage {
   protected readonly lazy = signal(true);
   protected readonly ratioOptions = pickOptions(['7/5', '1', '4/5', '3/2', '16/9']);
   protected readonly loading = signal(true);
-  protected readonly covers = computed(() => (this.loading() ? skeletonSamples(6, SAMPLE) : COVERS));
+  protected readonly covers = computed(() =>
+    this.loading() ? skeletonSamples(6, SAMPLE) : COVERS,
+  );
 
   constructor() {
     this.reloadGrid();

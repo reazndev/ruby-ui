@@ -49,36 +49,67 @@ function sectionId(title: string): string {
 @Component({
   selector: 'sc-page',
   // The title input would otherwise stay as a native title attribute: a tooltip over the whole page.
-  host: { '[attr.title]': 'null', '[style.--toc-space.px]': 'tocSpace()', '[class.expand]': 'expand()' },
+  host: {
+    '[attr.title]': 'null',
+    '[style.--toc-space.px]': 'tocSpace()',
+    '[class.expand]': 'expand()',
+  },
   imports: [ScDocApi, RubyToc, ScPageChanges, RubyLazy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (wide() && tocItems().length >= 2) {
       <div class="margin">
-        <ruby-toc #toc look="progress" [items]="tocItems()" />
+        <ruby-toc
+          #toc
+          look="progress"
+          [items]="tocItems()"
+        />
       </div>
     }
     <header>
       <h1>{{ title() }}</h1>
-      @if (lede()) { <p>{{ lede() }}</p> }
+      @if (lede()) {
+        <p>{{ lede() }}</p>
+      }
     </header>
     <ng-content />
     @let api = doc()?.api;
     @if (api && api.length) {
-      <section class="api" [id]="apiId">
+      <section
+        class="api"
+        [id]="apiId"
+      >
         <h2>{{ apiTitle }}</h2>
-        <sc-doc-api *rubyLazy="0; key: 'api'" [groups]="api" />
+        <sc-doc-api
+          *rubyLazy="0; key: 'api'"
+          [groups]="api"
+        />
       </section>
     }
     @if (content.needsReference() && reference.error()) {
-      <p role="status">The examples are still interactive. <button (click)="reference.reload()">Retry loading code and API</button></p>
+      <p role="status"
+        >The examples are still interactive.
+        <button (click)="reference.reload()">Retry loading code and API</button></p
+      >
     }
     @if (change; as c) {
-      <sc-page-changes *rubyLazy="0; key: 'changes'" [path]="path" [date]="c.date" />
+      <sc-page-changes
+        *rubyLazy="0; key: 'changes'"
+        [path]="path"
+        [date]="c.date"
+      />
     }
   `,
   styles: `
-    :host { position: relative; display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
+    :host {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      min-width: 0;
+      max-width: var(--doc-width);
+      margin-inline: auto;
+    }
     /* Grows the column into the empty space on its left; the right edge and the margin column stay put. */
     :host(.expand) {
       --expand-extra: clamp(0px, (100cqi - var(--doc-width)) / 2 - var(--margin-gap), 360px);
@@ -89,23 +120,60 @@ function sectionId(title: string): string {
      * The margin beside the column. The TOC sticks at --margin-top, where its first label lines up
      * with the title's cap height; playground controls (ScSection .aside) stick --toc-space below it.
      */
-    :host { --margin-top: 22px; }
-    .margin { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: var(--margin-width); }
+    :host {
+      --margin-top: 22px;
+    }
+    .margin {
+      position: absolute;
+      inset-block: 0;
+      left: calc(100% + var(--margin-gap));
+      width: var(--margin-width);
+    }
     ruby-toc {
       position: sticky;
       top: var(--margin-top);
       margin-top: -2px;
     }
-    header { margin-bottom: -16px; }
-    h1, h2, p { margin: 0; }
-    h1 { font-size: clamp(1.875rem, 3vw, 2.375rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
-    h2 { margin-bottom: 24px; font-size: 1.625rem; font-weight: 650; letter-spacing: -0.025em; }
-    p { margin-top: 9px; color: var(--fg-2); font-size: 1rem; line-height: 1.55; max-width: 72ch; }
-    .api { min-width: 0; }
-    :host ::ng-deep > :is(sc-section, sc-versions):first-of-type { --preview-height: 276px; }
+    header {
+      margin-bottom: -16px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(1.875rem, 3vw, 2.375rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    h2 {
+      margin-bottom: 24px;
+      font-size: 1.625rem;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+    }
+    p {
+      margin-top: 9px;
+      color: var(--fg-2);
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 72ch;
+    }
+    .api {
+      min-width: 0;
+    }
+    :host ::ng-deep > :is(sc-section, sc-versions):first-of-type {
+      --preview-height: 276px;
+    }
     @media (max-width: 600px) {
-      :host { gap: 36px; }
-      p { font-size: 0.9375rem; }
+      :host {
+        gap: 36px;
+      }
+      p {
+        font-size: 0.9375rem;
+      }
     }
   `,
 })
@@ -118,14 +186,24 @@ export class ScPage {
   protected readonly content = inject(DocContent);
   readonly reference = this.content.reference;
   // Kept views belong to their own route, not to the URL currently in the address bar.
-  readonly doc = computed(() => this.reference.hasValue() ? this.reference.value()[this.path] : undefined);
+  readonly doc = computed(() =>
+    this.reference.hasValue() ? this.reference.value()[this.path] : undefined,
+  );
 
   protected readonly apiTitle = 'API reference';
   protected readonly apiId = sectionId(this.apiTitle);
-  protected readonly wide = toSignal(inject(BreakpointObserver).observe(WIDE).pipe(map((state) => state.matches)), {
-    initialValue: false,
-  });
-  private readonly sections = contentChildren<ScSection>(forwardRef(() => ScSection), { descendants: true });
+  protected readonly wide = toSignal(
+    inject(BreakpointObserver)
+      .observe(WIDE)
+      .pipe(map((state) => state.matches)),
+    {
+      initialValue: false,
+    },
+  );
+  private readonly sections = contentChildren<ScSection>(
+    forwardRef(() => ScSection),
+    { descendants: true },
+  );
   protected readonly tocItems = computed<RubyTocItem[]>(() => [
     ...this.sections().flatMap((section) => {
       const label = section.title();
@@ -142,14 +220,17 @@ export class ScPage {
   constructor() {
     effect((onCleanup) => {
       const toc = this.toc()?.nativeElement;
-      if (!toc) {this.tocSpace.set(0); return;}
-      const observer = new ResizeObserver(([entry]) => this.tocSpace.set(entry.borderBoxSize[0].blockSize + TOC_GAP));
+      if (!toc) {
+        this.tocSpace.set(0);
+        return;
+      }
+      const observer = new ResizeObserver(([entry]) =>
+        this.tocSpace.set(entry.borderBoxSize[0].blockSize + TOC_GAP),
+      );
       observer.observe(toc);
       onCleanup(() => observer.disconnect());
     });
   }
-
-
 }
 
 /**
@@ -165,22 +246,54 @@ export class ScPage {
     @if (title()) {
       <header>
         <h2>{{ title() }}</h2>
-        @if (description()) { <p>{{ description() }}</p> }
+        @if (description()) {
+          <p>{{ description() }}</p>
+        }
       </header>
     }
-    <ng-template #controls><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" /></ng-template>
-    @if (!values()) { <ng-container [ngTemplateOutlet]="controls" /> }
-    <div class="layout" [class.playground]="values()">
-      <sc-doc-example *rubyLazy="frameHeight; key: 'frame ' + (id() ?? '')" [source]="source()" [changed]="changed()" (resetRequested)="resetRequested.emit()">
+    <ng-template #controls
+      ><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls"
+    /></ng-template>
+    @if (!values()) {
+      <ng-container [ngTemplateOutlet]="controls" />
+    }
+    <div
+      class="layout"
+      [class.playground]="values()"
+    >
+      <sc-doc-example
+        *rubyLazy="frameHeight; key: 'frame ' + (id() ?? '')"
+        [source]="source()"
+        [changed]="changed()"
+        (resetRequested)="resetRequested.emit()"
+      >
         <div class="body"><ng-content /></div>
       </sc-doc-example>
-      @if (values()) { <div class="aside"><ng-container [ngTemplateOutlet]="controls" /></div> }
+      @if (values()) {
+        <div class="aside"><ng-container [ngTemplateOutlet]="controls" /></div>
+      }
     </div>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
-    h2 { margin: 0; font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
-    p { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--fg-2); }
+    :host {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 16px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 6px 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--fg-2);
+    }
     :host ::ng-deep > :is(.controls, .sig-controls, .tweak-controls, .ai-controls) {
       display: flex;
       flex-wrap: wrap;
@@ -189,17 +302,48 @@ export class ScPage {
       min-width: 0;
       margin: 0;
     }
-    .body { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
-    .body ::ng-deep > ruby-accordion { width: min(100%, 480px); }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .aside { order: -1; }
-    .aside ::ng-deep > .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .body {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .body ::ng-deep > ruby-accordion {
+      width: min(100%, 480px);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .aside {
+      order: -1;
+    }
+    .aside ::ng-deep > .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+    }
     /* A labelled control: <label class="ctrl">Size <ruby-select … /></label>. */
-    .aside ::ng-deep > .controls > .ctrl { display: inline-flex; align-items: center; gap: 10px; }
+    .aside ::ng-deep > .controls > .ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
     /* Wide windows have room for the controls in the margin beside the column. */
     @media ${WIDE} {
-      .layout { position: relative; }
-      .aside { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: 180px; }
+      .layout {
+        position: relative;
+      }
+      .aside {
+        position: absolute;
+        inset-block: 0;
+        left: calc(100% + var(--margin-gap));
+        width: 180px;
+      }
       .aside ::ng-deep > .controls {
         position: sticky;
         top: calc(var(--margin-top) + var(--toc-space, 0px));
@@ -219,9 +363,17 @@ export class ScPage {
           animation-range: exit 0px exit 32px;
         }
       }
-      .aside ::ng-deep > .controls > :is(ruby-switch, .ctrl) { display: flex; justify-content: space-between; }
+      .aside ::ng-deep > .controls > :is(ruby-switch, .ctrl) {
+        display: flex;
+        justify-content: space-between;
+      }
     }
-    @keyframes sc-controls-leave { to { opacity: 0; visibility: hidden; } }
+    @keyframes sc-controls-leave {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
   `,
 })
 export class ScSection {
@@ -239,18 +391,30 @@ export class ScSection {
   private defaults?: PlaygroundValues;
   protected readonly frameHeight = FRAME_HEIGHT;
 
-  private readonly requiredNames = computed(() =>
-    new Set(this.page?.doc()?.api?.flatMap((group) => group.members).filter((m) => m.required === true).map((m) => m.name)),
+  private readonly requiredNames = computed(
+    () =>
+      new Set(
+        this.page
+          ?.doc()
+          ?.api?.flatMap((group) => group.members)
+          .filter((m) => m.required === true)
+          .map((m) => m.name),
+      ),
   );
 
   protected readonly source = computed(() => {
     const examples = this.page?.doc()?.examples;
     const example = examples?.[this.title() ?? ''] ?? examples?.['*'];
     const values = this.values();
-    if (!values || example?.playground === undefined || example.playground === '') {return example;}
+    if (!values || example?.playground === undefined || example.playground === '') {
+      return example;
+    }
     this.defaults ??= values;
     const required = this.requiredNames();
-    return { html: playgroundCode(example.playground, values, this.defaults, required), ts: example.ts };
+    return {
+      html: playgroundCode(example.playground, values, this.defaults, required),
+      ts: example.ts,
+    };
   });
 }
 
@@ -260,19 +424,34 @@ export class ScSection {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.id]': 'id()', '[attr.title]': 'null' },
   template: `
-    <ng-template #grid><div class="grid"><ng-content /></div></ng-template>
+    <ng-template #grid
+      ><div class="grid"><ng-content /></div
+    ></ng-template>
     @if (nested) {
       <ng-container [ngTemplateOutlet]="grid" />
     } @else {
-      <sc-doc-example *rubyLazy="frameHeight; key: 'versions ' + (id() ?? '')" [source]="page?.doc()?.examples?.['@versions']">
+      <sc-doc-example
+        *rubyLazy="frameHeight; key: 'versions ' + (id() ?? '')"
+        [source]="page?.doc()?.examples?.['@versions']"
+      >
         <ng-container [ngTemplateOutlet]="grid" />
       </sc-doc-example>
     }
   `,
   styles: `
-    :host { display: block; width: 100%; min-width: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; }
-    :host(:is(.stack, .wide, .one)) .grid { grid-template-columns: minmax(0, 1fr); }
+    :host {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 22px;
+    }
+    :host(:is(.stack, .wide, .one)) .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   `,
 })
 export class ScVersions {
@@ -286,15 +465,45 @@ export class ScVersions {
   selector: 'sc-version',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="label"><b>{{ name() }}</b> {{ label() }}</div>
+    <div class="label"
+      ><b>{{ name() }}</b> {{ label() }}</div
+    >
     <div class="stage"><ng-content /></div>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-    .label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 0.8125rem; color: var(--fg-3); }
-    .label b { color: var(--fg); font-weight: 600; }
-    .stage:has(> app-auth-form) { align-items: flex-start; align-content: flex-start; }
-    .stage { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-width: 0; padding: var(--stage-pad, 0); }
+    :host {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      color: var(--fg-3);
+    }
+    .label b {
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .stage:has(> app-auth-form) {
+      align-items: flex-start;
+      align-content: flex-start;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-width: 0;
+      padding: var(--stage-pad, 0);
+    }
   `,
 })
 export class ScVersion {

@@ -15,7 +15,13 @@ interface Endpoint {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1>Endpoints</h1>
-    <ruby-table [data]="rows" [columns]="columns" selectable [(selection)]="selection" [(sort)]="sort" />
+    <ruby-table
+      [data]="rows"
+      [columns]="columns"
+      selectable
+      [(selection)]="selection"
+      [(sort)]="sort"
+    />
     <p>{{ selection().length }} of {{ rows.length }} endpoints selected</p>
   `,
 })
