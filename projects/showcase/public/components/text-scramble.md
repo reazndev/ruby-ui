@@ -113,6 +113,11 @@ export class Example {
   rubyButton
   variant="secondary"
   [icon]="rubyRotateCcw"
-  (click)="next()">Next</button>
-<ruby-text-scramble class="line" [text]="line()" />
+  (click)="next()"
+  >Next</button
+>
+<ruby-text-scramble
+  class="line"
+  [text]="line()"
+/>
 ```

@@ -19,7 +19,17 @@
   "publishConfig": {
     "access": "public"
   },
+  "peerDependenciesMeta": {
+    "@angular-devkit/schematics": {
+      "optional": true
+    },
+    "@schematics/angular": {
+      "optional": true
+    }
+  },
   "peerDependencies": {
+    "@angular-devkit/schematics": "^22.0.0",
+    "@schematics/angular": "^22.0.0",
     "@angular/cdk": "^22.0.0",
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",

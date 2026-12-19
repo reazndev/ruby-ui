@@ -344,10 +344,16 @@ export class Example {
 ```
 
 ```html
-<button rubyButton [icon]="search" [rubyCommandTrigger]="menu">Search<ruby-kbd keys="mod+k" /></button>
+<button
+  rubyButton
+  [icon]="search"
+  [rubyCommandTrigger]="menu"
+  >Search<ruby-kbd keys="mod+k"
+/></button>
 <ruby-command-menu
   #menu
   [commands]="commands"
   shortcut="mod+k"
-  storageKey="sc-cmd" />
+  storageKey="sc-cmd"
+/>
 ```

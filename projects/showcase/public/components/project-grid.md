@@ -185,5 +185,9 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-project-grid class="wide" heading="Selected work" [projects]="projects" />
+<ruby-project-grid
+  class="wide"
+  heading="Selected work"
+  [projects]="projects"
+/>
 ```

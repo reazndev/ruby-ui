@@ -200,5 +200,8 @@ export class Example {
 ```
 
 ```html
-<ruby-breadcrumbs [items]="trail.crumbs()" (navigate)="trail.go($event)" />
+<ruby-breadcrumbs
+  [items]="trail.crumbs()"
+  (navigate)="trail.go($event)"
+/>
 ```

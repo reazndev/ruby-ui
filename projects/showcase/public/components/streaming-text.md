@@ -215,11 +215,18 @@ export class Example {
 
 ```html
 <div class="lane grows">
-  <ruby-streaming-text [text]="text()" [streaming]="streaming()" />
-  <div><button
-    rubyButton
-    variant="primary"
-    [icon]="replay"
-    (click)="play()">Replay</button></div>
+  <ruby-streaming-text
+    [text]="text()"
+    [streaming]="streaming()"
+  />
+  <div
+    ><button
+      rubyButton
+      variant="primary"
+      [icon]="replay"
+      (click)="play()"
+      >Replay</button
+    ></div
+  >
 </div>
 ```

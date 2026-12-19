@@ -531,8 +531,8 @@ export class RubyShape implements RubyDrawable {
       return rectShape;
     }
     const named = Object.hasOwn(this.kinds, kind) ? this.kinds[kind] : undefined;
-    // oxlint-disable-next-line no-console -- Warn library consumers about invalid configuration only in Angular development mode.
     if (!named && isDevMode()) {
+      // oxlint-disable-next-line no-console -- Warn library consumers about invalid configuration only in Angular development mode.
       console.warn(
         `rubyShape: unknown kind "${kind}", drawing rect. Register it with provideShapeKinds().`,
       );

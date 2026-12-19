@@ -166,6 +166,7 @@ export class Example {
     [labels]="labels"
     [series]="series"
     [format]="compact"
-    aria-label="Tokens per day by model" />
+    aria-label="Tokens per day by model"
+  />
 </ruby-card>
 ```

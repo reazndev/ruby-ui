@@ -186,5 +186,6 @@ export class Example {
   lede="Change or cancel any time."
   [tiers]="tiers"
   [(period)]="shown"
-  yearlyNote="−20%" />
+  yearlyNote="−20%"
+/>
 ```

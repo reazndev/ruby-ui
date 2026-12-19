@@ -179,12 +179,14 @@ export class Example {
   [options]="labels"
   [(value)]="chips"
   placeholder="Labels"
-  aria-label="Labels" />
+  aria-label="Labels"
+/>
 
 <ruby-multi-select
   look="count"
   [options]="labels"
   [(value)]="count"
   placeholder="Labels"
-  aria-label="Labels" />
+  aria-label="Labels"
+/>
 ```

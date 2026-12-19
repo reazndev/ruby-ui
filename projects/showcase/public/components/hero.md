@@ -172,9 +172,15 @@ export class Example {}
     pattern="noise"
     cell="12"
     [color]="mist"
-    label="Drifting noise" />
+    label="Drifting noise"
+  />
   <p rubyHeroEyebrow>Ruby UI</p>
-  <h1 rubyHeroTitle>Interfaces that feel <ruby-text-loop class="word" [words]="words" /></h1>
+  <h1 rubyHeroTitle
+    >Interfaces that feel
+    <ruby-text-loop
+      class="word"
+      [words]="words"
+  /></h1>
   <p rubyHeroLede>Angular components with G2 corners, soft depth and one global speed.</p>
   <div rubyHeroActions>
     <a
@@ -182,12 +188,16 @@ export class Example {}
       variant="primary"
       size="lg"
       href="#"
-      [iconEnd]="arrow">Get started</a>
+      [iconEnd]="arrow"
+      >Get started</a
+    >
     <a
       rubyButton
       variant="ghost"
       size="lg"
-      href="#">Read the docs</a>
+      href="#"
+      >Read the docs</a
+    >
   </div>
 </ruby-hero>
 ```

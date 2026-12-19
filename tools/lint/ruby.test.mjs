@@ -5,6 +5,7 @@ import { expect, it } from 'bun:test';
 
 import { checkMarkup, checkTypescript } from './angular.mjs';
 import { formatAttributes } from './attributes.mjs';
+import { showcaseRoutes } from '../api-docs/guides.cjs';
 import { fixExamples, lintFiles } from '../api-docs/lint-examples.mjs';
 
 function fixture(text, check) {
@@ -18,13 +19,13 @@ function fixture(text, check) {
   }
 }
 
-it('wraps four attributes and counts a two-way binding once', () => {
-  const tag = '<app-tab a b [(value)]="text" c />';
+it('wraps at two attributes and counts a two-way binding once', () => {
+  const tag = '<app-tab a [(value)]="text" />';
   expect(checkMarkup(tag, 'fixture.html').join('')).toContain('attributes-per-line');
-  expect(formatAttributes(tag)).toBe('<app-tab\n  a\n  b\n  [(value)]="text"\n  c />');
-  expect(formatAttributes('<app-tab\n  a\n  b\n  [(value)]="text" />')).toBe(
-    '<app-tab a b [(value)]="text" />',
-  );
+  expect(formatAttributes(tag)).toBe('<app-tab\n  a\n  [(value)]="text" />');
+  const single = '<app-tab [(value)]="text" />';
+  expect(formatAttributes(single)).toBe(single);
+  expect(checkMarkup('<app-tab\n    a\n    b\n  />', 'fixture.html')).toEqual([]);
 });
 
 it('preserves the accessible control exceptions', () => {
@@ -105,4 +106,8 @@ it('keeps strict checks on literal precision, expressions, declarations and whit
       );
     },
   );
+});
+
+it('finds showcase routes when the formatter wraps their imports', () => {
+  expect(showcaseRoutes().get('act-button-group')).toBe('button-group');
 });

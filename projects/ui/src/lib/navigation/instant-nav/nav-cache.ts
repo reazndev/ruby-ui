@@ -38,8 +38,8 @@ export class RubyNavCache {
     const now = Date.now();
     this.prune(now);
     const hit = this.entries.get(key);
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- A cache key fixes the promise type across loaders. Returning the original promise preserves its identity.
     if (hit) {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- A cache key fixes the promise type across loaders. Returning the original promise preserves its identity.
       return hit.value as Promise<T>;
     }
     if (this.entries.size >= 200) {

@@ -207,7 +207,11 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-select [options]="statuses" [(value)]="status" aria-label="Status" />
+  <ruby-select
+    [options]="statuses"
+    [(value)]="status"
+    aria-label="Status"
+  />
   <p class="note">{{ status() }}</p>
 </div>
 ```

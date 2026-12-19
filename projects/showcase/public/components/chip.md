@@ -171,7 +171,8 @@ export class Example {
           [tone]="t.tone"
           removable
           [removeLabel]="'Remove ' + t.label"
-          (removed)="drop(v.name, t.label)">
+          (removed)="drop(v.name, t.label)"
+        >
           {{ t.label }}
         </ruby-chip>
       } @empty {

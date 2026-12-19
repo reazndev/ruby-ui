@@ -3,7 +3,7 @@ import { type RubyToolStatus } from '@reazndev/ruby-ui/ai';
 
 import { DEMO_ANSWER, DEMO_THOUGHTS, type FakeStream, fakeStream, wait } from './ai';
 
-export interface DemoTool {
+interface DemoTool {
   readonly label: string;
   readonly meta: string;
   readonly status: RubyToolStatus;

@@ -204,10 +204,20 @@ export class Example {
 ```html
 @for (o of looks; track o.look; let v = $index) {
 
-    <ruby-list class="demo" [look]="o.look">
+    <ruby-list
+      class="demo"
+      [look]="o.look"
+    >
       @for (n of nav; track n.title; let i = $index) {
-        <button rubyListItem [selected]="selected()[v] === i" (click)="select(v, i)">
-          <ruby-icon rubyLead [icon]="n.icon" />{{ n.title }}<span rubyMeta>{{ n.count }}</span>
+        <button
+          rubyListItem
+          [selected]="selected()[v] === i"
+          (click)="select(v, i)"
+        >
+          <ruby-icon
+            rubyLead
+            [icon]="n.icon"
+          />{{ n.title }}<span rubyMeta>{{ n.count }}</span>
         </button>
       }
     </ruby-list>

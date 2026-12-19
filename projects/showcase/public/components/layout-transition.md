@@ -139,7 +139,9 @@ export class Example {
       rubyButton
       variant="secondary"
       [icon]="rubyShuffle"
-      (click)="shuffle()">Shuffle</button>
+      (click)="shuffle()"
+      >Shuffle</button
+    >
   </div>
   <div class="chips">
     @for (chip of chips(); track chip) {
@@ -147,7 +149,9 @@ export class Example {
         class="chip"
         rubyShape
         rubyLayer="-1"
-        rubyLayout>{{ chip }}</span>
+        rubyLayout
+        >{{ chip }}</span
+      >
     }
   </div>
 </div>

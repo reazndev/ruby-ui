@@ -3,11 +3,11 @@ import { easeIo, easeOut, type Easing } from '../foundations/motion/easing';
 import { isNonZero, nonZeroOr } from '../foundations/numeric';
 
 /** The drawn part of a stroke, as fractions of its length: [start, end]. */
-export type Trim = readonly [number, number];
+type Trim = readonly [number, number];
 const WHOLE: Trim = [0, 1];
 
 /** One drawn stroke: RUBY_ICON_POINTS points as a flat [x, y, …] list, its opacity and drawn part. */
-export interface Stroke {
+interface Stroke {
   readonly pts: Float64Array;
   readonly alpha: number;
   readonly trim: Trim;

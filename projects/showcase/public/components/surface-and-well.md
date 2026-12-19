@@ -146,7 +146,10 @@ export class Example {
 
 ```html
 @for (l of layers; track l.n) {
-  <div class="tile" [rubySurface]="l.n">
+  <div
+    class="tile"
+    [rubySurface]="l.n"
+  >
     <b>{{ l.n > 0 ? '+' + l.n : l.n }}</b>
     <span class="s">{{ l.name }}</span>
   </div>

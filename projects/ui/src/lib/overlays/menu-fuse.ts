@@ -35,11 +35,7 @@ const lineOf = (lines: readonly number[], v: number) =>
  * The boxes are cut into a grid along all their edges; the outline is the walk along the grid
  * edges that have a filled cell on one side and an empty one on the other.
  */
-export function unionOutline(
-  boxes: readonly Rect[],
-  radius: number,
-  join: number,
-): ShapeGeometry[] {
+function unionOutline(boxes: readonly Rect[], radius: number, join: number): ShapeGeometry[] {
   const xs = gridLines(boxes.flatMap((b) => [b.x0, b.x1]));
   const ys = gridLines(boxes.flatMap((b) => [b.y0, b.y1]));
   const cells = boxes.map((b) => ({

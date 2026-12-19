@@ -44,7 +44,7 @@ export type RubySegmentsLook = 'tint' | 'thumb';
  * What a key press does to a segment. `advance` moves focus to the next segment. `dir` is the
  * way the value went (1 up, -1 down), even when it wrapped; 0 for typed digits, which jump.
  */
-export interface SegmentStep {
+interface SegmentStep {
   value: number | null;
   buffer: string;
   advance: boolean;

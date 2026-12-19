@@ -501,9 +501,8 @@ export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): Envi
     { provide: PreloadingStrategy, useExisting: RubyInstantNavPreloading },
     provideAppInitializer(() => {
       if (!(inject(PreloadingStrategy) instanceof RubyInstantNavPreloading)) {
-        if (isDevMode())
-        // oxlint-disable-next-line no-console -- Development builds warn when another router provider disables the feature.
-        {
+        if (isDevMode()) {
+          // oxlint-disable-next-line no-console -- Development builds warn when another router provider disables the feature.
           console.warn(
             '[ruby-ui] provideRubyInstantNav: another PreloadingStrategy wins (withPreloading?). Instant navigation is off.',
           );

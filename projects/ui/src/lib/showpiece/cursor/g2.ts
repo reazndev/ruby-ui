@@ -7,7 +7,7 @@ const SMOOTH = 0.6;
  * A G2 rounded rectangle centred on (cx, cy), from the shape engine's geometry. A radius of half
  * the shorter side comes out as a true circle or pill.
  */
-export function g2Rect(width: number, height: number, radius: number, cx = 0, cy = 0): string {
+function g2Rect(width: number, height: number, radius: number, cx = 0, cy = 0): string {
   const w = Math.max(0.5, width) / 2;
   const h = Math.max(0.5, height) / 2;
   const r = Math.min(radius, w, h);

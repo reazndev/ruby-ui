@@ -38,3 +38,14 @@ test('ng add preserves existing CSS and config on repeated runs', async () => {
     assert.ok(deps[dep]);
   }
 });
+
+test('ng add declares its CLI peers without requiring them in browser apps', () => {
+  const collection = path.resolve(
+    process.env.RUBY_SCHEMATICS ?? 'projects/ui/schematics/collection.json',
+  );
+  const pkg = require(path.resolve(path.dirname(collection), '../package.json'));
+  for (const name of ['@angular-devkit/schematics', '@schematics/angular']) {
+    assert.ok(pkg.peerDependencies[name], name);
+    assert.equal(pkg.peerDependenciesMeta[name].optional, true);
+  }
+});

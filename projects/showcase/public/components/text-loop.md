@@ -105,5 +105,10 @@ export class Example {
 ```
 
 ```html
-<p class="line">Feels <ruby-text-loop class="word" [words]="words" /></p>
+<p class="line"
+  >Feels
+  <ruby-text-loop
+    class="word"
+    [words]="words"
+/></p>
 ```

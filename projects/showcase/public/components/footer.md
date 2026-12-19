@@ -148,7 +148,15 @@ export class Example {
 ```
 
 ```html
-<ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs">
-  <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+<ruby-site-footer
+  class="wide"
+  [columns]="columns"
+  note="© 2026 Ruby Labs"
+>
+  <span
+    rubyFooterBrand
+    class="brand"
+    ><i></i>Ruby</span
+  >
 </ruby-site-footer>
 ```

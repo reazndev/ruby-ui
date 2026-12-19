@@ -2,14 +2,14 @@ import { type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 
 /** Demo data for the view transition pages: one small workspace, used by every demo. */
 
-export type Tone = 'neutral' | 'success' | 'warning' | 'info' | 'danger';
+type Tone = 'neutral' | 'success' | 'warning' | 'info' | 'danger';
 
 const person = (name: string, status?: RubyAvatarPerson['status']): RubyAvatarPerson => ({
   name,
   status,
 });
 
-export const PEOPLE = {
+const PEOPLE = {
   tess: person('Tess Ruby', 'online'),
   noah: person('Noah Kim', 'online'),
   ivy: person('Ivy Park', 'away'),

@@ -245,7 +245,8 @@ export class Example {}
   [variant]="variant()"
   [multiple]="multiple()"
   [disabled]="disabled()"
-  (selected)="add($event)" />
+  (selected)="add($event)"
+/>
 <ruby-file-list>
   @for (f of files(); track f.id) {
     <ruby-file-item
@@ -253,7 +254,8 @@ export class Example {}
       [size]="f.size"
       [progress]="f.progress"
       [error]="f.error"
-      (remove)="remove(f.id)" />
+      (remove)="remove(f.id)"
+    />
   }
 </ruby-file-list>
 ```

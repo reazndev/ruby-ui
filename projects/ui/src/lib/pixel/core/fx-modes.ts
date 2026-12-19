@@ -34,7 +34,7 @@ export interface PixelFxLook {
   readonly animated?: boolean;
 }
 
-export const FX_PRELUDE = `#version 300 es
+const FX_PRELUDE = `#version 300 es
 precision highp float;
 uniform sampler2D uTex;
 uniform sampler2D uMask;
@@ -108,7 +108,7 @@ float amount(vec2 p) {
 float vignette(vec2 p, float k) { vec2 c = p / uRes - 0.5; return 1.0 - k * dot(c, c); }
 `;
 
-export const FX_MAIN = `
+const FX_MAIN = `
 void main() {
   vec2 p = vec2(vUv.x, 1.0 - vUv.y) * uRes;
   outColor = vec4(clamp(effect(p, amount(p), tex(p, 1.0)), 0.0, 1.0), 1.0);

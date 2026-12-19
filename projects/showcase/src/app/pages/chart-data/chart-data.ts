@@ -18,13 +18,6 @@ function daily(n: number, base: number, trend: number, seed: number): number[] {
   });
 }
 
-export type ChartRange = '7d' | '30d' | '90d';
-export const CHART_RANGES: ReadonlyArray<{ id: ChartRange; label: string; days: number }> = [
-  { id: '7d', label: '7 days', days: 7 },
-  { id: '30d', label: '30 days', days: 30 },
-  { id: '90d', label: '90 days', days: 90 },
-];
-
 const END = new Date(2026, 10, 19);
 export function dayLabels(n: number): Date[] {
   return Array.from(

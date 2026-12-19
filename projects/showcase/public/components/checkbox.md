@@ -142,6 +142,10 @@ export class Example {
   <ruby-checkbox [checked]="true">Push</ruby-checkbox>
   <ruby-checkbox [indeterminate]="true">Some</ruby-checkbox>
   <ruby-checkbox disabled>Off and locked</ruby-checkbox>
-  <ruby-checkbox [checked]="true" disabled>On and locked</ruby-checkbox>
+  <ruby-checkbox
+    [checked]="true"
+    disabled
+    >On and locked</ruby-checkbox
+  >
 </div>
 ```

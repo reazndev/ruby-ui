@@ -256,18 +256,31 @@ export class Example {
 
 ```html
 <div class="lane">
-  <ruby-reasoning [running]="thinking()" [open]="true">
-    <ruby-streaming-text [text]="thoughts()" [streaming]="thinking()" />
+  <ruby-reasoning
+    [running]="thinking()"
+    [open]="true"
+  >
+    <ruby-streaming-text
+      [text]="thoughts()"
+      [streaming]="thinking()"
+    />
   </ruby-reasoning>
 </div>
 <div class="lane">
-  <ruby-reasoning [running]="false" [seconds]="4">
+  <ruby-reasoning
+    [running]="false"
+    [seconds]="4"
+  >
     <ruby-streaming-text [text]="allThoughts" />
   </ruby-reasoning>
 </div>
-<div><button
-  rubyButton
-  variant="primary"
-  [icon]="replay"
-  (click)="play()">Replay</button></div>
+<div
+  ><button
+    rubyButton
+    variant="primary"
+    [icon]="replay"
+    (click)="play()"
+    >Replay</button
+  ></div
+>
 ```

@@ -163,5 +163,9 @@ export class Example {
 ```
 
 ```html
-<ruby-code-block class="demo" filename="approach.ts" [code]="ts" />
+<ruby-code-block
+  class="demo"
+  filename="approach.ts"
+  [code]="ts"
+/>
 ```

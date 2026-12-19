@@ -168,9 +168,16 @@ export class Example {
 ```html
 @for (v of versions; track v.name) {
 
-    <ruby-timeline class="demo" [look]="v.look">
+    <ruby-timeline
+      class="demo"
+      [look]="v.look"
+    >
       @for (e of events; track e.text) {
-        <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+        <ruby-timeline-item
+          [time]="e.at"
+          [icon]="e.icon"
+          >{{ e.text }}</ruby-timeline-item
+        >
       }
     </ruby-timeline>
 

@@ -210,7 +210,8 @@ export class Example {
     [options]="people"
     [(value)]="owner"
     placeholder="Assign to"
-    aria-label="Owner" />
+    aria-label="Owner"
+  />
   <p class="note">{{ owner() ?? '—' }}</p>
 </div>
 ```

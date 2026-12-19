@@ -197,7 +197,8 @@ export class Example {
     class="wide"
     [options]="statuses"
     [(value)]="status"
-    aria-label="Status" />
+    aria-label="Status"
+  />
   <p class="note">{{ status() }}</p>
 </div>
 
@@ -207,7 +208,8 @@ export class Example {
     look="pill"
     [options]="statuses"
     [(value)]="status2"
-    aria-label="Status" />
+    aria-label="Status"
+  />
   <p class="note">{{ status2() }}</p>
 </div>
 ```

@@ -72,7 +72,7 @@ const SCREEN_STYLES = `
     }
   `,
 })
-export class VtHead {
+class VtHead {
   readonly title = input.required<string>();
   readonly text = input.required<string>();
 }

@@ -154,5 +154,9 @@ export class Example {
 ```
 
 ```html
-<ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+<ruby-dock
+  [items]="apps()"
+  aria-label="Apps"
+  (activate)="launch($event)"
+/>
 ```

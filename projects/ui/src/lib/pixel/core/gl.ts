@@ -3,7 +3,7 @@
  */
 
 /** A triangle that covers the viewport, from gl_VertexID alone (no buffers). `vUv` runs 0..1 upwards. */
-export const FULLSCREEN_VERT = `#version 300 es
+const FULLSCREEN_VERT = `#version 300 es
 out vec2 vUv;
 void main() {
   vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);

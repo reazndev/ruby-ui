@@ -202,15 +202,32 @@ export class Example {
 ```
 
 ```html
-<ruby-sortable-list class="demo" [(items)]="a" [label]="title">
-  <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+<ruby-sortable-list
+  class="demo"
+  [(items)]="a"
+  [label]="title"
+>
+  <ng-template
+    rubySortableItem
+    let-t
+    ><span class="row"
+      >{{ t.title }}<span class="due">{{ t.due }}</span></span
+    ></ng-template
+  >
 </ruby-sortable-list>
 
 <ruby-sortable-list
   class="demo"
   look="rows"
   [(items)]="b"
-  [label]="title">
-  <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+  [label]="title"
+>
+  <ng-template
+    rubySortableItem
+    let-t
+    ><span class="row"
+      >{{ t.title }}<span class="due">{{ t.due }}</span></span
+    ></ng-template
+  >
 </ruby-sortable-list>
 ```

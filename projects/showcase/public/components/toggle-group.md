@@ -170,9 +170,16 @@ export class Example {
 ```
 
 ```html
-<ruby-toggle-group [value]="['bold', 'italic']" aria-label="Format">
+<ruby-toggle-group
+  [value]="['bold', 'italic']"
+  aria-label="Format"
+>
   @for (m of marks; track m.value) {
-    <button [rubyToggle]="m.value" [attr.aria-label]="m.label"><ruby-icon [icon]="m.icon" /></button>
+    <button
+      [rubyToggle]="m.value"
+      [attr.aria-label]="m.label"
+      ><ruby-icon [icon]="m.icon"
+    /></button>
   }
 </ruby-toggle-group>
 ```

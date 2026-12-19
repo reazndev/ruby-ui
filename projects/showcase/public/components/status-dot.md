@@ -128,7 +128,12 @@ export class Example {
 ```html
 <ul>
   @for (s of states; track s.text) {
-    <li><ruby-status-dot [status]="s.status" [pulse]="!!s.pulse" />{{ s.text }}</li>
+    <li
+      ><ruby-status-dot
+        [status]="s.status"
+        [pulse]="!!s.pulse"
+      />{{ s.text }}</li
+    >
   }
 </ul>
 ```

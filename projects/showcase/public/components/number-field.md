@@ -186,7 +186,11 @@ export class Example {
 ```html
 <ruby-form-field class="col narrow">
   <label rubyLabel>Quantity</label>
-  <ruby-number-field [(value)]="qty" [min]="0" [max]="99" />
+  <ruby-number-field
+    [(value)]="qty"
+    [min]="0"
+    [max]="99"
+  />
 </ruby-form-field>
 
 <ruby-form-field class="col">
@@ -195,7 +199,8 @@ export class Example {
     buttons="start"
     [(value)]="seats"
     [min]="1"
-    [max]="250">
+    [max]="250"
+  >
     <ruby-icon [icon]="rubyUsers" />
   </ruby-number-field>
 </ruby-form-field>

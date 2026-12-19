@@ -197,18 +197,27 @@ export class Example {
 ```
 
 ```html
-<div class="tray" rubyShape rubyLayer="-1">
+<div
+  class="tray"
+  rubyShape
+  rubyLayer="-1"
+>
   @for (t of mail; track t.label) {
     <button
       rubyIconButton
       [icon]="t.icon"
       [aria-label]="t.label"
       [rubyTooltip]="t.label"
-      [rubyTooltipKbd]="t.kbd"></button>
+      [rubyTooltipKbd]="t.kbd"
+    ></button>
   }
 </div>
 
-<div class="tray" rubyShape rubyLayer="-1">
+<div
+  class="tray"
+  rubyShape
+  rubyLayer="-1"
+>
   @for (t of rich; track t.label) {
     <button
       rubyIconButton

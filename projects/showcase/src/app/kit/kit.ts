@@ -454,6 +454,7 @@ export class ScSection {
     }
   `,
 })
+/** @public Angular imports this component by name from SC_KIT (NG3004). */
 export class ScVersions {
   readonly id = input<string>();
   protected readonly nested = inject(ScSection, { optional: true });
@@ -506,6 +507,7 @@ export class ScVersions {
     }
   `,
 })
+/** @public Angular imports this component by name from SC_KIT (NG3004). */
 export class ScVersion {
   readonly name = input.required<string>();
   readonly label = input.required<string>();

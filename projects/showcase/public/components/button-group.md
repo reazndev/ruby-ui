@@ -162,12 +162,35 @@ export class Example {
 
 ```html
 <ruby-button-group aria-label="Align">
-  <button rubyButton [icon]="left">Left</button>
-  <button rubyButton [icon]="center">Center</button>
-  <button rubyButton [icon]="right">Right</button>
+  <button
+    rubyButton
+    [icon]="left"
+    >Left</button
+  >
+  <button
+    rubyButton
+    [icon]="center"
+    >Center</button
+  >
+  <button
+    rubyButton
+    [icon]="right"
+    >Right</button
+  >
 </ruby-button-group>
-<ruby-button-group variant="primary" aria-label="Page">
-  <button rubyButton [icon]="prev">Back</button>
-  <button rubyButton [iconEnd]="next">Next</button>
+<ruby-button-group
+  variant="primary"
+  aria-label="Page"
+>
+  <button
+    rubyButton
+    [icon]="prev"
+    >Back</button
+  >
+  <button
+    rubyButton
+    [iconEnd]="next"
+    >Next</button
+  >
 </ruby-button-group>
 ```

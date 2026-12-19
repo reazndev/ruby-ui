@@ -46,6 +46,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
   `,
 })
+/** @public Angular imports this component by name from NAV_DEMO (NG3004). */
 export class NavUsage {}
 
 @Component({
@@ -75,6 +76,7 @@ export class NavUsage {}
     }
   `,
 })
+/** @public Angular imports this component by name from NAV_DEMO (NG3004). */
 export class NavReadme {}
 
 @Component({
@@ -108,6 +110,7 @@ export class NavReadme {}
     }
   `,
 })
+/** @public Angular imports this component by name from NAV_DEMO (NG3004). */
 export class NavDiff {}
 
 export const NAV_DEMO = [NavUsage, NavReadme, NavDiff] as const;

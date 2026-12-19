@@ -34,7 +34,7 @@ export interface RevealPiece {
 /** Attribute that leaves an element and everything in it as it is while loading. */
 export const SKIP_ATTR = 'rubySkeletonSkip';
 /** Attribute that draws an element as one bone; a value sets its corner radius (`50%`, `6px`). */
-export const BONE_ATTR = 'rubyBone';
+const BONE_ATTR = 'rubyBone';
 /** Set on elements drawn as one block while loading, so CSS can hide their own paint. */
 export const COVERED_ATTR = 'data-ruby-bone';
 

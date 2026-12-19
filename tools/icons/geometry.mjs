@@ -7,7 +7,7 @@ import { pathReader } from './path-reader.mjs';
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
-export const line = (a, b) => [a, lerp(a, b, 1 / 3), lerp(a, b, 2 / 3), b];
+const line = (a, b) => [a, lerp(a, b, 1 / 3), lerp(a, b, 2 / 3), b];
 
 /** Converts one SVG arc (endpoint form) to cubic segments of at most 90° each. */
 function arcToCubics(p0, radiusX, radiusY, phiDeg, largeArc, sweep, p1) {
@@ -155,7 +155,7 @@ function drawingCommands({ num, flag, begin, push, current, close }) {
 }
 
 /** Parses SVG path data into subpaths of cubics. */
-export function parsePath(d) {
+function parsePath(d) {
   const subpaths = [];
   let cur = null;
   let pos = [0, 0];
@@ -266,7 +266,7 @@ export function svgToSubpaths(svg) {
   });
 }
 
-export function pointAt([p0, c1, c2, p3], t) {
+function pointAt([p0, c1, c2, p3], t) {
   const u = 1 - t;
   return [
     u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0],
@@ -286,7 +286,7 @@ function lengthTable(seg, n = 64) {
   return table;
 }
 
-export const segLength = (seg) => lengthTable(seg, 32).at(-1);
+const segLength = (seg) => lengthTable(seg, 32).at(-1);
 
 /** The t at which a segment reaches a fraction of its arc length. */
 function tAtFraction(table, f) {
@@ -302,7 +302,7 @@ function tAtFraction(table, f) {
 }
 
 /** Splits a segment at t (de Casteljau), exact. */
-export function split([p0, c1, c2, p3], t) {
+function split([p0, c1, c2, p3], t) {
   const a = lerp(p0, c1, t);
   const b = lerp(c1, c2, t);
   const c = lerp(c2, p3, t);
@@ -334,7 +334,7 @@ function splitEven(seg, k) {
 }
 
 /** Tangent angle change in degrees at the joint between two segments. */
-export function jointAngle(a, b) {
+function jointAngle(a, b) {
   const dir = (p, q, r) => {
     const v = dist(p, q) > 1e-6 ? [q[0] - p[0], q[1] - p[1]] : [r[0] - p[0], r[1] - p[1]];
     return Math.atan2(v[1], v[0]);
@@ -460,5 +460,3 @@ export function resample(input, count) {
     .forEach(({ i }) => alloc[i]++);
   return segs.flatMap((s, i) => splitEven(s, alloc[i] + 1));
 }
-
-export const subpathLength = (segs) => segs.reduce((a, s) => a + segLength(s), 0);

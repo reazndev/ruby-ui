@@ -172,7 +172,10 @@ export class Example {
 ```
 
 ```html
-<ruby-segmented value="week" aria-label="Range">
+<ruby-segmented
+  value="week"
+  aria-label="Range"
+>
   @for (r of ranges; track r) {
     <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
   }

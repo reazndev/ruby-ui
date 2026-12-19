@@ -276,7 +276,10 @@ export class Example {
 ```
 
 ```html
-<div class="row" rubyHoverZone=".demo">
+<div
+  class="row"
+  rubyHoverZone=".demo"
+>
   @for (run of runs; track $index; let i = $index) {
     <button
       class="demo"
@@ -284,7 +287,10 @@ export class Example {
       [attr.aria-label]="run.icon.name + ', ' + states()[i]"
       (click)="start(i)"
     >
-      <ruby-icon-state [icon]="run.icon" [state]="states()[i]" />
+      <ruby-icon-state
+        [icon]="run.icon"
+        [state]="states()[i]"
+      />
     </button>
   }
   @for (icon of reacts; track icon.name) {
@@ -292,8 +298,12 @@ export class Example {
       class="demo"
       rubyInteractive
       [attr.aria-label]="icon.name"
-      (click)="glyph.play()">
-      <ruby-icon-state #glyph [icon]="icon" />
+      (click)="glyph.play()"
+    >
+      <ruby-icon-state
+        #glyph
+        [icon]="icon"
+      />
     </button>
   }
 </div>

@@ -7,7 +7,7 @@
 import { type RubyCodeLang } from '../data/highlight';
 
 /** One word and the whitespace after it. `i` counts words across the whole answer. */
-export interface RubyWord {
+interface RubyWord {
   readonly text: string;
   readonly space: string;
   readonly i: number;

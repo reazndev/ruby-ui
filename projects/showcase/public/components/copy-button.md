@@ -128,9 +128,21 @@ export class Example {}
 ```
 
 ```html
-<div class="snippet" rubyShape rubyLayer="-1">
+<div
+  class="snippet"
+  rubyShape
+  rubyLayer="-1"
+>
   <code>npm i &#64;reazndev/ruby-ui</code>
-  <button rubyCopyButton value="npm i @reazndev/ruby-ui" aria-label="Copy command"></button>
+  <button
+    rubyCopyButton
+    value="npm i @reazndev/ruby-ui"
+    aria-label="Copy command"
+  ></button>
 </div>
-<button rubyCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
+<button
+  rubyCopyButton
+  value="https://ruby.dev/r/8f2a"
+  >Copy link</button
+>
 ```

@@ -139,6 +139,10 @@ export class Example {
 ```html
 <ruby-card class="card">
   <span class="title">Sessions</span>
-  <ruby-bar-chart [labels]="weekdays" [series]="sessions" aria-label="Sessions per weekday" />
+  <ruby-bar-chart
+    [labels]="weekdays"
+    [series]="sessions"
+    aria-label="Sessions per weekday"
+  />
 </ruby-card>
 ```

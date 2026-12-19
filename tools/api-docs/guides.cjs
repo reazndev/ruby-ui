@@ -27,7 +27,7 @@ function showcasePages() {
   );
   const pages = [];
   for (const m of reg.matchAll(
-    /\{ path: '([^']+)',[^}]*?title: '([^']+)'[^}]*?import\('\.\/([^']+)'\)/g,
+    /\{\s*path:\s*'([^']+)',[^}]*?title: '([^']+)'[^}]*?import\('\.\/([^']+)'\)/g,
   )) {
     const file = path.join(repo, 'projects/showcase/src/app/pages', m[3] + '.ts');
     pages.push({ path: m[1], title: m[2], folder: path.dirname(m[3]), file });

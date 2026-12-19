@@ -156,15 +156,34 @@ export class Example {
 <!-- Replace demo image paths with files in your app's public folder. -->
   @for (v of counters; track v.variant; let i = $index) {
 
-      <div class="page" rubyShape rubyLayer="-1">
+      <div
+        class="page"
+        rubyShape
+        rubyLayer="-1"
+      >
         <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
-        <ruby-counter-preloader #pre rubyShapeClip [variant]="v.variant" />
+        <ruby-counter-preloader
+          #pre
+          rubyShapeClip
+          [variant]="v.variant"
+        />
       </div>
 
   }
 
-<ng-template #mock let-pre let-i="i">
-  <span class="cover" rubyShape><img rubyShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
+<ng-template
+  #mock
+  let-pre
+  let-i="i"
+>
+  <span
+    class="cover"
+    rubyShape
+    ><img
+      rubyShapeClip
+      [src]="'sig/cover-' + (i + 2) + '.jpg'"
+      alt=""
+  /></span>
   <div class="foot">
     <b>Ruby Labs</b>
     <button
@@ -173,7 +192,8 @@ export class Example {
       size="sm"
       [icon]="replayIcon"
       aria-label="Replay"
-      (click)="replay(pre)"></button>
+      (click)="replay(pre)"
+    ></button>
   </div>
 </ng-template>
 ```

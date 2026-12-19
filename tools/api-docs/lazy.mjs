@@ -16,7 +16,7 @@ function* nodesOf(nodes) {
  * Indexes of the lines that start inside text whose whitespace counts: attribute values and the
  * contents of <pre> and <textarea>. Wrapping and unwrapping leave their indentation alone.
  */
-export function rigidLines(html) {
+function rigidLines(html) {
   const spans = [];
   for (const node of nodesOf(
     parseTemplate(html, 'page.html', { preserveWhitespaces: true }).nodes,

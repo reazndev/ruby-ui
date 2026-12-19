@@ -1,6 +1,6 @@
 import { type RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 
-export const SETUP_STEPS = [
+const SETUP_STEPS = [
   'Create a project',
   'Invite your team',
   'Connect GitHub',

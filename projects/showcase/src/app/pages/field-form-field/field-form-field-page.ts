@@ -60,7 +60,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
     `,
   ],
 })
-export class SignupDemo {
+class SignupDemo {
   protected readonly group = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     username: new FormControl('ad', Validators.minLength(3)),

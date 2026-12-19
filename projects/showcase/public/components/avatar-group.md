@@ -159,6 +159,10 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <div class="groups">
-  <ruby-avatar-group [people]="crew.slice(0, 5)" [total]="13" [size]="40" />
+  <ruby-avatar-group
+    [people]="crew.slice(0, 5)"
+    [total]="13"
+    [size]="40"
+  />
 </div>
 ```

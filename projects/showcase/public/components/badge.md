@@ -144,6 +144,9 @@ export class Example {
 
 ```html
 @for (t of tones; track t.tone) {
-  <ruby-badge [tone]="t.tone" [count]="8" />
+  <ruby-badge
+    [tone]="t.tone"
+    [count]="8"
+  />
 }
 ```

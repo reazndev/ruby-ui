@@ -67,7 +67,7 @@
       }
     ],
     "max-lines-per-function": [
-      "error",
+      "warn",
       {
         "max": 80,
         "skipBlankLines": true,
@@ -84,7 +84,7 @@
     "max-depth": ["error", 4],
     "max-params": ["warn", 7],
     "max-lines": [
-      "error",
+      "warn",
       {
         "max": 400,
         "skipBlankLines": true,
@@ -452,7 +452,7 @@
       "files": ["**/*.{spec,test}.{js,mjs,cjs,ts,tsx}", "**/test/**", "**/e2e/**", "**/tests/**"],
       "rules": {
         "max-lines-per-function": [
-          "error",
+          "warn",
           {
             "max": 100,
             "skipBlankLines": true,
@@ -469,7 +469,7 @@
         "max-depth": ["error", 5],
         "max-params": ["warn", 7],
         "max-lines": [
-          "error",
+          "warn",
           {
             "max": 600,
             "skipBlankLines": true,

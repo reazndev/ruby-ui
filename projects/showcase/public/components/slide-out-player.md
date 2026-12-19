@@ -136,5 +136,9 @@ export class Example {
 ```
 
 ```html
-<ruby-slide-out-player [(playing)]="a" [progress]="progress()" [time]="time()" />
+<ruby-slide-out-player
+  [(playing)]="a"
+  [progress]="progress()"
+  [time]="time()"
+/>
 ```

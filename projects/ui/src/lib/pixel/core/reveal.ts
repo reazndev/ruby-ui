@@ -27,7 +27,7 @@ export function edgeAmount(frame: PixelFrame): number {
 export type Ease = (t: number) => number;
 
 /** Parses `cubic-bezier(a, b, c, d)` into an easing function (Newton steps, then bisection). */
-export function cubicBezier(css: string): Ease {
+function cubicBezier(css: string): Ease {
   const [x1, y1, x2, y2] = (css.match(/-?\d*\.?\d+/g) ?? []).map(Number);
   const curve = (a: number, b: number, t: number) =>
     3 * a * (1 - t) ** 2 * t + 3 * b * (1 - t) * t * t + t ** 3;
@@ -62,7 +62,6 @@ export function cubicBezier(css: string): Ease {
 }
 
 export const easeOut = cubicBezier(RUBY_EASE.out);
-export const easeInOut = cubicBezier(RUBY_EASE.io);
 
 /** A cell position, in cells. */
 export type CellPoint = readonly [x: number, y: number];

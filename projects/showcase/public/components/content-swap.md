@@ -144,8 +144,16 @@ export class Example {
 ```
 
 ```html
-<button rubyButton variant="secondary" (click)="copy()">
-  <ruby-content-swap [key]="copied()" [direction]="copied() ? 1 : -1" axis="x">
+<button
+  rubyButton
+  variant="secondary"
+  (click)="copy()"
+>
+  <ruby-content-swap
+    [key]="copied()"
+    [direction]="copied() ? 1 : -1"
+    axis="x"
+  >
     @if (copied()) {
       <ruby-icon [icon]="rubyCheck" /> Copied
     } @else {

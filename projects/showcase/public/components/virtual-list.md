@@ -193,20 +193,39 @@ export class Example {
 
   <ng-container *ngTemplateOutlet="list; context: { look: 'lines' }" />
 
-<ng-template #list let-look="look">
+<ng-template
+  #list
+  let-look="look"
+>
   <ruby-virtual-list
     class="demo"
     [look]="look"
     [items]="logs"
-    [itemSize]="34">
-    <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+    [itemSize]="34"
+  >
+    <ng-template
+      rubyVirtualItem
+      let-log
+      ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+    /></ng-template>
   </ruby-virtual-list>
 </ng-template>
 
-<ng-template #row let-log>
+<ng-template
+  #row
+  let-log
+>
   <span class="no">{{ log.id }}</span>
   <span class="at">{{ log.at }}</span>
-  <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-  <span class="msg" rubyScrollFade>{{ log.message }}</span>
+  <span
+    class="lvl"
+    [attr.data-level]="log.level"
+    >{{ log.level }}</span
+  >
+  <span
+    class="msg"
+    rubyScrollFade
+    >{{ log.message }}</span
+  >
 </ng-template>
 ```

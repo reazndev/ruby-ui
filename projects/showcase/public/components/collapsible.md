@@ -160,8 +160,16 @@ export class Example {
 ```
 
 ```html
-<div rubyCollapsible class="demo">
-  <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+<div
+  rubyCollapsible
+  class="demo"
+>
+  <button rubyCollapsibleTrigger
+    >Advanced
+    <ruby-icon
+      class="ruby-chevron"
+      [icon]="rubyChevronDown"
+  /></button>
   <ruby-collapsible-content>
     <p class="m body">Retries, timeouts and the region used for new deploys.</p>
   </ruby-collapsible-content>

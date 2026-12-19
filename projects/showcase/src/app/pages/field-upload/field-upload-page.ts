@@ -58,7 +58,7 @@ const seed = (): DemoFile[] => [
     }
   `,
 })
-export class UploadDemo {
+class UploadDemo {
   readonly variant = input<RubyDropzoneVariant>('well');
   readonly multiple = input(true);
   readonly disabled = input(false);

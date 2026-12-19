@@ -173,14 +173,41 @@ export class Example {}
 ```
 
 ```html
-<ruby-tabs value="overview" aria-label="Project">
+<ruby-tabs
+  value="overview"
+  aria-label="Project"
+>
   <ruby-tab-list aria-label="Project views">
-    <button rubyTab value="overview">Overview</button>
-    <button rubyTab value="activity">Activity</button>
-    <button rubyTab value="settings">Settings</button>
+    <button
+      rubyTab
+      value="overview"
+      >Overview</button
+    >
+    <button
+      rubyTab
+      value="activity"
+      >Activity</button
+    >
+    <button
+      rubyTab
+      value="settings"
+      >Settings</button
+    >
   </ruby-tab-list>
-  <div rubyTabPanel value="overview">Three projects are live.</div>
-  <div rubyTabPanel value="activity">The last build passed 12 minutes ago.</div>
-  <div rubyTabPanel value="settings">Only owners can change project settings.</div>
+  <div
+    rubyTabPanel
+    value="overview"
+    >Three projects are live.</div
+  >
+  <div
+    rubyTabPanel
+    value="activity"
+    >The last build passed 12 minutes ago.</div
+  >
+  <div
+    rubyTabPanel
+    value="settings"
+    >Only owners can change project settings.</div
+  >
 </ruby-tabs>
 ```

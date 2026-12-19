@@ -8,7 +8,12 @@ import { RubyToggleButton } from './toggle-button';
 @Component({
   imports: [RubyToggleButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: '<button rubyToggleButton type="button" [(selected)]="bold">Bold</button>',
+  template: `<button
+    rubyToggleButton
+    type="button"
+    [(selected)]="bold"
+    >Bold</button
+  >`,
 })
 class Host {
   public readonly bold = signal(false);

@@ -133,6 +133,10 @@ export class Example {}
   <ruby-switch [checked]="true">Auto-deploy</ruby-switch>
   <ruby-switch>Preview comments</ruby-switch>
   <ruby-switch disabled>Off and locked</ruby-switch>
-  <ruby-switch [checked]="true" disabled>On and locked</ruby-switch>
+  <ruby-switch
+    [checked]="true"
+    disabled
+    >On and locked</ruby-switch
+  >
 </div>
 ```

@@ -280,10 +280,17 @@ export class Example {
 ```
 
 ```html
-<div class="app" rubyShape rubyLayer="-1">
+<div
+  class="app"
+  rubyShape
+  rubyLayer="-1"
+>
   <header class="top">
     <b class="brand">Ruby Labs</b>
-    <nav class="bar" aria-label="Demo app">
+    <nav
+      class="bar"
+      aria-label="Demo app"
+    >
       @for (tab of tabs; track tab.path) {
         <a
           rubyButton
@@ -297,7 +304,11 @@ export class Example {
       }
     </nav>
   </header>
-  <main #view1 class="view" rubyRouteTransition>
+  <main
+    #view1
+    class="view"
+    rubyRouteTransition
+  >
     <router-outlet (activate)="view1.scrollTop = 0" />
   </main>
 </div>

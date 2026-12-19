@@ -26,7 +26,7 @@ import { nonZeroOr } from '../../foundations/numeric';
 export const ASCII_RAMP = ' .:-=+*#%@';
 
 /** `--token`, any CSS color, or `sampled` (the source's own colors). */
-export type AsciiColor = string;
+type AsciiColor = string;
 
 export interface AsciiOptions {
   ramp: string;
@@ -397,7 +397,7 @@ export type AsciiPattern = (
 ) => void;
 
 /** A torus spinning on two axes, lit from above, z-buffered into the cells. */
-export const torusPattern: AsciiPattern = (out, cols, rows, t, aspect) => {
+const torusPattern: AsciiPattern = (out, cols, rows, t, aspect) => {
   out.fill(0);
   const depth = new Float32Array(out.length);
   const a = t * 0.9;
@@ -437,7 +437,7 @@ export const torusPattern: AsciiPattern = (out, cols, rows, t, aspect) => {
 };
 
 /** Drifting, folded value noise: soft clouds with contour-like edges. */
-export const noisePattern: AsciiPattern = (out, cols, rows, t, aspect) => {
+const noisePattern: AsciiPattern = (out, cols, rows, t, aspect) => {
   for (let y = 0, i = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++, i++) {
       const u = x * 0.07;
@@ -456,7 +456,7 @@ export const noisePattern: AsciiPattern = (out, cols, rows, t, aspect) => {
  * A loader: pulses travel along the row. With five or more rows they ride a sine wave;
  * with fewer they stay a single line of glyphs that swell and fade.
  */
-export const wavePattern: AsciiPattern = (out, cols, rows, t, aspect) => {
+const wavePattern: AsciiPattern = (out, cols, rows, t, aspect) => {
   const mid = (rows - 1) / 2;
   const amp = rows >= 5 ? (rows - 3) / 2 : 0;
   const width = Math.max(0.55, rows * 0.12);

@@ -48,7 +48,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
     }
   `,
 })
-export class FieldsetDemo {
+class FieldsetDemo {
   readonly disabled = input(false);
   readonly hint = input(true);
 }

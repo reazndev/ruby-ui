@@ -173,5 +173,9 @@ export class Example {
 ```
 
 ```html
-<ruby-logo-strip class="wide" eyebrow="Trusted by teams at" [logos]="logos" />
+<ruby-logo-strip
+  class="wide"
+  eyebrow="Trusted by teams at"
+  [logos]="logos"
+/>
 ```

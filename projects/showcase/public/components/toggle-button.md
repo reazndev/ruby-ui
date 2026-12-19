@@ -158,16 +158,24 @@ export class Example {
   iconOnly
   [icon]="bold"
   aria-label="Bold"
-  [selected]="true"></button>
+  [selected]="true"
+></button>
 <button
   rubyToggleButton
   iconOnly
   [icon]="italic"
-  aria-label="Italic"></button>
+  aria-label="Italic"
+></button>
 <button
   rubyToggleButton
   iconOnly
   [icon]="underline"
-  aria-label="Underline"></button>
-<button rubyToggleButton [icon]="bell" [iconOn]="bellOff">Mute</button>
+  aria-label="Underline"
+></button>
+<button
+  rubyToggleButton
+  [icon]="bell"
+  [iconOn]="bellOff"
+  >Mute</button
+>
 ```

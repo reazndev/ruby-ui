@@ -277,7 +277,10 @@ export class Example {
 ```
 
 ```html
-<div class="row" rubyHoverZone=".demo">
+<div
+  class="row"
+  rubyHoverZone=".demo"
+>
   @for (pair of pairs; track $index; let i = $index) {
     <button
       class="demo"
@@ -285,7 +288,10 @@ export class Example {
       [attr.aria-label]="pair[flips()[i] % 2].name"
       (click)="flip(i)"
     >
-      <ruby-icon [icon]="pair[flips()[i] % 2]" [morph]="morph()" />
+      <ruby-icon
+        [icon]="pair[flips()[i] % 2]"
+        [morph]="morph()"
+      />
     </button>
   }
 </div>

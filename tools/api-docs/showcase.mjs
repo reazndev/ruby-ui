@@ -518,7 +518,7 @@ function sectionMarkup(node, template, key, all, templates) {
   }
   html = dedent(
     html
-      .replace(/<sc-nav-(diff|usage|readme) \/>/g, (_, name) =>
+      .replace(/<sc-nav-(diff|usage|readme)\s*\/>/g, (_, name) =>
         dedent(demos.get('sc-nav-' + name).html),
       )
       .replace(/^[ \t]+$/gm, '')

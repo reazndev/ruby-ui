@@ -152,7 +152,12 @@ export class Example {
 
 ```html
 <div class="demo setup">
-  <div class="row between"><span class="m">Set up your workspace</span><span class="s">1 of 4</span></div>
-  <ruby-step-track [steps]="started" aria-label="Setup steps" />
+  <div class="row between"
+    ><span class="m">Set up your workspace</span><span class="s">1 of 4</span></div
+  >
+  <ruby-step-track
+    [steps]="started"
+    aria-label="Setup steps"
+  />
 </div>
 ```

@@ -150,6 +150,7 @@ export class Example {
     [slices]="slices"
     [format]="compact"
     label="Tokens"
-    aria-label="Tokens by model" />
+    aria-label="Tokens by model"
+  />
 </ruby-card>
 ```

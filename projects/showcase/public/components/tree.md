@@ -187,5 +187,6 @@ export class Example {
   class="demo"
   [nodes]="files"
   [(selected)]="a"
-  aria-label="Files" />
+  aria-label="Files"
+/>
 ```

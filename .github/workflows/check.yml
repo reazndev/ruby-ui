@@ -29,6 +29,7 @@ jobs:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: bun run format:check
+      - run: bun run check:knip
       - name: Test the lint rules
         run: bun run test:lint
       - name: Lint

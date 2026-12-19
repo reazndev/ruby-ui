@@ -5,7 +5,7 @@ import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
 /** The longest a stagger may take to start its last item, in ms at speed ×1. */
-export const RUBY_STAGGER_BUDGET = 360;
+const RUBY_STAGGER_BUDGET = 360;
 
 /** The delay between items (ms at speed ×1): `step`, shortened so the whole run fits the budget. */
 export const staggerStep = (step: number, count: number): number =>

@@ -156,7 +156,17 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
       } @else {
         <pre
           class="ruby-code ruby-diff-unified"
-        ><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ruby-diff-hunk"><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>} @else {<span class="ruby-code-line" [attr.data-kind]="line.kind"><span class="ruby-code-no" aria-hidden="true">{{ line.old }}</span><span class="ruby-code-no" aria-hidden="true">{{ line.new }}</span><span class="ruby-diff-mark">{{ mark(line) }}</span><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>}}</code></pre>
+        ><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ruby-diff-hunk"><span
+          class="ruby-code-text"
+          [rubyCodeTokens]="line.tokens"></span></span>} @else {<span
+          class="ruby-code-line"
+          [attr.data-kind]="line.kind"><span
+          class="ruby-code-no"
+          aria-hidden="true">{{ line.old }}</span><span
+          class="ruby-code-no"
+          aria-hidden="true">{{ line.new }}</span><span class="ruby-diff-mark">{{ mark(line) }}</span><span
+          class="ruby-code-text"
+          [rubyCodeTokens]="line.tokens"></span></span>}}</code></pre>
       }
     </ruby-code-frame>
     <ng-template

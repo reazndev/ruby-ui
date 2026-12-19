@@ -152,14 +152,22 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<div class="grid" rubyLightboxGroup>
+<div
+  class="grid"
+  rubyLightboxGroup
+>
   @for (c of covers; track c.src) {
-    <button class="thumb" rubyLightbox [attr.aria-label]="'Open ' + c.alt">
+    <button
+      class="thumb"
+      rubyLightbox
+      [attr.aria-label]="'Open ' + c.alt"
+    >
       <ruby-image
         [src]="c.src"
         [alt]="c.alt"
         ratio="4/5"
-        [lazy]="false" />
+        [lazy]="false"
+      />
     </button>
   }
 </div>

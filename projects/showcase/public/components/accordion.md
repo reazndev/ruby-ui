@@ -177,14 +177,25 @@ export class Example {}
 
 ```html
 <ruby-accordion value="shipping">
-  <ruby-accordion-item value="shipping" title="When will my order arrive?">
-    Orders ship within two business days. Standard delivery takes three to five business days.
+  <ruby-accordion-item
+    value="shipping"
+    title="When will my order arrive?"
+  >
+    Orders ship within two business days. Standard delivery takes three to five business
+    days.
   </ruby-accordion-item>
-  <ruby-accordion-item value="returns" title="How do I return an item?">
+  <ruby-accordion-item
+    value="returns"
+    title="How do I return an item?"
+  >
     Start a return within 30 days of delivery. We email a prepaid label after your request.
   </ruby-accordion-item>
-  <ruby-accordion-item value="refunds" title="When will I get my refund?">
-    Refunds go back to your original payment method within five business days after we receive the return.
+  <ruby-accordion-item
+    value="refunds"
+    title="When will I get my refund?"
+  >
+    Refunds go back to your original payment method within five business days after we
+    receive the return.
   </ruby-accordion-item>
 </ruby-accordion>
 ```

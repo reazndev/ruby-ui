@@ -298,4 +298,4 @@ export class DitherEffect {
 }
 
 /** Packs a color as an opaque little-endian RGBA pixel for a Uint32Array view on ImageData. */
-export const packRgb = ([r, g, b]: Rgb): number => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+const packRgb = ([r, g, b]: Rgb): number => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;

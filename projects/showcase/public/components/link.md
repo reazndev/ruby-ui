@@ -120,7 +120,19 @@ export class Example {}
 
 ```html
 <p>
-  Read the <a rubyLink href="#" (click)="$event.preventDefault()">changelog</a> before you update, or review the
-  <a rubyLink href="#" (click)="$event.preventDefault()">full migration notes for standalone components and signals</a>.
+  Read the
+  <a
+    rubyLink
+    href="#"
+    (click)="$event.preventDefault()"
+    >changelog</a
+  >
+  before you update, or review the
+  <a
+    rubyLink
+    href="#"
+    (click)="$event.preventDefault()"
+    >full migration notes for standalone components and signals</a
+  >.
 </p>
 ```

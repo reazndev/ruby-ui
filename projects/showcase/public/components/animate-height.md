@@ -159,7 +159,8 @@ export class Example {
       [icon]="rubyMinus"
       aria-label="Remove row"
       (click)="count.set(count() - 1)"
-      [disabled]="count() === 0"></button>
+      [disabled]="count() === 0"
+    ></button>
     <button
       rubyIconButton
       variant="secondary"
@@ -167,13 +168,15 @@ export class Example {
       [icon]="rubyPlus"
       aria-label="Add row"
       (click)="count.set(count() + 1)"
-      [disabled]="count() === rows.length"></button>
+      [disabled]="count() === rows.length"
+    ></button>
   </div>
   <div
     class="fx-card"
     rubyShape
     rubyLayer="-1"
-    rubyAnimateHeight>
+    rubyAnimateHeight
+  >
     @for (row of rows.slice(0, count()); track row) {
       <div class="row">{{ row }}</div>
     } @empty {

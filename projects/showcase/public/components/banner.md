@@ -151,7 +151,11 @@ export class Example {
 ```html
 <div class="stack">
   @for (s of statuses; track $index) {
-    <ruby-banner [status]="s.status" dismissible>{{ s.text }}</ruby-banner>
+    <ruby-banner
+      [status]="s.status"
+      dismissible
+      >{{ s.text }}</ruby-banner
+    >
   }
 </div>
 ```

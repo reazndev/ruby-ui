@@ -173,6 +173,10 @@ export class Example {
 ```html
 <ruby-card class="card wide">
   <span class="title">Requests</span>
-  <ruby-line-chart [labels]="labels" [series]="series" aria-label="Requests per day" />
+  <ruby-line-chart
+    [labels]="labels"
+    [series]="series"
+    aria-label="Requests per day"
+  />
 </ruby-card>
 ```

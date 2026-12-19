@@ -115,3 +115,11 @@ Use `bun run ui token --property gap --value 8px` to check a design value in tha
 Pass the same `--from` path. Check theme and density before replacing a literal.
 Run `bun run lint:tokens --changed` for style feedback and `bun run check:affected` for the
 verification plan. Review design.config.json and scripts before using `--run` on a trusted checkout. Report skipped checks and dynamic styles.
+
+## Before pushing
+
+Run `bun run check:push` to repeat the commit checks, check for new Knip findings and build the library and showcase in production mode. The command does not push code.
+
+Run `bun run check:knip` for the baseline comparison or `bun run knip:full` for the complete scan. The full scan exits nonzero while known findings remain. Each entry in `knip-baseline.json` identifies a category, file and symbol. Remove entries as you fix them. Review new findings individually and keep the baseline out of automatic updates.
+
+Knip treats the library entry points, generators and benchmark scripts as roots. The scanner disables raw AST transfer because the parser crashes on the generated icon collection with that optimization enabled. The design tools have their own manifest under `tools/ui`. The independently installed site-palette worker uses Wrangler for its dev and deploy scripts. Knip cannot resolve its binary from a root-only install.

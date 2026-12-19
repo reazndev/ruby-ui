@@ -151,14 +151,20 @@ export class Example {
 @for (v of variants; track v.variant) {
   <div class="stack">
     @for (s of statuses; track s.status) {
-      <ruby-alert [variant]="v.variant" [status]="s.status" [heading]="s.heading">
+      <ruby-alert
+        [variant]="v.variant"
+        [status]="s.status"
+        [heading]="s.heading"
+      >
         {{ s.text }}
         @if (v.variant === 'compact' && s.status === 'warning') {
           <button
             rubyButton
             size="sm"
             variant="ghost"
-            rubyAlertAction>Review</button>
+            rubyAlertAction
+            >Review</button
+          >
         }
       </ruby-alert>
     }

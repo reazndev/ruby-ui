@@ -70,12 +70,12 @@
   .ruby-content-swap {
     grid-template-columns: minmax(0, 1fr);
     overflow-x: clip;
-    // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
+    // The masks use only the alpha channel, so black stays opaque in both themes.
     --tip-edges: linear-gradient(
       to right,
       transparent,
-      #000 4px,
-      #000 calc(100% - 4px),
+      black 4px,
+      black calc(100% - 4px),
       transparent
     );
     mask-image: var(--tip-edges);
@@ -91,8 +91,7 @@
   }
   // A column tip keeps the vertical fade of the swap as well.
   .ruby-content-swap[data-axis='y'] {
-    // stylelint-disable-next-line color-no-hex -- Mask: only the alpha of the black counts, so it does not follow the theme.
-    mask-image: var(--tip-edges), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    mask-image: var(--tip-edges), linear-gradient(transparent, black 18%, black 82%, transparent);
     mask-composite: intersect;
   }
   kbd {

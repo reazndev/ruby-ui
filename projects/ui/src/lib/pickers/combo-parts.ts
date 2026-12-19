@@ -224,6 +224,7 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     </ruby-option-list>
   `,
 })
+/** @public Angular imports this class by name via RUBY_COMBO_INPUT_IMPORTS (NG3004). */
 export class RubyComboPanel<T> {
   protected readonly comboValue = comboValue;
   readonly row = input<RubyOptionTemplate>();

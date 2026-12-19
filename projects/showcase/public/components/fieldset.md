@@ -176,18 +176,33 @@ export class Example {}
 ```
 
 ```html
-<ruby-fieldset legend="Billing" [hint]="hint() ? 'Shown on every invoice.' : undefined" [disabled]="disabled()">
+<ruby-fieldset
+  legend="Billing"
+  [hint]="hint() ? 'Shown on every invoice.' : undefined"
+  [disabled]="disabled()"
+>
   <ruby-form-field>
     <label rubyLabel>Company</label>
-    <ruby-field><input rubyInput value="Ruby Labs" /></ruby-field>
+    <ruby-field
+      ><input
+        rubyInput
+        value="Ruby Labs"
+    /></ruby-field>
   </ruby-form-field>
   <ruby-form-field>
     <label rubyLabel>VAT number</label>
-    <ruby-field><input rubyInput placeholder="CH-123.456.789" /></ruby-field>
+    <ruby-field
+      ><input
+        rubyInput
+        placeholder="CH-123.456.789"
+    /></ruby-field>
   </ruby-form-field>
   <ruby-form-field>
     <label rubyLabel>Seats</label>
-    <ruby-number-field [value]="12" [min]="1" />
+    <ruby-number-field
+      [value]="12"
+      [min]="1"
+    />
   </ruby-form-field>
 </ruby-fieldset>
 ```

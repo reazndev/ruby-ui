@@ -186,8 +186,25 @@ export class Example {
 ```
 
 ```html
-<button rubyButton variant="primary">Save</button>
-<button rubyButton variant="secondary">Cancel</button>
-<button rubyButton variant="ghost">Skip</button>
-<button rubyButton variant="danger" [icon]="trash">Delete</button>
+<button
+  rubyButton
+  variant="primary"
+  >Save</button
+>
+<button
+  rubyButton
+  variant="secondary"
+  >Cancel</button
+>
+<button
+  rubyButton
+  variant="ghost"
+  >Skip</button
+>
+<button
+  rubyButton
+  variant="danger"
+  [icon]="trash"
+  >Delete</button
+>
 ```

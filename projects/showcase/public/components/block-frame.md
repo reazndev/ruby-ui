@@ -188,7 +188,8 @@ export class Example {
   class="wide"
   eyebrow="Work"
   heading="Selected projects"
-  lede="Recent launches, built on the same parts.">
+  lede="Recent launches, built on the same parts."
+>
   <ruby-project-grid [projects]="projects" />
 </ruby-block>
 ```

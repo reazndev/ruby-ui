@@ -167,12 +167,22 @@ export class Example {
 
 ```html
 <div class="doc">
-  <ruby-toc [items]="nested" [scrollRoot]="nestedRoot" />
+  <ruby-toc
+    [items]="nested"
+    [scrollRoot]="nestedRoot"
+  />
   <article #nestedRoot>
     @for (s of nested; track s.id) {
       <section>
-        <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
-        <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+        <h3
+          [id]="s.id"
+          [class.sub]="s.level === 2"
+          >{{ s.label }}</h3
+        >
+        <p
+          >Layers, paint and motion come from tokens, so a theme or speed change applies
+          everywhere at once.</p
+        >
         <p>Every surface is drawn by one shape engine with G2 corners.</p>
       </section>
     }

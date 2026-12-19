@@ -329,7 +329,18 @@ export class Example {
 ```
 
 ```html
-<ng-container *ngTemplateOutlet="lookTable; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
+<ng-container
+    *ngTemplateOutlet="
+      lookTable;
+      context: {
+        look: 'lines',
+        density: 'regular',
+        narrow: 'scroll',
+        sel: pickedA,
+        sort: sortA,
+      }
+    "
+  />
 
 <ng-template
   #lookTable
@@ -337,7 +348,8 @@ export class Example {
   let-density="density"
   let-narrow="narrow"
   let-sel="sel"
-  let-sort="sort">
+  let-sort="sort"
+>
   <ruby-table
     class="demo"
     [look]="look"
@@ -352,13 +364,24 @@ export class Example {
     (sortChange)="sort.set($event)"
   >
     @if (look !== 'pills') {
-      <ng-template rubyCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
+      <ng-template
+        rubyCell="status"
+        let-row
+        ><ng-container *ngTemplateOutlet="status; context: { $implicit: row }"
+      /></ng-template>
     }
-    <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+    <ng-template
+      rubyCell="cost"
+      let-row
+      >{{ row.cost | number: '1.2-2' }}</ng-template
+    >
   </ruby-table>
 </ng-template>
 
-<ng-template #status let-row>
+<ng-template
+  #status
+  let-row
+>
   <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
 </ng-template>
 ```

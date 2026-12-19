@@ -195,14 +195,25 @@ export class Example {}
 
 ```html
 <ruby-accordion value="shipping">
-  <ruby-accordion-item value="shipping" title="When will my order arrive?">
-    Orders ship within two business days. Standard delivery takes three to five business days.
+  <ruby-accordion-item
+    value="shipping"
+    title="When will my order arrive?"
+  >
+    Orders ship within two business days. Standard delivery takes three to five business
+    days.
   </ruby-accordion-item>
-  <ruby-accordion-item value="returns" title="How do I return an item?">
+  <ruby-accordion-item
+    value="returns"
+    title="How do I return an item?"
+  >
     Start a return within 30 days of delivery. We email a prepaid label after your request.
   </ruby-accordion-item>
-  <ruby-accordion-item value="refunds" title="When will I get my refund?">
-    Refunds go back to your original payment method within five business days after we receive the return.
+  <ruby-accordion-item
+    value="refunds"
+    title="When will I get my refund?"
+  >
+    Refunds go back to your original payment method within five business days after we
+    receive the return.
   </ruby-accordion-item>
 </ruby-accordion>
 ```
@@ -368,7 +379,8 @@ export class Example {
       [icon]="rubyMinus"
       aria-label="Remove row"
       (click)="count.set(count() - 1)"
-      [disabled]="count() === 0"></button>
+      [disabled]="count() === 0"
+    ></button>
     <button
       rubyIconButton
       variant="secondary"
@@ -376,13 +388,15 @@ export class Example {
       [icon]="rubyPlus"
       aria-label="Add row"
       (click)="count.set(count() + 1)"
-      [disabled]="count() === rows.length"></button>
+      [disabled]="count() === rows.length"
+    ></button>
   </div>
   <div
     class="fx-card"
     rubyShape
     rubyLayer="-1"
-    rubyAnimateHeight>
+    rubyAnimateHeight
+  >
     @for (row of rows.slice(0, count()); track row) {
       <div class="row">{{ row }}</div>
     } @empty {
@@ -560,7 +574,8 @@ export class Example {
     [labels]="labels"
     [series]="series"
     [format]="compact"
-    aria-label="Tokens per day by model" />
+    aria-label="Tokens per day by model"
+  />
 </ruby-card>
 ```
 
@@ -699,14 +714,18 @@ export class Example {
 ```
 
 ```html
-<ruby-ascii-art class="art" label="Drifting noise" />
+<ruby-ascii-art
+  class="art"
+  label="Drifting noise"
+/>
 
 <ruby-ascii-art
   class="art"
   pattern="torus"
   cell="11"
   [color]="heat"
-  label="A spinning ring" />
+  label="A spinning ring"
+/>
 ```
 
 ---
@@ -872,16 +891,24 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="1">
-  <figure class="px-media" rubyAscii>
+  <figure
+    class="px-media"
+    rubyAscii
+  >
     <img
       [src]="demo.peak"
       alt="Snow peak at dusk"
       width="720"
-      height="900" />
+      height="900"
+    />
   </figure>
 </ruby-aspect-frame>
 
-<ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
+<ruby-aspect-frame
+  ratio="3/2"
+  [shape]="notch"
+  [shapeTarget]="replayButton"
+>
   <figure
     class="px-media"
     rubyAscii
@@ -889,21 +916,28 @@ export class Example {
     color="--fg"
     cell="10"
     [pointer]="false"
-    #scramble="rubyAscii">
+    #scramble="rubyAscii"
+  >
     <img
       [src]="demo.valley"
       alt="Valley in evening light"
       width="960"
-      height="640" />
+      height="640"
+    />
   </figure>
-  <span #replayButton rubyFrameAction class="px-replay">
+  <span
+    #replayButton
+    rubyFrameAction
+    class="px-replay"
+  >
     <button
       rubyIconButton
       round
       variant="float"
       [icon]="replayIcon"
       aria-label="Replay"
-      (click)="scramble.replay()"></button>
+      (click)="scramble.replay()"
+    ></button>
   </span>
 </ruby-aspect-frame>
 ```
@@ -1068,23 +1102,38 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-aspect-frame class="demo" ratio="7/5">
-  <img src="media/wide-1.jpg" alt="Peaks above the fog" />
+<ruby-aspect-frame
+  class="demo"
+  ratio="7/5"
+>
+  <img
+    src="media/wide-1.jpg"
+    alt="Peaks above the fog"
+  />
 </ruby-aspect-frame>
 
 <ruby-aspect-frame
   class="demo"
   ratio="7/5"
   [shape]="notch"
-  [shapeTarget]="open">
-  <img src="media/hills-after.jpg" alt="Valley in evening light" />
-  <span #open rubyFrameAction class="act">
+  [shapeTarget]="open"
+>
+  <img
+    src="media/hills-after.jpg"
+    alt="Valley in evening light"
+  />
+  <span
+    #open
+    rubyFrameAction
+    class="act"
+  >
     <button
       rubyIconButton
       round
       variant="float"
       [icon]="rubyExpand"
-      aria-label="Open"></button>
+      aria-label="Open"
+    ></button>
   </span>
 </ruby-aspect-frame>
 ```
@@ -1326,9 +1375,15 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       [locale]="locale()"
     />
     @if (trend() !== undefined) {
-      <span class="app-stat-trend" [attr.data-good]="good()" [attr.data-dir]="direction()">
+      <span
+        class="app-stat-trend"
+        [attr.data-good]="good()"
+        [attr.data-dir]="direction()">
         <ruby-icon [icon]="arrow" />
-        <ruby-sliding-number [value]="magnitude()" [format]="percent" [locale]="locale()" />
+        <ruby-sliding-number
+          [value]="magnitude()"
+          [format]="percent"
+          [locale]="locale()" />
       </span>
     }
     @if (goal() !== undefined) {
@@ -1579,9 +1634,16 @@ export class Example {
 
 ```html
 <div class="grid">
-  <ruby-card class="profile" [rubySkeleton]="loading()">
+  <ruby-card
+    class="profile"
+    [rubySkeleton]="loading()"
+  >
     <div class="head">
-      <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+      <ruby-avatar
+        [name]="reviewer.name"
+        [size]="44"
+        status="online"
+      />
       <div class="who">
         <b>{{ reviewer.name }}</b>
         <small>Design engineer, Ruby Labs</small>
@@ -1589,25 +1651,49 @@ export class Example {
     </div>
     <p>Ships the shape engine and keeps the motion rules honest. Lives in Lisbon.</p>
     <div class="actions">
-      <button rubyButton size="sm" variant="primary">Follow</button>
-      <button rubyButton size="sm">Message</button>
+      <button
+        rubyButton
+        size="sm"
+        variant="primary"
+        >Follow</button
+      >
+      <button
+        rubyButton
+        size="sm"
+        >Message</button
+      >
     </div>
   </ruby-card>
 
   <div class="stats">
     @for (s of stats; track s.label) {
       <ruby-card [rubySkeleton]="loading()">
-        <app-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+        <app-stat
+          [label]="s.label"
+          [value]="s.value"
+          [trend]="s.trend"
+        />
       </ruby-card>
     }
   </div>
 
   <ruby-card class="team">
-    <span class="title" rubySkeletonSkip>Team</span>
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Team</span
+    >
     <ruby-list [rubySkeleton]="loading()">
       @for (p of people(); track $index) {
-        <div rubyListItem role="listitem">
-          <ruby-avatar rubyLead [name]="p.name" [size]="28" />
+        <div
+          rubyListItem
+          role="listitem"
+        >
+          <ruby-avatar
+            rubyLead
+            [name]="p.name"
+            [size]="28"
+          />
           {{ p.name }}
           <span rubyMeta>{{ p.seen }}</span>
         </div>
@@ -1616,24 +1702,38 @@ export class Example {
   </ruby-card>
 
   <ruby-card class="crew">
-    <div class="avatars" [rubySkeleton]="loading()">
-      <ruby-avatar-group [people]="people()" [total]="12" [size]="32" />
+    <div
+      class="avatars"
+      [rubySkeleton]="loading()"
+    >
+      <ruby-avatar-group
+        [people]="people()"
+        [total]="12"
+        [size]="32"
+      />
       <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
     </div>
   </ruby-card>
 
-  <ruby-description-list class="details" [rubySkeleton]="loading()">
+  <ruby-description-list
+    class="details"
+    [rubySkeleton]="loading()"
+  >
     <div><dt>Plan</dt><dd>Pro</dd></div>
     <div><dt>Seats</dt><dd>12 / 20</dd></div>
     <div><dt>Region</dt><dd>eu-central-1</dd></div>
   </ruby-description-list>
 
-  <ruby-card class="media-card" [rubySkeleton]="loading()">
+  <ruby-card
+    class="media-card"
+    [rubySkeleton]="loading()"
+  >
     <ruby-image
       [src]="cover"
       alt="Abstract ruby landscape"
       ratio="16/9"
-      [lazy]="false" />
+      [lazy]="false"
+    />
     <div class="media-meta">
       <b>Release 2.4</b>
       <small>Auto skeleton and ring-cut bones</small>
@@ -1642,27 +1742,49 @@ export class Example {
 </div>
 
 <div class="grid wide">
-  <ruby-card class="chart-card" [rubySkeleton]="loading()">
-    <span class="title" rubySkeletonSkip>Requests</span>
+  <ruby-card
+    class="chart-card"
+    [rubySkeleton]="loading()"
+  >
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Requests</span
+    >
     <ruby-line-chart
       class="chart"
       [labels]="chartLabels"
       [series]="chartSeries"
-      aria-label="Requests per day" />
+      aria-label="Requests per day"
+    />
   </ruby-card>
 
   <ruby-card class="options-card">
-    <span class="title" rubySkeletonSkip>Select options</span>
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Select options</span
+    >
     <ruby-option-list [rubySkeleton]="loading()">
       @for (o of regions(); track o.value) {
-        <div class="ruby-option" role="option" [attr.aria-selected]="o.value === 'fra'">
-          <ruby-option-content [option]="o" [selected]="o.value === 'fra'" />
+        <div
+          class="ruby-option"
+          role="option"
+          [attr.aria-selected]="o.value === 'fra'"
+        >
+          <ruby-option-content
+            [option]="o"
+            [selected]="o.value === 'fra'"
+          />
         </div>
       }
     </ruby-option-list>
   </ruby-card>
 
-  <ruby-card class="type-card" [rubySkeleton]="loading()">
+  <ruby-card
+    class="type-card"
+    [rubySkeleton]="loading()"
+  >
     <span class="t-36">36px Display</span>
     <span class="t-24">24px Heading</span>
     <span class="t-16">16px Lead line</span>
@@ -1675,8 +1797,12 @@ export class Example {
   class="deploys"
   [data]="deploys()"
   [columns]="columns"
-  [loading]="loading()">
-  <ng-template rubyCell="status" let-row>
+  [loading]="loading()"
+>
+  <ng-template
+    rubyCell="status"
+    let-row
+  >
     <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
   </ng-template>
 </ruby-table>
@@ -1842,9 +1968,15 @@ export class Example {
     (picked)="picked.set($event.label)"
   />
   <div class="meta">
-    <span>Value <strong>{{ city() || '—' }}</strong></span>
-    <span>Last picked <strong>{{ picked() || '—' }}</strong></span>
-    <span>Last submitted <strong>{{ submitted() || '—' }}</strong></span>
+    <span
+      >Value <strong>{{ city() || '—' }}</strong></span
+    >
+    <span
+      >Last picked <strong>{{ picked() || '—' }}</strong></span
+    >
+    <span
+      >Last submitted <strong>{{ submitted() || '—' }}</strong></span
+    >
   </div>
 </div>
 ```
@@ -2010,7 +2142,11 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <div class="groups">
-  <ruby-avatar-group [people]="crew.slice(0, 5)" [total]="13" [size]="40" />
+  <ruby-avatar-group
+    [people]="crew.slice(0, 5)"
+    [total]="13"
+    [size]="40"
+  />
 </div>
 ```
 
@@ -2196,7 +2332,8 @@ export class Example {
     [name]="p.name"
     [src]="p.src"
     [status]="p.status"
-    [size]="44" />
+    [size]="44"
+  />
 }
 @for (p of people.slice(0, 3); track p.name) {
   <ruby-avatar
@@ -2204,7 +2341,8 @@ export class Example {
     [src]="p.src"
     [status]="p.status"
     shape="square"
-    [size]="44" />
+    [size]="44"
+  />
 }
 ```
 
@@ -2354,7 +2492,10 @@ export class Example {
 
 ```html
 @for (t of tones; track t.tone) {
-  <ruby-badge [tone]="t.tone" [count]="8" />
+  <ruby-badge
+    [tone]="t.tone"
+    [count]="8"
+  />
 }
 ```
 
@@ -2511,7 +2652,11 @@ export class Example {
 ```html
 <div class="stack">
   @for (s of statuses; track $index) {
-    <ruby-banner [status]="s.status" dismissible>{{ s.text }}</ruby-banner>
+    <ruby-banner
+      [status]="s.status"
+      dismissible
+      >{{ s.text }}</ruby-banner
+    >
   }
 </div>
 ```
@@ -2657,7 +2802,11 @@ export class Example {
 ```html
 <ruby-card class="card">
   <span class="title">Sessions</span>
-  <ruby-bar-chart [labels]="weekdays" [series]="sessions" aria-label="Sessions per weekday" />
+  <ruby-bar-chart
+    [labels]="weekdays"
+    [series]="sessions"
+    aria-label="Sessions per weekday"
+  />
 </ruby-card>
 ```
 
@@ -2851,7 +3000,8 @@ export class Example {
   class="wide"
   eyebrow="Work"
   heading="Selected projects"
-  lede="Recent launches, built on the same parts.">
+  lede="Recent launches, built on the same parts."
+>
   <ruby-project-grid [projects]="projects" />
 </ruby-block>
 ```
@@ -3058,7 +3208,10 @@ export class Example {
 ```
 
 ```html
-<ruby-breadcrumbs [items]="trail.crumbs()" (navigate)="trail.go($event)" />
+<ruby-breadcrumbs
+  [items]="trail.crumbs()"
+  (navigate)="trail.go($event)"
+/>
 ```
 
 ---
@@ -3225,13 +3378,36 @@ export class Example {
 
 ```html
 <ruby-button-group aria-label="Align">
-  <button rubyButton [icon]="left">Left</button>
-  <button rubyButton [icon]="center">Center</button>
-  <button rubyButton [icon]="right">Right</button>
+  <button
+    rubyButton
+    [icon]="left"
+    >Left</button
+  >
+  <button
+    rubyButton
+    [icon]="center"
+    >Center</button
+  >
+  <button
+    rubyButton
+    [icon]="right"
+    >Right</button
+  >
 </ruby-button-group>
-<ruby-button-group variant="primary" aria-label="Page">
-  <button rubyButton [icon]="prev">Back</button>
-  <button rubyButton [iconEnd]="next">Next</button>
+<ruby-button-group
+  variant="primary"
+  aria-label="Page"
+>
+  <button
+    rubyButton
+    [icon]="prev"
+    >Back</button
+  >
+  <button
+    rubyButton
+    [iconEnd]="next"
+    >Next</button
+  >
 </ruby-button-group>
 ```
 
@@ -3423,10 +3599,27 @@ export class Example {
 ```
 
 ```html
-<button rubyButton variant="primary">Save</button>
-<button rubyButton variant="secondary">Cancel</button>
-<button rubyButton variant="ghost">Skip</button>
-<button rubyButton variant="danger" [icon]="trash">Delete</button>
+<button
+  rubyButton
+  variant="primary"
+  >Save</button
+>
+<button
+  rubyButton
+  variant="secondary"
+  >Cancel</button
+>
+<button
+  rubyButton
+  variant="ghost"
+  >Skip</button
+>
+<button
+  rubyButton
+  variant="danger"
+  [icon]="trash"
+  >Delete</button
+>
 ```
 
 ---
@@ -3591,7 +3784,10 @@ export class Example {
 </div>
 
 <div class="col">
-  <ruby-calendar view="week" [(date)]="week" />
+  <ruby-calendar
+    view="week"
+    [(date)]="week"
+  />
   <p class="note">{{ week() | date: 'mediumDate' }}</p>
 </div>
 ```
@@ -3724,13 +3920,19 @@ export class Example {
 ```
 
 ```html
-<ruby-cta-band class="wide" heading="Start building today" lede="Free while you try it. No card needed.">
+<ruby-cta-band
+  class="wide"
+  heading="Start building today"
+  lede="Free while you try it. No card needed."
+>
   <a
     rubyButton
     variant="primary"
     size="lg"
     href="#"
-    [iconEnd]="arrow">Get started</a>
+    [iconEnd]="arrow"
+    >Get started</a
+  >
 </ruby-cta-band>
 ```
 
@@ -3934,9 +4136,15 @@ export class Example {
   </div>
 </ruby-card>
 
-<ruby-card class="demo" layer="0">
+<ruby-card
+  class="demo"
+  layer="0"
+>
   <div rubyCardHeader>Usage <span class="push s">This month</span></div>
-  <div rubySurface="-1" class="well">
+  <div
+    rubySurface="-1"
+    class="well"
+  >
     <span class="big">12,480</span>
     <span class="s">of 20,000 credits</span>
   </div>
@@ -4116,23 +4324,32 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-carousel class="wide" label="Covers">
+<ruby-carousel
+  class="wide"
+  label="Covers"
+>
   @for (c of covers; track c.src) {
     <ruby-image
       rubySlide
       [src]="c.src"
       [alt]="c.alt"
-      ratio="4/5" />
+      ratio="4/5"
+    />
   }
 </ruby-carousel>
 
-<ruby-carousel class="wide" look="deck" label="Covers">
+<ruby-carousel
+  class="wide"
+  look="deck"
+  label="Covers"
+>
   @for (c of covers; track c.src) {
     <ruby-image
       rubySlide
       [src]="c.src"
       [alt]="c.alt"
-      ratio="4/5" />
+      ratio="4/5"
+    />
   }
 </ruby-carousel>
 ```
@@ -4357,27 +4574,30 @@ export class Example {
 <div class="grid">
   <ruby-card class="card">
     <span class="title">Requests</span>
-  <ruby-line-chart
-    state="loading"
-    [labels]="days"
-    [series]="loadingLine"
-    aria-label="Requests per day" />
+    <ruby-line-chart
+      state="loading"
+      [labels]="days"
+      [series]="loadingLine"
+      aria-label="Requests per day"
+    />
   </ruby-card>
   <ruby-card class="card">
     <span class="title">Sessions</span>
-  <ruby-bar-chart
-    state="loading"
-    [labels]="weekdays"
-    [series]="loadingBars"
-    aria-label="Sessions per weekday" />
+    <ruby-bar-chart
+      state="loading"
+      [labels]="weekdays"
+      [series]="loadingBars"
+      aria-label="Sessions per weekday"
+    />
   </ruby-card>
   <ruby-card class="card">
     <span class="title">Tokens by model</span>
-  <ruby-donut-chart
-    state="loading"
-    [slices]="pendingSlices"
-    label="Tokens"
-    aria-label="Tokens by model" />
+    <ruby-donut-chart
+      state="loading"
+      [slices]="pendingSlices"
+      label="Tokens"
+      aria-label="Tokens by model"
+    />
   </ruby-card>
 </div>
 ```
@@ -4526,7 +4746,11 @@ export class Example {
   <ruby-checkbox [checked]="true">Push</ruby-checkbox>
   <ruby-checkbox [indeterminate]="true">Some</ruby-checkbox>
   <ruby-checkbox disabled>Off and locked</ruby-checkbox>
-  <ruby-checkbox [checked]="true" disabled>On and locked</ruby-checkbox>
+  <ruby-checkbox
+    [checked]="true"
+    disabled
+    >On and locked</ruby-checkbox
+  >
 </div>
 ```
 
@@ -4703,7 +4927,8 @@ export class Example {
           [tone]="t.tone"
           removable
           [removeLabel]="'Remove ' + t.label"
-          (removed)="drop(v.name, t.label)">
+          (removed)="drop(v.name, t.label)"
+        >
           {{ t.label }}
         </ruby-chip>
       } @empty {
@@ -4879,7 +5104,11 @@ export class Example {
 ```
 
 ```html
-<ruby-code-block class="demo" filename="approach.ts" [code]="ts" />
+<ruby-code-block
+  class="demo"
+  filename="approach.ts"
+  [code]="ts"
+/>
 ```
 
 ---
@@ -5044,8 +5273,16 @@ export class Example {
 ```
 
 ```html
-<div rubyCollapsible class="demo">
-  <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+<div
+  rubyCollapsible
+  class="demo"
+>
+  <button rubyCollapsibleTrigger
+    >Advanced
+    <ruby-icon
+      class="ruby-chevron"
+      [icon]="rubyChevronDown"
+  /></button>
   <ruby-collapsible-content>
     <p class="m body">Retries, timeouts and the region used for new deploys.</p>
   </ruby-collapsible-content>
@@ -5192,7 +5429,10 @@ export class Example {
 ```html
 <ruby-color-picker [(value)]="popover" />
 
-<ruby-color-picker look="inline" [(value)]="inline" />
+<ruby-color-picker
+  look="inline"
+  [(value)]="inline"
+/>
 ```
 
 ---
@@ -5407,7 +5647,8 @@ export class Example {
     [options]="people"
     [(value)]="owner"
     placeholder="Assign to"
-    aria-label="Owner" />
+    aria-label="Owner"
+  />
   <p class="note">{{ owner() ?? '—' }}</p>
 </div>
 ```
@@ -5758,12 +5999,18 @@ export class Example {
 ```
 
 ```html
-<button rubyButton [icon]="search" [rubyCommandTrigger]="menu">Search<ruby-kbd keys="mod+k" /></button>
+<button
+  rubyButton
+  [icon]="search"
+  [rubyCommandTrigger]="menu"
+  >Search<ruby-kbd keys="mod+k"
+/></button>
 <ruby-command-menu
   #menu
   [commands]="commands"
   shortcut="mod+k"
-  storageKey="sc-cmd" />
+  storageKey="sc-cmd"
+/>
 ```
 
 ---
@@ -5899,9 +6146,21 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <div class="col">
-  <ruby-compare class="demo" label="Colour grade" [(value)]="split">
-    <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
-    <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
+  <ruby-compare
+    class="demo"
+    label="Colour grade"
+    [(value)]="split"
+  >
+    <img
+      rubyBefore
+      src="media/lake-before.jpg"
+      alt="Before: flat grey"
+    />
+    <img
+      rubyAfter
+      src="media/lake-after.jpg"
+      alt="After: graded"
+    />
   </ruby-compare>
   <span class="s">{{ split() }}% before</span>
 </div>
@@ -6053,8 +6312,16 @@ export class Example {
 ```
 
 ```html
-<button rubyButton variant="secondary" (click)="copy()">
-  <ruby-content-swap [key]="copied()" [direction]="copied() ? 1 : -1" axis="x">
+<button
+  rubyButton
+  variant="secondary"
+  (click)="copy()"
+>
+  <ruby-content-swap
+    [key]="copied()"
+    [direction]="copied() ? 1 : -1"
+    axis="x"
+  >
     @if (copied()) {
       <ruby-icon [icon]="rubyCheck" /> Copied
     } @else {
@@ -6244,18 +6511,39 @@ export class Example {
   class="area"
   rubyShape
   rubyLayer="-1"
-  [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
+  [rubyContextMenuTrigger]="canvas"
+  >Right-click or long press</div
+>
 
 <ng-template #canvas>
   <ruby-context-menu>
     <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>
-    <button rubyMenuItem><ruby-icon [icon]="share" />Share<ruby-kbd keys="mod+shift+s" /></button>
-    <button rubyMenuItem [rubySubmenuTrigger]="arrange"><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevronRight" /></button>
+    <button rubyMenuItem
+      ><ruby-icon [icon]="share" />Share<ruby-kbd keys="mod+shift+s"
+    /></button>
+    <button
+      rubyMenuItem
+      [rubySubmenuTrigger]="arrange"
+      ><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevronRight"
+    /></button>
     <hr />
-    <button rubyMenuItemCheckbox [(checked)]="grid">Show grid</button>
-    <button rubyMenuItemCheckbox [(checked)]="snap">Snap to grid</button>
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="grid"
+      >Show grid</button
+    >
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="snap"
+      >Snap to grid</button
+    >
     <hr />
-    <button rubyMenuItem danger disabled><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+    <button
+      rubyMenuItem
+      danger
+      disabled
+      ><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace"
+    /></button>
   </ruby-context-menu>
 </ng-template>
 
@@ -6399,11 +6687,23 @@ export class Example {}
 ```
 
 ```html
-<div class="snippet" rubyShape rubyLayer="-1">
+<div
+  class="snippet"
+  rubyShape
+  rubyLayer="-1"
+>
   <code>npm i &#64;reazndev/ruby-ui</code>
-  <button rubyCopyButton value="npm i @reazndev/ruby-ui" aria-label="Copy command"></button>
+  <button
+    rubyCopyButton
+    value="npm i @reazndev/ruby-ui"
+    aria-label="Copy command"
+  ></button>
 </div>
-<button rubyCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
+<button
+  rubyCopyButton
+  value="https://ruby.dev/r/8f2a"
+  >Copy link</button
+>
 ```
 
 ---
@@ -6588,13 +6888,22 @@ export class Example {
   class="region"
   rubyShape
   rubyLayer="-1"
-  rubyCursor>
+  rubyCursor
+>
   <a
     class="work"
     href="#"
     data-cursor-label="View"
-    (click)="$event.preventDefault()">
-    <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
+    (click)="$event.preventDefault()"
+  >
+    <span
+      class="cover"
+      rubyShape
+      ><img
+        rubyShapeClip
+        src="sig/cover-3.jpg"
+        alt="Project cover"
+    /></span>
     <span>Ruby Labs <ruby-icon [icon]="arrow" /></span>
   </a>
   <div class="row">
@@ -6602,21 +6911,29 @@ export class Example {
       rubyButton
       variant="primary"
       size="sm"
-      [icon]="plus">Add</button>
+      [icon]="plus"
+      >Add</button
+    >
     <button
       rubyIconButton
       round
       [icon]="heart"
-      aria-label="Like"></button>
+      aria-label="Like"
+    ></button>
     <button
       rubyIconButton
       round
       [icon]="star"
-      aria-label="Star"></button>
+      aria-label="Star"
+    ></button>
   </div>
   <ruby-field>
     <ruby-icon [icon]="search" />
-    <input rubyInput placeholder="Search" aria-label="Search" />
+    <input
+      rubyInput
+      placeholder="Search"
+      aria-label="Search"
+    />
   </ruby-field>
 </div>
 ```
@@ -6792,12 +7109,20 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-date-picker [(date)]="a" placeholder="Due date" aria-label="Due date" />
+  <ruby-date-picker
+    [(date)]="a"
+    placeholder="Due date"
+    aria-label="Due date"
+  />
   <p class="note">{{ (a() | date: 'mediumDate') ?? '—' }}</p>
 </div>
 
 <div class="col">
-  <ruby-date-picker look="field" [(date)]="b" aria-label="Due date" />
+  <ruby-date-picker
+    look="field"
+    [(date)]="b"
+    aria-label="Due date"
+  />
   <p class="note">{{ b() | date: 'mediumDate' }}</p>
 </div>
 ```
@@ -6946,8 +7271,14 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-date-range-picker [(start)]="a1" [(end)]="a2" aria-label="Dates" />
-  <p class="note">{{ (a1() | date: 'MMM d') ?? '—' }} → {{ (a2() | date: 'MMM d') ?? '—' }}</p>
+  <ruby-date-range-picker
+    [(start)]="a1"
+    [(end)]="a2"
+    aria-label="Dates"
+  />
+  <p class="note"
+    >{{ (a1() | date: 'MMM d') ?? '—' }} → {{ (a2() | date: 'MMM d') ?? '—' }}</p
+  >
 </div>
 
 <div class="col">
@@ -6955,8 +7286,11 @@ export class Example {
     look="field"
     [(start)]="b1"
     [(end)]="b2"
-    aria-label="Dates" />
-  <p class="note">{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p>
+    aria-label="Dates"
+  />
+  <p class="note"
+    >{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p
+  >
 </div>
 ```
 
@@ -7126,7 +7460,10 @@ export class Example {
 ```html
 <ruby-description-list class="demo">
   @for (p of pairs; track p.k) {
-    <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+    <div
+      ><dt>{{ p.k }}</dt
+      ><dd>{{ p.v }}</dd></div
+    >
   }
 </ruby-description-list>
 ```
@@ -7334,21 +7671,38 @@ export class Example {
 
 ```html
 <div class="row spread">
-  <button rubyButton [icon]="pencil" [rubyDialogTrigger]="dialog">Rename</button>
+  <button
+    rubyButton
+    [icon]="pencil"
+    [rubyDialogTrigger]="dialog"
+    >Rename</button
+  >
   <button
     rubyIconButton
     variant="secondary"
     [icon]="settings"
     aria-label="Rename"
-    [rubyDialogTrigger]="dialog"></button>
-  <button rubyButton variant="ghost" [rubyDialogTrigger]="dialog">Rename from here</button>
+    [rubyDialogTrigger]="dialog"
+  ></button>
+  <button
+    rubyButton
+    variant="ghost"
+    [rubyDialogTrigger]="dialog"
+    >Rename from here</button
+  >
 </div>
 
-<ng-template #dialog let-close="close">
+<ng-template
+  #dialog
+  let-close="close"
+>
   <ruby-dialog>
     <h2 rubyDialogTitle>Rename project</h2>
     <p rubyDialogDescription>The new name lasts until you leave this example.</p>
-    <form id="rename-project" (submit)="$event.preventDefault(); projectName.set(name.value.trim()); close()">
+    <form
+      id="rename-project"
+      (submit)="$event.preventDefault(); projectName.set(name.value.trim()); close()"
+    >
       <ruby-field>
         <input
           #name
@@ -7356,16 +7710,24 @@ export class Example {
           aria-label="Project name"
           [value]="projectName()"
           required
-          pattern=".*\S.*" />
+          pattern=".*\S.*"
+        />
       </ruby-field>
     </form>
     <footer rubyDialogActions>
-      <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
+      <button
+        rubyButton
+        variant="ghost"
+        rubyDialogClose
+        >Cancel</button
+      >
       <button
         rubyButton
         variant="primary"
         type="submit"
-        form="rename-project">Save</button>
+        form="rename-project"
+        >Save</button
+      >
     </footer>
   </ruby-dialog>
 </ng-template>
@@ -7514,7 +7876,11 @@ export class Example {
 ```
 
 ```html
-<ruby-diff class="demo" filename="clamp.ts" [diff]="patch" />
+<ruby-diff
+  class="demo"
+  filename="clamp.ts"
+  [diff]="patch"
+/>
 ```
 
 ---
@@ -7691,37 +8057,52 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="1">
-  <figure class="px-media" rubyDither>
+  <figure
+    class="px-media"
+    rubyDither
+  >
     <img
       [src]="demo.peak"
       alt="Snow peak at dusk"
       width="720"
-      height="900" />
+      height="900"
+    />
   </figure>
 </ruby-aspect-frame>
 
-<ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
+<ruby-aspect-frame
+  ratio="3/2"
+  [shape]="notch"
+  [shapeTarget]="replayButton"
+>
   <figure
     class="px-media"
     rubyDither="bayer4"
     trigger="view"
     pixel="3"
     [palette]="threeTone"
-    #bayer="rubyDither">
+    #bayer="rubyDither"
+  >
     <img
       [src]="demo.lake"
       alt="Boat on a glacier lake"
       width="960"
-      height="640" />
+      height="640"
+    />
   </figure>
-  <span #replayButton rubyFrameAction class="px-replay">
+  <span
+    #replayButton
+    rubyFrameAction
+    class="px-replay"
+  >
     <button
       rubyIconButton
       round
       variant="float"
       [icon]="replayIcon"
       aria-label="Replay"
-      (click)="bayer.replay()"></button>
+      (click)="bayer.replay()"
+    ></button>
   </span>
 </ruby-aspect-frame>
 ```
@@ -7882,7 +8263,11 @@ export class Example {
 ```
 
 ```html
-<ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+<ruby-dock
+  [items]="apps()"
+  aria-label="Apps"
+  (activate)="launch($event)"
+/>
 ```
 
 ---
@@ -8037,7 +8422,8 @@ export class Example {
     [slices]="slices"
     [format]="compact"
     label="Tokens"
-    aria-label="Tokens by model" />
+    aria-label="Tokens by model"
+  />
 </ruby-card>
 ```
 
@@ -8232,26 +8618,58 @@ export class Example {
 ```
 
 ```html
-<button rubyButton [icon]="mapPin" [rubyDialogTrigger]="snapping">Details</button>
+<button
+    rubyButton
+    [icon]="mapPin"
+    [rubyDialogTrigger]="snapping"
+    >Details</button
+  >
 
-  <button rubyButton [icon]="filter" [rubyDialogTrigger]="sideSheet">Filters</button>
+  <button
+    rubyButton
+    [icon]="filter"
+    [rubyDialogTrigger]="sideSheet"
+    >Filters</button
+  >
 
 <ng-template #snapping>
-  <ruby-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
+  <ruby-drawer
+    [snapPoints]="[0.45, 1]"
+    label="Studio Pesto"
+  >
     <ng-container *ngTemplateOutlet="studio" />
     <!-- Here, not in the shared template: rubyDialogClose finds its drawer where it is written. -->
-    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
+    <div class="row end"
+      ><button
+        rubyButton
+        variant="primary"
+        rubyDialogClose
+        >Book</button
+      ></div
+    >
   </ruby-drawer>
 </ng-template>
 
 <ng-template #sideSheet>
-  <ruby-drawer side="right" label="Filters">
+  <ruby-drawer
+    side="right"
+    label="Filters"
+  >
     <p class="title">Filters</p>
     <p class="muted">Swipe right or press Escape to close.</p>
     @for (r of rows; track r.label) {
-      <div class="item"><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div>
+      <div class="item"
+        ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
+      >
     }
-    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Apply</button></div>
+    <div class="row end"
+      ><button
+        rubyButton
+        variant="primary"
+        rubyDialogClose
+        >Apply</button
+      ></div
+    >
   </ruby-drawer>
 </ng-template>
 
@@ -8259,7 +8677,9 @@ export class Example {
   <p class="title">Studio Pesto</p>
   <p class="muted">Drag up for the full sheet, down to close.</p>
   @for (r of rows; track r.label) {
-    <div class="item"><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div>
+    <div class="item"
+      ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
+    >
   }
 </ng-template>
 ```
@@ -8412,12 +8832,15 @@ export class Example {
     class="demo"
     [variant]="v.variant"
     [icon]="inbox"
-    text="No issues yet">
+    text="No issues yet"
+  >
     <button
       rubyButton
       size="sm"
       [variant]="v.variant === 'row' ? 'secondary' : 'primary'"
-      [icon]="plus">New issue</button>
+      [icon]="plus"
+      >New issue</button
+    >
   </ruby-empty-state>
 }
 ```
@@ -8759,7 +9182,10 @@ export class Example {
   <label rubyLabel>Project name</label>
   <ruby-field>
     <ruby-icon [icon]="rubyFolder" />
-    <input rubyInput value="portfolio-v3" />
+    <input
+      rubyInput
+      value="portfolio-v3"
+    />
   </ruby-field>
   <p rubyDescription>Lowercase letters, numbers and dashes.</p>
 </ruby-form-field>
@@ -8768,7 +9194,11 @@ export class Example {
   <ruby-field variant="floating">
     <ruby-icon [icon]="rubyMail" />
     <label rubyLabel>Email</label>
-    <input rubyInput type="email" placeholder="you@company.com" />
+    <input
+      rubyInput
+      type="email"
+      placeholder="you@company.com"
+    />
   </ruby-field>
 </ruby-form-field>
 ```
@@ -8951,18 +9381,33 @@ export class Example {}
 ```
 
 ```html
-<ruby-fieldset legend="Billing" [hint]="hint() ? 'Shown on every invoice.' : undefined" [disabled]="disabled()">
+<ruby-fieldset
+  legend="Billing"
+  [hint]="hint() ? 'Shown on every invoice.' : undefined"
+  [disabled]="disabled()"
+>
   <ruby-form-field>
     <label rubyLabel>Company</label>
-    <ruby-field><input rubyInput value="Ruby Labs" /></ruby-field>
+    <ruby-field
+      ><input
+        rubyInput
+        value="Ruby Labs"
+    /></ruby-field>
   </ruby-form-field>
   <ruby-form-field>
     <label rubyLabel>VAT number</label>
-    <ruby-field><input rubyInput placeholder="CH-123.456.789" /></ruby-field>
+    <ruby-field
+      ><input
+        rubyInput
+        placeholder="CH-123.456.789"
+    /></ruby-field>
   </ruby-form-field>
   <ruby-form-field>
     <label rubyLabel>Seats</label>
-    <ruby-number-field [value]="12" [min]="1" />
+    <ruby-number-field
+      [value]="12"
+      [min]="1"
+    />
   </ruby-form-field>
 </ruby-fieldset>
 ```
@@ -9214,7 +9659,8 @@ export class Example {}
   [variant]="variant()"
   [multiple]="multiple()"
   [disabled]="disabled()"
-  (selected)="add($event)" />
+  (selected)="add($event)"
+/>
 <ruby-file-list>
   @for (f of files(); track f.id) {
     <ruby-file-item
@@ -9222,7 +9668,8 @@ export class Example {}
       [size]="f.size"
       [progress]="f.progress"
       [error]="f.error"
-      (remove)="remove(f.id)" />
+      (remove)="remove(f.id)"
+    />
   }
 </ruby-file-list>
 ```
@@ -9375,10 +9822,20 @@ export class Example {
 ```html
 <div class="col">
   <div class="phone">
-    <div class="feed" #feed>
-      @for (p of posts; track p) { <div class="post"></div> }
+    <div
+      class="feed"
+      #feed
+    >
+      @for (p of posts; track p) {
+        <div class="post"></div>
+      }
     </div>
-    <button rubyFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+    <button
+      rubyFab
+      [icon]="pencil"
+      [scrollTarget]="feed"
+      >Compose</button
+    >
   </div>
 </div>
 ```
@@ -9533,8 +9990,16 @@ export class Example {
 ```
 
 ```html
-<ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs">
-  <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+<ruby-site-footer
+  class="wide"
+  [columns]="columns"
+  note="© 2026 Ruby Labs"
+>
+  <span
+    rubyFooterBrand
+    class="brand"
+    ><i></i>Ruby</span
+  >
 </ruby-site-footer>
 ```
 
@@ -9819,7 +10284,11 @@ export class Example {}
 ```
 
 ```html
-<form class="col" [formGroup]="group" (ngSubmit)="group.markAllAsTouched()">
+<form
+  class="col"
+  [formGroup]="group"
+  (ngSubmit)="group.markAllAsTouched()"
+>
   <ruby-form-field>
     <label rubyLabel>Email</label>
     <ruby-field>
@@ -9828,7 +10297,8 @@ export class Example {}
         rubyInput
         type="email"
         formControlName="email"
-        placeholder="you@company.com" />
+        placeholder="you@company.com"
+      />
     </ruby-field>
     <p rubyDescription>For sign-in only.</p>
     <p rubyError="required">Enter your email.</p>
@@ -9838,12 +10308,20 @@ export class Example {}
     <label rubyLabel>Username</label>
     <ruby-field>
       <ruby-icon [icon]="rubyUser" />
-      <input rubyInput formControlName="username" />
+      <input
+        rubyInput
+        formControlName="username"
+      />
     </ruby-field>
     <p rubyDescription>3 characters or more.</p>
     <p rubyError="minlength">Too short.</p>
   </ruby-form-field>
-  <button rubyButton variant="primary" type="submit">Continue</button>
+  <button
+    rubyButton
+    variant="primary"
+    type="submit"
+    >Continue</button
+  >
 </form>
 ```
 
@@ -10287,7 +10765,13 @@ export class Example {
   @for (n of stopCounts; track n) {
     <div>
       <ruby-aspect-frame ratio="16/9">
-        <div class="px-media"><canvas rubyGradient [colors]="stopSets[n]" [resolution]="0.5"></canvas></div>
+        <div class="px-media"
+          ><canvas
+            rubyGradient
+            [colors]="stopSets[n]"
+            [resolution]="0.5"
+          ></canvas
+        ></div>
       </ruby-aspect-frame>
       <div class="px-cap">{{ n }} stops</div>
     </div>
@@ -10469,9 +10953,15 @@ export class Example {}
     pattern="noise"
     cell="12"
     [color]="mist"
-    label="Drifting noise" />
+    label="Drifting noise"
+  />
   <p rubyHeroEyebrow>Ruby UI</p>
-  <h1 rubyHeroTitle>Interfaces that feel <ruby-text-loop class="word" [words]="words" /></h1>
+  <h1 rubyHeroTitle
+    >Interfaces that feel
+    <ruby-text-loop
+      class="word"
+      [words]="words"
+  /></h1>
   <p rubyHeroLede>Angular components with G2 corners, soft depth and one global speed.</p>
   <div rubyHeroActions>
     <a
@@ -10479,12 +10969,16 @@ export class Example {}
       variant="primary"
       size="lg"
       href="#"
-      [iconEnd]="arrow">Get started</a>
+      [iconEnd]="arrow"
+      >Get started</a
+    >
     <a
       rubyButton
       variant="ghost"
       size="lg"
-      href="#">Read the docs</a>
+      href="#"
+      >Read the docs</a
+    >
   </div>
 </ruby-hero>
 ```
@@ -10618,7 +11112,12 @@ export class Example {
 ```
 
 ```html
-<button rubyHoldButton [icon]="trash" (confirm)="done('Deleted project')">Delete project</button>
+<button
+  rubyHoldButton
+  [icon]="trash"
+  (confirm)="done('Deleted project')"
+  >Delete project</button
+>
 ```
 
 ---
@@ -10956,17 +11455,28 @@ export class Example {
 ```
 
 ```html
-<p class="line">Reviewed by <a
-    href="#"
-    class="mention"
-    (click)="$event.preventDefault()"
-    [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
+<p class="line"
+    >Reviewed by
+    <a
+      href="#"
+      class="mention"
+      (click)="$event.preventDefault()"
+      [rubyHoverCardTrigger]="profile"
+      >&#64;{{ reviewer.id }}</a
+    >
+    today.</p
+  >
 
-  <p class="line">Read the <a
-    href="#"
-    class="mention"
-    (click)="$event.preventDefault()"
-    [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
+  <p class="line"
+    >Read the
+    <a
+      href="#"
+      class="mention"
+      (click)="$event.preventDefault()"
+      [rubyHoverCardTrigger]="preview"
+      >motion notes</a
+    >.</p
+  >
 
 <ng-template #profile>
   <ruby-hover-card class="profile">
@@ -11093,7 +11603,10 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-hover-expand-gallery [items]="covers" aria-label="Alpine light" />
+<ruby-hover-expand-gallery
+  [items]="covers"
+  aria-label="Alpine light"
+/>
 ```
 
 ---
@@ -11263,7 +11776,11 @@ export class Example {
 ```
 
 ```html
-<ruby-roster [people]="people" [max]="5" label="Team" />
+<ruby-roster
+  [people]="people"
+  [max]="5"
+  label="Team"
+/>
 ```
 
 ---
@@ -11411,19 +11928,23 @@ export class Example {
   rubyShape
   rubyLayer="-1"
   role="radiogroup"
-  rubyHoverZone="button">
+  rubyHoverZone="button"
+>
   <span
     class="thumb"
     [rubyIndicator]="active()"
     rubyShape
     rubyLayer="1"
-    rubyPaint="control"></span>
+    rubyPaint="control"
+  ></span>
   @for (o of options; track o; let i = $index) {
     <button
       #opt
       role="radio"
       [attr.aria-checked]="selected() === i"
-      (click)="selected.set(i)">{{ o }}</button>
+      (click)="selected.set(i)"
+      >{{ o }}</button
+    >
   }
 </div>
 ```
@@ -11591,7 +12112,11 @@ export class Example {
 
 ```html
 @for (i of icons; track i.label) {
-  <button rubyIconButton [icon]="i.icon" [aria-label]="i.label"></button>
+  <button
+    rubyIconButton
+    [icon]="i.icon"
+    [aria-label]="i.label"
+  ></button>
 }
 
 @for (i of icons; track i.label) {
@@ -11600,14 +12125,16 @@ export class Example {
     variant="secondary"
     round
     [icon]="i.icon"
-    [aria-label]="i.label"></button>
+    [aria-label]="i.label"
+  ></button>
 }
 <button
   rubyIconButton
   variant="primary"
   round
   [icon]="plus"
-  aria-label="New"></button>
+  aria-label="New"
+></button>
 ```
 
 ---
@@ -11888,7 +12415,10 @@ export class Example {
 ```
 
 ```html
-<div class="row" rubyHoverZone=".demo">
+<div
+  class="row"
+  rubyHoverZone=".demo"
+>
   @for (run of runs; track $index; let i = $index) {
     <button
       class="demo"
@@ -11896,7 +12426,10 @@ export class Example {
       [attr.aria-label]="run.icon.name + ', ' + states()[i]"
       (click)="start(i)"
     >
-      <ruby-icon-state [icon]="run.icon" [state]="states()[i]" />
+      <ruby-icon-state
+        [icon]="run.icon"
+        [state]="states()[i]"
+      />
     </button>
   }
   @for (icon of reacts; track icon.name) {
@@ -11904,8 +12437,12 @@ export class Example {
       class="demo"
       rubyInteractive
       [attr.aria-label]="icon.name"
-      (click)="glyph.play()">
-      <ruby-icon-state #glyph [icon]="icon" />
+      (click)="glyph.play()"
+    >
+      <ruby-icon-state
+        #glyph
+        [icon]="icon"
+      />
     </button>
   }
 </div>
@@ -12190,7 +12727,10 @@ export class Example {
 ```
 
 ```html
-<div class="row" rubyHoverZone=".demo">
+<div
+  class="row"
+  rubyHoverZone=".demo"
+>
   @for (pair of pairs; track $index; let i = $index) {
     <button
       class="demo"
@@ -12198,7 +12738,10 @@ export class Example {
       [attr.aria-label]="pair[flips()[i] % 2].name"
       (click)="flip(i)"
     >
-      <ruby-icon [icon]="pair[flips()[i] % 2]" [morph]="morph()" />
+      <ruby-icon
+        [icon]="pair[flips()[i] % 2]"
+        [morph]="morph()"
+      />
     </button>
   }
 </div>
@@ -12367,13 +12910,16 @@ export class Example {
     class="demo"
     [src]="shown()"
     [alt]="photo.alt"
-    ratio="3/2" />
+    ratio="3/2"
+  />
   <button
     rubyButton
     variant="ghost"
     size="sm"
     [icon]="replay"
-    (click)="reload()">Reload</button>
+    (click)="reload()"
+    >Reload</button
+  >
 </div>
 ```
 
@@ -12509,19 +13055,33 @@ export class Example {
 ```
 
 ```html
-<div class="scroller" tabindex="0" aria-label="Entrance demo">
+<div
+  class="scroller"
+  tabindex="0"
+  aria-label="Entrance demo"
+>
   <p class="hint fx-muted">Scroll</p>
   <div
     class="fx-card hero"
     rubyShape
     rubyLayer="-1"
-    rubyInView>
+    rubyInView
+  >
     <b>Release 0.4</b>
     <span class="fx-muted">Shape engine, tokens and motion.</span>
   </div>
-  <ul class="list" rubyStagger [rubyStaggerStep]="50">
+  <ul
+    class="list"
+    rubyStagger
+    [rubyStaggerStep]="50"
+  >
     @for (item of items; track item) {
-      <li class="fx-card" rubyShape rubyLayer="-1">{{ item }}</li>
+      <li
+        class="fx-card"
+        rubyShape
+        rubyLayer="-1"
+        >{{ item }}</li
+      >
     }
   </ul>
 </div>
@@ -12680,14 +13240,20 @@ export class Example {
 @for (v of variants; track v.variant) {
   <div class="stack">
     @for (s of statuses; track s.status) {
-      <ruby-alert [variant]="v.variant" [status]="s.status" [heading]="s.heading">
+      <ruby-alert
+        [variant]="v.variant"
+        [status]="s.status"
+        [heading]="s.heading"
+      >
         {{ s.text }}
         @if (v.variant === 'compact' && s.status === 'warning') {
           <button
             rubyButton
             size="sm"
             variant="ghost"
-            rubyAlertAction>Review</button>
+            rubyAlertAction
+            >Review</button
+          >
         }
       </ruby-alert>
     }
@@ -13080,24 +13646,32 @@ export class Example {}
   rubyShape
   rubyInteractive
   rubyLayer="1"
-  rubyPaint="control">Save</button>
+  rubyPaint="control"
+  >Save</button
+>
 <button
   class="pill"
   rubyShape
   rubyInteractive
   rubyLayer="1"
-  rubyPaint="primary">Publish</button>
+  rubyPaint="primary"
+  >Publish</button
+>
 <button
   class="pill"
   rubyShape
   rubyInteractive
-  rubyLayer="-1">Field</button>
+  rubyLayer="-1"
+  >Field</button
+>
 <div
   class="card"
   tabindex="0"
   rubyShape
   rubyInteractive
-  rubyLayer="-1">Card</div>
+  rubyLayer="-1"
+  >Card</div
+>
 <button
   class="pill"
   rubyShape
@@ -13105,7 +13679,9 @@ export class Example {}
   rubyInteractiveDisabled
   rubyLayer="1"
   rubyPaint="control"
-  disabled>Off</button>
+  disabled
+  >Off</button
+>
 ```
 
 ---
@@ -13250,7 +13826,10 @@ export class Example {
 @for (p of platforms; track p.platform) {
   <div class="keys">
     @for (k of shortcuts; track k) {
-      <ruby-kbd [keys]="k" [platform]="p.platform" />
+      <ruby-kbd
+        [keys]="k"
+        [platform]="p.platform"
+      />
     }
   </div>
 }
@@ -13409,10 +13988,17 @@ export class Example {
 
 ```html
 @for (theme of themes; track theme) {
-  <div class="board" [attr.data-theme]="theme">
+  <div
+    class="board"
+    [attr.data-theme]="theme"
+  >
     <div class="tiles">
       @for (t of tiles; track $index) {
-        <div class="tile" rubyShape [rubyLayer]="t.layer">
+        <div
+          class="tile"
+          rubyShape
+          [rubyLayer]="t.layer"
+        >
           <b>
             {{ t.name }}
             @if (t.knob) {
@@ -13420,7 +14006,8 @@ export class Example {
                 class="knob"
                 rubyShape
                 rubyLayer="1"
-                rubyPaint="control"></i>
+                rubyPaint="control"
+              ></i>
             }
           </b>
           <span>{{ t.label }}</span>
@@ -13428,22 +14015,39 @@ export class Example {
       }
     </div>
     <div class="nest">
-      <div class="tray" rubyShape rubyLayer="-1">
+      <div
+        class="tray"
+        rubyShape
+        rubyLayer="-1"
+      >
         @for (b of ['Cut', 'Copy', 'Paste']; track b) {
           <span
             class="chip"
             rubyShape
             rubyLayer="1"
-            rubyPaint="control">{{ b }}</span>
+            rubyPaint="control"
+            >{{ b }}</span
+          >
         }
       </div>
-      <div class="card" rubyShape rubyLayer="-1">
-        <div class="field" rubyShape rubyLayer="-1">Search</div>
+      <div
+        class="card"
+        rubyShape
+        rubyLayer="-1"
+      >
+        <div
+          class="field"
+          rubyShape
+          rubyLayer="-1"
+          >Search</div
+        >
         <span
           class="chip primary"
           rubyShape
           rubyLayer="1"
-          rubyPaint="primary">Go</span>
+          rubyPaint="primary"
+          >Go</span
+        >
       </div>
     </div>
   </div>
@@ -13591,7 +14195,9 @@ export class Example {
       rubyButton
       variant="secondary"
       [icon]="rubyShuffle"
-      (click)="shuffle()">Shuffle</button>
+      (click)="shuffle()"
+      >Shuffle</button
+    >
   </div>
   <div class="chips">
     @for (chip of chips(); track chip) {
@@ -13599,7 +14205,9 @@ export class Example {
         class="chip"
         rubyShape
         rubyLayer="-1"
-        rubyLayout>{{ chip }}</span>
+        rubyLayout
+        >{{ chip }}</span
+      >
     }
   </div>
 </div>
@@ -13886,14 +14494,22 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<div class="grid" rubyLightboxGroup>
+<div
+  class="grid"
+  rubyLightboxGroup
+>
   @for (c of covers; track c.src) {
-    <button class="thumb" rubyLightbox [attr.aria-label]="'Open ' + c.alt">
+    <button
+      class="thumb"
+      rubyLightbox
+      [attr.aria-label]="'Open ' + c.alt"
+    >
       <ruby-image
         [src]="c.src"
         [alt]="c.alt"
         ratio="4/5"
-        [lazy]="false" />
+        [lazy]="false"
+      />
     </button>
   }
 </div>
@@ -14074,7 +14690,11 @@ export class Example {
 ```html
 <ruby-card class="card wide">
   <span class="title">Requests</span>
-  <ruby-line-chart [labels]="labels" [series]="series" aria-label="Requests per day" />
+  <ruby-line-chart
+    [labels]="labels"
+    [series]="series"
+    aria-label="Requests per day"
+  />
 </ruby-card>
 ```
 
@@ -14200,8 +14820,20 @@ export class Example {}
 
 ```html
 <p>
-  Read the <a rubyLink href="#" (click)="$event.preventDefault()">changelog</a> before you update, or review the
-  <a rubyLink href="#" (click)="$event.preventDefault()">full migration notes for standalone components and signals</a>.
+  Read the
+  <a
+    rubyLink
+    href="#"
+    (click)="$event.preventDefault()"
+    >changelog</a
+  >
+  before you update, or review the
+  <a
+    rubyLink
+    href="#"
+    (click)="$event.preventDefault()"
+    >full migration notes for standalone components and signals</a
+  >.
 </p>
 ```
 
@@ -14411,10 +15043,20 @@ export class Example {
 ```html
 @for (o of looks; track o.look; let v = $index) {
 
-    <ruby-list class="demo" [look]="o.look">
+    <ruby-list
+      class="demo"
+      [look]="o.look"
+    >
       @for (n of nav; track n.title; let i = $index) {
-        <button rubyListItem [selected]="selected()[v] === i" (click)="select(v, i)">
-          <ruby-icon rubyLead [icon]="n.icon" />{{ n.title }}<span rubyMeta>{{ n.count }}</span>
+        <button
+          rubyListItem
+          [selected]="selected()[v] === i"
+          (click)="select(v, i)"
+        >
+          <ruby-icon
+            rubyLead
+            [icon]="n.icon"
+          />{{ n.title }}<span rubyMeta>{{ n.count }}</span>
         </button>
       }
     </ruby-list>
@@ -14621,7 +15263,8 @@ export class Example {
     class="wide"
     [options]="statuses"
     [(value)]="status"
-    aria-label="Status" />
+    aria-label="Status"
+  />
   <p class="note">{{ status() }}</p>
 </div>
 
@@ -14631,7 +15274,8 @@ export class Example {
     look="pill"
     [options]="statuses"
     [(value)]="status2"
-    aria-label="Status" />
+    aria-label="Status"
+  />
   <p class="note">{{ status2() }}</p>
 </div>
 ```
@@ -14782,22 +15426,30 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="4/5">
-  <figure class="px-media" rubyLivingAscii>
+  <figure
+    class="px-media"
+    rubyLivingAscii
+  >
     <img
       [src]="demo.grass"
       alt="A meadow of tall grass"
       width="640"
-      height="1050" />
+      height="1050"
+    />
   </figure>
 </ruby-aspect-frame>
 
 <ruby-aspect-frame ratio="4/5">
-  <figure class="px-media" rubyLivingAscii="strands">
+  <figure
+    class="px-media"
+    rubyLivingAscii="strands"
+  >
     <img
       [src]="demo.grass"
       alt="A meadow of tall grass"
       width="640"
-      height="1050" />
+      height="1050"
+    />
   </figure>
 </ruby-aspect-frame>
 ```
@@ -14977,7 +15629,11 @@ export class Example {
 ```
 
 ```html
-<ruby-logo-strip class="wide" eyebrow="Trusted by teams at" [logos]="logos" />
+<ruby-logo-strip
+  class="wide"
+  eyebrow="Trusted by teams at"
+  [logos]="logos"
+/>
 ```
 
 ---
@@ -15143,14 +15799,17 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-marquee class="wide">
+<ruby-marquee
+  class="wide"
+>
   @for (c of covers; track c.src) {
     <ruby-image
       class="card"
       [lazy]="false"
       [src]="c.src"
       [alt]="c.alt"
-      ratio="4/3" />
+      ratio="4/3"
+    />
   }
 </ruby-marquee>
 ```
@@ -15393,18 +16052,39 @@ export class Example {
 ```
 
 ```html
-<button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="actions">Actions</button>
+<button
+  rubyButton
+  [iconEnd]="chevronDown"
+  [rubyMenuTrigger]="actions"
+  >Actions</button
+>
 
 <ng-template #actions>
   <ruby-menu>
     <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename<ruby-kbd keys="r" /></button>
     <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate<ruby-kbd keys="mod+d" /></button>
-    <button rubyMenuItem [rubySubmenuTrigger]="moveTo"><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight" /></button>
+    <button
+      rubyMenuItem
+      [rubySubmenuTrigger]="moveTo"
+      ><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight"
+    /></button>
     <hr />
-    <button rubyMenuItemCheckbox [(checked)]="starred">Starred</button>
-    <button rubyMenuItemCheckbox [(checked)]="pinned">Pinned</button>
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="starred"
+      >Starred</button
+    >
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="pinned"
+      >Pinned</button
+    >
     <hr />
-    <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+    <button
+      rubyMenuItem
+      danger
+      ><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace"
+    /></button>
   </ruby-menu>
 </ng-template>
 
@@ -15891,7 +16571,7 @@ export class ScDemoChat {
   selector: 'app-example',
   imports: [ScDemoChat],
   template:
-    '<sc-demo-chat class="demo" actions="tray" />\n<sc-demo-chat class="demo" actions="quiet" />',
+    '<sc-demo-chat\n    class="demo"\n    actions="tray"\n/>\n<sc-demo-chat\n    class="demo"\n    actions="quiet"\n/>',
 })
 export class Example {}
 ```
@@ -15899,23 +16579,34 @@ export class Example {}
 ```html
 <ruby-thread>
   @for (m of chat.messages(); track m.id) {
-    <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+    <ruby-message
+      [from]="m.from"
+      [streaming]="!!m.streaming"
+    >
       @if (m.from === 'user') {
         {{ m.text }}
       } @else {
         @if (m.thoughts !== undefined) {
           <ruby-reasoning [running]="!!m.thinking">
-            <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+            <ruby-streaming-text
+              [text]="m.thoughts"
+              [streaming]="!!m.thinking"
+            />
           </ruby-reasoning>
         }
         @if (m.tools?.length) {
           <div class="tools">
             @for (t of m.tools; track t.label) {
-              <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+              <ruby-tool-call [status]="t.status"
+                >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+              >
             }
           </div>
         }
-        <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+        <ruby-streaming-text
+          [text]="m.text"
+          [streaming]="!!m.streaming && !m.thinking"
+        />
       }
       <ruby-message-actions
         [look]="actions()"
@@ -15926,12 +16617,21 @@ export class Example {}
       />
     </ruby-message>
   }
-  <div rubyThreadFooter class="foot">
+  <div
+    rubyThreadFooter
+    class="foot"
+  >
     @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
       <ruby-suggestions>
-        <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-        <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-        <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+        <button rubySuggestion="How should the composer handle attachments?"
+          ><ruby-icon [icon]="icons.clip" />Attachments</button
+        >
+        <button rubySuggestion="Which layer should a floating composer use?"
+          ><ruby-icon [icon]="icons.layers" />Layers</button
+        >
+        <button rubySuggestion="Show the composer API in Angular."
+          ><ruby-icon [icon]="icons.code" />API</button
+        >
       </ruby-suggestions>
     }
     <ruby-prompt-composer
@@ -15940,22 +16640,28 @@ export class Example {}
       [streaming]="chat.busy()"
       (send)="send($event)"
       (stop)="chat.stop()"
-      (attach)="chat.attach(names($event))">
+      (attach)="chat.attach(names($event))"
+    >
       @for (f of chat.files(); track f.id) {
-        <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+        <ruby-attachment
+          [name]="f.name"
+          (removed)="chat.detach(f.id)"
+        />
       }
       <button
         rubyIconButton
         round
         [icon]="icons.clip"
         aria-label="Attach a file"
-        (click)="chat.attach()"></button>
+        (click)="chat.attach()"
+      ></button>
       @if (composer.layout() === 'tray') {
         <ruby-model-picker
           [models]="models"
           [(model)]="model"
           [efforts]="efforts"
-          [(effort)]="effort" />
+          [(effort)]="effort"
+        />
       }
     </ruby-prompt-composer>
   </div>
@@ -16093,13 +16799,16 @@ export class Example {}
 
 ```html
 <div class="demo quota">
-  <div class="row between"><span class="m">Storage</span><span class="s">12 of 20 GB</span></div>
+  <div class="row between"
+    ><span class="m">Storage</span><span class="s">12 of 20 GB</span></div
+  >
   <ruby-meter
     [value]="12"
     [max]="20"
     [warn]="15"
     [danger]="18"
-    aria-label="Storage" />
+    aria-label="Storage"
+  />
 </div>
 
 <ruby-meter
@@ -16108,7 +16817,8 @@ export class Example {}
   [max]="20"
   [warn]="15"
   [danger]="18"
-  aria-label="Storage" />
+  aria-label="Storage"
+/>
 ```
 
 ---
@@ -16565,7 +17275,7 @@ export class ScDemoChat {
   selector: 'app-example',
   imports: [ScDemoChat],
   template:
-    '<div class="auto">\n  <sc-demo-chat class="demo resizes" style="width: 640px" />\n</div>',
+    '<div class="auto">\n  <sc-demo-chat\n    class="demo resizes"\n    style="width: 640px"\n  />\n</div>',
 })
 export class Example {}
 ```
@@ -16573,23 +17283,34 @@ export class Example {}
 ```html
 <ruby-thread>
   @for (m of chat.messages(); track m.id) {
-    <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+    <ruby-message
+      [from]="m.from"
+      [streaming]="!!m.streaming"
+    >
       @if (m.from === 'user') {
         {{ m.text }}
       } @else {
         @if (m.thoughts !== undefined) {
           <ruby-reasoning [running]="!!m.thinking">
-            <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+            <ruby-streaming-text
+              [text]="m.thoughts"
+              [streaming]="!!m.thinking"
+            />
           </ruby-reasoning>
         }
         @if (m.tools?.length) {
           <div class="tools">
             @for (t of m.tools; track t.label) {
-              <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+              <ruby-tool-call [status]="t.status"
+                >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+              >
             }
           </div>
         }
-        <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+        <ruby-streaming-text
+          [text]="m.text"
+          [streaming]="!!m.streaming && !m.thinking"
+        />
       }
       <ruby-message-actions
         [look]="actions()"
@@ -16600,12 +17321,21 @@ export class Example {}
       />
     </ruby-message>
   }
-  <div rubyThreadFooter class="foot">
+  <div
+    rubyThreadFooter
+    class="foot"
+  >
     @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
       <ruby-suggestions>
-        <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-        <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-        <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+        <button rubySuggestion="How should the composer handle attachments?"
+          ><ruby-icon [icon]="icons.clip" />Attachments</button
+        >
+        <button rubySuggestion="Which layer should a floating composer use?"
+          ><ruby-icon [icon]="icons.layers" />Layers</button
+        >
+        <button rubySuggestion="Show the composer API in Angular."
+          ><ruby-icon [icon]="icons.code" />API</button
+        >
       </ruby-suggestions>
     }
     <ruby-prompt-composer
@@ -16614,22 +17344,28 @@ export class Example {}
       [streaming]="chat.busy()"
       (send)="send($event)"
       (stop)="chat.stop()"
-      (attach)="chat.attach(names($event))">
+      (attach)="chat.attach(names($event))"
+    >
       @for (f of chat.files(); track f.id) {
-        <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+        <ruby-attachment
+          [name]="f.name"
+          (removed)="chat.detach(f.id)"
+        />
       }
       <button
         rubyIconButton
         round
         [icon]="icons.clip"
         aria-label="Attach a file"
-        (click)="chat.attach()"></button>
+        (click)="chat.attach()"
+      ></button>
       @if (composer.layout() === 'tray') {
         <ruby-model-picker
           [models]="models"
           [(model)]="model"
           [efforts]="efforts"
-          [(effort)]="effort" />
+          [(effort)]="effort"
+        />
       }
     </ruby-prompt-composer>
   </div>
@@ -16778,20 +17514,35 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-morph-dialog src="sig/cover-2.jpg" title="Above the clouds" meta="Photo series · 2026">
+<ruby-morph-dialog
+  src="sig/cover-2.jpg"
+  title="Above the clouds"
+  meta="Photo series · 2026"
+>
   <p>A summit caught between two layers of cloud at first light.</p>
   <p>Shot over three mornings from the same ridge.</p>
-  <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Open project</button>
+  <button
+    rubyButton
+    variant="primary"
+    [iconEnd]="rubyArrowUpRight"
+    >Open project</button
+  >
 </ruby-morph-dialog>
 
 <ruby-morph-dialog
   variant="split"
   src="sig/cover-5.jpg"
   title="Sea of clouds"
-  meta="Album · 12 tracks">
+  meta="Album · 12 tracks"
+>
   <p>Slow ambient tracks written above the tree line.</p>
   <p>The cover is the view from the hut where they were recorded.</p>
-  <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Listen</button>
+  <button
+    rubyButton
+    variant="primary"
+    [iconEnd]="rubyArrowUpRight"
+    >Listen</button
+  >
 </ruby-morph-dialog>
 ```
 
@@ -16975,7 +17726,10 @@ export class Example {
 
 ```html
 <div class="stage-row">
-  <ruby-morph-popover label="Share" [icon]="rubyShare">
+  <ruby-morph-popover
+    label="Share"
+    [icon]="rubyShare"
+  >
     <div class="share">
       <div class="targets">
         <button
@@ -16983,19 +17737,22 @@ export class Example {
           round
           variant="secondary"
           [icon]="rubyMail"
-          aria-label="Email"></button>
+          aria-label="Email"
+        ></button>
         <button
           rubyIconButton
           round
           variant="secondary"
           [icon]="rubyMessageCircle"
-          aria-label="Message"></button>
+          aria-label="Message"
+        ></button>
         <button
           rubyIconButton
           round
           variant="secondary"
           [icon]="rubyLink"
-          aria-label="Link"></button>
+          aria-label="Link"
+        ></button>
       </div>
       <div class="link">
         <span>ruby.dev/p/dunes</span>
@@ -17003,18 +17760,39 @@ export class Example {
           rubyButton
           size="sm"
           variant="primary"
-          [icon]="rubyCopy">Copy</button>
+          [icon]="rubyCopy"
+          >Copy</button
+        >
       </div>
     </div>
   </ruby-morph-popover>
 </div>
 
 <div class="stage-row end">
-  <ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus">
+  <ruby-morph-popover
+    variant="corner"
+    label="New"
+    [icon]="rubyPlus"
+  >
     <div class="menu">
-      <button rubyButton variant="ghost" [icon]="rubyListChecks">Issue</button>
-      <button rubyButton variant="ghost" [icon]="rubyFolder">Project</button>
-      <button rubyButton variant="ghost" [icon]="rubyFileText">Document</button>
+      <button
+        rubyButton
+        variant="ghost"
+        [icon]="rubyListChecks"
+        >Issue</button
+      >
+      <button
+        rubyButton
+        variant="ghost"
+        [icon]="rubyFolder"
+        >Project</button
+      >
+      <button
+        rubyButton
+        variant="ghost"
+        [icon]="rubyFileText"
+        >Document</button
+      >
     </div>
   </ruby-morph-popover>
 </div>
@@ -17201,14 +17979,16 @@ export class Example {
   [options]="labels"
   [(value)]="chips"
   placeholder="Labels"
-  aria-label="Labels" />
+  aria-label="Labels"
+/>
 
 <ruby-multi-select
   look="count"
   [options]="labels"
   [(value)]="count"
   placeholder="Labels"
-  aria-label="Labels" />
+  aria-label="Labels"
+/>
 ```
 
 ---
@@ -17414,14 +18194,24 @@ export class Example {
 @for (v of versions; track v.name) {
 
     <div class="bar">
-      <ruby-nav-menu [variant]="v.variant" aria-label="Main">
+      <ruby-nav-menu
+        [variant]="v.variant"
+        aria-label="Main"
+      >
         <ruby-nav-item label="Products">
           <ng-template rubyNavContent>
             <div class="grid">
               @for (p of products; track p.title) {
-                <a rubyNavLink href="#" (click)="$event.preventDefault()">
+                <a
+                  rubyNavLink
+                  href="#"
+                  (click)="$event.preventDefault()"
+                >
                   <span class="badge"><ruby-icon [icon]="p.icon" /></span>
-                  <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                  <span class="text"
+                    ><b>{{ p.title }}</b
+                    ><small>{{ p.text }}</small></span
+                  >
                 </a>
               }
             </div>
@@ -17431,7 +18221,12 @@ export class Example {
           <ng-template rubyNavContent>
             <div class="col">
               @for (d of docs; track d.title) {
-                <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
+                <a
+                  rubyNavLink
+                  href="#"
+                  (click)="$event.preventDefault()"
+                  ><ruby-icon [icon]="d.icon" />{{ d.title }}</a
+                >
               }
             </div>
           </ng-template>
@@ -17439,12 +18234,25 @@ export class Example {
         <ruby-nav-item label="Company">
           <ng-template rubyNavContent>
             <div class="col">
-              <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
-              <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
+              <a
+                rubyNavLink
+                href="#"
+                (click)="$event.preventDefault()"
+                ><ruby-icon [icon]="rubyUsers" />About</a
+              >
+              <a
+                rubyNavLink
+                href="#"
+                (click)="$event.preventDefault()"
+                ><ruby-icon [icon]="rubyGlobe" />Careers</a
+              >
             </div>
           </ng-template>
         </ruby-nav-item>
-        <ruby-nav-item label="Pricing" href="#" />
+        <ruby-nav-item
+          label="Pricing"
+          href="#"
+        />
       </ruby-nav-menu>
     </div>
 
@@ -17639,7 +18447,11 @@ export class Example {
 ```html
 <ruby-form-field class="col narrow">
   <label rubyLabel>Quantity</label>
-  <ruby-number-field [(value)]="qty" [min]="0" [max]="99" />
+  <ruby-number-field
+    [(value)]="qty"
+    [min]="0"
+    [max]="99"
+  />
 </ruby-form-field>
 
 <ruby-form-field class="col">
@@ -17648,7 +18460,8 @@ export class Example {
     buttons="start"
     [(value)]="seats"
     [min]="1"
-    [max]="250">
+    [max]="250"
+  >
     <ruby-icon [icon]="rubyUsers" />
   </ruby-number-field>
 </ruby-form-field>
@@ -17919,9 +18732,15 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       [locale]="locale()"
     />
     @if (trend() !== undefined) {
-      <span class="app-stat-trend" [attr.data-good]="good()" [attr.data-dir]="direction()">
+      <span
+        class="app-stat-trend"
+        [attr.data-good]="good()"
+        [attr.data-dir]="direction()">
         <ruby-icon [icon]="arrow" />
-        <ruby-sliding-number [value]="magnitude()" [format]="percent" [locale]="locale()" />
+        <ruby-sliding-number
+          [value]="magnitude()"
+          [format]="percent"
+          [locale]="locale()" />
       </span>
     }
     @if (goal() !== undefined) {
@@ -18172,9 +18991,16 @@ export class Example {
 
 ```html
 <div class="grid">
-  <ruby-card class="profile" [rubySkeleton]="loading()">
+  <ruby-card
+    class="profile"
+    [rubySkeleton]="loading()"
+  >
     <div class="head">
-      <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+      <ruby-avatar
+        [name]="reviewer.name"
+        [size]="44"
+        status="online"
+      />
       <div class="who">
         <b>{{ reviewer.name }}</b>
         <small>Design engineer, Ruby Labs</small>
@@ -18182,25 +19008,49 @@ export class Example {
     </div>
     <p>Ships the shape engine and keeps the motion rules honest. Lives in Lisbon.</p>
     <div class="actions">
-      <button rubyButton size="sm" variant="primary">Follow</button>
-      <button rubyButton size="sm">Message</button>
+      <button
+        rubyButton
+        size="sm"
+        variant="primary"
+        >Follow</button
+      >
+      <button
+        rubyButton
+        size="sm"
+        >Message</button
+      >
     </div>
   </ruby-card>
 
   <div class="stats">
     @for (s of stats; track s.label) {
       <ruby-card [rubySkeleton]="loading()">
-        <app-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+        <app-stat
+          [label]="s.label"
+          [value]="s.value"
+          [trend]="s.trend"
+        />
       </ruby-card>
     }
   </div>
 
   <ruby-card class="team">
-    <span class="title" rubySkeletonSkip>Team</span>
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Team</span
+    >
     <ruby-list [rubySkeleton]="loading()">
       @for (p of people(); track $index) {
-        <div rubyListItem role="listitem">
-          <ruby-avatar rubyLead [name]="p.name" [size]="28" />
+        <div
+          rubyListItem
+          role="listitem"
+        >
+          <ruby-avatar
+            rubyLead
+            [name]="p.name"
+            [size]="28"
+          />
           {{ p.name }}
           <span rubyMeta>{{ p.seen }}</span>
         </div>
@@ -18209,24 +19059,38 @@ export class Example {
   </ruby-card>
 
   <ruby-card class="crew">
-    <div class="avatars" [rubySkeleton]="loading()">
-      <ruby-avatar-group [people]="people()" [total]="12" [size]="32" />
+    <div
+      class="avatars"
+      [rubySkeleton]="loading()"
+    >
+      <ruby-avatar-group
+        [people]="people()"
+        [total]="12"
+        [size]="32"
+      />
       <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
     </div>
   </ruby-card>
 
-  <ruby-description-list class="details" [rubySkeleton]="loading()">
+  <ruby-description-list
+    class="details"
+    [rubySkeleton]="loading()"
+  >
     <div><dt>Plan</dt><dd>Pro</dd></div>
     <div><dt>Seats</dt><dd>12 / 20</dd></div>
     <div><dt>Region</dt><dd>eu-central-1</dd></div>
   </ruby-description-list>
 
-  <ruby-card class="media-card" [rubySkeleton]="loading()">
+  <ruby-card
+    class="media-card"
+    [rubySkeleton]="loading()"
+  >
     <ruby-image
       [src]="cover"
       alt="Abstract ruby landscape"
       ratio="16/9"
-      [lazy]="false" />
+      [lazy]="false"
+    />
     <div class="media-meta">
       <b>Release 2.4</b>
       <small>Auto skeleton and ring-cut bones</small>
@@ -18235,27 +19099,49 @@ export class Example {
 </div>
 
 <div class="grid wide">
-  <ruby-card class="chart-card" [rubySkeleton]="loading()">
-    <span class="title" rubySkeletonSkip>Requests</span>
+  <ruby-card
+    class="chart-card"
+    [rubySkeleton]="loading()"
+  >
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Requests</span
+    >
     <ruby-line-chart
       class="chart"
       [labels]="chartLabels"
       [series]="chartSeries"
-      aria-label="Requests per day" />
+      aria-label="Requests per day"
+    />
   </ruby-card>
 
   <ruby-card class="options-card">
-    <span class="title" rubySkeletonSkip>Select options</span>
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Select options</span
+    >
     <ruby-option-list [rubySkeleton]="loading()">
       @for (o of regions(); track o.value) {
-        <div class="ruby-option" role="option" [attr.aria-selected]="o.value === 'fra'">
-          <ruby-option-content [option]="o" [selected]="o.value === 'fra'" />
+        <div
+          class="ruby-option"
+          role="option"
+          [attr.aria-selected]="o.value === 'fra'"
+        >
+          <ruby-option-content
+            [option]="o"
+            [selected]="o.value === 'fra'"
+          />
         </div>
       }
     </ruby-option-list>
   </ruby-card>
 
-  <ruby-card class="type-card" [rubySkeleton]="loading()">
+  <ruby-card
+    class="type-card"
+    [rubySkeleton]="loading()"
+  >
     <span class="t-36">36px Display</span>
     <span class="t-24">24px Heading</span>
     <span class="t-16">16px Lead line</span>
@@ -18268,8 +19154,12 @@ export class Example {
   class="deploys"
   [data]="deploys()"
   [columns]="columns"
-  [loading]="loading()">
-  <ng-template rubyCell="status" let-row>
+  [loading]="loading()"
+>
+  <ng-template
+    rubyCell="status"
+    let-row
+  >
     <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
   </ng-template>
 </ruby-table>
@@ -18420,11 +19310,19 @@ export class Example {}
 <div class="states">
   <div class="state">
     <span class="cap">Rejected code</span>
-    <ruby-otp value="482913" [invalid]="true" aria-label="Rejected code" />
+    <ruby-otp
+      value="482913"
+      [invalid]="true"
+      aria-label="Rejected code"
+    />
   </div>
   <div class="state">
     <span class="cap">Checking</span>
-    <ruby-otp value="482913" busy aria-label="Code being checked" />
+    <ruby-otp
+      value="482913"
+      busy
+      aria-label="Code being checked"
+    />
   </div>
 </div>
 ```
@@ -18564,7 +19462,10 @@ export class Example {}
 ```
 
 ```html
-<ruby-pagination [pageCount]="12" [page]="1" />
+<ruby-pagination
+  [pageCount]="12"
+  [page]="1"
+/>
 ```
 
 ---
@@ -18730,7 +19631,11 @@ export class Example {}
 <ruby-form-field class="col">
   <label rubyLabel>Password</label>
   <ruby-field rubyPassword>
-    <input rubyPasswordInput type="password" autocomplete="current-password" />
+    <input
+      rubyPasswordInput
+      type="password"
+      autocomplete="current-password"
+    />
     <button rubyPasswordToggle></button>
   </ruby-field>
 </ruby-form-field>
@@ -18910,18 +19815,26 @@ export class Example {
 
 ```html
 <div class="row">
-  <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
+  <button
+    rubyButton
+    [icon]="share"
+    [rubyPopoverTrigger]="sharePanel"
+    >Share</button
+  >
   <button
     rubyIconButton
     variant="secondary"
     [icon]="settings"
     aria-label="Invite settings"
-    [rubyPopoverTrigger]="invitePanel"></button>
+    [rubyPopoverTrigger]="invitePanel"
+  ></button>
   <button
     rubyButton
     disabled
     [icon]="invite"
-    [rubyPopoverTrigger]="invitePanel">Invite</button>
+    [rubyPopoverTrigger]="invitePanel"
+    >Invite</button
+  >
 </div>
 
 <ng-template #sharePanel>
@@ -18937,7 +19850,8 @@ export class Example {
           rubyIconButton
           [icon]="copy"
           aria-label="Copy link"
-          variant="secondary"></button>
+          variant="secondary"
+        ></button>
       </div>
     </div>
   </ruby-popover>
@@ -18948,7 +19862,12 @@ export class Example {
     <div class="stack">
       <p class="title">Invite people</p>
       <p class="muted">They join as editors.</p>
-      <button rubyButton variant="primary" [icon]="link">Copy invite link</button>
+      <button
+        rubyButton
+        variant="primary"
+        [icon]="link"
+        >Copy invite link</button
+      >
     </div>
   </ruby-popover>
 </ng-template>
@@ -19112,15 +20031,34 @@ export class Example {
 <!-- Replace demo image paths with files in your app's public folder. -->
   @for (v of counters; track v.variant; let i = $index) {
 
-      <div class="page" rubyShape rubyLayer="-1">
+      <div
+        class="page"
+        rubyShape
+        rubyLayer="-1"
+      >
         <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
-        <ruby-counter-preloader #pre rubyShapeClip [variant]="v.variant" />
+        <ruby-counter-preloader
+          #pre
+          rubyShapeClip
+          [variant]="v.variant"
+        />
       </div>
 
   }
 
-<ng-template #mock let-pre let-i="i">
-  <span class="cover" rubyShape><img rubyShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
+<ng-template
+  #mock
+  let-pre
+  let-i="i"
+>
+  <span
+    class="cover"
+    rubyShape
+    ><img
+      rubyShapeClip
+      [src]="'sig/cover-' + (i + 2) + '.jpg'"
+      alt=""
+  /></span>
   <div class="foot">
     <b>Ruby Labs</b>
     <button
@@ -19129,7 +20067,8 @@ export class Example {
       size="sm"
       [icon]="replayIcon"
       aria-label="Replay"
-      (click)="replay(pre)"></button>
+      (click)="replay(pre)"
+    ></button>
   </div>
 </ng-template>
 ```
@@ -19322,7 +20261,8 @@ export class Example {
   lede="Change or cancel any time."
   [tiers]="tiers"
   [(period)]="shown"
-  yearlyNote="−20%" />
+  yearlyNote="−20%"
+/>
 ```
 
 ---
@@ -19455,8 +20395,15 @@ export class Example {}
 
 ```html
 <div class="col">
-  <ruby-progress [value]="45" aria-label="Upload" />
-  <ruby-progress [value]="45" aria-label="Upload" style="--track-h: 4px" />
+  <ruby-progress
+    [value]="45"
+    aria-label="Upload"
+  />
+  <ruby-progress
+    [value]="45"
+    aria-label="Upload"
+    style="--track-h: 4px"
+  />
 </div>
 ```
 
@@ -19596,16 +20543,30 @@ export class Example {
 
 ```html
 <div class="frame">
-  <div class="scroll" tabindex="0" aria-label="Changelog">
+  <div
+    class="scroll"
+    tabindex="0"
+    aria-label="Changelog"
+  >
     @for (item of items; track $index) {
-      <div class="fx-card row" rubyShape rubyLayer="-1">
+      <div
+        class="fx-card row"
+        rubyShape
+        rubyLayer="-1"
+      >
         <b>{{ item[0] }}</b>
         <span class="fx-muted">{{ item[1] }}</span>
       </div>
     }
   </div>
-  <ruby-progressive-blur side="top" [blur]="12" />
-  <ruby-progressive-blur side="bottom" [blur]="12" />
+  <ruby-progressive-blur
+    side="top"
+    [blur]="12"
+  />
+  <ruby-progressive-blur
+    side="bottom"
+    [blur]="12"
+  />
 </div>
 ```
 
@@ -19796,7 +20757,11 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-project-grid class="wide" heading="Selected work" [projects]="projects" />
+<ruby-project-grid
+  class="wide"
+  heading="Selected work"
+  [projects]="projects"
+/>
 ```
 
 ---
@@ -20291,7 +21256,7 @@ export class ScDemoChat {
   selector: 'app-example',
   imports: [ScDemoChat],
   template:
-    '<div class="auto">\n  <sc-demo-chat class="demo resizes" style="width: 640px" />\n</div>',
+    '<div class="auto">\n  <sc-demo-chat\n    class="demo resizes"\n    style="width: 640px"\n  />\n</div>',
 })
 export class Example {}
 ```
@@ -20299,23 +21264,34 @@ export class Example {}
 ```html
 <ruby-thread>
   @for (m of chat.messages(); track m.id) {
-    <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+    <ruby-message
+      [from]="m.from"
+      [streaming]="!!m.streaming"
+    >
       @if (m.from === 'user') {
         {{ m.text }}
       } @else {
         @if (m.thoughts !== undefined) {
           <ruby-reasoning [running]="!!m.thinking">
-            <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+            <ruby-streaming-text
+              [text]="m.thoughts"
+              [streaming]="!!m.thinking"
+            />
           </ruby-reasoning>
         }
         @if (m.tools?.length) {
           <div class="tools">
             @for (t of m.tools; track t.label) {
-              <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+              <ruby-tool-call [status]="t.status"
+                >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+              >
             }
           </div>
         }
-        <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+        <ruby-streaming-text
+          [text]="m.text"
+          [streaming]="!!m.streaming && !m.thinking"
+        />
       }
       <ruby-message-actions
         [look]="actions()"
@@ -20326,12 +21302,21 @@ export class Example {}
       />
     </ruby-message>
   }
-  <div rubyThreadFooter class="foot">
+  <div
+    rubyThreadFooter
+    class="foot"
+  >
     @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
       <ruby-suggestions>
-        <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-        <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-        <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+        <button rubySuggestion="How should the composer handle attachments?"
+          ><ruby-icon [icon]="icons.clip" />Attachments</button
+        >
+        <button rubySuggestion="Which layer should a floating composer use?"
+          ><ruby-icon [icon]="icons.layers" />Layers</button
+        >
+        <button rubySuggestion="Show the composer API in Angular."
+          ><ruby-icon [icon]="icons.code" />API</button
+        >
       </ruby-suggestions>
     }
     <ruby-prompt-composer
@@ -20340,22 +21325,28 @@ export class Example {}
       [streaming]="chat.busy()"
       (send)="send($event)"
       (stop)="chat.stop()"
-      (attach)="chat.attach(names($event))">
+      (attach)="chat.attach(names($event))"
+    >
       @for (f of chat.files(); track f.id) {
-        <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+        <ruby-attachment
+          [name]="f.name"
+          (removed)="chat.detach(f.id)"
+        />
       }
       <button
         rubyIconButton
         round
         [icon]="icons.clip"
         aria-label="Attach a file"
-        (click)="chat.attach()"></button>
+        (click)="chat.attach()"
+      ></button>
       @if (composer.layout() === 'tray') {
         <ruby-model-picker
           [models]="models"
           [(model)]="model"
           [efforts]="efforts"
-          [(effort)]="effort" />
+          [(effort)]="effort"
+        />
       }
     </ruby-prompt-composer>
   </div>
@@ -20506,9 +21497,16 @@ export class Example {
 ```
 
 ```html
-<ruby-radio-group value="week" aria-label="Digest">
+<ruby-radio-group
+  value="week"
+  aria-label="Digest"
+>
   @for (o of digests; track o.value) {
-    <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
+    <ruby-radio
+      [value]="o.value"
+      [disabled]="!!o.off"
+      >{{ o.label }}</ruby-radio
+    >
   }
 </ruby-radio-group>
 ```
@@ -20647,8 +21645,14 @@ export class Example {}
 
 ```html
 <div class="col">
-  <ruby-rating [value]="3" aria-label="Rating" />
-  <ruby-rating [value]="0" aria-label="Unrated" />
+  <ruby-rating
+    [value]="3"
+    aria-label="Rating"
+  />
+  <ruby-rating
+    [value]="0"
+    aria-label="Unrated"
+  />
 </div>
 ```
 
@@ -20910,20 +21914,33 @@ export class Example {
 
 ```html
 <div class="lane">
-  <ruby-reasoning [running]="thinking()" [open]="true">
-    <ruby-streaming-text [text]="thoughts()" [streaming]="thinking()" />
+  <ruby-reasoning
+    [running]="thinking()"
+    [open]="true"
+  >
+    <ruby-streaming-text
+      [text]="thoughts()"
+      [streaming]="thinking()"
+    />
   </ruby-reasoning>
 </div>
 <div class="lane">
-  <ruby-reasoning [running]="false" [seconds]="4">
+  <ruby-reasoning
+    [running]="false"
+    [seconds]="4"
+  >
     <ruby-streaming-text [text]="allThoughts" />
   </ruby-reasoning>
 </div>
-<div><button
-  rubyButton
-  variant="primary"
-  [icon]="replay"
-  (click)="play()">Replay</button></div>
+<div
+  ><button
+    rubyButton
+    variant="primary"
+    [icon]="replay"
+    (click)="play()"
+    >Replay</button
+  ></div
+>
 ```
 
 ---
@@ -21060,7 +22077,9 @@ export class Example {
 ```html
 <ruby-list class="demo">
   @for (run of runs; track run.name) {
-    <div rubyListItem>{{ run.name }}<time rubyMeta>{{ run.at | rubyRelativeTime }}</time></div>
+    <div rubyListItem
+      >{{ run.name }}<time rubyMeta>{{ run.at | rubyRelativeTime }}</time></div
+    >
   }
 </ruby-list>
 
@@ -21246,24 +22265,38 @@ export class Example {
 <div class="scroller">
   <ruby-settings-section heading="Workspace">
     <ruby-settings-row label="Name">
-      <ruby-field class="text"><input
-        rubyInput
-        aria-label="Name"
-        [value]="draft().name"
-        (input)="set('name', $any($event.target).value)" /></ruby-field>
+      <ruby-field class="text"
+        ><input
+          rubyInput
+          aria-label="Name"
+          [value]="draft().name"
+          (input)="set('name', $any($event.target).value)"
+      /></ruby-field>
     </ruby-settings-row>
-    <ruby-settings-row label="Daily digest" description="Usage and spend, every morning.">
-      <ruby-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
+    <ruby-settings-row
+      label="Daily digest"
+      description="Usage and spend, every morning."
+    >
+      <ruby-switch
+        aria-label="Daily digest"
+        [checked]="draft().digest"
+        (checkedChange)="set('digest', $event)"
+      />
     </ruby-settings-row>
     <ruby-settings-row label="Mentions">
-      <ruby-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
+      <ruby-switch
+        aria-label="Mentions"
+        [checked]="draft().mentions"
+        (checkedChange)="set('mentions', $event)"
+      />
     </ruby-settings-row>
   </ruby-settings-section>
   <ruby-save-bar
     [dirty]="dirty()"
     [saving]="saving()"
     (save)="save()"
-    (discard)="draft.set(saved())" />
+    (discard)="draft.set(saved())"
+  />
 </div>
 ```
 
@@ -21443,9 +22476,15 @@ export class Example {
     </ruby-scroll-area>
   </ruby-card>
 
-<ng-template #list let-rows>
+<ng-template
+  #list
+  let-rows
+>
   @for (r of rows; track r.n) {
-    <div class="r"><span>{{ r.title }}</span><span class="s">{{ r.n }}</span></div>
+    <div class="r"
+      ><span>{{ r.title }}</span
+      ><span class="s">{{ r.n }}</span></div
+    >
   }
 </ng-template>
 ```
@@ -21602,9 +22641,15 @@ export class Example {
     </ruby-scroll-area>
   </ruby-card>
 
-<ng-template #list let-rows>
+<ng-template
+  #list
+  let-rows
+>
   @for (r of rows; track r.n) {
-    <div class="r"><span>{{ r.title }}</span><span class="s">{{ r.n }}</span></div>
+    <div class="r"
+      ><span>{{ r.title }}</span
+      ><span class="s">{{ r.n }}</span></div
+    >
   }
 </ng-template>
 ```
@@ -21767,7 +22812,8 @@ export class Example {
         rubyInput
         type="search"
         placeholder="Search"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
       <ruby-kbd keys="mod+k" />
     </ruby-field>
@@ -21780,7 +22826,8 @@ export class Example {
         rubyInput
         type="search"
         value="segmented"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
       <ruby-kbd keys="mod+k" />
     </ruby-field>
@@ -21793,7 +22840,8 @@ export class Example {
         rubyInput
         type="search"
         value="tabs"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
     </ruby-field>
   </div>
@@ -21957,7 +23005,11 @@ export class Example {}
 ```
 
 ```html
-<ruby-section class="demo-wide" heading="Billing" description="Plan, seats and invoices.">
+<ruby-section
+    class="demo-wide"
+    heading="Billing"
+    description="Plan, seats and invoices."
+  >
     <ng-container *ngTemplateOutlet="body" />
   </ruby-section>
 
@@ -22146,7 +23198,10 @@ export class Example {
 ```
 
 ```html
-<ruby-segmented value="week" aria-label="Range">
+<ruby-segmented
+  value="week"
+  aria-label="Range"
+>
   @for (r of ranges; track r) {
     <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
   }
@@ -22362,7 +23417,11 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-select [options]="statuses" [(value)]="status" aria-label="Status" />
+  <ruby-select
+    [options]="statuses"
+    [(value)]="status"
+    aria-label="Status"
+  />
   <p class="note">{{ status() }}</p>
 </div>
 ```
@@ -22674,21 +23733,38 @@ export class Example {
   class="demo"
   heading="Notifications"
   description="Where we reach you."
-  layout="stacked">
-  <ruby-settings-row label="Email" description="A daily digest of your issues.">
+  layout="stacked"
+>
+  <ruby-settings-row
+    label="Email"
+    description="A daily digest of your issues."
+  >
     <ruby-switch [(checked)]="email" />
   </ruby-settings-row>
-  <ruby-settings-row label="Desktop" description="Mentions and assignments.">
+  <ruby-settings-row
+    label="Desktop"
+    description="Mentions and assignments."
+  >
     <ruby-switch [(checked)]="desktop" />
   </ruby-settings-row>
   <ruby-settings-row label="Density">
-    <ruby-segmented [(value)]="density" aria-label="Density">
+    <ruby-segmented
+      [(value)]="density"
+      aria-label="Density"
+    >
       <button rubyToggle="compact">Compact</button>
       <button rubyToggle="comfy">Comfy</button>
     </ruby-segmented>
   </ruby-settings-row>
-  <ruby-settings-row label="Export" description="Every issue as CSV.">
-    <button rubyButton size="sm">Export</button>
+  <ruby-settings-row
+    label="Export"
+    description="Every issue as CSV."
+  >
+    <button
+      rubyButton
+      size="sm"
+      >Export</button
+    >
   </ruby-settings-row>
 </ruby-settings-section>
 ```
@@ -22886,12 +23962,16 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="1">
-  <figure class="px-media" rubyPixelFx>
+  <figure
+    class="px-media"
+    rubyPixelFx
+  >
     <img
       [src]="demo.peak"
       alt="Snow peak at dusk"
       width="720"
-      height="900" />
+      height="900"
+    />
   </figure>
 </ruby-aspect-frame>
 
@@ -22901,12 +23981,14 @@ export class Example {
     rubyPixelFx="pixelate"
     cell="14"
     trigger="hover"
-    [pointer]="false">
+    [pointer]="false"
+  >
     <img
       [src]="demo.lake"
       alt="Boat on a glacier lake"
       width="960"
-      height="640" />
+      height="640"
+    />
   </figure>
 </ruby-aspect-frame>
 ```
@@ -23079,13 +24161,22 @@ export class Example {
   class="region"
   rubyShape
   rubyLayer="-1"
-  rubyCursor>
+  rubyCursor
+>
   <a
     class="work"
     href="#"
     data-cursor-label="View"
-    (click)="$event.preventDefault()">
-    <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
+    (click)="$event.preventDefault()"
+  >
+    <span
+      class="cover"
+      rubyShape
+      ><img
+        rubyShapeClip
+        src="sig/cover-3.jpg"
+        alt="Project cover"
+    /></span>
     <span>Ruby Labs <ruby-icon [icon]="arrow" /></span>
   </a>
   <div class="row">
@@ -23093,21 +24184,29 @@ export class Example {
       rubyButton
       variant="primary"
       size="sm"
-      [icon]="plus">Add</button>
+      [icon]="plus"
+      >Add</button
+    >
     <button
       rubyIconButton
       round
       [icon]="heart"
-      aria-label="Like"></button>
+      aria-label="Like"
+    ></button>
     <button
       rubyIconButton
       round
       [icon]="star"
-      aria-label="Star"></button>
+      aria-label="Star"
+    ></button>
   </div>
   <ruby-field>
     <ruby-icon [icon]="search" />
-    <input rubyInput placeholder="Search" aria-label="Search" />
+    <input
+      rubyInput
+      placeholder="Search"
+      aria-label="Search"
+    />
   </ruby-field>
 </div>
 ```
@@ -23283,14 +24382,26 @@ export class Example {}
   class="pill"
   rubyShape
   rubyLayer="1"
-  rubyPaint="control">Pill</span>
+  rubyPaint="control"
+  >Pill</span
+>
 <span
   class="pill sm"
   rubyShape
   rubyLayer="1"
-  rubyPaint="control">Small</span>
-<div class="rect" rubyShape rubyLayer="-1"></div>
-<div class="rect wide" rubyShape rubyLayer="-1"></div>
+  rubyPaint="control"
+  >Small</span
+>
+<div
+  class="rect"
+  rubyShape
+  rubyLayer="-1"
+></div>
+<div
+  class="rect wide"
+  rubyShape
+  rubyLayer="-1"
+></div>
 ```
 
 ---
@@ -23658,8 +24769,15 @@ export class Example {
 ```
 
 ```html
-<ruby-sidebar class="demo" label="Workspace">
-  <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
+<ruby-sidebar
+  class="demo"
+  label="Workspace"
+>
+  <span
+    rubySidebarHeader
+    class="brand"
+    ><i></i>Ruby Labs</span
+  >
   <ruby-sidebar-section>
     @for (i of top; track i.label) {
       <a
@@ -23669,10 +24787,14 @@ export class Example {
         [icon]="i.icon"
         [badge]="i.badge"
         [active]="active() === i.label"
-        (click)="go($event, i.label)"></a>
+        (click)="go($event, i.label)"
+      ></a>
     }
   </ruby-sidebar-section>
-  <ruby-sidebar-section label="Projects" [(open)]="projectsOpen">
+  <ruby-sidebar-section
+    label="Projects"
+    [(open)]="projectsOpen"
+  >
     @for (i of projects; track i.label) {
       <a
         rubySidebarItem
@@ -23680,15 +24802,23 @@ export class Example {
         [label]="i.label"
         [icon]="i.icon"
         [active]="active() === i.label"
-        (click)="go($event, i.label)"></a>
+        (click)="go($event, i.label)"
+      ></a>
     }
   </ruby-sidebar-section>
-  <div rubySidebarMain class="main">
-    <header><button
-      rubyIconButton
-      rubySidebarTrigger
-      [icon]="menu"
-      aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
+  <div
+    rubySidebarMain
+    class="main"
+  >
+    <header
+      ><button
+        rubyIconButton
+        rubySidebarTrigger
+        [icon]="menu"
+        aria-label="Open navigation"
+      ></button
+      ><h3>{{ active() }}</h3></header
+    >
     <p>Nothing new here.</p>
   </div>
 </ruby-sidebar>
@@ -23859,7 +24989,10 @@ export class Example {
       <ruby-skeleton style="width: 80%; height: 10px" />
     </div>
   </div>
-  <ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
+  <ruby-skeleton
+    shape="card"
+    style="height: 88px; border-radius: min(var(--r-card), 14px)"
+  />
   <ruby-skeleton shape="pill" />
 </ruby-card>
 ```
@@ -24002,7 +25135,11 @@ export class Example {
 ```
 
 ```html
-<ruby-slide-out-player [(playing)]="a" [progress]="progress()" [time]="time()" />
+<ruby-slide-out-player
+  [(playing)]="a"
+  [progress]="progress()"
+  [time]="time()"
+/>
 ```
 
 ---
@@ -24164,12 +25301,16 @@ export class Example {}
 
 ```html
 <div class="stack">
-  <ruby-slider [value]="60" label="Volume" />
+  <ruby-slider
+    [value]="60"
+    label="Volume"
+  />
   <ruby-slider
     [value]="4"
     min="0"
     max="10"
-    label="Level" />
+    label="Level"
+  />
 </div>
 ```
 
@@ -24323,19 +25464,23 @@ export class Example {
   rubyShape
   rubyLayer="-1"
   role="radiogroup"
-  rubyHoverZone="button">
+  rubyHoverZone="button"
+>
   <span
     class="thumb"
     [rubyIndicator]="active()"
     rubyShape
     rubyLayer="1"
-    rubyPaint="control"></span>
+    rubyPaint="control"
+  ></span>
   @for (o of options; track o; let i = $index) {
     <button
       #opt
       role="radio"
       [attr.aria-checked]="selected() === i"
-      (click)="selected.set(i)">{{ o }}</button>
+      (click)="selected.set(i)"
+      >{{ o }}</button
+    >
   }
 </div>
 ```
@@ -24493,23 +25638,40 @@ export class Example {
     round
     [icon]="rubyMinus"
     aria-label="Subtract 1"
-    (click)="add(-1)"></button>
+    (click)="add(-1)"
+  ></button>
   <button
     rubyIconButton
     variant="secondary"
     round
     [icon]="rubyPlus"
     aria-label="Add 1"
-    (click)="add(1)"></button>
-  <button rubyButton variant="secondary" (click)="add(25)">+25</button>
-  <button rubyButton variant="secondary" (click)="add(-480)">−480</button>
+    (click)="add(1)"
+  ></button>
+  <button
+    rubyButton
+    variant="secondary"
+    (click)="add(25)"
+    >+25</button
+  >
+  <button
+    rubyButton
+    variant="secondary"
+    (click)="add(-480)"
+    >−480</button
+  >
   <button
     rubyButton
     variant="secondary"
     [icon]="rubyShuffle"
-    (click)="shuffle()">Shuffle</button>
+    (click)="shuffle()"
+    >Shuffle</button
+  >
 </div>
-<ruby-sliding-number class="big" [value]="value()" />
+<ruby-sliding-number
+  class="big"
+  [value]="value()"
+/>
 ```
 
 ---
@@ -24651,9 +25813,14 @@ export class Example {
     class="sig-field sized"
     rubyShape
     rubyLayer="-1"
-    [style.--size.px]="size">
+    [style.--size.px]="size"
+  >
     <ruby-icon [icon]="rubyAtSign" />
-    <input rubySmoothCaret value="smooth caret" [attr.aria-label]="'Size ' + size" />
+    <input
+      rubySmoothCaret
+      value="smooth caret"
+      [attr.aria-label]="'Size ' + size"
+    />
   </label>
 }
 ```
@@ -24862,16 +26029,33 @@ export class Example {
 ```
 
 ```html
-<ruby-sortable-list class="demo" [(items)]="a" [label]="title">
-  <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+<ruby-sortable-list
+  class="demo"
+  [(items)]="a"
+  [label]="title"
+>
+  <ng-template
+    rubySortableItem
+    let-t
+    ><span class="row"
+      >{{ t.title }}<span class="due">{{ t.due }}</span></span
+    ></ng-template
+  >
 </ruby-sortable-list>
 
 <ruby-sortable-list
   class="demo"
   look="rows"
   [(items)]="b"
-  [label]="title">
-  <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+  [label]="title"
+>
+  <ng-template
+    rubySortableItem
+    let-t
+    ><span class="row"
+      >{{ t.title }}<span class="due">{{ t.due }}</span></span
+    ></ng-template
+  >
 </ruby-sortable-list>
 ```
 
@@ -25029,7 +26213,11 @@ export class Example {
     <div class="stat">
       <span class="label">{{ s.label }}</span>
       <span class="value">{{ s.value }}</span>
-      <ruby-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
+      <ruby-sparkline
+        [values]="s.values"
+        [class.down]="s.down"
+        [attr.aria-label]="s.label + ' trend'"
+      />
     </div>
   }
 </div>
@@ -25167,7 +26355,10 @@ export class Example {}
 <div class="sizes">
   <ruby-spinner [size]="16" />
   <ruby-spinner [size]="24" />
-  <ruby-spinner [size]="36" class="accent" />
+  <ruby-spinner
+    [size]="36"
+    class="accent"
+  />
 </div>
 ```
 
@@ -25307,13 +26498,27 @@ export class Example {
 ```
 
 ```html
-<ruby-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ruby-split-button>
-<ruby-split-button variant="secondary" [menu]="menu" (action)="last.set('Export')">Export</ruby-split-button>
+<ruby-split-button
+  [menu]="menu"
+  menuLabel="More deploy options"
+  (action)="last.set('Deploy')"
+  >Deploy</ruby-split-button
+>
+<ruby-split-button
+  variant="secondary"
+  [menu]="menu"
+  (action)="last.set('Export')"
+  >Export</ruby-split-button
+>
 
 <ng-template #menu>
   <ruby-menu>
     @for (item of items; track item.label) {
-      <button rubyMenuItem (click)="last.set(item.label)"><ruby-icon [icon]="item.icon" />{{ item.label }}</button>
+      <button
+        rubyMenuItem
+        (click)="last.set(item.label)"
+        ><ruby-icon [icon]="item.icon" />{{ item.label }}</button
+      >
     }
   </ruby-menu>
 </ng-template>
@@ -25506,10 +26711,26 @@ export class Example {
 ```
 
 ```html
-<div class="frame" rubyShape data-layer="-1">
-  <ruby-split-pane [(size)]="size" [min]="96" [snaps]="stops">
-    <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-    <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+<div
+  class="frame"
+  rubyShape
+  data-layer="-1"
+>
+  <ruby-split-pane
+    [(size)]="size"
+    [min]="96"
+    [snaps]="stops"
+  >
+    <div
+      rubyStart
+      class="pane"
+      ><ng-container [ngTemplateOutlet]="fileList"
+    /></div>
+    <div
+      rubyEnd
+      class="pane"
+      ><ng-container [ngTemplateOutlet]="doc"
+    /></div>
   </ruby-split-pane>
 </div>
 
@@ -25517,7 +26738,9 @@ export class Example {
   <ruby-scroll-area class="fill">
     <ul class="files">
       @for (f of files; track f) {
-        <li><ruby-icon [icon]="folder" /> <span class="ruby-truncate">{{ f }}</span></li>
+        <li
+          ><ruby-icon [icon]="folder" /> <span class="ruby-truncate">{{ f }}</span></li
+        >
       }
     </ul>
   </ruby-scroll-area>
@@ -25527,7 +26750,10 @@ export class Example {
   <ruby-scroll-area class="fill">
     <div class="doc">
       <ruby-icon [icon]="file" />
-      <p>Split panes keep both sides at least their minimum size, also when the window shrinks.</p>
+      <p
+        >Split panes keep both sides at least their minimum size, also when the window
+        shrinks.</p
+      >
     </div>
   </ruby-scroll-area>
 </ng-template>
@@ -25811,7 +27037,12 @@ export class Example {
 ```html
 <ul>
   @for (s of states; track s.text) {
-    <li><ruby-status-dot [status]="s.status" [pulse]="!!s.pulse" />{{ s.text }}</li>
+    <li
+      ><ruby-status-dot
+        [status]="s.status"
+        [pulse]="!!s.pulse"
+      />{{ s.text }}</li
+    >
   }
 </ul>
 ```
@@ -25970,8 +27201,13 @@ export class Example {
 
 ```html
 <div class="demo setup">
-  <div class="row between"><span class="m">Set up your workspace</span><span class="s">1 of 4</span></div>
-  <ruby-step-track [steps]="started" aria-label="Setup steps" />
+  <div class="row between"
+    ><span class="m">Set up your workspace</span><span class="s">1 of 4</span></div
+  >
+  <ruby-step-track
+    [steps]="started"
+    aria-label="Setup steps"
+  />
 </div>
 ```
 
@@ -26194,7 +27430,11 @@ export class Example {
 ```
 
 ```html
-<ruby-stepper #s id="flow" (finish)="s.reset()">
+<ruby-stepper
+  #s
+  id="flow"
+  (finish)="s.reset()"
+>
   @for (step of steps; track step.label) {
     <ruby-step [label]="step.label">
       <p>{{ step.text }}</p>
@@ -26423,12 +27663,19 @@ export class Example {
 
 ```html
 <div class="lane grows">
-  <ruby-streaming-text [text]="text()" [streaming]="streaming()" />
-  <div><button
-    rubyButton
-    variant="primary"
-    [icon]="replay"
-    (click)="play()">Replay</button></div>
+  <ruby-streaming-text
+    [text]="text()"
+    [streaming]="streaming()"
+  />
+  <div
+    ><button
+      rubyButton
+      variant="primary"
+      [icon]="replay"
+      (click)="play()"
+      >Replay</button
+    ></div
+  >
 </div>
 ```
 
@@ -26906,7 +28153,7 @@ export class ScDemoChat {
 @Component({
   selector: 'app-example',
   imports: [ScDemoChat],
-  template: '<sc-demo-chat class="demo" suggestions [history]="[]" />',
+  template: '<sc-demo-chat\n  class="demo"\n  suggestions\n  [history]="[]"\n/>',
 })
 export class Example {}
 ```
@@ -26914,23 +28161,34 @@ export class Example {}
 ```html
 <ruby-thread>
   @for (m of chat.messages(); track m.id) {
-    <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+    <ruby-message
+      [from]="m.from"
+      [streaming]="!!m.streaming"
+    >
       @if (m.from === 'user') {
         {{ m.text }}
       } @else {
         @if (m.thoughts !== undefined) {
           <ruby-reasoning [running]="!!m.thinking">
-            <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+            <ruby-streaming-text
+              [text]="m.thoughts"
+              [streaming]="!!m.thinking"
+            />
           </ruby-reasoning>
         }
         @if (m.tools?.length) {
           <div class="tools">
             @for (t of m.tools; track t.label) {
-              <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+              <ruby-tool-call [status]="t.status"
+                >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+              >
             }
           </div>
         }
-        <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+        <ruby-streaming-text
+          [text]="m.text"
+          [streaming]="!!m.streaming && !m.thinking"
+        />
       }
       <ruby-message-actions
         [look]="actions()"
@@ -26941,12 +28199,21 @@ export class Example {}
       />
     </ruby-message>
   }
-  <div rubyThreadFooter class="foot">
+  <div
+    rubyThreadFooter
+    class="foot"
+  >
     @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
       <ruby-suggestions>
-        <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-        <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-        <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+        <button rubySuggestion="How should the composer handle attachments?"
+          ><ruby-icon [icon]="icons.clip" />Attachments</button
+        >
+        <button rubySuggestion="Which layer should a floating composer use?"
+          ><ruby-icon [icon]="icons.layers" />Layers</button
+        >
+        <button rubySuggestion="Show the composer API in Angular."
+          ><ruby-icon [icon]="icons.code" />API</button
+        >
       </ruby-suggestions>
     }
     <ruby-prompt-composer
@@ -26955,22 +28222,28 @@ export class Example {}
       [streaming]="chat.busy()"
       (send)="send($event)"
       (stop)="chat.stop()"
-      (attach)="chat.attach(names($event))">
+      (attach)="chat.attach(names($event))"
+    >
       @for (f of chat.files(); track f.id) {
-        <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+        <ruby-attachment
+          [name]="f.name"
+          (removed)="chat.detach(f.id)"
+        />
       }
       <button
         rubyIconButton
         round
         [icon]="icons.clip"
         aria-label="Attach a file"
-        (click)="chat.attach()"></button>
+        (click)="chat.attach()"
+      ></button>
       @if (composer.layout() === 'tray') {
         <ruby-model-picker
           [models]="models"
           [(model)]="model"
           [efforts]="efforts"
-          [(effort)]="effort" />
+          [(effort)]="effort"
+        />
       }
     </ruby-prompt-composer>
   </div>
@@ -27125,7 +28398,10 @@ export class Example {
 
 ```html
 @for (l of layers; track l.n) {
-  <div class="tile" [rubySurface]="l.n">
+  <div
+    class="tile"
+    [rubySurface]="l.n"
+  >
     <b>{{ l.n > 0 ? '+' + l.n : l.n }}</b>
     <span class="s">{{ l.name }}</span>
   </div>
@@ -27267,7 +28543,11 @@ export class Example {}
   <ruby-switch [checked]="true">Auto-deploy</ruby-switch>
   <ruby-switch>Preview comments</ruby-switch>
   <ruby-switch disabled>Off and locked</ruby-switch>
-  <ruby-switch [checked]="true" disabled>On and locked</ruby-switch>
+  <ruby-switch
+    [checked]="true"
+    disabled
+    >On and locked</ruby-switch
+  >
 </div>
 ```
 
@@ -27440,12 +28720,22 @@ export class Example {
 
 ```html
 <div class="doc">
-  <ruby-toc [items]="nested" [scrollRoot]="nestedRoot" />
+  <ruby-toc
+    [items]="nested"
+    [scrollRoot]="nestedRoot"
+  />
   <article #nestedRoot>
     @for (s of nested; track s.id) {
       <section>
-        <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
-        <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+        <h3
+          [id]="s.id"
+          [class.sub]="s.level === 2"
+          >{{ s.label }}</h3
+        >
+        <p
+          >Layers, paint and motion come from tokens, so a theme or speed change applies
+          everywhere at once.</p
+        >
         <p>Every surface is drawn by one shape engine with G2 corners.</p>
       </section>
     }
@@ -27784,7 +29074,18 @@ export class Example {
 ```
 
 ```html
-<ng-container *ngTemplateOutlet="lookTable; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
+<ng-container
+    *ngTemplateOutlet="
+      lookTable;
+      context: {
+        look: 'lines',
+        density: 'regular',
+        narrow: 'scroll',
+        sel: pickedA,
+        sort: sortA,
+      }
+    "
+  />
 
 <ng-template
   #lookTable
@@ -27792,7 +29093,8 @@ export class Example {
   let-density="density"
   let-narrow="narrow"
   let-sel="sel"
-  let-sort="sort">
+  let-sort="sort"
+>
   <ruby-table
     class="demo"
     [look]="look"
@@ -27807,13 +29109,24 @@ export class Example {
     (sortChange)="sort.set($event)"
   >
     @if (look !== 'pills') {
-      <ng-template rubyCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
+      <ng-template
+        rubyCell="status"
+        let-row
+        ><ng-container *ngTemplateOutlet="status; context: { $implicit: row }"
+      /></ng-template>
     }
-    <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+    <ng-template
+      rubyCell="cost"
+      let-row
+      >{{ row.cost | number: '1.2-2' }}</ng-template
+    >
   </ruby-table>
 </ng-template>
 
-<ng-template #status let-row>
+<ng-template
+  #status
+  let-row
+>
   <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
 </ng-template>
 ```
@@ -27993,15 +29306,42 @@ export class Example {}
 ```
 
 ```html
-<ruby-tabs value="overview" aria-label="Project">
+<ruby-tabs
+  value="overview"
+  aria-label="Project"
+>
   <ruby-tab-list aria-label="Project views">
-    <button rubyTab value="overview">Overview</button>
-    <button rubyTab value="activity">Activity</button>
-    <button rubyTab value="settings">Settings</button>
+    <button
+      rubyTab
+      value="overview"
+      >Overview</button
+    >
+    <button
+      rubyTab
+      value="activity"
+      >Activity</button
+    >
+    <button
+      rubyTab
+      value="settings"
+      >Settings</button
+    >
   </ruby-tab-list>
-  <div rubyTabPanel value="overview">Three projects are live.</div>
-  <div rubyTabPanel value="activity">The last build passed 12 minutes ago.</div>
-  <div rubyTabPanel value="settings">Only owners can change project settings.</div>
+  <div
+    rubyTabPanel
+    value="overview"
+    >Three projects are live.</div
+  >
+  <div
+    rubyTabPanel
+    value="activity"
+    >The last build passed 12 minutes ago.</div
+  >
+  <div
+    rubyTabPanel
+    value="settings"
+    >Only owners can change project settings.</div
+  >
 </ruby-tabs>
 ```
 
@@ -28175,7 +29515,11 @@ export class Example {
 ```
 
 ```html
-<ruby-tag-input [(value)]="tags" [suggestions]="known" aria-label="Tags" />
+<ruby-tag-input
+  [(value)]="tags"
+  [suggestions]="known"
+  aria-label="Tags"
+/>
 ```
 
 ---
@@ -28285,7 +29629,12 @@ export class Example {
 ```
 
 ```html
-<p class="line">Feels <ruby-text-loop class="word" [words]="words" /></p>
+<p class="line"
+  >Feels
+  <ruby-text-loop
+    class="word"
+    [words]="words"
+/></p>
 ```
 
 ---
@@ -28394,7 +29743,10 @@ export class Example {
 ```
 
 ```html
-<ruby-text-reveal class="quote" [text]="quote" />
+<ruby-text-reveal
+  class="quote"
+  [text]="quote"
+/>
 ```
 
 ---
@@ -28512,8 +29864,13 @@ export class Example {
   rubyButton
   variant="secondary"
   [icon]="rubyRotateCcw"
-  (click)="next()">Next</button>
-<ruby-text-scramble class="line" [text]="line()" />
+  (click)="next()"
+  >Next</button
+>
+<ruby-text-scramble
+  class="line"
+  [text]="line()"
+/>
 ```
 
 ---
@@ -28640,7 +29997,12 @@ export class Example {
 ```
 
 ```html
-<span class="status"><ruby-icon class="fx-muted" [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
+<span class="status"
+  ><ruby-icon
+    class="fx-muted"
+    [icon]="rubySparkles"
+  /><span rubyTextShimmer>Thinking</span></span
+>
 ```
 
 ---
@@ -29413,7 +30775,7 @@ export class ScDemoChat {
   selector: 'app-example',
   imports: [ScDemoChat],
   template:
-    '<sc-demo-chat class="demo" actions="tray" />\n<sc-demo-chat class="demo" actions="quiet" />',
+    '<sc-demo-chat\n    class="demo"\n    actions="tray"\n/>\n<sc-demo-chat\n    class="demo"\n    actions="quiet"\n/>',
 })
 export class Example {}
 ```
@@ -29421,23 +30783,34 @@ export class Example {}
 ```html
 <ruby-thread>
   @for (m of chat.messages(); track m.id) {
-    <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+    <ruby-message
+      [from]="m.from"
+      [streaming]="!!m.streaming"
+    >
       @if (m.from === 'user') {
         {{ m.text }}
       } @else {
         @if (m.thoughts !== undefined) {
           <ruby-reasoning [running]="!!m.thinking">
-            <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+            <ruby-streaming-text
+              [text]="m.thoughts"
+              [streaming]="!!m.thinking"
+            />
           </ruby-reasoning>
         }
         @if (m.tools?.length) {
           <div class="tools">
             @for (t of m.tools; track t.label) {
-              <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+              <ruby-tool-call [status]="t.status"
+                >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+              >
             }
           </div>
         }
-        <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+        <ruby-streaming-text
+          [text]="m.text"
+          [streaming]="!!m.streaming && !m.thinking"
+        />
       }
       <ruby-message-actions
         [look]="actions()"
@@ -29448,12 +30821,21 @@ export class Example {}
       />
     </ruby-message>
   }
-  <div rubyThreadFooter class="foot">
+  <div
+    rubyThreadFooter
+    class="foot"
+  >
     @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
       <ruby-suggestions>
-        <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-        <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-        <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+        <button rubySuggestion="How should the composer handle attachments?"
+          ><ruby-icon [icon]="icons.clip" />Attachments</button
+        >
+        <button rubySuggestion="Which layer should a floating composer use?"
+          ><ruby-icon [icon]="icons.layers" />Layers</button
+        >
+        <button rubySuggestion="Show the composer API in Angular."
+          ><ruby-icon [icon]="icons.code" />API</button
+        >
       </ruby-suggestions>
     }
     <ruby-prompt-composer
@@ -29462,22 +30844,28 @@ export class Example {}
       [streaming]="chat.busy()"
       (send)="send($event)"
       (stop)="chat.stop()"
-      (attach)="chat.attach(names($event))">
+      (attach)="chat.attach(names($event))"
+    >
       @for (f of chat.files(); track f.id) {
-        <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+        <ruby-attachment
+          [name]="f.name"
+          (removed)="chat.detach(f.id)"
+        />
       }
       <button
         rubyIconButton
         round
         [icon]="icons.clip"
         aria-label="Attach a file"
-        (click)="chat.attach()"></button>
+        (click)="chat.attach()"
+      ></button>
       @if (composer.layout() === 'tray') {
         <ruby-model-picker
           [models]="models"
           [(model)]="model"
           [efforts]="efforts"
-          [(effort)]="effort" />
+          [(effort)]="effort"
+        />
       }
     </ruby-prompt-composer>
   </div>
@@ -29615,7 +31003,8 @@ export class Example {
   class="fx-card project"
   rubyShape
   rubyLayer="-1"
-  rubySpotlight>
+  rubySpotlight
+>
   <b>Ruby Labs</b>
   <span class="fx-muted">Design system and motion for a tactile product.</span>
   <span class="link">Open <ruby-icon [icon]="rubyArrowUpRight" /></span>
@@ -29749,7 +31138,10 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-time-field [(value)]="a" aria-label="Start" />
+  <ruby-time-field
+    [(value)]="a"
+    aria-label="Start"
+  />
   <p class="note">{{ a() ?? '—' }}</p>
 </div>
 ```
@@ -29924,9 +31316,16 @@ export class Example {
 ```html
 @for (v of versions; track v.name) {
 
-    <ruby-timeline class="demo" [look]="v.look">
+    <ruby-timeline
+      class="demo"
+      [look]="v.look"
+    >
       @for (e of events; track e.text) {
-        <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+        <ruby-timeline-item
+          [time]="e.at"
+          [icon]="e.icon"
+          >{{ e.text }}</ruby-timeline-item
+        >
       }
     </ruby-timeline>
 
@@ -30204,8 +31603,18 @@ export class Example {
 ```
 
 ```html
-<button rubyButton variant="primary" (click)="show()">Show</button>
-<button rubyButton [icon]="retry" (click)="promise()">Promise</button>
+<button
+  rubyButton
+  variant="primary"
+  (click)="show()"
+  >Show</button
+>
+<button
+  rubyButton
+  [icon]="retry"
+  (click)="promise()"
+  >Promise</button
+>
 ```
 
 ---
@@ -30368,18 +31777,26 @@ export class Example {
   iconOnly
   [icon]="bold"
   aria-label="Bold"
-  [selected]="true"></button>
+  [selected]="true"
+></button>
 <button
   rubyToggleButton
   iconOnly
   [icon]="italic"
-  aria-label="Italic"></button>
+  aria-label="Italic"
+></button>
 <button
   rubyToggleButton
   iconOnly
   [icon]="underline"
-  aria-label="Underline"></button>
-<button rubyToggleButton [icon]="bell" [iconOn]="bellOff">Mute</button>
+  aria-label="Underline"
+></button>
+<button
+  rubyToggleButton
+  [icon]="bell"
+  [iconOn]="bellOff"
+  >Mute</button
+>
 ```
 
 ---
@@ -30554,9 +31971,16 @@ export class Example {
 ```
 
 ```html
-<ruby-toggle-group [value]="['bold', 'italic']" aria-label="Format">
+<ruby-toggle-group
+  [value]="['bold', 'italic']"
+  aria-label="Format"
+>
   @for (m of marks; track m.value) {
-    <button [rubyToggle]="m.value" [attr.aria-label]="m.label"><ruby-icon [icon]="m.icon" /></button>
+    <button
+      [rubyToggle]="m.value"
+      [attr.aria-label]="m.label"
+      ><ruby-icon [icon]="m.icon"
+    /></button>
   }
 </ruby-toggle-group>
 ```
@@ -30790,23 +32214,33 @@ export class Example {
 
 ```html
 <ruby-toolbar aria-label="Format">
-  <ruby-toolbar-group type="multiple" [(value)]="marked" aria-label="Marks">
+  <ruby-toolbar-group
+    type="multiple"
+    [(value)]="marked"
+    aria-label="Marks"
+  >
     @for (t of marks; track t.value) {
       <button
         [rubyToolbarToggle]="t.value"
         iconOnly
         [icon]="t.icon"
-        [aria-label]="t.label"></button>
+        [aria-label]="t.label"
+      ></button>
     }
   </ruby-toolbar-group>
   <ruby-separator orientation="vertical" />
-  <ruby-toolbar-group type="single" [(value)]="align" aria-label="Align">
+  <ruby-toolbar-group
+    type="single"
+    [(value)]="align"
+    aria-label="Align"
+  >
     @for (t of aligns; track t.value) {
       <button
         [rubyToolbarToggle]="t.value"
         iconOnly
         [icon]="t.icon"
-        [aria-label]="t.label"></button>
+        [aria-label]="t.label"
+      ></button>
     }
   </ruby-toolbar-group>
   <ruby-separator orientation="vertical" />
@@ -30814,12 +32248,14 @@ export class Example {
     rubyIconButton
     rubyToolbarItem
     [icon]="link"
-    aria-label="Link"></button>
+    aria-label="Link"
+  ></button>
   <button
     rubyIconButton
     rubyToolbarItem
     [icon]="code"
-    aria-label="Code"></button>
+    aria-label="Code"
+  ></button>
 </ruby-toolbar>
 ```
 
@@ -31022,18 +32458,27 @@ export class Example {
 ```
 
 ```html
-<div class="tray" rubyShape rubyLayer="-1">
+<div
+  class="tray"
+  rubyShape
+  rubyLayer="-1"
+>
   @for (t of mail; track t.label) {
     <button
       rubyIconButton
       [icon]="t.icon"
       [aria-label]="t.label"
       [rubyTooltip]="t.label"
-      [rubyTooltipKbd]="t.kbd"></button>
+      [rubyTooltipKbd]="t.kbd"
+    ></button>
   }
 </div>
 
-<div class="tray" rubyShape rubyLayer="-1">
+<div
+  class="tray"
+  rubyShape
+  rubyLayer="-1"
+>
   @for (t of rich; track t.label) {
     <button
       rubyIconButton
@@ -31236,7 +32681,8 @@ export class Example {
   class="demo"
   [nodes]="files"
   [(selected)]="a"
-  aria-label="Files" />
+  aria-label="Files"
+/>
 ```
 
 ---
@@ -31365,7 +32811,8 @@ export class Example {}
   src="media/fog-loop.webm"
   poster="media/wide-1.jpg"
   label="Peaks in drifting fog"
-  ratio="16/10" />
+  ratio="16/10"
+/>
 ```
 
 ---
@@ -31532,37 +32979,52 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="1">
-  <figure class="px-media" rubyDither>
+  <figure
+    class="px-media"
+    rubyDither
+  >
     <img
       [src]="demo.peak"
       alt="Snow peak at dusk"
       width="720"
-      height="900" />
+      height="900"
+    />
   </figure>
 </ruby-aspect-frame>
 
-<ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
+<ruby-aspect-frame
+  ratio="3/2"
+  [shape]="notch"
+  [shapeTarget]="replayButton"
+>
   <figure
     class="px-media"
     rubyDither="bayer4"
     trigger="view"
     pixel="3"
     [palette]="threeTone"
-    #bayer="rubyDither">
+    #bayer="rubyDither"
+  >
     <img
       [src]="demo.lake"
       alt="Boat on a glacier lake"
       width="960"
-      height="640" />
+      height="640"
+    />
   </figure>
-  <span #replayButton rubyFrameAction class="px-replay">
+  <span
+    #replayButton
+    rubyFrameAction
+    class="px-replay"
+  >
     <button
       rubyIconButton
       round
       variant="float"
       [icon]="replayIcon"
       aria-label="Replay"
-      (click)="bayer.replay()"></button>
+      (click)="bayer.replay()"
+    ></button>
   </span>
 </ruby-aspect-frame>
 ```
@@ -31849,10 +33311,17 @@ export class Example {
 ```
 
 ```html
-<div class="app" rubyShape rubyLayer="-1">
+<div
+  class="app"
+  rubyShape
+  rubyLayer="-1"
+>
   <header class="top">
     <b class="brand">Ruby Labs</b>
-    <nav class="bar" aria-label="Demo app">
+    <nav
+      class="bar"
+      aria-label="Demo app"
+    >
       @for (tab of tabs; track tab.path) {
         <a
           rubyButton
@@ -31866,7 +33335,11 @@ export class Example {
       }
     </nav>
   </header>
-  <main #view1 class="view" rubyRouteTransition>
+  <main
+    #view1
+    class="view"
+    rubyRouteTransition
+  >
     <router-outlet (activate)="view1.scrollTop = 0" />
   </main>
 </div>
@@ -32067,20 +33540,39 @@ export class Example {
 
   <ng-container *ngTemplateOutlet="list; context: { look: 'lines' }" />
 
-<ng-template #list let-look="look">
+<ng-template
+  #list
+  let-look="look"
+>
   <ruby-virtual-list
     class="demo"
     [look]="look"
     [items]="logs"
-    [itemSize]="34">
-    <ng-template rubyVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
+    [itemSize]="34"
+  >
+    <ng-template
+      rubyVirtualItem
+      let-log
+      ><ng-container *ngTemplateOutlet="row; context: { $implicit: log }"
+    /></ng-template>
   </ruby-virtual-list>
 </ng-template>
 
-<ng-template #row let-log>
+<ng-template
+  #row
+  let-log
+>
   <span class="no">{{ log.id }}</span>
   <span class="at">{{ log.at }}</span>
-  <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
-  <span class="msg" rubyScrollFade>{{ log.message }}</span>
+  <span
+    class="lvl"
+    [attr.data-level]="log.level"
+    >{{ log.level }}</span
+  >
+  <span
+    class="msg"
+    rubyScrollFade
+    >{{ log.message }}</span
+  >
 </ng-template>
 ```

@@ -130,19 +130,33 @@ export class Example {
 ```
 
 ```html
-<div class="scroller" tabindex="0" aria-label="Entrance demo">
+<div
+  class="scroller"
+  tabindex="0"
+  aria-label="Entrance demo"
+>
   <p class="hint fx-muted">Scroll</p>
   <div
     class="fx-card hero"
     rubyShape
     rubyLayer="-1"
-    rubyInView>
+    rubyInView
+  >
     <b>Release 0.4</b>
     <span class="fx-muted">Shape engine, tokens and motion.</span>
   </div>
-  <ul class="list" rubyStagger [rubyStaggerStep]="50">
+  <ul
+    class="list"
+    rubyStagger
+    [rubyStaggerStep]="50"
+  >
     @for (item of items; track item) {
-      <li class="fx-card" rubyShape rubyLayer="-1">{{ item }}</li>
+      <li
+        class="fx-card"
+        rubyShape
+        rubyLayer="-1"
+        >{{ item }}</li
+      >
     }
   </ul>
 </div>

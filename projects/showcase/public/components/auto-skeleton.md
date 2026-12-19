@@ -235,9 +235,15 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       [locale]="locale()"
     />
     @if (trend() !== undefined) {
-      <span class="app-stat-trend" [attr.data-good]="good()" [attr.data-dir]="direction()">
+      <span
+        class="app-stat-trend"
+        [attr.data-good]="good()"
+        [attr.data-dir]="direction()">
         <ruby-icon [icon]="arrow" />
-        <ruby-sliding-number [value]="magnitude()" [format]="percent" [locale]="locale()" />
+        <ruby-sliding-number
+          [value]="magnitude()"
+          [format]="percent"
+          [locale]="locale()" />
       </span>
     }
     @if (goal() !== undefined) {
@@ -488,9 +494,16 @@ export class Example {
 
 ```html
 <div class="grid">
-  <ruby-card class="profile" [rubySkeleton]="loading()">
+  <ruby-card
+    class="profile"
+    [rubySkeleton]="loading()"
+  >
     <div class="head">
-      <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+      <ruby-avatar
+        [name]="reviewer.name"
+        [size]="44"
+        status="online"
+      />
       <div class="who">
         <b>{{ reviewer.name }}</b>
         <small>Design engineer, Ruby Labs</small>
@@ -498,25 +511,49 @@ export class Example {
     </div>
     <p>Ships the shape engine and keeps the motion rules honest. Lives in Lisbon.</p>
     <div class="actions">
-      <button rubyButton size="sm" variant="primary">Follow</button>
-      <button rubyButton size="sm">Message</button>
+      <button
+        rubyButton
+        size="sm"
+        variant="primary"
+        >Follow</button
+      >
+      <button
+        rubyButton
+        size="sm"
+        >Message</button
+      >
     </div>
   </ruby-card>
 
   <div class="stats">
     @for (s of stats; track s.label) {
       <ruby-card [rubySkeleton]="loading()">
-        <app-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+        <app-stat
+          [label]="s.label"
+          [value]="s.value"
+          [trend]="s.trend"
+        />
       </ruby-card>
     }
   </div>
 
   <ruby-card class="team">
-    <span class="title" rubySkeletonSkip>Team</span>
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Team</span
+    >
     <ruby-list [rubySkeleton]="loading()">
       @for (p of people(); track $index) {
-        <div rubyListItem role="listitem">
-          <ruby-avatar rubyLead [name]="p.name" [size]="28" />
+        <div
+          rubyListItem
+          role="listitem"
+        >
+          <ruby-avatar
+            rubyLead
+            [name]="p.name"
+            [size]="28"
+          />
           {{ p.name }}
           <span rubyMeta>{{ p.seen }}</span>
         </div>
@@ -525,24 +562,38 @@ export class Example {
   </ruby-card>
 
   <ruby-card class="crew">
-    <div class="avatars" [rubySkeleton]="loading()">
-      <ruby-avatar-group [people]="people()" [total]="12" [size]="32" />
+    <div
+      class="avatars"
+      [rubySkeleton]="loading()"
+    >
+      <ruby-avatar-group
+        [people]="people()"
+        [total]="12"
+        [size]="32"
+      />
       <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
     </div>
   </ruby-card>
 
-  <ruby-description-list class="details" [rubySkeleton]="loading()">
+  <ruby-description-list
+    class="details"
+    [rubySkeleton]="loading()"
+  >
     <div><dt>Plan</dt><dd>Pro</dd></div>
     <div><dt>Seats</dt><dd>12 / 20</dd></div>
     <div><dt>Region</dt><dd>eu-central-1</dd></div>
   </ruby-description-list>
 
-  <ruby-card class="media-card" [rubySkeleton]="loading()">
+  <ruby-card
+    class="media-card"
+    [rubySkeleton]="loading()"
+  >
     <ruby-image
       [src]="cover"
       alt="Abstract ruby landscape"
       ratio="16/9"
-      [lazy]="false" />
+      [lazy]="false"
+    />
     <div class="media-meta">
       <b>Release 2.4</b>
       <small>Auto skeleton and ring-cut bones</small>
@@ -551,27 +602,49 @@ export class Example {
 </div>
 
 <div class="grid wide">
-  <ruby-card class="chart-card" [rubySkeleton]="loading()">
-    <span class="title" rubySkeletonSkip>Requests</span>
+  <ruby-card
+    class="chart-card"
+    [rubySkeleton]="loading()"
+  >
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Requests</span
+    >
     <ruby-line-chart
       class="chart"
       [labels]="chartLabels"
       [series]="chartSeries"
-      aria-label="Requests per day" />
+      aria-label="Requests per day"
+    />
   </ruby-card>
 
   <ruby-card class="options-card">
-    <span class="title" rubySkeletonSkip>Select options</span>
+    <span
+      class="title"
+      rubySkeletonSkip
+      >Select options</span
+    >
     <ruby-option-list [rubySkeleton]="loading()">
       @for (o of regions(); track o.value) {
-        <div class="ruby-option" role="option" [attr.aria-selected]="o.value === 'fra'">
-          <ruby-option-content [option]="o" [selected]="o.value === 'fra'" />
+        <div
+          class="ruby-option"
+          role="option"
+          [attr.aria-selected]="o.value === 'fra'"
+        >
+          <ruby-option-content
+            [option]="o"
+            [selected]="o.value === 'fra'"
+          />
         </div>
       }
     </ruby-option-list>
   </ruby-card>
 
-  <ruby-card class="type-card" [rubySkeleton]="loading()">
+  <ruby-card
+    class="type-card"
+    [rubySkeleton]="loading()"
+  >
     <span class="t-36">36px Display</span>
     <span class="t-24">24px Heading</span>
     <span class="t-16">16px Lead line</span>
@@ -584,8 +657,12 @@ export class Example {
   class="deploys"
   [data]="deploys()"
   [columns]="columns"
-  [loading]="loading()">
-  <ng-template rubyCell="status" let-row>
+  [loading]="loading()"
+>
+  <ng-template
+    rubyCell="status"
+    let-row
+  >
     <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
   </ng-template>
 </ruby-table>

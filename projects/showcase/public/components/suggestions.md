@@ -472,7 +472,7 @@ export class ScDemoChat {
 @Component({
   selector: 'app-example',
   imports: [ScDemoChat],
-  template: '<sc-demo-chat class="demo" suggestions [history]="[]" />',
+  template: '<sc-demo-chat\n  class="demo"\n  suggestions\n  [history]="[]"\n/>',
 })
 export class Example {}
 ```
@@ -480,23 +480,34 @@ export class Example {}
 ```html
 <ruby-thread>
   @for (m of chat.messages(); track m.id) {
-    <ruby-message [from]="m.from" [streaming]="!!m.streaming">
+    <ruby-message
+      [from]="m.from"
+      [streaming]="!!m.streaming"
+    >
       @if (m.from === 'user') {
         {{ m.text }}
       } @else {
         @if (m.thoughts !== undefined) {
           <ruby-reasoning [running]="!!m.thinking">
-            <ruby-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
+            <ruby-streaming-text
+              [text]="m.thoughts"
+              [streaming]="!!m.thinking"
+            />
           </ruby-reasoning>
         }
         @if (m.tools?.length) {
           <div class="tools">
             @for (t of m.tools; track t.label) {
-              <ruby-tool-call [status]="t.status">{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call>
+              <ruby-tool-call [status]="t.status"
+                >{{ t.label }} <span rubyToolMeta>{{ t.meta }}</span></ruby-tool-call
+              >
             }
           </div>
         }
-        <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
+        <ruby-streaming-text
+          [text]="m.text"
+          [streaming]="!!m.streaming && !m.thinking"
+        />
       }
       <ruby-message-actions
         [look]="actions()"
@@ -507,12 +518,21 @@ export class Example {}
       />
     </ruby-message>
   }
-  <div rubyThreadFooter class="foot">
+  <div
+    rubyThreadFooter
+    class="foot"
+  >
     @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
       <ruby-suggestions>
-        <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="icons.clip" />Attachments</button>
-        <button rubySuggestion="Which layer should a floating composer use?"><ruby-icon [icon]="icons.layers" />Layers</button>
-        <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="icons.code" />API</button>
+        <button rubySuggestion="How should the composer handle attachments?"
+          ><ruby-icon [icon]="icons.clip" />Attachments</button
+        >
+        <button rubySuggestion="Which layer should a floating composer use?"
+          ><ruby-icon [icon]="icons.layers" />Layers</button
+        >
+        <button rubySuggestion="Show the composer API in Angular."
+          ><ruby-icon [icon]="icons.code" />API</button
+        >
       </ruby-suggestions>
     }
     <ruby-prompt-composer
@@ -521,22 +541,28 @@ export class Example {}
       [streaming]="chat.busy()"
       (send)="send($event)"
       (stop)="chat.stop()"
-      (attach)="chat.attach(names($event))">
+      (attach)="chat.attach(names($event))"
+    >
       @for (f of chat.files(); track f.id) {
-        <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+        <ruby-attachment
+          [name]="f.name"
+          (removed)="chat.detach(f.id)"
+        />
       }
       <button
         rubyIconButton
         round
         [icon]="icons.clip"
         aria-label="Attach a file"
-        (click)="chat.attach()"></button>
+        (click)="chat.attach()"
+      ></button>
       @if (composer.layout() === 'tray') {
         <ruby-model-picker
           [models]="models"
           [(model)]="model"
           [efforts]="efforts"
-          [(effort)]="effort" />
+          [(effort)]="effort"
+        />
       }
     </ruby-prompt-composer>
   </div>

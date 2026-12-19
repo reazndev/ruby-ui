@@ -28,9 +28,6 @@ export const DEMO = {
   loop: 'media/fog-loop.webm',
 } as const;
 
-/** What a Tweak section runs its effect on. */
-export type DemoSource = 'image' | 'video';
-
 export const REPLAY_ICON = rubyRotateCcw;
 
 /** The frame's notch around its corner replay button. */

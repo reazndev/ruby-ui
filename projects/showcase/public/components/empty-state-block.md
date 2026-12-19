@@ -146,12 +146,15 @@ export class Example {
     class="demo"
     [variant]="v.variant"
     [icon]="inbox"
-    text="No issues yet">
+    text="No issues yet"
+  >
     <button
       rubyButton
       size="sm"
       [variant]="v.variant === 'row' ? 'secondary' : 'primary'"
-      [icon]="plus">New issue</button>
+      [icon]="plus"
+      >New issue</button
+    >
   </ruby-empty-state>
 }
 ```

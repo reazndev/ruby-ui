@@ -161,16 +161,24 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="1">
-  <figure class="px-media" rubyAscii>
+  <figure
+    class="px-media"
+    rubyAscii
+  >
     <img
       [src]="demo.peak"
       alt="Snow peak at dusk"
       width="720"
-      height="900" />
+      height="900"
+    />
   </figure>
 </ruby-aspect-frame>
 
-<ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
+<ruby-aspect-frame
+  ratio="3/2"
+  [shape]="notch"
+  [shapeTarget]="replayButton"
+>
   <figure
     class="px-media"
     rubyAscii
@@ -178,21 +186,28 @@ export class Example {
     color="--fg"
     cell="10"
     [pointer]="false"
-    #scramble="rubyAscii">
+    #scramble="rubyAscii"
+  >
     <img
       [src]="demo.valley"
       alt="Valley in evening light"
       width="960"
-      height="640" />
+      height="640"
+    />
   </figure>
-  <span #replayButton rubyFrameAction class="px-replay">
+  <span
+    #replayButton
+    rubyFrameAction
+    class="px-replay"
+  >
     <button
       rubyIconButton
       round
       variant="float"
       [icon]="replayIcon"
       aria-label="Replay"
-      (click)="scramble.replay()"></button>
+      (click)="scramble.replay()"
+    ></button>
   </span>
 </ruby-aspect-frame>
 ```

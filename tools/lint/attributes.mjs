@@ -31,7 +31,9 @@ function gapsToFix(node, text, max) {
   const indent = text.slice(lineStart, tagStart).match(/^\s*/)?.[0] ?? '';
   const wrap = spans.length > max;
   const gap = wrap ? `\n${indent}  ` : ' ';
-  const wrong = gaps.filter(([from, to]) => text.slice(from, to) !== gap);
+  const wrong = gaps.filter(([from, to]) =>
+    wrap ? !text.slice(from, to).includes('\n') : text.slice(from, to) !== gap,
+  );
   if (!wrong.length) {
     return;
   }
@@ -67,7 +69,7 @@ function nodeSpans(node) {
 export function attributes(nodes, text, filename) {
   const changes = [];
   const messages = [];
-  const max = 3;
+  const max = 1;
   function check(node) {
     const fix = gapsToFix(node, text, max);
     if (!fix) {

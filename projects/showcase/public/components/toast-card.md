@@ -269,6 +269,16 @@ export class Example {
 ```
 
 ```html
-<button rubyButton variant="primary" (click)="show()">Show</button>
-<button rubyButton [icon]="retry" (click)="promise()">Promise</button>
+<button
+  rubyButton
+  variant="primary"
+  (click)="show()"
+  >Show</button
+>
+<button
+  rubyButton
+  [icon]="retry"
+  (click)="promise()"
+  >Promise</button
+>
 ```

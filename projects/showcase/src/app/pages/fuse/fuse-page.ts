@@ -120,7 +120,7 @@ const BOXES: BoxItem[] = [
   `,
   styles: [':host { display: inline-block; max-width: 100%; }', TRAY_STYLES],
 })
-export class FuseDemo {
+class FuseDemo {
   readonly paint = input<RubyFusePaint>('control');
   readonly orientation = input<RubyFuseOrientation>('horizontal');
   readonly seam = input(false, { transform: booleanAttribute });

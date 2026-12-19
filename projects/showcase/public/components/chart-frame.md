@@ -218,27 +218,30 @@ export class Example {
 <div class="grid">
   <ruby-card class="card">
     <span class="title">Requests</span>
-  <ruby-line-chart
-    state="loading"
-    [labels]="days"
-    [series]="loadingLine"
-    aria-label="Requests per day" />
+    <ruby-line-chart
+      state="loading"
+      [labels]="days"
+      [series]="loadingLine"
+      aria-label="Requests per day"
+    />
   </ruby-card>
   <ruby-card class="card">
     <span class="title">Sessions</span>
-  <ruby-bar-chart
-    state="loading"
-    [labels]="weekdays"
-    [series]="loadingBars"
-    aria-label="Sessions per weekday" />
+    <ruby-bar-chart
+      state="loading"
+      [labels]="weekdays"
+      [series]="loadingBars"
+      aria-label="Sessions per weekday"
+    />
   </ruby-card>
   <ruby-card class="card">
     <span class="title">Tokens by model</span>
-  <ruby-donut-chart
-    state="loading"
-    [slices]="pendingSlices"
-    label="Tokens"
-    aria-label="Tokens by model" />
+    <ruby-donut-chart
+      state="loading"
+      [slices]="pendingSlices"
+      label="Tokens"
+      aria-label="Tokens by model"
+    />
   </ruby-card>
 </div>
 ```

@@ -176,17 +176,28 @@ export class Example {
 ```
 
 ```html
-<p class="line">Reviewed by <a
-    href="#"
-    class="mention"
-    (click)="$event.preventDefault()"
-    [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
+<p class="line"
+    >Reviewed by
+    <a
+      href="#"
+      class="mention"
+      (click)="$event.preventDefault()"
+      [rubyHoverCardTrigger]="profile"
+      >&#64;{{ reviewer.id }}</a
+    >
+    today.</p
+  >
 
-  <p class="line">Read the <a
-    href="#"
-    class="mention"
-    (click)="$event.preventDefault()"
-    [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
+  <p class="line"
+    >Read the
+    <a
+      href="#"
+      class="mention"
+      (click)="$event.preventDefault()"
+      [rubyHoverCardTrigger]="preview"
+      >motion notes</a
+    >.</p
+  >
 
 <ng-template #profile>
   <ruby-hover-card class="profile">

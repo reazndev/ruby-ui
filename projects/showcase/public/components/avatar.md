@@ -180,7 +180,8 @@ export class Example {
     [name]="p.name"
     [src]="p.src"
     [status]="p.status"
-    [size]="44" />
+    [size]="44"
+  />
 }
 @for (p of people.slice(0, 3); track p.name) {
   <ruby-avatar
@@ -188,6 +189,7 @@ export class Example {
     [src]="p.src"
     [status]="p.status"
     shape="square"
-    [size]="44" />
+    [size]="44"
+  />
 }
 ```
