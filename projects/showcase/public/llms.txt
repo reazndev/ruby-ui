@@ -50,7 +50,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Context menu](components/context-menu.md): A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere
 - [Copy button](components/copy-button.md): A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens
 - [Cursor](components/cursor.md): A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI
-- [Date picker](components/date-picker.md): A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
+- [Date picker](components/date-picker.md): Pick a single date from a calendar, type it in segments or use a preset
 - [Date range picker](components/date-range-picker.md): A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
 - [Description list](components/description-list.md): Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles
 - [Dialog and alert dialog](components/dialog-and-alert-dialog.md): A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
@@ -58,14 +58,13 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Dither](components/dither.md): A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear
 - [Dock](components/dock.md): A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation
 - [Donut chart](components/donut-chart.md): A thin ring for a whole split into a few parts, with the total in the centre and a legend that lists each share; use it for six or fewer parts
-- [Drawer](components/drawer.md): A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
 - [Empty state block](components/empty-state-block.md): A short message with an optional icon and action for an empty list, panel or page
 - [Expand gallery](components/expand-gallery.md): A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
 - [Field (text input, textarea)](components/field.md): The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors
 - [Fieldset](components/fieldset.md): Group related form fields under a legend and an optional hint, with spacing and type only and no border
 - [File upload](components/file-upload.md): Take files by drop, paste or picker, and list each one with progress, size, errors and remove
 - [Floating action button](components/floating-action-button.md): A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
-- [Footer](components/footer.md): The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
+- [Footer](components/footer.md): A site footer with a brand, link columns, a note and an optional theme button
 - [Form field](components/form-field.md): The wrapper that ties a label, a control, help text and error messages together for any form control
 - [Fuse](components/fuse.md): One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
 - [Gradient](components/gradient.md): An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect
@@ -160,8 +159,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Text reveal](components/text-reveal.md): Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view
 - [Text scramble](components/text-scramble.md): Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes
 - [Text shimmer](components/text-shimmer.md): A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating)
-- [Theme and motion settings](components/theme-and-motion-settings.md): Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
-- [Theme toggle](components/theme-toggle.md): One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide
+- [Theme toggle](components/theme-toggle.md): A sun and moon button that switches the app between light and dark
 - [Thread](components/thread.md): A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
 - [Tilt and spotlight](components/tilt-spotlight-magnetic.md): Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen
 - [Time field](components/time-field.md): Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value

@@ -4,7 +4,7 @@
 
 // Scrim: a sibling behind the panel that dims and blurs the page.
 .ruby-dialog-scrim {
-  @include modal.backdrop(data-on, 6px);
+  @include modal.backdrop($blur: 6px);
 }
 
 @include scroll-lock.rules;

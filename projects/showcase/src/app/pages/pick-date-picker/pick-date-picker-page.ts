@@ -39,7 +39,7 @@ const today = new Date();
   template: `
     <sc-page
       title="Date picker"
-      lede="A field that opens a calendar. A sheet on phones."
+      lede="Pick a date from a calendar or type it into the field."
     >
       <sc-versions>
         <sc-version

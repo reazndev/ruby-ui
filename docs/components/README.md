@@ -181,7 +181,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Combobox](combobox.md) | `ruby-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
 | [Multi-select](multi-select.md) | `ruby-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
 | [Calendar](calendar.md) | `ruby-calendar`, `ruby-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
-| [Date picker](date-picker.md) | `ruby-date-picker` | A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form |
+| [Date picker](date-picker.md) | `ruby-date-picker` | Pick a single date from a calendar, type it in segments or use a preset |
 | [Date range picker](date-range-picker.md) | `ruby-date-range-picker` | A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time |
 | [Time field](time-field.md) | `ruby-time-field` | Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value |
 | [Color picker](color-picker.md) | `ruby-color-picker` | A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option |
@@ -196,7 +196,6 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Menu](menu.md) | `ruby-menubar`, `[rubyMenuGroup]`, `[rubyMenuLabel]`, `[rubyMenuTrigger]`, `[rubySubmenuTrigger]`, `ruby-menu`, `[rubyMenuItem]`, `[rubyMenuItemCheckbox]`, `[rubyMenuItemRadioGroup]`, `[rubyMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
 | [Context menu](context-menu.md) | `[rubyContextMenuTrigger]`, `ruby-context-menu` | A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere |
 | [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[rubyDialogTrigger]`, `ruby-dialog`, `[rubyDialogTitle]`, `[rubyDialogDescription]`, `[rubyDialogActions]`, `[rubyDialogClose]` | A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
-| [Drawer](drawer.md) | `ruby-drawer` | A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[rubyHoverCardTrigger]`, `ruby-hover-card` | A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
 | [Toast card](toast-card.md) | `ruby-toast-card`, `ruby-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
@@ -332,8 +331,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Command menu](command-menu.md) | `ruby-command-menu`, `[rubyCommandTrigger]`, `[rubyCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
 | [Settings](settings.md) | `ruby-settings-section`, `ruby-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
 | [Save bar](save-bar.md) | `ruby-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
-| [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
-| [Theme toggle](theme-toggle.md) | `button[rubyThemeToggle]` | One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide |
+| [Theme toggle](theme-toggle.md) | `button[rubyThemeToggle]` | A sun and moon button that switches the app between light and dark |
 
 ### Showpieces
 
@@ -356,7 +354,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Pricing](pricing.md) | `ruby-pricing`, `ruby-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ruby-logo-strip`, `ruby-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
 | [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page |
-| [Footer](footer.md) | `ruby-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
+| [Footer](footer.md) | `ruby-site-footer` | A site footer with a brand, link columns, a note and an optional theme button |
 
 ### Charts
 

@@ -186,9 +186,6 @@ const variants = {
       .replace('<ruby-dialog>', '<ruby-dialog role="alertdialog" tone="danger">')
       .replaceAll('Rename', 'Delete'),
   },
-  'ovl-drawer': {
-    Live: first['ovl-drawer'].replace('<ruby-drawer>', '<ruby-drawer [snapPoints]="[0.45, 1]">'),
-  },
   'ovl-hover-card': { Placements: first['ovl-hover-card'] },
   'ovl-tooltip': {
     'Placements and a disabled trigger':

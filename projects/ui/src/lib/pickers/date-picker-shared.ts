@@ -4,11 +4,10 @@ import { DestroyRef, inject, signal, type Signal } from '@angular/core';
 import { dayKey } from './dates';
 import { RubyList, RubyListItem } from '../display/list';
 import { RubyIcon } from '../icons/icon';
-import { RubyDialogTrigger } from '../overlays/dialog';
-import { RubyDrawer } from '../overlays/drawer';
+import { RubyDialog, RubyDialogTrigger } from '../overlays/dialog';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 
-/** True below `px` wide, where pickers open a bottom sheet instead of a popover. */
+/** Pickers open a dialog at this width or narrower. */
 export function narrowScreen(px = 560): Signal<boolean> {
   const query = typeof matchMedia === 'function' ? matchMedia(`(max-width: ${px}px)`) : null;
   const narrow = signal(query?.matches === true);
@@ -61,7 +60,7 @@ export const OVERLAY_IMPORTS = [
   RubyPopover,
   RubyPopoverTrigger,
   RubyDialogTrigger,
-  RubyDrawer,
+  RubyDialog,
   RubyIcon,
   RubyList,
   RubyListItem,

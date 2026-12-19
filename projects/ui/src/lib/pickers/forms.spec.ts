@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RubyCombobox } from './combobox';
 import { RubyDatePicker } from './date-picker';
+import { RubyDateRangePicker } from './date-range-picker';
 import { RubyMultiSelect } from './multi-select';
 import { type RubyPickOption } from './option';
 import { RubySelect } from './select';
@@ -50,6 +51,38 @@ describe('Picker forms', () => {
 
   describe('signal forms', () => {
     signalForms();
+  });
+});
+
+describe('Mobile date pickers', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    ['date', 'Due date'],
+    ['range', 'Trip dates'],
+  ])('opens a named %s dialog and closes it on preset selection', async (kind, label) => {
+    expect.hasAssertions();
+    vi.stubGlobal('matchMedia', (media: string) =>
+      Object.assign(new EventTarget(), { matches: media === '(max-width: 560px)', media }),
+    );
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const fixture =
+      kind === 'date'
+        ? TestBed.createComponent(RubyDatePicker)
+        : TestBed.createComponent(RubyDateRangePicker);
+    fixture.componentRef.setInput('aria-label', label);
+    fixture.detectChanges();
+    const trigger = fixtureHost(fixture).querySelector('button')!;
+    trigger.click();
+    fixture.detectChanges();
+    const dialog = document.querySelector('ruby-dialog[role="dialog"]');
+    expect(dialog?.getAttribute('aria-label')).toBe(label);
+    expect(dialog?.querySelector('.ruby-cal-day[autofocus]')).toBeTruthy();
+    dialog?.querySelector<HTMLButtonElement>('.ruby-date-presets button')?.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    });
   });
 });
 

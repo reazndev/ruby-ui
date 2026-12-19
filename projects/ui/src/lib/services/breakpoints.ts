@@ -20,11 +20,11 @@ export const RUBY_BREAKPOINTS = {
 } as const;
 
 /**
- * Viewport and input signals on the CDK BreakpointObserver. Components read them to pick a drawer
- * over a popover, or a sheet over a dialog, on phones.
+ * Viewport and input signals on the CDK BreakpointObserver. Date pickers use a dialog on phones
+ * and a popover on wider screens.
  *
  *   readonly bp = inject(RubyBreakpoints);
- *   @if (bp.isMobile()) { <ruby-drawer …/> } @else { <ruby-popover …/> }
+ *   @if (bp.isMobile()) { <ruby-dialog …/> } @else { <ruby-popover …/> }
  */
 @Injectable({ providedIn: 'root' })
 export class RubyBreakpoints {

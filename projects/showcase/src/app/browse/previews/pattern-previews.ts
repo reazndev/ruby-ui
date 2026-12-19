@@ -1,10 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import {
-  RubyAppearanceSettings,
-  RubySaveBar,
-  RubySettingsImports,
-} from '@reazndev/ruby-ui/patterns';
+import { RubySaveBar, RubySettingsImports, RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 import { previewLoop } from '@showcase/browse/preview';
 import { ScAuthForm, type ScAuthStep } from '@showcase/pages/blocks/auth-form';
 
@@ -101,19 +97,10 @@ export class AuthPreview {
   }
 }
 
-/**
- * A miniature of the theme and speed panel, standing still: its controls change the whole app,
- * so a preview must never press them.
- */
 @Component({
-  selector: 'sc-appearance-preview',
-  imports: [RubyAppearanceSettings],
+  selector: 'sc-theme-toggle-preview',
+  imports: [RubyThemeToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-appearance-settings />`,
-  styles: ':host { align-self: center; }',
+  template: `<button rubyThemeToggle></button>`,
 })
-export class AppearancePreview {
-  constructor() {
-    fitWidth(500, 0.5);
-  }
-}
+export class ThemeTogglePreview {}

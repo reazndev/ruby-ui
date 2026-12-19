@@ -37,7 +37,7 @@ import { RubySparkline } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sparkline` | `values: readonly (number \| null)[] = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
+| `ruby-sparkline` | `values: ReadonlyArray<number \| null> = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
 <!-- api:end -->
 
 ## Options

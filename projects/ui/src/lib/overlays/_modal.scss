@@ -1,4 +1,4 @@
-@mixin backdrop($shown: data-enter, $blur: null, $exit: var(--t-hover)) {
+@mixin backdrop($blur: null) {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -14,13 +14,13 @@
   }
   opacity: 0;
   transition: opacity var(--t-enter) var(--ease-out);
-  &[#{$shown}] {
+  &[data-enter] {
     opacity: 1;
   }
   &[data-exit] {
     pointer-events: none;
     opacity: 0;
-    transition-duration: $exit;
+    transition-duration: var(--t-hover);
   }
 }
 
@@ -31,19 +31,18 @@
 }
 
 // Leave room inside the scroller for the last control's focus ring and shadow.
-@mixin body($bottom: 4px, $gap: 8px) {
+@mixin body($gap: 8px) {
   @include scroll;
   display: flex;
   flex-direction: column;
   gap: $gap;
-  margin: -4px -4px (-$bottom);
-  padding: 4px 4px $bottom;
+  margin: -4px;
+  padding: 4px;
 }
 
 // A bottom stack would cover the last calendar row or the command menu's actions.
 @media (max-width: 640px) {
-  body:has(.ruby-drawer-backdrop[data-side='bottom'], .ruby-cmd-backdrop)
-    [data-ngp-toast-container^='bottom'] {
+  body:has(.ruby-date-dialog, .ruby-cmd-backdrop) [data-ngp-toast-container^='bottom'] {
     bottom: auto !important;
     top: max(env(safe-area-inset-top), var(--ngp-toast-offset-top, 24px));
     & > ruby-toast {

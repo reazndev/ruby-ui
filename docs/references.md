@@ -19,7 +19,6 @@ allows (MIT, Apache-2.0).
 | [Animate UI](https://animate-ui.com) | Carousel, cursor, motion grid | MIT + Commons Clause: reimplement only |
 | [Cult UI](https://www.cult-ui.com) | Device mockups, dynamic island, dock | MIT |
 | [Sonner](https://sonner.emilkowal.ski) | Toast stack: expand on hover, swipe to dismiss | MIT |
-| [Vaul](https://vaul.emilkowal.ski) | Drawer gestures | MIT |
 | [cmdk](https://github.com/dip/cmdk) | Command menu; `command-score` ported with its MIT header to `projects/ui/src/lib/pickers/command-score.ts` (ranks combobox, multi-select and select search) | MIT |
 | [NumberFlow](https://number-flow.barvian.me) | Animated numbers | MIT |
 | [figma-squircle](https://github.com/phamfoo/figma-squircle) | Corner smoothing algorithm used by the shape engine | MIT |

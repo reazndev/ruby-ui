@@ -3647,7 +3647,7 @@ div
 ```
 
 A month grid on the ng-primitives date picker: one date, a week strip, or a start and end with a
-range band. Use it directly on a page, or inside a popover or sheet with `bare`.
+range band. Use it directly on a page, or inside a popover or dialog with `bare`.
 
 ## Use it when / not when
 
@@ -3689,8 +3689,8 @@ to = signal<Date | undefined>(undefined);
 |---|---|
 | `view="month"` (default) | The whole month |
 | `view="week"` | One week at a time, with previous and next week buttons; for tight space |
-| `bare` | No card; for a calendar inside a popover or sheet |
-| `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and sheets |
+| `bare` | No card; for a calendar inside a popover or dialog |
+| `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and dialogs |
 | `firstDayOfWeek` | Number, 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it |
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
@@ -3736,7 +3736,7 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-calendar-day-size` | Width and height of a day, also in the date picker's sheet | 34px (40px in the sheet), times `--density` |
+| `--ruby-calendar-day-size` | Day size. Narrow dialogs shrink the days to fit seven columns. | 34px (40px in a picker dialog), times `--density` |
 | `--ruby-calendar-font-size` | Size of the day numbers | 13px |
 | `--ruby-calendar-padding` | Padding of the card | 12px (10px at the bottom) |
 | `--ruby-calendar-radius` | Corner radius of the card; the G2 shape follows it | `--r-card` (20px) |
@@ -5491,7 +5491,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -6944,8 +6944,8 @@ group: Pickers
 classes: [RubyDatePicker]
 selectors: [ruby-date-picker]
 showcase: /date-picker
-summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
-layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
+summary: Pick a single date from a calendar, type it in segments or use a preset
+layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover or dialog
 related: [calendar, date-range-picker, time-field, select]
 ---
 
@@ -6962,10 +6962,10 @@ div
   p
 ```
 
-A trigger that opens a calendar in a popover, or in a bottom sheet on narrow screens, to pick one
-date. It works in reactive and template forms.
+Use the calendar to pick one date. The picker works in reactive and template forms.
 
-On short screens the calendar scrolls inside the popover.
+At 560px wide or less, the calendar opens in a centered dialog. Wider screens use a popover.
+On short screens you can scroll inside either one.
 
 ## Use it when / not when
 
@@ -7045,15 +7045,15 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ## Accessibility and motion
 
-- The field trigger has a minimum touch target height of 40px, including when it opens a sheet.
-- The popover is the calendar: arrows, PageUp/PageDown and Enter pick a day, as on the calendar.
+- The field trigger has a minimum touch target height of 40px.
+- Use the arrow keys and PageUp/PageDown to move through the calendar. Press Enter to pick a day.
 - In the segmented layout, `aria-label` names the group and identifies its calendar button.
   Moving between segments or into the calendar keeps the field untouched. Reset clears partial dates.
-- The calendar opens focused on the picked day. Picking a day or a preset closes the popover and
+- The calendar opens focused on the picked day. Picking a day or a preset closes the calendar and
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
-- Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
+- The dialog uses the field's `aria-label` as its accessible name.
 - In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 
@@ -7083,7 +7083,6 @@ the days take the [calendar](calendar.md#restyling) variables. See [Restyling](.
   An invalid date leaves the field empty.
 - The default first day comes from `provideRuby({ dates })` or `provideDatePickerConfig`, which the
   calendars respect too. `provideDatePickerConfig` wins.
-- Under 560px the bottom sheet replaces the popover, so the picker behaves differently on phones; test there.
 
 ## Complete example
 
@@ -7134,7 +7133,7 @@ classes: [RubyDateRangePicker]
 selectors: [ruby-date-range-picker]
 showcase: /date-range-picker
 summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
-layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover
+layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover or dialog
 related: [date-picker, calendar, select]
 ---
 
@@ -7154,7 +7153,8 @@ div
 A trigger that opens a range calendar: pick the start, then the end. A neutral band joins the two
 ends and previews the range under the pointer. Closes once both ends are set.
 
-In landscape the popover keeps the month controls and quick ranges in reach.
+At 560px wide or less, the calendar opens in a centered dialog with any quick ranges above it.
+Wider screens use a popover. On short screens you can scroll inside either one.
 
 ## Use it when / not when
 
@@ -7227,7 +7227,7 @@ shortcuts. Presets respect the calendar limits. Both endpoints must be available
 - The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
 - The presets form a group named "Quick ranges".
 - The band previews the range while the end is open. The ends are ruby discs.
-- Under 560px the trigger opens a bottom sheet, labelled with `aria-label`.
+- The dialog uses the field's `aria-label` as its accessible name.
 - In the `field` look, both dates scale with the trigger on hover and press. The popover opens
   from the trigger.
 
@@ -7476,7 +7476,7 @@ selectors: [[rubyDialogTrigger], ruby-dialog, [rubyDialogTitle], [rubyDialogDesc
 showcase: /dialog
 summary: A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
 layer: +1
-related: [drawer, popover, inline-alert, toast-card, morphing-dialog, button]
+related: [popover, inline-alert, toast-card, morphing-dialog, button]
 ---
 
 # Dialog and alert dialog
@@ -7508,7 +7508,6 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 - A destructive action that must be confirmed: alert dialog with `tone="danger"`.
 - Small content tied to one button: [popover](popover.md).
 - A list of commands: [menu](menu.md).
-- A phone sheet, or a panel that snaps to heights: [drawer](drawer.md).
 - A message that stays on the page: [inline-alert](inline-alert.md). A result that needs no answer:
   [toast-card](toast-card.md).
 
@@ -7589,7 +7588,7 @@ Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone chan
 
 ### Open from code
 
-Use `RubyDialogs` with either a dialog or a drawer. Inside the template,
+Use `RubyDialogs` to open a dialog. Inside the template,
 `let-ref` gives you `ref.data` and `ref.close(result)`. The optional `origin` is the
 element the panel opens from and returns focus to.
 
@@ -7621,8 +7620,8 @@ The dialog primitive imports Angular Router, so a standalone consumer may also b
 - The dialog keeps its text on the same layer as it finishes opening.
 - Dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
-- Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
-  locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
+- ng-primitives traps focus, handles Escape and restores focus. A tap on the backdrop closes
+  the dialog by default. The CDK locks page scrolling and keeps the scrollbar in place.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
 - Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
   fades in once there is room. Closed while it is still growing, it shrinks back from where it got
@@ -8425,263 +8424,6 @@ export class Example {
     aria-label="Tokens by model"
   />
 </ruby-card>
-```
-
----
-name: Drawer
-group: Overlays
-classes: [RubyDrawer]
-selectors: [ruby-drawer]
-showcase: /drawer
-summary: A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
-layer: +1 (handle is −1)
-related: [dialog-and-alert-dialog, popover, morphing-dialog, sidebar]
----
-
-# Drawer
-
-## Example structure
-
-```text
-button rubyButton rubyDialogTrigger
-button rubyButton rubyDialogTrigger
-ruby-drawer
-  ng-container
-  div
-    button rubyButton rubyDialogClose
-ruby-drawer
-  p
-  p
-  div
-    ruby-icon
-    span
-  div
-    button rubyButton rubyDialogClose
-p
-p
-div
-  ruby-icon
-  span
-```
-
-A +1 sheet that slides in from any edge, follows the finger with a rubber band and
-snaps to fractions of its size, or closes when dragged past the lowest point.
-
-## Use it when / not when
-
-- A phone replacement for a dialog or popover: a bottom sheet with a grab handle.
-- Details at two or three heights (a peek and a full view): snap points.
-- A side panel for filters or settings: `side="right"`.
-- A quick confirmation on desktop: [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
-- Small content tied to one button: [popover](popover.md).
-- Persistent navigation: [sidebar](sidebar.md).
-
-## Quick start
-
-```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { rubyMapPin } from '@reazndev/ruby-ui/icons';
-import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
-// imports: [RubyDrawerImports, RubyButtonImports]
-// in the class: protected readonly mapPin = rubyMapPin;
-```
-
-```html
-<button rubyButton [icon]="mapPin" [rubyDialogTrigger]="details">Details</button>
-
-<ng-template #details>
-  <ruby-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
-    <p>Opening hours, rooms and the price for each one.</p>
-    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
-  </ruby-drawer>
-</ng-template>
-```
-
-## API
-
-<!-- api:start (generated, do not edit) -->
-| Selector | Inputs, models, outputs |
-|---|---|
-| `ruby-drawer` | `side: 'bottom' \| 'top' \| 'right' \| 'left' \| 'start' \| 'end' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`[(snap)]: number = 0`<br>`dismissible: boolean = true`<br>`handleOnly: boolean = false`<br>`label: string = –` |
-<!-- api:end -->
-
-## Options
-
-| Input | Values | Use it for |
-| --- | --- | --- |
-| `side` | `bottom` (default), `top`, `left`, `right`, `start`, `end` | `start` and `end` follow the reading direction |
-| `[(snap)]` | zero-based index | Read or choose a position in the sorted list |
-| `handleOnly` | boolean | Limit dragging to the handle |
-| `dismissible` | boolean | Set to `false` to block drag, Escape and backdrop dismissal. Include a `rubyDialogClose` button |
-| `snapPoints` | `[1]` (default), `[0.45, 1]`, `[0.3, 0.6, 1]` | Visible fractions of the panel, smallest first. `1` is fully open |
-| `label` | string | The accessible name. Set this even if the drawer has a visible heading |
-
-- `[1]` is a plain sheet: drag down to close.
-- Each snap point is a fraction of the panel's height on top and bottom sheets or width on side sheets.
-
-## Patterns
-
-```ts
-import { rubyFunnel } from '@reazndev/ruby-ui/icons';
-
-// In the component
-protected readonly filter = rubyFunnel;
-```
-
-```html
-<!-- Side panel for filters -->
-<button rubyButton [icon]="filter" [rubyDialogTrigger]="filters">Filters</button>
-
-<ng-template #filters>
-  <ruby-drawer side="right" label="Filters">
-    <p class="title">Filters</p>
-    <!-- controls go here -->
-  </ruby-drawer>
-</ng-template>
-```
-
-```html
-<!-- A control inside the sheet that must not start a drag -->
-<ruby-drawer label="Price">
-  <div data-no-drag>
-    <!-- a slider or a map goes here -->
-  </div>
-</ruby-drawer>
-```
-
-## Design advice
-
-- Use two snap points at most. The first shows the key information; the second shows the rest.
-- Put the primary action in the visible part at the bottom, not at the end of long content.
-- Use `side="right"` for settings and filters, not as a phone menu. Bottom is the phone form.
-- Let content scroll inside the sheet. A drag from the top of a scrolled list scrolls it, not the sheet.
-
-## Accessibility and motion
-
-- The content scrolls inside the drawer. The last action has enough space for its focus ring.
-- The drawer is a dialog: focus trap, Escape and focus return come from ng-primitives.
-- The drag is pointer and touch only. Keyboard users close it with Escape. Don't make a snap point
-  the only way to reach something.
-- Motion: the panel follows the finger and pulls back like a rubber band past fully open. On
-  release it snaps to the nearest point, or moves one point on a quick flick, and closes past the
-  lowest point. The backdrop fades as the panel is dragged down.
-- The handle shows where the sheet can go. Fully open, it has a small bump on its lower side,
-  because the sheet can only go down. At a lower snap point it can go both ways, so the handle is
-  a plain pill. The bump grows and shrinks with ease-out when the snap point changes.
-
-## Restyling
-
-| Variable | Changes | Default |
-|---|---|---|
-| `--ruby-drawer-width` | Width of the sheet | 640px (bottom), 400px (right) |
-| `--ruby-drawer-padding` | Padding at the sides, and at the bottom of a bottom sheet | 20px |
-| `--ruby-drawer-gap` | Space between the content's children | 8px |
-| `--ruby-drawer-radius` | Corner radius; a bottom sheet rounds only its top corners | `--r-card` (20px) |
-
-Set them on the `ruby-drawer` element or on `:root`. It opens in an overlay, so a container around
-the trigger does not reach it. See [Restyling](../restyling.md).
-
-## Gotchas
-
-- Drags do not start in `input`, `textarea`, `select`, `contenteditable` or `data-no-drag`
-  elements. Put a slider or map behind `data-no-drag` if it must take its own gestures.
-- A drag does not start while the content is scrolled down. Scroll first.
-- One finger drags. A second finger on the sheet is ignored until the first lets go.
-- The drawer sorts the fractions, removes duplicates, ignores nonpositive and nonfinite values, and caps each fraction at 1. An empty list falls back to `[1]`.
-- To open a sheet from code, pass its template to [`RubyDialogs.open()`](dialog-and-alert-dialog.md).
-- Set `label` to the visible heading text. Use a plain heading inside a drawer.
-  `rubyDialogTitle` requires a `ruby-dialog` parent.
-
-## Complete example
-
-```ts
-import { Component } from '@angular/core';
-import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyIcon, rubyCalendar, rubyClock, rubyFilter, rubyMapPin } from '@reazndev/ruby-ui/icons';
-import { NgTemplateOutlet } from '@angular/common';
-
-@Component({
-  selector: 'app-example',
-  imports: [RubyDrawerImports, RubyButtonImports, RubyIcon, NgTemplateOutlet],
-  templateUrl: './example.html',
-})
-export class Example {
-  protected readonly mapPin = rubyMapPin;
-  protected readonly filter = rubyFilter;
-  protected readonly rows = [
-    { icon: rubyMapPin, label: 'Langstrasse 12, Zürich' },
-    { icon: rubyClock, label: 'Open until 22:00' },
-    { icon: rubyCalendar, label: 'Next free slot Thursday' },
-  ];
-}
-```
-
-```html
-<button
-    rubyButton
-    [icon]="mapPin"
-    [rubyDialogTrigger]="snapping"
-    >Details</button
-  >
-
-  <button
-    rubyButton
-    [icon]="filter"
-    [rubyDialogTrigger]="sideSheet"
-    >Filters</button
-  >
-
-<ng-template #snapping>
-  <ruby-drawer
-    [snapPoints]="[0.45, 1]"
-    label="Studio Pesto"
-  >
-    <ng-container *ngTemplateOutlet="studio" />
-    <!-- Here, not in the shared template: rubyDialogClose finds its drawer where it is written. -->
-    <div class="row end"
-      ><button
-        rubyButton
-        variant="primary"
-        rubyDialogClose
-        >Book</button
-      ></div
-    >
-  </ruby-drawer>
-</ng-template>
-
-<ng-template #sideSheet>
-  <ruby-drawer
-    side="right"
-    label="Filters"
-  >
-    <p class="title">Filters</p>
-    <p class="muted">Swipe right or press Escape to close.</p>
-    @for (r of rows; track r.label) {
-      <div class="item"
-        ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
-      >
-    }
-    <div class="row end"
-      ><button
-        rubyButton
-        variant="primary"
-        rubyDialogClose
-        >Apply</button
-      ></div
-    >
-  </ruby-drawer>
-</ng-template>
-
-<ng-template #studio>
-  <p class="title">Studio Pesto</p>
-  <p class="muted">Drag up for the full sheet, down to close.</p>
-  @for (r of rows; track r.label) {
-    <div class="item"
-      ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
-    >
-  }
-</ng-template>
 ```
 
 ---
@@ -9846,9 +9588,9 @@ group: Page blocks
 classes: [RubySiteFooter]
 selectors: [ruby-site-footer]
 showcase: /footer
-summary: The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
+summary: A site footer with a brand, link columns, a note and an optional theme button
 layer: 0 (on the ground)
-related: [block-frame, call-to-action, logos-and-quotes]
+related: [block-frame, call-to-action, logos-and-quotes, theme-toggle]
 ---
 
 # Footer
@@ -9861,8 +9603,8 @@ ruby-site-footer
     i
 ```
 
-The site footer: a brand on one side, link columns beside it, and a bottom line with a note and
-the appearance controls (theme and motion speed), which apply to the whole site and are remembered.
+The footer shows the brand beside the link columns. A note and a [theme toggle](theme-toggle.md)
+sit below them.
 
 ## Use it when / not when
 
@@ -9906,8 +9648,7 @@ columns: RubyFooterColumn[] = [
 - `layout` `stacked`: the brand sits above the columns at every width.
 - `note`: the bottom line text, such as a copyright.
 - The brand goes in the `[rubyFooterBrand]` slot.
-- The theme and motion controls load when the footer enters the viewport. Use
-  `[appearance]="false"` to omit them and skip that download.
+- Use `[appearance]="false"` to hide the theme button.
 
 ## Patterns
 
@@ -9929,9 +9670,8 @@ columns: RubyFooterColumn[] = [
 
 - The links are in a `nav` labelled "Footer". Each column heading is an `h3`.
 - Links use the link component; focus rings come from it.
-- The appearance controls change the theme and motion speed for the whole site and remember the
-  choice. Motion speed set to Instant turns off motion everywhere, including the other blocks.
-- No motion of its own beyond the appearance controls.
+- The theme button switches the site between light and dark. At Instant, the icon changes
+  without animation.
 
 ## Restyling
 
@@ -9945,7 +9685,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - Without `rubyFooterBrand` the brand area is empty; the footer still renders the columns.
-- `columns` defaults to an empty list, so a footer with no links shows only the note and controls.
+- `columns` defaults to an empty list, so a footer with no links shows only the note and theme button.
 
 ## Complete example
 
@@ -15127,7 +14867,7 @@ picked = signal<string[]>([]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-listbox` (RubyListbox) | `options: readonly RubyPickOption<T>[] = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
+| `ruby-listbox` (RubyListbox) | `options: ReadonlyArray<RubyPickOption<T>> = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
 | `[rubyOption]:not(ng-template)` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
@@ -16899,7 +16639,7 @@ effort = signal('high');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-model-picker` | `models: readonly RubyPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RubyPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
+| `ruby-model-picker` | `models: ReadonlyArray<RubyPickOption<M>> = required`<br>`[(model)]: M \| null = null`<br>`efforts: ReadonlyArray<RubyPickOption<E>> = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
 <!-- api:end -->
 
 ## Options
@@ -17852,7 +17592,7 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
+| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -18593,7 +18333,7 @@ activate(id: string) {
 | `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
 | `ruby-option-content` (RubyOptionContent) | `row: RubyOptionTemplate = –`<br>`option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
 | `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
-| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
+| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: Array<number \| null> = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
 | `ruby-range-band` (RubyRangeBand) | `rows: readonly RubyRangeRow[] = required` |
 | `[rubyPickFloat]` (RubyPickFloat) | `rubyPickFloat: HTMLElement \| null \| undefined = null` |
 | `ruby-calendar-month` (RubyCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false` |
@@ -23268,7 +23008,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` (RubySelect) | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-select` (RubySelect) | `disabled: boolean = false`<br>`(touch): void`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
 | `ng-template[rubyOption]` (RubyOptionTemplate) | – |
 <!-- api:end -->
 
@@ -23566,7 +23306,7 @@ selectors: [ruby-settings-section, ruby-settings-row]
 showcase: /settings-section
 summary: A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
 layer: −1 card
-related: [switch, segmented-control, select, save-bar, theme-and-motion-settings]
+related: [switch, segmented-control, select, save-bar, theme-toggle]
 ---
 
 # Settings
@@ -23593,7 +23333,7 @@ A settings group: a heading and description above one card of rows, each row a l
 
 - Preference pages, one section per topic: Notifications, Workspace, Security.
 - Changes saved together with a save step: add a [save-bar](save-bar.md) under the sections.
-- Theme and motion: [theme-and-motion-settings](theme-and-motion-settings.md) brings its own controls.
+- Use the [theme toggle](theme-toggle.md) for dark mode.
 - Rows of records or data: [list](list.md) or [table](table.md).
 
 ## Quick start
@@ -23644,15 +23384,13 @@ checkbox or button stays beside the label.
 
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
-// imports: [RubyButtonImports, RubyAppearanceSettings]
+import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+// imports: [RubyButtonImports, RubyThemeToggle]
 ```
-
-Use the tiles inside a settings section. The compact version draws its own card and fits a menu.
 
 ```html
 <ruby-settings-section heading="Appearance">
-  <ruby-appearance-settings look="tiles" />
+  <ruby-settings-row label="Dark mode"><button rubyThemeToggle></button></ruby-settings-row>
 </ruby-settings-section>
 ```
 
@@ -23824,7 +23562,7 @@ import { RubyPixelFx } from '@reazndev/ruby-ui/pixel';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyPixelFx]` | `rubyPixelFx:  \| 'pixelate' \| 'halftone' \| 'crt' \| 'glitch' \| 'vhs' \| 'film' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'sketch' \| 'paint' \| 'led' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
+| `[rubyPixelFx]` | `rubyPixelFx: (typeof PIXEL_FX_MODES)[number] = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
 <!-- api:end -->
 
 ## Options
@@ -26108,7 +25846,7 @@ import { RubySparkline } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sparkline` | `values: readonly (number \| null)[] = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
+| `ruby-sparkline` | `values: ReadonlyArray<number \| null> = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
 <!-- api:end -->
 
 ## Options
@@ -28816,7 +28554,7 @@ protected readonly sort = signal<RubySort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: readonly RubyColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: ReadonlyArray<RubyColumn<T>> = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
 | `ng-template[rubyCell]` (RubyCell) | `rubyCell: string = required` |
 <!-- api:end -->
 
@@ -30006,186 +29744,14 @@ export class Example {
 ```
 
 ---
-name: Theme and motion settings
-group: Page-level patterns
-classes: [RubyAppearanceSettings]
-selectors: [ruby-appearance-settings]
-showcase: /appearance
-summary: Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
-layer: −1 panel (compact look); tiles sit on the ground
-related: [settings, theme-toggle, segmented-control, slider, toggle-button, popover]
----
-
-# Theme and motion settings
-
-## Example structure
-
-```text
-ruby-appearance-settings
-```
-
-The app's appearance controls. They are wired to the theme and motion services, so a change applies to the whole app at once and is remembered in the browser.
-
-## Use it when / not when
-
-- A preferences page: the default `tiles` look.
-- A user menu or popover: the `compact` look.
-- One small control for the theme alone, in a sidebar or header: [theme toggle](theme-toggle.md).
-- Preferences of your own app, such as notification or density settings: [settings](settings.md) rows.
-- Theming one part of the page differently: set `data-theme` on that subtree instead; the roles follow it (see [design.md](../design.md)).
-
-## Quick start
-
-```ts
-import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
-// imports: [RubyAppearanceSettings]
-```
-
-```html
-<ruby-appearance-settings />
-<ruby-appearance-settings look="compact" />
-```
-
-## API
-
-<!-- api:start (generated, do not edit) -->
-| Selector | Inputs, models, outputs |
-|---|---|
-| `ruby-appearance-settings` | `look: 'tiles' \| 'compact' = 'tiles'` |
-<!-- api:end -->
-
-## Options
-
-| `look` | Looks like | Use it for |
-|---|---|---|
-| `tiles` (default) | Two theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
-| `compact` | A small −1 panel: an icon theme switch and a speed slider | Menus and popovers |
-
-Under the hood: `RubyTheme` holds the theme (`light` or `dark`). It starts from the device setting and follows it until the user picks the other theme, which it stores under `ru-theme`. There is no separate "System" choice: picking the device's own theme goes back to following the device. `RubyMotion` holds the speed index and stores it under `ru-speed`.
-
-The app picks the starting theme and speed in `provideRuby({ theme, motion })`. A configured `light`
-or `dark` mode no longer follows the device, and a stored user pick still wins over it.
-`persist: false` neither reads nor writes the stored picks. See [configuration.md](../configuration.md).
-
-## Paint the saved theme before Angular starts
-
-When the app follows the device and remembers a user's choice, put this script in the head
-before the stylesheet. Give it a nonce or hash if your content security policy requires one.
-Skip the script if you set `persist: false`.
-
-```html
-<script>
-  try {
-    const theme = localStorage.getItem('ru-theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-  } catch {}
-</script>
-```
-
-If the first frame still flashes light in system dark mode, set
-`optimization.styles.inlineCritical` to `false` in the production build options in `angular.json`.
-The browser then waits for the full theme stylesheet, including the dark media query, before it paints.
-
-## Patterns
-
-```ts
-import { inject } from '@angular/core';
-import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
-
-// In your component
-readonly theme = inject(RubyTheme);
-readonly motion = inject(RubyMotion);
-
-goDark() {
-  this.theme.mode.set('dark');
-}
-
-setInstant() {
-  this.motion.setSpeed(0); // index into RUBY_SPEEDS: 0 is Instant
-}
-```
-
-```html
-<!-- Compact look inside a popover opened from the user's avatar -->
-<ruby-appearance-settings look="compact" />
-```
-
-## Design advice
-
-- Use `tiles` on a settings page and `compact` in a menu. Do not show both on one screen.
-- Keep one source of truth: do not add a second theme switch that writes elsewhere.
-- Keep Instant as a choice. It is the default under reduced-motion preferences.
-- Do not put the compact panel on a card; it is already a −1 panel.
-
-## Accessibility and motion
-
-- The theme tiles are radio buttons in a group labelled "Theme", each named by its theme.
-- In the tiles look, the speed is a segmented control labelled "Motion speed", and a slider labelled "Motion speed" shows the speed name as its value text.
-- Motion: the ring slides between the theme tiles. A tile brightens on hover and pushes in a little when pressed. The speed name cross-fades when it changes. At Instant nothing moves.
-- Reduced motion starts at Instant until the user picks a speed in the session.
-
-## Restyling
-
-| Variable | Changes | Default |
-|---|---|---|
-| `--ruby-theme-and-motion-settings-radius` | Corner radius of the compact panel; the G2 shape follows it | `--r-card` (20px) |
-| `--ruby-theme-and-motion-settings-padding` | Padding inside the compact panel | `16px 16px 20px` |
-| `--ruby-theme-and-motion-settings-gap` | Space between rows in the compact panel | 14px |
-
-Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
-
-## Gotchas
-
-- Changes apply at once and need no save step.
-- Both settings live in the browser's localStorage. They are per browser, not per account; store them yourself if they must follow the user.
-- The speed is an index into the four speeds (Instant, Swift, Default, Calm), not a number of milliseconds. See [motion.md](../motion.md).
-
-## App preferences
-
-Both layouts include Smooth caret, Increase contrast and Reduce transparency.
-Use `provideRuby({ preferences: { smoothCaret: false, persist: false } })` to
-change the initial state and keep changes in memory. The default stores choices
-in local storage. Use `inject(RubyPreferences)` from `@reazndev/ruby-ui` to read
-or set the `smoothCaret`, `moreContrast` and `reduceTransparency` signals.
-System requests for higher contrast or reduced transparency still apply.
-Instant speed and forced colors keep the native caret.
-
-## Complete example
-
-```ts
-import { Component } from '@angular/core';
-import { RubyAppearanceSettings, type RubyAppearanceLook } from '@reazndev/ruby-ui/patterns';
-
-@Component({
-  selector: 'app-example',
-  imports: [RubyAppearanceSettings],
-  templateUrl: './example.html',
-})
-export class Example {
-  protected readonly looks: Array<{ look: RubyAppearanceLook; label: string }> = [
-    { look: 'tiles', label: 'Preview tiles, default' },
-    { look: 'compact', label: 'Compact panel' },
-  ];
-}
-```
-
-```html
-@for (v of looks; track v.look) {
-
-    <ruby-appearance-settings [look]="v.look" />
-
-}
-```
-
----
 name: Theme toggle
 group: Page-level patterns
 classes: [RubyThemeToggle]
 selectors: [button[rubyThemeToggle]]
-showcase: /appearance
-summary: One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide
+showcase: /theme-toggle
+summary: A sun and moon button that switches the app between light and dark
 layer: −1 field
-related: [theme-and-motion-settings, toggle-button, icon-button, segmented-control]
+related: [switch, toggle-button, icon-button, segmented-control]
 ---
 
 # Theme toggle
@@ -30194,16 +29760,16 @@ related: [theme-and-motion-settings, toggle-button, icon-button, segmented-contr
 
 ```text
 button rubyThemeToggle
+ruby-switch
 ```
 
-A −1 square that flips the whole app between light and dark. It is bound to `RubyTheme`, shows
-the theme in effect, and its sun and moon morph into each other.
+The button shows a sun in light mode and a moon in dark mode. Click it to change the theme
+for the whole app.
 
 ## Use it when / not when
 
 - A sidebar footer, a toolbar or a site header, where the theme needs one small control.
-- A preferences page or a user menu that also sets the motion speed:
-  [theme and motion settings](theme-and-motion-settings.md).
+- For a settings row, bind a [switch](switch.md) to the same theme.
 - Two or more modes that both need to stay visible: [segmented-control](segmented-control.md).
 - Any other on/off state: [toggle-button](toggle-button.md).
 
@@ -30228,12 +29794,22 @@ import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 
 ## Options
 
-- It has no inputs. A click sets `RubyTheme.mode` to the other theme, which applies to the whole
-  app and is remembered, the same way [theme and motion settings](theme-and-motion-settings.md)
-  does.
+- A click changes `RubyTheme.mode`. Set `disabled` to prevent changes.
 - `toggle()` flips the theme from code, for a shortcut or a command menu entry.
 
 ## Patterns
+
+For a settings row, inject `RubyTheme` from `@reazndev/ruby-ui` as `theme` and import
+`RubySwitch` from `@reazndev/ruby-ui/choice`.
+
+```html
+<ruby-switch
+  aria-label="Dark mode"
+  [checked]="theme.mode() === 'dark'"
+  (checkedChange)="theme.mode.set($event ? 'dark' : 'light')" />
+```
+
+To use the button in a sidebar or header, add these imports.
 
 ```ts
 import { RubyShape, RubyInteractive } from '@reazndev/ruby-ui';
@@ -30256,11 +29832,9 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 
 ## Design advice
 
-- Use one theme control per screen. Do not show the toggle next to
-  [theme and motion settings](theme-and-motion-settings.md).
+- Use one theme control per screen.
 - Keep it at the end of a row of controls. It is a square, so it sits well beside a full-width
   field of the same height.
-- It shows the theme in effect, not the one a click leads to: the sun in light, the moon in dark.
 
 ## Accessibility and motion
 
@@ -30289,19 +29863,28 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubyTheme } from '@reazndev/ruby-ui';
 
 @Component({
   selector: 'app-example',
-  imports: [RubyThemeToggle],
+  imports: [RubySwitch, RubyThemeToggle],
   templateUrl: './example.html',
 })
-export class Example {}
+export class Example {
+  protected readonly theme = inject(RubyTheme);
+}
 ```
 
 ```html
 <button rubyThemeToggle></button>
+<ruby-switch
+  aria-label="Dark mode"
+  [checked]="theme.mode() === 'dark'"
+  (checkedChange)="theme.mode.set($event ? 'dark' : 'light')"
+/>
 ```
 
 ---

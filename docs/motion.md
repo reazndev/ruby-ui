@@ -31,7 +31,6 @@ Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(
 | --- | --- | --- |
 | `--ease-out` | `cubic-bezier(.23, 1, .32, 1)` | Entering, reacting to input |
 | `--ease-io` | `cubic-bezier(.65, 0, .35, 1)` | Moving from one item to another |
-| `--ease-drawer` | `cubic-bezier(.32, .72, 0, 1)` | Drawers and sheets sliding in |
 
 Every move stops at its target. If the target changes mid-move, `RubySpring` starts the next
 ease-out from the current position. It discards the old velocity so the move can reverse at once.

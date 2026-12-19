@@ -47,7 +47,7 @@ const demoStates = extract(({ document, window }) => {
   ) {
     states.push('focus');
   }
-  if (document.querySelector('ruby-dialog, ruby-drawer, [role="menu"], [role="listbox"]')) {
+  if (document.querySelector('ruby-dialog, [role="menu"], [role="listbox"]')) {
     states.push('open');
   }
   if (document.querySelector('[role="option"][aria-selected="true"]')) {

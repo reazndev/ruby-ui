@@ -40,7 +40,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Design tokens | Built `/colors`; one status set (tomato danger) | SCSS maps that emit color, type, radius, spacing and layer CSS variables. | Custom | `tools/tokens/` | P0 | Gray, ruby and status scales; radius `--r` (pill) and `--r-card` (20px). Needs status colors (see open questions). |
-| Theme service | Built `/appearance` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | — | P0 | Signal for current theme. No layout shift between themes. |
+| Theme service | Built `/theme-toggle` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | — | P0 | Signal for current theme. No layout shift between themes. |
 | Elevation layer directive | Built `/layers` | `[rubyLayer]` sets the `--s-*` paint bundle for a layer from −1 to +2. | Custom | — | P0 | Also exposes hover and pressed paint. |
 | Shape directive | Built `/shape` | `[rubyShape]` draws the element's surface as an SVG path with G2 corners. | Custom | MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
 | Shape kind registry | Built `/shape` | Lets a component register a geometry kind (points + radii) for the shape engine. | Custom | — | P0 | Kinds ship as tree-shakable functions, not globals. |
@@ -55,7 +55,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Kbd | Built `/kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | — | P1 | Layer +1 (raised keycaps). Shows ⌘ or Ctrl by platform. |
 | Hotkey service | Built `/command-menu` | Registers keyboard shortcuts with scopes so overlays can take priority. | Custom | Linear, Raycast | P1 | Feeds Kbd labels, command menu and toolbar. |
 | Live announcer | Built `/services` | Polite and assertive screen reader announcements. | CDK a11y (LiveAnnouncer) | — | P1 | Used by toasts, sliding number, async buttons. |
-| Breakpoints | Built `/services` | Signals for viewport size and pointer type. | CDK layout | — | P1 | Drives drawer vs popover and dialog vs sheet on mobile. |
+| Breakpoints | Built `/services` | Signals for viewport size and pointer type. | CDK layout | — | P1 | Date pickers open in a dialog on narrow screens. |
 | Scroll lock | Built `/services` | Locks page scroll under modal overlays without layout shift. | CDK overlay (block scroll strategy) | — | P1 | Keep scrollbar gutter stable. |
 
 ## Actions
@@ -120,7 +120,6 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Context menu | Built `/context-menu` | A menu opened by right-click or long press. | ng-primitives context-menu | — | P1 | Shares menu styles. |
 | Dialog | Built `/dialog`; morphs from its trigger | A modal panel with focus trap and backdrop. | ng-primitives dialog | — | P1 | Layer +2, 20px corners. Enters with scale + fade; backdrop blur. |
 | Alert dialog | Built `/dialog` | A dialog that asks to confirm a risky action. | ng-primitives dialog (role alertdialog) | — | P1 | Primary action on the right; danger variant. |
-| Drawer | Built `/drawer`; options: `side` bottom (default, snap points), right | A bottom or side sheet that follows the finger and snaps. | ng-primitives dialog + custom drag | Vaul (reimplement drag and snap points) | P1 | Mobile replacement for dialog and popover. Handle is a −1 pill. |
 | Hover card | Built `/hover-card`; options: `arrow` true (default), false | A preview card shown on hover over a link or avatar. | ng-primitives preview-card | — | P2 | Layer +2. |
 | Morphing popover | Built `/morphing-popover`; options: `variant` pill (default), corner | A trigger that grows into its popover. | ng-primitives popover + layout transition | Motion Primitives morphing popover | P2 | Depends on FLIP effect and shape engine animating radius. |
 | Morphing dialog | Built `/morphing-dialog`; options: `variant` stack (default), split | A card that expands into a full dialog. | ng-primitives dialog + layout transition | Motion Primitives morphing dialog | P2 | Used by project showcase. |
@@ -251,7 +250,7 @@ Directives that add motion to any element. All read the motion service and do no
 | Settings section | Built `/settings-section`; options: `layout` stacked (default), aside | A titled group of settings rows. | Custom | Linear settings | P1 | Section on 0, rows on +1 card. |
 | Settings row | Built `/settings-section` | Label, description and one control on the right. | Custom | Linear settings | P1 | Takes switch, select, segmented control or button in a slot. |
 | Auth form | Example `/auth` | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
-| Theme and motion settings | Built `/appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | — | P1 | Dogfoods segmented control and the motion service. |
+| Theme toggle | Built `/theme-toggle` | Switch between light and dark with a button or switch. | Custom | — | P1 | Uses the shared theme service. |
 | Save bar | Built `/save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ruby-save-bar`. |
 
 ## Added during the night run and the picks
@@ -335,7 +334,7 @@ open (status colours are picked; shape engine cost, SSR fallback and extra theme
 - **ng-primitives** is Apache-2.0: keep its NOTICE if we vendor or patch any of its code.
 - **figma-squircle** (MIT) is the source of the corner-smoothing math in `shape.js`; keep the
   attribution comment.
-- **Motion Primitives, Cult UI, Sonner, Vaul, cmdk, NumberFlow, Embla** are MIT. Ports are allowed
+- **Motion Primitives, Cult UI, Sonner, cmdk, NumberFlow, Embla** are MIT. Ports are allowed
   with the copyright notice kept in the ported file. cmdk's command-score needs its header kept.
 - **Animate UI** is MIT with the Commons Clause. Reimplement carousel and cursor from
   scratch; do not copy code.

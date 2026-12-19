@@ -347,11 +347,12 @@ provideRuby({
 })
 ```
 
-Users can override the first three settings in Appearance. The system can also
-request more contrast and reduced transparency. Density stays under app control.
+Bind your own controls to the signals on `RubyPreferences` to let users change
+these settings. The system can also request more contrast and reduced transparency.
+Density stays under app control.
 The table uses the app density unless you set its own density.
 
-Set `preferences.persist` to true to remember the three Appearance switches.
+Set `preferences.persist` to true to remember changes to these preferences.
 By default they reset on reload.
 
 ## Phones and right-to-left layouts
@@ -359,11 +360,11 @@ By default they reset on reload.
 Include `width=device-width, initial-scale=1, viewport-fit=cover` in your viewport
 meta tag. Apply `padding-block-end: env(safe-area-inset-bottom)` to the bottom
 bar that touches the screen edge. Avoid applying the inset twice. Use a scrollable
-form body in a drawer. When the keyboard opens, measure the visible region with
+form body in a dialog. When the keyboard opens, measure the visible region with
 `window.visualViewport` after render and remove resize listeners on destroy.
 
 Set `dir="rtl"` on the document so overlays inherit it too. Prefer inline start
-and end for padding and drawer placement. A physical left edge stays on the left.
+and end for padding and sidebar placement. A physical left edge stays on the left.
 Check the order of arrow keys and the position of the focused field with a keyboard.
 
 ## Server rendering and fonts

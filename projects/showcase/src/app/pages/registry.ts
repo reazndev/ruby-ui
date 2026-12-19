@@ -443,12 +443,6 @@ export const PAGES: ShowcasePage[] = [
     load: () => import('./ovl-dialog/ovl-dialog-page').then((m) => m.OvlDialogPage),
   },
   {
-    path: 'drawer',
-    title: 'Drawer',
-    group: 'Overlays',
-    load: () => import('./ovl-drawer/ovl-drawer-page').then((m) => m.OvlDrawerPage),
-  },
-  {
     path: 'hover-card',
     title: 'Hover card',
     group: 'Overlays',
@@ -911,10 +905,11 @@ export const PAGES: ShowcasePage[] = [
     load: () => import('./pat-save-bar/pat-save-bar-page').then((m) => m.PatSaveBarPage),
   },
   {
-    path: 'appearance',
-    title: 'Theme and motion',
+    path: 'theme-toggle',
+    title: 'Theme toggle',
     group: 'Patterns',
-    load: () => import('./pat-appearance/pat-appearance-page').then((m) => m.PatAppearancePage),
+    load: () =>
+      import('./pat-theme-toggle/pat-theme-toggle-page').then((m) => m.PatThemeTogglePage),
   },
   {
     path: 'services',

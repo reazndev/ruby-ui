@@ -74,7 +74,7 @@ dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.0:1 at the 
 mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
 
 `--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--fg` at 8% /
-11%, one step above `--hover-fill`). `--scrim` dims the page behind dialogs, drawers and the command
+11%, one step above `--hover-fill`). `--scrim` dims the page behind dialogs and the command
 palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version.
 
 `--selection-bg` / `--selection-fg` paint `::selection` on the whole page: `--accent-fg` at 22%
@@ -166,7 +166,7 @@ shadows, highlights and rings on one screen.
 
 | Layer | Name | Used for | Paint bundle |
 | --- | --- | --- | --- |
-| +1 | Raised | Floats: menus, popovers, dialogs, drawers, toasts, dragged items (`rubyPaint="float"`, the default). Knobs: switch knob, slider thumb, segmented and pill-tab thumbs, selected toolbar toggles, number-field steppers, kbd keys (`control`). Primary and danger buttons (`primary`) | `--f1-*`, `--p1-*`, `--pri-*` |
+| +1 | Raised | Floats: menus, popovers, dialogs, toasts, dragged items (`rubyPaint="float"`, the default). Knobs: switch knob, slider thumb, segmented and pill-tab thumbs, selected toolbar toggles, number-field steppers, kbd keys (`control`). Primary and danger buttons (`primary`) | `--f1-*`, `--p1-*`, `--pri-*` |
 | 0 | Ground | Page, main panel | `--g0-*` |
 | −1 | Field | Cards, panels, tables, tab panels, inputs, select/date/color triggers, trays, toolbars, tracks, code blocks, drop zones | `--n1-*` |
 | −2 | Deep | A −1 cut into a −1: a field in a card, a track in a panel. Automatic. Set by hand on the list well of select and combobox, so it reads darker than its trigger | `--n1-*` (deep copies) |
@@ -187,7 +187,7 @@ shadows, highlights and rings on one screen.
   thumbs you drag or that switch a control stay raised.
 - **Buttons:** only primary and danger rise. Secondary is a quiet flat fill. Controls that sit on
   photos or video use `variant="float"`, so they stay readable.
-- **Modal floats** (dialogs, drawers) use `--f1-drop-lift`, a deeper shadow, so a menu opened from
+- **Dialogs** use `--f1-drop-lift`, a deeper shadow, so a menu opened from
   them still separates.
 - `--surface` is the fill of the nearest painted surface, for children that must match what they
   sit on (chart cutouts, badge rings, table rows).

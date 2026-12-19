@@ -271,10 +271,6 @@ ${menu}`,
     <button rubyButton rubyDialogClose>Cancel</button>
   </ruby-dialog>
 </ng-template>`,
-  'ovl-drawer': `<button rubyButton [rubyDialogTrigger]="details">Details</button>
-<ng-template #details>
-  <ruby-drawer><h2 rubyDialogTitle>Project details</h2></ruby-drawer>
-</ng-template>`,
   'ovl-hover-card': `<a href="/team" [rubyHoverCardTrigger]="profile">Toni Ruby</a>
 <ng-template #profile>
   <ruby-hover-card>Product designer</ruby-hover-card>
@@ -287,7 +283,7 @@ ${menu}`,
 </ng-template>`,
   'ovl-tooltip':
     '<button rubyButton rubyTooltip="Save changes" rubyTooltipKbd="mod+s">Save</button>',
-  'pat-appearance': '<ruby-appearance-settings />',
+  'pat-theme-toggle': '<button rubyThemeToggle></button>',
   'pat-command-menu': `<button rubyButton [rubyCommandTrigger]="menu">Search</button>
 <ruby-command-menu #menu [commands]="[{ id: 'new', label: 'New file' }]" />`,
   'pat-save-bar': '<ruby-save-bar [dirty]="true" note="Unsaved preferences" />',

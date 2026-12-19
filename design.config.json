@@ -205,15 +205,6 @@
             "anchor": "--ease-"
           }
         },
-        "--ease-drawer": {
-          "description": "drawer easing",
-          "properties": ["motion"],
-          "public": true,
-          "origin": {
-            "file": "projects/ui/styles/_tokens.scss",
-            "anchor": "--ease-"
-          }
-        },
         "--ease-spring": {
           "description": "spring easing",
           "properties": ["motion"],

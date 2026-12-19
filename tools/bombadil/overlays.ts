@@ -25,7 +25,7 @@ const scrimsMatch = extract(
 export const noStrandedScrim = always(eventually(() => scrimsMatch.current).within(2, 'seconds'));
 
 const focusInside = extract(({ document }) => {
-  const modal = Array.from(document.querySelectorAll('ruby-dialog, ruby-drawer')).at(-1);
+  const modal = Array.from(document.querySelectorAll('ruby-dialog')).at(-1);
   return !modal || modal.hasAttribute('data-exit') || modal.contains(document.activeElement);
 });
 export const modalFocus = always(eventually(() => focusInside.current).within(2, 'seconds'));
@@ -34,7 +34,7 @@ const unlocked = extract(
   ({ document }) =>
     !document.documentElement.classList.contains('cdk-global-scrollblock') ||
     !!document.querySelector(
-      'ruby-dialog, ruby-drawer, [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [aria-expanded="true"][aria-haspopup]',
+      'ruby-dialog, [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [aria-expanded="true"][aria-haspopup]',
     ),
 );
 export const releaseScroll = always(eventually(() => unlocked.current).within(2, 'seconds'));

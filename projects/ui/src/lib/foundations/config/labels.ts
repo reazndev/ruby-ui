@@ -66,7 +66,7 @@ export interface RubyLabels {
   saveChanges: string;
   discardChanges: string;
 
-  // Appearance settings
+  // Theme, motion and display preferences
   theme: string;
   smoothCaret: string;
   moreContrast: string;

@@ -74,7 +74,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
 
 /**
  * A field that opens a range calendar: pick the start, then the end. The band previews the range
- * under the pointer. Closes once both ends are picked. A bottom sheet on narrow screens.
+ * under the pointer. The calendar opens in a centered dialog on narrow screens.
  *
  *   <ruby-date-range-picker [(start)]="from" [(end)]="to" aria-label="Dates" />
  */
@@ -113,7 +113,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [attr.aria-label]="label()"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
-          [rubyDialogTrigger]="sheet"
+          [rubyDialogTrigger]="dialog"
           ><ng-container [ngTemplateOutlet]="face"
         /></button>
       } @else {
@@ -144,7 +144,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           [attr.aria-label]="label()"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
-          [rubyDialogTrigger]="sheet"
+          [rubyDialogTrigger]="dialog"
           ><ng-container [ngTemplateOutlet]="face"
         /></button>
       } @else {
@@ -212,16 +212,16 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
       /></ruby-popover>
     </ng-template>
     <ng-template
-      #sheet
+      #dialog
       let-close="close"
     >
-      <ruby-drawer
-        class="ruby-date-sheet"
-        [label]="label() || labels.pickDate"
+      <ruby-dialog
+        class="ruby-date-dialog"
+        [attr.aria-label]="label() || labels.pickDates"
         ><ng-container
           [ngTemplateOutlet]="body"
           [ngTemplateOutletContext]="{ done: close }"
-      /></ruby-drawer>
+      /></ruby-dialog>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',

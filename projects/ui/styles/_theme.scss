@@ -86,7 +86,7 @@ $accent-fg-dark: (
 
 // Selected rows and pressed toggles: a neutral tint of --fg, one step above --hover-fill, so ruby
 // stays for the primary action and the controls. `-hot` is the selected row under the pointer.
-// Modal scrims: --scrim behind dialogs, drawers and the command palette, --scrim-soft for
+// Modal scrims: --scrim behind dialogs and the command palette, --scrim-soft for
 // overlays that open in place (spotlight).
 $roles-shared: (
   'selected-fill': 'color-mix(in oklab, var(--fg) 8%, transparent)',
