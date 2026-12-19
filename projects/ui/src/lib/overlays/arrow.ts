@@ -1,21 +1,19 @@
-import { afterRenderEffect } from '@angular/core';
+import { DestroyRef, afterRenderEffect, inject } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
-import { Point, RubyShape, ShapeKind, rectShape } from '../foundations/shape';
+import { easeIo } from '../foundations/motion/easing';
+import { Point, RubyShape, RubyShapeAnimator, ShapeContext, ShapeKind, rectShape } from '../foundations/shape';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
-/**
- * A float with a convex bump that points at its trigger: a short rounded nub joined to the edge by
- * two concave corners, so it melts into the surface instead of sitting on it like a triangle.
- *
- * The target is the arrow marker that floating-ui places (`ngp*Arrow`); its centre gives the
- * position along the edge and the nearest edge gives the side. The bump is drawn outside the
- * element's box, into the float's padding. CSS: `--arrow-w` (18px) base width, `--arrow-h` (8px)
- * height, `--arrow-join` (4px) concave radius.
- */
-export const arrowShape: ShapeKind = (ctx) => {
-  const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+export interface ArrowState {
+  readonly side: Side;
+  readonly center: number;
+  readonly scale: number;
+}
+
+function marker(ctx: ShapeContext): ArrowState | null {
+  const { width: W, height: H, target } = ctx;
+  if (!target) return null;
   const cx = target.x + target.width / 2;
   const cy = target.y + target.height / 2;
   const side = (
@@ -25,11 +23,21 @@ export const arrowShape: ShapeKind = (ctx) => {
       ['left', Math.abs(cx)],
       ['right', Math.abs(W - cx)],
     ] as const
-  ).reduce((a, b) => (b[1] < a[1] ? b : a))[0] as Side;
+  ).reduce((a, b) => (b[1] < a[1] ? b : a))[0];
 
-  const half = ctx.length('--arrow-w', 18) / 2;
-  const h = ctx.length('--arrow-h', 8);
-  const join = ctx.length('--arrow-join', 4);
+  return { side, center: side === 'top' || side === 'bottom' ? cx : cy, scale: 1 };
+}
+
+/** A rounded bump on the edge nearest the marker that floating-ui places. */
+export const arrowShape: ShapeKind = (ctx) => outline(ctx, marker(ctx));
+
+function outline(ctx: ShapeContext, arrow: ArrowState | null) {
+  if (!arrow || arrow.scale <= 0) return rectShape(ctx);
+  const { width: W, height: H, radii } = ctx;
+  const { side, center, scale } = arrow;
+  const half = (ctx.length('--arrow-w', 18) * scale) / 2;
+  const h = ctx.length('--arrow-h', 8) * scale;
+  const join = ctx.length('--arrow-join', 4) * scale;
   // A 90° join and a 90° tip share the bump's height, so the tip gets what the join leaves.
   const tip = Math.max(0, Math.min(half, h - join));
   const [tl, tr, br, bl] = radii;
@@ -44,28 +52,28 @@ export const arrowShape: ShapeKind = (ctx) => {
   // Each side lists its bump points between that side's two corners, clockwise.
   const bump: Record<Side, () => { points: Point[]; radii: number[] }> = {
     top: () => {
-      const x = along(cx, W, tl, tr);
+      const x = along(center, W, tl, tr);
       return {
         points: [[0, 0], [x - half, 0], [x - half, -h], [x + half, -h], [x + half, 0], [W, 0], [W, H], [0, H]],
         radii: [tl, join, tip, tip, join, tr, br, bl],
       };
     },
     right: () => {
-      const y = along(cy, H, tr, br);
+      const y = along(center, H, tr, br);
       return {
         points: [[0, 0], [W, 0], [W, y - half], [W + h, y - half], [W + h, y + half], [W, y + half], [W, H], [0, H]],
         radii: [tl, tr, join, tip, tip, join, br, bl],
       };
     },
     bottom: () => {
-      const x = along(cx, W, bl, br);
+      const x = along(center, W, bl, br);
       return {
         points: [[0, 0], [W, 0], [W, H], [x + half, H], [x + half, H + h], [x - half, H + h], [x - half, H], [0, H]],
         radii: [tl, tr, br, join, tip, tip, join, bl],
       };
     },
     left: () => {
-      const y = along(cy, H, tl, bl);
+      const y = along(center, H, tl, bl);
       return {
         points: [[0, 0], [W, 0], [W, H], [0, H], [0, y + half], [-h, y + half], [-h, y - half], [0, y - half]],
         radii: [tl, tr, br, bl, join, tip, tip, join],
@@ -73,7 +81,53 @@ export const arrowShape: ShapeKind = (ctx) => {
     },
   };
   return bump[side]();
-};
+}
+
+export function arrowAt(from: ArrowState | null, to: ArrowState | null, time: number): ArrowState | null {
+  if (from && to && from.side === to.side) {
+    const progress = easeIo(time);
+    return {
+      side: from.side,
+      center: from.center + (to.center - from.center) * progress,
+      scale: from.scale + (to.scale - from.scale) * progress,
+    };
+  }
+  // Change edges only while the bump is flush with the card.
+  const arrow = time < 0.5 ? from : to;
+  return arrow && { ...arrow, scale: arrow.scale * easeIo(Math.abs(2 * time - 1)) };
+}
+
+/** Keep the last painted arrow so a second glide can interrupt the first. */
+export class GlideArrow {
+  private readonly animator = inject(RubyShapeAnimator);
+  private readonly destroy = inject(DestroyRef);
+  private from: ArrowState | null = null;
+  private time = 1;
+  current: ArrowState | null = null;
+
+  constructor(private readonly surface: () => RubyShape) {}
+
+  readonly shape: ShapeKind = (ctx) => {
+    const to = marker(ctx);
+    this.current = this.time === 1 ? to : arrowAt(this.from, to, this.time);
+    return outline(ctx, this.current);
+  };
+
+  start(from: ArrowState | null, motion: Animation, duration: number): void {
+    this.from = from;
+    const surface = this.surface();
+    const stop = this.animator.drive(
+      () => {
+        const running = motion.playState === 'running' || motion.playState === 'paused';
+        this.time = running ? Number(motion.currentTime) / duration : 1;
+        return running;
+      },
+      () => [surface],
+    );
+    this.destroy.onDestroy(stop);
+    surface.redraw();
+  }
+}
 
 /**
  * The shape only redraws on resize, so follow floating-ui's arrow and placement by hand. The

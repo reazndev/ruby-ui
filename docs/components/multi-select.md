@@ -87,7 +87,8 @@ picked = signal<string[]>(['bug']);
 - Combobox keys come from ng-primitives. Backspace in an empty field removes the last chip.
 - Each chip's remove button is named "Remove <label>".
 - Name the field with `aria-label`.
-- The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
+- The field grows as chips wrap and shrinks as rows empty. The open list follows its edge
+  without rounding the panel height to whole pixels.
   New chips scale in, removed chips fold away and their neighbours slide into place.
   Under `count` the number rolls. Reduced motion starts at Instant.
 

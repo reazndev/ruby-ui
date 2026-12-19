@@ -1,5 +1,5 @@
 export * from './float';
-export * from './arrow';
+export { arrowShape, redrawOnArrowMove } from './arrow';
 export * from './popover';
 export * from './tooltip';
 export * from './menu';

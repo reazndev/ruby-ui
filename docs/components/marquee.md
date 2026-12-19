@@ -94,6 +94,7 @@ Size the items in your own CSS: the host is a block that fills its parent, so gi
 - Copies are `aria-hidden` and `inert`, so screen readers and the keyboard reach only the original items.
 - Pointer: a mouse over the row eases it to a stop; leaving eases it back. Keyboard focus inside holds it still too.
 - Touch: a tap stops the loop, the next tap starts it again (WCAG 2.2.2).
+- Each loop travels the exact width of one group plus the gap, including fractional pixels.
 - The loop pauses when it is off screen or in a hidden tab, so it never runs unseen.
 - Motion: stopping and restarting ease over about 1.5 times the enter duration. At Instant the row holds still; reduced motion starts at Instant.
 - Any essential information in a marquee needs another way to read it, since the loop keeps moving.

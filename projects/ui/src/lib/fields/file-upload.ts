@@ -15,6 +15,7 @@ import {
 import { NgpFileRejection, ngpFileUpload, provideFileUploadState } from 'ng-primitives/file-upload';
 import { RubyIconButton } from '../actions/button';
 import { RubyAnimateHeight } from '../effects/animate-height';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyIcon, rubyCircleAlert, rubyCircleCheck, rubyFile, rubyUpload, rubyX } from '../icons';
@@ -178,12 +179,14 @@ export class RubyFileItem {
   protected leave(event: AnimationCallbackEvent): void {
     const el = event.target as HTMLElement;
     const duration = this.motion.ms(RUBY_DURATION.move);
-    if (!duration || el.offsetHeight < 1) return event.animationComplete();
+    if (!duration) return event.animationComplete();
+    const [, height] = layoutSize(el);
+    if (height < 1) return event.animationComplete();
     const gap = parseFloat(getComputedStyle(el.parentElement ?? el).rowGap) || 0;
     el.style.overflow = 'clip';
     el.animate(
       [
-        { height: `${el.offsetHeight}px`, marginBottom: '0px', opacity: 1 },
+        { height: `${height}px`, marginBottom: '0px', opacity: 1 },
         { height: '0px', marginBottom: `${-gap}px`, opacity: 0, filter: 'blur(1.2px)' },
       ],
       { duration, easing: RUBY_EASE.io },

@@ -125,10 +125,13 @@ export class ContextMenuPreview {
   imports: [RubyHoverCard, RubyHoverCardTrigger, RubyAvatar, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p>Reviewed by <span class="mention" [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</span> today.</p>
+    <p>Reviewed by <span
+      class="mention"
+      [rubyHoverCardTrigger]="profile"
+      rubyHoverCardTriggerPlacement="top">&#64;{{ reviewer.id }}</span> today.</p>
     <p>Read the <span class="mention" [rubyHoverCardTrigger]="notes">motion notes</span>.</p>
     <ng-template #profile>
-      <ruby-hover-card>
+      <ruby-hover-card class="profile">
         <div class="who">
           <ruby-avatar [name]="reviewer.name" [size]="36" />
           <div><p class="title">{{ reviewer.name }}</p><p class="muted">Design engineer</p></div>
@@ -137,7 +140,7 @@ export class ContextMenuPreview {
       </ruby-hover-card>
     </ng-template>
     <ng-template #notes>
-      <ruby-hover-card [arrow]="false">
+      <ruby-hover-card class="notes" [arrow]="false">
         <p class="title">Motion rules</p>
         <p class="muted">Origin, direction, blur and one speed.</p>
         <p class="muted meta"><ruby-icon [icon]="external" />ruby.design/motion</p>
@@ -145,10 +148,19 @@ export class ContextMenuPreview {
     </ng-template>
   `,
   styles: `
-    :host { display: grid; gap: 4px; font-size: 13px; color: var(--fg-2); }
+    $line: 16px;
+    $gap: 4px;
+    :host { display: grid; gap: $gap; font-size: 13px; line-height: $line; color: var(--fg-2); }
     :host > p { margin: 0; }
     .mention { color: var(--accent-fg); font-weight: 600; }
-    ruby-hover-card { width: 176px; }
+    ruby-hover-card { --ruby-hover-card-width: 176px; }
+    // A flip at the viewport edge must leave the other line clickable.
+    .profile[data-placement^="bottom"], .notes[data-placement^="top"] {
+      pointer-events: none;
+      &:not([data-exit]) ::ng-deep .ruby-float-surface { pointer-events: auto; }
+    }
+    .profile[data-placement^="bottom"] { padding-top: calc(var(--arrow-h) + #{$line + $gap}); }
+    .notes[data-placement^="top"] { padding-bottom: $line + $gap; }
     .who { display: flex; align-items: center; gap: 10px; }
     .title { margin: 0; font-weight: 650; font-size: 13px; color: var(--fg); }
     .muted { margin: 0; font-size: 12px; color: var(--fg-2); }

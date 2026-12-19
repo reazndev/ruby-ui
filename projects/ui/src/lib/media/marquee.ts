@@ -13,6 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -152,9 +153,9 @@ export class RubyMarquee {
     const track = this.track().nativeElement;
     const group = this.group().nativeElement;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const span = group.offsetWidth + gap;
+    const span = layoutSize(group)[0] + gap;
     if (span <= gap) return;
-    const copies = Math.ceil(this.host.offsetWidth / span) + 1;
+    const copies = Math.ceil(layoutSize(this.host)[0] / span) + 1;
     track.querySelectorAll(':scope > .ruby-marquee-copy').forEach((c) => c.remove());
     Array.from({ length: copies }, () => {
       const copy = group.cloneNode(true) as HTMLElement;

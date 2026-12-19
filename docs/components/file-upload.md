@@ -107,9 +107,9 @@ async add(list: FileList | null) {
 - The caller provides the words for the zone. Projected content must still say what it is for.
 - Pressing the dropzone scales the label and icon with the well.
 - While files are dragged over the well, a dashed ring follows its shape and the icon
-  lifts. A removed row fades and folds away so rows below glide up. Progress fills the bar under
-  the name; once the file is done or fails, the bar flattens and its row folds away. Timings follow
-  the global speed.
+  lifts. A removed row folds from its current height to zero, closing the gap below it as it fades.
+  Progress fills the bar under the name. When the upload finishes or fails, the bar flattens and
+  its row folds away. Timings follow the global speed.
 - A name too long for the row fades out at the end.
 - The component does not announce added files. Use the announcer service if the result matters
   to users who cannot see the list.
