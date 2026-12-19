@@ -3,6 +3,66 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "hover-card": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "tooltip": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "menu": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "breadcrumbs": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "chip": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "prompt-composer": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "banner": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "file-upload": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "select": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "combobox": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "multi-select": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
+  "marquee": {
+    "id": "5f8b29d",
+    "date": "2026-12-19",
+    "title": "Keep hover card arrows and animated controls from jumping"
+  },
   "sidebar": {
     "id": "bd5e825",
     "date": "2026-12-16",
@@ -13,27 +73,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "breadcrumbs": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "calendar": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
   "carousel": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "chip": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "combobox": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -58,22 +103,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "hover-card": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
   "layout-transition": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "menu": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "multi-select": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -114,11 +144,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "toast": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "tooltip": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
@@ -213,11 +238,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "select": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "surface": {
     "id": "21cdd4a",
     "date": "2026-12-16",
@@ -284,11 +304,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
   "drawer": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "prompt-composer": {
     "id": "10549ae",
     "date": "2026-12-14",
     "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
@@ -473,11 +488,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "banner": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "empty-state": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -504,11 +514,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "search-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "file-upload": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -569,11 +574,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "image": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "marquee": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
