@@ -116,7 +116,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RubyMeter } from '@reazndev/ruby-ui/display';
 
 @Component({
@@ -124,7 +124,9 @@ import { RubyMeter } from '@reazndev/ruby-ui/display';
   imports: [RubyMeter],
   templateUrl: './example.html',
 })
-export class Example {}
+export class Example {
+  protected readonly showValue = signal(true);
+}
 ```
 
 ```html
@@ -147,6 +149,7 @@ export class Example {}
   [max]="20"
   [warn]="15"
   [danger]="18"
+  [showValue]="showValue()"
   aria-label="Storage"
 />
 ```

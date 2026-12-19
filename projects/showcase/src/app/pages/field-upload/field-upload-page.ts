@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal, effect } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubyDropzone,
@@ -6,7 +6,7 @@ import {
   RubyFileItem,
   RubyFileList,
 } from '@reazndev/ruby-ui/fields';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
@@ -154,7 +154,12 @@ class UploadDemo {
 
       <sc-section
         title="Playground"
-        [values]="{ variant: variant(), multiple: multiple(), disabled: disabled() }"
+        [values]="{
+          variant: variant(),
+          multiple: multiple(),
+          maxBytes: maxBytes(),
+          disabled: disabled(),
+        }"
       >
         <div
           *rubyLazy
@@ -168,6 +173,14 @@ class UploadDemo {
               (valueChange)="variant.set($event ?? 'well')"
               aria-label="Look"
           /></label>
+          <label class="ctrl"
+            >Max size
+            <ruby-select
+              [options]="sizeOptions"
+              [value]="maxFileSize()"
+              (valueChange)="maxFileSize.set($event ?? 0)"
+              aria-label="Largest file"
+          /></label>
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -176,6 +189,7 @@ class UploadDemo {
             class="col"
             [variant]="variant()"
             [multiple]="multiple()"
+            [maxFileSize]="maxBytes()"
             [disabled]="disabled()"
           />
         </ng-container>
@@ -188,4 +202,12 @@ export class FieldUploadPage {
   protected readonly variant = signal<RubyDropzoneVariant>('well');
   protected readonly multiple = signal(true);
   protected readonly disabled = signal(false);
+  /** In bytes; 0 sets no limit. */
+  protected readonly maxFileSize = signal(0);
+  protected readonly maxBytes = computed(() => this.maxFileSize() || undefined);
+  protected readonly sizeOptions: Array<RubyPickOption<number>> = [
+    { value: 0, label: 'No limit' },
+    { value: 1_000_000, label: '1 MB' },
+    { value: 10_000_000, label: '10 MB' },
+  ];
 }

@@ -28,6 +28,13 @@ sc-page {
   color: var(--fg-3);
 }
 
+.play {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 22px;
+  color: var(--fg-2);
+}
 .demos {
   display: flex;
   flex-wrap: wrap;

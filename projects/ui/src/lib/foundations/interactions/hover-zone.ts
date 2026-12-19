@@ -95,6 +95,11 @@ export function hoverZone(
     ) {
       return;
     }
+    // A control of its own in the gap, such as a sidebar group's fold chevron, already acted.
+    const control = e.target instanceof Element ? e.target.closest(ACTIONABLE) : null;
+    if (control !== null && group.contains(control)) {
+      return;
+    }
     hot.click();
   };
   const leave = () => {

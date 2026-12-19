@@ -63,7 +63,12 @@ import { PEOPLE } from '@showcase/pages/pick-shared/data';
 
       <sc-section
         title="Playground"
-        [values]="{ placement: placement(), loading: loading(), disabled: disabled() }"
+        [values]="{
+          placement: placement(),
+          filter: filter(),
+          loading: loading(),
+          disabled: disabled(),
+        }"
       >
         <div
           *rubyLazy
@@ -77,6 +82,7 @@ import { PEOPLE } from '@showcase/pages/pick-shared/data';
               (valueChange)="side.set($event ?? 'bottom')"
               aria-label="Side"
           /></label>
+          <ruby-switch [(checked)]="filter">Filter</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -85,6 +91,7 @@ import { PEOPLE } from '@showcase/pages/pick-shared/data';
             [placement]="placement()"
             [options]="people"
             [(value)]="chosen"
+            [filter]="filter()"
             [loading]="loading()"
             [disabled]="disabled()"
             placeholder="Assign to"
@@ -104,6 +111,7 @@ export class PickComboboxPage {
   protected readonly owner = signal<string | undefined>(REVIEWER.id);
   protected readonly chosen = signal<string | undefined>(undefined);
   protected readonly empty = signal<string | undefined>(undefined);
+  protected readonly filter = signal(true);
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);
 }

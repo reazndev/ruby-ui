@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
 import {
   rubyArrowUpRight,
@@ -11,19 +11,29 @@ import {
   rubyStar,
   rubyZap,
 } from '@reazndev/ruby-ui/icons';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
   RubyCursor,
   RubyCursorTrail,
   type RubyCursorTrailVariant,
 } from '@reazndev/ruby-ui/showpiece';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
 
 const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
 
 @Component({
   selector: 'sc-show2-cursor-page',
-  imports: [SHOW2_IMPORTS, RubyCursor, RubyCursorTrail, RubyField, RubyInput, RubyShapeClip],
+  imports: [
+    SHOW2_IMPORTS,
+    RubyCursor,
+    RubyCursorTrail,
+    RubyField,
+    RubyInput,
+    RubySelect,
+    RubyShapeClip,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -113,6 +123,51 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
           </sc-versions>
         </ng-container>
       </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ variant: variant(), max: max() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'photo')"
+              aria-label="Variant"
+          /></label>
+          <label class="ctrl"
+            >Max
+            <ruby-select
+              [options]="maxOptions"
+              [value]="max()"
+              (valueChange)="max.set($event ?? 8)"
+              aria-label="Max"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <div
+            class="pad"
+            rubyShape
+            rubyLayer="-1"
+          >
+            <ruby-icon
+              class="hint"
+              [icon]="move"
+            />
+            <ruby-cursor-trail
+              [variant]="variant()"
+              [max]="max()"
+              [images]="covers"
+              [icons]="icons"
+            />
+          </div>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -197,4 +252,11 @@ export class Show2CursorPage {
     { name: 'photo', label: 'Photo trail (default)', variant: 'photo' },
     { name: 'icon', label: 'Icon trail', variant: 'icon' },
   ];
+  protected readonly variantOptions = pickOptions<RubyCursorTrailVariant>(['photo', 'icon']);
+  protected readonly maxOptions: Array<RubyPickOption<number>> = [4, 8, 16].map((value) => ({
+    value,
+    label: String(value),
+  }));
+  protected readonly variant = signal<RubyCursorTrailVariant>('photo');
+  protected readonly max = signal(8);
 }

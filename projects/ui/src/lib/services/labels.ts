@@ -99,6 +99,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   closeNavigation: 'Close navigation',
   expandSidebar: 'Expand sidebar',
   collapseSidebar: 'Collapse sidebar',
+  sidebarChildren: (parent) => `${parent} subitems`,
   pagination: 'Pagination',
   firstPage: 'First page',
   lastPage: 'Last page',

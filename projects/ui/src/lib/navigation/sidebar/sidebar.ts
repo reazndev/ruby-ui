@@ -105,6 +105,59 @@ export class RubySidebarSection {
 }
 
 /**
+ * One level of nesting: the first item is the parent, a destination of its own, and the items
+ * after it are its children, indented under it. A chevron at the end of the parent's row folds
+ * the children away; the label still navigates. While the active child is hidden, folded or in
+ * the icon rail, the parent carries the active marker for it.
+ *
+ *   <ruby-sidebar-group>
+ *     <a rubySidebarItem label="Design system" [icon]="rubyLayers"></a>
+ *     <a rubySidebarItem label="Tokens"></a>
+ *   </ruby-sidebar-group>
+ */
+@Component({
+  selector: 'ruby-sidebar-group',
+  imports: [NgpCollapsibleTrigger, RubyIcon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  // Without inherit: false the group would share its section's state and fold the whole section.
+  providers: [provideCollapsibleState({ inherit: false })],
+  // The chevron is a sibling of the parent link, not inside it: a button can't nest in a link.
+  templateUrl: './sidebar-group.html',
+  host: {
+    class: 'ruby-side-group',
+    role: 'group',
+    '[attr.aria-label]': 'parent()?.label()',
+    '[attr.data-closed]': 'expanded() ? null : ""',
+  },
+})
+export class RubySidebarGroup {
+  /** Open by default; two-way bindable. */
+  readonly open = model(true);
+  protected readonly chevron = rubyChevronDown;
+  protected readonly labels = injectRubyLabels();
+  protected readonly sidebar = inject(RubySidebar);
+  private readonly items = contentChildren(RubySidebarItem);
+  /** @internal */
+  readonly parent = computed<RubySidebarItem | undefined>(() => this.items()[0]);
+  /** @internal */
+  readonly children = computed(() => this.items().slice(1));
+  // As in sections: folding during a search lasts for that query, and every result starts shown.
+  private readonly searchOpen = linkedSignal({
+    source: this.sidebar.search,
+    computation: () => true,
+  });
+  /** @internal */
+  readonly expanded = computed(() => (this.sidebar.search() ? this.searchOpen() : this.open()));
+
+  constructor() {
+    ngpCollapsible({
+      open: this.expanded,
+      onOpenChange: (open) => (this.sidebar.search() ? this.searchOpen : this.open).set(open),
+    });
+  }
+}
+
+/**
  * A sidebar destination: icon, label and an optional count. Works on `a` and `button`. In the icon
  * rail its label shows in a tooltip beside it, which glides from item to item.
  */
@@ -124,7 +177,9 @@ export class RubySidebarSection {
   host: {
     class: 'ruby-side-item',
     '[attr.aria-current]': 'active() ? "page" : null',
-    '[attr.data-active]': 'active() ? "" : null',
+    '[attr.data-active]': 'marked() ? "" : null',
+    '[attr.data-nested]': 'nested() ? "" : null',
+    '[attr.data-parent]': 'isParent() ? "" : null',
     '[attr.data-filtered]': 'filtered() ? "" : null',
   },
 })
@@ -137,23 +192,43 @@ export class RubySidebarItem {
   readonly active = input(false, { transform: booleanAttribute });
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly section = inject(RubySidebarSection, { optional: true });
+  private readonly group = inject(RubySidebarGroup, { optional: true });
   private readonly sidebar = inject(RubySidebar);
   /** @internal */
-  readonly filtered = computed(() => {
+  readonly nested = computed(() => !!this.group && this.group.parent() !== this);
+  /** @internal */
+  readonly isParent = computed(() => !!this.group && this.group.parent() === this);
+  /** Whether this item matches the search on its own; a child's context includes its parent. */
+  private readonly matches = computed(() => {
     const search = this.sidebar.search();
-    const section = this.section?.label();
-    return (
-      search != null &&
-      search(
-        this.label(),
-        this.keywords(),
-        section !== undefined && section !== '' ? [section] : [],
-      ) === 0
-    );
+    if (search == null) {
+      return true;
+    }
+    const context = [
+      this.section?.label(),
+      this.nested() ? this.group?.parent()?.label() : undefined,
+    ].filter((name): name is string => name !== undefined && name !== '');
+    return search(this.label(), this.keywords(), context) > 0;
   });
+  /** @internal A parent stays in the results while one of its children matches. */
+  readonly filtered = computed(
+    () =>
+      !this.matches() &&
+      !(this.isParent() && this.group!.children().some((child) => child.matches())),
+  );
+  /** @internal Children fold away in the rail or a closed group. */
+  readonly hidden = computed(
+    () => this.nested() && (this.sidebar.rail() || !this.group!.expanded()),
+  );
+  /** @internal A parent carries the active marker for its hidden child. */
+  readonly marked = computed(
+    () =>
+      (this.active() && !this.hidden()) ||
+      (this.isParent() && this.group!.children().some((child) => child.active() && child.hidden())),
+  );
   /** @internal */
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
-    disabled: computed(() => this.filtered() || this.section?.visible() === false),
+    disabled: computed(() => this.filtered() || this.section?.visible() === false || this.hidden()),
   });
 
   constructor() {
@@ -255,6 +330,10 @@ export type RubySidebarScroll = 'panel' | 'page';
  *     <ruby-field rubySidebarTop>…</ruby-field>
  *     <ruby-sidebar-section label="Workspace">
  *       <a rubySidebarItem label="Inbox" [icon]="rubyInbox" badge="4" active></a>
+ *       <ruby-sidebar-group>
+ *         <a rubySidebarItem label="Design system" [icon]="rubyLayers"></a>
+ *         <a rubySidebarItem label="Tokens"></a>
+ *       </ruby-sidebar-group>
  *     </ruby-sidebar-section>
  *     <div rubySidebarFooter>…</div>
  *     <header rubySidebarBar>…</header>
@@ -349,7 +428,7 @@ export class RubySidebar {
     return hot && this.visibleItems().some((item) => item.el === hot) ? hot : null;
   });
   protected readonly activeEl = computed(
-    () => this.visibleItems().find((item) => item.active())?.el ?? null,
+    () => this.visibleItems().find((item) => item.marked())?.el ?? null,
   );
   /** Where focus goes back to when the drawer closes. */
   private opener: HTMLElement | null = null;
@@ -503,7 +582,8 @@ export class RubySidebar {
     const duration = Number(
       slide?.effect?.getComputedTiming().activeDuration ?? this.motion.ms(RUBY_DURATION.enter),
     );
-    motionBlur(aside, duration, 1.2, 'x');
+    // The slide eases out, so the blur follows its real speed rather than peaking mid-way.
+    motionBlur(aside, duration, 1.2, 'x', true);
   }
 
   /**
@@ -627,6 +707,7 @@ export class RubySidebar {
 export const RubySidebarImports = [
   RubySidebar,
   RubySidebarSection,
+  RubySidebarGroup,
   RubySidebarItem,
   RubySidebarItemAction,
   RubySidebarTrigger,

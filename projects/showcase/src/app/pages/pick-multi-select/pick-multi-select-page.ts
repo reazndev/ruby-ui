@@ -99,6 +99,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
         [values]="{
           placement: placement(),
           look: look(),
+          filter: filter(),
           loading: loading(),
           disabled: disabled(),
         }"
@@ -123,6 +124,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="look.set($event ?? 'chips')"
               aria-label="Look"
           /></label>
+          <ruby-switch [(checked)]="filter">Filter</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -132,6 +134,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [look]="look()"
             [options]="labels"
             [(value)]="tweaked"
+            [filter]="filter()"
             [loading]="loading()"
             [disabled]="disabled()"
             placeholder="Add"
@@ -157,6 +160,7 @@ export class PickMultiSelectPage {
   protected readonly look = signal<RubyMultiSelectLook>('chips');
   protected readonly lookOptions = pickOptions<RubyMultiSelectLook>(['chips', 'count']);
   protected readonly owners = signal<string[]>([]);
+  protected readonly filter = signal(true);
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);
 }

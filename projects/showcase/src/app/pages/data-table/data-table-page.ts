@@ -128,7 +128,13 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ look: look(), density: density(), narrow: narrow(), selectable: selectable() }"
+        [values]="{
+          look: look(),
+          density: density(),
+          narrow: narrow(),
+          selectable: selectable(),
+          sortMode: sortMode(),
+        }"
       >
         <div
           *rubyLazy
@@ -158,6 +164,14 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
               (valueChange)="narrow.set($event ?? 'scroll')"
               aria-label="Narrow"
           /></label>
+          <label class="ctrl"
+            >Sort mode
+            <ruby-select
+              [options]="sortModes"
+              [value]="sortMode()"
+              (valueChange)="sortMode.set($event ?? 'client')"
+              aria-label="Sort mode"
+          /></label>
           <ruby-switch [(checked)]="selectable">Selectable</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -167,6 +181,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             [density]="density()"
             [narrow]="narrow()"
             [selectable]="selectable()"
+            [sortMode]="sortMode()"
             [data]="rows"
             [columns]="columns"
           />
@@ -263,6 +278,7 @@ export class DataTablePage {
   protected readonly density = signal<'regular' | 'compact'>('regular');
   protected readonly narrow = signal<RubyTableNarrow>('scroll');
   protected readonly selectable = signal(false);
+  protected readonly sortMode = signal<'client' | 'server'>('client');
   protected readonly looks = (['lines', 'panel', 'pills'] as const).map((value) => ({
     value,
     label: value,
@@ -272,6 +288,11 @@ export class DataTablePage {
     label: value,
   }));
   protected readonly narrows = (['scroll', 'stack'] as const).map((value) => ({
+    value,
+    label: value,
+  }));
+
+  protected readonly sortModes = (['client', 'server'] as const).map((value) => ({
     value,
     label: value,
   }));

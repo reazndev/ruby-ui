@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
-import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { RubyMorphDialog, type RubyMorphDialogVariant } from '@reazndev/ruby-ui/showpiece';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-show-morph-dialog-page',
-  imports: [SC_KIT, RubyMorphDialog, RubyButton],
+  imports: [SC_KIT, RubyMorphDialog, RubyButton, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -54,9 +56,40 @@ import { SC_KIT } from '@showcase/kit/kit';
           </ruby-morph-dialog>
         </sc-version>
       </sc-versions>
+
+      <sc-section
+        title="Playground"
+        [values]="{ variant: variant() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'stack')"
+              aria-label="Variant"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <ruby-morph-dialog
+            [variant]="variant()"
+            src="sig/cover-2.jpg"
+            title="Above the clouds"
+            meta="Photo series · 2026"
+          >
+            <p>A summit caught between two layers of cloud at first light.</p>
+          </ruby-morph-dialog>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
 })
 export class ShowMorphDialogPage {
   protected readonly rubyArrowUpRight = rubyArrowUpRight;
+  protected readonly variant = signal<RubyMorphDialogVariant>('stack');
+  protected readonly variantOptions = pickOptions<RubyMorphDialogVariant>(['stack', 'split']);
 }

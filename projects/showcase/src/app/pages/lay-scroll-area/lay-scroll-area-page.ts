@@ -33,6 +33,8 @@ const ROWS = [
   'Legal',
 ].map((title, i) => ({ title, n: (i * 7 + 3) % 40 }));
 
+type ScrollOrientation = 'vertical' | 'horizontal';
+
 @Component({
   selector: 'sc-lay-scroll-area-page',
   imports: [
@@ -149,12 +151,20 @@ const ROWS = [
 
       <sc-section
         title="Playground"
-        [values]="{ edge: edge(), focusable: focusable() }"
+        [values]="{ orientation: orientation(), edge: edge(), focusable: focusable() }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <label class="ctrl"
+            >Orientation
+            <ruby-select
+              [options]="orientationOptions"
+              [value]="orientation()"
+              (valueChange)="orientation.set($event ?? 'vertical')"
+              aria-label="Orientation"
+          /></label>
           <label class="ctrl"
             >Edge
             <ruby-select
@@ -168,15 +178,24 @@ const ROWS = [
         <ng-container *rubyLazy>
           <ruby-card class="demo box">
             <ruby-scroll-area
-              class="area"
+              [class]="orientation() === 'vertical' ? 'area' : 'h'"
+              [orientation]="orientation()"
               [edge]="edge()"
               [focusable]="focusable()"
             >
-              @for (r of rows; track r.n) {
-                <div class="r"
-                  ><span>{{ r.title }}</span
-                  ><span class="s">{{ r.n }}</span></div
-                >
+              @if (orientation() === 'vertical') {
+                @for (r of rows; track r.n) {
+                  <div class="r"
+                    ><span>{{ r.title }}</span
+                    ><span class="s">{{ r.n }}</span></div
+                  >
+                }
+              } @else {
+                <div class="chips">
+                  @for (r of rows; track r.n) {
+                    <ruby-chip variant="sunken">{{ r.title }}</ruby-chip>
+                  }
+                </div>
               }
             </ruby-scroll-area>
           </ruby-card>
@@ -250,6 +269,11 @@ export class LayScrollAreaPage {
   ];
   protected readonly rows = ROWS;
   protected readonly edgeOptions = pickOptions<RubyScrollEdge>(['fade', 'blur', 'none']);
+  protected readonly orientationOptions = pickOptions<ScrollOrientation>([
+    'vertical',
+    'horizontal',
+  ]);
+  protected readonly orientation = signal<ScrollOrientation>('vertical');
   protected readonly edge = signal<RubyScrollEdge>('fade');
   protected readonly focusable = signal(true);
 }

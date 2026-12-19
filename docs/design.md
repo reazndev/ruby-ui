@@ -75,7 +75,7 @@ mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for 
 
 `--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--fg` at 8% /
 11%, one step above `--hover-fill`). `--scrim` dims the page behind dialogs, drawers and the command
-palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version.
+palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version. `--scrim-chrome` sits behind the phone sidebar drawer: the same as `--scrim` in light, 70% black in dark, because the drawer's −1 chrome is darker than the ground there.
 
 `--selection-bg` / `--selection-fg` paint `::selection` on the whole page: `--accent-fg` at 22%
 (light) or 32% (dark) behind `--fg` text, so selected text reads in both themes.

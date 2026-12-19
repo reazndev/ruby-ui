@@ -21,22 +21,62 @@ function blurDefs(doc: Document): SVGSVGElement {
   return defs;
 }
 
+/** Travel speed, in px per ms, at which a followed blur reaches its full amount. */
+const FULL_BLUR_SPEED = 3;
+
+/**
+ * How strong the blur is (0 to 1) at progress `t` of the duration, at time `now`. The default
+ * peaks mid-way, which suits moves that ease in and out.
+ */
+type BlurCurve = (t: number, now: number) => number;
+
+const midway: BlurCurve = (t) => Math.sin(Math.PI * t);
+
+/** A curve that follows how fast `el` actually travels along `axis`, read once a frame. */
+function speedOf(el: HTMLElement, axis: 'x' | 'y'): BlurCurve {
+  const at = () => {
+    const rect = el.getBoundingClientRect();
+    return axis === 'x' ? rect.left : rect.top;
+  };
+  let last = at();
+  let lastTime = el.ownerDocument.defaultView?.performance.now() ?? 0;
+  return (_t, now) => {
+    const position = at();
+    const speed = Math.abs(position - last) / Math.max(1, now - lastTime);
+    last = position;
+    lastTime = now;
+    return Math.min(1, speed / FULL_BLUR_SPEED);
+  };
+}
+
 /**
  * Motion rule 3: a directional blur along the axis of travel, peaking mid-way, for `duration` ms.
  * Keep `amount` a smear: about 1.2px on text and up to 1.8px on moving surfaces.
+ *
+ * Pass `follow` for an element that eases out (or in) on its own, such as a drawer on a CSS
+ * transition: the blur then follows how fast the element really moves, so it is strongest while
+ * the element is fastest and gone as it settles, instead of peaking while it is almost still.
  */
 export function motionBlur(
   el: HTMLElement,
   duration: number,
   amount: number,
   axis: 'x' | 'y' = 'x',
+  follow = false,
 ): void {
-  const value = motionBlurFilter(el.ownerDocument, duration, amount, axis, () => {
-    // A newer blur may have replaced this one; only clear our own.
-    if (el.style.filter.replaceAll('"', '') === value) {
-      el.style.setProperty('filter', '');
-    }
-  });
+  const value = blurFilter(
+    el.ownerDocument,
+    duration,
+    amount,
+    axis,
+    follow ? speedOf(el, axis) : midway,
+    () => {
+      // A newer blur may have replaced this one; only clear our own.
+      if (el.style.filter.replaceAll('"', '') === value) {
+        el.style.setProperty('filter', '');
+      }
+    },
+  );
   if (value !== null && value !== '') {
     el.style.setProperty('filter', value);
   }
@@ -52,6 +92,17 @@ export function motionBlurFilter(
   duration: number,
   amount: number,
   axis: 'x' | 'y',
+  done?: () => void,
+): string | null {
+  return blurFilter(doc, duration, amount, axis, midway, done);
+}
+
+function blurFilter(
+  doc: Document,
+  duration: number,
+  amount: number,
+  axis: 'x' | 'y',
+  curve: BlurCurve,
   done?: () => void,
 ): string | null {
   const view = doc.defaultView;
@@ -75,7 +126,7 @@ export function motionBlurFilter(
   const t0 = view.performance.now();
   const tick = (now: number) => {
     const t = Math.min(1, (now - t0) / duration);
-    const v = (amount * Math.sin(Math.PI * t)).toFixed(2);
+    const v = (amount * curve(t, now)).toFixed(2);
     blur.setAttribute('stdDeviation', axis === 'x' ? `${v} 0` : `0 ${v}`);
     if (t < 1) {
       view.requestAnimationFrame(tick);

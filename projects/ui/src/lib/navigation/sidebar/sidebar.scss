@@ -14,6 +14,9 @@
   // The column's side padding and the main panel's margin; nested corners step in by it.
   --side-pad: 8px;
   --item-r: var(--ruby-sidebar-row-radius, max(0px, calc(var(--r-card) - var(--side-pad))));
+  // A row's start padding, and where its label starts after the icon: nested children line up there.
+  --item-pad: 11px;
+  --item-indent: calc(var(--item-pad) + 16px + 10px);
   // The main panel's padding.
   --ruby-panel-pad-y: 18px;
   --ruby-panel-pad-x: 20px;
@@ -120,6 +123,40 @@
   overflow-clip-margin: 4px;
 }
 
+$item-transition:
+  color var(--t-hover) var(--ease-out),
+  padding-inline var(--t-morph) var(--ease-io),
+  interactions.$push-transition;
+
+// The fold chevron of headings and group parents shows when the pointer or focus reaches its row;
+// touch screens always show it.
+@mixin fold-chevron {
+  font-size: 12px;
+  opacity: 0;
+  transition:
+    transform var(--t-move) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+// A child row folded away, in the rail or a closed group. The gap it would leave in the column
+// closes with it, and it hides only once the fold has run.
+@mixin folded-child {
+  height: 0;
+  min-height: 0;
+  margin-block-start: -2px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    $item-transition,
+    height var(--t-morph) var(--ease-io),
+    margin-block-start var(--t-morph) var(--ease-io),
+    opacity var(--t-hover) var(--ease-out),
+    visibility 0s linear var(--t-morph);
+}
+
 .ruby-side-item[data-filtered],
 .ruby-side-section[data-filtered] {
   display: none;
@@ -128,9 +165,78 @@
 .ruby-side-section {
   display: flex;
   flex-direction: column;
+  // The wide gap above and the tight one below tie each heading to its own items.
   &:not([data-filtered]) ~ & {
-    margin-top: 8px;
+    margin-top: 20px;
   }
+}
+
+// Rows in a group keep the rhythm of the rows around it. A parent that is filtered out has no
+// matching children either, so the whole group goes.
+.ruby-side-group {
+  --fold-w: 26px;
+  @media (pointer: coarse) {
+    --fold-w: #{interactions.$touch-size};
+  }
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  &:has(> .ruby-side-item:first-child[data-filtered]) {
+    display: none;
+  }
+  // Room for the chevron, so a long label or a count never runs under it.
+  &:has(> .ruby-side-fold) > [data-parent] {
+    padding-inline-end: var(--fold-w);
+  }
+  &[data-closed] > .ruby-side-item[data-nested] {
+    @include folded-child;
+  }
+}
+
+// Sits over the end of the parent's row, beside the link rather than inside it.
+.ruby-side-fold {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: var(--fold-w);
+  height: var(--item-h);
+  @media (pointer: coarse) {
+    height: interactions.$touch-size;
+  }
+  padding: 0;
+  border: 0;
+  border-radius: var(--item-r);
+  background: none;
+  color: var(--fg-3);
+  cursor: pointer;
+  outline-offset: -2px;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    opacity var(--t-hover) var(--ease-out);
+  @include interactions.hover {
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  ruby-icon {
+    @include fold-chevron;
+  }
+  .ruby-side-group[data-closed] > & ruby-icon {
+    transform: rotate(-90deg);
+  }
+}
+.ruby-side-group:has(
+    > [data-parent]:is(:hover, [data-hot], :focus-visible),
+    > .ruby-side-fold:is(:hover, :focus-visible)
+  )
+  > .ruby-side-fold
+  ruby-icon {
+  opacity: 1;
 }
 
 .ruby-side-section[data-nested] {
@@ -161,12 +267,13 @@
   @media (pointer: coarse) {
     height: interactions.$touch-size;
   }
+  margin-bottom: 2px;
   padding: 0 10px;
   border: 0;
   border-radius: var(--item-r);
   background: none;
   color: var(--fg-3);
-  font: 600 11.5px var(--font);
+  font: 600 11px var(--font);
   white-space: nowrap;
   cursor: pointer;
   overflow: hidden;
@@ -183,10 +290,10 @@
     transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
   }
   ruby-icon {
-    font-size: 12px;
-    transition:
-      transform var(--t-move) var(--ease-spring),
-      opacity var(--t-hover) var(--ease-out) var(--side-reveal);
+    @include fold-chevron;
+  }
+  &:is(:hover, [data-hot], :focus-visible) ruby-icon {
+    opacity: 1;
   }
   &[data-closed] ruby-icon {
     transform: rotate(-90deg);
@@ -219,7 +326,7 @@
   @media (pointer: coarse) {
     min-height: interactions.$touch-size;
   }
-  padding: 0 10px 0 11px;
+  padding: 0 10px 0 var(--item-pad);
   border: 0;
   border-radius: var(--item-r);
   background: none;
@@ -234,10 +341,7 @@
   // Scrolled into view clear of the nav's edge fade (RUBY_SCROLL_FADE).
   scroll-margin-block: 28px;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    color var(--t-hover) var(--ease-out),
-    padding-inline var(--t-morph) var(--ease-io),
-    interactions.$push-transition;
+  transition: $item-transition;
   @include interactions.still-on-hover;
 
   ruby-icon {
@@ -255,6 +359,16 @@
       color: var(--fg);
     }
   }
+}
+
+// Children of a group start under the parent's label.
+.ruby-side-item[data-nested] {
+  padding-inline-start: var(--item-indent);
+  transition:
+    $item-transition,
+    height var(--t-morph) var(--ease-io),
+    margin-block-start var(--t-morph) var(--ease-io),
+    opacity var(--t-hover) var(--ease-out) var(--side-reveal);
 }
 
 .ruby-side-label {
@@ -413,6 +527,13 @@
     height: 10px;
     pointer-events: none;
   }
+  .ruby-side-item[data-nested] {
+    @include folded-child;
+  }
+  .ruby-side-fold {
+    opacity: 0;
+    pointer-events: none;
+  }
   .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
     opacity: 0;
     visibility: hidden;
@@ -472,7 +593,8 @@
   padding-left: 0;
 }
 
-// Drawer (phones): the main panel is the whole screen; the sidebar is a +1 sheet from the inline start.
+// Drawer (phones): the main panel is the whole screen; the sidebar slides in from the inline start
+// wearing the same flat −1 chrome as on wide screens, so the active item sinks to −2 there too.
 .ruby-sidebar[data-mobile='drawer'] {
   --item-h: var(--ruby-sidebar-row-height, var(--h-lg));
   --s-top: transparent;
@@ -494,7 +616,9 @@
   }
 
   .ruby-side {
-    @include shape.paint('f1');
+    @include shape.paint('n1');
+    --s-inset: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
     position: fixed;
     z-index: var(--z-modal);
     top: 0;
@@ -525,7 +649,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: var(--scrim);
+  background: var(--scrim-chrome);
   opacity: 0;
   visibility: hidden;
   transition:

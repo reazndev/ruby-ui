@@ -96,7 +96,7 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ multiple: multiple(), look: look() }"
+        [values]="{ multiple: multiple(), look: look(), disabledRow: disabledRow() }"
       >
         <div
           *rubyLazy
@@ -111,6 +111,7 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
               (valueChange)="look.set($event ?? 'pill')"
               aria-label="Look"
           /></label>
+          <ruby-switch [(checked)]="disabledRow">Disabled row</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-listbox
@@ -125,6 +126,7 @@ const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; pick
               <div
                 rubyOption
                 [value]="f.id"
+                [disabled]="disabledRow() && f.id === 'b'"
                 >{{ f.name }}<span rubyMeta>{{ f.size }}</span></div
               >
             }
@@ -160,5 +162,6 @@ export class DataSelectableListPage {
   protected readonly look = signal<RubyListboxLook>('pill');
   protected readonly looks = (['pill', 'thumb'] as const).map((value) => ({ value, label: value }));
   protected readonly played = signal(['a', 'b']);
+  protected readonly disabledRow = signal(false);
   protected readonly versions = VERSIONS.map((v) => ({ ...v, picked: signal(v.picked) }));
 }

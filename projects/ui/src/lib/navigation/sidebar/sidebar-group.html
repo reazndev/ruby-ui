@@ -1,0 +1,12 @@
+<ng-content />
+@if (children().length > 0) {
+  <button
+    type="button"
+    class="ruby-side-fold"
+    ngpCollapsibleTrigger
+    [attr.aria-label]="labels.sidebarChildren(parent()?.label() ?? '')"
+    [attr.tabindex]="sidebar.rail() ? -1 : null"
+  >
+    <ruby-icon [icon]="chevron" />
+  </button>
+}

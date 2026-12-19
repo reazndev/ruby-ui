@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, linkedSignal, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyCalendar, rubyClock, rubyFilter, RubyIcon, rubyMapPin } from '@reazndev/ruby-ui/icons';
 import { RubyDialogImports, RubyDrawer, type RubyDrawerSide } from '@reazndev/ruby-ui/overlays';
 import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
@@ -19,6 +20,7 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
     RubyButton,
     RubyIcon,
     RubySelect,
+    RubySwitch,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,7 +78,13 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
 
       <sc-section
         title="Playground"
-        [values]="{ side: side(), snapPoints: snapPoints() }"
+        [values]="{
+          side: side(),
+          snapPoints: snapPoints(),
+          snap: snap(),
+          dismissible: dismissible(),
+          handleOnly: handleOnly(),
+        }"
       >
         <div
           *rubyLazy
@@ -98,6 +106,16 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
               (valueChange)="snaps.set($event ?? 'full')"
               aria-label="Snap points"
           /></label>
+          <label class="ctrl"
+            >Opens at
+            <ruby-select
+              [options]="snapIndexOptions()"
+              [value]="snap()"
+              (valueChange)="snap.set($event ?? 0)"
+              aria-label="Opens at"
+          /></label>
+          <ruby-switch [(checked)]="dismissible">Dismissible</ruby-switch>
+          <ruby-switch [(checked)]="handleOnly">Drag by handle only</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <button
@@ -109,6 +127,9 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
             <ruby-drawer
               [side]="side()"
               [snapPoints]="snapPoints()"
+              [(snap)]="snap"
+              [dismissible]="dismissible()"
+              [handleOnly]="handleOnly()"
               label="Studio Pesto"
             >
               <p class="title">Studio Pesto</p>
@@ -247,6 +268,12 @@ export class OvlDrawerPage {
   protected readonly side = signal<RubyDrawerSide>('bottom');
   protected readonly snaps = signal<keyof typeof SNAPS>('full');
   protected readonly snapPoints = computed(() => SNAPS[this.snaps()]);
+  protected readonly snap = linkedSignal({ source: this.snaps, computation: () => 0 });
+  protected readonly snapIndexOptions = computed(() =>
+    this.snapPoints().map((point, value) => ({ value, label: `${point}` })),
+  );
+  protected readonly dismissible = signal(true);
+  protected readonly handleOnly = signal(false);
   protected readonly sideOptions = pickOptions<RubyDrawerSide>(['bottom', 'right']);
   protected readonly snapOptions: Array<RubyPickOption<keyof typeof SNAPS>> = [
     { value: 'full', label: '[1]' },

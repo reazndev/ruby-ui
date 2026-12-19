@@ -12,8 +12,8 @@
 //   Changelog: Added | Changed | Fixed | Removed | skip
 //   Component: rating, segmented-control      (guide names in docs/components; optional)
 //
-// Without a Component trailer, changed files map to components through the guides. Commits made
-// before the convention get their title, text and components from notes.json.
+// Without a Component trailer, changed files map to components through the guides. The archive keeps
+// the entries published before the history rewrite, including their original IDs.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -208,9 +208,9 @@ function blocks(text) {
 const unknown = new Set();
 const keysOf = (names) => names.filter((k) => guideByKey.has(k) || (unknown.add(k), false));
 
-/** The first build (everything up to notes.build.until) becomes one entry. */
-const firstBuild = commits.filter((c) => c.date <= notes.build.until);
-const later = commits.filter((c) => c.date > notes.build.until);
+const archive = JSON.parse(
+  fs.readFileSync(path.join(root, 'tools/changelog/archive.json'), 'utf8'),
+);
 
 const currentVersion = JSON.parse(
   fs.readFileSync(path.join(root, 'projects/ui/package.json'), 'utf8'),
@@ -223,16 +223,7 @@ const versionOf = (commit) =>
   releases.find((release) => release.commits.has(commit.sha))?.version ?? currentVersion;
 
 const entries = [
-  {
-    id: 'first-build',
-    version: versionOf(firstBuild.at(-1)),
-    date: firstBuild.at(-1).date,
-    type: 'Added',
-    title: notes.build.title,
-    body: blocks(notes.build.body),
-    components: [],
-  },
-  ...later.flatMap((c) => {
+  ...commits.reverse().flatMap((c) => {
     // Keys are short hashes; git lengthens %h as the repo grows, so match them as prefixes.
     const note = Object.entries(notes.commits).find(([key]) => c.sha.startsWith(key))?.[1];
     const skip = skipEntry(c, note);
@@ -255,7 +246,8 @@ const entries = [
       },
     ];
   }),
-].reverse();
+  ...archive,
+];
 
 if (unknown.size) {
   console.error(

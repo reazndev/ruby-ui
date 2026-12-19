@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "6af8d64",
+    "date": "2026-12-19",
+    "title": "Nest sidebar items under a parent that folds"
+  },
+  "sliding-indicator": {
+    "id": "8ffef53",
+    "date": "2026-12-19",
+    "title": "Keep buttons inside hover groups from also clicking the nearest item"
+  },
   "theme-toggle": {
     "id": "a01c17d",
     "date": "2026-12-19",
@@ -12,11 +22,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "a01c17d",
     "date": "2026-12-19",
     "title": "Remove Appearance Settings"
-  },
-  "sidebar": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
   },
   "split-pane": {
     "id": "7b0885e",
@@ -409,11 +414,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "layout-transition": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "sliding-indicator": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"

@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { type RubyDiffLayout, RubyDiffView } from '@reazndev/ruby-ui/data';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { type RubyCodeLang, type RubyDiffLayout, RubyDiffView } from '@reazndev/ruby-ui/data';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const PATCH = `
   @@ -1,7 +1,8 @@
@@ -18,7 +20,7 @@ const PATCH = `
 
 @Component({
   selector: 'sc-data-diff-page',
-  imports: [SC_KIT, RubyDiffView, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyDiffView, RubySegmented, RubySelect, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -52,7 +54,7 @@ const PATCH = `
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ view: view() }"
+        [values]="{ view: view(), lang: lang(), languageIcon: languageIcon() }"
       >
         <div
           *rubyLazy
@@ -66,12 +68,23 @@ const PATCH = `
             <button rubyToggle="unified">Unified</button>
             <button rubyToggle="split">Split</button>
           </ruby-segmented>
+          <label class="ctrl"
+            >Language
+            <ruby-select
+              [options]="langOptions"
+              [value]="lang()"
+              (valueChange)="lang.set($event ?? 'ts')"
+              aria-label="Language"
+          /></label>
+          <ruby-switch [(checked)]="languageIcon">Language icon</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-diff
             class="demo"
             filename="clamp.ts"
             [view]="view()"
+            [lang]="lang()"
+            [languageIcon]="languageIcon()"
             [diff]="patch"
           />
         </ng-container>
@@ -94,4 +107,8 @@ const PATCH = `
 export class DataDiffPage {
   protected readonly patch = PATCH;
   protected readonly view = signal<RubyDiffLayout>('unified');
+  protected readonly lang = signal<RubyCodeLang>('ts');
+  protected readonly languageIcon = signal(true);
+  /** The patch is TypeScript, so only these two highlight it sensibly. */
+  protected readonly langOptions = pickOptions<RubyCodeLang>(['ts', 'text']);
 }

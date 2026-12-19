@@ -49,7 +49,9 @@ bounce arguments have no effect.
    content leaves left and the new arrives from the right (`swapContent`).
 3. **Motion blur.** Travelling things get a short blur along their axis that peaks mid-way
    (`motionBlur`, an SVG `feGaussianBlur` with `stdDeviation="x 0"`). Keep it a smear: about
-   1.2px on text and up to 1.8px on moving surfaces.
+   1.2px on text and up to 1.8px on moving surfaces. A surface that eases out on its own, such as
+   the phone drawer, passes `follow` so the blur tracks its real speed: strongest at the start,
+   gone as it settles. A mid-way peak there blurs the surface while it is almost still.
 4. **Easing.** Item-to-item moves use `--ease-io`. Entrances and reactions use `--ease-out`.
    Moves the keyboard started land at once (`lastModality()` in `foundations/interactions`): a
    held arrow key must never trail behind a sliding highlight.

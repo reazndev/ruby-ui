@@ -53,9 +53,12 @@ Run it after committing and commit the output (`projects/showcase/public/changel
 
 ## Older commits
 
-Commits from before this convention get their title, text, type and components from
-`tools/changelog/notes.json`, keyed by short hash. `"skip": true` hides one. Everything up to
-`build.until` (the first build, 2026-11-19 and 2026-11-20) is one entry.
+The 166 entries through PR #194 live in `tools/changelog/archive.json`. They keep their original
+IDs and versions. The generator puts new entries above them. The 81 commits that replaced the
+old history use `Changelog: skip` to avoid duplicates.
+
+To override a newer entry, add its short commit hash to `commits` in
+`tools/changelog/notes.json`. Set `"skip": true` to hide it.
 
 When removing a guide, record its key and display name in the `retired` map in
 `tools/changelog/notes.json`. Old entries keep the label without linking to a missing page.

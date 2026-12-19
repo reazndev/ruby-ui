@@ -99,7 +99,7 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
       <sc-section
         title="Playground"
-        [values]="{ view: view(), firstDay: firstDay(), disabled: disabled() }"
+        [values]="{ view: view(), firstDay: firstDay(), bare: bare(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -121,12 +121,14 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
               (valueChange)="firstDay.set($event ?? 1)"
               aria-label="Week starts on"
           /></label>
+          <ruby-switch [(checked)]="bare">Bare</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-calendar
             [view]="view()"
             [firstDayOfWeek]="firstDay()"
+            [bare]="bare()"
             [disabled]="disabled()"
             [(date)]="tweaked"
           />
@@ -154,5 +156,6 @@ export class PickCalendarPage {
   protected readonly tweaked = signal<Date | undefined>(day(0));
   protected readonly view = signal<RubyCalendarView>('month');
   protected readonly firstDay = signal<1 | 7>(1);
+  protected readonly bare = signal(false);
   protected readonly disabled = signal(false);
 }

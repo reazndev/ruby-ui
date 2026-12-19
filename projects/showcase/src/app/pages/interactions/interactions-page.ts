@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { SC_KIT } from '@showcase/kit/kit';
 import { NotchDemo } from '@showcase/pages/shape/shape-page';
 
 @Component({
   selector: 'sc-interactions-page',
-  imports: [SC_KIT, RubyShape, RubyLayer, RubyInteractive, RubyHoverZone, NotchDemo],
+  imports: [SC_KIT, RubyShape, RubyLayer, RubyInteractive, RubyHoverZone, RubySwitch, NotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -98,6 +99,30 @@ import { NotchDemo } from '@showcase/pages/shape/shape-page';
           </div>
         </ng-container>
       </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ng-container *rubyLazy>
+          <button
+            class="pill"
+            rubyShape
+            rubyInteractive
+            rubyLayer="1"
+            rubyPaint="control"
+            [rubyInteractiveDisabled]="disabled()"
+            [disabled]="disabled()"
+            >Save</button
+          >
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -161,4 +186,6 @@ import { NotchDemo } from '@showcase/pages/shape/shape-page';
     }
   `,
 })
-export class InteractionsPage {}
+export class InteractionsPage {
+  protected readonly disabled = signal(false);
+}

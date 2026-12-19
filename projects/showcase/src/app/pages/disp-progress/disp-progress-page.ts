@@ -61,7 +61,14 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ value: value(), variant: variant(), showValue: showValue() }"
+        [values]="{
+          value: value(),
+          min: min(),
+          max: max(),
+          variant: variant(),
+          size: size(),
+          showValue: showValue(),
+        }"
       >
         <div
           *rubyLazy
@@ -76,6 +83,22 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               aria-label="Value"
           /></label>
           <label class="ctrl"
+            >Min
+            <ruby-select
+              [options]="minOptions"
+              [value]="min()"
+              (valueChange)="min.set($event ?? 0)"
+              aria-label="Min"
+          /></label>
+          <label class="ctrl"
+            >Max
+            <ruby-select
+              [options]="maxOptions"
+              [value]="max()"
+              (valueChange)="max.set($event ?? 100)"
+              aria-label="Max"
+          /></label>
+          <label class="ctrl"
             >Variant
             <ruby-select
               [options]="variantOptions"
@@ -83,13 +106,26 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="variant.set($event ?? 'bar')"
               aria-label="Variant"
           /></label>
+          @if (variant() === 'ring') {
+            <label class="ctrl"
+              >Size
+              <ruby-select
+                [options]="sizeOptions"
+                [value]="size()"
+                (valueChange)="size.set($event ?? 48)"
+                aria-label="Size"
+            /></label>
+          }
           <ruby-switch [(checked)]="showValue">Show value</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <div class="col">
             <ruby-progress
               [value]="value()"
+              [min]="min()"
+              [max]="max()"
               [variant]="variant()"
+              [size]="size()"
               [showValue]="showValue()"
               aria-label="Upload"
             />
@@ -112,11 +148,17 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 })
 export class DispProgressPage {
   protected readonly value = signal(45);
+  protected readonly min = signal(0);
+  protected readonly max = signal(100);
   protected readonly variant = signal<RubyProgressVariant>('bar');
+  protected readonly size = signal(48);
   protected readonly showValue = signal(false);
   protected readonly valueOptions = [0, 25, 45, 75, 100].map((value) => ({
     value,
     label: String(value),
   }));
+  protected readonly minOptions = [0, 20, 40].map((value) => ({ value, label: String(value) }));
+  protected readonly maxOptions = [50, 100, 200].map((value) => ({ value, label: String(value) }));
+  protected readonly sizeOptions = [28, 48, 72].map((value) => ({ value, label: String(value) }));
   protected readonly variantOptions = pickOptions<RubyProgressVariant>(['bar', 'ring']);
 }

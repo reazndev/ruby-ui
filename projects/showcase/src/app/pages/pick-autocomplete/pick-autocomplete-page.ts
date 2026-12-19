@@ -139,7 +139,13 @@ const COMMANDS: Array<RubyPickOption<string>> = [
 
       <sc-section
         title="Playground"
-        [values]="{ loading: loading(), disabled: disabled() }"
+        [values]="{
+          loading: loading(),
+          disabled: disabled(),
+          filter: filter(),
+          openOnFocus: openOnFocus(),
+          clearable: clearable(),
+        }"
       >
         <div
           *rubyLazy
@@ -147,6 +153,9 @@ const COMMANDS: Array<RubyPickOption<string>> = [
         >
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="filter">Filter</ruby-switch>
+          <ruby-switch [(checked)]="openOnFocus">Open on focus</ruby-switch>
+          <ruby-switch [(checked)]="clearable">Clearable</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-autocomplete
@@ -154,6 +163,9 @@ const COMMANDS: Array<RubyPickOption<string>> = [
             [(value)]="playground"
             [loading]="loading()"
             [disabled]="disabled()"
+            [filter]="filter()"
+            [openOnFocus]="openOnFocus()"
+            [clearable]="clearable()"
             placeholder="Enter a command"
             aria-label="Script command"
           />
@@ -203,4 +215,7 @@ export class PickAutocompletePage {
   protected readonly submitted = signal('');
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly filter = signal(true);
+  protected readonly openOnFocus = signal(true);
+  protected readonly clearable = signal(true);
 }
