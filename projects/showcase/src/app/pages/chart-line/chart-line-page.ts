@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyChartState, RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { type RubyChartState, RubyLineChart } from '@reazndev/ruby-ui/charts';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { dayLabels, requests } from '../chart-data/chart-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { dayLabels, requests } from '@showcase/pages/chart-data/chart-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-chart-line-page',

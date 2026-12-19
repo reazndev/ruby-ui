@@ -125,7 +125,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAlert, RubyAlertVariant, RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyAlert, type RubyAlertVariant, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -133,11 +133,11 @@ import { RubyAlert, RubyAlertVariant, RubyStatus } from '@reazndev/ruby-ui/feedb
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly variants: { variant: RubyAlertVariant; title: string }[] = [
+  protected readonly variants: Array<{ variant: RubyAlertVariant; title: string }> = [
     { variant: 'block', title: 'Block' },
     { variant: 'compact', title: 'Compact' },
   ];
-  protected readonly statuses: { status: RubyStatus; heading: string; text: string }[] = [
+  protected readonly statuses: Array<{ status: RubyStatus; heading: string; text: string }> = [
     { status: 'info', heading: 'Read only', text: 'Ask an owner for edit access.' },
     { status: 'warning', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
     { status: 'danger', heading: 'Key revoked', text: 'Requests with it now fail.' },

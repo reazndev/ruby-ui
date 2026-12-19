@@ -29,7 +29,7 @@ const serverErrors = `${build.stdout}\n${build.stderr}`.split('\n').filter((line
 const pageFailures = routes.flatMap((route) => {
   const name = route || 'root';
   const file = join(out, route, 'index.html');
-  if (!existsSync(file)) return [`${name}: no prerendered file`];
+  if (!existsSync(file)) {return [`${name}: no prerendered file`];}
   const html = readFileSync(file, 'utf8');
   return [
     html.includes(`data-smoke="${name}"`) ? '' : `${name}: page content missing`,

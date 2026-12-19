@@ -1,14 +1,23 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef, input } from '@angular/core';
-import { ChartRect, RubyCartesianChart, RubyChartBase, chartColor } from './chart';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { ChangeDetectionStrategy, Component, computed, forwardRef, input, ViewEncapsulation } from '@angular/core';
+
+import { chartColor, type ChartRect, RubyCartesianChart, RubyChartBase } from './chart';
 import { RubyChartFrame } from './frame';
-import { ChartPoint, barPath } from './paths';
+import { barPath, type ChartPoint } from './paths';
 import { textWidth } from './scale';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 
 export type RubyBarOrientation = 'vertical' | 'horizontal';
 export type RubyBarLayout = 'grouped' | 'stacked';
 
 const GAP = 2;
+
+// Leave a surface gap at the start of each stacked segment after the first.
+function withGap(box: ChartRect, horizontal: boolean, run: number, value: number): ChartRect {
+  if (!(run > 0 && value > 0)) {return box;}
+  return horizontal
+    ? { ...box, x: box.x + GAP, w: Math.max(0, box.w - GAP) }
+    : { ...box, h: Math.max(0, box.h - GAP) };
+}
 
 /**
  * A bar chart: columns or horizontal bars, several series grouped side by side or stacked.
@@ -74,8 +83,8 @@ export class RubyBarChart extends RubyCartesianChart {
 
   private readonly restIndex = computed(() => {
     const focus = this.focus();
-    if (focus !== undefined) return focus;
-    if (!this.horizontal()) return this.labels().length - 1;
+    if (focus !== undefined) {return focus;}
+    if (!this.horizontal()) {return this.labels().length - 1;}
     const vis = this.visible();
     const totals = this.labels().map((_, i) => this.target().reduce((n, row, k) => n + (vis[k] ? row[i] : 0), 0));
     return totals.indexOf(totals.reduce((max, v) => Math.max(max, v), -Infinity));
@@ -87,17 +96,10 @@ export class RubyBarChart extends RubyCartesianChart {
   /** Values at the bar ends: on horizontal single or stacked bars, and on the focused column. */
   private readonly labelled = computed(() => !this.mini() && (this.series().length === 1 || this.stacked()));
 
-  protected override endRoom(): number {
-    if (!this.horizontal() || !this.labelled()) return 0;
-    const fmt = this.fmt();
-    const totals = this.labels().map((_, i) => this.target().reduce((n, row) => n + row[i], 0));
-    return 8 + totals.reduce((max, t) => Math.max(max, textWidth(fmt(t))), 0);
-  }
-
   /** Thickness of one bar. */
   private readonly thickness = computed(() => {
     const bw = this.bandwidth();
-    if (this.mini()) return bw * 0.62;
+    if (this.mini()) {return bw * 0.62;}
     const n = this.stacked() ? 1 : Math.max(1, this.series().length);
     const fit = (bw * 0.72 - (n - 1) * GAP) / n;
     return Math.max(1, Math.min(24, fit));
@@ -125,10 +127,10 @@ export class RubyBarChart extends RubyCartesianChart {
         ? { x: Math.min(p0, p1), y: c + off - t / 2, w: Math.abs(p1 - p0), h: t }
         : { x: c + off - t / 2, y: Math.min(p0, p1), w: t, h: Math.abs(p1 - p0) };
     };
-    const end = (v: number) => (horiz ? (v >= 0 ? 'right' : 'left') : v >= 0 ? 'top' : 'bottom');
+    const end = (v: number) => { if (horiz) { if (v >= 0) { return 'right'; } return 'left'; } if (v >= 0) { return 'top'; } return 'bottom'; };
 
-    const bars: { key: string; d: string; slot: number; muted: boolean }[] = [];
-    const labels: { x: number; y: number; text: string; anchor: string }[] = [];
+    const bars: Array<{ key: string; d: string; slot: number; muted: boolean }> = [];
+    const labels: Array<{ x: number; y: number; text: string; anchor: string }> = [];
     const anchors: ChartPoint[] = [];
 
     pos.forEach((c, i) => {
@@ -141,8 +143,7 @@ export class RubyBarChart extends RubyCartesianChart {
         const off = stacked ? 0 : (k - (n - 1) / 2) * (t + GAP);
         let box = rect(c, off, stacked ? run : 0, stacked ? run + Math.max(0, v) : v);
         if (stacked) {
-          // A 2px surface gap between segments: each segment above the first gives up its start.
-          if (run > 0 && v > 0) box = horiz ? { ...box, x: box.x + GAP, w: Math.max(0, box.w - GAP) } : { ...box, h: Math.max(0, box.h - GAP) };
+          box = withGap(box, horiz, run, v);
           run += Math.max(0, v);
         }
         const isEnd = !stacked || k === top;
@@ -169,7 +170,7 @@ export class RubyBarChart extends RubyCartesianChart {
 
   override readonly band = computed<ChartRect | null>(() => {
     const i = this.active();
-    if (i === null || this.mini()) return null;
+    if (i === null || this.mini()) {return null;}
     const c = this.positions()[i];
     const bw = this.bandwidth();
     const p = this.plot();
@@ -178,4 +179,11 @@ export class RubyBarChart extends RubyCartesianChart {
       ? { x: p.x - 6, y: c - bw / 2 + pad, w: p.w + 12, h: bw - 2 * pad }
       : { x: c - bw / 2 + pad, y: p.y - 6, w: bw - 2 * pad, h: p.h + 12 };
   });
+
+  protected override endRoom(): number {
+    if (!this.horizontal() || !this.labelled()) {return 0;}
+    const fmt = this.fmt();
+    const totals = this.labels().map((_, i) => this.target().reduce((n, row) => n + row[i], 0));
+    return 8 + totals.reduce((max, t) => Math.max(max, textWidth(fmt(t))), 0);
+  }
 }

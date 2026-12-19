@@ -1,12 +1,11 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
   linkedSignal,
@@ -15,19 +14,23 @@ import {
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
+
+import { RUBY_COMBO_INPUT_IMPORTS } from './combo-parts';
+import { optionRows, type RubyPickOption } from './option';
 import { RubyIconButton } from '../actions/button';
-import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
+import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyAnimateHeight } from '../effects/animate-height';
-import { RubyShape } from '../foundations/shape';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { nonEmpty } from '../foundations/text';
+import { type RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
-import { RubyIconData } from '../icons/format';
 import { rubyX } from '../icons/icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
-import { RUBY_COMBO_INPUT_IMPORTS } from './combo-parts';
-import { RubyPickOption, optionRows } from './option';
 
 /** Either a plain suggestion string or a full option with icon, hint and keywords. */
 export type RubyAutocompleteOption = string | RubyPickOption<string>;
@@ -154,21 +157,21 @@ export class RubyAutocomplete extends RubyFormControl<string> {
     const unique = new Map<string, RubyPickOption<string>>();
     for (const item of this.options()) {
       const option = typeof item === 'string' ? { value: item, label: item } : item;
-      if (!unique.has(option.value)) unique.set(option.value, option);
+      if (!unique.has(option.value)) {
+        unique.set(option.value, option);
+      }
     }
     return unique;
   });
   protected readonly selected = computed(() => this.normalized().get(this.value()));
   // Use objects as keys because ng-primitives reserves the string "all" for select-all.
-  private readonly optionsForPanel = computed(() =>
-    Array.from(this.normalized().values(), (option) => ({ ...option, value: option })),
-  );
+  private readonly optionsForPanel = computed(() => Array.from(this.normalized().values(), (option) => ({ ...option, value: option })));
   private readonly panel = computed(() => {
     const query = this.value();
     const loading = this.loading();
     const emptyText = this.emptyText();
     const rows = optionRows(this.optionsForPanel(), this.filter() ? query : '', loading);
-    return rows.length || emptyText ? { rows, query, loading, emptyText, selected: this.selected() } : null;
+    return rows.length > 0 || Boolean(emptyText) ? { rows, query, loading, emptyText, selected: this.selected() } : null;
   });
   // A pick changes the query before the portal closes. Keep the last visible
   // results during exit, including when typing removes the final match.
@@ -176,8 +179,10 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   protected readonly visiblePanel = linkedSignal({
     source: this.presenting,
     computation: (open, previous): ReturnType<typeof this.panel> => {
-      if (!open) return previous?.value ?? null;
-      return this.panel() ?? (previous?.source ? previous.value : null);
+      if (!open) {
+        return previous?.value ?? null;
+      }
+      return this.panel() ?? (previous?.source === true ? previous.value : null);
     },
   });
 
@@ -186,50 +191,66 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   constructor() {
     super();
     // Let the input method handle its own navigation and confirmation before the combobox.
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const composing = (event: KeyboardEvent) => {
-      if (event.isComposing || event.keyCode === 229) event.stopImmediatePropagation();
+      if (event.isComposing || event.keyCode === 229) {
+        event.stopImmediatePropagation();
+      }
     };
     host.addEventListener('keydown', composing, true);
     inject(DestroyRef).onDestroy(() => host.removeEventListener('keydown', composing, true));
 
     afterRenderEffect(() => {
       const combo = this.combobox();
-      if (!combo.open()) return;
+      if (!combo.open()) {
+        return;
+      }
       const panel = this.panel();
       const disabled = this.isDisabled();
       untracked(() => {
-        if (!panel || disabled) combo.closeDropdown();
+        if (!panel || disabled) {
+          combo.closeDropdown();
+        }
         // The primitive activates the first row whenever results change. Keep
         // Enter free for typed text unless the user opened the list with an arrow.
-        else if (this.editing) combo.activeDescendantManager.reset();
+        else if (this.editing) {
+          combo.activeDescendantManager.reset();
+        }
       });
     });
   }
 
   protected opened(open: boolean): void {
     this.presenting.set(open);
-    if (!open) this.editing = false;
+    if (!open) {
+      this.editing = false;
+    }
   }
 
   protected onFocus(cb: NgpCombobox): void {
-    if (this.openOnFocus() && !cb.open()) this.openForText(cb);
+    if (this.openOnFocus() && !cb.open()) {
+      this.openForText(cb);
+    }
   }
 
   protected typed(event: Event, cb: NgpCombobox): void {
-    this.commit((event.target as HTMLInputElement).value);
+    this.commit(requireElement(event.target, HTMLInputElement).value);
     this.openForText(cb);
   }
 
   private openForText(cb: NgpCombobox): void {
     cb.activeDescendantManager.reset();
-    if (!this.panel()) return;
+    if (!this.panel()) {
+      return;
+    }
     this.editing = true;
-    void cb.openDropdown();
+    cb.openDropdown().catch((error: unknown) => reportError(error));
   }
 
   protected pick(option: RubyPickOption<string> | undefined): void {
-    if (!option || option.disabled) return;
+    if (!option || option.disabled === true) {
+      return;
+    }
     this.presenting.set(false);
     this.commit(option.value);
     this.picked.emit(option);
@@ -239,11 +260,15 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   // If that row is disabled, ask its manager for the first or last enabled row.
   protected skipDisabledEdge(cb: NgpCombobox, edge: 'first' | 'last'): void {
     const manager = cb.activeDescendantManager;
-    if (cb.open() && manager.index() === -1) manager[edge]({ origin: 'keyboard' });
+    if (cb.open() && manager.index() === -1) {
+      manager[edge]({ origin: 'keyboard' });
+    }
   }
 
   protected onEnter(event: Event, cb: NgpCombobox): void {
-    if (cb.activeDescendantManager.id()) return;
+    if (nonEmpty(cb.activeDescendantManager.id()) !== undefined) {
+      return;
+    }
     event.preventDefault();
     cb.closeDropdown();
     this.submitted.emit(this.value());

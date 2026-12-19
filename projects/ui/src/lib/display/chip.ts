@@ -1,18 +1,12 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
-  inject,
-  input,
-  output,
-} from '@angular/core';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, inject, input, output, ViewEncapsulation } from '@angular/core';
+
+import { RUBY_TONE_STYLES, type RubyTone } from './badge';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyX } from '../icons/icons';
-import { RUBY_TONE_STYLES, RubyTone } from './badge';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -26,10 +20,7 @@ const CLIPPED_EDGE = 'linear-gradient(to right, black calc(100% - 6px), transpar
  * along instead of jumping. The cut edge fades while the content is wider than the chip.
  */
 export function resizeChip(chip: HTMLElement, from: number, to: number, duration: number): Animation {
-  return chip.animate(
-    { width: [`${from}px`, `${to}px`], maskImage: [CLIPPED_EDGE, CLIPPED_EDGE] },
-    { duration, easing: RUBY_EASE.io },
-  );
+  return chip.animate({ width: [`${from}px`, `${to}px`], maskImage: [CLIPPED_EDGE, CLIPPED_EDGE] }, { duration, easing: RUBY_EASE.io });
 }
 
 /**
@@ -56,10 +47,18 @@ export function unfoldChip(chip: HTMLElement, duration: number): Animation {
  */
 function foldFrames(chip: HTMLElement): Keyframe[] {
   const width = chip.getBoundingClientRect().width;
-  const gap = parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap) || 0;
+  const gap = nonZeroOr(parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap), 0);
   return [
     { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
-    { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)' },
+    {
+      width: '0px',
+      paddingLeft: '0px',
+      paddingRight: '0px',
+      marginRight: `${-gap}px`,
+      opacity: 0,
+      transform: 'scale(0.85)',
+      filter: 'blur(1.2px)',
+    },
   ];
 }
 
@@ -174,17 +173,21 @@ export class RubyChip {
   readonly removed = output<void>();
 
   protected readonly x = rubyX;
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private leaving = false;
 
   /** Plays the chip out, then emits `removed`. */
   remove(): void {
-    if (this.leaving || !this.removable()) return;
+    if (this.leaving || !this.removable()) {
+      return;
+    }
     this.leaving = true;
     const hadFocus = this.host.contains(document.activeElement);
     const done = () => {
-      if (hadFocus) this.focusNeighbour();
+      if (hadFocus) {
+        this.focusNeighbour();
+      }
       this.removed.emit();
     };
     if (this.motion.instant()) {
@@ -193,7 +196,10 @@ export class RubyChip {
     }
     const fold = foldChip(this.host, this.motion.ms(RUBY_DURATION.move));
     const finish = () => {
-      if (this.removable()) return done();
+      if (this.removable()) {
+        done();
+        return;
+      }
       // The field became disabled during the fold. Keep its value and restore the chip.
       fold.cancel();
       this.host.style.removeProperty('pointer-events');
@@ -208,7 +214,9 @@ export class RubyChip {
     const sibling = (el: Element | null, step: (e: Element) => Element | null): HTMLElement | null => {
       for (let e = el && step(el); e; e = step(e)) {
         const x = e.matches('.ruby-chip') ? e.querySelector<HTMLElement>('.ruby-chip-x') : null;
-        if (x) return x;
+        if (x) {
+          return x;
+        }
       }
       return null;
     };

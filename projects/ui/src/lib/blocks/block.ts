@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, Directive, inject, input, ViewEncapsulation } from '@angular/core';
+
 import { RubyInView, RubyStagger } from '../effects/in-view';
 
 /**

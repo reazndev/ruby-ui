@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAvatar, RubyChip, RubyChipVariant, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyAvatar, RubyChip, type RubyChipVariant, type RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyLayout } from '@reazndev/ruby-ui/effects';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { OWNER, REVIEWER } from '../demo-people';
-import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { OWNER, REVIEWER } from '@showcase/pages/demo-people';
+import { DISP_IMPORTS, DISP_STYLES } from '@showcase/pages/disp-shared/disp';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
-const TAGS: { label: string; tone: RubyTone }[] = [
+const TAGS: Array<{ label: string; tone: RubyTone }> = [
   { label: 'Design', tone: 'accent' },
   { label: 'Motion', tone: 'info' },
   { label: 'Bug', tone: 'danger' },
@@ -87,7 +87,7 @@ const TAGS: { label: string; tone: RubyTone }[] = [
 export class DispChipPage {
   protected readonly reviewer = REVIEWER;
   protected readonly owner = OWNER;
-  protected readonly versions: { name: string; label: string; variant: RubyChipVariant }[] = [
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyChipVariant }> = [
     { name: 'sunken', label: 'Sunken pill · default', variant: 'sunken' },
     { name: 'tint', label: 'Tone tint', variant: 'tint' },
   ];

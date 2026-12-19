@@ -1,4 +1,4 @@
-import { RUBY_ICON_POINTS, RubyIconData, RubyIconDrawing } from '@reazndev/ruby-ui/icons';
+import { RUBY_ICON_POINTS, type RubyIconData, type RubyIconDrawing } from '@reazndev/ruby-ui/icons';
 
 let all: Promise<RubyIconData[]> | undefined;
 
@@ -11,7 +11,7 @@ export function loadIcons(): Promise<RubyIconData[]> {
 }
 
 /** The export name of an icon: `rubyChevronDown` for `chevron-down`. */
-export const exportName = (name: string) =>
+export const exportName = (name: string): string =>
   'ruby' + name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
 
 // The packed format (projects/ui/src/lib/icons/format.ts): two characters per coordinate.
@@ -33,7 +33,7 @@ export function drawingPaths(drawing: RubyIconDrawing): string[] {
     out = Array.from({ length: data.length / PER_STROKE }, (_, s) => {
       const base = s * PER_STROKE;
       let d = `M${r(at(base))} ${r(at(base + 2))}C`;
-      for (let i = 4; i < PER_STROKE; i += 4) d += `${r(at(base + i))} ${r(at(base + i + 2))} `;
+      for (let i = 4; i < PER_STROKE; i += 4) {d += `${r(at(base + i))} ${r(at(base + i + 2))} `;}
       return d.trimEnd();
     });
     paths.set(drawing, out);

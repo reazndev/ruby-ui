@@ -1,4 +1,4 @@
-export * from './hotkeys';
+export * from '../overlays/hotkeys';
 export * from './command-menu/commands';
 export * from './command-menu/command-menu';
 export * from './settings/settings';

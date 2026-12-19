@@ -197,7 +197,7 @@ const TASKS: Task[] = [
 export class Example {
   protected readonly a = signal(TASKS.slice(0, 4));
   protected readonly b = signal(TASKS.slice(0, 4));
-  protected readonly title = (t: Task) => t.title;
+  protected readonly title = (t: Task): string => t.title;
 }
 ```
 

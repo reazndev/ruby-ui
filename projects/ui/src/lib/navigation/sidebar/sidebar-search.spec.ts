@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+
 import { RubySidebarImports } from './sidebar';
 import { sidebarSearch } from './sidebar-search';
+import { fixtureHost } from '../../../fixture-host';
 
 @Component({
   imports: [RubySidebarImports],
@@ -47,7 +49,7 @@ describe('Sidebar search', () => {
   it('reveals matches in closed sections and restores the saved open state when cleared', () => {
     const fixture = TestBed.createComponent(SidebarHost);
     const host = fixture.componentInstance;
-    const root: HTMLElement = fixture.nativeElement;
+    const root: HTMLElement = fixtureHost(fixture);
     const search = (query: string) => {
       host.query.set(query);
       fixture.detectChanges();

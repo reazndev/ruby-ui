@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyStepTrack } from '@reazndev/ruby-ui/navigation';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+
 import { trackSteps } from './step-track-data';
 
 @Component({

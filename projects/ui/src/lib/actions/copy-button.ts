@@ -1,24 +1,25 @@
-import { Clipboard } from '@angular/cdk/clipboard';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { Clipboard } from '@angular/cdk/clipboard';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
-  afterNextRender,
   computed,
+  DestroyRef,
+  type ElementRef,
   inject,
   input,
   output,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RubyShape } from '../foundations/shape/shape';
+
 import { RubyContentSwap } from '../effects';
+import { RubyButtonBody, RubyButtonSurface, type RubyButtonVariant } from './button-surface';
+import { RubyShape } from '../foundations/shape/shape';
 import { rubyCheck, rubyCopy } from '../icons';
-import { RubyButtonBody, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 import { injectRubyLabels } from '../services/labels';
 
 /** How long the check stays before the icon morphs back. Feedback time, not motion: not scaled. */
@@ -89,14 +90,14 @@ export class RubyCopyButton extends RubyButtonSurface {
 
   constructor() {
     super();
-    afterNextRender(() => this.hasText.set(!!this.text().nativeElement.textContent?.trim()));
+    afterNextRender(() => this.hasText.set(Boolean(this.text().nativeElement.textContent.trim())));
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 
   copy(): void {
-    if (!this.clipboard.copy(this.value())) return;
+    if (!this.clipboard.copy(this.value())) {return;}
     this.set(true);
-    this.announcer.announce(this.announce(), 'polite');
+    this.announcer.announce(this.announce(), 'polite').catch((error: unknown) => reportError(error));
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.set(false), COPIED_MS);
   }

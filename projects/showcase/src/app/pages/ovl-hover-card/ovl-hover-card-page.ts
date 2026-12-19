@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyIcon, rubyCalendar, rubyExternalLink } from '@reazndev/ruby-ui/icons';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { rubyCalendar, rubyExternalLink, RubyIcon } from '@reazndev/ruby-ui/icons';
 import { RubyHoverCard, RubyHoverCardTrigger } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { REVIEWER } from '../demo-people';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { OVL_STYLES } from '../ovl-shared/ovl-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { REVIEWER } from '@showcase/pages/demo-people';
+import { OVL_STYLES } from '@showcase/pages/ovl-shared/ovl-shared';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-ovl-hover-card-page',

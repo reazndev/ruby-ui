@@ -52,36 +52,43 @@ function alternatives(term: string): readonly string[] {
   return concepts.find((group) => group.includes(term)) ?? [term];
 }
 
+function fuzzyScore(title: string, q: string): number {
+  // Allow omissions and transposed letters, but avoid scattered one-letter matches.
+  if (q.length < 4) {return 0;}
+  const score = commandScore(title, q);
+  return score >= 0.09 ? score : 0;
+}
+
 /**
  * Build one scorer per query for a sidebar or a list that shares its search.
  * A score of zero hides the item. Higher scores come first, with exact labels ahead of related terms.
  */
 export function sidebarSearch(query: string) {
   const q = normalize(query);
+  if (q === '') {
+    const score = query.trim() === '' ? 1 : 0;
+    return (_label: string, _keywords?: readonly string[], _sections?: readonly string[]): number => score;
+  }
   const terms = q.split(' ').filter((term) => !/^(a|an|the|how|can|do|i|my|to|for|with|show|me)$/.test(term));
   const phrases = alternatives(terms.join(' '));
   const words = terms.map(alternatives);
 
   return (label: string, keywords: readonly string[] = [], sections: readonly string[] = []): number => {
-    if (!q) return query.trim() ? 0 : 1;
     const title = normalize(label);
-    if (title === q) return 8;
-    if (title.startsWith(q)) return 7;
-    if (title.includes(q)) return 6;
+    if (title === q) {return 8;}
+    if (title.startsWith(q)) {return 7;}
+    if (title.includes(q)) {return 6;}
     const aliases = keywords.map(normalize);
-    if (aliases.some((alias) => alias.includes(q))) return 5;
+    if (aliases.some((alias) => alias.includes(q))) {return 5;}
 
     // Match concepts at word boundaries so "mail" never expands "mailing list".
     const text = ' ' + [title, ...aliases].join(' ') + ' ';
     const contains = (term: string) => text.includes(' ' + term + ' ');
-    if (terms.length && phrases.some(contains)) return 4;
+    if (terms.length > 0 && phrases.some(contains)) {return 4;}
     const groups = sections.map(normalize);
-    if (groups.some((group) => group.includes(q))) return 3;
-    if (words.length > 1 && words.every((group) => group.some((term) => contains(term) || groups.includes(term)))) return 2;
+    if (groups.some((group) => group.includes(q))) {return 3;}
+    if (words.length > 1 && words.every((group) => group.some((term) => contains(term) || groups.includes(term)))) {return 2;}
 
-    // Allow omissions and transposed letters, but avoid scattered one-letter matches.
-    if (q.length < 4) return 0;
-    const score = commandScore(title, q);
-    return score >= 0.09 ? score : 0;
+    return fuzzyScore(title, q);
   };
 }

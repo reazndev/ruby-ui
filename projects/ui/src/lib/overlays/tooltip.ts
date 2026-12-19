@@ -1,28 +1,29 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   effect,
+  type ElementRef,
   inject,
   input,
   output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
-  NgpTooltip,
-  NgpTooltipTrigger,
   injectTooltipContext,
   injectTooltipTriggerState,
+  NgpTooltip,
+  NgpTooltipTrigger,
   provideTooltipConfig,
 } from 'ng-primitives/tooltip';
-import { RubyShape } from '../foundations/shape';
+
 import { floatConfig, floatMotion, watchFloatOpen } from './float';
 import { RubyFloatGlide } from './float-glide';
 import { RubyKbd } from './kbd';
+import { RubyShape } from '../foundations/shape/shape';
 
 export interface RubyTooltipContent {
   readonly label: string;
@@ -94,14 +95,14 @@ export class RubyTooltipTrigger {
     const state = this.state;
     state().setTooltip(RubyTooltip);
     effect(() => {
-      const disabled = this.disabled() || (!this.label()?.trim() && !this.description()?.trim());
+      const disabled = this.disabled() || (this.label().trim() === '' && this.description().trim() === '');
       state().setDisabled(disabled);
-      if (disabled) state().hide(true);
+      if (disabled) {
+        state().hide(true);
+      }
     });
     watchFloatOpen(() => state().open(), this.openChange);
-    effect(() =>
-      state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }),
-    );
+    effect(() => state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }));
     inject(DestroyRef).onDestroy(() => clearTimeout(this.lift));
   }
 
@@ -116,21 +117,30 @@ export class RubyTooltipTrigger {
   // Touch has no hover: a long press shows the tooltip (after the usual delay) and it stays a moment
   // after the finger lifts; a tap or a scroll shows nothing.
   protected press(e: PointerEvent): void {
-    if (e.pointerType !== 'touch') return;
+    if (e.pointerType !== 'touch') {
+      return;
+    }
     clearTimeout(this.lift);
     this.state().show();
   }
 
   protected release(e: PointerEvent): void {
-    if (e.pointerType !== 'touch') return;
+    if (e.pointerType !== 'touch') {
+      return;
+    }
     this.touchEnd = e.timeStamp;
-    if (e.type === 'pointerup' && this.state().open()) this.lift = setTimeout(() => this.state().hide(), TOUCH_LINGER);
-    else this.state().hide(true);
+    if (e.type === 'pointerup' && this.state().open()) {
+      this.lift = setTimeout(() => this.state().hide(), TOUCH_LINGER);
+    } else {
+      this.state().hide(true);
+    }
   }
 
   /** The mouseenter a phone sends after a tap would open the tooltip on hover's delay; cancel it. */
   protected enter(e: MouseEvent): void {
-    if (e.timeStamp - this.touchEnd < 1000 && !this.state().open()) this.state().hide(true);
+    if (e.timeStamp - this.touchEnd < 1000 && !this.state().open()) {
+      this.state().hide(true);
+    }
   }
 }
 

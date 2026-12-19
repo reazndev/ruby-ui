@@ -6,7 +6,7 @@ selectors: []
 showcase:
 summary: Prefetches a route's code when its link is visible and its code and data on hover, focus or press, so clicks render at once; the Angular take on Next.js instant navigation
 layer: none (no visuals)
-related: [auto-skeleton, nav-menu, sidebar, link]
+related: [auto-skeleton, navigation-menu, sidebar, link]
 ---
 
 # Instant navigation

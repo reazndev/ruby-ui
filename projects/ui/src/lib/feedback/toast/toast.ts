@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
-import { NgpToast, NgpToastManager, injectToastContextSignal } from 'ng-primitives/toast';
+import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { injectToastContextSignal, NgpToast, NgpToastManager } from 'ng-primitives/toast';
+
+import { RubyToastCard } from './toast-card';
+import type { RubyToastData } from './toaster';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
-import type { RubyToastData } from './toaster';
-import { RubyToastCard } from './toast-card';
+import { relatedNode } from '../../foundations/targets';
 
 export interface RubyToastContext {
   data: RubyToastData;
@@ -40,19 +42,19 @@ export class RubyToast {
   protected readonly context = injectToastContextSignal<RubyToastContext>();
   private readonly manager = inject(NgpToastManager);
   private readonly motion = inject(RubyMotion);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** Whether the stack is spread out, read from NgpToast's public `data-expanded` attribute. */
   protected readonly expanded = signal(false);
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.context().dismissed());
-    if (!this.host.ownerDocument.defaultView?.MutationObserver) return;
+    if (!this.host.ownerDocument.defaultView?.MutationObserver) {return;}
     afterNextRender(() => motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1.6, 'y'));
     const spread = new MutationObserver(() => this.expanded.set(this.host.getAttribute('data-expanded') === 'true'));
     spread.observe(this.host, { attributes: true, attributeFilter: ['data-expanded'] });
     // Blur along the way out: sideways after a sideways swipe, otherwise toward the edge.
     const exits = new MutationObserver(() => {
-      if (!this.host.hasAttribute('data-exit')) return;
+      if (!this.host.hasAttribute('data-exit')) {return;}
       exits.disconnect();
       const dir = this.host.getAttribute('data-swipe-direction');
       motionBlur(this.host, this.motion.ms(RUBY_DURATION.move), 1.6, dir === 'left' || dir === 'right' ? 'x' : 'y');
@@ -63,11 +65,11 @@ export class RubyToast {
     // send its container the same events.
     const container = () => this.host.closest('[data-ngp-toast-container]');
     const onFocusIn = () => {
-      if (!this.expanded()) container()?.dispatchEvent(new MouseEvent('mouseenter'));
+      if (!this.expanded()) {container()?.dispatchEvent(new MouseEvent('mouseenter'));}
     };
     const onFocusOut = (event: FocusEvent) => {
       const stack = container();
-      if (stack && !stack.contains(event.relatedTarget as Node | null) && !stack.matches(':hover')) {
+      if (stack && !stack.contains(relatedNode(event.relatedTarget)) && !stack.matches(':hover')) {
         stack.dispatchEvent(new MouseEvent('mouseleave'));
       }
     };
@@ -87,6 +89,6 @@ export class RubyToast {
   }
 
   protected dismiss(): void {
-    this.manager.dismiss(this.toast);
+    this.manager.dismiss(this.toast).catch((error: unknown) => reportError(error));
   }
 }

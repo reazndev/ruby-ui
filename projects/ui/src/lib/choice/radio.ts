@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { NgpOrientation } from 'ng-primitives/common';
-import { NgpRadioItem, injectRadioItemState, ngpRadioGroup, provideRadioGroupState } from 'ng-primitives/radio';
+import { type NgpOrientation } from 'ng-primitives/common';
+import { injectRadioItemState, ngpRadioGroup, NgpRadioItem, provideRadioGroupState } from 'ng-primitives/radio';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
-import { RubyLayer } from '../foundations/shape/layer';
-import { RubyControlShape } from '../foundations/shape/control-shape';
-import { RubyFormControl, provideValueAccessor } from './form-control';
-import { nameFromWrappingLabel } from './wrapping-label';
+
+import { provideValueAccessor, RubyFormControl } from './form-control';
 import { nearestHover } from './group';
+import { nameFromWrappingLabel } from './wrapping-label';
+import { RubyControlShape } from '../foundations/shape/control-shape';
+import { RubyLayer } from '../foundations/shape/layer';
 
 /**
  * A set of radios with roving focus. A picked radio's well turns ruby and a white dot springs
@@ -59,7 +60,9 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
       ? { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' }
       : { ArrowDown: 'ArrowRight', ArrowUp: 'ArrowLeft' };
     const key = map[event.key];
-    if (!key || !event.isTrusted) return;
+    if (key === '' || !event.isTrusted) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     event.target?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));

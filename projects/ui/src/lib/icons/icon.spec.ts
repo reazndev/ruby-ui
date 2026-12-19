@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
-import { RubyMotion } from '../foundations/motion/motion';
-import { decodeStrokes } from './format';
+
+import { decodeStrokes, type RubyIconData } from './format';
 import { RubyIcon } from './icon';
 import { rubyCheck, rubyEyeOff } from './icons';
-import { RubyIconData } from './format';
+import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -31,10 +32,10 @@ describe('RubyIcon', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
-    const paths = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('ruby-icon path')];
+    const paths = () => [...fixtureHost(fixture).querySelectorAll('ruby-icon path')];
 
     expect(paths()).toHaveLength(strokes(rubyCheck));
-    expect(paths().every((p) => p.getAttribute('d') && p.getAttribute('pathLength') === '1')).toBe(true);
+    expect(paths().every((p) => Boolean(p.getAttribute('d')) && p.getAttribute('pathLength') === '1')).toBe(true);
 
     fixture.componentInstance.icon.set(rubyEyeOff);
     fixture.detectChanges();

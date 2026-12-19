@@ -4,11 +4,11 @@ import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { provideRubyOverlays } from '@reazndev/ruby-ui/overlays';
 import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
-import { BrowseCard } from '../../browse/browse-card';
-import { BrowseHero } from '../../browse/browse-hero';
-import { BrowseState } from '../../browse/browse-state';
-import { PREVIEWS } from '../../browse/previews';
-import { COLLECTIONS } from '../catalog';
+import { BrowseCard } from '@showcase/browse/browse-card';
+import { BrowseHero } from '@showcase/browse/browse-hero';
+import { BrowseState } from '@showcase/browse/browse-state';
+import { PREVIEWS } from '@showcase/browse/previews';
+import { COLLECTIONS } from '@showcase/pages/catalog';
 
 @Component({
   selector: 'sc-home-page',

@@ -2,21 +2,21 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyIconButton, RubySplitButton } from '@reazndev/ruby-ui/actions';
 import { RubyInView } from '@reazndev/ruby-ui/effects';
-import { RubyToastCard, RubyToastStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyToastCard, type RubyToastStatus } from '@reazndev/ruby-ui/feedback';
 import {
-  RubyIcon,
   rubyBold,
   rubyChevronDown,
   rubyCopy,
   rubyFolder,
+  RubyIcon,
   rubyItalic,
   rubyLink,
   rubyPencil,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import { RubyMenu, RubyMenuItem, RubyMenuTrigger, RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
-import { GUEST } from '../../pages/demo-people';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+import { GUEST } from '@showcase/pages/demo-people';
 
 /** The Actions menu grows out of its button, then closes. */
 @Component({
@@ -83,7 +83,7 @@ export class TooltipPreview {
   styles: ':host { width: min(100%, 300px); }',
 })
 export class ToastPreview {
-  private readonly toasts: { status: RubyToastStatus; heading: string }[] = [
+  private readonly toasts: Array<{ status: RubyToastStatus; heading: string }> = [
     { status: 'success', heading: 'Deployed to production' },
     { status: 'danger', heading: 'Build failed with 2 errors' },
     { status: 'neutral', heading: `Invite sent to ${GUEST.email}` },

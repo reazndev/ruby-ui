@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBlockLayout, RubySiteFooter } from '@reazndev/ruby-ui/blocks';
+import { type RubyBlockLayout, RubySiteFooter } from '@reazndev/ruby-ui/blocks';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { FOOTER } from '../blk-shared/blk-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { FOOTER } from '@showcase/pages/blk-shared/blk-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-blk-footer-page',

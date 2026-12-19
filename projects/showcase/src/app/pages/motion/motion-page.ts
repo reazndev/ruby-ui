@@ -22,7 +22,7 @@ import {
 } from '@reazndev/ruby-ui/icons';
 import { RubyCard, RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { RubyPopover, RubyPopoverTrigger } from '@reazndev/ruby-ui/overlays';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 const STEPS = ['Origin', 'Direction', 'Blur', 'Easing', 'Speed'] as const;
 const CURVES = [
   { name: 'ease-out', token: '--ease-out', use: 'Enter' },
@@ -361,7 +361,7 @@ export class MotionPage {
   protected readonly stackOpen = signal(false);
 
   protected setSpeed(value: string | null): void {
-    if (value != null) this.motion.setSpeed(+value);
+    if (value != null) {this.motion.setSpeed(+value);}
   }
 
   protected step(dir: number): void {

@@ -2,7 +2,7 @@
 const path = require('path');
 const { chromium } = require(path.join(__dirname, '../node_modules/playwright-core'));
 
-/** Playwright finds the browser build that matches its version (`npx playwright-core install chromium`). CHROME overrides it with a path to any Chrome or Chromium binary. */
+/** Playwright finds the browser build that matches its version (`bun run playwright-core install chromium`). CHROME overrides it with a path to any Chrome or Chromium binary. */
 function launch() {
   return chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 }
@@ -13,8 +13,10 @@ async function newPage(browser, { mode = 'light', width = 1280, height = 900, sp
   await page.addInitScript((value) => {
     try {
       localStorage.clear();
-      if (value !== '') localStorage.setItem('ru-speed', value);
-    } catch {}
+      if (value !== '') {localStorage.setItem('ru-speed', value);}
+    } catch (error) {
+      console.debug('Storage unavailable for screenshot preferences', error);
+    }
   }, String(speed));
   return page;
 }

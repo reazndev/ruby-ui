@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyChip } from '@reazndev/ruby-ui/display';
-import { RubyCard, RubyCluster, RubyGrid, RubySpace, RubyStack } from '@reazndev/ruby-ui/layout';
+import { RubyCard, RubyCluster, RubyGrid, type RubySpace, RubyStack } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 type StackAlign = 'stretch' | 'start' | 'center' | 'end';
 
@@ -110,7 +110,7 @@ export class LayStackPage {
   ];
   protected readonly gap = signal<RubySpace>(4);
   protected readonly align = signal<StackAlign>('stretch');
-  protected readonly gapOptions = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((value) => ({ value: value as RubySpace, label: String(value) }));
+  protected readonly gapOptions = ([0, 1, 2, 3, 4, 5, 6, 7, 8] as const).map((value) => ({ value, label: String(value) }));
   protected readonly alignOptions = pickOptions<StackAlign>(['stretch', 'start', 'center', 'end']);
   protected readonly tags = ['Design', 'Motion', 'Shape', 'Tokens', 'Angular', 'Layers', 'G2'];
 }

@@ -130,10 +130,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { RubyCommandMenuImports, injectHotkey, RubyCommand } from '@reazndev/ruby-ui/patterns';
+import { RubyCommandMenuImports, injectHotkey, type RubyCommand } from '@reazndev/ruby-ui/patterns';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
-import { RubyMotion, RubyTheme, RUBY_SPEEDS, RubyThemeMode } from '@reazndev/ruby-ui';
+import { RubyMotion, RubyTheme, RUBY_SPEEDS, type RubyThemeMode } from '@reazndev/ruby-ui';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import {
   rubySearch,
@@ -200,7 +200,7 @@ function demoCommands(
     actions: linkActions(label),
     run: () => say(label),
   });
-  const themes: [RubyThemeMode, string, typeof rubySun][] = [
+  const themes: Array<[RubyThemeMode, string, typeof rubySun]> = [
     ['light', 'Light', rubySun],
     ['dark', 'Dark', rubyMoon],
   ];

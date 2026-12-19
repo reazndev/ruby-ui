@@ -1,30 +1,32 @@
 import { CdkStep, CdkStepHeader, CdkStepper } from '@angular/cdk/stepper';
 import { NgTemplateOutlet } from '@angular/common';
-import { takeUntil } from 'rxjs';
 import {
-  AfterContentInit,
+  type AfterContentInit,
+  afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   ContentChildren,
   DestroyRef,
   ElementRef,
+  inject,
   Injector,
+  input,
+  output,
   QueryList,
   ViewChildren,
   ViewEncapsulation,
-  afterNextRender,
-  booleanAttribute,
-  inject,
-  input,
-  output,
 } from '@angular/core';
-import { hoverZone } from '../../foundations/interactions/hover-zone';
-import { layoutSize } from '../../foundations/shape/box';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
+import { takeUntil } from 'rxjs';
+
 import { RubyButton } from '../../actions/button';
-import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { layoutSize } from '../../foundations/shape/box';
 import { injectRubyLabels } from '../../services/labels';
 
 /** One step: `<ruby-step label="Details">…content…</ruby-step>`. */
@@ -52,13 +54,18 @@ export class RubyStep extends CdkStep {}
  */
 @Component({
   selector: 'ruby-stepper',
+  // The CDK subscribes to both QueryLists. Steps are projected, but our headers live in the view.
+  queries: {
+    _steps: new ContentChildren(RubyStep, { descendants: true }),
+    _stepHeader: new ViewChildren(CdkStepHeader),
+  },
   imports: [NgTemplateOutlet, CdkStepHeader, RubyButton, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './stepper.scss',
   providers: [{ provide: CdkStepper, useExisting: RubyStepper }],
   template: `
-    <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- roving focus on the tabs inside -->
+    <!-- template-disable-next-line interactive-supports-focus -- roving focus on the tabs inside -->
     <div
       class="ruby-steps-head"
       role="tablist"
@@ -147,21 +154,18 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
     if (current !== index) {
       // The parent can still be checking a two-way binding when CDK refuses this index.
       queueMicrotask(() => {
-        if (this.selectedIndex === current) this.selectedIndexChange.emit(current);
+        if (this.selectedIndex === current) {this.selectedIndexChange.emit(current);}
       });
     }
   }
 
-  // CdkStepper reads these as QueryLists, so they stay decorator queries.
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  @ContentChildren(RubyStep, { descendants: true }) override _steps: QueryList<RubyStep> = undefined!;
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  @ViewChildren(CdkStepHeader) override _stepHeader: QueryList<CdkStepHeader> = undefined!;
+  override _steps: QueryList<RubyStep> = undefined!;
+  override _stepHeader: QueryList<CdkStepHeader> = undefined!;
   override readonly steps: QueryList<RubyStep> = new QueryList<RubyStep>();
 
   private readonly motion = inject(RubyMotion);
   private readonly injector = inject(Injector);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     super();
@@ -177,43 +181,49 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
     return this.selectedIndex === this.steps.length - 1;
   }
 
-  /** Advances or finishes while keeping focus on the button (CdkStepper otherwise moves focus up to the groove). */
-  protected advance(event: Event): void {
-    const btn = event.currentTarget as HTMLElement | null;
+  private buttonFocus(event: Event) {
+    const btn = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
     const hadFocus = this.host.ownerDocument.activeElement === btn;
     const focusVisible = btn?.matches(':focus-visible') ?? false;
+    return { btn, hadFocus, focusVisible };
+  }
+
+  /** Advances or finishes while keeping focus on the button (CdkStepper otherwise moves focus up to the groove). */
+  protected advance(event: Event): void {
+    const { btn, hadFocus, focusVisible } = this.buttonFocus(event);
     const step = this.selected;
-    if (!step) return;
+    if (!step) {return;}
     const before = this.selectedIndex;
     const last = this.onLast();
-    if (last) step._markAsInteracted();
-    else this.next();
-    if (last && (!this.linear || step.optional || step.completed)) this.finish.emit();
+    if (last) {step._markAsInteracted();}
+    else {this.next();}
+    if (last && (!this.linear || step.optional || step.completed)) {this.finish.emit();}
     else if (this.selectedIndex === before) {
-      const control = step.stepControl;
-      if (typeof control === 'function') control().markAsTouched();
-      else control?.markAllAsTouched();
-      this.blocked.emit(before);
-      afterNextRender(() => {
-        const field = this.host.querySelector<HTMLElement>('.ruby-step-panel :is([aria-invalid="true"], .ng-invalid):not(form, fieldset, [formGroupName])');
-        const target = field?.matches('input, select, textarea, button, [tabindex]') ? field :
-          field?.querySelector<HTMLElement>('input, select, textarea, button, [tabindex="0"]');
-        target?.focus();
-      }, { injector: this.injector });
+      this.markBlocked(step.stepControl, before);
       return;
     }
-    if (hadFocus && btn?.isConnected) btn.focus({ preventScroll: true, focusVisible } as FocusOptions);
+    if (hadFocus && btn?.isConnected === true) {btn.focus({ preventScroll: true, focusVisible });}
+  }
+
+  private markBlocked(control: CdkStep['stepControl'] | undefined, before: number): void {
+    if (typeof control === 'function') {control().markAsTouched();}
+    else {control?.markAllAsTouched();}
+    this.blocked.emit(before);
+    afterNextRender(() => {
+      const field = this.host.querySelector<HTMLElement>('.ruby-step-panel :is([aria-invalid="true"], .ng-invalid):not(form, fieldset, [formGroupName])');
+      const target = (field?.matches('input, select, textarea, button, [tabindex]') === true) ? field :
+        field?.querySelector<HTMLElement>('input, select, textarea, button, [tabindex="0"]');
+      target?.focus();
+    }, { injector: this.injector });
   }
 
   /** Steps back, keeping focus on Back (or moving it to Continue when Back leaves on the first step). */
   protected back(event: Event): void {
-    const btn = event.currentTarget as HTMLElement | null;
-    const hadFocus = this.host.ownerDocument.activeElement === btn;
-    const focusVisible = btn?.matches(':focus-visible') ?? false;
+    const { btn, hadFocus, focusVisible } = this.buttonFocus(event);
     this.previous();
-    if (!hadFocus) return;
+    if (!hadFocus) {return;}
     const target = this.selectedIndex === 0 ? this.host.querySelector<HTMLElement>('.ruby-steps-next') : btn;
-    target?.focus({ preventScroll: true, focusVisible } as FocusOptions);
+    target?.focus({ preventScroll: true, focusVisible });
   }
 
   override ngAfterContentInit(): void {
@@ -222,18 +232,18 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
     this.selectionChange.pipe(takeUntil(this._destroyed)).subscribe(({ selectedIndex, previouslySelectedIndex }) => {
       const body = this.host.querySelector<HTMLElement>('.ruby-steps-body');
       const old = body?.querySelector<HTMLElement>('.ruby-step-panel:not(.ruby-swap-ghost)');
-      if (!body || !old || this.motion.instant()) return;
+      if (!body || !old || this.motion.instant()) {return;}
       const [, height] = layoutSize(body);
       const snap = snapshotSwap(body, old);
       afterNextRender(
         {
           write: () => {
             const next = body.querySelector<HTMLElement>('.ruby-step-panel:not(.ruby-swap-ghost)');
-            if (!next) return;
+            if (!next) {return;}
             const duration = this.motion.ms(RUBY_DURATION.move);
             playSwap(body, next, snap, { dir: Math.sign(selectedIndex - previouslySelectedIndex), axis: 'x', distance: '28px', duration, easing: RUBY_EASE.io });
             const [, to] = layoutSize(body);
-            if (Math.abs(to - height) > 0.5) body.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });
+            if (Math.abs(to - height) > 0.5) {body.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });}
           },
         },
         { injector: this.injector },

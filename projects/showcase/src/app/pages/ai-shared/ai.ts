@@ -1,7 +1,7 @@
 import { DestroyRef, inject } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyIcon } from '@reazndev/ruby-ui/icons';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 /** Imports shared by the AI pages. */
 export const AI_IMPORTS = [SC_KIT, RubyIcon, RubyButton, RubyIconButton] as const;
@@ -52,11 +52,12 @@ export function fakeStream(text: string, onText: (soFar: string) => void, pace =
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {finish(); return;}
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;}
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -75,9 +76,9 @@ export function streamsOfPage(): (s: FakeStream) => FakeStream {
   inject(DestroyRef).onDestroy(() => live.forEach((s) => s.stop()));
   return (s) => {
     live.add(s);
-    s.done.then(() => live.delete(s));
+    s.done.then(() => live.delete(s)).catch(reportError);
     return s;
   };
 }
 
-export const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+export const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));

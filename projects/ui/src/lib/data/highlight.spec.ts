@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+
+import { highlightLines, type RubyToken } from './highlight';
 import { parseAnswer } from '../ai/markdown';
-import { highlightLines, RubyCodeLang, RubyToken } from './highlight';
 
 const token = (text: string, kind: RubyToken['kind'] = '') => ({ text, kind });
 
@@ -48,7 +49,8 @@ describe('highlightLines', () => {
 
 it.each(['constructor', '__proto__', 'unknown'])('renders %s as plain text', (lang) => {
   expect(parseAnswer(['```' + lang, '42', '```'].join('\n'))[0]).toMatchObject({ kind: 'code', lang: 'text' });
-  expect(highlightLines('42', lang as RubyCodeLang)).toEqual([[{ text: '42', kind: '' }]]);
+  // @ts-expect-error -- Untrusted language names can arrive from JavaScript clients.
+  expect(highlightLines('42', lang)).toEqual([[{ text: '42', kind: '' }]]);
 });
 
 it.each(['ts', 'scss', 'html', 'bash'] as const)('keeps oversized %s input intact without parsing it', (lang) => {

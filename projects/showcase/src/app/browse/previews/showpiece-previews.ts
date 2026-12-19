@@ -10,7 +10,7 @@ import {
   rubyShare,
 } from '@reazndev/ruby-ui/icons';
 import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
 
 /** The Share button grows into its popover and folds back. */
 @Component({

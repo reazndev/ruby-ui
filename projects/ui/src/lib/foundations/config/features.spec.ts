@@ -1,29 +1,31 @@
 import { ViewportScroller } from '@angular/common';
-import { EnvironmentProviders, Provider, ProviderToken, ValueProvider } from '@angular/core';
+import { type EnvironmentProviders, type Provider, type ProviderToken } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PreloadingStrategy, RouteReuseStrategy, RouterPreloader, provideRouter } from '@angular/router';
-import { NgpToastConfig, provideToastConfig } from 'ng-primitives/toast';
+import { PreloadingStrategy, provideRouter, RouteReuseStrategy, RouterPreloader } from '@angular/router';
+import { type NgpToastConfig, provideToastConfig } from 'ng-primitives/toast';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { RUBY_TOASTER_DEFAULTS, provideRubyToaster, withRubyToaster } from '../../feedback/toast/toaster';
+
+import { provideRuby } from './config';
+import { configToken } from './provider';
+import { provideRubyKeepAlive, RubyRouteReuse, withRubyKeepAlive } from '../../effects/keep-alive';
+import { provideRubyToaster, RUBY_TOASTER_DEFAULTS, withRubyToaster } from '../../feedback/toast/toaster';
 import {
+  provideRubyInstantNav,
   RubyInstantNavLinks,
   RubyInstantNavPreloading,
-  provideRubyInstantNav,
   withRubyInstantNav,
 } from '../../navigation/instant-nav/instant-nav';
-import { RubyRouteReuse, provideRubyKeepAlive, withRubyKeepAlive } from '../../navigation/instant-nav/keep-alive';
 import { RubyNavCache } from '../../navigation/instant-nav/nav-cache';
 import { provideRubyPanelScrolling, withRubyPanelScrolling } from '../../services/scroll-root';
-import { provideRuby } from './config';
 
 /** ng-primitives exports only the provider function; its first provider names the token. */
-const TOAST_CONFIG = (provideToastConfig({})[0] as ValueProvider).provide as ProviderToken<NgpToastConfig>;
+const TOAST_CONFIG = configToken<NgpToastConfig>(provideToastConfig({}));
 
 /** The settings are private; the specs read them to compare the two setups and pin the defaults. */
-const field = <T>(token: ProviderToken<T>, name: string): unknown => (TestBed.inject(token) as unknown as Record<string, unknown>)[name];
+const field = <T extends object>(token: ProviderToken<T>, name: string): unknown => Reflect.get(TestBed.inject(token), name);
 
 /** Everything the four features set up, read back from the root injector; a missing feature reads as null. */
-function setup(...providers: (Provider | EnvironmentProviders)[]) {
+function setup(...providers: Array<Provider | EnvironmentProviders>) {
   TestBed.configureTestingModule({ providers: [provideRouter([]), ...providers] });
   const toast = TestBed.inject(TOAST_CONFIG, null);
   return {

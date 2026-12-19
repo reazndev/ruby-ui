@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyBanner, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyBanner, RubyStatus } from '@reazndev/ruby-ui/feedback';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-fb-banner-page',
@@ -74,7 +74,7 @@ export class FbBannerPage {
   protected readonly status = signal<RubyStatus>('warning');
   protected readonly dismissible = signal(true);
   protected readonly statusOptions = pickOptions<RubyStatus>(['info', 'success', 'warning', 'danger', 'neutral']);
-  protected readonly statuses: { status: RubyStatus; text: string }[] = [
+  protected readonly statuses: Array<{ status: RubyStatus; text: string }> = [
     { status: 'info', text: 'Maintenance on Sunday, 02:00 to 03:00 UTC.' },
     { status: 'success', text: 'Your domain is verified.' },
     { status: 'warning', text: 'You have used 90% of your build minutes.' },

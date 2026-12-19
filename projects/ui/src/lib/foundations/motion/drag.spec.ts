@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { easeOut } from './easing';
+
 import { dragVelocity, rubberBand, tween } from './drag';
+import { easeOut } from './easing';
 
 describe('Drag helpers', () => {
   it('damps a drag past the end and never passes the limit', () => {

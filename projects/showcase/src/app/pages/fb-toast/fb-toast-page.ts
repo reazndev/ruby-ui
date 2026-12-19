@@ -3,15 +3,15 @@ import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubyToastCard,
-  RubyToastData,
-  RubyToastPlacement,
-  RubyToastStatus,
+  type RubyToastData,
   RubyToaster,
+  type RubyToastPlacement,
+  type RubyToastStatus,
 } from '@reazndev/ruby-ui/feedback';
 import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SC_KIT } from '../../kit/kit';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const SAMPLES: Record<RubyToastStatus, RubyToastData> = {
   success: { title: 'Link copied', status: 'success' },
@@ -22,7 +22,7 @@ const SAMPLES: Record<RubyToastStatus, RubyToastData> = {
   neutral: { title: 'Block deleted', status: 'neutral' },
 };
 
-const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
+const PLACEMENTS: Array<RubyPickOption<RubyToastPlacement>> = [
   { value: 'bottom-end', label: 'Bottom end' },
   { value: 'bottom-center', label: 'Bottom center' },
   { value: 'bottom-start', label: 'Bottom start' },
@@ -167,23 +167,23 @@ export class FbToastPage {
       ...SAMPLES[pick],
       placement,
       duration,
-      action: withAction ? { label: pick === 'danger' ? 'Retry' : 'Undo', run: () => {} } : undefined,
+      action: withAction ? { label: pick === 'danger' ? 'Retry' : 'Undo', run: () => { /* The example has no external action. */ } } : undefined,
     });
   }
 
   protected promise(): void {
     const ok = this.wins++ % 3 !== 2;
-    const task = new Promise<number>((resolve, reject) => setTimeout(() => (ok ? resolve(3) : reject()), 2200));
+    const task = new Promise<number>((resolve, reject) => setTimeout(() => (ok ? resolve(3) : reject(new Error('Demo publish failed'))), 2200));
     this.toaster
       .promise(
         task,
         {
           loading: 'Publishing',
-          success: (n) => ({ title: `Published in ${n} s`, action: { label: 'Open', run: () => {} } }),
+          success: (n) => ({ title: `Published in ${n} s`, action: { label: 'Open', run: () => { /* The example has no external action. */ } } }),
           error: { title: 'Publish timed out', action: { label: 'Retry', run: () => this.promise() } },
         },
         { placement: 'bottom-end' },
       )
-      .catch(() => {});
+      .catch(() => { /* The toast already displays the rejection. */ });
   }
 }

@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal } from '@angular/core';
+
+import { RubyPreloader } from './preloader';
+import { RubySlidingNumber } from '../../effects/sliding-number';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION } from '../../foundations/motion/motion';
-import { RubySlidingNumber } from '../../effects/sliding-number';
-import { RubyPreloader } from './preloader';
 
 /**
  * - `corner`: a large count in the bottom corner over a hairline bar; the panel lifts away.
@@ -78,7 +79,7 @@ export class RubyCounterPreloader extends RubyPreloader {
   protected readonly percentFormat = PERCENT;
   protected readonly run = signal(0);
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   override play(): void {
     this.run.update((n) => n + 1);
@@ -86,7 +87,7 @@ export class RubyCounterPreloader extends RubyPreloader {
   }
 
   protected override onExit(duration: number): void {
-    if (!duration || this.variant() === 'ring') return;
+    if (duration === 0 || this.variant() === 'ring') {return;}
     this.host.querySelectorAll<HTMLElement>('.count').forEach((count) => motionBlur(count, duration * 0.6, 1.2, 'y'));
   }
 }

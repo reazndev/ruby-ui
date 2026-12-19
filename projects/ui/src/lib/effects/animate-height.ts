@@ -1,7 +1,12 @@
-import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
+import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
+
+import { resumeAnimation } from './resume-animation';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
 import { layoutSize } from '../foundations/shape/box';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { requireElement } from '../foundations/targets';
 
 /**
  * Held for the whole tween. Only the height moves, so only y clips, and the clip edge sits a focus
@@ -10,7 +15,7 @@ import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
  */
 function heightTween(el: HTMLElement): Keyframe {
   const style = getComputedStyle(el);
-  const ring = (parseFloat(style.getPropertyValue('--focus-width')) || 0) + (parseFloat(style.getPropertyValue('--focus-offset')) || 0);
+  const ring = (nonZeroOr(parseFloat(style.getPropertyValue('--focus-width')), 0)) + (nonZeroOr(parseFloat(style.getPropertyValue('--focus-offset')), 0));
   return { boxSizing: 'border-box', overflowY: 'clip', overflowClipMargin: `${ring}px` };
 }
 
@@ -21,7 +26,7 @@ function heightTween(el: HTMLElement): Keyframe {
 const SIZELESS_ATTRS = new Set(['data-shaped', 'data-still', 'data-empty', 'data-fade-start', 'data-fade-end', 'data-hover', 'data-hot', 'data-press', 'data-focus', 'data-focus-visible', 'tabindex']);
 const isSizelessAttr = (r: MutationRecord) =>
   r.type === 'attributes' &&
-  (SIZELESS_ATTRS.has(r.attributeName!) || (r.target as Element).classList?.contains('ruby-indicator'));
+  (SIZELESS_ATTRS.has(r.attributeName!) || requireElement(r.target, Element).classList.contains('ruby-indicator'));
 
 /** Shape layers are drawn behind their host's content and take no room. */
 const LAYER = '.ruby-shape, .ruby-shape-ring';
@@ -35,7 +40,7 @@ const isLayer = (n: Node) => n instanceof Element && n.matches(LAYER);
 const isUndone = (r: MutationRecord, batch: MutationRecord[]) =>
   r.type === 'attributes' &&
   batch.find((o) => o.target === r.target && o.attributeName === r.attributeName)!.oldValue ===
-    (r.target as Element).getAttribute(r.attributeName!);
+    (requireElement(r.target, Element)).getAttribute(r.attributeName!);
 
 /** A removed child, cloned so it can fade out where it was while the space closes. */
 const GHOST = 'ruby-leave-ghost';
@@ -60,13 +65,13 @@ interface Box {
  */
 @Directive({ selector: '[rubyAnimateHeight]' })
 export class RubyAnimateHeight {
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private height = 0;
   private width = 0;
   private anim?: Animation;
   /** The last layout box of each direct child, for the ghost of a child that gets removed. */
-  private boxes = new WeakMap<Element, Box>();
+  private readonly boxes = new WeakMap<Element, Box>();
   /** Until the shared observer's first delivery has taken the resting size. */
   private booted = false;
   /** The first resize batch of the children, which only reports the sizes they were born with. */
@@ -124,9 +129,9 @@ export class RubyAnimateHeight {
     let tween: (() => void) | void = undefined;
     // Retargeting cancels the running animation to measure the natural height. Doing
     // that during resize delivery changes ancestors the browser has already measured.
-    if (this.running()) rubySizes.schedule(this.retarget);
-    else if (this.initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length)) this.follow();
-    else tween = this.update();
+    if (this.running()) {rubySizes.schedule(this.retarget);}
+    else if (this.initial || entries.some((e) => e.target.getAnimations({ subtree: true }).length > 0)) {this.follow();}
+    else {tween = this.update();}
     this.initial = false;
     this.record();
     return tween;
@@ -135,15 +140,15 @@ export class RubyAnimateHeight {
   private readonly retarget: RubyMeasure = () => this.update();
 
   private mutated(records: MutationRecord[]): void {
-    if (!this.booted) return;
+    if (!this.booted) {return;}
     // An attribute deeper down can only change the height by resizing a direct child, which the
     // shared observer reports; measuring for each one would lay out a page mid-build (a sidebar
     // link turning current during a navigation).
-    const deep = (r: MutationRecord) => r.type === 'attributes' && r.target !== this.host && !this.watched.has(r.target as Element);
-    if (records.every((r) => deep(r) || isSizelessAttr(r) || isUndone(r, records) || onlyGhostsOrLayers(r))) return;
+    const deep = (r: MutationRecord) => r.type === 'attributes' && r.target !== this.host && !this.watched.has(requireElement(r.target, Element));
+    if (records.every((r) => deep(r) || isSizelessAttr(r) || isUndone(r, records) || onlyGhostsOrLayers(r))) {return;}
     const added = records.flatMap((r) => [...r.addedNodes]).filter((n) => !isGhost(n) && !isLayer(n));
     const removed = records.flatMap((r) => [...r.removedNodes]).filter((n) => !isGhost(n) && !isLayer(n));
-    if (removed.length) this.watched.forEach((el) => this.host.contains(el) || this.forget(el));
+    if (removed.length > 0) {this.watched.forEach((el) => this.host.contains(el) || this.forget(el));}
     // Reads first, on the one layout the change needs; the writes below add only things that take
     // no room (ghosts are absolutely placed, entering children only fade and rise).
     this.watch(
@@ -162,8 +167,8 @@ export class RubyAnimateHeight {
 
   private watch(nodes: Iterable<Node>): void {
     for (const n of nodes) {
-      if (!(n instanceof Element) || n.matches(LAYER) || isGhost(n)) continue;
-      if (getComputedStyle(n).display === 'contents') this.watch(n.children);
+      if (!(n instanceof Element) || n.matches(LAYER) || isGhost(n)) {continue;}
+      if (getComputedStyle(n).display === 'contents') {this.watch(n.children);}
       else {
         this.watched.add(n);
         rubySizes.observe(n, this.resized);
@@ -185,20 +190,14 @@ export class RubyAnimateHeight {
     running?.cancel();
     const [width, height] = layoutSize(this.host);
     if (running && Math.abs(height - this.height) < 1) {
-      // Same target: keep the running animation where it was. Restoring the start time resumes it
-      // in this frame; play() would leave it pending and freeze it for one.
-      if (start !== null) running.startTime = start;
-      else {
-        running.play();
-        if (time !== null) running.currentTime = time;
-      }
+      resumeAnimation(running, start, time);
       return;
     }
     const widthChanged = Math.abs(width - this.width) > 0.5;
     this.height = height;
     this.width = width;
     this.anim = undefined;
-    if (Math.abs(current - height) < 1 || widthChanged || this.motion.instant()) return;
+    if (Math.abs(current - height) < 1 || widthChanged || this.motion.instant()) {return;}
 
     const hold = heightTween(this.host);
     const duration = this.motion.ms(RUBY_DURATION.move);
@@ -236,11 +235,11 @@ export class RubyAnimateHeight {
    * is absolutely placed, so it never takes space itself; a positioned host also clips it.
    */
   private fadeOut(nodes: Node[]): void {
-    if (this.motion.instant()) return;
+    if (this.motion.instant()) {return;}
     for (const node of nodes) {
       const box = node instanceof HTMLElement && !isGhost(node) ? this.boxes.get(node) : undefined;
-      if (!box || !box.height) continue;
-      const ghost = (node as HTMLElement).cloneNode(true) as HTMLElement;
+      if (!box || box.height === 0) {continue;}
+      const ghost = requireElement(node.cloneNode(true), HTMLElement);
       ghost.classList.add(GHOST);
       ghost.setAttribute('aria-hidden', 'true');
       ghost.inert = true;
@@ -268,7 +267,7 @@ export class RubyAnimateHeight {
   }
 
   private fadeIn(nodes: Node[]): void {
-    if (this.motion.instant()) return;
+    if (this.motion.instant()) {return;}
     nodes
       .filter((n): n is HTMLElement => n instanceof HTMLElement && n.parentElement === this.host)
       .forEach((el) =>

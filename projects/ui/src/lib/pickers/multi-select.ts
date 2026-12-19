@@ -1,21 +1,23 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   input,
   model,
   output,
+  ViewEncapsulation,
 } from '@angular/core';
 import { uniqueId } from 'ng-primitives/utils';
+
+import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyChipField } from './combo-parts';
+import { optionRows, type RubyPickOption } from './option';
+import { provideValueAccessor } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RubySlidingNumber } from '../effects/sliding-number';
-import { provideValueAccessor } from '../choice/form-control';
-import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyChipField } from './combo-parts';
+import { requireElement } from '../foundations/targets';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
-import { RubyPickOption, optionRows } from './option';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -119,11 +121,10 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
   protected readonly labels = injectRubyLabels();
   readonly id = input(uniqueId('ruby-multi-select'));
   readonly emptyText = input<string | null>(null);
-  protected readonly compareOptions = (a: T | undefined, b: T | undefined) => this.compareWith()(optionValue(a), optionValue(b));
   readonly filter = input(true, { transform: booleanAttribute });
   readonly queryChange = output<string>();
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
-  readonly options = input.required<readonly RubyPickOption<T>[]>();
+  readonly options = input.required<ReadonlyArray<RubyPickOption<T>>>();
   readonly value = model<T[]>([]);
   protected readonly primitiveValue = computed(() => this.value().map(comboValue));
   protected readonly control = this.value;
@@ -140,18 +141,19 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     this.value().map((v) => this.options().find((o) => this.same(o.value, v)) ?? { value: v, label: String(v) }),
   );
   protected readonly rows = computed(() => optionRows(this.options(), this.filter() ? this.query() : '', this.loading()));
+  protected readonly compareOptions = (a: T | undefined, b: T | undefined): boolean => this.compareWith()(optionValue(a), optionValue(b));
 
   protected override same(a: T, b: T): boolean {
     return this.compareWith()(a, b);
   }
 
   protected typed(event: Event): void {
-    this.setQuery((event.target as HTMLInputElement).value, this.queryChange);
+    this.setQuery((requireElement(event.target, HTMLInputElement)).value, this.queryChange);
   }
 
   /** A pick from the list clears what was typed, ready for the next one. */
   protected picked(value: T[]): void {
-    if (this.isDisabled()) return;
+    if (this.isDisabled()) {return;}
     this.commit(value.map(optionValue));
     this.setQuery('', this.queryChange);
   }

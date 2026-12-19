@@ -1,26 +1,28 @@
 import {
-  AnimationCallbackEvent,
+  type AnimationCallbackEvent,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
+  ElementRef,
   inject,
   input,
   model,
   output,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpThreadMessage } from 'ng-primitives/ai';
-import { RubyShape } from '../foundations/shape';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+
+import { RubyThread } from './thread';
 import { RubyIconButton } from '../actions/button';
 import { RubyCopyButton } from '../actions/copy-button';
 import { RubyToggleButton } from '../actions/toggle-button';
 import { RubyToolbar, RubyToolbarItem } from '../actions/toolbar';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
 import { rubyPencil, rubyRefreshCw, rubyThumbsDown, rubyThumbsUp } from '../icons';
 import { RubyBreakpoints } from '../services/breakpoints';
-import { RubyThread } from './thread';
 import { injectRubyLabels } from '../services/labels';
 
 export type RubyMessageFrom = 'user' | 'assistant';
@@ -114,12 +116,12 @@ export class RubyMessage {
   readonly from = input<RubyMessageFrom>('assistant');
   readonly streaming = input(false, { transform: booleanAttribute });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private readonly thread = inject(RubyThread, { optional: true });
 
   protected enter(event: AnimationCallbackEvent): void {
-    if (!this.thread?.rendered || this.motion.instant()) return event.animationComplete();
+    if (this.thread?.rendered !== true || this.motion.instant()) { event.animationComplete();; return;}
     this.host
       .animate(
         [
@@ -248,7 +250,7 @@ export class RubyMessageActions {
 
   /** Selecting one thumb clears the other; unselecting clears the rating. */
   rate(value: 'up' | 'down', on: boolean): void {
-    this.rating.set(on ? value : this.rating() === value ? null : this.rating());
+    if (on) {this.rating.set(value);} else if (this.rating() === value) {this.rating.set(null);}
   }
 }
 

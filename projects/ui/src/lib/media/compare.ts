@@ -1,12 +1,11 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
-  ElementRef,
-  ViewEncapsulation,
-  afterRenderEffect,
   effect,
+  type ElementRef,
   inject,
   input,
   model,
@@ -14,17 +13,20 @@ import {
   untracked,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpSlider, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
+
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubySpring } from '../foundations/motion/spring';
+import { isNonZero } from '../foundations/numeric';
 import { edgeNotchShape } from '../foundations/shape/joins';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyGripVertical } from '../icons/icons';
-import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
+import { RubyShapeClip } from '../layout/shape-clip';
 import { injectRubyLabels } from '../services/labels';
 
 /** The "before" media of `ruby-compare`. */
@@ -142,7 +144,9 @@ export class RubyCompare {
   // The primitive handles the grip. On the photos a touch can still turn into a page scroll.
   protected start(event: PointerEvent): void {
     event.stopPropagation();
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0) {
+      return;
+    }
     this.press = event;
     this.track().nativeElement.setPointerCapture(event.pointerId);
     if (event.pointerType !== 'touch') {
@@ -152,11 +156,15 @@ export class RubyCompare {
   }
 
   protected move(event: PointerEvent): void {
-    if (event.pointerId !== this.press?.pointerId) return;
+    if (event.pointerId !== this.press?.pointerId) {
+      return;
+    }
     if (!this.dragging && event.pointerType === 'touch') {
       const dx = Math.abs(event.clientX - this.press.clientX);
       const dy = Math.abs(event.clientY - this.press.clientY);
-      if (Math.max(dx, dy) < 6) return;
+      if (Math.max(dx, dy) < 6) {
+        return;
+      }
       if (dy > dx) {
         this.press = undefined;
         return;
@@ -167,17 +175,23 @@ export class RubyCompare {
   }
 
   protected finish(event: PointerEvent): void {
-    if (event.pointerId !== this.press?.pointerId) return;
-    if (event.type === 'pointerup') this.place(event);
+    if (event.pointerId !== this.press?.pointerId) {
+      return;
+    }
+    if (event.type === 'pointerup') {
+      this.place(event);
+    }
     this.dragging = false;
     this.press = undefined;
   }
 
   private place(event: PointerEvent): void {
     const rect = this.track().nativeElement.getBoundingClientRect();
-    if (!rect.width) return;
+    if (!isNonZero(rect.width)) {
+      return;
+    }
     this.grip().nativeElement.focus({ preventScroll: true });
-    this.value.set(Math.max(0, Math.min(100, Math.round(100 * (event.clientX - rect.left) / rect.width))));
+    this.value.set(Math.max(0, Math.min(100, Math.round((100 * (event.clientX - rect.left)) / rect.width))));
   }
 
   /** Springs the drawn split to `to` (or jumps there), keeping its speed when retargeted mid-glide. */
@@ -187,7 +201,9 @@ export class RubyCompare {
     this.spring.to(to, jump || this.dragging ? 0 : this.motion.ms(RUBY_DURATION.move), now);
     const step = (t: number) => {
       this.shown.set(this.spring.at(t));
-      if (!this.spring.settled(t)) this.frame = requestAnimationFrame(step);
+      if (!this.spring.settled(t)) {
+        this.frame = requestAnimationFrame(step);
+      }
     };
     step(now);
   }

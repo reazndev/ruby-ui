@@ -1,13 +1,13 @@
 import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
   computed,
   effect,
+  ElementRef,
   inject,
+  Injector,
   signal,
   viewChild,
 } from '@angular/core';
@@ -15,16 +15,12 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import {
   RUBY_SPEEDS,
   RubyInteractive,
-  RubyShape,
   RubyMotion,
+  RubyShape,
 } from '@reazndev/ruby-ui';
 import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
+import { RubyKbd, RubySearchImports } from '@reazndev/ruby-ui/fields';
 import { RubyIconButton } from '@reazndev/ruby-ui/icon-button';
-import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented-control';
-import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
-import type { RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubySearchImports, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
   RubyIcon,
   rubyMenu,
@@ -32,25 +28,26 @@ import {
   rubySearch,
 } from '@reazndev/ruby-ui/icons';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
-import { RubySidebarImports, RubySidebar } from '@reazndev/ruby-ui/sidebar';
 import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
+import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented-control';
 import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
+import { RubySidebar, RubySidebarImports } from '@reazndev/ruby-ui/sidebar';
 import { filter } from 'rxjs';
+
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
-import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
+import { catalogPages, COLLECTIONS, FAMILY_BY_PATH } from './pages/catalog';
+import { withStorage } from './preferences';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
 const COLLAPSED_KEY = 'sc-collapsed-collections';
 
 function loadCollapsed(): string[] {
-  try {
-    const saved = localStorage.getItem(COLLAPSED_KEY);
-    if (saved) return JSON.parse(saved);
-  } catch {
-    // Storage can be unavailable in private browsing.
-  }
+  const value: unknown = withStorage((storage): unknown => JSON.parse(storage.getItem(COLLAPSED_KEY) ?? 'null'));
+  if (Array.isArray(value) && value.every((item: unknown) => typeof item === 'string')) {return value;}
   return [...COLLECTIONS.filter((name) => name !== 'Core'), 'Foundations'];
 }
 
@@ -60,7 +57,6 @@ function isEditable(target: EventTarget | null): boolean {
 
 /** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and theme and motion controls. */
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector -- index.html mounts <ruby-root>
   selector: 'ruby-root',
   imports: [
     RouterOutlet,
@@ -261,9 +257,9 @@ export class App {
   protected readonly motion = inject(RubyMotion);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  protected readonly speeds: RubyPickOption<number>[] = RUBY_SPEEDS.map((s, i) => ({ value: i, label: s.name }));
+  protected readonly speeds: Array<RubyPickOption<number>> = RUBY_SPEEDS.map((s, i) => ({ value: i, label: s.name }));
   protected readonly searchIcon = rubySearch;
   protected readonly menuIcon = rubyMenu;
   protected readonly paletteIcon = rubyPalette;
@@ -297,7 +293,7 @@ export class App {
   protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
 
   // On narrow Home the filter is outside the drawer, so it only filters the gallery.
-  protected readonly filteringSidebar = computed(() => !!this.query().trim() && !(this.home() && this.narrow()));
+  protected readonly filteringSidebar = computed(() => this.query().trim() !== '' && !(this.home() && this.narrow()));
   protected readonly shownGroups = computed(() => {
     const searching = this.filteringSidebar();
     const items = searching ? this.browse.matches() : catalogPages('');
@@ -305,12 +301,8 @@ export class App {
     return groups.map((name) => ({
       name,
       pages: items.filter((item) => item.collection === name).map((item) => item.page),
-    })).filter((group) => group.pages.length);
+    })).filter((group) => group.pages.length > 0);
   });
-
-  protected openDemo(path: string | null): void {
-    if (path) void this.router.navigateByUrl('/' + path);
-  }
 
   private readonly sidebar = viewChild(RubySidebar);
   private readonly scroller = inject(ViewportScroller);
@@ -323,7 +315,8 @@ export class App {
     this.scroller.setOffset(() => {
       const root = this.host.ownerDocument.documentElement;
       // Only phones scroll the window under the bar; on wide screens the panel scrolls below it.
-      return [0, this.showBar() && this.narrow() ? parseFloat(getComputedStyle(root).scrollPaddingTop) || 0 : 0];
+      const padding = this.showBar() && this.narrow() ? parseFloat(getComputedStyle(root).scrollPaddingTop) : 0;
+      return [0, Number.isNaN(padding) ? 0 : padding];
     });
     effect(() => !this.narrow() && this.drawerOpen.set(false));
 
@@ -331,6 +324,10 @@ export class App {
       this.drawerOpen.set(false);
       this.revealActive();
     });
+  }
+
+  protected openDemo(path: string | null): void {
+    if (path !== null && path !== '') {this.router.navigateByUrl('/' + path).catch(reportError);}
   }
 
   /** While filtering every matching group shows open. */
@@ -345,41 +342,41 @@ export class App {
 
   private setCollapsed(names: string[]): void {
     this.collapsed.set(names);
-    try {
-      localStorage.setItem(COLLAPSED_KEY, JSON.stringify(names));
-    } catch {
-      // Storage blocked: collapse state lasts for this visit only.
-    }
+    withStorage((storage) => storage.setItem(COLLAPSED_KEY, JSON.stringify(names)));
   }
 
   protected openFirstMatch(): void {
-    const page = this.home() ? this.browse.pages()[0] : this.shownGroups()[0]?.pages[0];
-    if (!page) return;
-    if (!this.home()) this.query.set('');
+    const page = this.home() ? this.browse.pages().at(0) : this.shownGroups().at(0)?.pages.at(0);
+    if (!page) {return;}
+    if (!this.home()) {this.query.set('');}
     this.drawerOpen.set(false);
-    void this.router.navigateByUrl('/' + page.path).then(() => {
+    this.router.navigateByUrl('/' + page.path).then(() => {
       this.host.querySelector<HTMLElement>('#sc-main')?.focus({ preventScroll: true });
-    });
+    }).catch(reportError);
   }
 
   protected onKey(event: KeyboardEvent): void {
-    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return;
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) {return;}
     event.preventDefault();
     const focus = () => {
       const input = this.filterInput()?.nativeElement;
       input?.focus({ preventScroll: true });
       input?.select();
     };
-    if (!this.narrow()) return focus();
+    if (!this.narrow()) {focus(); return;}
+    this.prepareMobileSearch();
+    afterNextRender(focus, { injector: this.injector });
+  }
+
+  private prepareMobileSearch(): void {
     // Home keeps search in the bar. Wait for the drawer to restore focus before moving it.
     const trigger = this.host.querySelector<HTMLButtonElement>('[rubySidebarTrigger]');
     if (!this.home() && !this.drawerOpen()) {
-      if (this.host.ownerDocument.activeElement === this.host.ownerDocument.body) trigger?.focus({ preventScroll: true });
+      if (this.host.ownerDocument.activeElement === this.host.ownerDocument.body) {trigger?.focus({ preventScroll: true });}
       this.sidebar()?.setOpen(true);
     } else if (this.home()) {
       this.sidebar()?.setOpen(false);
     }
-    afterNextRender(focus, { injector: this.injector });
   }
 
   /** The router owns the URL, so the skip link moves focus itself instead of changing the hash. */
@@ -390,18 +387,18 @@ export class App {
 
   protected filterPages(query: string): void {
     this.query.set(query);
-    if (this.home()) this.scroller.scrollToPosition([0, 0]);
+    if (this.home()) {this.scroller.scrollToPosition([0, 0]);}
   }
 
   protected setSpeed(value: unknown): void {
-    if (typeof value === 'number') this.motion.setSpeed(value);
+    if (typeof value === 'number') {this.motion.setSpeed(value);}
   }
 
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
   private revealActive(): void {
     const group = this.family()?.collection;
-    if (group && this.collapsed().includes(group)) this.setGroupOpen(group, true);
+    if (group !== undefined && this.collapsed().includes(group)) {this.setGroupOpen(group, true);}
     afterNextRender(() => {
       this.host.querySelector('.ruby-side-item[data-active]')?.scrollIntoView({ block: 'nearest' });
       const strip = this.host.querySelector<HTMLElement>('.variants');

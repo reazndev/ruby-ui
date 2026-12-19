@@ -11,9 +11,9 @@ import {
   rubyStar,
   rubyZap,
 } from '@reazndev/ruby-ui/icons';
-import { RubyCursor, RubyCursorTrail, RubyCursorTrailVariant } from '@reazndev/ruby-ui/showpiece';
+import { RubyCursor, RubyCursorTrail, type RubyCursorTrailVariant } from '@reazndev/ruby-ui/showpiece';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
-import { SHOW2_IMPORTS } from '../show2-shared/show2';
+import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
 
 const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
 
@@ -129,7 +129,7 @@ export class Show2CursorPage {
   protected readonly star = rubyStar;
   protected readonly search = rubySearch;
   protected readonly move = rubyMove;
-  protected readonly trails: { name: string; label: string; variant: RubyCursorTrailVariant }[] = [
+  protected readonly trails: Array<{ name: string; label: string; variant: RubyCursorTrailVariant }> = [
     { name: 'photo', label: 'Photo trail (default)', variant: 'photo' },
     { name: 'icon', label: 'Icon trail', variant: 'icon' },
   ];

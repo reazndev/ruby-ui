@@ -1,4 +1,5 @@
 import puppeteer from '@cloudflare/puppeteer';
+
 import { extractPalette } from './extract.js';
 
 /** Pages allowed to call the Worker: the deployed showcase and local, LAN or Tailscale dev servers. */
@@ -40,64 +41,72 @@ export default {
         headers: { ...cors, 'Access-Control-Allow-Methods': 'POST' },
       });
     }
-    if (!allowed) return reply(403, { error: 'origin' });
-    if (request.method !== 'POST') return reply(405, { error: 'method' });
-    if (!env.TURNSTILE_SECRET) return reply(503, { error: 'unavailable' });
+    if (!allowed) {return reply(403, { error: 'origin' });}
+    if (request.method !== 'POST') {return reply(405, { error: 'method' });}
+    if (!env.TURNSTILE_SECRET) {return reply(503, { error: 'unavailable' });}
     const form = await request.formData().catch(() => null);
     const target = publicUrl(form?.get('url'));
-    if (!target) return reply(400, { error: 'url' });
+    if (!target) {return reply(400, { error: 'url' });}
 
-    const token = form?.get('token');
-    if (typeof token !== 'string' || !token || token.length > 2048) return reply(403, { error: 'verification' });
-    const ip = request.headers.get('CF-Connecting-IP');
-    const visitor = { key: ip ?? 'unknown' };
-    if (!(await env.VERIFY_LIMITER.limit(visitor)).success) return reply(429, { error: 'rate' });
-    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
-    if (ip) body.set('remoteip', ip);
-    const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body,
-      signal: AbortSignal.timeout(5000),
-    }).then((response) => response.ok ? response.json() : null).catch(() => null);
-    if (!verification?.success || verification.hostname !== new URL(origin).hostname || verification.action !== 'palette') {
-      return reply(403, { error: 'verification' });
-    }
-
-    // KV keys hold at most 512 bytes, so the key is a hash of the URL.
-    const key = await sha256(target);
-    const kept = await env.RESULTS.get(key, 'json').catch(() => null);
-    if (kept) return kept.error ? reply(502, kept) : reply(200, kept);
-    const keep = (value, ttl) =>
-      env.RESULTS.put(key, JSON.stringify(value), { expirationTtl: ttl }).catch((e) =>
-        console.error('kv', e?.message),
-      );
-
-    // One visitor, and everyone together, can only start so many renders a minute. A visitor over
-    // their own limit does not use up everyone's.
-    if (!(await env.LIMITER.limit(visitor)).success) return reply(429, { error: 'rate' });
-    if (!(await env.LIMITER_ALL.limit({ key: 'all' })).success)
-      return reply(429, { error: 'rate' });
-
-    // No browser free (the plan's concurrency or daily time is used up) says nothing about the site.
-    let browser;
-    try {
-      browser = await acquire(env);
-    } catch (e) {
-      console.error('launch', e?.message);
-      return reply(503, { error: 'busy' });
-    }
-    let palette;
-    try {
-      palette = await render(browser, target);
-    } catch {
-      console.error('render', new URL(target).hostname);
-      await keep({ error: 'load' }, KEEP_FAILURE_SECONDS);
-      return reply(502, { error: 'load' });
-    }
-    await keep(palette, KEEP_SECONDS);
-    return reply(200, palette);
+    return verifyAndRender({ form, request, env, origin, target, reply });
   },
 };
+
+async function verifyAndRender({ form, request, env, origin, target, reply }) {
+  const token = form?.get('token');
+  if (typeof token !== 'string' || !token || token.length > 2048) {return reply(403, { error: 'verification' });}
+  const ip = request.headers.get('CF-Connecting-IP');
+  const visitor = { key: ip ?? 'unknown' };
+  if (!(await env.VERIFY_LIMITER.limit(visitor)).success) {return reply(429, { error: 'rate' });}
+  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  if (ip) {body.set('remoteip', ip);}
+  const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    body,
+    signal: AbortSignal.timeout(5000),
+  }).then((response) => response.ok ? response.json() : null).catch(() => null);
+  if (!verification?.success || verification.hostname !== new URL(origin).hostname || verification.action !== 'palette') {
+    return reply(403, { error: 'verification' });
+  }
+
+  return cachedPalette(env, target, visitor, reply);
+}
+
+async function cachedPalette(env, target, visitor, reply) {
+  // KV keys hold at most 512 bytes, so the key is a hash of the URL.
+  const key = await sha256(target);
+  const kept = await env.RESULTS.get(key, 'json').catch(() => null);
+  if (kept) {return kept.error ? reply(502, kept) : reply(200, kept);}
+  const keep = (value, ttl) =>
+    env.RESULTS.put(key, JSON.stringify(value), { expirationTtl: ttl }).catch((e) =>
+      console.error('kv', e?.message),
+    );
+
+  // One visitor, and everyone together, can only start so many renders a minute. A visitor over
+  // their own limit does not use up everyone's.
+  if (!(await env.LIMITER.limit(visitor)).success) {return reply(429, { error: 'rate' });}
+  if (!(await env.LIMITER_ALL.limit({ key: 'all' })).success)
+    {return reply(429, { error: 'rate' });}
+
+  // No browser free (the plan's concurrency or daily time is used up) says nothing about the site.
+  let browser;
+  try {
+    browser = await acquire(env);
+  } catch (e) {
+    console.error('launch', e?.message);
+    return reply(503, { error: 'busy' });
+  }
+  let palette;
+  try {
+    palette = await render(browser, target);
+  } catch (error) {
+    console.error('render', new URL(target).hostname, error?.name);
+    await keep({ error: 'load' }, KEEP_FAILURE_SECONDS);
+    return reply(502, { error: 'load' });
+  }
+  await keep(palette, KEEP_SECONDS);
+  return reply(200, palette);
+}
 
 async function sha256(text) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -116,7 +125,7 @@ async function acquire(env) {
         ? await puppeteer.connect(env.BROWSER, idle.sessionId)
         : await puppeteer.launch(env.BROWSER, { keep_alive: KEEP_ALIVE_MS });
     } catch (e) {
-      if (attempt >= ACQUIRE_TRIES - 1) throw e;
+      if (attempt >= ACQUIRE_TRIES - 1) {throw e;}
       await new Promise((resolve) => setTimeout(resolve, ACQUIRE_WAIT_MS));
     }
   }
@@ -167,19 +176,36 @@ async function visit(page, url) {
     .goto(url, { waitUntil: 'networkidle2', timeout: NAVIGATION_MS })
     .catch((e) => {
       // A page that never goes quiet is still worth reading; one that never loaded is not.
-      if (e?.name === 'TimeoutError') return null;
+      if (e?.name === 'TimeoutError') {return null;}
       throw e;
     });
-  if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
+  if (response && !response.ok()) {throw new Error(`HTTP ${response.status()}`);}
   // A host that never answered leaves the blank page, which would read as white.
-  if (!response && page.url() === 'about:blank') throw new Error('no response');
+  if (!response && page.url() === 'about:blank') {throw new Error('no response');}
   const result = await page.evaluate(extractPalette);
   // The page runs the extraction in its own realm and can make it return anything.
-  if (!HEX.test(result?.bg ?? '')) throw new Error('no palette');
+  if (!HEX.test(result?.bg ?? '')) {throw new Error('no palette');}
   return {
     bg: result.bg.toLowerCase(),
     accent: HEX.test(result.accent ?? '') ? result.accent.toLowerCase() : null,
   };
+}
+
+function parseAddress(input) {
+  let url;
+  try {
+    url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(input) ? input : `https://${input}`);
+  // oxlint-disable-next-line preserve-caught-error -- Malformed addresses become a validation result without logging the submitted URL.
+  } catch {
+    return null;
+  }
+  return url;
+}
+
+function validDomain(host) {
+  if (!host.includes('.') || host.startsWith('[') || /^[\d.]+$/.test(host)) {return false;}
+  if (/(^|\.)(local|localhost|internal|lan|home|arpa)$/.test(host)) {return false;}
+  return true;
 }
 
 /**
@@ -187,19 +213,14 @@ async function visit(page, url) {
  * gets https. IP literals, single-label hosts and local names are refused.
  */
 export function publicUrl(input) {
-  if (typeof input !== 'string' || !input || input.length > 2048) return null;
-  let url;
-  try {
-    url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(input) ? input : `https://${input}`);
-  } catch {
-    return null;
-  }
-  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-  if (url.username || url.password || url.port) return null;
+  if (typeof input !== 'string' || !input || input.length > 2048) {return null;}
+  const url = parseAddress(input);
+  if (!url) {return null;}
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {return null;}
+  if (url.username || url.password || url.port) {return null;}
   url.hostname = url.hostname.replace(/\.$/, '');
   const host = url.hostname.toLowerCase();
-  if (!host.includes('.') || host.startsWith('[') || /^[\d.]+$/.test(host)) return null;
-  if (/(^|\.)(local|localhost|internal|lan|home|arpa)$/.test(host)) return null;
+  if (!validDomain(host)) {return null;}
   url.hash = '';
   return url.href;
 }

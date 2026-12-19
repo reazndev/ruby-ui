@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, inject, signal, viewChild } from '@angular/core';
-import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
+import { ChangeDetectionStrategy, Component, inject, signal, type TemplateRef, viewChild } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
 import { rubyPencil, rubySettings, rubyTrash2 } from '@reazndev/ruby-ui/icons';
 import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
-import { SC_KIT } from '../../kit/kit';
-import { OVL_STYLES } from '../ovl-shared/ovl-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { OVL_STYLES } from '@showcase/pages/ovl-shared/ovl-shared';
+import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
 
 @Component({
   selector: 'sc-ovl-dialog-page',

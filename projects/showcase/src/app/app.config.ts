@@ -1,10 +1,11 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
 import { withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
 import { withRubyToaster } from '@reazndev/ruby-ui/feedback';
 import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/instant-nav';
 import { withRubyPanelScrolling } from '@reazndev/ruby-ui/services';
+
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {

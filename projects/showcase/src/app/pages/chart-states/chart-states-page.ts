@@ -3,17 +3,17 @@ import { RubyButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyAreaChart,
   RubyBarChart,
-  RubyChartSeries,
-  RubyChartState,
+  type RubyChartSeries,
+  type RubyChartState,
   RubyDonutChart,
   RubyLineChart,
 } from '@reazndev/ruby-ui/charts';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/chart-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { dayLabels, requests, tokensByModel, WEEKDAYS } from '@showcase/pages/chart-data/chart-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-chart-states-page',
@@ -249,7 +249,7 @@ export class ChartStatesPage {
     { name: 'Fable', value: 11 },
   ];
   protected readonly pendingSlices = this.slices.map((s) => ({ ...s, value: 0 }));
-  protected readonly minis: { label: string; value: string; kind: 'line' | 'area' | 'bar' | 'donut'; series: RubyChartSeries[] }[] = [
+  protected readonly minis: Array<{ label: string; value: string; kind: 'line' | 'area' | 'bar' | 'donut'; series: RubyChartSeries[] }> = [
     { label: 'Requests', value: '128K', kind: 'line', series: requests(30).slice(0, 1) },
     { label: 'Tokens', value: '3.1M', kind: 'area', series: tokensByModel(30).slice(0, 1) },
     { label: 'Sessions', value: '2,119', kind: 'bar', series: this.bars },

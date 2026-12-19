@@ -1,4 +1,4 @@
-import { RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 /** Demo data for the chart pages: seeded, so screenshots stay the same between runs. */
 function seeded(seed: number): () => number {
@@ -19,7 +19,7 @@ function daily(n: number, base: number, trend: number, seed: number): number[] {
 }
 
 export type ChartRange = '7d' | '30d' | '90d';
-export const CHART_RANGES: readonly { id: ChartRange; label: string; days: number }[] = [
+export const CHART_RANGES: ReadonlyArray<{ id: ChartRange; label: string; days: number }> = [
   { id: '7d', label: '7 days', days: 7 },
   { id: '30d', label: '30 days', days: 30 },
   { id: '90d', label: '90 days', days: 90 },

@@ -129,7 +129,7 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
 import { Component, inject } from '@angular/core';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
-import { RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
+import { injectHotkey, RubyHotkeys } from '@reazndev/ruby-ui/patterns';
 
 @Component({
   selector: 'app-example',

@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import { rubyCheck, rubyChevronLeft, rubyChevronRight, rubyCopy } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

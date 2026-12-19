@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyButtonGroupVariant, RubyButtonSize, RubySplitButton } from '@reazndev/ruby-ui/actions';
+import { type RubyButtonGroupVariant, type RubyButtonSize, RubySplitButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyIcon, rubyCalendar, rubyGlobe, rubyZap } from '@reazndev/ruby-ui/icons';
+import { rubyCalendar, rubyGlobe, RubyIcon, rubyZap } from '@reazndev/ruby-ui/icons';
 import { RubyMenu, RubyMenuItem } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ALIGN_OPTIONS, placementOf, type ScAlign, type ScSide, SIDE_OPTIONS } from '@showcase/kit/placement';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-act-split-button-page',

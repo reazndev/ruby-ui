@@ -1,4 +1,4 @@
-import { RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 
 /** Demo data for the view transition pages: one small workspace, used by every demo. */
 

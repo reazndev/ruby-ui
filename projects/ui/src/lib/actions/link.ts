@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewEncapsulation, afterNextRender, booleanAttribute, inject, input, viewChild } from '@angular/core';
+import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, DestroyRef, type ElementRef, inject, input, viewChild, ViewEncapsulation } from '@angular/core';
+
 import { watchUnderline } from './link-underline';
-import { RubyIcon, rubyArrowUpRight } from '../icons';
+import { rubyArrowUpRight, RubyIcon } from '../icons';
 
 /**
  * A text link with a faint underline that darkens on hover. `external` adds a trailing arrow and opens

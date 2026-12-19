@@ -1,16 +1,16 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, type ElementRef, input, signal, viewChildren } from '@angular/core';
 import {
   RubyFuse,
-  RubyFuseOrientation,
-  RubyFusePaint,
+  type RubyFuseOrientation,
+  type RubyFusePaint,
   RubyInteractive,
   RubyLayer,
   RubyShape,
 } from '@reazndev/ruby-ui';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface BoxItem {
   readonly id: number;

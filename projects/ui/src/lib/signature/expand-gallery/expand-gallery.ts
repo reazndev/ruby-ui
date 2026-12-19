@@ -1,16 +1,17 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { ChangeDetectionStrategy, Component, computed, inject, input, model, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+import { map } from 'rxjs';
+
 import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { notchShape } from '../../foundations/shape/kinds';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
-import { notchShape } from '../../foundations/shape/kinds';
 import { RubyIcon } from '../../icons/icon';
 import { rubyArrowUpRight } from '../../icons/icons';
-import { RubyShapeClip } from '../shape-clip/shape-clip';
+import { RubyShapeClip } from '../../layout/shape-clip';
 
 export interface RubyGalleryItem {
   readonly src: string;
@@ -112,17 +113,17 @@ export class RubyExpandGallery {
   protected readonly notch = notchShape;
   protected readonly rubyArrowUpRight = rubyArrowUpRight;
 
+  protected preview = false;
+
   protected number(i: number): string {
     return String(i + 1).padStart(2, '0');
   }
-
-  protected preview = false;
 
   /** The wide strip opens; a narrow one (tapped on touch) widens first. */
   protected activate(i: number, item: RubyGalleryItem, event: MouseEvent): void {
     const preview = this.preview && event.detail > 0;
     this.preview = false;
-    if (!preview && this.selected() === i) this.opened.emit(item);
-    else this.active.set(i);
+    if (!preview && this.selected() === i) {this.opened.emit(item);}
+    else {this.active.set(i);}
   }
 }

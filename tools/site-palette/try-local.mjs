@@ -1,11 +1,14 @@
-// Runs the extraction against real pages with the local Playwright Chromium: npm run try -- <url>...
+// Runs the extraction against real pages with the local Playwright Chromium: bun run try <url>...
 // playwright-core comes from the repo root, which the showcase already installs.
+import { globSync } from 'node:fs';
+
 import { chromium } from 'playwright-core';
+
 import { extractPalette } from './src/extract.js';
 
 const exe =
   process.env.CHROME ??
-  (await import('node:fs')).globSync(
+  globSync(
     `${process.env.HOME}/.cache/ms-playwright/chromium-*/chrome-linux64/chrome`,
   )[0];
 const browser = await chromium.launch({ executablePath: exe });

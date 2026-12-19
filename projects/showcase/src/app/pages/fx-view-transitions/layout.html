@@ -1,0 +1,30 @@
+<sc-vt-head rubyTransitionName="layout-heading" title="Projects" [text]="projects.length + ' projects across three teams'" />
+<div class="items" [class.grid]="grid()">
+  @for (p of projects; track p.id) {
+    <div
+      class="card"
+      rubyShape
+      rubyLayer="-1"
+      [rubyTransitionName]="'layout-' + p.id">
+      <span class="top">
+        <span class="swatch" [style.background]="p.tone"></span>
+        <span class="name">
+          <b>{{ p.name }}</b>
+          <small>{{ p.team }} · {{ p.lead }}</small>
+        </span>
+        <ruby-badge [tone]="p.status.tone">{{ p.status.label }}</ruby-badge>
+      </span>
+      @if (grid()) {
+        <p>{{ p.summary }}</p>
+      }
+      <span class="foot">
+        <ruby-progress [value]="p.progress" [attr.aria-label]="p.name + ' progress'" />
+        <ruby-avatar-group
+          [people]="p.people"
+          [total]="p.people.length"
+          [size]="24"
+          [attr.aria-label]="p.name + ' team'" />
+      </span>
+    </div>
+  }
+</div>

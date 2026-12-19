@@ -1,9 +1,11 @@
-import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
-import { layoutSize } from '../foundations/shape/box';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { easeOut } from '../foundations/motion/easing';
+import { afterEveryRender, afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
+
+import { resumeAnimation } from './resume-animation';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { easeOut, RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { layoutSize } from '../foundations/shape/box';
 
 // Neighbours share one resize subscription per parent, even in a long list.
 const groups = new WeakMap<Element, ReturnType<typeof watchGroup>>();
@@ -16,7 +18,7 @@ function watchGroup(parent: Element) {
       const size = entry.contentRect.width + entry.contentRect.height;
       const before = sizes.get(entry.target);
       sizes.set(entry.target, size);
-      return before !== undefined && entry.target.getAnimations().length ? sum + Math.abs(size - before) : sum;
+      return before !== undefined && entry.target.getAnimations().length > 0 ? sum + Math.abs(size - before) : sum;
     }, 0);
     listeners.forEach((follow) => follow(shift));
   };
@@ -34,13 +36,15 @@ function watchGroup(parent: Element) {
     listeners.add(follow);
     return () => {
       listeners.delete(follow);
-      if (listeners.size) return;
+      if (listeners.size !== 0) {return;}
       mutations.disconnect();
       watched.forEach((el) => rubySizes.unobserve(el, resize));
       groups.delete(parent);
     };
   };
 }
+
+interface Flight { from: Box; to: Box; duration: number; following: boolean }
 
 interface Box {
   x: number;
@@ -71,13 +75,13 @@ const resizes = (a: Box, b: Box) => Math.abs(a.w - b.w) >= 1 || Math.abs(a.h - b
  */
 @Directive({ selector: '[rubyLayout]' })
 export class RubyLayout {
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   /** The last resting box, relative to the offset parent; transforms do not affect it. */
   private box?: Box;
   private parent: Element | null = null;
   private anim?: Animation;
-  private flight?: { from: Box; to: Box; duration: number; following: boolean };
+  private flight?: Flight;
   /** Content children at the last layout, to tell which ones a change brought in. */
   private seen = new Set<Element>();
   /** The parent and siblings: when one resizes between renders, this element may have moved. */
@@ -115,21 +119,22 @@ export class RubyLayout {
   private follow(shift: number): void {
     const el = this.host;
     const prev = this.box;
-    if (!prev || el.offsetParent !== this.parent) return;
-    const anim = this.anim?.playState === 'running' ? this.anim : undefined;
+    if (!prev || el.offsetParent !== this.parent) {return;}
+    const anim = this.running();
     const flight = anim && this.flight;
-    if (anim && (!flight || resizes(flight.from, flight.to))) return;
+    if (anim && (!flight || resizes(flight.from, flight.to))) {return;}
     const next = layoutBox(el);
     this.box = next;
     if (flight) {
       // A flexible neighbour can change width as it travels. Only position animates here.
       flight.from = { ...flight.from, w: next.w, h: next.h };
       flight.to = next;
-      (anim.effect as KeyframeEffect).setKeyframes(this.travel(flight.from, next));
+      if (!(anim.effect instanceof KeyframeEffect)) {return;}
+      anim.effect.setKeyframes(this.travel(flight.from, next));
       return;
     }
     const jumped = Math.abs(next.x - prev.x) + Math.abs(next.y - prev.y) > shift + 1;
-    if (!jumped || this.motion.instant() || el.getAnimations().length) return;
+    if (!jumped || this.motion.instant() || el.getAnimations().length > 0) {return;}
     this.play({ ...prev, w: next.w, h: next.h }, next, [], true);
   }
 
@@ -140,60 +145,67 @@ export class RubyLayout {
 
   private watchNeighbours(): void {
     const parent = this.host.parentElement;
-    if (parent === this.watching) return;
+    if (parent === this.watching) {return;}
     this.leave?.();
     this.watching = parent;
-    if (!parent) return;
+    if (!parent) {return;}
     const group = groups.get(parent) ?? watchGroup(parent);
     groups.set(parent, group);
     this.leave = group((shift) => this.follow(shift));
   }
 
   private measure(): void {
-    if (typeof ResizeObserver !== 'undefined') this.watchNeighbours();
+    if (typeof ResizeObserver !== 'undefined') {this.watchNeighbours();}
     const el = this.host;
     const prev = this.box;
-    const anim = this.anim?.playState === 'running' ? this.anim : undefined;
+    const anim = this.running();
     const flight = anim ? this.flight : undefined;
 
     // A render during a fold must not restart the wrap on every change of available width.
-    if (flight?.following && el.offsetParent === this.parent && el.offsetTop === flight.to.y) {
+    if (this.following(flight)) {
       this.follow(0);
       return;
     }
 
-    // Where the element is drawn right now, mid-animation included.
-    let visual = prev;
-    const start = anim?.startTime ?? null;
-    let time: CSSNumberish | null = null;
-    if (anim && prev) {
-      time = anim.currentTime;
-      if (flight) {
-        const t = flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
-        const e = easeOut(t);
-        visual = {
-          x: flight.from.x + (flight.to.x - flight.from.x) * e,
-          y: flight.from.y + (flight.to.y - flight.from.y) * e,
-          w: flight.from.w + (flight.to.w - flight.from.w) * e,
-          h: flight.from.h + (flight.to.h - flight.from.h) * e,
-        };
-      }
-      // Cancel briefly to read the true resting box without animated width/height interfering.
-      anim.cancel();
-    }
-
+    const saved = anim && prev ? this.pause(anim, prev, flight) : undefined;
     const next = layoutBox(el);
     const sameParent = el.offsetParent === this.parent;
-    if (anim && prev && sameParent && sameBox(next, prev)) {
-      // play() waits a frame. Repeated renders during a field resize would freeze the input.
-      if (start !== null) anim.startTime = start;
-      else {
-        anim.play();
-        if (time !== null) anim.currentTime = time;
-      }
+    if (saved && prev && sameParent && sameBox(next, prev)) {
+      resumeAnimation(saved.animation, saved.start, saved.time);
       return;
     }
 
+    this.update(prev, next, sameParent, saved?.visual ?? prev);
+  }
+
+  private following(flight: Flight | undefined): boolean {
+    return flight?.following === true && this.host.offsetParent === this.parent && this.host.offsetTop === flight.to.y;
+  }
+
+  private running(): Animation | undefined {
+    return this.anim?.playState === 'running' ? this.anim : undefined;
+  }
+
+  private pause(animation: Animation, prev: Box, flight: Flight | undefined) {
+    const { startTime: start, currentTime: time } = animation;
+    let visual = prev;
+    if (flight) {
+      const t = flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
+      const e = easeOut(t);
+      visual = {
+        x: flight.from.x + (flight.to.x - flight.from.x) * e,
+        y: flight.from.y + (flight.to.y - flight.from.y) * e,
+        w: flight.from.w + (flight.to.w - flight.from.w) * e,
+        h: flight.from.h + (flight.to.h - flight.from.h) * e,
+      };
+    }
+    // Measure the resting box without the animated width or height.
+    animation.cancel();
+    return { animation, start, time, visual };
+  }
+
+  private update(prev: Box | undefined, next: Box, sameParent: boolean, visual: Box | undefined): void {
+    const el = this.host;
     const content = this.content();
     const fresh = content.filter((c) => !this.seen.has(c));
     this.seen = new Set(content);
@@ -201,7 +213,7 @@ export class RubyLayout {
     this.parent = el.offsetParent;
     this.anim = undefined;
     this.flight = undefined;
-    if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) return;
+    if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) {return;}
     this.play(visual, next, fresh);
   }
 
@@ -258,13 +270,13 @@ export class RubyLayout {
     this.flight = { from, to, duration, following };
     this.anim = el.animate(frames, { duration, easing: this.motion.spring, fill: 'backwards' });
 
-    if (resizing) this.fadeIn(fresh, duration);
+    if (resizing) {this.fadeIn(fresh, duration);}
 
     // Only travel smears. Blurring a resize reads as the content stretching, and text stays sharper
     // than a bare surface (motion rule 3).
     const spanX = Math.abs(from.x + from.w / 2 - (to.x + to.w / 2));
     const spanY = Math.abs(from.y + from.h / 2 - (to.y + to.h / 2));
-    const cap = el.textContent?.trim() ? 1.2 : 1.8;
+    const cap = el.textContent.trim() !== '' ? 1.2 : 1.8;
     motionBlur(el, duration * 0.6, Math.min(cap, Math.hypot(spanX, spanY) / 60), spanX >= spanY ? 'x' : 'y');
   }
 

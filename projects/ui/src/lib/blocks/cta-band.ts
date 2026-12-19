@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyInView } from '../effects/in-view';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 
 /**
  * - `well`: a recessed band.

@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyFieldset, RubyNumberField } from '@reazndev/ruby-ui/fields';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 /** Three billing fields under one legend. */
 @Component({

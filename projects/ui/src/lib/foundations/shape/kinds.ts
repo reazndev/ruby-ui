@@ -1,8 +1,9 @@
+import { isNonZero, nonZeroOr } from '../numeric';
 /*
  * Shape kinds: functions from a measured box to an outline. Framework-free and tree-shakable;
  * import only the kinds a component draws and pass them to `[rubyShape]`.
  */
-import { Point, ShapeGeometry } from './geometry';
+import { type Point, type ShapeGeometry } from './geometry';
 
 /** A box measured relative to the shaped element, in its own (unscaled) pixels. */
 export interface ShapeBox {
@@ -58,7 +59,7 @@ export const rectShape: SingleShapeKind = ({ width: W, height: H, radii }) => ({
  */
 export const notchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+  if (!target) {return rectShape(ctx);}
   const gap = ctx.length('--notch-gap', 6);
   const [tl, , br, bl] = radii;
   const nw = Math.min(W - target.x + gap, W * 0.6);
@@ -94,12 +95,12 @@ const CUP_LEAN = 0.1;
 export const cupShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii } = ctx;
   const top = ctx.length('--cup-top', 0);
-  const depth = Math.min(top || ctx.length('--cup-bottom', 0), H);
-  if (depth < 0.5) return rectShape(ctx);
+  const depth = Math.min(top !== 0 ? top : ctx.length('--cup-bottom', 0), H);
+  if (depth < 0.5) {return rectShape(ctx);}
   const r = Math.min(ctx.length('--cup-r', depth), depth, W / 2);
   const [tl, tr, br, bl] = radii;
   // Built with the cut on top; a well that opens upward is the same outline mirrored.
-  const far = top ? [br, bl] : [tr, tl];
+  const far = isNonZero(top) ? [br, bl] : [tr, tl];
   const points: Point[] = [
     [0, 0],
     [CUP_LEAN, depth],
@@ -109,9 +110,9 @@ export const cupShape: SingleShapeKind = (ctx) => {
     [0, H],
   ];
   const cut = [0, r, r, 0, ...far];
-  if (top) return { points, radii: cut };
+  if (isNonZero(top)) {return { points, radii: cut };}
   // Mirroring flips the winding, so the outline is reversed to stay clockwise.
-  return { points: points.map(([x, y]) => [x, H - y] as Point).reverse(), radii: cut.reverse() };
+  return { points: points.map(([x, y]) => [x, H - y] satisfies Point).reverse(), radii: cut.reverse() };
 };
 
 /**
@@ -120,13 +121,13 @@ export const cupShape: SingleShapeKind = (ctx) => {
  */
 export const tabsShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+  if (!target) {return rectShape(ctx);}
   const [tl, tr, br, bl] = radii;
   const top = target.y + target.height;
   const x0 = target.x;
   const x1 = target.x + target.width;
   const join = ctx.length('--tab-join', 10);
-  const rTab = Math.min(target.radius || join, target.width / 2);
+  const rTab = Math.min(nonZeroOr(target.radius, join), target.width / 2);
   const points: Point[] = [
     [0, top],
     [x0, top],
@@ -147,7 +148,7 @@ export const tabsShape: SingleShapeKind = (ctx) => {
  */
 export const badgeNotchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+  if (!target) {return rectShape(ctx);}
   const gap = ctx.length('--notch-gap', 5);
   const shoulder = ctx.length('--notch-shoulder', 8);
   const x = target.x + target.width + gap;

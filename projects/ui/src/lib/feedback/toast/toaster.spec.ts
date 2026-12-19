@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { NgpToastManager } from 'ng-primitives/toast';
 import { describe, expect, it, vi } from 'vitest';
+
+import { type RubyToastContext } from './toast';
 import { RubyToaster } from './toaster';
-import { RubyToastContext } from './toast';
 
 function setup() {
-  const update = vi.fn();
+  const update = vi.fn<(options: { context: RubyToastContext }) => void>();
   const dismiss = vi.fn();
   const show = vi.fn((_component: unknown, options: { context: RubyToastContext }) => ({
     update,

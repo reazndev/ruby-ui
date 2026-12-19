@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest';
+
 import { trackScrollDirection } from './scroll-direction';
 
 it('accumulates small scrolls, ignores jitter and reveals controls at the top', () => {
   const feed = document.createElement('div');
-  const changes: [boolean, number][] = [];
+  const changes: Array<[boolean, number]> = [];
   const stop = trackScrollDirection(feed, (down, y) => changes.push([down, y]));
   const scroll = (y: number) => {
     feed.scrollTop = y;

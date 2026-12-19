@@ -3,9 +3,9 @@ import { RubyLogoStrip, RubyQuotes } from '@reazndev/ruby-ui/blocks';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyImage, RubyMarquee } from '@reazndev/ruby-ui/media';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { LOGOS, QUOTES } from '../blk-shared/blk-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
+import { LOGOS, QUOTES } from '@showcase/pages/blk-shared/blk-data';
+import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '@showcase/pages/media-shared/media';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-media-marquee-page',

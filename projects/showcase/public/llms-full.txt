@@ -503,7 +503,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAreaChart, RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyAreaChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const END = new Date(2026, 10, 19);
 
@@ -1277,25 +1277,25 @@ import { RubyListImports } from '@reazndev/ruby-ui/display';
 ```ts
 import {
   Component,
-  DestroyRef,
   computed,
+  DestroyRef,
   inject,
   signal,
   ChangeDetectionStrategy,
+  input,
   LOCALE_ID,
   ViewEncapsulation,
-  input,
 } from '@angular/core';
-import { RubyTableImports, RubyAutoSkeleton, RubyColumn } from '@reazndev/ruby-ui/data';
+import { RubyTableImports, RubyAutoSkeleton, type RubyColumn } from '@reazndev/ruby-ui/data';
 import {
   RubyListImports,
   RubyAvatarGroup,
   RubyAvatar,
   RubyDescriptionList,
-  RubyAvatarPerson,
+  type RubyAvatarPerson,
   RubyProgress,
 } from '@reazndev/ruby-ui/display';
-import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionListImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
@@ -1305,8 +1305,8 @@ import {
   rubyGlobe,
   rubyServer,
   rubyShield,
-  RubyIcon,
   rubyArrowUpRight,
+  RubyIcon,
 } from '@reazndev/ruby-ui/icons';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 
@@ -1412,7 +1412,7 @@ export class ScStat {
     new Intl.NumberFormat(this.locale(), this.format()).format(this.goal() ?? 0),
   );
   protected readonly good = computed(() =>
-    this.trend() ? this.direction() === this.goodWhen() : null,
+    (this.trend() ?? 0) !== 0 ? this.direction() === this.goodWhen() : null,
   );
 }
 
@@ -1477,7 +1477,7 @@ const DEPLOYS: Deploy[] = [
   { name: 'worker-sync', status: 'Failed', region: 'Frankfurt', ms: 3104 },
 ];
 
-const REGIONS: RubyPickOption<string>[] = [
+const REGIONS: Array<RubyPickOption<string>> = [
   { value: 'fra', label: 'Frankfurt', hint: 'eu-central', icon: rubyServer },
   { value: 'iad', label: 'Virginia', hint: 'us-east', icon: rubyGlobe },
   { value: 'hnd', label: 'Tokyo', hint: 'ap-northeast', icon: rubyShield },
@@ -1551,7 +1551,7 @@ export class Example {
     { label: 'Visitors', value: 12480, trend: 0.12 },
     { label: 'Signups', value: 1204, trend: 0.04 },
   ];
-  protected readonly columns: RubyColumn<Deploy>[] = [
+  protected readonly columns: Array<RubyColumn<Deploy>> = [
     { key: 'name', label: 'Service' },
     { key: 'status', label: 'Status' },
     { key: 'region', label: 'Region' },
@@ -1562,8 +1562,11 @@ export class Example {
     this.fetch();
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
-  protected tone(row: Deploy) {
-    return row.status === 'Ready' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
+  protected tone(row: Deploy): 'success' | 'warning' | 'danger' {
+    if (row.status === 'Ready') {
+      return 'success';
+    }
+    return row.status === 'Building' ? 'warning' : 'danger';
   }
   private fetch(): void {
     this.timer = setTimeout(() => {
@@ -1953,7 +1956,7 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAvatarGroup, RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { RubyAvatarGroup, type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -2129,7 +2132,11 @@ Size is the `size` input. Set them on one element, a container or `:root`. See [
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAvatar, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui/display';
+import {
+  RubyAvatar,
+  type RubyAvatarPerson,
+  type RubyAvatarStatus,
+} from '@reazndev/ruby-ui/display';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -2326,7 +2333,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge, type RubyTone } from '@reazndev/ruby-ui/display';
 
 @Component({
   selector: 'app-example',
@@ -2334,7 +2341,7 @@ import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly tones: { tone: RubyTone; label: string }[] = [
+  protected readonly tones: Array<{ tone: RubyTone; label: string }> = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'accent', label: 'New' },
     { tone: 'success', label: 'Live' },
@@ -2479,7 +2486,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBanner, RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyBanner, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -2487,7 +2494,7 @@ import { RubyBanner, RubyStatus } from '@reazndev/ruby-ui/feedback';
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly statuses: { status: RubyStatus; text: string }[] = [
+  protected readonly statuses: Array<{ status: RubyStatus; text: string }> = [
     { status: 'info', text: 'Maintenance on Sunday, 02:00 to 03:00 UTC.' },
     { status: 'success', text: 'Your domain is verified.' },
     { status: 'warning', text: 'You have used 90% of your build minutes.' },
@@ -2630,7 +2637,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyBarChart, RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyBarChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -2775,7 +2782,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBlock, RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyBlock, RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {
@@ -2991,14 +2998,14 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, computed, signal } from '@angular/core';
-import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
+import { RubyBreadcrumbs, type RubyCrumb } from '@reazndev/ruby-ui/navigation';
 import { rubyHouse } from '@reazndev/ruby-ui/icons';
 
 const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
 
 const crumbs = (...labels: string[]): RubyCrumb[] => labels.map((label) => ({ label }));
 
-const LEVELS: readonly (readonly RubyCrumb[])[] = [
+const LEVELS: ReadonlyArray<readonly RubyCrumb[]> = [
   [HOME],
   crumbs('Projects'),
   crumbs('Ruby', 'Sapphire', 'Emerald'),
@@ -3013,10 +3020,8 @@ class Trail {
   /** Walked from where it started, so the stage offers Reset. */
   readonly changed;
   private readonly picks;
-  private readonly levels: readonly (readonly RubyCrumb[])[];
 
-  constructor(levels: readonly (readonly RubyCrumb[])[]) {
-    this.levels = levels;
+  constructor(private readonly levels: ReadonlyArray<readonly RubyCrumb[]>) {
     this.depth = signal(levels.length);
     this.picks = signal<readonly RubyCrumb[]>(levels.map(([first]) => first));
     this.crumbs = computed(() =>
@@ -4291,10 +4296,8 @@ import {
   RubyBarChart,
   RubyDonutChart,
   RubyLineChart,
-  RubyChartSeries,
+  type RubyChartSeries,
 } from '@reazndev/ruby-ui/charts';
-
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const END = new Date(2026, 10, 19);
 
@@ -4327,6 +4330,8 @@ function requests(n: number): RubyChartSeries[] {
     { name: 'Last period', values: daily(n, 3600, 0.1, 19), slot: 2 },
   ];
 }
+
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 @Component({
   selector: 'app-example',
@@ -4653,10 +4658,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyChip, RubyChipVariant, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyChip, type RubyChipVariant, type RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyLayout } from '@reazndev/ruby-ui/effects';
 
-const TAGS: { label: string; tone: RubyTone }[] = [
+const TAGS: Array<{ label: string; tone: RubyTone }> = [
   { label: 'Design', tone: 'accent' },
   { label: 'Motion', tone: 'info' },
   { label: 'Bug', tone: 'danger' },
@@ -4670,7 +4675,7 @@ const TAGS: { label: string; tone: RubyTone }[] = [
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly versions: { name: string; label: string; variant: RubyChipVariant }[] = [
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyChipVariant }> = [
     { name: 'sunken', label: 'Sunken pill · default', variant: 'sunken' },
     { name: 'tint', label: 'Tone tint', variant: 'tint' },
   ];
@@ -5343,7 +5348,7 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyCombobox, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -5380,7 +5385,7 @@ const TEAM = [
   person('Jade', 'Lucas'),
 ];
 
-const PEOPLE: RubyPickOption<string>[] = TEAM.map(({ id, name }) => ({
+const PEOPLE: Array<RubyPickOption<string>> = TEAM.map(({ id, name }) => ({
   value: id,
   label: name,
 })).sort((a, b) => a.label.localeCompare(b.label));
@@ -5539,10 +5544,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { RubyCommandMenuImports, injectHotkey, RubyCommand } from '@reazndev/ruby-ui/patterns';
+import { RubyCommandMenuImports, injectHotkey, type RubyCommand } from '@reazndev/ruby-ui/patterns';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
-import { RubyMotion, RubyTheme, RUBY_SPEEDS, RubyThemeMode } from '@reazndev/ruby-ui';
+import { RubyMotion, RubyTheme, RUBY_SPEEDS, type RubyThemeMode } from '@reazndev/ruby-ui';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import {
   rubySearch,
@@ -5609,7 +5614,7 @@ function demoCommands(
     actions: linkActions(label),
     run: () => say(label),
   });
-  const themes: [RubyThemeMode, string, typeof rubySun][] = [
+  const themes: Array<[RubyThemeMode, string, typeof rubySun]> = [
     ['light', 'Light', rubySun],
     ['dark', 'Dark', rubyMoon],
   ];
@@ -7842,7 +7847,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
+import { RubyDock, type RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 import {
   rubyCalendar,
   rubyHouse,
@@ -8002,7 +8007,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyDonutChart, RubyChartSlice } from '@reazndev/ruby-ui/charts';
+import { RubyDonutChart, type RubyChartSlice } from '@reazndev/ruby-ui/charts';
 
 const NAMES = ['Opus', 'Sonnet', 'Haiku', 'Fable', 'Embed', 'Other'];
 
@@ -8382,7 +8387,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyEmptyState, RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState, type RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -8393,7 +8398,7 @@ import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 export class Example {
   protected readonly inbox = rubyInbox;
   protected readonly plus = rubyPlus;
-  protected readonly variants: { variant: RubyEmptyStateVariant; title: string }[] = [
+  protected readonly variants: Array<{ variant: RubyEmptyStateVariant; title: string }> = [
     { variant: 'well', title: 'Well' },
     { variant: 'badge', title: 'Badge' },
     { variant: 'row', title: 'Row' },
@@ -8532,7 +8537,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
+import { RubyExpandGallery, type RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 
 const COVER_ALTS = [
   'Dolomite ridge at sunrise',
@@ -9127,7 +9132,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, effect, input, signal } from '@angular/core';
-import { RubyFileUploadImports, RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
+import { RubyFileUploadImports, type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
 
 interface DemoFile {
   id: number;
@@ -9165,7 +9170,9 @@ export class UploadDemo {
   protected readonly files = signal(seed());
   constructor() {
     effect((onCleanup) => {
-      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) return;
+      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) {
+        return;
+      }
       const timer = setTimeout(() => this.tick(), 160);
       onCleanup(() => clearTimeout(timer));
     });
@@ -9487,7 +9494,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
+import { RubySiteFooter, type RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 
 const FOOTER: readonly RubyFooterColumn[] = [
   {
@@ -9980,8 +9987,8 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 import {
   Component,
   booleanAttribute,
-  ElementRef,
   computed,
+  type ElementRef,
   input,
   signal,
   viewChildren,
@@ -9991,8 +9998,8 @@ import {
   RubyInteractive,
   RubyLayer,
   RubyShape,
-  RubyFuseOrientation,
-  RubyFusePaint,
+  type RubyFuseOrientation,
+  type RubyFusePaint,
 } from '@reazndev/ruby-ui';
 
 interface BoxItem {
@@ -10420,7 +10427,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component, input } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyHero, RubyBlockAlign } from '@reazndev/ruby-ui/blocks';
+import { RubyHero, type RubyBlockAlign } from '@reazndev/ruby-ui/blocks';
 import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
 import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
@@ -10745,7 +10752,7 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
 import { Component, inject } from '@angular/core';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
-import { RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
+import { injectHotkey, RubyHotkeys } from '@reazndev/ruby-ui/patterns';
 
 @Component({
   selector: 'app-example',
@@ -11382,7 +11389,7 @@ protected readonly hovered = signal<number | null>(null);
 ## Complete example
 
 ```ts
-import { Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
 import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 @Component({
@@ -11748,10 +11755,10 @@ notify() { this.bell().play(); }
 ```ts
 import {
   Component,
-  DestroyRef,
-  ElementRef,
   computed,
+  DestroyRef,
   effect,
+  type ElementRef,
   inject,
   signal,
   viewChild,
@@ -11759,15 +11766,15 @@ import {
 import { RubyHoverZone, RubyInteractive } from '@reazndev/ruby-ui';
 import {
   RubyIconState,
-  RubyIconData,
-  RubyIconStatus,
   rubyBell,
   rubyCopy,
   rubyHeart,
+  type RubyIconStatus,
   rubyRefreshCw,
   rubySave,
   rubySend,
   rubyUpload,
+  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 import { ActivatedRoute } from '@angular/router';
 
@@ -11777,7 +11784,7 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-const RUNS: readonly { icon: RubyIconData; ends: RubyIconStatus; wait: number }[] = [
+const RUNS: ReadonlyArray<{ icon: RubyIconData; ends: RubyIconStatus; wait: number }> = [
   { icon: rubyCopy, ends: 'done', wait: 0 },
   { icon: rubyUpload, ends: 'done', wait: 1400 },
   { icon: rubySave, ends: 'error', wait: 1400 },
@@ -11812,19 +11819,24 @@ export class Example {
     return this.all().filter(
       (i) =>
         (!both || inBoth(i)) &&
-        (!q || i.name.includes(q) || !!i.lucide?.ref.includes(q) || !!i.hugeicons?.ref.includes(q)),
+        (q === '' ||
+          i.name.includes(q) ||
+          i.lucide?.ref.includes(q) === true ||
+          i.hugeicons?.ref.includes(q) === true),
     );
   });
   private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   constructor() {
-    loadIcons().then((icons) => {
-      this.all.set(icons);
-      const name = this.route.snapshot.queryParamMap.get('icon');
-      this.selected.set(
-        icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-      );
-    });
+    loadIcons()
+      .then((icons) => {
+        this.all.set(icons);
+        const name = this.route.snapshot.queryParamMap.get('icon');
+        this.selected.set(
+          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
+        );
+      })
+      .catch(reportError);
 
     // Adds a page of tiles whenever the end of the grid comes near the viewport.
     const observer =
@@ -11832,15 +11844,18 @@ export class Example {
         ? undefined
         : new IntersectionObserver(
             (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length)
+              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
                 this.limit.update((n) => n + PAGE);
+              }
             },
             { rootMargin: '600px' },
           );
     effect(() => {
       const el = this.more()?.nativeElement;
       observer?.disconnect();
-      if (el) observer?.observe(el);
+      if (el) {
+        observer?.observe(el);
+      }
     });
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();
@@ -11848,11 +11863,15 @@ export class Example {
     });
   }
   protected start(i: number): void {
-    if (this.states()[i] !== 'idle') return;
+    if (this.states()[i] !== 'idle') {
+      return;
+    }
     const { ends, wait } = RUNS[i];
     const set = (state: RubyIconStatus) =>
       this.states.update((s) => s.map((v, j) => (j === i ? state : v)));
-    if (wait) set('busy');
+    if (wait !== 0) {
+      set('busy');
+    }
     this.later(() => {
       set(ends);
       this.later(() => set('idle'), SETTLE_MS);
@@ -12048,10 +12067,10 @@ Don't add the package to the library.
 ```ts
 import {
   Component,
-  DestroyRef,
-  ElementRef,
   computed,
+  DestroyRef,
   effect,
+  type ElementRef,
   inject,
   signal,
   viewChild,
@@ -12059,14 +12078,13 @@ import {
 import { RubyHoverZone, RubyInteractive } from '@reazndev/ruby-ui';
 import {
   RubyIcon,
-  RubyIconData,
-  RubyIconMorph,
   rubyBell,
   rubyBellOff,
   rubyCheck,
   rubyCopy,
   rubyEye,
   rubyEyeOff,
+  type RubyIconMorph,
   rubyMenu,
   rubyMic,
   rubyMicOff,
@@ -12076,6 +12094,7 @@ import {
   rubyVolume2,
   rubyVolumeX,
   rubyX,
+  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 import { ActivatedRoute } from '@angular/router';
 
@@ -12085,7 +12104,7 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-const PAIRS: readonly (readonly [RubyIconData, RubyIconData])[] = [
+const PAIRS: ReadonlyArray<readonly [RubyIconData, RubyIconData]> = [
   [rubyMenu, rubyX],
   [rubyPlay, rubyPause],
   [rubyPlus, rubyX],
@@ -12121,19 +12140,24 @@ export class Example {
     return this.all().filter(
       (i) =>
         (!both || inBoth(i)) &&
-        (!q || i.name.includes(q) || !!i.lucide?.ref.includes(q) || !!i.hugeicons?.ref.includes(q)),
+        (q === '' ||
+          i.name.includes(q) ||
+          i.lucide?.ref.includes(q) === true ||
+          i.hugeicons?.ref.includes(q) === true),
     );
   });
   private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   constructor() {
-    loadIcons().then((icons) => {
-      this.all.set(icons);
-      const name = this.route.snapshot.queryParamMap.get('icon');
-      this.selected.set(
-        icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-      );
-    });
+    loadIcons()
+      .then((icons) => {
+        this.all.set(icons);
+        const name = this.route.snapshot.queryParamMap.get('icon');
+        this.selected.set(
+          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
+        );
+      })
+      .catch(reportError);
 
     // Adds a page of tiles whenever the end of the grid comes near the viewport.
     const observer =
@@ -12141,15 +12165,18 @@ export class Example {
         ? undefined
         : new IntersectionObserver(
             (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length)
+              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
                 this.limit.update((n) => n + PAGE);
+              }
             },
             { rootMargin: '600px' },
           );
     effect(() => {
       const el = this.more()?.nativeElement;
       observer?.disconnect();
-      if (el) observer?.observe(el);
+      if (el) {
+        observer?.observe(el);
+      }
     });
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();
@@ -12627,7 +12654,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAlert, RubyAlertVariant, RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyAlert, type RubyAlertVariant, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -12635,11 +12662,11 @@ import { RubyAlert, RubyAlertVariant, RubyStatus } from '@reazndev/ruby-ui/feedb
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly variants: { variant: RubyAlertVariant; title: string }[] = [
+  protected readonly variants: Array<{ variant: RubyAlertVariant; title: string }> = [
     { variant: 'block', title: 'Block' },
     { variant: 'compact', title: 'Compact' },
   ];
-  protected readonly statuses: { status: RubyStatus; heading: string; text: string }[] = [
+  protected readonly statuses: Array<{ status: RubyStatus; heading: string; text: string }> = [
     { status: 'info', heading: 'Read only', text: 'Ask an owner for edit access.' },
     { status: 'warning', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
     { status: 'danger', heading: 'Key revoked', text: 'Requests with it now fail.' },
@@ -12676,7 +12703,7 @@ selectors: []
 showcase:
 summary: Prefetches a route's code when its link is visible and its code and data on hover, focus or press, so clicks render at once; the Angular take on Next.js instant navigation
 layer: none (no visuals)
-related: [auto-skeleton, nav-menu, sidebar, link]
+related: [auto-skeleton, navigation-menu, sidebar, link]
 ---
 
 # Instant navigation
@@ -13352,7 +13379,7 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLayer, RubyShape, RubyLayerLevel } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape, type RubyLayerLevel } from '@reazndev/ruby-ui';
 
 interface Tile {
   layer: RubyLayerLevel;
@@ -13999,7 +14026,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyLineChart, RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyLineChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const END = new Date(2026, 10, 19);
 
@@ -14340,10 +14367,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyListImports, RubyListLook } from '@reazndev/ruby-ui/display';
+import { RubyListImports, type RubyListLook } from '@reazndev/ruby-ui/display';
 import {
   RubyIcon,
-  RubyIconData,
+  type RubyIconData,
   rubyInbox,
   rubyStar,
   rubyUser,
@@ -14369,7 +14396,7 @@ const NAV: Row[] = [
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly looks: { look: RubyListLook; label: string }[] = [
+  protected readonly looks: Array<{ look: RubyListLook; label: string }> = [
     { look: 'plain', label: 'Sunken selection · default' },
     { look: 'tray', label: 'Tray rows' },
   ];
@@ -14559,7 +14586,7 @@ The [option list](option-list.md#restyling) height and radius take precedence wh
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyListboxImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyListboxImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import {
   rubyCircle,
   rubyCircleCheck,
@@ -14568,7 +14595,7 @@ import {
   rubyLoaderCircle,
 } from '@reazndev/ruby-ui/icons';
 
-const STATUSES: RubyPickOption<string>[] = [
+const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
   { value: 'todo', label: 'Todo', icon: rubyClock, hint: '8' },
   { value: 'progress', label: 'In progress', icon: rubyLoaderCircle, hint: '5' },
@@ -14901,7 +14928,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLogoStrip, RubyLogo } from '@reazndev/ruby-ui/blocks';
+import { RubyLogoStrip, type RubyLogo } from '@reazndev/ruby-ui/blocks';
 
 const LOGOS: readonly RubyLogo[] = [
   {
@@ -15538,15 +15565,15 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   afterNextRender,
   booleanAttribute,
+  DestroyRef,
   inject,
   input,
   signal,
-  Injectable,
-  OnDestroy,
   computed,
+  Injectable,
+  type OnDestroy,
 } from '@angular/core';
 import {
   RubyMessageImports,
@@ -15557,13 +15584,13 @@ import {
   RubyToolCall,
   RubyStreamingText,
   RubyThread,
-  RubyComposerLayout,
-  RubyMessageActionsLook,
-  RubyToolStatus,
+  type RubyComposerLayout,
+  type RubyMessageActionsLook,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
 
@@ -15624,11 +15651,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -15641,18 +15674,18 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -15680,7 +15713,7 @@ export class ChatDemo implements OnDestroy {
         from: 'assistant',
         text: '',
         streaming: true,
-        ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}),
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
       },
     ]);
     const patch = (p: Partial<DemoMessage>) =>
@@ -15689,7 +15722,9 @@ export class ChatDemo implements OnDestroy {
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -15698,13 +15733,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -15713,7 +15752,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming
+        m.streaming === true
           ? {
               ...m,
               streaming: false,
@@ -15735,15 +15774,20 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {
+      return;
+    }
+    const prompt = list[at - 1].text;
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',
@@ -15814,7 +15858,7 @@ export class ScDemoChat {
   readonly actions = input<RubyMessageActionsLook>('tray');
   readonly suggestions = input(false, { transform: booleanAttribute });
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   readonly autoplay = input<string | null>(null);
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
@@ -15827,15 +15871,19 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }
 
@@ -16191,15 +16239,15 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   afterNextRender,
   booleanAttribute,
+  DestroyRef,
   inject,
   input,
   signal,
-  Injectable,
-  OnDestroy,
   computed,
+  Injectable,
+  type OnDestroy,
 } from '@angular/core';
 import {
   RubyMessageImports,
@@ -16210,13 +16258,13 @@ import {
   RubyToolCall,
   RubyStreamingText,
   RubyThread,
-  RubyComposerLayout,
-  RubyMessageActionsLook,
-  RubyToolStatus,
+  type RubyComposerLayout,
+  type RubyMessageActionsLook,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
 
@@ -16277,11 +16325,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -16294,18 +16348,18 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -16333,7 +16387,7 @@ export class ChatDemo implements OnDestroy {
         from: 'assistant',
         text: '',
         streaming: true,
-        ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}),
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
       },
     ]);
     const patch = (p: Partial<DemoMessage>) =>
@@ -16342,7 +16396,9 @@ export class ChatDemo implements OnDestroy {
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -16351,13 +16407,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -16366,7 +16426,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming
+        m.streaming === true
           ? {
               ...m,
               streaming: false,
@@ -16388,15 +16448,20 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {
+      return;
+    }
+    const prompt = list[at - 1].text;
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',
@@ -16467,7 +16532,7 @@ export class ScDemoChat {
   readonly actions = input<RubyMessageActionsLook>('tray');
   readonly suggestions = input(false, { transform: booleanAttribute });
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   readonly autoplay = input<string | null>(null);
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
@@ -16480,15 +16545,19 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }
 
@@ -17102,9 +17171,9 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyMultiSelect, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
-const LABELS: RubyPickOption<string>[] = [
+const LABELS: Array<RubyPickOption<string>> = [
   { value: 'bug', label: 'Bug', keywords: ['defect', 'broken'] },
   { value: 'feature', label: 'Feature', keywords: ['new'] },
   { value: 'design', label: 'Design', keywords: ['ui', 'visual'] },
@@ -17300,7 +17369,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyNavMenuImports, RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
+import { RubyNavMenuImports, type RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
 import {
   RubyIcon,
   rubyBox,
@@ -17322,10 +17391,11 @@ import {
 export class Example {
   protected readonly rubyUsers = rubyUsers;
   protected readonly rubyGlobe = rubyGlobe;
-  protected readonly versions: { name: string; label: string; variant: RubyNavMenuVariant }[] = [
-    { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
-    { name: 'morph', label: 'Morphing join', variant: 'morph' },
-  ];
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyNavMenuVariant }> =
+    [
+      { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
+      { name: 'morph', label: 'Morphing join', variant: 'morph' },
+    ];
   protected readonly products = [
     { icon: rubyBox, title: 'Sites', text: 'Deploy on push' },
     { icon: rubyZap, title: 'Functions', text: 'Run at the edge' },
@@ -17800,25 +17870,25 @@ in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   computed,
+  DestroyRef,
   inject,
   signal,
   ChangeDetectionStrategy,
+  input,
   LOCALE_ID,
   ViewEncapsulation,
-  input,
 } from '@angular/core';
-import { RubyTableImports, RubyAutoSkeleton, RubyColumn } from '@reazndev/ruby-ui/data';
+import { RubyTableImports, RubyAutoSkeleton, type RubyColumn } from '@reazndev/ruby-ui/data';
 import {
   RubyListImports,
   RubyAvatarGroup,
   RubyAvatar,
   RubyDescriptionList,
-  RubyAvatarPerson,
+  type RubyAvatarPerson,
   RubyProgress,
 } from '@reazndev/ruby-ui/display';
-import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionListImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
@@ -17828,8 +17898,8 @@ import {
   rubyGlobe,
   rubyServer,
   rubyShield,
-  RubyIcon,
   rubyArrowUpRight,
+  RubyIcon,
 } from '@reazndev/ruby-ui/icons';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 
@@ -17935,7 +18005,7 @@ export class ScStat {
     new Intl.NumberFormat(this.locale(), this.format()).format(this.goal() ?? 0),
   );
   protected readonly good = computed(() =>
-    this.trend() ? this.direction() === this.goodWhen() : null,
+    (this.trend() ?? 0) !== 0 ? this.direction() === this.goodWhen() : null,
   );
 }
 
@@ -18000,7 +18070,7 @@ const DEPLOYS: Deploy[] = [
   { name: 'worker-sync', status: 'Failed', region: 'Frankfurt', ms: 3104 },
 ];
 
-const REGIONS: RubyPickOption<string>[] = [
+const REGIONS: Array<RubyPickOption<string>> = [
   { value: 'fra', label: 'Frankfurt', hint: 'eu-central', icon: rubyServer },
   { value: 'iad', label: 'Virginia', hint: 'us-east', icon: rubyGlobe },
   { value: 'hnd', label: 'Tokyo', hint: 'ap-northeast', icon: rubyShield },
@@ -18074,7 +18144,7 @@ export class Example {
     { label: 'Visitors', value: 12480, trend: 0.12 },
     { label: 'Signups', value: 1204, trend: 0.04 },
   ];
-  protected readonly columns: RubyColumn<Deploy>[] = [
+  protected readonly columns: Array<RubyColumn<Deploy>> = [
     { key: 'name', label: 'Service' },
     { key: 'status', label: 'Status' },
     { key: 'region', label: 'Region' },
@@ -18085,8 +18155,11 @@ export class Example {
     this.fetch();
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
-  protected tone(row: Deploy) {
-    return row.status === 'Ready' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
+  protected tone(row: Deploy): 'success' | 'warning' | 'danger' {
+    if (row.status === 'Ready') {
+      return 'success';
+    }
+    return row.status === 'Building' ? 'warning' : 'danger';
   }
   private fetch(): void {
     this.timer = setTimeout(() => {
@@ -19005,8 +19078,8 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 import {
   RubyCounterPreloader,
-  RubyCounterPreloaderVariant,
-  RubyPreloader,
+  type RubyCounterPreloaderVariant,
+  type RubyPreloader,
 } from '@reazndev/ruby-ui/showpiece';
 import { NgTemplateOutlet } from '@angular/common';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
@@ -19025,7 +19098,7 @@ import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 })
 export class Example {
   protected readonly replayIcon = rubyRotateCcw;
-  protected readonly counters: { label: string; variant: RubyCounterPreloaderVariant }[] = [
+  protected readonly counters: Array<{ label: string; variant: RubyCounterPreloaderVariant }> = [
     { label: 'Corner count (default)', variant: 'corner' },
     { label: 'Ring iris', variant: 'ring' },
   ];
@@ -19197,7 +19270,11 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyPricingImports, RubyPricingPeriod, RubyPriceTier } from '@reazndev/ruby-ui/blocks';
+import {
+  RubyPricingImports,
+  type RubyPricingPeriod,
+  type RubyPriceTier,
+} from '@reazndev/ruby-ui/blocks';
 
 const TIERS: readonly RubyPriceTier[] = [
   {
@@ -19654,7 +19731,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {
@@ -19888,15 +19965,15 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   afterNextRender,
   booleanAttribute,
+  DestroyRef,
   inject,
   input,
   signal,
-  Injectable,
-  OnDestroy,
   computed,
+  Injectable,
+  type OnDestroy,
 } from '@angular/core';
 import {
   RubyMessageImports,
@@ -19907,13 +19984,13 @@ import {
   RubyToolCall,
   RubyStreamingText,
   RubyThread,
-  RubyComposerLayout,
-  RubyMessageActionsLook,
-  RubyToolStatus,
+  type RubyComposerLayout,
+  type RubyMessageActionsLook,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
 
@@ -19974,11 +20051,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -19991,18 +20074,18 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -20030,7 +20113,7 @@ export class ChatDemo implements OnDestroy {
         from: 'assistant',
         text: '',
         streaming: true,
-        ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}),
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
       },
     ]);
     const patch = (p: Partial<DemoMessage>) =>
@@ -20039,7 +20122,9 @@ export class ChatDemo implements OnDestroy {
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -20048,13 +20133,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -20063,7 +20152,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming
+        m.streaming === true
           ? {
               ...m,
               streaming: false,
@@ -20085,15 +20174,20 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {
+      return;
+    }
+    const prompt = list[at - 1].text;
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',
@@ -20164,7 +20258,7 @@ export class ScDemoChat {
   readonly actions = input<RubyMessageActionsLook>('tray');
   readonly suggestions = input(false, { transform: booleanAttribute });
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   readonly autoplay = input<string | null>(null);
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
@@ -20177,15 +20271,19 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }
 
@@ -20701,7 +20799,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component, signal, DestroyRef, inject } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyReasoning, RubyStreamingText, RubyToolStatus } from '@reazndev/ruby-ui/ai';
+import { RubyReasoning, RubyStreamingText, type RubyToolStatus } from '@reazndev/ruby-ui/ai';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
 const DEMO_THOUGHTS =
@@ -20731,11 +20829,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -20753,12 +20857,12 @@ function streamsOfPage(): (s: FakeStream) => FakeStream {
   inject(DestroyRef).onDestroy(() => live.forEach((s) => s.stop()));
   return (s) => {
     live.add(s);
-    s.done.then(() => live.delete(s));
+    s.done.then(() => live.delete(s)).catch(reportError);
     return s;
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 const TOOLS = ['Read design.md', 'Searched components', 'Ran the build'];
 
@@ -20777,7 +20881,7 @@ export class Example {
   private stream?: FakeStream;
   private run = 0;
   constructor() {
-    this.play();
+    this.play().catch(reportError);
   }
   protected async play(): Promise<void> {
     const run = ++this.run;
@@ -20787,16 +20891,19 @@ export class Example {
     this.statuses.set(TOOLS.map(() => 'running'));
     this.stream = this.track(fakeStream(DEMO_THOUGHTS, (t) => this.thoughts.set(t), 2.2));
     for (const [i, ms] of [1400, 2600, 3800].entries()) {
-      wait(ms).then(
-        () =>
-          run === this.run &&
-          this.statuses.update((s) =>
-            s.map((x, j) => (j === i ? (i === 2 ? 'error' : 'done') : x)),
-          ),
-      );
+      const next = i === 2 ? 'error' : 'done';
+      wait(ms)
+        .then(() => {
+          if (run === this.run) {
+            this.statuses.update((s) => s.map((x, j) => (j === i ? next : x)));
+          }
+        })
+        .catch(reportError);
     }
     await this.stream.done;
-    if (run === this.run) this.thinking.set(false);
+    if (run === this.run) {
+      this.thinking.set(false);
+    }
   }
 }
 ```
@@ -22225,7 +22332,7 @@ list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubySelect, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import {
   rubyCircle,
   rubyCircleCheck,
@@ -22234,7 +22341,7 @@ import {
   rubyLoaderCircle,
 } from '@reazndev/ruby-ui/icons';
 
-const STATUSES: RubyPickOption<string>[] = [
+const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
   { value: 'todo', label: 'Todo', icon: rubyClock, hint: '8' },
   { value: 'progress', label: 'In progress', icon: rubyLoaderCircle, hint: '5' },
@@ -23861,7 +23968,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
 
 const LENGTH = 214;
@@ -23885,8 +23992,9 @@ export class Example {
   });
   constructor() {
     const timer = setInterval(() => {
-      if (this.playing() || this.a() || this.b() || this.c() || this.d())
+      if (this.playing() || this.a() || this.b() || this.c() || this.d()) {
         this.seconds.update((s) => (s + 1) % LENGTH);
+      }
     }, 1000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
@@ -24193,7 +24301,7 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 ## Complete example
 
 ```ts
-import { Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
 import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 @Component({
@@ -24749,7 +24857,7 @@ const TASKS: Task[] = [
 export class Example {
   protected readonly a = signal(TASKS.slice(0, 4));
   protected readonly b = signal(TASKS.slice(0, 4));
-  protected readonly title = (t: Task) => t.title;
+  protected readonly title = (t: Task): string => t.title;
 }
 ```
 
@@ -25682,7 +25790,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStatusDot, RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyStatusDot, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -25690,7 +25798,7 @@ import { RubyStatusDot, RubyStatus } from '@reazndev/ruby-ui/feedback';
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly states: { status: RubyStatus; text: string; pulse?: boolean }[] = [
+  protected readonly states: Array<{ status: RubyStatus; text: string; pulse?: boolean }> = [
     { status: 'success', text: 'Ready' },
     { status: 'warning', text: 'Building', pulse: true },
     { status: 'info', text: 'Deploying', pulse: true },
@@ -25832,7 +25940,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
+import { RubyStepTrack, type RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 
 const SETUP_STEPS = [
   'Create a project',
@@ -25842,10 +25950,12 @@ const SETUP_STEPS = [
 ];
 
 function trackSteps(done: number): RubyStepTrackStep[] {
-  return SETUP_STEPS.map((label, i) => ({
-    label,
-    state: i < done ? 'done' : i === done ? 'current' : 'next',
-  }));
+  return SETUP_STEPS.map((label, i) => {
+    if (i < done) {
+      return { label, state: 'done' };
+    }
+    return { label, state: i === done ? 'current' : 'next' };
+  });
 }
 
 @Component({
@@ -26254,11 +26364,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -26276,7 +26392,7 @@ function streamsOfPage(): (s: FakeStream) => FakeStream {
   inject(DestroyRef).onDestroy(() => live.forEach((s) => s.stop()));
   return (s) => {
     live.add(s);
-    s.done.then(() => live.delete(s));
+    s.done.then(() => live.delete(s)).catch(reportError);
     return s;
   };
 }
@@ -26300,7 +26416,7 @@ export class Example {
     this.text.set('');
     this.streaming.set(true);
     const s = (this.live = this.track(fakeStream(DEMO_ANSWER, (t) => this.text.set(t))));
-    s.done.then(() => this.live === s && this.streaming.set(false));
+    s.done.then(() => this.live === s && this.streaming.set(false)).catch(reportError);
   }
 }
 ```
@@ -26465,15 +26581,15 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   afterNextRender,
   booleanAttribute,
+  DestroyRef,
   inject,
   input,
   signal,
-  Injectable,
-  OnDestroy,
   computed,
+  Injectable,
+  type OnDestroy,
 } from '@angular/core';
 import {
   RubyMessageImports,
@@ -26484,13 +26600,13 @@ import {
   RubyToolCall,
   RubyStreamingText,
   RubyThread,
-  RubyComposerLayout,
-  RubyMessageActionsLook,
-  RubyToolStatus,
+  type RubyComposerLayout,
+  type RubyMessageActionsLook,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
 
@@ -26551,11 +26667,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -26568,18 +26690,18 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -26607,7 +26729,7 @@ export class ChatDemo implements OnDestroy {
         from: 'assistant',
         text: '',
         streaming: true,
-        ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}),
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
       },
     ]);
     const patch = (p: Partial<DemoMessage>) =>
@@ -26616,7 +26738,9 @@ export class ChatDemo implements OnDestroy {
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -26625,13 +26749,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -26640,7 +26768,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming
+        m.streaming === true
           ? {
               ...m,
               streaming: false,
@@ -26662,15 +26790,20 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {
+      return;
+    }
+    const prompt = list[at - 1].text;
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',
@@ -26741,7 +26874,7 @@ export class ScDemoChat {
   readonly actions = input<RubyMessageActionsLook>('tray');
   readonly suggestions = input(false, { transform: booleanAttribute });
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   readonly autoplay = input<string | null>(null);
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
@@ -26754,15 +26887,19 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }
 
@@ -27280,7 +27417,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { RubyToc, type RubyTocItem } from '@reazndev/ruby-ui/navigation';
 
 const sections = (prefix: string): RubyTocItem[] => [
   { id: `${prefix}-intro`, label: 'Introduction' },
@@ -27525,10 +27662,10 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 import { Component, signal } from '@angular/core';
 import {
   RubyTableImports,
-  RubyColumn,
-  RubySort,
-  RubyTableLook,
-  RubyTableNarrow,
+  type RubyColumn,
+  type RubySort,
+  type RubyTableLook,
+  type RubyTableNarrow,
 } from '@reazndev/ruby-ui/data';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import { NgTemplateOutlet, DecimalPipe } from '@angular/common';
@@ -27627,7 +27764,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 })
 export class Example {
   protected readonly rows = USAGE;
-  protected readonly columns: RubyColumn<Usage>[] = [
+  protected readonly columns: Array<RubyColumn<Usage>> = [
     { key: 'provider', label: 'Provider', sortable: true },
     { key: 'model', label: 'Model' },
     { key: 'status', label: 'Status', sortable: true },
@@ -27640,7 +27777,7 @@ export class Example {
   protected readonly look = signal<RubyTableLook>('lines');
   protected readonly density = signal<'regular' | 'compact'>('regular');
   protected readonly narrow = signal<RubyTableNarrow>('scroll');
-  protected tone(row: Usage) {
+  protected tone(row: Usage): (typeof STATUS)[Usage['status']] {
     return STATUS[row.status];
   }
 }
@@ -28362,8 +28499,8 @@ const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live']
 })
 export class Example {
   protected readonly index = signal(0);
-  protected readonly line = () => LINES[this.index()];
   protected readonly rubyRotateCcw = rubyRotateCcw;
+  protected readonly line = (): string => LINES[this.index()];
   protected next(): void {
     this.index.update((i) => (i + 1) % LINES.length);
   }
@@ -28655,7 +28792,7 @@ Instant speed and forced colors keep the native caret.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAppearanceSettings, RubyAppearanceLook } from '@reazndev/ruby-ui/patterns';
+import { RubyAppearanceSettings, type RubyAppearanceLook } from '@reazndev/ruby-ui/patterns';
 
 @Component({
   selector: 'app-example',
@@ -28663,7 +28800,7 @@ import { RubyAppearanceSettings, RubyAppearanceLook } from '@reazndev/ruby-ui/pa
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly looks: { look: RubyAppearanceLook; label: string }[] = [
+  protected readonly looks: Array<{ look: RubyAppearanceLook; label: string }> = [
     { look: 'tiles', label: 'Preview tiles, default' },
     { look: 'compact', label: 'Compact panel' },
   ];
@@ -28950,15 +29087,15 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   afterNextRender,
   booleanAttribute,
+  DestroyRef,
   inject,
   input,
   signal,
-  Injectable,
-  OnDestroy,
   computed,
+  Injectable,
+  type OnDestroy,
 } from '@angular/core';
 import {
   RubyMessageImports,
@@ -28969,13 +29106,13 @@ import {
   RubyToolCall,
   RubyStreamingText,
   RubyThread,
-  RubyComposerLayout,
-  RubyMessageActionsLook,
-  RubyToolStatus,
+  type RubyComposerLayout,
+  type RubyMessageActionsLook,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
 
@@ -29036,11 +29173,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -29053,18 +29196,18 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -29092,7 +29235,7 @@ export class ChatDemo implements OnDestroy {
         from: 'assistant',
         text: '',
         streaming: true,
-        ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}),
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
       },
     ]);
     const patch = (p: Partial<DemoMessage>) =>
@@ -29101,7 +29244,9 @@ export class ChatDemo implements OnDestroy {
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -29110,13 +29255,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -29125,7 +29274,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming
+        m.streaming === true
           ? {
               ...m,
               streaming: false,
@@ -29147,15 +29296,20 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {
+      return;
+    }
+    const prompt = list[at - 1].text;
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',
@@ -29226,7 +29380,7 @@ export class ScDemoChat {
   readonly actions = input<RubyMessageActionsLook>('tray');
   readonly suggestions = input(false, { transform: booleanAttribute });
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   readonly autoplay = input<string | null>(null);
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
@@ -29239,15 +29393,19 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }
 
@@ -29730,7 +29888,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTimelineImports, RubyTimelineLook } from '@reazndev/ruby-ui/data';
+import { RubyTimelineImports, type RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
   rubyCheck,
   rubyGitBranch,
@@ -29755,7 +29913,7 @@ const EVENTS = [
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly versions: { name: string; label: string; look: RubyTimelineLook }[] = [
+  protected readonly versions: Array<{ name: string; label: string; look: RubyTimelineLook }> = [
     { name: 'Icon badges', label: 'look="badges", default', look: 'badges' },
     { name: 'Dot rail', label: 'look="rail"', look: 'rail' },
   ];
@@ -29959,10 +30117,10 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
 import { Component, inject } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import {
-  RubyToastData,
-  RubyToastPlacement,
-  RubyToastStatus,
+  type RubyToastData,
   RubyToaster,
+  type RubyToastPlacement,
+  type RubyToastStatus,
 } from '@reazndev/ruby-ui/feedback';
 import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
 
@@ -30003,14 +30161,19 @@ export class Example {
       placement,
       duration,
       action: withAction
-        ? { label: pick === 'danger' ? 'Retry' : 'Undo', run: () => {} }
+        ? {
+            label: pick === 'danger' ? 'Retry' : 'Undo',
+            run: () => {
+              /* The example has no external action. */
+            },
+          }
         : undefined,
     });
   }
   protected promise(): void {
     const ok = this.wins++ % 3 !== 2;
     const task = new Promise<number>((resolve, reject) =>
-      setTimeout(() => (ok ? resolve(3) : reject()), 2200),
+      setTimeout(() => (ok ? resolve(3) : reject(new Error('Demo publish failed'))), 2200),
     );
     this.toaster
       .promise(
@@ -30019,7 +30182,12 @@ export class Example {
           loading: 'Publishing',
           success: (n) => ({
             title: `Published in ${n} s`,
-            action: { label: 'Open', run: () => {} },
+            action: {
+              label: 'Open',
+              run: () => {
+                /* The example has no external action. */
+              },
+            },
           }),
           error: {
             title: 'Publish timed out',
@@ -30028,7 +30196,9 @@ export class Example {
         },
         { placement: 'bottom-end' },
       )
-      .catch(() => {});
+      .catch(() => {
+        /* The toast already displays the rejection. */
+      });
   }
 }
 ```
@@ -30801,9 +30971,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/navigation';
 import {
-  RubyIconData,
   rubyArchive,
   rubyClock,
+  type RubyIconData,
   rubySend,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
@@ -30998,8 +31168,8 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
-import { rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui/icons';
+import { RubyTree, type RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyCode, rubyFileText, rubyImage } from '@reazndev/ruby-ui/icons';
 
 const FILES: RubyTreeNode[] = [
   {
@@ -31667,7 +31837,7 @@ export class Example {
   );
   private readonly primaryPage = this.outletPath(PRIMARY_OUTLET);
   protected readonly activeTab = computed(
-    () => TABS.find((t) => t.path && this.primaryPage() === t.path) ?? TABS[0],
+    () => TABS.find((t) => t.path !== '' && this.primaryPage() === t.path) ?? TABS[0],
   );
   private outletPath(outlet: string) {
     return computed(() => {
@@ -31852,7 +32022,7 @@ Row height is the `itemSize` input, because the scroller measures with it. Set t
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyVirtualListImports, RubyVirtualListLook } from '@reazndev/ruby-ui/data';
+import { RubyVirtualListImports, type RubyVirtualListLook } from '@reazndev/ruby-ui/data';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { NgTemplateOutlet } from '@angular/common';
 

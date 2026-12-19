@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { RubyNumberField, RubyNumberFieldButtons } from '@reazndev/ruby-ui/fields';
+import { RubyNumberField, type RubyNumberFieldButtons } from '@reazndev/ruby-ui/fields';
 import { rubyUsers } from '@reazndev/ruby-ui/icons';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-field-number-page',
@@ -174,7 +174,7 @@ export class FieldNumberPage {
   protected readonly disabled = signal(false);
   protected readonly amount = signal<number | null>(8);
   protected readonly buttonOptions = pickOptions(this.placements);
-  protected readonly stepOptions: RubyPickOption<number>[] = [1, 5, 10].map((value) => ({ value, label: String(value) }));
+  protected readonly stepOptions: Array<RubyPickOption<number>> = [1, 5, 10].map((value) => ({ value, label: String(value) }));
   protected readonly seats = signal<number | null>(12);
   protected readonly qty = signal<number | null>(2);
   protected readonly opacity = signal<number | null>(64);

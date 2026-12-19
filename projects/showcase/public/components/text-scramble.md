@@ -100,8 +100,8 @@ const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live']
 })
 export class Example {
   protected readonly index = signal(0);
-  protected readonly line = () => LINES[this.index()];
   protected readonly rubyRotateCcw = rubyRotateCcw;
+  protected readonly line = (): string => LINES[this.index()];
   protected next(): void {
     this.index.update((i) => (i + 1) % LINES.length);
   }

@@ -1,40 +1,43 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
   signal,
   untracked,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
+  injectPaginationState,
   NgpPagination,
   NgpPaginationButton,
   NgpPaginationFirst,
   NgpPaginationLast,
   NgpPaginationNext,
   NgpPaginationPrevious,
-  injectPaginationState,
 } from 'ng-primitives/pagination';
-import { RubyShape } from '../../foundations/shape/shape';
+
+import { cancelAnimations } from '../../foundations/dom';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
-import { HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
+import { type HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
+import { lastModality, trackModality } from '../../foundations/interactions/modality';
+import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { motionBlur } from '../../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { nonZeroOr } from '../../foundations/numeric';
+import { RubyShape } from '../../foundations/shape/shape';
 import { RubyIcon } from '../../icons/icon';
 import { rubyChevronLeft, rubyChevronRight, rubyChevronsLeft, rubyChevronsRight } from '../../icons/icons';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
-import { motionBlur } from '../../foundations/motion/effects';
-import { lastModality, trackModality } from '../../foundations/interactions/modality';
-import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { injectRubyLabels } from '../../services/labels';
-import { cancelAnimations } from '../../foundations/dom';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -45,10 +48,10 @@ type Slot = number | null;
  */
 function pageWindow(page: number, count: number, size: number): Slot[] {
   const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
-  if (count <= size) return range(1, count);
+  if (count <= size) {return range(1, count);}
   const sib = Math.floor((size - 5) / 2);
-  if (page <= size - 3) return [...range(1, size - 2), null, count];
-  if (page >= count - (size - 4)) return [1, null, ...range(count - (size - 3), count)];
+  if (page <= size - 3) {return [...range(1, size - 2), null, count];}
+  if (page >= count - (size - 4)) {return [1, null, ...range(count - (size - 3), count)];}
   return [1, null, ...range(page - sib, page + sib), null, count];
 }
 
@@ -148,7 +151,7 @@ export class RubyPagination {
   });
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   /** Each number's slot at the last render, to glide from when the window moves. */
   private readonly slotOf = new WeakMap<HTMLElement, number>();
@@ -167,12 +170,12 @@ export class RubyPagination {
         const num = tray.querySelector<HTMLElement>('.ruby-page:not(.ruby-page-step)');
         const step = tray.querySelector<HTMLElement>('.ruby-page-step');
         const avail = parent.clientWidth;
-        if (!avail || !num || !step) return;
+        if (avail === 0 || !num || !step) {return;}
         const css = getComputedStyle(tray);
-        const gap = parseFloat(css.columnGap) || 0;
+        const gap = nonZeroOr(parseFloat(css.columnGap), 0);
         const room = avail - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 2 * (step.offsetWidth + gap);
         const fit = Math.floor((room + gap) / (num.offsetWidth + gap));
-        this.fitSize.set(fit % 2 ? fit : fit - 1);
+        this.fitSize.set(fit % 2 !== 0 ? fit : fit - 1);
       };
       const resized: RubyMeasure = () => rubySizes.schedule(checkWidth);
       rubySizes.observe(parent, resized);
@@ -188,7 +191,7 @@ export class RubyPagination {
     // Reaching the first or last page disables the arrow under the pointer; it stops being hovered.
     afterRenderEffect(() => {
       this.page();
-      if (untracked(this.hot)?.matches('[data-disabled]')) zone?.set(null);
+      if ((untracked(this.hot)?.matches('[data-disabled]') === true)) {zone?.set(null);}
     });
     afterRenderEffect(() => {
       this.slots();
@@ -209,19 +212,20 @@ export class RubyPagination {
     this.shownPage = page;
     const duration = this.motion.ms(RUBY_DURATION.move);
     for (const { nativeElement: button } of this.nums()) {
-      const label = button.firstElementChild as HTMLElement;
+      const label = button.firstElementChild;
+      if (!(label instanceof HTMLElement)) {continue;}
       const was = this.slotOf.get(button);
       const now = button.offsetLeft;
       this.slotOf.set(button, now);
       const drawn = was === undefined ? 0 : new DOMMatrix(getComputedStyle(label).transform).m41;
       cancelAnimations(label);
-      if (!animate) continue;
+      if (!animate) {continue;}
       if (was === undefined) {
-        const from = dir * (button.offsetWidth + (parseFloat(getComputedStyle(button.parentElement!).columnGap) || 0));
+        const from = dir * (button.offsetWidth + (nonZeroOr(parseFloat(getComputedStyle(button.parentElement!).columnGap), 0)));
         label.animate([{ transform: `translateX(${from}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration, easing: RUBY_EASE.io });
       } else {
         const from = was + drawn - now;
-        if (Math.abs(from) < 1) continue;
+        if (Math.abs(from) < 1) {continue;}
         label.animate([{ transform: `translateX(${from}px)` }, { transform: 'none' }], { duration, easing: RUBY_EASE.io });
       }
       motionBlur(label, duration, 1.2, 'x');

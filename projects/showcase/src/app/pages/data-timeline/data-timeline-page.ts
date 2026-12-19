@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyTimeline, RubyTimelineItem, RubyTimelineLook } from '@reazndev/ruby-ui/data';
+import { RubyTimeline, RubyTimelineItem, type RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
   rubyCheck,
   rubyGitBranch,
@@ -9,8 +9,8 @@ import {
   rubyZap,
 } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const ago = (minutes: number) => Date.now() - minutes * 60_000;
 
@@ -82,7 +82,7 @@ const EVENTS = [
   `,
 })
 export class DataTimelinePage {
-  protected readonly versions: { name: string; label: string; look: RubyTimelineLook }[] = [
+  protected readonly versions: Array<{ name: string; label: string; look: RubyTimelineLook }> = [
     { name: 'Icon badges', label: 'look="badges", default', look: 'badges' },
     { name: 'Dot rail', label: 'look="rail"', look: 'rail' },
   ];

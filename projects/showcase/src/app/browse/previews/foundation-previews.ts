@@ -1,37 +1,38 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, signal, viewChildren } from '@angular/core';
 import {
+  notchShape,
   RubyFuse,
   RubyIndicator,
   RubyInteractive,
   RubyLayer,
-  RubyLayerLevel,
+  type RubyLayerLevel,
   RubyShape,
-  notchShape,
 } from '@reazndev/ruby-ui';
-import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge, type RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyContentSwap, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import {
-  RubyIcon,
-  RubyIconData,
   rubyBell,
   rubyBellOff,
   rubyCheck,
   rubyEye,
   rubyEyeOff,
   rubyHeart,
+  RubyIcon,
+  type RubyIconData,
   rubyLock,
   rubyLockOpen,
   rubyMoon,
   rubyPause,
-  rubyPlus,
   rubyPlay,
+  rubyPlus,
   rubySearch,
   rubySun,
   rubyTriangleAlert,
   rubyVolume2,
   rubyVolumeX,
 } from '@reazndev/ruby-ui/icons';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+
 import { hot, press } from './sim';
 
 /** One hue's ten steps; the ramp crossfades from hue to hue while a status badge changes tone. */
@@ -55,7 +56,7 @@ import { hot, press } from './sim';
 })
 export class ColorsPreview {
   protected readonly steps = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-  private readonly runs: { hue: string; tone: RubyTone; label: string }[] = [
+  private readonly runs: Array<{ hue: string; tone: RubyTone; label: string }> = [
     { hue: 'ruby', tone: 'accent', label: 'Brand' },
     { hue: 'green', tone: 'success', label: 'Saved' },
     { hue: 'amber', tone: 'warning', label: 'Check' },
@@ -108,7 +109,7 @@ export class ColorsPreview {
   `,
 })
 export class LayersPreview {
-  protected readonly tiles: { level: RubyLayerLevel; sign: string; name: string }[] = [
+  protected readonly tiles: Array<{ level: RubyLayerLevel; sign: string; name: string }> = [
     { level: -2, sign: '−2', name: 'Well in a card' },
     { level: -1, sign: '−1', name: 'Card and field' },
     { level: 0, sign: '0', name: 'Ground' },
@@ -207,7 +208,7 @@ export class ShapePreview {
   `,
 })
 export class InteractionsPreview {
-  private readonly pills = viewChildren(RubyInteractive, { read: ElementRef });
+  private readonly pills = viewChildren<RubyInteractive, ElementRef<HTMLElement>>(RubyInteractive, { read: ElementRef });
 
   constructor() {
     const show = (i: number | null, down = false) => () => {
@@ -381,7 +382,7 @@ export class ServicesPreview {
 })
 export class IconsPreview {
   private readonly heroes: RubyIconData[] = [rubyPlay, rubyPause, rubyHeart, rubySearch, rubyCheck];
-  protected readonly pairs: [RubyIconData, RubyIconData][] = [
+  protected readonly pairs: Array<[RubyIconData, RubyIconData]> = [
     [rubyEye, rubyEyeOff],
     [rubyBell, rubyBellOff],
     [rubyLock, rubyLockOpen],

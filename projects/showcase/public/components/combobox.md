@@ -151,7 +151,7 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyCombobox, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -188,7 +188,7 @@ const TEAM = [
   person('Jade', 'Lucas'),
 ];
 
-const PEOPLE: RubyPickOption<string>[] = TEAM.map(({ id, name }) => ({
+const PEOPLE: Array<RubyPickOption<string>> = TEAM.map(({ id, name }) => ({
   value: id,
   label: name,
 })).sort((a, b) => a.label.localeCompare(b.label));

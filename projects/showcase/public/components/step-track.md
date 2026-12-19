@@ -122,7 +122,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
+import { RubyStepTrack, type RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 
 const SETUP_STEPS = [
   'Create a project',
@@ -132,10 +132,12 @@ const SETUP_STEPS = [
 ];
 
 function trackSteps(done: number): RubyStepTrackStep[] {
-  return SETUP_STEPS.map((label, i) => ({
-    label,
-    state: i < done ? 'done' : i === done ? 'current' : 'next',
-  }));
+  return SETUP_STEPS.map((label, i) => {
+    if (i < done) {
+      return { label, state: 'done' };
+    }
+    return { label, state: i === done ? 'current' : 'next' };
+  });
 }
 
 @Component({

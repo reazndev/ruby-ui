@@ -1,5 +1,7 @@
-import { Directive, booleanAttribute, input, numberAttribute } from '@angular/core';
-import { PIXEL_FX_DEFAULTS, PixelFx, PixelFxMode, PixelFxOptions } from './core/fx';
+import { booleanAttribute, Directive, input, numberAttribute } from '@angular/core';
+
+import { PIXEL_FX_DEFAULTS, PixelFx, type PixelFxOptions } from './core/fx';
+import type { PixelFxMode } from './core/fx-modes';
 import { hostPixelEffect } from './effect';
 
 /**
@@ -13,7 +15,7 @@ import { hostPixelEffect } from './effect';
 export class RubyPixelFx {
   readonly mode = input(PIXEL_FX_DEFAULTS.mode, {
     alias: 'rubyPixelFx',
-    transform: (v: PixelFxMode | '') => v || PIXEL_FX_DEFAULTS.mode,
+    transform: (v: PixelFxMode | '') => v === '' ? PIXEL_FX_DEFAULTS.mode : v,
   });
   /** The look's scale in CSS pixels: a pixel, dot, scanline, grain or brush. Kaleidoscope: the slice count. */
   readonly cell = input(PIXEL_FX_DEFAULTS.cell, { transform: (v: unknown) => numberAttribute(v, PIXEL_FX_DEFAULTS.cell) });

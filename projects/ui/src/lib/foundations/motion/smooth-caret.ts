@@ -1,23 +1,26 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
+  createComponent,
   DestroyRef,
   Directive,
+  DOCUMENT,
+  effect,
   ElementRef,
   EnvironmentInjector,
-  Injectable,
-  ViewEncapsulation,
-  afterNextRender,
-  createComponent,
-  effect,
   inject,
+  Injectable,
   untracked,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyMeasure, rubySizes } from '../layout/sizes';
-import { RubyPreferences } from '../theme/preferences';
+
 import { listen } from '../dom';
-import { RUBY_DURATION, RubyMotion, RubySpring } from '../motion/motion';
+import { RUBY_DURATION, RubyMotion } from './motion';
+import { RubySpring } from './spring';
+import { type RubyMeasure, rubySizes } from '../layout/sizes';
+import { isNonZero, nonZeroOr } from '../numeric';
+import { RubyPreferences } from '../theme/preferences';
 
 /**
  * How far the caret smears behind itself while it travels: `per` pixels for each pixel of speed
@@ -70,7 +73,9 @@ class RubySmoothCaretStyleLoader {
   private loaded = false;
 
   load(): void {
-    if (this.loaded) return;
+    if (this.loaded) {
+      return;
+    }
     this.loaded = true;
     createComponent(RubySmoothCaretStyles, { environmentInjector: this.injector });
   }
@@ -92,11 +97,10 @@ class RubySmoothCaretStyleLoader {
   host: { '[attr.data-ruby-caret]': 'on() ? "" : null' },
 })
 export class RubySmoothCaret {
-  private readonly input: HTMLInputElement = inject(ElementRef<HTMLInputElement>).nativeElement;
+  private readonly input: HTMLInputElement = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(RubyMotion);
   private readonly preferences = inject(RubyPreferences);
-  protected readonly on = () => this.preferences.smoothCaret() && !this.preferences.forcedColors() && !this.motion.instant() && this.input.selectionStart != null;
 
   private caret: HTMLElement | null = null;
   private mirror: HTMLElement | null = null;
@@ -120,13 +124,7 @@ export class RubySmoothCaret {
   constructor() {
     inject(RubySmoothCaretStyleLoader).load();
     const win = this.doc.defaultView!;
-    const schedule = () => {
-      if (this.queued || !this.caret) return;
-      this.queued = win.requestAnimationFrame(() => {
-        this.queued = 0;
-        this.update();
-      });
-    };
+    const schedule = () => this.schedule(win);
     const resized: RubyMeasure = () => schedule();
     const onSelection = () => this.doc.activeElement === this.input && schedule();
     const onPointer = () => (this.pointer = true);
@@ -137,22 +135,27 @@ export class RubySmoothCaret {
       following = win.requestAnimationFrame(track);
     };
     const follow = () => {
-      if (!following) track();
+      if (!isNonZero(following)) {
+        track();
+      }
     };
     const unfollow = () => {
       win.cancelAnimationFrame(following);
       following = 0;
       schedule();
     };
-    const events = ['input', 'select', 'focus', 'blur', 'scroll', 'keydown', 'keyup', 'pointerdown', 'pointerup', 'compositionupdate', 'compositionend'];
     const destroyRef = inject(DestroyRef);
     const on = <E extends Event>(type: string, handler: (event: E) => void, target: EventTarget = this.input) =>
       listen(target, type, handler, { destroyRef });
 
     afterNextRender(() => {
       const parent = this.input.parentElement;
-      if (!parent) return;
-      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      if (!parent) {
+        return;
+      }
+      if (getComputedStyle(parent).position === 'static') {
+        parent.style.position = 'relative';
+      }
       this.caret = this.doc.createElement('span');
       this.caret.className = 'ruby-caret';
       this.caret.setAttribute('aria-hidden', 'true');
@@ -161,16 +164,22 @@ export class RubySmoothCaret {
       this.mirror.setAttribute('aria-hidden', 'true');
       this.mirror.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
       this.input.after(this.caret, this.mirror);
-      events.forEach((e) => on(e, schedule));
+      CARET_EVENTS.forEach((e) => on(e, schedule));
       on('pointerdown', onPointer);
       on('keydown', onKey);
-      on<PointerEvent>('pointermove', (e) => e.buttons && schedule());
+      on<PointerEvent>('pointermove', (e) => {
+        if (e.buttons !== 0) {
+          schedule();
+        }
+      });
       // A transitioning font (an auto-fitting amount) moves the text with no event: follow it.
       on('transitionrun', follow);
       on('transitionend', unfollow);
       on('transitioncancel', unfollow);
       on('selectionchange', onSelection, this.doc);
-      if (typeof ResizeObserver !== 'undefined') rubySizes.observe(this.input, resized);
+      if (typeof ResizeObserver !== 'undefined') {
+        rubySizes.observe(this.input, resized);
+      }
       schedule();
     });
 
@@ -183,12 +192,23 @@ export class RubySmoothCaret {
 
     destroyRef.onDestroy(() => {
       rubySizes.unobserve(this.input, resized);
-      win?.cancelAnimationFrame?.(this.frame);
-      win?.cancelAnimationFrame?.(this.queued);
-      win?.cancelAnimationFrame?.(following);
+      // Server-side teardown runs even when the host has no animation frame API.
+      cancelCaretFrames(this.doc.defaultView, this.frame, this.queued, following);
       clearTimeout(this.blinkTimer);
       this.caret?.remove();
       this.mirror?.remove();
+    });
+  }
+  protected readonly on = (): boolean =>
+    this.preferences.smoothCaret() && !this.preferences.forcedColors() && !this.motion.instant() && this.input.selectionStart != null;
+
+  private schedule(win: Window): void {
+    if (Boolean(this.queued) || !this.caret) {
+      return;
+    }
+    this.queued = win.requestAnimationFrame(() => {
+      this.queued = 0;
+      this.update();
     });
   }
 
@@ -219,7 +239,7 @@ export class RubySmoothCaret {
     }
     if (metrics.x === this.x.target) {
       // Nothing moved sideways (a key without travel, a resize): redraw in place and rest again.
-      if (!this.frame) {
+      if (!isNonZero(this.frame)) {
         this.paint(this.drawn.x, 0);
         this.settle();
       }
@@ -228,7 +248,7 @@ export class RubySmoothCaret {
     this.x.to(metrics.x, this.travel(now, Math.abs(metrics.x - previous.x) / (metrics.size * KEY_MOVE.em)), now);
     this.movedAt = now;
     // In a burst the first frame already shows the move: the new text paints in this frame too.
-    this.run(this.smear ? now : now + FRAME);
+    this.run(isNonZero(this.smear) ? now : now + FRAME);
   }
 
   /**
@@ -248,7 +268,9 @@ export class RubySmoothCaret {
     const keyed = Math.max(KEY_MOVE.min, full * Math.min(1, chars / KEY_MOVE.full));
     const burst = now - this.movedAt < full && chars <= 1.5;
     this.smear = !burst && chars > KEY_MOVE.smear ? 1 : 0;
-    if (!burst) return keyed;
+    if (!burst) {
+      return keyed;
+    }
     const travel = Math.min(keyed, (now - this.movedAt) / 2);
     return travel < FRAME * 1.5 ? 0 : travel;
   }
@@ -265,13 +287,27 @@ export class RubySmoothCaret {
   private measure(): { x: number; top: number; height: number; size: number } | null {
     const el = this.input;
     const { selectionStart: start, selectionEnd: end } = el;
-    if (start === null || start !== end) return null;
+    if (start === null || start !== end) {
+      return null;
+    }
     const cs = getComputedStyle(el);
     const mirror = this.mirror!;
     // Longhands: the `font` shorthand serializes as '' when e.g. tabular figures are on.
-    (['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'letterSpacing', 'wordSpacing', 'textTransform', 'fontFeatureSettings', 'fontVariantNumeric', 'fontKerning'] as const).forEach(
-      (prop) => (mirror.style[prop] = cs[prop]),
-    );
+    (
+      [
+        'fontFamily',
+        'fontSize',
+        'fontWeight',
+        'fontStyle',
+        'fontStretch',
+        'letterSpacing',
+        'wordSpacing',
+        'textTransform',
+        'fontFeatureSettings',
+        'fontVariantNumeric',
+        'fontKerning',
+      ] as const
+    ).forEach((prop) => (mirror.style[prop] = cs[prop]));
     const text = el.type === 'password' ? PASSWORD_DOT.repeat(el.value.length) : el.value;
     mirror.textContent = text.slice(0, start);
     const k = this.scale();
@@ -294,7 +330,7 @@ export class RubySmoothCaret {
   /** The parent's on-screen scale, so a scaled field still lines the caret up. */
   private scale(): number {
     const parent = this.input.parentElement!;
-    return parent.getBoundingClientRect().width / parent.offsetWidth || 1;
+    return nonZeroOr(parent.getBoundingClientRect().width / parent.offsetWidth, 1);
   }
 
   /** Paints this frame at once (a jump lands with the text it follows), then every frame until rest. */
@@ -337,7 +373,9 @@ export class RubySmoothCaret {
   /** Blink only after the caret has rested a moment, never while it moves. */
   private settle(): void {
     // A caret blink is a system cadence, not motion: fixed timing, and a steady caret at Instant.
-    if (this.motion.instant()) return;
+    if (this.motion.instant()) {
+      return;
+    }
     clearTimeout(this.blinkTimer);
     this.blinkTimer = setTimeout(() => {
       this.blink = this.caret!.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.55 }, { opacity: 0 }], {
@@ -352,4 +390,22 @@ export class RubySmoothCaret {
     this.blink?.cancel();
     this.blink = null;
   }
+}
+
+const CARET_EVENTS = [
+  'input',
+  'select',
+  'focus',
+  'blur',
+  'scroll',
+  'keydown',
+  'keyup',
+  'pointerdown',
+  'pointerup',
+  'compositionupdate',
+  'compositionend',
+];
+
+function cancelCaretFrames(view: Partial<Window> | null, ...frames: number[]): void {
+  for (const frame of frames) {view?.cancelAnimationFrame?.(frame);}
 }

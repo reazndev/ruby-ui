@@ -1,9 +1,11 @@
-import { CSP_NONCE, PLATFORM_ID, Provider } from '@angular/core';
+import { CSP_NONCE, PLATFORM_ID, type Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { provideRuby } from '../config/config';
-import { RubyPalette, RubyPaletteConfig, paletteCss, withRubyPalette } from './palette';
+
+import { RubyPalette, withRubyPalette } from './palette';
 import { PALETTE_BASE } from './palette-base';
+import { paletteCss, type RubyPaletteConfig } from './palette-css';
+import { provideRuby } from '../config/config';
 
 const ACCENT_TOKENS = [
   ...[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map((step) => `--ruby-${step}`),
@@ -34,6 +36,7 @@ describe('paletteCss', () => {
   });
 
   it('sets every accent token and every neutral source in both modes', () => {
+    expect.hasAssertions();
     const sheet = paletteCss(BLUE);
     const names = [...ACCENT_TOKENS, ...Object.keys(PALETTE_BASE.light)];
     for (const selector of [":root, [data-theme='light'] {", "[data-theme='dark'] {"]) {
@@ -51,8 +54,9 @@ describe('paletteCss', () => {
 
   it('ignores values that are not #rrggbb', () => {
     expect(paletteCss({ accent: '#zzzzzz', ground: '#fff' })).toBe('');
-    expect(paletteCss({ accent: 'red' as `#${string}` })).toBe('');
-    expect(paletteCss({ accent: '#0271f3}</style>' as `#${string}` })).toBe('');
+    // @ts-expect-error -- Verify the runtime fallback for non-hex input from JavaScript.
+  expect(paletteCss({ accent: 'red' })).toBe('');
+    expect(paletteCss({ accent: '#0271f3}</style>' })).toBe('');
     expect(paletteCss({})).toBe('');
   });
 });

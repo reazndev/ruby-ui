@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { map } from 'rxjs';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyColumn, RubyTableImports } from '@reazndev/ruby-ui/data';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { type RubyColumn, RubyTableImports } from '@reazndev/ruby-ui/data';
 import {
   RubyAvatar,
   RubyAvatarGroup,
@@ -16,9 +16,10 @@ import {
 import { RubyTransitionName } from '@reazndev/ruby-ui/effects';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import { RubyFieldImports, RubyFormFieldImports, RubySearchImports } from '@reazndev/ruby-ui/fields';
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyArrowLeft, rubyCreditCard, rubyPlus, rubyUserPlus } from '@reazndev/ruby-ui/icons';
-import { ACTIVITY, INVOICES, Invoice, MEMBERS, Member, PROJECTS } from './data';
+import { map } from 'rxjs';
+
+import { ACTIVITY, type Invoice, INVOICES, type Member, MEMBERS, PROJECTS } from './data';
 
 /** Shared look of the demo pages, the way a real app page reads: a header over sections. */
 const SCREEN_STYLES = `
@@ -351,7 +352,7 @@ export class VtOverview {
 export class VtMembers {
   protected readonly members = MEMBERS;
   protected readonly invite = rubyUserPlus;
-  protected readonly columns: RubyColumn<Member>[] = [
+  protected readonly columns: Array<RubyColumn<Member>> = [
     { key: 'name', label: 'Name' },
     { key: 'role', label: 'Role' },
     { key: 'status', label: 'Status' },
@@ -364,46 +365,7 @@ export class VtMembers {
   selector: 'sc-vt-billing',
   imports: [VtHead, RubyShape, RubyLayer, RubyButton, RubyDescriptionList, RubyMeter, RubyTableImports, RubyStatusDot],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <sc-vt-head title="Billing" text="Your plan, what you use and what you paid.">
-      <button
-        rubyButton
-        variant="primary"
-        size="sm"
-        [icon]="card">Upgrade</button>
-    </sc-vt-head>
-    <div class="cols">
-      <section class="card" rubyShape rubyLayer="-1">
-        <h3>Team plan</h3>
-        <ruby-description-list>
-          <div><dt>Price</dt><dd>$120 a month</dd></div>
-          <div><dt>Renews</dt><dd>Jan 1, 2027</dd></div>
-        </ruby-description-list>
-      </section>
-      <section class="card" rubyShape rubyLayer="-1">
-        <h3>Usage</h3>
-        @for (use of usage; track use.label) {
-          <div class="use">
-            <span class="use-head"><span>{{ use.label }}</span><small>{{ use.value }} of {{ use.max }} {{ use.unit }}</small></span>
-            <ruby-meter
-              [value]="use.value"
-              [max]="use.max"
-              [warn]="use.max * 0.75"
-              [showValue]="false"
-              [attr.aria-label]="use.label" />
-          </div>
-        }
-      </section>
-    </div>
-    <section class="section">
-      <h3>Invoices</h3>
-      <ruby-table [data]="invoices" [columns]="columns">
-        <ng-template rubyCell="status" let-row>
-          <span class="state"><ruby-status-dot [status]="row.status.tone" />{{ row.status.label }}</span>
-        </ng-template>
-      </ruby-table>
-    </section>
-  `,
+  templateUrl: './billing.html',
   styles: [
     SCREEN_STYLES,
     `
@@ -422,7 +384,7 @@ export class VtBilling {
   ];
   protected readonly invoices = INVOICES;
   protected readonly card = rubyCreditCard;
-  protected readonly columns: RubyColumn<Invoice>[] = [
+  protected readonly columns: Array<RubyColumn<Invoice>> = [
     { key: 'id', label: 'Invoice' },
     { key: 'date', label: 'Date' },
     { key: 'amount', label: 'Amount', numeric: true, value: (r) => `$${r.amount}` },
@@ -438,38 +400,7 @@ export class VtBilling {
   selector: 'sc-vt-layout',
   imports: [VtHead, RubyShape, RubyLayer, RubyTransitionName, RubyBadge, RubyProgress, RubyAvatarGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <sc-vt-head rubyTransitionName="layout-heading" title="Projects" [text]="projects.length + ' projects across three teams'" />
-    <div class="items" [class.grid]="grid()">
-      @for (p of projects; track p.id) {
-        <div
-          class="card"
-          rubyShape
-          rubyLayer="-1"
-          [rubyTransitionName]="'layout-' + p.id">
-          <span class="top">
-            <span class="swatch" [style.background]="p.tone"></span>
-            <span class="name">
-              <b>{{ p.name }}</b>
-              <small>{{ p.team }} · {{ p.lead }}</small>
-            </span>
-            <ruby-badge [tone]="p.status.tone">{{ p.status.label }}</ruby-badge>
-          </span>
-          @if (grid()) {
-            <p>{{ p.summary }}</p>
-          }
-          <span class="foot">
-            <ruby-progress [value]="p.progress" [attr.aria-label]="p.name + ' progress'" />
-            <ruby-avatar-group
-              [people]="p.people"
-              [total]="p.people.length"
-              [size]="24"
-              [attr.aria-label]="p.name + ' team'" />
-          </span>
-        </div>
-      }
-    </div>
-  `,
+  templateUrl: './layout.html',
   styles: [
     SCREEN_STYLES,
     `
@@ -490,5 +421,5 @@ export class VtBilling {
 export class VtLayout {
   protected readonly projects = PROJECTS;
   /** The `layout` outlet's `grid` route sets it; its empty route shows the list. */
-  protected readonly grid = toSignal(inject(ActivatedRoute).data.pipe(map((d) => !!d['grid'])), { initialValue: false });
+  protected readonly grid = toSignal(inject(ActivatedRoute).data.pipe(map((d) => d['grid'] === true)), { initialValue: false });
 }

@@ -1,18 +1,22 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   Directive,
   ElementRef,
-  InjectionToken,
-  ViewEncapsulation,
-  WritableSignal,
-  computed,
   inject,
+  InjectionToken,
   input,
+  ViewEncapsulation,
+  type WritableSignal,
 } from '@angular/core';
 import { injectDatePickerWeek, injectDateRangePickerState } from 'ng-primitives/date-picker';
-import { RubyShape, ShapeBox, ShapeKind, stackOutline } from '../foundations/shape';
+
 import { dayKey } from './dates';
+import { isNonZero } from '../foundations/numeric';
+import { stackOutline } from '../foundations/shape/joins';
+import { type ShapeBox, type ShapeKind } from '../foundations/shape/kinds';
+import { RubyShape } from '../foundations/shape/shape';
 
 /** The day under the pointer in a calendar, provided by the month view for the range preview. */
 export const RUBY_CALENDAR_HOVER = new InjectionToken<WritableSignal<Date | null>>('RUBY_CALENDAR_HOVER');
@@ -33,15 +37,15 @@ export function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
   return (ctx) => {
     const boxes = ctx.targets
       .map((row, i): ShapeBox | null => {
-        const span = spans[i];
-        if (!span || !row.height) return null;
+        const span = spans.at(i);
+        if (!span || !isNonZero(row.height)) {return null;}
         const col = row.width / 7;
         const d = row.height;
         return { x: row.x + (span.from + 0.5) * col - d / 2, y: row.y, width: (span.to - span.from) * col + d, height: d, radius: d / 2 };
       })
       .filter((b): b is ShapeBox => !!b)
       .sort((a, b) => a.y - b.y);
-    if (!boxes.length) return null;
+    if (boxes.length === 0) {return null;}
     // Joined rows meet halfway across the gap, so the outline has no seam.
     const chains: ShapeBox[][] = [];
     for (const box of boxes) {
@@ -64,7 +68,7 @@ export function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
 /** Marks a week row with its part of the range (or of the preview), for the band over the grid. */
 @Directive({ selector: '[rubyRangeRow]' })
 export class RubyRangeRow {
-  readonly element: HTMLElement = inject(ElementRef).nativeElement;
+  readonly element: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly week = injectDatePickerWeek<Date>();
   private readonly range = injectDateRangePickerState<Date>({ optional: true });
   private readonly hover = inject(RUBY_CALENDAR_HOVER);
@@ -74,17 +78,18 @@ export class RubyRangeRow {
    * (or, with the keyboard, to the focused day).
    */
   private readonly bounds = computed(() => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- Optional ng-primitives state is absent outside a range picker despite its declared signal type.
     const range = this.range?.();
     const start = range?.startDate();
     const end = range?.endDate() ?? this.hover() ?? range?.focusedDate();
-    if (!start || !end) return null;
+    if (!start || !end) {return null;}
     const [a, b] = [dayKey(start), dayKey(end)].sort((x, y) => x - y);
     return a === b ? null : { a, b };
   });
 
   readonly span = computed<RangeSpan | null>(() => {
     const bounds = this.bounds();
-    if (!bounds) return null;
+    if (!bounds) {return null;}
     const keys = this.week.map(dayKey);
     const from = keys.findIndex((k) => k >= bounds.a);
     const to = keys.reduce((last, k, i) => (k <= bounds.b ? i : last), -1);
@@ -112,6 +117,6 @@ export class RubyRangeBand {
   protected readonly targets = computed(() => this.spanned().map((row) => row.element));
   protected readonly kind = computed(() => {
     const spans = this.spanned().map((row) => row.span()!);
-    return spans.length ? rangeBandShape(spans) : null;
+    return spans.length > 0 ? rangeBandShape(spans) : null;
   });
 }

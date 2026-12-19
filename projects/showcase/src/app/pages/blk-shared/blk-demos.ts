@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyBlockAlign, RubyHero } from '@reazndev/ruby-ui/blocks';
+import { type RubyBlockAlign, RubyHero } from '@reazndev/ruby-ui/blocks';
 import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
 import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
+
 import { HERO_WORDS } from './blk-data';
 
 /** The hero with demo copy, shared by the hero page and the landing page. */

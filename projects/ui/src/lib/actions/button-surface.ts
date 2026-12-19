@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, input } from '@angular/core';
-import { RubyIcon, RubyIconData } from '../icons';
+import { ChangeDetectionStrategy, Component, Directive, input, ViewEncapsulation } from '@angular/core';
+
+import { RubyIcon, type RubyIconData } from '../icons';
 
 export type RubyButtonVariant = 'primary' | 'secondary' | 'float' | 'ghost' | 'danger';
 export type RubyButtonSize = 'sm' | 'md' | 'lg';

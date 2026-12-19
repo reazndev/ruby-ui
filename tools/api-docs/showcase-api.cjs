@@ -1,9 +1,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
+
 const ts = require('typescript');
-const { typeOf, defOf } = require('./members.cjs');
-const { parseFront } = require('./guides.cjs');
+
 const { out } = require('./api.json');
+const { parseFront } = require('./guides.cjs');
+const { defOf, typeOf } = require('./members.cjs');
 const repo = path.resolve(__dirname, '../..');
 const guidesDir = path.join(repo, 'docs/components');
 const records = new Map(out.map((item) => [item.cls, item]));
@@ -35,6 +37,33 @@ const notes = {
   },
 };
 
+function bindingDetails(field, entry, type) {
+  const description = field.jsDoc?.[0]?.comment;
+  const binding = { type };
+  if (typeof description === 'string') {binding.description = description.replace(/\s+/g, ' ');}
+  if (entry.type.members?.some((m) => m.name.text === 'required' && m.type.getText() === 'true')) {binding.required = true;}
+  return binding;
+}
+
+function addBinding(entry, cls, aliases, bindings) {
+  const alias = entry.type.literal?.text ?? entry.type.members?.find((m) => m.name.text === 'alias')?.type.literal.text;
+  const field = cls.members.find((m) => m.name?.text === entry.name.text);
+  const type = field?.type?.typeArguments?.[0]?.getText();
+  if (!alias || !type) {return;}
+  const binding = bindingDetails(field, entry, aliases.get(type) ?? type);
+  bindings.set(alias, binding);
+}
+
+function directiveBindings(metadata, cls, aliases) {
+  const bindings = new Map();
+  for (const map of [metadata[3], metadata[4]]) {
+    for (const entry of map.members ?? []) {
+      addBinding(entry, cls, aliases, bindings);
+    }
+  }
+  return bindings;
+}
+
 // Read Angular's public aliases and their signal types from the installed primitives.
 function readPrimitives() {
   const dir = path.join(repo, 'node_modules/ng-primitives/types');
@@ -44,21 +73,8 @@ function readPrimitives() {
     const aliases = new Map(src.statements.filter(ts.isTypeAliasDeclaration).map((s) => [s.name.text, s.type.getText()]));
     for (const cls of src.statements.filter(ts.isClassDeclaration)) {
       const metadata = cls.members.find((m) => m.name?.text === 'ɵdir')?.type?.typeArguments;
-      if (!metadata) continue;
-      const bindings = new Map();
-      for (const map of [metadata[3], metadata[4]]) {
-        for (const entry of map.members ?? []) {
-          const alias = entry.type.literal?.text ?? entry.type.members?.find((m) => m.name.text === 'alias')?.type.literal.text;
-          const field = cls.members.find((m) => m.name?.text === entry.name.text);
-          const type = field?.type?.typeArguments?.[0]?.getText();
-          if (!alias || !type) continue;
-          const description = field.jsDoc?.[0]?.comment;
-          const binding = { type: aliases.get(type) ?? type };
-          if (typeof description === 'string') binding.description = description.replace(/\s+/g, ' ');
-          if (entry.type.members?.some((m) => m.name.text === 'required' && m.type.getText() === 'true')) binding.required = true;
-          bindings.set(alias, binding);
-        }
-      }
+      if (!metadata) {continue;}
+      const bindings = directiveBindings(metadata, cls, aliases);
       directives.set(cls.name.text, bindings);
     }
   }
@@ -74,7 +90,7 @@ function hostMembers(record) {
         const [source, name = source] = value.split(':').map((part) => part.trim());
         const field = primitives.get(directive)?.get(source)
           ?? records.get(directive)?.members.map(memberFor).find((m) => m.name === source);
-        if (field) bindings.push({ ...field, name, kind });
+        if (field) {bindings.push({ ...field, name, kind });}
       }
     }
   }
@@ -82,13 +98,13 @@ function hostMembers(record) {
 }
 
 function memberFor(member) {
-  const kind = member.fn.startsWith('output') ? 'output' : member.fn.startsWith('model') ? 'model' : 'input';
+  const kind = ['output', 'model'].find((prefix) => member.fn.startsWith(prefix)) ?? 'input';
   const alias = member.args.join(', ').match(/alias:\s*'([^']+)'/)?.[1];
   const type = typeOf(member).replace(/^\s*\|\s*/, '') || (kind === 'output' && !member.fn.startsWith('outputFrom') ? 'void' : '');
   const result = { name: alias ?? member.name, type, kind };
-  if (member.doc) result.description = member.doc;
-  if (member.fn.endsWith('!')) result.required = true;
-  else if (kind !== 'output' && defOf(member) !== '–') result.defaultValue = defOf(member);
+  if (member.doc) {result.description = member.doc;}
+  if (member.fn.endsWith('!')) {result.required = true;}
+  else if (kind !== 'output' && defOf(member) !== '–') {result.defaultValue = defOf(member);}
   return result;
 }
 
@@ -112,19 +128,19 @@ function buildReferences() {
   const guideByClass = new Map();
   for (const file of fs.readdirSync(guidesDir).filter((name) => name.endsWith('.md')).sort()) {
     const { showcase, classes } = parseFront(fs.readFileSync(path.join(guidesDir, file), 'utf8'));
-    if (!classes) continue;
+    if (!classes) {continue;}
     const names = classes.slice(1, -1).split(',').map((id) => id.trim());
-    for (const name of names) guideByClass.set(name, file);
-    if (!showcase) continue;
+    for (const name of names) {guideByClass.set(name, file);}
+    if (!showcase) {continue;}
     const route = showcase.replace(/^\//, '');
     const page = result[route] ??= { api: [], guides: [] };
     page.guides.push(file);
     for (const name of names) {
       const record = records.get(name);
-      if (!record || (!record.meta.selector && !record.meta.name)) continue;
+      if (!record || (!record.meta.selector && !record.meta.name)) {continue;}
       const group = groupFor(record);
-      if (!group.members.length) continue;
-      if (!page.api.some((item) => item.selector === group.selector)) page.api.push(group);
+      if (!group.members.length) {continue;}
+      if (!page.api.some((item) => item.selector === group.selector)) {page.api.push(group);}
     }
   }
   result['selectable-list'] = structuredClone(result.listbox);

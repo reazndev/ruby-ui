@@ -1,7 +1,9 @@
 import { always, eventually } from '@antithesishq/bombadil';
 import { actions, extract, registerCustomAction } from '@antithesishq/bombadil/browser';
 
-export * from './common.ts';
+import { explore, noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections } from './common.ts';
+
+export { explore, noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections };
 
 const scrimsMatch = extract(
   ({ document }) =>
@@ -29,9 +31,9 @@ export const releaseScroll = always(eventually(() => unlocked.current).within(2,
 const contextTarget = extract(({ document, window }) => {
   const section = window.location.hash.slice(1);
   const canvas = Array.from(document.querySelectorAll('sc-ovl-context-menu-page .area')).find(
-    (el) => !section || el.closest('sc-section')?.id === section,
+    (el) => section === '' || el.closest('sc-section')?.id === section,
   );
-  if (!canvas || document.querySelector('ruby-context-menu')) return null;
+  if (!canvas || document.querySelector('ruby-context-menu')) {return null;}
   const rect = canvas.getBoundingClientRect();
   const x = rect.left + rect.width / 2;
   const y = rect.top + rect.height / 2;
@@ -40,7 +42,7 @@ const contextTarget = extract(({ document, window }) => {
 
 const openContextMenu = registerCustomAction(
   'openContextMenu',
-  async (document, _, x: number, y: number) => {
+  (document, _, x: number, y: number) => {
     document.elementFromPoint(x, y)?.dispatchEvent(
       new MouseEvent('contextmenu', {
         bubbles: true,
@@ -50,6 +52,7 @@ const openContextMenu = registerCustomAction(
         clientY: y,
       }),
     );
+    return Promise.resolve();
   },
 );
 

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyDescriptionLayout, RubyDescriptionList, RubyDescriptionSurface } from '@reazndev/ruby-ui/display';
+import { type RubyDescriptionLayout, RubyDescriptionList, type RubyDescriptionSurface } from '@reazndev/ruby-ui/display';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { REVIEWER } from '../demo-people';
-import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { REVIEWER } from '@showcase/pages/demo-people';
+import { DISP_IMPORTS, DISP_STYLES } from '@showcase/pages/disp-shared/disp';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface Pair {
   k: string;

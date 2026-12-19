@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
-import { RubyShape } from '../foundations/shape';
-import { RubyButtonVariant, buttonPaint } from './button';
+import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
+
+import { buttonPaint, type RubyButtonVariant } from './button-surface';
+import { RubyShape } from '../foundations/shape/shape';
 
 export type RubyButtonGroupVariant = Extract<RubyButtonVariant, 'primary' | 'secondary'>;
 

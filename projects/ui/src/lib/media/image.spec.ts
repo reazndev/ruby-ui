@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { expect, it, vi } from 'vitest';
+
 import { RubyImage } from './image';
+import { fixtureHost } from '../../fixture-host';
 
 it('forwards image request settings, reports failure and retries on a new source', () => {
   vi.stubGlobal('ResizeObserver', class {
@@ -18,7 +20,7 @@ it('forwards image request settings, reports failure and retries on a new source
     fixture.componentRef.setInput('referrerPolicy', 'no-referrer');
     fixture.componentRef.setInput('src', '/ridge.webp');
     fixture.detectChanges();
-    const host: HTMLElement = fixture.nativeElement;
+    const host: HTMLElement = fixtureHost(fixture);
     const image = host.querySelector('img')!;
     expect(image.hasAttribute('loading')).toBe(false);
     expect(image.getAttribute('crossorigin')).toBe('anonymous');

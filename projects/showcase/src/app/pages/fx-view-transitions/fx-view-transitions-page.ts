@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, PRIMARY_OUTLET, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { RubyRouteTransition } from '@reazndev/ruby-ui/effects';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 import { filter, map } from 'rxjs';
-import { FX_IMPORTS } from '../fx-shared/fx';
+
 import { VT_PANELS } from './routes';
 
 /** The first demo's tabs; a path inside the page, empty for the first. */
@@ -155,7 +156,7 @@ export class FxViewTransitionsPage {
   protected readonly grid = computed(() => this.layoutPage() === 'grid');
   private readonly primaryPage = this.outletPath(PRIMARY_OUTLET);
   /** A project page belongs to the Projects tab. */
-  protected readonly activeTab = computed(() => TABS.find((t) => t.path && this.primaryPage() === t.path) ?? TABS[0]);
+  protected readonly activeTab = computed(() => TABS.find((t) => t.path !== '' && this.primaryPage() === t.path) ?? TABS[0]);
 
   /** The path an outlet of this page shows, such as `members` for `(vertical:members)`. */
   private outletPath(outlet: string) {

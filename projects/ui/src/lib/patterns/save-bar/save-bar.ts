@@ -1,28 +1,29 @@
 import {
+  afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  ElementRef,
-  Injector,
-  ViewEncapsulation,
-  afterNextRender,
-  booleanAttribute,
   effect,
+  ElementRef,
   inject,
+  Injector,
   input,
   output,
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
 import { RubyButton } from '../../actions/button';
 import { RubyContentSwap } from '../../effects/content-swap';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
+import { RubyHotkeys } from '../../overlays/hotkeys';
 import { RubyAnnouncer } from '../../services/announcer';
-import { RubyHotkeys } from '../hotkeys';
 import { injectRubyLabels } from '../../services/labels';
 
 /** How long a first Escape waits for the second one. */
@@ -91,7 +92,7 @@ export class RubySaveBar {
   private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
   private readonly injector = inject(Injector);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private returnTo?: HTMLElement;
   private outcome?: string;
   private disarm: ReturnType<typeof setTimeout> | undefined;
@@ -100,15 +101,19 @@ export class RubySaveBar {
     const hotkeys = inject(RubyHotkeys);
     effect((onCleanup) => {
       if (!this.dirty()) {
-        if (this.outcome) void this.announcer.polite(this.outcome);
+        if (this.outcome !== undefined && this.outcome !== '') {
+          this.announcer.polite(this.outcome).catch((error: unknown) => reportError(error));
+        }
         this.outcome = undefined;
         return;
       }
-      untracked(() => this.announcer.polite(this.note()));
+      untracked(() => this.announcer.polite(this.note())).catch((error: unknown) => reportError(error));
       afterNextRender(
         () => {
           const el = this.body()?.nativeElement;
-          if (el) motionBlur(el, this.motion.ms(RUBY_DURATION.enter), 1.8, 'y');
+          if (el) {
+            motionBlur(el, this.motion.ms(RUBY_DURATION.enter), 1.8, 'y');
+          }
         },
         { injector: this.injector },
       );
@@ -125,13 +130,17 @@ export class RubySaveBar {
 
   protected rememberFocus(event: FocusEvent): void {
     const from = event.relatedTarget;
-    if (from instanceof HTMLElement && !this.host.contains(from)) this.returnTo = from;
+    if (from instanceof HTMLElement && !this.host.contains(from)) {
+      this.returnTo = from;
+    }
   }
 
   private prepare(outcome: string): void {
     this.outcome = outcome;
-    if (!this.host.contains(this.host.ownerDocument.activeElement)) return;
-    const target = this.returnTo?.isConnected ? this.returnTo : this.host;
+    if (!this.host.contains(this.host.ownerDocument.activeElement)) {
+      return;
+    }
+    const target = this.returnTo?.isConnected === true ? this.returnTo : this.host;
     target.focus({ preventScroll: true });
   }
 
@@ -147,18 +156,22 @@ export class RubySaveBar {
   }
 
   private escape(): void {
-    if (this.saving()) return;
+    if (this.saving()) {
+      return;
+    }
     if (!this.confirmDiscard() || this.armed()) {
       this.discardNow();
       return;
     }
     this.setArmed(true);
-    this.announcer.polite(this.labels.discardAskAgain);
+    this.announcer.polite(this.labels.discardAskAgain).catch((error: unknown) => reportError(error));
   }
 
   private setArmed(armed: boolean): void {
     clearTimeout(this.disarm);
     this.armed.set(armed);
-    if (armed) this.disarm = setTimeout(() => this.armed.set(false), ARM_MS);
+    if (armed) {
+      this.disarm = setTimeout(() => this.armed.set(false), ARM_MS);
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
-import { SC_KIT } from '../../kit/kit';
+import { RubyToc, type RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const sections = (prefix: string): RubyTocItem[] => [
   { id: `${prefix}-intro`, label: 'Introduction' },

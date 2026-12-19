@@ -1,7 +1,7 @@
 import { RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyIcon } from '@reazndev/ruby-ui/icons';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 /** Imports shared by the signature pages: the page kit, paint and states, and the tweak controls. */
 export const SIG_IMPORTS = [SC_KIT, RubyShape, RubyLayer, RubyInteractive, RubyIcon, RubySegmented, RubyToggle, RubySwitch] as const;

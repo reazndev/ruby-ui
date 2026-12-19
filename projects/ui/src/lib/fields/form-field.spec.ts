@@ -2,8 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { RubyFormFieldImports } from './form-field';
+
 import { RubyFieldImports } from './field';
+import { RubyFormFieldImports } from './form-field';
+import { fixtureHost } from '../../fixture-host';
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class {
@@ -34,7 +36,7 @@ it('only describes a field with an error while its message is shown', () => {
   const name = fixture.componentInstance.name;
   const descriptions = () => {
     fixture.detectChanges();
-    return (fixture.nativeElement as HTMLElement).querySelector('input')!.getAttribute('aria-describedby')?.split(' ');
+    return fixtureHost(fixture).querySelector('input')!.getAttribute('aria-describedby')?.split(' ');
   };
   expect(descriptions()).toEqual(['help']);
   name.markAsTouched();

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
-import { NotchDemo } from '../shape/shape-page';
+import { SC_KIT } from '@showcase/kit/kit';
+import { NotchDemo } from '@showcase/pages/shape/shape-page';
 
 @Component({
   selector: 'sc-interactions-page',

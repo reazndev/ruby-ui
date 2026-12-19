@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+
+import { type RubyBlockAlign } from './block';
 import { RubyStagger } from '../effects/in-view';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
-import { RubyBlockAlign } from './block';
+import { RubyShapeClip } from '../layout/shape-clip';
 
 /**
  * The first block of a site. The art (an ASCII field, a shader, a dither) fills a sunken stage

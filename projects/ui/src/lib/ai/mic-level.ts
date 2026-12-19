@@ -29,14 +29,15 @@ export function watchMicLevel(target: HTMLElement, bands = 5): () => void {
   };
 
   const start = async () => {
-    const media = globalThis.navigator?.mediaDevices;
-    if (!media?.getUserMedia || typeof AudioContext === 'undefined') return;
+    const host: {navigator?: Partial<Navigator>} = globalThis; const media = host.navigator?.mediaDevices;
+    if (typeof media?.getUserMedia !== 'function' || typeof AudioContext === 'undefined') {return;}
     try {
       stream = await media.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    // oxlint-disable-next-line preserve-caught-error -- Denying microphone access leaves the meter idle.
     } catch {
       return;
     }
-    if (stopped) return release();
+    if (stopped) { release();; return;}
     audio = new AudioContext();
     const analyser = audio.createAnalyser();
     analyser.fftSize = 512;
@@ -57,7 +58,7 @@ export function watchMicLevel(target: HTMLElement, bands = 5): () => void {
         const from = edges[b];
         const to = Math.max(from + 1, edges[b + 1]);
         let sum = 0;
-        for (let i = from; i < to; i++) sum += bins[i];
+        for (let i = from; i < to; i++) {sum += bins[i];}
         const raw = sum / (to - from) / 255;
         // A square root lifts normal speaking volume into the upper half of the bar.
         const next = raw < FLOOR ? 0 : Math.min(1, Math.sqrt((raw - FLOOR) / (1 - FLOOR)) * 1.15);
@@ -77,7 +78,7 @@ export function watchMicLevel(target: HTMLElement, bands = 5): () => void {
     audio = undefined;
   };
 
-  void start();
+  start().catch((error: unknown) => reportError(error));
   return () => {
     stopped = true;
     cancelAnimationFrame(frame);

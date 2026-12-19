@@ -1,34 +1,34 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  Injector,
-  ViewEncapsulation,
-  afterNextRender,
   computed,
   effect,
+  ElementRef,
   inject,
+  Injector,
   input,
   linkedSignal,
   model,
   output,
   signal,
   untracked,
+  ViewEncapsulation,
 } from '@angular/core';
-import { FormField, email, form, readonly, required } from '@angular/forms/signals';
-import { RubyShape, RubyLayerLevel } from '@reazndev/ruby-ui';
+import { email, form, FormField, readonly, required } from '@angular/forms/signals';
+import { type RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyAnimateHeight, RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import {
-  RubyField,
-  RubyInput,
   RubyError,
+  RubyField,
   RubyFormField,
+  RubyInput,
   RubyLabel,
   RubyOtp,
 } from '@reazndev/ruby-ui/fields';
-import { RubyIcon, rubyArrowLeft, rubyMail, rubyUser } from '@reazndev/ruby-ui/icons';
+import { rubyArrowLeft, RubyIcon, rubyMail, rubyUser } from '@reazndev/ruby-ui/icons';
 
 export type ScAuthMode = 'sign-in' | 'sign-up';
 export type ScAuthStep = 'details' | 'code';
@@ -309,28 +309,25 @@ export class ScAuthForm {
   /** The error, or the last one while it fades out after it clears. */
   protected readonly lastError = linkedSignal<string | null, string>({
     source: this.error,
-    computation: (error, prev) => error || prev?.value || '',
+    computation: (error, prev) => error !== null && error !== '' ? error : (prev?.value ?? ''),
   });
   protected readonly layer = computed(() => LAYER[this.surface()]);
   protected readonly direction = computed(() => (this.step() === 'code' ? 1 : -1));
-  protected readonly title = computed(() =>
-    this.step() === 'code'
-      ? 'Check your email'
-      : this.mode() === 'sign-in'
-        ? 'Sign in'
-        : 'Create your account',
-  );
+  protected readonly title = computed(() => {
+    if (this.step() === 'code') {return 'Check your email';}
+    return this.mode() === 'sign-in' ? 'Sign in' : 'Create your account';
+  });
   /** Continue stays on once both fields hold text; a bad address shows its error on submit. */
   protected readonly canContinue = computed(
-    () => !!this.email().trim() && (this.mode() === 'sign-in' || !!this.name().trim()),
+    () => this.email().trim() !== '' && (this.mode() === 'sign-in' || this.name().trim() !== ''),
   );
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
 
   constructor() {
     effect(() => {
-      if (this.error()) this.resetCode();
+      if ((this.error() ?? '') !== '') {this.resetCode();}
     });
 
     // A new step starts empty and takes the focus (not on first render).
@@ -338,8 +335,8 @@ export class ScAuthForm {
     effect(() => {
       const step = this.step();
       untracked(() => {
-        if (step === 'details') this.code.set('');
-        if (first) return void (first = false);
+        if (step === 'details') {this.code.set('');}
+        if (first) {return void (first = false);}
         afterNextRender(
           () =>
             this.host
@@ -357,7 +354,7 @@ export class ScAuthForm {
 
   protected submitDetails(event: Event): void {
     event.preventDefault();
-    if (!this.canContinue() || this.pending()) return;
+    if (!this.canContinue() || this.pending()) {return;}
     if (this.emailField().invalid()) {
       this.emailField().markAsTouched();
       return;
@@ -367,7 +364,7 @@ export class ScAuthForm {
 
   /** Asks the parent for a new code with the same details; the old code is cleared. */
   protected resend(): void {
-    if (this.pending()) return;
+    if (this.pending()) {return;}
     this.resetCode();
     this.emitDetails();
   }
@@ -392,7 +389,7 @@ export class ScAuthForm {
 
   protected submitCode(event?: Event): void {
     event?.preventDefault();
-    if (this.code().length < this.codeLength() || this.pending()) return;
+    if (this.code().length < this.codeLength() || this.pending()) {return;}
     this.verify.emit({ email: this.email().trim(), code: this.code() });
   }
 }

@@ -1,29 +1,31 @@
 import {
+  afterRenderEffect,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
+  effect,
   ElementRef,
   HOST_TAG_NAME,
-  ViewEncapsulation,
-  afterRenderEffect,
-  booleanAttribute,
-  effect,
   inject,
   input,
   linkedSignal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { motionBlur } from '../foundations/motion/effects';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyShape } from '../foundations/shape';
-import { RubyIconData } from '../icons';
-import { RubySpinner } from './spinner';
-import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
-import { cancelAnimations } from '../foundations/dom';
 
-export { buttonPaint, RubyButtonBody } from './button-surface';
-export type { RubyButtonSize, RubyButtonVariant } from './button-surface';
+import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, type RubyButtonSize, RubyButtonSurface, type RubyButtonVariant } from './button-surface';
+import { RubySpinner } from './spinner';
+import { cancelAnimations } from '../foundations/dom';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { motionBlur } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
+import { type RubyIconData } from '../icons';
+
+
+
 
 /** Spinner size per button size: the icon size, so loading never changes the width. */
 const SPINNER_SIZE: Record<RubyButtonSize, number> = { sm: 14, md: 16, lg: 18 };
@@ -58,15 +60,15 @@ function swapLoading(host: HTMLElement, pending: boolean, duration: number): Ani
 /** Shared native host for a button, an icon button or an app's own button. */
 @Directive({ host: LOADING_BUTTON_HOST })
 abstract class RubyButtonHost extends RubyButtonSurface {
-  readonly el: HTMLButtonElement | HTMLAnchorElement = inject(ElementRef).nativeElement;
+  readonly el: HTMLButtonElement | HTMLAnchorElement = inject<ElementRef<HTMLButtonElement | HTMLAnchorElement>>(ElementRef).nativeElement;
   /** primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap. */
   readonly variant = input<RubyButtonVariant>('secondary');
   /** `type` on a <button>; ignored on links. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
-
-  protected readonly faceVariant = () => this.variant();
   protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
+
+  protected readonly faceVariant = () => this.variant();
 }
 
 /** Pair with a rubyButtonBody span in the host component's template. */
@@ -90,7 +92,7 @@ export abstract class RubyButtonBase extends RubyButtonHost {
   /** The spinner mounts on the first `loading` and stays, so idle buttons carry no spinner. */
   protected readonly hasSpinner = linkedSignal<boolean, boolean>({
     source: () => this.ngp.pending(),
-    computation: (pending, previous) => pending || !!previous?.value,
+    computation: (pending, previous) => pending || (previous?.value === true),
   });
 
   constructor() {
@@ -113,16 +115,16 @@ export abstract class RubyButtonBase extends RubyButtonHost {
         shown = pending;
         return;
       }
-      if (running || shown === pending) return;
+      if (running || shown === pending) {return;}
 
       shown = pending;
       const swap = swapLoading(host, pending, motion.ms(RUBY_DURATION.move));
       running = swap;
       Promise.allSettled(swap.map((animation) => animation.finished)).then(() => {
-        if (running !== swap) return;
+        if (running !== swap) {return;}
         running = undefined;
         sync();
-      });
+      }).catch((error: unknown) => reportError(error));
     };
     afterRenderEffect({ write: sync });
     inject(DestroyRef).onDestroy(cancel);

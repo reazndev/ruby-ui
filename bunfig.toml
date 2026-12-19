@@ -1,0 +1,40 @@
+env = false
+
+[fmt]
+printWidth = 100
+tabWidth = 2
+useTabs = false
+singleQuote = true
+semi = true
+trailingComma = "all"
+arrowParens = "always"
+endOfLine = "lf"
+singleAttributePerLine = true
+bracketSameLine = false
+bracketSpacing = true
+htmlWhitespaceSensitivity = "strict"
+sortImports = false
+sortPackageJson = false
+ignorePatterns = [
+  "**/generated/**",
+  "**/*.generated.*",
+  "**/vendor/**",
+  "**/bun.lock",
+  "**/.ui-cache/**",
+  "docs/**",
+  "projects/ui/src/components/**",
+  "projects/ui/src/lib/icons/set/**",
+  "projects/ui/src/lib/icons/all.ts",
+  "projects/ui/src/lib/icons/icons.ts",
+  "projects/ui/styles/_layers.scss",
+  "projects/ui/styles/_palette.scss",
+  "projects/ui/design-catalog.json",
+  "projects/showcase/public/**",
+  "projects/showcase/src/app/pages/changelog/latest.ts",
+  "tools/visual/baselines/**",
+  "tools/bun-angular/vendor/**"
+]
+
+[[fmt.overrides]]
+files = ["*.html", "**/*.html"]
+options = { parser = "angular" }

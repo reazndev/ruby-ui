@@ -1,22 +1,25 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  LOCALE_ID,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  type ElementRef,
   inject,
   input,
+  LOCALE_ID,
   untracked,
   viewChild,
 } from '@angular/core';
-import { layoutSize } from '../foundations/shape/box';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubySpring } from '../foundations/motion/spring';
+
 import { loadEffectStyles } from './styles';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubySpring } from '../foundations/motion/spring';
+import { nonZeroOr } from '../foundations/numeric';
+import { layoutSize } from '../foundations/shape/box';
 
 /** Each column repeats its digits on both sides of the one in view, so a roll never runs out. */
 const COPIES = 3;
@@ -70,11 +73,23 @@ function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
       case 'plusSign':
       case 'minusSign':
         return [{ key: 'sign', digit: false, text: part.value === '-' ? '−' : part.value }];
-      default: {
-        const n = (seen[part.type] = (seen[part.type] ?? -1) + 1);
-        return [{ key: `${part.type}${n}`, digit: false, text: part.value }];
-      }
+      case 'compact':
+      case 'currency':
+      case 'decimal':
+      case 'exponentInteger':
+      case 'exponentMinusSign':
+      case 'exponentSeparator':
+      case 'infinity':
+      case 'literal':
+      case 'nan':
+      case 'percent':
+      case 'percentSign':
+      case 'unit':
+      case 'unknown':
+        break;
     }
+    const n = (seen[part.type] = (seen[part.type] ?? -1) + 1);
+    return [{ key: `${part.type}${n}`, digit: false, text: part.value }];
   });
 }
 
@@ -161,16 +176,16 @@ export class RubySlidingNumber {
         untracked(() => this.render(next.text, next.value, next.tokens));
       },
     });
-    inject(DestroyRef).onDestroy(() => this.frame && cancelAnimationFrame(this.frame));
+    inject(DestroyRef).onDestroy(() => { if (this.frame !== 0) {cancelAnimationFrame(this.frame);} });
   }
 
   private render(next: string, value: number, tokens: Token[]): void {
     const prev = this.shown;
     const prevValue = this.prevValue;
     this.prevValue = value;
-    if (prev === next) return;
+    if (prev === next) {return;}
     this.shown = next;
-    if (prev !== undefined && this.announce()) this.announcer.announce(next, 'polite');
+    if (prev !== undefined && this.announce()) {this.announcer.announce(next, 'polite').catch((error: unknown) => reportError(error));}
     const dir = this.direction() ?? Math.sign(value - (prevValue ?? value));
     const animate = prev !== undefined && !this.motion.instant() && this.direction() !== 0;
     this.update(this.cellsRef().nativeElement, tokens, dir, animate);
@@ -179,7 +194,7 @@ export class RubySlidingNumber {
   /** The digit range of a column: `max` caps only the leading integer digit. */
   private rangeOf(token: Token, integers: number): number {
     const max = this.max();
-    if (max === undefined || token.key !== `i${integers - 1}`) return 10;
+    if (max === undefined || token.key !== `i${integers - 1}`) {return 10;}
     return Math.min(10, Math.floor(max / 10 ** (integers - 1)) + 1);
   }
 
@@ -190,7 +205,7 @@ export class RubySlidingNumber {
     const digits = this.digits();
     const sameDigits = this.stripDigits === digits;
     this.stripDigits = digits;
-    const live = this.cells.filter((c) => !c.leaving && (!c.digit || sameDigits));
+    const live = this.cells.filter((c) => c.leaving !== true && (!c.digit || sameDigits));
     const byKey = new Map(live.map((c) => [c.key, c]));
 
     // A cell carries over when its place holds the same kind of piece; a digit column whose range
@@ -209,8 +224,8 @@ export class RubySlidingNumber {
     const flushThrough = (until?: Cell) => {
       while (o < this.cells.length) {
         const old = this.cells[o++];
-        if (!kept.has(old)) order.push(old);
-        if (old === until) return;
+        if (!kept.has(old)) {order.push(old);}
+        if (old === until) {return;}
       }
     };
     const next: Cell[] = [];
@@ -235,37 +250,41 @@ export class RubySlidingNumber {
     flushThrough();
 
     order.forEach((c, i) => {
-      if (host.children[i] !== c.el) host.insertBefore(c.el, host.children[i] ?? null);
+      if (host.children[i] !== c.el) {host.insertBefore(c.el, host.children[i] ?? null);}
     });
     const current = new Set(next);
-    const leaving = order.filter((c) => !current.has(c) && !c.leaving);
+    const leaving = order.filter((c) => !current.has(c) && c.leaving !== true);
     this.cells = order;
     this.paint(now);
 
     if (!animate) {
       order.filter((c) => !current.has(c)).forEach((c) => c.el.remove());
       this.cells = next;
-      symbols.forEach((c) => (c.el.textContent = c.text));
+      for (const c of symbols) {c.el.textContent = c.text;}
       return;
     }
     const easing = this.motion.spring;
     symbols.forEach((c) => this.changeSymbol(c, duration, easing));
-    entering.forEach((c) => this.enter(c, dir || 1, duration, easing));
-    leaving.forEach((c) => this.leave(c, dir || 1, duration));
+    entering.forEach((c) => this.enter(c, nonZeroOr(dir, 1), duration, easing));
+    for (const c of leaving) {
+      c.leaving = true;
+      this.leave(c, nonZeroOr(dir, 1), duration);
+    }
   }
 
   /** Shortest roll in the direction of the change. */
   private rollSteps(from: number, to: number, dir: number, range: number): number {
-    if (from === to) return 0;
+    if (from === to) {return 0;}
     return dir < 0 ? -mod(from - to, range) : mod(to - from, range);
   }
 
   /** Symbols swap text through a short blur while the width eases between the two. */
   private changeSymbol(cell: Cell, duration: number, easing: string): void {
-    const from = layoutSize(cell.el)[0];
-    cell.el.textContent = cell.text;
-    const to = layoutSize(cell.el)[0];
-    cell.el.animate(
+    const { el, text } = cell;
+    const from = layoutSize(el)[0];
+    el.textContent = text;
+    const to = layoutSize(el)[0];
+    el.animate(
       [
         { width: `${from}px`, opacity: 0.2, filter: 'blur(2px)' },
         { width: `${to}px`, opacity: 1, filter: 'blur(0)' },
@@ -286,7 +305,6 @@ export class RubySlidingNumber {
   }
 
   private leave(cell: Cell, dir: number, duration: number): void {
-    cell.leaving = true;
     const width = layoutSize(cell.el)[0];
     const done = () => {
       cell.el.remove();
@@ -313,19 +331,19 @@ export class RubySlidingNumber {
     let moving = false;
     const filter = `url(#${this.filter})`;
     for (const c of this.cells) {
-      if (!c.spring || !c.strip) continue;
+      if (!c.spring || !c.strip) {continue;}
       const pos = c.spring.at(now);
       c.strip.style.transform = stripY(c.range + mod(pos, c.range));
       const settled = c.spring.settled(now);
       c.strip.style.filter = settled ? '' : filter;
-      if (settled) continue;
+      if (settled) {continue;}
       moving = true;
       speed = Math.max(speed, Math.abs(pos - c.spring.at(now - 16)) / 16);
     }
-    const px = speed * (this.cellsRef().nativeElement.offsetHeight || 16);
+    const px = speed * (nonZeroOr(this.cellsRef().nativeElement.offsetHeight, 16));
     const blur = Math.min(BLUR_MAX, (px / BLUR_SPEED) * BLUR_MAX);
     this.blurRef().nativeElement.setAttribute('stdDeviation', `0 ${blur < 0.3 ? 0 : blur.toFixed(2)}`);
-    if (moving) this.frame = requestAnimationFrame((t) => this.paint(t));
+    if (moving) {this.frame = requestAnimationFrame((t) => this.paint(t));}
   }
 
   private createCell(doc: Document, token: Token, range: number): Cell {

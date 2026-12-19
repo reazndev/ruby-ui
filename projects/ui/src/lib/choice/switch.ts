@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { ngpSwitch, provideSwitchState } from 'ng-primitives/switch';
-import { RubyLayer } from '../foundations/shape/layer';
+
+import { provideValueAccessor, RubyFormControl } from './form-control';
+import { nameFromWrappingLabel } from './wrapping-label';
 import { RubyControlShape } from '../foundations/shape/control-shape';
+import { RubyLayer } from '../foundations/shape/layer';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck, rubyX } from '../icons/icons';
-import { RubyFormControl, provideValueAccessor } from './form-control';
-import { nameFromWrappingLabel } from './wrapping-label';
 
 /**
  * An on/off switch. The knob holds an icon that morphs from a cross to a check, and the track

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBlockAlign, RubyBlockLayout, RubyPricing, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
+import { type RubyBlockAlign, type RubyBlockLayout, RubyPricing, type RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { TIERS } from '../blk-shared/blk-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { TIERS } from '@showcase/pages/blk-shared/blk-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-blk-pricing-page',

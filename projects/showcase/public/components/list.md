@@ -160,10 +160,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyListImports, RubyListLook } from '@reazndev/ruby-ui/display';
+import { RubyListImports, type RubyListLook } from '@reazndev/ruby-ui/display';
 import {
   RubyIcon,
-  RubyIconData,
+  type RubyIconData,
   rubyInbox,
   rubyStar,
   rubyUser,
@@ -189,7 +189,7 @@ const NAV: Row[] = [
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly looks: { look: RubyListLook; label: string }[] = [
+  protected readonly looks: Array<{ look: RubyListLook; label: string }> = [
     { look: 'plain', label: 'Sunken selection · default' },
     { look: 'tray', label: 'Tray rows' },
   ];

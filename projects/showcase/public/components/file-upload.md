@@ -163,7 +163,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, effect, input, signal } from '@angular/core';
-import { RubyFileUploadImports, RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
+import { RubyFileUploadImports, type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
 
 interface DemoFile {
   id: number;
@@ -201,7 +201,9 @@ export class UploadDemo {
   protected readonly files = signal(seed());
   constructor() {
     effect((onCleanup) => {
-      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) return;
+      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) {
+        return;
+      }
       const timer = setTimeout(() => this.tick(), 160);
       onCleanup(() => clearTimeout(timer));
     });

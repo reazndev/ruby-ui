@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { rubyCalendar, rubyHouse, rubyImage, rubyMail, rubyMessageCircle, rubyMusic, rubySettings } from '@reazndev/ruby-ui/icons';
-import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
-import { SC_KIT } from '../../kit/kit';
+import { RubyDock, type RubyDockItem } from '@reazndev/ruby-ui/showpiece';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const APPS: RubyDockItem[] = [
   { id: 'home', label: 'Home', icon: rubyHouse },

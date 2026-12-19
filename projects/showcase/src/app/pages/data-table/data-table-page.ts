@@ -1,18 +1,18 @@
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
   RubyCell,
-  RubyColumn,
-  RubySort,
+  type RubyColumn,
+  type RubySort,
   RubyTable,
-  RubyTableLook,
-  RubyTableNarrow,
+  type RubyTableLook,
+  type RubyTableNarrow,
 } from '@reazndev/ruby-ui/data';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
-import { SC_KIT } from '../../kit/kit';
-import { USAGE, Usage } from '../data-shared/demo-data';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { USAGE, type Usage } from '@showcase/pages/data-shared/demo-data';
 
 const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as const;
 
@@ -140,7 +140,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 export class DataTablePage {
   protected readonly rows = USAGE;
   protected readonly many = Array.from({ length: 5 }, (_, i) => USAGE.map((u) => ({ ...u, id: u.id + i * 10 }))).flat();
-  protected readonly columns: RubyColumn<Usage>[] = [
+  protected readonly columns: Array<RubyColumn<Usage>> = [
     { key: 'provider', label: 'Provider', sortable: true },
     { key: 'model', label: 'Model' },
     { key: 'status', label: 'Status', sortable: true },
@@ -164,7 +164,7 @@ export class DataTablePage {
   protected readonly densities = (['regular', 'compact'] as const).map((value) => ({ value, label: value }));
   protected readonly narrows = (['scroll', 'stack'] as const).map((value) => ({ value, label: value }));
 
-  protected tone(row: Usage) {
+  protected tone(row: Usage): (typeof STATUS)[Usage['status']] {
     return STATUS[row.status];
   }
 }

@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { Routes } from '@angular/router';
+import { type Routes } from '@angular/router';
 import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
-import { RubyPricing, RubyPriceTier } from '@reazndev/ruby-ui/blocks';
+import { type RubyPriceTier, RubyPricing } from '@reazndev/ruby-ui/blocks';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
 import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
 import { RubyTransitionName } from '@reazndev/ruby-ui/effects';
 import { RubyAlert } from '@reazndev/ruby-ui/feedback';
 import { RubyFieldImports, RubyFormFieldImports } from '@reazndev/ruby-ui/fields';
-import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
+import { rubyCheck, RubyIcon } from '@reazndev/ruby-ui/icons';
 import { RubyPagination } from '@reazndev/ruby-ui/navigation';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 import { RubyTimeField } from '@reazndev/ruby-ui/pickers';

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SC_KIT } from '../../kit/kit';
-import { ScCurrencyConversion } from '../blocks/currency-conversion';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScCurrencyConversion } from '@showcase/pages/blocks/currency-conversion';
 
 @Component({
   selector: 'sc-sig-amount-page',

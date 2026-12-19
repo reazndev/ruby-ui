@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+
 import { showcasePages } from './guides.cjs';
 
 const output = 'dist/showcase/browser';

@@ -1,7 +1,8 @@
-import { layoutSize } from '../foundations/shape/box';
-import { RUBY_EASE } from '../foundations/motion/motion';
-import { motionBlur } from '../foundations/motion/effects';
 import { cancelAnimations } from '../foundations/dom';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { motionBlur } from '../foundations/motion/effects';
+import { layoutSize } from '../foundations/shape/box';
+import { requireElement } from '../foundations/targets';
 
 /** The old content of a slot, cloned and measured right before the slot changes. */
 export interface SwapSnapshot {
@@ -29,7 +30,7 @@ let nextSnapshot = 0;
 
 // A paint server must outlive the original panel, and its ID must be unique during the swap.
 function isolatePaint(ghost: HTMLElement): void {
-  const suffix = '-swap-' + ++nextSnapshot;
+  const suffix = `-swap-${++nextSnapshot}`;
   const paint = new Map<string, string>();
   ghost.removeAttribute('id');
   for (const el of ghost.querySelectorAll('[id]')) {
@@ -40,15 +41,18 @@ function isolatePaint(ghost: HTMLElement): void {
       el.removeAttribute('id');
     }
   }
-  if (!paint.size) return;
+  if (paint.size === 0) {return;}
   for (const el of ghost.querySelectorAll('svg, svg *, [style*="url("]')) {
     for (const attr of el.attributes) {
       const value = attr.value;
-      if (!value.includes('#')) continue;
+      if (!value.includes('#')) {continue;}
       if (attr.localName === 'href' && value.startsWith('#') && paint.has(value.slice(1))) {
-        attr.value = '#' + paint.get(value.slice(1));
+        attr.value = '#' + paint.get(value.slice(1))!;
       } else if (value.includes('url(')) {
-        attr.value = value.replace(/url\((['"]?)#([^)'"]+)\1\)/g, (url, _, id) => paint.has(id) ? `url(#${paint.get(id)})` : url);
+        attr.value = value.replace(/url\((['"]?)#([^)'"]+)\1\)/g, (url: string, _: string, id: string) => {
+          const replacement = paint.get(id);
+          return replacement === undefined ? url : `url(#${replacement})`;
+        });
       }
     }
   }
@@ -56,7 +60,7 @@ function isolatePaint(ghost: HTMLElement): void {
 
 /** Clones `body` (the element that holds the slot's content) before its content changes. */
 export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot {
-  const ghost = body.cloneNode(true) as HTMLElement;
+  const ghost = requireElement(body.cloneNode(true), HTMLElement);
   const style = getComputedStyle(body);
   ghost.classList.add('ruby-swap-ghost');
   ghost.setAttribute('aria-hidden', 'true');
@@ -111,19 +115,19 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
 
   const translate = axis === 'x' ? 'translateX' : 'translateY';
   const offset = (sign: number) => `${translate}(calc(${distance} * ${sign}))`;
-  const [away, hidden] = dir
+  const [away, hidden] = dir !== 0
     ? [{ transform: offset(-dir), opacity: 0 }, { transform: offset(dir), opacity: 0 }]
     : [{ opacity: 0, filter: 'blur(3px)' }, { opacity: 0, filter: 'blur(3px)' }];
-  const shown = dir ? { transform: 'none', opacity: 1 } : { opacity: 1, filter: 'blur(0)' };
+  const shown = dir !== 0 ? { transform: 'none', opacity: 1 } : { opacity: 1, filter: 'blur(0)' };
   // The ghost leaves from where the old content was, even if it was still arriving.
-  const leaving = { ...shown, opacity: snap.opacity, ...(dir && snap.transform !== 'none' ? { transform: snap.transform } : {}) };
+  const leaving = { ...shown, opacity: snap.opacity, ...(dir !== 0 && snap.transform !== 'none' && { transform: snap.transform }) };
 
   ghost
     .animate([leaving, away], { duration: duration * 0.75, easing, fill: 'forwards' })
     .finished.then(() => ghost.remove(), () => ghost.remove());
   cancelAnimations(body);
   body.animate([hidden, shown], { duration, easing });
-  if (dir) {
+  if (dir !== 0) {
     motionBlur(ghost, duration * 0.75, 1.2, axis);
     motionBlur(body, duration, 1.2, axis);
   }

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { AsciiPatternName, PixelFxMode, RubyAsciiArt, RubyPixelFx } from '@reazndev/ruby-ui/pixel';
-import { previewLoop } from '../preview';
+import { type AsciiPatternName, type PixelFxMode, RubyAsciiArt, RubyPixelFx } from '@reazndev/ruby-ui/pixel';
+import { previewLoop } from '@showcase/browse/preview';
 
 const BLEED = ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';
 
-const ARTS: { pattern: AsciiPatternName; cell: number; color: string | readonly string[]; label: string }[] = [
+const ARTS: Array<{ pattern: AsciiPatternName; cell: number; color: string | readonly string[]; label: string }> = [
   { pattern: 'noise', cell: 10, color: ['--fg-3', '--ruby-900'], label: 'Drifting noise' },
   { pattern: 'torus', cell: 11, color: ['--fg-3', '--fg', '--ruby-900'], label: 'A spinning ring' },
   { pattern: 'wave', cell: 14, color: '--ruby-900', label: 'Loading' },
@@ -31,7 +31,7 @@ export class AsciiArtPreview {
   }
 }
 
-const MODES: { mode: PixelFxMode; cell: number }[] = [
+const MODES: Array<{ mode: PixelFxMode; cell: number }> = [
   { mode: 'halftone', cell: 7 },
   { mode: 'pixelate', cell: 12 },
   { mode: 'crt', cell: 4 },

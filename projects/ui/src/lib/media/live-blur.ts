@@ -31,16 +31,22 @@ export function liveBlur(el: HTMLElement, axis: 'x' | 'y' = 'x'): LiveBlur {
     set(amount) {
       const v = doc.documentElement.hasAttribute('data-ruby-reduce-transparency') ? 0 : Math.min(1.8, amount);
       if (v < 0.3) {
-        if (on) el.style.filter = '';
+        if (on) {
+          el.style.setProperty('filter', '');
+        }
         on = false;
         return;
       }
       blur.setAttribute('stdDeviation', axis === 'x' ? `${v.toFixed(2)} 0` : `0 ${v.toFixed(2)}`);
-      if (!on) el.style.filter = `url(#${id})`;
+      if (!on) {
+        el.style.setProperty('filter', `url(#${id})`);
+      }
       on = true;
     },
     destroy() {
-      if (on) el.style.filter = '';
+      if (on) {
+        el.style.setProperty('filter', '');
+      }
       host.remove();
     },
   };

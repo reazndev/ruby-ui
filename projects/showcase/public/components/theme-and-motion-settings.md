@@ -147,7 +147,7 @@ Instant speed and forced colors keep the native caret.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAppearanceSettings, RubyAppearanceLook } from '@reazndev/ruby-ui/patterns';
+import { RubyAppearanceSettings, type RubyAppearanceLook } from '@reazndev/ruby-ui/patterns';
 
 @Component({
   selector: 'app-example',
@@ -155,7 +155,7 @@ import { RubyAppearanceSettings, RubyAppearanceLook } from '@reazndev/ruby-ui/pa
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly looks: { look: RubyAppearanceLook; label: string }[] = [
+  protected readonly looks: Array<{ look: RubyAppearanceLook; label: string }> = [
     { look: 'tiles', label: 'Preview tiles, default' },
     { look: 'compact', label: 'Compact panel' },
   ];

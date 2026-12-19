@@ -3,6 +3,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "strictNullChecks": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
@@ -14,6 +15,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
+      "@showcase/*": ["./projects/showcase/src/app/*"],
       "@reazndev/ruby-ui": [
         "./projects/ui/src/public-api.ts"
       ],
@@ -40,6 +42,9 @@
     },
     {
       "path": "./projects/showcase/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/perf-plain/tsconfig.app.json"
     }
   ]
 }

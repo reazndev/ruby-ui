@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RubyMeasure, RubySizes } from './sizes';
+
+import { type RubyMeasure, RubySizes } from './sizes';
 
 describe('RubySizes.schedule', () => {
   let frames: FrameRequestCallback[];

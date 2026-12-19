@@ -1,26 +1,26 @@
-import type { NgpPlacement } from 'ng-primitives/portal';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyIcon,
   rubyArchive,
   rubyChevronDown,
   rubyChevronLeft,
   rubyChevronRight,
   rubyCopy,
   rubyFolder,
+  RubyIcon,
   rubyLink,
   rubyMoreHorizontal,
   rubyPencil,
   rubyStar,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+import type { NgpPlacement } from 'ng-primitives/portal';
 
 @Component({
   selector: 'sc-ovl-menu-page',

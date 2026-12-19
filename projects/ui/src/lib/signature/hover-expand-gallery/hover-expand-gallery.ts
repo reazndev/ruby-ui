@@ -3,12 +3,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, model, sig
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 import { map } from 'rxjs';
+
 import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
-import type { RubyGalleryItem } from '../expand-gallery';
-import { RubyShapeClip } from '../shape-clip/shape-clip';
+import { RubyShapeClip } from '../../layout/shape-clip';
+import type { RubyGalleryItem } from '../expand-gallery/expand-gallery';
 
 /**
  * A selection-only photo showpiece inspired by Skiper UI's ExpandOnHover.
@@ -79,7 +80,7 @@ export class RubyHoverExpandGallery {
   );
 
   protected hover(tile: HTMLElement | null): void {
-    if (tile) this.select(Number(tile.dataset['index']), false);
+    if (tile) {this.select(Number(tile.dataset['index']), false);}
   }
 
   protected select(index: number, keyboard: boolean): void {

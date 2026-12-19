@@ -4,19 +4,20 @@ import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import { RubyContentSwap, RubyInView } from '@reazndev/ruby-ui/effects';
 import {
   RubyAlert,
-  RubyAlertVariant,
+  type RubyAlertVariant,
   RubyAutoSkeleton,
   RubyBanner,
   RubyEmptyState,
-  RubyEmptyStateVariant,
+  type RubyEmptyStateVariant,
   RubySpinner,
-  RubyStatus,
+  type RubyStatus,
   RubyStatusDot,
 } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
-import { REVIEWER } from '../../pages/demo-people';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+import { REVIEWER } from '@showcase/pages/demo-people';
+
 import { DeployButton } from './button-preview';
 import { FIT } from './fit';
 
@@ -41,7 +42,7 @@ import { FIT } from './fit';
 })
 export class SpinnerPreview {}
 
-const BANNERS: { status: RubyStatus; text: string }[] = [
+const BANNERS: Array<{ status: RubyStatus; text: string }> = [
   { status: 'warning', text: 'Billing fails Friday.' },
   { status: 'info', text: 'Maintenance on Sunday.' },
   { status: 'success', text: 'Domain verified.' },
@@ -87,7 +88,7 @@ export class BannerPreview {
   }
 }
 
-const ALERTS: { status: RubyStatus; variant: RubyAlertVariant; heading: string; text: string }[] = [
+const ALERTS: Array<{ status: RubyStatus; variant: RubyAlertVariant; heading: string; text: string }> = [
   { status: 'warning', variant: 'block', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
   { status: 'danger', variant: 'block', heading: 'Key revoked', text: 'Requests with it now fail.' },
   { status: 'success', variant: 'compact', heading: 'Connected', text: 'GitHub syncs every push.' },
@@ -169,7 +170,7 @@ interface Service {
   text: string;
 }
 
-const STAGES: Pick<Service, 'status' | 'pulse' | 'text'>[] = [
+const STAGES: Array<Pick<Service, 'status' | 'pulse' | 'text'>> = [
   { status: 'neutral', pulse: false, text: 'Queued' },
   { status: 'warning', pulse: true, text: 'Building' },
   { status: 'info', pulse: true, text: 'Deploying' },
@@ -237,7 +238,7 @@ export class StatusDotPreview {
 export class EmptyStatePreview {
   protected readonly inbox = rubyInbox;
   protected readonly plus = rubyPlus;
-  protected readonly shown = signal<{ variant: RubyEmptyStateVariant; key: number }[]>([{ variant: 'well', key: 0 }]);
+  protected readonly shown = signal<Array<{ variant: RubyEmptyStateVariant; key: number }>>([{ variant: 'well', key: 0 }]);
 
   constructor() {
     let key = 0;

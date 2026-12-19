@@ -268,7 +268,7 @@ export class Example {
   );
   private readonly primaryPage = this.outletPath(PRIMARY_OUTLET);
   protected readonly activeTab = computed(
-    () => TABS.find((t) => t.path && this.primaryPage() === t.path) ?? TABS[0],
+    () => TABS.find((t) => t.path !== '' && this.primaryPage() === t.path) ?? TABS[0],
   );
   private outletPath(outlet: string) {
     return computed(() => {

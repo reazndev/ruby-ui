@@ -1,22 +1,24 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  afterRenderEffect,
   computed,
+  ElementRef,
   inject,
   input,
   numberAttribute,
   signal,
   untracked,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+
+import { RubyAvatar, type RubyAvatarStatus } from './avatar';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
+import { relatedNode, requireElement } from '../foundations/targets';
 import { RubyTooltipTrigger } from '../overlays/tooltip';
-import { RubyAvatar, RubyAvatarStatus } from './avatar';
 import { injectRubyLabels } from '../services/labels';
 
 export interface RubyAvatarPerson {
@@ -101,7 +103,7 @@ export class RubyAvatarGroup {
   /** Gap between fanned avatars: 12% of the size, less when the container has no room for it. */
   protected readonly fanGap = signal(0);
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly avatars = viewChildren(RubyAvatar);
   private readonly animator = inject(RubyShapeAnimator);
   private readonly motion = inject(RubyMotion);
@@ -133,7 +135,10 @@ export class RubyAvatarGroup {
     const size = this.size();
     const full = size * 0.12;
     const parent = this.host.parentElement;
-    if (count < 2 || !parent) return this.fanGap.set(full);
+    if (count < 2 || !parent) {
+      this.fanGap.set(full);
+      return;
+    }
     const style = getComputedStyle(parent);
     const right = parent.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
     const room = right - this.host.getBoundingClientRect().left;
@@ -143,11 +148,13 @@ export class RubyAvatarGroup {
   /** Keyboard focus fans the stack; a click's focus leaves it to the pointer. */
   protected enterFocus(e: FocusEvent): void {
     this.fit();
-    this.focused.set((e.target as Element).matches(':focus-visible'));
+    this.focused.set(requireElement(e.target, Element).matches(':focus-visible'));
   }
 
   protected leaveFocus(e: FocusEvent): void {
-    const host = e.currentTarget as HTMLElement;
-    if (!host.contains(e.relatedTarget as Node | null)) this.focused.set(false);
+    const host = requireElement(e.currentTarget, HTMLElement);
+    if (!host.contains(relatedNode(e.relatedTarget))) {
+      this.focused.set(false);
+    }
   }
 }

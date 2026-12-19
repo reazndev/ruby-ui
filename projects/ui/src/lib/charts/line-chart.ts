@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef } from '@angular/core';
-import { RubyCartesianChart, RubyChartBase, chartColor } from './chart';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { ChangeDetectionStrategy, Component, computed, forwardRef, ViewEncapsulation } from '@angular/core';
+
+import { chartColor, RubyCartesianChart, RubyChartBase } from './chart';
 import { RubyChartFrame } from './frame';
 import { lineMarks } from './paths';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 
 let uid = 0;
 
@@ -74,11 +75,6 @@ export class RubyLineChart extends RubyCartesianChart {
   readonly stacked = computed(() => false);
   protected readonly id = `ruby-line-${++uid}`;
 
-  /** Room after the plot for the end dot on a sparkline. */
-  protected override endRoom(): number {
-    return this.mini() ? 4 : 0;
-  }
-
   /** Washes laid over each other turn muddy, so only the first visible series keeps its fill. */
   private readonly filled = computed(() => this.visible().indexOf(true));
 
@@ -92,4 +88,9 @@ export class RubyLineChart extends RubyCartesianChart {
       wash: k === this.filled(),
     })),
   );
+
+  /** Room after the plot for the end dot on a sparkline. */
+  protected override endRoom(): number {
+    return this.mini() ? 4 : 0;
+  }
 }

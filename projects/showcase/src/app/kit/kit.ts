@@ -1,13 +1,13 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  booleanAttribute,
   computed,
   contentChildren,
   effect,
+  ElementRef,
   forwardRef,
   inject,
   input,
@@ -18,14 +18,15 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { RubyLazy } from '@reazndev/ruby-ui/layout';
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { RubyToc, type RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { LATEST_CHANGES } from '@showcase/pages/changelog/latest';
 import { map } from 'rxjs';
-import { LATEST_CHANGES } from '../pages/changelog/latest';
+
 import { ScDocApi } from './doc-api';
-import { ScDocExample } from './doc-example';
 import { DocContent } from './doc-content';
+import { ScDocExample } from './doc-example';
 import { ScPageChanges } from './page-changes';
-import { PlaygroundValues, playgroundCode } from './playground';
+import { playgroundCode, type PlaygroundValues } from './playground';
 
 /** Wide windows have room beside the column for the TOC or a playground's controls. */
 const WIDE = '(min-width: 1600px)';
@@ -124,29 +125,31 @@ export class ScPage {
   protected readonly wide = toSignal(inject(BreakpointObserver).observe(WIDE).pipe(map((state) => state.matches)), {
     initialValue: false,
   });
-  private readonly sections = contentChildren(forwardRef(() => ScSection), { descendants: true });
+  private readonly sections = contentChildren<ScSection>(forwardRef(() => ScSection), { descendants: true });
   protected readonly tocItems = computed<RubyTocItem[]>(() => [
     ...this.sections().flatMap((section) => {
       const label = section.title();
-      return label ? [{ id: sectionId(label), label }] : [];
+      return label !== undefined && label !== '' ? [{ id: sectionId(label), label }] : [];
     }),
-    ...(this.doc()?.api?.length ? [{ id: this.apiId, label: this.apiTitle }] : []),
+    ...((this.doc()?.api?.length ?? 0) > 0 ? [{ id: this.apiId, label: this.apiTitle }] : []),
   ]);
-  private readonly toc = viewChild('toc', { read: ElementRef<HTMLElement> });
+  private readonly toc = viewChild<unknown, ElementRef<HTMLElement>>('toc', { read: ElementRef });
   /** The TOC's height plus the gap above playground controls, so they park under it. */
   protected readonly tocSpace = signal(0);
+
+  protected readonly change = LATEST_CHANGES[this.path];
 
   constructor() {
     effect((onCleanup) => {
       const toc = this.toc()?.nativeElement;
-      if (!toc) return this.tocSpace.set(0);
+      if (!toc) {this.tocSpace.set(0); return;}
       const observer = new ResizeObserver(([entry]) => this.tocSpace.set(entry.borderBoxSize[0].blockSize + TOC_GAP));
       observer.observe(toc);
       onCleanup(() => observer.disconnect());
     });
   }
 
-  protected readonly change = LATEST_CHANGES[this.path];
+
 }
 
 /**
@@ -230,19 +233,23 @@ export class ScSection {
   readonly resetRequested = output();
   protected readonly id = computed(() => {
     const title = this.title();
-    return title ? sectionId(title) : null;
+    return title !== undefined && title !== '' ? sectionId(title) : null;
   });
   private readonly page = inject(ScPage, { optional: true });
   private defaults?: PlaygroundValues;
   protected readonly frameHeight = FRAME_HEIGHT;
 
+  private readonly requiredNames = computed(() =>
+    new Set(this.page?.doc()?.api?.flatMap((group) => group.members).filter((m) => m.required === true).map((m) => m.name)),
+  );
+
   protected readonly source = computed(() => {
     const examples = this.page?.doc()?.examples;
     const example = examples?.[this.title() ?? ''] ?? examples?.['*'];
     const values = this.values();
-    if (!values || !example?.playground) return example;
+    if (!values || example?.playground === undefined || example.playground === '') {return example;}
     this.defaults ??= values;
-    const required = new Set(this.page?.doc()?.api?.flatMap((group) => group.members).filter((m) => m.required).map((m) => m.name));
+    const required = this.requiredNames();
     return { html: playgroundCode(example.playground, values, this.defaults, required), ts: example.ts };
   });
 }

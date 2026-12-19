@@ -1,8 +1,9 @@
+import { commandScore } from '../../foundations/command-score';
+import { nonZeroOr } from '../../foundations/numeric';
 /*
  * The command menu's data and ranking. Framework-free.
  */
-import { RubyIconData } from '../../icons';
-import { commandScore } from '../../pickers/command-score';
+import { type RubyIconData } from '../../icons';
 
 /** One entry in the command menu: an action, or a page of more commands. */
 export interface RubyCommand {
@@ -50,7 +51,7 @@ interface Scored extends RubyCommandHit {
 }
 
 /** Every command under `commands`, nested ones with the pages on the way. */
-function flatten(commands: readonly RubyCommand[], path: readonly RubyCommand[] = []): { command: RubyCommand; path: readonly RubyCommand[] }[] {
+function flatten(commands: readonly RubyCommand[], path: readonly RubyCommand[] = []): Array<{ command: RubyCommand; path: readonly RubyCommand[] }> {
   return commands.flatMap((command) => [{ command, path }, ...flatten(command.children ?? [], [...path, command])]);
 }
 
@@ -61,7 +62,7 @@ export function findCommand(commands: readonly RubyCommand[], id: string): RubyC
 }
 
 /** Splits commands into sections in the order their groups first appear. */
-function sectionize(hits: readonly (RubyCommandHit & { group: string })[]): RubyCommandSection[] {
+function sectionize(hits: ReadonlyArray<RubyCommandHit & { group: string }>): RubyCommandSection[] {
   const names = [...new Set(hits.map((h) => h.group))];
   return names.map((name) => ({ name, hits: hits.filter((h) => h.group === name) }));
 }
@@ -74,7 +75,7 @@ function sectionize(hits: readonly (RubyCommandHit & { group: string })[]): Ruby
  */
 export function rankCommands(commands: readonly RubyCommand[], query: string): RubyCommandSection[] {
   const q = query.trim();
-  if (!q) {
+  if ((q === '')) {
     return sectionize(commands.map((command) => ({ key: command.id, command, path: [], group: command.group ?? UNGROUPED })));
   }
   const scored: Scored[] = flatten(commands)
@@ -88,5 +89,5 @@ export function rankCommands(commands: readonly RubyCommand[], query: string): R
     .filter((s) => s.score > 0);
   const best = new Map<string, number>();
   scored.forEach((s) => best.set(s.group, Math.max(best.get(s.group) ?? 0, s.score)));
-  return sectionize([...scored].sort((a, b) => best.get(b.group)! - best.get(a.group)! || b.score - a.score));
+  return sectionize([...scored].sort((a, b) => nonZeroOr(best.get(b.group)! - best.get(a.group)!, b.score - a.score)));
 }

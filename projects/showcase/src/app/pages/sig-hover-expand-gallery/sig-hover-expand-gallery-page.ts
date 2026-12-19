@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/signature';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-sig-hover-expand-gallery-page',

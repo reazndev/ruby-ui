@@ -6,7 +6,7 @@ const BINDING = /(\s+)\[\(?([\w.-]+)\)?\]="(\w+)(?:\(\))?"/g;
 // A start tag with one attribute per line, as `local/attributes-per-line` wraps it.
 const WRAPPED_TAG = /^([ \t]*)<([\w-]+)((?:\n[ \t]+[^\s="/>]+(?:="[^"]*")?)+)(\s*\/?>[^\n]*)$/gm;
 
-// The same limits as `local/attributes-per-line` in eslint.config.js.
+// The same limits as tools/lint/attributes.mjs.
 const MAX_ATTRIBUTES = 3;
 const PRINT_WIDTH = 100;
 
@@ -32,7 +32,7 @@ export function playgroundCode(
   template: string, values: PlaygroundValues, defaults: PlaygroundValues, required: ReadonlySet<string> = new Set(),
 ): string {
   const code = template.replace(BINDING, (binding, space: string, input: string, name: string) => {
-    if (!(name in values)) return binding;
+    if (!(name in values)) {return binding;}
     const value = values[name];
     return value === defaults[name] && !required.has(input) ? '' : space + literal(input, value);
   });

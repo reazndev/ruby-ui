@@ -214,25 +214,25 @@ in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   computed,
+  DestroyRef,
   inject,
   signal,
   ChangeDetectionStrategy,
+  input,
   LOCALE_ID,
   ViewEncapsulation,
-  input,
 } from '@angular/core';
-import { RubyTableImports, RubyAutoSkeleton, RubyColumn } from '@reazndev/ruby-ui/data';
+import { RubyTableImports, RubyAutoSkeleton, type RubyColumn } from '@reazndev/ruby-ui/data';
 import {
   RubyListImports,
   RubyAvatarGroup,
   RubyAvatar,
   RubyDescriptionList,
-  RubyAvatarPerson,
+  type RubyAvatarPerson,
   RubyProgress,
 } from '@reazndev/ruby-ui/display';
-import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionListImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
@@ -242,8 +242,8 @@ import {
   rubyGlobe,
   rubyServer,
   rubyShield,
-  RubyIcon,
   rubyArrowUpRight,
+  RubyIcon,
 } from '@reazndev/ruby-ui/icons';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 
@@ -349,7 +349,7 @@ export class ScStat {
     new Intl.NumberFormat(this.locale(), this.format()).format(this.goal() ?? 0),
   );
   protected readonly good = computed(() =>
-    this.trend() ? this.direction() === this.goodWhen() : null,
+    (this.trend() ?? 0) !== 0 ? this.direction() === this.goodWhen() : null,
   );
 }
 
@@ -414,7 +414,7 @@ const DEPLOYS: Deploy[] = [
   { name: 'worker-sync', status: 'Failed', region: 'Frankfurt', ms: 3104 },
 ];
 
-const REGIONS: RubyPickOption<string>[] = [
+const REGIONS: Array<RubyPickOption<string>> = [
   { value: 'fra', label: 'Frankfurt', hint: 'eu-central', icon: rubyServer },
   { value: 'iad', label: 'Virginia', hint: 'us-east', icon: rubyGlobe },
   { value: 'hnd', label: 'Tokyo', hint: 'ap-northeast', icon: rubyShield },
@@ -488,7 +488,7 @@ export class Example {
     { label: 'Visitors', value: 12480, trend: 0.12 },
     { label: 'Signups', value: 1204, trend: 0.04 },
   ];
-  protected readonly columns: RubyColumn<Deploy>[] = [
+  protected readonly columns: Array<RubyColumn<Deploy>> = [
     { key: 'name', label: 'Service' },
     { key: 'status', label: 'Status' },
     { key: 'region', label: 'Region' },
@@ -499,8 +499,11 @@ export class Example {
     this.fetch();
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
-  protected tone(row: Deploy) {
-    return row.status === 'Ready' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
+  protected tone(row: Deploy): 'success' | 'warning' | 'danger' {
+    if (row.status === 'Ready') {
+      return 'success';
+    }
+    return row.status === 'Building' ? 'warning' : 'danger';
   }
   private fetch(): void {
     this.timer = setTimeout(() => {

@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, inject, ViewEncapsulation } from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+
 import { floatConfig, floatMotion, reopenOnClick } from './float';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
 
 /**
  * Opens a popover from this element.
@@ -46,7 +48,9 @@ export class RubyPopoverTrigger {
   private readonly trigger = inject(NgpPopoverTrigger);
 
   constructor() {
-    reopenOnClick(() => this.show());
+    reopenOnClick(() => {
+      this.show().catch((error: unknown) => reportError(error));
+    });
   }
 
   show(): Promise<void> {

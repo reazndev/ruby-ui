@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, afterNextRender, inject, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, type ElementRef, inject, viewChild, ViewEncapsulation } from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
+
+import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyMotion } from '../foundations/motion/motion';
-import { RubyInteractive } from '../foundations/interactions';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { rubyArrowDown, RubyIcon } from '../icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
-import { RubyIcon, rubyArrowDown } from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -144,6 +146,6 @@ export class RubyThread {
     // The button hides once at the bottom; focus on it moves to the log instead of the page.
     const hadFocus = log.parentElement?.querySelector('.ruby-thread-jump') === document.activeElement;
     this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
-    if (hadFocus) log.focus({ preventScroll: true });
+    if (hadFocus) {log.focus({ preventScroll: true });}
   }
 }

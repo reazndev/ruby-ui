@@ -121,7 +121,7 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLayer, RubyShape, RubyLayerLevel } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape, type RubyLayerLevel } from '@reazndev/ruby-ui';
 
 interface Tile {
   layer: RubyLayerLevel;

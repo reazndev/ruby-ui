@@ -1,28 +1,29 @@
 import { NgComponentOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   ElementRef,
-  Type,
-  ViewEncapsulation,
-  afterNextRender,
-  computed,
   inject,
   input,
   signal,
+  type Type,
+  ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RubySkeleton } from '@reazndev/ruby-ui/feedback';
 import {
-  RubyIcon,
-  RubyIconData,
   rubyArrowUpRight,
   rubyBell,
   rubyChartColumn,
   rubyCheck,
   rubyCloud,
+  rubyHeart,
   rubyHouse,
+  RubyIcon,
+  type RubyIconData,
   rubyLock,
   rubyMail,
   rubyMessageCircle,
@@ -37,12 +38,12 @@ import {
   rubyUser,
   rubyX,
   rubyZap,
-  rubyHeart,
 } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
-import { ShowcasePage } from '../pages/registry';
+import { type ShowcasePage } from '@showcase/pages/registry';
+
 import { watchInView } from './in-view';
-import { PreviewEntry, PreviewState } from './preview';
+import { type PreviewEntry, PreviewState } from './preview';
 
 /** A line icon per category, for cards without a live preview. */
 const GROUP_GLYPHS: Record<string, RubyIconData> = {
@@ -123,13 +124,13 @@ export class BrowseCard {
   protected readonly state = inject(PreviewState);
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const stops = [
         watchInView(host, '100% 0px', (near) => {
           this.near.set(near);
-          if (near) this.mount();
+          if (near) {this.mount();}
         }),
         watchInView(host, '0px', (visible) => this.state.visible.set(visible)),
       ];
@@ -139,7 +140,7 @@ export class BrowseCard {
 
   private mount(): void {
     const entry = this.entry();
-    if (this.mounted || !entry) return;
+    if (this.mounted || !entry) {return;}
     this.mounted = true;
     this.loading.set(true);
     // A missing preview falls back to the category icon. The link still opens the demo.

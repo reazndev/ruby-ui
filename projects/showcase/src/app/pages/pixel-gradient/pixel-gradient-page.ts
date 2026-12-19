@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyGradient } from '@reazndev/ruby-ui/gradient';
-import { PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
+import { pickOptions, PIXEL_IMPORTS } from '@showcase/pages/pixel-shared/pixel-shared';
 
 /** Ground first, then shadow to light. */
 const STOPS: Record<string, readonly string[]> = {

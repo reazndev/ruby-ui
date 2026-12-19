@@ -1,9 +1,9 @@
 import {
-  RubyFooterColumn,
-  RubyLogo,
-  RubyPriceTier,
-  RubyProject,
-  RubyQuote,
+  type RubyFooterColumn,
+  type RubyLogo,
+  type RubyPriceTier,
+  type RubyProject,
+  type RubyQuote,
 } from '@reazndev/ruby-ui/blocks';
 
 /** Demo content shared by the block pages and the landing page. */

@@ -1,11 +1,13 @@
 import { isPlatformBrowser } from '@angular/common';
-import { DOCUMENT, DestroyRef, Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
+import { DestroyRef, DOCUMENT, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+
 import { RUBY_CONFIG } from '../config/tokens';
+import { withFallback } from '../with-fallback';
 
 @Injectable({ providedIn: 'root' })
 export class RubyPreferences {
   private readonly doc = inject(DOCUMENT);
-  private readonly win = isPlatformBrowser(inject(PLATFORM_ID)) ? this.doc.defaultView : null;
+  private readonly win: Partial<Window> | null = isPlatformBrowser(inject(PLATFORM_ID)) ? this.doc.defaultView : null;
   private readonly defaults = inject(RUBY_CONFIG).preferences;
   readonly smoothCaret = this.preference('smoothCaret', true);
   readonly moreContrast = this.preference('moreContrast', false);
@@ -25,7 +27,7 @@ export class RubyPreferences {
     inject(DestroyRef).onDestroy(() => this.forced?.removeEventListener('change', changed));
     effect(() => {
       const root = this.doc.documentElement;
-      const flag = (name: string, enabled: boolean) => enabled ? root.setAttribute(name, '') : root.removeAttribute(name);
+      const flag = (name: string, enabled: boolean) => (enabled ? root.setAttribute(name, '') : root.removeAttribute(name));
       flag('data-ruby-contrast', this.moreContrast());
       flag('data-ruby-reduce-transparency', this.reduceTransparency() || this.systemReduce());
     });
@@ -34,20 +36,37 @@ export class RubyPreferences {
   private preference(name: 'smoothCaret' | 'moreContrast' | 'reduceTransparency', fallback: boolean) {
     const initial = this.defaults?.[name] ?? fallback;
     const value = signal(initial);
-    if (!this.win || !this.defaults?.persist) return value;
+    const win = this.win;
+    if (!win || this.defaults?.persist !== true) {
+      return value;
+    }
     const key = 'ru-' + name;
-    try {
-      const storage = this.win.localStorage;
-      const stored = storage.getItem(key);
-      if (stored === 'true' || stored === 'false') value.set(stored === 'true');
-      effect(() => {
-        const current = value();
-        try {
-          if (current === initial) storage.removeItem(key);
-          else storage.setItem(key, String(current));
-        } catch {}
-      });
-    } catch {}
+    withFallback(
+      () => {
+        const storage = win.localStorage;
+        if (!storage) {
+          return;
+        }
+        const stored = storage.getItem(key);
+        if (stored === 'true' || stored === 'false') {
+          value.set(stored === 'true');
+        }
+        effect(() => {
+          const current = value();
+          withFallback(
+            () => {
+              if (current === initial) {
+                storage.removeItem(key);
+              } else {
+                storage.setItem(key, String(current));
+              }
+            },
+            () => undefined,
+          );
+        });
+      },
+      () => undefined,
+    );
     return value;
   }
 }

@@ -1,24 +1,26 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   effect,
+  ElementRef,
   inject,
   input,
   model,
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
+
 import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from '../display/collapsible';
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubyTextShimmer } from '../effects/text-shimmer';
-import { RubyInteractive } from '../foundations/interactions';
-import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoader, rubyLoaderCircle, rubyX } from '../icons';
+import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
+import { rubyCheck, rubyChevronDown, RubyIcon, rubyLoader, rubyLoaderCircle, rubyX } from '../icons';
 import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
 
@@ -116,8 +118,8 @@ export class RubyReasoning {
     effect(() => {
       const running = this.running();
       untracked(() => {
-        if (running) start = performance.now();
-        else if (start) this.measured.set(Math.max(1, Math.round((performance.now() - start) / 1000)));
+        if (running) {start = performance.now();}
+        else if (start !== 0) {this.measured.set(Math.max(1, Math.round((performance.now() - start) / 1000)));}
       });
     });
   }
@@ -193,8 +195,8 @@ export class RubyToolCall {
 
   private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly spin = viewChild.required<unknown, ElementRef<HTMLElement>>('spin', { read: ElementRef });
 
   /** At Instant nothing spins, so a running call shows the spoked loader, which reads as busy standing still. */
   protected readonly icon = computed(() => {
@@ -211,8 +213,8 @@ export class RubyToolCall {
         if (was === 'running' && status !== 'running') {
           this.settle();
           // Only the icon changes, which the status role does not read out.
-          const label = this.host.querySelector('.ruby-tool-label')?.textContent?.trim() ?? '';
-          void this.announcer.polite(status === 'error' ? this.labels.toolFailed(label) : this.labels.toolDone(label));
+          const label = this.host.querySelector('.ruby-tool-label')?.textContent.trim() ?? '';
+          this.announcer.polite(status === 'error' ? this.labels.toolFailed(label) : this.labels.toolDone(label)).catch((error: unknown) => reportError(error));
         }
         was = status;
       });
@@ -225,8 +227,8 @@ export class RubyToolCall {
    */
   private settle(): void {
     const el = this.spin().nativeElement;
-    const from = parseFloat(getComputedStyle(el).rotate) || 0;
-    if (this.motion.instant() || !from) return;
+    const from = nonZeroOr(parseFloat(getComputedStyle(el).rotate), 0);
+    if (this.motion.instant() || from === 0) {return;}
     const duration = 2 * ((360 - from) / 360) * this.motion.ms(SPIN_PERIOD);
     el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration, easing: SETTLE_EASE });
   }

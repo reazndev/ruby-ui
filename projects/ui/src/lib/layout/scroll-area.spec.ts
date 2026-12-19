@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { RubySplitPane } from '../extras/split-pane';
-import { rubySizes } from '../foundations/layout/sizes';
+
 import { RubyProse } from './prose';
 import { RubyScrollArea } from './scroll-area';
 import { scrollMetrics } from './scroll-metrics';
+import { fixtureHost } from '../../fixture-host';
+import { RubySplitPane } from '../extras/split-pane';
+import { rubySizes } from '../foundations/layout/sizes';
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class {
@@ -37,7 +39,7 @@ it('keeps a single viewport and separate thumbs when switching directions', () =
   const schedule = vi.spyOn(rubySizes, 'afterLayout');
   const fixture = TestBed.createComponent(RubyScrollArea);
   fixture.detectChanges();
-  const host: HTMLElement = fixture.nativeElement;
+  const host: HTMLElement = fixtureHost(fixture);
   const viewport = host.querySelector<HTMLElement>('.ruby-scroll-viewport')!;
   expect(host.querySelectorAll('.ruby-scroll-thumb')).toHaveLength(1);
   fixture.componentRef.setInput('orientation', 'both');
@@ -57,7 +59,7 @@ it('keeps a single viewport and separate thumbs when switching directions', () =
   viewport.scrollTop = 50;
   const measure = schedule.mock.lastCall![0];
   const write = measure([]);
-  if (write) write();
+  if (write) {write();}
   expect(x.style.getPropertyValue('--thumb-size')).toBe('60px');
   expect(x.style.getPropertyValue('--thumb-pos')).toBe('120px');
   expect(y.style.getPropertyValue('--thumb-size')).toBe('50px');
@@ -98,7 +100,7 @@ class SplitHost {
 it('collapses only on request, restores the previous split and scopes prose to the article', () => {
   const fixture = TestBed.createComponent(SplitHost);
   fixture.detectChanges();
-  const host: HTMLElement = fixture.nativeElement;
+  const host: HTMLElement = fixtureHost(fixture);
   const pane = host.querySelector('ruby-split-pane')!;
   expect(pane.querySelector('.ruby-split-toggle')).toBeNull();
   expect(pane.querySelector('article.ruby-prose h2')?.textContent).toBe('Project');
@@ -125,7 +127,7 @@ it('collapses only on request, restores the previous split and scopes prose to t
 it('keeps the arrow keys aligned with the divider when the start pane is on the right', () => {
   const fixture = TestBed.createComponent(SplitHost);
   fixture.detectChanges();
-  const host: HTMLElement = fixture.nativeElement;
+  const host: HTMLElement = fixtureHost(fixture);
   const split = host.querySelector('ruby-split-pane')!;
   split.setAttribute('dir', 'rtl');
   const handle = split.querySelector('[role="separator"]')!;

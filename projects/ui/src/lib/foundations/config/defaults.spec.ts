@@ -1,16 +1,20 @@
-import { ChangeDetectionStrategy, Component, EnvironmentProviders, Provider, ProviderToken, Type, ValueProvider } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component, type EnvironmentProviders, type Provider, type ProviderToken, type Type } from '@angular/core';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterOutlet, provideRouter } from '@angular/router';
+import { provideRouter, RouterOutlet } from '@angular/router';
 import { provideContextMenuConfig } from 'ng-primitives/context-menu';
 import { provideDatePickerConfig } from 'ng-primitives/date-picker';
-import { NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
 import { providePopoverConfig } from 'ng-primitives/popover';
+import { NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
 import { NgpTooltipTrigger, provideTooltipConfig } from 'ng-primitives/tooltip';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { provideRuby, RubyConfig } from './config';
+import { configToken } from './provider';
+import { type RubyConfigOptions } from './tokens';
 import { RubyPricing } from '../../blocks/pricing';
 import { RubyRouteTransition, RubyViewTransitions, withRubyViewTransitions } from '../../effects/view-transitions';
-import { RubyIconSet, provideRubyIconSet } from '../../icons/icon-set';
+import { provideRubyIconSet, RubyIconSet } from '../../icons/icon-set';
 import { provideRubyOverlays } from '../../overlays/float';
 import { RubyHoverCardTrigger } from '../../overlays/hover-card';
 import { RubyContextMenuTrigger } from '../../overlays/menu';
@@ -18,10 +22,9 @@ import { RubyPopoverTrigger } from '../../overlays/popover';
 import { RubyTooltipTrigger } from '../../overlays/tooltip';
 import { RubyDatePicker } from '../../pickers/date-picker';
 import { RubyTimeField } from '../../pickers/time-field';
-import { RUBY_LABELS_EN, injectRubyLabels, provideRubyLabels } from '../../services/labels';
+import { injectRubyLabels, provideRubyLabels, RUBY_LABELS_EN } from '../../services/labels';
 import { RubyMotion } from '../motion/motion';
 import { RubyTheme } from '../theme/theme';
-import { RubyConfig, RubyConfigOptions, provideRuby } from './config';
 
 /** The part of an ng-primitives float config these specs read. */
 interface FloatSettings {
@@ -33,11 +36,11 @@ interface FloatSettings {
 }
 
 /** ng-primitives exports only the provider functions; their first provider names the token. */
-const configToken = <C>(provide: (config: C) => Provider[]) => (provide({} as C)[0] as ValueProvider).provide as ProviderToken<FloatSettings>;
-const TOOLTIP = configToken(provideTooltipConfig);
-const CONTEXT_MENU = configToken(provideContextMenuConfig);
-const HOVER_CARD = configToken(providePreviewCardConfig);
-const POPOVER = configToken(providePopoverConfig);
+
+const TOOLTIP = configToken<FloatSettings>(provideTooltipConfig({}));
+const CONTEXT_MENU = configToken<FloatSettings>(provideContextMenuConfig({}));
+const HOVER_CARD = configToken<FloatSettings>(providePreviewCardConfig({}));
+const POPOVER = configToken<FloatSettings>(providePopoverConfig({}));
 
 @Component({
   imports: [RubyTooltipTrigger, RubyHoverCardTrigger, RubyPopoverTrigger, RubyContextMenuTrigger],
@@ -102,14 +105,14 @@ function create<T>(type: Type<T>): ComponentFixture<T> {
   return fixture;
 }
 
-function render<T>(type: Type<T>, ...providers: (Provider | EnvironmentProviders)[]): ComponentFixture<T> {
+function render<T>(type: Type<T>, ...providers: Array<Provider | EnvironmentProviders>): ComponentFixture<T> {
   TestBed.configureTestingModule({ providers });
   // jsdom has no Web Animations; at Instant nothing animates.
   TestBed.inject(RubyMotion).setSpeed(0);
   return create(type);
 }
 
-const at = <T>(fixture: ComponentFixture<unknown>, selector: string, token: ProviderToken<T>) =>
+const at = <T,>(fixture: ComponentFixture<unknown>, selector: string, token: ProviderToken<T>) =>
   fixture.debugElement.query(By.css(selector)).injector.get(token);
 
 const floats = (fixture: ComponentFixture<unknown>) => ({
@@ -128,19 +131,9 @@ const dates = (fixture: ComponentFixture<unknown>) => ({
 const labels = () => TestBed.runInInjectionContext(injectRubyLabels);
 
 /** The transition options are private; the specs read them to pin their values. */
-const transitions = () => TestBed.inject(RubyViewTransitions) as unknown as { enabled: boolean; shift: number; defaultAxis: string };
+const transitions = () => TestBed.inject(RubyViewTransitions);
 
 describe('provideRuby defaults', () => {
-  beforeAll(() => {
-    // jsdom has no ResizeObserver, which shapes and fields measure with.
-    const ignore = (): void => undefined;
-    globalThis.ResizeObserver ??= class {
-      observe = ignore;
-      unobserve = ignore;
-      disconnect = ignore;
-    };
-  });
-
   afterEach(() => {
     document.head.querySelectorAll('style#ruby-config').forEach((tag) => tag.remove());
     document.documentElement.removeAttribute('data-theme');
@@ -150,110 +143,23 @@ describe('provideRuby defaults', () => {
   });
 
   describe('overlays', () => {
-    const overlays: RubyConfigOptions = { overlays: { edgePadding: 12, tooltip: { showDelay: 300, cooldown: 200 }, hoverCard: { hideDelay: 100 } } };
-
-    it('read the app defaults', () => {
-      const { tooltip, hoverCard, popover, contextMenu } = floats(render(Floats, provideRuby(overlays)));
-      expect(contextMenu.shift).toEqual({ padding: 12, crossAxis: true });
-      expect(tooltip).toMatchObject({ showDelay: 300, hideDelay: 60, cooldown: 200, shift: { padding: 12 } });
-      expect(hoverCard).toMatchObject({ showDelay: 500, hideDelay: 100, shift: { padding: 12, crossAxis: true } });
-      expect(popover.shift).toEqual({ padding: 12, crossAxis: true });
-    });
-
-    it('let provideRubyOverlays on a subtree win and keep the rest', () => {
-      const tooltip = at(render(SubtreeFloats, provideRuby({ overlays: { ...overlays.overlays, scrollBehavior: 'block' } })), '.tip', TOOLTIP);
-      expect(tooltip).toMatchObject({ scrollBehavior: 'close', showDelay: 300, shift: { padding: 12 } });
-    });
-
-    it('let an input on the element win', () => {
-      const fixture = render(Floats, provideRuby(overlays));
-      expect(at(fixture, '.own-tip', NgpTooltipTrigger).showDelay()).toBe(0);
-      expect(at(fixture, '.own-card', NgpPreviewCardTrigger).hideDelay()).toBe(0);
-    });
+    overlayDefaults();
   });
 
   describe('dates', () => {
-    const config: RubyConfigOptions = { dates: { firstDayOfWeek: 7, hour12: true, currency: 'USD' } };
-
-    it('read the app defaults', () => {
-      expect(dates(render(Dates, provideRuby(config)))).toEqual({ firstDayOfWeek: 7, hour12: true, currency: 'USD' });
-    });
-
-    it('let provideDatePickerConfig on a subtree win', () => {
-      expect(at(render(SubtreeDates, provideRuby(config)), 'ruby-date-picker', RubyDatePicker).firstDayOfWeek()).toBe(6);
-    });
-
-    it('let an input on the element win', () => {
-      const fixture = render(Dates, provideRuby(config));
-      expect(at(fixture, 'ruby-date-picker.own', RubyDatePicker).firstDayOfWeek()).toBe(3);
-      expect(at(fixture, 'ruby-time-field.own', RubyTimeField).hour12()).toBe(false);
-      expect(at(fixture, 'ruby-pricing.own', RubyPricing).currency()).toBe('CHF');
-    });
+    dateDefaults();
   });
 
   describe('icon set', () => {
-    it('reads the app default', () => {
-      TestBed.configureTestingModule({ providers: [provideRuby({ iconSet: 'hugeicons' })] });
-      expect(TestBed.inject(RubyIconSet).set()).toBe('hugeicons');
-    });
+    iconDefaults();
   });
 
   describe('route transitions', () => {
-    const config: RubyConfigOptions = { transitions: { enabled: false, defaultAxis: 'y', shift: 40 } };
-
-    it('read the app defaults', () => {
-      const fixture = render(Shell, provideRouter([], withRubyViewTransitions()), provideRuby(config));
-      expect(transitions()).toMatchObject({ enabled: false, shift: 40, defaultAxis: 'y' });
-      expect(at(fixture, 'main', RubyRouteTransition).mode()).toBe('y');
-    });
-
-    it('let the options of withRubyViewTransitions win', () => {
-      render(Shell, provideRouter([], withRubyViewTransitions({ defaultAxis: 'x', shift: 16 })), provideRuby(config));
-      expect(transitions()).toMatchObject({ enabled: false, shift: 16, defaultAxis: 'x' });
-    });
-
-    it('let an input on the element win', () => {
-      const fixture = render(Shell, provideRouter([], withRubyViewTransitions()), provideRuby(config));
-      expect(at(fixture, '.own', RubyRouteTransition).mode()).toBe('morph');
-    });
+    transitionDefaults();
   });
 
   describe('mixed with the provideRuby* functions at the root', () => {
-    /** Both orders of the same two providers. */
-    const orders = (a: Provider | EnvironmentProviders, b: Provider | EnvironmentProviders) => [
-      ['provideRuby first', [a, b]],
-      ['provideRuby last', [b, a]],
-    ] as const;
-
-    it.each(orders(provideRuby({ labels: { remove: 'Entfernen', nextPage: 'Weiter' } }), provideRubyLabels({ nextPage: 'Nächste Seite' })))(
-      'provideRubyLabels merges over the labels, %s',
-      (_, providers) => {
-        TestBed.configureTestingModule({ providers: [...providers] });
-        expect(labels()).toMatchObject({ remove: 'Entfernen', nextPage: 'Nächste Seite', previousPage: 'Previous page' });
-      },
-    );
-
-    it.each(orders(provideRuby({ iconSet: 'hugeicons' }), provideRubyIconSet('lucide')))('provideRubyIconSet wins, %s', (_, providers) => {
-      TestBed.configureTestingModule({ providers: [...providers] });
-      expect(TestBed.inject(RubyIconSet).set()).toBe('lucide');
-    });
-
-    it.each(
-      orders(
-        provideRuby({ overlays: { scrollBehavior: 'block', edgePadding: 12, tooltip: { showDelay: 300 } } }),
-        provideRubyOverlays({ scrollBehavior: 'reposition' }),
-      ),
-    )('provideRubyOverlays wins on scrollBehavior and keeps the rest, %s', (_, providers) => {
-      const { tooltip } = floats(render(Floats, ...providers));
-      expect(tooltip).toMatchObject({ scrollBehavior: 'reposition', showDelay: 300, shift: { padding: 12 } });
-    });
-
-    it.each(orders(provideRuby({ dates: { firstDayOfWeek: 7 } }), provideDatePickerConfig({ firstDayOfWeek: 3 })))(
-      'provideDatePickerConfig wins, %s',
-      (_, providers) => {
-        expect(dates(render(Dates, ...providers)).firstDayOfWeek).toBe(3);
-      },
-    );
+    rootDefaults();
   });
 
   describe.each([
@@ -298,3 +204,117 @@ describe('provideRuby defaults', () => {
     });
   });
 });
+
+function overlayDefaults() {
+  const overlays: RubyConfigOptions = {
+    overlays: { edgePadding: 12, tooltip: { showDelay: 300, cooldown: 200 }, hoverCard: { hideDelay: 100 } },
+  };
+
+  it('read the app defaults', () => {
+    const { tooltip, hoverCard, popover, contextMenu } = floats(render(Floats, provideRuby(overlays)));
+    expect(contextMenu.shift).toEqual({ padding: 12, crossAxis: true });
+    expect(tooltip).toMatchObject({ showDelay: 300, hideDelay: 60, cooldown: 200, shift: { padding: 12 } });
+    expect(hoverCard).toMatchObject({ showDelay: 500, hideDelay: 100, shift: { padding: 12, crossAxis: true } });
+    expect(popover.shift).toEqual({ padding: 12, crossAxis: true });
+  });
+
+  it('let provideRubyOverlays on a subtree win and keep the rest', () => {
+    const tooltip = at(
+      render(SubtreeFloats, provideRuby({ overlays: { ...overlays.overlays, scrollBehavior: 'block' } })),
+      '.tip',
+      TOOLTIP,
+    );
+    expect(tooltip).toMatchObject({ scrollBehavior: 'close', showDelay: 300, shift: { padding: 12 } });
+  });
+
+  it('let an input on the element win', () => {
+    const fixture = render(Floats, provideRuby(overlays));
+    expect(at(fixture, '.own-tip', NgpTooltipTrigger).showDelay()).toBe(0);
+    expect(at(fixture, '.own-card', NgpPreviewCardTrigger).hideDelay()).toBe(0);
+  });
+}
+
+function dateDefaults() {
+  const config: RubyConfigOptions = { dates: { firstDayOfWeek: 7, hour12: true, currency: 'USD' } };
+
+  it('read the app defaults', () => {
+    expect(dates(render(Dates, provideRuby(config)))).toEqual({ firstDayOfWeek: 7, hour12: true, currency: 'USD' });
+  });
+
+  it('let provideDatePickerConfig on a subtree win', () => {
+    expect(at(render(SubtreeDates, provideRuby(config)), 'ruby-date-picker', RubyDatePicker).firstDayOfWeek()).toBe(6);
+  });
+
+  it('let an input on the element win', () => {
+    const fixture = render(Dates, provideRuby(config));
+    expect(at(fixture, 'ruby-date-picker.own', RubyDatePicker).firstDayOfWeek()).toBe(3);
+    expect(at(fixture, 'ruby-time-field.own', RubyTimeField).hour12()).toBe(false);
+    expect(at(fixture, 'ruby-pricing.own', RubyPricing).currency()).toBe('CHF');
+  });
+}
+
+function iconDefaults() {
+  it('reads the app default', () => {
+    TestBed.configureTestingModule({ providers: [provideRuby({ iconSet: 'hugeicons' })] });
+    expect(TestBed.inject(RubyIconSet).set()).toBe('hugeicons');
+  });
+}
+
+function transitionDefaults() {
+  const config: RubyConfigOptions = { transitions: { enabled: false, defaultAxis: 'y', shift: 40 } };
+
+  it('read the app defaults', () => {
+    const fixture = render(Shell, provideRouter([], withRubyViewTransitions()), provideRuby(config));
+    expect(transitions()).toMatchObject({ enabled: false, shift: 40, defaultAxis: 'y' });
+    expect(at(fixture, 'main', RubyRouteTransition).mode()).toBe('y');
+  });
+
+  it('let the options of withRubyViewTransitions win', () => {
+    render(Shell, provideRouter([], withRubyViewTransitions({ defaultAxis: 'x', shift: 16 })), provideRuby(config));
+    expect(transitions()).toMatchObject({ enabled: false, shift: 16, defaultAxis: 'x' });
+  });
+
+  it('let an input on the element win', () => {
+    const fixture = render(Shell, provideRouter([], withRubyViewTransitions()), provideRuby(config));
+    expect(at(fixture, '.own', RubyRouteTransition).mode()).toBe('morph');
+  });
+}
+
+function rootDefaults() {
+  /** Both orders of the same two providers. */
+  const orders = (a: Provider | EnvironmentProviders, b: Provider | EnvironmentProviders) =>
+    [
+      ['provideRuby first', [a, b]],
+      ['provideRuby last', [b, a]],
+    ] as const;
+
+  it.each(orders(provideRuby({ labels: { remove: 'Entfernen', nextPage: 'Weiter' } }), provideRubyLabels({ nextPage: 'Nächste Seite' })))(
+    'provideRubyLabels merges over the labels, %s',
+    (_, providers) => {
+      TestBed.configureTestingModule({ providers: [...providers] });
+      expect(labels()).toMatchObject({ remove: 'Entfernen', nextPage: 'Nächste Seite', previousPage: 'Previous page' });
+    },
+  );
+
+  it.each(orders(provideRuby({ iconSet: 'hugeicons' }), provideRubyIconSet('lucide')))('provideRubyIconSet wins, %s', (_, providers) => {
+    TestBed.configureTestingModule({ providers: [...providers] });
+    expect(TestBed.inject(RubyIconSet).set()).toBe('lucide');
+  });
+
+  it.each(
+    orders(
+      provideRuby({ overlays: { scrollBehavior: 'block', edgePadding: 12, tooltip: { showDelay: 300 } } }),
+      provideRubyOverlays({ scrollBehavior: 'reposition' }),
+    ),
+  )('provideRubyOverlays wins on scrollBehavior and keeps the rest, %s', (_, providers) => {
+    const { tooltip } = floats(render(Floats, ...providers));
+    expect(tooltip).toMatchObject({ scrollBehavior: 'reposition', showDelay: 300, shift: { padding: 12 } });
+  });
+
+  it.each(orders(provideRuby({ dates: { firstDayOfWeek: 7 } }), provideDatePickerConfig({ firstDayOfWeek: 3 })))(
+    'provideDatePickerConfig wins, %s',
+    (_, providers) => {
+      expect(dates(render(Dates, ...providers)).firstDayOfWeek).toBe(3);
+    },
+  );
+}

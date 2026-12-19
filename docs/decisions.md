@@ -71,7 +71,7 @@ An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/
 | Forms | Value controls (select, combobox, multi-select, tag input and the existing fields) work with reactive, template and signal forms through the shared `RubyFormControl` base. |
 | Labels | Every built-in string comes from one `RubyLabels` object; `provideRubyLabels()` overrides any part of it. |
 | Restyling | Each component reads `--ruby-<component>-<knob>` variables for size and color, with today's value as the fallback. The variables are public API; other custom properties stay internal. |
-| Lint | angular-eslint with typed rules, one root `eslint.config.js`; CI runs lint, tests, both builds and the docs check on every pull request. |
+| Lint | Bun runs JS and TS lint rules. The Angular compiler checks templates and the TypeScript compiler checks Angular APIs. CI runs lint, tests, both builds and the docs check on every pull request. Consumers can keep their own ESLint setup. |
 
 ## Made (2026-12-18, central configuration)
 

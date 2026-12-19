@@ -1,10 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, effect, inject, input, untracked } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
-import { RubyAnnouncer } from '../services/announcer';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, inject, input, untracked, ViewEncapsulation } from '@angular/core';
+
+import { answerParser, type RubySegment } from './markdown';
 import { RubyCodeBlock } from '../data/code-block';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RubySegment, answerParser } from './markdown';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
@@ -143,7 +144,7 @@ export class RubyStreamingText {
   readonly streaming = input(false, { transform: booleanAttribute });
 
   /** Streaming with nothing received yet: skeleton lines hold the answer's place. */
-  protected readonly waiting = computed(() => this.streaming() && !this.text());
+  protected readonly waiting = computed(() => this.streaming() && this.text() === '');
   /** Sets the skeleton's line lengths: one full line and a shorter one. */
   protected readonly sample = 'An answer is on its way and will begin streaming here in a moment, word by word.';
 
@@ -155,6 +156,14 @@ export class RubyStreamingText {
   private readonly parse = answerParser();
   private parsed = '';
 
+  protected readonly blocks = computed(() => {
+    const text = this.text();
+    // A new answer (not a continuation) starts the reveal from scratch.
+    if (!text.startsWith(this.parsed)) {this.reveals = [];}
+    this.parsed = text;
+    return this.parse(text);
+  });
+
   constructor() {
     // The thread log stays silent while tokens stream (announcing each would be noise), so the
     // end of a stream is announced once.
@@ -163,28 +172,20 @@ export class RubyStreamingText {
     effect(() => {
       const streaming = this.streaming();
       untracked(() => {
-        if (was && !streaming) void announcer.polite(this.labels.replyReady);
+        if (was && !streaming) {announcer.polite(this.labels.replyReady).catch((error: unknown) => reportError(error));}
         was = streaming;
       });
     });
   }
-
-  protected readonly blocks = computed(() => {
-    const text = this.text();
-    // A new answer (not a continuation) starts the reveal from scratch.
-    if (!text.startsWith(this.parsed)) this.reveals = [];
-    this.parsed = text;
-    return this.parse(text);
-  });
 
   /**
    * How word `i` appears, fixed the first time the word renders. Read in the template so it is
    * decided in the same pass that creates the word's node.
    */
   protected readonly reveal = (i: number): Reveal => {
-    const known = this.reveals[i];
-    if (known) return known;
-    if (!this.streaming() || this.motion.instant()) return (this.reveals[i] = AT_ONCE);
+    const known = this.reveals.at(i);
+    if (known) {return known;}
+    if (!this.streaming() || this.motion.instant()) {return (this.reveals[i] = AT_ONCE);}
     const now = performance.now();
     const latest = now + this.motion.ms(MAX_LAG);
     const next = this.clock + this.motion.ms(WORD_STEP);

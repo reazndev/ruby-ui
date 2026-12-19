@@ -120,7 +120,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {

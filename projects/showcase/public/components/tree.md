@@ -119,8 +119,8 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
-import { rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui/icons';
+import { RubyTree, type RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyCode, rubyFileText, rubyImage } from '@reazndev/ruby-ui/icons';
 
 const FILES: RubyTreeNode[] = [
   {

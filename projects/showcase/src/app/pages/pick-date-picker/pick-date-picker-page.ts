@@ -4,11 +4,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyDatePicker, RubyDatePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyDatePicker, type RubyDatePickerLook, type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ALIGN_OPTIONS, placementOf, type ScAlign, type ScSide, SIDE_OPTIONS } from '@showcase/kit/placement';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const today = new Date();
 
@@ -129,7 +129,7 @@ export class PickDatePickerPage {
 
   protected readonly sunday = signal<Date | undefined>(undefined);
   protected readonly lookOptions = pickOptions<RubyDatePickerLook>(['presets', 'field', 'segments']);
-  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
+  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
   protected readonly tweaked = signal<Date | undefined>(undefined);
   protected readonly look = signal<RubyDatePickerLook>('presets');
   protected readonly firstDay = signal<1 | 7>(1);
@@ -139,7 +139,7 @@ export class PickDatePickerPage {
   protected readonly value = toSignal(this.due.valueChanges, { initialValue: this.due.value });
 
   protected toggle(): void {
-    if (this.due.disabled) this.due.enable();
-    else this.due.disable();
+    if (this.due.disabled) {this.due.enable();}
+    else {this.due.disable();}
   }
 }

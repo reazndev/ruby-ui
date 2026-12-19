@@ -1,22 +1,25 @@
 import {
+  afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
-  afterNextRender,
-  booleanAttribute,
   effect,
+  ElementRef,
   inject,
   input,
   numberAttribute,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { onScreen } from '../effects/on-screen';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { onScreen } from '../effects/on-screen';
+import { requireElement } from '../foundations/targets';
 
 /**
  * - `strip`: items spaced wide on the ground, faded at both ends (a logo strip).
@@ -73,7 +76,7 @@ export class RubyMarquee {
   /** Travel right instead of left. */
   readonly reverse = input(false, { transform: booleanAttribute });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly group = viewChild.required<ElementRef<HTMLElement>>('group');
   private readonly motion = inject(RubyMotion);
@@ -118,7 +121,9 @@ export class RubyMarquee {
       this.motion.factor();
       this.speed();
       this.reverse();
-      if (this.ready) this.build();
+      if (this.ready) {
+        this.build();
+      }
     });
   }
 
@@ -131,18 +136,22 @@ export class RubyMarquee {
   /** Eases the loop to a stop (`true`) or back to full speed. */
   hold(on: boolean): void {
     const anim = this.anim;
-    if (!anim) return;
+    if (!anim) {
+      return;
+    }
     cancelAnimationFrame(this.raf);
     const from = this.rate;
     const to = on || this.latched ? 0 : 1;
     const duration = this.motion.ms(RUBY_DURATION.enter * 1.5);
     const t0 = performance.now();
     const step = (now: number) => {
-      const t = duration ? Math.min(1, (now - t0) / duration) : 1;
+      const t = isNonZero(duration) ? Math.min(1, (now - t0) / duration) : 1;
       // Ease out: quick to react, soft to settle.
       this.rate = from + (to - from) * (1 - (1 - t) ** 3);
       anim.updatePlaybackRate(Math.max(0.0001, this.rate));
-      if (t < 1) this.raf = requestAnimationFrame(step);
+      if (t < 1) {
+        this.raf = requestAnimationFrame(step);
+      }
     };
     this.raf = requestAnimationFrame(step);
   }
@@ -151,13 +160,15 @@ export class RubyMarquee {
   private build(): void {
     const track = this.track().nativeElement;
     const group = this.group().nativeElement;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const gap = nonZeroOr(parseFloat(getComputedStyle(track).columnGap), 0);
     const span = group.offsetWidth + gap;
-    if (span <= gap) return;
+    if (span <= gap) {
+      return;
+    }
     const copies = Math.ceil(this.host.offsetWidth / span);
     track.querySelectorAll(':scope > .ruby-marquee-copy').forEach((c) => c.remove());
     Array.from({ length: copies }, () => {
-      const copy = group.cloneNode(true) as HTMLElement;
+      const copy = requireElement(group.cloneNode(true), HTMLElement);
       copy.classList.add('ruby-marquee-copy');
       copy.setAttribute('aria-hidden', 'true');
       copy.inert = true;
@@ -170,14 +181,18 @@ export class RubyMarquee {
     this.anim?.cancel();
     this.anim = null;
     const duration = (span / this.speed()) * 1000 * this.motion.factor();
-    if (!Number.isFinite(duration) || duration <= 0) return;
+    if (!Number.isFinite(duration) || duration <= 0) {
+      return;
+    }
     this.anim = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-span}px)` }], {
       duration,
       iterations: Infinity,
       direction: this.reverse() ? 'reverse' : 'normal',
     });
-    this.anim.currentTime = (progress ?? 0) * duration;
+    this.anim.currentTime = progress * duration;
     this.anim.updatePlaybackRate(Math.max(0.0001, this.rate));
-    if (!untracked(this.visible)) this.anim.pause();
+    if (!untracked(this.visible)) {
+      this.anim.pause();
+    }
   }
 }

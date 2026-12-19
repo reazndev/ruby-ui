@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyInView, RubyStagger } from '@reazndev/ruby-ui/effects';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-in-view-page',

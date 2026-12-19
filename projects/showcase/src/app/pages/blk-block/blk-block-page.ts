@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyBlock, RubyBlockAlign, RubyBlockLayout, RubyProjectGrid } from '@reazndev/ruby-ui/blocks';
+import { RubyBlock, type RubyBlockAlign, type RubyBlockLayout, RubyProjectGrid } from '@reazndev/ruby-ui/blocks';
 import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { FAQ, PROJECTS } from '../blk-shared/blk-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { FAQ, PROJECTS } from '@showcase/pages/blk-shared/blk-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-blk-block-page',

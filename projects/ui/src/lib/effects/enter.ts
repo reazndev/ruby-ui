@@ -1,12 +1,14 @@
-import { DestroyRef, afterNextRender, inject } from '@angular/core';
+import { afterNextRender, DestroyRef, inject } from '@angular/core';
+
 import { cancelAnimations } from '../foundations/dom';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
 /** The longest a stagger may take to start its last item, in ms at speed ×1. */
 export const RUBY_STAGGER_BUDGET = 360;
 
 /** The delay between items (ms at speed ×1): `step`, shortened so the whole run fits the budget. */
-export const staggerStep = (step: number, count: number) => Math.min(step, RUBY_STAGGER_BUDGET / Math.max(1, count - 1));
+export const staggerStep = (step: number, count: number): number => Math.min(step, RUBY_STAGGER_BUDGET / Math.max(1, count - 1));
 
 /** Fades in while rising 12px. */
 export const RISE_IN: Keyframe[] = [
@@ -29,7 +31,7 @@ export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], fra
   const motion = inject(RubyMotion);
   const destroyRef = inject(DestroyRef);
   afterNextRender(() => {
-    if (motion.instant()) return;
+    if (motion.instant()) {return;}
     const items = targets();
     const gap = motion.ms(staggerStep(step(), items.length));
     const anims = items.map((el, i) => {
@@ -44,7 +46,7 @@ export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], fra
     });
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (destroyRef.destroyed || !entry.isIntersecting) return;
+        if (destroyRef.destroyed || !entry.isIntersecting) {return;}
         io.disconnect();
         anims.forEach((a) => (motion.instant() ? a.cancel() : a.play()));
       },

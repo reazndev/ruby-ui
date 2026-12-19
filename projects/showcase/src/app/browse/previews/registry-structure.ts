@@ -1,4 +1,4 @@
-import { PreviewEntry } from '../preview';
+import { type PreviewEntry } from '@showcase/browse/preview';
 
 const overlay = () => import('./structure-overlay-previews');
 const nav = () => import('./structure-nav-previews');

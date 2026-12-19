@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { ngpCheckbox, provideCheckboxState } from 'ng-primitives/checkbox';
+
 import { RubyCheckMark } from './check-mark';
-import { RubyFormControl, provideValueAccessor } from './form-control';
+import { provideValueAccessor, RubyFormControl } from './form-control';
 import { nameFromWrappingLabel } from './wrapping-label';
 
 /**

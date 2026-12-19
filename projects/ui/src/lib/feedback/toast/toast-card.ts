@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, input, output, viewChild } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
+
 import { RubyButton, RubyIconButton } from '../../actions/button';
-import { RubyLayer, RubyShape } from '../../foundations/shape';
-import { RubyIcon, rubyCircleAlert, rubyX } from '../../icons';
-import { spinWhile } from '../spin';
-import { RUBY_STATUS_ICON, RubyStatus } from '../status';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { rubyCircleAlert, RubyIcon, rubyX } from '../../icons';
 import { injectRubyLabels } from '../../services/labels';
+import { spinWhile } from '../spin';
+import { RUBY_STATUS_ICON, type RubyStatus } from '../status';
 
 /** A status, or `loading` while a task runs. */
 export type RubyToastStatus = RubyStatus | 'loading';

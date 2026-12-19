@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButtonSize, RubyButtonVariant, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { type RubyButtonSize, type RubyButtonVariant, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   rubyBell,
@@ -11,8 +11,8 @@ import {
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-act-icon-button-page',

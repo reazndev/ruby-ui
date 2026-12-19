@@ -5,15 +5,16 @@
 //   node tools/visual/check.mjs --update   write new baselines
 //   node tools/visual/check.mjs button tabs   only these routes
 //
-// Needs a built showcase (`npx ng build showcase`). The examples come from
+// Needs a built showcase (`bun run ng build showcase`). The examples come from
 // projects/showcase/public/component-docs.json, which the docs check writes. Each one is shot in
 // light and dark at Instant speed. Failed comparisons leave the new shot and a diff image in
 // dist/visual.
 import fs from 'node:fs';
-import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { startShowcase } from '../perf/serve.mjs';
 
 const require = createRequire(import.meta.url);
 const { launch, newPage } = require('../playwright.cjs');
@@ -21,8 +22,7 @@ const { launch, newPage } = require('../playwright.cjs');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const site = path.join(root, 'dist/showcase/browser');
 const baselines = path.join(root, 'tools/visual/baselines');
-const output = path.join(root, 'dist/visual');
-const PORT = 4291;
+const output = path.join(root, 'dist/visual', crypto.randomUUID());
 const THEMES = ['light', 'dark'];
 const WORKERS = 4;
 /** A pixel counts as changed when a channel moves more than this (0–255), which absorbs antialiasing noise. */
@@ -35,7 +35,7 @@ const update = args.includes('--update');
 const only = new Set(args.filter((arg) => !arg.startsWith('--')));
 
 if (!fs.existsSync(path.join(site, 'index.html'))) {
-  console.error('Build the showcase first: npx ng build showcase');
+  console.error('Build the showcase first: bun run ng build showcase');
   process.exit(2);
 }
 
@@ -49,10 +49,9 @@ const routes = Object.entries(docs)
   .map(([route, { examples }]) => ({ route, keys: Object.keys(examples ?? {}) }))
   .filter(({ keys }) => keys.length);
 
-const server = spawn(process.execPath, [path.join(root, 'tools/perf/serve.mjs'), site, String(PORT)], { stdio: 'ignore' });
-const stopServer = () => server.kill();
+if (!routes.length) {throw new Error('No matching visual checks');}
+const {origin, stop: stopServer} = await startShowcase(site);
 process.on('exit', stopServer);
-await new Promise((resolve) => setTimeout(resolve, 400));
 
 // Chromium uses system fonts for generic monospace text and missing currency glyphs.
 // Keep the fallback order the same on developer machines and GitHub runners.
@@ -80,7 +79,7 @@ const RENDER_TIMEOUT_MS = 30_000;
 async function waitForRender(page, ready) {
   const deadline = Date.now() + RENDER_TIMEOUT_MS;
   while (!(await ready())) {
-    if (Date.now() >= deadline) return false;
+    if (Date.now() >= deadline) {return false;}
     await page.clock.runFor(50);
     await page.waitForTimeout(50);
   }
@@ -97,22 +96,24 @@ async function revealExample(page, key, keys) {
     const untitled = sections.filter((s) => !titleOf(s));
     // '*' is a section with a bound title, usually inside a loop: shoot its first copy.
     const bound = sections.find((s) => titleOf(s) && !keys.includes(titleOf(s)));
-    const host =
-      key === '@versions' ? [...document.querySelectorAll('sc-versions')].find(topLevel)
-      : key === '' ? untitled[0]
-      : key === '*' ? (bound ?? untitled.at(-1))
-      : sections.find((s) => titleOf(s) === key);
-    if (!host) return false;
+    function findSection() {
+      if (key === '@versions') {return [...document.querySelectorAll('sc-versions')].find(topLevel);}
+      if (key === '') {return untitled[0];}
+      if (key === '*') {return bound ?? untitled.at(-1);}
+      return sections.find((s) => titleOf(s) === key);
+    }
+    const host = findSection();
+    if (!host) {return false;}
     host.scrollIntoView({ block: 'start' });
     host.setAttribute('data-visual-host', '');
     return true;
   }, [key, keys]);
-  if (!(await waitForRender(page, findHost))) return false;
+  if (!(await waitForRender(page, findHost))) {return false;}
   // Sections render lazily once they are near the viewport.
   const preview = page.locator('[data-visual-host] sc-doc-example .preview').first();
-  if (await waitForRender(page, () => preview.count())) return true;
+  if (await waitForRender(page, () => preview.count())) {return true;}
   await page.locator('[data-visual-host]').evaluateAll((hosts) => {
-    for (const host of hosts) host.removeAttribute('data-visual-host');
+    for (const host of hosts) {host.removeAttribute('data-visual-host');}
   });
   return false;
 }
@@ -142,7 +143,7 @@ async function compare(page, expected, actual) {
     let count = 0;
     for (let i = 0; i < pa.data.length; i += 4) {
       const moved = [0, 1, 2, 3].some((c) => Math.abs(pa.data[i + c] - pb.data[i + c]) > tolerance);
-      if (moved) count++;
+      if (moved) {count++;}
       const grey = (pb.data[i] + pb.data[i + 1] + pb.data[i + 2]) / 3;
       out.data.set(moved ? [230, 30, 40, 255] : [grey, grey, grey, 70], i);
     }
@@ -151,7 +152,7 @@ async function compare(page, expected, actual) {
     const blob = await canvas.convertToBlob({ type: 'image/png' });
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let binary = '';
-    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    for (let i = 0; i < bytes.length; i += 0x8000) {binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));}
     return { changed: count / (pa.data.length / 4), diff: btoa(binary) };
   }, [expected.toString('base64'), actual.toString('base64'), CHANNEL_TOLERANCE]);
 }
@@ -160,7 +161,7 @@ async function compare(page, expected, actual) {
 async function imagesLoaded(page, preview) {
   for (let i = 0; i < 50; i++) {
     const pending = await preview.evaluate((el) => [...el.querySelectorAll('img')].some((img) => !img.complete));
-    if (!pending) break;
+    if (!pending) {break;}
     await page.waitForTimeout(100);
   }
   // A loaded image can still be decoding and paint in bands.
@@ -196,7 +197,7 @@ async function prepareRoute(page, route) {
     };
   });
   await page.clock.pauseAt(CLOCK_START);
-  await page.goto(`http://127.0.0.1:${PORT}/${route}`, { waitUntil: 'networkidle' });
+  await page.goto(`${origin}/${route}`, { waitUntil: 'networkidle' });
   await page.clock.runFor(BOOT_MS);
   const sections = page.locator('sc-section, sc-versions');
   if (!(await waitForRender(page, () => sections.count()))) {
@@ -222,11 +223,11 @@ async function shootExamples(page, route, keys, theme) {
     const host = page.locator('[data-visual-host]');
     const preview = host.locator('sc-doc-example .preview').first();
     // Versions have no heading to keep the preview clear of the scroll area's edge fade.
-    if (key === '@versions') await preview.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    if (key === '@versions') {await preview.evaluate((el) => el.scrollIntoView({ block: 'center' }));}
     // The footer loads Appearance on viewport entry, after the page itself can be idle.
     if (route === 'footer') {
       const settings = preview.locator('ruby-appearance-settings');
-      if (!(await waitForRender(page, () => settings.count()))) throw Error('Footer settings did not mount');
+      if (!(await waitForRender(page, () => settings.count()))) {throw Error('Footer settings did not mount');}
       await page.clock.runFor(SETTLE_MS);
     }
     await imagesLoaded(page, preview);
@@ -246,7 +247,7 @@ async function shootExamples(page, route, keys, theme) {
     }
     if (!fs.existsSync(baseline)) {
       record.status = 'new';
-      record.reason = 'no baseline: run npm run visual:update';
+      record.reason = 'no baseline: run bun run visual:update';
       fs.mkdirSync(path.join(output, 'actual', theme), { recursive: true });
       fs.writeFileSync(path.join(output, 'actual', theme, name), shot);
       continue;
@@ -281,7 +282,7 @@ stopServer();
 
 const count = (status) => results.filter((r) => r.status === status).length;
 const failed = results.filter((r) => ['changed', 'new', 'missing', 'error'].includes(r.status));
-for (const r of failed) console.log(`${r.status.padEnd(8)} ${r.theme.padEnd(5)} ${r.name}${r.reason ? '  ' + r.reason : ''}`);
+for (const r of failed) {console.log(`${r.status.padEnd(8)} ${r.theme.padEnd(5)} ${r.name}${r.reason ? '  ' + r.reason : ''}`);}
 console.log(`${results.length} shots: ${count('same')} same, ${count('changed')} changed, ${count('updated')} written, ${count('new')} without a baseline, ${count('missing')} missing, ${count('error')} errors`);
-if (count('changed')) console.log(`New shots and diff images: ${path.relative(root, output)}`);
+if (count('changed')) {console.log(`New shots and diff images: ${path.relative(root, output)}`);}
 process.exit(failed.length ? 1 : 0);

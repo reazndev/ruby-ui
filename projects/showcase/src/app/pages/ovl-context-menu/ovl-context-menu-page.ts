@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
-import { RubyIcon, rubyChevronRight, rubyCopy, rubyLayers, rubyShare, rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { rubyChevronRight, rubyCopy, RubyIcon, rubyLayers, rubyShare, rubyTrash2 } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-ovl-context-menu-page',

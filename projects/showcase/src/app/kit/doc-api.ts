@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { RubyCodeBlock, RubyCodeTokens, highlightLines } from '@reazndev/ruby-ui/data';
+import { highlightLines, RubyCodeBlock, RubyCodeTokens } from '@reazndev/ruby-ui/data';
 import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
-import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
+import { rubyChevronDown, RubyIcon } from '@reazndev/ruby-ui/icons';
 
 export interface DocMember {
   name: string;
@@ -20,11 +20,13 @@ export interface DocApiGroup {
 }
 
 function formatMember(member: DocMember) {
-  const name = member.kind === 'model' ? `[(${member.name})]` : member.kind === 'output' ? `(${member.name})` : member.name;
+  let name = member.name;
+  if (member.kind === 'model') {name = `[(${member.name})]`;}
+  if (member.kind === 'output') {name = `(${member.name})`;}
   const type = member.type.replace(/ \| undefined$/, '');
   return {
     ...member,
-    label: member.kind === 'input' && !member.required ? name + '?' : name,
+    label: member.kind === 'input' && member.required !== true ? name + '?' : name,
     summary: type.includes(' | ') ? 'union' : type,
     typeTokens: highlightLines(member.type, 'ts')[0],
     defaultTokens: member.defaultValue === undefined ? undefined : highlightLines(member.defaultValue, 'ts')[0],

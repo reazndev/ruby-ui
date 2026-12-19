@@ -1,18 +1,17 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  Injector,
-  ViewEncapsulation,
-  afterNextRender,
   computed,
   inject,
+  Injector,
   input,
   linkedSignal,
   model,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
-import type { NgpPlacement } from 'ng-primitives/portal';
 import {
   Color,
   NgpColorArea,
@@ -25,10 +24,15 @@ import {
   NgpColorSwatchPicker,
   NgpColorSwatchPickerItem,
 } from 'ng-primitives/color';
-import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
+import type { NgpPlacement } from 'ng-primitives/portal';
+
+import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyField } from '../fields/field';
 import { RubyInteractive } from '../foundations/interactions/interactive';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { withFallback } from '../foundations/with-fallback';
 import { RubyIcon } from '../icons/icon';
 import { rubyPlus } from '../icons/icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
@@ -45,11 +49,11 @@ const SWATCHES = ['#a50f18', '#e03c1b', '#d97706', '#65a30d', '#0d9488', '#0284c
 export type RubyColorPickerLook = 'popover' | 'inline' | 'swatches';
 
 const parse = (hex: string) => {
-  try {
+  return withFallback(() => {
     return Color.parse(hex);
-  } catch {
+  }, () => {
     return Color.parse('#000000');
-  }
+  });
 };
 
 /**
@@ -200,12 +204,12 @@ export class RubyColorPicker extends RubyFormControl<string> {
    * the committed color once the binding has caught up.
    */
   protected redrawField(event: Event): void {
-    const field = event.target as HTMLInputElement;
+    const field = requireElement(event.target, HTMLInputElement);
     afterNextRender(() => (field.value = this.color().toHex()), { injector: this.injector });
   }
 
   protected set(color: Color): void {
-    if (this.isDisabled()) return;
+    if (this.isDisabled()) {return;}
     this.color.set(color);
     this.emitted = color.toHex();
     this.commit(this.emitted);

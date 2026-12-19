@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyTextarea } from '@reazndev/ruby-ui/fields';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { rubyArrowUp, rubyAtSign, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
 
 @Component({
   selector: 'sc-field-textarea-page',

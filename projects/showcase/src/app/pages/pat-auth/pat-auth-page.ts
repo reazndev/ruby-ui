@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
-import { ScAuthForm, ScAuthStep, ScAuthSurface } from '../blocks/auth-form';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScAuthForm, type ScAuthStep, type ScAuthSurface } from '@showcase/pages/blocks/auth-form';
 
 interface Demo {
   readonly surface: ScAuthSurface;
@@ -73,7 +73,7 @@ export class PatAuthPage {
       d.busy.set(false);
       d.error.set(null);
       d.step.set('code');
-      if (resent) this.toaster.show('We sent a new code');
+      if (resent) {this.toaster.show('We sent a new code');}
     }, 900);
   }
 
@@ -82,7 +82,7 @@ export class PatAuthPage {
     d.busy.set(true);
     setTimeout(() => {
       d.busy.set(false);
-      if (/^0+$/.test(code)) return d.error.set('That code didn’t work.');
+      if (/^0+$/.test(code)) {d.error.set('That code didn’t work.'); return;}
       d.step.set('details');
       this.toaster.show({ title: 'Signed in', status: 'success' });
     }, 900);

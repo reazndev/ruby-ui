@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyStatus, RubyStatusDot } from '@reazndev/ruby-ui/feedback';
+import { type RubyStatus, RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-fb-status-dot-page',
@@ -51,7 +51,7 @@ export class FbStatusDotPage {
   protected readonly status = signal<RubyStatus>('success');
   protected readonly pulse = signal(false);
   protected readonly statusOptions = pickOptions(['success', 'warning', 'info', 'danger', 'neutral'] as const);
-  protected readonly states: { status: RubyStatus; text: string; pulse?: boolean }[] = [
+  protected readonly states: Array<{ status: RubyStatus; text: string; pulse?: boolean }> = [
     { status: 'success', text: 'Ready' },
     { status: 'warning', text: 'Building', pulse: true },
     { status: 'info', text: 'Deploying', pulse: true },

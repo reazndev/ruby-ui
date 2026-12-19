@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyDiffLayout, RubyDiffView } from '@reazndev/ruby-ui/data';
-import { SC_KIT } from '../../kit/kit';
+import { type RubyDiffLayout, RubyDiffView } from '@reazndev/ruby-ui/data';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const PATCH = `
   @@ -1,7 +1,8 @@

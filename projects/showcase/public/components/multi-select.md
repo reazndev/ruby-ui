@@ -149,9 +149,9 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyMultiSelect, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
-const LABELS: RubyPickOption<string>[] = [
+const LABELS: Array<RubyPickOption<string>> = [
   { value: 'bug', label: 'Bug', keywords: ['defect', 'broken'] },
   { value: 'feature', label: 'Feature', keywords: ['new'] },
   { value: 'design', label: 'Design', keywords: ['ui', 'visual'] },

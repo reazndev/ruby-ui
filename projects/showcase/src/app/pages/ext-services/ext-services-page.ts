@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, WritableSignal, afterNextRender, computed, inject, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal, type WritableSignal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyBell, rubyTriangleAlert } from '@reazndev/ruby-ui/icons';
 import { RubyAnnouncer, RubyBreakpoints, RubyScrollLock } from '@reazndev/ruby-ui/services';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 /** What the screen reader reads, and how often: the CDK live region the announcer writes to. */
 function liveRegion() {
@@ -13,7 +13,7 @@ function liveRegion() {
   afterNextRender(() => {
     const observer = new MutationObserver(() => {
       const now = document.querySelector('.cdk-live-announcer-element')?.textContent ?? '';
-      if (now && now !== text()) reads.update((n) => n + 1);
+      if (now !== '' && now !== text()) {reads.update((n) => n + 1);}
       text.set(now);
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
@@ -111,7 +111,7 @@ export class ExtServicesPage {
 
   protected say(politeness: 'polite' | 'assertive'): void {
     this.pressed.update((n) => n + 1);
-    this.announcer.announce(politeness === 'polite' ? 'Saved' : 'Connection lost', politeness);
+    this.announcer.announce(politeness === 'polite' ? 'Saved' : 'Connection lost', politeness).catch(reportError);
   }
 
   protected hold(slot: WritableSignal<(() => void) | null>, on: boolean): void {

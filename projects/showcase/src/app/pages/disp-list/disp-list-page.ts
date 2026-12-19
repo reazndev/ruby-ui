@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyList, RubyListItem, RubyListLook } from '@reazndev/ruby-ui/display';
+import { RubyList, RubyListItem, type RubyListLook } from '@reazndev/ruby-ui/display';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
-import { RubyIconData, rubyInbox, rubyStar, rubyUser, rubyUsers } from '@reazndev/ruby-ui/icons';
+import { type RubyIconData, rubyInbox, rubyStar, rubyUser, rubyUsers } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { DISP_IMPORTS, DISP_STYLES } from '@showcase/pages/disp-shared/disp';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface Row {
   title: string;
@@ -83,7 +83,7 @@ const NAV: Row[] = [
   styles: [DISP_STYLES],
 })
 export class DispListPage {
-  protected readonly looks: { look: RubyListLook; label: string }[] = [
+  protected readonly looks: Array<{ look: RubyListLook; label: string }> = [
     { look: 'plain', label: 'Sunken selection · default' },
     { look: 'tray', label: 'Tray rows' },
   ];

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
 import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /** A decorative mark. Focus and selection belong to the checkbox or row around it. */

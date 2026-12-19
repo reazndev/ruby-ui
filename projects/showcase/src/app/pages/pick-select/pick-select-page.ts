@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect, RubySelectLook } from '@reazndev/ruby-ui/pickers';
-import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { PEOPLE, STATUSES } from '../pick-shared/data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubySelect, type RubySelectLook } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { PICK_SIDE_OPTIONS, placementOf } from '@showcase/kit/placement';
+import { PEOPLE, STATUSES } from '@showcase/pages/pick-shared/data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-pick-select-page',

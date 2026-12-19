@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyPaint } from '@reazndev/ruby-ui';
+import { type RubyPaint } from '@reazndev/ruby-ui';
 import { rubyUpload } from '@reazndev/ruby-ui/icons';
 import { RubySurface } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-lay-surface-page',

@@ -1,20 +1,21 @@
 import { DOCUMENT } from '@angular/common';
 import {
   DestroyRef,
-  EnvironmentProviders,
+  type EnvironmentProviders,
+  inject,
   Injectable,
   InjectionToken,
-  inject,
   makeEnvironmentProviders,
 } from '@angular/core';
 import {
-  ActivatedRouteSnapshot,
-  DetachedRouteHandle,
-  Route,
-  RouteReuseStrategy,
+  type ActivatedRouteSnapshot,
   destroyDetachedRouteHandle,
+  type DetachedRouteHandle,
+  type Route,
+  RouteReuseStrategy,
 } from '@angular/router';
-import { RubyFeature, makeRubyFeature } from '../foundations/config/config';
+
+import { makeRubyFeature, type RubyFeature } from '../foundations/config/tokens';
 
 /**
  * Keep-alive: pages you leave stay built for a while, so going back re-attaches them instead of
@@ -71,7 +72,7 @@ export class RubyRouteReuse implements RouteReuseStrategy {
     this.leaving = new WeakSet();
     const pages = [...this.kept.values()];
     this.kept.clear();
-    for (const { handle } of pages) destroyDetachedRouteHandle(handle);
+    for (const { handle } of pages) {destroyDetachedRouteHandle(handle);}
   }
 
   /** @internal The next detach of `route` gives its view to `take` instead of destroying it. */
@@ -86,8 +87,8 @@ export class RubyRouteReuse implements RouteReuseStrategy {
 
   /** @internal A held view is done leaving: keep it for a later visit or destroy it in idle time. */
   release(route: ActivatedRouteSnapshot, handle: DetachedRouteHandle): void {
-    if (this.leaving.delete(handle) && this.keeps(route)) this.keep(keyOf(route), route.routeConfig, handle);
-    else this.destroy(handle);
+    if (this.leaving.delete(handle) && this.keeps(route)) {this.keep(keyOf(route), route.routeConfig, handle);}
+    else {this.destroy(handle);}
   }
 
   shouldDetach(route: ActivatedRouteSnapshot): boolean {
@@ -139,11 +140,11 @@ export class RubyRouteReuse implements RouteReuseStrategy {
 
   private keep(key: string, config: Route | null, handle: DetachedRouteHandle): void {
     const old = this.kept.get(key);
-    if (old && old.handle !== handle) this.destroy(old.handle);
+    if (old && old.handle !== handle) {this.destroy(old.handle);}
     this.kept.delete(key);
     this.kept.set(key, { config, handle });
     for (const [k, { handle: evicted }] of this.kept) {
-      if (this.kept.size <= this.max) break;
+      if (this.kept.size <= this.max) {break;}
       this.kept.delete(k);
       this.destroy(evicted);
     }
@@ -152,8 +153,8 @@ export class RubyRouteReuse implements RouteReuseStrategy {
   /** Off the click's critical path: tearing a page down can take longer than building the next. */
   private destroy(handle: DetachedRouteHandle): void {
     const run = () => destroyDetachedRouteHandle(handle);
-    if (this.win?.requestIdleCallback) this.win.requestIdleCallback(run, { timeout: 1000 });
-    else setTimeout(run, 50);
+    if (this.win?.requestIdleCallback) {this.win.requestIdleCallback(run, { timeout: 1000 });}
+    else {setTimeout(run, 50);}
   }
 }
 

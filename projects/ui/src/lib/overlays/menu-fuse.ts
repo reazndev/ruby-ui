@@ -1,4 +1,6 @@
-import { Point, ShapeContext, ShapeGeometry } from '../foundations/shape';
+import { nonZeroOr } from '../foundations/numeric';
+import { type Point, type ShapeGeometry } from '../foundations/shape/geometry';
+import { type ShapeContext } from '../foundations/shape/kinds';
 
 interface Rect {
   readonly x0: number;
@@ -16,7 +18,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const gridLines = (values: readonly number[]) =>
   [...values]
     .sort((a, b) => a - b)
-    .reduce<number[]>((lines, v) => (lines.length && v - lines[lines.length - 1] < SNAP ? lines : [...lines, v]), []);
+    .reduce<number[]>((lines, v) => (lines.length > 0 && v - lines[lines.length - 1] < SNAP ? lines : [...lines, v]), []);
 
 /** The index of the grid line nearest to v. */
 const lineOf = (lines: readonly number[], v: number) =>
@@ -40,11 +42,21 @@ export function unionOutline(boxes: readonly Rect[], radius: number, join: numbe
   const edge = (a: string, b: string) => next.set(a, [...(next.get(a) ?? []), b]);
   xs.slice(1).forEach((_, i) =>
     ys.slice(1).forEach((_, j) => {
-      if (!filled(i, j)) return;
-      if (!filled(i, j - 1)) edge(`${i},${j}`, `${i + 1},${j}`);
-      if (!filled(i + 1, j)) edge(`${i + 1},${j}`, `${i + 1},${j + 1}`);
-      if (!filled(i, j + 1)) edge(`${i + 1},${j + 1}`, `${i},${j + 1}`);
-      if (!filled(i - 1, j)) edge(`${i},${j + 1}`, `${i},${j}`);
+      if (!filled(i, j)) {
+        return;
+      }
+      if (!filled(i, j - 1)) {
+        edge(`${i},${j}`, `${i + 1},${j}`);
+      }
+      if (!filled(i + 1, j)) {
+        edge(`${i + 1},${j}`, `${i + 1},${j + 1}`);
+      }
+      if (!filled(i, j + 1)) {
+        edge(`${i + 1},${j + 1}`, `${i},${j + 1}`);
+      }
+      if (!filled(i - 1, j)) {
+        edge(`${i},${j + 1}`, `${i},${j}`);
+      }
     }),
   );
 
@@ -55,11 +67,14 @@ export function unionOutline(boxes: readonly Rect[], radius: number, join: numbe
     while (next.has(at)) {
       loop.push(at);
       const [to, ...rest] = next.get(at)!;
-      if (rest.length) next.set(at, rest);
-      else next.delete(at);
+      if (rest.length > 0) {
+        next.set(at, rest);
+      } else {
+        next.delete(at);
+      }
       at = to;
     }
-    const points = loop.map((key) => key.split(',').map(Number)).map(([i, j]) => [xs[i], ys[j]] as Point);
+    const points = loop.map((key) => key.split(',').map(Number)).map(([i, j]) => [xs[i], ys[j]] satisfies Point);
     const turn = (k: number) => {
       const [a, b, c] = [points[(k - 1 + points.length) % points.length], points[k], points[(k + 1) % points.length]];
       return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
@@ -82,6 +97,8 @@ export interface FusedPart {
   boxes: { row: Rect; panel: Rect } | null;
   /** Folding back into its row; cleared when the submenu reopens before it is gone. */
   folding: boolean;
+  setFolding(away: boolean): void;
+  remember(boxes: NonNullable<FusedPart['boxes']>): void;
 }
 
 let uid = 0;
@@ -93,6 +110,12 @@ export const fusedPart = (row: HTMLElement, panel: HTMLElement): FusedPart => ({
   progress: `--fuse-${++uid}`,
   boxes: null,
   folding: false,
+  setFolding(away) {
+    this.folding = away;
+  },
+  remember(boxes) {
+    this.boxes = boxes;
+  },
 });
 
 /**
@@ -102,14 +125,16 @@ export const fusedPart = (row: HTMLElement, panel: HTMLElement): FusedPart => ({
  */
 export function fusedShape(ctx: ShapeContext, host: HTMLElement, parts: readonly FusedPart[]): ShapeGeometry[] {
   const own = host.getBoundingClientRect();
-  const k = own.width / ctx.width || 1;
+  const k = nonZeroOr(own.width / ctx.width, 1);
   const box = (el: HTMLElement): Rect => {
     const r = el.getBoundingClientRect();
     return { x0: (r.left - own.left) / k, y0: (r.top - own.top) / k, x1: (r.right - own.left) / k, y1: (r.bottom - own.top) / k };
   };
   const grown = parts
     .map((part) => {
-      if (part.panel.isConnected && part.row.isConnected) part.boxes = { row: box(part.row), panel: box(part.panel) };
+      if (part.panel.isConnected && part.row.isConnected) {
+        part.remember({ row: box(part.row), panel: box(part.panel) });
+      }
       return { part, boxes: part.boxes };
     })
     .filter((p): p is { part: FusedPart; boxes: NonNullable<FusedPart['boxes']> } => !!p.boxes)

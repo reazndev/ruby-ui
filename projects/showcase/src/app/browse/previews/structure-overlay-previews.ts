@@ -4,12 +4,12 @@ import { RubyButton, RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/ac
 import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyIcon,
   rubyCalendar,
   rubyChevronRight,
   rubyClock,
   rubyCopy,
   rubyExternalLink,
+  RubyIcon,
   rubyLayers,
   rubyMapPin,
   rubyPencil,
@@ -19,10 +19,10 @@ import {
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import {
-  RubyDialogImports,
-  RubyDrawer,
   RubyContextMenu,
   RubyContextMenuTrigger,
+  RubyDialogImports,
+  RubyDrawer,
   RubyHoverCard,
   RubyHoverCardTrigger,
   RubyMenu,
@@ -31,7 +31,7 @@ import {
   RubyPopoverTrigger,
   RubySubmenuTrigger,
 } from '@reazndev/ruby-ui/overlays';
-import { REVIEWER } from '../../pages/demo-people';
+import { REVIEWER } from '@showcase/pages/demo-people';
 
 /** Each popover springs out of its own trigger: Share below its button, Invite below the gear. */
 @Component({

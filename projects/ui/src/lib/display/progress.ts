@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input, numberAttribute } from '@angular/core';
-import { NgpProgressValueTextFn, ngpProgress } from 'ng-primitives/progress';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, numberAttribute, ViewEncapsulation } from '@angular/core';
+import { ngpProgress, type NgpProgressValueTextFn } from 'ng-primitives/progress';
+
 import { RubySlidingNumber } from '../effects/sliding-number';
 
 /**
@@ -12,7 +13,7 @@ const nullableNumber = (v: unknown) => (v === null || v === undefined || v === '
 
 /** Clamped 0..1 position of a value in its range, or null when there is no value. */
 export function rangeFraction(value: number | null, min: number, max: number): number | null {
-  if (value === null) return null;
+  if (value === null) {return null;}
   return max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
 }
 

@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+
 import { chromium } from 'playwright-core';
 
+import { startShowcase } from '../perf/serve.mjs';
+
 let browser;
+let site;
 before(async () => {
+  site = await startShowcase("dist/showcase/browser");
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 });
-after(() => browser?.close());
+after(() => { site?.stop(); return browser?.close(); });
 
 async function checkResize(route, exercise) {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -15,10 +20,10 @@ async function checkResize(route, exercise) {
       localStorage.setItem('ru-speed', '3');
       window.resizeErrors = [];
       window.addEventListener('error', (event) => {
-        if (event.message.includes('ResizeObserver')) window.resizeErrors.push(event.message);
+        if (event.message.includes('ResizeObserver')) {window.resizeErrors.push(event.message);}
       });
     });
-    await page.goto('http://127.0.0.1:43792/' + route);
+    await page.goto(site.origin + '/' + route);
     await exercise(page);
     await page.waitForTimeout(700);
     assert.deepEqual(await page.evaluate(() => [...new Set(window.resizeErrors)]), []);

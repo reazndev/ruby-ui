@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +17,10 @@ const dependencyDir = join(temp, 'node_modules');
 mkdirSync(dependencyDir);
 const sourceDeps = join(root, 'node_modules');
 
-// Use the exact npm ci peer versions pinned in the repository. Only Ruby UI itself is
+// Use the exact peer versions pinned in the repository. Only Ruby UI itself is
 // materialized from the npm tarball; Angular resolves it as a normal package, with no tsconfig aliases.
 for (const name of readdirSync(sourceDeps)) {
-  if (name.startsWith('.') || name === '@reazndev') continue;
+  if (name.startsWith('.') || name === '@reazndev') {continue;}
   symlinkSync(join(sourceDeps, name), join(dependencyDir, name), 'dir');
 }
 const scope = join(dependencyDir, '@reazndev');

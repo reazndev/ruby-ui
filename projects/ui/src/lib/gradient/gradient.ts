@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, numberAttribute } from '@angular/core';
-import { hostPixelEffect } from '../pixel/effect';
+
 import { GRADIENT_DEFAULTS, MeltGradient } from './core';
+import { hostPixelEffect } from '../pixel/effect';
 
 const optionalNumber = (v: number | string | null | undefined): number | undefined =>
   v == null || v === '' ? undefined : Number(v);

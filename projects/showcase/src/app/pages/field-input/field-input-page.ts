@@ -2,18 +2,18 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
+import { type RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyIconData,
   rubyAtSign,
   rubyCopy,
   rubyFolder,
+  type RubyIconData,
   rubyLink,
   rubyMail,
   rubyX,
 } from '@reazndev/ruby-ui/icons';
-import { OWNER } from '../demo-people';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { OWNER } from '@showcase/pages/demo-people';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
 
 /** An email control that is already touched and invalid, to show the error state. */
 const badEmail = () => {
@@ -184,11 +184,11 @@ interface InputState {
 export class FieldInputPage {
   protected readonly disabled = signal(false);
 
-  protected readonly variants: { title: string; variant: RubyFieldVariant; error: FormControl<string | null> }[] = [
+  protected readonly variants: Array<{ title: string; variant: RubyFieldVariant; error: FormControl<string | null> }> = [
     { title: 'Recessed well', variant: 'well', error: badEmail() },
     { title: 'Floating label', variant: 'floating', error: badEmail() },
   ];
-  protected readonly groups: { title: string; error?: boolean; states: InputState[] }[] = [
+  protected readonly groups: Array<{ title: string; error?: boolean; states: InputState[] }> = [
     {
       title: 'content',
       states: [

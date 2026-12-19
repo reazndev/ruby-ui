@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyColumn, RubySort, RubyTable } from '@reazndev/ruby-ui/data';
+import { type RubyColumn, type RubySort, RubyTable } from '@reazndev/ruby-ui/data';
 
 interface Endpoint {
   path: string;
@@ -30,7 +30,7 @@ export class Endpoints {
     { path: '/shipping', region: 'Milan', sent: 892, failed: 7, latency: 95 },
     { path: '/receipts', region: 'Berlin', sent: 773, failed: 0, latency: 33 },
   ];
-  protected readonly columns: RubyColumn<Endpoint>[] = [
+  protected readonly columns: Array<RubyColumn<Endpoint>> = [
     { key: 'path', label: 'Endpoint', sortable: true },
     { key: 'region', label: 'Region', sortable: true },
     { key: 'sent', label: 'Sent', numeric: true, sortable: true },

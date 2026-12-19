@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyAppearanceLook, RubyAppearanceSettings, RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
-import { SC_KIT } from '../../kit/kit';
+import { type RubyAppearanceLook, RubyAppearanceSettings, RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-pat-appearance-page',
@@ -23,7 +23,7 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class PatAppearancePage {
-  protected readonly looks: { look: RubyAppearanceLook; label: string }[] = [
+  protected readonly looks: Array<{ look: RubyAppearanceLook; label: string }> = [
     { look: 'tiles', label: 'Preview tiles, default' },
     { look: 'compact', label: 'Compact panel' },
   ];

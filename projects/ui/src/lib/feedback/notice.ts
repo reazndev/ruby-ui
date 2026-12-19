@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, Directive, computed, input } from '@angular/core';
-import { RubyShape } from '../foundations/shape';
-import { RubyIcon, RubyIconData } from '../icons';
-import { RUBY_STATUS_ICON, RubyStatus } from './status';
+import { ChangeDetectionStrategy, Component, computed, Directive, input } from '@angular/core';
+
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyIcon, type RubyIconData } from '../icons';
 import type { RubyAlertVariant } from './alert';
+import { RUBY_STATUS_ICON, type RubyStatus } from './status';
 
 @Directive({ host: { '[attr.data-status]': 'status()' } })
 export abstract class RubyNotice {

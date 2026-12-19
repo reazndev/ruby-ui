@@ -1,13 +1,24 @@
 /*
  * Shape kinds for layout and display components. Framework-free; pass them to `[rubyShape]`.
  */
-import { Point, ShapeGeometry } from '../foundations/shape/geometry';
-import { ShapeKind, rectShape } from '../foundations/shape/kinds';
+import { type Point, type ShapeGeometry } from '../foundations/shape/geometry';
+import { rectShape, type ShapeKind } from '../foundations/shape/kinds';
 
 export type RubyCorner = 'top-left' | 'top-right' | 'bottom-right' | 'bottom-left';
 
 /** Index of a corner in the element's radii: top-left, top-right, bottom-right, bottom-left. */
-const cornerIndex = (left: boolean, top: boolean) => (top ? (left ? 0 : 1) : left ? 3 : 2);
+const cornerIndex = (left: boolean, top: boolean) => {
+  if (top) {
+    if (left) {
+      return 0;
+    }
+    return 1;
+  }
+  if (left) {
+    return 3;
+  }
+  return 2;
+};
 
 /**
  * A rectangle with one corner cut around the target (a corner button, a status dot, a hub shared by
@@ -19,7 +30,9 @@ export function cornerNotchShape(corner: RubyCorner = 'top-right'): ShapeKind {
   const flipY = corner.startsWith('bottom');
   return (ctx) => {
     const { width: W, height: H, radii, target } = ctx;
-    if (!target) return rectShape(ctx);
+    if (!target) {
+      return rectShape(ctx);
+    }
     // Work in a frame where the cut corner is top-right, then map the outline back.
     const tx = flipX ? W - target.x - target.width : target.x;
     const ty = flipY ? H - target.y - target.height : target.y;
@@ -49,7 +62,7 @@ function arc(cx: number, cy: number, r: number, a0: number, a1: number): Point[]
   const steps = Math.max(8, Math.ceil((Math.abs(a1 - a0) * r) / 2));
   return Array.from({ length: steps + 1 }, (_, i) => {
     const a = a0 + ((a1 - a0) * i) / steps;
-    return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as Point;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)] satisfies Point;
   });
 }
 
@@ -61,13 +74,17 @@ function arc(cx: number, cy: number, r: number, a0: number, a1: number): Point[]
 export const ringBiteShape: ShapeKind = (ctx) => {
   const { width: W, height: H, target } = ctx;
   const r0 = Math.min(W, H) / 2;
-  const circle: ShapeGeometry = { ...rectShape(ctx)!, radii: [r0, r0, r0, r0] };
-  if (!target) return circle;
+  const circle: ShapeGeometry = { ...rectShape(ctx), radii: [r0, r0, r0, r0] };
+  if (!target) {
+    return circle;
+  }
   const r1 = Math.min(target.width, target.height) / 2 + ctx.length('--notch-gap', 2);
   const [x0, y0] = [W / 2, H / 2];
   const [x1, y1] = [target.x + target.width / 2, target.y + target.height / 2];
   const d = Math.hypot(x1 - x0, y1 - y0);
-  if (d >= r0 + r1 || d + r0 <= r1 || d + r1 <= r0) return circle;
+  if (d >= r0 + r1 || d + r0 <= r1 || d + r1 <= r0) {
+    return circle;
+  }
   // The two crossing points sit at ±alpha around the direction to the bite's centre.
   const phi = Math.atan2(y1 - y0, x1 - x0);
   const alpha = Math.acos((r0 * r0 - r1 * r1 + d * d) / (2 * d * r0));
@@ -78,10 +95,18 @@ export const ringBiteShape: ShapeKind = (ctx) => {
   let b0 = Math.atan2(ey - y1, ex - x1);
   let b1 = Math.atan2(sy - y1, sx - x1);
   const mid = phi + Math.PI;
-  while (b0 < mid) b0 += TAU;
-  while (b0 - mid > Math.PI) b0 -= TAU;
-  while (b1 > mid) b1 -= TAU;
-  while (mid - b1 > Math.PI) b1 += TAU;
+  while (b0 < mid) {
+    b0 += TAU;
+  }
+  while (b0 - mid > Math.PI) {
+    b0 -= TAU;
+  }
+  while (b1 > mid) {
+    b1 -= TAU;
+  }
+  while (mid - b1 > Math.PI) {
+    b1 += TAU;
+  }
   const inner = arc(x1, y1, r1, b0, b1).slice(1, -1);
   const points = [...outer, ...inner];
   // Soften the two tips; every other point lies on an arc.

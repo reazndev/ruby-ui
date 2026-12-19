@@ -1,20 +1,22 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  AnimationCallbackEvent,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  ViewEncapsulation,
   afterEveryRender,
   afterRenderEffect,
+  type AnimationCallbackEvent,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  ElementRef,
   inject,
   input,
   linkedSignal,
   model,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyButton } from '../actions/button';
 import { RubyToggle } from '../choice/toggle';
 import { RubyToggleGroup } from '../choice/toggle-group';
@@ -23,14 +25,16 @@ import { RubyContentSwap } from '../effects/content-swap';
 import { RubyStagger } from '../effects/in-view';
 import { RubyLayout } from '../effects/layout';
 import { RubySpotlight, RubyTilt } from '../effects/pointer';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero } from '../foundations/numeric';
+import { requireElement } from '../foundations/targets';
 import { rubyArrowUpRight } from '../icons/icons';
 import { RubyCluster, RubyGrid, RubyStack } from '../layout/stack';
-import { RubyExpandGallery, RubyGalleryItem } from '../signature/expand-gallery/expand-gallery';
-import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
+import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
+import { RubyExpandGallery, type RubyGalleryItem } from '../signature/expand-gallery/expand-gallery';
 
 export interface RubyProject {
   readonly title: string;
@@ -194,7 +198,7 @@ export class RubyProjectGrid {
   protected readonly tags = computed(() => [...new Set(this.projects().flatMap((p) => p.tags))]);
   protected readonly shown = computed(() => {
     const picked = this.picked();
-    return picked.length ? this.projects().filter((p) => p.tags.some((t) => picked.includes(t))) : this.projects();
+    return picked.length > 0 ? this.projects().filter((p) => p.tags.some((t) => picked.includes(t))) : this.projects();
   });
   /** The wide strip in the gallery; a new filter starts again at the first project. */
   protected readonly active = linkedSignal({ source: this.shown, computation: () => 0 });
@@ -209,7 +213,7 @@ export class RubyProjectGrid {
   });
 
   private readonly motion = inject(RubyMotion);
-  private readonly grid = viewChild('grid', { read: ElementRef<HTMLElement> });
+  private readonly grid = viewChild<unknown, ElementRef<HTMLElement>>('grid', { read: ElementRef });
   /** Each card's box at the last render, for taking a filtered-out card out of the flow. */
   private readonly boxes = new WeakMap<Element, { left: number; top: number; width: number; height: number }>();
 
@@ -225,7 +229,9 @@ export class RubyProjectGrid {
     // A resize reflows the columns without a render, so the boxes are read again then too.
     afterRenderEffect((onCleanup) => {
       const grid = this.grid()?.nativeElement;
-      if (!grid) return;
+      if (!grid) {
+        return;
+      }
       rubySizes.observe(grid, record);
       onCleanup(() => rubySizes.unobserve(grid, record));
     });
@@ -236,10 +242,13 @@ export class RubyProjectGrid {
    * (rubyLayout) while it fades out where it was.
    */
   protected leave(event: AnimationCallbackEvent): void {
-    const card = event.target as HTMLElement;
+    const card = requireElement(event.target, HTMLElement);
     const box = this.boxes.get(card);
     const duration = this.motion.ms(RUBY_DURATION.hover);
-    if (!duration || !box) return event.animationComplete();
+    if (!isNonZero(duration) || !box) {
+      event.animationComplete();
+      return;
+    }
     Object.assign(card.style, {
       position: 'absolute',
       left: `${box.left}px`,
@@ -252,7 +261,13 @@ export class RubyProjectGrid {
     card.inert = true;
     card.setAttribute('aria-hidden', 'true');
     card
-      .animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], { duration, easing: RUBY_EASE.out, fill: 'forwards' })
+      .animate(
+        [
+          { opacity: 1, scale: 1 },
+          { opacity: 0, scale: 0.96 },
+        ],
+        { duration, easing: RUBY_EASE.out, fill: 'forwards' },
+      )
       .finished.then(event.animationComplete, event.animationComplete);
   }
 }

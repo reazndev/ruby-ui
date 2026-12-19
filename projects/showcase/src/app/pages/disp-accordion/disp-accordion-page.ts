@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAccordionBodyAlign, RubyAccordionImports, RubyAccordionLook } from '@reazndev/ruby-ui/display';
+import { type RubyAccordionBodyAlign, RubyAccordionImports, type RubyAccordionLook } from '@reazndev/ruby-ui/display';
 import {
   rubyBell,
   rubyCalendar,
@@ -9,8 +9,8 @@ import {
   rubyUsers,
 } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { DISP_IMPORTS, DISP_STYLES } from '@showcase/pages/disp-shared/disp';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 
 @Component({

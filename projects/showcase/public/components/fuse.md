@@ -138,8 +138,8 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 import {
   Component,
   booleanAttribute,
-  ElementRef,
   computed,
+  type ElementRef,
   input,
   signal,
   viewChildren,
@@ -149,8 +149,8 @@ import {
   RubyInteractive,
   RubyLayer,
   RubyShape,
-  RubyFuseOrientation,
-  RubyFusePaint,
+  type RubyFuseOrientation,
+  type RubyFusePaint,
 } from '@reazndev/ruby-ui';
 
 interface BoxItem {

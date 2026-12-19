@@ -25,7 +25,7 @@ const owner = new Map(
     checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(file))).map((s) => {
       const resolved = s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s;
       const source = resolved.valueDeclaration?.getSourceFile();
-      if (source && resolved.name === s.name) declarations.set(s.name, source.fileName);
+      if (source && resolved.name === s.name) {declarations.set(s.name, source.fileName);}
       return [s.name, spec];
     })),
 );
@@ -33,4 +33,4 @@ const owner = new Map(
 /** The entry point that exports `name`, or the root entry for a name the library does not export. */
 const entryOf = (name) => owner.get(name) ?? pkg.name;
 
-module.exports = { entryOf, owner, declarations };
+module.exports = { declarations, entryOf, owner };

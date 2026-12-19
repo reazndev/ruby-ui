@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyReasoning, RubyStreamingText, RubyToolCall, RubyToolStatus } from '@reazndev/ruby-ui/ai';
+import { RubyReasoning, RubyStreamingText, RubyToolCall, type RubyToolStatus } from '@reazndev/ruby-ui/ai';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { AI_IMPORTS, DEMO_THOUGHTS, FakeStream, fakeStream, streamsOfPage, wait } from '../ai-shared/ai';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { AI_IMPORTS, DEMO_THOUGHTS, type FakeStream, fakeStream, streamsOfPage, wait } from '@showcase/pages/ai-shared/ai';
 
 const TOOLS = ['Read design.md', 'Searched components', 'Ran the build'];
 const METAS = ['0.9s', '4 results', '12.4s'];
@@ -75,7 +75,7 @@ export class AiReasoningPage {
   protected readonly running = signal(false);
   protected readonly open = signal(true);
   protected readonly seconds = signal(4);
-  protected readonly secondOptions: RubyPickOption<number>[] = [2, 4, 12].map((value) => ({ value, label: `${value}s` }));
+  protected readonly secondOptions: Array<RubyPickOption<number>> = [2, 4, 12].map((value) => ({ value, label: `${value}s` }));
   protected readonly thinking = signal(false);
   protected readonly thoughts = signal('');
   protected readonly statuses = signal<RubyToolStatus[]>(TOOLS.map(() => 'running'));
@@ -84,7 +84,7 @@ export class AiReasoningPage {
   private run = 0;
 
   constructor() {
-    this.play();
+    this.play().catch(reportError);
   }
 
   protected async play(): Promise<void> {
@@ -95,9 +95,12 @@ export class AiReasoningPage {
     this.statuses.set(TOOLS.map(() => 'running'));
     this.stream = this.track(fakeStream(DEMO_THOUGHTS, (t) => this.thoughts.set(t), 2.2));
     for (const [i, ms] of [1400, 2600, 3800].entries()) {
-      wait(ms).then(() => run === this.run && this.statuses.update((s) => s.map((x, j) => (j === i ? (i === 2 ? 'error' : 'done') : x))));
+      const next = i === 2 ? 'error' : 'done';
+      wait(ms).then(() => {
+        if (run === this.run) {this.statuses.update((s) => s.map((x, j) => j === i ? next : x));}
+      }).catch(reportError);
     }
     await this.stream.done;
-    if (run === this.run) this.thinking.set(false);
+    if (run === this.run) {this.thinking.set(false);}
   }
 }

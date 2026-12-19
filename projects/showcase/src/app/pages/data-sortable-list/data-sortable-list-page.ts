@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubySortableItem, RubySortableList, RubySortableLook } from '@reazndev/ruby-ui/data';
-import { SC_KIT } from '../../kit/kit';
+import { RubySortableItem, RubySortableList, type RubySortableLook } from '@reazndev/ruby-ui/data';
+import { SC_KIT } from '@showcase/kit/kit';
 
 interface Task {
   title: string;
@@ -88,5 +88,5 @@ export class DataSortableListPage {
   protected readonly look = signal<RubySortableLook>('cards');
   protected readonly none = signal<Task[]>([]);
   protected readonly one = signal(TASKS.slice(0, 1));
-  protected readonly title = (t: Task) => t.title;
+  protected readonly title = (t: Task): string => t.title;
 }

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyTextReveal, RubyTextScramble } from '@reazndev/ruby-ui/effects';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live'];
 const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and at every speed.';
@@ -66,13 +66,13 @@ export class FxTextScramblePage {
   protected readonly index = signal(0);
   protected readonly text = signal(QUOTE);
   protected readonly step = signal(60);
-  protected readonly textOptions: RubyPickOption<string>[] = [
+  protected readonly textOptions: Array<RubyPickOption<string>> = [
     { value: QUOTE, label: 'Quote' },
     ...LINES.map((value) => ({ value, label: value })),
   ];
-  protected readonly stepOptions: RubyPickOption<number>[] = [30, 60, 110].map((value) => ({ value, label: `${value} ms` }));
-  protected readonly line = () => LINES[this.index()];
+  protected readonly stepOptions: Array<RubyPickOption<number>> = [30, 60, 110].map((value) => ({ value, label: `${value} ms` }));
   protected readonly rubyRotateCcw = rubyRotateCcw;
+  protected readonly line = (): string => LINES[this.index()];
 
   protected next(): void {
     this.index.update((i) => (i + 1) % LINES.length);

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyLayout } from '@reazndev/ruby-ui/effects';
 import { rubyBell, rubyShuffle } from '@reazndev/ruby-ui/icons';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
 

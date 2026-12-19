@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyField, RubyInput, RubyKbd } from '@reazndev/ruby-ui/fields';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-field-kbd-page',
@@ -58,7 +58,7 @@ import { SC_KIT } from '../../kit/kit';
 export class FieldKbdPage {
   protected readonly keys = signal('mod+shift+p');
   protected readonly platform = signal<'auto' | 'apple' | 'other'>('auto');
-  protected readonly platformOptions: RubyPickOption<'auto' | 'apple' | 'other'>[] = [
+  protected readonly platformOptions: Array<RubyPickOption<'auto' | 'apple' | 'other'>> = [
     { value: 'auto', label: 'This device' },
     { value: 'apple', label: 'Apple' },
     { value: 'other', label: 'Windows and Linux' },

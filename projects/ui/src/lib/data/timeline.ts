@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, ViewEncapsulation, computed, contentChildren, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChildren, inject, input, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import { RubyStagger } from '@reazndev/ruby-ui/effects';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
-import { RubyIcon, RubyIconData, rubyCircle } from '../icons';
+
+import { rubyCircle, RubyIcon, type RubyIconData } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
-import { RubyRelativeTimePipe, RubyTimeInput } from './relative-time';
+import { RubyRelativeTimePipe, type RubyTimeInput } from './relative-time';
 
 /**
  * - `badges`: raised round icon badges on the connector; the time sits under the text.

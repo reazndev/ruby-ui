@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { expect, it } from 'vitest';
+
 import { RubyProgress } from './progress';
+import { fixtureHost } from '../../fixture-host';
 
 it('passes the clamped value and range to the progress label and clears it when indeterminate', () => {
   const fixture = TestBed.createComponent(RubyProgress);
-  const host: HTMLElement = fixture.nativeElement;
+  const host: HTMLElement = fixtureHost(fixture);
   fixture.componentRef.setInput('min', 2);
   fixture.componentRef.setInput('max', 8);
   fixture.componentRef.setInput('value', 10);

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButtonSize, RubyHoldButton } from '@reazndev/ruby-ui/actions';
+import { type RubyButtonSize, RubyHoldButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-act-hold-button-page',
@@ -66,7 +66,7 @@ export class ActHoldButtonPage {
   protected readonly duration = signal(1200);
   protected readonly size = signal<RubyButtonSize>('md');
   protected readonly disabled = signal(false);
-  protected readonly durationOptions: RubyPickOption<number>[] = [600, 1200, 2000].map((value) => ({ value, label: `${value} ms` }));
+  protected readonly durationOptions: Array<RubyPickOption<number>> = [600, 1200, 2000].map((value) => ({ value, label: `${value} ms` }));
   protected readonly sizeOptions = pickOptions<RubyButtonSize>(['sm', 'md', 'lg']);
   private n = 0;
 

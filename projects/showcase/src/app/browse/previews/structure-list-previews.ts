@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
-import { RubyListbox, RubyOption } from '@reazndev/ruby-ui/pickers';
 import {
   RubySortableItem,
   RubySortableList,
   RubyTree,
-  RubyTreeNode,
+  type RubyTreeNode,
   RubyVirtualItem,
   RubyVirtualList,
 } from '@reazndev/ruby-ui/data';
@@ -17,14 +16,15 @@ import {
   RubyListItem,
 } from '@reazndev/ruby-ui/display';
 import {
-  RubyIcon,
   rubyChevronDown,
   rubyFileText,
+  RubyIcon,
   rubyInbox,
   rubySend,
   rubyStar,
 } from '@reazndev/ruby-ui/icons';
-import { previewLoop } from '../preview';
+import { RubyListbox, RubyOption } from '@reazndev/ruby-ui/pickers';
+import { previewLoop } from '@showcase/browse/preview';
 
 /** Two rows open and close in turn; the height animates and the chevron turns. */
 @Component({
@@ -177,7 +177,7 @@ export class VirtualListPreview {
     level: i % 7 === 3 ? 'warn' : 'info',
     message: this.messages[i % this.messages.length],
   }));
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     const scroll = (top: number) => () => this.host.querySelector('.ruby-vlist-viewport')?.scrollTo({ top, behavior: 'smooth' });
@@ -229,10 +229,10 @@ export class SortableListPreview {
     { title: 'Ship the notch card', due: 'Fri' },
   ];
   protected readonly tasks = signal(this.all);
-  protected readonly title = (t: { title: string }) => t.title;
 
   constructor() {
     const order = (...i: number[]) => () => this.tasks.set(i.map((n) => this.all[n]));
     previewLoop([order(0, 1, 2), order(2, 0, 1), order(2, 1, 0)]);
   }
+  protected readonly title = (t: { title: string }): string => t.title;
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { lineMarks } from './paths';
 
 describe('Line and fill geometry', () => {

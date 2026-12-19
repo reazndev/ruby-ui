@@ -51,7 +51,7 @@ export class RubySizes {
   unobserve(target: Element, measure: RubyMeasure): void {
     const set = this.jobs.get(target);
     set?.delete(measure);
-    if (set?.size) return;
+    if (((set?.size ?? 0) > 0)) {return;}
     this.jobs.delete(target);
     this.observer?.unobserve(target);
   }
@@ -63,7 +63,7 @@ export class RubySizes {
    */
   afterLayout(measure: RubyMeasure): void {
     this.next.add(measure);
-    if (this.next.size > 1) return;
+    if (this.next.size > 1) {return;}
     this.sentinel ??= document.createElement('div');
     this.observe(this.sentinel, this.flush);
   }
@@ -95,7 +95,7 @@ export class RubySizes {
 }
 
 /** Every read, then every write. One failing job must not stop the rest of the page from measuring. */
-function run(reads: (() => (() => void) | void)[]): void {
+function run(reads: Array<() => (() => void) | void>): void {
   reads.map(attempt).forEach((write) => write && attempt(write));
 }
 

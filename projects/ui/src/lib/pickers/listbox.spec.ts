@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { RubyMotion } from '../foundations/motion/motion';
+
 import { RubyListboxImports } from './listbox';
+import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -50,7 +52,7 @@ describe.each([false, true])('Listbox with projected rows: %s', custom => {
     const host = fixture.componentInstance;
     host.custom.set(custom);
     fixture.detectChanges();
-    const list = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('ruby-listbox')!;
+    const list = fixtureHost(fixture).querySelector<HTMLElement>('ruby-listbox')!;
     const rows = list.querySelectorAll<HTMLElement>('.ruby-option');
     const key = (key: string, init: KeyboardEventInit = {}) => {
       list.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }));

@@ -157,10 +157,8 @@ import {
   RubyBarChart,
   RubyDonutChart,
   RubyLineChart,
-  RubyChartSeries,
+  type RubyChartSeries,
 } from '@reazndev/ruby-ui/charts';
-
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const END = new Date(2026, 10, 19);
 
@@ -193,6 +191,8 @@ function requests(n: number): RubyChartSeries[] {
     { name: 'Last period', values: daily(n, 3600, 0.1, 19), slot: 2 },
   ];
 }
+
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 @Component({
   selector: 'app-example',

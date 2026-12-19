@@ -1,15 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  LOCALE_ID,
-  ViewEncapsulation,
   computed,
   inject,
   input,
+  LOCALE_ID,
+  ViewEncapsulation,
 } from '@angular/core';
 import { RubyProgress } from '@reazndev/ruby-ui/display';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
-import { RubyIcon, rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
+import { rubyArrowUpRight, RubyIcon } from '@reazndev/ruby-ui/icons';
 
 const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1 };
 
@@ -99,6 +99,6 @@ export class ScStat {
     new Intl.NumberFormat(this.locale(), this.format()).format(this.goal() ?? 0),
   );
   protected readonly good = computed(() =>
-    this.trend() ? this.direction() === this.goodWhen() : null,
+    (this.trend() ?? 0) !== 0 ? this.direction() === this.goodWhen() : null,
   );
 }

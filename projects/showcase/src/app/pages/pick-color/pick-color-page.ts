@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyColorPicker, RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyColorPicker, type RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ALIGN_OPTIONS, placementOf, type ScAlign, type ScSide, SIDE_OPTIONS } from '@showcase/kit/placement';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 /** A short brand set, to show the `swatches` input. */
 const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];

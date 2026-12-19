@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input, untracked } from '@angular/core';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
-import { motionBlur } from '../../foundations/motion/effects';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, inject, input, untracked } from '@angular/core';
+
 import { staggerStep } from '../../effects/enter';
 import { cancelAnimations } from '../../foundations/dom';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { motionBlur } from '../../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 
 /**
  * A line of text whose letters roll up one by one when it changes. The stagger runs in the
@@ -32,7 +34,7 @@ export class RubyLetterRoll {
   readonly text = input.required<string>();
   readonly direction = input(1);
 
-  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private line: HTMLElement | null = null;
 
@@ -48,7 +50,7 @@ export class RubyLetterRoll {
 
   private render(text: string, dir: number): void {
     const old = this.line;
-    if (old?.dataset['text'] === text) return;
+    if (old?.dataset['text'] === text) {return;}
     const line = this.host.ownerDocument.createElement('span');
     line.className = 'ruby-roll-line';
     line.dataset['text'] = text;
@@ -84,13 +86,13 @@ export class RubyLetterRoll {
           fill: 'both',
         }),
       );
-    const outgoing = [...old.children] as HTMLElement[];
-    const incoming = [...line.children] as HTMLElement[];
+    const outgoing = Array.from(old.querySelectorAll<HTMLElement>(':scope > *'));
+    const incoming = Array.from(line.querySelectorAll<HTMLElement>(':scope > *'));
     // A leaving letter starts from where its own animation left it, so interrupted rolls never jump.
     outgoing.forEach((ch) => {
       const y = new DOMMatrixReadOnly(getComputedStyle(ch).transform).f;
       cancelAnimations(ch);
-      ch.style.transform = `translateY(${y}px)`;
+      ch.style.setProperty('transform', `translateY(${y}px)`);
     });
     const leaving = play(outgoing, (ch) => ch.style.transform, 'translateY(-110%)', this.motion.ms(RUBY_DURATION.move), RUBY_EASE.io, [1, 0]);
     play(incoming, () => 'translateY(110%)', 'none', this.motion.ms(RUBY_DURATION.enter), RUBY_EASE.out, [0.4, 1]);

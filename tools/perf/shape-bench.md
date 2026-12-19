@@ -63,7 +63,7 @@ Run the prototype on the development build. Playwright reads the build from disk
 instruments the drawing cache in the test page. It leaves the build and the library untouched.
 
 ```sh
-npx ng build showcase --configuration development --source-map=false
+bun run ng build showcase --configuration development --source-map=false
 node tools/perf/tabs-bench.mjs
 ```
 

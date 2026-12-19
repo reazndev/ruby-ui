@@ -156,11 +156,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -178,7 +184,7 @@ function streamsOfPage(): (s: FakeStream) => FakeStream {
   inject(DestroyRef).onDestroy(() => live.forEach((s) => s.stop()));
   return (s) => {
     live.add(s);
-    s.done.then(() => live.delete(s));
+    s.done.then(() => live.delete(s)).catch(reportError);
     return s;
   };
 }
@@ -202,7 +208,7 @@ export class Example {
     this.text.set('');
     this.streaming.set(true);
     const s = (this.live = this.track(fakeStream(DEMO_ANSWER, (t) => this.text.set(t))));
-    s.done.then(() => this.live === s && this.streaming.set(false));
+    s.done.then(() => this.live === s && this.streaming.set(false)).catch(reportError);
   }
 }
 ```

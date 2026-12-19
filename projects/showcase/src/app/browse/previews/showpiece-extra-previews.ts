@@ -3,9 +3,9 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import {
-  RubyIcon,
   rubyHeart,
   rubyHouse,
+  RubyIcon,
   rubyImage,
   rubyMail,
   rubyMessageCircle,
@@ -17,16 +17,16 @@ import {
 } from '@reazndev/ruby-ui/icons';
 import {
   RubyCounterPreloader,
-  RubyCounterPreloaderVariant,
+  type RubyCounterPreloaderVariant,
   RubyCursorTrail,
-  RubyCursorTrailVariant,
+  type RubyCursorTrailVariant,
   RubyDock,
-  RubyDockItem,
+  type RubyDockItem,
   RubyMorphDialog,
-  RubyMorphDialogVariant,
+  type RubyMorphDialogVariant,
 } from '@reazndev/ruby-ui/showpiece';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
-import { PreviewStep, previewLoop } from '../preview';
+import { previewLoop, type PreviewStep } from '@showcase/browse/preview';
 
 /** Sends a mouse move to `el` at a point given as fractions of its box, as a pointer would. */
 function pointAt(el: HTMLElement, fx: number, fy: number): void {
@@ -130,7 +130,7 @@ const APPS: RubyDockItem[] = [
 })
 export class DockPreview {
   protected readonly apps = APPS;
-  private readonly dock = viewChild.required(RubyDock, { read: ElementRef<HTMLElement> });
+  private readonly dock = viewChild.required<RubyDock, ElementRef<HTMLElement>>(RubyDock, { read: ElementRef });
 
   constructor() {
     const at = (fx: number) => () => {

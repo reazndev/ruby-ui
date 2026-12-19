@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubySparkline } from '@reazndev/ruby-ui/data';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const SERIES = [
   [12, 14, 13, 17, 16, 21, 19, 24, 23, 27, 26, 31],

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-text-loop-page',
@@ -50,5 +50,5 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 export class FxTextLoopPage {
   protected readonly words = ['tactile', 'quick', 'quiet', 'precise', 'yours'];
   protected readonly interval = signal(2600);
-  protected readonly intervalOptions: RubyPickOption<number>[] = [1400, 2600, 4000].map((value) => ({ value, label: `${value} ms` }));
+  protected readonly intervalOptions: Array<RubyPickOption<number>> = [1400, 2600, 4000].map((value) => ({ value, label: `${value} ms` }));
 }

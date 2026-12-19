@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySettingsImports, type RubySettingsLayout } from '@reazndev/ruby-ui/patterns';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubySettingsImports, RubySettingsLayout } from '@reazndev/ruby-ui/patterns';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-pat-settings-page',

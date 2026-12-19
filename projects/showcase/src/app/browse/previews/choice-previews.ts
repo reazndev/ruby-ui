@@ -8,15 +8,15 @@ import {
   RubyToggleGroup,
 } from '@reazndev/ruby-ui/choice';
 import {
-  RubyIcon,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
   rubyBold,
+  RubyIcon,
   rubyItalic,
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
 
 /** Files get checked one by one; the parent goes from empty to mixed to full. */
 @Component({
@@ -37,10 +37,6 @@ export class CheckboxPreview {
   protected readonly all = computed(() => this.picked().every(Boolean));
   protected readonly some = computed(() => !this.all() && this.picked().some(Boolean));
 
-  protected pick(checked: boolean, index?: number): void {
-    this.picked.update((files) => files.map((value, i) => index === undefined || index === i ? checked : value));
-  }
-
   constructor() {
     previewLoop([
       () => this.picked.set([false, false, false]),
@@ -48,6 +44,10 @@ export class CheckboxPreview {
       () => this.picked.set([true, false, true]),
       () => this.picked.set([true, true, true]),
     ]);
+  }
+
+  protected pick(checked: boolean, index?: number): void {
+    this.picked.update((files) => files.map((value, i) => index === undefined || index === i ? checked : value));
   }
 }
 

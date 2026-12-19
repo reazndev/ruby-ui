@@ -1,39 +1,42 @@
 import { ScrollStrategyOptions } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  Directive,
-  ElementRef,
-  Injectable,
-  TemplateRef,
-  ViewContainerRef,
-  ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   DestroyRef,
+  Directive,
+  ElementRef,
   inject,
+  Injectable,
   input,
   output,
   signal,
+  type TemplateRef,
+  ViewContainerRef,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
+  injectDialogRef,
   NgpDialog,
-  NgpDialogConfig,
-  NgpDialogContext,
-  NgpDialogRef,
+  type NgpDialogConfig,
+  type NgpDialogContext,
   NgpDialogDescription,
   NgpDialogManager,
+  type NgpDialogRef,
   NgpDialogTitle,
-  injectDialogRef,
 } from 'ng-primitives/dialog';
-import { NgpDismissGuard, dismissGuardAttribute } from 'ng-primitives/portal';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { commitRunning, originFrom } from '../foundations/motion/effects';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { dismissGuardAttribute, type NgpDismissGuard } from 'ng-primitives/portal';
 import { uniqueId } from 'ng-primitives/utils';
+
 import { RubyHotkeys, RubyHotkeyScope } from './hotkeys';
-import { RubyScrollFade } from '../layout/scroll-fade';
 import { cancelAnimations } from '../foundations/dom';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { commitRunning, originFrom } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyScrollFade } from '../layout/scroll-fade';
 
 export interface RubyDialogOptions<T> extends Pick<NgpDialogConfig<T>, 'closeOnEscape' | 'closeOnOutsideClick' | 'viewContainerRef'> {
   origin?: HTMLElement;
@@ -50,6 +53,7 @@ export class RubyDialogs {
     const { origin, data, ...config } = options;
     return this.manager.open<T, R>(template, {
       ...config,
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- NgpDialogManager requires data even when a template has no context.
       data: data as T,
       triggerElement: origin,
       scrollStrategy: this.scroll.block(),
@@ -90,10 +94,12 @@ export class RubyDialogTrigger<R = unknown> {
   protected readonly open = signal(false);
   private readonly dialogs = inject(RubyDialogs);
   private readonly vcr = inject(ViewContainerRef);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   show(): void {
-    if (this.open()) return;
+    if (this.open()) {
+      return;
+    }
     const ref = this.dialogs.open(this.template(), {
       viewContainerRef: this.vcr,
       origin: this.host,
@@ -104,6 +110,7 @@ export class RubyDialogTrigger<R = unknown> {
     this.opened.emit();
     ref.afterClosed.subscribe((result) => {
       this.open.set(false);
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- TemplateRef erases the close result type supplied by the trigger.
       this.closed.emit(result as R | undefined);
     });
   }
@@ -154,12 +161,14 @@ export class RubyDialog {
   private morphing: Animation[] = [];
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     if (!inject(RubyHotkeyScope, { self: true, optional: true })) {
       const leave = inject(RubyHotkeys).enter(uniqueId('ruby-dialog'));
       inject(DestroyRef).onDestroy(leave);
     }
-    if (!host.ownerDocument.defaultView?.MutationObserver) return;
+    if (!host.ownerDocument.defaultView?.MutationObserver) {
+      return;
+    }
     const scrim = host.ownerDocument.createElement('div');
     scrim.className = 'ruby-dialog-scrim';
     scrim.setAttribute('aria-hidden', 'true');
@@ -167,7 +176,9 @@ export class RubyDialog {
     const exit = new MutationObserver(() => {
       const leaving = host.hasAttribute('data-exit');
       scrim.toggleAttribute('data-exit', leaving);
-      if (leaving) this.handOver(host);
+      if (leaving) {
+        this.handOver(host);
+      }
     });
     exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
 
@@ -175,7 +186,9 @@ export class RubyDialog {
       host.before(scrim);
       requestAnimationFrame(() => scrim.setAttribute('data-on', ''));
       const trigger = this.ref.config.triggerElement;
-      if (!trigger?.isConnected) return;
+      if (trigger?.isConnected !== true) {
+        return;
+      }
       originFrom(trigger, host);
       this.morph(trigger, host);
     });
@@ -188,18 +201,20 @@ export class RubyDialog {
 
   /** Close with an optional result. */
   close(result?: unknown): void {
-    this.ref.close(result);
+    this.ref.close(result).catch((error: unknown) => reportError(error));
   }
 
   /** Grows the panel out of the trigger's box with the spring; the content fades in late. The exit reverses it. */
   private morph(trigger: HTMLElement, panel: HTMLElement): void {
-    if (this.speed.instant()) return;
+    if (this.speed.instant()) {
+      return;
+    }
     const t = trigger.getBoundingClientRect();
     // The layout box, not the bounding box: the CSS entrance has already scaled the panel down.
     const p = { left: panel.offsetLeft, top: panel.offsetTop, width: panel.offsetWidth, height: panel.offsetHeight };
     const duration = this.speed.ms(RUBY_DURATION.morph);
     const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
-    panel.style.transformOrigin = '0 0';
+    panel.style.setProperty('transform-origin', '0 0');
     panel.style.setProperty('--dialog-exit', inTrigger);
     const grow = panel.animate(
       [
@@ -212,7 +227,12 @@ export class RubyDialog {
     // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
     // the text while the panel is still squashed.
     const fades = content.map((el) =>
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.65, delay: duration * 0.35, easing: RUBY_EASE.out, fill: 'backwards' }),
+      el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: duration * 0.65,
+        delay: duration * 0.35,
+        easing: RUBY_EASE.out,
+        fill: 'backwards',
+      }),
     );
     this.morphing = [grow, ...fades];
   }
@@ -226,18 +246,26 @@ export class RubyDialog {
   private handOver(panel: HTMLElement): void {
     const live = this.morphing.filter((a) => a.playState === 'running');
     this.morphing = [];
-    if (!live.length) return;
+    if (live.length === 0) {
+      return;
+    }
     const now = getComputedStyle(panel);
     for (const t of panel.getAnimations()) {
-      if (!(t instanceof CSSTransition) || !(t.effect instanceof KeyframeEffect)) continue;
+      if (!(t instanceof CSSTransition) || !(t.effect instanceof KeyframeEffect)) {
+        continue;
+      }
       const prop = t.transitionProperty;
-      if (prop !== 'transform' && prop !== 'opacity') continue;
+      if (prop !== 'transform' && prop !== 'opacity') {
+        continue;
+      }
       const [from, to] = t.effect.getKeyframes();
       t.effect.setKeyframes([{ ...from, [prop]: now[prop] }, to]);
     }
     // Content keeps the opacity it reached; the panel fades it out with itself.
     live.forEach((a) => {
-      if ((a.effect as KeyframeEffect | null)?.target !== panel) commitRunning(a);
+      if (!a.effect || !('target' in a.effect) || a.effect.target !== panel) {
+        commitRunning(a);
+      }
       a.cancel();
     });
   }
@@ -262,8 +290,15 @@ export class RubyDialogClose {
   private readonly ref = injectDialogRef();
 
   protected close(): void {
-    this.ref.close(this.result());
+    this.ref.close(this.result()).catch((error: unknown) => reportError(error));
   }
 }
 
-export const RubyDialogImports = [RubyDialogTrigger, RubyDialog, RubyDialogTitle, RubyDialogDescription, RubyDialogActions, RubyDialogClose] as const;
+export const RubyDialogImports = [
+  RubyDialogTrigger,
+  RubyDialog,
+  RubyDialogTitle,
+  RubyDialogDescription,
+  RubyDialogActions,
+  RubyDialogClose,
+] as const;

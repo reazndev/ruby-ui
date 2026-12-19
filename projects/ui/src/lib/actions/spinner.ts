@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, numberAttribute } from '@angular/core';
+
 import { RubyMotion } from '../foundations/motion/motion';
 import { injectRubyLabels } from '../services/labels';
 

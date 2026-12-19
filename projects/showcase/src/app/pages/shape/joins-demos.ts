@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RubyInteractive,
-  RubyLayer,
-  RubyShape,
   bridgeShape,
   edgeNotchShape,
   groupShape,
+  RubyInteractive,
+  RubyLayer,
+  RubyShape,
 } from '@reazndev/ruby-ui';
 import {
-  RubyIcon,
   rubyArrowUpDown,
   rubyBell,
   rubyHouse,
+  RubyIcon,
   rubyLink,
   rubyPlus,
   rubySearch,
@@ -103,7 +103,7 @@ export class BridgeDemo {
 
   protected toggle(shape: RubyShape): void {
     this.joined.update((j) => !j);
-    shape.animateTo({ '--neck': this.joined() ? 72 : 0 });
+    shape.animateTo({ '--neck': this.joined() ? 72 : 0 }).catch(reportError);
   }
 }
 

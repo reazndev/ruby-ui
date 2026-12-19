@@ -1,8 +1,8 @@
-import { InjectionToken, Provider, inject } from '@angular/core';
-import { RUBY_LABELS_OVERRIDE } from '../foundations/config/config';
+import { inject, InjectionToken, type Provider } from '@angular/core';
 
 import type { RubyLabels } from '../foundations/config/labels';
-export type { RubyLabels } from '../foundations/config/labels';
+import { RUBY_LABELS_OVERRIDE } from '../foundations/config/tokens';
+
 
 export const RUBY_LABELS_EN: RubyLabels = {
   close: 'Close',
@@ -225,7 +225,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
 /** English with the app's `provideRuby({ labels })` on top. */
 function appLabels(): RubyLabels {
   const own = inject(RUBY_LABELS_OVERRIDE);
-  return Object.keys(own).length ? { ...RUBY_LABELS_EN, ...own } : RUBY_LABELS_EN;
+  return (Object.keys(own).length > 0) ? { ...RUBY_LABELS_EN, ...own } : RUBY_LABELS_EN;
 }
 
 /** The labels in effect. English unless `provideRuby` or an injector up the tree provides others. */

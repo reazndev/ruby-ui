@@ -3,17 +3,17 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubySwitch, RubyToggle, RubyToggleGroup } from '@reazndev/ruby-ui/choice';
 import {
-  RubyIcon,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
   rubyBold,
   rubyCode,
+  RubyIcon,
   rubyItalic,
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-toggle-group-page',

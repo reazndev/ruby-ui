@@ -1,11 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+
 import { RubySlidingNumber } from './sliding-number';
+import { fixtureHost } from '../../fixture-host';
 
 describe('RubySlidingNumber', () => {
   it('rolls to the formatted digits on initial render, updates and numbering system changes', () => {
+    expect.hasAssertions();
     const fixture = TestBed.createComponent(RubySlidingNumber);
-    const host: HTMLElement = fixture.nativeElement;
+    const host: HTMLElement = fixtureHost(fixture);
     fixture.componentRef.setInput('direction', 0);
     for (const locale of ['ar-AE-u-nu-arab', 'fa-IR', 'bn-BD', 'en-u-nu-mathbold', 'en']) {
       fixture.componentRef.setInput('locale', locale);

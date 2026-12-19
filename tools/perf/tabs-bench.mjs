@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+
 import { chromium } from 'playwright-core';
 
 const root = resolve(process.argv[2] ?? 'dist/showcase/browser');
@@ -14,7 +15,7 @@ try {
   await page.route('http://localhost/**', async (route) => {
     const path = new URL(route.request().url()).pathname;
     const file = join(root, path === '/tabs' ? 'index.html' : path);
-    if (!path.endsWith('.js')) return route.fulfill({ path: file }).catch(() => route.abort());
+    if (!path.endsWith('.js')) {return route.fulfill({ path: file }).catch(() => route.abort());}
     const body = readFileSync(file, 'utf8').replace(
       'var drawings = lru(256);',
       `
@@ -36,9 +37,10 @@ try {
   const buttons = frame.locator('button.ruby-tab');
   await buttons.last().hover();
   await page.waitForTimeout(500);
+  // oxlint-disable-next-line max-lines-per-function -- The frame callback must carry the preparation logic and trial state together.
   await frame.evaluate((el) => {
     if (!window.engine || !window.ng)
-      throw Error('Build the showcase with --configuration development.');
+      {throw Error('Build the showcase with --configuration development.');}
     const seen = [];
 
     const {
@@ -58,13 +60,13 @@ try {
       measuring = false;
     const measure = shape.measure.bind(shape);
     shape.measure = () => {
-      if (!current) return measure();
+      if (!current) {return measure();}
       measuring = true;
       const start = performance.now();
       const paint = measure();
       current.work += performance.now() - start;
       measuring = false;
-      if (!paint) return null;
+      if (!paint) {return null;}
       return () => {
         const start = performance.now();
         paint();
@@ -72,14 +74,14 @@ try {
       };
     };
     intercept((cache, key, build) => {
-      if (!measuring) return cache(key, build);
+      if (!measuring) {return cache(key, build);}
       current.lookups++;
       let missed = false;
       const actual = cache(key, () => {
         current.misses++;
         missed = true;
         const drawing = prepared.get(key);
-        if (!drawing) return build();
+        if (!drawing) {return build();}
         current.hits++;
         return drawing;
       });
@@ -98,7 +100,7 @@ try {
       const start = ctx.target;
       const end = shape.measurer(w)(button);
       const duration = parseFloat(getComputedStyle(thumb).transitionDuration) * 1000;
-      if (!start || !end || !duration) return;
+      if (!start || !end || !duration) {return;}
       const kind = shape.resolveKind();
       const step = 1000 / 60;
       const count = Math.min(32, Math.ceil(duration / step));
@@ -119,9 +121,9 @@ try {
     el.addEventListener(
       'click',
       (event) => {
-        if (!current) return;
+        if (!current) {return;}
         current.started = performance.now();
-        if (current.predict) prepare(event.target.closest('button.ruby-tab'));
+        if (current.predict) {prepare(event.target.closest('button.ruby-tab'));}
         current.prep = performance.now() - current.started;
       },
       true,
@@ -143,8 +145,8 @@ try {
       const sample = current;
       let last;
       const tick = (time) => {
-        if (current !== sample) return;
-        if (sample.started && last !== undefined) sample.intervals.push(time - last);
+        if (current !== sample) {return;}
+        if (sample.started && last !== undefined) {sample.intervals.push(time - last);}
         last = time;
         requestAnimationFrame(tick);
       };
@@ -158,8 +160,8 @@ try {
       for (const { actual, build, missed } of seen) {
         const expected = JSON.stringify(build());
         if (expected !== JSON.stringify(actual))
-          throw Error('Tab drawing differs from live geometry');
-        if (missed && predictions.has(expected)) sample.equal++;
+          {throw Error('Tab drawing differs from live geometry');}
+        if (missed && predictions.has(expected)) {sample.equal++;}
       }
       seen.length = 0;
       sample.chars = [...prepared].reduce(
@@ -198,10 +200,10 @@ try {
       !result.intervals.length ||
       (result.predict && speed && !result.entries)
     )
-      throw Error(JSON.stringify(result));
-    if (i >= 4) results.push({ ...result, elapsed });
+      {throw Error(JSON.stringify(result));}
+    if (i >= 4) {results.push({ ...result, elapsed });}
   }
-  if (errors.length) throw errors[0];
+  if (errors.length) {throw errors[0];}
   console.log(browser.version(), { speed, wait });
   for (const predict of [false, true]) {
     const runs = results.filter((r) => r.predict === predict);

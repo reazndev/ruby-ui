@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewEncapsulation, inject, signal } from '@angular/core';
-import { lastModality, trackModality } from '../foundations/interactions';
-import { RubyMotion } from '../foundations/motion/motion';
-import { RubyShape } from '../foundations/shape';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal, ViewEncapsulation } from '@angular/core';
+
 import { RubyContentSwap } from '../effects/content-swap';
+import { lastModality, trackModality } from '../foundations/interactions/modality';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
 
 interface TipText {
   label: string;
@@ -42,7 +43,7 @@ const GRACE = 300;
   styleUrl: './toolbar-tip.scss',
 })
 export class RubyToolbarTip {
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   /** The tip keeps its last text while it fades out. */
   protected readonly tip = signal<TipText>({ label: '', keys: '' });
@@ -64,14 +65,14 @@ export class RubyToolbarTip {
   }
 
   onHot(el: HTMLElement | null): void {
-    if (!el || !el.getAttribute('aria-label')) {
+    if (!el || (el.getAttribute('aria-label') ?? '') === '') {
       this.cancelOpen();
-      if (this.tipOn()) this.hiddenAt = performance.now();
+      if (this.tipOn()) {this.hiddenAt = performance.now();}
       this.tipOn.set(false);
       return;
     }
     const delay = this.motion.ms(SHOW_DELAY);
-    const now = this.tipOn() || !delay || lastModality() === 'keyboard' || performance.now() - this.hiddenAt < GRACE;
+    const now = this.tipOn() || delay === 0 || lastModality() === 'keyboard' || performance.now() - this.hiddenAt < GRACE;
     if (now) {
       this.cancelOpen();
       this.show(el);
@@ -80,7 +81,7 @@ export class RubyToolbarTip {
     this.pending = el;
     this.openTimer ??= setTimeout(() => {
       this.openTimer = undefined;
-      if (this.pending) this.show(this.pending);
+      if (this.pending) {this.show(this.pending);}
     }, delay);
   }
 
@@ -99,7 +100,7 @@ export class RubyToolbarTip {
     this.axis.set(vertical ? 'y' : 'x');
     // The swap blurs the travelling label, so the bubble gets no blur of its own.
     this.dir.set(slides ? Math.sign(position - this.position()) : 0);
-    if (!slides) this.session.update((s) => s + 1);
+    if (!slides) {this.session.update((s) => s + 1);}
     this.position.set(position);
     this.tip.set({ label, keys: el.getAttribute('aria-keyshortcuts') ?? '' });
     this.tipOn.set(true);

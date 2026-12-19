@@ -1,21 +1,22 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+
+import { dedent, RubyCodeTokens } from './code-block';
 import { RubyCodeFrame } from './code-frame';
-import { RubyCodeTokens, dedent } from './code-block';
-import { RubyCodeLang, RubyToken, highlightLines } from './highlight';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { highlightLines, type RubyCodeLang, type RubyToken } from './highlight';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
 
 export type RubyDiffKind = 'add' | 'del' | 'ctx' | 'hunk';
@@ -42,7 +43,7 @@ export interface RubyDiffPair {
  */
 export type RubyDiffLayout = 'unified' | 'split';
 
-const MARK: Record<string, RubyDiffKind> = { '+': 'add', '-': 'del', ' ': 'ctx' };
+const MARK: Partial<Record<string, RubyDiffKind>> = { '+': 'add', '-': 'del', ' ': 'ctx' };
 
 /** Parses a unified diff body: `+`, `-` and space prefixes, `@@ -a,b +c,d @@` hunk headers. */
 export function parseDiff(diff: string, lang: RubyCodeLang): RubyDiffLine[] {
@@ -57,10 +58,14 @@ export function parseDiff(diff: string, lang: RubyCodeLang): RubyDiffLine[] {
         return { kind: 'hunk', tokens: [{ text: raw, kind: '' }] };
       }
       const kind = MARK[raw[0]] ?? 'ctx';
-      const text = MARK[raw[0]] ? raw.slice(1) : raw;
+      const text = MARK[raw[0]] !== undefined ? raw.slice(1) : raw;
       const tokens = highlightLines(text, lang)[0];
-      if (kind === 'add') return { kind, new: newNo++, tokens };
-      if (kind === 'del') return { kind, old: oldNo++, tokens };
+      if (kind === 'add') {
+        return { kind, new: newNo++, tokens };
+      }
+      if (kind === 'del') {
+        return { kind, old: oldNo++, tokens };
+      }
       return { kind, old: oldNo++, new: newNo++, tokens };
     });
 }
@@ -77,10 +82,13 @@ export function pairDiff(lines: readonly RubyDiffLine[]): RubyDiffPair[] {
   };
   for (const line of lines) {
     if (line.kind === 'del') {
-      if (adds.length) flush();
+      if (adds.length > 0) {
+        flush();
+      }
       dels.push(line);
-    } else if (line.kind === 'add') adds.push(line);
-    else {
+    } else if (line.kind === 'add') {
+      adds.push(line);
+    } else {
       flush();
       pairs.push(line.kind === 'hunk' ? { hunk: line } : { left: line, right: line });
     }
@@ -148,16 +156,16 @@ export class RubyDiffView {
   private readonly wide = signal(true);
   protected readonly split = computed(() => this.view() === 'split' && this.wide());
 
-  /** The gutter marker, so a change reads without color too. */
-  protected mark(line: RubyDiffLine | undefined): string {
-    return line ? MARKS[line.kind] : '';
-  }
-
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     const resized: RubyMeasure = ([entry]) => this.wide.set(entry.contentRect.width >= SPLIT_MIN);
     afterNextRender({ write: () => rubySizes.observe(host, resized) });
     destroyRef.onDestroy(() => rubySizes.unobserve(host, resized));
+  }
+
+  /** The gutter marker, so a change reads without color too. */
+  protected mark(line: RubyDiffLine | undefined): string {
+    return line ? MARKS[line.kind] : '';
   }
 }

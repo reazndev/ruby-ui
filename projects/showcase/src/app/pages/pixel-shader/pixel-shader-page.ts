@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui/pixel';
-import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
+import { type PixelFxMode, type PixelFxOptions } from '@reazndev/ruby-ui/pixel';
+import { DEMO, pickOptions, PIXEL_IMPORTS } from '@showcase/pages/pixel-shared/pixel-shared';
 
-const LOOKS: { mode: PixelFxMode; label: string; cell: number }[] = [
+const LOOKS: Array<{ mode: PixelFxMode; label: string; cell: number }> = [
   { mode: 'led', label: 'LED', cell: 8 },
   { mode: 'sketch', label: 'Sketch', cell: 6 },
   { mode: 'film', label: 'Film', cell: 6 },

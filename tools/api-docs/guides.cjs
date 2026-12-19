@@ -24,7 +24,7 @@ function showcasePages() {
 function routeFor(label, classes, pages) {
   const norm = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
   const byTitle = pages.find((p) => norm(p.title) === norm(label.replace(/\(.*?\)/g, '')));
-  if (byTitle) return '/' + byTitle.path;
+  if (byTitle) {return '/' + byTitle.path;}
   const uses = pages.filter((p) => new RegExp('\\b' + classes[0] + '\\b').test(fs.readFileSync(p.file, 'utf8')));
   const first = norm(label).slice(0, 4);
   const pick = uses.find((p) => norm(p.title).startsWith(first)) || uses[0];
@@ -33,8 +33,8 @@ function routeFor(label, classes, pages) {
 
 function parseFront(md) {
   const m = md.match(/^---\n([\s\S]*?)\n---/); const f = {};
-  if (!m) return f;
-  for (const line of m[1].split('\n')) { const kv = line.match(/^(\w+):\s*(.*)$/); if (kv) f[kv[1]] = kv[2].trim(); }
+  if (!m) {return f;}
+  for (const line of m[1].split('\n')) { const kv = line.match(/^(\w+):\s*(.*)$/); if (kv) {f[kv[1]] = kv[2].trim();} }
   return f;
 }
 
@@ -75,33 +75,7 @@ ${API_END}
 `;
 }
 
-module.exports = function guides({ spec, apiCell, sel }) {
-  fs.mkdirSync(dir, { recursive: true });
-  const pages = showcasePages();
-  const rows = [];
-  const slugs = new Set();
-  for (const [group, groupRows] of spec) {
-    if (/^(Services|Functions)/.test(group)) continue;
-    for (const [label, classes] of groupRows) {
-      const slug = slugOf(label);
-      if (slugs.has(slug)) throw new Error('duplicate guide slug ' + slug);
-      slugs.add(slug);
-      const selectors = classes.map(sel).map((s) => s.replace(/`/g, '').replace(/ as .*/, '')).filter(Boolean);
-      const file = path.join(dir, slug + '.md');
-      let md = fs.existsSync(file) ? fs.readFileSync(file, 'utf8')
-        : skeleton({ label, group, classes, selectors, route: routeFor(label, classes, pages) });
-      const block = '| Selector | Inputs, models, outputs |\n|---|---|\n' + classes.map((c) => {
-        const cell = apiCell(c);
-        return `| ${sel(c)}${classes.length > 1 ? ` (${c})` : ''} | ${cell} |`;
-      }).join('\n');
-      const a = md.indexOf(API_START), b = md.indexOf(API_END);
-      if (a < 0 || b < a) throw new Error(`${slug}.md lost its API markers`);
-      md = md.slice(0, a + API_START.length) + '\n' + block + '\n' + md.slice(b);
-      fs.writeFileSync(file, md);
-      rows.push({ group, slug, label, selectors, front: parseFront(md) });
-    }
-  }
-
+function writeIndex(rows) {
   // Index
   const idx = path.join(dir, 'README.md');
   const old = fs.existsSync(idx) ? fs.readFileSync(idx, 'utf8') : '';
@@ -135,20 +109,54 @@ ${choose}
     out += `| [${r.label}](${r.slug}.md) | ${r.selectors.map((s) => '`' + s.replace(/\|/g, '\\|') + '`').join(', ')} | ${sum} |\n`;
   }
   fs.writeFileSync(idx, out);
+}
+
+function checkLinks(rows) {
   // Broken links between guides and unknown `related` slugs.
   const broken = [];
   const exists = (slug) => fs.existsSync(path.join(dir, slug + '.md'));
   for (const r of rows) {
     const md = fs.readFileSync(path.join(dir, r.slug + '.md'), 'utf8');
     const rel = (r.front.related || '').replace(/[\[\]]/g, '').split(',').map((x) => x.trim()).filter(Boolean);
-    for (const x of rel) if (!exists(x)) broken.push(`${r.slug}: related ${x}`);
-    for (const m of md.matchAll(/\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g)) if (!exists(m[1])) broken.push(`${r.slug}: link ${m[1]}.md`);
+    for (const x of rel) {if (!exists(x)) {broken.push(`${r.slug}: related ${x}`);}}
+    for (const m of md.matchAll(/\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g)) {if (!exists(m[1])) {broken.push(`${r.slug}: link ${m[1]}.md`);}}
   }
-  if (broken.length) console.log('broken guide links:\n  ' + broken.join('\n  '));
+  if (broken.length) {console.log('broken guide links:\n  ' + broken.join('\n  '));}
   const todo = rows.filter((r) => fs.readFileSync(path.join(dir, r.slug + '.md'), 'utf8').includes('TODO')).map((r) => r.slug);
   console.log(`guides: ${rows.length}, still with TODO: ${todo.length}${todo.length && todo.length < 20 ? ' (' + todo.join(', ') + ')' : ''}`);
+}
+
+module.exports = function guides({ spec, apiCell, sel }) {
+  fs.mkdirSync(dir, { recursive: true });
+  const pages = showcasePages();
+  const rows = [];
+  const slugs = new Set();
+  for (const [group, groupRows] of spec) {
+    if (/^(Services|Functions)/.test(group)) {continue;}
+    for (const [label, classes] of groupRows) {
+      const slug = slugOf(label);
+      if (slugs.has(slug)) {throw new Error('duplicate guide slug ' + slug);}
+      slugs.add(slug);
+      const selectors = classes.map(sel).map((s) => s.replace(/`/g, '').replace(/ as .*/, '')).filter(Boolean);
+      const file = path.join(dir, slug + '.md');
+      let md = fs.existsSync(file) ? fs.readFileSync(file, 'utf8')
+        : skeleton({ label, group, classes, selectors, route: routeFor(label, classes, pages) });
+      const block = '| Selector | Inputs, models, outputs |\n|---|---|\n' + classes.map((c) => {
+        const cell = apiCell(c);
+        return `| ${sel(c)}${classes.length > 1 ? ` (${c})` : ''} | ${cell} |`;
+      }).join('\n');
+      const a = md.indexOf(API_START), b = md.indexOf(API_END);
+      if (a < 0 || b < a) {throw new Error(`${slug}.md lost its API markers`);}
+      md = md.slice(0, a + API_START.length) + '\n' + block + '\n' + md.slice(b);
+      fs.writeFileSync(file, md);
+      rows.push({ group, slug, label, selectors, front: parseFront(md) });
+    }
+  }
+
+  writeIndex(rows);
+  checkLinks(rows);
 };
-module.exports.slugOf = slugOf;
 module.exports.parseFront = parseFront;
-module.exports.showcaseRoutes = () => new Map(showcasePages().map(({ folder, path }) => [folder, path]));
 module.exports.showcasePages = showcasePages;
+module.exports.showcaseRoutes = () => new Map(showcasePages().map(({ folder, path }) => [folder, path]));
+module.exports.slugOf = slugOf;

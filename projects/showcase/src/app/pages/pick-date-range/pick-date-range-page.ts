@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyDateRangePicker, RubyDateRangePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyDateRangePicker, type RubyDateRangePickerLook, type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ALIGN_OPTIONS, placementOf, type ScAlign, type ScSide, SIDE_OPTIONS } from '@showcase/kit/placement';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const today = new Date();
 const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
@@ -94,7 +94,7 @@ export class PickDateRangePage {
   protected readonly d1 = signal<Date | undefined>(undefined);
   protected readonly d2 = signal<Date | undefined>(undefined);
   protected readonly lookOptions = pickOptions<RubyDateRangePickerLook>(['presets', 'field']);
-  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
+  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
   protected readonly c1 = signal<Date | undefined>(undefined);
   protected readonly c2 = signal<Date | undefined>(undefined);
   protected readonly look = signal<RubyDateRangePickerLook>('presets');

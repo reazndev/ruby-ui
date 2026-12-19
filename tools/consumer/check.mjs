@@ -11,7 +11,7 @@
  *   node tools/consumer/check.mjs
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +26,7 @@ const write = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2
  * What only the opt-in features bring in. The English label is one RUBY_LABELS_EN holds, which
  * stays out of an app that shows no library text.
  */
-const optIn = ['RubyInstantNav', 'RubyRouteReuse', 'RouterPreloader', 'NgpToastManager', 'paletteCss', 'Previous page'];
+const optIn = ['design-catalog.json', 'sourceDigest', 'RubyInstantNav', 'RubyRouteReuse', 'RouterPreloader', 'NgpToastManager', 'paletteCss', 'Previous page'];
 
 execFileSync(process.execPath, [ng, 'build', 'ui'], { cwd: root, env, stdio: 'inherit' });
 
@@ -34,7 +34,7 @@ execFileSync(process.execPath, [ng, 'build', 'ui'], { cwd: root, env, stdio: 'in
 const modules = join(temp, 'node_modules');
 mkdirSync(modules);
 for (const name of readdirSync(join(root, 'node_modules'))) {
-  if (name.startsWith('.') || name === '@reazndev') continue;
+  if (name.startsWith('.') || name === '@reazndev') {continue;}
   symlinkSync(join(root, 'node_modules', name), join(modules, name), 'dir');
 }
 const pkg = join(modules, '@reazndev/ruby-ui');
@@ -80,11 +80,11 @@ function build(name, extraEnv = {}) {
 
 const failures = [];
 const full = build('full');
-if (!full.ok) failures.push('full: the build failed');
-if (/NG3004|TS\d{4,5}/.test(full.log)) failures.push('full: the build printed an NG3004 or TypeScript error');
+if (!full.ok) {failures.push('full: the build failed');}
+if (/NG3004|TS\d{4,5}/.test(full.log)) {failures.push('full: the build printed an NG3004 or TypeScript error');}
 
 const lean = build('lean', { NG_BUILD_MANGLE: '0' });
-if (!lean.ok) failures.push('lean: the build failed');
+if (!lean.ok) {failures.push('lean: the build failed');}
 else {
   const browser = join(temp, 'dist/lean/browser');
   const bundle = readdirSync(browser)
@@ -92,7 +92,7 @@ else {
     .map((file) => readFileSync(join(browser, file), 'utf8'))
     .join('\n');
   // Without this name the bundle was mangled after all, and the search below proves nothing.
-  if (!bundle.includes('RubyMotion')) failures.push('lean: RubyMotion is missing, so names were mangled');
+  if (!bundle.includes('RubyMotion')) {failures.push('lean: RubyMotion is missing, so names were mangled');}
   optIn.filter((name) => bundle.includes(name)).forEach((name) => failures.push(`lean: the bundle holds ${name}`));
 }
 

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AI_IMPORTS } from '../ai-shared/ai';
-import { ScDemoChat } from '../ai-shared/demo-chat';
+import { AI_IMPORTS } from '@showcase/pages/ai-shared/ai';
+import { ScDemoChat } from '@showcase/pages/ai-shared/demo-chat';
 
 @Component({
   selector: 'sc-ai-chat-page',

@@ -1,21 +1,22 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ViewEncapsulation,
   computed,
   contentChildren,
   forwardRef,
   model,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
-import { RubyIndicator } from '../foundations/indicator/indicator';
-import { RubyLayer } from '../foundations/shape/layer';
-import { RubyControlShape } from '../foundations/shape/control-shape';
-import { RubyFormControl, provideValueAccessor } from './form-control';
+
+import { provideValueAccessor, RubyFormControl } from './form-control';
 import { nearestHover } from './group';
-import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
+import { RUBY_TOGGLE_HOST, RubyToggle, type RubyToggleHost } from './toggle';
+import { RubyIndicator } from '../foundations/indicator/indicator';
+import { RubyControlShape } from '../foundations/shape/control-shape';
+import { RubyLayer } from '../foundations/shape/layer';
 
 /**
  * Pick one of a few options with a sliding thumb. Options are `rubyToggle` buttons:
@@ -62,6 +63,8 @@ export class RubySegmented<T = unknown> extends RubyFormControl<T | null> implem
   private readonly toggles = contentChildren(RubyToggle, { descendants: true });
   protected readonly active = computed(() => this.toggles().find((t) => t.selected())?.element ?? null);
 
+  readonly selectOnFocus = true;
+
   constructor() {
     super();
     ngpToggleGroup<T>({
@@ -76,8 +79,6 @@ export class RubySegmented<T = unknown> extends RubyFormControl<T | null> implem
     });
     nearestHover('.ruby-toggle-item');
   }
-
-  readonly selectOnFocus = true;
 }
 
 export const RubySegmentedImports = [RubySegmented, RubyToggle] as const;

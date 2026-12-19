@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, Directive, booleanAttribute, input, numberAttribute } from '@angular/core';
-import { ASCII_ART_DEFAULTS, ASCII_DEFAULTS, AsciiArt, AsciiEffect, AsciiOptions, AsciiPatternName } from './core/ascii';
+import { booleanAttribute, ChangeDetectionStrategy, Component, Directive, input, numberAttribute } from '@angular/core';
+
+import { ASCII_ART_DEFAULTS, ASCII_DEFAULTS, AsciiArt, AsciiEffect, type AsciiOptions, type AsciiPatternName } from './core/ascii';
 import { hostPixelEffect } from './effect';
 
 /**
@@ -11,7 +12,7 @@ import { hostPixelEffect } from './effect';
 @Directive({ selector: '[rubyAscii]', exportAs: 'rubyAscii' })
 export class RubyAscii {
   /** Characters from empty to dense. */
-  readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'rubyAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp });
+  readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'rubyAscii', transform: (v: string) => v === '' ? ASCII_DEFAULTS.ramp : v });
   /** Cell height in CSS pixels. */
   readonly cell = input(ASCII_DEFAULTS.cell, { transform: (v: unknown) => numberAttribute(v, ASCII_DEFAULTS.cell) });
   /** A token (`--fg`), a CSS color, or `sampled`. */

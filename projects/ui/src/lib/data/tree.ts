@@ -1,18 +1,19 @@
-import { CdkTreeModule, CdkTree } from '@angular/cdk/tree';
+import { type CdkTree, CdkTreeModule } from '@angular/cdk/tree';
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  ViewEncapsulation,
-  afterRenderEffect,
-  untracked,
   computed,
   input,
   model,
   signal,
+  untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyIcon, RubyIconData, rubyChevronRight, rubyFile, rubyFolder, rubyFolderOpen } from '../icons';
+
 import { RubyInteractive } from '../foundations/interactions/interactive';
+import { rubyChevronRight, rubyFile, rubyFolder, rubyFolderOpen, RubyIcon, type RubyIconData } from '../icons';
 
 export interface RubyTreeNode {
   readonly label: string;
@@ -24,7 +25,7 @@ export interface RubyTreeNode {
   readonly open?: boolean;
 }
 
-const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
+const hasChildren = (node: RubyTreeNode) => Boolean(node.children?.length);
 
 /**
  * Nested, expandable items on the CDK tree: arrows move, Right and Left open and close, Enter
@@ -56,7 +57,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
         (activation)="pick(node)"
         (click)="$event.stopPropagation()"
       >
-        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- the treeitem host handles the keyboard -->
+        <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- the treeitem host handles the keyboard -->
         <div class="ruby-tree-row" rubyInteractive (click)="pick(node)">
           <span class="ruby-tree-chevron" aria-hidden="true">
             @if (expandable(node)) {
@@ -91,7 +92,6 @@ export class RubyTree {
 
   protected readonly chevron = rubyChevronRight;
   protected readonly roots = computed(() => [...this.nodes()]);
-  protected readonly childrenOf = (node: RubyTreeNode) => [...(node.children ?? [])];
   protected readonly expandable = hasChildren;
 
   private readonly tree = viewChild.required<CdkTree<RubyTreeNode, unknown>>('tree');
@@ -106,15 +106,21 @@ export class RubyTree {
       const tree = this.tree();
       untracked(() => {
         for (const node of folders) {
-          if (node.open === undefined || previous.get(key(node)) === node.open) continue;
-          if (node.open) tree.expand(node);
-          else tree.collapse(node);
+          if (node.open === undefined || previous.get(key(node)) === node.open) {
+            continue;
+          }
+          if (node.open) {
+            tree.expand(node);
+          } else {
+            tree.collapse(node);
+          }
         }
         previous = new Map(folders.map((node) => [key(node), node.open]));
         this.open.set(new Set(folders.filter((node) => tree.isExpanded(node)).map(key)));
       });
     });
   }
+  protected readonly childrenOf = (node: RubyTreeNode): RubyTreeNode[] => [...(node.children ?? [])];
 
   protected isOpen(node: RubyTreeNode): boolean {
     return this.open().has(this.nodeKey()(node));
@@ -123,20 +129,27 @@ export class RubyTree {
   protected setOpen(node: RubyTreeNode, open: boolean): void {
     this.open.update((set) => {
       const next = new Set(set);
-      if (open) next.add(this.nodeKey()(node));
-      else next.delete(this.nodeKey()(node));
+      if (open) {
+        next.add(this.nodeKey()(node));
+      } else {
+        next.delete(this.nodeKey()(node));
+      }
       return next;
     });
   }
 
   protected iconOf(node: RubyTreeNode): RubyIconData {
-    if (hasChildren(node)) return this.isOpen(node) ? rubyFolderOpen : rubyFolder;
+    if (hasChildren(node)) {
+      return this.isOpen(node) ? rubyFolderOpen : rubyFolder;
+    }
     return node.icon ?? rubyFile;
   }
 
   /** Selects a node; folders also open or close. */
   protected pick(node: RubyTreeNode): void {
     this.selected.set(node);
-    if (hasChildren(node)) this.tree().toggle(node);
+    if (hasChildren(node)) {
+      this.tree().toggle(node);
+    }
   }
 }

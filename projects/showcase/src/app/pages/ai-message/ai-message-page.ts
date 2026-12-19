@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AI_IMPORTS, DEMO_ANSWER } from '../ai-shared/ai';
-import { DEMO_HISTORY } from '../ai-shared/chat-demo';
-import { ScDemoChat } from '../ai-shared/demo-chat';
+import { AI_IMPORTS, DEMO_ANSWER } from '@showcase/pages/ai-shared/ai';
+import { DEMO_HISTORY } from '@showcase/pages/ai-shared/chat-demo';
+import { ScDemoChat } from '@showcase/pages/ai-shared/demo-chat';
 
 const LONG = [
   ...DEMO_HISTORY,

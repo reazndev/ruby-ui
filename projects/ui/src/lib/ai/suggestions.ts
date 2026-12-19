@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { NgpThreadSuggestion } from 'ng-primitives/ai';
-import { RubyInteractive } from '../foundations/interactions';
-import { RubyShape } from '../foundations/shape';
+
 import { RubyStagger } from '../effects/in-view';
+import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RubyShape } from '../foundations/shape/shape';
 
 /**
  * Starter prompts, usually above the composer of an empty chat: a wrapping row of −1 pills

@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
-import { RubyCounterPreloader, RubyCounterPreloaderVariant, RubyPreloader } from '@reazndev/ruby-ui/showpiece';
+import { RubyCounterPreloader, type RubyCounterPreloaderVariant, type RubyPreloader } from '@reazndev/ruby-ui/showpiece';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
-import { SHOW2_IMPORTS } from '../show2-shared/show2';
+import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
 
 @Component({
   selector: 'sc-show2-preloaders-page',
@@ -86,7 +86,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
 export class Show2PreloadersPage {
   protected readonly replayIcon = rubyRotateCcw;
 
-  protected readonly counters: { label: string; variant: RubyCounterPreloaderVariant }[] = [
+  protected readonly counters: Array<{ label: string; variant: RubyCounterPreloaderVariant }> = [
     { label: 'Corner count (default)', variant: 'corner' },
     { label: 'Ring iris', variant: 'ring' },
   ];

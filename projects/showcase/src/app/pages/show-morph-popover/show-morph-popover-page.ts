@@ -12,7 +12,7 @@ import {
   rubyShare,
 } from '@reazndev/ruby-ui/icons';
 import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-show-morph-popover-page',

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyAlert, type RubyAlertVariant, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyAlert, RubyAlertVariant, RubyStatus } from '@reazndev/ruby-ui/feedback';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-fb-alert-page',
@@ -70,11 +70,11 @@ export class FbAlertPage {
   protected readonly variantOptions = pickOptions<RubyAlertVariant>(['block', 'compact']);
   protected readonly statusOptions = pickOptions<RubyStatus>(['info', 'warning', 'danger', 'success', 'neutral']);
 
-  protected readonly variants: { variant: RubyAlertVariant; title: string }[] = [
+  protected readonly variants: Array<{ variant: RubyAlertVariant; title: string }> = [
     { variant: 'block', title: 'Block' },
     { variant: 'compact', title: 'Compact' },
   ];
-  protected readonly statuses: { status: RubyStatus; heading: string; text: string }[] = [
+  protected readonly statuses: Array<{ status: RubyStatus; heading: string; text: string }> = [
     { status: 'info', heading: 'Read only', text: 'Ask an owner for edit access.' },
     { status: 'warning', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
     { status: 'danger', heading: 'Key revoked', text: 'Requests with it now fail.' },

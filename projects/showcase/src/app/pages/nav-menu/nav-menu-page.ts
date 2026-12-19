@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyIcon, rubyBox, rubyCode, rubyFileText, rubyGlobe, rubyLayers, rubyMessageCircle, rubySparkles, rubyUsers, rubyZap } from '@reazndev/ruby-ui/icons';
-import { RubyNavMenuImports, RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
+import { rubyBox, rubyCode, rubyFileText, rubyGlobe, RubyIcon, rubyLayers, rubyMessageCircle, rubySparkles, rubyUsers, rubyZap } from '@reazndev/ruby-ui/icons';
+import { RubyNavMenuImports, type RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-nav-menu-page',
@@ -159,7 +159,7 @@ export class NavMenuPage {
   protected readonly disableCompany = signal(false);
   protected readonly variant = signal<RubyNavMenuVariant>('slide');
   protected readonly variantOptions = pickOptions<RubyNavMenuVariant>(['slide', 'morph']);
-  protected readonly versions: { name: string; label: string; variant: RubyNavMenuVariant }[] = [
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyNavMenuVariant }> = [
     { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
     { name: 'morph', label: 'Morphing join', variant: 'morph' },
   ];

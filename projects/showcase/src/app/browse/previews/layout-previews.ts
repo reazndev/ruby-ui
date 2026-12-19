@@ -1,15 +1,15 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
-import { RubyShape, notchShape } from '@reazndev/ruby-ui';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal } from '@angular/core';
+import { notchShape, RubyShape } from '@reazndev/ruby-ui';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyChip, RubyDescriptionList } from '@reazndev/ruby-ui/display';
 import { RubyContentSwap, RubyLayout, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 import {
-  RubyIcon,
   rubyBold,
   rubyExpand,
   rubyFileText,
   rubyFolder,
+  RubyIcon,
   rubyItalic,
   rubyLink,
   rubyUnderline,
@@ -19,13 +19,14 @@ import {
   RubyCard,
   RubyCluster,
   RubyScrollArea,
-  RubyScrollEdge,
+  type RubyScrollEdge,
   RubySection,
   RubySeparator,
   RubyStack,
   RubySurface,
 } from '@reazndev/ruby-ui/layout';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+
 import { FIT } from './fit';
 
 const LAYERS = [
@@ -176,15 +177,15 @@ const FOLDERS = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Design review', 'Roadmap
 export class ScrollAreaPreview {
   protected readonly folders = FOLDERS;
   protected readonly edge = signal<RubyScrollEdge>('fade');
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     const scroll = (to: 'top' | 'middle' | 'end', edge: RubyScrollEdge) => () => {
       this.edge.set(edge);
       const vp = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
-      if (!vp) return;
+      if (!vp) {return;}
       const max = vp.scrollHeight - vp.clientHeight;
-      vp.scrollTo({ top: to === 'top' ? 0 : to === 'end' ? max : max / 2, behavior: 'smooth' });
+      vp.scrollTo({ top: ({ top: 0, end: max, middle: max / 2 })[to], behavior: 'smooth' });
     };
     previewLoop([scroll('top', 'fade'), scroll('middle', 'fade'), scroll('end', 'fade'), scroll('middle', 'blur'), scroll('top', 'blur'), scroll('middle', 'none')]);
   }

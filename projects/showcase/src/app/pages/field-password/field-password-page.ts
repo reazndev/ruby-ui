@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyPassword, RubyPasswordInput, RubyPasswordStrength, RubyPasswordToggle } from '@reazndev/ruby-ui/fields';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
 
 @Component({
   selector: 'sc-field-password-page',
@@ -103,7 +103,7 @@ export class FieldPasswordPage {
   protected readonly pw = signal('Ruby2026');
   protected readonly example = signal('Ruby2026');
   protected readonly minLength = signal(12);
-  protected readonly lengthOptions: RubyPickOption<number>[] = [8, 12, 16].map((value) => ({ value, label: String(value) }));
+  protected readonly lengthOptions: Array<RubyPickOption<number>> = [8, 12, 16].map((value) => ({ value, label: String(value) }));
   protected readonly disabled = signal(false);
   protected readonly samples = ['rubyrose', 'rubyrosegarden', 'Ruby-2026-ab', 'Ruby-2026-night!'];
 }

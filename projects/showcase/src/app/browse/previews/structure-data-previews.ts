@@ -1,31 +1,31 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChildren } from '@angular/core';
 import {
   RubyCell,
   RubyCodeBlock,
-  RubyColumn,
-  RubyDiffLayout,
+  type RubyColumn,
+  type RubyDiffLayout,
   RubyDiffView,
-  RubySort,
+  type RubySort,
   RubySparkline,
   RubyTable,
   RubyTimeline,
   RubyTimelineItem,
 } from '@reazndev/ruby-ui/data';
-import { RubyBadge, RubyChip, RubyMeter, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge, RubyChip, RubyMeter, type RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import {
-  RubyIcon,
   rubyBell,
   rubyGitBranch,
+  RubyIcon,
   rubyMessageSquare,
-  rubyZap,
   rubyUser,
+  rubyZap,
 } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubyRoster } from '@reazndev/ruby-ui/signature';
-import { ScStat } from '../../pages/blocks/stat';
-import { GUEST, REVIEWER, TEAM } from '../../pages/demo-people';
-import { previewLoop, typing } from '../preview';
+import { previewLoop, typing } from '@showcase/browse/preview';
+import { ScStat } from '@showcase/pages/blocks/stat';
+import { GUEST, REVIEWER, TEAM } from '@showcase/pages/demo-people';
 
 /** The pointer moves along the team: the ruby dot springs to each face and the name rolls. */
 @Component({
@@ -36,14 +36,14 @@ import { previewLoop, typing } from '../preview';
 })
 export class RosterPreview {
   protected readonly team = TEAM.slice(0, 4);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     // The roster answers the pointer only; a pointer event on its row, not bubbling, stands in for one.
     const point = (i: number | null) => () => {
       const row = this.host.querySelector<HTMLElement>('.row');
-      const item = this.host.querySelectorAll<HTMLElement>('.item')[i ?? -1];
-      if (!row) return;
+      const item = i === null ? null : this.host.querySelectorAll<HTMLElement>('.item').item(i);
+      if (!row) {return;}
       if (!item) {
         row.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
         return;
@@ -83,7 +83,7 @@ export class RosterPreview {
 })
 export class BadgePreview {
   protected readonly bell = rubyBell;
-  protected readonly tones: { tone: RubyTone; label: string }[] = [
+  protected readonly tones: Array<{ tone: RubyTone; label: string }> = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'success', label: 'Live' },
     { tone: 'danger', label: 'Failed' },
@@ -112,7 +112,7 @@ export class BadgePreview {
   styles: ':host { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; width: min(100%, 230px); min-height: 72px; }',
 })
 export class ChipPreview {
-  private readonly all: { label: string; tone: RubyTone }[] = [
+  private readonly all: Array<{ label: string; tone: RubyTone }> = [
     { label: 'Design', tone: 'neutral' },
     { label: 'Motion', tone: 'accent' },
     { label: 'Shipped', tone: 'success' },
@@ -237,7 +237,7 @@ export class TablePreview {
     { name: 'cron', status: 'Live', cost: 3.4 },
     { name: 'web', status: 'Building', cost: 18.6 },
   ];
-  protected readonly columns: RubyColumn<Job>[] = [
+  protected readonly columns: Array<RubyColumn<Job>> = [
     { key: 'name', label: 'Service', sortable: true },
     { key: 'status', label: 'Status' },
     { key: 'cost', label: 'Cost', numeric: true, sortable: true },
@@ -258,7 +258,8 @@ export class TablePreview {
   }
 
   protected tone(row: Job): 'success' | 'warning' | 'danger' {
-    return row.status === 'Live' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
+    if (row.status === 'Live') {return 'success';}
+    return row.status === 'Building' ? 'warning' : 'danger';
   }
 }
 

@@ -40,7 +40,7 @@ let teardown: (() => void) | null = null;
  * system scheme). On the server, where neither can change, it never calls `fn`.
  */
 export function onThemeChange(fn: () => void): () => void {
-  if (typeof MutationObserver === 'undefined' || typeof matchMedia === 'undefined') return () => {};
+  if (typeof MutationObserver === 'undefined' || typeof matchMedia === 'undefined') {return () => { /* There is nothing to dispose before setup. */ };}
   listeners.add(fn);
   if (!teardown) {
     const notify = () => listeners.forEach((l) => l());
@@ -59,6 +59,6 @@ export function onThemeChange(fn: () => void): () => void {
   }
   return () => {
     listeners.delete(fn);
-    if (!listeners.size) teardown?.();
+    if (listeners.size === 0) {teardown?.();}
   };
 }

@@ -1,0 +1,9 @@
+{
+  "name": "local-design-tooling",
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "trustedDependencies": [],
+  "devDependencies": {
+    "project-design-tokens": "file:./project-design-tokens-712b009982812bc2.tgz"
+  }
+}

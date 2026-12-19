@@ -1,7 +1,7 @@
-import { DestroyRef, Signal, WritableSignal, computed, inject, signal } from '@angular/core';
+import { computed, DestroyRef, inject, type Signal, signal, type WritableSignal } from '@angular/core';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { skeletonSamples } from '@reazndev/ruby-ui/feedback';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
 
 /** Imports shared by the disclosure and data display pages: the demo kit plus the live controls. */
 export const DISP_IMPORTS = [LAY_IMPORTS, RubySegmented, RubyToggle, RubySwitch] as const;

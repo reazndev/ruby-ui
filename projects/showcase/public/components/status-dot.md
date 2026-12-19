@@ -107,7 +107,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStatusDot, RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyStatusDot, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -115,7 +115,7 @@ import { RubyStatusDot, RubyStatus } from '@reazndev/ruby-ui/feedback';
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly states: { status: RubyStatus; text: string; pulse?: boolean }[] = [
+  protected readonly states: Array<{ status: RubyStatus; text: string; pulse?: boolean }> = [
     { status: 'success', text: 'Ready' },
     { status: 'warning', text: 'Building', pulse: true },
     { status: 'info', text: 'Deploying', pulse: true },

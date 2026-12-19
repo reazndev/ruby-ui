@@ -1,19 +1,21 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   Directive,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
+  type ElementRef,
   inject,
   input,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpPreviewCard, NgpPreviewCardArrow, NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+
 import { arrowShape, redrawOnArrowMove } from './arrow';
 import { floatConfig, floatMotion } from './float';
 import { RubyFloatGlide } from './float-glide';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
 
 /**
  * Shows a preview card while the pointer rests on (or keyboard focus is on) a link or avatar.
@@ -51,11 +53,11 @@ export class RubyHoverCardTrigger {
   private readonly trigger = inject(NgpPreviewCardTrigger);
 
   show(): void {
-    return this.trigger.show();
+     this.trigger.show();
   }
 
   hide(): void {
-    return this.trigger.hide();
+     this.trigger.hide();
   }
 }
 

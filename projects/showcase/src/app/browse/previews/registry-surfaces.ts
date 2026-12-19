@@ -1,4 +1,4 @@
-import { PreviewEntry } from '../preview';
+import { type PreviewEntry } from '@showcase/browse/preview';
 
 const layout = () => import('./layout-previews');
 const feedback = () => import('./feedback-previews');

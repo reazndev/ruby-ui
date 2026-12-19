@@ -31,12 +31,12 @@ export function g2Box(width: number, height: number, radius: number): string {
 }
 
 /** The cursor moves by transform. Only a change of shape needs a new SVG path. */
-export function cursorOutline(path: SVGPathElement) {
+export function cursorOutline(path: SVGPathElement): (w: number, h: number, r: number) => void {
   let width: number;
   let height: number;
   let radius: number;
   return (w: number, h: number, r: number) => {
-    if (w === width && h === height && r === radius) return;
+    if (w === width && h === height && r === radius) {return;}
     path.setAttribute('d', g2Rect(w, h, r));
     width = w;
     height = h;

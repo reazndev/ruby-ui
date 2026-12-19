@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAvatar, RubyAvatarGroup, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui/display';
+import { RubyAvatar, RubyAvatarGroup, type RubyAvatarPerson, type RubyAvatarStatus } from '@reazndev/ruby-ui/display';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-
-import { TEAM } from '../demo-people';
-import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { TEAM } from '@showcase/pages/demo-people';
+import { DISP_IMPORTS, DISP_STYLES } from '@showcase/pages/disp-shared/disp';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const PHOTOS: Record<number, string> = { 1: 'media/hills-after.jpg', 3: 'media/wide-1.jpg' };
 const CREW: RubyAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));

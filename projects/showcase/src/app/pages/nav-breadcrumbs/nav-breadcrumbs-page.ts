@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { rubyHouse } from '@reazndev/ruby-ui/icons';
-import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
+import { RubyBreadcrumbs, type RubyCrumb } from '@reazndev/ruby-ui/navigation';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
 const crumbs = (...labels: string[]): RubyCrumb[] => labels.map((label) => ({ label }));
 /** Each level of the trail with the places on it; the first is where the trail starts. */
-const LEVELS: readonly (readonly RubyCrumb[])[] = [
+const LEVELS: ReadonlyArray<readonly RubyCrumb[]> = [
   [HOME],
   crumbs('Projects'),
   crumbs('Ruby', 'Sapphire', 'Emerald'),
@@ -26,10 +26,8 @@ class Trail {
   /** Walked from where it started, so the stage offers Reset. */
   readonly changed;
   private readonly picks;
-  private readonly levels: readonly (readonly RubyCrumb[])[];
 
-  constructor(levels: readonly (readonly RubyCrumb[])[]) {
-    this.levels = levels;
+  constructor(private readonly levels: ReadonlyArray<readonly RubyCrumb[]>) {
     this.depth = signal(levels.length);
     this.picks = signal<readonly RubyCrumb[]>(levels.map(([first]) => first));
     this.crumbs = computed(() =>

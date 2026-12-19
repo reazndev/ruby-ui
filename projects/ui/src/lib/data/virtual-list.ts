@@ -1,12 +1,13 @@
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Directive, TemplateRef, ViewEncapsulation, computed, contentChild, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, Directive, inject, input, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+
+import { sampleRows, sampleText } from './placeholder';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyInbox } from '../icons';
-import { sampleRows, sampleText } from './placeholder';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
 

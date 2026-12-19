@@ -1,3 +1,4 @@
+import type { RubyIconSource } from '../foundations/config/icon-source';
 /*
  * The ruby-ui icon format, shared by the runtime and by tools/icons/build.mjs (which imports this
  * file directly, so keep it free of Angular imports and non-erasable TypeScript).
@@ -14,8 +15,7 @@ export const RUBY_ICON_SEGMENTS = 16;
 export const RUBY_ICON_POINTS = RUBY_ICON_SEGMENTS * 3 + 1;
 
 /** Where a drawing comes from. */
-import type { RubyIconSource } from '../foundations/config/icon-source';
-export type { RubyIconSource } from '../foundations/config/icon-source';
+
 
 /** One drawing of an icon. `data` holds only the used strokes, packed; empty strokes are implied. */
 export interface RubyIconDrawing {
@@ -42,12 +42,12 @@ const OFFSET = 4;
 const CHARS_PER_STROKE = RUBY_ICON_POINTS * 4;
 
 /** Packs strokes (each a flat [x0, y0, x1, y1, …] list of RUBY_ICON_POINTS points) into a string. */
-export function encodeStrokes(strokes: readonly (readonly number[])[]): string {
+export function encodeStrokes(strokes: ReadonlyArray<readonly number[]>): string {
   return strokes
     .flat()
     .map((v) => {
       const q = Math.round((v + OFFSET) * SCALE);
-      if (q < 0 || q > 4095) throw new Error(`Coordinate ${v} is outside the icon range`);
+      if (q < 0 || q > 4095) {throw new Error(`Coordinate ${v} is outside the icon range`);}
       return ALPHABET[q >> 6] + ALPHABET[q & 63];
     })
     .join('');

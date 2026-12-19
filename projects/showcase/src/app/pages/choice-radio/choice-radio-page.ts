@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RubyRadio, RubyRadioGroup, RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-choice-radio-page',

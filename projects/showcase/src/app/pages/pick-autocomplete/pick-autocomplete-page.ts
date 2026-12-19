@@ -7,8 +7,8 @@ import {
   rubySearch,
   rubySettings,
 } from '@reazndev/ruby-ui/icons';
-import { RubyAutocomplete, RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
+import { RubyAutocomplete, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const CITIES = [
   'Amsterdam',
@@ -25,7 +25,7 @@ const CITIES = [
   'Zurich',
 ];
 
-const COMMANDS: RubyPickOption<string>[] = [
+const COMMANDS: Array<RubyPickOption<string>> = [
   { value: 'deploy:production', label: 'deploy:production', icon: rubyGlobe, hint: 'Release', keywords: ['ship', 'prod'] },
   { value: 'docs:generate', label: 'docs:generate', icon: rubyFileText, hint: 'API', keywords: ['extract', 'guides'] },
   { value: 'theme:tokens', label: 'theme:tokens', icon: rubySettings, hint: 'SCSS', keywords: ['colors', 'palette'] },

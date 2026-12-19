@@ -1,6 +1,9 @@
 import { afterRenderEffect } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
-import { Point, RubyShape, ShapeKind, rectShape } from '../foundations/shape';
+
+import { type Point } from '../foundations/shape/geometry';
+import { rectShape, type ShapeKind } from '../foundations/shape/kinds';
+import { type RubyShape } from '../foundations/shape/shape';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -10,7 +13,7 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
  */
 export const arrowShape: ShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+  if (!target) {return rectShape(ctx);}
   const cx = target.x + target.width / 2;
   const cy = target.y + target.height / 2;
   const side = (
@@ -20,7 +23,7 @@ export const arrowShape: ShapeKind = (ctx) => {
       ['left', Math.abs(cx)],
       ['right', Math.abs(W - cx)],
     ] as const
-  ).reduce((a, b) => (b[1] < a[1] ? b : a))[0] as Side;
+  ).reduce((a, b) => (b[1] < a[1] ? b : a))[0];
 
   const half = ctx.length('--arrow-w', 24) / 2;
   const h = ctx.length('--arrow-h', 8);

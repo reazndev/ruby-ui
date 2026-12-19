@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, effect, input, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyDropzone, RubyDropzoneVariant, RubyFileItem, RubyFileList } from '@reazndev/ruby-ui/fields';
+import { RubyDropzone, type RubyDropzoneVariant, RubyFileItem, RubyFileList } from '@reazndev/ruby-ui/fields';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface DemoFile {
   id: number;
@@ -52,7 +52,7 @@ export class UploadDemo {
 
   constructor() {
     effect((onCleanup) => {
-      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) return;
+      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) {return;}
       const timer = setTimeout(() => this.tick(), 160);
       onCleanup(() => clearTimeout(timer));
     });

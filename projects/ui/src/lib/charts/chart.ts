@@ -1,25 +1,28 @@
-import { Directive, LOCALE_ID, Signal, TemplateRef, contentChild, booleanAttribute, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { RubyShapeAnimator } from '../foundations/shape/animator';
-import { ChartPoint } from './paths';
+import { booleanAttribute, computed, contentChild, Directive, effect, inject, input, LOCALE_ID, model, type Signal, signal, TemplateRef, untracked } from '@angular/core';
+
+import { type ChartPoint } from './paths';
 import {
-  ChartTick,
-  RubyChartLabel,
   axisFormat,
+  axisSpan,
   bounds,
-  finite,
   categoryTicks,
+  type ChartTick,
+  finite,
   isTimeAxis,
   labelText,
   labelTitle,
   linearMap,
   niceDomain,
+  type RubyChartLabel,
   textWidth,
+  timestamp,
   timeTicks,
   valueFormat,
 } from './scale';
-import { Matrix, MatrixTween } from './tween';
+import { type Matrix, MatrixTween } from './tween';
 import { easeOut } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyShapeAnimator } from '../foundations/shape/animator';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -32,7 +35,7 @@ export type RubyChartState = 'ready' | 'loading' | 'empty' | 'error';
 
 export interface RubyChartSeries {
   readonly name: string;
-  readonly values: readonly (number | null)[];
+  readonly values: ReadonlyArray<number | null>;
   /**
    * Palette slot 1–8. Defaults to the series' position. Set it when series can be filtered out,
    * so every series keeps its color.
@@ -53,14 +56,14 @@ export interface ChartDot {
 }
 export interface ChartTip {
   readonly title: string;
-  readonly rows: readonly { readonly name: string; readonly value: string; readonly slot: number }[];
+  readonly rows: ReadonlyArray<{ readonly name: string; readonly value: string; readonly slot: number }>;
 }
 @Directive({ selector: 'ng-template[rubyChartTip]' })
 export class RubyChartTip {
-  readonly template = inject<TemplateRef<{ $implicit: ChartTip }>>(TemplateRef);
   static ngTemplateContextGuard(_dir: RubyChartTip, _context: unknown): _context is { $implicit: ChartTip } {
     return true;
   }
+  readonly template = inject<TemplateRef<{ $implicit: ChartTip }>>(TemplateRef);
 }
 
 export interface ChartLegendItem {
@@ -71,19 +74,19 @@ export interface ChartLegendItem {
 }
 @Directive({ selector: 'ng-template[rubyChartLegend]' })
 export class RubyChartLegend {
-  readonly template = inject<TemplateRef<{ $implicit: ChartLegendItem }>>(TemplateRef);
   static ngTemplateContextGuard(_dir: RubyChartLegend, _context: unknown): _context is { $implicit: ChartLegendItem } {
     return true;
   }
+  readonly template = inject<TemplateRef<{ $implicit: ChartLegendItem }>>(TemplateRef);
 }
 
 export interface ChartTable {
   readonly head: readonly string[];
-  readonly rows: readonly (readonly string[])[];
+  readonly rows: ReadonlyArray<readonly string[]>;
 }
 
 /** The color of a palette slot (1–8): `--chart-1` … `--chart-8`, ruby first. */
-export const chartColor = (slot: number) => `var(--chart-${((((slot - 1) % 8) + 8) % 8) + 1})`;
+export const chartColor = (slot: number): string => `var(--chart-${((((slot - 1) % 8) + 8) % 8) + 1})`;
 
 
 /**
@@ -164,15 +167,15 @@ export abstract class RubyChartBase {
   /** Hides or shows a series. The last visible one stays. */
   toggle(name: string): void {
     const next = new Set(this.hidden());
-    if (next.has(name)) next.delete(name);
-    else if (this.legendItems().filter((l) => !l.hidden).length > 1) next.add(name);
+    if (next.has(name)) {next.delete(name);}
+    else if (this.legendItems().filter((l) => !l.hidden).length > 1) {next.add(name);}
     this.hidden.set(next);
   }
 
   /** Runs the shared frame loop until `endsAt`, ticking `clock`. */
   protected play(endsAt: number): void {
     this.until = Math.max(this.until, endsAt);
-    if (this.running) return;
+    if (this.running) {return;}
     this.running = true;
     this.animator.drive(
       (now) => {
@@ -215,7 +218,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     return this.series().map((s) => !hidden.has(s.name));
   });
   readonly time = computed(() => !this.banded && isTimeAxis(this.labels()));
-  readonly empty = computed(() => !this.labels().length || !this.series().some((s) => s.values.some((v, i) => i < this.labels().length && finite(v))));
+  readonly empty = computed(() => this.labels().length === 0 || !this.series().some((s) => s.values.some((v, i) => i < this.labels().length && finite(v))));
 
   /** The values to show: hidden series fall to zero when they stack, so the rest close the gap. */
   protected readonly target = computed<Matrix>(() => {
@@ -224,34 +227,6 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const zero = this.stacked() || this.grow;
     return this.series().map((s, k) => Array.from({ length: n }, (_, i) => (zero && !vis[k]) || !finite(s.values[i]) ? 0 : s.values[i]));
   });
-
-  /** Lowest and highest value the axis must hold. */
-  private extent(values: Matrix, visible: readonly boolean[]): [number, number] {
-    const rows = values.filter((_, k) => visible[k]);
-    if (!rows.length) return [0, 1];
-    if (this.stacked()) {
-      const sums = rows[0].map((_, i) => rows.reduce((n, r) => n + Math.max(0, r[i]), 0));
-      return [0, bounds(sums)[1]];
-    }
-    return bounds(this.series().flatMap((s, k) => visible[k] ? s.values.slice(0, this.labels().length) : []));
-  }
-
-  /** Extra room after the plot for direct labels. */
-  protected endRoom(): number {
-    return 0;
-  }
-
-  /** Axis tick text. */
-  private tickText(v: number): string {
-    const custom = this.tickFormat();
-    if (custom) return custom(v);
-    if (this.format()) return this.fmt()(v);
-    const { min, max, ticks } = this.domain();
-    if (ticks.length > 1 && ticks[1] - ticks[0] < 0.01) {
-      return valueFormat({ maximumSignificantDigits: 10 }, this.locale)(v);
-    }
-    return axisFormat(Math.max(Math.abs(min), max), this.locale)(v);
-  }
 
   private readonly valueLength = computed(() => {
     const { w, h } = this.size();
@@ -263,7 +238,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const [lo, hi] = this.extent(this.target(), this.visible());
     if (this.mini()) {
       const low = this.grow || this.stacked() ? Math.min(0, lo) : lo;
-      return { min: low, max: hi === low ? low + 1 : hi, ticks: [] as number[] };
+      return { min: low, max: hi === low ? low + 1 : hi, ticks: Array<number>() };
     }
     return niceDomain(lo, hi, Math.max(2, Math.round(this.valueLength() / 52)));
   });
@@ -287,70 +262,17 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       lo,
       hi,
       /** First and last moment of the time axis as drawn now; unset until the data first shows. */
-      span: this.span.at(now)[0] as readonly [number, number] | undefined,
+      span: axisSpan(this.span.at(now).at(0)),
       alpha: this.alphas.at(now)[0] ?? [],
       reveal: this.reveal.at(now)[0]?.[0] ?? 0,
     };
   });
 
-  constructor() {
-    super();
-    effect(() => {
-      const to = this.target();
-      const { min, max } = this.domain();
-      const vis = this.visible();
-      const times = this.time() ? this.labels().map((l) => (l as Date).getTime()) : [];
-      if (!this.seen()) return;
-      untracked(() => this.retarget(to, min, max, vis, times));
-    });
-  }
-
-  /**
-   * Where a time-axis morph starts: each series at its drawn value where the old data has the
-   * same moment, and at its new value where it does not, so new points slide in with the axis.
-   */
-  private carryOver(to: Matrix, times: readonly number[], now: number): Matrix | undefined {
-    if (!times.length || !this.times.length) return undefined;
-    const drawn = this.values.at(now);
-    const at = new Map(this.times.map((t, i) => [t, i]));
-    return to.map((row, k) => row.map((v, i) => drawn[k]?.[at.get(times[i]) ?? -1] ?? v));
-  }
-
-  private retarget(to: Matrix, min: number, max: number, vis: readonly boolean[], times: readonly number[]): void {
-    const now = performance.now();
-    const ms = (base: number) => this.motion.ms(base);
-    const alpha = [vis.map((v) => (v ? 1 : 0))];
-    const span = times.length ? [[times[0], times.at(-1)!]] : [];
-    const morphSpan = this.times.length > 0 && span.length > 0;
-    const from = this.carryOver(to, times, now);
-    this.times = times;
-    if (!this.started) {
-      this.started = true;
-      this.bounds.set([[min, max]], now, 0);
-      this.span.set(span, now, 0);
-      this.alphas.set(alpha, now, 0);
-      if (this.grow) {
-        const n = Math.max(1, to[0]?.length ?? 1);
-        this.values.set(to, now, ms(RUBY_DURATION.morph * 1.2), { from: to.map((r) => r.map(() => 0)), stagger: ms(Math.min(28, 360 / n)) });
-        this.reveal.set([[1]], now, 0);
-      } else {
-        this.values.set(to, now, 0);
-        this.reveal.set([[1]], now, ms(RUBY_DURATION.morph * 1.4), { from: [[0]] });
-      }
-    } else {
-      this.values.set(to, now, ms(RUBY_DURATION.morph), { from });
-      this.bounds.set([[min, max]], now, ms(RUBY_DURATION.morph));
-      this.span.set(span, now, morphSpan ? ms(RUBY_DURATION.morph) : 0);
-      this.alphas.set(alpha, now, ms(RUBY_DURATION.enter));
-    }
-    this.play(Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end));
-  }
-
   /** @internal */
   readonly plot = computed<ChartRect>(() => {
     const { w, h } = this.size();
     const right = this.endRoom();
-    if (this.mini()) return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };
+    if (this.mini()) {return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };}
     const left = this.horizontal()
       ? Math.min(w * 0.4, this.labels().reduce<number>((max, l) => Math.max(max, textWidth(labelText(l, this.locale), 12)), 0)) + 12
       : Math.max(0, ...this.domain().ticks.map((t) => textWidth(this.tickText(t)))) + 10;
@@ -381,7 +303,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   /** The time axis as drawn now: the animated span, or the labels' own span before the first draw. */
   private readonly timeSpan = computed<readonly [number, number]>(() => {
     const labels = this.labels();
-    return this.frame().span ?? [(labels[0] as Date).getTime(), (labels.at(-1) as Date).getTime()];
+    return this.frame().span ?? [timestamp(labels[0]), timestamp(labels.at(-1))];
   });
 
   /** Pixel position of each category along the category axis (band centres or points). */
@@ -390,11 +312,11 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const n = labels.length;
     const p = this.plot();
     const [start, len] = this.horizontal() ? [p.y, p.h] : [p.x, p.w];
-    if (this.banded) return labels.map((_, i) => start + ((i + 0.5) * len) / n);
+    if (this.banded) {return labels.map((_, i) => start + ((i + 0.5) * len) / n);}
     if (this.time()) {
       const [t0, t1] = this.timeSpan();
       const toX = linearMap(t0, t1, start, start + len);
-      return labels.map((l) => toX((l as Date).getTime()));
+      return labels.map((l) => toX(timestamp(l)));
     }
     return labels.map((_, i) => (n > 1 ? start + (i / (n - 1)) * len : start + len / 2));
   });
@@ -410,13 +332,13 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   );
 
   readonly categoryTicks = computed<readonly ChartTick[]>(() => {
-    if (this.mini()) return [];
+    if (this.mini()) {return [];}
     const labels = this.labels();
     const p = this.plot();
     const { w } = this.size();
     const edge = (pos: number, text: string): ChartTick['anchor'] => {
       const half = textWidth(text) / 2;
-      return pos - half < 0 ? 'start' : pos + half > w ? 'end' : 'middle';
+      if (pos - half < 0) { return 'start'; } if (pos + half > w) { return 'end'; } return 'middle';
     };
     if (this.time()) {
       const [t0, t1] = this.timeSpan();
@@ -425,7 +347,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     }
     const texts = labels.map((l) => labelText(l, this.locale));
     const pos = this.positions();
-    if (this.horizontal()) return categoryTicks(labels.length, p.h, 0).map((i) => ({ pos: pos[i], label: texts[i], anchor: 'end' }));
+    if (this.horizontal()) {return categoryTicks(labels.length, p.h, 0).map((i) => ({ pos: pos[i], label: texts[i], anchor: 'end' }));}
     const widest = texts.reduce((max, t) => Math.max(max, textWidth(t)), 0);
     return categoryTicks(labels.length, p.w, widest).map((i) => ({ pos: pos[i], label: texts[i], anchor: edge(pos[i], texts[i]) }));
   });
@@ -440,7 +362,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     return values.map((row, k) => {
       const bottom: ChartPoint[] = pos.map((x, i) => [x, this.stacked() ? scale(run[i]) : base]);
       const top: ChartPoint[] = pos.map((x, i) => {
-        if (this.stacked()) run[i] += Math.max(0, row[i] ?? 0);
+        if (this.stacked()) {run[i] += Math.max(0, row[i] ?? 0);}
         return [x, finite(this.series()[k]?.values[i]) ? scale(this.stacked() ? run[i] : (row[i] ?? 0)) : NaN];
       });
       return { top, bottom, slot: this.slots()[k], alpha: alpha[k] ?? 1, name: this.series()[k]?.name ?? '' };
@@ -453,13 +375,13 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const p = this.plot();
     return this.positions().map((c, i) => {
       const ends = shown.map((l) => l.top[i]?.[1]).filter(finite);
-      return this.horizontal() ? [ends.length ? bounds(ends)[1] : p.x, c] : [c, ends.length ? bounds(ends)[0] : p.y];
+      return this.horizontal() ? [ends.length > 0 ? bounds(ends)[1] : p.x, c] : [c, ends.length > 0 ? bounds(ends)[0] : p.y];
     });
   });
 
   readonly cursor = computed<readonly ChartDot[]>(() => {
     const i = this.active();
-    if (i === null || this.hover !== 'x') return [];
+    if (i === null || this.hover !== 'x') {return [];}
     const vis = this.visible();
     return this.lines()
       .filter((l, k) => vis[k] && finite(l.top[i]?.[1]))
@@ -467,7 +389,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   });
 
   readonly legendItems = computed<readonly ChartLegendItem[]>(() => {
-    if (this.legend() === 'none' || this.mini() || this.series().length < 2) return [];
+    if (this.legend() === 'none' || this.mini() || this.series().length < 2) {return [];}
     const hidden = this.hidden();
     return this.series().map((s, k) => ({ name: s.name, slot: this.slots()[k], hidden: hidden.has(s.name) }));
   });
@@ -483,16 +405,97 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   readonly summary = computed(() => {
     const labels = this.labels();
     const fmt = this.fmt();
-    if (this.empty()) return this.t.chartEmptySummary(this.kind);
+    if (this.empty()) {return this.t.chartEmptySummary(this.kind);}
     const range = labels.length > 1 ? this.t.chartRange(labelText(labels[0], this.locale), labelText(labels.at(-1)!, this.locale)) : '';
     const parts = this.series().flatMap((s) => {
       const v = s.values.slice(0, labels.length).filter(finite);
-      if (!v.length) return [];
+      if (v.length === 0) {return [];}
       const [min, max] = bounds(v);
       return this.t.chartSeriesRange(s.name, fmt(min), fmt(max), fmt(v.at(-1)!));
     });
     return `${this.t.chartPoints(this.kind, labels.length)}${range}. ${parts.join(' ')}`;
   });
+
+  constructor() {
+    super();
+    effect(() => {
+      const to = this.target();
+      const { min, max } = this.domain();
+      const vis = this.visible();
+      const times = this.time() ? this.labels().map((l) => timestamp(l)) : [];
+      if (!this.seen()) {return;}
+      untracked(() => this.retarget(to, min, max, vis, times));
+    });
+  }
+
+  /** Lowest and highest value the axis must hold. */
+  private extent(values: Matrix, visible: readonly boolean[]): [number, number] {
+    const rows = values.filter((_, k) => visible[k]);
+    if (rows.length === 0) {return [0, 1];}
+    if (this.stacked()) {
+      const sums = rows[0].map((_, i) => rows.reduce((n, r) => n + Math.max(0, r[i]), 0));
+      return [0, bounds(sums)[1]];
+    }
+    return bounds(this.series().flatMap((s, k) => visible[k] ? s.values.slice(0, this.labels().length) : []));
+  }
+
+  /** Extra room after the plot for direct labels. */
+  protected endRoom(): number {
+    return 0;
+  }
+
+  /** Axis tick text. */
+  private tickText(v: number): string {
+    const custom = this.tickFormat();
+    if (custom) {return custom(v);}
+    if (this.format()) {return this.fmt()(v);}
+    const { min, max, ticks } = this.domain();
+    if (ticks.length > 1 && ticks[1] - ticks[0] < 0.01) {
+      return valueFormat({ maximumSignificantDigits: 10 }, this.locale)(v);
+    }
+    return axisFormat(Math.max(Math.abs(min), max), this.locale)(v);
+  }
+
+  /**
+   * Where a time-axis morph starts: each series at its drawn value where the old data has the
+   * same moment, and at its new value where it does not, so new points slide in with the axis.
+   */
+  private carryOver(to: Matrix, times: readonly number[], now: number): Matrix | undefined {
+    if (times.length === 0 || this.times.length === 0) {return undefined;}
+    const drawn = this.values.at(now);
+    const at = new Map(this.times.map((t, i) => [t, i]));
+    return to.map((row, k) => row.map((v, i) => drawn[k]?.[at.get(times[i]) ?? -1] ?? v));
+  }
+
+  private retarget(to: Matrix, min: number, max: number, vis: readonly boolean[], times: readonly number[]): void {
+    const now = performance.now();
+    const ms = (base: number) => this.motion.ms(base);
+    const alpha = [vis.map((v) => (v ? 1 : 0))];
+    const span = times.length > 0 ? [[times[0], times.at(-1)!]] : [];
+    const morphSpan = this.times.length > 0 && span.length > 0;
+    const from = this.carryOver(to, times, now);
+    this.times = times;
+    if (!this.started) {
+      this.started = true;
+      this.bounds.set([[min, max]], now, 0);
+      this.span.set(span, now, 0);
+      this.alphas.set(alpha, now, 0);
+      if (this.grow) {
+        const n = Math.max(1, to[0]?.length ?? 1);
+        this.values.set(to, now, ms(RUBY_DURATION.morph * 1.2), { from: to.map((r) => r.map(() => 0)), stagger: ms(Math.min(28, 360 / n)) });
+        this.reveal.set([[1]], now, 0);
+      } else {
+        this.values.set(to, now, 0);
+        this.reveal.set([[1]], now, ms(RUBY_DURATION.morph * 1.4), { from: [[0]] });
+      }
+    } else {
+      this.values.set(to, now, ms(RUBY_DURATION.morph), { from });
+      this.bounds.set([[min, max]], now, ms(RUBY_DURATION.morph));
+      this.span.set(span, now, morphSpan ? ms(RUBY_DURATION.morph) : 0);
+      this.alphas.set(alpha, now, ms(RUBY_DURATION.enter));
+    }
+    this.play(Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end));
+  }
 
   tip(i: number): ChartTip {
     const fmt = this.tipFormat() ?? this.fmt();
@@ -507,7 +510,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
 
   pick(x: number, y: number): number | null {
     const pos = this.positions();
-    if (!pos.length) return null;
+    if (pos.length === 0) {return null;}
     const at = this.horizontal() ? y : x;
     return pos.reduce((best, p, i) => (Math.abs(p - at) < Math.abs(pos[best] - at) ? i : best), 0);
   }

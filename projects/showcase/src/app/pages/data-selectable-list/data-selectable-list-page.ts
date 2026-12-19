@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyListbox, RubyListboxLook, RubyOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubyAvatar } from '@reazndev/ruby-ui/display';
-import { GUEST, OWNER, REVIEWER } from '../demo-people';
-import { SC_KIT } from '../../kit/kit';
-import { FILES } from '../data-shared/demo-data';
+import { RubyListbox, type RubyListboxLook, RubyOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { FILES } from '@showcase/pages/data-shared/demo-data';
+import { GUEST, OWNER, REVIEWER } from '@showcase/pages/demo-people';
 
-const VERSIONS: { name: string; label: string; look: RubyListboxLook; picked: string[] }[] = [
+const VERSIONS: Array<{ name: string; label: string; look: RubyListboxLook; picked: string[] }> = [
   { name: 'Tint rows', label: 'look="pill"', look: 'pill', picked: ['b', 'c', 'e'] },
 ];
 

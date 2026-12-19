@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyTagInput } from '@reazndev/ruby-ui/extras';
-import { TEAM } from '../demo-people';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { PICK_SIDE_OPTIONS, placementOf } from '@showcase/kit/placement';
+import { TEAM } from '@showcase/pages/demo-people';
 
 const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape', 'docs', 'release', 'bug', 'perf'];
 

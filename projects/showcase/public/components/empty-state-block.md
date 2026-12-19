@@ -121,7 +121,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyEmptyState, RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState, type RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -132,7 +132,7 @@ import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 export class Example {
   protected readonly inbox = rubyInbox;
   protected readonly plus = rubyPlus;
-  protected readonly variants: { variant: RubyEmptyStateVariant; title: string }[] = [
+  protected readonly variants: Array<{ variant: RubyEmptyStateVariant; title: string }> = [
     { variant: 'well', title: 'Well' },
     { variant: 'badge', title: 'Badge' },
     { variant: 'row', title: 'Row' },

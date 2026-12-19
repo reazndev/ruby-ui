@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyProgress, RubyProgressVariant } from '@reazndev/ruby-ui/display';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyProgress, type RubyProgressVariant } from '@reazndev/ruby-ui/display';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-disp-progress-page',

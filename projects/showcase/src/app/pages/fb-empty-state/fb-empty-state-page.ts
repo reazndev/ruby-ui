@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyEmptyState, RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState, type RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SC_KIT } from '../../kit/kit';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-fb-empty-state-page',
@@ -90,7 +90,7 @@ export class FbEmptyStatePage {
   protected readonly plus = rubyPlus;
   protected readonly variant = signal<RubyEmptyStateVariant>('well');
   protected readonly variantOptions = pickOptions<RubyEmptyStateVariant>(['well', 'badge', 'row']);
-  protected readonly variants: { variant: RubyEmptyStateVariant; title: string }[] = [
+  protected readonly variants: Array<{ variant: RubyEmptyStateVariant; title: string }> = [
     { variant: 'well', title: 'Well' },
     { variant: 'badge', title: 'Badge' },
     { variant: 'row', title: 'Row' },

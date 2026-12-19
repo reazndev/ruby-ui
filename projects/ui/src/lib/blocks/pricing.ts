@@ -1,28 +1,29 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
   computed,
+  type ElementRef,
   inject,
   input,
   model,
   output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyButton } from '../actions/button';
 import { RubySegmented } from '../choice/segmented';
 import { RubyToggle } from '../choice/toggle';
 import { RubyStagger } from '../effects/in-view';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RUBY_CONFIG } from '../foundations/config/tokens';
+import { edgeNotchShape } from '../foundations/shape/joins';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { edgeNotchShape } from '../foundations/shape/joins';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
-import { RubySlidingNumber } from '../effects/sliding-number';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { injectRubyLabels } from '../services/labels';
-import { RUBY_CONFIG } from '../foundations/config/config';
 
 export interface RubyPriceTier {
   readonly name: string;

@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
 import { RubyHoverZone, RubyIndicator, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-sliding-indicator-page',

@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, signal } from '@angular/core';
+
 import { RubyContentSwap } from './content-swap';
 import { onScreen } from './on-screen';
 import { loadEffectStyles } from './styles';
+import { RubyMotion } from '../foundations/motion/motion';
 
 /**
  * Cycles through `words` in place: the old word blurs out while the next one's letters rise one
@@ -37,9 +38,9 @@ export class RubyTextLoop {
   constructor() {
     loadEffectStyles();
     const motion = inject(RubyMotion);
-    const visible = onScreen(inject(ElementRef).nativeElement);
+    const visible = onScreen(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
     effect((onCleanup) => {
-      if (motion.instant() || !visible() || !Number.isFinite(this.interval()) || this.interval() <= 0) return;
+      if (motion.instant() || !visible() || !Number.isFinite(this.interval()) || this.interval() <= 0) {return;}
       const timer = setInterval(() => this.index.update((i) => (i + 1) % Math.max(1, this.words().length)), this.interval());
       onCleanup(() => clearInterval(timer));
     });

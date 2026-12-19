@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBarChart, RubyBarLayout, RubyBarOrientation, RubyChartSeries, RubyChartState } from '@reazndev/ruby-ui/charts';
+import { RubyBarChart, type RubyBarLayout, type RubyBarOrientation, type RubyChartSeries, type RubyChartState } from '@reazndev/ruby-ui/charts';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { WEEKDAYS } from '../chart-data/chart-data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { WEEKDAYS } from '@showcase/pages/chart-data/chart-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const SESSIONS = [312, 348, 371, 402, 356, 188, 142];
 const MODELS = ['Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5', 'Fable 5.2', 'Embed'];

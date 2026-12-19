@@ -1,9 +1,10 @@
 import { Location } from '@angular/common';
-import { Injectable, computed, inject, linkedSignal, resource } from '@angular/core';
+import { computed, inject, Injectable, linkedSignal, resource } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
+import { PAGES } from '@showcase/pages/registry';
 import { filter, map } from 'rxjs';
-import { PAGES } from '../pages/registry';
+
 import type { DocApiGroup } from './doc-api';
 import type { DocSource } from './doc-example';
 
@@ -33,6 +34,13 @@ interface ComponentDoc {
   examples: Record<string, DocSource>;
   api?: DocApiGroup[];
   guides?: string[];
+}
+
+function isDocIndex(value: unknown): value is Record<string, ComponentDoc> {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {return false;}
+  return Object.values(value).every((doc: unknown) =>
+    doc !== null && typeof doc === 'object' && 'examples' in doc && doc.examples !== null && typeof doc.examples === 'object',
+  );
 }
 
 const setup = [
@@ -72,7 +80,7 @@ export class DocContent {
   private readonly route = computed(() => this.current().split('/')[0]);
   readonly page = computed(() => PAGES.find((page) => page.path === this.route()));
 
-  readonly needsReference = computed(() => !!this.route() && !['changelog', 'installation'].includes(this.route()));
+  readonly needsReference = computed(() => this.route() !== '' && !['changelog', 'installation'].includes(this.route()));
   // Don't fetch on a landing page. Once requested, keep the static index alive across those
   // pages too: setting resource params back to undefined discards the parsed index, making
   // retained routes tear down their examples and API before the same JSON arrives again.
@@ -84,8 +92,10 @@ export class DocContent {
     params: this.indexRequested,
     loader: async ({ abortSignal }) => {
       const response = await fetch(new URL('component-docs.json', document.baseURI), { signal: abortSignal });
-      if (!response.ok) throw new Error('Unable to load component docs');
-      return response.json() as Promise<Record<string, ComponentDoc>>;
+      if (!response.ok) {throw new Error('Unable to load component docs');}
+      const index: unknown = await response.json();
+      if (!isDocIndex(index)) {throw new Error('Invalid component docs');}
+      return index;
     },
   });
   readonly doc = computed(() => this.needsReference() && this.reference.hasValue() ? this.reference.value()[this.route()] : undefined);
@@ -93,7 +103,7 @@ export class DocContent {
     params: () => this.doc()?.guides,
     loader: ({ params, abortSignal }) => Promise.all(params.map(async (file) => {
       const response = await fetch(new URL('guides/' + file, document.baseURI), { signal: abortSignal });
-      if (!response.ok) throw new Error('Unable to load component guide');
+      if (!response.ok) {throw new Error('Unable to load component guide');}
       return response.text();
     })),
   });
@@ -101,9 +111,9 @@ export class DocContent {
   readonly canCopy = computed(() => this.route() === 'installation' || !!this.doc());
   readonly forAI = computed(() => {
     const title = this.page()?.title ?? '';
-    if (this.route() === 'installation') return copyText(title, ['## Use a component\n```ts\n' + INSTALL_EXAMPLE + '\n```']);
+    if (this.route() === 'installation') {return copyText(title, ['## Use a component\n```ts\n' + INSTALL_EXAMPLE + '\n```']);}
     const page = this.doc();
-    if (!page || this.guides.isLoading()) return '';
+    if (!page || this.guides.isLoading()) {return '';}
     // The compiled example still works when a Markdown file is unavailable.
     return copyText(title, this.guides.hasValue() ? this.guides.value() : [], Object.values(page.examples)[0]);
   });

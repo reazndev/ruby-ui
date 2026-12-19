@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { expect, it, vi } from 'vitest';
-import { RubyMotion } from '../foundations/motion/motion';
+
 import { RubyInView } from './in-view';
+import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
 
 @Component({ imports: [RubyInView], template: '<section rubyInView></section>' })
 class EntryHost {}
@@ -19,7 +21,7 @@ it('cancels an offscreen entry before its page is discarded', () => {
       providers: [{ provide: RubyMotion, useValue: { instant: () => false, ms: (n: number) => n } }],
     });
     const fixture = TestBed.createComponent(EntryHost);
-    const host: HTMLElement = fixture.nativeElement;
+    const host: HTMLElement = fixtureHost(fixture);
     Object.defineProperty(host.querySelector('section'), 'animate', { value: () => animation });
     fixture.detectChanges();
     expect(animation.pause).toHaveBeenCalledOnce();

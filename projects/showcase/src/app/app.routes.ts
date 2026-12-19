@@ -1,4 +1,5 @@
-import { Route, Routes } from '@angular/router';
+import { type Route, type Routes } from '@angular/router';
+
 import { PAGES } from './pages/registry';
 
 export const routes: Routes = [

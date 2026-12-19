@@ -1,4 +1,4 @@
-import { Provider } from '@angular/core';
+import { type Provider } from '@angular/core';
 import { RubyHotkeys } from '@reazndev/ruby-ui/patterns';
 import { RubyAnnouncer } from '@reazndev/ruby-ui/services';
 

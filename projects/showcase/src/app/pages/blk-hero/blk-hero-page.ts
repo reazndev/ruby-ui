@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyBlockAlign, RubyHero } from '@reazndev/ruby-ui/blocks';
+import { type RubyBlockAlign, RubyHero } from '@reazndev/ruby-ui/blocks';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
-import { SC_KIT } from '../../kit/kit';
-import { ScHeroDemo } from '../blk-shared/blk-demos';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScHeroDemo } from '@showcase/pages/blk-shared/blk-demos';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-blk-hero-page',

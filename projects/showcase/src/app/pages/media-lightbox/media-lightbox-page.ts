@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyImage, RubyLightbox, RubyLightboxGroup } from '@reazndev/ruby-ui/media';
-import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
+import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/media-shared/media';
 
 @Component({
   selector: 'sc-media-lightbox-page',

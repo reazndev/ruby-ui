@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyIcon, rubyFileText, rubyGitBranch, rubyTable } from '@reazndev/ruby-ui/icons';
-import { RubyTabsImports, RubyTabsVariant } from '@reazndev/ruby-ui/navigation';
+import { rubyFileText, rubyGitBranch, RubyIcon, rubyTable } from '@reazndev/ruby-ui/icons';
+import { RubyTabsImports, type RubyTabsVariant } from '@reazndev/ruby-ui/navigation';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { NAV_DEMO } from '../nav-shared/nav-demo';
+import { SC_KIT } from '@showcase/kit/kit';
+import { NAV_DEMO } from '@showcase/pages/nav-shared/nav-demo';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-nav-tabs-page',

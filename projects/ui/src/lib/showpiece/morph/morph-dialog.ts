@@ -3,24 +3,27 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
-  ElementRef,
-  TemplateRef,
-  ViewEncapsulation,
+  type ElementRef,
   inject,
   input,
   model,
+  TemplateRef,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { BlockScrollStrategy } from 'ng-primitives/portal';
+
+import { injectMorphLayer, mixBox, placeBox, type RubyBox } from './morph';
+import { RubyIconButton } from '../../actions/button';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { dragVelocity, rubberBand, tween } from '../../foundations/motion/drag';
 import { easeOut } from '../../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
-import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { nonZeroOr } from '../../foundations/numeric';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
-import { RubyIconButton } from '../../actions/button';
+import { requireElement } from '../../foundations/targets';
 import { rubyX } from '../../icons/icons';
-import { RubyBox, injectMorphLayer, mixBox, placeBox } from './morph';
 import { injectRubyLabels } from '../../services/labels';
 
 /**
@@ -183,7 +186,7 @@ export class RubyMorphDialog {
       this.stopDrag?.();
       this.stopDrop?.();
       this.stopDrop = null;
-      if (this.drop) this.dropFade = this.scrimLeft(this.drop, this.shell()?.offsetHeight || 1);
+      if (this.drop !== 0) {this.dropFade = this.scrimLeft(this.drop, nonZeroOr(this.shell()?.offsetHeight, 1));}
       root.removeAttribute('data-settled');
       root.querySelector('.ruby-md-inner')?.scrollTo({ top: 0 });
     },
@@ -211,8 +214,8 @@ export class RubyMorphDialog {
     // Read the resting layout, not wherever the last frame left the parts.
     inner.style.height = '';
     inner.style.width = sheet ? `${vw}px` : '';
-    flying.forEach((el) => (el.style.transform = ''));
-    const r = parseFloat(getComputedStyle(shell).getPropertyValue('--r-card')) || 20;
+    flying.forEach((el) => (el.style.setProperty('transform', '')));
+    const r = nonZeroOr(parseFloat(getComputedStyle(shell).getPropertyValue('--r-card')), 20);
     const width = inner.offsetWidth;
     const height = sheet ? vh - SHEET_TOP : Math.min(inner.offsetHeight, vh - MARGIN * 2);
     inner.style.height = `${height}px`;
@@ -225,9 +228,9 @@ export class RubyMorphDialog {
     };
     const radii = (el: Element): RubyBox['radii'] => {
       const cs = getComputedStyle(el);
-      return [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(
-        (v) => parseFloat(v) || 0,
-      ) as unknown as RubyBox['radii'];
+      const radius = (value: string) => nonZeroOr(parseFloat(value), 0);
+      return [radius(cs.borderTopLeftRadius), radius(cs.borderTopRightRadius),
+        radius(cs.borderBottomRightRadius), radius(cs.borderBottomLeftRadius)];
     };
     const cover = card.querySelector('.ruby-md-cover')!;
     this.flights = [
@@ -254,24 +257,25 @@ export class RubyMorphDialog {
    */
   protected drag(event: PointerEvent): void {
     const root = this.root;
-    const shell = event.currentTarget as HTMLElement;
-    const onCover = (event.target as Element).closest('.ruby-md-cover');
-    if (event.button !== 0 || !event.isPrimary || this.stopDrag || !onCover || !root?.matches('[data-sheet][data-settled]')) return;
+    const shell = requireElement(event.currentTarget, HTMLElement);
+    const onCover = requireElement(event.target, Element).closest('.ruby-md-cover');
+    if (event.button !== 0 || !event.isPrimary || this.stopDrag || !onCover || (root?.matches('[data-sheet][data-settled]') !== true)) {return;}
     const id = event.pointerId;
     const y0 = event.clientY;
     const height = shell.offsetHeight;
-    let samples: [number, number][] = [[event.timeStamp, y0]];
+    let samples: Array<[number, number]> = [[event.timeStamp, y0]];
     this.stopDrop?.();
     this.stopDrop = null;
     shell.setPointerCapture(id);
     const move = (e: PointerEvent) => {
-      if (e.pointerId !== id) return;
+      if (e.pointerId !== id) {return;}
       const dy = e.clientY - y0;
       this.setDrop(dy > 0 ? dy : rubberBand(dy, SHEET_TOP));
-      samples = [...samples, [e.timeStamp, e.clientY] as [number, number]].filter(([t]) => e.timeStamp - t < 90);
+      samples.push([e.timeStamp, e.clientY]);
+      samples = samples.filter(([t]) => e.timeStamp - t < 90);
     };
     const up = (e: PointerEvent) => {
-      if (e.pointerId !== id) return;
+      if (e.pointerId !== id) {return;}
       end();
       if (e.type === 'pointerup' && this.drop > 0 && (this.drop > height * DISMISS_AT || dragVelocity(samples) > FLICK)) {
         this.dropFade = this.scrimLeft(this.drop, height);
@@ -279,7 +283,7 @@ export class RubyMorphDialog {
         return;
       }
       const from = this.drop;
-      if (!from) return;
+      if (from === 0) {return;}
       this.stopDrop = tween(this.motion.ms(RUBY_DURATION.enter), easeOut, (p) => this.setDrop(from * (1 - p)), () => (this.stopDrop = null));
     };
     const end = () => {
@@ -298,14 +302,14 @@ export class RubyMorphDialog {
 
   /** The scrim fades as the sheet goes down, reaching 0 a sheet's height away. */
   private scrimLeft(drop: number, height: number): number {
-    return 1 - Math.min(1, Math.max(0, drop) / (height || 1));
+    return 1 - Math.min(1, Math.max(0, drop) / (nonZeroOr(height, 1)));
   }
 
   private setDrop(px: number): void {
     this.drop = px;
     const shell = this.shell();
-    if (!shell) return;
-    shell.style.translate = px ? `0 ${px}px` : '';
+    if (!shell) {return;}
+    shell.style.translate = px !== 0 ? `0 ${px}px` : '';
     this.root!.style.setProperty('--md-scrim', `${this.scrimLeft(px, shell.offsetHeight)}`);
   }
 
@@ -317,14 +321,14 @@ export class RubyMorphDialog {
     const shown = Math.min(1, Math.max(0, p));
     this.root?.style.setProperty('--md-scrim', `${shown * this.dropFade}`);
     // A sheet let go mid-drag folds back from where it was: the drag shrinks to nothing on the way.
-    if (this.drop) this.shell()!.style.translate = `0 ${this.drop * shown}px`;
+    if (this.drop !== 0) {this.shell()!.style.translate = `0 ${this.drop * shown}px`;}
     this.flights.forEach((f) => {
       // Each part travels from its place on the card to its place in the dialog. It hangs from the
       // shell's top-left corner, so it is written relative to where the shell is this frame.
       const want = mixBox({ ...f.from, x: from.x + f.from.x, y: from.y + f.from.y }, { ...f.to, x: to.x + f.to.x, y: to.y + f.to.y }, p);
       if (f.scale) {
         const k = want.height / f.to.height;
-        f.el.style.transform = `translate(${want.x - box.x - f.to.x}px, ${want.y - box.y - f.to.y}px) scale(${k})`;
+        f.el.style.setProperty('transform', `translate(${want.x - box.x - f.to.x}px, ${want.y - box.y - f.to.y}px) scale(${k})`);
         return;
       }
       placeBox(f.el, { ...want, x: want.x - box.x, y: want.y - box.y });

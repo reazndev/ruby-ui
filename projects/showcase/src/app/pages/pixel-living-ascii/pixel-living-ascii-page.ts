@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
-import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
+import { DEMO, pickOptions, PIXEL_IMPORTS } from '@showcase/pages/pixel-shared/pixel-shared';
 
-type Wind = 'auto' | '0' | '45' | '90' | '135' | '180';
+const WINDS = ['0', '45', '90', '135', '180', 'auto'] as const;
+type Wind = (typeof WINDS)[number];
 const WIND_LABELS: Record<Wind, string> = {
   auto: 'Wind follows the texture',
   '0': 'Wind blows right',
@@ -11,7 +12,7 @@ const WIND_LABELS: Record<Wind, string> = {
   '135': 'Wind blows up and left',
   '180': 'Wind blows left',
 };
-const WINDS = Object.keys(WIND_LABELS) as Wind[];
+
 
 @Component({
   selector: 'sc-pixel-living-ascii-page',
@@ -150,7 +151,7 @@ const WINDS = Object.keys(WIND_LABELS) as Wind[];
 export class PixelLivingAsciiPage {
   protected readonly demo = DEMO;
   protected readonly windLabels = WIND_LABELS;
-  protected readonly winds: Wind[] = ['0', '90', '180'];
+  protected readonly winds: Wind[] = WINDS.filter((wind) => wind === '0' || wind === '90' || wind === '180');
   protected readonly swayAmounts = [0.3, 1, 2];
   protected readonly windOptions = pickOptions(WINDS, (w) => WIND_LABELS[w]);
   protected readonly swayOptions = pickOptions(['0', '0.5', '1', '1.5', '2']);

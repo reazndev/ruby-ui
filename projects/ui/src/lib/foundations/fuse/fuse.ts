@@ -1,25 +1,28 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RUBY_DURATION, RubyMotion, RubySpring } from '../motion/motion';
+
+import { crossOverlaps, type Footprint, initializePrints, runs, sameSlots, type Slot, type Span, updatePrints } from './footprints';
+import { RUBY_DURATION, RubyMotion } from '../motion/motion';
+import { nonZeroOr } from '../numeric';
 import { RubyShapeAnimator } from '../shape/animator';
 import { layoutSize } from '../shape/box';
 import { groupShape } from '../shape/joins';
-import { ShapeBox, ShapeKind } from '../shape/kinds';
-import { RubyPaint } from '../shape/layer';
+import { type ShapeBox, type ShapeKind } from '../shape/kinds';
+import { type RubyPaint } from '../shape/layer';
 import { RubyShape } from '../shape/shape';
 
 /** Paint presets for a fused surface: any +1 layer paint, `well` (−1), `tint` (`--selected-fill`), or `none` for CSS. */
@@ -33,29 +36,8 @@ export type RubyFuseOrientation = 'auto' | 'horizontal' | 'vertical';
 
 type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
 
-/** A span thinner than this draws nothing: shrinking ends, and growing starts, as nothing. */
-const MIN_SIZE = 0.5;
-
 /** Transient interaction attributes ignored by the selector observer unless the selector mentions them. */
 const TRANSIENT_ATTRS = new Set(['data-hover', 'data-hot', 'data-press', 'data-focus-visible', 'tabindex', 'style']);
-
-interface Slot {
-  readonly el: HTMLElement;
-  readonly start: number;
-  readonly end: number;
-  readonly cross: number;
-  readonly crossSize: number;
-  readonly radius: number;
-  readonly on: boolean;
-}
-
-interface Span {
-  start: number;
-  end: number;
-  cross: number;
-  crossSize: number;
-  radius: number;
-}
 
 interface Seam {
   readonly pos: number;
@@ -64,134 +46,15 @@ interface Seam {
   readonly vertical: boolean;
 }
 
-/**
- * One item's animated footprint: two half-spans (`a` and `b`) plus a cross-axis inset.
- *
- * Keeping two halves lets a middle item leaving a run split symmetrically at its centre — each half
- * folding back into its surviving neighbour — while every other transition keeps both halves
- * touching so `runs()` merges them into one box.
- */
-class Footprint {
-  readonly aStart: RubySpring;
-  readonly aEnd: RubySpring;
-  readonly bStart: RubySpring;
-  readonly bEnd: RubySpring;
-  readonly crossInset: RubySpring;
-  wasOn: boolean;
-  leaving = false;
-
-  constructor(
-    public slot: Slot,
-    a0: number,
-    a1: number,
-    b0: number,
-    b1: number,
-    inset: number,
-    wasOn: boolean,
-  ) {
-    this.aStart = new RubySpring(a0);
-    this.aEnd = new RubySpring(a1);
-    this.bStart = new RubySpring(b0);
-    this.bEnd = new RubySpring(b1);
-    this.crossInset = new RubySpring(inset);
-    this.wasOn = wasOn;
-  }
-
-  static folded(slot: Slot, f: Fold): Footprint {
-    return new Footprint(slot, f.a, f.a, f.b, f.b, f.inset, false);
-  }
-
-  fold(f: Fold, duration: number, now: number): void {
-    this.to(f.a, f.a, f.b, f.b, f.inset, duration, now);
-  }
-
-  to(a0: number, a1: number, b0: number, b1: number, inset: number, duration: number, now: number): void {
-    this.aStart.to(a0, duration, now);
-    this.aEnd.to(a1, duration, now);
-    this.bStart.to(b0, duration, now);
-    this.bEnd.to(b1, duration, now);
-    this.crossInset.to(inset, duration, now);
-  }
-
-  settled(now: number): boolean {
-    return (
-      this.aStart.settled(now) &&
-      this.aEnd.settled(now) &&
-      this.bStart.settled(now) &&
-      this.bEnd.settled(now) &&
-      this.crossInset.settled(now)
-    );
-  }
-
-  isInvisible(now: number): boolean {
-    const cross = this.slot.crossSize - 2 * clamp(this.crossInset.at(now), 0, this.slot.crossSize / 2);
-    if (cross <= MIN_SIZE) return true;
-    return this.aEnd.at(now) - this.aStart.at(now) <= MIN_SIZE && this.bEnd.at(now) - this.bStart.at(now) <= MIN_SIZE;
-  }
-
-  spans(now: number, out: Span[]): void {
-    const { cross, crossSize, radius } = this.slot;
-    const inset = clamp(this.crossInset.at(now), 0, crossSize / 2);
-    const size = crossSize - 2 * inset;
-    if (size <= MIN_SIZE) return;
-    const c = cross + inset;
-    const a0 = this.aStart.at(now);
-    const a1 = this.aEnd.at(now);
-    if (a1 - a0 > MIN_SIZE) out.push({ start: a0, end: a1, cross: c, crossSize: size, radius });
-    const b0 = this.bStart.at(now);
-    const b1 = this.bEnd.at(now);
-    if (b1 - b0 > MIN_SIZE) out.push({ start: b0, end: b1, cross: c, crossSize: size, radius });
-  }
-}
-
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-
-/** Where an item's two halves fold to (leaving) or grow out of (arriving), and its cross-axis inset. */
-interface Fold {
-  readonly a: number;
-  readonly b: number;
-  readonly inset: number;
-}
-
-/**
- * The fold point of item `k` in the run `i..j` that is turning on or off. `left` and `right` are
- * the edges of the neighbours that stay on (null when there is none). A run between two neighbours
- * splits at its centre, each side folding into its own neighbour; a run with one neighbour folds into
- * it; a lone run folds into its own centre, thinning on the cross axis too, or with `origin` `start`
- * into its leading edge at full thickness.
- */
-function foldPoint(
-  k: number,
-  i: number,
-  j: number,
-  left: number | null,
-  right: number | null,
-  run: Span,
-  edgeInset: number,
-  origin: RubyFuseOrigin,
-): Fold {
-  const mid = (i + j) / 2;
-  if (left !== null && right !== null) {
-    if (k === mid) return { a: left, b: right, inset: edgeInset };
-    const edge = k < mid ? left : right;
-    return { a: edge, b: edge, inset: edgeInset };
-  }
-  const edge = left ?? right;
-  if (edge !== null) return { a: edge, b: edge, inset: edgeInset };
-  if (origin === 'start') return { a: run.start, b: run.start, inset: edgeInset };
-  const centre = (run.start + run.end) / 2;
-  return { a: centre, b: centre, inset: run.crossSize / 2 };
-}
-
 const unwrap = (t: ElementInput): HTMLElement | null => (t instanceof ElementRef ? t.nativeElement : (t ?? null));
 
 const resolvePx = (value: string | undefined, size: number): number =>
-  !value ? 0 : value.endsWith('%') ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
+  { if ((value === undefined || value === '')) { return 0; } if (value.endsWith('%')) { return (parseFloat(value) / 100) * size; } return nonZeroOr(parseFloat(value), 0); };
 
 /** An element's own `scale` per axis: the push-in of motion rule 6, or 1 at rest. */
 function ownScale(cs: CSSStyleDeclaration): [number, number] {
-  if (!cs.scale || cs.scale === 'none') return [1, 1];
-  const [sx, sy = sx] = cs.scale.split(' ').map((v) => parseFloat(v) || 1);
+  if (cs.scale === '' || cs.scale === 'none') {return [1, 1];}
+  const [sx, sy = sx] = cs.scale.split(' ').map((v) => nonZeroOr(parseFloat(v), 1));
   return [sx, sy];
 }
 
@@ -199,86 +62,17 @@ function ownScale(cs: CSSStyleDeclaration): [number, number] {
 function ownOffset(cs: CSSStyleDeclaration, w: number, h: number): [number, number] {
   let x = 0;
   let y = 0;
-  if (cs.transform && cs.transform !== 'none') {
+  if (Boolean(cs.transform) && cs.transform !== 'none') {
     const m = new DOMMatrixReadOnly(cs.transform);
     x += m.m41;
     y += m.m42;
   }
-  if (cs.translate && cs.translate !== 'none') {
+  if (Boolean(cs.translate) && cs.translate !== 'none') {
     const parts = cs.translate.split(' ');
     x += resolvePx(parts[0], w);
     y += resolvePx(parts[1], h);
   }
   return [x, y];
-}
-
-const crossOverlaps = (a: Pick<Slot, 'cross' | 'crossSize'>, b: Pick<Slot, 'cross' | 'crossSize'>) =>
-  Math.min(a.cross + a.crossSize, b.cross + b.crossSize) > Math.max(a.cross, b.cross);
-
-/** Whether two slots sit in the same place (more than a pixel of overlap on both axes). */
-const covers = (a: Slot, b: Slot) => b.start < a.end - 1 && b.end > a.start + 1 && crossOverlaps(a, b);
-
-const sameCross = (a: Span, b: Span) =>
-  Math.abs(a.cross - b.cross) < MIN_SIZE && Math.abs(a.crossSize - b.crossSize) < MIN_SIZE;
-
-/**
- * Touching or overlapping spans with the same cross bounds merge into one box before `groupShape`
- * sees them. Given separately, a short growing span would share its edge with the join and its far
- * corners would pinch down to half its sliver width instead of keeping full pill corners.
- */
-function runs(spans: Span[], vertical: boolean): ShapeBox[] {
-  return spans
-    .sort((a, b) => a.start - b.start || a.end - b.end)
-    .reduce<Span[]>((acc, s) => {
-      const last = acc[acc.length - 1];
-      if (last && sameCross(last, s) && s.start <= last.end + MIN_SIZE) {
-        last.end = Math.max(last.end, s.end);
-        last.radius = Math.max(last.radius, s.radius);
-      } else {
-        acc.push({ ...s });
-      }
-      return acc;
-    }, [])
-    .map(({ start, end, cross, crossSize, radius }) => {
-      const len = end - start;
-      const r = Math.max(0, Math.min(radius, len / 2, crossSize / 2));
-      return vertical
-        ? { x: cross, y: start, width: crossSize, height: len, radius: r }
-        : { x: start, y: cross, width: len, height: crossSize, radius: r };
-    });
-}
-
-/** Index ranges [i, j] of consecutive joinable items that all match `changed`. */
-function changedRuns(slots: readonly Slot[], joinable: readonly boolean[], changed: (k: number) => boolean): [number, number][] {
-  const runs: [number, number][] = [];
-  for (let i = 0; i < slots.length; i++) {
-    if (!changed(i)) continue;
-    let j = i;
-    while (j + 1 < slots.length && joinable[j] && changed(j + 1)) j++;
-    runs.push([i, j]);
-    i = j;
-  }
-  return runs;
-}
-
-function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) {
-    const p = a[i];
-    const q = b[i];
-    if (
-      p.el !== q.el ||
-      p.on !== q.on ||
-      Math.abs(p.start - q.start) > 0.01 ||
-      Math.abs(p.end - q.end) > 0.01 ||
-      Math.abs(p.cross - q.cross) > 0.01 ||
-      Math.abs(p.crossSize - q.crossSize) > 0.01 ||
-      Math.abs(p.radius - q.radius) > 0.01
-    ) {
-      return false;
-    }
-  }
-  return true;
 }
 
 /**
@@ -394,14 +188,14 @@ export class RubyFuse {
 
   protected readonly layer = computed(() => {
     const p = this.paint();
-    return p === 'tint' || p === 'none' ? null : p === 'well' ? -1 : 1;
+    if (p === 'tint' || p === 'none') { return null; } if (p === 'well') { return -1; } return 1;
   });
   protected readonly paintAttr = computed(() => {
     const p = this.paint();
     return p === 'tint' || p === 'none' || p === 'well' ? null : p;
   });
 
-  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly surface = viewChild.required('surface', { read: RubyShape });
   private readonly animator = inject(RubyShapeAnimator);
   private readonly motion = inject(RubyMotion);
@@ -419,8 +213,6 @@ export class RubyFuse {
   private lastMaxGap = Infinity;
   protected readonly seams = signal<readonly Seam[]>([]);
 
-  protected readonly kind: ShapeKind = (ctx) => (this.boxes.length ? groupShape({ ...ctx, targets: this.boxes }) : null);
-
   constructor() {
     let resize: ResizeObserver | null = null;
     let mutations: MutationObserver | null = null;
@@ -428,15 +220,15 @@ export class RubyFuse {
     let mounted = false;
 
     const syncObservers = (els: readonly HTMLElement[]) => {
-      if (!resize) return;
+      if (!resize) {return;}
       const keep = new Set<HTMLElement>([this.host, ...els]);
       observed.forEach((el) => {
-        if (keep.has(el)) return;
+        if (keep.has(el)) {return;}
         resize!.unobserve(el);
         observed.delete(el);
       });
       keep.forEach((el) => {
-        if (observed.has(el)) return;
+        if (observed.has(el)) {return;}
         resize!.observe(el);
         observed.add(el);
       });
@@ -448,7 +240,7 @@ export class RubyFuse {
       const parent = this.host.parentElement;
       const itemsInput = this.items();
       const onInput = this.on();
-      if (!mounted || !parent || (typeof itemsInput !== 'string' && typeof onInput !== 'string')) return;
+      if (!mounted || !parent || (typeof itemsInput !== 'string' && typeof onInput !== 'string')) {return;}
       const watchAttrs = typeof onInput === 'string';
       const watchChildren = typeof itemsInput === 'string';
       const selectorText = `${typeof itemsInput === 'string' ? itemsInput : ''} ${typeof onInput === 'string' ? onInput : ''}`;
@@ -456,16 +248,16 @@ export class RubyFuse {
         const relevant = records.some((r) => {
           // Shape surfaces inside the items rewrite their paths on every redraw; that never
           // changes which items exist or are on.
-          if (this.host.contains(r.target) || r.target instanceof SVGElement) return false;
-          if (r.type === 'childList') return watchChildren;
+          if (this.host.contains(r.target) || r.target instanceof SVGElement) {return false;}
+          if (r.type === 'childList') {return watchChildren;}
           if (r.type === 'attributes') {
-            if (!watchAttrs) return false;
+            if (!watchAttrs) {return false;}
             const attr = r.attributeName;
-            return !attr || !TRANSIENT_ATTRS.has(attr) || selectorText.includes(attr);
+            return (attr === null || attr === '') || !TRANSIENT_ATTRS.has(attr) || selectorText.includes(attr);
           }
           return false;
         });
-        if (relevant) this.update(syncObservers);
+        if (relevant) {this.update(syncObservers);}
       });
       mutations.observe(parent, { subtree: true, childList: watchChildren, attributes: watchAttrs });
     };
@@ -484,7 +276,7 @@ export class RubyFuse {
       this.maxGap();
       this.seam();
       untracked(() => {
-        if (!mounted) return;
+        if (!mounted) {return;}
         syncMutations();
         this.update(syncObservers);
       });
@@ -497,6 +289,8 @@ export class RubyFuse {
     });
   }
 
+  protected readonly kind: ShapeKind = (ctx) => (this.boxes.length > 0 ? groupShape({ ...ctx, targets: this.boxes }) : null);
+
   /** Re-measures items and updates the fused surface immediately. */
   redraw(): void {
     this.update();
@@ -506,7 +300,7 @@ export class RubyFuse {
     const raw = this.items();
     if (typeof raw === 'string') {
       const parent = this.host.parentElement;
-      if (!parent || !raw.trim()) return [];
+      if (!parent || raw.trim() === '') {return [];}
       return [...parent.querySelectorAll<HTMLElement>(raw)].filter((el) => !this.host.contains(el));
     }
     return raw.map(unwrap).filter((el): el is HTMLElement => !!el && el.isConnected);
@@ -518,7 +312,7 @@ export class RubyFuse {
     for (const [el, print] of this.prints) {
       print.spans(now, spans);
       if (print.settled(now)) {
-        if (print.leaving) this.prints.delete(el);
+        if (print.leaving) {this.prints.delete(el);}
       } else {
         active = true;
       }
@@ -527,21 +321,18 @@ export class RubyFuse {
     return active;
   }
 
-  private update(onElements?: (els: readonly HTMLElement[]) => void): void {
-    const els = this.resolveElements();
-    onElements?.(els);
-
+  private measureSlots(els: readonly HTMLElement[]) {
     const hostCs = getComputedStyle(this.host);
     const [W, H] = layoutSize(this.host, hostCs);
-    if (!W || !H) return;
+    if (W === 0 || H === 0) {return;}
 
     const frame = this.host.getBoundingClientRect();
-    const k = frame.width / W || 1;
+    const k = nonZeroOr(frame.width / W, 1);
     const [hx, hy] = ownOffset(hostCs, W, H);
     const frameLeft = frame.left - hx * k;
     const frameTop = frame.top - hy * k;
     const rawRadius = hostCs.getPropertyValue('--fuse-radius').trim();
-    const edgeInset = Math.max(0, parseFloat(hostCs.getPropertyValue('--fuse-inset')) || 0);
+    const edgeInset = Math.max(0, nonZeroOr(parseFloat(hostCs.getPropertyValue('--fuse-inset')), 0));
     const maxGap = this.maxGap();
     const origin = this.origin();
     const showSeam = this.seam();
@@ -556,7 +347,7 @@ export class RubyFuse {
       const [ex, ey] = ownOffset(cs, w, h);
       const x = (r.left + r.width / 2 - frameLeft) / k - w / 2 - this.host.clientLeft - ex;
       const y = (r.top + r.height / 2 - frameTop) / k - h / 2 - this.host.clientTop - ey;
-      const radius = rawRadius
+      const radius = (rawRadius !== '')
         ? resolvePx(rawRadius, Math.min(w, h))
         : resolvePx(cs.borderTopLeftRadius.split(' ')[0], Math.min(w, h));
       return { el, x, y, w, h, radius };
@@ -566,10 +357,40 @@ export class RubyFuse {
     const onInput = this.on();
     const slots: Slot[] = rawBoxes.map((b, i) => {
       const [start, size, cross, crossSize] = vertical ? [b.y, b.h, b.x, b.w] : [b.x, b.w, b.y, b.h];
-      const on = onInput === null ? true : typeof onInput === 'string' ? b.el.matches(onInput) : Boolean(onInput[i]);
+      let on = true;
+      if (typeof onInput === 'string') {on = b.el.matches(onInput);}
+      else if (onInput !== null) {on = Boolean(onInput[i]);}
       return { el: b.el, start, end: start + size, cross, crossSize, radius: b.radius, on };
     });
 
+    return { slots, vertical, edgeInset, showSeam, maxGap, origin };
+  }
+
+  private updateSeams(slots: readonly Slot[], joinable: readonly boolean[], vertical: boolean, showSeam: boolean): void {
+    const n = slots.length;
+    if (showSeam) {
+      const nextSeams: Seam[] = [];
+      for (let i = 0; i < n - 1; i++) {
+        if (!joinable[i] || !slots[i].on || !slots[i + 1].on) {continue;}
+        const a = slots[i];
+        const b = slots[i + 1];
+        const cross = Math.max(a.cross, b.cross);
+        const crossSize = Math.max(0, Math.min(a.cross + a.crossSize, b.cross + b.crossSize) - cross);
+        nextSeams.push({ pos: (a.end + b.start) / 2, cross, crossSize, vertical });
+      }
+      this.seams.set(nextSeams);
+    } else if (this.seams().length > 0) {
+      this.seams.set([]);
+    }
+  }
+
+  private update(onElements?: (els: readonly HTMLElement[]) => void): void {
+    const els = this.resolveElements();
+    onElements?.(els);
+
+    const measured = this.measureSlots(els);
+    if (!measured) {return;}
+    const { slots, vertical, edgeInset, showSeam, maxGap, origin } = measured;
     if (
       this.initialized &&
       vertical === this.lastVertical &&
@@ -597,131 +418,25 @@ export class RubyFuse {
       return gap >= -1 && gap <= maxGap && crossOverlaps(a, b);
     });
 
-    if (showSeam) {
-      const nextSeams: Seam[] = [];
-      for (let i = 0; i < n - 1; i++) {
-        if (!joinable[i] || !slots[i].on || !slots[i + 1].on) continue;
-        const a = slots[i];
-        const b = slots[i + 1];
-        const cross = Math.max(a.cross, b.cross);
-        const crossSize = Math.max(0, Math.min(a.cross + a.crossSize, b.cross + b.crossSize) - cross);
-        nextSeams.push({ pos: (a.end + b.start) / 2, cross, crossSize, vertical });
-      }
-      this.seams.set(nextSeams);
-    } else if (this.seams().length) {
-      this.seams.set([]);
-    }
-
+    this.updateSeams(slots, joinable, vertical, showSeam);
     const tStart = slots.map((s, i) => (i > 0 && joinable[i - 1] && slots[i - 1].on ? (slots[i - 1].end + s.start) / 2 : s.start));
     const tEnd = slots.map((s, i) => (i < n - 1 && joinable[i] && slots[i + 1].on ? (s.end + slots[i + 1].start) / 2 : s.end));
     const now = performance.now();
+    const targets = { slots, tStart, tEnd, edgeInset, origin };
 
     if (!this.initialized) {
       this.initialized = true;
-      for (let i = 0; i < n; i++) {
-        const s = slots[i];
-        const mid = (tStart[i] + tEnd[i]) / 2;
-        this.prints.set(
-          s.el,
-          s.on ? new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true) : Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)),
-        );
-      }
+      initializePrints(this.prints, targets);
       this.step(now);
       this.surface().redraw();
       return;
     }
 
-    // A re-rendered list (new elements in the old places) takes over the footprints drawn there, so
-    // it carries on from what is on screen instead of blooming again from nothing.
-    const present = new Set(els);
-    const orphans = [...this.prints].filter(([el, p]) => !present.has(el) && !p.leaving);
-    for (const s of slots) {
-      if (this.prints.has(s.el)) continue;
-      const at = orphans.findIndex(([, p]) => covers(p.slot, s));
-      if (at < 0) continue;
-      const [[old, print]] = orphans.splice(at, 1);
-      this.prints.delete(old);
-      this.prints.set(s.el, print);
-    }
+    updatePrints(this.prints, {
+      ...targets, joinable, maxGap, now, lastIndex, ms: this.motion.ms(this.duration()),
+    });
 
-    const ms = this.motion.ms(this.duration());
-    const wasOn = slots.map((s) => this.prints.get(s.el)?.wasOn ?? false);
-
-    // 1. Runs turning on grow out of the neighbours already on (from where they are drawn now).
-    for (const [i, j] of changedRuns(slots, joinable, (k) => slots[k].on && !wasOn[k])) {
-      const left = i > 0 && joinable[i - 1] && slots[i - 1].on && wasOn[i - 1] ? (this.prints.get(slots[i - 1].el)?.bEnd.at(now) ?? slots[i - 1].end) : null;
-      const right = j < n - 1 && joinable[j] && slots[j + 1].on && wasOn[j + 1] ? (this.prints.get(slots[j + 1].el)?.aStart.at(now) ?? slots[j + 1].start) : null;
-      const run = { ...slots[i], end: slots[j].end };
-      for (let k = i; k <= j; k++) {
-        const s = slots[k];
-        const from = foldPoint(k, i, j, left, right, run, edgeInset, origin);
-        let print = this.prints.get(s.el);
-        if (!print) this.prints.set(s.el, (print = Footprint.folded(s, from)));
-        else if (print.isInvisible(now)) print.fold(from, 0, now);
-        const tMid = (tStart[k] + tEnd[k]) / 2;
-        print.slot = s;
-        print.wasOn = true;
-        print.leaving = false;
-        print.to(tStart[k], tMid, tMid, tEnd[k], 0, ms, now);
-      }
-    }
-
-    // 2. Runs turning off fold back into the neighbours that stay on.
-    for (const [i, j] of changedRuns(slots, joinable, (k) => !slots[k].on && wasOn[k])) {
-      const left = i > 0 && joinable[i - 1] && slots[i - 1].on ? slots[i - 1].end : null;
-      const right = j < n - 1 && joinable[j] && slots[j + 1].on ? slots[j + 1].start : null;
-      const run = { ...slots[i], end: slots[j].end };
-      for (let k = i; k <= j; k++) {
-        const print = this.prints.get(slots[k].el);
-        if (!print) continue;
-        print.slot = slots[k];
-        print.wasOn = false;
-        print.leaving = false;
-        print.fold(foldPoint(k, i, j, left, right, run, edgeInset, origin), ms, now);
-      }
-    }
-
-    // 3. Items staying ON or staying OFF.
-    for (let i = 0; i < n; i++) {
-      const s = slots[i];
-      if (s.on && wasOn[i]) {
-        const print = this.prints.get(s.el)!;
-        const tMid = (tStart[i] + tEnd[i]) / 2;
-        const neighbourChanged =
-          (i > 0 && joinable[i - 1] && slots[i - 1].on !== wasOn[i - 1]) ||
-          (i < n - 1 && joinable[i] && slots[i + 1].on !== wasOn[i + 1]);
-        // State changes and reorders (a sorted table) spring; pure layout resizes follow immediately.
-        const moved = lastIndex.has(s.el) && lastIndex.get(s.el) !== i;
-        const dur = neighbourChanged || moved || !print.settled(now) ? ms : 0;
-        print.slot = s;
-        print.leaving = false;
-        print.to(tStart[i], tMid, tMid, tEnd[i], 0, dur, now);
-      } else if (!s.on && !wasOn[i]) {
-        const print = this.prints.get(s.el);
-        if (print) print.slot = s;
-        else this.prints.set(s.el, Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)));
-      }
-    }
-
-    // 4. Items removed from DOM.
-    for (const [el, print] of this.prints) {
-      if (present.has(el)) continue;
-      const old = print.slot;
-      const overlapped = slots.some((s) => covers(old, s));
-      if (overlapped || ms <= 0 || (!print.wasOn && !print.leaving)) {
-        this.prints.delete(el);
-        continue;
-      }
-      if (!print.leaving) {
-        print.leaving = true;
-        print.wasOn = false;
-        const left = slots.find((s) => s.on && crossOverlaps(s, old) && old.start - s.end >= -1 && old.start - s.end <= maxGap);
-        const right = slots.find((s) => s.on && crossOverlaps(s, old) && s.start - old.end >= -1 && s.start - old.end <= maxGap);
-        print.fold(foldPoint(0, 0, 0, left?.end ?? null, right?.start ?? null, old, edgeInset, origin), ms, now);
-      }
-    }
-
-    if (this.running) return;
+    if (this.running) {return;}
     if ([...this.prints.values()].some((p) => !p.settled(now))) {
       this.running = true;
       this.stop = this.animator.drive(
@@ -734,18 +449,18 @@ export class RubyFuse {
     }
   }
 
-  private detectVertical(boxes: readonly { x: number; y: number; w: number; h: number }[]): boolean {
+  private detectVertical(boxes: ReadonlyArray<{ x: number; y: number; w: number; h: number }>): boolean {
     const mode = this.orientation();
-    if (mode === 'vertical') return true;
-    if (mode === 'horizontal') return false;
+    if (mode === 'vertical') {return true;}
+    if (mode === 'horizontal') {return false;}
     if (boxes.length >= 2) {
       const cx = boxes.map((b) => b.x + b.w / 2);
       const cy = boxes.map((b) => b.y + b.h / 2);
       return Math.max(...cy) - Math.min(...cy) > Math.max(...cx) - Math.min(...cx);
     }
     const parent = this.host.parentElement;
-    if (!parent) return false;
-    if (parent.getAttribute('data-orientation') === 'vertical') return true;
+    if (!parent) {return false;}
+    if (parent.getAttribute('data-orientation') === 'vertical') {return true;}
     return getComputedStyle(parent).flexDirection.startsWith('column');
   }
 }

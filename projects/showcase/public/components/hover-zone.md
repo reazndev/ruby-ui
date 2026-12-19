@@ -121,7 +121,7 @@ protected readonly hovered = signal<number | null>(null);
 ## Complete example
 
 ```ts
-import { Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
 import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 @Component({

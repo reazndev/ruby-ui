@@ -1,4 +1,5 @@
-import { ShapeKind, rectShape } from '../foundations/shape/kinds';
+import { nonZeroOr } from '../foundations/numeric';
+import { rectShape, type ShapeKind } from '../foundations/shape/kinds';
 
 /**
  * A panel with a file tab (the target) on its top-left edge, like a folder tab: the tab's left
@@ -7,12 +8,12 @@ import { ShapeKind, rectShape } from '../foundations/shape/kinds';
  */
 export const fileTabShape: ShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+  if (!target) {return rectShape(ctx);}
   const [tl, tr, br, bl] = radii;
   const top = target.y + target.height;
   const x1 = target.x + target.width;
   const join = ctx.length('--tab-join', 10);
-  const rTab = Math.min(target.radius || tl, target.width / 2, top);
+  const rTab = Math.min(nonZeroOr(target.radius, tl), target.width / 2, top);
   return {
     points: [
       [0, 0],

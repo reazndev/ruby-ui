@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { AsciiPatternName } from '@reazndev/ruby-ui/pixel';
-import { PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
+import { type AsciiPatternName } from '@reazndev/ruby-ui/pixel';
+import { pickOptions, PIXEL_IMPORTS } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const HEAT = ['--fg-3', '--fg', '--ruby-900'];
 

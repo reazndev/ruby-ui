@@ -1,4 +1,5 @@
-import { DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { afterNextRender, DestroyRef, ElementRef, inject } from '@angular/core';
+
 import { hoverZone } from '../foundations/interactions/hover-zone';
 
 /**
@@ -6,7 +7,7 @@ import { hoverZone } from '../foundations/interactions/hover-zone';
  * Call from the group component's constructor.
  */
 export function nearestHover(itemSelector: string): void {
-  const host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   let destroy: (() => void) | undefined;
   afterNextRender(() => (destroy = hoverZone(host, itemSelector).destroy));
   inject(DestroyRef).onDestroy(() => destroy?.());

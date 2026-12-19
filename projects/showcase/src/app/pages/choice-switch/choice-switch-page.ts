@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-switch-page',

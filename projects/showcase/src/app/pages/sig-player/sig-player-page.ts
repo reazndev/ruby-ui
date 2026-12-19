@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubySlideOutPlayer, RubySlideOutPlayerPaint } from '@reazndev/ruby-ui/signature';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
+import { RubySlideOutPlayer, type RubySlideOutPlayerPaint } from '@reazndev/ruby-ui/signature';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
 
 const LENGTH = 214; // seconds
 
@@ -86,7 +86,7 @@ export class SigPlayerPage {
 
   constructor() {
     const timer = setInterval(() => {
-      if (this.playing() || this.a() || this.b() || this.c() || this.d()) this.seconds.update((s) => (s + 1) % LENGTH);
+      if (this.playing() || this.a() || this.b() || this.c() || this.d()) {this.seconds.update((s) => (s + 1) % LENGTH);}
     }, 1000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }

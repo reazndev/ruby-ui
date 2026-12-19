@@ -1,8 +1,13 @@
-import { DestroyRef, ElementRef, afterRenderEffect, inject } from '@angular/core';
+import { afterRenderEffect, DestroyRef, ElementRef, inject } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
-import { layoutSize } from '../foundations/shape/box';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+
+import { triggerElement } from './trigger-element';
+import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
+import { layoutSize } from '../foundations/shape/box';
+import { requireElement } from '../foundations/targets';
 
 /** The parts of a float the glide moves: the painted surface, the box that clips its content, and the content. */
 export interface FloatGlideParts {
@@ -30,8 +35,8 @@ interface Shown {
  * A copy of a float's content without its hover marker. The marker shows where the pointer was,
  * and at the swap it is caught mid-animation, so a copy would show it as a stray sliver.
  */
-function stillCopy<T extends HTMLElement>(el: T): T {
-  const copy = el.cloneNode(true) as T;
+function stillCopy(el: HTMLElement): HTMLElement {
+  const copy = requireElement(el.cloneNode(true), HTMLElement);
   copy.querySelectorAll('.ruby-indicator').forEach((marker) => marker.remove());
   return copy;
 }
@@ -70,23 +75,27 @@ export class RubyFloatGlide {
 
   /** Call in the float's constructor; pass the result to `floatMotion` as `enter`. */
   track(parts: FloatGlideParts): (host: HTMLElement) => boolean {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const overlay = injectOverlay();
     const motion = inject(RubyMotion);
     // Remember where this float sits while it is placed; once detached it has no position.
     let placed: { left: number; top: number; width: number; height: number } | null = null;
     afterRenderEffect(() => {
       const { x, y } = overlay.position();
-      if (x === undefined || y === undefined) return;
+      if (x === undefined || y === undefined) {
+        return;
+      }
       const [width, height] = layoutSize(host);
       placed = { left: x, top: y, width, height };
     });
-    const trigger = () => overlay.triggerInjector.get(ElementRef, null)?.nativeElement ?? null;
+    const trigger = () => triggerElement(overlay.triggerInjector) ?? null;
     inject(DestroyRef).onDestroy(() => {
-      if (!placed) return;
+      if (!placed) {
+        return;
+      }
       this.last?.ghost?.remove();
       clearTimeout(this.expiry);
-      this.expiry = setTimeout(() => this.last = null, 500);
+      this.expiry = setTimeout(() => (this.last = null), 500);
       const body = parts.body();
       const ghost = overlay.instantTransition() && !motion.instant() ? leaveGhost(host) : null;
       this.last = {
@@ -104,7 +113,9 @@ export class RubyFloatGlide {
       this.last = null;
       clearTimeout(this.expiry);
       from?.ghost?.remove();
-      if (!from || motion.instant() || !overlay.instantTransition()) return false;
+      if (!from || motion.instant() || !overlay.instantTransition()) {
+        return false;
+      }
       const { x = 0, y = 0 } = overlay.position();
       glide(h, parts, from, { x, y }, trigger(), motion.ms(RUBY_DURATION.move));
       return true;
@@ -116,15 +127,24 @@ export class RubyFloatGlide {
  * The host stays at its final size, so floating-ui keeps it put; the surface inside grows from the
  * old box to the new one, and `data-gliding` lets the float clip its content to it meanwhile.
  */
-function glide(host: HTMLElement, parts: FloatGlideParts, from: Shown, to: { x: number; y: number }, trigger: Element | null, duration: number): void {
+function glide(
+  host: HTMLElement,
+  parts: FloatGlideParts,
+  from: Shown,
+  to: { x: number; y: number },
+  trigger: Element | null,
+  duration: number,
+): void {
   const dx = from.left - to.x;
   const dy = from.top - to.y;
   const [width, height] = layoutSize(host);
-  if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(from.width - width) < 1 && Math.abs(from.height - height) < 1) return;
+  if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(from.width - width) < 1 && Math.abs(from.height - height) < 1) {
+    return;
+  }
   const easing = RUBY_EASE.io;
   const surface = parts.surface();
-  host.style.width = `${width}px`;
-  host.style.height = `${height}px`;
+  host.style.setProperty('width', `${width}px`);
+  host.style.setProperty('height', `${height}px`);
   surface.setAttribute('data-gliding', '');
   surface
     .animate(
@@ -138,25 +158,41 @@ function glide(host: HTMLElement, parts: FloatGlideParts, from: Shown, to: { x: 
       host.style.removeProperty('width');
       host.style.removeProperty('height');
       surface.removeAttribute('data-gliding');
-    });
+    })
+    .catch((error: unknown) => reportError(error));
 
   const a = from.trigger?.getBoundingClientRect();
   const b = trigger?.getBoundingClientRect();
   const travel = a && b ? [b.left + b.width / 2 - (a.left + a.width / 2), b.top + b.height / 2 - (a.top + a.height / 2)] : [-dx, -dy];
   const horizontal = Math.abs(travel[0]) >= Math.abs(travel[1]);
-  const dir = Math.sign(horizontal ? travel[0] : travel[1]) || 1;
+  const dir = nonZeroOr(Math.sign(horizontal ? travel[0] : travel[1]), 1);
   const shift = (n: number) => (horizontal ? `translateX(${n}px)` : `translateY(${n}px)`);
   const out = from.body;
   out.classList.add('ruby-glide-out');
   Object.assign(out.style, { left: `${from.bodyLeft}px`, top: `${from.bodyTop}px` });
   parts.clip().append(out);
   out
-    .animate([{ transform: 'none', opacity: 1 }, { transform: shift(-12 * dir), opacity: 0 }], {
-      duration: duration * 0.75,
-      easing,
-      fill: 'forwards',
-    })
-    .finished.then(() => out.remove(), () => out.remove());
-  parts.body().animate([{ transform: shift(12 * dir), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration, easing });
+    .animate(
+      [
+        { transform: 'none', opacity: 1 },
+        { transform: shift(-12 * dir), opacity: 0 },
+      ],
+      {
+        duration: duration * 0.75,
+        easing,
+        fill: 'forwards',
+      },
+    )
+    .finished.then(
+      () => out.remove(),
+      () => out.remove(),
+    );
+  parts.body().animate(
+    [
+      { transform: shift(12 * dir), opacity: 0 },
+      { transform: 'none', opacity: 1 },
+    ],
+    { duration, easing },
+  );
   motionBlur(host, duration, Math.min(1.8, Math.hypot(dx, dy) / 40), horizontal ? 'x' : 'y');
 }

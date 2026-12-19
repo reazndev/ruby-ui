@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, numberAttribute, ViewEncapsulation } from '@angular/core';
 
 /** A step on the spacing scale: 0 2 4 8 12 16 24 32 48 px (`--space-0` … `--space-8`). */
 export type RubySpace = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-const toSpace = (v: unknown): RubySpace => Math.max(0, Math.min(8, Math.round(numberAttribute(v, 4)))) as RubySpace;
+const toSpace = (v: unknown): RubySpace =>
+  ([0, 1, 2, 3, 4, 5, 6, 7, 8] as const)[Math.max(0, Math.min(8, Math.round(numberAttribute(v, 4))))];
 /** The density knob scales every gap along with control heights. */
 const gapOf = (step: RubySpace) => `calc(var(--space-${step}) * var(--density, 1))`;
 

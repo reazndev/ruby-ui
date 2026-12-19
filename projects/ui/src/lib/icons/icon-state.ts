@@ -1,20 +1,23 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
   computed,
+  DestroyRef,
   effect,
+  ElementRef,
   inject,
   input,
   untracked,
   viewChild,
 } from '@angular/core';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyIconData } from './format';
+
+import { type RubyIconData } from './format';
 import { RubyIcon } from './icon';
 import { rubyCheck, rubyLoaderCircle, rubyX } from './icons';
-import { MorphStyle } from './morph';
+import { type MorphStyle } from './morph';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
 
 /** What the action behind the icon is doing. */
 export type RubyIconStatus = 'idle' | 'busy' | 'done' | 'error';
@@ -29,7 +32,7 @@ const STATUS_ICON: Record<Exclude<RubyIconStatus, 'idle'>, RubyIconData> = {
 };
 
 /** The reaction `play()` uses for an icon when none is set. Anything else pops. */
-const REACTION_FOR: Readonly<Record<string, RubyIconReaction>> = {
+const REACTION_FOR: Readonly<Partial<Record<string, RubyIconReaction>>> = {
   bell: 'ring',
   send: 'fly',
   'refresh-cw': 'spin',
@@ -49,7 +52,10 @@ const REACTIONS: Record<RubyIconReaction, { frames: Keyframes; ms: number; easin
     easing: RUBY_EASE.io,
   },
   ring: {
-    frames: [{ transform: 'rotate(12deg)', transformOrigin: '50% 12%' }, { transform: 'rotate(0)', transformOrigin: '50% 12%' }],
+    frames: [
+      { transform: 'rotate(12deg)', transformOrigin: '50% 12%' },
+      { transform: 'rotate(0)', transformOrigin: '50% 12%' },
+    ],
     ms: RUBY_DURATION.enter,
     easing: RUBY_EASE.out,
   },
@@ -120,8 +126,8 @@ export class RubyIconState {
     return state === 'idle' ? this.icon() : STATUS_ICON[state];
   });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly glyph = viewChild.required('glyph', { read: ElementRef<HTMLElement> });
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly glyph = viewChild.required<unknown, ElementRef<HTMLElement>>('glyph', { read: ElementRef });
   private readonly motion = inject(RubyMotion);
   private spinning?: Animation;
   private reacting?: Animation;
@@ -131,8 +137,11 @@ export class RubyIconState {
     effect(() => {
       const state = this.state();
       untracked(() => {
-        if (previous !== undefined && state !== previous) this.enter(state, previous);
-        else if (state === 'busy') this.startSpin();
+        if (previous !== undefined && state !== previous) {
+          this.enter(state, previous);
+        } else if (state === 'busy') {
+          this.startSpin();
+        }
         previous = state;
       });
     });
@@ -148,26 +157,36 @@ export class RubyIconState {
   }
 
   private enter(state: RubyIconStatus, from: RubyIconStatus): void {
-    if (from === 'busy') this.stopSpin();
+    if (from === 'busy') {
+      this.stopSpin();
+    }
     // The reaction lands as the new icon finishes drawing on.
     const landing = this.motion.ms(RUBY_DURATION.morph) * 0.5;
-    if (state === 'busy') this.startSpin();
-    else if (state === 'done') this.react('pop', landing);
-    else if (state === 'error') this.react('shake', landing);
+    if (state === 'busy') {
+      this.startSpin();
+    } else if (state === 'done') {
+      this.react('pop', landing);
+    } else if (state === 'error') {
+      this.react('shake', landing);
+    }
   }
 
   private react(reaction: RubyIconReaction, delay: number): void {
     const { frames, ms, easing } = REACTIONS[reaction];
     const duration = this.motion.ms(ms);
     this.reacting?.cancel();
-    if (!duration || !this.host.animate) return;
+    if (!isNonZero(duration) || typeof this.host.animate !== 'function') {
+      return;
+    }
     this.reacting = this.host.animate(frames, { duration, delay, easing });
   }
 
   private startSpin(): void {
     const period = this.motion.ms(SPIN);
     const el = this.glyph().nativeElement;
-    if (!period || !el.animate) return;
+    if (!isNonZero(period) || typeof el.animate !== 'function') {
+      return;
+    }
     this.spinning?.cancel();
     this.spinning = el.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], {
       duration: period,
@@ -181,19 +200,23 @@ export class RubyIconState {
    */
   private stopSpin(): void {
     const spin = this.spinning;
-    if (!spin) return;
+    if (!spin) {
+      return;
+    }
     this.spinning = undefined;
-    const period = Number(spin.effect?.getTiming().duration) || 1;
+    const period = nonZeroOr(Number(spin.effect?.getTiming().duration), 1);
     const angle = ((Number(spin.currentTime) % period) / period) * 360;
     spin.cancel();
     const duration = this.motion.ms(RUBY_DURATION.morph);
-    if (!duration) return;
+    if (!isNonZero(duration)) {
+      return;
+    }
     const end = angle < 180 ? 360 : 720;
     // Initial slope of the curve = spin speed × duration / distance, so the speed carries over.
     const slope = ((360 / period) * duration) / (end - angle);
-    this.glyph().nativeElement.animate(
-      [{ transform: `rotate(${angle}deg)` }, { transform: `rotate(${end}deg)` }],
-      { duration, easing: `cubic-bezier(0.3, ${Math.min(1, 0.3 * slope).toFixed(3)}, 0.4, 1)` },
-    );
+    this.glyph().nativeElement.animate([{ transform: `rotate(${angle}deg)` }, { transform: `rotate(${end}deg)` }], {
+      duration,
+      easing: `cubic-bezier(0.3, ${Math.min(1, 0.3 * slope).toFixed(3)}, 0.4, 1)`,
+    });
   }
 }

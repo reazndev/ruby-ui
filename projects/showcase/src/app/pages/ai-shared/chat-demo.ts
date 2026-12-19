@@ -1,6 +1,7 @@
-import { Injectable, OnDestroy, computed, signal } from '@angular/core';
-import { RubyToolStatus } from '@reazndev/ruby-ui/ai';
-import { DEMO_ANSWER, DEMO_THOUGHTS, FakeStream, fakeStream, wait } from './ai';
+import { computed, Injectable, type OnDestroy, signal } from '@angular/core';
+import { type RubyToolStatus } from '@reazndev/ruby-ui/ai';
+
+import { DEMO_ANSWER, DEMO_THOUGHTS, type FakeStream, fakeStream, wait } from './ai';
 
 export interface DemoTool {
   readonly label: string;
@@ -27,13 +28,13 @@ const FILES = ['brief.pdf', 'screenshot.png', 'composer.ts', 'notes.md'];
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -56,14 +57,14 @@ export class ChatDemo implements OnDestroy {
     this.messages.update((list) => [
       ...list,
       { id: this.id++, from: 'user', text: prompt },
-      { id: this.id++, from: 'assistant', text: '', streaming: true, ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}) },
+      { id: this.id++, from: 'assistant', text: '', streaming: true, ...(steps && { thoughts: '', thinking: true, tools: [] }) },
     ]);
     const patch = (p: Partial<DemoMessage>) => this.messages.update((list) => list.map((m) => (m.id === id ? { ...m, ...p } : m)));
 
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {return;}
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -72,13 +73,13 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {return;}
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {patch({ streaming: false });}
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -87,7 +88,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming ? { ...m, streaming: false, thinking: false, tools: m.tools?.map((t) => (t.status === 'running' ? { ...t, status: 'error' as const } : t)) } : m,
+        m.streaming === true ? { ...m, streaming: false, thinking: false, tools: m.tools?.map((t) => (t.status === 'running' ? { ...t, status: 'error' as const } : t)) } : m,
       ),
     );
   }
@@ -100,15 +101,16 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {return;}
+    const prompt = list[at - 1].text;
+    if (prompt === '') {return;}
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-export const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+export const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',

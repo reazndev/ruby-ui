@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RubyInteractive, RubyLayer, RubyShape, badgeNotchShape, notchShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
+import { badgeNotchShape, notchShape, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { SC_KIT } from '@showcase/kit/kit';
+
 import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
 
 /** A card notched around its corner button. */

@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyCalendar, rubyFolder, rubyHouse, rubyInbox, rubyLayers, rubyMenu, rubySettings, rubyStar, rubyUsers } from '@reazndev/ruby-ui/icons';
-import { RubySidebarImports, RubySidebarMobile } from '@reazndev/ruby-ui/navigation';
+import { RubySidebarImports, type RubySidebarMobile } from '@reazndev/ruby-ui/navigation';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-nav-sidebar-page',

@@ -14,13 +14,26 @@
 //
 // Without a Component trailer, changed files map to components through the guides. Commits made
 // before the convention get their title, text and components from notes.json.
-import { showcaseRoutes } from '../api-docs/guides.cjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { showcaseRoutes } from '../api-docs/guides.cjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+function reportEntry(c, skip, mapped) {
+  if (report) {console.log(`${skip ? '  skip' : typeOf(c).padStart(7)} ${c.short} ${c.date} #${c.pr ?? '-'} ${c.subject}\n${''.padStart(16)}${mapped.join(', ')}`);}
+}
+
+function isBreaking(c) {
+  return notes.breaking.some((key) => c.sha.startsWith(key)) || /^Breaking: yes$/im.test(c.body) || undefined;
+}
+
+function skipEntry(c, note) {
+  return note?.skip || c.changelog.toLowerCase() === 'skip' || (!note && !c.changelog && !c.files.some((f) => f.startsWith('projects/ui/')));
+}
+
 const report = process.argv.includes('--report');
 const notes = JSON.parse(fs.readFileSync(path.join(root, 'tools/changelog/notes.json'), 'utf8'));
 const TYPES = ['Added', 'Changed', 'Fixed', 'Removed'];
@@ -50,7 +63,7 @@ const guidesByPage = Map.groupBy(guides.filter((g) => g.path), (g) => g.path.sli
 function guidesOf(file) {
   const lib = file.match(/^projects\/ui\/src\/lib\/[^/]+\/(?:.*\/)?([^/]+)\.(?:ts|scss)$/);
   if (lib) {
-    if (guideByKey.has(lib[1])) return [guideByKey.get(lib[1])];
+    if (guideByKey.has(lib[1])) {return [guideByKey.get(lib[1])];}
     const abs = path.join(root, file);
     const source = fs.existsSync(abs) && file.endsWith('.ts') ? fs.readFileSync(abs, 'utf8') : '';
     return [...source.matchAll(/export class (Ru\w+)/g)].map((m) => guideByClass.get(m[1])).filter(Boolean);
@@ -68,7 +81,7 @@ const prOf = new Map();
 for (const line of git('log', '--merges', '--format=%H %s').trim().split('\n')) {
   const [sha, ...rest] = line.split(' ');
   const pr = rest.join(' ').match(/^Merge pull request #(\d+)/)?.[1];
-  if (!pr) continue;
+  if (!pr) {continue;}
   for (const c of git('rev-list', '--no-merges', `${sha}^1..${sha}^2`).trim().split('\n').filter(Boolean)) {
     prOf.set(c, Number(pr));
   }
@@ -99,11 +112,11 @@ const commits = git('log', '--abbrev=7', '--no-merges', '--reverse', '--date=sho
 
 function typeOf(commit) {
   const trailer = TYPES.find((t) => t.toLowerCase() === commit.changelog.toLowerCase());
-  if (trailer) return trailer;
+  if (trailer) {return trailer;}
   const verb = commit.subject.split(' ')[0];
-  if (verb === 'Add') return 'Added';
-  if (['Remove', 'Drop', 'Cut', 'Delete'].includes(verb)) return 'Removed';
-  if (verb === 'Fix') return 'Fixed';
+  if (verb === 'Add') {return 'Added';}
+  if (['Remove', 'Drop', 'Cut', 'Delete'].includes(verb)) {return 'Removed';}
+  if (verb === 'Fix') {return 'Fixed';}
   return 'Changed';
 }
 
@@ -151,15 +164,15 @@ const entries = [
   ...later.flatMap((c) => {
     // Keys are short hashes; git lengthens %h as the repo grows, so match them as prefixes.
     const note = Object.entries(notes.commits).find(([key]) => c.sha.startsWith(key))?.[1];
-    const skip = note?.skip || c.changelog.toLowerCase() === 'skip' || (!note && !c.changelog && !c.files.some((f) => f.startsWith('projects/ui/')));
+    const skip = skipEntry(c, note);
     const mapped = [...new Set(c.files.flatMap(guidesOf).map((g) => g.key))];
-    if (report) console.log(`${skip ? '  skip' : typeOf(c).padStart(7)} ${c.short} ${c.date} #${c.pr ?? '-'} ${c.subject}\n${''.padStart(16)}${mapped.join(', ')}`);
-    if (skip) return [];
+    reportEntry(c, skip, mapped);
+    if (skip) {return [];}
     return [
       {
         id: c.short,
         version: versionOf(c),
-        breaking: notes.breaking.some((key) => c.sha.startsWith(key)) || /^Breaking: yes$/im.test(c.body) || undefined,
+        breaking: isBreaking(c),
         date: c.date,
         type: note?.type ?? typeOf(c),
         title: note?.title ?? c.subject,
@@ -175,7 +188,7 @@ if (unknown.size) {
   console.error(`Unknown component names (use guide file names from docs/components): ${[...unknown].join(', ')}`);
   process.exit(1);
 }
-if (report) process.exit(0);
+if (report) {process.exit(0);}
 
 // ---------------------------------------------------------------------------------------------
 // Output.

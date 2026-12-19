@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyRoster, RubyRosterVariant } from '@reazndev/ruby-ui/signature';
-import { TEAM } from '../demo-people';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
+import { RubyRoster, type RubyRosterVariant } from '@reazndev/ruby-ui/signature';
+import { TEAM } from '@showcase/pages/demo-people';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
 
 @Component({
   selector: 'sc-sig-roster-page',

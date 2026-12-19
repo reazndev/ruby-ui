@@ -5,8 +5,8 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
 import { RubyCard, RubyCardAction } from '@reazndev/ruby-ui/layout';
 import { RubyTab, RubyTabList, RubyTabPanel, RubyTabs } from '@reazndev/ruby-ui/navigation';
-import { TEAM } from '../../pages/demo-people';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+import { TEAM } from '@showcase/pages/demo-people';
 
 /** The active tab melts into its panel through two concave corners and moves along. */
 @Component({
@@ -158,9 +158,9 @@ export class SlidingNumberPreview {
 export class NotchCardPreview {
   protected readonly plus = rubyPlus;
   protected readonly credits = signal(1250);
-  protected readonly addCredits = (value: number) => value + 250;
 
   constructor() {
     previewLoop([1250, 1500, 1750, 2000].map((v) => () => this.credits.set(v)));
   }
+  protected readonly addCredits = (value: number): number => value + 250;
 }

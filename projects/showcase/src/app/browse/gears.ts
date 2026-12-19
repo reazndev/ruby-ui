@@ -44,21 +44,19 @@ export function gearRenderer(ctx: CanvasRenderingContext2D): (time: number) => v
     light.addColorStop(0, '#fff');
     light.addColorStop(0.55, '#aaa');
     light.addColorStop(1, '#555');
-    ctx.fillStyle = light;
+    Object.assign(ctx, { fillStyle: light });
     ctx.fill(path, 'evenodd');
     ctx.stroke(path);
     ctx.restore();
   }
 
   function train(angle: number): void {
-    ctx.strokeStyle = 'white';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 0.32;
+    Object.assign(ctx, { strokeStyle: 'white', lineJoin: 'round', lineWidth: 0.32 });
     gear(mark, angle);
     for (const direction of directions) {
       ctx.save();
       ctx.translate(15.4 * Math.cos(direction), 15.4 * Math.sin(direction));
-      ctx.globalAlpha = 0.62;
+      Object.assign(ctx, { globalAlpha: 0.62 });
       // A tooth meets a gap on the other wheel. Both turn at the same rim speed.
       gear(wheel, direction + Math.PI + (Math.PI - 6 * (angle - direction)) / 9);
       ctx.restore();
@@ -66,8 +64,8 @@ export function gearRenderer(ctx: CanvasRenderingContext2D): (time: number) => v
   }
 
   return (time) => {
-    if (!unit) return;
-    ctx.fillStyle = 'black';
+    if (unit === 0) {return;}
+    Object.assign(ctx, { fillStyle: 'black' });
     ctx.fillRect(0, 0, width, height);
     ctx.save();
     ctx.translate(inset, height * (compact ? 0.25 : 0.4));

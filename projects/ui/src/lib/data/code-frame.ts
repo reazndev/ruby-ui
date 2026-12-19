@@ -1,11 +1,13 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, booleanAttribute, computed, input, viewChild } from '@angular/core';
-import { RubyCopyButton } from '../actions/copy-button';
-import { RubyLayer } from '../foundations/shape/layer';
-import { RubyShape } from '../foundations/shape/shape';
-import { ShapeKind, rectShape } from '../foundations/shape/kinds';
-import { RubyIcon, rubyFile } from '../icons';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, type ElementRef, input, viewChild, ViewEncapsulation } from '@angular/core';
+
 import { fileTabShape } from './kinds';
 import { languageIconFor } from './language-icons';
+import { RubyCopyButton } from '../actions/copy-button';
+import { rectShape, type ShapeKind } from '../foundations/shape/kinds';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { nonEmpty } from '../foundations/text';
+import { rubyFile, RubyIcon } from '../icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
 
@@ -70,8 +72,8 @@ export class RubyCodeFrame {
   protected readonly fileIcon = rubyFile;
   protected readonly language = computed(() => {
     const filename = this.filename();
-    return filename && this.languageIcon() ? languageIconFor(filename) : null;
+    return (filename !== undefined && filename !== '') && this.languageIcon() ? languageIconFor(filename) : null;
   });
   protected readonly name = viewChild<ElementRef<HTMLElement>>('name');
-  protected readonly kind = computed<ShapeKind>(() => (this.filename() ? fileTabShape : rectShape));
+  protected readonly kind = computed<ShapeKind>(() => ((nonEmpty(this.filename()) !== undefined) ? fileTabShape : rectShape));
 }

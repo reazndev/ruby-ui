@@ -1,11 +1,10 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   effect,
+  type ElementRef,
   forwardRef,
   inject,
   input,
@@ -15,13 +14,16 @@ import {
   output,
   signal,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { NgpInputOtpInputMode, NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
+import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ngpInputOtp, NgpInputOtpInput, type NgpInputOtpInputMode, NgpInputOtpSlot, provideInputOtpState } from 'ng-primitives/input-otp';
+
 import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
-import { RubyIndicator } from '../foundations/indicator';
+import { RubyIndicator } from '../foundations/indicator/indicator';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -121,7 +123,7 @@ export class RubyOtp implements ControlValueAccessor {
 
   private readonly state = ngpInputOtp({
     value: this.value,
-    pattern: computed(() => this.pattern() ? `(?:${this.pattern()})+` : ''),
+    pattern: computed(() => (this.pattern() !== '' ? `(?:${this.pattern()})+` : '')),
     placeholder: this.placeholder,
     inputMode: computed(() => this.inputMode() ?? (['[0-9]', '\\d'].includes(this.pattern()) ? 'numeric' : 'text')),
     disabled: computed(() => this.busy() || this.disabled() || this.formDisabled()),
@@ -138,12 +140,14 @@ export class RubyOtp implements ControlValueAccessor {
    */
   private readonly closed = linkedSignal<boolean, boolean>({
     source: this.busy,
-    computation: (busy, previous) => busy || (!!previous?.value && !this.motion.instant()),
+    computation: (busy, previous) => busy || (previous?.value === true && !this.motion.instant()),
   });
 
   /** Where the thumb sits: inside the cell the next character goes into, while focused. */
   protected readonly activeCell = computed(() => {
-    if (!this.state.isFocused() || this.closed()) return null;
+    if (!this.state.isFocused() || this.closed()) {
+      return null;
+    }
     // A programmatic reset can shorten the code before the next selection event.
     const index = Math.min(this.state.selectionStart(), this.value().length, this.length() - 1);
     return this.slots()[index]?.nativeElement ?? null;
@@ -155,14 +159,20 @@ export class RubyOtp implements ControlValueAccessor {
     // A check that ends before the cells start sliding, or a single cell that never slides, fires
     // no transition event. The cells are back in place after one move at the latest.
     effect((onCleanup) => {
-      if (this.busy() || !this.closed()) return;
+      if (this.busy() || !this.closed()) {
+        return;
+      }
       const timer = setTimeout(() => this.closed.set(false), this.motion.ms(RUBY_DURATION.move));
       onCleanup(() => clearTimeout(timer));
     });
   }
 
-  private onChange: (value: string) => void = () => {};
-  protected onTouched: () => void = () => {};
+  private onChange: (value: string) => void = () => {
+    /* Angular registers this callback when the control connects. */
+  };
+  protected onTouched: () => void = () => {
+    /* Angular registers this callback when the control connects. */
+  };
 
   protected separatorBefore(i: number): boolean {
     const group = this.groupSize();
@@ -170,7 +180,9 @@ export class RubyOtp implements ControlValueAccessor {
   }
 
   protected onTransitionEnd(event: TransitionEvent): void {
-    if (event.propertyName === 'translate' && !this.busy()) this.closed.set(false);
+    if (event.propertyName === 'translate' && !this.busy()) {
+      this.closed.set(false);
+    }
   }
 
   protected separatorsBefore(i: number): number {

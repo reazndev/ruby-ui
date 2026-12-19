@@ -1,4 +1,5 @@
-import { EnvironmentProviders, InjectionToken, Provider } from '@angular/core';
+import { type EnvironmentProviders, InjectionToken, type Provider } from '@angular/core';
+
 import type { RubyIconSource } from './icon-source';
 import type { RubyLabels } from './labels';
 import type { RubyThemeMode } from '../theme/theme';
@@ -131,7 +132,7 @@ export type RubyFeatureKind = 'palette' | 'instant-nav' | 'keep-alive' | 'toaste
 /** An opt-in subsystem for `provideRuby`, made by one of the `withRuby*` functions. */
 export interface RubyFeature<Kind extends RubyFeatureKind = RubyFeatureKind> {
   readonly kind: Kind;
-  readonly providers: readonly (Provider | EnvironmentProviders)[];
+  readonly providers: ReadonlyArray<Provider | EnvironmentProviders>;
 }
 
 /** The options passed to `provideRuby`; empty without it. Read by library internals. */
@@ -152,7 +153,7 @@ export const RUBY_LABELS_OVERRIDE = new InjectionToken<Partial<RubyLabels>>('RUB
 /** @internal Builds a feature for `provideRuby` out of the providers of one subsystem. */
 export function makeRubyFeature<Kind extends RubyFeatureKind>(
   kind: Kind,
-  providers: readonly (Provider | EnvironmentProviders)[],
+  providers: ReadonlyArray<Provider | EnvironmentProviders>,
 ): RubyFeature<Kind> {
   return { kind, providers };
 }

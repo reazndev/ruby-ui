@@ -1,9 +1,9 @@
 import { rubyCircle, rubyCircleCheck, rubyCircleX, rubyClock, rubyLoaderCircle } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { TEAM } from '../demo-people';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { TEAM } from '@showcase/pages/demo-people';
 
 /** Demo data shared by the picker pages. */
-export const STATUSES: RubyPickOption<string>[] = [
+export const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
   { value: 'todo', label: 'Todo', icon: rubyClock, hint: '8' },
   { value: 'progress', label: 'In progress', icon: rubyLoaderCircle, hint: '5' },
@@ -11,11 +11,11 @@ export const STATUSES: RubyPickOption<string>[] = [
   { value: 'canceled', label: 'Canceled', icon: rubyCircleX, hint: '2', disabled: true },
 ];
 
-export const PEOPLE: RubyPickOption<string>[] = TEAM
+export const PEOPLE: Array<RubyPickOption<string>> = TEAM
   .map(({ id, name }) => ({ value: id, label: name }))
   .sort((a, b) => a.label.localeCompare(b.label));
 
-export const LABELS: RubyPickOption<string>[] = [
+export const LABELS: Array<RubyPickOption<string>> = [
   { value: 'bug', label: 'Bug', keywords: ['defect', 'broken'] },
   { value: 'feature', label: 'Feature', keywords: ['new'] },
   { value: 'design', label: 'Design', keywords: ['ui', 'visual'] },

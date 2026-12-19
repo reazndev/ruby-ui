@@ -154,10 +154,10 @@ Don't add the package to the library.
 ```ts
 import {
   Component,
-  DestroyRef,
-  ElementRef,
   computed,
+  DestroyRef,
   effect,
+  type ElementRef,
   inject,
   signal,
   viewChild,
@@ -165,14 +165,13 @@ import {
 import { RubyHoverZone, RubyInteractive } from '@reazndev/ruby-ui';
 import {
   RubyIcon,
-  RubyIconData,
-  RubyIconMorph,
   rubyBell,
   rubyBellOff,
   rubyCheck,
   rubyCopy,
   rubyEye,
   rubyEyeOff,
+  type RubyIconMorph,
   rubyMenu,
   rubyMic,
   rubyMicOff,
@@ -182,6 +181,7 @@ import {
   rubyVolume2,
   rubyVolumeX,
   rubyX,
+  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 import { ActivatedRoute } from '@angular/router';
 
@@ -191,7 +191,7 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-const PAIRS: readonly (readonly [RubyIconData, RubyIconData])[] = [
+const PAIRS: ReadonlyArray<readonly [RubyIconData, RubyIconData]> = [
   [rubyMenu, rubyX],
   [rubyPlay, rubyPause],
   [rubyPlus, rubyX],
@@ -227,19 +227,24 @@ export class Example {
     return this.all().filter(
       (i) =>
         (!both || inBoth(i)) &&
-        (!q || i.name.includes(q) || !!i.lucide?.ref.includes(q) || !!i.hugeicons?.ref.includes(q)),
+        (q === '' ||
+          i.name.includes(q) ||
+          i.lucide?.ref.includes(q) === true ||
+          i.hugeicons?.ref.includes(q) === true),
     );
   });
   private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   constructor() {
-    loadIcons().then((icons) => {
-      this.all.set(icons);
-      const name = this.route.snapshot.queryParamMap.get('icon');
-      this.selected.set(
-        icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-      );
-    });
+    loadIcons()
+      .then((icons) => {
+        this.all.set(icons);
+        const name = this.route.snapshot.queryParamMap.get('icon');
+        this.selected.set(
+          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
+        );
+      })
+      .catch(reportError);
 
     // Adds a page of tiles whenever the end of the grid comes near the viewport.
     const observer =
@@ -247,15 +252,18 @@ export class Example {
         ? undefined
         : new IntersectionObserver(
             (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length)
+              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
                 this.limit.update((n) => n + PAGE);
+              }
             },
             { rootMargin: '600px' },
           );
     effect(() => {
       const el = this.more()?.nativeElement;
       observer?.disconnect();
-      if (el) observer?.observe(el);
+      if (el) {
+        observer?.observe(el);
+      }
     });
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();

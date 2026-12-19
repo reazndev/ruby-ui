@@ -3,21 +3,21 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
-  RubyIconData,
   rubyArchive,
   rubyBold,
   rubyClock,
   rubyCode,
+  type RubyIconData,
   rubyItalic,
   rubyLink,
   rubySend,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { OVL_STYLES } from '../ovl-shared/ovl-shared';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { OVL_STYLES } from '@showcase/pages/ovl-shared/ovl-shared';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface Tool {
   icon: RubyIconData;
@@ -141,12 +141,12 @@ export class OvlTooltipPage {
   protected readonly description = signal('');
   protected readonly disabled = signal(false);
   protected readonly placementOptions = pickOptions(['top', 'right', 'bottom', 'left'] as const);
-  protected readonly kbdOptions: RubyPickOption<string>[] = [
+  protected readonly kbdOptions: Array<RubyPickOption<string>> = [
     { value: 'f', label: 'F' },
     { value: 'mod+k', label: 'Mod K' },
     { value: '', label: 'None' },
   ];
-  protected readonly descriptionOptions: RubyPickOption<string>[] = [
+  protected readonly descriptionOptions: Array<RubyPickOption<string>> = [
     { value: '', label: 'None' },
     { value: 'Sends a copy with the attachments.', label: 'Short' },
   ];

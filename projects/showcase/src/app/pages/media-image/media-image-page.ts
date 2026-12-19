@@ -4,8 +4,8 @@ import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { RubyImage } from '@reazndev/ruby-ui/media';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { COVERS, DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
+import { COVERS, type DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/media-shared/media';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
 

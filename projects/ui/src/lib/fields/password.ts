@@ -1,27 +1,29 @@
-import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import {
   ChangeDetectionStrategy,
   Component,
-  Directive,
-  DoCheck,
-  ElementRef,
-  ViewEncapsulation,
   computed,
+  Directive,
+  type DoCheck,
+  ElementRef,
   inject,
   input,
   linkedSignal,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { NgpPassword, NgpPasswordInput, NgpPasswordToggle, injectPasswordState } from 'ng-primitives/password';
+import { injectPasswordState, NgpPassword, NgpPasswordInput, NgpPasswordToggle } from 'ng-primitives/password';
+
+import { RubyField } from './field';
+import { controlRequired } from '../choice/form-control';
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubySlidingNumber } from '../effects/sliding-number';
-import { controlRequired } from '../choice/form-control';
-import { RubyField } from './field';
-import { RubyShape } from '../foundations/shape';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
+import { RubyShape } from '../foundations/shape/shape';
 import { rubyEye, rubyEyeOff } from '../icons';
 import { RubyDescription } from './form-field';
 import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
+import { nonZeroOr } from '../foundations/numeric';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
 
@@ -102,8 +104,6 @@ export class RubyPasswordInput implements DoCheck {
   styleUrl: './password-toggle.scss',
 })
 export class RubyPasswordToggle extends RubyButtonFace {
-  protected readonly size = () => 'sm' as const;
-  protected readonly faceVariant = () => 'ghost' as const;
   private readonly password = injectPasswordState();
   private readonly field = inject(RubyPassword, { optional: true });
   protected readonly visible = computed(() => this.password().visible());
@@ -112,6 +112,8 @@ export class RubyPasswordToggle extends RubyButtonFace {
   protected readonly words = { show: this.labels.passwordShow, hide: this.labels.passwordHide };
   protected readonly eye = rubyEye;
   protected readonly eyeOff = rubyEyeOff;
+  protected readonly size = () => 'sm' as const;
+  protected readonly faceVariant = () => 'ghost' as const;
 }
 
 /** Keep the default goal of 16 characters even when the minimum is shorter. */
@@ -128,7 +130,7 @@ const clamp = (fill: number) => Math.min(1, Math.max(0, fill));
 export function passwordBars(password: string, minLength: number): [number, number, number] {
   const { length } = password;
   const required = minLength > 0 ? clamp(length / minLength) : 1;
-  if (required < 1) return [required, 0, 0];
+  if (required < 1) {return [required, 0, 0];}
   const kinds = [/\d/, /[^a-zA-Z\d]/].filter((kind) => kind.test(password)).length / 2;
   const extra = kinds + clamp((length - minLength) / Math.max(4, LONG_LENGTH - minLength));
   return [required, clamp(extra), clamp(extra - 1)];
@@ -188,7 +190,7 @@ export class RubyPasswordStrength {
   /** The rating rolls up as it improves and down as it drops. */
   protected readonly ratingStep = linkedSignal<number, number>({
     source: this.ratingIndex,
-    computation: (next, previous) => Math.sign(next - (previous?.source ?? 0)) || 1,
+    computation: (next, previous) => nonZeroOr(Math.sign(next - (previous?.source ?? 0)), 1),
   });
 }
 

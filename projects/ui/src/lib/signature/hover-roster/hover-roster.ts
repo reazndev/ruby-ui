@@ -1,9 +1,9 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  afterRenderEffect,
   computed,
+  ElementRef,
   inject,
   input,
   linkedSignal,
@@ -14,20 +14,23 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+
+import { RubyLetterRoll } from './letter-roll';
 import { FAN_STAGGER } from '../../display/avatar-group';
 import { RubyContentSwap } from '../../effects/content-swap';
-import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
-import { motionBlur } from '../../foundations/motion/effects';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { motionBlur } from '../../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { nonZeroOr } from '../../foundations/numeric';
 import { RubyShapeAnimator } from '../../foundations/shape/animator';
 import { RubyShape } from '../../foundations/shape/shape';
+import { relatedNode, requireElement } from '../../foundations/targets';
 import { ringBiteShape } from '../../layout/kinds';
-import { RubyShapeClip } from '../shape-clip/shape-clip';
-import { RubyAutoFit } from '../shared/auto-fit';
-import { RubyLetterRoll } from './letter-roll';
+import { RubyShapeClip } from '../../layout/shape-clip';
 import { injectRubyLabels } from '../../services/labels';
+import { RubyAutoFit } from '../shared/auto-fit';
 
 export interface RubyRosterPerson {
   readonly name: string;
@@ -175,8 +178,8 @@ export class RubyRoster {
     source: this.active,
     computation: (next, prev) => {
       const from = prev?.source;
-      if (next === null || from === null || from === undefined) return prev?.value ?? 1;
-      return Math.sign(next - from) || prev!.value;
+      if (next === null || from === null || from === undefined) {return prev?.value ?? 1;}
+      return nonZeroOr(Math.sign(next - from), prev!.value);
     },
   });
   /** The tooltip index; it stays on the last avatar while it fades out. */
@@ -203,19 +206,15 @@ export class RubyRoster {
   /** Hovered or focused: the stack fans out. */
   private readonly open = computed(() => this.active() !== null);
   protected readonly biteKind = computed(() => (this.variant() === 'stack' ? ringBiteShape : ''));
-  private readonly faces = viewChildren('face', { read: ElementRef });
+  private readonly faces = viewChildren<unknown, ElementRef<HTMLElement>>('face', { read: ElementRef });
   private readonly faceShapes = viewChildren('face', { read: RubyShape });
   private readonly animator = inject(RubyShapeAnimator);
-
-  protected biteOf(i: number): HTMLElement | null {
-    return this.variant() === 'stack' ? (this.faces()[i + 1]?.nativeElement ?? null) : null;
-  }
 
   constructor() {
     // The faces move without resizing while the stack fans, so redraw their cuts every frame.
     let stop: (() => void) | null = null;
     afterRenderEffect(() => {
-      if (this.variant() !== 'stack') return;
+      if (this.variant() !== 'stack') {return;}
       this.open();
       untracked(() => {
         stop?.();
@@ -230,7 +229,7 @@ export class RubyRoster {
         const at = this.active();
         const tip = this.tip()?.nativeElement;
         untracked(() => {
-          if (!tip) return;
+          if (!tip) {return;}
           if (at !== null && shownAt === null) {
             // The new position is in the DOM but not yet styled: snap to it with transitions off.
             tip.setAttribute('data-still', '');
@@ -245,9 +244,13 @@ export class RubyRoster {
     });
   }
 
+  protected biteOf(i: number): HTMLElement | null {
+    return this.variant() === 'stack' ? (this.faces().at(i + 1)?.nativeElement ?? null) : null;
+  }
+
   /** The name for an item: a person's, or the `+N` chip's. */
   protected nameAt(i: number): string {
-    return i === this.shown().length && this.more() ? this.moreName() : (this.shown()[i]?.name ?? '');
+    return i === this.shown().length && Boolean(this.more()) ? this.moreName() : (this.shown()[i]?.name ?? '');
   }
 
   protected hue(p: RubyRosterPerson, i: number): string {
@@ -264,9 +267,9 @@ export class RubyRoster {
   }
 
   protected leaveFocus(e: FocusEvent, zone: RubyHoverZone): void {
-    const row = e.currentTarget as HTMLElement;
-    if (row.contains(e.relatedTarget as Node | null)) return;
-    if (this.hovered() === this.focused()) zone.set(null);
+    const row = requireElement(e.currentTarget, HTMLElement);
+    if (row.contains(relatedNode(e.relatedTarget))) {return;}
+    if (this.hovered() === this.focused()) {zone.set(null);}
     this.focused.set(null);
   }
 }

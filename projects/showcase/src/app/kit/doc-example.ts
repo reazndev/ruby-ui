@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, input, output, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input, type OnDestroy, output, signal } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
-import { RubyCodeBlock, dedent } from '@reazndev/ruby-ui/data';
+import { dedent, RubyCodeBlock } from '@reazndev/ruby-ui/data';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { rubyChevronDown, rubyRefreshCcw } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
-import { NgTemplateOutlet } from '@angular/common';
-import { STAGE_SURFACES, ScStageSurface } from './stage-surface';
+
+import { ScStageSurface, STAGE_SURFACES } from './stage-surface';
 
 const REPEAT_RADIUS = 6;
 /** Lines a folded example shows. */
@@ -161,8 +162,8 @@ export class ScDocExample implements OnDestroy {
     const top = button.getBoundingClientRect().top;
     const observer = new ResizeObserver(() => {
       const delta = button.getBoundingClientRect().top - top;
-      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
-      if (!area.getAnimations().some((animation) => animation.playState === 'running')) observer.disconnect();
+      if (Math.abs(delta) >= 1) {window.scrollBy({ top: delta, behavior: 'instant' });}
+      if (!area.getAnimations().some((animation) => animation.playState === 'running')) {observer.disconnect();}
     });
     this.anchor = observer;
     observer.observe(area);
@@ -171,11 +172,11 @@ export class ScDocExample implements OnDestroy {
   protected toggle(event: MouseEvent, area: HTMLElement): void {
     this.repeat?.abort();
     this.anchor?.disconnect();
-    if (this.expanded()) this.anchorButton(event.currentTarget as HTMLElement, area);
+    if (this.expanded() && event.currentTarget instanceof HTMLElement) {this.anchorButton(event.currentTarget, area);}
     this.expanded.update((open) => !open);
-    if (!this.expanded() || !event.detail || event.button !== 0) return;
+    if (!this.expanded() || event.detail === 0 || event.button !== 0) {return;}
     const mouse = event instanceof PointerEvent ? event.pointerType === 'mouse' : matchMedia('(hover: hover)').matches;
-    if (!mouse) return;
+    if (!mouse) {return;}
 
     // Firefox rounds click coordinates but reports fractional pixels on pointermove.
     const x = Math.round(event.clientX);
@@ -188,8 +189,8 @@ export class ScDocExample implements OnDestroy {
     this.repeat = repeat;
     const { signal } = repeat;
     const clear = () => repeat.abort();
-    area.style.cursor = 'pointer';
-    area.title = 'Click again to show less';
+    area.style.setProperty('cursor', 'pointer');
+    area.setAttribute('title', 'Click again to show less');
     signal.addEventListener('abort', () => {
       area.style.removeProperty('cursor');
       area.removeAttribute('title');
@@ -197,14 +198,14 @@ export class ScDocExample implements OnDestroy {
     });
 
     area.addEventListener('pointermove', (e) => {
-      if (!nearby(e)) clear();
+      if (!nearby(e)) {clear();}
     }, { signal });
     area.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || !nearby(e)) clear();
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !nearby(e)) {clear();}
     }, { signal });
     area.addEventListener('click', (e) => {
       clear();
-      if (e.detail && nearby(e) && !(e.target as Element).closest('button')) this.expanded.set(false);
+      if (e.detail !== 0 && nearby(e) && e.target instanceof Element && !e.target.closest('button')) {this.expanded.set(false);}
     }, { signal, capture: true });
     area.addEventListener('pointerleave', clear, { signal });
     area.addEventListener('pointercancel', clear, { signal });
@@ -220,7 +221,7 @@ export class ScDocExample implements OnDestroy {
   }
 
   protected select(lang: 'html' | 'ts' | null): void {
-    if (!lang || this.lang() === lang) return;
+    if (lang === null || this.lang() === lang) {return;}
     this.repeat?.abort();
     this.lang.set(lang);
     this.expanded.set(false);

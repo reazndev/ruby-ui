@@ -1,6 +1,7 @@
+import { catalogPages } from '@showcase/pages/catalog';
 import { describe, expect, it } from 'vitest';
+
 import { BrowseState } from './browse-state';
-import { catalogPages } from '../pages/catalog';
 
 describe('Homepage', () => {
   it('features six controls without dropping or duplicating a Core family', () => {

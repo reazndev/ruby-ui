@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyShape } from '@reazndev/ruby-ui';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubySplitPane, RubySplitPaneOrientation, RubySplitPaneTicks } from '@reazndev/ruby-ui/extras';
-import { RubyIcon, rubyFileText, rubyFolder } from '@reazndev/ruby-ui/icons';
+import { RubySplitPane, type RubySplitPaneOrientation, type RubySplitPaneTicks } from '@reazndev/ruby-ui/extras';
+import { rubyFileText, rubyFolder, RubyIcon } from '@reazndev/ruby-ui/icons';
 import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SC_KIT } from '../../kit/kit';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts', 'layer.ts', 'split-pane.ts'];
 const STOPS = [25, 50, 75];

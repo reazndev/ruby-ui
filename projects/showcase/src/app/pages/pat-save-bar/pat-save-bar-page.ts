@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
-import { RubySettingsImports, RubySaveBar } from '@reazndev/ruby-ui/patterns';
-import { SC_KIT } from '../../kit/kit';
+import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
+import { SC_KIT } from '@showcase/kit/kit';
 
 interface Prefs {
   readonly name: string;

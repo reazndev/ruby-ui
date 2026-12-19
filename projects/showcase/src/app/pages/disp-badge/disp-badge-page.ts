@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge, type RubyTone } from '@reazndev/ruby-ui/display';
 import { rubyBell } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-disp-badge-page',
@@ -71,7 +71,7 @@ export class DispBadgePage {
   protected readonly tone = signal<RubyTone>('neutral');
   protected readonly max = signal(99);
   protected readonly maxOptions = [9, 99, 999].map((value) => ({ value, label: `${value}` }));
-  protected readonly tones: { tone: RubyTone; label: string }[] = [
+  protected readonly tones: Array<{ tone: RubyTone; label: string }> = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'accent', label: 'New' },
     { tone: 'success', label: 'Live' },

@@ -1,25 +1,28 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  Directive,
-  ElementRef,
-  LOCALE_ID,
-  ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  Directive,
   effect,
+  ElementRef,
   inject,
   input,
   linkedSignal,
+  LOCALE_ID,
   signal,
   untracked,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
+  injectDatePickerState,
+  injectDatePickerWeek,
+  injectDateRangePickerState,
   NgpDatePicker,
   NgpDatePickerCell,
   NgpDatePickerCellRender,
@@ -30,20 +33,21 @@ import {
   NgpDatePickerPreviousMonth,
   NgpDatePickerRowRender,
   NgpDateRangePicker,
-  injectDatePickerState,
-  injectDatePickerWeek,
-  injectDateRangePickerState,
 } from 'ng-primitives/date-picker';
+
+import { addDays, CALENDAR_CONFIG, sameDay, startOfWeek } from './dates';
+import { RUBY_CALENDAR_HOVER, RubyRangeBand, RubyRangeRow } from './range-band';
 import { RubyContentSwap } from '../effects/content-swap';
-import { SwapSnapshot, playSwap, snapshotSwap } from '../effects/swap';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyShape } from '../foundations/shape';
+import { playSwap, snapshotSwap, type SwapSnapshot } from '../effects/swap';
 import { listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
 import { RubyIcon } from '../icons/icon';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
-import { RUBY_CALENDAR_HOVER, RubyRangeBand, RubyRangeRow } from './range-band';
-import { CALENDAR_CONFIG, addDays, sameDay, startOfWeek } from './dates';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -51,7 +55,6 @@ import { injectRubyLabels } from '../services/labels';
  * - `week`: one week at a time, a compact strip for tight spaces.
  */
 export type RubyCalendarView = 'month' | 'week';
-
 
 /** Marks the row that holds the focused day, so the week strip can show only that row. */
 @Directive({
@@ -129,7 +132,7 @@ export class RubyCalendarRow {
       }
     </div>
     <div class="ruby-cal-viewport" #viewport>
-      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- delegated clicks from the day buttons; ng-primitives handles their keys -->
+      <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- delegated clicks from the day buttons; ng-primitives handles their keys -->
       <div
         class="ruby-cal-grid"
         ngpDatePickerGrid
@@ -143,7 +146,7 @@ export class RubyCalendarRow {
         }
         <div *ngpDatePickerRowRender rubyCalendarRow rubyRangeRow>
           <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
-            <!-- eslint-disable @angular-eslint/template/no-autofocus -- the user opened a focus trap on the selected day -->
+            <!-- template-disable no-autofocus -- the user opened a focus trap on the selected day -->
             <button
               type="button"
               class="ruby-cal-day"
@@ -151,7 +154,7 @@ export class RubyCalendarRow {
               [attr.autofocus]="autofocus() && isFocused(date) ? '' : null"
               [attr.data-date]="date.getTime()"
               >{{ digits.format(date.getDate()) }}</button>
-            <!-- eslint-enable @angular-eslint/template/no-autofocus -->
+            <!-- template-enable no-autofocus -->
           </div>
         </div>
       </div>
@@ -193,17 +196,19 @@ export class RubyCalendarMonth {
   /** What the grid shows: a month, or one week in the strip. Changes play the swap. */
   private readonly page = computed(() => {
     const d = this.focused();
-    if (this.view() !== 'week') return d.getFullYear() * 12 + d.getMonth();
+    if (this.view() !== 'week') {
+      return d.getFullYear() * 12 + d.getMonth();
+    }
     return Math.round(startOfWeek(d, this.state().firstDayOfWeek()).getTime() / 864e5 / 7);
   });
   /** Direction of the last view change: 1 forward, -1 back. */
   protected readonly dir = linkedSignal<number, number>({
     source: this.page,
-    computation: (view, prev) => (prev ? Math.sign(view - prev.source) || prev.value : 1),
+    computation: (view, prev) => (prev ? nonZeroOr(Math.sign(view - prev.source), prev.value) : 1),
   });
 
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
-  private readonly grid = viewChild.required('grid', { read: ElementRef<HTMLElement> });
+  private readonly grid = viewChild.required<unknown, ElementRef<HTMLElement>>('grid', { read: ElementRef });
   protected readonly rangeRows = viewChildren(RubyRangeRow);
 
   constructor() {
@@ -215,7 +220,9 @@ export class RubyCalendarMonth {
         this.grid().nativeElement,
         'keydown',
         (e) => {
-          if ((e.key === 'Enter' || e.key === ' ') && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) this.mark(e.target);
+          if ((e.key === 'Enter' || e.key === ' ') && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) {
+            this.mark(e.target);
+          }
         },
         { capture: true, destroyRef },
       ),
@@ -224,7 +231,9 @@ export class RubyCalendarMonth {
     // Only the uncontrolled default: a bound `focusedDate` still wins.
     effect(() => {
       const picked = this.single()?.date() ?? this.range()?.startDate();
-      if (picked) untracked(() => this.state().setDefaultFocusedDate(picked));
+      if (picked) {
+        untracked(() => this.state().setDefaultFocusedDate(picked));
+      }
     });
     let shown: number | undefined;
     let snap: SwapSnapshot | null = null;
@@ -236,7 +245,9 @@ export class RubyCalendarMonth {
         this.single()?.date();
         this.range()?.startDate();
         this.range()?.endDate();
-        if (this.isRange) this.focused();
+        if (this.isRange) {
+          this.focused();
+        }
         untracked(() => {
           const viewport = this.viewport().nativeElement;
           const grid = this.grid().nativeElement;
@@ -271,18 +282,26 @@ export class RubyCalendarMonth {
   /** Marks a day the user picked (click, Enter or Space), so only that day plays the pick. */
   private mark(target: EventTarget | null): void {
     const day = target instanceof Element ? target.closest('.ruby-cal-day:not([data-disabled])') : null;
-    if (!day) return;
-    this.grid().nativeElement.querySelectorAll('[data-picked]').forEach((d: Element) => d.removeAttribute('data-picked'));
+    if (!day) {
+      return;
+    }
+    this.grid()
+      .nativeElement.querySelectorAll('[data-picked]')
+      .forEach((d: Element) => d.removeAttribute('data-picked'));
     day.setAttribute('data-picked', '');
   }
 
   protected picked(event: AnimationEvent): void {
-    if (event.animationName === 'ruby-cal-pick') (event.target as HTMLElement).removeAttribute('data-picked');
+    if (event.animationName === 'ruby-cal-pick') {
+      requireElement(event.target, Element).removeAttribute('data-picked');
+    }
   }
 
   protected hoverDay(event: PointerEvent): void {
-    const day = (event.target as HTMLElement).closest<HTMLElement>('.ruby-cal-day');
-    if (day?.dataset['date']) this.hover.set(new Date(+day.dataset['date']));
+    const day = requireElement(event.target, Element).closest<HTMLElement>('.ruby-cal-day');
+    if (day?.dataset['date'] !== undefined && day.dataset['date'] !== '') {
+      this.hover.set(new Date(+day.dataset['date']));
+    }
   }
 }
 

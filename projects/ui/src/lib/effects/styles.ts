@@ -1,12 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ComponentRef,
+  type ComponentRef,
+  createComponent,
   EnvironmentInjector,
+  inject,
   Injectable,
   ViewEncapsulation,
-  createComponent,
-  inject,
 } from '@angular/core';
 
 /** Holds the global CSS of every effect. Never rendered; creating it registers the styles. */

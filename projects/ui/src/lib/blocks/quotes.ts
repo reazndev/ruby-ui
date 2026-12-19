@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, numberAttribute } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute, ViewEncapsulation } from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyAvatar } from '../display/avatar';
-import { RubyIconData } from '../icons/format';
+import { type RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
 import { RubyCard } from '../layout/card';
 import { RubyMarquee } from '../media/marquee';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 
 export interface RubyQuote {
   readonly text: string;
@@ -114,6 +115,6 @@ export class RubyQuotes {
   protected readonly rows = computed(() => {
     const q = this.quotes();
     const half = Math.ceil(q.length / 2);
-    return [q.slice(0, half), q.slice(half)].filter((r) => r.length);
+    return [q.slice(0, half), q.slice(half)].filter((r) => r.length > 0);
   });
 }

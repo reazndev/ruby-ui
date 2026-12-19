@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubySpotlight } from '@reazndev/ruby-ui/effects';
 import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-pointer-page',

@@ -122,8 +122,8 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 import {
   RubyCounterPreloader,
-  RubyCounterPreloaderVariant,
-  RubyPreloader,
+  type RubyCounterPreloaderVariant,
+  type RubyPreloader,
 } from '@reazndev/ruby-ui/showpiece';
 import { NgTemplateOutlet } from '@angular/common';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
@@ -142,7 +142,7 @@ import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 })
 export class Example {
   protected readonly replayIcon = rubyRotateCcw;
-  protected readonly counters: { label: string; variant: RubyCounterPreloaderVariant }[] = [
+  protected readonly counters: Array<{ label: string; variant: RubyCounterPreloaderVariant }> = [
     { label: 'Corner count (default)', variant: 'corner' },
     { label: 'Ring iris', variant: 'ring' },
   ];

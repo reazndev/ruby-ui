@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import {
-  RubyIcon,
   rubyBox,
+  RubyIcon,
   rubyLayers,
   rubyPalette,
   rubySparkles,
@@ -20,9 +20,10 @@ import {
   RubySlide,
   RubyVideo,
 } from '@reazndev/ruby-ui/media';
-import { RubyExpandGallery, RubyGalleryItem, RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
-import { PreviewState, previewLoop } from '../preview';
-import { COVERS } from '../../pages/media-shared/media';
+import { RubyExpandGallery, type RubyGalleryItem, RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
+import { previewLoop, PreviewState } from '@showcase/browse/preview';
+import { COVERS } from '@showcase/pages/media-shared/media';
+
 import { FIT } from './fit';
 
 /** The wide strip moves along the gallery as if the pointer swept across it. */
@@ -62,7 +63,7 @@ export class PlayerPreview {
   constructor() {
     const state = inject(PreviewState);
     effect((cleanup) => {
-      if (!this.playing() || !state.visible()) return;
+      if (!this.playing() || !state.visible()) {return;}
       const timer = setInterval(() => this.seconds.update((s) => (s + 1) % LENGTH), 1000);
       cleanup(() => clearInterval(timer));
     });
@@ -226,7 +227,7 @@ export class MarqueePreview {
   protected readonly covers = COVERS;
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const state = inject(PreviewState);
     // The marquee loops on its own; pause its loops while the card is off screen or at Instant.
     effect(() => {
@@ -256,17 +257,17 @@ export class MarqueePreview {
 })
 export class VideoPreview {
   private readonly video = viewChild.required(RubyVideo);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     const set = (play: boolean) => () => {
-      if (this.video().playing() !== play) this.video().toggle();
+      if (this.video().playing() !== play) {this.video().toggle();}
       return play ? 3600 : undefined;
     };
     previewLoop([set(false), set(true)]);
     const state = inject(PreviewState);
     effect(() => {
-      if (!state.visible()) this.host.querySelector('video')?.pause();
+      if (!state.visible()) {this.host.querySelector('video')?.pause();}
     });
   }
 }

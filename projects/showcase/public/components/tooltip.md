@@ -146,9 +146,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/navigation';
 import {
-  RubyIconData,
   rubyArchive,
   rubyClock,
+  type RubyIconData,
   rubySend,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';

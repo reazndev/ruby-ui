@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input, numberAttribute } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, numberAttribute, ViewEncapsulation } from '@angular/core';
 import { ngpMeter } from 'ng-primitives/meter';
-import { RubySlidingNumber } from '../effects/sliding-number';
+
 import { rangeFraction } from './progress';
+import { RubySlidingNumber } from '../effects/sliding-number';
 
 /**
  * - `bar`: a −1 well track with ticks at the thresholds.
@@ -64,8 +65,8 @@ export class RubyMeter {
     const v = this.value();
     const danger = this.danger();
     const warn = this.warn();
-    if (danger !== undefined && v >= danger) return 'danger';
-    if (warn !== undefined && v >= warn) return 'warning';
+    if (danger !== undefined && v >= danger) {return 'danger';}
+    if (warn !== undefined && v >= warn) {return 'warning';}
     return 'normal';
   });
   protected readonly ticks = computed(() =>

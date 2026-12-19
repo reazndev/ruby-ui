@@ -1,24 +1,27 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
-  PLATFORM_ID,
-  booleanAttribute,
   computed,
+  DestroyRef,
   effect,
+  type ElementRef,
   inject,
   input,
+  PLATFORM_ID,
   untracked,
   viewChild,
 } from '@angular/core';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { easeIo, easeOut } from '../foundations/motion/easing';
-import { RubyIconData, RubyIconDrawing, RubyIconSource } from './format';
+
+import { type RubyIconData, type RubyIconDrawing } from './format';
 import { hintFor } from './hints';
-import { RubyIconSet, iconDrawing } from './icon-set';
-import { MorphStyle, Shape, iconShape, morphFrame, pathData, planMorph } from './morph';
+import { iconDrawing, RubyIconSet } from './icon-set';
+import { iconShape, morphFrame, type MorphStyle, pathData, planMorph, type Shape } from './morph';
+import { type RubyIconSource } from '../foundations/config/icon-source';
+import { easeIo, easeOut } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero } from '../foundations/numeric';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 /** The stagger style runs a little longer, so the delayed strokes still finish their motion. */
@@ -92,9 +95,7 @@ export class RubyIcon {
 
   private readonly iconSet = inject(RubyIconSet);
   /** The drawing on its way to the screen; `data-source` on the host names where it is from. */
-  protected readonly drawing = computed(() =>
-    iconDrawing(this.icon(), this.set() ?? this.iconSet.set()),
-  );
+  protected readonly drawing = computed(() => iconDrawing(this.icon(), this.set() ?? this.iconSet.set()));
 
   private readonly motion = inject(RubyMotion);
   /** The server has no animation frames: icons render at rest there. */
@@ -117,24 +118,23 @@ export class RubyIcon {
   }
 
   private stop(): void {
-    if (this.browser) cancelAnimationFrame(this.frame);
+    if (this.browser) {
+      cancelAnimationFrame(this.frame);
+    }
   }
 
   private show(icon: RubyIconData, drawing: RubyIconDrawing): void {
     this.stop();
     const target = iconShape(drawing);
     const duration = this.motion.ms(RUBY_DURATION.morph);
-    if (!this.current || !duration || !this.browser || this.current === target) {
+    if (!this.current || !isNonZero(duration) || !this.browser || this.current === target) {
       this.settle(icon, drawing);
       return;
     }
     const style = this.morph();
     // Hints name strokes of the Lucide drawings, so they apply only between those.
     const from = this.resting;
-    const hint =
-      from?.drawing.source === 'lucide' && drawing.source === 'lucide'
-        ? hintFor(from.icon.name, icon.name)
-        : undefined;
+    const hint = from?.drawing.source === 'lucide' && drawing.source === 'lucide' ? hintFor(from.icon.name, icon.name) : undefined;
     const morph = planMorph(this.current, target, style, hint);
     const ease = style === 'ease' ? easeIo : easeOut;
     const length = style === 'stagger' ? duration * STAGGER_STRETCH : duration;
@@ -142,7 +142,10 @@ export class RubyIcon {
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / length);
-      if (t === 1) return this.settle(icon, drawing);
+      if (t === 1) {
+        this.settle(icon, drawing);
+        return;
+      }
       this.draw((this.current = morphFrame(morph, t, ease)));
       this.frame = requestAnimationFrame(tick);
     };
@@ -153,7 +156,10 @@ export class RubyIcon {
     this.resting = { icon, drawing };
     this.current = iconShape(drawing);
     // At rest only the used strokes get a path; they come first in an icon's shape.
-    this.draw(this.current, this.current.reduce((n, stroke, i) => (stroke.alpha ? i + 1 : n), 0));
+    this.draw(
+      this.current,
+      this.current.reduce((n, stroke, i) => (isNonZero(stroke.alpha) ? i + 1 : n), 0),
+    );
   }
 
   /**
@@ -162,23 +168,31 @@ export class RubyIcon {
    */
   private draw(shape: Shape, count = shape.length): void {
     const svg = this.svg().nativeElement;
-    while (svg.childElementCount > count) svg.lastElementChild!.remove();
+    while (svg.childElementCount > count) {
+      svg.lastElementChild!.remove();
+    }
     while (svg.childElementCount < count) {
       const path = svg.ownerDocument.createElementNS(SVG_NS, 'path');
       path.setAttribute('pathLength', '1');
       svg.appendChild(path);
     }
     // Array.from, not spread: the server DOM's children list is not iterable.
-    Array.from(svg.children as HTMLCollectionOf<SVGPathElement>).forEach((el, i) => {
+    Array.from(svg.children).forEach((el, i) => {
+      if (!(el instanceof SVGElement)) {
+        return;
+      }
       const { alpha, pts, trim } = shape[i];
-      if (alpha) el.setAttribute('d', pathData(pts));
-      else el.removeAttribute('d');
-      el.style.opacity = alpha > 0 && alpha < 1 ? String(alpha) : '';
+      if (isNonZero(alpha)) {
+        el.setAttribute('d', pathData(pts));
+      } else {
+        el.removeAttribute('d');
+      }
+      el.style.setProperty('opacity', alpha > 0 && alpha < 1 ? String(alpha) : '');
       // A drawn part is a dash on a path of length 1 (pathLength), offset to where the part starts.
       const [a, b] = trim;
       const whole = a <= 0 && b >= 1;
-      el.style.strokeDasharray = whole ? '' : `${b - a} 2`;
-      el.style.strokeDashoffset = whole ? '' : String(-a);
+      el.style.setProperty('stroke-dasharray', whole ? '' : `${b - a} 2`);
+      el.style.setProperty('stroke-dashoffset', whole ? '' : String(-a));
     });
   }
 }

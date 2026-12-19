@@ -1,5 +1,6 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
+import test from 'node:test';
+
 import { summarize } from './nav-stats.mjs';
 
 const series = (...times) => times.map((paint) => ({ paint }));

@@ -1,25 +1,27 @@
-import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  type ElementRef,
   input,
   model,
   output,
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { uniqueId } from 'ng-primitives/utils';
 import { NgpCombobox } from 'ng-primitives/combobox';
-import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
-import { provideValueAccessor } from '../choice/form-control';
+import { uniqueId } from 'ng-primitives/utils';
+
 import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
-import { RubyPickOption, optionRows } from './option';
+import { optionRows, type RubyPickOption } from './option';
+import { provideValueAccessor } from '../choice/form-control';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
+import { requireElement } from '../foundations/targets';
+import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -99,11 +101,10 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   protected readonly labels = injectRubyLabels();
   readonly id = input(uniqueId('ruby-combobox'));
   readonly emptyText = input<string | null>(null);
-  protected readonly compareOptions = (a: T | undefined, b: T | undefined) => this.compareWith()(optionValue(a), optionValue(b));
   readonly filter = input(true, { transform: booleanAttribute });
   readonly queryChange = output<string>();
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
-  readonly options = input.required<readonly RubyPickOption<T>[]>();
+  readonly options = input.required<ReadonlyArray<RubyPickOption<T>>>();
   readonly value = model<T | undefined>(undefined);
   protected readonly primitiveValue = computed(() => comboValue(this.value()));
   protected readonly control = this.value;
@@ -130,13 +131,18 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
     // While typing, the best match is the active one, so Enter picks it.
     afterRenderEffect(() => {
       const rows = this.rows();
-      if (!this.typing() || !rows.length) return;
+      if (!this.typing() || rows.length === 0) {
+        return;
+      }
       untracked(() => {
         const cb = this.combobox();
-        if (cb.open()) cb.activeDescendantManager.first({ origin: 'keyboard' });
+        if (cb.open()) {
+          cb.activeDescendantManager.first({ origin: 'keyboard' });
+        }
       });
     });
   }
+  protected readonly compareOptions = (a: T | undefined, b: T | undefined): boolean => this.compareWith()(optionValue(a), optionValue(b));
 
   /**
    * Focus and a pick select the picked label, so typing replaces it. A frame later: the click
@@ -145,12 +151,14 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   protected selectLabel(): void {
     const input = this.input().nativeElement;
     requestAnimationFrame(() => {
-      if (document.activeElement === input && !this.typing()) input.select();
+      if (document.activeElement === input && !this.typing()) {
+        input.select();
+      }
     });
   }
 
   protected typed(event: Event): void {
-    this.setQuery((event.target as HTMLInputElement).value, this.queryChange);
+    this.setQuery(requireElement(event.target, HTMLInputElement).value, this.queryChange);
     this.typing.set(true);
   }
 
@@ -166,14 +174,18 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
    * best match then, as the list shows it.
    */
   protected enter(cb: NgpCombobox): void {
-    const best = this.rows()[0];
-    if (!this.typing() || !best || best.disabled || cb.activeDescendantManager.id()) return;
+    const best = this.rows().at(0);
+    if (!this.typing() || !best || best.disabled === true || Boolean(cb.activeDescendantManager.id())) {
+      return;
+    }
     this.pick(best.value);
     cb.closeDropdown();
   }
 
   protected opened(open: boolean): void {
-    if (open) return;
+    if (open) {
+      return;
+    }
     this.typing.set(false);
     this.setQuery('', this.queryChange);
   }

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { rubyAtSign, rubyLock, rubySearch } from '@reazndev/ruby-ui/icons';
 import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
-import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
+import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
 
 @Component({
   selector: 'sc-sig-caret-page',

@@ -3,10 +3,10 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { rubyArrowUpRight, rubyGitBranch, rubyPlus } from '@reazndev/ruby-ui/icons';
-import { RubyCardImports, RubyCorner, RubySurface } from '@reazndev/ruby-ui/layout';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { RubyCardImports, type RubyCorner, RubySurface } from '@reazndev/ruby-ui/layout';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-lay-card-page',
@@ -236,7 +236,7 @@ export class LayCardPage {
   ];
   protected readonly wide = { w: 360, h: 96, btn: 'md' as const };
   protected readonly cornerOptions = pickOptions<RubyCorner>(this.corners);
-  protected readonly layerOptions: RubyPickOption<-1 | 0>[] = [{ value: -1, label: 'Recessed' }, { value: 0, label: 'Ground' }];
+  protected readonly layerOptions: Array<RubyPickOption<-1 | 0>> = [{ value: -1, label: 'Recessed' }, { value: 0, label: 'Ground' }];
   protected readonly corner = signal<RubyCorner>('top-right');
   protected readonly credits = signal(12480);
   protected readonly rubyPlus = rubyPlus;

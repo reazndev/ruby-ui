@@ -126,7 +126,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBanner, RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyBanner, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -134,7 +134,7 @@ import { RubyBanner, RubyStatus } from '@reazndev/ruby-ui/feedback';
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly statuses: { status: RubyStatus; text: string }[] = [
+  protected readonly statuses: Array<{ status: RubyStatus; text: string }> = [
     { status: 'info', text: 'Maintenance on Sunday, 02:00 to 03:00 UTC.' },
     { status: 'success', text: 'Your domain is verified.' },
     { status: 'warning', text: 'You have used 90% of your build minutes.' },

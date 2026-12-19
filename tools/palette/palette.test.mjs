@@ -12,6 +12,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 import { compile, compileString } from 'sass';
@@ -40,8 +41,11 @@ const [library] = (
     write: false,
   })
 ).outputFiles;
-const { paletteCss } = await import(`data:text/javascript;base64,${Buffer.from(library.text).toString('base64')}`);
-const sheet = paletteCss(PALETTE);
+let sheet;
+before(async () => {
+  const { paletteCss } = await import(`data:text/javascript;base64,${Buffer.from(library.text).toString('base64')}`);
+  sheet = paletteCss(PALETTE);
+});
 const loadPaths = [join(root, 'projects/ui/styles'), join(root, 'node_modules')];
 const ruby = compileString("@use 'ruby' with ($fonts: false);", { loadPaths }).css;
 const card = compile(join(root, 'projects/ui/src/lib/layout/card.scss'), { loadPaths }).css;
@@ -94,7 +98,7 @@ const files = {
 const csp = `default-src 'self'; style-src 'self' 'nonce-${NONCE}'; script-src 'self' 'nonce-${NONCE}'`;
 const server = createServer((req, res) => {
   const file = files[req.url ?? '/'];
-  if (!file) return res.writeHead(404).end();
+  if (!file) {return res.writeHead(404).end();}
   // The plain page sets --card-pad inline on a wrapper, which the strict policy would block.
   const policy = req.url === '/plain' ? {} : { 'content-security-policy': csp };
   res.writeHead(200, { 'content-type': file[0], ...policy }).end(file[1]);
@@ -123,8 +127,8 @@ async function open(colorScheme, { html, section } = {}) {
   await tab.locator('html[data-ready]').waitFor({ state: 'attached' });
   await tab.evaluate(
     ([htmlTheme, sectionTheme]) => {
-      if (htmlTheme) document.documentElement.setAttribute('data-theme', htmlTheme);
-      if (sectionTheme) document.querySelector('section').setAttribute('data-theme', sectionTheme);
+      if (htmlTheme) {document.documentElement.setAttribute('data-theme', htmlTheme);}
+      if (sectionTheme) {document.querySelector('section').setAttribute('data-theme', sectionTheme);}
     },
     [html, section],
   );
@@ -145,11 +149,11 @@ const read = (tab, selector) =>
 function assertMode(computed, selector) {
   const expected = tokens(selector);
   for (const name of ['--ruby-700', '--ruby-bright', '--ruby-deep', '--pri-ink', '--n1-top', '--ink'])
-    assert.equal(computed[name], expected.get(name), name);
+    {assert.equal(computed[name], expected.get(name), name);}
   assert.equal(computed['--page'], expected.get('--l-0-bg'), '--page');
   // Light accent text is ruby 700 itself; dark mixes the bright step with white.
-  if (selector === LIGHT) assert.equal(computed['--accent-fg'], expected.get('--ruby-700'), '--accent-fg');
-  else assert.ok(computed['--accent-fg'].includes(expected.get('--ruby-bright')), '--accent-fg');
+  if (selector === LIGHT) {assert.equal(computed['--accent-fg'], expected.get('--ruby-700'), '--accent-fg');}
+  else {assert.ok(computed['--accent-fg'].includes(expected.get('--ruby-bright')), '--accent-fg');}
 }
 
 const cases = [

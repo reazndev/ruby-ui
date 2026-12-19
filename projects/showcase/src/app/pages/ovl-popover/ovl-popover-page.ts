@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
-import { rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui/icons';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui/icons';
 import { RubyPopover, RubyPopoverTrigger } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { OVL_STYLES } from '../ovl-shared/ovl-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { OVL_STYLES } from '@showcase/pages/ovl-shared/ovl-shared';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-ovl-popover-page',

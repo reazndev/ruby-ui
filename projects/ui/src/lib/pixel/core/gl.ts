@@ -24,18 +24,18 @@ export function glProgram(gl: WebGL2RenderingContext, frag: string, uniforms: re
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(`[${tag}]`, gl.getShaderInfoLog(s));
+    if (gl.getShaderParameter(s, gl.COMPILE_STATUS) !== true) {reportError(new Error(`[${tag}] ${gl.getShaderInfoLog(s) ?? 'Shader compilation failed.'}`));}
     return s;
   };
-  const program = gl.createProgram()!;
+  const program = gl.createProgram();
   gl.attachShader(program, shader(gl.VERTEX_SHADER, vert));
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, frag));
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  if (gl.getProgramParameter(program, gl.LINK_STATUS) !== true) {return null;}
   return {
     gl,
     program,
-    vao: gl.createVertexArray()!,
+    vao: gl.createVertexArray(),
     loc: Object.fromEntries(uniforms.map((n) => [n, gl.getUniformLocation(program, n)])),
   };
 }

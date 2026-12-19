@@ -1,7 +1,9 @@
 // jsdom has no layout engine or Web Animations timeline. Browser tests exercise both.
-globalThis.ResizeObserver ??= class {
+const browser: Partial<typeof globalThis> = globalThis;
+browser.ResizeObserver ??= class {
   observe = () => undefined;
   unobserve = () => undefined;
   disconnect = () => undefined;
 };
-Element.prototype.getAnimations ??= () => [];
+const element: Partial<Element> = Element.prototype;
+element.getAnimations ??= () => [];

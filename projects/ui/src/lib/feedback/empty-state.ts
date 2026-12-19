@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RubyLayer, RubyShape } from '../foundations/shape';
-import { RubyIcon, RubyIconData } from '../icons';
+
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyIcon, type RubyIconData } from '../icons';
 
 /**
  * - `well`: the icon, the line and the action stacked and centered inside a −1 well, for an empty

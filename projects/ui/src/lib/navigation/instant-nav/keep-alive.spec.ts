@@ -1,25 +1,25 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, DetachedRouteHandle, Route, RouteReuseStrategy, UrlSegment } from '@angular/router';
+import { ActivatedRouteSnapshot, type Route, RouteReuseStrategy, UrlSegment } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RubyRouteReuse, provideRubyKeepAlive } from './keep-alive';
+
+import { provideRubyKeepAlive, RubyRouteReuse } from '../../effects/keep-alive';
 
 @Component({ template: '' })
 class Page {}
 
 /** A routed snapshot one level under the root, enough for the strategy's checks. */
 function visit(route: Route, path: string, children: ActivatedRouteSnapshot[] = []): ActivatedRouteSnapshot {
-  const root = { component: null, outlet: 'primary', url: [], children: [], data: {} } as unknown as ActivatedRouteSnapshot;
-  const snap = {
+  const root = Object.assign(new ActivatedRouteSnapshot(), { component: null, outlet: 'primary', url: [], data: {} });
+  Object.defineProperties(root, { children: { value: [] }, pathFromRoot: { value: [root] } });
+  const snap = Object.assign(new ActivatedRouteSnapshot(), {
     component: route.component ?? null,
     routeConfig: route,
     outlet: 'primary',
     url: path.split('/').map((p) => new UrlSegment(p, {})),
-    children,
     data: route.data ?? {},
-  } as unknown as ActivatedRouteSnapshot;
-  Object.assign(root, { pathFromRoot: [root] });
-  Object.assign(snap, { pathFromRoot: [root, snap] });
+  });
+  Object.defineProperties(snap, { children: { value: children }, pathFromRoot: { value: [root, snap], writable: true } });
   return snap;
 }
 
@@ -35,7 +35,9 @@ describe('RubyRouteReuse keep-alive', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'requestIdleCallback'] });
     TestBed.configureTestingModule({ providers: [provideRubyKeepAlive({ max: 2 })] });
-    reuse = TestBed.inject(RouteReuseStrategy) as RubyRouteReuse;
+    const strategy = TestBed.inject(RouteReuseStrategy);
+    if (!(strategy instanceof RubyRouteReuse)) {throw new Error('Missing RubyRouteReuse provider');}
+    reuse = strategy;
   });
 
   afterEach(() => vi.useRealTimers());
@@ -43,7 +45,7 @@ describe('RubyRouteReuse keep-alive', () => {
   it('keeps a left page and hands it back on the next visit', () => {
     const h = handle();
     expect(reuse.shouldDetach(visit(a, 'a'))).toBe(true);
-    reuse.store(visit(a, 'a'), h as unknown as DetachedRouteHandle);
+    reuse.store(visit(a, 'a'), h);
     expect(reuse.shouldAttach(visit(a, 'a'))).toBe(true);
     expect(reuse.retrieve(visit(a, 'a'))).toBe(h);
     reuse.store(visit(a, 'a'), null);
@@ -56,7 +58,7 @@ describe('RubyRouteReuse keep-alive', () => {
     Object.assign(root, { component: Page });
     const h = handle();
     expect(reuse.shouldDetach(route)).toBe(true);
-    reuse.store(route, h as unknown as DetachedRouteHandle);
+    reuse.store(route, h);
     expect(reuse.retrieve(visit(a, 'a'))).toBe(h);
 
     const child = visit(b, 'b');
@@ -66,9 +68,9 @@ describe('RubyRouteReuse keep-alive', () => {
 
   it('destroys the page left longest ago beyond max, in idle time', () => {
     const [ha, hb, hc] = [handle(), handle(), handle()];
-    reuse.store(visit(a, 'a'), ha as unknown as DetachedRouteHandle);
-    reuse.store(visit(b, 'b'), hb as unknown as DetachedRouteHandle);
-    reuse.store(visit(c, 'c'), hc as unknown as DetachedRouteHandle);
+    reuse.store(visit(a, 'a'), ha);
+    reuse.store(visit(b, 'b'), hb);
+    reuse.store(visit(c, 'c'), hc);
     expect(reuse.shouldAttach(visit(a, 'a'))).toBe(false);
     expect(destroyed(ha)).toBe(false);
     vi.runAllTimers();
@@ -87,12 +89,12 @@ describe('RubyRouteReuse keep-alive', () => {
     const route = visit(a, 'a');
     const old = handle();
     const leaving = handle();
-    reuse.store(visit(b, 'b'), old as unknown as DetachedRouteHandle);
+    reuse.store(visit(b, 'b'), old);
     reuse.hold(route, vi.fn());
-    reuse.store(route, leaving as unknown as DetachedRouteHandle);
+    reuse.store(route, leaving);
     reuse.clear();
     expect(destroyed(old)).toBe(true);
-    reuse.release(route, leaving as unknown as DetachedRouteHandle);
+    reuse.release(route, leaving);
     vi.runAllTimers();
     expect(destroyed(leaving)).toBe(true);
     expect(reuse.shouldAttach(route)).toBe(false);
@@ -103,10 +105,10 @@ describe('RubyRouteReuse keep-alive', () => {
     const h = handle();
     const take = vi.fn();
     reuse.hold(route, take);
-    reuse.store(route, h as unknown as DetachedRouteHandle);
+    reuse.store(route, h);
     expect(take).toHaveBeenCalledWith(h);
     expect(reuse.shouldAttach(visit(a, 'a'))).toBe(false);
-    reuse.release(route, h as unknown as DetachedRouteHandle);
+    reuse.release(route, h);
     expect(reuse.retrieve(visit(a, 'a'))).toBe(h);
   });
 });

@@ -109,7 +109,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
+import { RubySiteFooter, type RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 
 const FOOTER: readonly RubyFooterColumn[] = [
   {

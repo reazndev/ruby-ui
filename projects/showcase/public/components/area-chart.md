@@ -109,7 +109,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAreaChart, RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyAreaChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const END = new Date(2026, 10, 19);
 

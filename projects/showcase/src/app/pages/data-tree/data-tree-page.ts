@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
-import { rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui/icons';
-import { SC_KIT } from '../../kit/kit';
+import { RubyTree, type RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyCode, rubyFileText, rubyImage } from '@reazndev/ruby-ui/icons';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const FILES: RubyTreeNode[] = [
   {
@@ -60,7 +60,11 @@ const FILES: RubyTreeNode[] = [
 })
 export class DataTreePage {
   protected readonly files = FILES;
-  protected readonly closed = FILES.map(({ open, ...node }) => node);
+  protected readonly closed = FILES.map((file) => {
+    const node = { ...file };
+    delete node.open;
+    return node;
+  });
   protected readonly a = signal<RubyTreeNode | null>(FILES[0].children![0].children![1].children![0]);
   protected readonly b = signal<RubyTreeNode | null>(null);
 }

@@ -1,14 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ComponentRef,
+  type ComponentRef,
+  createComponent,
   EnvironmentInjector,
+  inject,
   Injectable,
   ViewEncapsulation,
-  createComponent,
-  inject,
 } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
+
+import { type RubyMotion } from '../foundations/motion/motion';
 
 /** One sweep crosses and rests in this long at speed ×1; shared by block and auto skeletons. */
 export const SKELETON_SWEEP_PERIOD = 1800;
@@ -16,7 +17,7 @@ export const SKELETON_SWEEP_PERIOD = 1800;
 /** Negative delay putting a sweep on the shared page clock, so skeletons that load together shine together. */
 export function skeletonSweepPhase(motion: RubyMotion): number {
   const period = motion.ms(SKELETON_SWEEP_PERIOD);
-  return period ? -(performance.now() % period) : 0;
+  return period !== 0 ? -(performance.now() % period) : 0;
 }
 
 /** Holds the global skeleton CSS, shared by the block and the auto skeleton. Never rendered. */

@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyCalendar, RubyCalendarView, RubyPickOption, RubyRangeCalendar, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyCalendar, type RubyCalendarView, type RubyPickOption, RubyRangeCalendar, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const today = new Date();
 const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
@@ -98,7 +98,7 @@ export class PickCalendarPage {
 
   protected readonly sunday = signal<Date | undefined>(day(0));
   protected readonly viewOptions = pickOptions<RubyCalendarView>(['month', 'week']);
-  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
+  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
   protected readonly tweaked = signal<Date | undefined>(day(0));
   protected readonly view = signal<RubyCalendarView>('month');
   protected readonly firstDay = signal<1 | 7>(1);

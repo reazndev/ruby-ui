@@ -2,10 +2,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyChip } from '@reazndev/ruby-ui/display';
-import { RubyCard, RubyScrollArea, RubyScrollEdge, RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubyCard, RubyScrollArea, type RubyScrollEdge, RubySurface } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const ROWS = [
   'Inbox', 'Drafts', 'Sent', 'Archive', 'Spam', 'Design review', 'Roadmap', 'Billing', 'Changelog',

@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import { type Routes } from '@angular/router';
 
 /** The sidebar demos' pages (vertical slide and cross-fade), shown in each demo's own outlet. */
 export const VT_PANELS = [

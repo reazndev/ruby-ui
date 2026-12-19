@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ScStat } from '../blocks/stat';
-import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { ScStat } from '@showcase/pages/blocks/stat';
+import { DISP_IMPORTS, DISP_STYLES } from '@showcase/pages/disp-shared/disp';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const TRENDS = [-0.2, -0.05, 0.124, 0.4] as const;
 type GoodWhen = 'up' | 'down';

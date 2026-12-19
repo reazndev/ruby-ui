@@ -7,9 +7,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+
 import { chromium } from 'playwright-core';
-import { summarize } from './nav-stats.mjs';
+
 import { identify } from './content-pixels.mjs';
+import { summarize } from './nav-stats.mjs';
 
 const string = { type: 'string' };
 const { values: opts } = parseArgs({
@@ -81,12 +83,13 @@ const config = {
   started: new Date().toISOString(),
 };
 
+// oxlint-disable-next-line max-lines-per-function -- Playwright serializes this callback alone. Observers and sample readers share its timing state.
 function arm({ root, path, selector, passive }) {
   const previous = document.querySelector(root);
   const entries = [];
   const observers = [];
   for (const type of ['soft-navigation', 'event', 'longtask', 'long-animation-frame']) {
-    if (!PerformanceObserver.supportedEntryTypes.includes(type)) continue;
+    if (!PerformanceObserver.supportedEntryTypes.includes(type)) {continue;}
     const observer = new PerformanceObserver((list) => entries.push(...list.getEntries()));
     observer.observe(type === 'event' ? { type, durationThreshold: 16 } : { type });
     observers.push(observer);
@@ -98,61 +101,60 @@ function arm({ root, path, selector, passive }) {
   const io = new IntersectionObserver((changes) => {
     for (const change of changes) {
       if (change.target === tracked)
-        intersection = change.intersectionRatio > 0 ? change.time : null;
+        {intersection = change.intersectionRatio > 0 ? change.time : null;}
     }
   });
+  function currentTarget() {
+    const route = document.querySelector(root);
+    return route && route !== previous && location.pathname === path && route.querySelector(selector);
+  }
+  function active(el) {
+    // The decorative chart SVG is aria-hidden. Its accessible host must remain visible.
+    return el && !el.closest('[hidden],[inert],[aria-busy=true],[data-ruby-route-leaving]') &&
+      !(el.closest('ruby-line-chart') ?? el).closest('[aria-hidden=true]');
+  }
+  function describe(el) {
+    const text = el.textContent.trim();
+    const cells = el.querySelectorAll('td').length;
+    const d = el.getAttribute('d');
+    if (d ? d.length <= 12 : text.length < 2 || (el.matches('tr') && cells < 2)) {return null;}
+    return { text: text.slice(0, 80), cells, pathLength: d?.length, tag: el.localName };
+  }
+  function visible(el) {
+    return (el.ownerSVGElement ?? el).checkVisibility({
+      opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true,
+    });
+  }
   const ready = new Promise((resolve) => {
     const timeout = setTimeout(() => resolve('Real target timeout: ' + path), 12000);
     addEventListener(
       'click',
       (e) => {
-        if (e.target.closest('a')?.pathname !== path) return resolve('Incorrect click');
+        if (e.target.closest('a')?.pathname !== path) {return resolve('Incorrect click');}
         click = e.timeStamp;
         if (passive) {
           clearTimeout(timeout);
           return resolve(null);
         }
         function tick() {
-          const route = document.querySelector(root);
-          const el =
-            route &&
-            route !== previous &&
-            location.pathname === path &&
-            route.querySelector(selector);
+          const el = currentTarget();
           if (el !== tracked) {
             audit = null;
             io.disconnect();
             tracked = el;
             intersection = null;
-            if (el) io.observe(el);
+            if (el) {io.observe(el);}
           }
-          // The decorative chart SVG is aria-hidden; the accessible chart host must not be.
-          if (
-            intersection &&
-            !el.closest('[hidden],[inert],[aria-busy=true],[data-ruby-route-leaving]') &&
-            !(el.closest('ruby-line-chart') ?? el).closest('[aria-hidden=true]')
-          ) {
-            const text = el.textContent.trim();
-            const d = el.getAttribute('d');
-            const cells = el.querySelectorAll('td').length;
-            const real = d ? d.length > 12 : text.length > 1 && (!el.matches('tr') || cells >= 2);
-            if (
-              real &&
-              (el.ownerSVGElement ?? el).checkVisibility({
-                opacityProperty: true,
-                visibilityProperty: true,
-                contentVisibilityAuto: true,
-              })
-            ) {
-              if (audit) {
-                proxy = performance.now();
-                clearTimeout(timeout);
-                io.disconnect();
-                return resolve(null);
-              }
-              audit = { text: text.slice(0, 80), cells, pathLength: d?.length, tag: el.localName };
-            } else audit = null;
-          } else audit = null;
+          const sample = intersection && active(el) ? describe(el) : null;
+          if (sample && visible(el)) {
+            if (audit) {
+              proxy = performance.now();
+              clearTimeout(timeout);
+              io.disconnect();
+              return resolve(null);
+            }
+            audit = sample;
+          } else {audit = null;}
           requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
@@ -160,6 +162,43 @@ function arm({ root, path, selector, passive }) {
       once,
     );
   });
+function timingSummary() {
+  const event = entries.find(
+    (e) => e.entryType === 'event' && e.name === 'click' && Math.abs(e.startTime - click) < 1,
+  );
+  const soft = entries.find(
+    (e) =>
+      e.entryType === 'soft-navigation' &&
+      new URL(e.name).pathname === path &&
+      e.presentationTime >= click &&
+      (event?.interactionId
+        ? e.interactionId === event.interactionId
+        : Math.abs(e.startTime - click) < 1),
+  );
+  const t0 = hover ?? down;
+  const tasks = entries.filter((e) => e.entryType === 'longtask');
+  const sum = (start, end) =>
+    tasks.reduce(
+      (total, e) =>
+        total +
+        Math.max(0, Math.min(end, e.startTime + e.duration) - Math.max(e.startTime, start)),
+      0,
+    );
+  return {
+    audit,
+    rect: tracked.getBoundingClientRect().toJSON(),
+    epoch: performance.timeOrigin + click,
+    pointerLead: click - down,
+    pointerOverLead: hover == null ? null : click - hover,
+    intersection: passive ? null : intersection - click,
+    frameProxy: passive ? null : proxy - click,
+    softPresentation: soft ? soft.presentationTime - click : null,
+    preClickLongTaskMs: sum(t0, click),
+    postClickLongTaskMs: sum(click, proxy ?? performance.now()),
+    inputDelay: event ? event.processingStart - click : null,
+  };
+}
+
   window.__contentBench = {
     ready,
     read() {
@@ -168,110 +207,58 @@ function arm({ root, path, selector, passive }) {
         ob.disconnect();
       }
       if (passive) {
-        const route = document.querySelector(root);
-        tracked =
-          route &&
-          route !== previous &&
-          location.pathname === path &&
-          route.querySelector(selector);
-        if (
-          !tracked ||
-          tracked.closest('[hidden],[inert],[aria-busy=true],[data-ruby-route-leaving]') ||
-          (tracked.closest('ruby-line-chart') ?? tracked).closest('[aria-hidden=true]')
-        ) {
-          throw Error('No active target after passive capture');
-        }
-        const text = tracked.textContent.trim();
-        const cells = tracked.querySelectorAll('td').length;
-        const d = tracked.getAttribute('d');
-        if (d ? d.length <= 12 : text.length < 2 || (tracked.matches('tr') && cells < 2)) {
-          throw Error('Empty target after passive capture');
-        }
-        audit = { text: text.slice(0, 80), cells, pathLength: d?.length, tag: tracked.localName };
+        tracked = currentTarget();
+        if (!active(tracked)) {throw Error('No active target after passive capture');}
+        audit = describe(tracked);
+        if (!audit) {throw Error('Empty target after passive capture');}
       }
-      if (
-        !tracked.isConnected ||
-        tracked !== document.querySelector(root)?.querySelector(selector) ||
-        !(tracked.ownerSVGElement ?? tracked).checkVisibility({
-          opacityProperty: true,
-          visibilityProperty: true,
-          contentVisibilityAuto: true,
-        })
-      ) {
+      if (!tracked.isConnected || tracked !== document.querySelector(root)?.querySelector(selector) || !visible(tracked)) {
         throw Error('Target changed or hidden before settlement');
       }
-      const event = entries.find(
-        (e) => e.entryType === 'event' && e.name === 'click' && Math.abs(e.startTime - click) < 1,
-      );
-      const soft = entries.find(
-        (e) =>
-          e.entryType === 'soft-navigation' &&
-          new URL(e.name).pathname === path &&
-          e.presentationTime >= click &&
-          (event?.interactionId
-            ? e.interactionId === event.interactionId
-            : Math.abs(e.startTime - click) < 1),
-      );
-      const t0 = hover ?? down;
-      const tasks = entries.filter((e) => e.entryType === 'longtask');
-      const sum = (start, end) =>
-        tasks.reduce(
-          (total, e) =>
-            total +
-            Math.max(0, Math.min(end, e.startTime + e.duration) - Math.max(e.startTime, start)),
-          0,
-        );
-      return {
-        audit,
-        rect: tracked.getBoundingClientRect().toJSON(),
-        epoch: performance.timeOrigin + click,
-        pointerLead: click - down,
-        pointerOverLead: hover == null ? null : click - hover,
-        intersection: passive ? null : intersection - click,
-        frameProxy: passive ? null : proxy - click,
-        softPresentation: soft ? soft.presentationTime - click : null,
-        preClickLongTaskMs: sum(t0, click),
-        postClickLongTaskMs: sum(click, proxy ?? performance.now()),
-        inputDelay: event ? event.processingStart - click : null,
-      };
+      return timingSummary();
     },
   };
+}
+
+async function openTarget({ page, cdp, cpu, mode, base, target }) {
+  if (cpu > 1) {await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });}
+  if (mode === 'cold')
+    {await page.addInitScript(() => {
+      const disable = () => document.documentElement.setAttribute('data-ruby-prefetch', 'off');
+      if (document.documentElement) {disable();}
+      else {document.addEventListener('readystatechange', disable, { once: true });}
+    });}
+  const neutral = target === 'installation' ? 'table' : 'installation';
+  const link = (p) => page.locator(links + '[href="/' + p + '"]').first();
+  await page.goto(base + '/' + neutral, { waitUntil: 'domcontentloaded' });
+  await page
+    .locator(root + ' h1')
+    .first()
+    .waitFor();
+  await page.evaluate(() => document.fonts.ready.then(() => {}));
+  await page.waitForTimeout(mode === 'cold' ? 500 : 2000);
+  if (mode === 'revisit') {
+    for (const dest of [target, neutral]) {
+      await link(dest).click();
+      await page.waitForURL(base + '/' + dest);
+      await page
+        .locator(root + ' ' + (dest === target ? targets[target] : 'h1'))
+        .first()
+        .waitFor();
+      await page.waitForTimeout(500);
+    }
+  }
+  const control = link(target);
+  await control.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  return control;
 }
 
 async function measure({ base, page: target, cpu, mode, id }) {
   const page = await browser.newPage({ viewport });
   try {
     const cdp = await page.context().newCDPSession(page);
-    if (cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
-    if (mode === 'cold')
-      await page.addInitScript(() => {
-        const disable = () => document.documentElement.setAttribute('data-ruby-prefetch', 'off');
-        if (document.documentElement) disable();
-        else document.addEventListener('readystatechange', disable, { once: true });
-      });
-    const neutral = target === 'installation' ? 'table' : 'installation';
-    const link = (p) => page.locator(links + '[href="/' + p + '"]').first();
-    await page.goto(base + '/' + neutral, { waitUntil: 'domcontentloaded' });
-    await page
-      .locator(root + ' h1')
-      .first()
-      .waitFor();
-    await page.evaluate(() => document.fonts.ready.then(() => {}));
-    await page.waitForTimeout(mode === 'cold' ? 500 : 2000);
-    if (mode === 'revisit') {
-      for (const dest of [target, neutral]) {
-        await link(dest).click();
-        await page.waitForURL(base + '/' + dest);
-        await page
-          .locator(root + ' ' + (dest === target ? targets[target] : 'h1'))
-          .first()
-          .waitFor();
-        await page.waitForTimeout(500);
-      }
-    }
-    const control = link(target);
-    await control.scrollIntoViewIfNeeded();
-    await page.mouse.move(0, 0);
+    const control = await openTarget({ page, cdp, cpu, mode, base, target });
     const frames = [];
     let before;
     if (opts.pixels) {
@@ -293,19 +280,19 @@ async function measure({ base, page: target, cpu, mode, id }) {
       await page.waitForTimeout(250);
       await page.mouse.down();
       await page.mouse.up();
-    } else await control.click();
+    } else {await control.click();}
     const error = await page.evaluate(() => window.__contentBench.ready);
-    if (error) throw Error(error);
+    if (error) {throw Error(error);}
     await page.waitForTimeout(opts.passive ? 2000 * cpu : 500);
-    if (opts.pixels && opts.passive) await cdp.send('Page.stopScreencast');
+    if (opts.pixels && opts.passive) {await cdp.send('Page.stopScreencast');}
     const sample = await page.evaluate(() => window.__contentBench.read());
     if (opts.pixels) {
-      if (!opts.passive) await cdp.send('Page.stopScreencast');
+      if (!opts.passive) {await cdp.send('Page.stopScreencast');}
       const after = await page.screenshot();
       const match = identify(before, after, sample.rect, frames, sample.epoch);
       sample.pixelMatch = match.time;
       sample.pixelAudit = match.audit;
-      if (match.image) writeFileSync(join(out, id + '.png'), match.image);
+      if (match.image) {writeFileSync(join(out, id + '.png'), match.image);}
     }
     return sample;
   } finally {
@@ -326,57 +313,59 @@ function save() {
       key,
       softPresentation: metric((s) => s.softPresentation),
       frameProxy: metric((s) => s.frameProxy),
-      ...(opts.pixels
-        ? {
+      ...(opts.pixels && {
             pixelMatch: metric((s) => s.pixelMatch),
             downToPixel: metric((s) =>
               s.pixelMatch == null ? null : s.pixelMatch + s.pointerLead,
             ),
-          }
-        : {}),
+          }),
     };
   });
   writeFileSync(join(out, 'results.json'), JSON.stringify({ config, rows, samples }, null, 2));
 }
 
+async function measureRounds(cpu, mode, page) {
+  for (let round = 0; round < runs; round++) {
+    for (const base of round % 2 ? [...bases].reverse() : bases) {
+      const item = {
+        id: String(samples.length + 1).padStart(5, '0'),
+        base,
+        cpu,
+        mode,
+        page,
+        round,
+      };
+      try {
+        Object.assign(item, await measure(item));
+      } catch (e) {
+        item.error = String(e).split('\n')[0];
+      }
+      samples.push(item);
+      save();
+      console.log(
+        item.id,
+        base,
+        cpu,
+        mode,
+        page,
+        item.error ?? {
+          soft: item.softPresentation,
+          proxy: item.frameProxy,
+          pixel: item.pixelMatch,
+        },
+      );
+      if (item.error || (opts.pixels ? item.pixelMatch : item.softPresentation) == null)
+        {process.exitCode = 1;}
+    }
+  }
+}
+
 try {
   for (const cpu of cpus)
-    for (const mode of modes)
-      for (const page of pages) {
-        for (let round = 0; round < runs; round++) {
-          for (const base of round % 2 ? [...bases].reverse() : bases) {
-            const item = {
-              id: String(samples.length + 1).padStart(5, '0'),
-              base,
-              cpu,
-              mode,
-              page,
-              round,
-            };
-            try {
-              Object.assign(item, await measure(item));
-            } catch (e) {
-              item.error = String(e).split('\n')[0];
-            }
-            samples.push(item);
-            save();
-            console.log(
-              item.id,
-              base,
-              cpu,
-              mode,
-              page,
-              item.error ?? {
-                soft: item.softPresentation,
-                proxy: item.frameProxy,
-                pixel: item.pixelMatch,
-              },
-            );
-            if (item.error || (opts.pixels ? item.pixelMatch : item.softPresentation) == null)
-              process.exitCode = 1;
-          }
-        }
-      }
+    {for (const mode of modes)
+      {for (const page of pages) {
+        await measureRounds(cpu, mode, page);
+      }}}
 } finally {
   await browser.close();
 }

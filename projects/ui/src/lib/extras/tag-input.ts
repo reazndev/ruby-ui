@@ -1,25 +1,29 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  afterRenderEffect,
   computed,
+  ElementRef,
   inject,
   input,
   model,
   untracked,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
+
 import { provideValueAccessor } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
-import { RUBY_DURATION, RUBY_EASE } from '../foundations/motion/motion';
+import { itemAt } from '../foundations/indexed';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION } from '../foundations/motion/motion';
+import { requireElement } from '../foundations/targets';
 import { rubyPlus } from '../icons/icons';
 import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
-import { RubyPickOption, rankOptions } from '../pickers/option';
+import { rankOptions, type RubyPickOption } from '../pickers/option';
 import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
 
@@ -112,7 +116,7 @@ export class RubyTagInput extends RubyChipField<string> {
   readonly placeholder = input(this.labels.tagPlaceholder);
 
   /** The matching suggestions, best first, then the typed text as a new tag. */
-  protected readonly shown = computed<RubyPickOption<string>[]>(() => {
+  protected readonly shown = computed<Array<RubyPickOption<string>>>(() => {
     const tags = this.value();
     const q = this.query().trim();
     const known = rankOptions(
@@ -121,13 +125,15 @@ export class RubyTagInput extends RubyChipField<string> {
         .map((s) => ({ value: s, label: s })),
       q,
     );
-    const isNew = q && !tags.some((t) => same(t, q)) && !known.some((o) => same(o.value, q));
-    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: rubyPlus, hint: this.labels.tagNew }] : known;
+    const isNew = q !== '' && !tags.some((t) => same(t, q)) && !known.some((o) => same(o.value, q));
+    return Boolean(isNew) && this.suggestions().length > 0
+      ? [...known, { value: q, label: q, icon: rubyPlus, hint: this.labels.tagNew }]
+      : known;
   });
 
   private readonly combobox = viewChild.required(NgpCombobox);
-  private readonly inputEl = viewChild.required('input', { read: ElementRef<HTMLInputElement> });
-  private readonly chipEls = viewChildren(RubyChip, { read: ElementRef<HTMLElement> });
+  private readonly inputEl = viewChild.required<unknown, ElementRef<HTMLInputElement>>('input', { read: ElementRef });
+  private readonly chipEls = viewChildren<unknown, ElementRef<HTMLElement>>(RubyChip, { read: ElementRef<HTMLElement> });
   private readonly announcer = inject(RubyAnnouncer);
 
   constructor() {
@@ -138,9 +144,14 @@ export class RubyTagInput extends RubyChipField<string> {
       const q = this.query();
       untracked(() => {
         const cb = this.combobox();
-        if (!cb.open()) return;
-        if (!shown.length) cb.closeDropdown();
-        else if (q) cb.activeDescendantManager.first({ origin: 'keyboard' });
+        if (!cb.open()) {
+          return;
+        }
+        if (shown.length === 0) {
+          cb.closeDropdown();
+        } else if (q !== '') {
+          cb.activeDescendantManager.first({ origin: 'keyboard' });
+        }
       });
     });
   }
@@ -151,7 +162,9 @@ export class RubyTagInput extends RubyChipField<string> {
   }
 
   private append(raw: string[]): void {
-    if (this.isDisabled()) return;
+    if (this.isDisabled()) {
+      return;
+    }
     const key = (tag: string) => tag.normalize().toLocaleLowerCase();
     const current = this.value();
     const seen = new Map(current.map((tag, i) => [key(tag), i]));
@@ -160,29 +173,37 @@ export class RubyTagInput extends RubyChipField<string> {
       const id = key(tag);
       const at = seen.get(id);
       if (at !== undefined) {
-        if (raw.length === 1) this.nudge(at);
+        if (raw.length === 1) {
+          this.nudge(at);
+        }
         continue;
       }
       seen.set(id, seen.size);
       added.push(tag);
     }
-    if (!added.length) return;
+    if (added.length === 0) {
+      return;
+    }
     this.commit([...current, ...added]);
-    this.announcer.polite(added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length));
+    this.announcer
+      .polite(added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length))
+      .catch((error: unknown) => reportError(error));
   }
 
   protected override drop(tag: string): void {
-    if (this.isDisabled()) return;
+    if (this.isDisabled()) {
+      return;
+    }
     super.drop(tag);
-    this.announcer.polite(this.labels.tagRemoved(tag));
+    this.announcer.polite(this.labels.tagRemoved(tag)).catch((error: unknown) => reportError(error));
   }
 
   /** A comma (typed, or from a phone keyboard that sends no key name) ends the tag before it. */
   protected typed(event: Event): void {
-    const input = event.target as HTMLInputElement;
+    const input = requireElement(event.target, HTMLInputElement);
     const parts = input.value.split(SEPARATORS);
     const rest = parts.pop() ?? '';
-    if (parts.length) {
+    if (parts.length > 0) {
       this.append(parts);
       input.value = rest;
     }
@@ -191,7 +212,9 @@ export class RubyTagInput extends RubyChipField<string> {
 
   protected pasted(event: ClipboardEvent): void {
     const text = event.clipboardData?.getData('text') ?? '';
-    if (!SEPARATORS.test(text)) return;
+    if (!SEPARATORS.test(text)) {
+      return;
+    }
     event.preventDefault();
     this.append((this.query() + text).split(SEPARATORS));
     this.clearQuery();
@@ -205,7 +228,9 @@ export class RubyTagInput extends RubyChipField<string> {
 
   /** Enter with no active option adds the text as typed; otherwise the combobox picks it. */
   protected enter(event: Event, cb: NgpCombobox): void {
-    if (cb.open() && cb.activeDescendantManager.id()) return;
+    if (cb.open() && Boolean(cb.activeDescendantManager.id())) {
+      return;
+    }
     event.preventDefault();
     this.add(this.query());
     this.clearQuery();
@@ -218,12 +243,11 @@ export class RubyTagInput extends RubyChipField<string> {
 
   /** Highlight the existing chip when a tag repeats. */
   private nudge(index: number): void {
-    const el = this.chipEls()[index]?.nativeElement;
-    if (!el || this.motion.instant()) return;
+    const el = itemAt(this.chipEls(), index)?.nativeElement;
+    if (!el || this.motion.instant()) {
+      return;
+    }
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    el.animate(
-      [{ opacity: 0.5 }, { opacity: 1 }],
-      { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
-    );
+    el.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out });
   }
 }

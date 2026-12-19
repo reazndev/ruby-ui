@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef } from '@angular/core';
-import { RubyCartesianChart, RubyChartBase, chartColor } from './chart';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { ChangeDetectionStrategy, Component, computed, forwardRef, ViewEncapsulation } from '@angular/core';
+
+import { chartColor, RubyCartesianChart, RubyChartBase } from './chart';
 import { RubyChartFrame } from './frame';
 import { lineMarks } from './paths';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 
 let uid = 0;
 

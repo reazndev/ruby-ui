@@ -1,4 +1,4 @@
-import { PreviewEntry } from '../preview';
+import { type PreviewEntry } from '@showcase/browse/preview';
 
 const foundation = () => import('./foundation-previews');
 const action = () => import('./action-previews');

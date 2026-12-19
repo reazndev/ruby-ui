@@ -3,13 +3,13 @@
  * tick and label follows the same values. Framework-free.
  */
 
-export type Matrix = readonly (readonly number[])[];
+export type Matrix = ReadonlyArray<readonly number[]>;
 
 /** A row resampled to `n` values along its length, so a 7-point series can morph into a 30-point one. */
 function resample(row: readonly number[], n: number): number[] {
-  if (row.length === n) return [...row];
-  if (!row.length) return Array(n).fill(0);
-  if (row.length === 1 || n === 1) return Array(n).fill(row[0]);
+  if (row.length === n) {return [...row];}
+  if (row.length === 0) {return Array<number>(n).fill(0);}
+  if (row.length === 1 || n === 1) {return Array<number>(n).fill(row[0]);}
   return Array.from({ length: n }, (_, i) => {
     const t = (i / (n - 1)) * (row.length - 1);
     const k = Math.min(row.length - 2, Math.floor(t));
@@ -47,7 +47,7 @@ export class MatrixTween {
   }
 
   at(now: number): Matrix {
-    if (this.duration <= 0 || now >= this.end) return this.to;
+    if (this.duration <= 0 || now >= this.end) {return this.to;}
     return this.to.map((row, r) =>
       row.map((v, i) => {
         const t = Math.min(1, Math.max(0, (now - this.start - this.stagger * i) / this.duration));

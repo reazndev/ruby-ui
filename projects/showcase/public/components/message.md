@@ -146,15 +146,15 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import {
   Component,
-  DestroyRef,
   afterNextRender,
   booleanAttribute,
+  DestroyRef,
   inject,
   input,
   signal,
-  Injectable,
-  OnDestroy,
   computed,
+  Injectable,
+  type OnDestroy,
 } from '@angular/core';
 import {
   RubyMessageImports,
@@ -165,13 +165,13 @@ import {
   RubyToolCall,
   RubyStreamingText,
   RubyThread,
-  RubyComposerLayout,
-  RubyMessageActionsLook,
-  RubyToolStatus,
+  type RubyComposerLayout,
+  type RubyMessageActionsLook,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
 
@@ -232,11 +232,17 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
   const next = (i: number) => {
-    if (i >= parts.length) return finish();
+    if (i >= parts.length) {
+      finish();
+      return;
+    }
     soFar += parts[i];
     onText(soFar);
     const r = Math.random();
-    const gap = r < 0.12 ? 0 : r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    let gap = 0;
+    if (r >= 0.12) {
+      gap = r > 0.95 ? 260 + Math.random() * 220 : 22 + Math.random() * 60;
+    }
     timer = setTimeout(() => next(i + 1), gap * pace);
   };
   timer = setTimeout(() => next(0), 120 * pace);
@@ -249,18 +255,18 @@ function fakeStream(text: string, onText: (soFar: string) => void, pace = 1): Fa
   };
 }
 
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const wait = (ms: number): Promise<void> => new Promise<void>((r) => setTimeout(r, ms));
 
 @Injectable()
 export class ChatDemo implements OnDestroy {
   readonly messages = signal<readonly DemoMessage[]>([]);
-  readonly files = signal<readonly { id: number; name: string }[]>([]);
-  readonly busy = computed(() => this.messages().some((m) => m.streaming));
+  readonly files = signal<ReadonlyArray<{ id: number; name: string }>>([]);
+  readonly busy = computed(() => this.messages().some((m) => m.streaming === true));
   private id = 0;
   private stream?: FakeStream;
   private run = 0;
 
-  seed(history: readonly Omit<DemoMessage, 'id'>[]): this {
+  seed(history: ReadonlyArray<Omit<DemoMessage, 'id'>>): this {
     this.messages.set(history.map((m) => ({ ...m, id: this.id++ })));
     return this;
   }
@@ -288,7 +294,7 @@ export class ChatDemo implements OnDestroy {
         from: 'assistant',
         text: '',
         streaming: true,
-        ...(steps ? { thoughts: '', thinking: true, tools: [] } : {}),
+        ...(steps && { thoughts: '', thinking: true, tools: [] }),
       },
     ]);
     const patch = (p: Partial<DemoMessage>) =>
@@ -297,7 +303,9 @@ export class ChatDemo implements OnDestroy {
     if (steps) {
       this.stream = fakeStream(DEMO_THOUGHTS, (t) => patch({ thoughts: t }), 1.3);
       await this.stream.done;
-      if (!live()) return;
+      if (!live()) {
+        return;
+      }
       patch({ thinking: false });
       for (const [label, meta, ms] of [
         ['Read design.md', '0.9s', 900],
@@ -306,13 +314,17 @@ export class ChatDemo implements OnDestroy {
         const tools = this.messages().find((m) => m.id === id)?.tools ?? [];
         patch({ tools: [...tools, { label, meta: '', status: 'running' }] });
         await wait(ms);
-        if (!live()) return;
+        if (!live()) {
+          return;
+        }
         patch({ tools: tools.concat({ label, meta, status: 'done' }) });
       }
     }
     this.stream = fakeStream(answer, (t) => patch({ text: t }));
     await this.stream.done;
-    if (live()) patch({ streaming: false });
+    if (live()) {
+      patch({ streaming: false });
+    }
   }
 
   /** Stops whatever is streaming and keeps what arrived. */
@@ -321,7 +333,7 @@ export class ChatDemo implements OnDestroy {
     this.stream?.stop();
     this.messages.update((list) =>
       list.map((m) =>
-        m.streaming
+        m.streaming === true
           ? {
               ...m,
               streaming: false,
@@ -343,15 +355,20 @@ export class ChatDemo implements OnDestroy {
   retry(id: number): void {
     const list = this.messages();
     const at = list.findIndex((m) => m.id === id);
-    const prompt = list[at - 1]?.text;
-    if (!prompt) return;
+    if (at <= 0) {
+      return;
+    }
+    const prompt = list[at - 1].text;
+    if (prompt === '') {
+      return;
+    }
     this.stop();
     this.messages.set(list.slice(0, at - 1));
-    this.ask(prompt);
+    this.ask(prompt).catch(reportError);
   }
 }
 
-const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
+const DEMO_HISTORY: ReadonlyArray<Omit<DemoMessage, 'id'>> = [
   { from: 'user', text: 'What makes a control feel tactile?' },
   {
     from: 'assistant',
@@ -422,7 +439,7 @@ export class ScDemoChat {
   readonly actions = input<RubyMessageActionsLook>('tray');
   readonly suggestions = input(false, { transform: booleanAttribute });
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   readonly autoplay = input<string | null>(null);
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
@@ -435,15 +452,19 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {
+        timer = setTimeout(() => this.send(prompt), 700);
+      }
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => (f.name === '' ? 'pasted.png' : f.name));
   }
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat
+      .ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT })
+      .catch(reportError);
   }
 }
 

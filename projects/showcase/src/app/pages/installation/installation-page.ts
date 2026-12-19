@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
-import { CONFIG, INSTALL, INSTALL_EXAMPLE, REQUIREMENTS, STYLES } from '../../kit/doc-content';
-import { ScPage } from '../../kit/kit';
+import { CONFIG, INSTALL, INSTALL_EXAMPLE, REQUIREMENTS, STYLES } from '@showcase/kit/doc-content';
+import { ScPage } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-installation-page',

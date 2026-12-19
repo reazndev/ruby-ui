@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input } from '@angular/core';
+
 import { BLUR_IN, enterOnView } from './enter';
 import { loadEffectStyles } from './styles';
 
@@ -30,7 +31,7 @@ export class RubyTextReveal {
 
   constructor() {
     loadEffectStyles();
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     enterOnView(host, () => [...host.querySelectorAll<HTMLElement>('.ruby-reveal-word')], BLUR_IN, this.step);
   }
 }

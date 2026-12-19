@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 import { NgpDescription, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
+
 import { RubyAutoSkeleton } from '../../feedback/auto-skeleton/auto-skeleton';
 import { RubySection } from '../../layout/section';
 import { RubySurface } from '../../layout/surface';

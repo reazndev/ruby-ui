@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, numberAttribute, ViewEncapsulation } from '@angular/core';
+
 import { RubySlidingNumber } from '../effects/sliding-number';
 
 /** Status colors from the theme, plus neutral gray and the ruby accent. */

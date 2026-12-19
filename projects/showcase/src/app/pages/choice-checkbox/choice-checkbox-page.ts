@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RubyCheckbox, RubySwitch } from '@reazndev/ruby-ui/choice';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
+import { map } from 'rxjs';
 
 @Component({
   selector: 'sc-choice-checkbox-page',
@@ -83,12 +83,6 @@ export class ChoiceCheckboxPage {
   protected readonly picked = signal([true, false, true]);
   protected readonly all = computed(() => this.picked().every(Boolean));
   protected readonly some = computed(() => this.picked().some(Boolean) && !this.all());
-  protected setAll(on: boolean): void {
-    this.picked.set(this.files.map(() => on));
-  }
-  protected pick(i: number, on: boolean): void {
-    this.picked.update((p) => p.map((v, j) => (j === i ? on : v)));
-  }
 
   protected readonly form = new FormGroup({ terms: new FormControl(false), news: new FormControl(true) });
   protected readonly value = toSignal(this.form.valueChanges.pipe(map(() => this.form.getRawValue())), {
@@ -97,5 +91,11 @@ export class ChoiceCheckboxPage {
   protected readonly locked = new FormGroup({ terms: new FormControl(false), news: new FormControl(true) });
   constructor() {
     this.locked.disable();
+  }
+  protected setAll(on: boolean): void {
+    this.picked.set(this.files.map(() => on));
+  }
+  protected pick(i: number, on: boolean): void {
+    this.picked.update((p) => p.map((v, j) => (j === i ? on : v)));
   }
 }

@@ -1,21 +1,24 @@
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  contentChild,
   DestroyRef,
   Directive,
   ElementRef,
+  inject,
+  linkedSignal,
   PLATFORM_ID,
   TemplateRef,
   ViewEncapsulation,
-  contentChild,
-  inject,
-  linkedSignal,
 } from '@angular/core';
-import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
-import { NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger, injectCollapsibleState } from 'ng-primitives/collapsible';
+import { injectCollapsibleState, NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger } from 'ng-primitives/collapsible';
+
 import { RubyAnimateHeight } from '../effects/animate-height';
 import { cancelFrame } from '../foundations/dom';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero } from '../foundations/numeric';
 
 /**
  * Shows and hides content with animated height. Behavior and ARIA come from the ng-primitives
@@ -147,13 +150,15 @@ export class RubyCollapsibleContent {
   /** Latches on the first open, so lazy content is built once and kept. */
   protected readonly opened = linkedSignal<boolean, boolean>({
     source: () => this.state().open(),
-    computation: (open, previous) => open || !!previous?.value,
+    computation: (open, previous) => open || previous?.value === true,
   });
 
   constructor() {
     // The server has no MutationObserver and draws no motion.
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
+      return;
+    }
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const motion = inject(RubyMotion);
     // Content that starts closed is hidden (until-found) before it is ever drawn, so its CSS
     // transition has no closed style to start from on the first open: fade it in from code.
@@ -163,7 +168,9 @@ export class RubyCollapsibleContent {
       frame = requestAnimationFrame(() => settled(host));
       const inner = host.firstElementChild;
       const duration = motion.ms(RUBY_DURATION.enter);
-      if (host.hasAttribute('data-closed') || !inner || !duration) return;
+      if (host.hasAttribute('data-closed') || !inner || !isNonZero(duration)) {
+        return;
+      }
       inner.animate([{ opacity: 0, filter: 'blur(1.2px)' }, {}], { duration, easing: RUBY_EASE.out });
     });
     watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
@@ -184,13 +191,19 @@ function settled(host: HTMLElement): void {
   // ng-primitives doesn't set a motion marker on initial render. Without one there is nothing
   // for an animationend event to clear, and getAnimations() can force the new page to lay out.
   const pending = () => host.hasAttribute('data-enter') || host.hasAttribute('data-exit');
-  if (!pending()) return;
+  if (!pending()) {
+    return;
+  }
   // Only the height and the inner fade: looping animations inside the content never finish.
   const motion = () => [host, host.firstElementChild].flatMap((el) => el?.getAnimations() ?? []);
-  void Promise.allSettled(motion().map((animation) => animation.finished)).then(() => {
-    if (!pending() || motion().some((animation) => animation.playState === 'running')) return;
-    host.dispatchEvent(new AnimationEvent('animationend'));
-  });
+  Promise.allSettled(motion().map((animation) => animation.finished))
+    .then(() => {
+      if (!pending() || motion().some((animation) => animation.playState === 'running')) {
+        return;
+      }
+      host.dispatchEvent(new AnimationEvent('animationend'));
+    })
+    .catch((error: unknown) => reportError(error));
 }
 
 export const RubyCollapsibleImports = [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyCollapsibleLazy] as const;

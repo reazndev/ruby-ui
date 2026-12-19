@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RubyMotion, provideRuby } from '@reazndev/ruby-ui';
+import { provideRuby, RubyMotion } from '@reazndev/ruby-ui';
 
 /** An app that sets only the speed: none of the opt-in features may reach its bundle. */
 @Component({

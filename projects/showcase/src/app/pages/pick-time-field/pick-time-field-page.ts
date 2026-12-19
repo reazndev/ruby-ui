@@ -4,8 +4,8 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
 
 @Component({
   selector: 'sc-pick-time-field-page',
@@ -84,7 +84,7 @@ export class PickTimeFieldPage {
   protected readonly value = toSignal(this.start.valueChanges, { initialValue: this.start.value });
 
   protected toggle(): void {
-    if (this.start.disabled) this.start.enable();
-    else this.start.disable();
+    if (this.start.disabled) {this.start.enable();}
+    else {this.start.disable();}
   }
 }

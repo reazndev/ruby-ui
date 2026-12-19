@@ -1,12 +1,15 @@
-import { DestroyRef, Directive, ElementRef, afterRenderEffect, contentChild, effect, inject, input } from '@angular/core';
+import { afterRenderEffect, contentChild, DestroyRef, Directive, effect, ElementRef, inject, input } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
+
+import { cancelAnimations } from '../foundations/dom';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { motionBlur } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
 import { layoutSize } from '../foundations/shape/box';
 import { RubyShape } from '../foundations/shape/shape';
-import { motionBlur } from '../foundations/motion/effects';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { restingOffset } from '../overlays/float';
-import { cancelAnimations } from '../foundations/dom';
 
 /**
  * The floating-ui offset of a pick panel: its near edge sits on the trigger's centre line, so the
@@ -40,14 +43,14 @@ const ROW_BLUR = 1.2;
 export class RubyPickFloat {
   readonly trigger = input<HTMLElement | null | undefined>(null, { alias: 'rubyPickFloat' });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** The well's shape, redrawn when the cut changes: the engine does not watch `--cup`. */
   private readonly shape = contentChild(RubyShape);
   private readonly motion = inject(RubyMotion);
   private readonly overlay = injectOverlay();
   /** Where floating-ui put the well, so the cut goes on the side that faces the trigger. */
   protected readonly placement = this.overlay.finalPlacement;
-  private running: Animation[] = [];
+  private readonly running: Animation[] = [];
   private frame = 0;
   /** The well at full height: how tall it is and where its list was scrolled. */
   private rest = { height: 0, scroll: 0 };
@@ -62,7 +65,9 @@ export class RubyPickFloat {
     // Reserve the cut before the overlay measures its first position. A chip field can grow later.
     effect((onCleanup) => {
       const trigger = this.trigger();
-      if (!trigger) return;
+      if (!trigger) {
+        return;
+      }
       const tuck: RubyMeasure = () => this.tuck(trigger);
       tuck([]);
       rubySizes.observe(trigger, tuck);
@@ -74,22 +79,32 @@ export class RubyPickFloat {
     afterRenderEffect(() => {
       // Read first, so the effect runs again when the well starts to close.
       const isClosing = overlay.isClosing();
-      if (!overlay.isPositioned()) return;
+      if (!overlay.isPositioned()) {
+        return;
+      }
       if (!shown) {
         shown = true;
         this.host.setAttribute('data-ruby-in', '');
-        if (this.motion.instant()) return;
+        if (this.motion.instant()) {
+          return;
+        }
         this.slide(this.cup(), this.measureRest(), this.motion.ms(RUBY_DURATION.enter));
         return;
       }
-      if (isClosing === closing) return;
+      if (isClosing === closing) {
+        return;
+      }
       closing = isClosing;
-      if (this.motion.instant()) return;
+      if (this.motion.instant()) {
+        return;
+      }
       // Closing slides the well back under the trigger; reopening mid-way slides it out again.
       const now = this.height();
       if (isClosing) {
         // Open and still, the well may have changed since it opened (a filtered list).
-        if (!this.host.hasAttribute('data-ruby-sliding')) this.measureRest();
+        if (!this.host.hasAttribute('data-ruby-sliding')) {
+          this.measureRest();
+        }
         this.slide(now, this.cup(), this.motion.ms(RUBY_DURATION.move));
       } else {
         this.slide(now, this.measureRest(), this.motion.ms(RUBY_DURATION.enter));
@@ -110,14 +125,14 @@ export class RubyPickFloat {
   private tuck(trigger: HTMLElement): void {
     const cs = getComputedStyle(trigger);
     const [, h] = layoutSize(trigger, cs);
-    const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, h / 2);
+    const r = Math.min(nonZeroOr(parseFloat(cs.borderTopLeftRadius), 0), h / 2);
     this.host.style.setProperty('--cup', `${h / 2}px`);
     this.host.style.setProperty('--cup-r', `${r}px`);
     this.shape()?.redraw();
   }
 
   private cup(): number {
-    return parseFloat(this.host.style.getPropertyValue('--cup')) || 0;
+    return nonZeroOr(parseFloat(this.host.style.getPropertyValue('--cup')), 0);
   }
 
   private height(): number {
@@ -145,22 +160,30 @@ export class RubyPickFloat {
   private slide(from: number, to: number, duration: number): void {
     const surface = this.surface();
     this.stop();
-    if (!surface || !duration || Math.abs(to - from) < 0.5) return;
+    if (!surface || !isNonZero(duration) || Math.abs(to - from) < 0.5) {
+      return;
+    }
     this.host.style.height = `${Math.max(from, to)}px`;
     this.host.setAttribute('data-ruby-sliding', '');
     const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.out, fill: 'both' });
     this.running.push(grow);
     // The frame timestamp can predate the portal mount. Count only time spent revealing the list.
-    if (to > from) grow.startTime = performance.now();
+    if (to > from) {
+      grow.startTime = performance.now();
+    }
     this.ride(surface, duration);
     grow.finished.then(
       () => {
-        if (to < from) return;
+        if (to < from) {
+          return;
+        }
         grow.cancel();
         cancelAnimationFrame(this.frame);
         this.settle();
       },
-      () => {},
+      () => {
+        /* A cancelled animation has no completion work. */
+      },
     );
   }
 
@@ -172,7 +195,9 @@ export class RubyPickFloat {
    */
   private settle(): void {
     const viewport = this.viewport();
-    if (viewport) viewport.scrollTop = this.rest.scroll;
+    if (viewport) {
+      viewport.scrollTop = this.rest.scroll;
+    }
     this.frame = requestAnimationFrame(() => {
       viewport?.closest('.ruby-scroll-area')?.removeAttribute('data-scrolling');
       this.frame = requestAnimationFrame(() => this.stop());
@@ -186,7 +211,9 @@ export class RubyPickFloat {
    */
   private ride(surface: HTMLElement, duration: number): void {
     const viewport = this.viewport();
-    if (!viewport) return;
+    if (!viewport) {
+      return;
+    }
     const down = !this.host.matches('[data-placement^="top"]');
     const follow = () => {
       const hidden = down ? Math.max(0, this.rest.height - surface.offsetHeight) : 0;

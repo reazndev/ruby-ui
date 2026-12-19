@@ -1,10 +1,12 @@
 import { isPlatformBrowser } from '@angular/common';
-import { DestroyRef, Injectable, LOCALE_ID, PLATFORM_ID, Pipe, PipeTransform, inject, signal } from '@angular/core';
+import { DestroyRef, inject, Injectable, LOCALE_ID, Pipe, type PipeTransform, PLATFORM_ID, signal } from '@angular/core';
+
+import { isNonZero } from '../foundations/numeric';
 
 export type RubyTimeInput = Date | string | number;
 export type RubyRelativeStyle = 'long' | 'short' | 'narrow';
 
-const UNITS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
+const UNITS: ReadonlyArray<readonly [Intl.RelativeTimeFormatUnit, number]> = [
   ['year', 365 * 86400],
   ['month', 30 * 86400],
   ['week', 7 * 86400],
@@ -19,12 +21,16 @@ const formatters = new Map<string, Intl.RelativeTimeFormat>();
 /** "2h ago", "yesterday", "in 3 days": the largest unit that fits, rounded. */
 export function relativeTime(value: RubyTimeInput, now = Date.now(), style: RubyRelativeStyle = 'narrow', locale = 'en'): string {
   const seconds = (new Date(value).getTime() - now) / 1000;
-  if (!Number.isFinite(seconds)) return '';
+  if (!Number.isFinite(seconds)) {
+    return '';
+  }
   const [unit, size] = UNITS.find(([, s]) => Math.abs(seconds) >= s) ?? UNITS[UNITS.length - 1];
   const amount = Math.abs(seconds) < 45 ? 0 : Math.round(seconds / size);
   const key = locale + ':' + style;
   let formatter = formatters.get(key);
-  if (!formatter) formatters.set(key, (formatter = new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' })));
+  if (!formatter) {
+    formatters.set(key, (formatter = new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' })));
+  }
   return formatter.format(amount, unit);
 }
 
@@ -48,7 +54,9 @@ export class RubyRelativeClock {
 
   /** Subscribes the reading view to the next ticks. */
   track(): void {
-    if (!this.timer && this.browser) this.timer = setInterval(() => this.tick.update((n) => n + 1), TICK_MS);
+    if (!isNonZero(this.timer) && this.browser) {
+      this.timer = setInterval(() => this.tick.update((n) => n + 1), TICK_MS);
+    }
     this.tick();
   }
 }
@@ -66,10 +74,14 @@ export class RubyRelativeTimePipe implements PipeTransform {
   private readonly clock = inject(RubyRelativeClock);
 
   transform(value: RubyTimeInput | null | undefined, style: RubyRelativeStyle = 'narrow'): string {
-    if (value == null) return '';
+    if (value == null) {
+      return '';
+    }
     const now = Date.now();
     // Impure, so the template reads the clock on every run and keeps the dependency.
-    if (Math.abs(new Date(value).getTime() - now) < RECENT_MS) this.clock.track();
+    if (Math.abs(new Date(value).getTime() - now) < RECENT_MS) {
+      this.clock.track();
+    }
     return relativeTime(value, now, style, this.locale);
   }
 }

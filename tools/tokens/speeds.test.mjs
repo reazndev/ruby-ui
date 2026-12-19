@@ -2,9 +2,9 @@
 // for the CSS. This keeps the two from drifting.
 //
 //   node --test tools/tokens/speeds.test.mjs
-import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../../projects/ui/${path}`, import.meta.url), 'utf8');
 

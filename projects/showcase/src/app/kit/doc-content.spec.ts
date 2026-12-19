@@ -3,7 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DocContent, copyText, INSTALL, STYLES } from './doc-content';
+
+import { copyText, DocContent, INSTALL, STYLES } from './doc-content';
 
 describe('Copy for AI', () => {
   it('includes all the matching guides and both example files without generation metadata', () => {
@@ -54,6 +55,7 @@ describe('DocContent index lifetime', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('loads on first use and keeps the index when crossing a page without examples', async () => {
+    expect.hasAssertions();
     const events = new Subject<NavigationEnd>();
     TestBed.configureTestingModule({
       providers: [
@@ -63,7 +65,7 @@ describe('DocContent index lifetime', () => {
     });
     const table = { examples: {} };
     const index = { table, button: { examples: {} } };
-    const fetchIndex = vi.fn(async () => ({ ok: true, json: async () => index }));
+    const fetchIndex = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(index) }));
     vi.stubGlobal('fetch', fetchIndex);
     const docs = TestBed.inject(DocContent);
     const visit = (url: string) => {

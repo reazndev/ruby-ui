@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyOtp } from '@reazndev/ruby-ui/fields';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
 
-const numberOptions = (values: number[]): RubyPickOption<number>[] => values.map((value) => ({ value, label: String(value) }));
+const numberOptions = (values: number[]): Array<RubyPickOption<number>> => values.map((value) => ({ value, label: String(value) }));
 
 @Component({
   selector: 'sc-field-otp-page',

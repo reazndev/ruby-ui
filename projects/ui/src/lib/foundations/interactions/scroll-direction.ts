@@ -5,7 +5,7 @@ export function trackScrollDirection(target: Window | HTMLElement, change: (down
   const onScroll = () => {
     const y = read();
     const delta = y - anchor;
-    if (delta === 0 || (y > 0 && Math.abs(delta) < 6)) return;
+    if (delta === 0 || (y > 0 && Math.abs(delta) < 6)) {return;}
     anchor = y;
     change(delta > 0, y);
   };

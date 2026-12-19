@@ -1,23 +1,25 @@
 import {
+  afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
   ElementRef,
-  ViewEncapsulation,
-  afterNextRender,
-  booleanAttribute,
   inject,
   input,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpRovingFocusItem, provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { NgpToolbar } from 'ng-primitives/toolbar';
-import { RubyFuse } from '../foundations/fuse';
-import { hoverZone } from '../foundations/interactions';
-import { RubyShape } from '../foundations/shape';
-import { RubyToolbarTip } from './toolbar-tip';
+
 import { RubyToolbarGroup, RubyToolbarToggle } from './toolbar-group';
+import { RubyToolbarTip } from './toolbar-tip';
+import { RubyFuse } from '../foundations/fuse/fuse';
+import { hoverZone } from '../foundations/interactions/hover-zone';
+import { RubyShape } from '../foundations/shape/shape';
+import { relatedNode, requireElement } from '../foundations/targets';
 
 /** Items of a toolbar. A group's toggles are items too. */
 export const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem], .ruby-toolbar-toggle';
@@ -38,11 +40,11 @@ export const RUBY_BAR_FOCUS_RING = provideRovingFocusGroupState({ inherit: false
 export function barHotItem(bar: HTMLElement, onHot?: (item: HTMLElement | null, prev: HTMLElement | null) => void): () => void {
   const zone = hoverZone(bar, RUBY_TOOLBAR_ITEM, onHot);
   const focusIn = (e: FocusEvent) => {
-    const item = (e.target as HTMLElement).closest<HTMLElement>(RUBY_TOOLBAR_ITEM);
-    if (item?.matches(':focus-visible')) zone.set(item);
+    const item = requireElement(e.target, Element).closest<HTMLElement>(RUBY_TOOLBAR_ITEM);
+    if ((item?.matches(':focus-visible') === true)) {zone.set(item);}
   };
   const focusOut = (e: FocusEvent) => {
-    if (!bar.contains(e.relatedTarget as Node | null) && !bar.matches(':hover')) zone.set(null);
+    if (!bar.contains(relatedNode(e.relatedTarget)) && !bar.matches(':hover')) {zone.set(null);}
   };
   bar.addEventListener('focusin', focusIn);
   bar.addEventListener('focusout', focusOut);
@@ -55,7 +57,7 @@ export function barHotItem(bar: HTMLElement, onHot?: (item: HTMLElement | null, 
 
 /** Wires the hot-item tracking for a bar host and tears it down with it. */
 export function injectBarHotItem(onHot?: (item: HTMLElement | null, prev: HTMLElement | null) => void): void {
-  const host: HTMLElement = inject(ElementRef).nativeElement;
+  const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   let stop: (() => void) | undefined;
   afterNextRender(() => (stop = barHotItem(host, onHot)));
   inject(DestroyRef).onDestroy(() => stop?.());
@@ -121,12 +123,12 @@ export class RubyToolbar {
 
   private readonly tip = viewChild(RubyToolbarTip);
 
+  protected readonly itemSelector = RUBY_TOOLBAR_ITEM;
+  protected readonly raisedSelector = RUBY_FUSED_ITEM;
+
   constructor() {
     injectBarHotItem((item) => this.tip()?.onHot(item));
   }
-
-  protected readonly itemSelector = RUBY_TOOLBAR_ITEM;
-  protected readonly raisedSelector = RUBY_FUSED_ITEM;
 }
 
 export const RubyToolbarImports = [RubyToolbar, RubyToolbarItem, RubyToolbarGroup, RubyToolbarToggle] as const;

@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import { injectRubyLabels, provideRubyLabels, RUBY_LABELS_EN } from './labels';
+import { fixtureHost } from '../../fixture-host';
 import { RubyChip } from '../display/chip';
 import { RubyTagInput } from '../extras/tag-input';
 import { provideRuby } from '../foundations/config/config';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyPagination } from '../navigation/pagination/pagination';
-import { RUBY_LABELS_EN, injectRubyLabels, provideRubyLabels } from './labels';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -41,7 +43,7 @@ function render<T>(type: new () => T): HTMLElement {
   TestBed.inject(RubyMotion).setSpeed(0);
   const fixture = TestBed.createComponent(type);
   fixture.detectChanges();
-  return fixture.nativeElement as HTMLElement;
+  return fixtureHost(fixture);
 }
 
 const label = (host: HTMLElement, selector: string) => host.querySelector(selector)?.getAttribute('aria-label');

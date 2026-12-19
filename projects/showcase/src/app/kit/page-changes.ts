@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, computed, input, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyCell, RubyColumn, RubyTable } from '@reazndev/ruby-ui/data';
+import { RubyCell, type RubyColumn, RubyTable } from '@reazndev/ruby-ui/data';
 import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
 import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
-import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
-import { formatDate, loadChangelog } from '../pages/changelog/changelog-data';
-import { ChangeEntry, Changelog } from '../pages/changelog/changelog-types';
+import { rubyChevronDown, RubyIcon } from '@reazndev/ruby-ui/icons';
+import { formatDate, loadChangelog } from '@showcase/pages/changelog/changelog-data';
+import { type ChangeEntry, type Changelog } from '@showcase/pages/changelog/changelog-types';
 
 /**
  * The foot of a docs page: a collapsed "Changelog" row with the date of the last change, opening to
@@ -65,7 +65,7 @@ export class ScPageChanges {
   readonly date = input.required<string>();
 
   protected readonly chevron = rubyChevronDown;
-  protected readonly columns: RubyColumn<ChangeEntry>[] = [
+  protected readonly columns: Array<RubyColumn<ChangeEntry>> = [
     { key: 'date', label: 'Date', value: (e) => formatDate(e.date) },
     { key: 'type', label: 'Type' },
     { key: 'title', label: 'Change' },
@@ -75,7 +75,7 @@ export class ScPageChanges {
   protected readonly updated = computed(() => formatDate(this.date(), true));
   protected readonly rows = computed(() => {
     const data = this.data();
-    if (!data) return [];
+    if (!data) {return [];}
     const page = '/' + this.path();
     return data.entries.filter((e) => e.components.some((k) => data.components[k]?.path === page));
   });

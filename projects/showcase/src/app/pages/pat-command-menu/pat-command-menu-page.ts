@@ -4,9 +4,10 @@ import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyCommandMenuImports, RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
-import { SC_KIT } from '../../kit/kit';
+import { injectHotkey, RubyCommandMenuImports, RubyHotkeys } from '@reazndev/ruby-ui/patterns';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+
 import { demoCommands } from './demo-commands';
 
 @Component({
@@ -87,8 +88,8 @@ export class PatCommandMenuPage {
   protected readonly hotkeys = inject(RubyHotkeys);
   protected readonly recents = signal(4);
   protected readonly placeholder = signal('Search');
-  protected readonly recentsOptions: RubyPickOption<number>[] = [0, 4, 8].map((value) => ({ value, label: String(value) }));
-  protected readonly placeholderOptions: RubyPickOption<string>[] = ['Search', 'Find a command'].map((value) => ({ value, label: value }));
+  protected readonly recentsOptions: Array<RubyPickOption<number>> = [0, 4, 8].map((value) => ({ value, label: String(value) }));
+  protected readonly placeholderOptions: Array<RubyPickOption<string>> = ['Search', 'Find a command'].map((value) => ({ value, label: value }));
   private readonly toaster = inject(RubyToaster);
   protected readonly commands = demoCommands(inject(RubyTheme), inject(RubyMotion), (text) => this.toaster.show(text));
 

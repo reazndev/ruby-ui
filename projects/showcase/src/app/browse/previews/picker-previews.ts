@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
 import {
-  RubyColorPicker,
   RubyAutocomplete,
+  RubyColorPicker,
   RubyCombobox,
   RubyDatePicker,
   RubyDateRangePicker,
   RubyListbox,
   RubyMultiSelect,
-  RubyPickOption,
+  type RubyPickOption,
   RubyTimeField,
 } from '@reazndev/ruby-ui/pickers';
-import { PEOPLE } from '../../pages/pick-shared/data';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+import { PEOPLE } from '@showcase/pages/pick-shared/data';
 
 const STATUSES: RubyPickOption[] = [
   { value: 'backlog', label: 'Backlog' },

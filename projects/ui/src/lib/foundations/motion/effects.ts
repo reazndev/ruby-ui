@@ -1,3 +1,5 @@
+import { isNonZero, nonZeroOr } from '../numeric';
+import { withFallback } from '../with-fallback';
 /*
  * Framework-free motion helpers shared by every component (docs/motion.md).
  * Durations passed in are already scaled by the global speed (RubyMotion.ms()); 0 means Instant.
@@ -9,7 +11,7 @@ let blurId = 0;
 
 function blurDefs(doc: Document): SVGSVGElement {
   let defs = blurHosts.get(doc);
-  if (!defs?.isConnected) {
+  if (defs?.isConnected !== true) {
     defs = doc.createElementNS(SVG, 'svg');
     defs.setAttribute('aria-hidden', 'true');
     defs.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
@@ -26,9 +28,13 @@ function blurDefs(doc: Document): SVGSVGElement {
 export function motionBlur(el: HTMLElement, duration: number, amount: number, axis: 'x' | 'y' = 'x'): void {
   const value = motionBlurFilter(el.ownerDocument, duration, amount, axis, () => {
     // A newer blur may have replaced this one; only clear our own.
-    if (el.style.filter.replaceAll('"', '') === value) el.style.filter = '';
+    if (el.style.filter.replaceAll('"', '') === value) {
+      el.style.setProperty('filter', '');
+    }
   });
-  if (value) el.style.filter = value;
+  if (value !== null && value !== '') {
+    el.style.setProperty('filter', value);
+  }
 }
 
 /**
@@ -38,11 +44,13 @@ export function motionBlur(el: HTMLElement, duration: number, amount: number, ax
  */
 export function motionBlurFilter(doc: Document, duration: number, amount: number, axis: 'x' | 'y', done?: () => void): string | null {
   const view = doc.defaultView;
-  if (!duration || amount < 0.3 || !view) return null;
+  if (!isNonZero(duration) || amount < 0.3 || !view) {
+    return null;
+  }
   const id = `ruby-mb${++blurId}`;
   const filter = doc.createElementNS(SVG, 'filter');
-  Object.entries({ id, x: '-30%', y: '-30%', width: '160%', height: '160%', 'color-interpolation-filters': 'sRGB' }).forEach(
-    ([k, v]) => filter.setAttribute(k, v),
+  Object.entries({ id, x: '-30%', y: '-30%', width: '160%', height: '160%', 'color-interpolation-filters': 'sRGB' }).forEach(([k, v]) =>
+    filter.setAttribute(k, v),
   );
   const blur = doc.createElementNS(SVG, 'feGaussianBlur');
   blur.setAttribute('stdDeviation', '0 0');
@@ -71,9 +79,9 @@ export function motionBlurFilter(doc: Document, duration: number, amount: number
 export function originFrom(trigger: Element, popup: HTMLElement): void {
   const t = trigger.getBoundingClientRect();
   const p = popup.getBoundingClientRect();
-  const sx = p.width / popup.offsetWidth || 1;
-  const sy = p.height / popup.offsetHeight || 1;
-  popup.style.transformOrigin = `${(t.left + t.width / 2 - p.left) / sx}px ${(t.top + t.height / 2 - p.top) / sy}px`;
+  const sx = nonZeroOr(p.width / popup.offsetWidth, 1);
+  const sy = nonZeroOr(p.height / popup.offsetHeight, 1);
+  popup.style.setProperty('transform-origin', `${(t.left + t.width / 2 - p.left) / sx}px ${(t.top + t.height / 2 - p.top) / sy}px`);
 }
 
 /**
@@ -82,10 +90,15 @@ export function originFrom(trigger: Element, popup: HTMLElement): void {
  * are not rendered, where the browser would throw.
  */
 export function commitRunning(animation: Animation): void {
-  if (animation.playState !== 'running') return;
-  try {
-    animation.commitStyles();
-  } catch {
-    // Not rendered (display: none or detached): there is nothing on screen to hold.
+  if (animation.playState !== 'running') {
+    return;
   }
+  withFallback(
+    () => {
+      animation.commitStyles();
+    },
+    () => {
+      // Not rendered (display: none or detached): there is nothing on screen to hold.
+    },
+  );
 }

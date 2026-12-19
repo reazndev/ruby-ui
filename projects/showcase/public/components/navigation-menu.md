@@ -156,7 +156,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyNavMenuImports, RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
+import { RubyNavMenuImports, type RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
 import {
   RubyIcon,
   rubyBox,
@@ -178,10 +178,11 @@ import {
 export class Example {
   protected readonly rubyUsers = rubyUsers;
   protected readonly rubyGlobe = rubyGlobe;
-  protected readonly versions: { name: string; label: string; variant: RubyNavMenuVariant }[] = [
-    { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
-    { name: 'morph', label: 'Morphing join', variant: 'morph' },
-  ];
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyNavMenuVariant }> =
+    [
+      { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
+      { name: 'morph', label: 'Morphing join', variant: 'morph' },
+    ];
   protected readonly products = [
     { icon: rubyBox, title: 'Sites', text: 'Deploy on push' },
     { icon: rubyZap, title: 'Functions', text: 'Run at the edge' },

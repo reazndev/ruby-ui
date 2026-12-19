@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+
 import { loadEffectStyles } from './styles';
 
 export type RubyProgressiveBlurSide = 'top' | 'bottom' | 'left' | 'right';

@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, Injectable, ViewEncapsulation, afterNextRender, computed, inject, input, signal } from '@angular/core';
-import { listen } from '../foundations/dom';
-import { RubyLayer } from '../foundations/shape/layer';
-import { RubyControlShape } from '../foundations/shape/control-shape';
-import { RubyIcon, RubyIconData, rubyDelete } from '../icons';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, DOCUMENT, inject, Injectable, input, signal, ViewEncapsulation } from '@angular/core';
+
 import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSpoken } from './shortcut';
+import { listen } from '../foundations/dom';
+import { RubyControlShape } from '../foundations/shape/control-shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { rubyDelete, RubyIcon, type RubyIconData } from '../icons';
 
 /**
  * A keyboard shortcut hint: one quiet keycap per key. `mod` shows ⌘ on Apple platforms and Ctrl
@@ -25,13 +26,13 @@ class HeldKeys {
     afterNextRender(() => {
       listen<KeyboardEvent>(document, 'keydown', (event) => this.press(event, true), { destroyRef });
       listen<KeyboardEvent>(document, 'keyup', (event) => this.press(event, false), { destroyRef });
-      if (document.defaultView) listen(document.defaultView, 'blur', () => this.held.set([]), { destroyRef });
+      if (document.defaultView) {listen(document.defaultView, 'blur', () => this.held.set([]), { destroyRef });}
     });
   }
 
   private press(event: KeyboardEvent, down: boolean): void {
     const name = eventKeyName(event);
-    if (!name || this.held().includes(name) === down) return;
+    if ((name === null || name === '') || this.held().includes(name) === down) {return;}
     this.held.update((held) => down ? [...held, name] : held.filter((key) => key !== name));
   }
 }

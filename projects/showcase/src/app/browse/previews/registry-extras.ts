@@ -1,4 +1,4 @@
-import { PreviewEntry } from '../preview';
+import { type PreviewEntry } from '@showcase/browse/preview';
 
 const effect = () => import('./effect-previews');
 const pattern = () => import('./pattern-previews');

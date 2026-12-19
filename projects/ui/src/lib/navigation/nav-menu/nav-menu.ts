@@ -1,49 +1,52 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  Directive,
-  ElementRef,
-  Injector,
-  TemplateRef,
-  ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
-  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
-  contentChild,
   contentChildren,
+  DestroyRef,
+  Directive,
   effect,
+  ElementRef,
+  HostAttributeToken,
   inject,
+  Injector,
   input,
   signal,
   untracked,
   viewChild,
   viewChildren,
-  HostAttributeToken,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
+  injectNavigationMenuState,
   NgpNavigationMenu,
   NgpNavigationMenuContent,
   NgpNavigationMenuItem,
   NgpNavigationMenuLink,
   NgpNavigationMenuList,
   NgpNavigationMenuTrigger,
-  injectNavigationMenuState,
   provideNavigationMenuConfig,
 } from 'ng-primitives/navigation-menu';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
-import { originFrom } from '../../foundations/motion/effects';
-import { RubyShape } from '../../foundations/shape/shape';
-import { ShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
-import { RubyIndicator } from '../../foundations/indicator/indicator';
-import { hoverZone } from '../../foundations/interactions/hover-zone';
-import { RubyIcon } from '../../icons/icon';
-import { rubyChevronDown } from '../../icons/icons';
+
+import { RubyNavContent } from './nav-content';
+import { RubyNavItem } from './nav-item';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
-import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { RubyIndicator } from '../../foundations/indicator/indicator';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { originFrom } from '../../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { nonZeroOr } from '../../foundations/numeric';
+import { rectShape, type ShapeKind, tabsShape } from '../../foundations/shape/kinds';
+import { RubyShape } from '../../foundations/shape/shape';
+import { relatedNode } from '../../foundations/targets';
+import { RubyIcon } from '../../icons/icon';
+import { rubyChevronDown } from '../../icons/icons';
 import { shapeFollower } from '../shared/follow';
 
 /**
@@ -52,27 +55,6 @@ import { shapeFollower } from '../shared/follow';
  *   and the join travels with the panel.
  */
 export type RubyNavMenuVariant = 'slide' | 'morph';
-
-/** The panel content of a nav item: `<ng-template rubyNavContent>…</ng-template>`. */
-@Directive({ selector: 'ng-template[rubyNavContent]' })
-export class RubyNavContent {
-  readonly template = inject(TemplateRef);
-}
-
-/** One entry of the bar: a trigger with a panel (`rubyNavContent` inside), or a plain link (`href`). */
-// A data holder read by RubyNavMenu, written as an element so it reads like markup.
-// eslint-disable-next-line @angular-eslint/directive-selector
-@Directive({ selector: 'ruby-nav-item' })
-export class RubyNavItem {
-  readonly label = input.required<string>();
-  readonly value = input<string>();
-  readonly href = input<string>();
-  /** Marks the link of the current page. */
-  readonly current = input(false, { transform: booleanAttribute });
-  readonly disabled = input(false, { transform: booleanAttribute });
-  readonly content = contentChild(RubyNavContent);
-  readonly key = computed(() => this.value() ?? this.label());
-}
 
 /** A link inside a nav panel; arrow keys move between them. */
 @Directive({
@@ -86,7 +68,7 @@ export class RubyNavLink {}
 @Directive({ selector: '[rubyNavScope]', exportAs: 'rubyNavScope' })
 export class RubyNavScope {
   readonly injector = inject(Injector);
-  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly item = input.required<RubyNavItem | null>({ alias: 'rubyNavScope' });
 }
 
@@ -195,7 +177,7 @@ export class RubyNavMenu {
   private readonly state = injectNavigationMenuState();
   private readonly motion = inject(RubyMotion);
   private readonly injector = inject(Injector);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly surface = viewChild.required<ElementRef<HTMLElement>>('surface');
@@ -251,18 +233,18 @@ export class RubyNavMenu {
     // The shared viewport replaces ng-primitives' per-trigger overlay, so Escape and outside clicks
     // close the active item here regardless of which trigger holds focus.
     effect((onCleanup) => {
-      if (!this.open()) return;
+      if (!this.open()) {return;}
       const doc = this.host.ownerDocument;
       const onKey = (e: KeyboardEvent) => {
-        if (e.key !== 'Escape') return;
+        if (e.key !== 'Escape') {return;}
         e.preventDefault();
         const trigger = untracked(this.shownScope)?.el;
         const focusInside = this.host.contains(doc.activeElement);
         this.state().setActiveItem(null);
-        if (focusInside) trigger?.focus();
+        if (focusInside) {trigger?.focus();}
       };
       const onDown = (e: PointerEvent) => {
-        if (!this.host.contains(e.target as Node)) this.state().setActiveItem(null);
+        if (!this.host.contains(relatedNode(e.target))) {this.state().setActiveItem(null);}
       };
       doc.addEventListener('keydown', onKey);
       doc.addEventListener('pointerdown', onDown);
@@ -275,7 +257,7 @@ export class RubyNavMenu {
 
   /** Runs when the open item changes, before the DOM updates. */
   private change(next: string | null): void {
-    if (next === null) return;
+    if (next === null) {return;}
     const prev = this.shown();
     const vp = this.viewport().nativeElement;
     // A panel still fading out counts as open, so reopening it turns the fade around instead of
@@ -293,7 +275,7 @@ export class RubyNavMenu {
           if (snap) {
             const duration = this.motion.ms(RUBY_DURATION.move);
             playSwap(this.clip().nativeElement, this.body().nativeElement, snap, { dir, axis: 'x', distance: '40px', duration, easing: RUBY_EASE.io });
-          } else if (!wasOpen) this.enter();
+          } else if (!wasOpen) {this.enter();}
         },
       },
       { injector: this.injector },
@@ -303,7 +285,7 @@ export class RubyNavMenu {
   /** Places and sizes the panel under the open trigger; `animate` false snaps it. */
   private layout(animate: boolean): void {
     const trigger = this.shownScope()?.el;
-    if (!trigger) return;
+    if (!trigger) {return;}
     const vp = this.viewport().nativeElement;
     const body = this.body().nativeElement;
     const host = this.host.getBoundingClientRect();
@@ -316,7 +298,7 @@ export class RubyNavMenu {
     let x = t.left + t.width / 2 - w / 2;
     if (this.morph()) {
       // Keep room for the concave joins on both sides of the trigger.
-      const reach = parseFloat(getComputedStyle(vp).getPropertyValue('--nav-join')) + 6 || 20;
+      const reach = nonZeroOr(parseFloat(getComputedStyle(vp).getPropertyValue('--nav-join')) + 6, 20);
       x = Math.min(Math.max(x, t.right + reach - w), t.left - reach);
     }
     x = Math.min(Math.max(x, margin), page - margin - w) - host.left;
@@ -338,7 +320,7 @@ export class RubyNavMenu {
     join.setAttribute('data-still', '');
     void join.offsetWidth;
     join.removeAttribute('data-still');
-    if (!trigger || this.motion.instant()) return;
+    if (!trigger || this.motion.instant()) {return;}
     originFrom(trigger, surface);
     surface.animate(
       [

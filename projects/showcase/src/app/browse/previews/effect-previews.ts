@@ -14,17 +14,17 @@ import {
   RubyTextShimmer,
 } from '@reazndev/ruby-ui/effects';
 import {
-  RubyIcon,
   rubyArrowUpRight,
   rubyBell,
   rubyCheck,
   rubyChevronLeft,
   rubyChevronRight,
   rubyCopy,
+  RubyIcon,
   rubySparkles,
 } from '@reazndev/ruby-ui/icons';
-import { GUEST } from '../../pages/demo-people';
-import { PreviewState, previewLoop } from '../preview';
+import { previewLoop, PreviewState } from '@showcase/browse/preview';
+import { GUEST } from '@showcase/pages/demo-people';
 
 
 /** Rows come and go; the card's height follows instead of jumping. */

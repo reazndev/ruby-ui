@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, ViewEncapsulation } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RubyShape } from '../../foundations/shape';
+
+import { RubyShape } from '../../foundations/shape/shape';
 import { RubyTheme } from '../../foundations/theme/theme';
 import { RubyIcon, rubyMoon, rubySun } from '../../icons';
 import { injectRubyLabels } from '../../services/labels';

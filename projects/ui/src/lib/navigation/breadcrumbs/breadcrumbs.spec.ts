@@ -1,8 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { RubyBreadcrumbs, type RubyCrumb } from './breadcrumbs';
+import { fixtureHost } from '../../../fixture-host';
 import { RubyMotion } from '../../foundations/motion/motion';
-import { RubyBreadcrumbs, RubyCrumb } from './breadcrumbs';
 
 describe('RubyBreadcrumbs', () => {
   beforeEach(() => {
@@ -26,7 +28,7 @@ describe('RubyBreadcrumbs', () => {
     const fixture = TestBed.createComponent(RubyBreadcrumbs);
     fixture.componentRef.setInput('items', items);
     fixture.detectChanges();
-    return { fixture, host: fixture.nativeElement as HTMLElement };
+    return { fixture, host: fixtureHost(fixture) };
   }
 
   it('renders router commands as links and leaves modified clicks to the browser', () => {

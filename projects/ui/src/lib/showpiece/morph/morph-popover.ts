@@ -1,27 +1,30 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
-  DestroyRef,
-  ElementRef,
-  TemplateRef,
-  ViewEncapsulation,
   computed,
+  DestroyRef,
+  DOCUMENT,
+  ElementRef,
   inject,
   input,
   model,
   signal,
+  TemplateRef,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpOverlayRegistry } from 'ng-primitives/portal';
-import { RubyShape } from '../../foundations/shape/shape';
-import { RubyLayer } from '../../foundations/shape/layer';
-import { ShapeKind, notchShape, rectShape } from '../../foundations/shape/kinds';
+
+import { injectMorphLayer, type RubyBox } from './morph';
 import { RubyButton, RubyIconButton } from '../../actions/button';
+import { nonZeroOr } from '../../foundations/numeric';
+import { notchShape, rectShape, type ShapeKind } from '../../foundations/shape/kinds';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { relatedNode } from '../../foundations/targets';
+import { type RubyIconData } from '../../icons/format';
 import { RubyIcon } from '../../icons/icon';
-import { RubyIconData } from '../../icons/format';
 import { rubyX } from '../../icons/icons';
-import { RubyBox, injectMorphLayer } from './morph';
 import { injectRubyLabels } from '../../services/labels';
 
 /**
@@ -155,7 +158,7 @@ export class RubyMorphPopover {
     shapes: () => this.shapes(),
     contentAt: CONTENT_AT,
     frame: (p) => {
-      if (this.variant() !== 'corner') return;
+      if (this.variant() !== 'corner') {return;}
       this.contentOn.set(this.open() && p > CONTENT_AT);
       // The notch opens with the card, so the cut never shows while the card is button-sized.
       const k = clamp((p - 0.35) / 0.45, 0, 1);
@@ -177,6 +180,8 @@ export class RubyMorphPopover {
     },
   });
 
+  private readonly overlays = inject(NgpOverlayRegistry);
+
   constructor() {
     inject(DestroyRef).onDestroy(() => this.doc.removeEventListener('pointerdown', this.outside, true));
   }
@@ -192,11 +197,11 @@ export class RubyMorphPopover {
     const corner = this.variant() === 'corner';
     const right = corner || from.x + from.width / 2 > vw / 2;
     const down = corner || from.y + height <= vh - EDGE || from.y + from.height / 2 < vh / 2;
-    shell.dataset['x'] = right ? 'right' : 'left';
-    shell.dataset['y'] = down ? 'down' : 'up';
+    shell.setAttribute('data-x', right ? 'right' : 'left');
+    shell.setAttribute('data-y', down ? 'down' : 'up');
     const x = clamp(right ? from.x + from.width - width : from.x, EDGE, vw - EDGE - width);
     const y = clamp(down ? from.y : from.y + from.height - height, EDGE, vh - EDGE - height);
-    const r = parseFloat(getComputedStyle(shell).getPropertyValue('--r-card')) || 20;
+    const r = nonZeroOr(parseFloat(getComputedStyle(shell).getPropertyValue('--r-card')), 20);
     return { x, y, width, height, radii: [r, r, r, r] };
   }
 
@@ -205,16 +210,14 @@ export class RubyMorphPopover {
     return shape ? [shape] : [];
   }
 
-  private readonly overlays = inject(NgpOverlayRegistry);
-
   private readonly outside = (e: PointerEvent) => {
-    if (!this.shell || this.shell.contains(e.target as Node)) return;
+    if (!this.shell || this.shell.contains(relatedNode(e.target))) {return;}
     const entries = this.overlays.getEntries();
     const owner = entries.find((entry) => entry.getElements().some((el) => e.composedPath().includes(el)));
     if (owner && entries.some((entry) =>
-      this.shell?.contains(entry.triggerElement) &&
+      this.shell?.contains(entry.triggerElement) === true &&
       (entry === owner || this.overlays.isAncestorOf(entry.id, owner.id))
-    )) return;
+    )) {return;}
     this.open.set(false);
   };
 }

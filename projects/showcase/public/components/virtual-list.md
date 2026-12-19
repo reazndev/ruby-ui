@@ -148,7 +148,7 @@ Row height is the `itemSize` input, because the scroller measures with it. Set t
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyVirtualListImports, RubyVirtualListLook } from '@reazndev/ruby-ui/data';
+import { RubyVirtualListImports, type RubyVirtualListLook } from '@reazndev/ruby-ui/data';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { NgTemplateOutlet } from '@angular/common';
 

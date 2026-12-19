@@ -1,18 +1,18 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
-  RubyIcon,
   rubyCalendar,
   rubyClock,
   rubyFilter,
+  RubyIcon,
   rubyMapPin,
 } from '@reazndev/ruby-ui/icons';
-import { RubyDialogImports, RubyDrawer, RubyDrawerSide } from '@reazndev/ruby-ui/overlays';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { OVL_STYLES } from '../ovl-shared/ovl-shared';
+import { RubyDialogImports, RubyDrawer, type RubyDrawerSide } from '@reazndev/ruby-ui/overlays';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { OVL_STYLES } from '@showcase/pages/ovl-shared/ovl-shared';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
 
@@ -131,7 +131,7 @@ export class OvlDrawerPage {
   protected readonly snaps = signal<keyof typeof SNAPS>('full');
   protected readonly snapPoints = computed(() => SNAPS[this.snaps()]);
   protected readonly sideOptions = pickOptions<RubyDrawerSide>(['bottom', 'right']);
-  protected readonly snapOptions: RubyPickOption<keyof typeof SNAPS>[] = [
+  protected readonly snapOptions: Array<RubyPickOption<keyof typeof SNAPS>> = [
     { value: 'full', label: '[1]' },
     { value: 'half', label: '[0.45, 1]' },
     { value: 'thirds', label: '[0.3, 0.6, 1]' },

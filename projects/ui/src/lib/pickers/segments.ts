@@ -1,19 +1,21 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
+  type ElementRef,
   input,
   model,
   signal,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
+
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubySlidingNumber } from '../effects/sliding-number';
-import { RubyIndicator } from '../foundations/indicator';
-import { RubyShape } from '../foundations/shape';
+import { RubyIndicator } from '../foundations/indicator/indicator';
+import { RubyShape } from '../foundations/shape/shape';
+import { relatedNode, requireElement } from '../foundations/targets';
 
 /** One editable part of a time or date field: hours, minutes, day, month, year, AM/PM. */
 export interface RubySegmentSpec {
@@ -58,7 +60,12 @@ const wrap = (v: number, min: number, max: number) => min + ((((v - min) % (max 
  * segment does not handle.
  */
 export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: string, key: string): SegmentStep | null {
-  const step = (by: number): SegmentStep => ({ value: wrap((value ?? (by > 0 ? spec.min - 1 : spec.max + 1)) + by, spec.min, spec.max), buffer: '', advance: false, dir: Math.sign(by) });
+  const step = (by: number): SegmentStep => ({
+    value: wrap((value ?? (by > 0 ? spec.min - 1 : spec.max + 1)) + by, spec.min, spec.max),
+    buffer: '',
+    advance: false,
+    dir: Math.sign(by),
+  });
   const big = Math.max(1, Math.round((spec.max - spec.min + 1) / 10));
   switch (key) {
     case 'ArrowUp':
@@ -79,9 +86,13 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
   }
   if (spec.names) {
     const index = spec.names.findIndex((n) => n.toLowerCase().startsWith(key.toLowerCase()));
-    return index < 0 ? null : { value: spec.min + index, buffer: '', advance: true, dir: Math.sign(index - ((value ?? spec.min) - spec.min)) };
+    return index < 0
+      ? null
+      : { value: spec.min + index, buffer: '', advance: true, dir: Math.sign(index - ((value ?? spec.min) - spec.min)) };
   }
-  if (!/^\d$/.test(key)) return null;
+  if (!/^\d$/.test(key)) {
+    return null;
+  }
   const typed = buffer + key;
   const n = Number(typed);
   if (n > spec.max) {
@@ -159,7 +170,7 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
 })
 export class RubySegments {
   readonly specs = input.required<readonly RubySegmentSpec[]>();
-  readonly values = model.required<(number | null)[]>();
+  readonly values = model.required<Array<number | null>>();
   readonly look = input<RubySegmentsLook>('tint');
   readonly disabled = input(false, { transform: booleanAttribute });
 
@@ -171,52 +182,70 @@ export class RubySegments {
   });
   private buffer = '';
   /** The values the last key press made and the way they went; other changes follow the value. */
-  private readonly lastKey = signal<{ values: (number | null)[]; dir: number } | null>(null);
+  private readonly lastKey = signal<{ values: Array<number | null>; dir: number } | null>(null);
   protected readonly roll = computed(() => {
     const last = this.lastKey();
     return last && last.values === this.values() ? last.dir : undefined;
   });
 
   protected text(spec: RubySegmentSpec, value: number | null): string {
-    if (value === null) return spec.placeholder;
-    if (spec.names) return spec.names[value - spec.min];
+    if (value === null) {
+      return spec.placeholder;
+    }
+    if (spec.names) {
+      return spec.names[value - spec.min];
+    }
     return String(value).padStart(spec.digits, '0');
   }
 
   protected focus(i: number): void {
-    if (this.focused() !== i) this.buffer = '';
+    if (this.focused() !== i) {
+      this.buffer = '';
+    }
     this.focused.set(i);
   }
 
   protected blur(event: FocusEvent): void {
-    const next = event.relatedTarget as Node | null;
-    if (!next || !(event.currentTarget as HTMLElement).contains(next)) this.focused.set(null);
+    const next = relatedNode(event.relatedTarget);
+    if (!next || !requireElement(event.currentTarget, Element).contains(next)) {
+      this.focused.set(null);
+    }
   }
 
   protected key(event: KeyboardEvent, i: number): void {
-    if (this.disabled()) return;
+    if (this.disabled()) {
+      return;
+    }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       this.move(i + (event.key === 'ArrowRight' ? 1 : -1));
       return;
     }
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
     const spec = this.specs()[i];
     const buffer = this.lastKey()?.values === this.values() ? this.buffer : '';
     const step = segmentKey(spec, this.values()[i], buffer, event.key);
-    if (!step) return;
+    if (!step) {
+      return;
+    }
     event.preventDefault();
     this.buffer = step.buffer;
     const values = this.values().map((v, j) => (j === i ? step.value : v));
     this.lastKey.set({ values, dir: step.dir });
     this.values.set(values);
-    if (step.advance) this.move(i + 1);
+    if (step.advance) {
+      this.move(i + 1);
+    }
   }
 
   focusAt(event: MouseEvent): void {
-    if (this.disabled()) return;
-    const segment = (event.target as Element).closest<HTMLElement>('.ruby-segment');
-    (segment ?? this.segments()[0]?.nativeElement)?.focus();
+    if (this.disabled()) {
+      return;
+    }
+    const segment = requireElement(event.target, Element).closest<HTMLElement>('.ruby-segment');
+    (segment ?? this.segments().at(0)?.nativeElement)?.focus();
   }
 
   private move(i: number): void {

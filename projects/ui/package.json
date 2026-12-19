@@ -42,6 +42,7 @@
     "schematics",
     "components",
     "api.md",
+    "design-catalog.json",
     "llms*.txt"
   ],
   "exports": {

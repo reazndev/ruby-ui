@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, ViewEncapsulation, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, inject, input, ViewEncapsulation } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpSearch, NgpSearchClear } from 'ng-primitives/search';
+
 import { RubyField, RubyInput } from './field';
-import { RubyShape } from '../foundations/shape';
-import { rubyX } from '../icons';
-import { matchesShortcut } from './shortcut';
 import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
+import { RubyShape } from '../foundations/shape/shape';
+import { rubyX } from '../icons';
+import { matchesShortcut } from '../overlays/shortcut';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -32,7 +33,7 @@ export class RubySearch {
   /** A shortcut such as `mod+k` that focuses the field from anywhere; empty for none. */
   readonly shortcut = input('', { alias: 'rubySearch' });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   /** Moves focus into the search input. */
   focus(): void {
@@ -42,7 +43,7 @@ export class RubySearch {
   protected focusOnShortcut(event: KeyboardEvent): void {
     const shortcut = this.shortcut();
     const control = this.host.querySelector('input');
-    if (!shortcut || !control || control.disabled || !matchesShortcut(event, shortcut)) return;
+    if ((shortcut === '') || !control || control.disabled || !matchesShortcut(event, shortcut)) {return;}
     event.preventDefault();
     control.focus();
     control.select();
@@ -71,11 +72,11 @@ export class RubySearch {
 })
 export class RubySearchClear extends RubyButtonFace {
   private readonly t = injectRubyLabels();
-  protected readonly size = () => 'sm' as const;
-  protected readonly faceVariant = () => 'ghost' as const;
   readonly label = input(this.t.clearSearch, { alias: 'aria-label' });
   protected readonly icon = rubyX;
   protected readonly search = inject(RubySearch, { optional: true });
+  protected readonly size = () => 'sm' as const;
+  protected readonly faceVariant = () => 'ghost' as const;
 }
 
 export const RubySearchImports = [RubySearch, RubyField, RubyInput, RubySearchClear] as const;

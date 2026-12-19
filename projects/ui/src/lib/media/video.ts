@@ -1,17 +1,19 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   inject,
   input,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpSlider, NgpSliderRange, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
+
 import { RubyIconButton } from '../actions/button';
+import { isNonZero } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyMaximize2, rubyPause, rubyPlay, rubyVolume2, rubyVolumeX } from '../icons/icons';
@@ -88,7 +90,7 @@ const clock = (s: number) => {
         >
           <div class="ruby-video-track" ngpSliderTrack>
             <div class="ruby-video-fill" ngpSliderRange></div>
-            <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- ngpSliderThumb makes it focusable -->
+            <!-- template-disable-next-line interactive-supports-focus -- ngpSliderThumb makes it focusable -->
             <span
               class="ruby-video-thumb"
               ngpSliderThumb
@@ -147,7 +149,7 @@ export class RubyVideo {
   protected readonly mutedIcon = rubyVolumeX;
   protected readonly fullIcon = rubyMaximize2;
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private timer: ReturnType<typeof setTimeout> | undefined;
   /**
    * A touch screen has no pointer to rest, so the controls come back only on a tap. The first tap
@@ -155,22 +157,28 @@ export class RubyVideo {
    */
   protected tapWakes = false;
 
-  /** A tap on a quiet player only brings the controls back; a click plays or pauses. */
-  protected onVideoClick(): void {
-    const wakes = this.tapWakes;
-    this.tapWakes = false;
-    if (wakes) this.wake();
-    else this.toggle();
-  }
-
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 
+  /** A tap on a quiet player only brings the controls back; a click plays or pauses. */
+  protected onVideoClick(): void {
+    const wakes = this.tapWakes;
+    this.tapWakes = false;
+    if (wakes) {
+      this.wake();
+    } else {
+      this.toggle();
+    }
+  }
+
   toggle(): void {
     const v = this.videoRef().nativeElement;
-    if (v.paused) v.play().catch(() => this.playingState.set(false));
-    else v.pause();
+    if (v.paused) {
+      v.play().catch(() => this.playingState.set(false));
+    } else {
+      v.pause();
+    }
   }
 
   protected setDuration(seconds: number): void {
@@ -178,13 +186,16 @@ export class RubyVideo {
   }
 
   protected seek(t: number): void {
-    if (!this.duration()) return;
+    if (!isNonZero(this.duration())) {
+      return;
+    }
     this.videoRef().nativeElement.currentTime = t;
     this.time.set(t);
   }
 
   protected fullscreen(): void {
-    this.host.requestFullscreen?.().catch(() => undefined);
+    const host: Partial<HTMLElement> = this.host;
+    host.requestFullscreen?.().catch(() => undefined);
   }
 
   /**
@@ -194,6 +205,8 @@ export class RubyVideo {
   protected wake(): void {
     this.idle.set(false);
     clearTimeout(this.timer);
-    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true), IDLE);
+    if (this.playing()) {
+      this.timer = setTimeout(() => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true), IDLE);
+    }
   }
 }

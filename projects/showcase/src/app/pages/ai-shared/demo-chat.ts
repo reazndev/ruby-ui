@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, booleanAttribute, inject, input, signal } from '@angular/core';
+import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyAttachment,
-  RubyComposerLayout,
+  type RubyComposerLayout,
   RubyMessage,
   RubyMessageActions,
-  RubyMessageActionsLook,
+  type RubyMessageActionsLook,
   RubyModelPicker,
   RubyPromptComposer,
   RubyReasoning,
@@ -15,10 +15,11 @@ import {
   RubyThread,
   RubyToolCall,
 } from '@reazndev/ruby-ui/ai';
-import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { rubyCode, RubyIcon, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+
 import { DEMO_SHORT } from './ai';
-import { ChatDemo, DEMO_HISTORY, DemoMessage } from './chat-demo';
+import { ChatDemo, DEMO_HISTORY, type DemoMessage } from './chat-demo';
 
 export const MODELS: RubyPickOption[] = [
   { value: 'swift', label: 'Swift', hint: 'Fast' },
@@ -135,7 +136,7 @@ export class ScDemoChat {
   readonly suggestions = input(false, { transform: booleanAttribute });
   /** Play reasoning and tool calls before each answer. */
   readonly steps = input(false, { transform: booleanAttribute });
-  readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);
+  readonly history = input<ReadonlyArray<Omit<DemoMessage, 'id'>>>(DEMO_HISTORY);
   /** A prompt asked once, shortly after the demo appears. */
   readonly autoplay = input<string | null>(null);
 
@@ -151,16 +152,16 @@ export class ScDemoChat {
     afterNextRender(() => {
       this.chat.seed(this.history());
       const prompt = this.autoplay();
-      if (prompt) timer = setTimeout(() => this.send(prompt), 700);
+      if (prompt !== null && prompt !== '') {timer = setTimeout(() => this.send(prompt), 700);}
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
 
   protected names(files: File[]): string[] {
-    return files.map((f) => f.name || 'pasted.png');
+    return files.map((f) => f.name === '' ? 'pasted.png' : f.name);
   }
 
   protected send(prompt: string): void {
-    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT });
+    this.chat.ask(prompt, { steps: this.steps(), answer: this.steps() ? undefined : DEMO_SHORT }).catch(reportError);
   }
 }

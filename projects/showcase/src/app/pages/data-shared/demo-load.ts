@@ -1,4 +1,4 @@
-import { DestroyRef, Signal, computed, inject, signal } from '@angular/core';
+import { computed, DestroyRef, inject, type Signal, signal, type WritableSignal } from '@angular/core';
 
 /** How long a demo load takes. */
 const LOAD_MS = 1600;
@@ -10,7 +10,12 @@ export type DemoRows = 'data' | 'empty';
  * so the component shows its first-load skeleton; `rows` picks real rows or none. Call it in a
  * field initializer.
  */
-export function demoLoad<T>(data: readonly T[]) {
+export function demoLoad<T>(data: readonly T[]): {
+  items: Signal<readonly T[]>;
+  loading: Signal<boolean>;
+  rows: WritableSignal<DemoRows>;
+  reload(): void;
+} {
   const loading = signal(false);
   const rows = signal<DemoRows>('data');
   const loaded = signal(true);

@@ -17,6 +17,7 @@ export function listen<E extends Event = Event>(
   { destroyRef = inject(DestroyRef), ...options }: RubyListenOptions = {},
 ): () => void {
   const listener = new AbortController();
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- EventTarget erases the event subtype supplied by the caller for this event name.
   target.addEventListener(type, handler as EventListener, { ...options, signal: listener.signal });
   const forget = destroyRef.onDestroy(() => listener.abort());
   return () => {
@@ -27,7 +28,9 @@ export function listen<E extends Event = Event>(
 
 /** Cancels the running animations of an element (not of its children), or the given animations. */
 export function cancelAnimations(source: Element | Iterable<Animation>): void {
-  for (const animation of source instanceof Element ? source.getAnimations() : source) animation.cancel();
+  for (const animation of source instanceof Element ? source.getAnimations() : source) {
+    animation.cancel();
+  }
 }
 
 /**
@@ -35,5 +38,7 @@ export function cancelAnimations(source: Element | Iterable<Animation>): void {
  * destroy hook that cancels a frame still runs there when the page is torn down.
  */
 export function cancelFrame(frame: number): void {
-  if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);
+  if (Boolean(frame) && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(frame);
+  }
 }

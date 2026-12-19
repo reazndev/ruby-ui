@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCombobox, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { REVIEWER } from '../demo-people';
-import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { PEOPLE } from '../pick-shared/data';
+import { SC_KIT } from '@showcase/kit/kit';
+import { PICK_SIDE_OPTIONS, placementOf } from '@showcase/kit/placement';
+import { REVIEWER } from '@showcase/pages/demo-people';
+import { PEOPLE } from '@showcase/pages/pick-shared/data';
 
 @Component({
   selector: 'sc-pick-combobox-page',

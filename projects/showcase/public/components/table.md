@@ -207,10 +207,10 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 import { Component, signal } from '@angular/core';
 import {
   RubyTableImports,
-  RubyColumn,
-  RubySort,
-  RubyTableLook,
-  RubyTableNarrow,
+  type RubyColumn,
+  type RubySort,
+  type RubyTableLook,
+  type RubyTableNarrow,
 } from '@reazndev/ruby-ui/data';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import { NgTemplateOutlet, DecimalPipe } from '@angular/common';
@@ -309,7 +309,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 })
 export class Example {
   protected readonly rows = USAGE;
-  protected readonly columns: RubyColumn<Usage>[] = [
+  protected readonly columns: Array<RubyColumn<Usage>> = [
     { key: 'provider', label: 'Provider', sortable: true },
     { key: 'model', label: 'Model' },
     { key: 'status', label: 'Status', sortable: true },
@@ -322,7 +322,7 @@ export class Example {
   protected readonly look = signal<RubyTableLook>('lines');
   protected readonly density = signal<'regular' | 'compact'>('regular');
   protected readonly narrow = signal<RubyTableNarrow>('scroll');
-  protected tone(row: Usage) {
+  protected tone(row: Usage): (typeof STATUS)[Usage['status']] {
     return STATUS[row.status];
   }
 }

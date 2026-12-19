@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, Injector, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { RubyButton, RubyLink } from '@reazndev/ruby-ui/actions';
 import { RubyAutoSkeleton, RubyEmptyState, skeletonSamples } from '@reazndev/ruby-ui/feedback';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
 import { map } from 'rxjs';
-import { SC_KIT } from '../../kit/kit';
+
 import { formatDate, loadChangelog } from './changelog-data';
-import { ChangeEntry, Changelog } from './changelog-types';
+import { type ChangeEntry, type Changelog } from './changelog-types';
 
 const ALL = 'all';
 
@@ -101,7 +102,7 @@ export class ChangelogPage {
     initialValue: ALL,
   });
 
-  protected readonly options = computed<RubyPickOption<string>[]>(() => [
+  protected readonly options = computed<Array<RubyPickOption<string>>>(() => [
     { value: ALL, label: 'All components' },
     ...Object.entries(this.data()?.components ?? {}).map(([value, c]) => ({ value, label: c.name })),
   ]);
@@ -109,14 +110,14 @@ export class ChangelogPage {
   /** Entries grouped by date, filtered to the picked component; sample days while loading. */
   protected readonly days = computed(() => {
     const data = this.data();
-    if (!data) return skeletonSamples(2, (i) => ({ date: `${i}`, label: 'Dec 10, 2026', entries: skeletonSamples(2 - i, SAMPLE) }));
+    if (!data) {return skeletonSamples(2, (i) => ({ date: `${i}`, label: 'Dec 10, 2026', entries: skeletonSamples(2 - i, SAMPLE) }));}
     const picked = this.component();
     const shown = picked === ALL ? data.entries : data.entries.filter((e) => e.components.includes(picked));
     return shown
       .reduce<ChangeEntry[][]>((days, entry) => {
         const day = days.at(-1);
-        if (day && day[0].date === entry.date && day[0].version === entry.version) day.push(entry);
-        else days.push([entry]);
+        if (day && day[0].date === entry.date && day[0].version === entry.version) {day.push(entry);}
+        else {days.push([entry]);}
         return days;
       }, [])
       .map((entries) => ({ date: entries[0].date, label: `v${entries[0].version} · ${formatDate(entries[0].date)}`, entries }));
@@ -139,13 +140,13 @@ export class ChangelogPage {
 
   protected pick(value: unknown): void {
     const component = value === ALL ? null : value;
-    void this.router.navigate([], { queryParams: { component }, replaceUrl: true });
+    this.router.navigate([], { queryParams: { component }, replaceUrl: true }).catch(reportError);
   }
 
   /** The router scrolls to #id on navigation, before the entries exist, so scroll again once they render. */
   private revealFragment(): void {
     const id = this.route.snapshot.fragment;
-    if (!id) return;
+    if (id == null || id === '') {return;}
     afterNextRender(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), { injector: this.injector });
   }
 }

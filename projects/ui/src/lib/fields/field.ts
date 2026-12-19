@@ -1,27 +1,30 @@
-import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
-import { controlRequired } from '../choice/form-control';
-import { RubyScrollFade } from '../layout/scroll-fade';
 import {
+  afterEveryRender,
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
   ElementRef,
-  ViewEncapsulation,
-  afterEveryRender,
-  afterNextRender,
   inject,
   input,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpFormControl } from 'ng-primitives/form-field';
 import { NgpInput } from 'ng-primitives/input';
 import { setupInteractions } from 'ng-primitives/interactions';
 import { NgpTextarea } from 'ng-primitives/textarea';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+
+import { controlRequired } from '../choice/form-control';
 import { cancelAnimations } from '../foundations/dom';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { RubyScrollFade } from '../layout/scroll-fade';
 
 /**
  * - `well`: a recessed −1 pill.
@@ -61,7 +64,7 @@ export type RubyFieldVariant = 'well' | 'floating';
 export class RubyField {
   readonly variant = input<RubyFieldVariant>('well');
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly filled = signal(false);
 
   constructor() {
@@ -71,12 +74,16 @@ export class RubyField {
   }
 
   protected sync(): void {
-    if (this.variant() === 'floating') this.filled.set(!!this.control()?.value);
+    if (this.variant() === 'floating') {
+      this.filled.set(Boolean(this.control()?.value));
+    }
   }
 
   protected focusControl(event: PointerEvent): void {
     const control = this.control();
-    if (!control || control.disabled || (event.target as Element).closest('input, textarea, select, button, a, [tabindex]')) return;
+    if (!control || control.disabled || requireElement(event.target, Element).closest('input, textarea, select, button, a, [tabindex]')) {
+      return;
+    }
     event.preventDefault();
     control.focus();
   }
@@ -112,7 +119,7 @@ export class RubyInput {
 })
 export class RubyTextarea {
   protected readonly formRequired = controlRequired();
-  private readonly el: HTMLTextAreaElement = inject(ElementRef).nativeElement;
+  private readonly el: HTMLTextAreaElement = inject<ElementRef<HTMLTextAreaElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private measuredRows = 0;
   private measuredValue = '';
@@ -126,7 +133,9 @@ export class RubyTextarea {
       // Fits a frame later: fitting inside the delivery resizes the observed element again, which
       // the browser reports as a ResizeObserver loop.
       const resized: RubyMeasure = () => {
-        if (this.el.clientWidth === width) return;
+        if (this.el.clientWidth === width) {
+          return;
+        }
         width = this.el.clientWidth;
         rubySizes.schedule(refit);
       };
@@ -138,7 +147,9 @@ export class RubyTextarea {
     });
     afterEveryRender({
       read: () => {
-        if (this.el.rows !== this.measuredRows || this.el.value !== this.measuredValue) this.fit(false);
+        if (this.el.rows !== this.measuredRows || this.el.value !== this.measuredValue) {
+          this.fit(false);
+        }
       },
     });
   }
@@ -155,7 +166,9 @@ export class RubyTextarea {
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;
     const to = el.offsetHeight;
-    if (!animate || Math.abs(to - from) < 1 || this.motion.instant()) return;
+    if (!animate || Math.abs(to - from) < 1 || this.motion.instant()) {
+      return;
+    }
     el.animate([{ height: `${from}px` }, { height: `${to}px` }], {
       duration: this.motion.ms(RUBY_DURATION.move),
       easing: RUBY_EASE.out,

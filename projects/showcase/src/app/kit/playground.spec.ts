@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { playgroundCode } from './playground';
 
 const template = '<div rubyCollapsible [(open)]="open" [disabled]="disabled()" [size]="size()" [icon]="rubyChevronDown">';

@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar } from '@reazndev/ruby-ui/patterns';
-import { ScAuthForm, ScAuthStep } from '../../pages/blocks/auth-form';
-import { previewLoop } from '../preview';
+import { RubyAppearanceSettings, RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
+import { previewLoop } from '@showcase/browse/preview';
+import { ScAuthForm, type ScAuthStep } from '@showcase/pages/blocks/auth-form';
+
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
 

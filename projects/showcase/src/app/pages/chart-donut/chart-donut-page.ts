@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyChartSlice, RubyChartState, RubyDonutChart } from '@reazndev/ruby-ui/charts';
+import { type RubyChartSlice, type RubyChartState, RubyDonutChart } from '@reazndev/ruby-ui/charts';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const NAMES = ['Opus', 'Sonnet', 'Haiku', 'Fable', 'Embed', 'Other'];
 const TOKENS = [4_210_000, 2_870_000, 1_140_000, 560_000, 310_000, 120_000];

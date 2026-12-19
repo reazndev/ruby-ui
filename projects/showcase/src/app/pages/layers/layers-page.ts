@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyLayer, RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
+import { RubyLayer, type RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
+import { SC_KIT } from '@showcase/kit/kit';
 
 interface Tile {
   layer: RubyLayerLevel;

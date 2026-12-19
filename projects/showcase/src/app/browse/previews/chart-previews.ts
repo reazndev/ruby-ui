@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyAreaChart, RubyBarChart, RubyChartSeries, RubyChartSlice, RubyChartState, RubyDonutChart, RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { WEEKDAYS, dayLabels, jitter, requests, tokensByModel } from '../../pages/chart-data/chart-data';
-import { previewLoop } from '../preview';
+import { RubyAreaChart, RubyBarChart, type RubyChartSeries, type RubyChartSlice, type RubyChartState, RubyDonutChart, RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { previewLoop } from '@showcase/browse/preview';
+import { dayLabels, jitter, requests, tokensByModel, WEEKDAYS } from '@showcase/pages/chart-data/chart-data';
 
 
 /** The washes morph from 7 to 30 to 90 days. */
@@ -46,7 +46,7 @@ const SESSIONS = [312, 348, 371, 402, 356, 188, 142];
 export class BarChartPreview {
   protected readonly weekdays = WEEKDAYS;
   private readonly seed = signal(0);
-  protected readonly series = computed<RubyChartSeries[]>(() => [{ name: 'Sessions', values: this.seed() ? jitter(SESSIONS, this.seed() * 31) : SESSIONS }]);
+  protected readonly series = computed<RubyChartSeries[]>(() => [{ name: 'Sessions', values: this.seed() !== 0 ? jitter(SESSIONS, this.seed() * 31) : SESSIONS }]);
   protected readonly active = signal<number | null>(null);
 
   constructor() {
@@ -78,7 +78,7 @@ export class DonutChartPreview {
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
   private readonly seed = signal(0);
   protected readonly slices = computed<RubyChartSlice[]>(() => {
-    const values = this.seed() ? jitter(TOKENS, this.seed() * 13) : TOKENS;
+    const values = this.seed() !== 0 ? jitter(TOKENS, this.seed() * 13) : TOKENS;
     return NAMES.map((name, i) => ({ name, value: values[i] }));
   });
   protected readonly active = signal<number | null>(null);

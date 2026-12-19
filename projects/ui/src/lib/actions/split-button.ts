@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input, output } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, output, ViewEncapsulation } from '@angular/core';
 import type { NgpOverlayContent, NgpPlacement } from 'ng-primitives/portal';
-import { RubyIcon, rubyChevronDown } from '../icons';
+
+import { rubyChevronDown, RubyIcon } from '../icons';
+import { RubyButton } from './button';
+import { RubyButtonGroup, type RubyButtonGroupVariant } from './button-group';
+import { type RubyButtonSize } from './button-surface';
 import { RubyMenuTrigger } from '../overlays/menu';
-import { RubyButton, RubyButtonSize } from './button';
-import { RubyButtonGroup, RubyButtonGroupVariant } from './button-group';
 import { injectRubyLabels } from '../services/labels';
 
 /**

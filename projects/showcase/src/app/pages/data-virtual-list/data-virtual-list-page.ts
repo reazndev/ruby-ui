@@ -1,12 +1,13 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyVirtualItem, RubyVirtualList, RubyVirtualListLook } from '@reazndev/ruby-ui/data';
+import { RubyVirtualItem, RubyVirtualList, type RubyVirtualListLook } from '@reazndev/ruby-ui/data';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+
 import { LOGS } from './demo-logs';
-import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-data-virtual-list-page',

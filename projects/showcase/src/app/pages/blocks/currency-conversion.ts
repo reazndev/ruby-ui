@@ -46,7 +46,7 @@ export class ScCurrencyConversion {
   protected readonly targetFormat = computed(() => this.currency(this.to()));
   protected readonly converted = computed(() => {
     const amount = this.amount();
-    if (amount === null) return null;
+    if (amount === null) {return null;}
     const rate = this.from() === 'EUR' ? 1.08 : 1 / 1.08;
     return Math.round(amount * rate * 100) / 100;
   });

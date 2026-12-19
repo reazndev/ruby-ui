@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 import { rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui/icons';
-import { FX_IMPORTS } from '../fx-shared/fx';
+import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-sliding-number-page',
@@ -118,7 +118,7 @@ export class FxSlidingNumberPage {
   /** The last step as a share of the value before it, so a sign change shows + crossing to −. */
   protected readonly change = computed(() => this.step() / Math.max(1, this.value() - this.step()));
   protected readonly signed: Intl.NumberFormatOptions = { style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1 };
-  protected readonly locales: { locale: string; rate: number; format: Intl.NumberFormatOptions }[] = [
+  protected readonly locales: Array<{ locale: string; rate: number; format: Intl.NumberFormatOptions }> = [
     { locale: 'de-DE', rate: 1.5, format: { style: 'currency', currency: 'EUR' } },
     { locale: 'en-IN', rate: 135, format: { style: 'currency', currency: 'INR', maximumFractionDigits: 0 } },
     { locale: 'ja-JP', rate: 240, format: { style: 'currency', currency: 'JPY' } },

@@ -33,7 +33,7 @@ import {
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
 import { RubySeparator } from '@reazndev/ruby-ui/layout';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
 
 @Component({
   selector: 'sc-icon-button-preview',

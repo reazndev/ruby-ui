@@ -1,13 +1,16 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, forwardRef, input, signal, untracked } from '@angular/core';
-import { RUBY_DURATION } from '../foundations/motion/motion';
-import { RubySlidingNumber } from '../effects/sliding-number';
-import { ChartDot, ChartLegendItem, ChartRect, ChartTable, ChartTip, RubyChartBase, chartColor } from './chart';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, signal, untracked, ViewEncapsulation } from '@angular/core';
+
+import { chartColor, type ChartDot, type ChartLegendItem, type ChartRect, type ChartTable, type ChartTip, RubyChartBase } from './chart';
 import { RubyChartFrame } from './frame';
-import { ChartPoint, arcPath } from './paths';
-import { ChartTick, percentFormat } from './scale';
+import { arcPath, type ChartPoint } from './paths';
+import { type ChartTick, percentFormat } from './scale';
 import { MatrixTween } from './tween';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { itemAt } from '../foundations/indexed';
 import { easeOut } from '../foundations/motion/easing';
+import { RUBY_DURATION } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
 
 export interface RubyChartSlice {
   readonly name: string;
@@ -105,25 +108,6 @@ export class RubyDonutChart extends RubyChartBase {
   private readonly reveal = new MatrixTween(easeOut);
   private started = false;
 
-  constructor() {
-    super();
-    effect(() => {
-      const to = this.target();
-      if (!this.seen()) return;
-      untracked(() => {
-        const now = performance.now();
-        if (!this.started) {
-          this.started = true;
-          this.values.set([to], now, 0);
-          this.reveal.set([[1]], now, this.motion.ms(RUBY_DURATION.morph * 2), { from: [[0]] });
-        } else {
-          this.values.set([to], now, this.motion.ms(RUBY_DURATION.morph));
-        }
-        this.play(Math.max(this.values.end, this.reveal.end));
-      });
-    });
-  }
-
   /** Centre, radius and stroke of the ring for the current box. */
   protected readonly ring = computed(() => {
     const { w, h } = this.size();
@@ -139,7 +123,7 @@ export class RubyDonutChart extends RubyChartBase {
     const now = this.clock();
     const values = this.values.at(now)[0] ?? [];
     const reveal = this.reveal.at(now)[0]?.[0] ?? 0;
-    const sum = values.reduce((n, v) => n + v, 0) || 1;
+    const sum = nonZeroOr(values.reduce((n, v) => n + v, 0), 1);
     let a = 0;
     return values.map((v) => {
       const a0 = a;
@@ -159,7 +143,7 @@ export class RubyDonutChart extends RubyChartBase {
       const full = count === 1;
       const [s, e] = full ? [a0, a1] : [a0 + pad, a1 - pad];
       // A slice too thin for its round ends is drawn as a dot at its middle.
-      const d = a1 - a0 < 1e-3 ? '' : e > s ? arcPath(cx, cy, r, s, e) : arcPath(cx, cy, r, (a0 + a1) / 2, (a0 + a1) / 2 + 1e-3);
+      let d; if (a1 - a0 < 1e-3) { d = ''; } else { if (e > s) { d = arcPath(cx, cy, r, s, e); } else { d = arcPath(cx, cy, r, (a0 + a1) / 2, (a0 + a1) / 2 + 1e-3); } }
       return { name: this.normalized()[i].name, d, color: chartColor(this.slots()[i]), active: active === i };
     });
   });
@@ -178,12 +162,8 @@ export class RubyDonutChart extends RubyChartBase {
     });
   });
 
-  private share(v: number): string {
-    return percentFormat((v / (this.total() || 1)) * 100, this.locale);
-  }
-
   readonly legendItems = computed<readonly ChartLegendItem[]>(() => {
-    if (this.mini() || this.legend() === 'none') return [];
+    if (this.mini() || this.legend() === 'none') {return [];}
     const hidden = this.hidden();
     return this.normalized().map((s, i) => ({
       name: s.name,
@@ -206,15 +186,38 @@ export class RubyDonutChart extends RubyChartBase {
           .join(', ')}.`,
   );
 
+  constructor() {
+    super();
+    effect(() => {
+      const to = this.target();
+      if (!this.seen()) {return;}
+      untracked(() => {
+        const now = performance.now();
+        if (!this.started) {
+          this.started = true;
+          this.values.set([to], now, 0);
+          this.reveal.set([[1]], now, this.motion.ms(RUBY_DURATION.morph * 2), { from: [[0]] });
+        } else {
+          this.values.set([to], now, this.motion.ms(RUBY_DURATION.morph));
+        }
+        this.play(Math.max(this.values.end, this.reveal.end));
+      });
+    });
+  }
+
+  private share(v: number): string {
+    return percentFormat((v / (nonZeroOr(this.total(), 1))) * 100, this.locale);
+  }
+
   tip(i: number): ChartTip {
-    const s = this.normalized()[i];
+    const s = itemAt(this.normalized(), i);
     return { title: s?.name ?? '', rows: s ? [{ name: this.share(s.value), value: this.fmt()(s.value), slot: this.slots()[i] }] : [] };
   }
 
   /** The slice at the pointer's angle around the centre, wherever the pointer is. */
   pick(x: number, y: number): number | null {
     const spans = this.angles();
-    if (!spans.length) return null;
+    if (spans.length === 0) {return null;}
     const { cx, cy } = this.ring();
     const a = (Math.atan2(x - cx, cy - y) + TAU) % TAU;
     const dist = ([a0, a1]: readonly [number, number]) => (a >= a0 && a <= a1 ? 0 : Math.min(Math.abs(a - a0), Math.abs(a - a1)));

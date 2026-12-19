@@ -1,5 +1,5 @@
 export * from './status';
-export * from './spinner';
+export * from '../actions/spinner';
 export * from './toast/toast-card';
 export * from './toast/toast';
 export * from './toast/toaster';

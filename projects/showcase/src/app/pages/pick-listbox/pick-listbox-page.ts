@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyListbox, RubyListboxLook, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { REVIEWER } from '../demo-people';
-import { SC_KIT } from '../../kit/kit';
-import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyListbox, type RubyListboxLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { REVIEWER } from '@showcase/pages/demo-people';
+import { LABELS, PEOPLE, STATUSES } from '@showcase/pages/pick-shared/data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 type ListboxMode = 'single' | 'multiple';
 

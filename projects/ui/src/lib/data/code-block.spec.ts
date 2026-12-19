@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
+
+import { dedent, RubyCodeBlock } from './code-block';
+import { fixtureHost } from '../../fixture-host';
 import { RubyMotion } from '../foundations/motion/motion';
-import { RubyCodeBlock, dedent } from './code-block';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -26,7 +28,7 @@ function render() {
   TestBed.inject(RubyMotion).setSpeed(0);
   const fixture = TestBed.createComponent(Host);
   fixture.detectChanges();
-  const el = fixture.nativeElement as HTMLElement;
+  const el = fixtureHost(fixture);
   const lines = () => [...el.querySelectorAll<HTMLElement>('.ruby-code-line')];
   const update = (change: (host: Host) => void) => {
     change(fixture.componentInstance);

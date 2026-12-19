@@ -1,5 +1,6 @@
-import { Directive, booleanAttribute, input, numberAttribute } from '@angular/core';
-import { LIVING_ASCII_DEFAULTS, LivingAscii, LivingAsciiMode, LivingAsciiOptions } from './core/living';
+import { booleanAttribute, Directive, input, numberAttribute } from '@angular/core';
+
+import { LIVING_ASCII_DEFAULTS, LivingAscii, type LivingAsciiMode, type LivingAsciiOptions } from './core/living';
 import { hostPixelEffect } from './effect';
 
 const windAttribute = (v: number | string | null | undefined): LivingAsciiOptions['wind'] =>
@@ -16,7 +17,7 @@ const windAttribute = (v: number | string | null | undefined): LivingAsciiOption
 export class RubyLivingAscii {
   readonly mode = input(LIVING_ASCII_DEFAULTS.mode, {
     alias: 'rubyLivingAscii',
-    transform: (v: LivingAsciiMode | '') => v || LIVING_ASCII_DEFAULTS.mode,
+    transform: (v: LivingAsciiMode | '') => v === '' ? LIVING_ASCII_DEFAULTS.mode : v,
   });
   /** Degrees (0 blows right, 90 up), or `auto` to follow the picture's own texture. */
   readonly wind = input(LIVING_ASCII_DEFAULTS.wind, { transform: windAttribute });

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const HUES = ['gray', 'ruby', 'red', 'pink', 'orange', 'amber', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'purple'];
 const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];

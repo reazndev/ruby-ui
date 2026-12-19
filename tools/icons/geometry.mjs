@@ -2,17 +2,19 @@
 // arc-length helpers, and resampling to a fixed segment count.
 // A point is [x, y]. A segment is [p0, c1, c2, p3]. A subpath is { closed, segs }.
 
+import { pathReader } from './path-reader.mjs';
+
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
 export const line = (a, b) => [a, lerp(a, b, 1 / 3), lerp(a, b, 2 / 3), b];
 
 /** Converts one SVG arc (endpoint form) to cubic segments of at most 90° each. */
-function arcToCubics(p0, rx, ry, phiDeg, largeArc, sweep, p1) {
-  if (dist(p0, p1) < 1e-9) return [];
-  if (!rx || !ry) return [line(p0, p1)];
-  rx = Math.abs(rx);
-  ry = Math.abs(ry);
+function arcToCubics(p0, radiusX, radiusY, phiDeg, largeArc, sweep, p1) {
+  let rx = Math.abs(radiusX);
+  let ry = Math.abs(radiusY);
+  if (dist(p0, p1) < 1e-9) {return [];}
+  if (!rx || !ry) {return [line(p0, p1)];}
   const phi = (phiDeg * Math.PI) / 180;
   const cos = Math.cos(phi);
   const sin = Math.sin(phi);
@@ -38,8 +40,8 @@ function arcToCubics(p0, rx, ry, phiDeg, largeArc, sweep, p1) {
   };
   const t1 = angle(1, 0, (x1 - cx1) / rx, (y1 - cy1) / ry);
   let dt = angle((x1 - cx1) / rx, (y1 - cy1) / ry, (-x1 - cx1) / rx, (-y1 - cy1) / ry);
-  if (!sweep && dt > 0) dt -= 2 * Math.PI;
-  if (sweep && dt < 0) dt += 2 * Math.PI;
+  if (!sweep && dt > 0) {dt -= 2 * Math.PI;}
+  if (sweep && dt < 0) {dt += 2 * Math.PI;}
   const n = Math.max(1, Math.ceil(Math.abs(dt) / (Math.PI / 2) - 1e-6));
   const step = dt / n;
   const kappa = (4 / 3) * Math.tan(step / 4);
@@ -67,28 +69,91 @@ function arcToCubics(p0, rx, ry, phiDeg, largeArc, sweep, p1) {
   });
 }
 
+function drawingCommands({ num, flag, begin, push, current, close }) {
+  let lastCtrl = null;
+  let lastQuad = null;
+  return {
+    M(pt) {
+      begin(pt());
+      lastCtrl = lastQuad = null;
+    },
+    L(pt) {
+      const pos = current();
+      push(line(pos, pt()));
+      lastCtrl = lastQuad = null;
+    },
+    H(_, rel) {
+      const pos = current();
+      const x = num();
+      push(line(pos, [rel ? pos[0] + x : x, pos[1]]));
+      lastCtrl = lastQuad = null;
+    },
+    V(_, rel) {
+      const pos = current();
+      const y = num();
+      push(line(pos, [pos[0], rel ? pos[1] + y : y]));
+      lastCtrl = lastQuad = null;
+    },
+    C(pt) {
+      const pos = current();
+      const c1 = pt();
+      const c2 = pt();
+      const p = pt();
+      push([pos, c1, c2, p]);
+      lastCtrl = c2;
+      lastQuad = null;
+    },
+    S(pt) {
+      const pos = current();
+      const c1 = lastCtrl ? [2 * pos[0] - lastCtrl[0], 2 * pos[1] - lastCtrl[1]] : pos;
+      const c2 = pt();
+      const p = pt();
+      push([pos, c1, c2, p]);
+      lastCtrl = c2;
+      lastQuad = null;
+    },
+    Q(pt) {
+      const pos = current();
+      const q = pt();
+      const p = pt();
+      push([pos, lerp(pos, q, 2 / 3), lerp(p, q, 2 / 3), p]);
+      lastQuad = q;
+      lastCtrl = null;
+    },
+    T(pt) {
+      const pos = current();
+      const q = lastQuad ? [2 * pos[0] - lastQuad[0], 2 * pos[1] - lastQuad[1]] : pos;
+      const p = pt();
+      push([pos, lerp(pos, q, 2 / 3), lerp(p, q, 2 / 3), p]);
+      lastQuad = q;
+      lastCtrl = null;
+    },
+    A(pt) {
+      const pos = current();
+      const rx = num();
+      const ry = num();
+      const rot = num();
+      const large = flag();
+      const sweep = flag();
+      const p = pt();
+      arcToCubics(pos, rx, ry, rot, large, sweep, p).forEach(push);
+      lastCtrl = lastQuad = null;
+    },
+    Z() {
+      close();
+      lastCtrl = lastQuad = null;
+    },
+  };
+}
+
 /** Parses SVG path data into subpaths of cubics. */
 export function parsePath(d) {
-  const tokens = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g) ?? [];
   const subpaths = [];
   let cur = null;
   let pos = [0, 0];
   let start = [0, 0];
-  let lastCtrl = null;
-  let lastQuad = null;
   let cmd = '';
-  let i = 0;
-  const num = () => +tokens[i++];
-  const flag = () => {
-    // Arc flags may be packed without separators ("a2 2 0 011 1"); the tokenizer splits "011" as one number.
-    const t = tokens[i];
-    if (t.length > 1 && /^[01]/.test(t)) {
-      tokens[i] = t.slice(1);
-      return +t[0];
-    }
-    i++;
-    return +t;
-  };
+  const { num, flag, more, command } = pathReader(d);
   const begin = (p) => {
     cur = { closed: false, segs: [] };
     subpaths.push(cur);
@@ -96,12 +161,21 @@ export function parsePath(d) {
     start = p;
   };
   const push = (seg) => {
-    if (!cur) begin(pos);
+    if (!cur) {begin(pos);}
     cur.segs.push(seg);
     pos = seg[3];
   };
-  while (i < tokens.length) {
-    if (/[a-zA-Z]/.test(tokens[i])) cmd = tokens[i++];
+  const close = () => {
+    if (cur) {
+      if (dist(pos, start) > 1e-6) {push(line(pos, start));}
+      cur.closed = true;
+    }
+    pos = start;
+    cur = null;
+  };
+  const commands = drawingCommands({ num, flag, begin, push, current: () => pos, close });
+  while (more()) {
+    cmd = command(cmd);
     const rel = cmd === cmd.toLowerCase();
     const o = rel ? pos : [0, 0];
     const pt = () => {
@@ -109,87 +183,11 @@ export function parsePath(d) {
       const y = num();
       return [o[0] + x, o[1] + y];
     };
-    switch (cmd.toUpperCase()) {
-      case 'M': {
-        begin(pt());
-        cmd = rel ? 'l' : 'L';
-        lastCtrl = lastQuad = null;
-        break;
-      }
-      case 'L':
-        push(line(pos, pt()));
-        lastCtrl = lastQuad = null;
-        break;
-      case 'H': {
-        const x = num();
-        push(line(pos, [rel ? pos[0] + x : x, pos[1]]));
-        lastCtrl = lastQuad = null;
-        break;
-      }
-      case 'V': {
-        const y = num();
-        push(line(pos, [pos[0], rel ? pos[1] + y : y]));
-        lastCtrl = lastQuad = null;
-        break;
-      }
-      case 'C': {
-        const c1 = pt();
-        const c2 = pt();
-        const p = pt();
-        push([pos, c1, c2, p]);
-        lastCtrl = c2;
-        lastQuad = null;
-        break;
-      }
-      case 'S': {
-        const c1 = lastCtrl ? [2 * pos[0] - lastCtrl[0], 2 * pos[1] - lastCtrl[1]] : pos;
-        const c2 = pt();
-        const p = pt();
-        push([pos, c1, c2, p]);
-        lastCtrl = c2;
-        lastQuad = null;
-        break;
-      }
-      case 'Q': {
-        const q = pt();
-        const p = pt();
-        push([pos, lerp(pos, q, 2 / 3), lerp(p, q, 2 / 3), p]);
-        lastQuad = q;
-        lastCtrl = null;
-        break;
-      }
-      case 'T': {
-        const q = lastQuad ? [2 * pos[0] - lastQuad[0], 2 * pos[1] - lastQuad[1]] : pos;
-        const p = pt();
-        push([pos, lerp(pos, q, 2 / 3), lerp(p, q, 2 / 3), p]);
-        lastQuad = q;
-        lastCtrl = null;
-        break;
-      }
-      case 'A': {
-        const rx = num();
-        const ry = num();
-        const rot = num();
-        const large = flag();
-        const sweep = flag();
-        const p = pt();
-        arcToCubics(pos, rx, ry, rot, large, sweep, p).forEach(push);
-        lastCtrl = lastQuad = null;
-        break;
-      }
-      case 'Z': {
-        if (cur) {
-          if (dist(pos, start) > 1e-6) push(line(pos, start));
-          cur.closed = true;
-        }
-        pos = start;
-        cur = null;
-        lastCtrl = lastQuad = null;
-        break;
-      }
-      default:
-        throw new Error(`Unknown path command ${cmd} in ${d}`);
-    }
+    const draw = commands[cmd.toUpperCase()];
+    if (!draw) {throw new Error(`Unknown path command ${cmd} in ${d}`);}
+    draw(pt, rel);
+    if (cmd === 'M') {cmd = 'L';}
+    if (cmd === 'm') {cmd = 'l';}
   }
   return subpaths.filter((s) => s.segs.length);
 }
@@ -326,7 +324,7 @@ export function jointAngle(a, b) {
   const out = dir(a[2], a[3], a[1]);
   const inn = dir(b[0], b[1], b[2]);
   let d = Math.abs(out - inn) * (180 / Math.PI);
-  if (d > 180) d = 360 - d;
+  if (d > 180) {d = 360 - d;}
   return d;
 }
 
@@ -341,7 +339,7 @@ function fitRun(run) {
   let acc = 0;
   run.forEach((seg, i) => {
     for (let j = i === 0 ? 0 : 1; j <= 16; j++)
-      samples.push({ p: pointAt(seg, j / 16), u: (acc + (lens[i] * j) / 16) / total });
+      {samples.push({ p: pointAt(seg, j / 16), u: (acc + (lens[i] * j) / 16) / total });}
     acc += lens[i];
   });
   const p0 = run[0][0];
@@ -379,7 +377,7 @@ function fitRun(run) {
   const det = c00 * c11 - c01 * c01;
   let al = det ? (x0 * c11 - x1 * c01) / det : total / 3;
   let ar = det ? (c00 * x1 - c01 * x0) / det : total / 3;
-  if (!(al > 0) || !(ar > 0)) al = ar = total / 3;
+  if (!(al > 0) || !(ar > 0)) {al = ar = total / 3;}
   return [
     p0,
     [p0[0] + t0[0] * al, p0[1] + t0[1] * al],
@@ -400,7 +398,7 @@ function fitError(fit, src) {
 
 /** Merges the adjacent pair whose fitted cubic deviates least, until at most `max` segments remain. */
 function reduce(segs, max) {
-  let runs = segs.map((s) => ({ seg: s, src: [s] }));
+  const runs = segs.map((s) => ({ seg: s, src: [s] }));
   while (runs.length > max) {
     const candidates = runs.slice(0, -1).map((run, i) => {
       const src = [...run.src, ...runs[i + 1].src];
@@ -420,16 +418,16 @@ function reduce(segs, max) {
  * sharp); extra anchors are spread by arc length. Strokes with too many native segments are first
  * reduced by fitting smooth runs.
  */
-export function resample(segs, count) {
-  if (segs.length > count) segs = reduce(segs, count);
+export function resample(input, count) {
+  const segs = input.length > count ? reduce(input, count) : input;
   const lens = segs.map(segLength);
   const total = lens.reduce((a, b) => a + b, 0);
-  if (total < 1e-6) return Array.from({ length: count }, () => segs[0].slice());
+  if (total < 1e-6) {return Array.from({ length: count }, () => segs[0].slice());}
   // Each native segment gets at least one piece; the rest go by largest remainder of arc length.
   const extra = count - segs.length;
   const ideal = lens.map((l) => (l / total) * extra);
   const alloc = ideal.map(Math.floor);
-  let left = extra - alloc.reduce((a, b) => a + b, 0);
+  const left = extra - alloc.reduce((a, b) => a + b, 0);
   ideal
     .map((v, i) => ({ i, r: v - Math.floor(v) + lens[i] * 1e-9 }))
     .sort((a, b) => b.r - a.r)

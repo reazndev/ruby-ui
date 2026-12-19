@@ -177,7 +177,7 @@ list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubySelect, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import {
   rubyCircle,
   rubyCircleCheck,
@@ -186,7 +186,7 @@ import {
   rubyLoaderCircle,
 } from '@reazndev/ruby-ui/icons';
 
-const STATUSES: RubyPickOption<string>[] = [
+const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
   { value: 'todo', label: 'Todo', icon: rubyClock, hint: '8' },
   { value: 'progress', label: 'In progress', icon: rubyLoaderCircle, hint: '5' },

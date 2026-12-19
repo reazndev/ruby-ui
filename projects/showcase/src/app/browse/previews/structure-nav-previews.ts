@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, type ElementRef, signal, viewChild } from '@angular/core';
 import {
-  RubyIcon,
   rubyBookmark,
   rubyBox,
   rubyFileText,
   rubyFolder,
   rubyHouse,
+  RubyIcon,
   rubyInbox,
   rubyLayers,
   rubyTerminal,
@@ -14,7 +14,7 @@ import {
 } from '@reazndev/ruby-ui/icons';
 import {
   RubyBreadcrumbs,
-  RubyCrumb,
+  type RubyCrumb,
   RubyNavContent,
   RubyNavItem,
   RubyNavLink,
@@ -24,13 +24,13 @@ import {
   RubySidebarItem,
   RubySidebarSection,
   RubyStep,
-  RubyStepTrack,
   RubyStepper,
+  RubyStepTrack,
   RubyToc,
-  RubyTocItem,
+  type RubyTocItem,
 } from '@reazndev/ruby-ui/navigation';
-import { previewLoop } from '../preview';
-import { trackSteps } from '../../pages/nav-step-track/step-track-data';
+import { previewLoop } from '@showcase/browse/preview';
+import { trackSteps } from '@showcase/pages/nav-step-track/step-track-data';
 
 @Component({
   selector: 'sc-nav-menu-preview',

@@ -9,7 +9,7 @@ import type { StrokeMove, StrokePlan } from './morph';
 interface MorphHint {
   readonly from: string;
   readonly to: string;
-  readonly strokes: readonly (readonly [from: number, to: number, how: StrokeMove])[];
+  readonly strokes: ReadonlyArray<readonly [from: number, to: number, how: StrokeMove]>;
   /** Strokes not named: 'match' (least travel, the default) or 'draw' (all drawn off, then on). */
   readonly rest?: 'match' | 'draw';
 }
@@ -55,8 +55,8 @@ const reversed = (h: MorphHint): StrokePlan => ({
 export function hintFor(from: string, to: string): StrokePlan | undefined {
   const fits = (a: string, b: string) => a === b || a === '*';
   for (const h of HINTS) {
-    if (fits(h.from, from) && fits(h.to, to)) return { strokes: h.strokes, rest: h.rest ?? 'match' };
-    if (fits(h.from, to) && fits(h.to, from)) return reversed(h);
+    if (fits(h.from, from) && fits(h.to, to)) {return { strokes: h.strokes, rest: h.rest ?? 'match' };}
+    if (fits(h.from, to) && fits(h.to, from)) {return reversed(h);}
   }
   return undefined;
 }

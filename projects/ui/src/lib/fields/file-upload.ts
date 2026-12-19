@@ -1,24 +1,30 @@
 import {
-  AnimationCallbackEvent,
+  type AnimationCallbackEvent,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  LOCALE_ID,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   inject,
   input,
   isDevMode,
+  LOCALE_ID,
   numberAttribute,
   output,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
-import { NgpFileRejection, ngpFileUpload, provideFileUploadState } from 'ng-primitives/file-upload';
+import { type NgpFileRejection, ngpFileUpload, provideFileUploadState } from 'ng-primitives/file-upload';
+
 import { RubyIconButton } from '../actions/button';
 import { RubyAnimateHeight } from '../effects/animate-height';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyLayer, RubyShape } from '../foundations/shape';
-import { RubyIcon, rubyCircleAlert, rubyCircleCheck, rubyFile, rubyUpload, rubyX } from '../icons';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { nonEmpty } from '../foundations/text';
+import { rubyCircleAlert, rubyCircleCheck, rubyFile, RubyIcon, rubyUpload, rubyX } from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -73,10 +79,17 @@ export class RubyDropzone {
   /** Largest accepted file in bytes. */
   readonly maxFileSize = input<number | undefined, unknown>(undefined, {
     transform: (value) => {
-      if (value == null) return undefined;
+      if (value == null) {
+        return undefined;
+      }
       const bytes = numberAttribute(value);
-      if (Number.isFinite(bytes) && bytes >= 0) return bytes;
-      if (isDevMode()) console.warn('ruby-dropzone expects maxFileSize in bytes. The size limit is off.');
+      if (Number.isFinite(bytes) && bytes >= 0) {
+        return bytes;
+      }
+      if (isDevMode()) {
+        // oxlint-disable-next-line no-console -- Warn library consumers about invalid configuration only in Angular development mode.
+        console.warn('ruby-dropzone expects maxFileSize in bytes. The size limit is off.');
+      }
       return undefined;
     },
   });
@@ -107,9 +120,11 @@ export class RubyDropzone {
 
 /** Bytes as a short size: 820 KB, 4.2 MB. */
 export function formatFileSize(bytes: number, locale = 'en'): string {
-  if (bytes < 0 || !Number.isFinite(bytes)) return '';
+  if (bytes < 0 || !Number.isFinite(bytes)) {
+    return '';
+  }
   const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
-  const exp = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log(bytes || 1) / Math.log(1000))));
+  const exp = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log(nonZeroOr(bytes, 1)) / Math.log(1000))));
   return new Intl.NumberFormat(locale, {
     style: 'unit',
     unit: units[exp],
@@ -184,15 +199,32 @@ export class RubyFileItem {
   private readonly motion = inject(RubyMotion);
   protected readonly x = rubyX;
 
+  protected readonly state = computed(() => {
+    const p = this.progress();
+    if (nonEmpty(this.error()) !== undefined) {
+      return 'error';
+    }
+    if (p !== null && p < 1) {
+      return 'uploading';
+    }
+    return 'done';
+  });
+  protected readonly icon = computed(() => ({ error: rubyCircleAlert, uploading: rubyFile, done: rubyCircleCheck })[this.state()]);
+  protected readonly sizeText = computed(() => formatFileSize(this.size() ?? 0, this.locale));
+  protected readonly percentText = computed(() => new Intl.NumberFormat(this.locale, { style: 'percent' }).format(this.progress() ?? 0));
+
   /**
    * A removed file fades out while its row and the list gap below it fold to nothing, so the rows
    * underneath glide up instead of jumping.
    */
   protected leave(event: AnimationCallbackEvent): void {
-    const el = event.target as HTMLElement;
+    const el = requireElement(event.target, HTMLElement);
     const duration = this.motion.ms(RUBY_DURATION.move);
-    if (!duration || el.offsetHeight < 1) return event.animationComplete();
-    const gap = parseFloat(getComputedStyle(el.parentElement ?? el).rowGap) || 0;
+    if (!isNonZero(duration) || el.offsetHeight < 1) {
+      event.animationComplete();
+      return;
+    }
+    const gap = nonZeroOr(parseFloat(getComputedStyle(el.parentElement ?? el).rowGap), 0);
     el.style.overflow = 'clip';
     el.animate(
       [
@@ -202,14 +234,6 @@ export class RubyFileItem {
       { duration, easing: RUBY_EASE.io },
     ).finished.then(event.animationComplete, event.animationComplete);
   }
-
-  protected readonly state = computed(() => {
-    const p = this.progress();
-    return this.error() ? 'error' : p !== null && p < 1 ? 'uploading' : 'done';
-  });
-  protected readonly icon = computed(() => ({ error: rubyCircleAlert, uploading: rubyFile, done: rubyCircleCheck })[this.state()]);
-  protected readonly sizeText = computed(() => formatFileSize(this.size() ?? 0, this.locale));
-  protected readonly percentText = computed(() => new Intl.NumberFormat(this.locale, { style: 'percent' }).format(this.progress() ?? 0));
 }
 
 /**

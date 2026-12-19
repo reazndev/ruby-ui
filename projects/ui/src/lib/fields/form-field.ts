@@ -1,7 +1,21 @@
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, ViewEncapsulation, computed, contentChild, effect, inject, input, untracked } from '@angular/core';
-import { NgpDescription, NgpError, NgpFormField, NgpLabel, injectErrorState, injectFormFieldState } from 'ng-primitives/form-field';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChild,
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  untracked,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgControl } from '@angular/forms';
+import { injectErrorState, injectFormFieldState, NgpDescription, NgpError, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
+
 import { RubyAnimateHeight } from '../effects/animate-height';
+import { nonEmpty } from '../foundations/text';
 
 /**
  * Wires a label, a control, help text and error messages together: ids, `for`,
@@ -70,18 +84,25 @@ export class RubyError {
   private readonly error = injectErrorState();
   private readonly validator = inject(NgpError).validator;
   private readonly owner = inject(RubyFormField, { optional: true });
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly field = injectFormFieldState({ optional: true });
+
+  protected readonly shown = computed(() => {
+    const field = this.field();
+    return this.error().hasError() && !!(field?.touched() === true || field?.dirty() === true);
+  });
 
   constructor() {
     // Preserve projected copy and render API messages as text, never markup.
     const fallback = this.host.ownerDocument.createTextNode('');
     effect(() => {
       const errors = this.field()?.errors();
-      const validator = this.validator() || errors?.[0];
-      const detail = validator && this.owner?.formControl()?.errors?.[validator];
-      if (!fallback.parentNode && !this.host.hasChildNodes()) this.host.appendChild(fallback);
-      fallback.data = this.shown() && typeof detail?.message === 'string' ? detail.message : '';
+      const validator = nonEmpty(this.validator()) ?? errors?.[0];
+      const detail: unknown = validator !== undefined && validator !== '' ? this.owner?.formControl()?.errors?.[validator] : undefined;
+      if (!fallback.parentNode && !this.host.hasChildNodes()) {
+        this.host.appendChild(fallback);
+      }
+      fallback.data = this.shown() ? errorMessage(detail) : '';
     });
     // NgpError registers every failing validator, even while its message is hidden.
     effect(() => {
@@ -89,14 +110,16 @@ export class RubyError {
       const id = this.error().id();
       // A new failure can register its ID while shown() stays false.
       const shown = this.error().hasError() && this.shown();
-      untracked(() => shown ? field?.addDescription(id) : field?.removeDescription(id));
+      untracked(() => (shown ? field?.addDescription(id) : field?.removeDescription(id)));
     });
   }
-
-  protected readonly shown = computed(() => {
-    const field = this.field();
-    return this.error().hasError() && !!(field?.touched() || field?.dirty());
-  });
 }
 
 export const RubyFormFieldImports = [RubyFormField, RubyLabel, RubyDescription, RubyError] as const;
+
+function errorMessage(detail: unknown): string {
+  if (typeof detail === 'object' && detail !== null && 'message' in detail && typeof detail.message === 'string') {
+    return detail.message;
+  }
+  return '';
+}

@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+
+import { RubyBlock, type RubyBlockLayout } from './block';
 import { RubyLink } from '../actions/link';
 import { RubyAppearanceSettings } from '../patterns/appearance/appearance';
-import { RubyBlock, RubyBlockLayout } from './block';
 import { injectRubyLabels } from '../services/labels';
 
 export interface RubyFooterLink {

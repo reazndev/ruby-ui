@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, Directive, Signal, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
-import { NgpToggle, injectToggleState } from 'ng-primitives/toggle';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, Directive, input, type Signal, ViewEncapsulation } from '@angular/core';
+import { injectToggleState, NgpToggle } from 'ng-primitives/toggle';
+
 import { RubyShape } from '../foundations/shape/shape';
-import { RubyIconData } from '../icons';
+import { type RubyIconData } from '../icons';
 import { RubyButtonBody, RubyButtonSurface } from './button-surface';
 
 /** Host bindings of every toggle button. */

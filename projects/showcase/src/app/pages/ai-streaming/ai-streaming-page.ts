@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
-import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '../ai-shared/ai';
+import { AI_IMPORTS, DEMO_ANSWER, type FakeStream, fakeStream, streamsOfPage } from '@showcase/pages/ai-shared/ai';
 
 @Component({
   selector: 'sc-ai-streaming-page',
@@ -62,6 +62,6 @@ export class AiStreamingPage {
     this.text.set('');
     this.streaming.set(true);
     const s = (this.live = this.track(fakeStream(DEMO_ANSWER, (t) => this.text.set(t))));
-    s.done.then(() => this.live === s && this.streaming.set(false));
+    s.done.then(() => this.live === s && this.streaming.set(false)).catch(reportError);
   }
 }

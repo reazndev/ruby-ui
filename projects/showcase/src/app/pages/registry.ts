@@ -1,5 +1,6 @@
-import { Type } from '@angular/core';
-import { Routes } from '@angular/router';
+import { type Type } from '@angular/core';
+import { type Routes } from '@angular/router';
+
 import { FX_VIEW_TRANSITIONS_ROUTES } from './fx-view-transitions/routes';
 
 export interface ShowcasePage {

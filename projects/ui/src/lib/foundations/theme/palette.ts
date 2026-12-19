@@ -1,17 +1,18 @@
 import {
   CSP_NONCE,
   DOCUMENT,
+  inject,
   Injectable,
   InjectionToken,
-  inject,
   provideAppInitializer,
   signal,
 } from '@angular/core';
-import { RubyFeature, makeRubyFeature } from '../config/config';
-import { upsertManagedStyle } from '../config/style-tag';
-import { RubyPaletteConfig, isHex, paletteCss } from './palette-css';
 
-export { type RubyPaletteConfig, paletteCss } from './palette-css';
+import { isHex, paletteCss, type RubyPaletteConfig } from './palette-css';
+import { upsertManagedStyle } from '../config/style-tag';
+import { makeRubyFeature, type RubyFeature } from '../config/tokens';
+
+
 
 const STYLE_ID = 'ruby-palette';
 

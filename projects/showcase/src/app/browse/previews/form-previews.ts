@@ -24,11 +24,12 @@ import {
   RubySearchClear,
   RubyTextarea,
 } from '@reazndev/ruby-ui/fields';
-import { RubyIcon, rubyAtSign, rubySearch } from '@reazndev/ruby-ui/icons';
+import { rubyAtSign, RubyIcon, rubySearch } from '@reazndev/ruby-ui/icons';
 import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
-import { ScCurrencyConversion } from '../../pages/blocks/currency-conversion';
-import { GUEST } from '../../pages/demo-people';
-import { previewLoop, typing } from '../preview';
+import { previewLoop, typing } from '@showcase/browse/preview';
+import { ScCurrencyConversion } from '@showcase/pages/blocks/currency-conversion';
+import { GUEST } from '@showcase/pages/demo-people';
+
 import { press, typeInto } from './sim';
 
 /** The drawn caret smears along as a word types itself in. */
@@ -134,8 +135,8 @@ export class FormFieldPreview {
   constructor() {
     const set = (v: string) => {
       this.email.setValue(v);
-      if (v) this.email.markAsDirty();
-      else this.email.markAsPristine();
+      if (v !== '') {this.email.markAsDirty();}
+      else {this.email.markAsPristine();}
     };
     const steps = typing(GUEST.email, set, 130);
     // Pause on the unfinished address so the error has time to read.
@@ -340,7 +341,7 @@ export class KbdPreview {
   protected readonly keys = signal(this.shortcuts[0]);
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     // Keycaps go down one after another as a hand would press them, then come up together.
     const caps = () => [...host.querySelectorAll('.ruby-kbd-key')];
     const down = (n: number) => () => {

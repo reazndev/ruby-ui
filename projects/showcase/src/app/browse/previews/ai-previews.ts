@@ -2,25 +2,26 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import {
   RubyMessage,
   RubyMessageActions,
-  RubyMessageActionsLook,
+  type RubyMessageActionsLook,
   RubyReasoning,
   RubyStreamingText,
   RubySuggestion,
   RubySuggestions,
   RubyThread,
   RubyToolCall,
-  RubyToolStatus,
+  type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
 import {
-  RubyIcon,
   rubyCode,
   rubyFileText,
   rubyGlobe,
+  RubyIcon,
   rubyLayers,
   rubyList,
   rubyPaperclip,
 } from '@reazndev/ruby-ui/icons';
-import { PreviewStep, previewLoop } from '../preview';
+import { previewLoop, type PreviewStep } from '@showcase/browse/preview';
+
 import { FIT } from './fit';
 
 /** Steps that stream `text` in like a model: one to three words at a time, at an uneven pace. */

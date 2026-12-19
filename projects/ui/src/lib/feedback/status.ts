@@ -1,4 +1,4 @@
-import { RubyIconData, rubyBell, rubyCheck, rubyInfo, rubyLoaderCircle, rubyTriangleAlert, rubyX } from '../icons';
+import { rubyBell, rubyCheck, type RubyIconData, rubyInfo, rubyLoaderCircle, rubyTriangleAlert, rubyX } from '../icons';
 
 /** The status roles from the theme (`--success`, `--warning`, `--info`, `--danger`), plus neutral. */
 export type RubyStatus = 'neutral' | 'success' | 'warning' | 'info' | 'danger';

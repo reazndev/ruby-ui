@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
-import { RubyShape } from '../foundations/shape/shape';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+
 import { RubyShapeClip } from './shape-clip';
+import { RubyShape } from '../foundations/shape/shape';
 
 /**
  * Holds media at a fixed ratio and clips it to the G2 outline the shape engine draws, cut-outs

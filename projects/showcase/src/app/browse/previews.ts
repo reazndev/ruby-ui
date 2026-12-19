@@ -1,4 +1,4 @@
-import { PreviewEntry } from './preview';
+import { type PreviewEntry } from './preview';
 import { CONTROLS_PREVIEWS } from './previews/registry-controls';
 import { EXTRAS_PREVIEWS } from './previews/registry-extras';
 import { STRUCTURE_PREVIEWS } from './previews/registry-structure';

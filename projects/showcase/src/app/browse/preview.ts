@@ -1,4 +1,4 @@
-import { Injectable, Type, computed, effect, inject, signal, untracked } from '@angular/core';
+import { computed, effect, inject, Injectable, signal, type Type, untracked } from '@angular/core';
 import { RubyMotion } from '@reazndev/ruby-ui';
 
 /** Each gallery entry loads its own standalone preview on demand. */
@@ -31,7 +31,7 @@ export function previewLoop(steps: readonly PreviewStep[], hold = PREVIEW_HOLD):
   const motion = inject(RubyMotion);
   let index = 0;
   effect((onCleanup) => {
-    if (state.interacted() || state.hovered()) return;
+    if (state.interacted() || state.hovered()) {return;}
     if (!state.playing()) {
       if (index !== 0) {
         index = 0;

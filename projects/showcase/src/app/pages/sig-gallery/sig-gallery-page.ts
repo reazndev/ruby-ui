@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyExpandGallery, RubyGalleryItem, RubyGalleryOrientation } from '@reazndev/ruby-ui/signature';
-import { COVER_ALTS } from '../media-shared/media';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
+import { RubyExpandGallery, type RubyGalleryItem, type RubyGalleryOrientation } from '@reazndev/ruby-ui/signature';
+import { COVER_ALTS } from '@showcase/pages/media-shared/media';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+import { SIG_IMPORTS, SIG_STYLES } from '@showcase/pages/sig-shared/sig';
 
 @Component({
   selector: 'sc-sig-gallery-page',

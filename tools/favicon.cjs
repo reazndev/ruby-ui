@@ -1,7 +1,9 @@
 // Run node tools/favicon.cjs after replacing the transparent Blender render.
 const fs = require('node:fs');
 const path = require('node:path');
+
 const { chromium } = require('playwright-core');
+
 const { light } = require('./tokens/palette.json');
 
 const out = path.resolve(__dirname, '../projects/showcase/public');

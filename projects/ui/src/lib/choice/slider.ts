@@ -1,11 +1,11 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   Directive,
   ElementRef,
-  afterNextRender,
-  computed,
   inject,
   input,
   model,
@@ -15,22 +15,25 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ngpRangeSlider,
   NgpRangeSliderThumb,
   NgpRangeSliderTrack,
+  ngpSlider,
   NgpSliderRange,
   NgpSliderThumb,
   NgpSliderTrack,
-  ngpRangeSlider,
-  ngpSlider,
   provideRangeSliderState,
   provideSliderState,
 } from 'ng-primitives/slider';
-import { injectRubyLabels } from '../services/labels';
+
+import { provideValueAccessor, RubyFormControl } from './form-control';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { nonZeroOr } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
-import { RubyFormControl, provideValueAccessor } from './form-control';
+import { requireElement } from '../foundations/targets';
+import { injectRubyLabels } from '../services/labels';
 
 /** Space kept between the value and a grip or the end of the fill. */
 const GAP = 6;
@@ -58,17 +61,6 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   readonly valueCommit = output<T>();
   private changedByUser = false;
 
-  protected override commit(value: T): void {
-    this.changedByUser = true;
-    super.commit(value);
-  }
-
-  protected commitGesture(): void {
-    if (!this.changedByUser) return;
-    this.changedByUser = false;
-    this.valueCommit.emit(this.control());
-  }
-
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
   readonly step = input(1, { transform: numberAttribute });
@@ -77,7 +69,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   /** What screen readers announce for a value, such as "Slow" for 5; the number when unset. */
   readonly valueText = input<(value: number) => string>();
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly trackRef = viewChild.required<ElementRef<HTMLElement>>('track');
   protected readonly metrics = signal<Metrics>({ track: 0, rail: 0, gripInset: 0, gripWidth: 0, readoutInset: 0, parts: [] });
 
@@ -104,6 +96,19 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     });
   }
 
+  protected override commit(value: T): void {
+    this.changedByUser = true;
+    super.commit(value);
+  }
+
+  protected commitGesture(): void {
+    if (!this.changedByUser) {
+      return;
+    }
+    this.changedByUser = false;
+    this.valueCommit.emit(this.control());
+  }
+
   protected dragStart(): void {
     this.dragFrom.set(String(this.control()));
   }
@@ -117,7 +122,9 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
    * focused lets the pointer keep dragging from anywhere on the bar, as on a value bar it should.
    */
   protected pressTrack(event: PointerEvent): void {
-    if (this.isDisabled() || (event.target as Element).closest('.thumb')) return;
+    if (this.isDisabled() || requireElement(event.target, Element).closest('.thumb')) {
+      return;
+    }
     queueMicrotask(() =>
       this.host.querySelector('.thumb:focus')?.dispatchEvent(
         new PointerEvent('pointerdown', {
@@ -147,7 +154,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   private readonly measure: RubyMeasure = () => {
     const track = this.trackRef().nativeElement;
     const css = getComputedStyle(track);
-    const px = (name: string) => parseFloat(css.getPropertyValue(name)) || 0;
+    const px = (name: string) => nonZeroOr(parseFloat(css.getPropertyValue(name)), 0);
     this.metrics.set({
       track: track.offsetWidth,
       rail: track.offsetHeight,

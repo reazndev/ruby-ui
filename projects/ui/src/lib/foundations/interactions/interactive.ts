@@ -1,4 +1,4 @@
-import { Directive, booleanAttribute, input } from '@angular/core';
+import { booleanAttribute, Directive, input } from '@angular/core';
 import { setupInteractions } from 'ng-primitives/interactions';
 
 /**

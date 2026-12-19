@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { map } from 'rxjs';
 import { RubyRangeSlider, RubySlider, RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
+import { map } from 'rxjs';
 
 @Component({
   selector: 'sc-choice-slider-page',
@@ -110,13 +110,6 @@ export class ChoiceSliderPage {
   protected readonly disabled = signal(false);
   protected readonly one = signal(40);
 
-  /** Keeps the demo values in range when the maximum shrinks. */
-  protected setMax(max: number): void {
-    const scale = max / this.max();
-    this.max.set(max);
-    this.one.update((v) => Math.round(v * scale));
-  }
-
   protected readonly form = new FormGroup({
     level: new FormControl(4),
     price: new FormControl<[number, number]>([100, 300]),
@@ -124,4 +117,11 @@ export class ChoiceSliderPage {
   protected readonly value = toSignal(this.form.valueChanges.pipe(map(() => this.form.getRawValue())), {
     initialValue: this.form.getRawValue(),
   });
+
+  /** Keeps the demo values in range when the maximum shrinks. */
+  protected setMax(max: number): void {
+    const scale = max / this.max();
+    this.max.set(max);
+    this.one.update((v) => Math.round(v * scale));
+  }
 }

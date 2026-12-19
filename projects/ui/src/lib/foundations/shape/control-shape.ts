@@ -1,10 +1,10 @@
-import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
+import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
 
 /** For controls with a fixed round face. Keep the host free for touch targets and focus. */
 @Directive({ selector: '[rubyControlShape]', host: { 'data-shape': '' } })
 export class RubyControlShape {
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
       const layers = ['ruby-shape ruby-css-face', 'ruby-shape-ring ruby-css-ring'].map((name) => {

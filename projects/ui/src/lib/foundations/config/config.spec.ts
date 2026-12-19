@@ -1,8 +1,10 @@
-import { ApplicationInitStatus, CSP_NONCE, PLATFORM_ID, Provider } from '@angular/core';
+import { ApplicationInitStatus, CSP_NONCE, PLATFORM_ID, type Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { provideRuby, RubyConfig } from './config';
+import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, type RubyConfigOptions } from './tokens';
 import { RubyShapeAnimator } from '../shape/animator';
-import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, RubyConfig, RubyConfigOptions, provideRuby } from './config';
 
 const tags = () => [...document.head.querySelectorAll('style#ruby-config')];
 const css = () => tags()[0]?.textContent ?? '';

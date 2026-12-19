@@ -1,19 +1,20 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import {
-  RubyBlockLayout,
+  type RubyBlockLayout,
   RubyCtaBand,
-  RubyCtaLook,
+  type RubyCtaLook,
   RubyPricing,
-  RubyPricingPeriod,
+  type RubyPricingPeriod,
   RubyProjectGrid,
-  RubyProjectGridLook,
+  type RubyProjectGridLook,
   RubySiteFooter,
 } from '@reazndev/ruby-ui/blocks';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
-import { FOOTER, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
-import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+import { FOOTER, PROJECTS, TIERS } from '@showcase/pages/blk-shared/blk-data';
+import { ScHeroDemo } from '@showcase/pages/blk-shared/blk-demos';
+
 import { fitWidth } from './fit';
 
 /*

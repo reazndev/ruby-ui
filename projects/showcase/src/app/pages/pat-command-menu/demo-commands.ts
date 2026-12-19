@@ -1,4 +1,4 @@
-import { RUBY_SPEEDS, RubyMotion, RubyThemeMode, RubyTheme } from '@reazndev/ruby-ui';
+import { RUBY_SPEEDS, type RubyMotion, type RubyTheme, type RubyThemeMode } from '@reazndev/ruby-ui';
 import {
   rubyArchive,
   rubyBell,
@@ -20,7 +20,7 @@ import {
   rubyUser,
   rubyUserPlus,
 } from '@reazndev/ruby-ui/icons';
-import { RubyCommand } from '@reazndev/ruby-ui/patterns';
+import { type RubyCommand } from '@reazndev/ruby-ui/patterns';
 
 /** Demo data for the command menu: a small issue tracker. `say` reports what ran. */
 export function demoCommands(theme: RubyTheme, motion: RubyMotion, say: (text: string) => void): RubyCommand[] {
@@ -31,7 +31,7 @@ export function demoCommands(theme: RubyTheme, motion: RubyMotion, say: (text: s
     { id: `${name}-archive`, label: 'Archive', icon: rubyArchive, shortcut: 'mod+shift+backspace', run: () => say(`Archived ${name}`) },
   ];
   const project = (id: string, label: string): RubyCommand => ({ id, label, icon: rubyFolder, actions: linkActions(label), run: () => say(label) });
-  const themes: [RubyThemeMode, string, typeof rubySun][] = [
+  const themes: Array<[RubyThemeMode, string, typeof rubySun]> = [
     ['light', 'Light', rubySun],
     ['dark', 'Dark', rubyMoon],
   ];

@@ -1,28 +1,31 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  ViewEncapsulation,
-  afterNextRender,
   inject,
   input,
   output,
   signal,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpToolbar } from 'ng-primitives/toolbar';
-import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
-import { motionBlur } from '../../foundations/motion/effects';
-import { RubyShapeAnimator } from '../../foundations/shape/animator';
+
+import { injectBarHotItem, RubyToolbarItem } from '../../actions/toolbar';
+import { RubyContentSwap } from '../../effects/content-swap';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { motionBlur } from '../../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { nonZeroOr } from '../../foundations/numeric';
+import { RubyShapeAnimator } from '../../foundations/shape/animator';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
-import { RubyToolbarItem, injectBarHotItem } from '../../actions/toolbar';
-import { RubyContentSwap } from '../../effects/content-swap';
+import { relatedNode, requireElement } from '../../foundations/targets';
+import { type RubyIconData } from '../../icons/format';
 import { RubyIcon } from '../../icons/icon';
-import { RubyIconData } from '../../icons/format';
 
 export interface RubyDockItem {
   readonly id: string;
@@ -122,7 +125,7 @@ export class RubyDock {
   /** Increments on each fresh tooltip appearance so it mounts at full width instead of swapping from the last label. */
   protected readonly tipSession = signal(0);
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly tray = viewChild.required<ElementRef<HTMLElement>>('tray');
   private readonly tipEl = viewChild.required<ElementRef<HTMLElement>>('tipBox');
   private readonly shapes = viewChildren(RubyShape);
@@ -136,7 +139,7 @@ export class RubyDock {
   private hot = -1;
   private scales: number[] = [];
   /** The tip follows the hot icon: x of its centre and its scale, smoothed. */
-  private follow = { x: 0, s: 1 };
+  private readonly follow = { x: 0, s: 1 };
   private metrics: Metrics | null = null;
   private stop: (() => void) | null = null;
   private running = false;
@@ -158,15 +161,15 @@ export class RubyDock {
   }
 
   protected focusItem(event: FocusEvent): void {
-    if ((event.target as HTMLElement).matches(':focus-visible')) this.track(null);
+    if (requireElement(event.target, Element).matches(':focus-visible')) {this.track(null);}
   }
 
   protected leaveFocus(event: FocusEvent): void {
-    if (this.pointer === null && !this.host.contains(event.relatedTarget as Node | null)) this.onHot(null);
+    if (this.pointer === null && !this.host.contains(relatedNode(event.relatedTarget))) {this.onHot(null);}
   }
 
   protected track(e: PointerEvent | null): void {
-    if (e?.pointerType === 'touch') return;
+    if (e?.pointerType === 'touch') {return;}
     if (e) {
       const r = this.host.getBoundingClientRect();
       this.pointer = e.clientX - (r.left + r.width / 2);
@@ -177,10 +180,10 @@ export class RubyDock {
     this.kick();
   }
 
-  private onHot(el: HTMLElement | null): void {
+  private onHot(hovered: HTMLElement | null): void {
     const items = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
     const focused = this.host.querySelector<HTMLElement>('.ruby-dock-item:focus-visible');
-    el ??= focused;
+    const el = hovered ?? focused;
     const index = el ? items.indexOf(el) : -1;
     const wasOn = this.tipOn();
     const sliding = wasOn && index >= 0 && this.hot >= 0;
@@ -193,13 +196,13 @@ export class RubyDock {
       this.tipSession.update((s) => s + 1);
     }
     this.hot = index;
-    if (index >= 0) this.tip.set(el?.getAttribute('aria-label') ?? '');
+    if (index >= 0) {this.tip.set(items[index].getAttribute('aria-label') ?? '');}
     this.tipOn.set(index >= 0);
     this.kick();
   }
 
   private kick(): void {
-    if (this.running) return;
+    if (this.running) {return;}
     this.last = 0;
     // drive() runs the first step at once, so the flag is set before it can finish.
     this.running = true;
@@ -211,12 +214,12 @@ export class RubyDock {
 
   private measure(): Metrics {
     const cs = getComputedStyle(this.tray().nativeElement);
-    const len = (name: string, fallback: number) => parseFloat(cs.getPropertyValue(name)) || fallback;
+    const len = (name: string, fallback: number) => nonZeroOr(parseFloat(cs.getPropertyValue(name)), fallback);
     // --dock-size is a min() of the container width; an item's height (never written) resolves it.
-    const size = this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item')?.offsetHeight || 44;
+    const size = nonZeroOr(this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item')?.offsetHeight, 44);
     const gap = len('--dock-gap', 6);
     const n = this.items().length;
-    const padX = parseFloat(cs.paddingLeft) || 0;
+    const padX = nonZeroOr(parseFloat(cs.paddingLeft), 0);
     const base = size * n + gap * (n - 1) + padX * 2;
     return { size, gap, padX, radius: len('--dock-icon-r', 12), room: Math.max(0, this.host.clientWidth - base) };
   }
@@ -236,55 +239,32 @@ export class RubyDock {
     const rest = (n * m.size + m.gap * (n - 1)) / 2;
     for (let i = 0; i < n; i++) {
       const w = widths[i];
-      if (at < w + m.gap / 2 || i === n - 1) return i * (m.size + m.gap) + (at / w) * m.size - rest;
+      if (at < w + m.gap / 2 || i === n - 1) {return i * (m.size + m.gap) + (at / w) * m.size - rest;}
       at -= w + m.gap;
     }
     return x;
   }
 
-  /** One frame: swell, tray width and tip. Returns whether anything still moves. */
-  private step(now: number): boolean {
-    const m = (this.metrics ??= this.measure());
-    const n = this.items().length;
-    const dt = this.last ? now - this.last : 16;
-    this.last = now;
-    const tau = this.motion.ms(FOLLOW);
-    const k = tau > 0 ? 1 - Math.exp(-dt / tau) : 1;
+  private swellCentre(n: number, m: Metrics, pitch: number): number | null {
+    if (this.pointer !== null) {return this.unswell(this.pointer, m);}
+    if (this.hot < 0 || !this.host.querySelector('.ruby-dock-item:focus-visible')) {return null;}
+    return (this.hot - (n - 1) / 2) * pitch;
+  }
 
-    // The swell is centred on the pointer, or on the focused icon when the keyboard moves.
-    const pitch = m.size + m.gap;
-    const keyboard = this.pointer === null && this.hot >= 0 && !!this.host.querySelector('.ruby-dock-item:focus-visible');
-    const centre = this.pointer !== null ? this.unswell(this.pointer, m) : keyboard ? (this.hot - (n - 1) / 2) * pitch : null;
+  private swellTargets(n: number, m: Metrics, pitch: number, centre: number | null): number[] {
     const swell = !this.motion.instant() && centre !== null;
     let targets = Array.from({ length: n }, (_, i) => {
-      if (!swell) return 1;
+      if (!swell) {return 1;}
       const d = ((i - (n - 1) / 2) * pitch - centre) / (m.size * REACH);
       return 1 + (PEAK - 1) * Math.exp(-d * d);
     });
     // Never grow wider than the room around the dock.
     const extra = sum(targets.map((t) => (t - 1) * m.size));
-    if (extra > m.room) targets = targets.map((t) => 1 + ((t - 1) * m.room) / extra);
+    if (extra > m.room) {targets = targets.map((t) => 1 + ((t - 1) * m.room) / extra);}
+    return targets;
+  }
 
-    if (this.scales.length !== n) this.scales = targets.slice();
-    let busy = false;
-    this.scales = this.scales.map((s, i) => {
-      const next = s + (targets[i] - s) * k;
-      if (Math.abs(targets[i] - next) <= 0.002) return targets[i];
-      busy = true;
-      return next;
-    });
-
-    const cells = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
-    cells.forEach((cell, i) => {
-      const w = m.size * this.scales[i];
-      cell.style.width = `${w}px`;
-      const icon = cell.firstElementChild as HTMLElement;
-      icon.style.width = icon.style.height = `${w}px`;
-      icon.style.borderRadius = `${m.radius * this.scales[i]}px`;
-    });
-
-    // The hot icon's centre from the widths just written (no layout read).
-    const lefts = this.scales.map((_, i) => m.padX + sum(this.scales.slice(0, i).map((s) => s * m.size)) + i * m.gap);
+  private refreshHover(centre: number | null, pitch: number, n: number): void {
     if (centre !== null && this.pointer !== null) {
       const under = Math.round(centre / pitch + (n - 1) / 2);
       // The nearest-item hover only measures on pointer moves; let it measure the new layout.
@@ -292,14 +272,50 @@ export class RubyDock {
         this.host.dispatchEvent(new PointerEvent('pointermove', { ...this.client, pointerType: 'mouse' }));
       }
     }
+  }
+
+  /** One frame: swell, tray width and tip. Returns whether anything still moves. */
+  private step(now: number): boolean {
+    const m = (this.metrics ??= this.measure());
+    const n = this.items().length;
+    const dt = this.last !== 0 ? now - this.last : 16;
+    this.last = now;
+    const tau = this.motion.ms(FOLLOW);
+    const k = tau > 0 ? 1 - Math.exp(-dt / tau) : 1;
+
+    // The swell is centred on the pointer, or on the focused icon when the keyboard moves.
+    const pitch = m.size + m.gap;
+    const centre = this.swellCentre(n, m, pitch);
+    const targets = this.swellTargets(n, m, pitch, centre);
+    if (this.scales.length !== n) {this.scales = targets.slice();}
+    let busy = false;
+    this.scales = this.scales.map((s, i) => {
+      const next = s + (targets[i] - s) * k;
+      if (Math.abs(targets[i] - next) <= 0.002) {return targets[i];}
+      busy = true;
+      return next;
+    });
+
+    const cells = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
+    cells.forEach((cell, i) => {
+      const w = m.size * this.scales[i];
+      cell.style.setProperty('width', `${w}px`);
+      const icon = requireElement(cell.firstElementChild, HTMLElement);
+      icon.style.width = icon.style.height = `${w}px`;
+      icon.style.borderRadius = `${m.radius * this.scales[i]}px`;
+    });
+
+    // The hot icon's centre from the widths just written (no layout read).
+    const lefts = this.scales.map((_, i) => m.padX + sum(this.scales.slice(0, i).map((s) => s * m.size)) + i * m.gap);
+    this.refreshHover(centre, pitch, n);
     const f = this.follow;
     if (this.hot >= 0) {
       const x = lefts[this.hot] + (m.size * this.scales[this.hot]) / 2;
       const s = this.scales[this.hot];
-      if (Number.isNaN(f.x)) Object.assign(f, { x, s });
+      if (Number.isNaN(f.x)) {Object.assign(f, { x, s });}
       f.x += (x - f.x) * k;
       f.s += (s - f.s) * k;
-      if (Math.abs(x - f.x) > 0.3 || Math.abs(s - f.s) > 0.002) busy = true;
+      if (Math.abs(x - f.x) > 0.3 || Math.abs(s - f.s) > 0.002) {busy = true;}
     }
 
     const lift = m.size * (f.s - 1);

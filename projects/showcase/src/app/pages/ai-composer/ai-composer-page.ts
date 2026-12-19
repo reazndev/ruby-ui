@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAttachment, RubyComposerLayout, RubyModelPicker, RubyPromptComposer } from '@reazndev/ruby-ui/ai';
+import { RubyAttachment, type RubyComposerLayout, RubyModelPicker, RubyPromptComposer } from '@reazndev/ruby-ui/ai';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { AI_IMPORTS } from '../ai-shared/ai';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
+import { AI_IMPORTS } from '@showcase/pages/ai-shared/ai';
+import { EFFORTS, MODELS, ScDemoChat } from '@showcase/pages/ai-shared/demo-chat';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-ai-composer-page',

@@ -1,40 +1,43 @@
 import { CdkTableModule } from '@angular/cdk/table';
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  Directive,
-  ElementRef,
-  Injector,
-  TemplateRef,
-  ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
   contentChildren,
+  DestroyRef,
+  Directive,
   effect,
-  untracked,
-  LOCALE_ID,
+  ElementRef,
   inject,
+  Injector,
   input,
+  LOCALE_ID,
   model,
   output,
+  TemplateRef,
+  untracked,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyCheckbox } from '../choice/checkbox';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+
+import { sampleRows, sampleText } from './placeholder';
+import { RubyCheckbox } from '../choice/checkbox';
 import { RubyEmptyState } from '../feedback/empty-state';
-import { RubyFuse } from '../foundations/fuse';
+import { cancelAnimations } from '../foundations/dom';
+import { RubyFuse } from '../foundations/fuse/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
+import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RubyIcon, rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, rubyInbox } from '../icons';
-import { sampleRows, sampleText } from './placeholder';
+import { requireElement } from '../foundations/targets';
+import { rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, RubyIcon, type RubyIconData, rubyInbox } from '../icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
-import { cancelAnimations } from '../foundations/dom';
 
 /** Elements inside a row that handle their own clicks. */
 const ROW_CONTROLS = 'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
@@ -80,11 +83,10 @@ export class RubyCell<T = unknown> {
 
 @Directive({ selector: 'ng-template[rubyCell][rubyCellOf]' })
 export class RubyCellOf<T> {
-  readonly rows = input.required<readonly T[]>({ alias: 'rubyCellOf' });
-
   static ngTemplateContextGuard<T>(_dir: RubyCellOf<T>, _context: unknown): _context is { $implicit: T } {
     return true;
   }
+  readonly rows = input.required<readonly T[]>({ alias: 'rubyCellOf' });
 }
 
 /** The column is the implicit context of a custom header. */
@@ -97,8 +99,18 @@ export class RubyHeaderCell<T = unknown> {
 type Value = string | number | Date | null | undefined;
 
 const compare = (a: Value, b: Value, locale: string): number => {
-  if (a == null || b == null) return a == null ? (b == null ? 0 : 1) : -1;
-  if (typeof a === 'string' || typeof b === 'string') return String(a).localeCompare(String(b), locale, { numeric: true });
+  if (a == null || b == null) {
+    if (a == null) {
+      if (b == null) {
+        return 0;
+      }
+      return 1;
+    }
+    return -1;
+  }
+  if (typeof a === 'string' || typeof b === 'string') {
+    return String(a).localeCompare(String(b), locale, { numeric: true });
+  }
   return +a - +b;
 };
 
@@ -126,7 +138,9 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
   imports: [CdkTableModule, NgTemplateOutlet, RubyCheckbox, RubyFuse, RubyIcon, RubyShape, RubyLayer, RubyScrollFade, RubyEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }],
+  hostDirectives: [
+    { directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] },
+  ],
   host: {
     class: 'ruby-table',
     '[attr.data-look]': 'look()',
@@ -221,7 +235,7 @@ export class RubyTable<T> {
   private readonly locale = inject(LOCALE_ID);
   protected readonly labels = injectRubyLabels();
   readonly data = input.required<readonly T[]>();
-  readonly columns = input.required<readonly RubyColumn<T>[]>();
+  readonly columns = input.required<ReadonlyArray<RubyColumn<T>>>();
   readonly look = input<RubyTableLook>('lines');
   readonly density = input<'regular' | 'compact'>();
   readonly narrow = input<RubyTableNarrow>('scroll');
@@ -246,10 +260,16 @@ export class RubyTable<T> {
   protected readonly sampling = computed(() => this.skeleton.loading() && this.data().length === 0);
 
   protected readonly rows = computed(() => {
-    if (this.sampling()) return SAMPLES as unknown as readonly T[];
+    if (this.sampling()) {
+      const placeholders: readonly unknown[] = SAMPLES;
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CDK requires one row type. The skeleton branch renders only indexes and blocks selection.
+      return placeholders as readonly T[];
+    }
     const sort = this.sort();
     const col = sort && this.columns().find((c) => c.key === sort.key);
-    if (this.sortMode() === 'server' || !sort || !col) return [...this.data()];
+    if (this.sortMode() === 'server' || !sort || !col) {
+      return [...this.data()];
+    }
     const sign = sort.dir === 'asc' ? 1 : -1;
     return [...this.data()].sort((a, b) => sign * compare(this.raw(col, a), this.raw(col, b), this.locale));
   });
@@ -258,7 +278,7 @@ export class RubyTable<T> {
   protected readonly allSelected = computed(() => this.data().length > 0 && this.data().every((r) => this.isSelected(r)));
   protected readonly someSelected = computed(() => !this.allSelected() && this.data().some((row) => this.isSelected(row)));
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private readonly injector = inject(Injector);
 
@@ -268,10 +288,14 @@ export class RubyTable<T> {
       const rows = this.data();
       untracked(() => {
         const selected = this.selection();
-        if (!selected.length) return;
+        if (selected.length === 0) {
+          return;
+        }
         const current = new Map(rows.map((row) => [key(row), row]));
         const refreshed = selected.map((row) => current.get(key(row)) ?? row);
-        if (refreshed.some((row, i) => row !== selected[i])) this.selection.set(refreshed);
+        if (refreshed.some((row, i) => row !== selected[i])) {
+          this.selection.set(refreshed);
+        }
       });
     });
     const destroyRef = inject(DestroyRef);
@@ -301,11 +325,15 @@ export class RubyTable<T> {
    * inside the row, and the end of a text selection, are left alone.
    */
   protected rowClick(event: MouseEvent, row: T): void {
-    const target = event.target as Element;
-    const selecting = !!target.ownerDocument.getSelection()?.toString();
-    if (this.sampling() || selecting || target.closest(ROW_CONTROLS)) return;
+    const target = requireElement(event.target, Element);
+    const selecting = Boolean(target.ownerDocument.getSelection()?.toString());
+    if (this.sampling() || selecting || target.closest(ROW_CONTROLS)) {
+      return;
+    }
     this.rowActivate.emit(row);
-    if (this.selectable()) this.toggle(row, !this.isSelected(row));
+    if (this.selectable()) {
+      this.toggle(row, !this.isSelected(row));
+    }
   }
 
   protected selectAll(on: boolean): void {
@@ -319,8 +347,10 @@ export class RubyTable<T> {
     const current = this.sort();
     const dir = NEXT_SORT[current?.key === col.key ? current.dir : 'none'];
     const before = this.sortMode() === 'client' && !this.motion.instant() ? this.rowBoxes() : null;
-    this.sort.set(dir ? { key: col.key, dir } : null);
-    if (before) afterNextRender(() => this.glide(before), { injector: this.injector });
+    this.sort.set(dir !== null ? { key: col.key, dir } : null);
+    if (before) {
+      afterNextRender(() => this.glide(before), { injector: this.injector });
+    }
   }
 
   private rowBoxes(): Map<HTMLElement, DOMRect> {
@@ -353,16 +383,26 @@ export class RubyTable<T> {
       });
   }
 
-  protected sortIcon(col: RubyColumn<T>) {
+  protected sortIcon(col: RubyColumn<T>): RubyIconData {
     const sort = this.sort();
-    if (sort?.key !== col.key) return rubyChevronsUpDown;
+    if (sort?.key !== col.key) {
+      return rubyChevronsUpDown;
+    }
     return sort.dir === 'asc' ? rubyArrowUp : rubyArrowDown;
   }
 
   protected ariaSort(col: RubyColumn<T>): string | null {
-    if (!col.sortable) return null;
+    if (col.sortable !== true) {
+      return null;
+    }
     const sort = this.sort();
-    return sort?.key === col.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    if (sort?.key === col.key) {
+      if (sort.dir === 'asc') {
+        return 'ascending';
+      }
+      return 'descending';
+    }
+    return 'none';
   }
 
   protected headerFor(key: string): RubyHeaderCell | undefined {
@@ -375,13 +415,24 @@ export class RubyTable<T> {
 
   protected valueOf(col: RubyColumn<T>, row: T): string {
     const v = this.raw(col, row);
-    if (v == null) return '';
-    if (v instanceof Date) return v.toLocaleDateString(this.locale);
+    if (v == null) {
+      return '';
+    }
+    if (v instanceof Date) {
+      return v.toLocaleDateString(this.locale);
+    }
     return typeof v === 'number' ? v.toLocaleString(this.locale) : v;
   }
 
   private raw(col: RubyColumn<T>, row: T): Value {
-    return col.value ? col.value(row) : ((row as Record<string, unknown>)[col.key] as Value);
+    if (col.value) {
+      return col.value(row);
+    }
+    const value: unknown = Reflect.get(Object(row), col.key);
+    if (value == null || typeof value === 'string' || typeof value === 'number' || value instanceof Date) {
+      return value;
+    }
+    return String(value);
   }
 }
 

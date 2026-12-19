@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { segments } from './link-underline';
 
 describe('link underline', () => {

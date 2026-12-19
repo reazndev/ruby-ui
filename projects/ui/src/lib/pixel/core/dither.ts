@@ -3,15 +3,14 @@
  * down to a 2–4 color token palette, plus the effect that draws it over an image, video or canvas.
  * Framework-free.
  */
+import { bayer, blueNoise, thresholdAt, type ThresholdMap } from './noise';
+import { resolveRamp, type Rgb } from './palette';
+import { edgeAmount, type PixelTrigger, RevealMask } from './reveal';
+import { findSource, Luminance, onSourceChange, type PixelSource, Sampler, sourceLive, sourcePolled } from './source';
+import { type PixelFrame, PixelSurface, type PointerEventInfo } from './surface';
 import { RUBY_DURATION } from '../../foundations/motion/motion';
-import { ThresholdMap, bayer, blueNoise, thresholdAt } from './noise';
-import { Rgb, resolveRamp } from './palette';
-import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
-import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceFailed, sourceLive, sourcePolled, sourceReady } from './source';
-import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type DitherAlgorithm = 'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson';
-
 
 /** Maps luminance (0..1) to palette indices with a tiled threshold map. */
 export function ditherOrdered(lum: Float32Array, cols: number, levels: number, map: ThresholdMap, out: Uint8Array): void {
@@ -19,30 +18,29 @@ export function ditherOrdered(lum: Float32Array, cols: number, levels: number, m
   for (let i = 0; i < lum.length; i++) {
     const v = lum[i] * top;
     const base = Math.floor(v);
+    // oxlint-disable-next-line no-param-reassign -- The public dithering API writes palette indices into the caller's output buffer.
     out[i] = Math.min(top, base + (v - base > thresholdAt(map, i % cols, (i / cols) | 0) ? 1 : 0));
   }
 }
 
 /** Error diffusion in place on `work` (luminance 0..1). Floyd–Steinberg runs serpentine. */
-export function ditherDiffuse(
-  work: Float32Array,
-  cols: number,
-  levels: number,
-  kernel: 'floyd-steinberg' | 'atkinson',
-  out: Uint8Array,
-): void {
+export function ditherDiffuse(work: Float32Array, cols: number, levels: number, kernel: 'floyd-steinberg' | 'atkinson', out: Uint8Array): void {
   const rows = work.length / cols;
   const top = levels - 1;
   const push = (x: number, y: number, e: number) => {
-    if (x >= 0 && x < cols && y < rows) work[y * cols + x] += e;
+    if (x >= 0 && x < cols && y < rows) {
+      // oxlint-disable-next-line no-param-reassign -- Diffusion adds error directly to the caller's work buffer before the next pixel.
+      work[y * cols + x] += e;
+    }
   };
   for (let y = 0; y < rows; y++) {
-    const back = kernel === 'floyd-steinberg' && y & 1;
+    const back = kernel === 'floyd-steinberg' && (y & 1) === 1;
     const dir = back ? -1 : 1;
     for (let k = 0; k < cols; k++) {
       const x = back ? cols - 1 - k : k;
       const i = y * cols + x;
       const q = Math.min(top, Math.max(0, Math.round(work[i] * top)));
+      // oxlint-disable-next-line no-param-reassign -- The public dithering API writes palette indices into the caller's output buffer.
       out[i] = q;
       const err = work[i] - q / top;
       if (kernel === 'floyd-steinberg') {
@@ -63,8 +61,18 @@ export function ditherDiffuse(
   }
 }
 
-const thresholdMapFor = (algorithm: DitherAlgorithm): ThresholdMap =>
-  algorithm === 'bayer2' ? bayer(2) : algorithm === 'bayer4' ? bayer(4) : algorithm === 'bayer8' ? bayer(8) : blueNoise();
+function thresholdMapFor(algorithm: DitherAlgorithm): ThresholdMap {
+  if (algorithm === 'bayer2') {
+    return bayer(2);
+  }
+  if (algorithm === 'bayer4') {
+    return bayer(4);
+  }
+  if (algorithm === 'bayer8') {
+    return bayer(8);
+  }
+  return blueNoise();
+}
 
 /** Scroll amount: 0 with the host centred in the viewport, 1 when it touches an edge. */
 
@@ -89,20 +97,18 @@ export class DitherEffect {
   private readonly surface: PixelSurface;
   private readonly sampler = new Sampler();
   private options = DITHER_DEFAULTS;
-  private ctx: CanvasRenderingContext2D;
-  private small = document.createElement('canvas');
-  private smallCtx = this.small.getContext('2d')!;
+  private readonly ctx: CanvasRenderingContext2D;
+  private readonly small = document.createElement('canvas');
+  private readonly smallCtx = this.small.getContext('2d')!;
   private src: PixelSource | null = null;
-  private unlisten = () => {};
   private cols = 0;
   private rows = 0;
   private cell = 0;
-  private lum = new Float32Array(0);
+  private readonly luminance = new Luminance();
   private index = new Uint8Array(0);
   private image: ImageData | null = null;
   private colors = new Uint32Array(0);
   private mask: RevealMask | null = null;
-  private range = { lo: 0, hi: 0 };
   private theme = -1;
   private dirty = true;
   private entered = false;
@@ -119,6 +125,9 @@ export class DitherEffect {
     });
     this.ctx = this.surface.canvas.getContext('2d')!;
   }
+  private unlisten = () => {
+    /* There is nothing to dispose before setup. */
+  };
 
   set(options: Partial<DitherOptions>): void {
     const next = { ...this.options, ...options };
@@ -126,7 +135,9 @@ export class DitherEffect {
       this.mask = null;
       this.entered = false;
     }
-    if (next.palette.join() !== this.options.palette.join()) this.theme = -1;
+    if (next.palette.join() !== this.options.palette.join()) {
+      this.theme = -1;
+    }
     this.options = next;
     this.dirty = true;
     this.surface.invalidate();
@@ -145,38 +156,34 @@ export class DitherEffect {
   }
 
   private draw(f: PixelFrame): boolean {
-    const src = this.source();
-    const failed = !!src && sourceFailed(src);
-    this.surface.hide(failed);
-    if (!src || failed || !sourceReady(src) || !f.width) return false;
-    const { algorithm, pixel, trigger } = this.options;
+    const src = this.surface.drawable(this.source(), f);
+    if (!src) {
+      return false;
+    }
+    const { pixel } = this.options;
     const cell = Math.max(1, Math.round(pixel * f.dpr));
     const cols = Math.ceil(f.width / cell);
     const rows = Math.ceil(f.height / cell);
-    if (cols !== this.cols || rows !== this.rows || cell !== this.cell) this.allocate(cols, rows, cell);
-    if (f.theme !== this.theme) this.loadPalette(f.theme);
+    if (cols !== this.cols || rows !== this.rows || cell !== this.cell) {
+      this.allocate(cols, rows, cell);
+    }
+    if (f.theme !== this.theme) {
+      this.loadPalette(f.theme);
+    }
 
     const polled = sourcePolled(src);
     if (this.dirty || polled) {
-      const rgba = this.sampler.sample(src, cols, rows, cols * cell, rows * cell);
-      luminance(rgba, this.lum, sourceLive(src) ? this.range : undefined);
-      const levels = this.colors.length;
-      if (algorithm === 'floyd-steinberg' || algorithm === 'atkinson') ditherDiffuse(this.lum, cols, levels, algorithm, this.index);
-      else ditherOrdered(this.lum, cols, levels, thresholdMapFor(algorithm), this.index);
+      this.quantize(src);
       this.dirty = false;
     }
 
-    const mask = (this.mask ??= new RevealMask(cols, rows, thresholdMapFor(algorithm), trigger === 'view' ? 0 : 1));
-    if (trigger === 'scroll') mask.scrub(edgeAmount(f), null);
-    else if (trigger === 'view' && !this.entered) {
-      this.entered = true;
-      mask.go(1, null, f.speed * RUBY_DURATION.morph * 2);
-    } else mask.step(f.dt);
-
+    const mask = this.stepMask(f);
     const pixels = new Uint32Array(this.image!.data.buffer);
     const { colors, index } = this;
     const state = mask.state;
-    for (let i = 0; i < pixels.length; i++) pixels[i] = state[i] ? colors[index[i]] : 0;
+    for (let i = 0; i < pixels.length; i++) {
+      pixels[i] = state[i] !== 0 ? colors[index[i]] : 0;
+    }
     this.smallCtx.putImageData(this.image!, 0, 0);
     this.ctx.clearRect(0, 0, f.width, f.height);
     this.ctx.imageSmoothingEnabled = false;
@@ -184,8 +191,39 @@ export class DitherEffect {
     return polled || mask.busy;
   }
 
+  private stepMask(f: PixelFrame): RevealMask {
+    const { cols, rows } = this;
+    const { algorithm, trigger } = this.options;
+    const mask = (this.mask ??= new RevealMask(cols, rows, thresholdMapFor(algorithm), trigger === 'view' ? 0 : 1));
+    if (trigger === 'scroll') {
+      mask.scrub(edgeAmount(f), null);
+    } else if (trigger === 'view' && !this.entered) {
+      this.entered = true;
+      mask.go(1, null, f.speed * RUBY_DURATION.morph * 2);
+    } else {
+      mask.step(f.dt);
+    }
+
+    return mask;
+  }
+
+  private quantize(src: PixelSource): void {
+    const { cols, rows, cell } = this;
+    const { algorithm } = this.options;
+    const rgba = this.sampler.sample(src, cols, rows, cols * cell, rows * cell);
+    this.luminance.measure(rgba, sourceLive(src));
+    const levels = this.colors.length;
+    if (algorithm === 'floyd-steinberg' || algorithm === 'atkinson') {
+      ditherDiffuse(this.luminance.values, cols, levels, algorithm, this.index);
+    } else {
+      ditherOrdered(this.luminance.values, cols, levels, thresholdMapFor(algorithm), this.index);
+    }
+  }
+
   private onPointer(e: PointerEventInfo): void {
-    if (this.options.trigger === 'hover') this.mask?.wipe(e, this.cell, this.speed());
+    if (this.options.trigger === 'hover') {
+      this.mask?.wipe(e, this.cell, this.speed());
+    }
   }
 
   private source(): PixelSource | null {
@@ -199,7 +237,9 @@ export class DitherEffect {
             this.dirty = true;
             this.surface.invalidate();
           })
-        : () => {};
+        : () => {
+            /* There is nothing to dispose before setup. */
+          };
     }
     return src;
   }
@@ -210,13 +250,15 @@ export class DitherEffect {
     this.cell = cell;
     this.dirty = true;
     this.mask = null;
-    this.lum = new Float32Array(cols * rows);
+    this.luminance.values = new Float32Array(cols * rows);
     this.index = new Uint8Array(cols * rows);
     this.small.width = cols;
     this.small.height = rows;
     this.image = this.smallCtx.createImageData(cols, rows);
     // A resize keeps the revealed state instead of replaying the entrance.
-    if (this.entered) this.mask = new RevealMask(cols, rows, thresholdMapFor(this.options.algorithm), 1);
+    if (this.entered) {
+      this.mask = new RevealMask(cols, rows, thresholdMapFor(this.options.algorithm), 1);
+    }
   }
 
   private loadPalette(theme: number): void {

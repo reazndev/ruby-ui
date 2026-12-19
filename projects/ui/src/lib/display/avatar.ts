@@ -1,20 +1,22 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
   computed,
-  input,
-  output,
   effect,
-  untracked,
+  type ElementRef,
+  input,
   numberAttribute,
+  output,
   signal,
+  untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { injectAvatarState, NgpAvatarStatus, NgpAvatar, NgpAvatarFallback, NgpAvatarImage } from 'ng-primitives/avatar';
+import { injectAvatarState, NgpAvatar, NgpAvatarFallback, NgpAvatarImage, NgpAvatarStatus } from 'ng-primitives/avatar';
+
 import { rectShape } from '../foundations/shape/kinds';
 import { RubyShape } from '../foundations/shape/shape';
+import { nonEmpty } from '../foundations/text';
 import { cornerNotchShape, ringBiteShape } from '../layout/kinds';
 import { RubyShapeClip } from '../layout/shape-clip';
 
@@ -96,14 +98,6 @@ export class RubyAvatar {
   readonly fallbackDelay = input(0, { transform: numberAttribute });
   readonly loadingStatus = output<NgpAvatarStatus>();
 
-  constructor() {
-    const avatar = injectAvatarState();
-    effect(() => {
-      const status = this.src() ? avatar().status() : NgpAvatarStatus.Idle;
-      untracked(() => this.loadingStatus.emit(status));
-    });
-  }
-
   readonly name = input('');
   readonly src = input<string>();
   /** Text shown instead of initials, e.g. `+4` in a group. */
@@ -121,13 +115,21 @@ export class RubyAvatar {
 
   private readonly dot = viewChild<ElementRef<HTMLElement>>('dot');
   protected readonly initials = computed(() => initialsOf(this.name()));
-  protected readonly hue = computed(() => (this.label() ? 'gray' : hueOf(this.name())));
+  protected readonly hue = computed(() => ((nonEmpty(this.label()) !== undefined) ? 'gray' : hueOf(this.name())));
   protected readonly description = computed(() =>
-    [this.name() || this.label(), this.status()].filter(Boolean).join(', ') || null,
+    nonEmpty([nonEmpty(this.name()) ?? this.label(), this.status()].filter(Boolean).join(', ')) ?? null,
   );
   protected readonly target = computed(() => this.dot()?.nativeElement ?? (this.shape() === 'circle' ? this.bite() : null));
   protected readonly kind = computed(() => {
-    if (this.shape() === 'circle') return ringBiteShape;
-    return this.status() ? squareNotch : rectShape;
+    if (this.shape() === 'circle') {return ringBiteShape;}
+    return (nonEmpty(this.status()) !== undefined) ? squareNotch : rectShape;
   });
+
+  constructor() {
+    const avatar = injectAvatarState();
+    effect(() => {
+      const status = (nonEmpty(this.src()) !== undefined) ? avatar().status() : NgpAvatarStatus.Idle;
+      untracked(() => this.loadingStatus.emit(status));
+    });
+  }
 }

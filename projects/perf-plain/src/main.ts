@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouterLink, RouterLinkActive, RouterOutlet, provideRouter } from '@angular/router';
+import { provideRouter, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'perf-app',
@@ -26,4 +26,4 @@ bootstrapApplication(App, {
       { path: '', pathMatch: 'full', redirectTo: 'installation' },
     ]),
   ],
-}).catch(console.error);
+}).catch((error: unknown) => reportError(error));

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
-import { TEAM } from '../demo-people';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
+import { TEAM } from '@showcase/pages/demo-people';
 
 @Component({
   selector: 'sc-nav-stepper-page',

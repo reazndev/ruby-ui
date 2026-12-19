@@ -126,7 +126,7 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 ## Complete example
 
 ```ts
-import { Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
 import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 @Component({

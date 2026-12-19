@@ -126,10 +126,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyChip, RubyChipVariant, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyChip, type RubyChipVariant, type RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyLayout } from '@reazndev/ruby-ui/effects';
 
-const TAGS: { label: string; tone: RubyTone }[] = [
+const TAGS: Array<{ label: string; tone: RubyTone }> = [
   { label: 'Design', tone: 'accent' },
   { label: 'Motion', tone: 'info' },
   { label: 'Bug', tone: 'danger' },
@@ -143,7 +143,7 @@ const TAGS: { label: string; tone: RubyTone }[] = [
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly versions: { name: string; label: string; variant: RubyChipVariant }[] = [
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyChipVariant }> = [
     { name: 'sunken', label: 'Sunken pill · default', variant: 'sunken' },
     { name: 'tint', label: 'Tone tint', variant: 'tint' },
   ];

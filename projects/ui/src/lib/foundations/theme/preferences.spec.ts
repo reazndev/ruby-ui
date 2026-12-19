@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, expect, it } from 'vitest';
-import { provideRuby } from '../config/config';
+
 import { RubyPreferences } from './preferences';
+import { provideRuby } from '../config/config';
 
 afterEach(() => {
   localStorage.clear();
