@@ -3,6 +3,31 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "dialog": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Drawer and Appearance Settings"
+  },
+  "date-picker": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Drawer and Appearance Settings"
+  },
+  "date-range-picker": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Drawer and Appearance Settings"
+  },
+  "theme-toggle": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Drawer and Appearance Settings"
+  },
+  "footer": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Drawer and Appearance Settings"
+  },
   "sidebar": {
     "id": "7b0885e",
     "date": "2026-12-18",
@@ -53,16 +78,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
-  "date-picker": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "date-range-picker": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
   "combobox": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
@@ -83,17 +98,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
-  "drawer": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
   "menu": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "dialog": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
@@ -127,16 +132,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "appearance": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "footer": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
   },
   "progress": {
     "id": "c40f2f2",
