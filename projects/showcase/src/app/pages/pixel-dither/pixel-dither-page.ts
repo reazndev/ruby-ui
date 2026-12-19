@@ -1,8 +1,21 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DitherAlgorithm, PixelTrigger } from '@reazndev/ruby-ui/pixel';
-import { DEMO, NOTCH, PIXEL_IMPORTS, REPLAY_ICON, pickOptions } from '../pixel-shared/pixel-shared';
+import { type DitherAlgorithm, type PixelTrigger } from '@reazndev/ruby-ui/pixel';
+import {
+  DEMO,
+  NOTCH,
+  pickOptions,
+  PIXEL_IMPORTS,
+  REPLAY_ICON,
+} from '@showcase/pages/pixel-shared/pixel-shared';
 
-const ALGORITHMS: DitherAlgorithm[] = ['atkinson', 'floyd-steinberg', 'bayer2', 'bayer4', 'bayer8', 'blue-noise'];
+const ALGORITHMS: DitherAlgorithm[] = [
+  'atkinson',
+  'floyd-steinberg',
+  'bayer2',
+  'bayer4',
+  'bayer8',
+  'blue-noise',
+];
 const PALETTES = [
   { label: '2 tones', value: ['--page', '--fg'] },
   { label: '3 tones', value: ['--page', '--ruby-700', '--fg'] },
@@ -14,42 +27,66 @@ const PALETTES = [
   imports: [PIXEL_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Dither" lede="Images, video and canvas dithered to a token palette.">
+    <sc-page
+      title="Dither"
+      lede="Images, video and canvas dithered to a token palette."
+    >
       <sc-versions>
-        <sc-version name="Atkinson hover" label="default">
+        <sc-version
+          name="Atkinson hover"
+          label="default"
+        >
           <ruby-aspect-frame ratio="1">
-            <figure class="px-media" rubyDither>
+            <figure
+              class="px-media"
+              rubyDither
+            >
               <img
                 [src]="demo.peak"
                 alt="Snow peak at dusk"
                 width="720"
-                height="900" />
+                height="900"
+              />
             </figure>
           </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Bayer dissolve" label='rubyDither="bayer4" trigger="view"'>
-          <ruby-aspect-frame ratio="3/2" [shape]="notch" [shapeTarget]="replayButton">
+        <sc-version
+          name="Bayer dissolve"
+          label='rubyDither="bayer4" trigger="view"'
+        >
+          <ruby-aspect-frame
+            ratio="3/2"
+            [shape]="notch"
+            [shapeTarget]="replayButton"
+          >
             <figure
               class="px-media"
               rubyDither="bayer4"
               trigger="view"
               pixel="3"
               [palette]="threeTone"
-              #bayer="rubyDither">
+              #bayer="rubyDither"
+            >
               <img
                 [src]="demo.lake"
                 alt="Boat on a glacier lake"
                 width="960"
-                height="640" />
+                height="640"
+              />
             </figure>
-            <span #replayButton rubyFrameAction class="px-replay">
+            <span
+              #replayButton
+              rubyFrameAction
+              class="px-replay"
+            >
               <button
                 rubyIconButton
                 round
                 variant="float"
                 [icon]="replayIcon"
                 aria-label="Replay"
-                (click)="bayer.replay()"></button>
+                (click)="bayer.replay()"
+              ></button>
             </span>
           </ruby-aspect-frame>
         </sc-version>
@@ -62,14 +99,16 @@ const PALETTES = [
               class="px-media"
               rubyDither="blue-noise"
               trigger="none"
-              [palette]="twoTone">
+              [palette]="twoTone"
+            >
               <video
                 [src]="demo.loop"
                 autoplay
                 [muted]="true"
                 loop
                 playsinline
-                aria-label="Drifting light blobs"></video>
+                aria-label="Drifting light blobs"
+              ></video>
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -81,13 +120,18 @@ const PALETTES = [
             @for (a of algorithms; track a) {
               <div>
                 <ruby-aspect-frame ratio="3/2">
-              <figure class="px-media" [rubyDither]="a" trigger="none">
-                <img
-                  [src]="demo.valley"
-                  alt=""
-                  width="960"
-                  height="640" />
-              </figure>
+                  <figure
+                    class="px-media"
+                    [rubyDither]="a"
+                    trigger="none"
+                  >
+                    <img
+                      [src]="demo.valley"
+                      alt=""
+                      width="960"
+                      height="640"
+                    />
+                  </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ a }}</div>
               </div>
@@ -106,12 +150,14 @@ const PALETTES = [
                     class="px-media"
                     rubyDither
                     trigger="none"
-                    [palette]="p.value">
+                    [palette]="p.value"
+                  >
                     <img
                       [src]="demo.lake"
                       alt=""
                       width="960"
-                      height="640" />
+                      height="640"
+                    />
                   </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ p.label }}</div>
@@ -131,12 +177,14 @@ const PALETTES = [
                     class="px-media"
                     rubyDither
                     trigger="none"
-                    [pixel]="size">
+                    [pixel]="size"
+                  >
                     <img
                       [src]="demo.lake"
                       alt=""
                       width="960"
-                      height="640" />
+                      height="640"
+                    />
                   </figure>
                 </ruby-aspect-frame>
                 <div class="px-cap">{{ size }}</div>
@@ -149,34 +197,48 @@ const PALETTES = [
       <sc-section title="On scroll">
         <ng-container *rubyLazy>
           <ruby-aspect-frame ratio="16/7">
-              <figure
-                class="px-media"
-                rubyDither="bayer8"
-                trigger="scroll"
-                pixel="3"
-                [palette]="threeTone">
-                <img
-                  [src]="demo.valley"
-                  alt="Valley in evening light"
-                  width="960"
-                  height="640" />
-              </figure>
+            <figure
+              class="px-media"
+              rubyDither="bayer8"
+              trigger="scroll"
+              pixel="3"
+              [palette]="threeTone"
+            >
+              <img
+                [src]="demo.valley"
+                alt="Valley in evening light"
+                width="960"
+                height="640"
+              />
+            </figure>
           </ruby-aspect-frame>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ trigger: trigger(), pixel: pixel() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Trigger <ruby-select
-            [options]="triggerOptions"
-            [value]="trigger()"
-            (valueChange)="trigger.set($event ?? 'hover')"
-            aria-label="Trigger" /></label>
-          <label class="ctrl">Pixel <ruby-select
-            [options]="pixelOptions"
-            [value]="pixel()"
-            (valueChange)="pixel.set($event ?? '2')"
-            aria-label="Pixel" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ trigger: trigger(), pixel: pixel() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Trigger
+            <ruby-select
+              [options]="triggerOptions"
+              [value]="trigger()"
+              (valueChange)="trigger.set($event ?? 'hover')"
+              aria-label="Trigger"
+          /></label>
+          <label class="ctrl"
+            >Pixel
+            <ruby-select
+              [options]="pixelOptions"
+              [value]="pixel()"
+              (valueChange)="pixel.set($event ?? '2')"
+              aria-label="Pixel"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-aspect-frame ratio="3/2">
@@ -184,12 +246,14 @@ const PALETTES = [
               class="px-media"
               rubyDither
               [trigger]="trigger()"
-              [pixel]="pixel()">
+              [pixel]="pixel()"
+            >
               <img
                 [src]="demo.lake"
                 alt="Boat on a glacier lake"
                 width="960"
-                height="640" />
+                height="640"
+              />
             </figure>
           </ruby-aspect-frame>
         </ng-container>
@@ -198,7 +262,9 @@ const PALETTES = [
   `,
   styleUrl: '../pixel-shared/pixel.scss',
   styles: `
-    .algorithms { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .algorithms {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   `,
 })
 export class PixelDitherPage {
@@ -208,7 +274,12 @@ export class PixelDitherPage {
   protected readonly algorithms = ALGORITHMS;
   protected readonly palettes = PALETTES;
   protected readonly pixelSizes = [1, 3, 6];
-  protected readonly triggerOptions = pickOptions<PixelTrigger>(['hover', 'view', 'scroll', 'none']);
+  protected readonly triggerOptions = pickOptions<PixelTrigger>([
+    'hover',
+    'view',
+    'scroll',
+    'none',
+  ]);
   protected readonly pixelOptions = pickOptions(['1', '2', '3', '4', '6']);
   protected readonly trigger = signal<PixelTrigger>('hover');
   protected readonly pixel = signal('2');

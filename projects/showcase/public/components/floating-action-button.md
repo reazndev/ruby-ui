@@ -146,10 +146,20 @@ export class Example {
 ```html
 <div class="col">
   <div class="phone">
-    <div class="feed" #feed>
-      @for (p of posts; track p) { <div class="post"></div> }
+    <div
+      class="feed"
+      #feed
+    >
+      @for (p of posts; track p) {
+        <div class="post"></div>
+      }
     </div>
-    <button rubyFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+    <button
+      rubyFab
+      [icon]="pencil"
+      [scrollTarget]="feed"
+      >Compose</button
+    >
   </div>
 </div>
 ```

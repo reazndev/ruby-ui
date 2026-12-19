@@ -17,7 +17,9 @@ export function resolveColor(el: Element, color: string): Rgb {
   el.appendChild(probe);
   const css = getComputedStyle(probe).color;
   probe.remove();
-  probeCtx ??= el.ownerDocument.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  probeCtx ??= el.ownerDocument
+    .createElement('canvas')
+    .getContext('2d', { willReadFrequently: true })!;
   probeCtx.clearRect(0, 0, 1, 1);
   probeCtx.fillStyle = css;
   probeCtx.fillRect(0, 0, 1, 1);
@@ -40,7 +42,11 @@ let teardown: (() => void) | null = null;
  * system scheme). On the server, where neither can change, it never calls `fn`.
  */
 export function onThemeChange(fn: () => void): () => void {
-  if (typeof MutationObserver === 'undefined' || typeof matchMedia === 'undefined') return () => {};
+  if (typeof MutationObserver === 'undefined' || typeof matchMedia === 'undefined') {
+    return () => {
+      /* There is nothing to dispose before setup. */
+    };
+  }
   listeners.add(fn);
   if (!teardown) {
     const notify = () => listeners.forEach((l) => l());
@@ -59,6 +65,8 @@ export function onThemeChange(fn: () => void): () => void {
   }
   return () => {
     listeners.delete(fn);
-    if (!listeners.size) teardown?.();
+    if (listeners.size === 0) {
+      teardown?.();
+    }
   };
 }

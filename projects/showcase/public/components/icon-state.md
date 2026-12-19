@@ -143,10 +143,10 @@ notify() { this.bell().play(); }
 ```ts
 import {
   Component,
-  DestroyRef,
-  ElementRef,
   computed,
+  DestroyRef,
   effect,
+  type ElementRef,
   inject,
   signal,
   viewChild,
@@ -154,15 +154,15 @@ import {
 import { RubyHoverZone, RubyInteractive } from '@reazndev/ruby-ui';
 import {
   RubyIconState,
-  RubyIconData,
-  RubyIconStatus,
   rubyBell,
   rubyCopy,
   rubyHeart,
+  type RubyIconStatus,
   rubyRefreshCw,
   rubySave,
   rubySend,
   rubyUpload,
+  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 import { ActivatedRoute } from '@angular/router';
 
@@ -172,7 +172,7 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-const RUNS: readonly { icon: RubyIconData; ends: RubyIconStatus; wait: number }[] = [
+const RUNS: ReadonlyArray<{ icon: RubyIconData; ends: RubyIconStatus; wait: number }> = [
   { icon: rubyCopy, ends: 'done', wait: 0 },
   { icon: rubyUpload, ends: 'done', wait: 1400 },
   { icon: rubySave, ends: 'error', wait: 1400 },
@@ -207,19 +207,24 @@ export class Example {
     return this.all().filter(
       (i) =>
         (!both || inBoth(i)) &&
-        (!q || i.name.includes(q) || !!i.lucide?.ref.includes(q) || !!i.hugeicons?.ref.includes(q)),
+        (q === '' ||
+          i.name.includes(q) ||
+          i.lucide?.ref.includes(q) === true ||
+          i.hugeicons?.ref.includes(q) === true),
     );
   });
   private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   constructor() {
-    loadIcons().then((icons) => {
-      this.all.set(icons);
-      const name = this.route.snapshot.queryParamMap.get('icon');
-      this.selected.set(
-        icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-      );
-    });
+    loadIcons()
+      .then((icons) => {
+        this.all.set(icons);
+        const name = this.route.snapshot.queryParamMap.get('icon');
+        this.selected.set(
+          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
+        );
+      })
+      .catch(reportError);
 
     // Adds a page of tiles whenever the end of the grid comes near the viewport.
     const observer =
@@ -227,15 +232,18 @@ export class Example {
         ? undefined
         : new IntersectionObserver(
             (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length)
+              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
                 this.limit.update((n) => n + PAGE);
+              }
             },
             { rootMargin: '600px' },
           );
     effect(() => {
       const el = this.more()?.nativeElement;
       observer?.disconnect();
-      if (el) observer?.observe(el);
+      if (el) {
+        observer?.observe(el);
+      }
     });
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();
@@ -243,11 +251,15 @@ export class Example {
     });
   }
   protected start(i: number): void {
-    if (this.states()[i] !== 'idle') return;
+    if (this.states()[i] !== 'idle') {
+      return;
+    }
     const { ends, wait } = RUNS[i];
     const set = (state: RubyIconStatus) =>
       this.states.update((s) => s.map((v, j) => (j === i ? state : v)));
-    if (wait) set('busy');
+    if (wait !== 0) {
+      set('busy');
+    }
     this.later(() => {
       set(ends);
       this.later(() => set('idle'), SETTLE_MS);
@@ -264,7 +276,10 @@ export class Example {
 ```
 
 ```html
-<div class="row" rubyHoverZone=".demo">
+<div
+  class="row"
+  rubyHoverZone=".demo"
+>
   @for (run of runs; track $index; let i = $index) {
     <button
       class="demo"
@@ -272,7 +287,10 @@ export class Example {
       [attr.aria-label]="run.icon.name + ', ' + states()[i]"
       (click)="start(i)"
     >
-      <ruby-icon-state [icon]="run.icon" [state]="states()[i]" />
+      <ruby-icon-state
+        [icon]="run.icon"
+        [state]="states()[i]"
+      />
     </button>
   }
   @for (icon of reacts; track icon.name) {
@@ -280,8 +298,12 @@ export class Example {
       class="demo"
       rubyInteractive
       [attr.aria-label]="icon.name"
-      (click)="glyph.play()">
-      <ruby-icon-state #glyph [icon]="icon" />
+      (click)="glyph.play()"
+    >
+      <ruby-icon-state
+        #glyph
+        [icon]="icon"
+      />
     </button>
   }
 </div>

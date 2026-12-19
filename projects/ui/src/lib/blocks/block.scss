@@ -13,7 +13,9 @@
   container-type: inline-size;
 }
 
-.ruby-block:is([data-align='start'], [data-layout='aside']) { --block-align: start; }
+.ruby-block:is([data-align='start'], [data-layout='aside']) {
+  --block-align: start;
+}
 
 .ruby-block > .ruby-block-inner {
   display: flex;
@@ -29,14 +31,25 @@
   text-align: var(--block-align);
 
   // A block without heading parts is just its content.
-  &:empty { display: none; }
+  &:empty {
+    display: none;
+  }
 }
 
-.ruby-block-eyebrow { @include type.eyebrow; }
-.ruby-block-heading { @include type.display(28px, 44px, --ruby-block-frame-font-size); }
-.ruby-block-lede { @include type.lede; }
+.ruby-block-eyebrow {
+  @include type.eyebrow;
+}
+.ruby-block-heading {
+  @include type.display(28px, 44px, --ruby-block-frame-font-size);
+}
+.ruby-block-lede {
+  @include type.lede;
+}
 
-.ruby-block[data-align='center']:not([data-layout='aside']) > .ruby-block-inner > .ruby-block-head > .ruby-block-heading {
+.ruby-block[data-align='center']:not([data-layout='aside'])
+  > .ruby-block-inner
+  > .ruby-block-head
+  > .ruby-block-heading {
   max-width: 18ch;
 }
 

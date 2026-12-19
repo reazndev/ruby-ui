@@ -21,8 +21,12 @@ $hover: interactions.$hover;
   @each $part in top, body, bot, hl, shade {
     --pri-hover-#{$part}: var(--pri-#{$part});
   }
-  --pri-drop: drop-shadow(0 2px 2px color-mix(in srgb, #{$ink} calc(18% * var(--depth)), transparent));
-  --pri-drop-hover: drop-shadow(0 1px 1px color-mix(in srgb, #{$ink} calc(16% * var(--depth)), transparent));
+  --pri-drop: drop-shadow(
+    0 2px 2px color-mix(in srgb, #{$ink} calc(18% * var(--depth)), transparent)
+  );
+  --pri-drop-hover: drop-shadow(
+    0 1px 1px color-mix(in srgb, #{$ink} calc(16% * var(--depth)), transparent)
+  );
 }
 
 .ruby-btn[data-variant='primary'],
@@ -46,12 +50,16 @@ $hover: interactions.$hover;
     transform-origin: top center;
     transition: interactions.$push-transition;
   }
-  .s-edge { stroke-width: 5; }
+  .s-edge {
+    stroke-width: 5;
+  }
 }
 
 .ruby-btn#{shape.$pillow}#{$hover},
 .ruby-btn-group-surface#{shape.$pillow}:has(> .ruby-btn#{$hover}) {
-  > .ruby-shape .s-shine { scale: 1.18 1.34; }
+  > .ruby-shape .s-shine {
+    scale: 1.18 1.34;
+  }
 }
 
 // When the face sinks, the upper rim casts a shadow and the lower rim catches the light.
@@ -96,12 +104,20 @@ $hover: interactions.$hover;
     $on-hover: '#{$hover} > #{$visuals}',
     $on-press: '#{interactions.$press} > #{$visuals}'
   );
-  > .ruby-shape { transition: shape.$surface-transition, interactions.$push-transition; }
-  > .ruby-shape-ring { transition: shape.$ring-transition, interactions.$push-transition; }
+  > .ruby-shape {
+    transition: shape.$surface-transition, interactions.$push-transition;
+  }
+  > .ruby-shape-ring {
+    transition: shape.$ring-transition, interactions.$push-transition;
+  }
 
   // In a labelled button the icon's 1em box follows the text, including custom font sizes.
-  &[data-size]:not(.ruby-btn-only-icon) { --icon-stroke: var(--icon-stroke-mark); }
-  &:not([data-layer]) { background: none; }
+  &[data-size]:not(.ruby-btn-only-icon) {
+    --icon-stroke: var(--icon-stroke-mark);
+  }
+  &:not([data-layer]) {
+    background: none;
+  }
 
   &[data-size='sm'] {
     --h: var(--ruby-button-height, var(--h-sm));
@@ -116,15 +132,29 @@ $hover: interactions.$hover;
   }
   // Use the icons actually rendered, including those supplied by specialized actions.
   &:where([data-size]:not(.ruby-btn-only-icon)) {
-    &:has(> :where(.ruby-btn-body)[data-leading]) { padding-left: calc(var(--pad) - 2px); }
-    &:has(> :where(.ruby-btn-body)[data-trailing]) { padding-right: calc(var(--pad) - 2px); }
+    &:has(> :where(.ruby-btn-body)[data-leading]) {
+      padding-left: calc(var(--pad) - 2px);
+    }
+    &:has(> :where(.ruby-btn-body)[data-trailing]) {
+      padding-right: calc(var(--pad) - 2px);
+    }
   }
 
-  &#{shape.$pillow} { color: var(--pri-fg); }
+  &#{shape.$pillow} {
+    color: var(--pri-fg);
+  }
   &[data-variant='ghost'] {
     color: var(--fg-2);
-    &#{$hover} { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); color: var(--fg); }
-    &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
+    &#{$hover} {
+      --s-top: var(--hover-fill);
+      --s-bot: var(--hover-fill);
+      color: var(--fg);
+    }
+    &[data-press]:not([data-disabled]) {
+      --s-top: var(--hover-fill);
+      --s-bot: var(--hover-fill);
+      --s-inset: var(--n1-inset);
+    }
   }
 
   @include interactions.touch-target;
@@ -136,10 +166,16 @@ $hover: interactions.$hover;
   }
 
   // Centre the visible capitals. Keep projected controls in the original flex row.
-  .ruby-btn-label { text-box: trim-both cap alphabetic; }
+  .ruby-btn-label {
+    text-box: trim-both cap alphabetic;
+  }
   .ruby-btn-body > .ruby-btn-label {
-    &:empty { display: none; }
-    &:has(> *) { display: contents; }
+    &:empty {
+      display: none;
+    }
+    &:has(> *) {
+      display: contents;
+    }
   }
 
   // Use the face's vertical center and keep the text on its own layer at rest.
@@ -164,11 +200,17 @@ $hover: interactions.$hover;
     pointer-events: none;
   }
   // The spinner's loops rest while the button is idle.
-  &:not([data-pending]) > .ruby-btn-spinner * { animation-play-state: paused; }
+  &:not([data-pending]) > .ruby-btn-spinner * {
+    animation-play-state: paused;
+  }
   &[data-pending] {
     cursor: progress;
-    > .ruby-btn-body { opacity: 0; }
-    > .ruby-btn-spinner { opacity: 1; }
+    > .ruby-btn-body {
+      opacity: 0;
+    }
+    > .ruby-btn-spinner {
+      opacity: 1;
+    }
   }
 }
 
@@ -181,10 +223,22 @@ $hover: interactions.$hover;
   width: var(--ruby-icon-button-size, var(--h));
   border-radius: var(--r-btn);
   color: var(--fg-3);
-  ruby-icon { font-size: var(--ruby-icon-button-icon-size, 18px); }
-  &[data-size='sm'] ruby-icon { font-size: var(--ruby-icon-button-icon-size, 16px); }
-  &[data-size='lg'] ruby-icon { font-size: var(--ruby-icon-button-icon-size, 20px); }
-  &[data-round] { border-radius: 50%; }
-  &[data-variant='ghost'] { color: var(--fg-3); }
-  &:is([data-variant='secondary'], [data-variant='selected'], [data-variant='float']) { color: var(--fg-2); }
+  ruby-icon {
+    font-size: var(--ruby-icon-button-icon-size, 18px);
+  }
+  &[data-size='sm'] ruby-icon {
+    font-size: var(--ruby-icon-button-icon-size, 16px);
+  }
+  &[data-size='lg'] ruby-icon {
+    font-size: var(--ruby-icon-button-icon-size, 20px);
+  }
+  &[data-round] {
+    border-radius: 50%;
+  }
+  &[data-variant='ghost'] {
+    color: var(--fg-3);
+  }
+  &:is([data-variant='secondary'], [data-variant='selected'], [data-variant='float']) {
+    color: var(--fg-2);
+  }
 }

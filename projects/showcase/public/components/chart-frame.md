@@ -157,10 +157,8 @@ import {
   RubyBarChart,
   RubyDonutChart,
   RubyLineChart,
-  RubyChartSeries,
+  type RubyChartSeries,
 } from '@reazndev/ruby-ui/charts';
-
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const END = new Date(2026, 10, 19);
 
@@ -194,6 +192,8 @@ function requests(n: number): RubyChartSeries[] {
   ];
 }
 
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
 @Component({
   selector: 'app-example',
   imports: [RubyCardImports, RubyBarChart, RubyDonutChart, RubyLineChart],
@@ -218,27 +218,30 @@ export class Example {
 <div class="grid">
   <ruby-card class="card">
     <span class="title">Requests</span>
-  <ruby-line-chart
-    state="loading"
-    [labels]="days"
-    [series]="loadingLine"
-    aria-label="Requests per day" />
+    <ruby-line-chart
+      state="loading"
+      [labels]="days"
+      [series]="loadingLine"
+      aria-label="Requests per day"
+    />
   </ruby-card>
   <ruby-card class="card">
     <span class="title">Sessions</span>
-  <ruby-bar-chart
-    state="loading"
-    [labels]="weekdays"
-    [series]="loadingBars"
-    aria-label="Sessions per weekday" />
+    <ruby-bar-chart
+      state="loading"
+      [labels]="weekdays"
+      [series]="loadingBars"
+      aria-label="Sessions per weekday"
+    />
   </ruby-card>
   <ruby-card class="card">
     <span class="title">Tokens by model</span>
-  <ruby-donut-chart
-    state="loading"
-    [slices]="pendingSlices"
-    label="Tokens"
-    aria-label="Tokens by model" />
+    <ruby-donut-chart
+      state="loading"
+      [slices]="pendingSlices"
+      label="Tokens"
+      aria-label="Tokens by model"
+    />
   </ruby-card>
 </div>
 ```

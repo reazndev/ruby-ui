@@ -123,7 +123,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge, type RubyTone } from '@reazndev/ruby-ui/display';
 
 @Component({
   selector: 'app-example',
@@ -131,7 +131,7 @@ import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly tones: { tone: RubyTone; label: string }[] = [
+  protected readonly tones: Array<{ tone: RubyTone; label: string }> = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'accent', label: 'New' },
     { tone: 'success', label: 'Live' },
@@ -144,6 +144,9 @@ export class Example {
 
 ```html
 @for (t of tones; track t.tone) {
-  <ruby-badge [tone]="t.tone" [count]="8" />
+  <ruby-badge
+    [tone]="t.tone"
+    [count]="8"
+  />
 }
 ```

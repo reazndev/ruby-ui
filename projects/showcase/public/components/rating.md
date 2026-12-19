@@ -132,7 +132,13 @@ export class Example {}
 
 ```html
 <div class="col">
-  <ruby-rating [value]="3" aria-label="Rating" />
-  <ruby-rating [value]="0" aria-label="Unrated" />
+  <ruby-rating
+    [value]="3"
+    aria-label="Rating"
+  />
+  <ruby-rating
+    [value]="0"
+    aria-label="Unrated"
+  />
 </div>
 ```

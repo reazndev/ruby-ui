@@ -70,11 +70,15 @@
   padding: var(--app-tile-pad) var(--app-tile-pad) 8px;
   border-radius: var(--app-tile-r);
   cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out), interactions.$push-transition;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
   @include interactions.still-on-hover;
 
   &#{interactions.$hover},
-  &#{interactions.$press} { background-color: var(--hover-fill); }
+  &#{interactions.$press} {
+    background-color: var(--hover-fill);
+  }
 
   input {
     position: absolute;
@@ -125,7 +129,9 @@
     border-radius: 2px;
     background: var(--row-line);
   }
-  i + i { width: 60%; }
+  i + i {
+    width: 60%;
+  }
 }
 .ruby-app-btn {
   align-self: flex-end;
@@ -144,8 +150,12 @@
   font-size: 13px;
   font-weight: 550;
 
-  ruby-icon { font-size: 15px; }
-  .ruby-app-tile:has(input:checked) & { color: var(--fg); }
+  ruby-icon {
+    font-size: 15px;
+  }
+  .ruby-app-tile:has(input:checked) & {
+    color: var(--fg);
+  }
 }
 
 // The speed switch under the tiles.
@@ -155,7 +165,11 @@
   gap: 12px;
   min-width: 0;
 
-  .ruby-segmented { align-self: flex-start; max-width: 100%; overflow-x: auto; }
+  .ruby-segmented {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 .ruby-app-speed-slider {
   display: flex;
@@ -163,7 +177,9 @@
   gap: 14px;
 
   // The slider's number is a speed index (0–5); the speed's name above it says what it means.
-  .ruby-slider .readout { display: none; }
+  .ruby-slider .readout {
+    display: none;
+  }
 }
 .ruby-app-narrow {
   display: none;
@@ -171,11 +187,20 @@
   max-width: 100%;
   gap: 4px;
 
-  .ruby-app-line { justify-content: flex-end; min-height: 0; }
+  .ruby-app-line {
+    justify-content: flex-end;
+    min-height: 0;
+  }
 }
 // Six speeds don't fit a phone: the switch gives way to the slider.
 @container (max-width: 440px) {
-  .ruby-app-wide { display: none; }
-  .ruby-app-narrow { display: flex; }
+  .ruby-app-wide {
+    display: none;
+  }
+  .ruby-app-narrow {
+    display: flex;
+  }
 }
-.ruby-app-motion .ruby-app-narrow { width: 100%; }
+.ruby-app-motion .ruby-app-narrow {
+  width: 100%;
+}

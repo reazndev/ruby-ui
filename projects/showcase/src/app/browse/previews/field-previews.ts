@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyField, RubyFormField, RubyInput, RubyLabel, RubyOtp } from '@reazndev/ruby-ui/fields';
-import { RubyIcon, rubyFolder } from '@reazndev/ruby-ui/icons';
+import { rubyFolder, RubyIcon } from '@reazndev/ruby-ui/icons';
 import { RubyCalendar, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { previewLoop, typing } from '../preview';
+import { previewLoop, typing } from '@showcase/browse/preview';
 
 const NAME = 'portfolio-v3';
 const CODE = '482913';
@@ -17,7 +17,11 @@ const CODE = '482913';
       <label rubyLabel>Project name</label>
       <ruby-field>
         <ruby-icon [icon]="folder" />
-        <input rubyInput placeholder="my-project" [value]="name()" />
+        <input
+          rubyInput
+          placeholder="my-project"
+          [value]="name()"
+        />
       </ruby-field>
     </ruby-form-field>
   `,
@@ -28,7 +32,11 @@ export class InputPreview {
   protected readonly name = signal(NAME);
 
   constructor() {
-    previewLoop([() => this.name.set(NAME), () => this.name.set(''), ...typing(NAME, (v) => this.name.set(v))]);
+    previewLoop([
+      () => this.name.set(NAME),
+      () => this.name.set(''),
+      ...typing(NAME, (v) => this.name.set(v)),
+    ]);
   }
 }
 
@@ -44,7 +52,11 @@ export class OtpPreview {
   protected readonly code = signal(CODE);
 
   constructor() {
-    previewLoop([() => this.code.set(CODE), () => this.code.set(''), ...typing(CODE, (v) => this.code.set(v), 180)]);
+    previewLoop([
+      () => this.code.set(CODE),
+      () => this.code.set(''),
+      ...typing(CODE, (v) => this.code.set(v), 180),
+    ]);
   }
 }
 
@@ -53,7 +65,11 @@ export class OtpPreview {
   selector: 'sc-select-preview',
   imports: [RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-select [options]="statuses" [value]="status()" aria-label="Status" />`,
+  template: `<ruby-select
+    [options]="statuses"
+    [value]="status()"
+    aria-label="Status"
+  />`,
 })
 export class SelectPreview {
   protected readonly statuses = [

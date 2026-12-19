@@ -198,9 +198,15 @@ export class Example {
   </div>
 </ruby-card>
 
-<ruby-card class="demo" layer="0">
+<ruby-card
+  class="demo"
+  layer="0"
+>
   <div rubyCardHeader>Usage <span class="push s">This month</span></div>
-  <div rubySurface="-1" class="well">
+  <div
+    rubySurface="-1"
+    class="well"
+  >
     <span class="big">12,480</span>
     <span class="s">of 20,000 credits</span>
   </div>

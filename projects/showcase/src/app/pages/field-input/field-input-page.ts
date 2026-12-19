@@ -2,18 +2,18 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
+import { type RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyIconData,
   rubyAtSign,
   rubyCopy,
   rubyFolder,
+  type RubyIconData,
   rubyLink,
   rubyMail,
   rubyX,
 } from '@reazndev/ruby-ui/icons';
-import { OWNER } from '../demo-people';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { OWNER } from '@showcase/pages/demo-people';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
 
 /** An email control that is already touched and invalid, to show the error state. */
 const badEmail = () => {
@@ -38,24 +38,40 @@ interface InputState {
   imports: [FIELD_IMPORTS, RubyIconButton, RubyKbd, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Text input" lede="A −1 pill with a leading icon and a trailing slot.">
+    <sc-page
+      title="Text input"
+      lede="A −1 pill with a leading icon and a trailing slot."
+    >
       <sc-versions>
-        <sc-version name="well" label="Recessed well, default">
+        <sc-version
+          name="well"
+          label="Recessed well, default"
+        >
           <ruby-form-field class="col">
             <label rubyLabel>Project name</label>
             <ruby-field>
               <ruby-icon [icon]="rubyFolder" />
-              <input rubyInput value="portfolio-v3" />
+              <input
+                rubyInput
+                value="portfolio-v3"
+              />
             </ruby-field>
             <p rubyDescription>Lowercase letters, numbers and dashes.</p>
           </ruby-form-field>
         </sc-version>
-        <sc-version name="floating" label="Floating label">
+        <sc-version
+          name="floating"
+          label="Floating label"
+        >
           <ruby-form-field class="col">
             <ruby-field variant="floating">
               <ruby-icon [icon]="rubyMail" />
               <label rubyLabel>Email</label>
-              <input rubyInput type="email" placeholder="you@company.com" />
+              <input
+                rubyInput
+                type="email"
+                placeholder="you@company.com"
+              />
             </ruby-field>
           </ruby-form-field>
         </sc-version>
@@ -70,7 +86,11 @@ interface InputState {
                   <span class="cap">{{ s.cap }}</span>
                   <ruby-form-field>
                     @if (v.variant === 'well') {
-                      <label rubyLabel class="sr">{{ s.label }}</label>
+                      <label
+                        rubyLabel
+                        class="sr"
+                        >{{ s.label }}</label
+                      >
                     }
                     <ruby-field [variant]="v.variant">
                       @if (s.icon) {
@@ -84,7 +104,8 @@ interface InputState {
                         [value]="s.value ?? ''"
                         [placeholder]="s.placeholder ?? ''"
                         [readOnly]="!!s.readonly"
-                        [disabled]="!!s.disabled" />
+                        [disabled]="!!s.disabled"
+                      />
                       @if (s.button) {
                         <button
                           rubyIconButton
@@ -92,7 +113,8 @@ interface InputState {
                           round
                           variant="ghost"
                           [icon]="s.button"
-                          [aria-label]="'Clear ' + s.label"></button>
+                          [aria-label]="'Clear ' + s.label"
+                        ></button>
                       }
                     </ruby-field>
                   </ruby-form-field>
@@ -103,14 +125,21 @@ interface InputState {
                   <span class="cap">Error</span>
                   <ruby-form-field>
                     @if (v.variant === 'well') {
-                      <label rubyLabel class="sr">Email</label>
+                      <label
+                        rubyLabel
+                        class="sr"
+                        >Email</label
+                      >
                     }
                     <ruby-field [variant]="v.variant">
                       <ruby-icon [icon]="rubyAtSign" />
                       @if (v.variant === 'floating') {
                         <label rubyLabel>Email</label>
                       }
-                      <input rubyInput [formControl]="v.error" />
+                      <input
+                        rubyInput
+                        [formControl]="v.error"
+                      />
                     </ruby-field>
                     <p rubyError="email">Not an email address.</p>
                   </ruby-form-field>
@@ -129,11 +158,16 @@ interface InputState {
                 rubyInput
                 value="72"
                 aria-label="Weight"
-                inputmode="decimal" />
+                inputmode="decimal"
+              />
               <span class="unit">kg</span>
             </ruby-field>
             <ruby-field>
-              <input rubyInput placeholder="Jump to…" aria-label="Jump to" />
+              <input
+                rubyInput
+                placeholder="Jump to…"
+                aria-label="Jump to"
+              />
               <ruby-kbd keys="mod+j" />
             </ruby-field>
             <ruby-field>
@@ -142,20 +176,28 @@ interface InputState {
                 rubyInput
                 value="ruby.design/s/k3f9"
                 aria-label="Share link"
-                readonly />
+                readonly
+              />
               <button
                 rubyIconButton
                 size="sm"
                 round
                 [icon]="rubyCopy"
-                aria-label="Copy link"></button>
+                aria-label="Copy link"
+              ></button>
             </ruby-field>
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ disabled: disabled() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -167,7 +209,8 @@ interface InputState {
                 rubyInput
                 type="email"
                 placeholder="you@company.com"
-                [disabled]="disabled()" />
+                [disabled]="disabled()"
+              />
             </ruby-field>
           </ruby-form-field>
         </ng-container>
@@ -177,32 +220,57 @@ interface InputState {
   styles: [
     FIELD_STYLES,
     `
-      .unit { color: var(--fg-3); font-size: 13px; }
+      .unit {
+        color: var(--fg-3);
+        font-size: 13px;
+      }
     `,
   ],
 })
 export class FieldInputPage {
   protected readonly disabled = signal(false);
 
-  protected readonly variants: { title: string; variant: RubyFieldVariant; error: FormControl<string | null> }[] = [
+  protected readonly variants: Array<{
+    title: string;
+    variant: RubyFieldVariant;
+    error: FormControl<string | null>;
+  }> = [
     { title: 'Recessed well', variant: 'well', error: badEmail() },
     { title: 'Floating label', variant: 'floating', error: badEmail() },
   ];
-  protected readonly groups: { title: string; error?: boolean; states: InputState[] }[] = [
+  protected readonly groups: Array<{ title: string; error?: boolean; states: InputState[] }> = [
     {
       title: 'content',
       states: [
         { cap: 'Empty', label: 'Name', placeholder: OWNER.name },
         { cap: 'Filled', label: 'Name', value: OWNER.name },
-        { cap: 'Long value', label: 'Address', value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States', button: rubyX },
+        {
+          cap: 'Long value',
+          label: 'Address',
+          value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States',
+          button: rubyX,
+        },
       ],
     },
     {
       title: 'icon and button',
       states: [
-        { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: rubyLink, button: rubyCopy, readonly: true },
+        {
+          cap: 'Leading and trailing',
+          label: 'Share link',
+          value: 'ruby.design/s/k3f9',
+          icon: rubyLink,
+          button: rubyCopy,
+          readonly: true,
+        },
         { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: rubyX },
-        { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: rubyMail, button: rubyX },
+        {
+          cap: 'Long label',
+          label: 'Billing contact email for invoices and receipts',
+          placeholder: 'billing@company.com',
+          icon: rubyMail,
+          button: rubyX,
+        },
       ],
     },
     {

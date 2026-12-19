@@ -1,7 +1,13 @@
 /** Keep the same people in the grid previews, full demos and search examples. */
 function person(first: string, last: string) {
   const id = first.toLowerCase();
-  return { id, first, name: `${first} ${last}`, initials: first[0] + last[0], email: `${id}@ruby.dev` };
+  return {
+    id,
+    first,
+    name: `${first} ${last}`,
+    initials: first[0] + last[0],
+    email: `${id}@ruby.dev`,
+  };
 }
 
 export const OWNER = person('Tess', 'Ruby');

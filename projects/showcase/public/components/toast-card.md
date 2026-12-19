@@ -182,10 +182,10 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
 import { Component, inject } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import {
-  RubyToastData,
-  RubyToastPlacement,
-  RubyToastStatus,
+  type RubyToastData,
   RubyToaster,
+  type RubyToastPlacement,
+  type RubyToastStatus,
 } from '@reazndev/ruby-ui/feedback';
 import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
 
@@ -226,14 +226,19 @@ export class Example {
       placement,
       duration,
       action: withAction
-        ? { label: pick === 'danger' ? 'Retry' : 'Undo', run: () => {} }
+        ? {
+            label: pick === 'danger' ? 'Retry' : 'Undo',
+            run: () => {
+              /* The example has no external action. */
+            },
+          }
         : undefined,
     });
   }
   protected promise(): void {
     const ok = this.wins++ % 3 !== 2;
     const task = new Promise<number>((resolve, reject) =>
-      setTimeout(() => (ok ? resolve(3) : reject()), 2200),
+      setTimeout(() => (ok ? resolve(3) : reject(new Error('Demo publish failed'))), 2200),
     );
     this.toaster
       .promise(
@@ -242,7 +247,12 @@ export class Example {
           loading: 'Publishing',
           success: (n) => ({
             title: `Published in ${n} s`,
-            action: { label: 'Open', run: () => {} },
+            action: {
+              label: 'Open',
+              run: () => {
+                /* The example has no external action. */
+              },
+            },
           }),
           error: {
             title: 'Publish timed out',
@@ -251,12 +261,24 @@ export class Example {
         },
         { placement: 'bottom-end' },
       )
-      .catch(() => {});
+      .catch(() => {
+        /* The toast already displays the rejection. */
+      });
   }
 }
 ```
 
 ```html
-<button rubyButton variant="primary" (click)="show()">Show</button>
-<button rubyButton [icon]="retry" (click)="promise()">Promise</button>
+<button
+  rubyButton
+  variant="primary"
+  (click)="show()"
+  >Show</button
+>
+<button
+  rubyButton
+  [icon]="retry"
+  (click)="promise()"
+  >Promise</button
+>
 ```

@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, expect, it } from 'vitest';
-import { provideRuby } from '../config/config';
+
 import { RubyPreferences } from './preferences';
+import { provideRuby } from '../config/config';
 
 afterEach(() => {
   localStorage.clear();
@@ -10,7 +11,9 @@ afterEach(() => {
 });
 
 it('applies app defaults without storing user choices by default', () => {
-  TestBed.configureTestingModule({ providers: [provideRuby({ preferences: { moreContrast: true } })] });
+  TestBed.configureTestingModule({
+    providers: [provideRuby({ preferences: { moreContrast: true } })],
+  });
   const prefs = TestBed.inject(RubyPreferences);
   prefs.reduceTransparency.set(true);
   TestBed.tick();

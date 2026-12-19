@@ -15,16 +15,21 @@ import { rubyArrowUpDown } from '@reazndev/ruby-ui/icons';
       [min]="0"
       [step]="0.01"
       [format]="sourceFormat()"
-      buttons="end" />
+      buttons="end"
+    />
     <div>
       <button
         rubyIconButton
         [icon]="swapIcon"
         aria-label="Swap currencies"
-        (click)="swap()"></button>
+        (click)="swap()"
+      ></button>
       <output [attr.aria-label]="'Amount in ' + to()">
         @if (converted() !== null) {
-          <ruby-sliding-number [value]="converted()!" [format]="targetFormat()" />
+          <ruby-sliding-number
+            [value]="converted()!"
+            [format]="targetFormat()"
+          />
         } @else {
           —
         }
@@ -32,9 +37,21 @@ import { rubyArrowUpDown } from '@reazndev/ruby-ui/icons';
     </div>
   `,
   styles: `
-    :host { display: grid; gap: 12px; width: min(260px, 100%); }
-    div { display: flex; align-items: center; gap: 12px; }
-    output { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    :host {
+      display: grid;
+      gap: 12px;
+      width: min(260px, 100%);
+    }
+    div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    output {
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
   `,
 })
 export class ScCurrencyConversion {
@@ -46,7 +63,9 @@ export class ScCurrencyConversion {
   protected readonly targetFormat = computed(() => this.currency(this.to()));
   protected readonly converted = computed(() => {
     const amount = this.amount();
-    if (amount === null) return null;
+    if (amount === null) {
+      return null;
+    }
     const rate = this.from() === 'EUR' ? 1.08 : 1 / 1.08;
     return Math.round(amount * rate * 100) / 100;
   });

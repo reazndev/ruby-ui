@@ -1,7 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+
 import { chromium } from 'playwright-core';
 import ts from 'typescript';
+
 import { summarize } from './nav-stats.mjs';
 
 const base = process.argv[2] ?? '37c450e9';
@@ -23,6 +25,7 @@ try {
     });
     await page.addScriptTag({ content: `window.${version} = {};\n${modules.join('\n')}` });
   }
+  // oxlint-disable-next-line max-lines-per-function -- Playwright runs both shape implementations and the timer together in one browser context.
   const results = await page.evaluate(() => {
     const { rectShape, tabsShape, edgeNotchShape } = window.before;
     const cases = { card: [], pill: [], bar: [], tabs: [], notch: [] };
@@ -59,51 +62,64 @@ try {
     cases.repeated = cases.card.map(() =>
       rectShape({ width: 144, height: 36, radii: [999, 999, 999, 999] }),
     );
-    // A key collision could reuse a different outline even when the paths themselves are correct.
-    const keys = new Map();
-    const checkKey = (outlines, smooth, offset) => {
-      const key = window.after.drawingKey(outlines, smooth, offset);
-      const reference = originalKey(outlines, smooth, offset);
-      if (keys.has(key) && keys.get(key) !== reference)
-        throw Error(`Drawing key collision: ${key}`);
-      keys.set(key, reference);
-    };
-    for (const g of Object.values(cases).flat()) checkKey([g], 0.6, 2);
-    const card = cases.card[0];
-    for (const delta of [0, 0.0001]) {
-      checkKey([card], 0.6 + delta, 2);
-      checkKey([card], 0.6, 2 + delta);
-      checkKey([card, cases.tabs[0]], 0.6, 2);
-      checkKey([cases.tabs[0], card], 0.6, 2);
-      for (let i = 0; i < 4; i++) {
-        checkKey([{ ...card, radii: card.radii.with(i, 20 + delta) }], 0.6, 2);
+    function checkKeys() {
+      // A key collision could reuse a different outline even when the paths themselves are correct.
+      const keys = new Map();
+      const checkKey = (outlines, smooth, offset) => {
+        const key = window.after.drawingKey(outlines, smooth, offset);
+        const reference = originalKey(outlines, smooth, offset);
+        if (keys.has(key) && keys.get(key) !== reference) {
+          throw Error(`Drawing key collision: ${key}`);
+        }
+        keys.set(key, reference);
+      };
+      for (const g of Object.values(cases).flat()) {
+        checkKey([g], 0.6, 2);
+      }
+      const card = cases.card[0];
+      for (const delta of [0, 0.0001]) {
+        checkKey([card], 0.6 + delta, 2);
+        checkKey([card], 0.6, 2 + delta);
+        checkKey([card, cases.tabs[0]], 0.6, 2);
+        checkKey([cases.tabs[0], card], 0.6, 2);
+        for (let i = 0; i < 4; i++) {
+          checkKey([{ ...card, radii: card.radii.with(i, 20 + delta) }], 0.6, 2);
+        }
       }
     }
-    // Exercise the fallback for small or collapsing edges and fractional offsets.
-    for (let i = 0; i < 1024; i++) {
-      const x = i / 37;
-      const y = -i / 11;
-      const w = (i % 97) / 10;
-      const h = (i % 89) / 7;
-      const g = {
-        points: [
-          [x, y],
-          [x + w, y],
-          [x + w, y + h],
-          [x, y + h],
-        ],
-        radii: [i % 5, 0, 999, 2.25],
-      };
-      const offset = ((i % 43) - 21) / 9;
-      const smooth = (i % 11) / 10;
-      const check = ({ shapePath, offsetGeometry }) => {
-        const ring = offsetGeometry(g, offset);
-        return JSON.stringify([ring, shapePath(g, smooth), shapePath(ring, smooth)]);
-      };
-      if (check(window.before) !== check(window.after)) throw Error(`Offset mismatch at ${i}`);
-      g.radii.fill((i % 37) / 13);
-      if (check(window.before) !== check(window.after)) throw Error(`Rectangle mismatch at ${i}`);
+    checkKeys();
+    function checkOffsets() {
+      // Exercise the fallback for small or collapsing edges and fractional offsets.
+      for (let i = 0; i < 1024; i++) {
+        const x = i / 37;
+        const y = -i / 11;
+        const w = (i % 97) / 10;
+        const h = (i % 89) / 7;
+        const g = {
+          points: [
+            [x, y],
+            [x + w, y],
+            [x + w, y + h],
+            [x, y + h],
+          ],
+          radii: [i % 5, 0, 999, 2.25],
+        };
+        const offset = ((i % 43) - 21) / 9;
+        const smooth = (i % 11) / 10;
+        const check = ({ shapePath, offsetGeometry }) => {
+          const ring = offsetGeometry(g, offset);
+          return JSON.stringify([ring, shapePath(g, smooth), shapePath(ring, smooth)]);
+        };
+        if (check(window.before) !== check(window.after)) {
+          throw Error(`Offset mismatch at ${i}`);
+        }
+        g.radii.fill((i % 37) / 13);
+        if (check(window.before) !== check(window.after)) {
+          throw Error(`Rectangle mismatch at ${i}`);
+        }
+      }
     }
+    checkOffsets();
     const results = {};
     const time = (name, batch, draw) => {
       const samples = draw.map(() => []);
@@ -124,7 +140,9 @@ try {
             elapsed = performance.now() - start;
           } while (elapsed < 5);
           window.checksum = checksum;
-          if (round >= 3) samples[index].push((elapsed * 1000) / count);
+          if (round >= 3) {
+            samples[index].push((elapsed * 1000) / count);
+          }
         }
       }
       results[name] = samples;
@@ -145,8 +163,9 @@ try {
       };
       const draw = [make(window.before), make(window.after)];
       for (const g of inputs) {
-        if (draw[0](g) !== draw[1](g))
+        if (draw[0](g) !== draw[1](g)) {
           throw Error(`Path mismatch for ${name} ${JSON.stringify(g)}`);
+        }
       }
       const batch = cached ? Array(32).fill(inputs).flat() : inputs;
       time(name, batch, draw);
@@ -181,56 +200,69 @@ try {
       time(name + '-svg', batch, [write(original), write(make(window.after)), write(null)]);
     }
 
-    const cursor = ({ g2Rect, cursorOutline }) => {
-      const path = addPath();
-      const outline = cursorOutline
-        ? cursorOutline(path)
-        : (w, h, r) => path.setAttribute('d', g2Rect(w, h, r));
-      return { path, outline };
-    };
-    const cursors = [cursor(window.before), cursor(window.after)];
-    const frames = Array.from({ length: 2048 }, (_, i) => ({
-      x: i / 8,
-      y: 10 + i / 16,
-      w: 120,
-      h: 48,
-      r: 12,
-    }));
-    const morph = frames.map((frame, i) => ({
-      ...frame,
-      w: 10 + i / 16,
-      h: 10 + i / 64,
-      r: 5 + i / 256,
-    }));
-    for (const frame of [
-      ...morph,
-      ...frames.slice(0, 2),
-      { w: 120, h: 48, r: 8 },
-      { w: 120, h: 36, r: 8 },
-    ]) {
-      for (const c of cursors) c.outline(frame.w, frame.h, frame.r);
-      if (cursors[0].path.getAttribute('d') !== cursors[1].path.getAttribute('d')) {
-        throw Error(`Cursor mismatch ${JSON.stringify(frame)}`);
+    function measureCursor() {
+      const cursor = ({ g2Rect, cursorOutline }) => {
+        const path = addPath();
+        const outline = cursorOutline
+          ? cursorOutline(path)
+          : (w, h, r) => path.setAttribute('d', g2Rect(w, h, r));
+        return { path, outline };
+      };
+      const cursors = [cursor(window.before), cursor(window.after)];
+      const frames = Array.from({ length: 2048 }, (_, i) => ({
+        x: i / 8,
+        y: 10 + i / 16,
+        w: 120,
+        h: 48,
+        r: 12,
+      }));
+      const morph = frames.map((frame, i) => ({
+        ...frame,
+        w: 10 + i / 16,
+        h: 10 + i / 64,
+        r: 5 + i / 256,
+      }));
+      for (const frame of [
+        ...morph,
+        ...frames.slice(0, 2),
+        { w: 120, h: 48, r: 8 },
+        { w: 120, h: 36, r: 8 },
+      ]) {
+        for (const c of cursors) {
+          c.outline(frame.w, frame.h, frame.r);
+        }
+        if (cursors[0].path.getAttribute('d') !== cursors[1].path.getAttribute('d')) {
+          throw Error(`Cursor mismatch ${JSON.stringify(frame)}`);
+        }
+      }
+      const observer = new MutationObserver(() => {});
+      observer.observe(cursors[1].path, { attributes: true, attributeFilter: ['d'] });
+      cursors[1].outline(120, 36, 8);
+      if (observer.takeRecords().length) {
+        throw Error('Unchanged cursor rewrote its path');
+      }
+      observer.disconnect();
+      const update = (move) =>
+        cursors.map(({ path, outline }) => ({ x, y, w, h, r }) => {
+          outline(w, h, r);
+          if (move) {
+            path.setAttribute(
+              'transform',
+              `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.000)`,
+            );
+          }
+          return 'ok';
+        });
+      time('cursor-resize', morph, update(true));
+      time('cursor-move', frames, update(true));
+      time('cursor-outline', frames, update(false));
+      for (const { path } of cursors) {
+        if (path.getBBox().width !== 120) {
+          throw Error('Unexpected cursor width');
+        }
       }
     }
-    const observer = new MutationObserver(() => {});
-    observer.observe(cursors[1].path, { attributes: true, attributeFilter: ['d'] });
-    cursors[1].outline(120, 36, 8);
-    if (observer.takeRecords().length) throw Error('Unchanged cursor rewrote its path');
-    observer.disconnect();
-    const update = (move) =>
-      cursors.map(({ path, outline }) => ({ x, y, w, h, r }) => {
-        outline(w, h, r);
-        if (move)
-          path.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.000)`);
-        return 'ok';
-      });
-    time('cursor-resize', morph, update(true));
-    time('cursor-move', frames, update(true));
-    time('cursor-outline', frames, update(false));
-    for (const { path } of cursors) {
-      if (path.getBBox().width !== 120) throw Error('Unexpected cursor width');
-    }
+    measureCursor();
     return results;
   });
   console.log(
@@ -241,8 +273,9 @@ try {
       (times) => summarize(times.map((paint) => ({ paint }))).median,
     );
     console.log(name, before.toFixed(3), after.toFixed(3), (before / after).toFixed(2) + 'x');
-    if (ready !== undefined)
+    if (ready !== undefined) {
       console.log('  precomputed paths', ready.toFixed(3), (before / ready).toFixed(2) + 'x');
+    }
   }
 } finally {
   await browser.close();

@@ -133,12 +133,16 @@ export class Example {
 ```
 
 ```html
-<ruby-ascii-art class="art" label="Drifting noise" />
+<ruby-ascii-art
+  class="art"
+  label="Drifting noise"
+/>
 
 <ruby-ascii-art
   class="art"
   pattern="torus"
   cell="11"
   [color]="heat"
-  label="A spinning ring" />
+  label="A spinning ring"
+/>
 ```

@@ -16,7 +16,9 @@
     width: 100%;
   }
 }
-.ruby-combobox { --pick-width: var(--ruby-combobox-width, 260px); }
+.ruby-combobox {
+  --pick-width: var(--ruby-combobox-width, 260px);
+}
 
 // While the list is open its highlighted row shows where focus is, and the well would cover the
 // ring's lower half (it tucks under the field), so the field drops its ring.

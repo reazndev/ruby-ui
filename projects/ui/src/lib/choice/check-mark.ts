@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
 import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /** A decorative mark. Focus and selection belong to the checkbox or row around it. */
@@ -18,9 +19,18 @@ import { RubyControlShape } from '../foundations/shape/control-shape';
       class="mark"
       viewBox="0 0 18 18"
       aria-hidden="true"
-      focusable="false">
-      <path class="tick" pathLength="1" d="M5 9.3 7.6 11.9 13 6.2" />
-      <path class="dash" pathLength="1" d="M5.5 9h7" />
+      focusable="false"
+    >
+      <path
+        class="tick"
+        pathLength="1"
+        d="M5 9.3 7.6 11.9 13 6.2"
+      />
+      <path
+        class="dash"
+        pathLength="1"
+        d="M5.5 9h7"
+      />
     </svg>
   `,
   styleUrl: './check-mark.scss',

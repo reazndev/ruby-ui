@@ -279,7 +279,11 @@ export class Example {}
 ```
 
 ```html
-<form class="col" [formGroup]="group" (ngSubmit)="group.markAllAsTouched()">
+<form
+  class="col"
+  [formGroup]="group"
+  (ngSubmit)="group.markAllAsTouched()"
+>
   <ruby-form-field>
     <label rubyLabel>Email</label>
     <ruby-field>
@@ -288,7 +292,8 @@ export class Example {}
         rubyInput
         type="email"
         formControlName="email"
-        placeholder="you@company.com" />
+        placeholder="you@company.com"
+      />
     </ruby-field>
     <p rubyDescription>For sign-in only.</p>
     <p rubyError="required">Enter your email.</p>
@@ -298,11 +303,19 @@ export class Example {}
     <label rubyLabel>Username</label>
     <ruby-field>
       <ruby-icon [icon]="rubyUser" />
-      <input rubyInput formControlName="username" />
+      <input
+        rubyInput
+        formControlName="username"
+      />
     </ruby-field>
     <p rubyDescription>3 characters or more.</p>
     <p rubyError="minlength">Too short.</p>
   </ruby-form-field>
-  <button rubyButton variant="primary" type="submit">Continue</button>
+  <button
+    rubyButton
+    variant="primary"
+    type="submit"
+    >Continue</button
+  >
 </form>
 ```

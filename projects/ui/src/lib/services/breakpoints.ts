@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Injectable, computed, inject } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 /**
@@ -28,10 +28,12 @@ export const RUBY_BREAKPOINTS = {
  */
 @Injectable({ providedIn: 'root' })
 export class RubyBreakpoints {
-  private readonly state = toSignal(inject(BreakpointObserver).observe(Object.values(RUBY_BREAKPOINTS)), {
-    requireSync: true,
-  });
-  private readonly matches = (query: string) => computed(() => !!this.state().breakpoints[query]);
+  private readonly state = toSignal(
+    inject(BreakpointObserver).observe(Object.values(RUBY_BREAKPOINTS)),
+    {
+      requireSync: true,
+    },
+  );
 
   /** Narrower than 640px. */
   readonly isMobile = this.matches(RUBY_BREAKPOINTS.mobile);
@@ -40,7 +42,13 @@ export class RubyBreakpoints {
   /** 640px up to 1024px. */
   readonly isTablet = this.matches(RUBY_BREAKPOINTS.tablet);
   /** `coarse` for touch screens, `fine` for a mouse or trackpad. */
-  readonly pointer = computed<'fine' | 'coarse'>(() => (this.state().breakpoints[RUBY_BREAKPOINTS.coarse] ? 'coarse' : 'fine'));
+  readonly pointer = computed<'fine' | 'coarse'>(() =>
+    this.state().breakpoints[RUBY_BREAKPOINTS.coarse] ? 'coarse' : 'fine',
+  );
   /** The main input can hover. */
   readonly hover = this.matches(RUBY_BREAKPOINTS.hover);
+
+  private matches(query: string) {
+    return computed(() => this.state().breakpoints[query] === true);
+  }
 }

@@ -1,0 +1,242 @@
+<sc-page
+  title="Icons"
+  lede="Icons from Lucide (L) and Hugeicons (H) can morph into one another. Switch sets to see the alternate drawings. Pick an icon for its export."
+  [style.--icon-stroke]="stroke()"
+>
+  <div class="demos">
+    <sc-section title="Pairs">
+      <div
+        class="row"
+        rubyHoverZone=".demo"
+      >
+        @for (pair of pairs; track $index; let i = $index) {
+          <button
+            class="demo"
+            rubyInteractive
+            [attr.aria-label]="pair[flips()[i] % 2].name"
+            (click)="flip(i)"
+          >
+            <ruby-icon
+              [icon]="pair[flips()[i] % 2]"
+              [morph]="morph()"
+            />
+          </button>
+        }
+      </div>
+    </sc-section>
+
+    <sc-section title="States">
+      <div
+        class="row"
+        rubyHoverZone=".demo"
+      >
+        @for (run of runs; track $index; let i = $index) {
+          <button
+            class="demo"
+            rubyInteractive
+            [attr.aria-label]="run.icon.name + ', ' + states()[i]"
+            (click)="start(i)"
+          >
+            <ruby-icon-state
+              [icon]="run.icon"
+              [state]="states()[i]"
+            />
+          </button>
+        }
+        @for (icon of reacts; track icon.name) {
+          <button
+            class="demo"
+            rubyInteractive
+            [attr.aria-label]="icon.name"
+            (click)="glyph.play()"
+          >
+            <ruby-icon-state
+              #glyph
+              [icon]="icon"
+            />
+          </button>
+        }
+      </div>
+    </sc-section>
+  </div>
+
+  <div class="find">
+    <ruby-field
+      rubySearch="/"
+      class="search"
+    >
+      <ruby-icon [icon]="searchIcon" />
+      <input
+        rubyInput
+        type="search"
+        placeholder="Search names"
+        aria-label="Search icons"
+        [value]="query()"
+        (input)="setQuery($any($event.target).value)"
+      />
+      <button
+        rubySearchClear
+        (click)="setQuery('')"
+      ></button>
+    </ruby-field>
+    <button
+      rubyToggleButton
+      [selected]="bothOnly()"
+      (selectedChange)="setBothOnly($event)"
+      >In both sets</button
+    >
+    <span class="count">{{ matches().length }} icons</span>
+  </div>
+
+  <div class="library">
+    <div class="list">
+      @if (!all().length) {
+        <p class="empty">Loading icons…</p>
+      } @else if (!matches().length) {
+        <p class="empty">No icons match.</p>
+      } @else {
+        <div
+          class="grid"
+          rubyHoverZone=".tile"
+          role="list"
+        >
+          @for (icon of shown(); track icon.name) {
+            <button
+              class="tile"
+              role="listitem"
+              rubyInteractive
+              [class.on]="icon === selected()"
+              [attr.aria-pressed]="icon === selected()"
+              [attr.aria-label]="icon.name"
+              (click)="select(icon)"
+            >
+              <span class="pair">
+                @for (s of sources; track s.key) {
+                  <span
+                    class="half"
+                    [class.none]="!icon[s.key]"
+                  >
+                    @if (icon[s.key]; as d) {
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        @for (p of paths(d); track $index) {
+                          <path [attr.d]="p" />
+                        }
+                      </svg>
+                    } @else {
+                      <span
+                        class="dash"
+                        aria-hidden="true"
+                      ></span>
+                    }
+                    <span
+                      class="src"
+                      aria-hidden="true"
+                      >{{ s.short }}</span
+                    >
+                  </span>
+                }
+              </span>
+              <span class="name">{{ icon.name }}</span>
+            </button>
+          }
+        </div>
+        <div
+          #more
+          class="more"
+          aria-hidden="true"
+        ></div>
+      }
+    </div>
+
+    <aside
+      class="detail"
+      rubyShape
+      rubyLayer="-1"
+      aria-live="polite"
+    >
+      @if (selected(); as icon) {
+        <div
+          class="stage"
+          rubyShape
+          rubyLayer="-1"
+        >
+          <ruby-icon
+            class="hero"
+            [icon]="icon"
+            [set]="shownSet()"
+            [morph]="morph()"
+          />
+        </div>
+        <ruby-segmented
+          aria-label="Icon set"
+          [value]="shownSet()"
+          (valueChange)="setSet($event)"
+        >
+          @for (s of sources; track s.key) {
+            <button
+              [rubyToggle]="s.key"
+              [disabled]="!icon[s.key]"
+              >{{ s.label }}</button
+            >
+          }
+        </ruby-segmented>
+        <div class="settings">
+          <span aria-hidden="true">Stroke</span>
+          <ruby-slider
+            [(value)]="stroke"
+            [min]="0.5"
+            [max]="3"
+            [step]="0.25"
+            label="Stroke"
+          />
+          <span aria-hidden="true">Morph</span>
+          <ruby-segmented
+            aria-label="Morph style"
+            [value]="morph()"
+            (valueChange)="$event && morph.set($any($event))"
+          >
+            <button rubyToggle="ease">Ease in and out</button>
+            <button rubyToggle="spring">Ease out</button>
+            <button rubyToggle="stagger">Stagger</button>
+          </ruby-segmented>
+        </div>
+        <h2>{{ icon.name }}</h2>
+        <div class="code">
+          <code>{{ exportOf(icon) }}</code>
+          <button
+            rubyCopyButton
+            [value]="importOf(icon)"
+            aria-label="Copy import"
+          ></button>
+        </div>
+        <dl>
+          @for (s of sources; track s.key) {
+            <div
+              class="ref"
+              [class.none]="!icon[s.key]"
+            >
+              <dt>{{ s.label }}</dt>
+              <dd>
+                @if (icon[s.key]; as d) {
+                  {{ d.ref }} <span class="meta">· {{ paths(d).length }} strokes</span>
+                } @else {
+                  not in this set
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+        <ruby-code-block
+          lang="html"
+          [lineNumbers]="false"
+          [code]="usage()"
+        />
+      } @else {
+        <p class="empty">Pick an icon.</p>
+      }
+    </aside>
+  </div>
+</sc-page>

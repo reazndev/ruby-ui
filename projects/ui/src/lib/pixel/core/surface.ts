@@ -7,9 +7,10 @@
  * at Instant (factor 0) it stands still, so drivers draw one static frame.
  */
 import { onThemeChange } from './palette';
-import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
-import { blockSource, findSource } from './source';
+import { blockSource, findSource, type PixelSource, sourceFailed, sourceReady } from './source';
 import { watchVisible } from './visible';
+import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { nonZeroOr } from '../../foundations/numeric';
 
 export interface PixelPointer {
   /** Device pixels from the canvas's top-left corner. */
@@ -60,8 +61,11 @@ export interface SurfaceOptions {
 }
 
 /** Optional debug sink: set `globalThis.rubyPixelDebug = []` to collect draw costs in ms. */
-interface DebugSink {
-  rubyPixelDebug?: { name: string; ms: number }[];
+function recordDraw(name: string, start: number): void {
+  const sink: unknown = Reflect.get(globalThis, 'rubyPixelDebug');
+  if (Array.isArray(sink)) {
+    sink.push({ name, ms: performance.now() - start });
+  }
 }
 
 export class PixelSurface {
@@ -72,7 +76,7 @@ export class PixelSurface {
   private visible = false;
   private themeVersion = 0;
   private pointer: PixelPointer = { x: 0, y: 0, inside: false };
-  private readonly cleanups: (() => void)[] = [];
+  private readonly cleanups: Array<() => void> = [];
 
   constructor(
     readonly host: HTMLElement,
@@ -90,8 +94,11 @@ export class PixelSurface {
       // No margin to start early: the canvas keeps its last frame, so it scrolls in already drawn.
       watchVisible(host, (visible) => {
         this.visible = visible;
-        if (visible) this.invalidate();
-        else this.pause();
+        if (visible) {
+          this.invalidate();
+        } else {
+          this.pause();
+        }
       }),
       onThemeChange(() => {
         this.themeVersion++;
@@ -99,10 +106,18 @@ export class PixelSurface {
       }),
     );
 
-    if (options.pointer) this.listenPointer(options.pointer);
+    if (options.pointer) {
+      this.listenPointer(options.pointer);
+    }
     if (options.scroll) {
       const onScroll = (event: Event) => {
-        if (options.scroll?.() && (event.target === doc || (event.target instanceof Element && event.target.contains(this.host)))) this.invalidate();
+        if (
+          options.scroll?.() === true &&
+          (event.target === doc ||
+            (event.target instanceof Element && event.target.contains(this.host)))
+        ) {
+          this.invalidate();
+        }
       };
       doc.addEventListener('scroll', onScroll, { passive: true, capture: true });
       this.cleanups.push(() => doc.removeEventListener('scroll', onScroll, { capture: true }));
@@ -112,8 +127,16 @@ export class PixelSurface {
 
   /** Asks for one more frame (it runs when the host is on screen). */
   invalidate(): void {
-    if (this.raf || !this.visible || !this.canvas.width) return;
+    if (this.raf !== 0 || !this.visible || this.canvas.width === 0) {
+      return;
+    }
     this.raf = requestAnimationFrame(this.frame);
+  }
+
+  drawable(src: PixelSource | null, frame: PixelFrame, enabled = true): PixelSource | null {
+    const failed = !!src && sourceFailed(src);
+    this.hide(failed || !enabled);
+    return enabled && src && !failed && sourceReady(src) && frame.width > 0 ? src : null;
   }
 
   /** Hides the canvas, so a source that failed shows the browser's own fallback, such as alt text. */
@@ -124,12 +147,14 @@ export class PixelSurface {
   destroy(): void {
     this.pause();
     this.cleanups.forEach((fn) => fn());
-    if (this.canvas !== this.host) this.canvas.remove();
+    if (this.canvas !== this.host) {
+      this.canvas.remove();
+    }
   }
 
   /** Backing pixels per CSS pixel: the device ratio, capped by `resolution`. */
   get scale(): number {
-    return Math.min(devicePixelRatio || 1, this.options.resolution ?? Infinity);
+    return Math.min(nonZeroOr(devicePixelRatio, 1), this.options.resolution ?? Infinity);
   }
 
   /** Adds the canvas that covers the host (absolutely positioned, so no layout shift). */
@@ -146,7 +171,9 @@ export class PixelSurface {
       pointerEvents: 'none',
       borderRadius: 'inherit',
     });
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    if (getComputedStyle(host).position === 'static') {
+      host.style.setProperty('position', 'relative');
+    }
     host.appendChild(canvas);
     return canvas;
   }
@@ -173,21 +200,28 @@ export class PixelSurface {
     }
   }
 
+  private frameGap(): number {
+    const { maxFps } = this.options;
+    return maxFps !== undefined && maxFps > 0 ? 1000 / maxFps - 2 : 0;
+  }
+
   private readonly frame = (now: number) => {
     this.raf = 0;
     // Skips a frame that comes too soon; the 2 ms slack keeps a 30 fps cap from falling to 20 on a 60 Hz screen.
-    const gap = this.options.maxFps ? 1000 / this.options.maxFps - 2 : 0;
-    if (this.last && now - this.last < gap) {
+    const gap = this.frameGap();
+    if (this.last !== 0 && now - this.last < gap) {
       this.raf = requestAnimationFrame(this.frame);
       return;
     }
     this.fit(); // Catches DPR changes (zoom, moving to another screen).
-    const dt = this.last ? Math.min(now - this.last, 100) : 0;
+    const dt = this.last !== 0 ? Math.min(now - this.last, 100) : 0;
     this.last = now;
     const speed = this.options.speed();
-    if (speed > 0) this.time += dt / 1000 / speed;
+    if (speed > 0) {
+      this.time += dt / 1000 / speed;
+    }
     const dpr = this.scale;
-    const rect = this.options.scroll?.() ? this.host.getBoundingClientRect() : null;
+    const rect = this.options.scroll?.() === true ? this.host.getBoundingClientRect() : null;
     const t0 = performance.now();
     const more = this.draw({
       canvas: this.canvas,
@@ -202,9 +236,12 @@ export class PixelSurface {
       viewTop: (rect?.top ?? 0) * dpr,
       viewHeight: innerHeight * dpr,
     });
-    (globalThis as DebugSink).rubyPixelDebug?.push({ name: this.name, ms: performance.now() - t0 });
-    if (more) this.invalidate();
-    else this.last = 0;
+    recordDraw(this.name, t0);
+    if (more) {
+      this.invalidate();
+    } else {
+      this.last = 0;
+    }
   };
 
   private draw(frame: PixelFrame): boolean {
@@ -212,9 +249,13 @@ export class PixelSurface {
       return this.options.draw(frame);
     } catch (error) {
       // Canvas readback and WebGL texture uploads both reject media without CORS permission.
-      if (!(error instanceof DOMException) || error.name !== 'SecurityError') throw error;
+      if (!(error instanceof DOMException) || error.name !== 'SecurityError') {
+        throw error;
+      }
       const source = findSource(this.host);
-      if (!source) throw error;
+      if (!source) {
+        throw error;
+      }
       blockSource(source);
       this.hide(true);
       return false;
@@ -237,6 +278,8 @@ export class PixelSurface {
       ['pointerleave', handle('leave')],
     ] as const;
     events.forEach(([name, fn]) => this.host.addEventListener(name, fn, { passive: true }));
-    this.cleanups.push(() => events.forEach(([name, fn]) => this.host.removeEventListener(name, fn)));
+    this.cleanups.push(() =>
+      events.forEach(([name, fn]) => this.host.removeEventListener(name, fn)),
+    );
   }
 }

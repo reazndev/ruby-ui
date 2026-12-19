@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  Directive,
+  inject,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
+
 import { RubyInView, RubyStagger } from '../effects/in-view';
 
 /**
@@ -49,10 +58,18 @@ export const RUBY_BLOCK_OPTIONS = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [RUBY_BLOCK_OPTIONS],
-  host: { class: 'ruby-block', '[attr.data-layout]': 'o().layout()', '[attr.data-align]': 'o().align()' },
+  host: {
+    class: 'ruby-block',
+    '[attr.data-layout]': 'o().layout()',
+    '[attr.data-align]': 'o().align()',
+  },
   template: `
     <div class="ruby-block-inner">
-      <header class="ruby-block-head" rubyStagger [rubyStaggerStep]="70">
+      <header
+        class="ruby-block-head"
+        rubyStagger
+        [rubyStaggerStep]="70"
+      >
         @if (o().eyebrow()) {
           <p class="ruby-block-eyebrow">{{ o().eyebrow() }}</p>
         }
@@ -64,7 +81,11 @@ export const RUBY_BLOCK_OPTIONS = {
         }
         <ng-content select="[rubyBlockHead]" />
       </header>
-      <div class="ruby-block-body" rubyInView><ng-content /></div>
+      <div
+        class="ruby-block-body"
+        rubyInView
+        ><ng-content
+      /></div>
     </div>
   `,
   styleUrl: './block.scss',

@@ -1,4 +1,4 @@
-import { DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { afterNextRender, DestroyRef, ElementRef, inject } from '@angular/core';
 
 /**
  * Lays the preview out at `width` px, as on a desktop page, and zooms it down to the width of
@@ -7,13 +7,15 @@ import { DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
  * from a preview's constructor.
  */
 export function fitWidth(width: number, max = 1): void {
-  const host: HTMLElement = inject(ElementRef).nativeElement;
+  const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const destroyRef = inject(DestroyRef);
   host.style.width = `${width}px`;
   host.style.flex = 'none';
   afterNextRender(() => {
     const box = host.parentElement;
-    if (!box) return;
+    if (!box) {
+      return;
+    }
     const observer = new ResizeObserver(() => {
       const cs = getComputedStyle(box);
       const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);

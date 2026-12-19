@@ -236,18 +236,39 @@ export class Example {
 ```
 
 ```html
-<button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="actions">Actions</button>
+<button
+  rubyButton
+  [iconEnd]="chevronDown"
+  [rubyMenuTrigger]="actions"
+  >Actions</button
+>
 
 <ng-template #actions>
   <ruby-menu>
     <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename<ruby-kbd keys="r" /></button>
     <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate<ruby-kbd keys="mod+d" /></button>
-    <button rubyMenuItem [rubySubmenuTrigger]="moveTo"><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight" /></button>
+    <button
+      rubyMenuItem
+      [rubySubmenuTrigger]="moveTo"
+      ><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight"
+    /></button>
     <hr />
-    <button rubyMenuItemCheckbox [(checked)]="starred">Starred</button>
-    <button rubyMenuItemCheckbox [(checked)]="pinned">Pinned</button>
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="starred"
+      >Starred</button
+    >
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="pinned"
+      >Pinned</button
+    >
     <hr />
-    <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+    <button
+      rubyMenuItem
+      danger
+      ><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace"
+    /></button>
   </ruby-menu>
 </ng-template>
 

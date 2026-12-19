@@ -129,7 +129,8 @@ export class Example {
   class="fx-card project"
   rubyShape
   rubyLayer="-1"
-  rubySpotlight>
+  rubySpotlight
+>
   <b>Ruby Labs</b>
   <span class="fx-muted">Design system and motion for a tactile product.</span>
   <span class="link">Open <ruby-icon [icon]="rubyArrowUpRight" /></span>

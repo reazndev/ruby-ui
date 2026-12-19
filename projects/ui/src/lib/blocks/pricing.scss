@@ -3,7 +3,9 @@
 // Public knobs (docs/restyling.md): --ruby-pricing-radius, -padding, -gap, -font-size. Each is
 // only read, with today's value as the fallback, so an unset knob changes nothing.
 
-.ruby-pricing { display: block; }
+.ruby-pricing {
+  display: block;
+}
 
 // The period switch lines up with the heading; the tiers take the full width.
 .ruby-pricing-body {
@@ -35,7 +37,9 @@
 
 // Side by side once each tier has about 180px, so they fit beside an aside heading too.
 @container (min-width: 560px) {
-  .ruby-pricing-tiers { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+  .ruby-pricing-tiers {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
 }
 
 // ── One tier ────────────────────────────────────────────────────────────────
@@ -59,9 +63,16 @@
   border-radius: inherit;
 }
 
-.ruby-price-head { display: grid; gap: 4px; }
-.ruby-price-name { @include type.card-title; }
-.ruby-price-blurb { @include type.card-text; }
+.ruby-price-head {
+  display: grid;
+  gap: 4px;
+}
+.ruby-price-name {
+  @include type.card-title;
+}
+.ruby-price-blurb {
+  @include type.card-text;
+}
 
 .ruby-price-amount {
   display: flex;
@@ -83,7 +94,9 @@
   color: var(--fg-3);
 }
 
-.ruby-price-cta { width: 100%; }
+.ruby-price-cta {
+  width: 100%;
+}
 
 .ruby-price-features {
   display: grid;

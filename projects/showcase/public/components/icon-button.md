@@ -161,7 +161,11 @@ export class Example {
 
 ```html
 @for (i of icons; track i.label) {
-  <button rubyIconButton [icon]="i.icon" [aria-label]="i.label"></button>
+  <button
+    rubyIconButton
+    [icon]="i.icon"
+    [aria-label]="i.label"
+  ></button>
 }
 
 @for (i of icons; track i.label) {
@@ -170,12 +174,14 @@ export class Example {
     variant="secondary"
     round
     [icon]="i.icon"
-    [aria-label]="i.label"></button>
+    [aria-label]="i.label"
+  ></button>
 }
 <button
   rubyIconButton
   variant="primary"
   round
   [icon]="plus"
-  aria-label="New"></button>
+  aria-label="New"
+></button>
 ```

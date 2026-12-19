@@ -121,7 +121,7 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLayer, RubyShape, RubyLayerLevel } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape, type RubyLayerLevel } from '@reazndev/ruby-ui';
 
 interface Tile {
   layer: RubyLayerLevel;
@@ -151,10 +151,17 @@ export class Example {
 
 ```html
 @for (theme of themes; track theme) {
-  <div class="board" [attr.data-theme]="theme">
+  <div
+    class="board"
+    [attr.data-theme]="theme"
+  >
     <div class="tiles">
       @for (t of tiles; track $index) {
-        <div class="tile" rubyShape [rubyLayer]="t.layer">
+        <div
+          class="tile"
+          rubyShape
+          [rubyLayer]="t.layer"
+        >
           <b>
             {{ t.name }}
             @if (t.knob) {
@@ -162,7 +169,8 @@ export class Example {
                 class="knob"
                 rubyShape
                 rubyLayer="1"
-                rubyPaint="control"></i>
+                rubyPaint="control"
+              ></i>
             }
           </b>
           <span>{{ t.label }}</span>
@@ -170,22 +178,39 @@ export class Example {
       }
     </div>
     <div class="nest">
-      <div class="tray" rubyShape rubyLayer="-1">
+      <div
+        class="tray"
+        rubyShape
+        rubyLayer="-1"
+      >
         @for (b of ['Cut', 'Copy', 'Paste']; track b) {
           <span
             class="chip"
             rubyShape
             rubyLayer="1"
-            rubyPaint="control">{{ b }}</span>
+            rubyPaint="control"
+            >{{ b }}</span
+          >
         }
       </div>
-      <div class="card" rubyShape rubyLayer="-1">
-        <div class="field" rubyShape rubyLayer="-1">Search</div>
+      <div
+        class="card"
+        rubyShape
+        rubyLayer="-1"
+      >
+        <div
+          class="field"
+          rubyShape
+          rubyLayer="-1"
+          >Search</div
+        >
         <span
           class="chip primary"
           rubyShape
           rubyLayer="1"
-          rubyPaint="primary">Go</span>
+          rubyPaint="primary"
+          >Go</span
+        >
       </div>
     </div>
   </div>

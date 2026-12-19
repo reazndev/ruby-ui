@@ -119,7 +119,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBlock, RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyBlock, RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {
@@ -188,7 +188,8 @@ export class Example {
   class="wide"
   eyebrow="Work"
   heading="Selected projects"
-  lede="Recent launches, built on the same parts.">
+  lede="Recent launches, built on the same parts."
+>
   <ruby-project-grid [projects]="projects" />
 </ruby-block>
 ```

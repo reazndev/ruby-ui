@@ -59,7 +59,9 @@
   font-size: var(--ruby-lightbox-font-size, 13px);
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
-  > span { color: var(--fg-3); }
+  > span {
+    color: var(--fg-3);
+  }
 }
 
 // The controls arrive after the photo has started to move, and leave first.
@@ -67,8 +69,11 @@
   animation: ruby-lightbox-in var(--t-enter) var(--ease-out) var(--t-hover) backwards;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-.ruby-lightbox[data-exit] :is(.ruby-lightbox-close, .ruby-lightbox-pager) { opacity: 0; }
-@keyframes ruby-lightbox-in {
-  from { opacity: 0; }
+.ruby-lightbox[data-exit] :is(.ruby-lightbox-close, .ruby-lightbox-pager) {
+  opacity: 0;
 }
-
+@keyframes ruby-lightbox-in {
+  from {
+    opacity: 0;
+  }
+}

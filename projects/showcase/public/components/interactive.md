@@ -130,24 +130,32 @@ export class Example {}
   rubyShape
   rubyInteractive
   rubyLayer="1"
-  rubyPaint="control">Save</button>
+  rubyPaint="control"
+  >Save</button
+>
 <button
   class="pill"
   rubyShape
   rubyInteractive
   rubyLayer="1"
-  rubyPaint="primary">Publish</button>
+  rubyPaint="primary"
+  >Publish</button
+>
 <button
   class="pill"
   rubyShape
   rubyInteractive
-  rubyLayer="-1">Field</button>
+  rubyLayer="-1"
+  >Field</button
+>
 <div
   class="card"
   tabindex="0"
   rubyShape
   rubyInteractive
-  rubyLayer="-1">Card</div>
+  rubyLayer="-1"
+  >Card</div
+>
 <button
   class="pill"
   rubyShape
@@ -155,5 +163,7 @@ export class Example {}
   rubyInteractiveDisabled
   rubyLayer="1"
   rubyPaint="control"
-  disabled>Off</button>
+  disabled
+  >Off</button
+>
 ```

@@ -168,5 +168,9 @@ export class Example {
 ```
 
 ```html
-<ruby-tag-input [(value)]="tags" [suggestions]="known" aria-label="Tags" />
+<ruby-tag-input
+  [(value)]="tags"
+  [suggestions]="known"
+  aria-label="Tags"
+/>
 ```

@@ -1,5 +1,7 @@
 import { DestroyRef, Directive, ElementRef, inject, input, output } from '@angular/core';
-import { NO_DRAG, dragVelocity, rubberBand } from '../../foundations/motion/drag';
+
+import { dragVelocity, NO_DRAG, rubberBand } from '../../foundations/motion/drag';
+import { requireElement } from '../../foundations/targets';
 
 /** Below this width the command menu is a full-height sheet that rises from the bottom. */
 export const SHEET = '(max-width: 640px)';
@@ -30,7 +32,7 @@ export class RubySheetDrag {
   /** The sheet was dragged away; it is already on its way out. */
   readonly dismissed = output<void>();
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** Stops following the pointer of a press in progress. */
   private endPress?: () => void;
 
@@ -40,38 +42,69 @@ export class RubySheetDrag {
 
   protected press(down: PointerEvent): void {
     const win = this.host.ownerDocument.defaultView;
-    if (this.endPress || !down.isPrimary || down.button !== 0 || !win?.matchMedia(SHEET).matches) return;
-    if ((down.target as Element).closest(NO_DRAG)) return;
+    if (
+      this.endPress ||
+      !down.isPrimary ||
+      down.button !== 0 ||
+      win?.matchMedia(SHEET).matches !== true
+    ) {
+      return;
+    }
+    if (requireElement(down.target, Element).closest(NO_DRAG)) {
+      return;
+    }
     const { pointerId, clientX: x0, clientY: y0 } = down;
     let dragging = false;
     let offset = 0;
-    let samples: (readonly [number, number])[] = [[down.timeStamp, y0]];
+    let samples: Array<readonly [number, number]> = [[down.timeStamp, y0]];
 
     // Followed on the window: the finger leaves the head as soon as it drags, and a press that
     // slips off before it drags must still end.
     const move = (e: PointerEvent) => {
-      if (e.pointerId !== pointerId) return;
+      if (e.pointerId !== pointerId) {
+        return;
+      }
       const dy = e.clientY - y0;
       if (!dragging) {
-        if (Math.hypot(e.clientX - x0, dy) < DRAG_SLOP) return;
+        if (Math.hypot(e.clientX - x0, dy) < DRAG_SLOP) {
+          return;
+        }
         // A mostly sideways drag is not a sheet drag.
-        if (Math.abs(e.clientX - x0) > Math.abs(dy)) return end();
+        if (Math.abs(e.clientX - x0) > Math.abs(dy)) {
+          end();
+          return;
+        }
         dragging = true;
         // Captured only once it drags: capturing on press would retarget a tap's click to the head.
-        if (this.host.isConnected) this.host.setPointerCapture(pointerId);
+        if (this.host.isConnected) {
+          this.host.setPointerCapture(pointerId);
+        }
         this.sheet().style.transition = 'none';
       }
       // Above its resting place the sheet resists, never past STRETCH.
       offset = dy >= 0 ? dy : rubberBand(dy, STRETCH);
-      samples = [...samples.filter(([t]) => e.timeStamp - t < SAMPLE_WINDOW), [e.timeStamp, e.clientY]];
+      samples = [
+        ...samples.filter(([t]) => e.timeStamp - t < SAMPLE_WINDOW),
+        [e.timeStamp, e.clientY],
+      ];
       this.sheet().style.transform = `translateY(${offset}px)`;
     };
     const up = (e: PointerEvent) => {
-      if (e.pointerId !== pointerId) return;
+      if (e.pointerId !== pointerId) {
+        return;
+      }
       end();
-      if (!dragging) return;
-      if (e.type === 'pointerup' && (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)) this.dismiss();
-      else this.settle();
+      if (!dragging) {
+        return;
+      }
+      if (
+        e.type === 'pointerup' &&
+        (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)
+      ) {
+        this.dismiss();
+      } else {
+        this.settle();
+      }
     };
     const end = () => {
       win.removeEventListener('pointermove', move);
@@ -92,7 +125,10 @@ export class RubySheetDrag {
 
   /** Slides out from where it was let go. The dialog waits for this transition before it closes. */
   private dismiss(): void {
-    Object.assign(this.sheet().style, { transition: 'transform var(--t-move) var(--ease-out)', transform: 'translateY(100%)' });
+    Object.assign(this.sheet().style, {
+      transition: 'transform var(--t-move) var(--ease-out)',
+      transform: 'translateY(100%)',
+    });
     this.dismissed.emit();
   }
 }

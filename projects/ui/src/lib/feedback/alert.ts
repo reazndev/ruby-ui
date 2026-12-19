@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
 import { RubyNotice, RubyNoticeBody } from './notice';
 
 /**
@@ -18,9 +19,15 @@ export type RubyAlertVariant = 'block' | 'compact';
   imports: [RubyNoticeBody],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-notice-body [icon]="shownIcon()" [variant]="variant()" [heading]="heading()">
+    <ruby-notice-body
+      [icon]="shownIcon()"
+      [variant]="variant()"
+      [heading]="heading()"
+    >
       <ng-content />
-      <ng-container ngProjectAs="[rubyNoticeAction]"><ng-content select="[rubyAlertAction]" /></ng-container>
+      <ng-container ngProjectAs="[rubyNoticeAction]"
+        ><ng-content select="[rubyAlertAction]"
+      /></ng-container>
     </ruby-notice-body>
   `,
   styleUrl: './alert.scss',

@@ -105,7 +105,7 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAvatarGroup, RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { RubyAvatarGroup, type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -159,6 +159,10 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <div class="groups">
-  <ruby-avatar-group [people]="crew.slice(0, 5)" [total]="13" [size]="40" />
+  <ruby-avatar-group
+    [people]="crew.slice(0, 5)"
+    [total]="13"
+    [size]="40"
+  />
 </div>
 ```

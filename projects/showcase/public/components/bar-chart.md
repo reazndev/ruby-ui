@@ -119,7 +119,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyBarChart, RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyBarChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -139,6 +139,10 @@ export class Example {
 ```html
 <ruby-card class="card">
   <span class="title">Sessions</span>
-  <ruby-bar-chart [labels]="weekdays" [series]="sessions" aria-label="Sessions per weekday" />
+  <ruby-bar-chart
+    [labels]="weekdays"
+    [series]="sessions"
+    aria-label="Sessions per weekday"
+  />
 </ruby-card>
 ```

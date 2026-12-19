@@ -1,25 +1,26 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  Directive,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   contentChild,
+  Directive,
+  ElementRef,
   inject,
   input,
   numberAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 import { setupInteractions } from 'ng-primitives/interactions';
+
+import { cornerNotchShape, type RubyCorner } from './kinds';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RubyCorner, cornerNotchShape } from './kinds';
 
 /** Marks the corner action of a card: the card's corner is cut around it with an even gap. */
 @Directive({ selector: '[rubyCardAction]', host: { class: 'ruby-card-action' } })
 export class RubyCardAction {
-  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 }
 
 const NOTCH = {
@@ -62,7 +63,8 @@ function toCardLayer(value: unknown): -1 | 0 {
       class="ruby-card-surface"
       [rubyShape]="kind()"
       [rubyShapeTarget]="target()"
-      [rubyLayer]="layer()">
+      [rubyLayer]="layer()"
+    >
       <ng-content select="[rubyCardHeader]" />
       <ng-content />
       <ng-content select="[rubyCardFooter]" />
@@ -89,7 +91,12 @@ export class RubyCard {
   protected readonly kind = computed(() => NOTCH[this.notch()]);
 
   constructor() {
-    setupInteractions({ hover: true, press: true, focusVisible: true, disabled: computed(() => !this.interactive()) });
+    setupInteractions({
+      hover: true,
+      press: true,
+      focusVisible: true,
+      disabled: computed(() => !this.interactive()),
+    });
   }
 }
 

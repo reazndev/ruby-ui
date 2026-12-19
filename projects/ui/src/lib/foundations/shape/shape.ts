@@ -1,33 +1,42 @@
 import {
+  afterNextRender,
+  afterRenderEffect,
   DestroyRef,
   Directive,
   ElementRef,
-  InjectionToken,
-  Provider,
-  afterNextRender,
-  afterRenderEffect,
   inject,
+  InjectionToken,
   input,
   isDevMode,
+  type Provider,
 } from '@angular/core';
+
+import { isNonZero, nonZeroOr } from '../numeric';
+import { type RubyDrawable, RubyShapeAnimator } from './animator';
+import { layoutSize } from './box';
+import { offsetGeometry, type ShapeGeometry, shapePath } from './geometry';
+import { rectShape, type ShapeBox, type ShapeContext, type ShapeKind } from './kinds';
+import { drawingKey, lru } from './memo';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { RubySpring } from '../motion/spring';
-import { RubyDrawable, RubyShapeAnimator } from './animator';
-import { layoutSize } from './box';
-import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
-import { ShapeBox, ShapeContext, ShapeKind, rectShape } from './kinds';
-import { drawingKey, lru } from './memo';
 
 /** Named kinds, for templates that pick a kind by string. Add them with `provideShapeKinds()`. */
-export const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>('RUBY_SHAPE_KINDS', {
-  factory: () => ({ rect: rectShape }),
-});
+export const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>(
+  'RUBY_SHAPE_KINDS',
+  {
+    factory: () => ({ rect: rectShape }),
+  },
+);
 
 /** Registers named kinds next to the built-in `rect`, e.g. `provideShapeKinds({ notch: notchShape })`. */
 export function provideShapeKinds(kinds: Record<string, ShapeKind>): Provider {
   return {
     provide: RUBY_SHAPE_KINDS,
-    useFactory: () => ({ ...inject(RUBY_SHAPE_KINDS, { skipSelf: true, optional: true }), rect: rectShape, ...kinds }),
+    useFactory: () => ({
+      ...inject(RUBY_SHAPE_KINDS, { skipSelf: true, optional: true }),
+      rect: rectShape,
+      ...kinds,
+    }),
   };
 }
 
@@ -42,7 +51,12 @@ export interface RubyShapeAnimateOptions {
 type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
 
 const SVG = 'http://www.w3.org/2000/svg';
-const RADII = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'] as const;
+const RADII = [
+  'borderTopLeftRadius',
+  'borderTopRightRadius',
+  'borderBottomRightRadius',
+  'borderBottomLeftRadius',
+] as const;
 /** The inner shadow's blur and drop, and the room its path keeps around the outlines for them. */
 const INSET_ID = 'ruby-shape-inset';
 const INSET_BLUR = 2.2;
@@ -52,11 +66,29 @@ let uid = 0;
 /** Lengths measured by `RubyShape.length()`, by their CSS text (vars already substituted). */
 const probed = new Map<string, number>();
 
-function svg<T extends SVGElement = SVGElement>(tag: string, attrs: Record<string, string> = {}, children: Element[] = []): T {
-  const el = document.createElementNS(SVG, tag) as T;
+function svg<K extends keyof SVGElementTagNameMap>(
+  tag: K,
+  attrs: Record<string, string> = {},
+  children: Element[] = [],
+): SVGElementTagNameMap[K] {
+  const el = document.createElementNS(SVG, tag);
   Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
   el.append(...children);
   return el;
+}
+
+function svgPart<K extends 'svg' | 'path'>(node: Node | null, tag: K): SVGElementTagNameMap[K] {
+  if (!isSvgPart(node, tag)) {
+    throw new TypeError(`Expected SVG ${tag}`);
+  }
+  return node;
+}
+
+function isSvgPart<K extends 'svg' | 'path'>(
+  node: Node | null,
+  tag: K,
+): node is SVGElementTagNameMap[K] {
+  return node instanceof Element && node.namespaceURI === SVG && node.localName === tag;
 }
 
 interface Surface {
@@ -74,20 +106,53 @@ interface Surface {
 function shareSurfaceDefs(host: HTMLElement): void {
   const root = host.getRootNode();
   const scope = root instanceof ShadowRoot ? root : host.ownerDocument;
-  if (scope.getElementById(INSET_ID)) return;
-  const defs = svg('svg', { class: 'ruby-shape-defs', 'aria-hidden': 'true', focusable: 'false', width: '0', height: '0' }, [
-    svg('filter', { id: INSET_ID, x: '0', y: '0', width: '1', height: '1', 'color-interpolation-filters': 'sRGB' }, [
-      svg('feGaussianBlur', { stdDeviation: `${INSET_BLUR}` }),
-      svg('feOffset', { dy: `${INSET_DROP}` }),
-    ]),
-    // Object bounding box units keep the reflection proportional to the face at any width.
-    svg('radialGradient', { id: 'ruby-shape-shine', cx: '0', cy: '0', r: '.58', gradientTransform: 'translate(.5 0) scale(1.12 .9)' }, [
-      svg('stop', { offset: '0', 'stop-opacity': '1' }),
-      svg('stop', { offset: '.45', 'stop-opacity': '.72' }),
-      svg('stop', { offset: '.8', 'stop-opacity': '.16' }),
-      svg('stop', { offset: '1', 'stop-opacity': '0' }),
-    ]),
-  ]);
+  if (scope.getElementById(INSET_ID)) {
+    return;
+  }
+  const defs = svg(
+    'svg',
+    {
+      class: 'ruby-shape-defs',
+      'aria-hidden': 'true',
+      focusable: 'false',
+      width: '0',
+      height: '0',
+    },
+    [
+      svg(
+        'filter',
+        {
+          id: INSET_ID,
+          x: '0',
+          y: '0',
+          width: '1',
+          height: '1',
+          'color-interpolation-filters': 'sRGB',
+        },
+        [
+          svg('feGaussianBlur', { stdDeviation: `${INSET_BLUR}` }),
+          svg('feOffset', { dy: `${INSET_DROP}` }),
+        ],
+      ),
+      // Object bounding box units keep the reflection proportional to the face at any width.
+      svg(
+        'radialGradient',
+        {
+          id: 'ruby-shape-shine',
+          cx: '0',
+          cy: '0',
+          r: '.58',
+          gradientTransform: 'translate(.5 0) scale(1.12 .9)',
+        },
+        [
+          svg('stop', { offset: '0', 'stop-opacity': '1' }),
+          svg('stop', { offset: '.45', 'stop-opacity': '.72' }),
+          svg('stop', { offset: '.8', 'stop-opacity': '.16' }),
+          svg('stop', { offset: '1', 'stop-opacity': '0' }),
+        ],
+      ),
+    ],
+  );
   (root instanceof ShadowRoot ? root : host.ownerDocument.body).append(defs);
 }
 
@@ -95,7 +160,9 @@ function shareSurfaceDefs(host: HTMLElement): void {
 function insetPath(outlines: readonly ShapeGeometry[], ds: readonly string[]): string {
   const xs = outlines.flatMap((g) => g.points.map((p) => p[0]));
   const ys = outlines.flatMap((g) => g.points.map((p) => p[1]));
-  if (!xs.length) return '';
+  if (xs.length === 0) {
+    return '';
+  }
   const x0 = Math.min(...xs) - INSET_ROOM;
   const y0 = Math.min(...ys) - INSET_ROOM;
   return `M${x0} ${y0}H${Math.max(...xs) + INSET_ROOM}V${Math.max(...ys) + INSET_ROOM}H${x0}Z${ds.join('')}`;
@@ -108,7 +175,8 @@ function insetPath(outlines: readonly ShapeGeometry[], ds: readonly string[]): s
  * one node less per shape.
  */
 function surfaceTemplate(progress: boolean): SVGSVGElement {
-  const path = (cls: string, attrs: Record<string, string> = {}) => svg<SVGPathElement>('path', { class: `s-path ${cls}`, ...attrs });
+  const path = (cls: string, attrs: Record<string, string> = {}) =>
+    svg('path', { class: `s-path ${cls}`, ...attrs });
   const paints = [
     svg('linearGradient', { x1: '0', y1: '0', x2: '0', y2: '1' }, [
       svg('stop', { class: 's-top', offset: '0' }),
@@ -132,14 +200,18 @@ function surfaceTemplate(progress: boolean): SVGSVGElement {
   ]);
   if (progress) {
     // Progress changes the face color without covering its light, shadow or edge.
-    paints.push(svg('linearGradient', {}, [
-      svg('stop', { offset: '0', 'stop-color': 'var(--s-progress)', 'stop-opacity': '.6' }),
-      svg('stop', { offset: '1', 'stop-color': 'var(--s-progress)' }),
-    ]));
+    paints.push(
+      svg('linearGradient', {}, [
+        svg('stop', { offset: '0', 'stop-color': 'var(--s-progress)', 'stop-opacity': '.6' }),
+        svg('stop', { offset: '1', 'stop-color': 'var(--s-progress)' }),
+      ]),
+    );
     lighting.prepend(svg('rect', { class: 's-progress', width: '100%', height: '100%' }));
   }
-  return svg<SVGSVGElement>('svg', { class: 'ruby-shape', 'aria-hidden': 'true', focusable: 'false' }, [
-    ...paints, path('s-fill'), lighting,
+  return svg('svg', { class: 'ruby-shape', 'aria-hidden': 'true', focusable: 'false' }, [
+    ...paints,
+    path('s-fill'),
+    lighting,
   ]);
 }
 
@@ -148,8 +220,10 @@ const templates: { plain?: SVGSVGElement; progress?: SVGSVGElement; ring?: SVGSV
 
 /** A surface of its own: a clone of the template, its paint servers given ids no other shape uses. */
 function buildSurface(progress: boolean): Surface {
-  const template = progress ? (templates.progress ??= surfaceTemplate(true)) : (templates.plain ??= surfaceTemplate(false));
-  const root = template.cloneNode(true) as SVGSVGElement;
+  const template = progress
+    ? (templates.progress ??= surfaceTemplate(true))
+    : (templates.plain ??= surfaceTemplate(false));
+  const root = svgPart(template.cloneNode(true), 'svg');
   const id = `ruby-sh${++uid}`;
   const [fillPaint, edgePaint, clipPath, progressPaint] = root.children;
   const lighting = root.lastElementChild!;
@@ -167,19 +241,21 @@ function buildSurface(progress: boolean): Surface {
   }
   return {
     root,
-    fills: [fill as SVGPathElement],
-    edges: [edge as SVGPathElement],
-    shared: [clipPath.firstElementChild as SVGPathElement, ring as SVGPathElement],
-    inset: inset as SVGPathElement,
+    fills: [svgPart(fill, 'path')],
+    edges: [svgPart(edge, 'path')],
+    shared: [svgPart(clipPath.firstElementChild, 'path'), svgPart(ring, 'path')],
+    inset: svgPart(inset, 'path'),
   };
 }
 
 /** The focus outline, its own SVG so it takes neither the surface's drop shadow nor its clip. */
 function buildRing(): SVGSVGElement {
-  templates.ring ??= svg<SVGSVGElement>('svg', { class: 'ruby-shape-ring', 'aria-hidden': 'true', focusable: 'false' }, [
-    svg('path', { class: 's-path' }),
-  ]);
-  return templates.ring.cloneNode(true) as SVGSVGElement;
+  templates.ring ??= svg(
+    'svg',
+    { class: 'ruby-shape-ring', 'aria-hidden': 'true', focusable: 'false' },
+    [svg('path', { class: 's-path' })],
+  );
+  return svgPart(templates.ring.cloneNode(true), 'svg');
 }
 
 /** What one set of outlines draws: a path per outline, the focus ring and the inner shadow. */
@@ -196,7 +272,7 @@ const drawings = lru<Drawing>(256);
 function syncPaths(paths: SVGPathElement[], ds: readonly string[]): void {
   const count = Math.max(1, ds.length);
   while (paths.length < count) {
-    const copy = paths[0].cloneNode() as SVGPathElement;
+    const copy = svgPart(paths[0].cloneNode(), 'path');
     paths[paths.length - 1].after(copy);
     paths.push(copy);
   }
@@ -205,7 +281,7 @@ function syncPaths(paths: SVGPathElement[], ds: readonly string[]): void {
 }
 
 const px = (value: string, size: number) =>
-  value.endsWith('%') ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
+  value.endsWith('%') ? (parseFloat(value) / 100) * size : nonZeroOr(parseFloat(value), 0);
 
 /** A numeric custom property, or the fallback when it is unset; 0 is a value, not unset. */
 const cssNumber = (cs: CSSStyleDeclaration, name: string, fallback: number) => {
@@ -242,7 +318,7 @@ export class RubyShape implements RubyDrawable {
   /** The elements a group or bridge kind joins, in order. */
   readonly targets = input<readonly ElementInput[]>([], { alias: 'rubyShapeTargets' });
 
-  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly kinds = inject(RUBY_SHAPE_KINDS);
   private readonly animator = inject(RubyShapeAnimator);
   private readonly motion = inject(RubyMotion);
@@ -264,7 +340,7 @@ export class RubyShape implements RubyDrawable {
   /** The value each length had at the last draw, so an animation can start from it. */
   private readonly resolved = new Map<string, number>();
   private readonly springs = new Map<string, RubySpring>();
-  private settle: (() => void)[] = [];
+  private readonly settle: Array<() => void> = [];
   private animating = false;
   private stopVars: (() => void) | null = null;
 
@@ -283,7 +359,9 @@ export class RubyShape implements RubyDrawable {
       this.target();
       this.targets();
       this.observeTargets();
-      if (!this.pending) this.redraw();
+      if (!this.pending) {
+        this.redraw();
+      }
     });
     inject(DestroyRef).onDestroy(() => {
       this.stopVars?.();
@@ -308,19 +386,32 @@ export class RubyShape implements RubyDrawable {
   measure(): (() => void) | null {
     const surface = this.surface;
     const ring = this.ring;
-    if (!surface || !ring) return null;
+    if (!surface || !ring) {
+      return null;
+    }
     this.pending = false;
     const cs = getComputedStyle(this.host);
     const [W, H] = layoutSize(this.host, cs);
-    if (!W || !H) return null;
+    if (!isNonZero(W) || !isNonZero(H)) {
+      return null;
+    }
     const smooth = Math.min(1, Math.max(0, cssNumber(cs, '--smooth', 0)));
     const result = this.resolveKind()(this.context(W, H, cs, smooth));
-    const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
+    let outlines: readonly ShapeGeometry[] = [];
+    if (result) {
+      outlines = 'points' in result ? [result] : result;
+    }
     const ringOffset = cssNumber(cs, '--focus-offset', 1) + cssNumber(cs, '--focus-width', 2) / 2;
     // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
     const key = drawingKey(outlines, smooth, ringOffset);
-    if (key === this.drawn) return null;
-    const { ds, ring: ringD, inset: insetD } = drawings(key, () => {
+    if (key === this.drawn) {
+      return null;
+    }
+    const {
+      ds,
+      ring: ringD,
+      inset: insetD,
+    } = drawings(key, () => {
       const each = outlines.map((g) => shapePath(g, smooth));
       return {
         ds: each,
@@ -353,8 +444,11 @@ export class RubyShape implements RubyDrawable {
   setVars(vars: Readonly<Record<string, number | null>>): void {
     Object.entries(vars).forEach(([name, value]) => {
       this.springs.delete(name);
-      if (value === null) this.vars.delete(name);
-      else this.vars.set(name, value);
+      if (value === null) {
+        this.vars.delete(name);
+      } else {
+        this.vars.set(name, value);
+      }
     });
     this.animator.queue(this);
   }
@@ -366,7 +460,10 @@ export class RubyShape implements RubyDrawable {
    *
    *   shape.animateTo({ '--neck': 0 });          // the bridge pinches off
    */
-  animateTo(vars: Readonly<Record<string, number>>, options: RubyShapeAnimateOptions = {}): Promise<void> {
+  animateTo(
+    vars: Readonly<Record<string, number>>,
+    options: RubyShapeAnimateOptions = {},
+  ): Promise<void> {
     const now = performance.now();
     const duration = this.motion.ms(options.duration ?? RUBY_DURATION.morph);
     Object.entries(vars).forEach(([name, value]) => {
@@ -376,15 +473,21 @@ export class RubyShape implements RubyDrawable {
       this.springs.set(name, spring);
     });
     const done = new Promise<void>((resolve) => this.settle.push(resolve));
-    if (this.animating) return done;
+    if (this.animating) {
+      return done;
+    }
     this.animating = true;
     this.stopVars = this.animator.drive(
       (t) => {
         this.springs.forEach((spring, name) => {
           this.vars.set(name, spring.at(t));
-          if (spring.settled(t)) this.springs.delete(name);
+          if (spring.settled(t)) {
+            this.springs.delete(name);
+          }
         });
-        if (this.springs.size) return true;
+        if (this.springs.size > 0) {
+          return true;
+        }
         this.animating = false;
         this.settle.splice(0).forEach((resolve) => resolve());
         return false;
@@ -399,15 +502,21 @@ export class RubyShape implements RubyDrawable {
   }
 
   private observeTargets(): void {
-    if (!this.surface) return;
+    if (!this.surface) {
+      return;
+    }
     const now = new Set(this.targetEls());
     this.observed.forEach((el) => {
-      if (now.has(el)) return;
+      if (now.has(el)) {
+        return;
+      }
       this.animator.unobserve(el, this);
       this.observed.delete(el);
     });
     now.forEach((el) => {
-      if (this.observed.has(el)) return;
+      if (this.observed.has(el)) {
+        return;
+      }
       this.animator.observe(el, this);
       this.observed.add(el);
     });
@@ -415,10 +524,19 @@ export class RubyShape implements RubyDrawable {
 
   private resolveKind(): ShapeKind {
     const kind = this.kind();
-    if (typeof kind === 'function') return kind;
-    if (!kind) return rectShape;
-    const named = this.kinds[kind];
-    if (!named && isDevMode()) console.warn(`rubyShape: unknown kind "${kind}", drawing rect. Register it with provideShapeKinds().`);
+    if (typeof kind === 'function') {
+      return kind;
+    }
+    if (kind === null || kind === undefined || kind === '') {
+      return rectShape;
+    }
+    const named = Object.hasOwn(this.kinds, kind) ? this.kinds[kind] : undefined;
+    if (!named && isDevMode()) {
+      // oxlint-disable-next-line no-console -- Warn library consumers about invalid configuration only in Angular development mode.
+      console.warn(
+        `rubyShape: unknown kind "${kind}", drawing rect. Register it with provideShapeKinds().`,
+      );
+    }
     return named ?? rectShape;
   }
 
@@ -447,13 +565,19 @@ export class RubyShape implements RubyDrawable {
    */
   private measurer(W: number): (el: HTMLElement | null) => ShapeBox | null {
     const box = this.host.getBoundingClientRect();
-    const k = box.width / W || 1;
+    const k = nonZeroOr(box.width / W, 1);
     return (el) => {
-      if (!el || !el.isConnected) return null;
+      if (!el || !el.isConnected) {
+        return null;
+      }
       const t = el.getBoundingClientRect();
       const width = t.width / k;
       const height = t.height / k;
-      const radius = Math.min(px(getComputedStyle(el).borderTopLeftRadius.split(' ')[0], Math.min(width, height)), width / 2, height / 2);
+      const radius = Math.min(
+        px(getComputedStyle(el).borderTopLeftRadius.split(' ')[0], Math.min(width, height)),
+        width / 2,
+        height / 2,
+      );
       return { x: (t.left - box.left) / k, y: (t.top - box.top) / k, width, height, radius };
     };
   }
@@ -465,19 +589,27 @@ export class RubyShape implements RubyDrawable {
    */
   private length(cs: CSSStyleDeclaration, name: string, fallback: number): number {
     const raw = cs.getPropertyValue(name).trim();
-    if (!raw) return fallback;
-    if (/^-?[\d.]+px$/.test(raw)) return parseFloat(raw);
+    if (raw === '') {
+      return fallback;
+    }
+    if (/^-?[\d.]+px$/.test(raw)) {
+      return parseFloat(raw);
+    }
     const known = probed.get(raw);
-    if (known !== undefined) return known;
+    if (known !== undefined) {
+      return known;
+    }
     const probe = document.createElement('i');
     probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;width:var(${name}, ${fallback}px)`;
     this.host.append(probe);
     // The used width, not offsetWidth, which rounds a 3.84px shoulder to 4.
-    const value = parseFloat(getComputedStyle(probe).width) || 0;
+    const value = nonZeroOr(parseFloat(getComputedStyle(probe).width), 0);
     probe.remove();
     // Only texts in px mean the same on every element; em, % and viewport units are measured each time.
     if (!/\d(?!px)[a-z%]/i.test(raw)) {
-      if (probed.size >= 256) probed.clear();
+      if (probed.size >= 256) {
+        probed.clear();
+      }
       probed.set(raw, value);
     }
     return value;

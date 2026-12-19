@@ -157,11 +157,15 @@ export class Example {}
 
 ```html
 <div class="stack">
-  <ruby-slider [value]="60" label="Volume" />
+  <ruby-slider
+    [value]="60"
+    label="Volume"
+  />
   <ruby-slider
     [value]="4"
     min="0"
     max="10"
-    label="Level" />
+    label="Level"
+  />
 </div>
 ```

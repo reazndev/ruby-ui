@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
-import { rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui/icons';
-import { SC_KIT } from '../../kit/kit';
+import { RubyTree, type RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyCode, rubyFileText, rubyImage } from '@reazndev/ruby-ui/icons';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const FILES: RubyTreeNode[] = [
   {
@@ -22,13 +22,31 @@ const FILES: RubyTreeNode[] = [
               { label: 'code.scss', icon: rubyCode, meta: '5 KB' },
             ],
           },
-          { label: 'styles', children: [{ label: 'tokens.scss', icon: rubyCode }, { label: 'theme.scss', icon: rubyCode }] },
+          {
+            label: 'styles',
+            children: [
+              { label: 'tokens.scss', icon: rubyCode },
+              { label: 'theme.scss', icon: rubyCode },
+            ],
+          },
         ],
       },
-      { label: 'showcase', children: [{ label: 'main.ts', icon: rubyCode }, { label: 'logo.png', icon: rubyImage }] },
+      {
+        label: 'showcase',
+        children: [
+          { label: 'main.ts', icon: rubyCode },
+          { label: 'logo.png', icon: rubyImage },
+        ],
+      },
     ],
   },
-  { label: 'docs', children: [{ label: 'design.md', icon: rubyFileText }, { label: 'motion.md', icon: rubyFileText }] },
+  {
+    label: 'docs',
+    children: [
+      { label: 'design.md', icon: rubyFileText },
+      { label: 'motion.md', icon: rubyFileText },
+    ],
+  },
   { label: 'README.md', icon: rubyFileText, meta: '1 KB' },
 ];
 
@@ -37,13 +55,17 @@ const FILES: RubyTreeNode[] = [
   imports: [SC_KIT, RubyTree],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Tree" lede="Folders open with arrows or a click.">
+    <sc-page
+      title="Tree"
+      lede="Folders open with arrows or a click."
+    >
       <sc-section title="Indent guides">
         <ruby-tree
           class="demo"
           [nodes]="files"
           [(selected)]="a"
-          aria-label="Files" />
+          aria-label="Files"
+        />
       </sc-section>
       <sc-section title="Nothing selected, folders closed">
         <ng-container *rubyLazy>
@@ -51,16 +73,29 @@ const FILES: RubyTreeNode[] = [
             class="demo"
             [nodes]="closed"
             [(selected)]="b"
-            aria-label="Closed files" />
+            aria-label="Closed files"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
   `,
-  styles: `.demo { width: 100%; max-width: 340px; align-self: flex-start; }`,
+  styles: `
+    .demo {
+      width: 100%;
+      max-width: 340px;
+      align-self: flex-start;
+    }
+  `,
 })
 export class DataTreePage {
   protected readonly files = FILES;
-  protected readonly closed = FILES.map(({ open, ...node }) => node);
-  protected readonly a = signal<RubyTreeNode | null>(FILES[0].children![0].children![1].children![0]);
+  protected readonly closed = FILES.map((file) => {
+    const node = { ...file };
+    delete node.open;
+    return node;
+  });
+  protected readonly a = signal<RubyTreeNode | null>(
+    FILES[0].children![0].children![1].children![0],
+  );
   protected readonly b = signal<RubyTreeNode | null>(null);
 }

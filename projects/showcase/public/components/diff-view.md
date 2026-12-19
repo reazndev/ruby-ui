@@ -141,5 +141,9 @@ export class Example {
 ```
 
 ```html
-<ruby-diff class="demo" filename="clamp.ts" [diff]="patch" />
+<ruby-diff
+  class="demo"
+  filename="clamp.ts"
+  [diff]="patch"
+/>
 ```

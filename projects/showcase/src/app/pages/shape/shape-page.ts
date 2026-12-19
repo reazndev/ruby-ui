@@ -1,6 +1,13 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RubyInteractive, RubyLayer, RubyShape, badgeNotchShape, notchShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
+import {
+  badgeNotchShape,
+  notchShape,
+  RubyInteractive,
+  RubyLayer,
+  RubyShape,
+} from '@reazndev/ruby-ui';
+import { SC_KIT } from '@showcase/kit/kit';
+
 import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
 
 /** A card notched around its corner button. */
@@ -13,7 +20,8 @@ import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
       class="card"
       [rubyShape]="notch"
       [rubyShapeTarget]="btn"
-      rubyLayer="-1">
+      rubyLayer="-1"
+    >
       <span class="label">Credits</span>
       <b>{{ width() > 220 ? '12,480' : '96' }}</b>
     </div>
@@ -24,13 +32,31 @@ import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
       rubyInteractive
       rubyLayer="1"
       rubyPaint="control"
-      aria-label="Add">+</button>
+      aria-label="Add"
+      >+</button
+    >
   `,
   styles: `
-    :host { position: relative; display: block; }
-    .card { display: grid; gap: 2px; padding: 16px 18px 18px; border-radius: var(--r-card); }
-    .label { font-size: 13px; color: var(--fg-2); }
-    b { font-size: 32px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    :host {
+      position: relative;
+      display: block;
+    }
+    .card {
+      display: grid;
+      gap: 2px;
+      padding: 16px 18px 18px;
+      border-radius: var(--r-card);
+    }
+    .label {
+      font-size: 13px;
+      color: var(--fg-2);
+    }
+    b {
+      font-size: 32px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
     .corner {
       position: absolute;
       top: 0;
@@ -57,20 +83,35 @@ export class NotchDemo {
   imports: [SC_KIT, RubyShape, RubyLayer, NotchDemo, GroupDemo, BridgeDemo, EdgeNotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Shape" lede="One path engine draws every surface: G2 corners and inverted corners.">
+    <sc-page
+      title="Shape"
+      lede="One path engine draws every surface: G2 corners and inverted corners."
+    >
       <sc-section title="Rect">
         <span
           class="pill"
           rubyShape
           rubyLayer="1"
-          rubyPaint="control">Pill</span>
+          rubyPaint="control"
+          >Pill</span
+        >
         <span
           class="pill sm"
           rubyShape
           rubyLayer="1"
-          rubyPaint="control">Small</span>
-        <div class="rect" rubyShape rubyLayer="-1"></div>
-        <div class="rect wide" rubyShape rubyLayer="-1"></div>
+          rubyPaint="control"
+          >Small</span
+        >
+        <div
+          class="rect"
+          rubyShape
+          rubyLayer="-1"
+        ></div>
+        <div
+          class="rect wide"
+          rubyShape
+          rubyLayer="-1"
+        ></div>
       </sc-section>
 
       <sc-section title="Notch">
@@ -88,13 +129,16 @@ export class NotchDemo {
               [style.--s.px]="size"
               [rubyShape]="badge"
               [rubyShapeTarget]="ic"
-              rubyLayer="1">
+              rubyLayer="1"
+            >
               <span
                 #ic
                 class="badge"
                 rubyShape
                 rubyLayer="1"
-                rubyPaint="primary">!</span>
+                rubyPaint="primary"
+                >!</span
+              >
               <b>Low credits</b>
               <span class="body">96 left this month</span>
             </div>
@@ -129,7 +173,8 @@ export class NotchDemo {
                 rubyShape
                 rubyLayer="1"
                 rubyPaint="control"
-                [style.--smooth]="s"></div>
+                [style.--smooth]="s"
+              ></div>
               <figcaption>{{ s }}</figcaption>
             </figure>
           }
@@ -138,10 +183,30 @@ export class NotchDemo {
     </sc-page>
   `,
   styles: `
-    .pill { display: inline-flex; align-items: center; height: 34px; padding: 0 18px; border-radius: var(--r); font-size: 14px; font-weight: 500; }
-    .pill.sm { height: 26px; padding: 0 12px; font-size: 12px; }
-    .rect { width: 140px; height: 90px; border-radius: var(--r-card); }
-    .rect.wide { width: 200px; height: 56px; border-radius: 16px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: var(--r);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .pill.sm {
+      height: 26px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+    .rect {
+      width: 140px;
+      height: 90px;
+      border-radius: var(--r-card);
+    }
+    .rect.wide {
+      width: 200px;
+      height: 56px;
+      border-radius: 16px;
+    }
 
     .toast {
       --notch-gap: 5px;
@@ -153,8 +218,13 @@ export class NotchDemo {
       border-radius: 18px;
       font-size: 13px;
     }
-    .toast b { font-size: 14px; font-weight: 600; }
-    .toast .body { color: var(--fg-2); }
+    .toast b {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toast .body {
+      color: var(--fg-2);
+    }
     .badge {
       position: absolute;
       top: 0;
@@ -167,9 +237,22 @@ export class NotchDemo {
       font-weight: 700;
     }
 
-    figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
-    figcaption { font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
-    .sq { width: 120px; height: 120px; border-radius: 40px; }
+    figure {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    figcaption {
+      font-size: 12px;
+      color: var(--fg-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .sq {
+      width: 120px;
+      height: 120px;
+      border-radius: 40px;
+    }
   `,
 })
 export class ShapePage {

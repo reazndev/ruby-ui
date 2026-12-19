@@ -161,7 +161,11 @@ export class Example {}
 <ruby-form-field class="col">
   <label rubyLabel>Password</label>
   <ruby-field rubyPassword>
-    <input rubyPasswordInput type="password" autocomplete="current-password" />
+    <input
+      rubyPasswordInput
+      type="password"
+      autocomplete="current-password"
+    />
     <button rubyPasswordToggle></button>
   </ruby-field>
 </ruby-form-field>

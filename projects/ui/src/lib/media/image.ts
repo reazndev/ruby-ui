@@ -1,15 +1,16 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
-  output,
+  ChangeDetectionStrategy,
+  Component,
+  type ElementRef,
   input,
   linkedSignal,
+  output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
 import { RubySkeleton } from '../feedback/skeleton';
 import { RubyAspectFrame } from '../layout/aspect-frame';
 
@@ -32,7 +33,11 @@ import { RubyAspectFrame } from '../layout/aspect-frame';
   template: `
     <ruby-aspect-frame [ratio]="ratio()">
       @if (!loaded() && !failed()) {
-        <ruby-skeleton class="ruby-image-skeleton" shape="card" animate.leave="ruby-image-skeleton-out" />
+        <ruby-skeleton
+          class="ruby-image-skeleton"
+          shape="card"
+          animate.leave="ruby-image-skeleton-out"
+        />
       }
       @if (src()) {
         <img
@@ -65,11 +70,6 @@ export class RubyImage {
   readonly errored = output<Event>();
   protected readonly failed = linkedSignal({ source: this.src, computation: () => false });
 
-  protected fail(event: Event): void {
-    this.failed.set(true);
-    this.errored.emit(event);
-  }
-
   /** Whether the current `src` has loaded; resets when `src` changes. */
   readonly loaded = linkedSignal({ source: this.src, computation: () => false });
   private readonly photo = viewChild<ElementRef<HTMLImageElement>>('photo');
@@ -79,7 +79,14 @@ export class RubyImage {
     afterRenderEffect(() => {
       this.src();
       const img = this.photo()?.nativeElement;
-      if (img?.complete && img.naturalWidth) this.loaded.set(true);
+      if (img?.complete === true && Boolean(img.naturalWidth)) {
+        this.loaded.set(true);
+      }
     });
+  }
+
+  protected fail(event: Event): void {
+    this.failed.set(true);
+    this.errored.emit(event);
   }
 }

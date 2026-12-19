@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
-import { RubyShape } from '../foundations/shape';
+
 import { RubySkeletonStyleLoader, skeletonSweepPhase } from './skeleton-styles';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
 
 /** The radius family of the content that will replace it: text line, pill control, card, avatar. */
 export type RubySkeletonShape = 'text' | 'pill' | 'card' | 'circle';
@@ -20,7 +21,10 @@ export type RubySkeletonShape = 'text' | 'pill' | 'card' | 'circle';
   selector: 'ruby-skeleton',
   template: `
     @if (!motion.instant()) {
-      <span class="ruby-skeleton-sweep" [style.--phase.ms]="phase()"></span>
+      <span
+        class="ruby-skeleton-sweep"
+        [style.--phase.ms]="phase()"
+      ></span>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

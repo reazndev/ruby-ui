@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { fixtureHost } from '../../fixture-host';
 import { RubyViewTransitionImports, withRubyViewTransitions } from '../effects/view-transitions';
-import { RubyIconData } from '../icons/format';
+import { type RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck, rubyEyeOff } from '../icons/icons';
 import { onThemeChange } from '../pixel/core/palette';
@@ -15,7 +17,10 @@ import { RubyTheme } from './theme/theme';
 @Component({
   imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-icon [icon]="icon()" set="lucide" />`,
+  template: `<ruby-icon
+    [icon]="icon()"
+    set="lucide"
+  />`,
 })
 class IconHost {
   readonly icon = signal<RubyIconData>(rubyCheck);
@@ -69,7 +74,9 @@ describe('On the server', () => {
   });
 
   it('RubyMotion writes the configured speed when reduced motion does not count', () => {
-    TestBed.configureTestingModule({ providers: [provideRuby({ motion: { speed: 'swift', respectReducedMotion: false } })] });
+    TestBed.configureTestingModule({
+      providers: [provideRuby({ motion: { speed: 'swift', respectReducedMotion: false } })],
+    });
     TestBed.inject(RubyMotion);
     TestBed.tick();
     expect(html().getAttribute('data-speed')).toBe('1');
@@ -95,13 +102,13 @@ describe('On the server', () => {
   it('RubyIcon renders resting paths and swaps icons without a morph', () => {
     const fixture = TestBed.createComponent(IconHost);
     fixture.detectChanges();
-    const paths = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('ruby-icon path')];
+    const paths = () => [...fixtureHost(fixture).querySelectorAll('ruby-icon path')];
     expect(paths().length).toBeGreaterThan(0);
-    expect(paths().every((p) => p.getAttribute('d'))).toBe(true);
+    expect(paths().every((p) => Boolean(p.getAttribute('d')))).toBe(true);
 
     fixture.componentInstance.icon.set(rubyEyeOff);
     fixture.detectChanges();
-    expect(paths().every((p) => p.getAttribute('d'))).toBe(true);
+    expect(paths().every((p) => Boolean(p.getAttribute('d')))).toBe(true);
     expect(() => fixture.destroy()).not.toThrow();
   });
 
@@ -132,7 +139,9 @@ describe('On the server', () => {
   });
 
   it('onThemeChange subscribes to nothing', () => {
-    const unsubscribe = onThemeChange(() => {});
+    const unsubscribe = onThemeChange(() => {
+      /* The server has no theme events. */
+    });
     expect(() => unsubscribe()).not.toThrow();
   });
 });

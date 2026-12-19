@@ -1,6 +1,8 @@
-import { Injectable, InjectionToken, Provider, inject, signal } from '@angular/core';
-import { RUBY_CONFIG } from '../foundations/config/config';
-import { RubyIconData, RubyIconDrawing, RubyIconSource } from './format';
+import { inject, Injectable, InjectionToken, type Provider, signal } from '@angular/core';
+
+import { type RubyIconData, type RubyIconDrawing } from './format';
+import { type RubyIconSource } from '../foundations/config/icon-source';
+import { RUBY_CONFIG } from '../foundations/config/tokens';
 
 /**
  * The icon set an app starts with: `provideRubyIconSet`, else `provideRuby({ iconSet })`, else
@@ -27,6 +29,8 @@ export class RubyIconSet {
 /** The drawing of an icon in a set, or in the other set when the icon has none there. */
 export function iconDrawing(icon: RubyIconData, set: RubyIconSource): RubyIconDrawing {
   const drawing = icon[set] ?? icon.lucide ?? icon.hugeicons;
-  if (!drawing) throw new Error(`Icon ${icon.name} has no drawing`);
+  if (!drawing) {
+    throw new Error(`Icon ${icon.name} has no drawing`);
+  }
   return drawing;
 }

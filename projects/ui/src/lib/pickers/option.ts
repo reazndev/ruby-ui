@@ -1,6 +1,6 @@
-import { RubyIconData } from '../icons/format';
 import { skeletonSamples } from '../feedback/auto-skeleton/auto-skeleton';
-import { commandScore } from './command-score';
+import { commandScore } from '../foundations/command-score';
+import { type RubyIconData } from '../icons/format';
 
 /** One choice in a listbox, select, combobox or multi-select. */
 export interface RubyPickOption<T = string> {
@@ -24,24 +24,39 @@ const SAMPLE_LABELS = ['Sample row', 'Longer sample', 'Sample', 'A sample row', 
  * and clicks skip them while they show; each value is a fresh symbol, so it is a unique track key
  * and never matches a real value (a sample never shows as picked, not even next to an empty one).
  */
-function loadingOptions<T>(): RubyPickOption<T>[] {
-  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: Symbol('loading') as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
+function loadingOptions<T>(): Array<RubyPickOption<T>> {
+  return skeletonSamples(SAMPLE_LABELS.length, (i) => {
+    const key: unknown = Symbol('loading');
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The option directive requires T even for disabled skeleton rows that cannot emit a value.
+    return { value: key as T, label: SAMPLE_LABELS[i], disabled: true };
+  });
 }
 
 /** Loading rows never take part in filtering or selection. */
-export function optionRows<T>(options: readonly RubyPickOption<T>[], query: string, loading: boolean) {
-  if (loading) return loadingOptions<T>();
-  return query ? rankOptions(options, query) : options;
+export function optionRows<T>(
+  options: ReadonlyArray<RubyPickOption<T>>,
+  query: string,
+  loading: boolean,
+): ReadonlyArray<RubyPickOption<T>> {
+  if (loading) {
+    return loadingOptions<T>();
+  }
+  return query !== '' ? rankOptions(options, query) : options;
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */
-export function rankOptions<T>(options: readonly RubyPickOption<T>[], query: string): RubyPickOption<T>[] {
+export function rankOptions<T>(
+  options: ReadonlyArray<RubyPickOption<T>>,
+  query: string,
+): Array<RubyPickOption<T>> {
   const q = query.trim();
-  if (!q) return [...options];
+  if (q === '') {
+    return [...options];
+  }
   return options
     .map((option, i) => ({ option, i, score: commandScore(option.label, q, option.keywords) }))
     .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .sort((a, b) => (a.score === b.score ? a.i - b.i : b.score - a.score))
     .map((r) => r.option);
 }
 
@@ -49,7 +64,10 @@ export function rankOptions<T>(options: readonly RubyPickOption<T>[], query: str
  * Type-ahead: typing letters quickly jumps to the next option whose label starts with them.
  * Returns a key handler that gives back the matched option, or null.
  */
-export function typeahead<T>(options: () => readonly RubyPickOption<T>[], current: () => T | null | undefined): (key: string) => RubyPickOption<T> | null {
+export function typeahead<T>(
+  options: () => ReadonlyArray<RubyPickOption<T>>,
+  current: () => T | null | undefined,
+): (key: string) => RubyPickOption<T> | null {
   let buffer = '';
   let timer: ReturnType<typeof setTimeout> | undefined;
   return (key) => {
@@ -58,7 +76,7 @@ export function typeahead<T>(options: () => readonly RubyPickOption<T>[], curren
     // Repeating one letter cycles through the options that start with it.
     buffer = buffer === key ? key : buffer + key;
     const q = buffer.toLowerCase();
-    const list = options().filter((o) => !o.disabled);
+    const list = options().filter((o) => o.disabled !== true);
     const start = list.findIndex((o) => o.value === current()) + (buffer.length === 1 ? 1 : 0);
     const ordered = [...list.slice(Math.max(0, start)), ...list.slice(0, Math.max(0, start))];
     return ordered.find((o) => o.label.toLowerCase().startsWith(q)) ?? null;
@@ -66,4 +84,5 @@ export function typeahead<T>(options: () => readonly RubyPickOption<T>[], curren
 }
 
 /** A printable key without modifiers, i.e. one that types a character. */
-export const isTypingKey = (e: KeyboardEvent) => e.key?.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
+export const isTypingKey = (e: KeyboardEvent): boolean =>
+  e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;

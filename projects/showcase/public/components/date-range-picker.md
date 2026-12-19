@@ -142,8 +142,14 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-date-range-picker [(start)]="a1" [(end)]="a2" aria-label="Dates" />
-  <p class="note">{{ (a1() | date: 'MMM d') ?? '—' }} → {{ (a2() | date: 'MMM d') ?? '—' }}</p>
+  <ruby-date-range-picker
+    [(start)]="a1"
+    [(end)]="a2"
+    aria-label="Dates"
+  />
+  <p class="note"
+    >{{ (a1() | date: 'MMM d') ?? '—' }} → {{ (a2() | date: 'MMM d') ?? '—' }}</p
+  >
 </div>
 
 <div class="col">
@@ -151,7 +157,10 @@ export class Example {
     look="field"
     [(start)]="b1"
     [(end)]="b2"
-    aria-label="Dates" />
-  <p class="note">{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p>
+    aria-label="Dates"
+  />
+  <p class="note"
+    >{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p
+  >
 </div>
 ```

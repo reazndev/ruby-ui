@@ -156,7 +156,8 @@ export class Example {
         rubyInput
         type="search"
         placeholder="Search"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
       <ruby-kbd keys="mod+k" />
     </ruby-field>
@@ -169,7 +170,8 @@ export class Example {
         rubyInput
         type="search"
         value="segmented"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
       <ruby-kbd keys="mod+k" />
     </ruby-field>
@@ -182,7 +184,8 @@ export class Example {
         rubyInput
         type="search"
         value="tabs"
-        aria-label="Search" />
+        aria-label="Search"
+      />
       <button rubySearchClear></button>
     </ruby-field>
   </div>

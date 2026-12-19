@@ -178,18 +178,39 @@ export class Example {
   class="area"
   rubyShape
   rubyLayer="-1"
-  [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
+  [rubyContextMenuTrigger]="canvas"
+  >Right-click or long press</div
+>
 
 <ng-template #canvas>
   <ruby-context-menu>
     <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>
-    <button rubyMenuItem><ruby-icon [icon]="share" />Share<ruby-kbd keys="mod+shift+s" /></button>
-    <button rubyMenuItem [rubySubmenuTrigger]="arrange"><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevronRight" /></button>
+    <button rubyMenuItem
+      ><ruby-icon [icon]="share" />Share<ruby-kbd keys="mod+shift+s"
+    /></button>
+    <button
+      rubyMenuItem
+      [rubySubmenuTrigger]="arrange"
+      ><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevronRight"
+    /></button>
     <hr />
-    <button rubyMenuItemCheckbox [(checked)]="grid">Show grid</button>
-    <button rubyMenuItemCheckbox [(checked)]="snap">Snap to grid</button>
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="grid"
+      >Show grid</button
+    >
+    <button
+      rubyMenuItemCheckbox
+      [(checked)]="snap"
+      >Snap to grid</button
+    >
     <hr />
-    <button rubyMenuItem danger disabled><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+    <button
+      rubyMenuItem
+      danger
+      disabled
+      ><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace"
+    /></button>
   </ruby-context-menu>
 </ng-template>
 

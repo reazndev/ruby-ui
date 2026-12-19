@@ -1,20 +1,22 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  AnimationCallbackEvent,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  ViewEncapsulation,
   afterEveryRender,
   afterRenderEffect,
+  type AnimationCallbackEvent,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  ElementRef,
   inject,
   input,
   linkedSignal,
   model,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyButton } from '../actions/button';
 import { RubyToggle } from '../choice/toggle';
 import { RubyToggleGroup } from '../choice/toggle-group';
@@ -23,14 +25,19 @@ import { RubyContentSwap } from '../effects/content-swap';
 import { RubyStagger } from '../effects/in-view';
 import { RubyLayout } from '../effects/layout';
 import { RubySpotlight, RubyTilt } from '../effects/pointer';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero } from '../foundations/numeric';
+import { requireElement } from '../foundations/targets';
 import { rubyArrowUpRight } from '../icons/icons';
 import { RubyCluster, RubyGrid, RubyStack } from '../layout/stack';
-import { RubyExpandGallery, RubyGalleryItem } from '../signature/expand-gallery/expand-gallery';
-import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { injectRubyLabels } from '../services/labels';
+import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
+import {
+  RubyExpandGallery,
+  type RubyGalleryItem,
+} from '../signature/expand-gallery/expand-gallery';
 
 export interface RubyProject {
   readonly title: string;
@@ -52,7 +59,10 @@ export interface RubyProject {
 export type RubyProjectGridLook = 'gallery' | 'covers' | 'index';
 
 /** Smallest card width per look; the grid fits as many columns as the width allows. */
-const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { covers: '260px', index: '300px' };
+const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = {
+  covers: '260px',
+  index: '300px',
+};
 
 /**
  * A portfolio's work section, arranged from library pieces: tag filters (toggle group), the
@@ -88,10 +98,19 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
   host: { class: 'ruby-project-grid' },
   template: `
     <ruby-block [options]="options">
-      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
-      <ruby-stack class="ruby-pg" gap="5">
+      <ng-container ngProjectAs="[rubyBlockHead]"
+        ><ng-content select="[rubyBlockHead]"
+      /></ng-container>
+      <ruby-stack
+        class="ruby-pg"
+        gap="5"
+      >
         @if (filters() && tags().length > 1) {
-          <ruby-toggle-group class="ruby-pg-filter" [(value)]="picked" [attr.aria-label]="labels.filterProjects">
+          <ruby-toggle-group
+            class="ruby-pg-filter"
+            [(value)]="picked"
+            [attr.aria-label]="labels.filterProjects"
+          >
             @for (tag of tags(); track tag) {
               <button [rubyToggle]="tag">{{ tag }}</button>
             }
@@ -99,16 +118,27 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
         }
 
         @if (look() === 'gallery') {
-          <ruby-expand-gallery [items]="galleryItems()" [(active)]="active" />
+          <ruby-expand-gallery
+            [items]="galleryItems()"
+            [(active)]="active"
+          />
           @if (current(); as p) {
-            <ruby-content-swap class="ruby-pg-current" [key]="p.title" [direction]="direction()">
+            <ruby-content-swap
+              class="ruby-pg-current"
+              [key]="p.title"
+              [direction]="direction()"
+            >
               <ruby-morph-dialog
                 variant="split"
                 rubySpotlight
                 [src]="p.cover"
                 [title]="p.title"
-                [meta]="p.meta">
-                <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ $implicit: p }" />
+                [meta]="p.meta"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="body"
+                  [ngTemplateOutletContext]="{ $implicit: p }"
+                />
               </ruby-morph-dialog>
             </ruby-content-swap>
           }
@@ -119,7 +149,8 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
             role="list"
             [min]="width()"
             rubyStagger
-            [rubyStaggerStep]="60">
+            [rubyStaggerStep]="60"
+          >
             @for (p of shown(); track p.title) {
               <ruby-morph-dialog
                 role="listitem"
@@ -133,7 +164,10 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
                 [title]="p.title"
                 [meta]="p.meta"
               >
-                <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ $implicit: p }" />
+                <ng-container
+                  [ngTemplateOutlet]="body"
+                  [ngTemplateOutletContext]="{ $implicit: p }"
+                />
               </ruby-morph-dialog>
             }
           </ruby-grid>
@@ -141,8 +175,14 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
       </ruby-stack>
     </ruby-block>
 
-    <ng-template #body let-p>
-      <ruby-stack gap="4" align="start">
+    <ng-template
+      #body
+      let-p
+    >
+      <ruby-stack
+        gap="4"
+        align="start"
+      >
         @if (p.text) {
           <p>{{ p.text }}</p>
         }
@@ -156,7 +196,9 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
             rubyButton
             variant="primary"
             [href]="p.href"
-            [iconEnd]="arrow">{{ linkLabel() }}</a>
+            [iconEnd]="arrow"
+            >{{ linkLabel() }}</a
+          >
         }
       </ruby-stack>
     </ng-template>
@@ -164,13 +206,33 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
   // The cards fill their grid cell, and the filter lines up with the heading. The grid is the
   // containing block for cards that fade out after a filter change.
   styles: `
-    .ruby-project-grid { display: block; }
-    .ruby-pg-filter { align-self: var(--block-align); max-width: 100%; overflow-x: auto; }
-    .ruby-pg-grid { position: relative; }
-    .ruby-project-grid ruby-grid > .ruby-morph-dialog { width: 100%; }
-    .ruby-pg-current { display: block; align-self: var(--block-align); }
-    .ruby-pg-in { animation: ruby-pg-in var(--t-enter) var(--ease-spring); }
-    @keyframes ruby-pg-in { from { opacity: 0; scale: 0.96; } }
+    .ruby-project-grid {
+      display: block;
+    }
+    .ruby-pg-filter {
+      align-self: var(--block-align);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .ruby-pg-grid {
+      position: relative;
+    }
+    .ruby-project-grid ruby-grid > .ruby-morph-dialog {
+      width: 100%;
+    }
+    .ruby-pg-current {
+      display: block;
+      align-self: var(--block-align);
+    }
+    .ruby-pg-in {
+      animation: ruby-pg-in var(--t-enter) var(--ease-spring);
+    }
+    @keyframes ruby-pg-in {
+      from {
+        opacity: 0;
+        scale: 0.96;
+      }
+    }
   `,
 })
 export class RubyProjectGrid {
@@ -194,7 +256,9 @@ export class RubyProjectGrid {
   protected readonly tags = computed(() => [...new Set(this.projects().flatMap((p) => p.tags))]);
   protected readonly shown = computed(() => {
     const picked = this.picked();
-    return picked.length ? this.projects().filter((p) => p.tags.some((t) => picked.includes(t))) : this.projects();
+    return picked.length > 0
+      ? this.projects().filter((p) => p.tags.some((t) => picked.includes(t)))
+      : this.projects();
   });
   /** The wide strip in the gallery; a new filter starts again at the first project. */
   protected readonly active = linkedSignal({ source: this.shown, computation: () => 0 });
@@ -209,15 +273,23 @@ export class RubyProjectGrid {
   });
 
   private readonly motion = inject(RubyMotion);
-  private readonly grid = viewChild('grid', { read: ElementRef<HTMLElement> });
+  private readonly grid = viewChild<unknown, ElementRef<HTMLElement>>('grid', { read: ElementRef });
   /** Each card's box at the last render, for taking a filtered-out card out of the flow. */
-  private readonly boxes = new WeakMap<Element, { left: number; top: number; width: number; height: number }>();
+  private readonly boxes = new WeakMap<
+    Element,
+    { left: number; top: number; width: number; height: number }
+  >();
 
   constructor() {
     const record: RubyMeasure = () => {
       for (const card of this.grid()?.nativeElement.children ?? []) {
         if (card instanceof HTMLElement && card.style.position !== 'absolute') {
-          this.boxes.set(card, { left: card.offsetLeft, top: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight });
+          this.boxes.set(card, {
+            left: card.offsetLeft,
+            top: card.offsetTop,
+            width: card.offsetWidth,
+            height: card.offsetHeight,
+          });
         }
       }
     };
@@ -225,7 +297,9 @@ export class RubyProjectGrid {
     // A resize reflows the columns without a render, so the boxes are read again then too.
     afterRenderEffect((onCleanup) => {
       const grid = this.grid()?.nativeElement;
-      if (!grid) return;
+      if (!grid) {
+        return;
+      }
       rubySizes.observe(grid, record);
       onCleanup(() => rubySizes.unobserve(grid, record));
     });
@@ -236,10 +310,13 @@ export class RubyProjectGrid {
    * (rubyLayout) while it fades out where it was.
    */
   protected leave(event: AnimationCallbackEvent): void {
-    const card = event.target as HTMLElement;
+    const card = requireElement(event.target, HTMLElement);
     const box = this.boxes.get(card);
     const duration = this.motion.ms(RUBY_DURATION.hover);
-    if (!duration || !box) return event.animationComplete();
+    if (!isNonZero(duration) || !box) {
+      event.animationComplete();
+      return;
+    }
     Object.assign(card.style, {
       position: 'absolute',
       left: `${box.left}px`,
@@ -252,7 +329,13 @@ export class RubyProjectGrid {
     card.inert = true;
     card.setAttribute('aria-hidden', 'true');
     card
-      .animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], { duration, easing: RUBY_EASE.out, fill: 'forwards' })
+      .animate(
+        [
+          { opacity: 1, scale: 1 },
+          { opacity: 0, scale: 0.96 },
+        ],
+        { duration, easing: RUBY_EASE.out, fill: 'forwards' },
+      )
       .finished.then(event.animationComplete, event.animationComplete);
   }
 }

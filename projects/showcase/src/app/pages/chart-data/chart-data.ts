@@ -1,4 +1,4 @@
-import { RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 /** Demo data for the chart pages: seeded, so screenshots stay the same between runs. */
 function seeded(seed: number): () => number {
@@ -13,21 +13,17 @@ function seeded(seed: number): () => number {
 function daily(n: number, base: number, trend: number, seed: number): number[] {
   const rnd = seeded(seed);
   return Array.from({ length: n }, (_, i) => {
-    const week = 1 - 0.28 * +([5, 6].includes(i % 7));
+    const week = 1 - 0.28 * +[5, 6].includes(i % 7);
     return Math.round(base * week * (1 + (trend * i) / n) * (0.86 + rnd() * 0.28));
   });
 }
 
-export type ChartRange = '7d' | '30d' | '90d';
-export const CHART_RANGES: readonly { id: ChartRange; label: string; days: number }[] = [
-  { id: '7d', label: '7 days', days: 7 },
-  { id: '30d', label: '30 days', days: 30 },
-  { id: '90d', label: '90 days', days: 90 },
-];
-
 const END = new Date(2026, 10, 19);
 export function dayLabels(n: number): Date[] {
-  return Array.from({ length: n }, (_, i) => new Date(END.getFullYear(), END.getMonth(), END.getDate() - (n - 1 - i)));
+  return Array.from(
+    { length: n },
+    (_, i) => new Date(END.getFullYear(), END.getMonth(), END.getDate() - (n - 1 - i)),
+  );
 }
 
 /** Requests this period and the period before. */

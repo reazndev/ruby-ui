@@ -1,13 +1,20 @@
 import { expect, it } from 'vitest';
-import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
+
+import { offsetGeometry, type ShapeGeometry, shapePath } from './geometry';
 import { drawingKey } from './memo';
 
 const rectangle = (width: number, height: number, radius: number): ShapeGeometry => ({
-  points: [[0, 0], [width, 0], [width, height], [0, height]],
+  points: [
+    [0, 0],
+    [width, 0],
+    [width, height],
+    [0, height],
+  ],
   radii: [radius, radius, radius, radius],
 });
 
 it('fits a rectangle like the general path with a redundant edge point', () => {
+  expect.hasAssertions();
   for (const radius of [0, 6.25, 14, 999]) {
     const rect = rectangle(80.75, 36.5, radius);
     const split: ShapeGeometry = {

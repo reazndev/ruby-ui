@@ -1,27 +1,38 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  Injector,
-  ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
   effect,
+  type ElementRef,
   inject,
+  Injector,
   input,
   model,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+import { injectDialogRef, NgpDialog, NgpDialogOverlay } from 'ng-primitives/dialog';
 import { NgpOverlayRegistry } from 'ng-primitives/portal';
-import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
-import { RubyLayer, RubyShape, handleShape } from '../foundations/shape';
-import { RubyDialogActions, RubyDialogClose, RubyDialogDescription, RubyDialogTitle, RubyDialogTrigger } from './dialog';
-import { RubyScrollFade } from '../layout/scroll-fade';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+
+import {
+  RubyDialogActions,
+  RubyDialogClose,
+  RubyDialogDescription,
+  RubyDialogTitle,
+  RubyDialogTrigger,
+} from './dialog';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { NO_DRAG } from '../foundations/motion/drag';
+import { nonZeroOr } from '../foundations/numeric';
+import { handleShape } from '../foundations/shape/joins';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { RubyScrollFade } from '../layout/scroll-fade';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
 export type RubyDrawerSide = 'bottom' | 'top' | 'right' | 'left' | 'start' | 'end';
@@ -71,9 +82,14 @@ const FLICK = 0.45;
           class="ruby-drawer-handle"
           [rubyShape]="handleKind"
           rubyLayer="-1"
-          aria-hidden="true"></span>
+          aria-hidden="true"
+        ></span>
       }
-      <div class="ruby-drawer-content" rubyScrollFade="y"><ng-content /></div>
+      <div
+        class="ruby-drawer-content"
+        rubyScrollFade="y"
+        ><ng-content
+      /></div>
     </div>
   `,
   styleUrl: './drawer.scss',
@@ -82,8 +98,14 @@ export class RubyDrawer {
   readonly side = input<RubyDrawerSide>('bottom');
   readonly snapPoints = input<readonly number[], readonly number[]>([1], {
     transform: (values) => {
-      const points = [...new Set(values.filter((value) => Number.isFinite(value) && value > 0).map((value) => Math.min(value, 1)))];
-      return points.length ? points.sort((a, b) => a - b) : [1];
+      const points = [
+        ...new Set(
+          values
+            .filter((value) => Number.isFinite(value) && value > 0)
+            .map((value) => Math.min(value, 1)),
+        ),
+      ];
+      return points.length > 0 ? points.sort((a, b) => a - b) : [1];
     },
   });
   /** Zero-based index into the sorted snap points. */
@@ -110,7 +132,9 @@ export class RubyDrawer {
   private readonly handle = viewChild('handle', { read: RubyShape });
   private readonly ref = injectDialogRef();
   private readonly injector = inject(Injector);
-  private readonly snapIndex = computed(() => Math.max(0, Math.min(this.snapPoints().length - 1, Math.trunc(this.snap()) || 0)));
+  private readonly snapIndex = computed(() =>
+    Math.max(0, Math.min(this.snapPoints().length - 1, nonZeroOr(Math.trunc(this.snap()), 0))),
+  );
   /** The one pointer that owns the press; a second finger is ignored until it lets go. */
   private pointer: number | null = null;
   /** Stops following the pointer of a press in progress. */
@@ -124,13 +148,20 @@ export class RubyDrawer {
     const outside = this.ref.closeOnOutsideClick;
     afterNextRender(() => {
       const entry = registry.getEntries().find((entry) => entry.overlay === this.ref);
-      if (!entry) return;
+      if (!entry) {
+        return;
+      }
       const escape = entry.dismissPolicy.escapeKey;
-      entry.dismissPolicy.escapeKey = (event) => this.dismissible() && (typeof escape === 'function' ? escape(event) : escape);
-      this.ref.closeOnOutsideClick = (element) => this.dismissible() && (typeof outside === 'function' ? outside(element) : (outside ?? true));
+      entry.dismissPolicy.escapeKey = (event) =>
+        this.dismissible() && (typeof escape === 'function' ? escape(event) : escape);
+      this.ref.closeOnOutsideClick = (element) =>
+        this.dismissible() &&
+        (typeof outside === 'function' ? outside(element) : (outside ?? true));
     });
     effect(() => {
-      if (!this.dragging()) this.offset.set(this.restAt(this.snapIndex()));
+      if (!this.dragging()) {
+        this.offset.set(this.restAt(this.snapIndex()));
+      }
     });
     const resized: RubyMeasure = () => this.measure();
     afterNextRender(() => {
@@ -138,7 +169,9 @@ export class RubyDrawer {
       this.measure();
     });
     inject(DestroyRef).onDestroy(() => {
-      if (panel) rubySizes.unobserve(panel, resized);
+      if (panel) {
+        rubySizes.unobserve(panel, resized);
+      }
       this.endPress?.();
     });
     // The bump appears as the drawer opens and springs when the snap point changes.
@@ -146,9 +179,14 @@ export class RubyDrawer {
     effect(() => {
       const handle = this.handle();
       const vars = { '--bump-down': this.atTop() ? 1 : 0 };
-      if (!handle) return;
-      if (drawn) void handle.animateTo(vars);
-      else handle.setVars(vars);
+      if (!handle) {
+        return;
+      }
+      if (drawn) {
+        handle.animateTo(vars).catch((error: unknown) => reportError(error));
+      } else {
+        handle.setVars(vars);
+      }
       drawn = true;
     });
   }
@@ -160,7 +198,9 @@ export class RubyDrawer {
   private measure(): void {
     const el = this.panel().nativeElement;
     this.size.set(this.vertical ? el.offsetHeight : el.offsetWidth);
-    if (!this.dragging()) this.offset.set(this.restAt(this.snapIndex()));
+    if (!this.dragging()) {
+      this.offset.set(this.restAt(this.snapIndex()));
+    }
   }
 
   /** Offset for a snap index. */
@@ -170,35 +210,53 @@ export class RubyDrawer {
   }
 
   protected press(e: PointerEvent): void {
-    if (!e.isPrimary || this.pointer !== null || e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
+    if (
+      !primaryPress(e) ||
+      this.pointer !== null ||
+      requireElement(e.target, Element).closest(NO_DRAG)
+    ) {
+      return;
+    }
     const panel = this.panel().nativeElement;
-    if (this.handleOnly() && !(e.target as Element).closest('.ruby-drawer-handle')) return;
-    const scroller = (e.target as Element).closest('.ruby-drawer-content');
+    if (this.handleOnly() && !requireElement(e.target, Element).closest('.ruby-drawer-handle')) {
+      return;
+    }
+    const scroller = requireElement(e.target, Element).closest('.ruby-drawer-content');
     const side = this.side();
-    if (scroller && (side === 'top'
-      ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
-      : scroller.scrollTop > 0)) return;
+    if (scroller && canScroll(scroller, side === 'top')) {
+      return;
+    }
     const rtl = panel.matches(':dir(rtl)');
     const reverse = side === 'top' || side === 'left' || side === (rtl ? 'end' : 'start');
-    const axis = (ev: PointerEvent) => (reverse ? -1 : 1) * (this.vertical ? ev.clientY : ev.clientX);
+    const axis = (ev: PointerEvent) =>
+      (reverse ? -1 : 1) * (this.vertical ? ev.clientY : ev.clientX);
     const start = axis(e);
     const from = this.offset();
-    let samples: { t: number; at: number }[] = [{ t: e.timeStamp, at: start }];
+    let samples: Array<{ t: number; at: number }> = [{ t: e.timeStamp, at: start }];
     this.pointer = e.pointerId;
 
     const move = (ev: PointerEvent) => {
-      if (ev.pointerId !== this.pointer) return;
+      if (ev.pointerId !== this.pointer) {
+        return;
+      }
       const delta = axis(ev) - start;
       if (!this.dragging()) {
-        if (Math.abs(delta) < DRAG_SLOP) return;
+        if (Math.abs(delta) < DRAG_SLOP) {
+          return;
+        }
         this.dragging.set(true);
         // Captured only once it drags: capturing on press would retarget a tap's click to the panel.
-        if (panel.isConnected) panel.setPointerCapture(ev.pointerId);
+        if (panel.isConnected) {
+          panel.setPointerCapture(ev.pointerId);
+        }
       }
       const raw = from + delta;
       // Past fully open the panel resists, like pulling a rubber band.
       this.offset.set(raw < 0 ? -Math.sqrt(-raw) * 2.2 : raw);
-      samples = [...samples.filter((s) => ev.timeStamp - s.t < 90), { t: ev.timeStamp, at: axis(ev) }];
+      samples = [
+        ...samples.filter((s) => ev.timeStamp - s.t < 90),
+        { t: ev.timeStamp, at: axis(ev) },
+      ];
     };
     // The finger leaves the panel as soon as it drags, so follow it on the window.
     const win = panel.ownerDocument.defaultView ?? window;
@@ -210,9 +268,13 @@ export class RubyDrawer {
       this.endPress = undefined;
     };
     const up = (ev: PointerEvent) => {
-      if (ev.pointerId !== this.pointer) return;
+      if (ev.pointerId !== this.pointer) {
+        return;
+      }
       end();
-      if (!this.dragging()) return;
+      if (!this.dragging()) {
+        return;
+      }
       this.dragging.set(false);
       // A drag that ends off the panel would land as an outside click and close the drawer.
       const swallow = (ev: Event) => ev.stopPropagation();
@@ -237,19 +299,34 @@ export class RubyDrawer {
     let target: number;
     if (Math.abs(velocity) > FLICK) {
       // Positive velocity pushes the panel back (down or right), towards smaller snap points.
-      const ahead = velocity > 0 ? offsets.filter((o) => o > now + 1) : offsets.filter((o) => o < now - 1);
-      target = velocity > 0 ? (ahead.length ? Math.min(...ahead) : closeAt) : ahead.length ? Math.max(...ahead) : offsets[offsets.length - 1];
+      const ahead =
+        velocity > 0 ? offsets.filter((o) => o > now + 1) : offsets.filter((o) => o < now - 1);
+      if (velocity > 0) {
+        target = ahead.length > 0 ? Math.min(...ahead) : closeAt;
+      } else {
+        target = ahead.length > 0 ? Math.max(...ahead) : offsets[offsets.length - 1];
+      }
     } else {
       const lowest = offsets[0];
       target =
         now > lowest + (closeAt - lowest) / 2
           ? closeAt
-          : offsets.reduce((best, o) => (Math.abs(o - now) < Math.abs(best - now) ? o : best), offsets[offsets.length - 1]);
+          : offsets.reduce(
+              (best, o) => (Math.abs(o - now) < Math.abs(best - now) ? o : best),
+              offsets[offsets.length - 1],
+            );
     }
-    if (target >= closeAt && !this.dismissible()) target = offsets[0];
+    if (target >= closeAt && !this.dismissible()) {
+      target = offsets[0];
+    }
     if (target >= closeAt) {
       // Close once data-dragging is gone, so the exit transition runs from where the finger let go.
-      afterNextRender(() => this.ref.close(), { injector: this.injector });
+      afterNextRender(
+        () => {
+          this.ref.close().catch((error: unknown) => reportError(error));
+        },
+        { injector: this.injector },
+      );
       return;
     }
     this.snap.set(offsets.indexOf(target));
@@ -265,3 +342,13 @@ export const RubyDrawerImports = [
   RubyDialogActions,
   RubyDialogClose,
 ] as const;
+
+function canScroll(scroller: Element, top: boolean): boolean {
+  if (top) {
+    return scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1;
+  }
+  return scroller.scrollTop > 0;
+}
+function primaryPress(event: PointerEvent): boolean {
+  return event.isPrimary && event.button === 0;
+}

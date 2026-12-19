@@ -1,0 +1,7 @@
+@if (icon(); as icon) {
+  <ruby-icon [icon]="icon" />
+}
+<span class="ruby-side-label">{{ label() }}</span>
+@if (badge()) {
+  <span class="ruby-side-badge">{{ badge() }}</span>
+}

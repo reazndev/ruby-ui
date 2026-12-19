@@ -120,7 +120,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {
@@ -185,5 +185,9 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-project-grid class="wide" heading="Selected work" [projects]="projects" />
+<ruby-project-grid
+  class="wide"
+  heading="Selected work"
+  [projects]="projects"
+/>
 ```

@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { expect, it } from 'vitest';
+
 import { RubyCheckMark } from './check-mark';
+import { fixtureHost } from '../../fixture-host';
 
 it('keeps one decorative face and focus ring across checkbox state changes', () => {
   const fixture = TestBed.createComponent(RubyCheckMark);
-  const host = fixture.nativeElement as HTMLElement;
+  const host = fixtureHost(fixture);
   fixture.componentRef.setInput('checked', false);
   fixture.detectChanges();
   const face = host.querySelector('.ruby-css-face');

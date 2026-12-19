@@ -171,23 +171,32 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-carousel class="wide" label="Covers">
+<ruby-carousel
+  class="wide"
+  label="Covers"
+>
   @for (c of covers; track c.src) {
     <ruby-image
       rubySlide
       [src]="c.src"
       [alt]="c.alt"
-      ratio="4/5" />
+      ratio="4/5"
+    />
   }
 </ruby-carousel>
 
-<ruby-carousel class="wide" look="deck" label="Covers">
+<ruby-carousel
+  class="wide"
+  look="deck"
+  label="Covers"
+>
   @for (c of covers; track c.src) {
     <ruby-image
       rubySlide
       [src]="c.src"
       [alt]="c.alt"
-      ratio="4/5" />
+      ratio="4/5"
+    />
   }
 </ruby-carousel>
 ```

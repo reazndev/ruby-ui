@@ -1,27 +1,30 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
-  DestroyRef,
-  ElementRef,
-  TemplateRef,
-  ViewEncapsulation,
   computed,
+  DestroyRef,
+  DOCUMENT,
+  ElementRef,
   inject,
   input,
   model,
   signal,
+  TemplateRef,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpOverlayRegistry } from 'ng-primitives/portal';
-import { RubyShape } from '../../foundations/shape/shape';
-import { RubyLayer } from '../../foundations/shape/layer';
-import { ShapeKind, notchShape, rectShape } from '../../foundations/shape/kinds';
+
+import { injectMorphLayer, type RubyBox } from './morph';
 import { RubyButton, RubyIconButton } from '../../actions/button';
+import { nonZeroOr } from '../../foundations/numeric';
+import { notchShape, rectShape, type ShapeKind } from '../../foundations/shape/kinds';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { relatedNode } from '../../foundations/targets';
+import { type RubyIconData } from '../../icons/format';
 import { RubyIcon } from '../../icons/icon';
-import { RubyIconData } from '../../icons/format';
 import { rubyX } from '../../icons/icons';
-import { RubyBox, injectMorphLayer } from './morph';
 import { injectRubyLabels } from '../../services/labels';
 
 /**
@@ -40,7 +43,9 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), M
 /** The card notched around its corner button, plain while it is still about the button's size. */
 const cornerKind: ShapeKind = (ctx) => {
   const t = ctx.target;
-  return !t || ctx.width < t.width * 1.6 || ctx.height < t.height * 1.6 ? rectShape(ctx) : notchShape(ctx);
+  return !t || ctx.width < t.width * 1.6 || ctx.height < t.height * 1.6
+    ? rectShape(ctx)
+    : notchShape(ctx);
 };
 
 /**
@@ -70,7 +75,8 @@ const cornerKind: ShapeKind = (ctx) => {
         aria-haspopup="dialog"
         [attr.aria-expanded]="open()"
         [class.ruby-mp-away]="layer.shown()"
-        (click)="open.set(true)">
+        (click)="open.set(true)"
+      >
         {{ label() }}
       </button>
     } @else {
@@ -85,7 +91,8 @@ const cornerKind: ShapeKind = (ctx) => {
         aria-haspopup="dialog"
         [attr.aria-expanded]="open()"
         [class.ruby-mp-away]="layer.shown()"
-        (click)="open.set(true)"></button>
+        (click)="open.set(true)"
+      ></button>
     }
 
     <ng-template #card>
@@ -120,7 +127,8 @@ const cornerKind: ShapeKind = (ctx) => {
             class="ruby-mp-close"
             [icon]="closeIcon()"
             [aria-label]="labels.close"
-            (click)="open.set(false)"></button>
+            (click)="open.set(false)"
+          ></button>
         }
       </div>
     </ng-template>
@@ -141,7 +149,9 @@ export class RubyMorphPopover {
   private readonly contentOn = signal(false);
   protected readonly closeIcon = computed(() => (this.contentOn() ? rubyX : this.icon()));
 
-  private readonly trigger = viewChild.required<string, ElementRef<HTMLElement>>('trigger', { read: ElementRef });
+  private readonly trigger = viewChild.required<string, ElementRef<HTMLElement>>('trigger', {
+    read: ElementRef,
+  });
   private readonly card = viewChild.required('card', { read: TemplateRef });
   private readonly shape = viewChild('shell', { read: RubyShape });
   private readonly doc = inject(DOCUMENT);
@@ -155,7 +165,9 @@ export class RubyMorphPopover {
     shapes: () => this.shapes(),
     contentAt: CONTENT_AT,
     frame: (p) => {
-      if (this.variant() !== 'corner') return;
+      if (this.variant() !== 'corner') {
+        return;
+      }
       this.contentOn.set(this.open() && p > CONTENT_AT);
       // The notch opens with the card, so the cut never shows while the card is button-sized.
       const k = clamp((p - 0.35) / 0.45, 0, 1);
@@ -177,8 +189,12 @@ export class RubyMorphPopover {
     },
   });
 
+  private readonly overlays = inject(NgpOverlayRegistry);
+
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.doc.removeEventListener('pointerdown', this.outside, true));
+    inject(DestroyRef).onDestroy(() =>
+      this.doc.removeEventListener('pointerdown', this.outside, true),
+    );
   }
 
   /** The card's box: the trigger's corner stays put and the card grows toward the roomier side. */
@@ -192,11 +208,11 @@ export class RubyMorphPopover {
     const corner = this.variant() === 'corner';
     const right = corner || from.x + from.width / 2 > vw / 2;
     const down = corner || from.y + height <= vh - EDGE || from.y + from.height / 2 < vh / 2;
-    shell.dataset['x'] = right ? 'right' : 'left';
-    shell.dataset['y'] = down ? 'down' : 'up';
+    shell.setAttribute('data-x', right ? 'right' : 'left');
+    shell.setAttribute('data-y', down ? 'down' : 'up');
     const x = clamp(right ? from.x + from.width - width : from.x, EDGE, vw - EDGE - width);
     const y = clamp(down ? from.y : from.y + from.height - height, EDGE, vh - EDGE - height);
-    const r = parseFloat(getComputedStyle(shell).getPropertyValue('--r-card')) || 20;
+    const r = nonZeroOr(parseFloat(getComputedStyle(shell).getPropertyValue('--r-card')), 20);
     return { x, y, width, height, radii: [r, r, r, r] };
   }
 
@@ -205,16 +221,24 @@ export class RubyMorphPopover {
     return shape ? [shape] : [];
   }
 
-  private readonly overlays = inject(NgpOverlayRegistry);
-
   private readonly outside = (e: PointerEvent) => {
-    if (!this.shell || this.shell.contains(e.target as Node)) return;
+    if (!this.shell || this.shell.contains(relatedNode(e.target))) {
+      return;
+    }
     const entries = this.overlays.getEntries();
-    const owner = entries.find((entry) => entry.getElements().some((el) => e.composedPath().includes(el)));
-    if (owner && entries.some((entry) =>
-      this.shell?.contains(entry.triggerElement) &&
-      (entry === owner || this.overlays.isAncestorOf(entry.id, owner.id))
-    )) return;
+    const owner = entries.find((entry) =>
+      entry.getElements().some((el) => e.composedPath().includes(el)),
+    );
+    if (
+      owner &&
+      entries.some(
+        (entry) =>
+          this.shell?.contains(entry.triggerElement) === true &&
+          (entry === owner || this.overlays.isAncestorOf(entry.id, owner.id)),
+      )
+    ) {
+      return;
+    }
     this.open.set(false);
   };
 }

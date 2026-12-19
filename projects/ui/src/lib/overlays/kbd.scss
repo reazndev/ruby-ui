@@ -29,7 +29,10 @@
   height: var(--kbd-h);
   padding: 0 var(--ruby-kbd-padding, 5px);
   // Concentric with the control-height field or row the key sits in: its radius less the inset.
-  border-radius: var(--ruby-kbd-radius, max(4px, calc(var(--r) - (var(--h-md) - var(--kbd-h)) / 2)));
+  border-radius: var(
+    --ruby-kbd-radius,
+    max(4px, calc(var(--r) - (var(--h-md) - var(--kbd-h)) / 2))
+  );
   color: var(--fg);
   font: 500 var(--ruby-kbd-font-size, 11px)/1 var(--font);
   transition: interactions.$push-transition;

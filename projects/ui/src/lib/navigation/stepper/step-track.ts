@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 
 /** Where a step stands: reached (`done`), the one in progress (`current`), or still ahead (`next`). */
 export type RubyStepState = 'done' | 'current' | 'next';
@@ -26,7 +26,8 @@ export interface RubyStepTrackStep {
         class="ruby-step-seg"
         role="listitem"
         [attr.data-state]="step.state"
-        [attr.aria-label]="step.label ?? null"></span>
+        [attr.aria-label]="step.label ?? null"
+      ></span>
     }
   `,
   styleUrl: './step-track.scss',

@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, inject, Injectable } from '@angular/core';
 
 /** Something drawn in two passes, so many of them share one layout per frame. */
 export interface RubyDrawable {
@@ -52,12 +52,16 @@ export class RubyShapeAnimator {
       this.observer?.observe(el);
       return;
     }
-    if (!this.win) return;
+    if (!this.win) {
+      return;
+    }
     this.watched.set(el, new Set([shape]));
     this.observer ??= new this.win.ResizeObserver((entries) => {
       const resized = new Set<RubyDrawable>();
       // A shape the animator painted this frame is already up to date.
-      for (const entry of entries) this.watched.get(entry.target)?.forEach((s) => this.painted.has(s) || resized.add(s));
+      for (const entry of entries) {
+        this.watched.get(entry.target)?.forEach((s) => this.painted.has(s) || resized.add(s));
+      }
       this.paint(resized);
     });
     this.observer.observe(el);
@@ -66,7 +70,9 @@ export class RubyShapeAnimator {
   /** Stops redrawing `shape` when `el` resizes. */
   unobserve(el: Element, shape: RubyDrawable): void {
     const shapes = this.watched.get(el);
-    if (!shapes?.delete(shape) || shapes.size) return;
+    if (shapes?.delete(shape) !== true || Boolean(shapes.size)) {
+      return;
+    }
     this.watched.delete(el);
     this.observer?.unobserve(el);
   }
@@ -82,8 +88,12 @@ export class RubyShapeAnimator {
   drive(step: (now: number) => boolean, shapes: () => Iterable<RubyDrawable>): () => void {
     const driver: Driver = { step, shapes };
     const now = this.win?.performance.now() ?? 0;
-    if (step(now)) this.drivers.add(driver);
-    for (const shape of shapes()) this.queued.add(shape);
+    if (step(now)) {
+      this.drivers.add(driver);
+    }
+    for (const shape of shapes()) {
+      this.queued.add(shape);
+    }
     this.schedule();
     return () => this.drivers.delete(driver);
   }
@@ -99,7 +109,9 @@ export class RubyShapeAnimator {
    * changes the outline without resizing anything, so no ResizeObserver would notice.
    */
   redrawAll(): void {
-    if (!this.watched.size) return;
+    if (!(this.watched.size > 0)) {
+      return;
+    }
     this.queue(...[...this.watched.values()].flatMap((shapes) => [...shapes]));
   }
 
@@ -111,9 +123,11 @@ export class RubyShapeAnimator {
 
   private schedule(): void {
     // jsdom and some test or server windows have no animation frames.
-    if (this.frame || typeof this.win?.requestAnimationFrame !== 'function') return;
+    if (Boolean(this.frame) || typeof this.win?.requestAnimationFrame !== 'function') {
+      return;
+    }
     // Steps get performance.now(), the same clock springs are started with.
-    this.frame = this.win!.requestAnimationFrame(() => this.tick(this.win!.performance.now()));
+    this.frame = this.win.requestAnimationFrame(() => this.tick(this.win!.performance.now()));
   }
 
   private tick(now: number): void {
@@ -122,8 +136,12 @@ export class RubyShapeAnimator {
     this.queued.clear();
     // Writes: every driver moves its elements.
     [...this.drivers].forEach((driver) => {
-      if (!driver.step(now)) this.drivers.delete(driver);
-      for (const shape of driver.shapes()) shapes.add(shape);
+      if (!driver.step(now)) {
+        this.drivers.delete(driver);
+      }
+      for (const shape of driver.shapes()) {
+        shapes.add(shape);
+      }
     });
     // Reads, then writes.
     this.paint(shapes);
@@ -131,6 +149,8 @@ export class RubyShapeAnimator {
     this.painted.clear();
     shapes.forEach((s) => this.painted.add(s));
     this.win?.setTimeout(() => this.painted.clear());
-    if (this.drivers.size || this.queued.size) this.schedule();
+    if (Boolean(this.drivers.size) || Boolean(this.queued.size)) {
+      this.schedule();
+    }
   }
 }

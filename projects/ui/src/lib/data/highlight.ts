@@ -6,7 +6,18 @@
 export type RubyCodeLang = 'ts' | 'html' | 'scss' | 'json' | 'bash' | 'text';
 
 /** Token classes; the code styles color each one. */
-export type RubyTokenKind = 'comment' | 'string' | 'keyword' | 'number' | 'fn' | 'type' | 'tag' | 'attr' | 'prop' | 'var' | 'punct';
+export type RubyTokenKind =
+  | 'comment'
+  | 'string'
+  | 'keyword'
+  | 'number'
+  | 'fn'
+  | 'type'
+  | 'tag'
+  | 'attr'
+  | 'prop'
+  | 'var'
+  | 'punct';
 
 export interface RubyToken {
   readonly text: string;
@@ -68,7 +79,10 @@ const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
     [/(?<=^|\s)#.*/, 'comment'],
     [STRING, 'string'],
     [/\$\{?\w+\}?/, 'var'],
-    [words('if then else elif fi for while do done case esac function export local in return'), 'keyword'],
+    [
+      words('if then else elif fi for while do done case esac function export local in return'),
+      'keyword',
+    ],
     [/(?=[\w./-])(?<=^\s*|[|;&]\s*)[\w./-]+/, 'fn'],
     [/(?<=\s)--?[\w-]+/, 'attr'],
     [/\b\d+\b/, 'number'],
@@ -95,34 +109,46 @@ function oversized(code: string): boolean {
 
 /** @internal A multiline token can keep going after the last completed line. */
 export function canReusePrefix(code: string, lang: RubyCodeLang, start: number): boolean {
-  if (oversized(code)) return false;
+  if (oversized(code)) {
+    return false;
+  }
   const prefix = code.slice(0, start);
-  if (lang === 'html') return !prefix.includes('<!--');
-  if (lang === 'ts' || lang === 'scss') return !prefix.includes('/*') && !prefix.includes('`');
+  if (lang === 'html') {
+    return !prefix.includes('<!--');
+  }
+  if (lang === 'ts' || lang === 'scss') {
+    return !prefix.includes('/*') && !prefix.includes('`');
+  }
   return lang === 'text';
 }
 
 /** Splits code into tokens, scanning left to right; the first rule that matches wins. */
 function tokenize(code: string, lang: RubyCodeLang): RubyToken[] {
   // Bound work on generated files and on incomplete input while an answer streams.
-  if (lang === 'text' || !Object.hasOwn(RULES, lang) || oversized(code)) return [{ text: code, kind: '' }];
+  if (lang === 'text' || !Object.hasOwn(RULES, lang) || oversized(code)) {
+    return [{ text: code, kind: '' }];
+  }
   const matcher = matcherFor(lang);
   const rules = RULES[lang];
   const out: RubyToken[] = [];
   let end = 0;
   let hit: RegExpExecArray | null;
   while ((hit = matcher.exec(code))) {
-    if (hit.index > end) out.push({ text: code.slice(end, hit.index), kind: '' });
+    if (hit.index > end) {
+      out.push({ text: code.slice(end, hit.index), kind: '' });
+    }
     // The rules contain no capturing groups of their own.
     for (let i = 0; i < rules.length; i++) {
-      if (hit[i + 1] !== undefined) {
+      if (hit.at(i + 1) !== undefined) {
         out.push({ text: hit[0], kind: rules[i][1] });
         break;
       }
     }
     end = matcher.lastIndex;
   }
-  if (end < code.length) out.push({ text: code.slice(end), kind: '' });
+  if (end < code.length) {
+    out.push({ text: code.slice(end), kind: '' });
+  }
   return out;
 }
 
@@ -131,8 +157,12 @@ export function highlightLines(code: string, lang: RubyCodeLang): RubyToken[][] 
   return tokenize(code, lang).reduce<RubyToken[][]>(
     (lines, token) => {
       token.text.split('\n').forEach((part, i) => {
-        if (i > 0) lines.push([]);
-        if (part) lines[lines.length - 1].push({ text: part, kind: token.kind });
+        if (i > 0) {
+          lines.push([]);
+        }
+        if (part !== '') {
+          lines[lines.length - 1].push({ text: part, kind: token.kind });
+        }
       });
       return lines;
     },

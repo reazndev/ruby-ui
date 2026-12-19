@@ -11,12 +11,18 @@
   border-radius: var(--ruby-toolbar-radius, calc(var(--r-icon) + var(--tray-pad)));
   max-width: 100%;
 
-  &[data-orientation='vertical'] { flex-direction: column; }
-  &[data-surface='none'] { padding: 0; }
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  &[data-surface='none'] {
+    padding: 0;
+  }
 }
 
 // A group is no box: its items stay in the bar's row and fused runs.
-.ruby-toolbar-group { display: contents; }
+.ruby-toolbar-group {
+  display: contents;
+}
 
 // A single group's highlight slides to its pick and takes the picked button's corner.
 .ruby-toolbar-thumb {
@@ -30,8 +36,14 @@
   align-self: center;
   border-radius: 1px;
 
-  &[data-orientation='vertical'] { height: 18px; margin: 0 4px; }
-  &[data-orientation='horizontal'] { width: 18px; margin: 4px 0; }
+  &[data-orientation='vertical'] {
+    height: 18px;
+    margin: 0 4px;
+  }
+  &[data-orientation='horizontal'] {
+    width: 18px;
+    margin: 4px 0;
+  }
 }
 
 // Raised items hand their paint to the fused surface (`ruby-fuse`), or to the sliding highlight in a
@@ -39,9 +51,14 @@
 // surface under them does not push, so the item keeps still too and answers with paint only.
 // A toggle goes from a ghost to a fused segment when it is picked, and fused segments keep still.
 // Keeping it still in both states stops its icon from jumping as it fuses or splits.
-ruby-toolbar .ruby-toggle:not([data-disabled]) { @include interactions.still; }
+ruby-toolbar .ruby-toggle:not([data-disabled]) {
+  @include interactions.still;
+}
 
-ruby-toolbar :is([rubyToolbarItem], .ruby-toolbar-toggle):is([data-layer='1'][data-paint='control']):not([data-disabled]) {
+ruby-toolbar
+  :is([rubyToolbarItem], .ruby-toolbar-toggle):is([data-layer='1'][data-paint='control']):not(
+    [data-disabled]
+  ) {
   @include interactions.still;
   --s-top: transparent;
   --s-bot: transparent;
@@ -50,7 +67,10 @@ ruby-toolbar :is([rubyToolbarItem], .ruby-toolbar-toggle):is([data-layer='1'][da
   --s-shade: transparent;
   --s-inset: transparent;
   --s-drop: drop-shadow(0 0 0 transparent);
-  &:is([data-hover], [data-hot]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); }
+  &:is([data-hover], [data-hot]) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+  }
   &[data-press] {
     --s-top: var(--hover-fill);
     --s-bot: var(--hover-fill);

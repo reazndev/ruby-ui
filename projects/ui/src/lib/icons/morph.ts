@@ -1,12 +1,13 @@
-import { Easing, easeIo, easeOut } from '../foundations/motion/easing';
-import { RUBY_ICON_POINTS, RUBY_ICON_STROKES, RubyIconDrawing, decodeStrokes } from './format';
+import { decodeStrokes, RUBY_ICON_POINTS, RUBY_ICON_STROKES, type RubyIconDrawing } from './format';
+import { easeIo, easeOut, type Easing } from '../foundations/motion/easing';
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
 
 /** The drawn part of a stroke, as fractions of its length: [start, end]. */
-export type Trim = readonly [number, number];
+type Trim = readonly [number, number];
 const WHOLE: Trim = [0, 1];
 
 /** One drawn stroke: RUBY_ICON_POINTS points as a flat [x, y, …] list, its opacity and drawn part. */
-export interface Stroke {
+interface Stroke {
   readonly pts: Float64Array;
   readonly alpha: number;
   readonly trim: Trim;
@@ -23,7 +24,7 @@ export function iconShape(icon: RubyIconDrawing): Shape {
   if (!shape) {
     const used = decodeStrokes(icon.data);
     shape = Array.from({ length: RUBY_ICON_STROKES }, (_, i) =>
-      used[i] ? { pts: used[i], alpha: 1, trim: WHOLE } : EMPTY,
+      used.at(i) ? { pts: used[i], alpha: 1, trim: WHOLE } : EMPTY,
     );
     shapes.set(icon, shape);
   }
@@ -35,7 +36,9 @@ const r = (v: number) => Math.round(v * 100) / 100;
 /** SVG path data for one stroke. */
 export function pathData(pts: Float64Array): string {
   let d = `M${r(pts[0])} ${r(pts[1])}C`;
-  for (let i = 2; i < pts.length; i += 2) d += `${r(pts[i])} ${r(pts[i + 1])} `;
+  for (let i = 2; i < pts.length; i += 2) {
+    d += `${r(pts[i])} ${r(pts[i + 1])} `;
+  }
   return d.trimEnd();
 }
 
@@ -54,7 +57,9 @@ const isClosed = (pts: Float64Array) =>
  */
 function collapsePoint(pts: Float64Array): [number, number] {
   const n = segments(pts);
-  if (!isClosed(pts)) return [ax(pts, n / 2), ay(pts, n / 2)];
+  if (!isClosed(pts)) {
+    return [ax(pts, n / 2), ay(pts, n / 2)];
+  }
   let x = 0;
   let y = 0;
   for (let k = 0; k < n; k++) {
@@ -65,7 +70,7 @@ function collapsePoint(pts: Float64Array): [number, number] {
 }
 
 const collapsed = ([x, y]: [number, number], length = RUBY_ICON_POINTS * 2) =>
-  Float64Array.from({ length }, (_, i) => (i % 2 ? y : x));
+  Float64Array.from({ length }, (_, i) => (i % 2 > 0 ? y : x));
 
 function reversed(pts: Float64Array): Float64Array {
   const out = new Float64Array(pts.length);
@@ -82,8 +87,9 @@ function shifted(pts: Float64Array, k: number): Float64Array {
   const out = new Float64Array(pts.length);
   out[0] = ax(pts, k);
   out[1] = ay(pts, k);
-  for (let s = 0; s < n; s++)
+  for (let s = 0; s < n; s++) {
     out.set(pts.subarray(((s + k) % n) * 6 + 2, ((s + k) % n) * 6 + 8), s * 6 + 2);
+  }
   return out;
 }
 
@@ -115,14 +121,18 @@ function doubled(pts: Float64Array): Float64Array {
 function travel(a: Float64Array, b: Float64Array): number {
   const n = segments(a);
   let sum = 0;
-  for (let k = 0; k <= n; k++) sum += Math.hypot(ax(a, k) - ax(b, k), ay(a, k) - ay(b, k));
+  for (let k = 0; k <= n; k++) {
+    sum += Math.hypot(ax(a, k) - ax(b, k), ay(a, k) - ay(b, k));
+  }
   return sum / (n + 1);
 }
 
 /** Both directions of a stroke, and for a closed one every start anchor. */
 function variants(pts: Float64Array): Float64Array[] {
   const both = [pts, reversed(pts)];
-  if (!isClosed(pts)) return both;
+  if (!isClosed(pts)) {
+    return both;
+  }
   return both.flatMap((p) => Array.from({ length: segments(p) }, (_, k) => shifted(p, k)));
 }
 
@@ -133,9 +143,15 @@ interface Pair {
 }
 
 /** Two strokes at the same segment count, splitting the coarser one (exact). */
-function pair(from: Float64Array, to: Float64Array): Pair {
-  while (from.length < to.length) from = upsampled(from);
-  while (to.length < from.length) to = upsampled(to);
+function pair(start: Float64Array, end: Float64Array): Pair {
+  let from = start;
+  let to = end;
+  while (from.length < to.length) {
+    from = upsampled(from);
+  }
+  while (to.length < from.length) {
+    to = upsampled(to);
+  }
   return { from, to, cost: travel(from, to) };
 }
 
@@ -150,10 +166,12 @@ const cheapest = (pairs: Pair[]) => pairs.reduce((a, b) => (b.cost < a.cost ? b 
 function align(from: Float64Array, to: Float64Array): Pair {
   const closedFrom = isClosed(from);
   const closedTo = isClosed(to);
-  if (closedFrom && !closedTo)
+  if (closedFrom && !closedTo) {
     return cheapest(variants(from).flatMap((v) => [pair(v, doubled(to)), pair(v, to)]));
-  if (closedTo && !closedFrom)
+  }
+  if (closedTo && !closedFrom) {
     return cheapest(variants(to).flatMap((v) => [pair(doubled(from), v), pair(from, v)]));
+  }
   return cheapest(variants(from).map((v) => pair(v, to)));
 }
 
@@ -167,22 +185,24 @@ const collapseCost = (pts: Float64Array) =>
 /** Minimum-cost assignment of rows to columns (Hungarian algorithm), for a square matrix. */
 function assign(cost: number[][]): number[] {
   const n = cost.length;
-  const u = new Array(n + 1).fill(0);
-  const v = new Array(n + 1).fill(0);
-  const p = new Array(n + 1).fill(0);
-  const way = new Array(n + 1).fill(0);
+  const u = new Array<number>(n + 1).fill(0);
+  const v = new Array<number>(n + 1).fill(0);
+  const p = new Array<number>(n + 1).fill(0);
+  const way = new Array<number>(n + 1).fill(0);
   for (let i = 1; i <= n; i++) {
     p[0] = i;
     let j0 = 0;
-    const minv = new Array(n + 1).fill(Infinity);
-    const used = new Array(n + 1).fill(false);
+    const minv = new Array<number>(n + 1).fill(Infinity);
+    const used = new Array<boolean>(n + 1).fill(false);
     do {
       used[j0] = true;
       const i0 = p[j0];
       let delta = Infinity;
       let j1 = 0;
       for (let j = 1; j <= n; j++) {
-        if (used[j]) continue;
+        if (used[j]) {
+          continue;
+        }
         const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
         if (cur < minv[j]) {
           minv[j] = cur;
@@ -197,7 +217,9 @@ function assign(cost: number[][]): number[] {
         if (used[j]) {
           u[p[j]] += delta;
           v[j] -= delta;
-        } else minv[j] -= delta;
+        } else {
+          minv[j] -= delta;
+        }
       }
       j0 = j1;
     } while (p[j0] !== 0);
@@ -205,7 +227,7 @@ function assign(cost: number[][]): number[] {
       const j1 = way[j0];
       p[j0] = p[j1];
       j0 = j1;
-    } while (j0);
+    } while (j0 > 0);
   }
   // rowFor[col] = row
   return Array.from({ length: n }, (_, j) => p[j + 1] - 1);
@@ -229,8 +251,10 @@ function lengthTable(pts: Float64Array) {
       ys.push(a * y0 + b * y1 + c * y2 + d * y3);
     }
   }
-  const run = xs.map((_, i) => (i ? Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) : 0));
-  for (let i = 1; i < run.length; i++) run[i] += run[i - 1];
+  const run = xs.map((_, i) => (i > 0 ? Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) : 0));
+  for (let i = 1; i < run.length; i++) {
+    run[i] += run[i - 1];
+  }
   const total = run.at(-1)!;
   return { xs, ys, total, at: run.map((l) => l / total) };
 }
@@ -240,7 +264,9 @@ function fractionAt(table: ReturnType<typeof lengthTable>, x: number, y: number)
   let best = 0;
   table.xs.forEach((px, i) => {
     const d = Math.hypot(px - x, table.ys[i] - y);
-    if (d < Math.hypot(table.xs[best] - x, table.ys[best] - y)) best = i;
+    if (d < Math.hypot(table.xs[best] - x, table.ys[best] - y)) {
+      best = i;
+    }
   });
   return table.at[best];
 }
@@ -331,7 +357,9 @@ function turned(from: Float64Array, t: Turn, e: number, out: Float64Array): void
   for (let i = 0; i < from.length; i += 2) {
     const x = from[i] - t.cx;
     const y = from[i + 1] - t.cy;
+    // oxlint-disable-next-line no-param-reassign -- Reuse the animation frame buffer to avoid allocating per point.
     out[i] = cx + x * cos - y * sin + t.rest[i] * e;
+    // oxlint-disable-next-line no-param-reassign -- Write the paired Y coordinate to the same frame buffer.
     out[i + 1] = cy + x * sin + y * cos + t.rest[i + 1] * e;
   }
 }
@@ -339,12 +367,21 @@ function turned(from: Float64Array, t: Turn, e: number, out: Float64Array): void
 function moveTrack(a: Stroke, b: Stroke, how: 'move' | 'turn'): Draft {
   const { from, to } = align(a.pts, b.pts);
   const base = { from, to, alphaFrom: a.alpha, alphaTo: 1, trimFrom: a.trim, trimTo: WHOLE };
-  if (how === 'move') return { ...base, drawn: false, role: 'stay' };
+  if (how === 'move') {
+    return { ...base, drawn: false, role: 'stay' };
+  }
   const [cx, cy] = centre(from);
   const [tx, ty] = centre(to);
   let angle = heading(to) - heading(from);
   angle = Math.atan2(Math.sin(angle), Math.cos(angle));
-  const partial = { cx, cy, dx: tx - cx, dy: ty - cy, angle, scale: reach(to) / (reach(from) || 1) };
+  const partial = {
+    cx,
+    cy,
+    dx: tx - cx,
+    dy: ty - cy,
+    angle,
+    scale: reach(to) / nonZeroOr(reach(from), 1),
+  };
   const end = new Float64Array(from.length);
   turned(from, { ...partial, rest: new Float64Array(from.length) }, 1, end);
   const rest = to.map((v, i) => v - end[i]);
@@ -370,7 +407,16 @@ function trimTrack(a: Stroke, b: Stroke): Draft {
 /** A stroke appearing: drawn on from its start, or grown from its middle. */
 function appearTrack(b: Stroke, how: 'draw' | 'grow'): Draft {
   return how === 'draw'
-    ? { from: b.pts, to: b.pts, alphaFrom: 0, alphaTo: 1, trimFrom: [0, 0], trimTo: WHOLE, drawn: true, role: 'appear' }
+    ? {
+        from: b.pts,
+        to: b.pts,
+        alphaFrom: 0,
+        alphaTo: 1,
+        trimFrom: [0, 0],
+        trimTo: WHOLE,
+        drawn: true,
+        role: 'appear',
+      }
     : {
         from: collapsed(collapsePoint(b.pts), b.pts.length),
         to: b.pts,
@@ -385,19 +431,31 @@ function appearTrack(b: Stroke, how: 'draw' | 'grow'): Draft {
 
 /** A stroke vanishing: drawn off back into its start, or shrunk into its middle. */
 function vanishTrack(a: Stroke, how: 'draw' | 'grow'): Draft {
-  const base = { from: a.pts, alphaFrom: a.alpha, alphaTo: 0, trimFrom: a.trim, role: 'vanish' as const };
+  const base = {
+    from: a.pts,
+    alphaFrom: a.alpha,
+    alphaTo: 0,
+    trimFrom: a.trim,
+    role: 'vanish' as const,
+  };
   return how === 'draw'
     ? { ...base, to: a.pts, trimTo: [a.trim[0], a.trim[0]], drawn: true }
     : { ...base, to: collapsed(collapsePoint(a.pts), a.pts.length), trimTo: a.trim, drawn: false };
 }
 
 function track(a: Stroke | undefined, b: Stroke | undefined, how: StrokeMove): Draft | undefined {
-  const hasA = !!a?.alpha;
-  const hasB = !!b?.alpha;
+  const hasA = a?.alpha !== undefined && Boolean(a.alpha);
+  const hasB = b?.alpha !== undefined && Boolean(b.alpha);
   const grows = how === 'grow' ? 'grow' : 'draw';
-  if (hasA && hasB) return how === 'trim' ? trimTrack(a, b) : moveTrack(a, b, how === 'turn' ? 'turn' : 'move');
-  if (hasA) return vanishTrack(a, grows);
-  if (hasB) return appearTrack(b, grows);
+  if (hasA && hasB) {
+    return how === 'trim' ? trimTrack(a, b) : moveTrack(a, b, how === 'turn' ? 'turn' : 'move');
+  }
+  if (hasA) {
+    return vanishTrack(a, grows);
+  }
+  if (hasB) {
+    return appearTrack(b, grows);
+  }
   return undefined;
 }
 
@@ -409,25 +467,37 @@ function matched(from: Stroke[], to: Stroke[], grows: 'draw' | 'grow'): Draft[] 
     Array.from({ length: n }, (_, j) => {
       const a = at(from, i);
       const b = at(to, j);
-      if (a.alpha && b.alpha) return align(a.pts, b.pts).cost;
-      if (a.alpha) return collapseCost(a.pts);
-      if (b.alpha) return collapseCost(b.pts);
+      if (Boolean(a.alpha) && Boolean(b.alpha)) {
+        return align(a.pts, b.pts).cost;
+      }
+      if (isNonZero(a.alpha)) {
+        return collapseCost(a.pts);
+      }
+      if (isNonZero(b.alpha)) {
+        return collapseCost(b.pts);
+      }
       return 0;
     }),
   );
   return assign(cost).flatMap((i, j) => {
     const a = at(from, i);
     const b = at(to, j);
-    if (a.alpha && b.alpha) return [moveTrack(a, b, 'move')];
-    if (a.alpha) return [vanishTrack(a, grows)];
-    if (b.alpha) return [appearTrack(b, grows)];
+    if (Boolean(a.alpha) && Boolean(b.alpha)) {
+      return [moveTrack(a, b, 'move')];
+    }
+    if (isNonZero(a.alpha)) {
+      return [vanishTrack(a, grows)];
+    }
+    if (isNonZero(b.alpha)) {
+      return [appearTrack(b, grows)];
+    }
     return [];
   });
 }
 
 /** A hint resolved for one direction: [from stroke, to stroke, how], −1 for none. */
 export interface StrokePlan {
-  readonly strokes: readonly (readonly [number, number, StrokeMove])[];
+  readonly strokes: ReadonlyArray<readonly [number, number, StrokeMove]>;
   /** Strokes the plan doesn't name: matched by least travel, or all drawn off and on. */
   readonly rest: 'match' | 'draw';
 }
@@ -446,10 +516,15 @@ function timed(drafts: Draft[], style: MorphStyle): Morph {
   const delay = (role: 'stay' | 'appear') =>
     style === 'stagger' ? Math.min(MAX_DELAY, STAGGER * ranks[role]++) : 0;
   return drafts.map((d) => {
-    if (d.role === 'appear' && (d.drawn || sequenced))
+    if (d.role === 'appear' && (d.drawn || sequenced)) {
       return { ...d, start: APPEAR_AT + delay('appear'), end: 1 };
-    if (d.role === 'vanish' && (d.drawn || sequenced)) return { ...d, start: 0, end: VANISH_BY };
-    if (d.role === 'stay') return { ...d, start: delay('stay'), end: 1 };
+    }
+    if (d.role === 'vanish' && (d.drawn || sequenced)) {
+      return { ...d, start: 0, end: VANISH_BY };
+    }
+    if (d.role === 'stay') {
+      return { ...d, start: delay('stay'), end: 1 };
+    }
     return { ...d, start: 0, end: 1 };
   });
 }
@@ -459,17 +534,25 @@ function timed(drafts: Draft[], style: MorphStyle): Morph {
  * travel (a stroke left over shrinks into its middle or draws off, a new one grows from its
  * middle or draws on, depending on the style), and each pair's start and direction are aligned.
  */
-export function planMorph(from: Shape, to: Shape, style: MorphStyle = 'ease', plan?: StrokePlan): Morph {
+export function planMorph(
+  from: Shape,
+  to: Shape,
+  style: MorphStyle = 'ease',
+  plan?: StrokePlan,
+): Morph {
   const named = plan?.strokes ?? [];
   const usedFrom = new Set(named.map(([i]) => i));
   const usedTo = new Set(named.map(([, j]) => j));
   const hinted = named.flatMap(([i, j, how]) => track(from[i], to[j], how) ?? []);
-  const restFrom = from.filter((s, i) => s.alpha && !usedFrom.has(i));
-  const restTo = to.filter((s, j) => s.alpha && !usedTo.has(j));
+  const restFrom = from.filter((s, i) => s.alpha !== 0 && !usedFrom.has(i));
+  const restTo = to.filter((s, j) => s.alpha !== 0 && !usedTo.has(j));
   const grows = style === 'stagger' ? 'draw' : 'grow';
   const rest =
     plan?.rest === 'draw'
-      ? [...restFrom.map((a) => vanishTrack(a, 'draw')), ...restTo.map((b) => appearTrack(b, 'draw'))]
+      ? [
+          ...restFrom.map((a) => vanishTrack(a, 'draw')),
+          ...restTo.map((b) => appearTrack(b, 'draw')),
+        ]
       : matched(restFrom, restTo, grows);
   return timed([...hinted, ...rest], style);
 }
@@ -487,23 +570,45 @@ const mix = (a: number, b: number, e: number) => a + (b - a) * e;
 export function morphFrame(morph: Morph, t: number, ease: Easing): Shape {
   return morph.map((track): Stroke => {
     const { from, to, alphaFrom, alphaTo, trimFrom, trimTo, turn } = track;
-    const curve =
-      track.role === 'stay' ? ease : track.drawn && track.role === 'appear' ? easeOut : easeIo;
+    let curve;
+    if (track.role === 'stay') {
+      curve = ease;
+    } else {
+      if (track.drawn && track.role === 'appear') {
+        curve = easeOut;
+      } else {
+        curve = easeIo;
+      }
+    }
     const e = curve(clamp01((t - track.start) / (track.end - track.start)));
     const trim: Trim = [
       clamp01(mix(trimFrom[0], trimTo[0], e)),
       clamp01(mix(trimFrom[1], trimTo[1], e)),
     ];
     let alpha: number;
-    if (track.drawn) alpha = Math.max(alphaFrom, alphaTo) * clamp01((trim[1] - trim[0]) / DRAWN_FADE);
-    else if (alphaTo > alphaFrom) alpha = mix(alphaFrom, alphaTo, clamp01(2 * e) ** 2);
-    else if (alphaTo < alphaFrom) alpha = mix(alphaFrom, alphaTo, 1 - clamp01(2 - 2 * e) ** 2);
-    else alpha = alphaTo;
-    if (alpha <= 0) return EMPTY;
-    if (from === to) return { pts: from, alpha, trim };
+    if (track.drawn) {
+      alpha = Math.max(alphaFrom, alphaTo) * clamp01((trim[1] - trim[0]) / DRAWN_FADE);
+    } else if (alphaTo > alphaFrom) {
+      alpha = mix(alphaFrom, alphaTo, clamp01(2 * e) ** 2);
+    } else if (alphaTo < alphaFrom) {
+      alpha = mix(alphaFrom, alphaTo, 1 - clamp01(2 - 2 * e) ** 2);
+    } else {
+      alpha = alphaTo;
+    }
+    if (alpha <= 0) {
+      return EMPTY;
+    }
+    if (from === to) {
+      return { pts: from, alpha, trim };
+    }
     const pts = new Float64Array(from.length);
-    if (turn) turned(from, turn, e, pts);
-    else for (let i = 0; i < pts.length; i++) pts[i] = from[i] + (to[i] - from[i]) * e;
+    if (turn) {
+      turned(from, turn, e, pts);
+    } else {
+      for (let i = 0; i < pts.length; i++) {
+        pts[i] = from[i] + (to[i] - from[i]) * e;
+      }
+    }
     return { pts, alpha, trim };
   });
 }

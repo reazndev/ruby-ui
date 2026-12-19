@@ -158,23 +158,38 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-aspect-frame class="demo" ratio="7/5">
-  <img src="media/wide-1.jpg" alt="Peaks above the fog" />
+<ruby-aspect-frame
+  class="demo"
+  ratio="7/5"
+>
+  <img
+    src="media/wide-1.jpg"
+    alt="Peaks above the fog"
+  />
 </ruby-aspect-frame>
 
 <ruby-aspect-frame
   class="demo"
   ratio="7/5"
   [shape]="notch"
-  [shapeTarget]="open">
-  <img src="media/hills-after.jpg" alt="Valley in evening light" />
-  <span #open rubyFrameAction class="act">
+  [shapeTarget]="open"
+>
+  <img
+    src="media/hills-after.jpg"
+    alt="Valley in evening light"
+  />
+  <span
+    #open
+    rubyFrameAction
+    class="act"
+  >
     <button
       rubyIconButton
       round
       variant="float"
       [icon]="rubyExpand"
-      aria-label="Open"></button>
+      aria-label="Open"
+    ></button>
   </span>
 </ruby-aspect-frame>
 ```

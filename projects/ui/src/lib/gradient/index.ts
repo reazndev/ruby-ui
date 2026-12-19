@@ -1,3 +1,3 @@
 export * from './gradient';
-export { MeltGradient, GRADIENT_DEFAULTS } from './core';
+export { GRADIENT_DEFAULTS, MeltGradient } from './core';
 export type { GradientOptions } from './core';

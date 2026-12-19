@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import { type Routes } from '@angular/router';
 
 /** The sidebar demos' pages (vertical slide and cross-fade), shown in each demo's own outlet. */
 export const VT_PANELS = [
@@ -15,7 +15,8 @@ const PANEL_SCREENS = {
 };
 
 /** One route per sidebar page in a demo's own outlet. */
-const panels = (outlet: string): Routes => VT_PANELS.map(({ path }) => ({ path, outlet, loadComponent: PANEL_SCREENS[path] }));
+const panels = (outlet: string): Routes =>
+  VT_PANELS.map(({ path }) => ({ path, outlet, loadComponent: PANEL_SCREENS[path] }));
 
 /** The demo app's pages, in tab order: siblings later in the list sit to the right. */
 export const FX_VIEW_TRANSITIONS_ROUTES: Routes = [
@@ -25,7 +26,12 @@ export const FX_VIEW_TRANSITIONS_ROUTES: Routes = [
   { path: 'settings', loadComponent: () => import('./screens').then((m) => m.VtSettings) },
   // The morph demo's own outlet: the list by default, `grid` rearranges the same cards.
   { path: '', outlet: 'layout', loadComponent: () => import('./screens').then((m) => m.VtLayout) },
-  { path: 'grid', outlet: 'layout', data: { grid: true }, loadComponent: () => import('./screens').then((m) => m.VtLayout) },
+  {
+    path: 'grid',
+    outlet: 'layout',
+    data: { grid: true },
+    loadComponent: () => import('./screens').then((m) => m.VtLayout),
+  },
   ...panels('vertical'),
   ...panels('fade'),
 ];

@@ -17,11 +17,22 @@
   scrollbar-width: none;
   border-radius: inherit;
 
-  &:focus-visible { outline: none; }
-  &::-webkit-scrollbar { display: none; }
-  &[data-axis='both'] { overflow: auto; mask-composite: intersect; }
-  &[data-axis='vertical'] { overflow: hidden auto; }
-  &[data-axis='horizontal'] { overflow: auto hidden; }
+  &:focus-visible {
+    outline: none;
+  }
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &[data-axis='both'] {
+    overflow: auto;
+    mask-composite: intersect;
+  }
+  &[data-axis='vertical'] {
+    overflow: hidden auto;
+  }
+  &[data-axis='horizontal'] {
+    overflow: auto hidden;
+  }
 }
 
 // The focus ring sits on the host: on the viewport the edge mask would fade it out.
@@ -40,14 +51,30 @@
 .ruby-scroll-track {
   position: absolute;
   z-index: 2;
-  &:not([data-overflow]) { visibility: hidden; }
+  &:not([data-overflow]) {
+    visibility: hidden;
+  }
 }
-.ruby-scroll-track[data-axis='y'] { top: 4px; right: 2px; bottom: 4px; width: 10px; }
-.ruby-scroll-track[data-axis='x'] { left: 4px; right: 4px; bottom: 2px; height: 10px; }
+.ruby-scroll-track[data-axis='y'] {
+  top: 4px;
+  right: 2px;
+  bottom: 4px;
+  width: 10px;
+}
+.ruby-scroll-track[data-axis='x'] {
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 10px;
+}
 
 .ruby-scroll-area[data-orientation='both'] {
-  > .ruby-scroll-track[data-axis='x'] { right: 12px; }
-  > .ruby-scroll-track[data-axis='y'] { bottom: 12px; }
+  > .ruby-scroll-track[data-axis='x'] {
+    right: 12px;
+  }
+  > .ruby-scroll-track[data-axis='y'] {
+    bottom: 12px;
+  }
 }
 
 .ruby-scroll-thumb {
@@ -83,17 +110,32 @@
   --thumb-w: 8px;
 }
 @include interactions.hover {
-  .ruby-scroll-track:hover .ruby-scroll-thumb { opacity: 0.55; }
-  .ruby-scroll-track:hover { --thumb-w: 8px; }
+  .ruby-scroll-track:hover .ruby-scroll-thumb {
+    opacity: 0.55;
+  }
+  .ruby-scroll-track:hover {
+    --thumb-w: 8px;
+  }
 }
-.ruby-scroll-area[data-dragging] > .ruby-scroll-track > .ruby-scroll-thumb { cursor: grabbing; opacity: 0.7; }
+.ruby-scroll-area[data-dragging] > .ruby-scroll-track > .ruby-scroll-thumb {
+  cursor: grabbing;
+  opacity: 0.7;
+}
 
 // Blur edge: the shared progressive blur, faded in by how much more there is past the edge.
 .ruby-scroll-area > .ruby-progressive-blur {
   --ruby-blur-size: var(--scroll-fade-size);
   z-index: 1;
-  &[data-side='top'] { opacity: var(--blur-y-start, 0); }
-  &[data-side='bottom'] { opacity: var(--blur-y-end, 0); }
-  &[data-side='left'] { opacity: var(--blur-x-start, 0); }
-  &[data-side='right'] { opacity: var(--blur-x-end, 0); }
+  &[data-side='top'] {
+    opacity: var(--blur-y-start, 0);
+  }
+  &[data-side='bottom'] {
+    opacity: var(--blur-y-end, 0);
+  }
+  &[data-side='left'] {
+    opacity: var(--blur-x-start, 0);
+  }
+  &[data-side='right'] {
+    opacity: var(--blur-x-end, 0);
+  }
 }

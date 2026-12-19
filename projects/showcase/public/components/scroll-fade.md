@@ -150,9 +150,15 @@ export class Example {
     </ruby-scroll-area>
   </ruby-card>
 
-<ng-template #list let-rows>
+<ng-template
+  #list
+  let-rows
+>
   @for (r of rows; track r.n) {
-    <div class="r"><span>{{ r.title }}</span><span class="s">{{ r.n }}</span></div>
+    <div class="r"
+      ><span>{{ r.title }}</span
+      ><span class="s">{{ r.n }}</span></div
+    >
   }
 </ng-template>
 ```

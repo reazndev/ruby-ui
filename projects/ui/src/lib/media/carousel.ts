@@ -1,32 +1,34 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  Directive,
-  ElementRef,
-  ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
-  numberAttribute,
-  signal,
+  ChangeDetectionStrategy,
+  Component,
   computed,
   contentChildren,
+  Directive,
+  ElementRef,
   inject,
   input,
   model,
+  numberAttribute,
+  signal,
   untracked,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { DeckStack } from './carousel-deck';
+import { PeekTrack } from './carousel-peek';
 import { RubyIconButton } from '../actions/button';
 import { RubySlidingNumber } from '../effects/sliding-number';
-import { RubyMotion } from '../foundations/motion/motion';
 import { RubyIndicator } from '../foundations/indicator/indicator';
 import { hoverZone } from '../foundations/interactions/hover-zone';
+import { RubyMotion } from '../foundations/motion/motion';
+import { isNonZero } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
-import { DeckStack } from './carousel-deck';
-import { PeekTrack } from './carousel-peek';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -41,10 +43,14 @@ export type RubyCarouselLook = 'peek' | 'deck';
 /** One slide. Put it directly inside `ruby-carousel`. */
 @Directive({
   selector: '[rubySlide]',
-  host: { class: 'ruby-slide', '[attr.role]': "action ? null : 'group'", '[attr.aria-roledescription]': "action ? null : 'slide'" },
+  host: {
+    class: 'ruby-slide',
+    '[attr.role]': "action ? null : 'group'",
+    '[attr.aria-roledescription]': "action ? null : 'slide'",
+  },
 })
 export class RubySlide {
-  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly action = this.el.matches('button, a');
 }
 
@@ -69,7 +75,10 @@ export interface CarouselEngine {
   destroy(): void;
 }
 
-const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngine> = { peek: PeekTrack, deck: DeckStack };
+const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngine> = {
+  peek: PeekTrack,
+  deck: DeckStack,
+};
 
 /**
  * A carousel of slides. Arrow keys, Home and End move by one slide, and the buttons and the
@@ -107,7 +116,8 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
         tabindex="0"
         aria-live="polite"
         (keydown)="onKey($event)"
-        (dragstart)="$event.preventDefault()">
+        (dragstart)="$event.preventDefault()"
+      >
         <ng-content />
       </div>
     </div>
@@ -128,13 +138,15 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           #dots
           class="ruby-carousel-dots"
           rubyShape
-          rubyLayer="-1">
+          rubyLayer="-1"
+        >
           <span
             class="ruby-carousel-thumb"
             rubyShape
             rubyLayer="1"
             rubyPaint="control"
-            [rubyIndicator]="activeDot()"></span>
+            [rubyIndicator]="activeDot()"
+          ></span>
           @for (s of slides(); track s; let i = $index) {
             <button
               #dot
@@ -148,7 +160,12 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           }
         </div>
       } @else {
-        <span class="ruby-carousel-count"><ruby-sliding-number centered [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
+        <span class="ruby-carousel-count"
+          ><ruby-sliding-number
+            centered
+            [value]="index() + 1"
+          /><span>/ {{ slides().length }}</span></span
+        >
       }
       <button
         rubyIconButton
@@ -210,9 +227,13 @@ export class RubyCarousel {
       const slides = this.slides();
       const raw = this.index();
       const i = Number.isInteger(raw) ? Math.max(0, Math.min(slides.length - 1, raw)) : 0;
-      if (slides.length && i !== raw) this.index.set(i);
+      if (slides.length > 0 && i !== raw) {
+        this.index.set(i);
+      }
       slides.forEach((s, n) => {
-        if (!s.action) s.el.setAttribute('aria-label', this.labels.slidePosition(n + 1, slides.length));
+        if (!s.action) {
+          s.el.setAttribute('aria-label', this.labels.slidePosition(n + 1, slides.length));
+        }
         s.el.toggleAttribute('data-active', n === i);
       });
       untracked(() => this.engine?.sync(i));
@@ -220,14 +241,26 @@ export class RubyCarousel {
     afterRenderEffect((onCleanup) => {
       const delay = this.autoplay();
       const i = this.index();
-      if (!Number.isFinite(delay) || delay <= 0 || this.motion.instant() || this.focused() || this.hovered()) return;
-      if (this.slides().length < 2 || (!this.loops() && i === this.slides().length - 1)) return;
+      if (
+        !Number.isFinite(delay) ||
+        delay <= 0 ||
+        this.motion.instant() ||
+        this.focused() ||
+        this.hovered()
+      ) {
+        return;
+      }
+      if (this.slides().length < 2 || (!this.loops() && i === this.slides().length - 1)) {
+        return;
+      }
       const timer = setTimeout(() => this.go(i + 1), delay);
       onCleanup(() => clearTimeout(timer));
     });
     afterRenderEffect((onCleanup) => {
       const dots = this.dots()?.nativeElement;
-      if (!dots) return;
+      if (!dots) {
+        return;
+      }
       const zone = hoverZone(dots, '.ruby-carousel-dot');
       onCleanup(() => zone.destroy());
     });
@@ -236,19 +269,35 @@ export class RubyCarousel {
   /** Moves to slide `i`: clamped for `peek`, round the deck for `deck`. */
   go(i: number): void {
     const n = this.slides().length;
-    if (!n) return;
+    if (!isNonZero(n)) {
+      return;
+    }
     const from = this.index();
-    if (!Number.isInteger(i)) return;
+    if (!Number.isInteger(i)) {
+      return;
+    }
     const to = this.loops() ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i));
-    if (to === from) return;
-    if (this.engine) this.engine.go(to, i > from ? 1 : -1);
-    else this.index.set(to);
+    if (to === from) {
+      return;
+    }
+    if (this.engine) {
+      this.engine.go(to, i > from ? 1 : -1);
+    } else {
+      this.index.set(to);
+    }
   }
 
   protected onKey(event: KeyboardEvent): void {
     const step = this.stage().nativeElement.matches(':dir(rtl)') ? -1 : 1;
-    const keys: Record<string, number> = { ArrowLeft: this.index() - step, ArrowRight: this.index() + step, Home: 0, End: this.slides().length - 1 };
-    if (!(event.key in keys)) return;
+    const keys: Record<string, number> = {
+      ArrowLeft: this.index() - step,
+      ArrowRight: this.index() + step,
+      Home: 0,
+      End: this.slides().length - 1,
+    };
+    if (!(event.key in keys)) {
+      return;
+    }
     event.preventDefault();
     this.go(keys[event.key]);
   }

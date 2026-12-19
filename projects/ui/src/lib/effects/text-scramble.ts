@@ -1,17 +1,18 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
-  afterRenderEffect,
   computed,
+  DestroyRef,
+  type ElementRef,
   inject,
   input,
   untracked,
   viewChildren,
 } from '@angular/core';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+
 import { loadEffectStyles } from './styles';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
 /** Mid-width glyphs only, so a scrambled character stays close to the width it reserves. */
 const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
@@ -28,7 +29,11 @@ const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
     <span class="ruby-sr-only">{{ text() }}</span>
     <span aria-hidden="true">
       @for (char of chars(); track $index) {
-        <span #char class="ruby-scr-ch">{{ char }}</span>
+        <span
+          #char
+          class="ruby-scr-ch"
+          >{{ char }}</span
+        >
       }
     </span>
   `,
@@ -57,8 +62,8 @@ export class RubyTextScramble {
   private play(cells: HTMLElement[]): void {
     cancelAnimationFrame(this.frame);
     const duration = this.motion.ms(RUBY_DURATION.morph * 1.8);
-    const active = cells.filter((c) => c.textContent?.trim());
-    if (!duration || !active.length) {
+    const active = cells.filter((c) => c.textContent.trim() !== '');
+    if (duration === 0 || active.length === 0) {
       cells.forEach((c) => c.removeAttribute('data-glyph'));
       return;
     }
@@ -69,14 +74,23 @@ export class RubyTextScramble {
     const tick = (now: number) => {
       const t = (now - start) / duration;
       const swap = now - last > 45;
-      if (swap) last = now;
+      if (swap) {
+        last = now;
+      }
       active.forEach((c) => {
-        if (t >= settle.get(c)!) c.removeAttribute('data-glyph');
-        else if (swap) c.dataset['glyph'] = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        if (t >= settle.get(c)!) {
+          c.removeAttribute('data-glyph');
+        } else if (swap) {
+          c.setAttribute('data-glyph', GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+        }
       });
-      if (t < 1) this.frame = requestAnimationFrame(tick);
+      if (t < 1) {
+        this.frame = requestAnimationFrame(tick);
+      }
     };
-    active.forEach((c) => (c.dataset['glyph'] = GLYPHS[Math.floor(Math.random() * GLYPHS.length)]));
+    active.forEach((c) =>
+      c.setAttribute('data-glyph', GLYPHS[Math.floor(Math.random() * GLYPHS.length)]),
+    );
     this.frame = requestAnimationFrame(tick);
   }
 }

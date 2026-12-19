@@ -17,7 +17,9 @@
   --guide: var(--gray-400);
   display: block;
 
-  @media (pointer: coarse) { --row-h: max(40px, var(--ruby-tree-row-height, 40px)); }
+  @media (pointer: coarse) {
+    --row-h: max(40px, var(--ruby-tree-row-height, 40px));
+  }
 
   min-width: 0;
   color: var(--fg-2);
@@ -49,7 +51,12 @@
     color var(--t-hover) var(--ease-out),
     interactions.$push-transition;
 
-  @include interactions.hover { &:hover { background-color: var(--hover-fill); color: var(--fg); } }
+  @include interactions.hover {
+    &:hover {
+      background-color: var(--hover-fill);
+      color: var(--fg);
+    }
+  }
   @include interactions.still-on-hover;
 }
 
@@ -73,9 +80,13 @@
   color: var(--fg-3);
   font-size: 14px;
 
-  ruby-icon { transition: rotate var(--t-move) var(--ease-spring); }
+  ruby-icon {
+    transition: rotate var(--t-move) var(--ease-spring);
+  }
 }
-.ruby-tree-node[aria-expanded='true'] > .ruby-tree-row .ruby-tree-chevron ruby-icon { rotate: 90deg; }
+.ruby-tree-node[aria-expanded='true'] > .ruby-tree-row .ruby-tree-chevron ruby-icon {
+  rotate: 90deg;
+}
 
 .ruby-tree-icon {
   flex: none;

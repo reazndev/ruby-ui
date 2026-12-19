@@ -262,7 +262,8 @@ ruby-donut-chart {
   --s-top: var(--gray-1000);
   --s-bot: color-mix(in oklab, var(--gray-1000) 92%, var(--gray-700));
   --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
-  --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
+  --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth))))
+    drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
   position: relative;
   display: grid;
   gap: 2px;
@@ -332,7 +333,10 @@ ruby-donut-chart {
   height: 10px;
   border-radius: 3px;
   background: var(--c);
-  transition: opacity var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out), background var(--t-hover) var(--ease-out);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out),
+    background var(--t-hover) var(--ease-out);
 
   &[data-key='line'] {
     width: 12px;
@@ -384,7 +388,8 @@ ruby-donut-chart {
 .ruby-chart-body[data-status='busy'] .ruby-chart-marks {
   opacity: 0.4;
 }
-.ruby-chart-body:is([data-status='empty'], [data-status='error']) :is(.ruby-chart-svg, .ruby-donut-center),
+.ruby-chart-body:is([data-status='empty'], [data-status='error'])
+  :is(.ruby-chart-svg, .ruby-donut-center),
 .ruby-donut .ruby-chart-body[data-status='loading'] .ruby-chart-svg {
   visibility: hidden;
 }
@@ -440,7 +445,9 @@ ruby-donut-chart {
 }
 
 @keyframes ruby-chart-fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 @keyframes ruby-chart-pop {
   from {

@@ -1,7 +1,8 @@
-import { ApplicationConfig, ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet, provideRouter } from '@angular/router';
+import { type ApplicationConfig, ChangeDetectionStrategy, Component } from '@angular/core';
+import { provideRouter, RouterOutlet } from '@angular/router';
 import { provideRuby, withRubyPalette } from '@reazndev/ruby-ui';
 import { RubyViewTransitionImports, withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
+
 import { routes } from './pages';
 
 @Component({

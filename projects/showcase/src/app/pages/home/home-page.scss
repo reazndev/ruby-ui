@@ -13,7 +13,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-ruby-segmented button { font-size: 13px; }
+ruby-segmented button {
+  font-size: 13px;
+}
 
 // Stick within the gallery so the pill stays centred even when the sidebar becomes a drawer.
 .dock {
@@ -36,8 +38,11 @@ ruby-segmented button { font-size: 13px; }
   pointer-events: auto;
   --s-drop: var(--f1-drop-lift);
 
-  [rubyCopyButton] { font-size: var(--command-size, 14px); }
-  code, [rubyCopyButton]::before {
+  [rubyCopyButton] {
+    font-size: var(--command-size, 14px);
+  }
+  code,
+  [rubyCopyButton]::before {
     font: 500 1em/1 var(--font-mono, ui-monospace, monospace);
   }
 
@@ -72,28 +77,42 @@ ruby-segmented button { font-size: 13px; }
 
 // Reserve two rows above the dock. The rest of the catalog includes taller demos such as calendars.
 @container (min-width: 736px) {
-  .grid.core { grid-template-rows: repeat(2, clamp(190px, (100svh - var(--hero-height) - 104px) / 2, 300px)); }
+  .grid.core {
+    grid-template-rows: repeat(2, clamp(190px, (100svh - var(--hero-height) - 104px) / 2, 300px));
+  }
 }
 
 @container (max-width: 1023px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @container (max-width: 767px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @container (max-width: 575px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .grid.core { grid-template-rows: repeat(2, clamp(180px, 30svh, 260px)); }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid.core {
+    grid-template-rows: repeat(2, clamp(180px, 30svh, 260px));
+  }
 }
 
 @media (max-width: 759.98px) {
-  :host { min-height: calc(100dvh - 56px); }
+  :host {
+    min-height: calc(100dvh - 56px);
+  }
 }
 
 @media (max-width: 639.98px) {
-  .dock { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .dock {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
   .install {
     padding: 5px;
     --command-size: 13px;

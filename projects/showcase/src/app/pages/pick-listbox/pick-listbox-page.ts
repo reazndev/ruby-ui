@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyListbox, RubyListboxLook, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { REVIEWER } from '../demo-people';
-import { SC_KIT } from '../../kit/kit';
-import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyListbox, type RubyListboxLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import { REVIEWER } from '@showcase/pages/demo-people';
+import { LABELS, PEOPLE, STATUSES } from '@showcase/pages/pick-shared/data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 type ListboxMode = 'single' | 'multiple';
 
@@ -13,26 +13,37 @@ type ListboxMode = 'single' | 'multiple';
   imports: [SC_KIT, RubyListbox, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Listbox" lede="One highlight slides between rows and follows the pointer.">
+    <sc-page
+      title="Listbox"
+      lede="One highlight slides between rows and follows the pointer."
+    >
       <sc-versions>
-        <sc-version name="thumb" label="Sunken pill, default">
+        <sc-version
+          name="thumb"
+          label="Sunken pill, default"
+        >
           <div class="col">
             <ruby-listbox
               class="wide"
               [options]="statuses"
               [(value)]="status"
-              aria-label="Status" />
+              aria-label="Status"
+            />
             <p class="note">{{ status() }}</p>
           </div>
         </sc-version>
-        <sc-version name="pill" label="Soft pill">
+        <sc-version
+          name="pill"
+          label="Soft pill"
+        >
           <div class="col">
             <ruby-listbox
               class="wide"
               look="pill"
               [options]="statuses"
               [(value)]="status2"
-              aria-label="Status" />
+              aria-label="Status"
+            />
             <p class="note">{{ status2() }}</p>
           </div>
         </sc-version>
@@ -45,14 +56,16 @@ type ListboxMode = 'single' | 'multiple';
             mode="multiple"
             [options]="labels"
             [(value)]="picked"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
           <ruby-listbox
             class="wide"
             look="pill"
             mode="multiple"
             [options]="labels"
             [(value)]="picked"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </ng-container>
       </sc-section>
 
@@ -62,13 +75,15 @@ type ListboxMode = 'single' | 'multiple';
             class="wide"
             [options]="people"
             [(value)]="person"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
           <ruby-listbox
             class="wide"
             look="pill"
             [options]="people"
             [(value)]="person"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
 
@@ -79,29 +94,43 @@ type ListboxMode = 'single' | 'multiple';
             disabled
             [options]="statuses"
             [value]="status()"
-            aria-label="Status" />
+            aria-label="Status"
+          />
           <ruby-listbox
             class="wide"
             look="pill"
             disabled
             [options]="statuses"
             [value]="status2()"
-            aria-label="Status" />
+            aria-label="Status"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), mode: mode(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'thumb')"
-            aria-label="Look" /></label>
-          <label class="ctrl">Mode <ruby-select
-            [options]="modeOptions"
-            [value]="mode()"
-            (valueChange)="mode.set($event ?? 'single')"
-            aria-label="Mode" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ look: look(), mode: mode(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'thumb')"
+              aria-label="Look"
+          /></label>
+          <label class="ctrl"
+            >Mode
+            <ruby-select
+              [options]="modeOptions"
+              [value]="mode()"
+              (valueChange)="mode.set($event ?? 'single')"
+              aria-label="Mode"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -112,7 +141,8 @@ type ListboxMode = 'single' | 'multiple';
             [disabled]="disabled()"
             [options]="labels"
             [(value)]="tweaked"
-            aria-label="Labels" />
+            aria-label="Labels"
+          />
         </ng-container>
       </sc-section>
     </sc-page>

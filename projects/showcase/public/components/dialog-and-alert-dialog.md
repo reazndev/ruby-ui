@@ -201,21 +201,38 @@ export class Example {
 
 ```html
 <div class="row spread">
-  <button rubyButton [icon]="pencil" [rubyDialogTrigger]="dialog">Rename</button>
+  <button
+    rubyButton
+    [icon]="pencil"
+    [rubyDialogTrigger]="dialog"
+    >Rename</button
+  >
   <button
     rubyIconButton
     variant="secondary"
     [icon]="settings"
     aria-label="Rename"
-    [rubyDialogTrigger]="dialog"></button>
-  <button rubyButton variant="ghost" [rubyDialogTrigger]="dialog">Rename from here</button>
+    [rubyDialogTrigger]="dialog"
+  ></button>
+  <button
+    rubyButton
+    variant="ghost"
+    [rubyDialogTrigger]="dialog"
+    >Rename from here</button
+  >
 </div>
 
-<ng-template #dialog let-close="close">
+<ng-template
+  #dialog
+  let-close="close"
+>
   <ruby-dialog>
     <h2 rubyDialogTitle>Rename project</h2>
     <p rubyDialogDescription>The new name lasts until you leave this example.</p>
-    <form id="rename-project" (submit)="$event.preventDefault(); projectName.set(name.value.trim()); close()">
+    <form
+      id="rename-project"
+      (submit)="$event.preventDefault(); projectName.set(name.value.trim()); close()"
+    >
       <ruby-field>
         <input
           #name
@@ -223,16 +240,24 @@ export class Example {
           aria-label="Project name"
           [value]="projectName()"
           required
-          pattern=".*\S.*" />
+          pattern=".*\S.*"
+        />
       </ruby-field>
     </form>
     <footer rubyDialogActions>
-      <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
+      <button
+        rubyButton
+        variant="ghost"
+        rubyDialogClose
+        >Cancel</button
+      >
       <button
         rubyButton
         variant="primary"
         type="submit"
-        form="rename-project">Save</button>
+        form="rename-project"
+        >Save</button
+      >
     </footer>
   </ruby-dialog>
 </ng-template>

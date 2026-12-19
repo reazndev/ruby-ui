@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { RubyMotion } from '@reazndev/ruby-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PREVIEW_HOLD, PreviewState, previewLoop } from './preview';
+
+import { PREVIEW_HOLD, previewLoop, PreviewState } from './preview';
 
 describe('Gallery autoplay', () => {
   let state: PreviewState;
@@ -16,8 +17,12 @@ describe('Gallery autoplay', () => {
     value = 'initial';
     TestBed.runInInjectionContext(() => {
       previewLoop([
-        () => { value = 'initial'; },
-        () => { value = 'next'; },
+        () => {
+          value = 'initial';
+        },
+        () => {
+          value = 'next';
+        },
       ]);
     });
     TestBed.tick();

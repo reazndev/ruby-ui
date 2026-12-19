@@ -126,7 +126,7 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 ## Complete example
 
 ```ts
-import { Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
 import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 @Component({
@@ -148,19 +148,23 @@ export class Example {
   rubyShape
   rubyLayer="-1"
   role="radiogroup"
-  rubyHoverZone="button">
+  rubyHoverZone="button"
+>
   <span
     class="thumb"
     [rubyIndicator]="active()"
     rubyShape
     rubyLayer="1"
-    rubyPaint="control"></span>
+    rubyPaint="control"
+  ></span>
   @for (o of options; track o; let i = $index) {
     <button
       #opt
       role="radio"
       [attr.aria-checked]="selected() === i"
-      (click)="selected.set(i)">{{ o }}</button>
+      (click)="selected.set(i)"
+      >{{ o }}</button
+    >
   }
 </div>
 ```

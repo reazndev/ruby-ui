@@ -126,12 +126,18 @@ export class Example {
 ```
 
 ```html
-<ruby-cta-band class="wide" heading="Start building today" lede="Free while you try it. No card needed.">
+<ruby-cta-band
+  class="wide"
+  heading="Start building today"
+  lede="Free while you try it. No card needed."
+>
   <a
     rubyButton
     variant="primary"
     size="lg"
     href="#"
-    [iconEnd]="arrow">Get started</a>
+    [iconEnd]="arrow"
+    >Get started</a
+  >
 </ruby-cta-band>
 ```

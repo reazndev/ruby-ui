@@ -113,7 +113,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
+import { RubyExpandGallery, type RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 
 const COVER_ALTS = [
   'Dolomite ridge at sunrise',

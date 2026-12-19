@@ -1,22 +1,24 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   ElementRef,
-  afterNextRender,
-  computed,
   inject,
   input,
   numberAttribute,
   viewChildren,
 } from '@angular/core';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
-import { RubyLayer } from '../../foundations/shape/layer';
-import { RubyShape } from '../../foundations/shape/shape';
-import { RubyIcon } from '../../icons/icon';
-import { RubyIconData } from '../../icons/format';
+
 import { g2Box } from './g2';
 import { cancelAnimations } from '../../foundations/dom';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { type RubyIconData } from '../../icons/format';
+import { RubyIcon } from '../../icons/icon';
 
 /**
  * - `photo`: G2-clipped photos pop up along the path, tilted toward the travel, and shrink away.
@@ -50,15 +52,25 @@ const SPEC: Record<RubyCursorTrailVariant, { every: number; w: number; h: number
         #item
         class="item"
         [style.width.px]="spec().w"
-        [style.height.px]="spec().h">
+        [style.height.px]="spec().h"
+      >
         @switch (variant()) {
           @case ('photo') {
             <img
               [src]="slot.image"
               alt=""
               draggable="false"
-              [style.clip-path]="clip()" />
-            <svg class="edge" [attr.viewBox]="'0 0 ' + spec().w + ' ' + spec().h"><path transform="translate(.75 .75)" [attr.d]="edge()" /></svg>
+              [style.clip-path]="clip()"
+            />
+            <svg
+              class="edge"
+              [attr.viewBox]="'0 0 ' + spec().w + ' ' + spec().h"
+            >
+              <path
+                transform="translate(.75 .75)"
+                [attr.d]="edge()"
+              />
+            </svg>
           }
           @default {
             <span
@@ -66,7 +78,8 @@ const SPEC: Record<RubyCursorTrailVariant, { every: number; w: number; h: number
               rubyShape
               rubyLayer="1"
               rubyPaint="control"
-              [class.ruby]="$index % 3 === 0">
+              [class.ruby]="$index % 3 === 0"
+            >
               @if (slot.icon) {
                 <ruby-icon [icon]="slot.icon" />
               }
@@ -94,7 +107,9 @@ export class RubyCursorTrail {
       icon: this.icons()[i % Math.max(1, this.icons().length)],
     })),
   );
-  protected readonly clip = computed(() => `path('${g2Box(this.spec().w, this.spec().h, this.spec().r)}')`);
+  protected readonly clip = computed(
+    () => `path('${g2Box(this.spec().w, this.spec().h, this.spec().r)}')`,
+  );
   /** The edge light drawn over a photo, inset half a stroke. */
   protected readonly edge = computed(() => {
     const { w, h, r } = this.spec();
@@ -105,7 +120,7 @@ export class RubyCursorTrail {
   private readonly motion = inject(RubyMotion);
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     let last: { x: number; y: number } | null = null;
     let travelled = 0;
@@ -113,7 +128,9 @@ export class RubyCursorTrail {
     let z = 0;
 
     const move = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || this.motion.instant()) return;
+      if (e.pointerType === 'touch' || this.motion.instant()) {
+        return;
+      }
       const box = host.getBoundingClientRect();
       const x = e.clientX - box.left;
       const y = e.clientY - box.top;
@@ -123,18 +140,24 @@ export class RubyCursorTrail {
       }
       const dx = x - last.x;
       travelled += Math.hypot(dx, y - last.y);
-      if (travelled < this.spec().every) return;
+      if (travelled < this.spec().every) {
+        return;
+      }
       travelled = 0;
       const items = this.items();
-      const item = items[next++ % items.length]?.nativeElement;
-      if (item) this.drop(item, x, y, x - last.x, ++z);
+      const item = items.at(next++ % items.length)?.nativeElement;
+      if (item) {
+        this.drop(item, x, y, x - last.x, ++z);
+      }
       last = { x, y };
     };
     const leave = () => (last = null);
 
     afterNextRender(() => {
       const region = host.parentElement;
-      if (!region) return;
+      if (!region) {
+        return;
+      }
       region.addEventListener('pointermove', move, { passive: true });
       region.addEventListener('pointerleave', leave, { passive: true });
       destroyRef.onDestroy(() => {
@@ -148,9 +171,9 @@ export class RubyCursorTrail {
   private drop(item: HTMLElement, x: number, y: number, dx: number, z: number): void {
     const { w, h } = this.spec();
     cancelAnimations(item);
-    item.style.left = `${x - w / 2}px`;
-    item.style.top = `${y - h / 2}px`;
-    item.style.zIndex = String(z);
+    item.style.setProperty('left', `${x - w / 2}px`);
+    item.style.setProperty('top', `${y - h / 2}px`);
+    item.style.setProperty('z-index', String(z));
     const life = this.motion.ms(RUBY_DURATION.morph * 2.4);
     // Tilt toward the travel, up to 10°.
     const tilt = Math.max(-10, Math.min(10, dx * 0.4));

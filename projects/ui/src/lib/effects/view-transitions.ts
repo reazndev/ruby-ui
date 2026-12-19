@@ -1,42 +1,54 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  contentChild,
   CSP_NONCE,
-  DOCUMENT,
   DestroyRef,
   Directive,
+  DOCUMENT,
   ElementRef,
+  inject,
   Injectable,
   InjectionToken,
-  Injector,
-  OnInit,
-  PLATFORM_ID,
-  ValueProvider,
-  contentChild,
-  inject,
+  type Injector,
   input,
+  type OnInit,
+  PLATFORM_ID,
 } from '@angular/core';
 import {
   ActivatedRoute,
-  ActivatedRouteSnapshot,
+  type ActivatedRouteSnapshot,
   NavigationCancel,
   NavigationEnd,
   NavigationError,
   NavigationStart,
   PRIMARY_OUTLET,
-  Route,
-  RouteReuseStrategy,
   Router,
+  RouteReuseStrategy,
   RouterOutlet,
-  ViewTransitionInfo,
-  ViewTransitionsFeature,
+  type ViewTransitionInfo,
+  type ViewTransitionsFeature,
   withViewTransitions,
 } from '@angular/router';
-import { RUBY_CONFIG, RubyTransitionsConfig } from '../foundations/config/config';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { motionBlurFilter } from '../foundations/motion/effects';
-import { RubyRouteReuse, hasComponent } from './keep-alive';
+
+import { RubyRouteReuse } from './keep-alive';
+import {
+  chain,
+  childrenOf,
+  detachable,
+  firstChange,
+  outletOf,
+  pathOf,
+  pathTo,
+  type Region,
+  segments,
+  siblingIndex,
+  subtree,
+} from './route-path';
 import { RouteSwap } from './route-swap';
 import { loadEffectStyles } from './styles';
+import { RUBY_CONFIG, type RubyTransitionsConfig } from '../foundations/config/tokens';
+import { motionBlurFilter } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
 /** Which way swapped route content travels (motion rule 2). `none` cross-fades in place. */
 export type RubyRouteDirection = 'forward' | 'back' | 'none';
@@ -57,15 +69,6 @@ const RUBY_VIEW_TRANSITIONS = new InjectionToken<RubyTransitionsConfig>('RUBY_VI
   factory: () => ({}),
 });
 
-interface Region {
-  el: HTMLElement;
-  /** Router level its outlet renders: 1 for an outlet in the root component. */
-  level: number;
-  mode: () => RubyRouteTransitionMode;
-  /** Name of the outlet inside the region. */
-  outlet: () => string;
-}
-
 interface Holder {
   el: HTMLElement;
   key: () => string;
@@ -80,48 +83,8 @@ interface Run {
   styles: HTMLStyleElement[];
 }
 
-/** The primary-outlet chain of a router state, root first. */
-function chain(root: ActivatedRouteSnapshot): ActivatedRouteSnapshot[] {
-  const out: ActivatedRouteSnapshot[] = [];
-  for (let r: ActivatedRouteSnapshot | undefined = root; r; r = r.children.find((c) => c.outlet === PRIMARY_OUTLET)) out.push(r);
-  return out;
-}
-
-const segments = (routes: ActivatedRouteSnapshot[]) => routes.flatMap((r) => r.url.map((s) => s.path));
-const pathOf = (routes: ActivatedRouteSnapshot[]) => segments(routes).join('/');
-const sameLevel = (a?: ActivatedRouteSnapshot, b?: ActivatedRouteSnapshot) =>
-  !!a && !!b && a.routeConfig === b.routeConfig && a.url.join('/') === b.url.join('/');
-
-/** Router-config children, including lazy children the router already loaded. */
-function childrenOf(route: Route | null | undefined, root: Route[]): Route[] | undefined {
-  if (!route) return root;
-  // `_loadedRoutes` is router-internal; without it lazy siblings simply have no order.
-  const children = route.children ?? (route as { _loadedRoutes?: Route[] })._loadedRoutes;
-  return Array.isArray(children) ? children : undefined;
-}
-
-/** Index of the first route level that differs between two chains; their length when none does. */
-function firstChange(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[]): number {
-  let level = 1;
-  while (level < Math.max(before.length, after.length) && sameLevel(before[level], after[level])) level++;
-  return level;
-}
-
-/** The route a region's outlet renders, in a router state. */
-const outletOf = (root: ActivatedRouteSnapshot, r: Region) => chain(root)[r.level - 1]?.children.find((c) => c.outlet === r.outlet());
-
-/** The routes down to what a region shows: the primary chain, or through the region's named outlet. */
-function pathTo(root: ActivatedRouteSnapshot, region?: Region): ActivatedRouteSnapshot[] {
-  if (!region || region.outlet() === PRIMARY_OUTLET) return chain(root);
-  const inside = outletOf(root, region);
-  return [...chain(root).slice(0, region.level), ...(inside ? chain(inside) : [])];
-}
-
-/** A route subtree as text, to tell whether a named outlet's content changed. */
-const subtree = (r?: ActivatedRouteSnapshot): string =>
-  r ? `${r.routeConfig?.path}/${r.url.join('/')}(${r.children.map(subtree).join(',')})` : '';
-
-const nameOf = (key: string) => `ruby-vt-${key.replace(/[^a-zA-Z0-9-]/gu, (ch) => '_' + ch.codePointAt(0)!.toString(16) + '_')}`;
+const nameOf = (key: string) =>
+  `ruby-vt-${key.replace(/[^a-zA-Z0-9-]/gu, (ch) => '_' + ch.codePointAt(0)!.toString(16) + '_')}`;
 
 /** Angular's hook that runs right before the router activates new routes (internal to the router). */
 type CreateViewTransition = (
@@ -145,12 +108,17 @@ export class RubyViewTransitions {
   private readonly router = inject(Router);
   private readonly motion = inject(RubyMotion);
   private readonly direct = inject(RUBY_VIEW_TRANSITIONS);
-  private readonly options: RubyTransitionsConfig = { ...inject(RUBY_CONFIG).transitions, ...this.direct };
+  private readonly options: RubyTransitionsConfig = {
+    ...inject(RUBY_CONFIG).transitions,
+    ...this.direct,
+  };
   private readonly enabled = this.options.enabled ?? true;
   private readonly shift = this.options.shift ?? SHIFT;
   /** @internal The mode of a `rubyRouteTransition` region that sets none. */
   readonly defaultAxis: RubyRouteTransitionMode = this.options.defaultAxis ?? 'x';
-  private readonly reuse = ((s) => (s instanceof RubyRouteReuse ? s : undefined))(inject(RouteReuseStrategy));
+  private readonly reuse = ((s) => (s instanceof RubyRouteReuse ? s : undefined))(
+    inject(RouteReuseStrategy),
+  );
   private readonly regions = new Set<Region>();
   private readonly holders = new Set<Holder>();
   /** The shared element the user clicked, until the navigation it starts picks it up. */
@@ -169,11 +137,13 @@ export class RubyViewTransitions {
 
   constructor() {
     loadEffectStyles();
-    if (!this.browser) return;
+    if (!this.browser) {
+      return;
+    }
     this.router.events.subscribe((e) => {
       if (e instanceof NavigationStart) {
         const fresh = this.armed && performance.now() - this.armed.at < ARM_MS;
-        this.origin = fresh ? this.armed!.holder : undefined;
+        this.origin = fresh === true ? this.armed!.holder : undefined;
         this.armed = undefined;
       } else if (e instanceof NavigationEnd) {
         this.entry = this.historyIndex();
@@ -196,16 +166,20 @@ export class RubyViewTransitions {
   addHolder(holder: Holder): () => void {
     this.holders.add(holder);
     const run = this.run;
-    if (run?.keys.has(holder.key())) {
+    if (run?.keys.has(holder.key()) === true) {
       // The new page's twin: it takes the name from the old element if that one is still here.
       run.named.forEach((el) => {
-        if (el.style.viewTransitionName === nameOf(holder.key())) el.style.viewTransitionName = '';
+        if (el.style.viewTransitionName === nameOf(holder.key())) {
+          el.style.setProperty('view-transition-name', '');
+        }
       });
       this.name(holder.el, nameOf(holder.key()), run);
     }
     return () => {
       this.holders.delete(holder);
-      if (this.armed?.holder === holder) this.armed = undefined;
+      if (this.armed?.holder === holder) {
+        this.armed = undefined;
+      }
     };
   }
 
@@ -238,8 +212,13 @@ export class RubyViewTransitions {
     }
     const region = this.region(from, to);
     this.morph = this.sharedOrigin(pathTo(from, region), pathTo(to, region));
-    const swap = this.morph || region?.mode() === 'morph' ? undefined : this.prepareSwap(before, after, region);
-    if (!swap) return viewTransition();
+    const swap =
+      this.morph || region?.mode() === 'morph'
+        ? undefined
+        : this.prepareSwap(before, after, region);
+    if (!swap) {
+      return viewTransition();
+    }
     this.swap = swap;
     return undefined;
   }
@@ -249,32 +228,51 @@ export class RubyViewTransitions {
    * the router detaches whole from a primary outlet: a new component (not a reused one with new
    * params), whose child routes would otherwise be torn out of it.
    */
-  private prepareSwap(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[], region?: Region): RouteSwap | undefined {
+  private prepareSwap(
+    before: ActivatedRouteSnapshot[],
+    after: ActivatedRouteSnapshot[],
+    region?: Region,
+  ): RouteSwap | undefined {
     const reuse = this.reuse;
     const level = firstChange(before, after);
-    const leaving = before.slice(level).find((r) => r.component);
-    if (!reuse || !leaving || leaving.children.some(hasComponent) || before[level]?.routeConfig === after[level]?.routeConfig) return undefined;
-    if (region && region.outlet() !== PRIMARY_OUTLET) return undefined;
+    const leaving = detachable(before, after, level);
+    if (!reuse || !leaving) {
+      return undefined;
+    }
+    if (region && region.outlet() !== PRIMARY_OUTLET) {
+      return undefined;
+    }
     const sign = { forward: 1, back: -1, none: 0 }[this.direction(before, after, level)];
     const depth = before.slice(1, before.indexOf(leaving) + 1).filter((r) => r.component).length;
     const axis = region?.mode();
     const swap = RouteSwap.measure(this.doc, depth, {
-      slide: axis && axis !== 'morph' ? { axis, sign, shift: this.shift } : undefined,
+      slide: axis !== undefined && axis !== 'morph' ? { axis, sign, shift: this.shift } : undefined,
       move: this.motion.ms(RUBY_DURATION.move),
       morph: this.motion.ms(RUBY_DURATION.morph),
     });
-    if (swap) reuse.hold(leaving, (handle) => swap.take(handle, () => reuse.release(leaving, handle)));
+    if (swap) {
+      reuse.hold(leaving, (handle) => swap.take(handle, () => reuse.release(leaving, handle)));
+    }
     return swap ?? undefined;
   }
 
   /** The element the user clicked, or the twin of the last morph when going back to where it started. */
-  private sharedOrigin(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[]): Holder | undefined {
+  private sharedOrigin(
+    before: ActivatedRouteSnapshot[],
+    after: ActivatedRouteSnapshot[],
+  ): Holder | undefined {
     const fromPath = pathOf(before);
     const toPath = pathOf(after);
-    const back = this.last && this.last.to === fromPath && this.last.from === toPath ? this.last.key : undefined;
-    const old = this.origin?.el.isConnected ? this.origin : [...this.holders].find((h) => h.key() === back && h.el.isConnected);
+    const back =
+      this.last?.to === fromPath && this.last.from === toPath ? this.last.key : undefined;
+    const old =
+      this.origin?.el.isConnected === true
+        ? this.origin
+        : [...this.holders].find((h) => h.key() === back && h.el.isConnected);
     this.origin = undefined;
-    if (old) this.last = { key: old.key(), from: fromPath, to: toPath };
+    if (old) {
+      this.last = { key: old.key(), from: fromPath, to: toPath };
+    }
     return old;
   }
 
@@ -294,31 +292,55 @@ export class RubyViewTransitions {
     const morph = region?.mode() === 'morph';
     const run: Run = { keys: new Set(), named: new Set(), from: new Map(), styles: [] };
     this.run = run;
-    if (region) this.name(region.el, ROUTE_NAME, run);
+    if (region) {
+      this.name(region.el, ROUTE_NAME, run);
+    }
     // Morph: every shared element in the region travels to its twin's box; one that stays put stays still.
-    if (morph) [...this.holders].filter((h) => region.el.contains(h.el)).forEach((h) => this.share(h, run));
+    if (morph) {
+      [...this.holders].filter((h) => region.el.contains(h.el)).forEach((h) => this.share(h, run));
+    }
 
     // The shared element beforeActivate picked: the one the user clicked, or the twin of the last morph.
     const old = this.morph;
     this.morph = undefined;
-    if (old) this.share(old, run);
+    if (old) {
+      this.share(old, run);
+    }
 
+    this.styleTransition(html, region, morph, direction);
+
+    transition.ready
+      .then(() => this.run === run && this.blur(run, region))
+      .catch(() => {
+        /* A cancelled animation has no completion work. */
+      });
+    transition.finished.finally(() => this.end(run)).catch((error: unknown) => reportError(error));
+  }
+
+  private styleTransition(
+    html: HTMLElement,
+    region: Region | undefined,
+    morph: boolean,
+    direction: RubyRouteDirection,
+  ): void {
     html.setAttribute('data-ruby-vt', morph ? 'none' : direction);
     html.setAttribute('data-ruby-vt-axis', morph ? 'x' : (region?.mode() ?? 'x'));
-    if (region) html.setAttribute('data-ruby-vt-region', '');
-    if (morph) html.setAttribute('data-ruby-vt-morph', '');
+    if (region) {
+      html.setAttribute('data-ruby-vt-region', '');
+    }
+    if (morph) {
+      html.setAttribute('data-ruby-vt-morph', '');
+    }
     // provideRuby({ transitions: { shift } }) reaches the CSS through #ruby-config; a shift passed
     // to withRubyViewTransitions only through this run.
     if (this.direct.shift != null) {
       // A run that starts while another runs finds our own value; keep the app's from the first.
-      this.ownShift ??= { value: html.style.getPropertyValue('--ruby-vt-shift'), priority: html.style.getPropertyPriority('--ruby-vt-shift') };
+      this.ownShift ??= {
+        value: html.style.getPropertyValue('--ruby-vt-shift'),
+        priority: html.style.getPropertyPriority('--ruby-vt-shift'),
+      };
       html.style.setProperty('--ruby-vt-shift', `${this.shift}px`);
     }
-
-    transition.ready
-      .then(() => this.run === run && this.blur(run, region))
-      .catch(() => {});
-    transition.finished.finally(() => this.end(run));
   }
 
   /**
@@ -327,15 +349,22 @@ export class RubyViewTransitions {
    * page cross-fades. When no route changed (a query or fragment), the deepest primary region.
    */
   private region(from: ActivatedRouteSnapshot, to: ActivatedRouteSnapshot): Region | undefined {
-    const deepest = (regions: Region[]) => regions.sort((a, b) => b.level - a.level)[0];
+    const deepest = (regions: Region[]) => regions.sort((a, b) => b.level - a.level).at(0);
     const before = chain(from);
     const after = chain(to);
     const level = firstChange(before, after);
     const regions = [...this.regions].filter((r) => r.el.isConnected);
-    const primary = deepest(regions.filter((r) => r.outlet() === PRIMARY_OUTLET && r.level <= level));
-    if (level < Math.max(before.length, after.length)) return primary;
+    const primary = deepest(
+      regions.filter((r) => r.outlet() === PRIMARY_OUTLET && r.level <= level),
+    );
+    if (level < Math.max(before.length, after.length)) {
+      return primary;
+    }
     const named = deepest(
-      regions.filter((r) => r.outlet() !== PRIMARY_OUTLET && subtree(outletOf(from, r)) !== subtree(outletOf(to, r))),
+      regions.filter(
+        (r) =>
+          r.outlet() !== PRIMARY_OUTLET && subtree(outletOf(from, r)) !== subtree(outletOf(to, r)),
+      ),
     );
     return named ?? (subtree(from) === subtree(to) ? primary : undefined);
   }
@@ -344,7 +373,9 @@ export class RubyViewTransitions {
   private share(holder: Holder, run: Run): void {
     const key = holder.key();
     // Within one page each name must be unique, or the browser skips the whole transition.
-    if (run.keys.has(key)) return;
+    if (run.keys.has(key)) {
+      return;
+    }
     run.keys.add(key);
     run.from.set(key, holder.el.getBoundingClientRect());
     this.name(holder.el, nameOf(key), run);
@@ -354,18 +385,33 @@ export class RubyViewTransitions {
    * Direction of travel: deeper or shallower URLs first, then the order of sibling routes in the
    * router config (tabs declared left to right), then history (back and forward buttons).
    */
-  private direction(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[], level: number): RubyRouteDirection {
+  private direction(
+    before: ActivatedRouteSnapshot[],
+    after: ActivatedRouteSnapshot[],
+    level: number,
+  ): RubyRouteDirection {
     const a = segments(before);
     const b = segments(after);
-    const prefix = (short: string[], long: string[]) => short.length < long.length && short.every((s, i) => s === long[i]);
-    if (prefix(a, b)) return 'forward';
-    if (prefix(b, a)) return 'back';
+    const prefix = (short: string[], long: string[]) =>
+      short.length < long.length && short.every((s, i) => s === long[i]);
+    if (prefix(a, b)) {
+      return 'forward';
+    }
+    if (prefix(b, a)) {
+      return 'back';
+    }
 
     const siblings = childrenOf(after[level - 1]?.routeConfig, this.router.config);
-    const i = siblings?.indexOf(before[level]?.routeConfig as Route) ?? -1;
-    const j = siblings?.indexOf(after[level]?.routeConfig as Route) ?? -1;
-    if (i >= 0 && j >= 0 && i !== j) return j > i ? 'forward' : 'back';
+    const i = siblingIndex(siblings, before[level]);
+    const j = siblingIndex(siblings, after[level]);
+    if (i >= 0 && j >= 0 && i !== j) {
+      return j > i ? 'forward' : 'back';
+    }
 
+    return this.historyDirection();
+  }
+
+  private historyDirection(): RubyRouteDirection {
     if (this.router.currentNavigation()?.trigger === 'popstate') {
       const now = this.historyIndex();
       return now == null || this.entry == null || now < this.entry ? 'back' : 'forward';
@@ -381,43 +427,61 @@ export class RubyViewTransitions {
     const html = this.doc.documentElement;
     const set = (prop: string, duration: number, axis: 'x' | 'y') => {
       const url = motionBlurFilter(this.doc, duration, 1.2, axis, () => {
-        if (html.style.getPropertyValue(prop) === url) html.style.removeProperty(prop);
+        if (html.style.getPropertyValue(prop) === url) {
+          html.style.removeProperty(prop);
+        }
       });
-      if (url) html.style.setProperty(prop, url);
+      if (url !== null && url !== '') {
+        html.style.setProperty(prop, url);
+      }
     };
     const mode = region?.mode();
-    if (mode && mode !== 'morph' && html.getAttribute('data-ruby-vt') !== 'none') set('--ruby-vt-route-blur', this.motion.ms(RUBY_DURATION.move), mode);
+    if (mode !== undefined && mode !== 'morph' && html.getAttribute('data-ruby-vt') !== 'none') {
+      set('--ruby-vt-route-blur', this.motion.ms(RUBY_DURATION.move), mode);
+    }
 
     // Per element: a blur only on those that travel, so elements that stay put stay sharp; and in
     // morph mode a quick cross-fade for those that resize, whose two images differ in shape.
     const morph = mode === 'morph';
     const rules = [...run.from].flatMap(([key, a]) => {
-      const twin = [...this.holders].find((h) => h.key() === key && h.el.style.viewTransitionName === nameOf(key));
-      if (!twin) return [];
+      const twin = [...this.holders].find(
+        (h) => h.key() === key && h.el.style.viewTransitionName === nameOf(key),
+      );
+      if (!twin) {
+        return [];
+      }
       const b = twin.el.getBoundingClientRect();
       const dx = Math.abs(b.x + b.width / 2 - (a.x + a.width / 2));
       const dy = Math.abs(b.y + b.height / 2 - (a.y + a.height / 2));
-      const url = dx + dy > 1 && motionBlurFilter(this.doc, this.motion.ms(RUBY_DURATION.morph), 1.2, dx > dy ? 'x' : 'y');
+      const url =
+        dx + dy > 1 &&
+        motionBlurFilter(this.doc, this.motion.ms(RUBY_DURATION.morph), 1.2, dx > dy ? 'x' : 'y');
       const resized = Math.abs(b.width - a.width) + Math.abs(b.height - a.height) > 1;
       const name = nameOf(key);
       return [
-        url ? `:root::view-transition-old(${name}), :root::view-transition-new(${name}) { filter: ${url}; }` : '',
+        typeof url === 'string' && url.length > 0
+          ? `:root::view-transition-old(${name}), :root::view-transition-new(${name}) { filter: ${url}; }`
+          : '',
         // Both images over the same short time, so the card stays solid while it reshapes.
         morph && resized
           ? `:root[data-ruby-vt][data-ruby-vt-morph]::view-transition-old(${name}), :root[data-ruby-vt][data-ruby-vt-morph]::view-transition-new(${name}) { animation-duration: calc(var(--t-morph) * 0.4); }`
           : '',
       ].filter(Boolean);
     });
-    if (!rules.length) return;
+    if (rules.length === 0) {
+      return;
+    }
     const style = this.doc.createElement('style');
-    if (this.nonce) style.setAttribute('nonce', this.nonce);
+    if (this.nonce !== null && this.nonce !== '') {
+      style.setAttribute('nonce', this.nonce);
+    }
     style.textContent = rules.join('\n');
     this.doc.head.append(style);
     run.styles.push(style);
   }
 
   private name(el: HTMLElement, name: string, run: Run): void {
-    el.style.viewTransitionName = name;
+    el.style.setProperty('view-transition-name', name);
     run.named.add(el);
   }
 
@@ -425,16 +489,25 @@ export class RubyViewTransitions {
     run.styles.forEach((style) => style.remove());
     // A newer transition may have named the same element (the region) already; leave those.
     run.named.forEach((el) => {
-      if (this.run === run || !this.run?.named.has(el)) el.style.viewTransitionName = '';
+      if (this.run === run || this.run?.named.has(el) !== true) {
+        el.style.setProperty('view-transition-name', '');
+      }
     });
-    if (this.run !== run) return;
+    if (this.run !== run) {
+      return;
+    }
     this.run = undefined;
     const html = this.doc.documentElement;
-    ['data-ruby-vt', 'data-ruby-vt-axis', 'data-ruby-vt-region', 'data-ruby-vt-morph'].forEach((name) => html.removeAttribute(name));
+    ['data-ruby-vt', 'data-ruby-vt-axis', 'data-ruby-vt-region', 'data-ruby-vt-morph'].forEach(
+      (name) => html.removeAttribute(name),
+    );
     if (this.ownShift) {
       const { value, priority } = this.ownShift;
-      if (value) html.style.setProperty('--ruby-vt-shift', value, priority);
-      else html.style.removeProperty('--ruby-vt-shift');
+      if (value !== '') {
+        html.style.setProperty('--ruby-vt-shift', value, priority);
+      } else {
+        html.style.removeProperty('--ruby-vt-shift');
+      }
       this.ownShift = undefined;
     }
   }
@@ -445,10 +518,32 @@ export class RubyViewTransitions {
   }
 
   private historyIndex(): number | undefined {
-    if (!this.browser) return undefined;
-    const nav = (this.doc.defaultView as { navigation?: { currentEntry?: { index: number } } } | null)?.navigation;
-    return nav?.currentEntry?.index;
+    if (!this.browser) {
+      return undefined;
+    }
+    const view = this.doc.defaultView;
+    if (!view || !('navigation' in view)) {
+      return undefined;
+    }
+    const nav = view.navigation;
+    return nav.currentEntry?.index;
   }
+}
+
+interface TransitionProvider {
+  provide: InjectionToken<CreateViewTransition>;
+  useValue: CreateViewTransition;
+}
+
+function isTransitionProvider(provider: unknown): provider is TransitionProvider {
+  return (
+    typeof provider === 'object' &&
+    provider !== null &&
+    'provide' in provider &&
+    provider.provide instanceof InjectionToken &&
+    'useValue' in provider &&
+    typeof provider.useValue === 'function'
+  );
 }
 
 /**
@@ -467,21 +562,32 @@ export class RubyViewTransitions {
  *
  *   provideRouter(routes, withRubyViewTransitions())
  */
-export function withRubyViewTransitions(options: RubyTransitionsConfig = {}): ViewTransitionsFeature {
+export function withRubyViewTransitions(
+  options: RubyTransitionsConfig = {},
+): ViewTransitionsFeature {
   const own = { provide: RUBY_VIEW_TRANSITIONS, useValue: options };
   const feature = withViewTransitions({
     onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info),
   });
   // Angular's hook that creates the view transition is the one function-valued provider.
-  if (!Array.isArray(feature.ɵproviders)) return withViewTransitions({ skipInitialTransition: true });
-  const create = feature.ɵproviders.find((p): p is ValueProvider => typeof (p as ValueProvider).useValue === 'function');
+  if (!Array.isArray(feature.ɵproviders)) {
+    return withViewTransitions({ skipInitialTransition: true });
+  }
+  const create = feature.ɵproviders.find(isTransitionProvider);
   if (!create) {
-    const fallback = withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info) });
+    const fallback = withViewTransitions({
+      skipInitialTransition: true,
+      onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info),
+    });
     return { ...fallback, ɵproviders: [...fallback.ɵproviders, own] };
   }
-  const viewTransition = create.useValue as CreateViewTransition;
+  const viewTransition = create.useValue;
   const beforeActivate: CreateViewTransition = (injector, from, to, uaTransition) =>
-    injector.get(RubyViewTransitions).beforeActivate(from, to, !!uaTransition, () => viewTransition(injector, from, to, uaTransition));
+    injector
+      .get(RubyViewTransitions)
+      .beforeActivate(from, to, uaTransition === true, () =>
+        viewTransition(injector, from, to, uaTransition),
+      );
   return {
     ...feature,
     ɵproviders: [
@@ -509,17 +615,22 @@ export class RubyRouteTransition {
    * `x` for tab-like siblings, `y` for a vertical list of pages, `morph` for one page rearranged
    * into another. Unset, `provideRuby({ transitions: { defaultAxis } })` decides, else `x`.
    */
-  readonly mode = input<RubyRouteTransitionMode, RubyRouteTransitionMode | ''>(this.transitions.defaultAxis, {
-    alias: 'rubyRouteTransition',
-    transform: (v) => v || this.transitions.defaultAxis,
-  });
+  readonly mode = input<RubyRouteTransitionMode, RubyRouteTransitionMode | ''>(
+    this.transitions.defaultAxis,
+    {
+      alias: 'rubyRouteTransition',
+      transform: (v) => (v === '' ? this.transitions.defaultAxis : v),
+    },
+  );
   private readonly outlet = contentChild(RouterOutlet);
 
   constructor() {
-    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const level = inject(ActivatedRoute).pathFromRoot.length;
     const outlet = () => this.outlet()?.name ?? PRIMARY_OUTLET;
-    inject(DestroyRef).onDestroy(this.transitions.addRegion({ el, level, mode: this.mode, outlet }));
+    inject(DestroyRef).onDestroy(
+      this.transitions.addRegion({ el, level, mode: this.mode, outlet }),
+    );
   }
 }
 
@@ -537,14 +648,21 @@ export class RubyTransitionName implements OnInit {
   readonly key = input.required<string>({ alias: 'rubyTransitionName' });
   private readonly transitions = inject(RubyViewTransitions);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly holder: Holder = { el: inject(ElementRef).nativeElement, key: this.key };
+  private readonly holder: Holder = {
+    el: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
+    key: this.key,
+  };
 
   constructor() {
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
+      return;
+    }
     // Capture phase: a routerLink inside starts navigating before the click bubbles up here.
     const arm = () => this.transitions.arm(this.holder);
     this.holder.el.addEventListener('click', arm, { capture: true });
-    this.destroyRef.onDestroy(() => this.holder.el.removeEventListener('click', arm, { capture: true }));
+    this.destroyRef.onDestroy(() =>
+      this.holder.el.removeEventListener('click', arm, { capture: true }),
+    );
   }
 
   ngOnInit(): void {

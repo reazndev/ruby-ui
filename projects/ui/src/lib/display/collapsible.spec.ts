@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { RubyMotion } from '../foundations/motion/motion';
+
 import { RubyCollapsibleImports } from './collapsible';
+import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
+import { requireElement } from '../foundations/targets';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -15,7 +18,10 @@ afterEach(() => {
   imports: [RubyCollapsibleImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div rubyCollapsible [(open)]="open">
+    <div
+      rubyCollapsible
+      [(open)]="open"
+    >
       <button rubyCollapsibleTrigger>Details</button>
       <ruby-collapsible-content>
         <p class="eager">Always here</p>
@@ -31,16 +37,11 @@ class Host {
 describe('RubyCollapsibleLazy', () => {
   // jsdom has no ResizeObserver, which the content's height animation uses.
   beforeAll(() => {
-    const ignore = (): void => undefined;
-    globalThis.AnimationEvent ??= class extends Event {
-      readonly animationName = "";
+    const browser: Partial<typeof globalThis> = globalThis;
+    browser.AnimationEvent ??= class extends Event {
+      readonly animationName = '';
       readonly elapsedTime = 0;
-      readonly pseudoElement = "";
-    };
-    globalThis.ResizeObserver ??= class {
-      observe = ignore;
-      unobserve = ignore;
-      disconnect = ignore;
+      readonly pseudoElement = '';
     };
   });
 
@@ -48,7 +49,7 @@ describe('RubyCollapsibleLazy', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
-    const el = fixture.nativeElement as HTMLElement;
+    const el = fixtureHost(fixture);
     const setOpen = (open: boolean) => {
       fixture.componentInstance.open.set(open);
       fixture.detectChanges();
@@ -66,9 +67,9 @@ describe('RubyCollapsibleLazy', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    const panel = root.querySelector('ruby-collapsible-content') as HTMLElement;
-    const inner = panel.firstElementChild as HTMLElement;
+    const root = fixtureHost(fixture);
+    const panel = requireElement(root.querySelector('ruby-collapsible-content'), HTMLElement);
+    const inner = requireElement(panel.firstElementChild, HTMLElement);
     const outside = vi.fn((): Animation[] => []);
     const inside = vi.fn((): Animation[] => []);
     panel.getAnimations = outside;
@@ -97,10 +98,14 @@ describe('RubyCollapsibleLazy', () => {
     const fixture = TestBed.createComponent(Host);
     fixture.componentInstance.open.set(true);
     fixture.detectChanges();
-    const panel = (fixture.nativeElement as HTMLElement).querySelector('ruby-collapsible-content') as HTMLElement;
+    const panel = fixtureHost(fixture).querySelector<HTMLElement>('ruby-collapsible-content')!;
     const query = vi.fn((): Animation[] => []);
-    panel.getAnimations = query;
-    (panel.firstElementChild as HTMLElement).getAnimations = query;
+    Object.defineProperty(panel, 'getAnimations', {
+      configurable: true,
+      writable: true,
+      value: query,
+    });
+    requireElement(panel.firstElementChild, HTMLElement).getAnimations = query;
     await Promise.resolve();
     await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     expect(panel.hasAttribute('data-open')).toBe(true);
@@ -111,12 +116,16 @@ describe('RubyCollapsibleLazy', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
-    const panel = (fixture.nativeElement as HTMLElement).querySelector('ruby-collapsible-content') as HTMLElement;
+    const panel = fixtureHost(fixture).querySelector<HTMLElement>('ruby-collapsible-content')!;
     let finish!: () => void;
     const finished = new Promise<void>((resolve) => (finish = resolve));
-    const query = vi.fn(() => [{ finished }] as unknown as Animation[]);
-    panel.getAnimations = query;
-    (panel.firstElementChild as HTMLElement).getAnimations = () => [];
+    const query = vi.fn(() => [{ finished }]);
+    Object.defineProperty(panel, 'getAnimations', {
+      configurable: true,
+      writable: true,
+      value: query,
+    });
+    requireElement(panel.firstElementChild, HTMLElement).getAnimations = () => [];
 
     fixture.componentInstance.open.set(true);
     fixture.detectChanges();

@@ -132,7 +132,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTimelineImports, RubyTimelineLook } from '@reazndev/ruby-ui/data';
+import { RubyTimelineImports, type RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
   rubyCheck,
   rubyGitBranch,
@@ -157,7 +157,7 @@ const EVENTS = [
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly versions: { name: string; label: string; look: RubyTimelineLook }[] = [
+  protected readonly versions: Array<{ name: string; label: string; look: RubyTimelineLook }> = [
     { name: 'Icon badges', label: 'look="badges", default', look: 'badges' },
     { name: 'Dot rail', label: 'look="rail"', look: 'rail' },
   ];
@@ -168,9 +168,16 @@ export class Example {
 ```html
 @for (v of versions; track v.name) {
 
-    <ruby-timeline class="demo" [look]="v.look">
+    <ruby-timeline
+      class="demo"
+      [look]="v.look"
+    >
       @for (e of events; track e.text) {
-        <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+        <ruby-timeline-item
+          [time]="e.at"
+          [icon]="e.icon"
+          >{{ e.text }}</ruby-timeline-item
+        >
       }
     </ruby-timeline>
 

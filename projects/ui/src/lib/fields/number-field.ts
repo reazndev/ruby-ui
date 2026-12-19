@@ -1,35 +1,38 @@
-import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   ElementRef,
-  LOCALE_ID,
-  ViewEncapsulation,
-  booleanAttribute,
-  computed,
   forwardRef,
   inject,
   input,
+  LOCALE_ID,
   model,
   numberAttribute,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  ngpNumberField,
   NgpNumberFieldDecrement,
   NgpNumberFieldIncrement,
   NgpNumberFieldInput,
-  ngpNumberField,
   provideNumberFieldState,
 } from 'ng-primitives/number-field';
 import { uniqueId } from 'ng-primitives/utils';
-import { RubyFuse } from '../foundations/fuse';
-import { RubyLayer, RubyShape } from '../foundations/shape';
-import { RubyIcon, rubyMinus, rubyPlus } from '../icons';
-import { RubySlidingNumber } from '../effects/sliding-number';
+
 import { controlRequired } from '../choice/form-control';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyFuse } from '../foundations/fuse/fuse';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { RubyIcon, rubyMinus, rubyPlus } from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -54,10 +57,23 @@ const REPEAT_DELAY = 400;
  */
 @Component({
   selector: 'ruby-number-field',
-  imports: [RubySmoothCaret, RubyShape, RubyLayer, RubyFuse, RubyIcon, RubySlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
+  imports: [
+    RubySmoothCaret,
+    RubyShape,
+    RubyLayer,
+    RubyFuse,
+    RubyIcon,
+    RubySlidingNumber,
+    NgpNumberFieldInput,
+    NgpNumberFieldIncrement,
+    NgpNumberFieldDecrement,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true }],
+  providers: [
+    provideNumberFieldState(),
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true },
+  ],
   host: {
     class: 'ruby-number-field',
     '[attr.id]': 'null',
@@ -72,7 +88,8 @@ const REPEAT_DELAY = 400;
       class="ruby-nf"
       rubyShape
       rubyLayer="-1"
-      (pointerdown)="focusInput($event)">
+      (pointerdown)="focusInput($event)"
+    >
       @if (buttons() === 'split') {
         <button
           ngpNumberFieldDecrement
@@ -81,7 +98,8 @@ const REPEAT_DELAY = 400;
           rubyShape
           rubyLayer="1"
           rubyPaint="control"
-          [attr.aria-label]="decreaseLabel()">
+          [attr.aria-label]="decreaseLabel()"
+        >
           <ruby-icon [icon]="minus" />
         </button>
       }
@@ -106,7 +124,8 @@ const REPEAT_DELAY = 400;
             aria-hidden="true"
             [value]="value() ?? 0"
             [format]="displayFormat()"
-            [direction]="repeating() ? 0 : undefined" />
+            [direction]="repeating() ? 0 : undefined"
+          />
         }
       </span>
       <ng-content />
@@ -118,18 +137,23 @@ const REPEAT_DELAY = 400;
           rubyShape
           rubyLayer="1"
           rubyPaint="control"
-          [attr.aria-label]="increaseLabel()">
+          [attr.aria-label]="increaseLabel()"
+        >
           <ruby-icon [icon]="plus" />
         </button>
       } @else {
         <span class="ruby-nf-pair">
-          <ruby-fuse [items]="[dec, inc]" seam />
+          <ruby-fuse
+            [items]="[dec, inc]"
+            seam
+          />
           <button
             #dec
             ngpNumberFieldDecrement
             (pointerdown)="hold()"
             class="ruby-nf-btn ruby-nf-seg"
-            [attr.aria-label]="decreaseLabel()">
+            [attr.aria-label]="decreaseLabel()"
+          >
             <ruby-icon [icon]="minus" />
           </button>
           <button
@@ -137,7 +161,8 @@ const REPEAT_DELAY = 400;
             ngpNumberFieldIncrement
             (pointerdown)="hold()"
             class="ruby-nf-btn ruby-nf-seg"
-            [attr.aria-label]="increaseLabel()">
+            [attr.aria-label]="increaseLabel()"
+          >
             <ruby-icon [icon]="plus" />
           </button>
         </span>
@@ -172,7 +197,9 @@ export class RubyNumberField implements ControlValueAccessor {
   /** True between the first keystroke and the commit (blur, Enter, a step). */
   protected readonly typing = signal(false);
   protected readonly rolling = computed(() => !this.typing() && this.value() !== null);
-  protected readonly displayFormat = computed(() => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 });
+  protected readonly displayFormat = computed(
+    () => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 },
+  );
   /**
    * A held key or step button repeats fast. The digits then jump instead of rolling, so they never
    * trail behind the value. A single step still rolls.
@@ -181,8 +208,6 @@ export class RubyNumberField implements ControlValueAccessor {
   private holdTimer?: ReturnType<typeof setTimeout>;
 
   private readonly formDisabled = signal(false);
-  private onChange: (value: number | null) => void = () => {};
-  protected onTouched: () => void = () => {};
 
   constructor() {
     const field = ngpNumberField({
@@ -202,7 +227,7 @@ export class RubyNumberField implements ControlValueAccessor {
     });
     // The silent commit in ng-primitives cannot update a controlled value. Commit before
     // its input and step-button listeners read the base for the next step.
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     // The primitive accepts only a dot. Validate the translated insertion through the
     // same beforeinput listener, including paste and replacement of selected text.
     const parts = new Intl.NumberFormat(inject(LOCALE_ID)).formatToParts(12345.6);
@@ -210,29 +235,46 @@ export class RubyNumberField implements ControlValueAccessor {
     const group = parts.find((p) => p.type === 'group')?.value;
     let translated: InputEvent | undefined;
     const normalize = (event: InputEvent) => {
-      if (event === translated || event.defaultPrevented || !event.cancelable || event.isComposing || !event.data) return;
+      if (event === translated || !canTranslate(event) || !hasInput(event.data)) {
+        return;
+      }
       const input = this.inputRef().nativeElement;
-      if (event.target !== input || input.disabled || input.readOnly) return;
-      const digits = group ? event.data.replaceAll(group, '') : event.data;
+      if (event.target !== input || input.disabled || input.readOnly) {
+        return;
+      }
+      const digits =
+        group !== undefined && group !== '' ? event.data.replaceAll(group, '') : event.data;
       const data = digits.replaceAll(decimal, '.');
-      if (data === event.data) return;
+      if (data === event.data) {
+        return;
+      }
       event.preventDefault();
-      if (!data) return;
+      if (data === '') {
+        return;
+      }
       const init = { bubbles: true, inputType: event.inputType, data };
       translated = new InputEvent('beforeinput', { ...init, cancelable: true });
       const allowed = input.dispatchEvent(translated);
       translated = undefined;
-      if (!allowed) return;
+      if (!allowed) {
+        return;
+      }
       input.setRangeText(data, input.selectionStart!, input.selectionEnd!, 'end');
       input.dispatchEvent(new InputEvent('input', init));
     };
     const commit = (event: KeyboardEvent | PointerEvent) => {
-      if (!this.typing()) return;
+      if (!this.typing()) {
+        return;
+      }
       if (event instanceof KeyboardEvent) {
-        if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) return;
-      } else if (!(event.target as Element).closest('.ruby-nf-btn')) return;
+        if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) {
+          return;
+        }
+      } else if (!requireElement(event.target, Element).closest('.ruby-nf-btn')) {
+        return;
+      }
       const text = this.inputRef().nativeElement.value.trim();
-      field.setValue(text ? Number(text) : null);
+      field.setValue(text !== '' ? Number(text) : null);
     };
     host.addEventListener('beforeinput', normalize, true);
     host.addEventListener('keydown', commit, true);
@@ -244,6 +286,12 @@ export class RubyNumberField implements ControlValueAccessor {
       clearTimeout(this.holdTimer);
     });
   }
+  private onChange: (value: number | null) => void = () => {
+    /* Angular registers this callback when the control connects. */
+  };
+  protected onTouched: () => void = () => {
+    /* Angular registers this callback when the control connects. */
+  };
 
   focus(options?: FocusOptions): void {
     this.inputRef().nativeElement.focus(options);
@@ -261,7 +309,9 @@ export class RubyNumberField implements ControlValueAccessor {
 
   protected focusInput(event: PointerEvent): void {
     const input = this.inputRef().nativeElement;
-    if ((event.target as Element).closest('input, button') || input.disabled) return;
+    if (requireElement(event.target, Element).closest('input, button') || input.disabled) {
+      return;
+    }
     event.preventDefault();
     input.focus();
   }
@@ -281,4 +331,11 @@ export class RubyNumberField implements ControlValueAccessor {
   setDisabledState(disabled: boolean): void {
     this.formDisabled.set(disabled);
   }
+}
+
+function canTranslate(event: InputEvent): boolean {
+  return !event.defaultPrevented && event.cancelable && !event.isComposing;
+}
+function hasInput(text: string | null): text is string {
+  return text !== null && text !== '';
 }

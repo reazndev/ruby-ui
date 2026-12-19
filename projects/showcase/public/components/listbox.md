@@ -162,7 +162,7 @@ The [option list](option-list.md#restyling) height and radius take precedence wh
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyListboxImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyListboxImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import {
   rubyCircle,
   rubyCircleCheck,
@@ -171,7 +171,7 @@ import {
   rubyLoaderCircle,
 } from '@reazndev/ruby-ui/icons';
 
-const STATUSES: RubyPickOption<string>[] = [
+const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
   { value: 'todo', label: 'Todo', icon: rubyClock, hint: '8' },
   { value: 'progress', label: 'In progress', icon: rubyLoaderCircle, hint: '5' },
@@ -197,7 +197,8 @@ export class Example {
     class="wide"
     [options]="statuses"
     [(value)]="status"
-    aria-label="Status" />
+    aria-label="Status"
+  />
   <p class="note">{{ status() }}</p>
 </div>
 
@@ -207,7 +208,8 @@ export class Example {
     look="pill"
     [options]="statuses"
     [(value)]="status2"
-    aria-label="Status" />
+    aria-label="Status"
+  />
   <p class="note">{{ status2() }}</p>
 </div>
 ```

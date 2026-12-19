@@ -189,7 +189,10 @@ export class Example {
   <label rubyLabel>Project name</label>
   <ruby-field>
     <ruby-icon [icon]="rubyFolder" />
-    <input rubyInput value="portfolio-v3" />
+    <input
+      rubyInput
+      value="portfolio-v3"
+    />
   </ruby-field>
   <p rubyDescription>Lowercase letters, numbers and dashes.</p>
 </ruby-form-field>
@@ -198,7 +201,11 @@ export class Example {
   <ruby-field variant="floating">
     <ruby-icon [icon]="rubyMail" />
     <label rubyLabel>Email</label>
-    <input rubyInput type="email" placeholder="you@company.com" />
+    <input
+      rubyInput
+      type="email"
+      placeholder="you@company.com"
+    />
   </ruby-field>
 </ruby-form-field>
 ```

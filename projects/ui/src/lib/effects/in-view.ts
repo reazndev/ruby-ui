@@ -1,5 +1,6 @@
 import { Directive, ElementRef, inject, input } from '@angular/core';
-import { RISE_IN, enterOnView } from './enter';
+
+import { enterOnView, RISE_IN } from './enter';
 
 /**
  * Fades the host in while it rises, the first time it scrolls into view. At Instant nothing is
@@ -10,8 +11,13 @@ import { RISE_IN, enterOnView } from './enter';
 @Directive({ selector: '[rubyInView]' })
 export class RubyInView {
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
-    enterOnView(host, () => [host], RISE_IN, () => 0);
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    enterOnView(
+      host,
+      () => [host],
+      RISE_IN,
+      () => 0,
+    );
   }
 }
 
@@ -31,10 +37,10 @@ export class RubyStagger {
   readonly target = input('', { alias: 'rubyStaggerTarget' });
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const items = () => {
       const selector = this.target();
-      const found = selector ? [...host.querySelectorAll(selector)] : [...host.children];
+      const found = selector !== '' ? [...host.querySelectorAll(selector)] : [...host.children];
       return found.filter((el): el is HTMLElement => el instanceof HTMLElement);
     };
     enterOnView(host, items, RISE_IN, this.step);

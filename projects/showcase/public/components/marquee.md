@@ -161,14 +161,17 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-marquee class="wide">
+<ruby-marquee
+  class="wide"
+>
   @for (c of covers; track c.src) {
     <ruby-image
       class="card"
       [lazy]="false"
       [src]="c.src"
       [alt]="c.alt"
-      ratio="4/3" />
+      ratio="4/3"
+    />
   }
 </ruby-marquee>
 ```

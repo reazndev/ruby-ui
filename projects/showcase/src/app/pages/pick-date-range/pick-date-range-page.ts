@@ -1,34 +1,64 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyDateRangePicker, RubyDateRangePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import {
+  RubyDateRangePicker,
+  type RubyDateRangePickerLook,
+  type RubyPickOption,
+  RubySelect,
+} from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import {
+  ALIGN_OPTIONS,
+  placementOf,
+  type ScAlign,
+  type ScSide,
+  SIDE_OPTIONS,
+} from '@showcase/kit/placement';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const today = new Date();
-const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+const day = (offset: number) =>
+  new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
 
 @Component({
   selector: 'sc-pick-date-range-page',
   imports: [SC_KIT, RubyDateRangePicker, DatePipe, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Date range picker" lede="Pick a start, then an end. The band follows the pointer.">
+    <sc-page
+      title="Date range picker"
+      lede="Pick a start, then an end. The band follows the pointer."
+    >
       <sc-versions>
-        <sc-version name="presets" label="Default">
+        <sc-version
+          name="presets"
+          label="Default"
+        >
           <div class="col">
-            <ruby-date-range-picker [(start)]="a1" [(end)]="a2" aria-label="Dates" />
-            <p class="note">{{ (a1() | date: 'MMM d') ?? '—' }} → {{ (a2() | date: 'MMM d') ?? '—' }}</p>
+            <ruby-date-range-picker
+              [(start)]="a1"
+              [(end)]="a2"
+              aria-label="Dates"
+            />
+            <p class="note"
+              >{{ (a1() | date: 'MMM d') ?? '—' }} → {{ (a2() | date: 'MMM d') ?? '—' }}</p
+            >
           </div>
         </sc-version>
-        <sc-version name="field" label="Field">
+        <sc-version
+          name="field"
+          label="Field"
+        >
           <div class="col">
             <ruby-date-range-picker
               look="field"
               [(start)]="b1"
               [(end)]="b2"
-              aria-label="Dates" />
-            <p class="note">{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p>
+              aria-label="Dates"
+            />
+            <p class="note"
+              >{{ (b1() | date: 'MMM d') ?? '—' }} → {{ (b2() | date: 'MMM d') ?? '—' }}</p
+            >
           </div>
         </sc-version>
       </sc-versions>
@@ -39,32 +69,51 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
             [firstDayOfWeek]="7"
             [(start)]="d1"
             [(end)]="d2"
-            aria-label="Dates" />
+            aria-label="Dates"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Side <ruby-select
-            [options]="sides"
-            [value]="side()"
-            (valueChange)="side.set($event ?? 'bottom')"
-            aria-label="Side" /></label>
-          <label class="ctrl">Align <ruby-select
-            [options]="aligns"
-            [value]="align()"
-            (valueChange)="align.set($event ?? 'start')"
-            aria-label="Align" /></label>
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'presets')"
-            aria-label="Look" /></label>
-          <label class="ctrl">First day <ruby-select
-            [options]="dayOptions"
-            [value]="firstDay()"
-            (valueChange)="firstDay.set($event ?? 1)"
-            aria-label="Week starts on" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ placement: placement(), look: look(), firstDay: firstDay() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sides"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'bottom')"
+              aria-label="Side"
+          /></label>
+          <label class="ctrl"
+            >Align
+            <ruby-select
+              [options]="aligns"
+              [value]="align()"
+              (valueChange)="align.set($event ?? 'start')"
+              aria-label="Align"
+          /></label>
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'presets')"
+              aria-label="Look"
+          /></label>
+          <label class="ctrl"
+            >First day
+            <ruby-select
+              [options]="dayOptions"
+              [value]="firstDay()"
+              (valueChange)="firstDay.set($event ?? 1)"
+              aria-label="Week starts on"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-date-range-picker
@@ -73,7 +122,8 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
             [firstDayOfWeek]="firstDay()"
             [(start)]="c1"
             [(end)]="c2"
-            aria-label="Dates" />
+            aria-label="Dates"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -94,7 +144,10 @@ export class PickDateRangePage {
   protected readonly d1 = signal<Date | undefined>(undefined);
   protected readonly d2 = signal<Date | undefined>(undefined);
   protected readonly lookOptions = pickOptions<RubyDateRangePickerLook>(['presets', 'field']);
-  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
+  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [
+    { value: 1, label: 'Monday' },
+    { value: 7, label: 'Sunday' },
+  ];
   protected readonly c1 = signal<Date | undefined>(undefined);
   protected readonly c2 = signal<Date | undefined>(undefined);
   protected readonly look = signal<RubyDateRangePickerLook>('presets');

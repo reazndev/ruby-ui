@@ -1,8 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar } from '@reazndev/ruby-ui/patterns';
-import { ScAuthForm, ScAuthStep } from '../../pages/blocks/auth-form';
-import { previewLoop } from '../preview';
+import {
+  RubyAppearanceSettings,
+  RubySaveBar,
+  RubySettingsImports,
+} from '@reazndev/ruby-ui/patterns';
+import { previewLoop } from '@showcase/browse/preview';
+import { ScAuthForm, type ScAuthStep } from '@showcase/pages/blocks/auth-form';
+
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
 
@@ -13,10 +18,16 @@ import { MUTED } from './muted';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-settings-section heading="Notifications">
-      <ruby-settings-row label="Email" description="A daily digest.">
+      <ruby-settings-row
+        label="Email"
+        description="A daily digest."
+      >
         <ruby-switch [(checked)]="email" />
       </ruby-settings-row>
-      <ruby-settings-row label="Desktop" description="Mentions only.">
+      <ruby-settings-row
+        label="Desktop"
+        description="Mentions only."
+      >
         <ruby-switch [(checked)]="desktop" />
       </ruby-settings-row>
     </ruby-settings-section>
@@ -49,12 +60,20 @@ export class SettingsPreview {
   template: `
     <ruby-settings-section heading="Workspace">
       <ruby-settings-row label="Daily digest">
-        <ruby-switch aria-label="Daily digest" [(checked)]="digest" />
+        <ruby-switch
+          aria-label="Daily digest"
+          [(checked)]="digest"
+        />
       </ruby-settings-row>
     </ruby-settings-section>
-    <ruby-save-bar [dirty]="digest() !== saved()" (save)="saved.set(digest())" (discard)="digest.set(saved())" />
+    <ruby-save-bar
+      [dirty]="digest() !== saved()"
+      (save)="saved.set(digest())"
+      (discard)="digest.set(saved())"
+    />
   `,
-  styles: ':host { display: grid; align-content: start; gap: 12px; width: min(100%, 320px); min-height: 150px; zoom: 0.82; }',
+  styles:
+    ':host { display: grid; align-content: start; gap: 12px; width: min(100%, 320px); min-height: 150px; zoom: 0.82; }',
 })
 export class SaveBarPreview {
   protected readonly digest = signal(false);
@@ -70,7 +89,8 @@ export class SaveBarPreview {
       surface="bare"
       [(step)]="step"
       (requestCode)="step.set('code')"
-      (verify)="step.set('details')" />
+      (verify)="step.set('details')"
+    />
   `,
 })
 export class AuthPreview {

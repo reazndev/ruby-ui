@@ -21,9 +21,13 @@
   font-size: var(--ruby-theme-toggle-icon-size, 16px);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
 
-  &#{interactions.$hover} { color: var(--fg-2); }
+  &#{interactions.$hover} {
+    color: var(--fg-2);
+  }
   &:is(:focus-visible, [data-focus-visible]) {
     --s-focus: 1;
     outline: none;

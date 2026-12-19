@@ -10,54 +10,141 @@ const black = (a, k = 'depth') => `rgb(0 0 0 / calc(${a} * var(--${k})))`;
 // ground sits a little above Linear's so softened text keeps its contrast. The −1 fills come from
 // CONTEXTS below, because a well's tone depends on what it is cut into.
 const light = {
-    '--ink': '36 30 24',
-    /* Shape-engine paint bundles: fill top/bottom, inner ring, edge highlight/shade, inner shadow, outer drop. */
-    '--n1-ring': `${ink(.05, 'ring')}`, '--n1-hl': 'transparent', '--n1-shade': 'transparent',
-    '--g0-top': '#eceae6', '--g0-bot': '#eceae6', '--g0-ring': `${ink(.065, 'ring')}`, '--g0-hl': 'transparent', '--g0-shade': 'transparent', '--g0-inset': 'transparent', '--g0-drop': 'drop-shadow(0 0 0 transparent)',
-    '--p1-top': '#f9f7f3', '--p1-bot': 'color-mix(in oklab, #f9f7f3, #e6e3df calc(var(--grad) * 26%))', '--p1-ring': `${ink(.1, 'ring')}`, '--p1-hl': `${white(1)}`, '--p1-shade': `${ink(.06)}`, '--p1-inset': 'transparent',
-    '--p1-drop': `drop-shadow(0 1px 1px ${ink(.07)}) drop-shadow(0 3px 5px ${ink(.06)})`,
-    '--p1-drop-hover': `drop-shadow(0 1px 1px ${ink(.09)}) drop-shadow(0 2px 4px ${ink(.08)})`,
-    '--p1-hover-top': '#f9f7f3', '--p1-hover-bot': 'color-mix(in oklab, #f9f7f3, #dedbd7 calc(var(--grad) * 40% + 6%))',
-    '--p1-hover-ring': `${ink(.13, 'ring')}`, '--p1-hover-hl': `${white(1)}`, '--p1-hover-shade': `${ink(.1)}`,
-    '--f1-top': '#f4f2ee', '--f1-bot': '#f4f2ee', '--f1-ring': `${ink(.09, 'ring')}`, '--f1-hl': `${white(1)}`, '--f1-shade': 'transparent', '--f1-inset': 'transparent',
-    '--f1-drop': `drop-shadow(0 1px 2px ${ink(.06)}) drop-shadow(0 3px 6px ${ink(.05)})`,
-    // Modal floats (dialogs, drawers) share the float fill; a deeper shadow keeps menus opened from them apart.
-    '--f1-drop-lift': `drop-shadow(0 1px 3px ${ink(.06)}) drop-shadow(0 10px 20px ${ink(.08)})`,
-    '--l-0-bg': '#eceae6',
-    '--l-0': [off, off, `inset 0 0 0 1px ${ink(.06, 'ring')}`, off, off, off],
-    '--l-p1-bg': 'linear-gradient(#f9f7f3, color-mix(in oklab, #f9f7f3, #e6e3df calc(var(--grad) * 22%)))',
-    '--l-p1': [`inset 0 1px 0 0 ${white(1)}`, `inset 0 -1px 0 0 ${ink(.04)}`, off, `0 0 0 1px ${ink(.085, 'ring')}`, `0 1px 2px 0 ${ink(.06)}`, `0 4px 10px -4px ${ink(.09)}`],
-    '--l-p1-hover': [`inset 0 1px 0 0 ${white(1)}`, `inset 0 -1px 0 0 ${ink(.04)}`, off, `0 0 0 1px ${ink(.13, 'ring')}`, `0 1px 2px 0 ${ink(.07)}`, `0 6px 12px -4px ${ink(.11)}`],
-    '--l-f1-bg': '#f4f2ee',
-    '--l-f1': [`inset 0 1px 0 0 ${white(1)}`, off, off, `0 0 0 1px ${ink(.08, 'ring')}`, `0 1px 2px 0 ${ink(.06)}`, `0 3px 6px -2px ${ink(.05)}`],
-    // Hairlines, hover fills and shadows take --ink, so a ground-tinted palette tints them too.
-    '--hover-fill': 'rgb(var(--ink) / .05)',
-    '--row-line': 'rgb(var(--ink) / .07)',
-    '--shape-filter': `drop-shadow(0 0 .5px ${ink(.32, 'ring')}) drop-shadow(0 1px 1px ${ink(.05)}) drop-shadow(0 5px 8px ${ink(.06)})`,
-  };
+  '--ink': '36 30 24',
+  /* Shape-engine paint bundles: fill top/bottom, inner ring, edge highlight/shade, inner shadow, outer drop. */
+  '--n1-ring': `${ink(0.05, 'ring')}`,
+  '--n1-hl': 'transparent',
+  '--n1-shade': 'transparent',
+  '--g0-top': '#eceae6',
+  '--g0-bot': '#eceae6',
+  '--g0-ring': `${ink(0.065, 'ring')}`,
+  '--g0-hl': 'transparent',
+  '--g0-shade': 'transparent',
+  '--g0-inset': 'transparent',
+  '--g0-drop': 'drop-shadow(0 0 0 transparent)',
+  '--p1-top': '#f9f7f3',
+  '--p1-bot': 'color-mix(in oklab, #f9f7f3, #e6e3df calc(var(--grad) * 26%))',
+  '--p1-ring': `${ink(0.1, 'ring')}`,
+  '--p1-hl': `${white(1)}`,
+  '--p1-shade': `${ink(0.06)}`,
+  '--p1-inset': 'transparent',
+  '--p1-drop': `drop-shadow(0 1px 1px ${ink(0.07)}) drop-shadow(0 3px 5px ${ink(0.06)})`,
+  '--p1-drop-hover': `drop-shadow(0 1px 1px ${ink(0.09)}) drop-shadow(0 2px 4px ${ink(0.08)})`,
+  '--p1-hover-top': '#f9f7f3',
+  '--p1-hover-bot': 'color-mix(in oklab, #f9f7f3, #dedbd7 calc(var(--grad) * 40% + 6%))',
+  '--p1-hover-ring': `${ink(0.13, 'ring')}`,
+  '--p1-hover-hl': `${white(1)}`,
+  '--p1-hover-shade': `${ink(0.1)}`,
+  '--f1-top': '#f4f2ee',
+  '--f1-bot': '#f4f2ee',
+  '--f1-ring': `${ink(0.09, 'ring')}`,
+  '--f1-hl': `${white(1)}`,
+  '--f1-shade': 'transparent',
+  '--f1-inset': 'transparent',
+  '--f1-drop': `drop-shadow(0 1px 2px ${ink(0.06)}) drop-shadow(0 3px 6px ${ink(0.05)})`,
+  // Modal floats (dialogs, drawers) share the float fill; a deeper shadow keeps menus opened from them apart.
+  '--f1-drop-lift': `drop-shadow(0 1px 3px ${ink(0.06)}) drop-shadow(0 10px 20px ${ink(0.08)})`,
+  '--l-0-bg': '#eceae6',
+  '--l-0': [off, off, `inset 0 0 0 1px ${ink(0.06, 'ring')}`, off, off, off],
+  '--l-p1-bg':
+    'linear-gradient(#f9f7f3, color-mix(in oklab, #f9f7f3, #e6e3df calc(var(--grad) * 22%)))',
+  '--l-p1': [
+    `inset 0 1px 0 0 ${white(1)}`,
+    `inset 0 -1px 0 0 ${ink(0.04)}`,
+    off,
+    `0 0 0 1px ${ink(0.085, 'ring')}`,
+    `0 1px 2px 0 ${ink(0.06)}`,
+    `0 4px 10px -4px ${ink(0.09)}`,
+  ],
+  '--l-p1-hover': [
+    `inset 0 1px 0 0 ${white(1)}`,
+    `inset 0 -1px 0 0 ${ink(0.04)}`,
+    off,
+    `0 0 0 1px ${ink(0.13, 'ring')}`,
+    `0 1px 2px 0 ${ink(0.07)}`,
+    `0 6px 12px -4px ${ink(0.11)}`,
+  ],
+  '--l-f1-bg': '#f4f2ee',
+  '--l-f1': [
+    `inset 0 1px 0 0 ${white(1)}`,
+    off,
+    off,
+    `0 0 0 1px ${ink(0.08, 'ring')}`,
+    `0 1px 2px 0 ${ink(0.06)}`,
+    `0 3px 6px -2px ${ink(0.05)}`,
+  ],
+  // Hairlines, hover fills and shadows take --ink, so a ground-tinted palette tints them too.
+  '--hover-fill': 'rgb(var(--ink) / .05)',
+  '--row-line': 'rgb(var(--ink) / .07)',
+  '--shape-filter': `drop-shadow(0 0 .5px ${ink(0.32, 'ring')}) drop-shadow(0 1px 1px ${ink(0.05)}) drop-shadow(0 5px 8px ${ink(0.06)})`,
+};
 
 const dark = {
-    '--ink': '0 0 0',
-    '--n1-ring': `${black(.2, 'ring')}`, '--n1-hl': 'transparent', '--n1-shade': 'transparent',
-    '--g0-top': '#161513', '--g0-bot': '#161513', '--g0-ring': 'rgb(255 255 255 / calc(.055 * var(--ring)))', '--g0-hl': 'transparent', '--g0-shade': 'transparent', '--g0-inset': 'transparent', '--g0-drop': 'drop-shadow(0 0 0 transparent)',
-    '--p1-top': 'color-mix(in oklab, #201e1c, #343230 calc(var(--grad) * 50%))', '--p1-bot': '#1d1b19', '--p1-ring': 'rgb(255 255 255 / calc(.06 * var(--ring)))', '--p1-hl': `${white(.09)}`, '--p1-shade': `${black(.3)}`, '--p1-inset': 'transparent',
-    '--p1-drop': `drop-shadow(0 0 .5px ${black(.9, 'ring')}) drop-shadow(0 1px 2px ${black(.45)}) drop-shadow(0 3px 6px ${black(.3)})`,
-    '--p1-drop-hover': `drop-shadow(0 0 .5px ${black(.9, 'ring')}) drop-shadow(0 1px 2px ${black(.5)}) drop-shadow(0 2px 5px ${black(.4)})`,
-    '--p1-hover-top': 'color-mix(in oklab, #272523, #42403e calc(var(--grad) * 60% + 10%))', '--p1-hover-bot': '#201e1c',
-    '--p1-hover-ring': 'rgb(255 255 255 / calc(.1 * var(--ring)))', '--p1-hover-hl': `${white(.2)}`, '--p1-hover-shade': `${black(.4)}`,
-    '--f1-top': '#292723', '--f1-bot': '#211f1c', '--f1-ring': 'rgb(255 255 255 / calc(.035 * var(--ring)))', '--f1-hl': `${white(.11)}`, '--f1-shade': 'transparent', '--f1-inset': 'transparent',
-    '--f1-drop': `drop-shadow(0 0 .5px ${black(.9, 'ring')}) drop-shadow(0 1px 3px ${black(.35)}) drop-shadow(0 3px 8px ${black(.25)})`,
-    '--f1-drop-lift': `drop-shadow(0 0 .5px ${black(.9, 'ring')}) drop-shadow(0 2px 4px ${black(.35)}) drop-shadow(0 12px 24px ${black(.35)})`,
-    '--l-0-bg': '#161513',
-    '--l-0': [off, off, `inset 0 0 0 1px rgb(255 255 255 / calc(.05 * var(--ring)))`, off, off, off],
-    '--l-p1-bg': 'linear-gradient(color-mix(in oklab, #1e1d1a, #32302d calc(var(--grad) * 45%)), #1c1b18)',
-    '--l-p1': [`inset 0 1px 0 0 ${white(.07)}`, `inset 0 -1px 0 0 ${black(.25)}`, `inset 0 0 0 1px rgb(255 255 255 / calc(.045 * var(--ring)))`, `0 0 0 1px ${black(.55, 'ring')}`, `0 1px 2px 0 ${black(.4)}`, `0 4px 10px -4px ${black(.45)}`],
-    '--l-p1-hover': [`inset 0 1px 0 0 ${white(.1)}`, `inset 0 -1px 0 0 ${black(.25)}`, `inset 0 0 0 1px rgb(255 255 255 / calc(.06 * var(--ring)))`, `0 0 0 1px ${black(.6, 'ring')}`, `0 1px 2px 0 ${black(.45)}`, `0 6px 12px -4px ${black(.5)}`],
-    '--l-f1-bg': 'linear-gradient(#292723, #211f1c)',
-    '--l-f1': [`inset 0 1px 0 0 ${white(.11)}`, off, `inset 0 0 0 1px rgb(255 255 255 / calc(.035 * var(--ring)))`, `0 0 0 1px ${black(.6, 'ring')}`, `0 1px 3px 0 ${black(.35)}`, `0 3px 8px -2px ${black(.25)}`],
-    '--hover-fill': 'rgb(255 255 255 / .06)',
-    '--row-line': 'rgb(255 255 255 / .06)',
-    '--shape-filter': 'drop-shadow(0 0 .5px rgb(0 0 0 / calc(.9 * var(--ring)))) drop-shadow(0 1px 1px rgb(0 0 0 / calc(.3 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(.3 * var(--depth))))',
+  '--ink': '0 0 0',
+  '--n1-ring': `${black(0.2, 'ring')}`,
+  '--n1-hl': 'transparent',
+  '--n1-shade': 'transparent',
+  '--g0-top': '#161513',
+  '--g0-bot': '#161513',
+  '--g0-ring': 'rgb(255 255 255 / calc(.055 * var(--ring)))',
+  '--g0-hl': 'transparent',
+  '--g0-shade': 'transparent',
+  '--g0-inset': 'transparent',
+  '--g0-drop': 'drop-shadow(0 0 0 transparent)',
+  '--p1-top': 'color-mix(in oklab, #201e1c, #343230 calc(var(--grad) * 50%))',
+  '--p1-bot': '#1d1b19',
+  '--p1-ring': 'rgb(255 255 255 / calc(.06 * var(--ring)))',
+  '--p1-hl': `${white(0.09)}`,
+  '--p1-shade': `${black(0.3)}`,
+  '--p1-inset': 'transparent',
+  '--p1-drop': `drop-shadow(0 0 .5px ${black(0.9, 'ring')}) drop-shadow(0 1px 2px ${black(0.45)}) drop-shadow(0 3px 6px ${black(0.3)})`,
+  '--p1-drop-hover': `drop-shadow(0 0 .5px ${black(0.9, 'ring')}) drop-shadow(0 1px 2px ${black(0.5)}) drop-shadow(0 2px 5px ${black(0.4)})`,
+  '--p1-hover-top': 'color-mix(in oklab, #272523, #42403e calc(var(--grad) * 60% + 10%))',
+  '--p1-hover-bot': '#201e1c',
+  '--p1-hover-ring': 'rgb(255 255 255 / calc(.1 * var(--ring)))',
+  '--p1-hover-hl': `${white(0.2)}`,
+  '--p1-hover-shade': `${black(0.4)}`,
+  '--f1-top': '#292723',
+  '--f1-bot': '#211f1c',
+  '--f1-ring': 'rgb(255 255 255 / calc(.035 * var(--ring)))',
+  '--f1-hl': `${white(0.11)}`,
+  '--f1-shade': 'transparent',
+  '--f1-inset': 'transparent',
+  '--f1-drop': `drop-shadow(0 0 .5px ${black(0.9, 'ring')}) drop-shadow(0 1px 3px ${black(0.35)}) drop-shadow(0 3px 8px ${black(0.25)})`,
+  '--f1-drop-lift': `drop-shadow(0 0 .5px ${black(0.9, 'ring')}) drop-shadow(0 2px 4px ${black(0.35)}) drop-shadow(0 12px 24px ${black(0.35)})`,
+  '--l-0-bg': '#161513',
+  '--l-0': [off, off, `inset 0 0 0 1px rgb(255 255 255 / calc(.05 * var(--ring)))`, off, off, off],
+  '--l-p1-bg':
+    'linear-gradient(color-mix(in oklab, #1e1d1a, #32302d calc(var(--grad) * 45%)), #1c1b18)',
+  '--l-p1': [
+    `inset 0 1px 0 0 ${white(0.07)}`,
+    `inset 0 -1px 0 0 ${black(0.25)}`,
+    `inset 0 0 0 1px rgb(255 255 255 / calc(.045 * var(--ring)))`,
+    `0 0 0 1px ${black(0.55, 'ring')}`,
+    `0 1px 2px 0 ${black(0.4)}`,
+    `0 4px 10px -4px ${black(0.45)}`,
+  ],
+  '--l-p1-hover': [
+    `inset 0 1px 0 0 ${white(0.1)}`,
+    `inset 0 -1px 0 0 ${black(0.25)}`,
+    `inset 0 0 0 1px rgb(255 255 255 / calc(.06 * var(--ring)))`,
+    `0 0 0 1px ${black(0.6, 'ring')}`,
+    `0 1px 2px 0 ${black(0.45)}`,
+    `0 6px 12px -4px ${black(0.5)}`,
+  ],
+  '--l-f1-bg': 'linear-gradient(#292723, #211f1c)',
+  '--l-f1': [
+    `inset 0 1px 0 0 ${white(0.11)}`,
+    off,
+    `inset 0 0 0 1px rgb(255 255 255 / calc(.035 * var(--ring)))`,
+    `0 0 0 1px ${black(0.6, 'ring')}`,
+    `0 1px 3px 0 ${black(0.35)}`,
+    `0 3px 8px -2px ${black(0.25)}`,
+  ],
+  '--hover-fill': 'rgb(255 255 255 / .06)',
+  '--row-line': 'rgb(255 255 255 / .06)',
+  '--shape-filter':
+    'drop-shadow(0 0 .5px rgb(0 0 0 / calc(.9 * var(--ring)))) drop-shadow(0 1px 1px rgb(0 0 0 / calc(.3 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(.3 * var(--depth))))',
 };
 
 // A well sits a step below whatever it is cut into. Four contexts, each a copy of the well tokens:
@@ -68,36 +155,66 @@ const dark = {
 const WELL_TOKENS = ['--n1-top', '--n1-bot', '--n1-inset', '--n1-drop', '--l-n1-bg', '--l-n1'];
 const wells = (inset, edge) => ({
   inset: ink(inset),
-  l: [`inset 0 1px 0 0 ${ink(inset * .5)}`, `inset 0 1px 2px 0 ${ink(inset * .6)}`, `inset 0 0 0 1px var(--n1-ring)`, `0 1px 0 0 ${edge}`, off, off],
+  l: [
+    `inset 0 1px 0 0 ${ink(inset * 0.5)}`,
+    `inset 0 1px 2px 0 ${ink(inset * 0.6)}`,
+    `inset 0 0 0 1px var(--n1-ring)`,
+    `0 1px 0 0 ${edge}`,
+    off,
+    off,
+  ],
 });
 const lightWell = (top, bot, bg, inset, edge) => {
   const w = wells(inset, edge);
-  return { '--n1-top': top, '--n1-bot': bot, '--n1-inset': w.inset, '--n1-drop': `drop-shadow(0 1px 0 ${edge})`, '--l-n1-bg': bg, '--l-n1': w.l };
+  return {
+    '--n1-top': top,
+    '--n1-bot': bot,
+    '--n1-inset': w.inset,
+    '--n1-drop': `drop-shadow(0 1px 0 ${edge})`,
+    '--l-n1-bg': bg,
+    '--l-n1': w.l,
+  };
 };
-const darkWellEdge = white(.02);
+const darkWellEdge = white(0.02);
 const darkWell = (top, bot, bg, inset) => ({
-  '--n1-top': top, '--n1-bot': bot, '--n1-inset': `${black(inset)}`, '--n1-drop': `drop-shadow(0 1px 0 ${darkWellEdge})`, '--l-n1-bg': bg,
-  '--l-n1': [`inset 0 1px 0 0 ${black(inset * .6)}`, `inset 0 1px 2px 0 ${black(inset * .6)}`, `inset 0 0 0 1px var(--n1-ring)`, `0 1px 0 0 ${darkWellEdge}`, off, off],
+  '--n1-top': top,
+  '--n1-bot': bot,
+  '--n1-inset': `${black(inset)}`,
+  '--n1-drop': `drop-shadow(0 1px 0 ${darkWellEdge})`,
+  '--l-n1-bg': bg,
+  '--l-n1': [
+    `inset 0 1px 0 0 ${black(inset * 0.6)}`,
+    `inset 0 1px 2px 0 ${black(inset * 0.6)}`,
+    `inset 0 0 0 1px var(--n1-ring)`,
+    `0 1px 0 0 ${darkWellEdge}`,
+    off,
+    off,
+  ],
 });
 const CONTEXTS = {
   light: {
-    ground: lightWell('#e7e4df', '#e9e6e1', '#e8e5e0', .05, white(.24)),
-    deep: lightWell('#e0ddd7', '#e2dfda', '#e1ded8', .08, white(.2)),
-    raised: lightWell('#f2efea', '#f4f1ed', '#f3f0eb', .05, white(.36)),
-    'raised-deep': lightWell('#eae7e2', '#ece9e4', '#ebe8e3', .07, white(.32)),
+    ground: lightWell('#e7e4df', '#e9e6e1', '#e8e5e0', 0.05, white(0.24)),
+    deep: lightWell('#e0ddd7', '#e2dfda', '#e1ded8', 0.08, white(0.2)),
+    raised: lightWell('#f2efea', '#f4f1ed', '#f3f0eb', 0.05, white(0.36)),
+    'raised-deep': lightWell('#eae7e2', '#ece9e4', '#ebe8e3', 0.07, white(0.32)),
   },
   dark: {
-    ground: darkWell('#131210', '#151412', '#141311', .5),
-    deep: darkWell('#0e0d0b', '#100f0d', '#0f0e0c', .65),
-    raised: darkWell('#131210', '#151412', '#141311', .5),
-    'raised-deep': darkWell('#0e0d0b', '#100f0d', '#0f0e0c', .65),
+    ground: darkWell('#131210', '#151412', '#141311', 0.5),
+    deep: darkWell('#0e0d0b', '#100f0d', '#0f0e0c', 0.65),
+    raised: darkWell('#131210', '#151412', '#141311', 0.5),
+    'raised-deep': darkWell('#0e0d0b', '#100f0d', '#0f0e0c', 0.65),
   },
 };
-const copies = (prefix, well) => Object.fromEntries(WELL_TOKENS.map((k) => [`--${prefix}-${k.slice(2)}`, well[k]]));
+const copies = (prefix, well) =>
+  Object.fromEntries(WELL_TOKENS.map((k) => [`--${prefix}-${k.slice(2)}`, well[k]]));
 const contextTokens = (theme) => ({
   ...CONTEXTS[theme].ground,
-  ...Object.fromEntries(Object.entries(CONTEXTS[theme]).flatMap(([name, well]) => Object.entries(copies(name, well)))),
-  ...Object.fromEntries(WELL_TOKENS.map((k) => [`--deeper-${k.slice(2)}`, `var(--deep-${k.slice(2)})`])),
+  ...Object.fromEntries(
+    Object.entries(CONTEXTS[theme]).flatMap(([name, well]) => Object.entries(copies(name, well))),
+  ),
+  ...Object.fromEntries(
+    WELL_TOKENS.map((k) => [`--deeper-${k.slice(2)}`, `var(--deep-${k.slice(2)})`]),
+  ),
 });
 
 module.exports = {

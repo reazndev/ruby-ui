@@ -1,7 +1,7 @@
 /*
  * Shape helpers for media. Framework-free.
  */
-import { ShapeGeometry, shapePath } from '../foundations/shape/geometry';
+import { type ShapeGeometry, shapePath } from '../foundations/shape/geometry';
 
 /** A G2 rounded rectangle as a CSS `path()` for clip-path, for media that animates its own box. */
 export function roundedClip(width: number, height: number, radius: number, smooth: number): string {

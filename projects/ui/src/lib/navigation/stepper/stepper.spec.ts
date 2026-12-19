@@ -3,15 +3,20 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, Validators } from '@angular/forms';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { RubyMotion } from '../../foundations/motion/motion';
+
 import { RubyStepperImports } from './stepper';
+import { fixtureHost } from '../../../fixture-host';
+import { RubyMotion } from '../../foundations/motion/motion';
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -37,9 +42,11 @@ it('tracks live direction changes through the CDK Dir wrapper', () => {
   fixture.detectChanges();
   fixture.componentInstance.direction.set('rtl');
   fixture.detectChanges();
-  const steps = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('[role="tab"]');
+  const steps = fixtureHost(fixture).querySelectorAll<HTMLElement>('[role="tab"]');
   steps[0].focus();
-  steps[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', keyCode: 37, bubbles: true }));
+  steps[0].dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'ArrowLeft', keyCode: 37, bubbles: true }),
+  );
   expect(document.activeElement).toBe(steps[1]);
 });
 
@@ -51,9 +58,16 @@ it('tracks live direction changes through the CDK Dir wrapper', () => {
       linear
       [(selectedIndex)]="index"
       (finish)="finished = finished + 1"
-      (blocked)="blocked = $event">
-      <ruby-step label="Details" [stepControl]="first" />
-      <ruby-step label="Confirm" [stepControl]="last" />
+      (blocked)="blocked = $event"
+    >
+      <ruby-step
+        label="Details"
+        [stepControl]="first"
+      />
+      <ruby-step
+        label="Confirm"
+        [stepControl]="last"
+      />
     </ruby-stepper>
   `,
 })
@@ -74,7 +88,7 @@ it('writes back refused indices and blocks Finish on an invalid final step', asy
   fixture.detectChanges();
   await fixture.whenStable();
   expect(wizard.index()).toBe(0);
-  const next = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.ruby-steps-next')!;
+  const next = fixtureHost(fixture).querySelector<HTMLButtonElement>('.ruby-steps-next')!;
   next.click();
   expect(wizard.blocked).toBe(0);
   expect(wizard.first.touched).toBe(true);

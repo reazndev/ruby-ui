@@ -156,7 +156,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyNavMenuImports, RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
+import { RubyNavMenuImports, type RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
 import {
   RubyIcon,
   rubyBox,
@@ -178,10 +178,11 @@ import {
 export class Example {
   protected readonly rubyUsers = rubyUsers;
   protected readonly rubyGlobe = rubyGlobe;
-  protected readonly versions: { name: string; label: string; variant: RubyNavMenuVariant }[] = [
-    { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
-    { name: 'morph', label: 'Morphing join', variant: 'morph' },
-  ];
+  protected readonly versions: Array<{ name: string; label: string; variant: RubyNavMenuVariant }> =
+    [
+      { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
+      { name: 'morph', label: 'Morphing join', variant: 'morph' },
+    ];
   protected readonly products = [
     { icon: rubyBox, title: 'Sites', text: 'Deploy on push' },
     { icon: rubyZap, title: 'Functions', text: 'Run at the edge' },
@@ -200,14 +201,24 @@ export class Example {
 @for (v of versions; track v.name) {
 
     <div class="bar">
-      <ruby-nav-menu [variant]="v.variant" aria-label="Main">
+      <ruby-nav-menu
+        [variant]="v.variant"
+        aria-label="Main"
+      >
         <ruby-nav-item label="Products">
           <ng-template rubyNavContent>
             <div class="grid">
               @for (p of products; track p.title) {
-                <a rubyNavLink href="#" (click)="$event.preventDefault()">
+                <a
+                  rubyNavLink
+                  href="#"
+                  (click)="$event.preventDefault()"
+                >
                   <span class="badge"><ruby-icon [icon]="p.icon" /></span>
-                  <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                  <span class="text"
+                    ><b>{{ p.title }}</b
+                    ><small>{{ p.text }}</small></span
+                  >
                 </a>
               }
             </div>
@@ -217,7 +228,12 @@ export class Example {
           <ng-template rubyNavContent>
             <div class="col">
               @for (d of docs; track d.title) {
-                <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
+                <a
+                  rubyNavLink
+                  href="#"
+                  (click)="$event.preventDefault()"
+                  ><ruby-icon [icon]="d.icon" />{{ d.title }}</a
+                >
               }
             </div>
           </ng-template>
@@ -225,12 +241,25 @@ export class Example {
         <ruby-nav-item label="Company">
           <ng-template rubyNavContent>
             <div class="col">
-              <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyUsers" />About</a>
-              <a rubyNavLink href="#" (click)="$event.preventDefault()"><ruby-icon [icon]="rubyGlobe" />Careers</a>
+              <a
+                rubyNavLink
+                href="#"
+                (click)="$event.preventDefault()"
+                ><ruby-icon [icon]="rubyUsers" />About</a
+              >
+              <a
+                rubyNavLink
+                href="#"
+                (click)="$event.preventDefault()"
+                ><ruby-icon [icon]="rubyGlobe" />Careers</a
+              >
             </div>
           </ng-template>
         </ruby-nav-item>
-        <ruby-nav-item label="Pricing" href="#" />
+        <ruby-nav-item
+          label="Pricing"
+          href="#"
+        />
       </ruby-nav-menu>
     </div>
 

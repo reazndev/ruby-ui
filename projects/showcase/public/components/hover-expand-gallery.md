@@ -93,5 +93,8 @@ export class Example {
 
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
-<ruby-hover-expand-gallery [items]="covers" aria-label="Alpine light" />
+<ruby-hover-expand-gallery
+  [items]="covers"
+  aria-label="Alpine light"
+/>
 ```

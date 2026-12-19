@@ -163,7 +163,10 @@ export class Example {
       <ruby-skeleton style="width: 80%; height: 10px" />
     </div>
   </div>
-  <ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
+  <ruby-skeleton
+    shape="card"
+    style="height: 88px; border-radius: min(var(--r-card), 14px)"
+  />
   <ruby-skeleton shape="pill" />
 </ruby-card>
 ```

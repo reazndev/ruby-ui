@@ -27,7 +27,9 @@
     width: 3px;
     border-radius: 3px;
     background: linear-gradient(90deg, var(--n1-top), var(--n1-bot));
-    box-shadow: inset 1px 0 1.5px var(--n1-inset), 0 0 0 1px var(--n1-ring);
+    box-shadow:
+      inset 1px 0 1.5px var(--n1-inset),
+      0 0 0 1px var(--n1-ring);
   }
 }
 
@@ -43,10 +45,21 @@
   outline-offset: calc(-1 * var(--focus-width));
   transition: color var(--t-hover) var(--ease-out);
 
-  &[data-level='2'] { padding-left: 24px; font-size: 12px; }
-  &[data-hot] { color: var(--fg-2); }
-  @include interactions.hover { &:hover { color: var(--fg-2); } }
-  &[aria-current] { color: var(--fg); }
+  &[data-level='2'] {
+    padding-left: 24px;
+    font-size: 12px;
+  }
+  &[data-hot] {
+    color: var(--fg-2);
+  }
+  @include interactions.hover {
+    &:hover {
+      color: var(--fg-2);
+    }
+  }
+  &[aria-current] {
+    color: var(--fg);
+  }
 
   @media (max-width: 639.98px) {
     padding-block: 10px;
@@ -82,7 +95,9 @@
 .ruby-toc[data-look='progress'] {
   .ruby-toc-list {
     padding-left: 0;
-    &::before { content: none; }
+    &::before {
+      content: none;
+    }
   }
 
   // Each link starts past its rail and dot, so the focus ring never crosses the rail. The gutter
@@ -91,8 +106,12 @@
     --gutter: 8px;
     margin-left: var(--gutter);
     padding-left: var(--ruby-table-of-contents-padding, 12px);
-    &[data-level='2'] { --gutter: 20px; }
-    &[data-read] { color: var(--fg); }
+    &[data-level='2'] {
+      --gutter: 20px;
+    }
+    &[data-read] {
+      color: var(--fg);
+    }
 
     &::before {
       content: '';
@@ -136,5 +155,7 @@
   fill: var(--accent-fg);
   stroke: none;
   filter: drop-shadow(0 0 3px rgb(var(--pri-ink) / calc(0.5 * var(--depth))));
-  &[data-empty] { display: none; }
+  &[data-empty] {
+    display: none;
+  }
 }

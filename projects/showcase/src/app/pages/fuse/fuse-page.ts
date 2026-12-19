@@ -1,16 +1,25 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  type ElementRef,
+  input,
+  signal,
+  viewChildren,
+} from '@angular/core';
 import {
   RubyFuse,
-  RubyFuseOrientation,
-  RubyFusePaint,
+  type RubyFuseOrientation,
+  type RubyFusePaint,
   RubyInteractive,
   RubyLayer,
   RubyShape,
 } from '@reazndev/ruby-ui';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface BoxItem {
   readonly id: number;
@@ -111,7 +120,7 @@ const BOXES: BoxItem[] = [
   `,
   styles: [':host { display: inline-block; max-width: 100%; }', TRAY_STYLES],
 })
-export class FuseDemo {
+class FuseDemo {
   readonly paint = input<RubyFusePaint>('control');
   readonly orientation = input<RubyFuseOrientation>('horizontal');
   readonly seam = input(false, { transform: booleanAttribute });
@@ -132,10 +141,22 @@ export class FuseDemo {
 
 @Component({
   selector: 'sc-fuse-page',
-  imports: [SC_KIT, FuseDemo, RubyFuse, RubyShape, RubyLayer, RubyInteractive, RubySwitch, RubySelect],
+  imports: [
+    SC_KIT,
+    FuseDemo,
+    RubyFuse,
+    RubyShape,
+    RubyLayer,
+    RubyInteractive,
+    RubySwitch,
+    RubySelect,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Fuse" lede="Adjacent selections join into one shape.">
+    <sc-page
+      title="Fuse"
+      lede="Adjacent selections join into one shape."
+    >
       <sc-section title="Paints">
         <sc-fuse-demo paint="control" />
       </sc-section>
@@ -185,33 +206,52 @@ export class FuseDemo {
       <sc-section title="Static pair with seam">
         <ng-container *rubyLazy>
           <div class="pair">
-            <ruby-fuse [items]="[first, second]" seam />
+            <ruby-fuse
+              [items]="[first, second]"
+              seam
+            />
             <button
               #first
               type="button"
               class="seg"
-              rubyInteractive>Prev</button>
+              rubyInteractive
+              >Prev</button
+            >
             <button
               #second
               type="button"
               class="seg"
-              rubyInteractive>Next</button>
+              rubyInteractive
+              >Next</button
+            >
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ paint: paint(), orientation: orientation(), seam: seam() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Paint <ruby-select
-            [options]="paintOptions"
-            [value]="paint()"
-            (valueChange)="paint.set($event ?? 'control')"
-            aria-label="Paint" /></label>
-          <label class="ctrl">Axis <ruby-select
-            [options]="axisOptions"
-            [value]="orientation()"
-            (valueChange)="orientation.set($event ?? 'horizontal')"
-            aria-label="Axis" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ paint: paint(), orientation: orientation(), seam: seam() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Paint
+            <ruby-select
+              [options]="paintOptions"
+              [value]="paint()"
+              (valueChange)="paint.set($event ?? 'control')"
+              aria-label="Paint"
+          /></label>
+          <label class="ctrl"
+            >Axis
+            <ruby-select
+              [options]="axisOptions"
+              [value]="orientation()"
+              (valueChange)="orientation.set($event ?? 'horizontal')"
+              aria-label="Axis"
+          /></label>
           <ruby-switch [(checked)]="seam">Seam</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -219,13 +259,15 @@ export class FuseDemo {
             class="tray"
             [class.vertical]="orientation() === 'vertical'"
             rubyShape
-            rubyLayer="-1">
+            rubyLayer="-1"
+          >
             <ruby-fuse
               [items]="boxEls()"
               [on]="boxOn()"
               [paint]="paint()"
               [orientation]="orientation()"
-              [seam]="seam()" />
+              [seam]="seam()"
+            />
             @for (item of boxes(); track item.id) {
               <button
                 #box
@@ -234,7 +276,8 @@ export class FuseDemo {
                 rubyInteractive
                 [class.primary]="paint() === 'primary' && item.on"
                 [attr.aria-pressed]="item.on"
-                (click)="toggle(item.id)">
+                (click)="toggle(item.id)"
+              >
                 {{ item.label }}
               </button>
             }
@@ -246,35 +289,42 @@ export class FuseDemo {
   styles: [
     TRAY_STYLES,
     `
-    .pair {
-      position: relative;
-      display: inline-flex;
-      border-radius: var(--r);
-    }
-    .seg {
-      position: relative;
-      z-index: 1;
-      height: var(--h-md);
-      padding: 0 16px;
-      border: 0;
-      border-radius: var(--r);
-      background: none;
-      color: var(--fg-2);
-      font: 500 13px/1 var(--font);
-      cursor: pointer;
-      transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
-    }
-    .seg[data-hover] {
-      color: var(--fg);
-    }
-    .seg.ruby-interactive:is([data-hover], [data-hot], [data-press]) {
-      transform: none;
-    }
-  `,
+      .pair {
+        position: relative;
+        display: inline-flex;
+        border-radius: var(--r);
+      }
+      .seg {
+        position: relative;
+        z-index: 1;
+        height: var(--h-md);
+        padding: 0 16px;
+        border: 0;
+        border-radius: var(--r);
+        background: none;
+        color: var(--fg-2);
+        font: 500 13px/1 var(--font);
+        cursor: pointer;
+        transition:
+          color var(--t-hover) var(--ease-out),
+          scale var(--t-move) var(--ease-out);
+      }
+      .seg[data-hover] {
+        color: var(--fg);
+      }
+      .seg.ruby-interactive:is([data-hover], [data-hot], [data-press]) {
+        transform: none;
+      }
+    `,
   ],
 })
 export class FusePage {
-  protected readonly paintOptions = pickOptions<RubyFusePaint>(['control', 'float', 'primary', 'tint']);
+  protected readonly paintOptions = pickOptions<RubyFusePaint>([
+    'control',
+    'float',
+    'primary',
+    'tint',
+  ]);
   protected readonly axisOptions = pickOptions<RubyFuseOrientation>(['horizontal', 'vertical']);
   protected readonly paint = signal<RubyFusePaint>('control');
   protected readonly orientation = signal<RubyFuseOrientation>('horizontal');

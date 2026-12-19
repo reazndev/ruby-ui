@@ -1,10 +1,21 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, effect, inject, input, untracked } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
-import { RubyAnnouncer } from '../services/announcer';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  untracked,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import { answerParser, type RubySegment } from './markdown';
 import { RubyCodeBlock } from '../data/code-block';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RubySegment, answerParser } from './markdown';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
@@ -29,10 +40,38 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
   styles: ':host { display: contents; }',
   template: `
     @switch (segment().style) {
-          @case ('code') {<code class="ruby-stream-code">@for (w of segment().words; track w.i) {<span class="ruby-w {{ reveal()(w.i).look }}" [style.animation-delay.ms]="reveal()(w.i).delay">{{ w.text }}</span>{{ w.space }}}</code>}
-          @case ('strong') {<strong>@for (w of segment().words; track w.i) {<span class="ruby-w {{ reveal()(w.i).look }}" [style.animation-delay.ms]="reveal()(w.i).delay">{{ w.text }}</span>{{ w.space }}}</strong>}
-          @default {@for (w of segment().words; track w.i) {<span class="ruby-w {{ reveal()(w.i).look }}" [style.animation-delay.ms]="reveal()(w.i).delay">{{ w.text }}</span>{{ w.space }}}}
+      @case ('code') {
+        <code class="ruby-stream-code">
+          @for (w of segment().words; track w.i) {
+            <span
+              class="ruby-w {{ reveal()(w.i).look }}"
+              [style.animation-delay.ms]="reveal()(w.i).delay"
+              >{{ w.text }}</span
+            >{{ w.space }}
+          }
+        </code>
+      }
+      @case ('strong') {
+        <strong>
+          @for (w of segment().words; track w.i) {
+            <span
+              class="ruby-w {{ reveal()(w.i).look }}"
+              [style.animation-delay.ms]="reveal()(w.i).delay"
+              >{{ w.text }}</span
+            >{{ w.space }}
+          }
+        </strong>
+      }
+      @default {
+        @for (w of segment().words; track w.i) {
+          <span
+            class="ruby-w {{ reveal()(w.i).look }}"
+            [style.animation-delay.ms]="reveal()(w.i).delay"
+            >{{ w.text }}</span
+          >{{ w.space }}
         }
+      }
+    }
   `,
 })
 class StreamSegment {
@@ -60,11 +99,25 @@ class StreamSegment {
     '[attr.aria-busy]': 'streaming() || null',
   },
   template: `
-    <ng-template #line let-segments>
-      @for (s of segments; track $index) {<ng-container>{{ s.lead }}</ng-container><span rubyStreamSegment [segment]="s" [reveal]="reveal"></span>}
+    <ng-template
+      #line
+      let-segments
+    >
+      @for (s of segments; track $index) {
+        <ng-container>{{ s.lead }}</ng-container
+        ><span
+          rubyStreamSegment
+          [segment]="s"
+          [reveal]="reveal"
+        ></span>
+      }
     </ng-template>
     @if (waiting()) {
-      <p class="ruby-stream-wait" [rubySkeleton]="true">{{ sample }}</p>
+      <p
+        class="ruby-stream-wait"
+        [rubySkeleton]="true"
+        >{{ sample }}</p
+      >
     }
     @for (b of blocks(); track $index + b.kind) {
       @switch (b.kind) {
@@ -77,14 +130,18 @@ class StreamSegment {
         @case ('ul') {
           <ul>
             @for (item of b.items; track $index) {
-              <li class="ruby-stream-li"><ng-container *ngTemplateOutlet="line; context: { $implicit: item }" /></li>
+              <li class="ruby-stream-li"
+                ><ng-container *ngTemplateOutlet="line; context: { $implicit: item }"
+              /></li>
             }
           </ul>
         }
         @case ('ol') {
           <ol>
             @for (item of b.items; track $index) {
-              <li class="ruby-stream-li"><ng-container *ngTemplateOutlet="line; context: { $implicit: item }" /></li>
+              <li class="ruby-stream-li"
+                ><ng-container *ngTemplateOutlet="line; context: { $implicit: item }"
+              /></li>
             }
           </ol>
         }
@@ -94,7 +151,8 @@ class StreamSegment {
             [code]="b.code"
             [lang]="b.lang"
             [lineNumbers]="false"
-            [copyable]="!b.open" />
+            [copyable]="!b.open"
+          />
         }
       }
     }
@@ -112,11 +170,27 @@ class StreamSegment {
       font: 400 var(--ruby-streaming-text-font-size, 15px)/1.6 var(--font);
       overflow-wrap: anywhere;
     }
-    .ruby-stream > :is(p, h4, ul, ol) { margin: 0; }
-    .ruby-stream > h4 { font-size: var(--ruby-streaming-text-font-size, 15px); font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
-    .ruby-stream > :is(ul, ol) { display: flex; flex-direction: column; gap: 4px; padding-left: 22px; }
-    .ruby-stream-li::marker { color: var(--fg-3); }
-    .ruby-stream strong { font-weight: 650; }
+    .ruby-stream > :is(p, h4, ul, ol) {
+      margin: 0;
+    }
+    .ruby-stream > h4 {
+      font-size: var(--ruby-streaming-text-font-size, 15px);
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+    }
+    .ruby-stream > :is(ul, ol) {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 22px;
+    }
+    .ruby-stream-li::marker {
+      color: var(--fg-3);
+    }
+    .ruby-stream strong {
+      font-weight: 650;
+    }
     .ruby-stream-code {
       padding: 1px 5px;
       border-radius: 6px;
@@ -124,15 +198,32 @@ class StreamSegment {
       box-shadow: inset 0 0 0 1px var(--row-line);
       font: 500 0.88em/1 var(--mono, ui-monospace, monospace);
     }
-    .ruby-stream-block { margin: 2px 0; }
+    .ruby-stream-block {
+      margin: 2px 0;
+    }
 
-    .ruby-w-in { animation: ruby-word-blur var(--stream-reveal) var(--ease-out) backwards; }
-    .ruby-w-fade { animation: ruby-word-fade var(--stream-reveal) var(--ease-out) backwards; }
+    .ruby-w-in {
+      animation: ruby-word-blur var(--stream-reveal) var(--ease-out) backwards;
+    }
+    .ruby-w-fade {
+      animation: ruby-word-fade var(--stream-reveal) var(--ease-out) backwards;
+    }
     /* New code lines fade in while the answer streams. */
-    .ruby-stream[data-streaming] .ruby-code-line { animation: ruby-word-fade var(--stream-reveal) var(--ease-out) backwards; }
+    .ruby-stream[data-streaming] .ruby-code-line {
+      animation: ruby-word-fade var(--stream-reveal) var(--ease-out) backwards;
+    }
 
-    @keyframes ruby-word-fade { from { opacity: 0; } }
-    @keyframes ruby-word-blur { from { opacity: 0; filter: blur(5px); } }
+    @keyframes ruby-word-fade {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes ruby-word-blur {
+      from {
+        opacity: 0;
+        filter: blur(5px);
+      }
+    }
   `,
 })
 export class RubyStreamingText {
@@ -143,9 +234,10 @@ export class RubyStreamingText {
   readonly streaming = input(false, { transform: booleanAttribute });
 
   /** Streaming with nothing received yet: skeleton lines hold the answer's place. */
-  protected readonly waiting = computed(() => this.streaming() && !this.text());
+  protected readonly waiting = computed(() => this.streaming() && this.text() === '');
   /** Sets the skeleton's line lengths: one full line and a shorter one. */
-  protected readonly sample = 'An answer is on its way and will begin streaming here in a moment, word by word.';
+  protected readonly sample =
+    'An answer is on its way and will begin streaming here in a moment, word by word.';
 
   private readonly motion = inject(RubyMotion);
   /** How each word appears, by word index. */
@@ -155,6 +247,16 @@ export class RubyStreamingText {
   private readonly parse = answerParser();
   private parsed = '';
 
+  protected readonly blocks = computed(() => {
+    const text = this.text();
+    // A new answer (not a continuation) starts the reveal from scratch.
+    if (!text.startsWith(this.parsed)) {
+      this.reveals = [];
+    }
+    this.parsed = text;
+    return this.parse(text);
+  });
+
   constructor() {
     // The thread log stays silent while tokens stream (announcing each would be noise), so the
     // end of a stream is announced once.
@@ -163,32 +265,33 @@ export class RubyStreamingText {
     effect(() => {
       const streaming = this.streaming();
       untracked(() => {
-        if (was && !streaming) void announcer.polite(this.labels.replyReady);
+        if (was && !streaming) {
+          announcer.polite(this.labels.replyReady).catch((error: unknown) => reportError(error));
+        }
         was = streaming;
       });
     });
   }
-
-  protected readonly blocks = computed(() => {
-    const text = this.text();
-    // A new answer (not a continuation) starts the reveal from scratch.
-    if (!text.startsWith(this.parsed)) this.reveals = [];
-    this.parsed = text;
-    return this.parse(text);
-  });
 
   /**
    * How word `i` appears, fixed the first time the word renders. Read in the template so it is
    * decided in the same pass that creates the word's node.
    */
   protected readonly reveal = (i: number): Reveal => {
-    const known = this.reveals[i];
-    if (known) return known;
-    if (!this.streaming() || this.motion.instant()) return (this.reveals[i] = AT_ONCE);
+    const known = this.reveals.at(i);
+    if (known) {
+      return known;
+    }
+    if (!this.streaming() || this.motion.instant()) {
+      return (this.reveals[i] = AT_ONCE);
+    }
     const now = performance.now();
     const latest = now + this.motion.ms(MAX_LAG);
     const next = this.clock + this.motion.ms(WORD_STEP);
     this.clock = Math.max(now, Math.min(next, latest));
-    return (this.reveals[i] = { look: next > latest ? 'ruby-w-fade' : 'ruby-w-in', delay: Math.round(this.clock - now) });
+    return (this.reveals[i] = {
+      look: next > latest ? 'ruby-w-fade' : 'ruby-w-in',
+      delay: Math.round(this.clock - now),
+    });
   };
 }

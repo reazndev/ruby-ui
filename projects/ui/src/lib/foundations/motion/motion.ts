@@ -1,12 +1,10 @@
 import { isPlatformBrowser } from '@angular/common';
-import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
+import { computed, DOCUMENT, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+
+import { withFallback } from '../with-fallback';
 import { RUBY_EASE } from './easing';
-import { RUBY_CONFIG, RubySpeedInput } from '../config/tokens';
+import { RUBY_CONFIG, type RubySpeedInput } from '../config/tokens';
 import { listen } from '../dom';
-
-export { RUBY_EASE } from './easing';
-
-export * from './spring';
 
 /** Speed steps: Instant plus three speeds. The index is the value stored in `data-speed`. */
 export const RUBY_SPEEDS = [
@@ -21,8 +19,11 @@ const DEFAULT_SPEED = 2;
 
 /** The RUBY_SPEEDS index of a speed name (`'swift'`) or index, or Default for anything else. */
 function speedIndex(speed: RubySpeedInput | undefined): number {
-  const index = typeof speed === 'number' ? speed : RUBY_SPEEDS.findIndex((s) => s.name.toLowerCase() === speed);
-  return RUBY_SPEEDS[index] ? index : DEFAULT_SPEED;
+  const index =
+    typeof speed === 'number'
+      ? speed
+      : RUBY_SPEEDS.findIndex((s) => s.name.toLowerCase() === speed);
+  return Object.hasOwn(RUBY_SPEEDS, index) ? index : DEFAULT_SPEED;
 }
 
 /** Base durations in ms at speed ×1. CSS mirrors them as `--t-*` tokens. */
@@ -48,7 +49,7 @@ export class RubyMotion {
   private readonly doc = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   /** Null on the server, where there is no media query or storage to read. */
-  private readonly win = this.browser ? this.doc.defaultView : null;
+  private readonly win: Partial<Window> | null = this.browser ? this.doc.defaultView : null;
   private readonly config = inject(RUBY_CONFIG).motion;
   private readonly start = speedIndex(this.config?.speed);
   private readonly persist = this.config?.persist ?? true;
@@ -69,27 +70,38 @@ export class RubyMotion {
   constructor() {
     effect(() => {
       // The server cannot see reduced motion, so it leaves data-speed to the CSS media query.
-      if (!this.browser && this.respect) return;
+      if (!this.browser && this.respect) {
+        return;
+      }
       // setAttribute, not dataset: the server DOM has no dataset.
       this.doc.documentElement.setAttribute('data-speed', String(this.speed()));
     });
     if (this.reduce) {
       listen(this.reduce, 'change', () => {
-        if (!this.chosen()) this.current.set(this.systemSpeed());
+        if (!this.chosen()) {
+          this.current.set(this.systemSpeed());
+        }
       });
     }
   }
 
   /** The user picked a speed: apply it, remember it, and let it beat reduced motion this session. */
   setSpeed(index: number): void {
-    if (!RUBY_SPEEDS[index]) return;
+    if (!Object.hasOwn(RUBY_SPEEDS, index)) {
+      return;
+    }
     this.current.set(index);
     this.picked = true;
-    if (!this.persist) return;
-    try {
-      this.win?.localStorage.setItem(STORE_KEY, String(index));
-      this.win?.sessionStorage.setItem(CHOSEN_KEY, '1');
-    } catch {}
+    if (!this.persist) {
+      return;
+    }
+    withFallback(
+      () => {
+        this.win?.localStorage?.setItem(STORE_KEY, String(index));
+        this.win?.sessionStorage?.setItem(CHOSEN_KEY, '1');
+      },
+      () => undefined,
+    );
   }
 
   /** Scales a base duration (ms at speed ×1) by the current speed. */
@@ -98,27 +110,48 @@ export class RubyMotion {
   }
 
   private chosen(): boolean {
-    if (this.picked) return true;
-    if (!this.persist) return false;
-    try {
-      return this.win?.sessionStorage.getItem(CHOSEN_KEY) === '1';
-    } catch {
+    if (this.picked) {
+      return true;
+    }
+    if (!this.persist) {
       return false;
     }
+    return withFallback(
+      () => {
+        return this.win?.sessionStorage?.getItem(CHOSEN_KEY) === '1';
+      },
+      () => {
+        return false;
+      },
+    );
   }
 
   /** Instant under reduced motion (unless picked this session), else the stored or configured speed. */
   private systemSpeed(): number {
-    if (this.reduce?.matches && !this.chosen()) return 0;
-    return this.storedSpeed() ?? (this.reduce?.matches ? 0 : this.start);
+    if (this.reduce?.matches === true && !this.chosen()) {
+      return 0;
+    }
+    return this.storedSpeed() ?? (this.reduce?.matches === true ? 0 : this.start);
   }
 
   private storedSpeed(): number | null {
-    if (!this.persist) return null;
-    try {
-      const stored = this.win?.localStorage.getItem(STORE_KEY);
-      if (stored != null && stored !== '' && Number.isInteger(+stored) && RUBY_SPEEDS[+stored]) return +stored;
-    } catch {}
-    return null;
+    if (!this.persist) {
+      return null;
+    }
+    return withFallback(
+      () => {
+        const stored = this.win?.localStorage?.getItem(STORE_KEY);
+        if (
+          stored != null &&
+          stored !== '' &&
+          Number.isInteger(+stored) &&
+          Boolean(RUBY_SPEEDS[+stored])
+        ) {
+          return +stored;
+        }
+        return null;
+      },
+      () => null,
+    );
   }
 }

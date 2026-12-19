@@ -1,11 +1,10 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   effect,
+  type ElementRef,
   forwardRef,
   inject,
   input,
@@ -15,13 +14,22 @@ import {
   output,
   signal,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { NgpInputOtpInputMode, NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
+import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  ngpInputOtp,
+  NgpInputOtpInput,
+  type NgpInputOtpInputMode,
+  NgpInputOtpSlot,
+  provideInputOtpState,
+} from 'ng-primitives/input-otp';
+
 import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
-import { RubyIndicator } from '../foundations/indicator';
+import { RubyIndicator } from '../foundations/indicator/indicator';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -38,7 +46,10 @@ import { injectRubyLabels } from '../services/labels';
   imports: [NgpInputOtpInput, NgpInputOtpSlot, RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideInputOtpState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyOtp), multi: true }],
+  providers: [
+    provideInputOtpState(),
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyOtp), multi: true },
+  ],
   host: {
     class: 'ruby-otp',
     '[attr.data-complete]': 'value().length === length() ? "" : null',
@@ -57,8 +68,13 @@ import { injectRubyLabels } from '../services/labels';
       ngpInputOtpInput
       [readOnly]="busy()"
       [attr.aria-label]="ariaLabel()"
-      [attr.aria-invalid]="invalid() || null" />
-    <span class="ruby-otp-bar" rubyShape rubyLayer="-1">
+      [attr.aria-invalid]="invalid() || null"
+    />
+    <span
+      class="ruby-otp-bar"
+      rubyShape
+      rubyLayer="-1"
+    >
       @if (busy()) {
         <span class="ruby-skeleton-sweep"></span>
       }
@@ -68,15 +84,34 @@ import { injectRubyLabels } from '../services/labels';
       [rubyIndicator]="activeCell()"
       rubyShape
       rubyLayer="1"
-      rubyPaint="quiet"></span>
+      rubyPaint="quiet"
+    ></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
-        <span class="ruby-otp-sep" aria-hidden="true" (pointerdown)="code.focus(); $event.preventDefault()"></span>
+        <span
+          class="ruby-otp-sep"
+          aria-hidden="true"
+          (pointerdown)="code.focus(); $event.preventDefault()"
+        ></span>
       }
-      <div class="ruby-otp-cell" [style.--pull-gaps]="(length() - 1) / 2 - i" [style.--pull-seps]="separators() / 2 - separatorsBefore(i)">
-        <span class="ruby-otp-well" rubyShape rubyLayer="-1"></span>
-        <span #slot class="ruby-otp-slot"></span>
-        <span ngpInputOtpSlot class="ruby-otp-char"></span>
+      <div
+        class="ruby-otp-cell"
+        [style.--pull-gaps]="(length() - 1) / 2 - i"
+        [style.--pull-seps]="separators() / 2 - separatorsBefore(i)"
+      >
+        <span
+          class="ruby-otp-well"
+          rubyShape
+          rubyLayer="-1"
+        ></span>
+        <span
+          #slot
+          class="ruby-otp-slot"
+        ></span>
+        <span
+          ngpInputOtpSlot
+          class="ruby-otp-char"
+        ></span>
       </div>
     }
   `,
@@ -121,9 +156,11 @@ export class RubyOtp implements ControlValueAccessor {
 
   private readonly state = ngpInputOtp({
     value: this.value,
-    pattern: computed(() => this.pattern() ? `(?:${this.pattern()})+` : ''),
+    pattern: computed(() => (this.pattern() !== '' ? `(?:${this.pattern()})+` : '')),
     placeholder: this.placeholder,
-    inputMode: computed(() => this.inputMode() ?? (['[0-9]', '\\d'].includes(this.pattern()) ? 'numeric' : 'text')),
+    inputMode: computed(
+      () => this.inputMode() ?? (['[0-9]', '\\d'].includes(this.pattern()) ? 'numeric' : 'text'),
+    ),
     disabled: computed(() => this.busy() || this.disabled() || this.formDisabled()),
     onValueChange: (value) => {
       this.value.set(value);
@@ -138,12 +175,14 @@ export class RubyOtp implements ControlValueAccessor {
    */
   private readonly closed = linkedSignal<boolean, boolean>({
     source: this.busy,
-    computation: (busy, previous) => busy || (!!previous?.value && !this.motion.instant()),
+    computation: (busy, previous) => busy || (previous?.value === true && !this.motion.instant()),
   });
 
   /** Where the thumb sits: inside the cell the next character goes into, while focused. */
   protected readonly activeCell = computed(() => {
-    if (!this.state.isFocused() || this.closed()) return null;
+    if (!this.state.isFocused() || this.closed()) {
+      return null;
+    }
     // A programmatic reset can shorten the code before the next selection event.
     const index = Math.min(this.state.selectionStart(), this.value().length, this.length() - 1);
     return this.slots()[index]?.nativeElement ?? null;
@@ -155,14 +194,20 @@ export class RubyOtp implements ControlValueAccessor {
     // A check that ends before the cells start sliding, or a single cell that never slides, fires
     // no transition event. The cells are back in place after one move at the latest.
     effect((onCleanup) => {
-      if (this.busy() || !this.closed()) return;
+      if (this.busy() || !this.closed()) {
+        return;
+      }
       const timer = setTimeout(() => this.closed.set(false), this.motion.ms(RUBY_DURATION.move));
       onCleanup(() => clearTimeout(timer));
     });
   }
 
-  private onChange: (value: string) => void = () => {};
-  protected onTouched: () => void = () => {};
+  private onChange: (value: string) => void = () => {
+    /* Angular registers this callback when the control connects. */
+  };
+  protected onTouched: () => void = () => {
+    /* Angular registers this callback when the control connects. */
+  };
 
   protected separatorBefore(i: number): boolean {
     const group = this.groupSize();
@@ -170,7 +215,9 @@ export class RubyOtp implements ControlValueAccessor {
   }
 
   protected onTransitionEnd(event: TransitionEvent): void {
-    if (event.propertyName === 'translate' && !this.busy()) this.closed.set(false);
+    if (event.propertyName === 'translate' && !this.busy()) {
+      this.closed.set(false);
+    }
   }
 
   protected separatorsBefore(i: number): number {

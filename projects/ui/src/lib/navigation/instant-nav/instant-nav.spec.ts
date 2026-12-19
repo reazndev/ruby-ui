@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Routes } from '@angular/router';
+import { provideRouter, type Routes } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
+
 import { RubyInstantNav } from './instant-nav';
 import { RubyNavCache } from './nav-cache';
 
@@ -31,17 +32,24 @@ describe('instant navigation', () => {
   });
 
   it('leaves navigation to the router if a custom matcher throws', async () => {
-    const nav = setup([{ matcher: () => { throw new Error('invalid'); }, children: [] }]);
+    const nav = setup([
+      {
+        matcher: () => {
+          throw new Error('invalid');
+        },
+        children: [],
+      },
+    ]);
     await expect(nav.prefetch('/bad')).resolves.toBeUndefined();
   });
 
   it('drops stale entries without dropping a newer pending request', async () => {
     const cache = TestBed.inject(RubyNavCache);
     const old = cache.get('user', () => Promise.reject(new Error('old')), 0);
-    const pending = cache.get('user', async () => 'new');
+    const pending = cache.get('user', () => Promise.resolve('new'));
     await expect(old).rejects.toThrow('old');
-    expect(cache.get('user', async () => 'wrong')).toBe(pending);
+    expect(cache.get('user', () => Promise.resolve('wrong'))).toBe(pending);
     cache.invalidate();
-    expect(cache.get('user', async () => 'next')).not.toBe(pending);
+    expect(cache.get('user', () => Promise.resolve('next'))).not.toBe(pending);
   });
 });

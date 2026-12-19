@@ -1,8 +1,15 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef } from '@angular/core';
-import { RubyCartesianChart, RubyChartBase, chartColor } from './chart';
-import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import { chartColor, RubyCartesianChart, RubyChartBase } from './chart';
 import { RubyChartFrame } from './frame';
 import { lineMarks } from './paths';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 
 let uid = 0;
 
@@ -22,14 +29,19 @@ let uid = 0;
   host: { class: 'ruby-chart', '[attr.data-mini]': 'mini() || null' },
   template: `
     <ruby-chart-frame [rubySkeleton]="bones()">
-      <svg:g rubyChartMarks class="ruby-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
+      <svg:g
+        rubyChartMarks
+        class="ruby-chart-marks"
+        [attr.clip-path]="'url(#' + id + '-clip)'"
+      >
         <svg:defs>
           <svg:clipPath [attr.id]="id + '-clip'">
             <svg:rect
               [attr.x]="drawIn().x"
               y="0"
               [attr.width]="drawIn().w"
-              [attr.height]="drawIn().h" />
+              [attr.height]="drawIn().h"
+            />
           </svg:clipPath>
           @for (s of marks(); track $index) {
             <svg:linearGradient
@@ -37,26 +49,44 @@ let uid = 0;
               x1="0"
               y1="0"
               x2="0"
-              y2="1">
-              <svg:stop offset="0" [style.stop-color]="s.color" stop-opacity="0.12" />
-              <svg:stop offset="1" [style.stop-color]="s.color" stop-opacity="0" />
+              y2="1"
+            >
+              <svg:stop
+                offset="0"
+                [style.stop-color]="s.color"
+                stop-opacity="0.12"
+              />
+              <svg:stop
+                offset="1"
+                [style.stop-color]="s.color"
+                stop-opacity="0"
+              />
             </svg:linearGradient>
           }
         </svg:defs>
         @for (s of marks(); track $index) {
-          <svg:g class="ruby-chart-series" [style.--c]="s.color" [style.opacity]="s.alpha">
+          <svg:g
+            class="ruby-chart-series"
+            [style.--c]="s.color"
+            [style.opacity]="s.alpha"
+          >
             <svg:path
               class="ruby-chart-wash"
               [attr.d]="s.area"
               [attr.fill]="'url(#' + id + '-wash-' + s.slot + ')'"
-              [attr.data-off]="s.wash ? null : ''" />
-            <svg:path class="ruby-chart-line" [attr.d]="s.line" />
+              [attr.data-off]="s.wash ? null : ''"
+            />
+            <svg:path
+              class="ruby-chart-line"
+              [attr.d]="s.line"
+            />
             @if (s.end; as d) {
               <svg:circle
                 class="ruby-chart-dot"
                 [attr.cx]="d[0]"
                 [attr.cy]="d[1]"
-                r="4" />
+                r="4"
+              />
             }
           </svg:g>
         }
@@ -74,11 +104,6 @@ export class RubyLineChart extends RubyCartesianChart {
   readonly stacked = computed(() => false);
   protected readonly id = `ruby-line-${++uid}`;
 
-  /** Room after the plot for the end dot on a sparkline. */
-  protected override endRoom(): number {
-    return this.mini() ? 4 : 0;
-  }
-
   /** Washes laid over each other turn muddy, so only the first visible series keeps its fill. */
   private readonly filled = computed(() => this.visible().indexOf(true));
 
@@ -92,4 +117,9 @@ export class RubyLineChart extends RubyCartesianChart {
       wash: k === this.filled(),
     })),
   );
+
+  /** Room after the plot for the end dot on a sparkline. */
+  protected override endRoom(): number {
+    return this.mini() ? 4 : 0;
+  }
 }

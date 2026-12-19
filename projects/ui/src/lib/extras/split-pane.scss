@@ -42,12 +42,20 @@
 }
 
 .ruby-split[data-orientation='horizontal'] > [rubyStart] {
-  width: clamp(var(--split-min), calc((100% - var(--handle)) * var(--split) / 100), calc(100% - var(--handle) - var(--split-min)));
+  width: clamp(
+    var(--split-min),
+    calc((100% - var(--handle)) * var(--split) / 100),
+    calc(100% - var(--handle) - var(--split-min))
+  );
 }
 .ruby-split[data-orientation='vertical'] {
   flex-direction: column;
   > [rubyStart] {
-    height: clamp(var(--split-min), calc((100% - var(--handle)) * var(--split) / 100), calc(100% - var(--handle) - var(--split-min)));
+    height: clamp(
+      var(--split-min),
+      calc((100% - var(--handle)) * var(--split) / 100),
+      calc(100% - var(--handle) - var(--split-min))
+    );
   }
 }
 
@@ -66,23 +74,49 @@
   transition: translate var(--t-morph) var(--ease-out);
 }
 // Keep the toggle clear of the centred value readout during keyboard resizing.
-.ruby-split[data-orientation='horizontal'] > .ruby-split-bar > .ruby-split-toggle { top: min(50%, 24px); }
-.ruby-split[data-orientation='vertical'] > .ruby-split-bar > .ruby-split-toggle { left: min(50%, 24px); }
+.ruby-split[data-orientation='horizontal'] > .ruby-split-bar > .ruby-split-toggle {
+  top: min(50%, 24px);
+}
+.ruby-split[data-orientation='vertical'] > .ruby-split-bar > .ruby-split-toggle {
+  left: min(50%, 24px);
+}
 
 .ruby-split[data-collapsed] {
-  > [rubyStart] { visibility: hidden; overflow: clip; }
-  > .ruby-split-bar > .ruby-split-handle { visibility: hidden; }
+  > [rubyStart] {
+    visibility: hidden;
+    overflow: clip;
+  }
+  > .ruby-split-bar > .ruby-split-handle {
+    visibility: hidden;
+  }
   &[data-orientation='horizontal'] {
-    > [rubyStart] { width: 0; padding-inline: 0; border-inline: 0; }
-    > .ruby-split-bar > .ruby-split-toggle { translate: 0 -50%; }
-    &:dir(rtl) > .ruby-split-bar > .ruby-split-toggle { translate: -100% -50%; }
+    > [rubyStart] {
+      width: 0;
+      padding-inline: 0;
+      border-inline: 0;
+    }
+    > .ruby-split-bar > .ruby-split-toggle {
+      translate: 0 -50%;
+    }
+    &:dir(rtl) > .ruby-split-bar > .ruby-split-toggle {
+      translate: -100% -50%;
+    }
   }
   &[data-orientation='vertical'] {
-    > [rubyStart] { height: 0; padding-block: 0; border-block: 0; }
-    > .ruby-split-bar > .ruby-split-toggle { translate: -50% 0; }
+    > [rubyStart] {
+      height: 0;
+      padding-block: 0;
+      border-block: 0;
+    }
+    > .ruby-split-bar > .ruby-split-toggle {
+      translate: -50% 0;
+    }
   }
 }
-.ruby-split[data-orientation='horizontal']:dir(rtl) > .ruby-split-bar > .ruby-split-toggle ruby-icon {
+.ruby-split[data-orientation='horizontal']:dir(rtl)
+  > .ruby-split-bar
+  > .ruby-split-toggle
+  ruby-icon {
   scale: -1 1;
 }
 
@@ -111,7 +145,9 @@
     background: var(--fg-3);
   }
   @include interactions.hover {
-    &:hover::before { background: var(--fg-3); }
+    &:hover::before {
+      background: var(--fg-3);
+    }
   }
 }
 .ruby-split[data-dragging] > .ruby-split-bar > .ruby-split-handle::before {
@@ -138,12 +174,20 @@
 // A split nested as a pane reaches its hairline across the parent's handle to meet the parent's
 // hairline, so the two dividers join in a T instead of stopping half a handle short.
 .ruby-split[data-orientation='horizontal'] > .ruby-split[data-orientation='vertical'] {
-  &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before { left: calc(var(--handle) / -2); }
-  &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before { right: calc(var(--handle) / -2); }
+  &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before {
+    left: calc(var(--handle) / -2);
+  }
+  &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before {
+    right: calc(var(--handle) / -2);
+  }
 }
 .ruby-split[data-orientation='vertical'] > .ruby-split[data-orientation='horizontal'] {
-  &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before { top: calc(var(--handle) / -2); }
-  &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before { bottom: calc(var(--handle) / -2); }
+  &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before {
+    top: calc(var(--handle) / -2);
+  }
+  &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before {
+    bottom: calc(var(--handle) / -2);
+  }
 }
 
 // The grip: a −1 pill that appears at the pointer on hover or focus and lengthens while held.
@@ -170,7 +214,9 @@
   opacity: 1;
 }
 @include interactions.hover {
-  .ruby-split-handle:hover .ruby-split-grip { opacity: 1; }
+  .ruby-split-handle:hover .ruby-split-grip {
+    opacity: 1;
+  }
 }
 .ruby-split-handle:focus-visible .ruby-split-grip {
   --s-focus: 1;
@@ -195,7 +241,8 @@
   opacity: 0;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-.ruby-split:is([data-dragging], :has(> .ruby-split-bar > .ruby-split-handle:focus-visible)) .ruby-split-grip {
+.ruby-split:is([data-dragging], :has(> .ruby-split-bar > .ruby-split-handle:focus-visible))
+  .ruby-split-grip {
   width: 42px;
   height: 22px;
   .ruby-split-readout {
@@ -213,7 +260,11 @@
   > i {
     // Where the divider's centre sits for a share of --at percent, clamped like the start pane.
     --_at: calc(
-      clamp(var(--split-min), calc((100% - var(--handle)) * var(--at) / 100), calc(100% - var(--handle) - var(--split-min))) +
+      clamp(
+          var(--split-min),
+          calc((100% - var(--handle)) * var(--at) / 100),
+          calc(100% - var(--handle) - var(--split-min))
+        ) +
         var(--handle) / 2
     );
     position: absolute;
@@ -240,8 +291,12 @@
     height: 10px;
   }
 }
-.ruby-split[data-orientation='horizontal'] > .ruby-split-ticks[data-edge='start'] > i { top: 0; }
-.ruby-split[data-orientation='horizontal'] > .ruby-split-ticks[data-edge='end'] > i { bottom: 0; }
+.ruby-split[data-orientation='horizontal'] > .ruby-split-ticks[data-edge='start'] > i {
+  top: 0;
+}
+.ruby-split[data-orientation='horizontal'] > .ruby-split-ticks[data-edge='end'] > i {
+  bottom: 0;
+}
 .ruby-split[data-orientation='horizontal']:dir(rtl) > .ruby-split-ticks > i {
   translate: 50% 0;
 }
@@ -254,5 +309,9 @@
     width: 10px;
   }
 }
-.ruby-split[data-orientation='vertical'] > .ruby-split-ticks[data-edge='start'] > i { left: 0; }
-.ruby-split[data-orientation='vertical'] > .ruby-split-ticks[data-edge='end'] > i { right: 0; }
+.ruby-split[data-orientation='vertical'] > .ruby-split-ticks[data-edge='start'] > i {
+  left: 0;
+}
+.ruby-split[data-orientation='vertical'] > .ruby-split-ticks[data-edge='end'] > i {
+  right: 0;
+}

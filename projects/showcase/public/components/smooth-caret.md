@@ -137,9 +137,14 @@ export class Example {
     class="sig-field sized"
     rubyShape
     rubyLayer="-1"
-    [style.--size.px]="size">
+    [style.--size.px]="size"
+  >
     <ruby-icon [icon]="rubyAtSign" />
-    <input rubySmoothCaret value="smooth caret" [attr.aria-label]="'Size ' + size" />
+    <input
+      rubySmoothCaret
+      value="smooth caret"
+      [attr.aria-label]="'Size ' + size"
+    />
   </label>
 }
 ```

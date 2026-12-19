@@ -1,6 +1,18 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewEncapsulation, afterNextRender, booleanAttribute, inject, input, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  type ElementRef,
+  inject,
+  input,
+  viewChild,
+  ViewEncapsulation,
+} from '@angular/core';
+
 import { watchUnderline } from './link-underline';
-import { RubyIcon, rubyArrowUpRight } from '../icons';
+import { rubyArrowUpRight, RubyIcon } from '../icons';
 
 /**
  * A text link with a faint underline that darkens on hover. `external` adds a trailing arrow and opens
@@ -17,14 +29,26 @@ import { RubyIcon, rubyArrowUpRight } from '../icons';
   host: {
     class: 'ruby-link',
     '[attr.target]': 'external() ? "_blank" : target()',
-    '[attr.rel]': 'external() ? "noopener noreferrer" : (rel() ?? (target() === "_blank" ? "noopener noreferrer" : null))',
+    '[attr.rel]':
+      'external() ? "noopener noreferrer" : (rel() ?? (target() === "_blank" ? "noopener noreferrer" : null))',
   },
   template: `
     <span class="ruby-link-text">
       <span #label><ng-content /></span>
-      <svg class="ruby-link-line" aria-hidden="true" focusable="false"><path #line /></svg>
+      <svg
+        class="ruby-link-line"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path #line />
+      </svg>
     </span>
-    @if (external()) {<ruby-icon class="ruby-link-arrow" [icon]="arrow" />}
+    @if (external()) {
+      <ruby-icon
+        class="ruby-link-arrow"
+        [icon]="arrow"
+      />
+    }
   `,
   styleUrl: './link.scss',
 })
@@ -38,6 +62,8 @@ export class RubyLink {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => watchUnderline(this.label().nativeElement, this.line().nativeElement, destroyRef));
+    afterNextRender(() =>
+      watchUnderline(this.label().nativeElement, this.line().nativeElement, destroyRef),
+    );
   }
 }

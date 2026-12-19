@@ -20,13 +20,21 @@
   white-space: nowrap;
   color: var(--fg-3);
 
-  ruby-icon, > svg { font-size: 20px; }
-  > svg { width: 1em; height: 1em; }
+  ruby-icon,
+  > svg {
+    font-size: 20px;
+  }
+  > svg {
+    width: 1em;
+    height: 1em;
+  }
 }
 
 // ── Quotes ──────────────────────────────────────────────────────────────────
 
-.ruby-quotes { display: block; }
+.ruby-quotes {
+  display: block;
+}
 
 .ruby-quotes-rows {
   display: flex;
@@ -38,8 +46,13 @@
   display: grid;
   grid-auto-rows: 1fr;
 
-  .ruby-marquee-viewport, .ruby-marquee-track { height: 100%; }
-  .ruby-marquee-group { align-items: stretch; }
+  .ruby-marquee-viewport,
+  .ruby-marquee-track {
+    height: 100%;
+  }
+  .ruby-marquee-group {
+    align-items: stretch;
+  }
 }
 
 .ruby-quotes-row {
@@ -76,6 +89,11 @@
     font-size: 12px;
     color: var(--fg-3);
   }
-  figcaption span { display: grid; }
-  figcaption b { font-weight: 600; color: var(--fg); }
+  figcaption span {
+    display: grid;
+  }
+  figcaption b {
+    font-weight: 600;
+    color: var(--fg);
+  }
 }

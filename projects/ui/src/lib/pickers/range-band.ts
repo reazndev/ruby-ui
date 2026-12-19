@@ -1,21 +1,27 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   Directive,
   ElementRef,
-  InjectionToken,
-  ViewEncapsulation,
-  WritableSignal,
-  computed,
   inject,
+  InjectionToken,
   input,
+  ViewEncapsulation,
+  type WritableSignal,
 } from '@angular/core';
 import { injectDatePickerWeek, injectDateRangePickerState } from 'ng-primitives/date-picker';
-import { RubyShape, ShapeBox, ShapeKind, stackOutline } from '../foundations/shape';
+
 import { dayKey } from './dates';
+import { isNonZero } from '../foundations/numeric';
+import { stackOutline } from '../foundations/shape/joins';
+import { type ShapeBox, type ShapeKind } from '../foundations/shape/kinds';
+import { RubyShape } from '../foundations/shape/shape';
 
 /** The day under the pointer in a calendar, provided by the month view for the range preview. */
-export const RUBY_CALENDAR_HOVER = new InjectionToken<WritableSignal<Date | null>>('RUBY_CALENDAR_HOVER');
+export const RUBY_CALENDAR_HOVER = new InjectionToken<WritableSignal<Date | null>>(
+  'RUBY_CALENDAR_HOVER',
+);
 
 /** The part of the range inside one week row, as column indices 0–6. */
 export interface RangeSpan {
@@ -33,21 +39,33 @@ export function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
   return (ctx) => {
     const boxes = ctx.targets
       .map((row, i): ShapeBox | null => {
-        const span = spans[i];
-        if (!span || !row.height) return null;
+        const span = spans.at(i);
+        if (!span || !isNonZero(row.height)) {
+          return null;
+        }
         const col = row.width / 7;
         const d = row.height;
-        return { x: row.x + (span.from + 0.5) * col - d / 2, y: row.y, width: (span.to - span.from) * col + d, height: d, radius: d / 2 };
+        return {
+          x: row.x + (span.from + 0.5) * col - d / 2,
+          y: row.y,
+          width: (span.to - span.from) * col + d,
+          height: d,
+          radius: d / 2,
+        };
       })
       .filter((b): b is ShapeBox => !!b)
       .sort((a, b) => a.y - b.y);
-    if (!boxes.length) return null;
+    if (boxes.length === 0) {
+      return null;
+    }
     // Joined rows meet halfway across the gap, so the outline has no seam.
     const chains: ShapeBox[][] = [];
     for (const box of boxes) {
       const chain = chains.at(-1);
       const prev = chain?.at(-1);
-      const shared = prev ? Math.min(prev.x + prev.width, box.x + box.width) - Math.max(prev.x, box.x) : 0;
+      const shared = prev
+        ? Math.min(prev.x + prev.width, box.x + box.width) - Math.max(prev.x, box.x)
+        : 0;
       if (!chain || !prev || shared < box.height - 0.5) {
         chains.push([box]);
         continue;
@@ -64,7 +82,7 @@ export function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
 /** Marks a week row with its part of the range (or of the preview), for the band over the grid. */
 @Directive({ selector: '[rubyRangeRow]' })
 export class RubyRangeRow {
-  readonly element: HTMLElement = inject(ElementRef).nativeElement;
+  readonly element: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly week = injectDatePickerWeek<Date>();
   private readonly range = injectDateRangePickerState<Date>({ optional: true });
   private readonly hover = inject(RUBY_CALENDAR_HOVER);
@@ -74,22 +92,30 @@ export class RubyRangeRow {
    * (or, with the keyboard, to the focused day).
    */
   private readonly bounds = computed(() => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- Optional ng-primitives state is absent outside a range picker despite its declared signal type.
     const range = this.range?.();
     const start = range?.startDate();
     const end = range?.endDate() ?? this.hover() ?? range?.focusedDate();
-    if (!start || !end) return null;
+    if (!start || !end) {
+      return null;
+    }
     const [a, b] = [dayKey(start), dayKey(end)].sort((x, y) => x - y);
     return a === b ? null : { a, b };
   });
 
-  readonly span = computed<RangeSpan | null>(() => {
-    const bounds = this.bounds();
-    if (!bounds) return null;
-    const keys = this.week.map(dayKey);
-    const from = keys.findIndex((k) => k >= bounds.a);
-    const to = keys.reduce((last, k, i) => (k <= bounds.b ? i : last), -1);
-    return from < 0 || to < 0 || from > to ? null : { from, to };
-  }, { equal: (p, q) => p?.from === q?.from && p?.to === q?.to });
+  readonly span = computed<RangeSpan | null>(
+    () => {
+      const bounds = this.bounds();
+      if (!bounds) {
+        return null;
+      }
+      const keys = this.week.map(dayKey);
+      const from = keys.findIndex((k) => k >= bounds.a);
+      const to = keys.reduce((last, k, i) => (k <= bounds.b ? i : last), -1);
+      return from < 0 || to < 0 || from > to ? null : { from, to };
+    },
+    { equal: (p, q) => p?.from === q?.from && p?.to === q?.to },
+  );
 }
 
 /** The range band, drawn once over the grid behind the day buttons. */
@@ -101,7 +127,11 @@ export class RubyRangeRow {
   host: { class: 'ruby-cal-band-host', 'aria-hidden': 'true' },
   template: `
     @if (kind(); as kind) {
-      <span class="ruby-cal-band" [rubyShape]="kind" [rubyShapeTargets]="targets()"></span>
+      <span
+        class="ruby-cal-band"
+        [rubyShape]="kind"
+        [rubyShapeTargets]="targets()"
+      ></span>
     }
   `,
 })
@@ -112,6 +142,6 @@ export class RubyRangeBand {
   protected readonly targets = computed(() => this.spanned().map((row) => row.element));
   protected readonly kind = computed(() => {
     const spans = this.spanned().map((row) => row.span()!);
-    return spans.length ? rangeBandShape(spans) : null;
+    return spans.length > 0 ? rangeBandShape(spans) : null;
   });
 }

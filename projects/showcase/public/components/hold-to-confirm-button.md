@@ -127,5 +127,10 @@ export class Example {
 ```
 
 ```html
-<button rubyHoldButton [icon]="trash" (confirm)="done('Deleted project')">Delete project</button>
+<button
+  rubyHoldButton
+  [icon]="trash"
+  (confirm)="done('Deleted project')"
+  >Delete project</button
+>
 ```

@@ -1,9 +1,18 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+  ViewEncapsulation,
+} from '@angular/core';
 import type { NgpOverlayContent, NgpPlacement } from 'ng-primitives/portal';
-import { RubyIcon, rubyChevronDown } from '../icons';
+
+import { rubyChevronDown, RubyIcon } from '../icons';
+import { RubyButton } from './button';
+import { RubyButtonGroup, type RubyButtonGroupVariant } from './button-group';
+import { type RubyButtonSize } from './button-surface';
 import { RubyMenuTrigger } from '../overlays/menu';
-import { RubyButton, RubyButtonSize } from './button';
-import { RubyButtonGroup, RubyButtonGroupVariant } from './button-group';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -25,7 +34,9 @@ import { injectRubyLabels } from '../services/labels';
         rubyButton
         [size]="size()"
         [disabled]="disabled()"
-        (click)="action.emit()"><ng-content /></button>
+        (click)="action.emit()"
+        ><ng-content
+      /></button>
       <button
         rubyButton
         class="ruby-split-toggle"
@@ -41,10 +52,20 @@ import { injectRubyLabels } from '../services/labels';
     </ruby-button-group>
   `,
   styles: `
-    .ruby-split { display: inline-flex; }
-    .ruby-split-toggle.ruby-btn { --pad: 0px; width: calc(var(--h) - 2px); min-width: 0; }
-    .ruby-split-toggle ruby-icon { transition: rotate var(--t-move) var(--ease-spring); }
-    .ruby-split-toggle[data-open] ruby-icon { rotate: 180deg; }
+    .ruby-split {
+      display: inline-flex;
+    }
+    .ruby-split-toggle.ruby-btn {
+      --pad: 0px;
+      width: calc(var(--h) - 2px);
+      min-width: 0;
+    }
+    .ruby-split-toggle ruby-icon {
+      transition: rotate var(--t-move) var(--ease-spring);
+    }
+    .ruby-split-toggle[data-open] ruby-icon {
+      rotate: 180deg;
+    }
   `,
 })
 export class RubySplitButton {

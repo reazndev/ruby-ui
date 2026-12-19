@@ -1,5 +1,5 @@
-export * from './shortcut';
-export * from './kbd';
+export * from '../overlays/shortcut';
+export * from '../overlays/kbd';
 export * from './form-field';
 export * from './field';
 export * from './search';

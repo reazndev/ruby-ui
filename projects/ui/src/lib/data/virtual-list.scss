@@ -29,7 +29,10 @@
 
 .ruby-vlist-row {
   width: 100%;
-  > :only-child { flex: 1; min-width: 0; }
+  > :only-child {
+    flex: 1;
+    min-width: 0;
+  }
   display: flex;
   align-items: center;
   gap: 10px;
@@ -42,11 +45,18 @@
     color var(--t-hover) var(--ease-out);
 
   // Rows touch, so plain :hover already leaves no dead zone.
-  @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg); } }
+  @include interactions.hover {
+    &:hover {
+      background: var(--hover-fill);
+      color: var(--fg);
+    }
+  }
 }
 
 // Sample rows while loading and the empty state sit in the same box as the viewport.
-div.ruby-vlist-viewport { overflow: hidden; }
+div.ruby-vlist-viewport {
+  overflow: hidden;
+}
 
 .ruby-vlist-empty {
   display: grid;
@@ -73,5 +83,7 @@ div.ruby-vlist-viewport { overflow: hidden; }
     --fade: 28px;
     border-radius: calc(var(--r-card) - var(--tray-pad));
   }
-  .ruby-vlist-row { border-radius: var(--row-r); }
+  .ruby-vlist-row {
+    border-radius: var(--row-r);
+  }
 }

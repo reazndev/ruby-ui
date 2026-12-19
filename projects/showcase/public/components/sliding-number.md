@@ -151,21 +151,38 @@ export class Example {
     round
     [icon]="rubyMinus"
     aria-label="Subtract 1"
-    (click)="add(-1)"></button>
+    (click)="add(-1)"
+  ></button>
   <button
     rubyIconButton
     variant="secondary"
     round
     [icon]="rubyPlus"
     aria-label="Add 1"
-    (click)="add(1)"></button>
-  <button rubyButton variant="secondary" (click)="add(25)">+25</button>
-  <button rubyButton variant="secondary" (click)="add(-480)">−480</button>
+    (click)="add(1)"
+  ></button>
+  <button
+    rubyButton
+    variant="secondary"
+    (click)="add(25)"
+    >+25</button
+  >
+  <button
+    rubyButton
+    variant="secondary"
+    (click)="add(-480)"
+    >−480</button
+  >
   <button
     rubyButton
     variant="secondary"
     [icon]="rubyShuffle"
-    (click)="shuffle()">Shuffle</button>
+    (click)="shuffle()"
+    >Shuffle</button
+  >
 </div>
-<ruby-sliding-number class="big" [value]="value()" />
+<ruby-sliding-number
+  class="big"
+  [value]="value()"
+/>
 ```

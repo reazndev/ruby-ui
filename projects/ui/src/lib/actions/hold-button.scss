@@ -17,17 +17,32 @@
     transition: transform calc(var(--hold-ms) * 1ms) linear;
   }
   // Release the press when the hold completes.
-  &[data-full] { --push: 1; }
+  &[data-full] {
+    --push: 1;
+  }
 
   // Both labels share one cell so arming never changes the width. Arming only happens at Instant
   // speed, so the swap is a plain visibility flip, which also hides the unused label from readers.
-  .ruby-hold-label { display: contents; }
-  .ruby-hold-label:has(.ruby-hold-confirm) { display: inline-grid; place-items: center; }
+  .ruby-hold-label {
+    display: contents;
+  }
+  .ruby-hold-label:has(.ruby-hold-confirm) {
+    display: inline-grid;
+    place-items: center;
+  }
   .ruby-hold-idle,
-  .ruby-hold-confirm { grid-area: 1 / 1; }
-  .ruby-hold-confirm { visibility: hidden; }
+  .ruby-hold-confirm {
+    grid-area: 1 / 1;
+  }
+  .ruby-hold-confirm {
+    visibility: hidden;
+  }
   &[data-arming] {
-    .ruby-hold-idle { visibility: hidden; }
-    .ruby-hold-confirm { visibility: visible; }
+    .ruby-hold-idle {
+      visibility: hidden;
+    }
+    .ruby-hold-confirm {
+      visibility: visible;
+    }
   }
 }

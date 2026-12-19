@@ -142,9 +142,16 @@ export class Example {
 ```
 
 ```html
-<ruby-radio-group value="week" aria-label="Digest">
+<ruby-radio-group
+  value="week"
+  aria-label="Digest"
+>
   @for (o of digests; track o.value) {
-    <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
+    <ruby-radio
+      [value]="o.value"
+      [disabled]="!!o.off"
+      >{{ o.label }}</ruby-radio
+    >
   }
 </ruby-radio-group>
 ```

@@ -1,4 +1,4 @@
-import { DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { afterNextRender, DestroyRef, ElementRef, inject } from '@angular/core';
 
 /**
  * Lets a choice control sit inside a `<label>` the way a native input does. Custom elements are not
@@ -12,12 +12,17 @@ import { DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
  * (for `ngpFormField` labels) and clears it.
  */
 export function nameFromWrappingLabel(): void {
-  const host: HTMLElement = inject(ElementRef).nativeElement;
+  const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const destroyRef = inject(DestroyRef);
   afterNextRender(() => {
     const label = host.closest('label');
-    const named = host.hasAttribute('aria-label') || host.hasAttribute('aria-labelledby') || !!host.textContent?.trim();
-    if (!label || named) return;
+    const named =
+      host.hasAttribute('aria-label') ||
+      host.hasAttribute('aria-labelledby') ||
+      Boolean(host.textContent.trim());
+    if (!label || named) {
+      return;
+    }
     const name = () => {
       const text = [...label.childNodes]
         .filter((node) => !node.contains(host))
@@ -25,21 +30,35 @@ export function nameFromWrappingLabel(): void {
         .join(' ')
         .replace(/\s+/g, ' ')
         .trim();
-      if (text) host.setAttribute('aria-label', text);
-      else host.removeAttribute('aria-label');
+      if (text !== '') {
+        host.setAttribute('aria-label', text);
+      } else {
+        host.removeAttribute('aria-label');
+      }
     };
     name();
     const watch = new MutationObserver(name);
     watch.observe(label, { childList: true, characterData: true, subtree: true });
     const click = (event: MouseEvent) => {
       const target = event.target;
-      if (event.defaultPrevented || !(target instanceof Element) || host.contains(target)) return;
-      if (!target.closest('a[href], button, input, select, textarea, [role="button"], [role="link"], [contenteditable]')) host.click();
+      if (event.defaultPrevented || !(target instanceof Element) || host.contains(target)) {
+        return;
+      }
+      if (
+        !target.closest(
+          'a[href], button, input, select, textarea, [role="button"], [role="link"], [contenteditable]',
+        )
+      ) {
+        host.click();
+      }
     };
     // ng-primitives clears data-hover when the pointer leaves the host for the text, so the next
     // move over the label puts it back.
     const hover = (event: PointerEvent) => {
-      const off = event.type === 'pointerleave' || event.pointerType === 'touch' || host.hasAttribute('data-disabled');
+      const off =
+        event.type === 'pointerleave' ||
+        event.pointerType === 'touch' ||
+        host.hasAttribute('data-disabled');
       host.toggleAttribute('data-hover', !off);
       label.style.cursor = host.hasAttribute('data-disabled') ? 'not-allowed' : 'pointer';
     };

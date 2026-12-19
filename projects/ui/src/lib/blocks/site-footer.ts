@@ -1,7 +1,14 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import { RubyBlock, type RubyBlockLayout } from './block';
 import { RubyLink } from '../actions/link';
 import { RubyAppearanceSettings } from '../patterns/appearance/appearance';
-import { RubyBlock, RubyBlockLayout } from './block';
 import { injectRubyLabels } from '../services/labels';
 
 export interface RubyFooterLink {
@@ -31,15 +38,32 @@ export interface RubyFooterColumn {
   host: { class: 'ruby-site-footer' },
   template: `
     <footer class="ruby-footer-inner">
-      <ruby-block class="ruby-footer-top" [layout]="layout()" align="start">
-        <div rubyBlockHead class="ruby-footer-brand"><ng-content select="[rubyFooterBrand]" /></div>
-        <nav class="ruby-footer-cols" [attr.aria-label]="labels.footer">
+      <ruby-block
+        class="ruby-footer-top"
+        [layout]="layout()"
+        align="start"
+      >
+        <div
+          rubyBlockHead
+          class="ruby-footer-brand"
+          ><ng-content select="[rubyFooterBrand]"
+        /></div>
+        <nav
+          class="ruby-footer-cols"
+          [attr.aria-label]="labels.footer"
+        >
           @for (col of columns(); track col.heading) {
             <div class="ruby-footer-col">
               <h3>{{ col.heading }}</h3>
               <ul>
                 @for (link of col.links; track link.label) {
-                  <li><a rubyLink [href]="link.href">{{ link.label }}</a></li>
+                  <li
+                    ><a
+                      rubyLink
+                      [href]="link.href"
+                      >{{ link.label }}</a
+                    ></li
+                  >
                 }
               </ul>
             </div>
@@ -52,7 +76,10 @@ export interface RubyFooterColumn {
           @defer (on viewport) {
             <ruby-appearance-settings look="compact" />
           } @placeholder {
-            <div class="ruby-footer-space" aria-hidden="true"></div>
+            <div
+              class="ruby-footer-space"
+              aria-hidden="true"
+            ></div>
           }
         }
       </div>

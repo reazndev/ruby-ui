@@ -134,7 +134,11 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyPricingImports, RubyPricingPeriod, RubyPriceTier } from '@reazndev/ruby-ui/blocks';
+import {
+  RubyPricingImports,
+  type RubyPricingPeriod,
+  type RubyPriceTier,
+} from '@reazndev/ruby-ui/blocks';
 
 const TIERS: readonly RubyPriceTier[] = [
   {
@@ -182,5 +186,6 @@ export class Example {
   lede="Change or cancel any time."
   [tiers]="tiers"
   [(period)]="shown"
-  yearlyNote="−20%" />
+  yearlyNote="−20%"
+/>
 ```

@@ -155,7 +155,11 @@ export class Example {}
 ```
 
 ```html
-<ruby-section class="demo-wide" heading="Billing" description="Plan, seats and invoices.">
+<ruby-section
+    class="demo-wide"
+    heading="Billing"
+    description="Plan, seats and invoices."
+  >
     <ng-container *ngTemplateOutlet="body" />
   </ruby-section>
 

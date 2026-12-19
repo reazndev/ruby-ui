@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+
 import { RubyIconButton } from '../actions';
 import { RubyMotion } from '../foundations/motion/motion';
 import { rubyPause, rubyPlay } from '../icons/icons';
@@ -58,15 +59,25 @@ export class RubyPixelPlayback {
     });
     effect(() => {
       const video = this.video();
-      if (motion.instant()) video.pause();
-      else if (!this.userPaused && video.autoplay) void video.play().catch(() => {});
+      if (motion.instant()) {
+        video.pause();
+      } else if (!this.userPaused && video.autoplay) {
+        void video.play().catch(() => {
+          /* Browsers can deny autoplay until the user interacts. */
+        });
+      }
     });
   }
 
   protected toggle(): void {
     const video = this.video();
     this.userPaused = !video.paused;
-    if (video.paused) void video.play().catch(() => {});
-    else video.pause();
+    if (video.paused) {
+      void video.play().catch(() => {
+        /* Browsers can deny autoplay until the user interacts. */
+      });
+    } else {
+      video.pause();
+    }
   }
 }

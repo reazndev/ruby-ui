@@ -1,24 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCombobox, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { REVIEWER } from '../demo-people';
-import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { PEOPLE } from '../pick-shared/data';
+import { SC_KIT } from '@showcase/kit/kit';
+import { PICK_SIDE_OPTIONS, placementOf } from '@showcase/kit/placement';
+import { REVIEWER } from '@showcase/pages/demo-people';
+import { PEOPLE } from '@showcase/pages/pick-shared/data';
 
 @Component({
   selector: 'sc-pick-combobox-page',
   imports: [RubySelect, SC_KIT, RubyCombobox, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Combobox" lede="Type to narrow the list. Ranked like cmdk, with the matched letters in bold.">
+    <sc-page
+      title="Combobox"
+      lede="Type to narrow the list. Ranked like cmdk, with the matched letters in bold."
+    >
       <sc-section title="Default">
         <div class="col">
           <ruby-combobox
             [options]="people"
             [(value)]="owner"
             placeholder="Assign to"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
           <p class="note">{{ owner() ?? '—' }}</p>
         </div>
       </sc-section>
@@ -29,7 +33,8 @@ import { PEOPLE } from '../pick-shared/data';
             [options]="people"
             [(value)]="empty"
             placeholder="Assign to"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
 
@@ -39,7 +44,8 @@ import { PEOPLE } from '../pick-shared/data';
             loading
             [options]="people"
             placeholder="Assign to"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
 
@@ -50,17 +56,27 @@ import { PEOPLE } from '../pick-shared/data';
             [options]="people"
             [value]="owner()"
             placeholder="Assign to"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), loading: loading(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Side <ruby-select
-            [options]="sides"
-            [value]="side()"
-            (valueChange)="side.set($event ?? 'bottom')"
-            aria-label="Side" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ placement: placement(), loading: loading(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sides"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'bottom')"
+              aria-label="Side"
+          /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -72,7 +88,8 @@ import { PEOPLE } from '../pick-shared/data';
             [loading]="loading()"
             [disabled]="disabled()"
             placeholder="Assign to"
-            aria-label="Owner" />
+            aria-label="Owner"
+          />
         </ng-container>
       </sc-section>
     </sc-page>

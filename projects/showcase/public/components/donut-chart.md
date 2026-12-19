@@ -120,7 +120,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ```ts
 import { Component } from '@angular/core';
 import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyDonutChart, RubyChartSlice } from '@reazndev/ruby-ui/charts';
+import { RubyDonutChart, type RubyChartSlice } from '@reazndev/ruby-ui/charts';
 
 const NAMES = ['Opus', 'Sonnet', 'Haiku', 'Fable', 'Embed', 'Other'];
 
@@ -150,6 +150,7 @@ export class Example {
     [slices]="slices"
     [format]="compact"
     label="Tokens"
-    aria-label="Tokens by model" />
+    aria-label="Tokens by model"
+  />
 </ruby-card>
 ```

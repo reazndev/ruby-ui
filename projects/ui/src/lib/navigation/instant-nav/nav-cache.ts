@@ -1,4 +1,4 @@
-import { Injectable, InjectionToken, inject } from '@angular/core';
+import { inject, Injectable, InjectionToken } from '@angular/core';
 
 /** @internal How long an entry stays fresh by default, in ms. */
 export const NAV_CACHE_DEFAULT_AGE = 30_000;
@@ -38,23 +38,37 @@ export class RubyNavCache {
     const now = Date.now();
     this.prune(now);
     const hit = this.entries.get(key);
-    if (hit) return hit.value as Promise<T>;
-    if (this.entries.size >= 200) this.entries.delete(this.entries.keys().next().value!);
+    if (hit) {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- A cache key fixes the promise type across loaders. Returning the original promise preserves its identity.
+      return hit.value as Promise<T>;
+    }
+    if (this.entries.size >= 200) {
+      this.entries.delete(this.entries.keys().next().value!);
+    }
     const value = load();
     this.entries.set(key, { value, until: now + maxAge });
     value.catch(() => {
-      if (this.entries.get(key)?.value === value) this.entries.delete(key);
+      if (this.entries.get(key)?.value === value) {
+        this.entries.delete(key);
+      }
     });
     return value;
   }
 
   /** Forgets one key, or everything (after a mutation that makes cached reads stale). */
   invalidate(key?: string): void {
-    if (key === undefined) this.entries.clear();
-    else this.entries.delete(key);
+    if (key === undefined) {
+      this.entries.clear();
+    } else {
+      this.entries.delete(key);
+    }
   }
 
   private prune(now: number): void {
-    for (const [key, entry] of this.entries) if (now >= entry.until) this.entries.delete(key);
+    for (const [key, entry] of this.entries) {
+      if (now >= entry.until) {
+        this.entries.delete(key);
+      }
+    }
   }
 }

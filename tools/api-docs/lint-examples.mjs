@@ -1,29 +1,50 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { ESLint } from 'eslint';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import ts from 'typescript';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
-// Lint as a block in the showcase: readers copy these, so the config allows the app prefix there.
-const filePath = (lang) => path.join(root, 'projects/showcase/src/app/pages/blocks/example.' + lang);
-// An example is in no tsconfig; give the typed rules the root tsconfig, which maps the package paths.
-const overrideConfig = {
-  languageOptions: {
-    parserOptions: {
-      projectService: { allowDefaultProject: ['projects/showcase/src/app/pages/blocks/example.ts'], defaultProject: 'tsconfig.json' },
-    },
-  },
-};
-const fixer = new ESLint({ cwd: root, fix: true, overrideConfig });
-const checker = new ESLint({ cwd: root, overrideConfig });
+import { formatAttributes } from '../lint/attributes.mjs';
 
-// The generator matches names as words, so it can pull in an import or a constant the example
-// never uses. Remove the module-level ones ESLint reports, until none are left.
+export function lintFiles(dir, fix = false) {
+  const args = [
+    'lint',
+    '--no-script',
+    '--config=bun-lint-project.json',
+    '--type-aware',
+    '--format=json',
+  ];
+  if (fix) {
+    args.push('--fix');
+  }
+  // Git ignores the temporary example tree, so pass every file explicitly.
+  const files = [...new Bun.Glob('**/*.ts').scanSync(dir)].map((file) => join(dir, file));
+  if (!files.length) {
+    throw new Error('No examples in ' + dir);
+  }
+  const result = Bun.spawnSync([process.execPath, ...args, ...files]);
+  if (!result.stdout.length || result.exitCode > 1) {
+    throw new Error(result.stderr.toString());
+  }
+  const report = JSON.parse(result.stdout.toString());
+  if (report.number_of_files !== files.length) {
+    throw new Error('Incomplete example lint in ' + dir);
+  }
+  if (result.exitCode && !report.diagnostics.length) {
+    throw new Error(result.stderr.toString());
+  }
+  return report;
+}
+
+// A helper selected by name may leave an unused import or constant in the generated module.
 function pruneUnused(code, messages) {
-  const unused = messages.filter((m) => m.ruleId === '@typescript-eslint/no-unused-vars' && !m.message.includes('only used as a type'));
-  if (!unused.length) return code;
+  const unused = messages.filter(
+    (m) => m.code === 'eslint(no-unused-vars)' && !m.message.includes('only used as a type'),
+  );
+  if (!unused.length) {
+    return code;
+  }
   const src = ts.createSourceFile('example.ts', code, ts.ScriptTarget.Latest, true);
-  const at = (m) => src.getPositionOfLineAndCharacter(m.line - 1, m.column - 1);
+  const at = (m) => Buffer.from(code).subarray(0, m.labels[0].span.offset).toString().length;
   const positions = new Set(unused.map(at));
   const cuts = src.statements.flatMap((stmt) => {
     if (ts.isImportDeclaration(stmt)) {
@@ -31,34 +52,85 @@ function pruneUnused(code, messages) {
       const dead = specifiers.filter((s) => positions.has(s.name.getStart()));
       return dead.length && dead.length === specifiers.length ? [stmt] : dead;
     }
-    return (ts.isVariableStatement(stmt) || ts.isFunctionDeclaration(stmt)) && [...positions].some((p) => nameAt(stmt, p)) ? [stmt] : [];
+    return (ts.isVariableStatement(stmt) || ts.isFunctionDeclaration(stmt)) &&
+      [...positions].some((p) => nameAt(stmt, p))
+      ? [stmt]
+      : [];
   });
   const remove = cuts.sort((a, b) => b.pos - a.pos);
-  if (!remove.length) return code;
+  if (!remove.length) {
+    return code;
+  }
   return remove.reduce((text, node) => {
     const end = text[node.end] === ',' ? node.end + 1 : node.end;
-    return text.slice(0, node.getFullStart()) + text.slice(end);
+    let start = node.getFullStart();
+    if (ts.isImportSpecifier(node) && end === node.end && text[start - 1] === ',') {
+      start--;
+    }
+    return text.slice(0, start) + text.slice(end);
   }, code);
 }
 
-const nameAt = (stmt, position) => ts.isFunctionDeclaration(stmt)
-  ? stmt.name?.getStart() === position
-  : stmt.declarationList.declarations.length === 1 && stmt.declarationList.declarations[0].name.getStart() === position;
+const nameAt = (stmt, position) =>
+  ts.isFunctionDeclaration(stmt)
+    ? stmt.name?.getStart() === position
+    : stmt.declarationList.declarations.length === 1 &&
+      stmt.declarationList.declarations[0].name.getStart() === position;
 
-/** Returns the example with ESLint's automatic fixes applied and unused module names removed. */
-export async function lintExample(code, lang) {
-  for (let pass = 0; pass < 5; pass++) {
-    const [result] = await fixer.lintText(code, { filePath: filePath(lang) });
-    const fixed = result.output ?? code;
-    const next = lang === 'ts' ? pruneUnused(fixed, result.output ? (await checker.lintText(fixed, { filePath: filePath(lang) }))[0].messages : result.messages) : fixed;
-    if (next === code) return code;
-    code = next;
+// Prettier may join attributes in a component copied from a fixture.
+function formatInline(code) {
+  const source = ts.createSourceFile('example.ts', code, ts.ScriptTarget.Latest, true);
+  let result = code;
+  const templates = [];
+  function visit(node) {
+    if (
+      ts.isPropertyAssignment(node) &&
+      node.name.text === 'template' &&
+      ts.isNoSubstitutionTemplateLiteral(node.initializer)
+    ) {
+      templates.push(node.initializer);
+    }
+    ts.forEachChild(node, visit);
   }
-  return code;
+  visit(source);
+  for (const template of templates.reverse()) {
+    const start = template.getStart() + 1;
+    const end = template.end - 1;
+    result = result.slice(0, start) + formatAttributes(code.slice(start, end)) + result.slice(end);
+  }
+  return result;
 }
 
-/** Lists the rule violations left in an example. */
-export async function exampleLintProblems(code, lang) {
-  const [result] = await checker.lintText(code, { filePath: filePath(lang) });
-  return result.messages.map((m) => `${m.line}:${m.column} ${m.ruleId ?? 'parse'} ${m.message}`);
+// Batch all snippets into a single Bun pass. Removing an unused helper can uncover unused imports.
+export function fixExamples(examples) {
+  const dir = mkdtempSync('.docs-check-');
+  try {
+    const paths = examples.map((example, i) => {
+      const path = join(dir, i + '.ts');
+      writeFileSync(path, formatInline(example.ts));
+      return path;
+    });
+    for (let pass = 0; pass < 5; pass++) {
+      const { diagnostics } = lintFiles(dir, true);
+      const byFile = Map.groupBy(diagnostics, (issue) => issue.filename);
+      let changed = false;
+      for (const [path, issues] of byFile) {
+        const text = readFileSync(path, 'utf8');
+        const next = pruneUnused(text, issues);
+        if (text !== next) {
+          writeFileSync(path, next);
+          changed = true;
+        }
+      }
+      if (!changed) {
+        break;
+      }
+    }
+    for (const [i, path] of paths.entries()) {
+      const example = examples[i];
+      example.ts = readFileSync(path, 'utf8');
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }

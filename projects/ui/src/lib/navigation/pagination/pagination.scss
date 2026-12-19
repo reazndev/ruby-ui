@@ -53,8 +53,12 @@
 
   @include interactions.touch-target(before);
 
-  &[data-hot] { color: var(--fg); }
-  &[aria-current='page'] { color: var(--fg); }
+  &[data-hot] {
+    color: var(--fg);
+  }
+  &[aria-current='page'] {
+    color: var(--fg);
+  }
   &[data-disabled] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
@@ -87,7 +91,10 @@
   border-radius: var(--ruby-pagination-radius, var(--r));
   background: var(--hover-fill);
   transition-property: transform, width, height, opacity;
-  &[data-empty] { visibility: visible; opacity: 0; }
+  &[data-empty] {
+    visibility: visible;
+    opacity: 0;
+  }
 }
 
 .ruby-pages-thumb {
@@ -95,5 +102,7 @@
   z-index: 0;
   border-radius: var(--ruby-pagination-radius, var(--r));
 
-  .ruby-pagination[data-disabled] & { opacity: var(--disabled-opacity); }
+  .ruby-pagination[data-disabled] & {
+    opacity: var(--disabled-opacity);
+  }
 }

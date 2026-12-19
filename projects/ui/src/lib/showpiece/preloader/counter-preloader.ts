@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+
+import { RubyPreloader } from './preloader';
+import { RubySlidingNumber } from '../../effects/sliding-number';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION } from '../../foundations/motion/motion';
-import { RubySlidingNumber } from '../../effects/sliding-number';
-import { RubyPreloader } from './preloader';
 
 /**
  * - `corner`: a large count in the bottom corner over a hairline bar; the panel lifts away.
@@ -24,21 +32,30 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './counter-preloader.scss',
   template: `
-    <div class="panel" [style.--p]="value()">
+    <div
+      class="panel"
+      [style.--p]="value()"
+    >
       @switch (variant()) {
         @case ('ring') {
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <svg
+            class="ring"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+          >
             <circle
               class="track"
               cx="60"
               cy="60"
-              r="54" />
+              r="54"
+            />
             <circle
               class="arc"
               cx="60"
               cy="60"
               r="54"
-              pathLength="1" />
+              pathLength="1"
+            />
           </svg>
         }
         @case ('rise') {
@@ -54,14 +71,19 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
           class="count"
           [value]="value()"
           [format]="percentFormat"
-          [announce]="false" />
+          [announce]="false"
+        />
         @if (variant() === 'rise') {
           <!-- A light copy clipped to the fill, so the digits change colour exactly where the fill passes them. -->
-          <div class="lit" aria-hidden="true"><ruby-sliding-number
-            class="count"
-            [value]="value()"
-            [format]="percentFormat"
-            [announce]="false" /></div>
+          <div
+            class="lit"
+            aria-hidden="true"
+            ><ruby-sliding-number
+              class="count"
+              [value]="value()"
+              [format]="percentFormat"
+              [announce]="false"
+          /></div>
         }
       }
     </div>
@@ -78,7 +100,7 @@ export class RubyCounterPreloader extends RubyPreloader {
   protected readonly percentFormat = PERCENT;
   protected readonly run = signal(0);
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   override play(): void {
     this.run.update((n) => n + 1);
@@ -86,7 +108,11 @@ export class RubyCounterPreloader extends RubyPreloader {
   }
 
   protected override onExit(duration: number): void {
-    if (!duration || this.variant() === 'ring') return;
-    this.host.querySelectorAll<HTMLElement>('.count').forEach((count) => motionBlur(count, duration * 0.6, 1.2, 'y'));
+    if (duration === 0 || this.variant() === 'ring') {
+      return;
+    }
+    this.host
+      .querySelectorAll<HTMLElement>('.count')
+      .forEach((count) => motionBlur(count, duration * 0.6, 1.2, 'y'));
   }
 }

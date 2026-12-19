@@ -134,15 +134,29 @@ export class Example {
 
 ```html
 <div class="frame">
-  <div class="scroll" tabindex="0" aria-label="Changelog">
+  <div
+    class="scroll"
+    tabindex="0"
+    aria-label="Changelog"
+  >
     @for (item of items; track $index) {
-      <div class="fx-card row" rubyShape rubyLayer="-1">
+      <div
+        class="fx-card row"
+        rubyShape
+        rubyLayer="-1"
+      >
         <b>{{ item[0] }}</b>
         <span class="fx-muted">{{ item[1] }}</span>
       </div>
     }
   </div>
-  <ruby-progressive-blur side="top" [blur]="12" />
-  <ruby-progressive-blur side="bottom" [blur]="12" />
+  <ruby-progressive-blur
+    side="top"
+    [blur]="12"
+  />
+  <ruby-progressive-blur
+    side="bottom"
+    [blur]="12"
+  />
 </div>
 ```

@@ -1,21 +1,32 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   contentChildren,
+  ElementRef,
   input,
   model,
+  ViewEncapsulation,
 } from '@angular/core';
 import { ngpInteractions } from 'ng-primitives/interactions';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
-import { NgpToggleGroupItem, injectToggleGroupItemState, ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
-import { RubyIndicator } from '../foundations/indicator';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import {
+  injectToggleGroupItemState,
+  ngpToggleGroup,
+  NgpToggleGroupItem,
+  provideToggleGroupState,
+} from 'ng-primitives/toggle-group';
+
 import { RubyButtonBody } from './button-surface';
-import { RUBY_TOGGLE_BUTTON_HOST, RUBY_TOGGLE_BUTTON_TEMPLATE, RubyToggleButtonLook } from './toggle-button';
+import {
+  RUBY_TOGGLE_BUTTON_HOST,
+  RUBY_TOGGLE_BUTTON_TEMPLATE,
+  RubyToggleButtonLook,
+} from './toggle-button';
+import { RubyIndicator } from '../foundations/indicator/indicator';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
 
 /** `single`: one item on at a time, like radio buttons. `multiple`: any number on. */
 export type RubyToolbarGroupType = 'single' | 'multiple';
@@ -44,7 +55,8 @@ export type RubyToolbarGroupType = 'single' | 'multiple';
         [rubyIndicator]="active()"
         rubyShape
         rubyLayer="1"
-        rubyPaint="quiet"></span>
+        rubyPaint="quiet"
+      ></span>
     }
     <ng-content />
   `,
@@ -60,12 +72,17 @@ export class RubyToolbarGroup<T = unknown> {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly items = contentChildren(NgpToggleGroupItem, { descendants: true });
-  private readonly elements = contentChildren(NgpToggleGroupItem, { descendants: true, read: ElementRef });
+  private readonly elements = contentChildren<unknown, ElementRef<HTMLElement>>(
+    NgpToggleGroupItem,
+    { descendants: true, read: ElementRef },
+  );
   /** The picked item of a single group. A disabled one paints its own face, so the highlight leaves it. */
   protected readonly active = computed(() => {
-    const value = this.value();
-    const index = this.items().findIndex((item) => value.includes(item.value() as T) && !item.disabled());
-    return this.disabled() || index < 0 ? null : (this.elements()[index]?.nativeElement as HTMLElement);
+    const value: readonly unknown[] = this.value();
+    const index = this.items().findIndex(
+      (item) => value.includes(item.value()) && !item.disabled(),
+    );
+    return this.disabled() || index < 0 ? null : this.elements().at(index)?.nativeElement;
   });
 
   constructor() {
@@ -91,10 +108,20 @@ export class RubyToolbarGroup<T = unknown> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
-    { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: rubyToolbarToggle', 'ngpToggleGroupItemDisabled: disabled'] },
+    {
+      directive: NgpToggleGroupItem,
+      inputs: [
+        'ngpToggleGroupItemValue: rubyToolbarToggle',
+        'ngpToggleGroupItemDisabled: disabled',
+      ],
+    },
     RubyShape,
   ],
-  host: { ...RUBY_TOGGLE_BUTTON_HOST, class: `${RUBY_TOGGLE_BUTTON_HOST.class} ruby-toolbar-toggle`, type: 'button' },
+  host: {
+    ...RUBY_TOGGLE_BUTTON_HOST,
+    class: `${RUBY_TOGGLE_BUTTON_HOST.class} ruby-toolbar-toggle`,
+    type: 'button',
+  },
   template: RUBY_TOGGLE_BUTTON_TEMPLATE,
   styleUrl: './toggle-button.scss',
 })

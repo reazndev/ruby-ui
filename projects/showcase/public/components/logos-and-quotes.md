@@ -124,7 +124,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLogoStrip, RubyLogo } from '@reazndev/ruby-ui/blocks';
+import { RubyLogoStrip, type RubyLogo } from '@reazndev/ruby-ui/blocks';
 
 const LOGOS: readonly RubyLogo[] = [
   {
@@ -173,5 +173,9 @@ export class Example {
 ```
 
 ```html
-<ruby-logo-strip class="wide" eyebrow="Trusted by teams at" [logos]="logos" />
+<ruby-logo-strip
+  class="wide"
+  eyebrow="Trusted by teams at"
+  [logos]="logos"
+/>
 ```

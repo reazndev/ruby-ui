@@ -1,9 +1,28 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, Injectable, ViewEncapsulation, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  DOCUMENT,
+  inject,
+  Injectable,
+  input,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import {
+  eventKeyName,
+  isApplePlatform,
+  shortcutKeys,
+  shortcutLabels,
+  shortcutSpoken,
+} from './shortcut';
 import { listen } from '../foundations/dom';
-import { RubyLayer } from '../foundations/shape/layer';
 import { RubyControlShape } from '../foundations/shape/control-shape';
-import { RubyIcon, RubyIconData, rubyDelete } from '../icons';
-import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSpoken } from './shortcut';
+import { RubyLayer } from '../foundations/shape/layer';
+import { rubyDelete, RubyIcon, type RubyIconData } from '../icons';
 
 /**
  * A keyboard shortcut hint: one quiet keycap per key. `mod` shows ⌘ on Apple platforms and Ctrl
@@ -23,16 +42,22 @@ class HeldKeys {
     const document = inject(DOCUMENT);
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      listen<KeyboardEvent>(document, 'keydown', (event) => this.press(event, true), { destroyRef });
+      listen<KeyboardEvent>(document, 'keydown', (event) => this.press(event, true), {
+        destroyRef,
+      });
       listen<KeyboardEvent>(document, 'keyup', (event) => this.press(event, false), { destroyRef });
-      if (document.defaultView) listen(document.defaultView, 'blur', () => this.held.set([]), { destroyRef });
+      if (document.defaultView) {
+        listen(document.defaultView, 'blur', () => this.held.set([]), { destroyRef });
+      }
     });
   }
 
   private press(event: KeyboardEvent, down: boolean): void {
     const name = eventKeyName(event);
-    if (!name || this.held().includes(name) === down) return;
-    this.held.update((held) => down ? [...held, name] : held.filter((key) => key !== name));
+    if (name === null || name === '' || this.held().includes(name) === down) {
+      return;
+    }
+    this.held.update((held) => (down ? [...held, name] : held.filter((key) => key !== name)));
   }
 }
 
@@ -53,7 +78,8 @@ class HeldKeys {
         rubyLayer="1"
         rubyPaint="quiet"
         aria-hidden="true"
-        [attr.data-press]="held().includes(key.name) ? '' : null">
+        [attr.data-press]="held().includes(key.name) ? '' : null"
+      >
         @if (key.icon; as icon) {
           <ruby-icon [icon]="icon" />
         } @else {
@@ -70,14 +96,25 @@ export class RubyKbd {
   /** Which symbols to show; `auto` detects the platform. */
   readonly platform = input<'auto' | 'apple' | 'other'>('auto');
 
-  private readonly apple = computed(() => (this.platform() === 'auto' ? isApplePlatform() : this.platform() === 'apple'));
+  private readonly apple = computed(() =>
+    this.platform() === 'auto' ? isApplePlatform() : this.platform() === 'apple',
+  );
   protected readonly keys = computed(() => {
     const labels = shortcutLabels(this.shortcut(), this.apple());
-    return shortcutKeys(this.shortcut()).map((name, i) => ({ name, label: labels[i], icon: KEY_ICONS[name] }));
+    return shortcutKeys(this.shortcut()).map((name, i) => ({
+      name,
+      label: labels[i],
+      icon: KEY_ICONS[name],
+    }));
   });
   /** Keys of this shortcut the user is holding right now. */
   private readonly pressed = inject(HeldKeys).held;
-  protected readonly held = computed(() => this.keys().filter((key) => this.pressed().includes(key.name)).map((key) => key.name),
-    { equal: (a, b) => a.length === b.length && a.every((key, i) => key === b[i]) });
+  protected readonly held = computed(
+    () =>
+      this.keys()
+        .filter((key) => this.pressed().includes(key.name))
+        .map((key) => key.name),
+    { equal: (a, b) => a.length === b.length && a.every((key, i) => key === b[i]) },
+  );
   protected readonly spoken = computed(() => shortcutSpoken(this.shortcut(), this.apple()));
 }

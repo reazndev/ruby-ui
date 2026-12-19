@@ -1,0 +1,25 @@
+{
+  "ignorePatterns": ["tools/bun-angular/vendor/**"],
+  "plugins": ["typescript", "vitest", "unicorn", "oxc"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "oxc/missing-throw": "error",
+    "oxc/uninvoked-array-callback": "error",
+    "oxc/no-accumulating-spread": "warn",
+    "unicorn/no-invalid-fetch-options": "error",
+    "unicorn/no-invalid-remove-event-listener": "error",
+    "vitest/no-conditional-expect": "warn",
+    "bun/prefer-timeout-signal": "warn",
+    "bun/no-cast-to-brand": "error",
+    "bun/no-redundant-catch-type": "error",
+    "no-async-promise-executor": "error",
+    "no-constant-binary-expression": "error",
+    "no-dupe-else-if": "error",
+    "no-self-compare": "error",
+    "no-unreachable-loop": "error",
+    "no-unsafe-finally": "error",
+    "no-unsafe-optional-chaining": "error",
+    "typescript/no-duplicate-type-constituents": "error",
+    "vitest/no-focused-tests": "error"
+  }
+}

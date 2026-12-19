@@ -1,5 +1,6 @@
 /** The indexes sample rows render from while a first load runs: a table's or timeline's worth by default. */
-export const sampleRows = (count = 5): readonly number[] => Array.from({ length: count }, (_, i) => i);
+export const sampleRows = (count = 5): readonly number[] =>
+  Array.from({ length: count }, (_, i) => i);
 
 const TEXT = 'Sample row';
 

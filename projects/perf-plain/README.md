@@ -7,15 +7,15 @@ keep-alive. The routes cover card, tabs, code, sortable/selectable data table, a
 For a quick source-build comparison, run:
 
 ```sh
-npm ci
-npx ng build perf-plain
+bun install --frozen-lockfile
+bun run ng build perf-plain
 node tools/perf/serve.mjs dist/perf-plain/browser 4881
 ```
 
 For the installed-package comparison, use the same method for every revision under test:
 
 ```sh
-npx ng build ui
+bun run ng build ui
 node tools/perf/build-plain-package.mjs dist/ui dist/perf-plain-package
 node tools/perf/serve.mjs dist/perf-plain-package/browser 4881
 ```

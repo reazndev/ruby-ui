@@ -22,7 +22,9 @@
   > .ruby-slide {
     user-select: none;
     -webkit-user-drag: none;
-    img { -webkit-user-drag: none; }
+    img {
+      -webkit-user-drag: none;
+    }
   }
 }
 
@@ -42,9 +44,15 @@
 // A chevron's ink is centred, but it reads as a triangle whose weight sits on its open side, so it
 // looks pushed that way. Nudging it toward its point by a sixth of its ink width (a quarter of the
 // icon box) centres it to the eye; the percentage keeps the nudge in step with the icon size.
-.ruby-carousel-prev ruby-icon { translate: -4% 0; }
-.ruby-carousel-next ruby-icon { translate: 4% 0; }
-.ruby-carousel:dir(rtl) :is(.ruby-carousel-prev, .ruby-carousel-next) ruby-icon { scale: -1 1; }
+.ruby-carousel-prev ruby-icon {
+  translate: -4% 0;
+}
+.ruby-carousel-next ruby-icon {
+  translate: 4% 0;
+}
+.ruby-carousel:dir(rtl) :is(.ruby-carousel-prev, .ruby-carousel-next) ruby-icon {
+  scale: -1 1;
+}
 
 // Peek: a scrolling row; cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
 .ruby-carousel[data-look='peek'] .ruby-carousel-track {
@@ -58,10 +66,17 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
   // While the component tweens or a mouse drags, snapping would fight the position.
-  &:is([data-moving], [data-dragging]) { scroll-snap-type: none; }
-  &[data-dragging] { cursor: grabbing; user-select: none; }
+  &:is([data-moving], [data-dragging]) {
+    scroll-snap-type: none;
+  }
+  &[data-dragging] {
+    cursor: grabbing;
+    user-select: none;
+  }
 
   > .ruby-slide {
     flex: none;
@@ -117,11 +132,17 @@
     opacity: 0.55;
     transition: opacity var(--t-hover) var(--ease-out);
   }
-  &[data-hot]::before { opacity: 1; }
-  @include interactions.hover {
-    &:hover::before { opacity: 1; }
+  &[data-hot]::before {
+    opacity: 1;
   }
-  &[data-active]::before { opacity: 0; }
+  @include interactions.hover {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+  &[data-active]::before {
+    opacity: 0;
+  }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);
@@ -177,10 +198,15 @@
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
   color: var(--fg-2);
-  > span { color: var(--fg-3); text-box: trim-both cap alphabetic; }
+  > span {
+    color: var(--fg-3);
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 // Touch: dots grow only in height so neighbours never overlap.
 @media (pointer: coarse) {
-  .ruby-carousel-dot::after { height: interactions.$touch-size; }
+  .ruby-carousel-dot::after {
+    height: interactions.$touch-size;
+  }
 }

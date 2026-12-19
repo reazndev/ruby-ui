@@ -6,9 +6,10 @@
  * by a threshold map so its edge stays pixelated; without one it is a plain dither dissolve.
  * Cells keep their state, so reversing mid-way starts a new front from the new origin with no jump.
  */
-import { RUBY_DURATION, RUBY_EASE } from '../../foundations/motion/motion';
-import { ThresholdMap, thresholdAt } from './noise';
-import { PixelFrame, PointerEventInfo } from './surface';
+import { thresholdAt, type ThresholdMap } from './noise';
+import { type PixelFrame, type PointerEventInfo } from './surface';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { RUBY_DURATION } from '../../foundations/motion/motion';
 
 /**
  * When an effect shows. `none`: always. `view`: comes in over the clean picture the first time it
@@ -26,16 +27,22 @@ export function edgeAmount(frame: PixelFrame): number {
 export type Ease = (t: number) => number;
 
 /** Parses `cubic-bezier(a, b, c, d)` into an easing function (Newton steps, then bisection). */
-export function cubicBezier(css: string): Ease {
+function cubicBezier(css: string): Ease {
   const [x1, y1, x2, y2] = (css.match(/-?\d*\.?\d+/g) ?? []).map(Number);
-  const curve = (a: number, b: number, t: number) => 3 * a * (1 - t) ** 2 * t + 3 * b * (1 - t) * t * t + t ** 3;
-  const slope = (a: number, b: number, t: number) => 3 * a * (1 - t) ** 2 + 6 * (b - a) * (1 - t) * t + 3 * (1 - b) * t * t;
+  const curve = (a: number, b: number, t: number) =>
+    3 * a * (1 - t) ** 2 * t + 3 * b * (1 - t) * t * t + t ** 3;
+  const slope = (a: number, b: number, t: number) =>
+    3 * a * (1 - t) ** 2 + 6 * (b - a) * (1 - t) * t + 3 * (1 - b) * t * t;
   return (x) => {
-    if (x <= 0 || x >= 1) return Math.min(1, Math.max(0, x));
+    if (x <= 0 || x >= 1) {
+      return Math.min(1, Math.max(0, x));
+    }
     let t = x;
     for (let i = 0; i < 6; i++) {
       const d = slope(x1, x2, t);
-      if (Math.abs(d) < 1e-6) break;
+      if (Math.abs(d) < 1e-6) {
+        break;
+      }
       t -= (curve(x1, x2, t) - x) / d;
     }
     if (t < 0 || t > 1 || Math.abs(curve(x1, x2, t) - x) > 1e-4) {
@@ -43,8 +50,11 @@ export function cubicBezier(css: string): Ease {
       let hi = 1;
       for (let i = 0; i < 24; i++) {
         t = (lo + hi) / 2;
-        if (curve(x1, x2, t) < x) lo = t;
-        else hi = t;
+        if (curve(x1, x2, t) < x) {
+          lo = t;
+        } else {
+          hi = t;
+        }
       }
     }
     return curve(y1, y2, t);
@@ -52,7 +62,6 @@ export function cubicBezier(css: string): Ease {
 }
 
 export const easeOut = cubicBezier(RUBY_EASE.out);
-export const easeInOut = cubicBezier(RUBY_EASE.io);
 
 /** A cell position, in cells. */
 export type CellPoint = readonly [x: number, y: number];
@@ -93,12 +102,18 @@ export class RevealMask {
 
   /** Advances the front by `dt` ms. Returns true while it is still moving. */
   step(dt: number): boolean {
-    if (!this.sweeping) return false;
+    if (!this.sweeping) {
+      return false;
+    }
     this.elapsed += dt;
     const t = this.duration > 0 ? Math.min(1, this.elapsed / this.duration) : 1;
     const front = t >= 1 ? 2 : easeOut(t);
     const { keys, state, target } = this;
-    for (let i = 0; i < keys.length; i++) if (keys[i] < front) state[i] = target;
+    for (let i = 0; i < keys.length; i++) {
+      if (keys[i] < front) {
+        state[i] = target;
+      }
+    }
     this.sweeping = t < 1;
     return this.sweeping;
   }
@@ -108,7 +123,9 @@ export class RevealMask {
    * from where it leaves. `cell` is the cell size in the event's device pixels; `speed` the motion factor.
    */
   wipe(e: PointerEventInfo, cell: number, speed: number): void {
-    if (e.type === 'move') return;
+    if (e.type === 'move') {
+      return;
+    }
     this.go(e.type === 'enter' ? 0 : 1, [e.x / cell, e.y / cell], speed * RUBY_DURATION.morph);
   }
 
@@ -117,7 +134,9 @@ export class RevealMask {
     this.sweeping = false;
     this.computeKeys(origin);
     const { keys, state } = this;
-    for (let i = 0; i < keys.length; i++) state[i] = keys[i] < amount ? 1 : 0;
+    for (let i = 0; i < keys.length; i++) {
+      state[i] = keys[i] < amount ? 1 : 0;
+    }
   }
 
   private computeKeys(origin: CellPoint | null): void {
@@ -130,10 +149,13 @@ export class RevealMask {
           Math.hypot(cols - origin[0], rows - origin[1]),
         )
       : 1;
-    for (let y = 0; y < rows; y++)
+    for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const n = thresholdAt(noise, x, y);
-        keys[y * cols + x] = origin ? 0.74 * (Math.hypot(x - origin[0], y - origin[1]) / reach) + 0.26 * n : n;
+        keys[y * cols + x] = origin
+          ? 0.74 * (Math.hypot(x - origin[0], y - origin[1]) / reach) + 0.26 * n
+          : n;
       }
+    }
   }
 }

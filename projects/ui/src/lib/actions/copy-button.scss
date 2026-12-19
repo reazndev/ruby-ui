@@ -5,6 +5,10 @@
 .ruby-btn.ruby-copy[data-copied]:is([data-hover], [data-hot]):not([data-disabled]) {
   color: var(--success-fg);
 }
-.ruby-copy.ruby-btn-only-icon .ruby-copy-label { display: none; }
+.ruby-copy.ruby-btn-only-icon .ruby-copy-label {
+  display: none;
+}
 // Keep descenders out of the fade at the bottom of the swapping label.
-.ruby-copy-label .ruby-swap-body { min-height: 1.5em; }
+.ruby-copy-label .ruby-swap-body {
+  min-height: 1.5em;
+}

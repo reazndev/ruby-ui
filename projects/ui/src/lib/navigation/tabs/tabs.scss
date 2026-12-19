@@ -36,7 +36,9 @@
   flex: 1;
   overflow-x: auto;
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 // Never shrinks to the scroller, so its end padding is part of the scroll range.
@@ -72,22 +74,37 @@
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t-hover) var(--ease-out);
 
-  &:is([data-hover], [data-hot]):not([data-disabled]) { color: var(--fg-2); }
-  &[data-active] { color: var(--fg); }
-  &[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
-  ruby-icon { font-size: 14px; }
+  &:is([data-hover], [data-hot]):not([data-disabled]) {
+    color: var(--fg-2);
+  }
+  &[data-active] {
+    color: var(--fg);
+  }
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: default;
+  }
+  ruby-icon {
+    font-size: 14px;
+  }
 }
 
 // Thumbs: the active one carries the paint (or is the invisible target of the join),
 // the hover one follows the nearest tab in the ghost variant.
-.ruby-tabs-thumb { z-index: 0; border-radius: var(--inv) var(--inv) 0 0; }
+.ruby-tabs-thumb {
+  z-index: 0;
+  border-radius: var(--inv) var(--inv) 0 0;
+}
 .ruby-tabs-hover {
   z-index: 0;
   display: none;
   border-radius: var(--r);
   background: var(--hover-fill);
   transition-property: transform, width, height, opacity;
-  &[data-empty] { visibility: visible; opacity: 0; }
+  &[data-empty] {
+    visibility: visible;
+    opacity: 0;
+  }
 }
 
 .ruby-tabs-panels {
@@ -98,7 +115,9 @@
 .ruby-tab-panel {
   @include interactions.stable-text;
   outline-offset: -2px;
-  &:not([data-active]) { display: none; }
+  &:not([data-active]) {
+    display: none;
+  }
 }
 
 // Fill: the tabs take the height their parent gives them, and the active panel takes the rest.
@@ -106,56 +125,130 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  &, .ruby-tabs-frame, .ruby-tabs-panels { flex: 1; }
-  .ruby-tabs-frame, .ruby-tabs-panels { display: flex; flex-direction: column; min-height: 0; }
-  .ruby-tab-list { flex: none; }
-  .ruby-tab-panel[data-active] { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  &,
+  .ruby-tabs-frame,
+  .ruby-tabs-panels {
+    flex: 1;
+  }
+  .ruby-tabs-frame,
+  .ruby-tabs-panels {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .ruby-tab-list {
+    flex: none;
+  }
+  .ruby-tab-panel[data-active] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
 }
 
 // Joined: the frame is one surface with the active tab.
 // Both ends get room for the panel corner plus the concave join, so the first and last tabs melt smoothly.
 .ruby-tabs[data-variant='well'] {
-  .ruby-tab-track { padding-inline: clamp(var(--r-tabs), 5%, calc(var(--r-tabs) + var(--inv))); }
-  .ruby-tabs-panels { padding: 6px 10px 10px; }
+  .ruby-tab-track {
+    padding-inline: clamp(var(--r-tabs), 5%, calc(var(--r-tabs) + var(--inv)));
+  }
+  .ruby-tabs-panels {
+    padding: 6px 10px 10px;
+  }
 }
-.ruby-tabs[data-variant='well'] .ruby-tabs-frame { @include shape.paint('n1'); }
+.ruby-tabs[data-variant='well'] .ruby-tabs-frame {
+  @include shape.paint('n1');
+}
 
 // Light tabs: the panel sits on the ground below the row.
 .ruby-tabs:is([data-variant='pill'], [data-variant='ghost']) {
-  .ruby-tab { border-radius: var(--r); }
-  .ruby-tabs-thumb { border-radius: var(--r); }
-  .ruby-tabs-panels { margin-top: 12px; }
+  .ruby-tab {
+    border-radius: var(--r);
+  }
+  .ruby-tabs-thumb {
+    border-radius: var(--r);
+  }
+  .ruby-tabs-panels {
+    margin-top: 12px;
+  }
 }
 .ruby-tabs[data-variant='pill'] {
   // The tray is one control height, like the segmented control, and concentric with the tabs.
   --tray-pad: 3px;
   --tab-h: var(--ruby-tabs-height, calc(var(--h-md) - 2 * var(--tray-pad)));
-  @media (max-width: 639.98px) { --tab-h: var(--ruby-tabs-height, calc(var(--h-lg) - 2 * var(--tray-pad))); }
-  .ruby-tab-list { @include shape.paint('n1'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: var(--tray-pad); border-radius: calc(var(--r) + var(--tray-pad)); }
-  .ruby-tab-scroll { border-radius: var(--r); }
-  .ruby-tab-track { min-width: 0; }
-  .ruby-tabs-thumb { @include shape.quiet-paint; }
+  @media (max-width: 639.98px) {
+    --tab-h: var(--ruby-tabs-height, calc(var(--h-lg) - 2 * var(--tray-pad)));
+  }
+  .ruby-tab-list {
+    @include shape.paint('n1');
+    display: inline-flex;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: var(--tray-pad);
+    border-radius: calc(var(--r) + var(--tray-pad));
+  }
+  .ruby-tab-scroll {
+    border-radius: var(--r);
+  }
+  .ruby-tab-track {
+    min-width: 0;
+  }
+  .ruby-tabs-thumb {
+    @include shape.quiet-paint;
+  }
 }
 .ruby-tabs[data-variant='ghost'] {
-  .ruby-tabs-thumb { @include shape.paint('n1'); }
-  .ruby-tabs-hover { display: block; }
-  .ruby-tab[data-hot]:not([data-active]) { color: var(--fg); }
+  .ruby-tabs-thumb {
+    @include shape.paint('n1');
+  }
+  .ruby-tabs-hover {
+    display: block;
+  }
+  .ruby-tab[data-hot]:not([data-active]) {
+    color: var(--fg);
+  }
 }
 
 .ruby-tabs[data-orientation='vertical'] {
-  .ruby-tabs-frame { display: flex; flex-direction: row; }
-  .ruby-tabs-panels { flex: 1; min-width: 0; }
-  .ruby-tab-list { max-width: 50%; }
-  .ruby-tab-scroll { overflow: hidden auto; }
-  .ruby-tab-track { flex-direction: column; width: 100%; max-width: 100%; }
-  .ruby-tab { white-space: normal; overflow-wrap: anywhere; min-height: var(--tab-h); height: auto; }
+  .ruby-tabs-frame {
+    display: flex;
+    flex-direction: row;
+  }
+  .ruby-tabs-panels {
+    flex: 1;
+    min-width: 0;
+  }
+  .ruby-tab-list {
+    max-width: 50%;
+  }
+  .ruby-tab-scroll {
+    overflow: hidden auto;
+  }
+  .ruby-tab-track {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+  }
+  .ruby-tab {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-height: var(--tab-h);
+    height: auto;
+  }
 
   &[data-variant='well'] .ruby-tab-track {
     padding-inline: 0;
     padding-block: calc(var(--r-tabs) + var(--inv));
   }
   &:is([data-variant='pill'], [data-variant='ghost']) {
-    .ruby-tab-list { align-self: flex-start; max-height: 100%; }
-    .ruby-tabs-panels { margin-top: 0; margin-inline-start: 12px; }
+    .ruby-tab-list {
+      align-self: flex-start;
+      max-height: 100%;
+    }
+    .ruby-tabs-panels {
+      margin-top: 0;
+      margin-inline-start: 12px;
+    }
   }
 }

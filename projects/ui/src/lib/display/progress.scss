@@ -25,8 +25,12 @@
   animation: ruby-progress-travel calc(var(--t-morph) * 3.4) var(--ease-io) infinite;
 }
 @keyframes ruby-progress-travel {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(300%); }
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
 }
 
 // Ring
@@ -45,9 +49,15 @@
   rotate: -90deg;
   overflow: visible;
 
-  circle { fill: none; stroke-width: 5; }
+  circle {
+    fill: none;
+    stroke-width: 5;
+  }
 }
-.ruby-ring-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
+.ruby-ring-track {
+  stroke: var(--n1-bot);
+  filter: drop-shadow(0 1px 0 var(--n1-ring));
+}
 .ruby-ring-fill {
   @include track.arc;
   stroke-linecap: round;
@@ -56,9 +66,13 @@
 .ruby-progress[data-variant='ring'][data-indeterminate] .ruby-progress-ring {
   animation: ruby-progress-spin calc(var(--t-morph) * 2.4) linear infinite;
 }
-.ruby-progress[data-variant='ring'][data-indeterminate] .ruby-ring-fill { stroke-dashoffset: 72; }
+.ruby-progress[data-variant='ring'][data-indeterminate] .ruby-ring-fill {
+  stroke-dashoffset: 72;
+}
 @keyframes ruby-progress-spin {
-  to { rotate: 270deg; }
+  to {
+    rotate: 270deg;
+  }
 }
 .ruby-progress-value {
   grid-area: 1 / 1;
@@ -69,7 +83,9 @@
   color: var(--fg);
 }
 
-.ruby-progress[data-empty] :is(.ruby-progress-fill, .ruby-ring-fill) { opacity: 0; }
+.ruby-progress[data-empty] :is(.ruby-progress-fill, .ruby-ring-fill) {
+  opacity: 0;
+}
 
 @media (forced-colors: active) {
   .ruby-progress[data-variant='bar'] {
@@ -81,7 +97,11 @@
   }
   .ruby-progress-ring {
     forced-color-adjust: none;
-    .ruby-ring-track { stroke: GrayText; }
-    .ruby-ring-fill { stroke: Highlight; }
+    .ruby-ring-track {
+      stroke: GrayText;
+    }
+    .ruby-ring-fill {
+      stroke: Highlight;
+    }
   }
 }

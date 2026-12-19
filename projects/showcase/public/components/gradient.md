@@ -160,7 +160,13 @@ export class Example {
   @for (n of stopCounts; track n) {
     <div>
       <ruby-aspect-frame ratio="16/9">
-        <div class="px-media"><canvas rubyGradient [colors]="stopSets[n]" [resolution]="0.5"></canvas></div>
+        <div class="px-media"
+          ><canvas
+            rubyGradient
+            [colors]="stopSets[n]"
+            [resolution]="0.5"
+          ></canvas
+        ></div>
       </ruby-aspect-frame>
       <div class="px-cap">{{ n }} stops</div>
     </div>

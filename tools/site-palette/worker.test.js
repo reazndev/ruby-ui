@@ -1,12 +1,15 @@
-import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
 import worker from './src/index.js';
 
 const origin = 'https://ui.rubylabs.design';
-const request = () => new Request('https://example.org', {
-  headers: { Origin: origin }, method: 'POST',
-  body: new URLSearchParams({ url: 'https://example.com', token: 'test' }),
-});
+const request = () =>
+  new Request('https://example.org', {
+    headers: { Origin: origin },
+    method: 'POST',
+    body: new URLSearchParams({ url: 'https://example.com', token: 'test' }),
+  });
 const env = {
   TURNSTILE_SECRET: 'test',
   VERIFY_LIMITER: { limit: async () => ({ success: true }) },
@@ -22,7 +25,11 @@ test('checks the site, action and success before reading cached colors', async (
   const valid = { success: true, action: 'palette', hostname: new URL(origin).hostname };
   let result;
   t.mock.method(globalThis, 'fetch', async () => Response.json(result));
-  for (const overrides of [{ success: false }, { action: 'other' }, { hostname: 'other.example' }]) {
+  for (const overrides of [
+    { success: false },
+    { action: 'other' },
+    { hostname: 'other.example' },
+  ]) {
     result = { ...valid, ...overrides };
     assert.equal((await worker.fetch(request(), env)).status, 403);
   }

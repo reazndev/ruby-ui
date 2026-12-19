@@ -1,8 +1,7 @@
-import { InjectionToken, Provider, inject } from '@angular/core';
-import { RUBY_LABELS_OVERRIDE } from '../foundations/config/config';
+import { inject, InjectionToken, type Provider } from '@angular/core';
 
 import type { RubyLabels } from '../foundations/config/labels';
-export type { RubyLabels } from '../foundations/config/labels';
+import { RUBY_LABELS_OVERRIDE } from '../foundations/config/tokens';
 
 export const RUBY_LABELS_EN: RubyLabels = {
   close: 'Close',
@@ -59,8 +58,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   saveChanges: 'Save changes',
   discardChanges: 'Discard changes',
 
-
-
   theme: 'Theme',
   smoothCaret: 'Smooth caret',
   moreContrast: 'Increase contrast',
@@ -73,7 +70,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   speedSwift: 'Swift',
   speedDefault: 'Default',
   speedCalm: 'Calm',
-
 
   decrease: 'Decrease',
   increase: 'Increase',
@@ -212,7 +208,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   toolDone: (tool) => `Done: ${tool}`,
   toolFailed: (tool) => `Failed: ${tool}`,
 
-
   billingPeriod: 'Billing period',
   monthly: 'Monthly',
   yearly: 'Yearly',
@@ -225,11 +220,14 @@ export const RUBY_LABELS_EN: RubyLabels = {
 /** English with the app's `provideRuby({ labels })` on top. */
 function appLabels(): RubyLabels {
   const own = inject(RUBY_LABELS_OVERRIDE);
-  return Object.keys(own).length ? { ...RUBY_LABELS_EN, ...own } : RUBY_LABELS_EN;
+  return Object.keys(own).length > 0 ? { ...RUBY_LABELS_EN, ...own } : RUBY_LABELS_EN;
 }
 
 /** The labels in effect. English unless `provideRuby` or an injector up the tree provides others. */
-export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', { providedIn: 'root', factory: appLabels });
+export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', {
+  providedIn: 'root',
+  factory: appLabels,
+});
 
 /**
  * Replaces built-in labels for everything under this injector. Keys you leave out keep the labels
@@ -240,7 +238,10 @@ export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', { provi
 export function provideRubyLabels(labels: Partial<RubyLabels>): Provider {
   return {
     provide: RUBY_LABELS,
-    useFactory: (): RubyLabels => ({ ...(inject(RUBY_LABELS, { skipSelf: true, optional: true }) ?? appLabels()), ...labels }),
+    useFactory: (): RubyLabels => ({
+      ...(inject(RUBY_LABELS, { skipSelf: true, optional: true }) ?? appLabels()),
+      ...labels,
+    }),
   };
 }
 

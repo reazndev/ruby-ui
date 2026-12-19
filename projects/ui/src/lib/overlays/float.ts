@@ -1,11 +1,26 @@
-import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterNextRender, afterRenderEffect, effect, inject, untracked } from '@angular/core';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  InjectionToken,
+  type Provider,
+  untracked,
+} from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
-import { RUBY_CONFIG, RubyOverlaysConfig } from '../foundations/config/config';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { commitRunning, originFrom } from '../foundations/motion/effects';
-import { easeOut } from '../foundations/motion/easing';
-import { RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+
+import { triggerElement } from './trigger-element';
+import { configToken, configValue } from '../foundations/config/provider';
+import { RUBY_CONFIG, type RubyOverlaysConfig } from '../foundations/config/tokens';
 import { cancelAnimations } from '../foundations/dom';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { easeOut, RUBY_EASE } from '../foundations/motion/easing';
+import { commitRunning, originFrom } from '../foundations/motion/effects';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
+import { nonEmpty } from '../foundations/text';
 
 /** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
 export interface RubyOverlayConfig {
@@ -17,7 +32,9 @@ export interface RubyOverlayConfig {
   readonly scrollBehavior?: 'block' | 'reposition' | 'close';
 }
 
-const RUBY_OVERLAY_CONFIG = new InjectionToken<RubyOverlayConfig>('RubyOverlayConfig', { factory: () => ({}) });
+const RUBY_OVERLAY_CONFIG = new InjectionToken<RubyOverlayConfig>('RubyOverlayConfig', {
+  factory: () => ({}),
+});
 
 /**
  * Sets the overlay settings for a part of the app; floats opened inside it read them.
@@ -49,8 +66,10 @@ interface OffsetState {
  * reference (a context menu at the pointer).
  */
 function pushOf(reference: unknown): number {
-  if (!(reference instanceof Element) || !reference.classList.contains('ruby-interactive')) return 1;
-  return parseFloat(getComputedStyle(reference).scale) || 1;
+  if (!(reference instanceof Element) || !reference.classList.contains('ruby-interactive')) {
+    return 1;
+  }
+  return nonZeroOr(parseFloat(getComputedStyle(reference).scale), 1);
 }
 
 /**
@@ -70,17 +89,31 @@ export function restingOffset(gap: number | ((restSize: number) => number)): num
     const vertical = side === 'top' || side === 'bottom';
     const main = (vertical ? rects.reference.height : rects.reference.width) / s;
     const rest = typeof gap === 'number' ? gap : gap(main);
-    if (s === 1) return rest;
+    if (s === 1) {
+      return rest;
+    }
     // How far each edge moved in: half the size the push took away.
     const inMain = (main * (1 - s)) / 2;
-    const inCross = ((vertical ? rects.reference.width : rects.reference.height) / s) * (1 - s) / 2;
+    const inCross =
+      (((vertical ? rects.reference.width : rects.reference.height) / s) * (1 - s)) / 2;
     // RTL mirrors both start/end and the cross axis, so the signs hold in either direction.
-    const cross = align === 'start' ? -inCross : align === 'end' ? inCross : 0;
+    let cross;
+    if (align === 'start') {
+      cross = -inCross;
+    } else {
+      if (align === 'end') {
+        cross = inCross;
+      } else {
+        cross = 0;
+      }
+    }
     return { mainAxis: rest + inMain, crossAxis: cross };
   };
   // ng-primitives types `offset` as a number or options, but hands it to floating-ui untouched,
   // and floating-ui accepts a function of its state.
-  return offset as unknown as number;
+  const callback: unknown = offset;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- ng-primitives forwards this Floating UI callback but declares only numeric offsets.
+  return callback as number;
 }
 
 /**
@@ -94,31 +127,39 @@ export function floatConfig<C extends object>(
   provide: (config: Partial<C>) => Provider[],
   own: Partial<C> | ((overlays: RubyOverlaysConfig) => Partial<C>),
 ): Provider {
-  const [{ provide: token }] = provide({}) as ValueProvider[];
+  const token = configToken<C>(provide({}));
   return {
     provide: token,
     useFactory: () => {
-      const overlays: RubyOverlaysConfig = { ...inject(RUBY_CONFIG).overlays, ...inject(RUBY_OVERLAY_CONFIG) };
-      const settings = typeof own === 'function' ? (own as (overlays: RubyOverlaysConfig) => Partial<C>)(overlays) : own;
+      const overlays: RubyOverlaysConfig = {
+        ...inject(RUBY_CONFIG).overlays,
+        ...inject(RUBY_OVERLAY_CONFIG),
+      };
+      const settings = typeof own === 'function' ? own(overlays) : own;
       const mine = settings as { offset?: unknown; shift?: object };
       const offset = typeof mine.offset === 'number' ? { offset: restingOffset(mine.offset) } : {};
       const shift = { padding: overlays.edgePadding ?? EDGE_PADDING, ...mine.shift };
-      const scroll = overlays.scrollBehavior ? { scrollBehavior: overlays.scrollBehavior } : {};
-      const config = { ...settings, shift, ...offset, ...scroll } as Partial<C>;
-      return (provide(config) as ValueProvider[])[0].useValue;
+      const scroll =
+        nonEmpty(overlays.scrollBehavior) !== undefined
+          ? { scrollBehavior: overlays.scrollBehavior }
+          : {};
+      const config: Partial<C> = { ...settings, shift, ...offset, ...scroll };
+      return configValue(provide(config));
     },
   };
 }
 
 /** The primitive keeps data-open until detach, so its own toggle still calls hide during exit. */
 export function reopenOnClick(show: () => void): void {
-  const trigger = inject(ElementRef<HTMLElement>).nativeElement;
+  const trigger = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const destroy = inject(DestroyRef);
   afterNextRender(() => {
     const onClick = () => {
       if (trigger.hasAttribute('data-open') && trigger.getAttribute('aria-expanded') === 'false') {
         queueMicrotask(() => {
-          if (!destroy.destroyed) show();
+          if (!destroy.destroyed) {
+            show();
+          }
         });
       }
     };
@@ -132,7 +173,9 @@ export function watchFloatOpen(open: () => boolean, changed: { emit(value: boole
   let previous = false;
   effect(() => {
     const current = open();
-    if (previous === current) return;
+    if (previous === current) {
+      return;
+    }
     previous = current;
     untracked(() => changed.emit(current));
   });
@@ -161,24 +204,38 @@ export interface FloatMotionOptions {
  * for it. Cooldown swaps (`instantTransition`) and Instant speed skip the entrance.
  */
 export function floatMotion(options: FloatMotionOptions = {}): void {
-  const host: HTMLElement = inject(ElementRef).nativeElement;
+  const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const overlay = injectOverlay();
   const motion = inject(RubyMotion);
   let running: Animation[] = [];
   let shown = false;
 
   afterRenderEffect(() => {
-    if (shown || !overlay.isPositioned()) return;
+    if (shown || !overlay.isPositioned()) {
+      return;
+    }
     shown = true;
-    const trigger = options.fromTrigger === false ? null : overlay.triggerInjector.get(ElementRef, null)?.nativeElement;
-    if (trigger instanceof Element) originFrom(trigger, host);
-    else host.style.transformOrigin = overlay.transformOrigin();
+    const trigger = options.fromTrigger === false ? null : triggerElement(overlay.triggerInjector);
+    if (trigger instanceof Element) {
+      originFrom(trigger, host);
+    } else {
+      host.style.transformOrigin = overlay.transformOrigin();
+    }
     host.setAttribute('data-ruby-in', '');
-    if (options.enter?.(host)) return;
-    if (motion.instant()) return;
-    if (overlay.instantTransition()) return;
+    if (options.enter?.(host) === true) {
+      return;
+    }
+    if (motion.instant()) {
+      return;
+    }
+    if (overlay.instantTransition()) {
+      return;
+    }
     running = [
-      host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motion.ms(RUBY_DURATION.hover), easing: RUBY_EASE.out }),
+      host.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: motion.ms(RUBY_DURATION.hover),
+        easing: RUBY_EASE.out,
+      }),
       host.animate([{ transform: `scale(${options.from ?? 0.92})` }, { transform: 'none' }], {
         duration: motion.ms(RUBY_DURATION.enter),
         easing: motion.spring,
@@ -186,11 +243,54 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     ];
   });
 
+  alignFloat(host, overlay);
+
+  let closingSince: number | null = null;
+  afterRenderEffect(() => {
+    if (overlay.isClosing()) {
+      // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
+      running.forEach(commitRunning);
+      cancelAnimations(running);
+      running = [];
+      closingSince = performance.now();
+      return;
+    }
+    if (closingSince === null) {
+      return;
+    }
+    // Reopened during the exit: ng-primitives cancels the exit, which would jump the float back to
+    // full size. It rises again from where the exit had got to. The styles a cut-short entrance
+    // committed go first, or the float would land on them once the rise ends.
+    host.style.opacity = '';
+    host.style.transform = '';
+    const exit = motion.ms(RUBY_DURATION.hover);
+    const p = isNonZero(exit) ? easeOut(Math.min(1, (performance.now() - closingSince) / exit)) : 0;
+    closingSince = null;
+    if (!isNonZero(p)) {
+      return;
+    }
+    running = [
+      host.animate(
+        [
+          { opacity: 1 - p, transform: `scale(${1 - (1 - EXIT_SCALE) * p})` },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: exit, easing: RUBY_EASE.out },
+      ),
+    ];
+  });
+
+  inject(DestroyRef).onDestroy(() => cancelAnimations(running));
+}
+
+function alignFloat(host: HTMLElement, overlay: ReturnType<typeof injectOverlay>): void {
   // Position updates arrive one render after resize. Pin the bottom of a top float
   // to its last measured edge while CSS animates the height of a message inside it.
   let measuredHeight = 0;
   afterRenderEffect((cleanup) => {
-    if (!overlay.finalPlacement()?.startsWith('top')) return;
+    if (overlay.finalPlacement()?.startsWith('top') !== true) {
+      return;
+    }
     const measure: RubyMeasure = ([entry]) => {
       measuredHeight = entry.borderBoxSize[0].blockSize;
     };
@@ -206,45 +306,15 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
   // Nudging the float onto whole device pixels keeps it where it lands.
   afterRenderEffect(() => {
     const { x, y } = overlay.position();
-    if (x === undefined || y === undefined) return;
-    const dpr = host.ownerDocument.defaultView?.devicePixelRatio || 1;
-    const snap = (v: number) => (Math.round(v * dpr) / dpr - v).toFixed(3);
-    const vertical = overlay.finalPlacement()?.startsWith('top')
-      ? `calc(${(Math.round((y + (measuredHeight || host.offsetHeight)) * dpr) / dpr - y).toFixed(3)}px - 100%)`
-      : `${snap(y)}px`;
-    host.style.translate = `${snap(x)}px ${vertical}`;
-  });
-
-  let closingSince: number | null = null;
-  afterRenderEffect(() => {
-    if (overlay.isClosing()) {
-      // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
-      running.forEach(commitRunning);
-      cancelAnimations(running);
-      running = [];
-      closingSince = performance.now();
+    if (x === undefined || y === undefined) {
       return;
     }
-    if (closingSince === null) return;
-    // Reopened during the exit: ng-primitives cancels the exit, which would jump the float back to
-    // full size. It rises again from where the exit had got to. The styles a cut-short entrance
-    // committed go first, or the float would land on them once the rise ends.
-    host.style.opacity = '';
-    host.style.transform = '';
-    const exit = motion.ms(RUBY_DURATION.hover);
-    const p = exit ? easeOut(Math.min(1, (performance.now() - closingSince) / exit)) : 0;
-    closingSince = null;
-    if (!p) return;
-    running = [
-      host.animate(
-        [
-          { opacity: 1 - p, transform: `scale(${1 - (1 - EXIT_SCALE) * p})` },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: exit, easing: RUBY_EASE.out },
-      ),
-    ];
+    const dpr = nonZeroOr(host.ownerDocument.defaultView?.devicePixelRatio, 1);
+    const snap = (v: number) => (Math.round(v * dpr) / dpr - v).toFixed(3);
+    const vertical =
+      overlay.finalPlacement()?.startsWith('top') === true
+        ? `calc(${(Math.round((y + (measuredHeight !== 0 ? measuredHeight : host.offsetHeight)) * dpr) / dpr - y).toFixed(3)}px - 100%)`
+        : `${snap(y)}px`;
+    host.style.setProperty('translate', `${snap(x)}px ${vertical}`);
   });
-
-  inject(DestroyRef).onDestroy(() => cancelAnimations(running));
 }

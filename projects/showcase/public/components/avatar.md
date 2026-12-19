@@ -116,7 +116,11 @@ Size is the `size` input. Set them on one element, a container or `:root`. See [
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAvatar, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui/display';
+import {
+  RubyAvatar,
+  type RubyAvatarPerson,
+  type RubyAvatarStatus,
+} from '@reazndev/ruby-ui/display';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -176,7 +180,8 @@ export class Example {
     [name]="p.name"
     [src]="p.src"
     [status]="p.status"
-    [size]="44" />
+    [size]="44"
+  />
 }
 @for (p of people.slice(0, 3); track p.name) {
   <ruby-avatar
@@ -184,6 +189,7 @@ export class Example {
     [src]="p.src"
     [status]="p.status"
     shape="square"
-    [size]="44" />
+    [size]="44"
+  />
 }
 ```

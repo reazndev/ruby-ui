@@ -1,28 +1,29 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
   computed,
+  type ElementRef,
   inject,
   input,
   model,
   output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyButton } from '../actions/button';
 import { RubySegmented } from '../choice/segmented';
 import { RubyToggle } from '../choice/toggle';
 import { RubyStagger } from '../effects/in-view';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RUBY_CONFIG } from '../foundations/config/tokens';
+import { edgeNotchShape } from '../foundations/shape/joins';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { edgeNotchShape } from '../foundations/shape/joins';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
-import { RubySlidingNumber } from '../effects/sliding-number';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { injectRubyLabels } from '../services/labels';
-import { RUBY_CONFIG } from '../foundations/config/config';
 
 export interface RubyPriceTier {
   readonly name: string;
@@ -58,7 +59,8 @@ const appCurrency = () => inject(RUBY_CONFIG).dates?.currency ?? 'EUR';
       class="ruby-price-surface"
       [rubyShape]="edge"
       [rubyShapeTarget]="badge()?.nativeElement"
-      [rubyLayer]="tier().badge ? -1 : 0">
+      [rubyLayer]="tier().badge ? -1 : 0"
+    >
       <div class="ruby-price-head">
         <h3 class="ruby-price-name">{{ tier().name }}</h3>
         @if (tier().blurb) {
@@ -66,14 +68,19 @@ const appCurrency = () => inject(RUBY_CONFIG).dates?.currency ?? 'EUR';
         }
       </div>
       <p class="ruby-price-amount">
-        <ruby-sliding-number [value]="price()" [format]="format()" [announce]="false" />
+        <ruby-sliding-number
+          [value]="price()"
+          [format]="format()"
+          [announce]="false"
+        />
         <span class="ruby-price-per">{{ labels.perMonth }}</span>
       </p>
       <button
         rubyButton
         class="ruby-price-cta"
         [variant]="tier().badge ? 'primary' : 'secondary'"
-        (click)="choose.emit()">
+        (click)="choose.emit()"
+      >
         {{ tier().cta }}
       </button>
       <ul class="ruby-price-features">
@@ -88,7 +95,9 @@ const appCurrency = () => inject(RUBY_CONFIG).dates?.currency ?? 'EUR';
         class="ruby-price-badge"
         rubyShape
         rubyLayer="1"
-        rubyPaint="primary">{{ tier().badge }}</span>
+        rubyPaint="primary"
+        >{{ tier().badge }}</span
+      >
     }
   `,
 })
@@ -102,7 +111,9 @@ export class RubyPriceTierCard {
   protected readonly check = rubyCheck;
   protected readonly edge = edgeNotchShape;
   protected readonly badge = viewChild<ElementRef<HTMLElement>>('badge');
-  protected readonly price = computed(() => (this.period() === 'year' ? this.tier().yearly : this.tier().monthly));
+  protected readonly price = computed(() =>
+    this.period() === 'year' ? this.tier().yearly : this.tier().monthly,
+  );
   protected readonly format = computed<Intl.NumberFormatOptions>(() => ({
     style: 'currency',
     currency: /^[a-z]{3}$/i.test(this.currency()) ? this.currency() : 'EUR',
@@ -126,9 +137,15 @@ export class RubyPriceTierCard {
   host: { class: 'ruby-pricing' },
   template: `
     <ruby-block [options]="options">
-      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
+      <ng-container ngProjectAs="[rubyBlockHead]"
+        ><ng-content select="[rubyBlockHead]"
+      /></ng-container>
       <div class="ruby-pricing-body">
-        <ruby-segmented class="ruby-pricing-period" [(value)]="period" [attr.aria-label]="labels.billingPeriod">
+        <ruby-segmented
+          class="ruby-pricing-period"
+          [(value)]="period"
+          [attr.aria-label]="labels.billingPeriod"
+        >
           <button rubyToggle="month">{{ labels.monthly }}</button>
           <button rubyToggle="year">
             {{ labels.yearly }}
@@ -137,13 +154,18 @@ export class RubyPriceTierCard {
             }
           </button>
         </ruby-segmented>
-        <div class="ruby-pricing-tiers" rubyStagger [rubyStaggerStep]="70">
+        <div
+          class="ruby-pricing-tiers"
+          rubyStagger
+          [rubyStaggerStep]="70"
+        >
           @for (t of tiers(); track t.name) {
             <ruby-price-tier
               [tier]="t"
               [period]="period()"
               [currency]="currency()"
-              (choose)="choose.emit(t)" />
+              (choose)="choose.emit(t)"
+            />
           }
         </div>
       </div>

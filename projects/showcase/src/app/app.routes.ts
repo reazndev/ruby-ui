@@ -1,4 +1,5 @@
-import { Route, Routes } from '@angular/router';
+import { type Route, type Routes } from '@angular/router';
+
 import { PAGES } from './pages/registry';
 
 export const routes: Routes = [
@@ -9,5 +10,9 @@ export const routes: Routes = [
     loadComponent: load,
     children,
   })),
-  { path: '**', title: 'Page not found · ruby-ui', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundPage) },
+  {
+    path: '**',
+    title: 'Page not found · ruby-ui',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundPage),
+  },
 ];

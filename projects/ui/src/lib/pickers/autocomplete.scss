@@ -13,12 +13,16 @@
     z-index: 1;
   }
 
-  > .ruby-auto-tray { overflow: clip; }
+  > .ruby-auto-tray {
+    overflow: clip;
+  }
 
   .ruby-auto-suggestions {
     position: static;
     outline: none;
-    transition: opacity var(--t-enter) var(--ease-out), filter var(--t-enter) var(--ease-out);
+    transition:
+      opacity var(--t-enter) var(--ease-out),
+      filter var(--t-enter) var(--ease-out);
 
     @starting-style {
       opacity: 0;
@@ -38,7 +42,9 @@
     > .ruby-pick-surface {
       max-height: calc(5 * var(--h-row) + 12px);
       padding-top: 7px;
-      > .ruby-shape { display: none; }
+      > .ruby-shape {
+        display: none;
+      }
     }
   }
 

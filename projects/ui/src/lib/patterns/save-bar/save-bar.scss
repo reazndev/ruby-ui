@@ -72,5 +72,7 @@
   transition: color var(--t-hover) var(--ease-out);
   @include text.truncate;
 
-  &[data-armed] { color: var(--danger-fg); }
+  &[data-armed] {
+    color: var(--danger-fg);
+  }
 }

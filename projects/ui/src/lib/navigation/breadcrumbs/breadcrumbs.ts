@@ -1,45 +1,48 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
-  AnimationCallbackEvent,
+  afterNextRender,
+  afterRenderEffect,
+  type AnimationCallbackEvent,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   Directive,
   ElementRef,
-  Injector,
-  ViewEncapsulation,
-  afterNextRender,
-  afterRenderEffect,
-  computed,
   inject,
+  Injector,
   input,
   output,
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
+import { RouterLink, type UrlTree } from '@angular/router';
 import {
   NgpBreadcrumbItem,
   NgpBreadcrumbLink,
   NgpBreadcrumbList,
   NgpBreadcrumbPage,
-  NgpBreadcrumbSeparator,
   NgpBreadcrumbs,
+  NgpBreadcrumbSeparator,
 } from 'ng-primitives/breadcrumbs';
-import { layoutSize } from '../../foundations/shape/box';
-import { RubyShape } from '../../foundations/shape/shape';
+import { NgpMenuTrigger, provideMenuConfig } from 'ng-primitives/menu';
+
+import { foldChip, resizeChip, unfoldChip } from '../../display/chip';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { layoutSize } from '../../foundations/shape/box';
+import { RubyShape } from '../../foundations/shape/shape';
+import { requireElement } from '../../foundations/targets';
+import { type RubyIconData } from '../../icons/format';
 import { RubyIcon } from '../../icons/icon';
-import { RubyIconData } from '../../icons/format';
 import { rubyChevronRight, rubyEllipsis } from '../../icons/icons';
-import { NgpMenuTrigger, provideMenuConfig } from 'ng-primitives/menu';
-import { RouterLink, UrlTree } from '@angular/router';
-import { NgTemplateOutlet } from '@angular/common';
-import { RUBY_MENU_FLOAT, RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { floatConfig } from '../../overlays/float';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
-import { foldChip, resizeChip, unfoldChip } from '../../display/chip';
-import { RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
+import { RUBY_MENU_FLOAT, RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { injectRubyLabels } from '../../services/labels';
 
 export interface RubyCrumb {
@@ -69,11 +72,16 @@ export interface RubyCrumb {
       cooldown: 300,
     }),
   ],
-  hostDirectives: [{ directive: NgpMenuTrigger, inputs: ['ngpMenuTrigger: rubyCrumbSiblings', 'ngpMenuTriggerContext: rubyCrumbSiblingsOf'] }],
+  hostDirectives: [
+    {
+      directive: NgpMenuTrigger,
+      inputs: ['ngpMenuTrigger: rubyCrumbSiblings', 'ngpMenuTriggerContext: rubyCrumbSiblingsOf'],
+    },
+  ],
 })
 class RubyCrumbSiblings {
   constructor() {
-    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroy = inject(DestroyRef);
     // The menu primitive always traps focus. Preserve the active control unless the user
     // is already moving between sibling menus. Arrow keys still open the menu on purpose.
@@ -84,7 +92,9 @@ class RubyCrumbSiblings {
         event.stopImmediatePropagation();
         return;
       }
-      if (focused && focused !== doc.body && !focused.closest('.ruby-crumb-menu')) event.stopImmediatePropagation();
+      if (focused && focused !== doc.body && !focused.closest('.ruby-crumb-menu')) {
+        event.stopImmediatePropagation();
+      }
     };
     afterNextRender(() => {
       el.addEventListener('pointerenter', preserveFocus, true);
@@ -147,139 +157,7 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './breadcrumbs.scss',
-  template: `
-    <nav ngpBreadcrumbs [attr.aria-label]="label()">
-      <ol
-        #list
-        class="ruby-crumbs"
-        ngpBreadcrumbList
-        rubyShape>
-        <span class="ruby-crumbs-hover" [rubyIndicator]="hot()"></span>
-        <span #thumb class="ruby-crumbs-thumb" aria-hidden="true"></span>
-        @for (e of visible(); track e.key; let first = $first) {
-          @if (!first) {
-            <li
-              class="ruby-crumb-sep"
-              ngpBreadcrumbSeparator
-              aria-hidden="true"
-              (animate.enter)="enter($event)"
-              (animate.leave)="leave($event)">
-              <ruby-icon [icon]="chevronRight" />
-            </li>
-          }
-          <li
-            ngpBreadcrumbItem
-            class="ruby-crumb"
-            [attr.data-key]="e.key"
-            (animate.enter)="enter($event)"
-            (animate.leave)="leave($event)">
-            @if (e.crumb; as c) {
-              @if (e.page) {
-                @if (c.siblings?.length) {
-                  <button
-                    #page
-                    type="button"
-                    class="ruby-crumb-link ruby-crumb-page"
-                    ngpBreadcrumbPage
-                    [rubyCrumbSiblings]="menu"
-                    [rubyCrumbSiblingsOf]="c.siblings">{{ c.label }}</button>
-                } @else {
-                  <span
-                    #page
-                    tabindex="-1"
-                    class="ruby-crumb-link ruby-crumb-page"
-                    ngpBreadcrumbPage>{{ c.label }}</span>
-                }
-              } @else if (c.link) {
-                @if (c.siblings?.length) {
-                  <a
-                    class="ruby-crumb-link"
-                    ngpBreadcrumbLink
-                    [routerLink]="c.link"
-                    [rubyCrumbSiblings]="menu"
-                    [rubyCrumbSiblingsOf]="c.siblings"
-                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
-                } @else {
-                  <a
-                    class="ruby-crumb-link"
-                    ngpBreadcrumbLink
-                    [routerLink]="c.link"
-                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
-                }
-              } @else if (c.href) {
-                @if (c.siblings?.length) {
-                  <a
-                    class="ruby-crumb-link"
-                    ngpBreadcrumbLink
-                    [href]="c.href"
-                    [rubyCrumbSiblings]="menu"
-                    [rubyCrumbSiblingsOf]="c.siblings"
-                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
-                } @else {
-                  <a
-                    class="ruby-crumb-link"
-                    ngpBreadcrumbLink
-                    [href]="c.href"
-                    (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></a>
-                }
-              } @else if (c.siblings?.length) {
-                <button
-                  type="button"
-                  class="ruby-crumb-link"
-                  ngpBreadcrumbLink
-                  [rubyCrumbSiblings]="menu"
-                  [rubyCrumbSiblingsOf]="c.siblings"
-                  (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></button>
-              } @else {
-                <button
-                  type="button"
-                  class="ruby-crumb-link"
-                  ngpBreadcrumbLink
-                  (click)="activate(c, $event)"><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }" /></button>
-              }
-            } @else {
-              <button
-                type="button"
-                class="ruby-crumb-link ruby-crumb-more"
-                [rubyMenuTrigger]="menu"
-                [rubyMenuTriggerContext]="hidden()"
-                [attr.aria-label]="labels.breadcrumbsMore(hidden().length)">
-                <ruby-icon [icon]="ellipsis" />
-              </button>
-            }
-          </li>
-        }
-      </ol>
-    </nav>
-    <ng-template #crumbLabel let-e>
-      @if (e.icon) {
-        <ruby-icon [icon]="e.icon" />
-      }
-      <span>{{ e.crumb.label }}</span>
-    </ng-template>
-    <!-- The fold's hidden crumbs, or a crumb's siblings: the trigger's context, as a signal. -->
-    <ng-template #menu let-crumbs>
-      <ruby-menu class="ruby-crumb-menu">
-        @for (c of crumbs(); track c.label + $index) {
-          @if (c.link) {
-            <a
-              class="ruby-crumb-menu-item"
-              rubyMenuItem
-              [routerLink]="c.link"
-              (click)="activate(c, $event)">{{ c.label }}</a>
-          } @else if (c.href) {
-            <a
-              class="ruby-crumb-menu-item"
-              rubyMenuItem
-              [href]="c.href"
-              (click)="activate(c, $event)">{{ c.label }}</a>
-          } @else {
-            <button type="button" rubyMenuItem (click)="activate(c, $event)">{{ c.label }}</button>
-          }
-        }
-      </ruby-menu>
-    </ng-template>
-  `,
+  templateUrl: './breadcrumbs.html',
   host: { class: 'ruby-breadcrumbs' },
 })
 export class RubyBreadcrumbs {
@@ -298,7 +176,7 @@ export class RubyBreadcrumbs {
   private readonly page = viewChild<ElementRef<HTMLElement>>('page');
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private fitting = 0;
   /** The `items` on screen, so enter and leave can tell navigating from refitting. */
@@ -313,7 +191,9 @@ export class RubyBreadcrumbs {
   private readonly shown = computed(() => Math.max(2, Math.min(this.max(), this.fit())));
   private readonly folds = computed(() => this.trail().length > this.shown() - 1);
   private readonly tailLength = computed(() => (this.folds() ? Math.max(0, this.shown() - 2) : 0));
-  protected readonly hidden = computed(() => (this.folds() ? this.trail().slice(1, this.trail().length - this.tailLength()) : []));
+  protected readonly hidden = computed(() =>
+    this.folds() ? this.trail().slice(1, this.trail().length - this.tailLength()) : [],
+  );
   /** The crumbs on screen in order: the first, the fold, the last few and the current page. */
   protected readonly visible = computed<readonly RubyShownCrumb[]>(() => {
     const items = this.items();
@@ -321,10 +201,15 @@ export class RubyBreadcrumbs {
     const all = items.map((crumb, i): RubyShownCrumb => {
       const page = i === items.length - 1;
       // Folded, only the first crumb keeps its icon.
-      return { key: crumbKey(crumb, i), crumb, page, icon: page || (folds && i > 0) ? undefined : crumb.icon };
+      return {
+        key: crumbKey(crumb, i),
+        crumb,
+        page,
+        icon: page || (folds && i > 0) ? undefined : crumb.icon,
+      };
     });
     const hidden = this.hidden().length;
-    return hidden ? [all[0], { key: FOLD_KEY, page: false }, ...all.slice(1 + hidden)] : all;
+    return hidden !== 0 ? [all[0], { key: FOLD_KEY, page: false }, ...all.slice(1 + hidden)] : all;
   });
 
   constructor() {
@@ -332,13 +217,17 @@ export class RubyBreadcrumbs {
     afterNextRender(() => {
       const list = this.list().nativeElement;
       // The current page has its own sunken pill, also when it is a button that lists its siblings.
-      const zone = hoverZone(list, ':is(a, button).ruby-crumb-link:not(.ruby-crumb-page)', (item) => this.hot.set(item));
+      const zone = hoverZone(list, ':is(a, button).ruby-crumb-link:not(.ruby-crumb-page)', (item) =>
+        this.hot.set(item),
+      );
       // The container, not the host: the host may shrink to fit the crumbs it shows.
       const container = this.host.parentElement ?? this.host;
       let width = 0;
       const refit: RubyMeasure = () => this.refit();
       const resized: RubyMeasure = ([entry]) => {
-        if (entry.contentRect.width === width) return;
+        if (entry.contentRect.width === width) {
+          return;
+        }
         width = entry.contentRect.width;
         rubySizes.schedule(refit);
       };
@@ -371,7 +260,9 @@ export class RubyBreadcrumbs {
       const items = this.items();
       const visible = this.visible();
       untracked(() => this.resize(visible));
-      if (this.navigating()) this.refit(false);
+      if (this.navigating()) {
+        this.refit(false);
+      }
       // Angular runs enter and leave after this effect.
       requestAnimationFrame(() => (this.rendered = items));
     });
@@ -388,7 +279,7 @@ export class RubyBreadcrumbs {
   };
 
   protected activate(crumb: RubyCrumb, event: MouseEvent): void {
-    const target = event.currentTarget as HTMLElement;
+    const target = requireElement(event.currentTarget, HTMLElement);
     const doc = target.ownerDocument;
     if (event.detail > 0) {
       this.host.setAttribute('data-crumb-navigating', '');
@@ -396,11 +287,14 @@ export class RubyBreadcrumbs {
       this.host.addEventListener('pointerleave', this.resumeHover, { once: true });
     }
     if (event.detail === 0 && doc.activeElement === target) {
-      afterNextRender(() => {
-        if (!target.isConnected && doc.activeElement === doc.body) {
-          this.page()?.nativeElement.focus({ preventScroll: true });
-        }
-      }, { injector: this.injector });
+      afterNextRender(
+        () => {
+          if (!target.isConnected && doc.activeElement === doc.body) {
+            this.page()?.nativeElement.focus({ preventScroll: true });
+          }
+        },
+        { injector: this.injector },
+      );
     }
     this.navigate.emit(crumb);
   }
@@ -414,12 +308,47 @@ export class RubyBreadcrumbs {
   }
 
   private fold(event: AnimationCallbackEvent, animate: typeof foldChip): void {
-    const el = event.target as HTMLElement;
-    if (this.motion.instant() || !this.navigating()) return event.animationComplete();
-    this.play(el, () => animate(el, this.motion.ms(RUBY_DURATION.move)), () => event.animationComplete());
+    const el = requireElement(event.target, HTMLElement);
+    if (this.motion.instant() || !this.navigating()) {
+      event.animationComplete();
+      return;
+    }
+    this.play(
+      el,
+      () => animate(el, this.motion.ms(RUBY_DURATION.move)),
+      () => event.animationComplete(),
+    );
   }
 
   /** A link becoming the page changes padding and can lose its icon even if its label stays the same. */
+  private resizeLink(
+    el: HTMLElement,
+    link: HTMLElement,
+    before: DrawnCrumb | undefined,
+    animate: boolean,
+    duration: number,
+  ) {
+    // On a second pick, start at the width on screen and measure the new label unconstrained.
+    const interrupted = before?.resize?.playState === 'running';
+    const start = interrupted ? layoutSize(link)[0] : before?.width;
+    before?.resize?.cancel();
+    const [width] = layoutSize(link);
+    const resize =
+      animate && start !== undefined && start !== width
+        ? this.play(el, () => resizeChip(link, start, width, duration))
+        : undefined;
+    return { width, resize };
+  }
+
+  private resizeThumb(thumb: HTMLElement, from: number, width: number, duration: number): void {
+    if (Boolean(from) && from !== width) {
+      this.thumbResize = thumb.animate([{ width: `${from}px` }, { width: `${width}px` }], {
+        duration,
+        easing: RUBY_EASE.io,
+      });
+    }
+  }
+
   private resize(visible: readonly RubyShownCrumb[]): void {
     const list = this.list().nativeElement;
     const animate = this.navigating() && !this.motion.instant();
@@ -432,21 +361,19 @@ export class RubyBreadcrumbs {
     for (const e of visible) {
       const el = list.querySelector<HTMLElement>(`.ruby-crumb[data-key="${e.key}"]`);
       const link = el?.firstElementChild;
-      if (!e.crumb || !el || !(link instanceof HTMLElement)) continue;
-      const before = this.drawn.get(e.key);
-      // On a second pick, start at the width on screen and measure the new label unconstrained.
-      const interrupted = before?.resize?.playState === 'running';
-      const start = interrupted ? layoutSize(link)[0] : before?.width;
-      before?.resize?.cancel();
-      const [width] = layoutSize(link);
-      const resize = animate && start !== undefined && start !== width
-        ? this.play(el, () => resizeChip(link, start, width, duration))
-        : undefined;
-      drawn.set(e.key, { label: e.crumb.label, width, resize });
-      if (animate && e.page && from && from !== width) {
-        this.thumbResize = thumb.animate([{ width: `${from}px` }, { width: `${width}px` }], { duration, easing: RUBY_EASE.io });
+      if (!e.crumb || !el || !(link instanceof HTMLElement)) {
+        continue;
       }
-      if (animate && before && before.label !== e.crumb.label) {
+      const before = this.drawn.get(e.key);
+      const { width, resize } = this.resizeLink(el, link, before, animate, duration);
+      drawn.set(e.key, { label: e.crumb.label, width, resize });
+      if (!animate) {
+        continue;
+      }
+      if (e.page) {
+        this.resizeThumb(thumb, from, width, duration);
+      }
+      if (before && before.label !== e.crumb.label) {
         link.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: RUBY_EASE.out });
       }
     }
@@ -477,16 +404,28 @@ export class RubyBreadcrumbs {
   /** Shows as many crumbs as fit: starts from `max` and folds one more while a label is cut off. */
   private refit(expand = true): void {
     const win = this.host.ownerDocument.defaultView;
-    if (!win) return;
+    if (!win) {
+      return;
+    }
     const token = ++this.fitting;
-    if (expand) this.fit.set(Infinity);
+    if (expand) {
+      this.fit.set(Infinity);
+    }
     const check = () => {
-      if (token !== this.fitting) return;
+      if (token !== this.fitting) {
+        return;
+      }
       // Crumbs folding or unfolding are narrow on purpose: measure once they have settled.
-      if (this.host.querySelector('[data-moving]')) return void win.requestAnimationFrame(check);
-      const labels = this.host.querySelectorAll<HTMLElement>('.ruby-crumb :is(.ruby-crumb-link > span, .ruby-crumb-page)');
+      if (this.host.querySelector('[data-moving]')) {
+        return void win.requestAnimationFrame(check);
+      }
+      const labels = this.host.querySelectorAll<HTMLElement>(
+        '.ruby-crumb :is(.ruby-crumb-link > span, .ruby-crumb-page)',
+      );
       const cut = [...labels].some((el) => el.scrollWidth > el.clientWidth + 1);
-      if (!cut || this.shown() <= 2) return;
+      if (!cut || this.shown() <= 2) {
+        return;
+      }
       this.fit.set(this.shown() - 1);
       // Two frames: one for the view to update, one to measure it.
       win.requestAnimationFrame(() => win.requestAnimationFrame(check));

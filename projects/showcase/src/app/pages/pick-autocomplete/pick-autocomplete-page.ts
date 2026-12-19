@@ -7,8 +7,8 @@ import {
   rubySearch,
   rubySettings,
 } from '@reazndev/ruby-ui/icons';
-import { RubyAutocomplete, RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
+import { RubyAutocomplete, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
 
 const CITIES = [
   'Amsterdam',
@@ -25,12 +25,42 @@ const CITIES = [
   'Zurich',
 ];
 
-const COMMANDS: RubyPickOption<string>[] = [
-  { value: 'deploy:production', label: 'deploy:production', icon: rubyGlobe, hint: 'Release', keywords: ['ship', 'prod'] },
-  { value: 'docs:generate', label: 'docs:generate', icon: rubyFileText, hint: 'API', keywords: ['extract', 'guides'] },
-  { value: 'theme:tokens', label: 'theme:tokens', icon: rubySettings, hint: 'SCSS', keywords: ['colors', 'palette'] },
-  { value: 'tour:preview', label: 'tour:preview', icon: rubyCompass, hint: 'Guide', keywords: ['walkthrough'] },
-  { value: 'bench:disabled', label: 'bench:legacy', icon: rubySettings, hint: 'Deprecated', disabled: true },
+const COMMANDS: Array<RubyPickOption<string>> = [
+  {
+    value: 'deploy:production',
+    label: 'deploy:production',
+    icon: rubyGlobe,
+    hint: 'Release',
+    keywords: ['ship', 'prod'],
+  },
+  {
+    value: 'docs:generate',
+    label: 'docs:generate',
+    icon: rubyFileText,
+    hint: 'API',
+    keywords: ['extract', 'guides'],
+  },
+  {
+    value: 'theme:tokens',
+    label: 'theme:tokens',
+    icon: rubySettings,
+    hint: 'SCSS',
+    keywords: ['colors', 'palette'],
+  },
+  {
+    value: 'tour:preview',
+    label: 'tour:preview',
+    icon: rubyCompass,
+    hint: 'Guide',
+    keywords: ['walkthrough'],
+  },
+  {
+    value: 'bench:disabled',
+    label: 'bench:legacy',
+    icon: rubySettings,
+    hint: 'Deprecated',
+    disabled: true,
+  },
 ];
 
 @Component({
@@ -54,9 +84,15 @@ const COMMANDS: RubyPickOption<string>[] = [
             (picked)="picked.set($event.label)"
           />
           <div class="meta">
-            <span>Value <strong>{{ city() || '—' }}</strong></span>
-            <span>Last picked <strong>{{ picked() || '—' }}</strong></span>
-            <span>Last submitted <strong>{{ submitted() || '—' }}</strong></span>
+            <span
+              >Value <strong>{{ city() || '—' }}</strong></span
+            >
+            <span
+              >Last picked <strong>{{ picked() || '—' }}</strong></span
+            >
+            <span
+              >Last submitted <strong>{{ submitted() || '—' }}</strong></span
+            >
           </div>
         </div>
       </sc-section>
@@ -82,7 +118,8 @@ const COMMANDS: RubyPickOption<string>[] = [
               loading
               [options]="commands"
               placeholder="Enter a command"
-              aria-label="Script command" />
+              aria-label="Script command"
+            />
           </div>
         </ng-container>
       </sc-section>
@@ -94,13 +131,20 @@ const COMMANDS: RubyPickOption<string>[] = [
               disabled
               [options]="commands"
               placeholder="Enter a command"
-              aria-label="Script command" />
+              aria-label="Script command"
+            />
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ loading: loading(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ loading: loading(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -118,7 +162,9 @@ const COMMANDS: RubyPickOption<string>[] = [
     </sc-page>
   `,
   styles: `
-    sc-page > sc-section { --preview-height: 0px; }
+    sc-page > sc-section {
+      --preview-height: 0px;
+    }
     .row {
       min-width: 0;
       width: min(100%, 360px);
@@ -136,7 +182,12 @@ const COMMANDS: RubyPickOption<string>[] = [
       color: var(--fg-3);
       font-size: 13px;
       overflow-wrap: anywhere;
-      strong { display: block; margin-top: 4px; color: var(--fg); font-weight: 600; }
+      strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--fg);
+        font-weight: 600;
+      }
     }
   `,
 })

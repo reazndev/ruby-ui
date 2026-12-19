@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RubyMeasure, RubySizes } from './sizes';
+
+import { type RubyMeasure, RubySizes } from './sizes';
 
 describe('RubySizes.schedule', () => {
   let frames: FrameRequestCallback[];
@@ -15,10 +16,12 @@ describe('RubySizes.schedule', () => {
   it('runs every read before any write, once per job, in one frame', () => {
     const sizes = new RubySizes();
     const log: string[] = [];
-    const job = (name: string): RubyMeasure => () => {
-      log.push(`read ${name}`);
-      return () => log.push(`write ${name}`);
-    };
+    const job =
+      (name: string): RubyMeasure =>
+      () => {
+        log.push(`read ${name}`);
+        return () => log.push(`write ${name}`);
+      };
     const a = job('a');
     sizes.schedule(a);
     sizes.schedule(job('b'));
