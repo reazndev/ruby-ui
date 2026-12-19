@@ -3,20 +3,25 @@ import { injectOverlay } from 'ng-primitives/portal';
 import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
+import type { ArrowState, GlideArrow } from './arrow';
 
 /** The parts of a float the glide moves: the painted surface, the box that clips its content, and the content. */
 export interface FloatGlideParts {
+  readonly arrow?: GlideArrow;
   readonly surface: () => HTMLElement;
   readonly clip: () => HTMLElement;
   readonly body: () => HTMLElement;
 }
 
-/** The float shown last: where it sat, a copy of its content and its trigger. */
-interface Shown {
-  readonly left: number;
-  readonly top: number;
-  readonly width: number;
-  readonly height: number;
+// The host can include space for an arrow or have a width of its own.
+function surfaceBox(surface: HTMLElement, x: number, y: number) {
+  const [width, height] = layoutSize(surface);
+  return { left: x + surface.offsetLeft, top: y + surface.offsetTop, width, height };
+}
+
+/** The float shown last, its content and its trigger. */
+interface Shown extends ReturnType<typeof surfaceBox> {
+  readonly arrow: ArrowState | null;
   readonly body: HTMLElement;
   /** Where the content sat in its clip, so its copy leaves from the same spot. */
   readonly bodyLeft: number;
@@ -73,12 +78,11 @@ export class RubyFloatGlide {
     const overlay = injectOverlay();
     const motion = inject(RubyMotion);
     // Remember where this float sits while it is placed; once detached it has no position.
-    let placed: { left: number; top: number; width: number; height: number } | null = null;
+    let placed: ReturnType<typeof surfaceBox> | null = null;
     afterRenderEffect(() => {
       const { x, y } = overlay.position();
       if (x === undefined || y === undefined) return;
-      const [width, height] = layoutSize(host);
-      placed = { left: x, top: y, width, height };
+      placed = surfaceBox(parts.surface(), x, y);
     });
     const trigger = () => overlay.triggerInjector.get(ElementRef, null)?.nativeElement ?? null;
     inject(DestroyRef).onDestroy(() => {
@@ -88,6 +92,7 @@ export class RubyFloatGlide {
       const ghost = overlay.instantTransition() && !motion.instant() ? leaveGhost(host) : null;
       this.last = {
         ...placed,
+        arrow: parts.arrow?.current ?? null,
         body: stillCopy(body),
         bodyLeft: body.offsetLeft,
         bodyTop: body.offsetTop,
@@ -112,28 +117,30 @@ export class RubyFloatGlide {
  * old box to the new one, and `data-gliding` lets the float clip its content to it meanwhile.
  */
 function glide(host: HTMLElement, parts: FloatGlideParts, from: Shown, to: { x: number; y: number }, trigger: Element | null, duration: number): void {
-  const dx = from.left - to.x;
-  const dy = from.top - to.y;
-  const [width, height] = layoutSize(host);
-  if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(from.width - width) < 1 && Math.abs(from.height - height) < 1) return;
-  const easing = RUBY_EASE.io;
   const surface = parts.surface();
-  host.style.width = `${width}px`;
-  host.style.height = `${height}px`;
+  const { left, top, width, height } = surfaceBox(surface, to.x, to.y);
+  const dx = from.left - left;
+  const dy = from.top - top;
+  if (!parts.arrow && Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(from.width - width) < 1 && Math.abs(from.height - height) < 1) return;
+  const easing = RUBY_EASE.io;
+  const [hostWidth, hostHeight] = layoutSize(host);
+  const original = { width: host.style.width, height: host.style.height };
+  host.style.width = `${hostWidth}px`;
+  host.style.height = `${hostHeight}px`;
   surface.setAttribute('data-gliding', '');
-  surface
-    .animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px`, height: `${from.height}px` },
-        { transform: 'none', width: `${width}px`, height: `${height}px` },
-      ],
-      { duration, easing },
-    )
-    .finished.finally(() => {
-      host.style.removeProperty('width');
-      host.style.removeProperty('height');
-      surface.removeAttribute('data-gliding');
-    });
+  const motion = surface.animate(
+    [
+      { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px`, height: `${from.height}px` },
+      { transform: 'none', width: `${width}px`, height: `${height}px` },
+    ],
+    { duration, easing },
+  );
+  parts.arrow?.start(from.arrow, motion, duration);
+  const restore = () => {
+    Object.assign(host.style, original);
+    surface.removeAttribute('data-gliding');
+  };
+  motion.finished.then(restore, restore);
 
   const a = from.trigger?.getBoundingClientRect();
   const b = trigger?.getBoundingClientRect();

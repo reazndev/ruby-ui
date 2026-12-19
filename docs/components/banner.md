@@ -92,8 +92,8 @@ import { RubyBanner } from '@reazndev/ruby-ui/feedback';
 - Every banner except `danger` has `role="status"`. `danger` has `role="alert"`, so it is announced at once. Render the banner when the notice applies.
 - Dismissing moves focus to the next tabbable element after the banner, or the previous one if there
   is none after it. Focus never drops to the page body.
-- Opening and dismissing animate the height with the content fading along. The content below moves
-  up with it. At Instant the change is immediate.
+- The banner fades as it opens or closes. It uses the full height of wrapped text, including
+  fractional pixels, so the content below moves with it. At Instant the change is immediate.
 
 ## Restyling
 

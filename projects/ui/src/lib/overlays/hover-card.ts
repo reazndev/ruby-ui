@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { NgpPreviewCard, NgpPreviewCardArrow, NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
 import { RubyLayer, RubyShape } from '../foundations/shape';
-import { arrowShape, redrawOnArrowMove } from './arrow';
+import { GlideArrow, redrawOnArrowMove } from './arrow';
 import { floatConfig, floatMotion } from './float';
 import { RubyFloatGlide } from './float-glide';
 
@@ -53,7 +53,7 @@ const glide = new RubyFloatGlide();
     <div
       #surfaceEl
       class="ruby-float-surface"
-      [rubyShape]="arrow() ? arrowShape : ''"
+      [rubyShape]="bump.shape"
       [rubyShapeTarget]="marker()?.nativeElement"
       rubyLayer="1">
       @if (arrow()) {
@@ -69,7 +69,7 @@ const glide = new RubyFloatGlide();
 export class RubyHoverCard {
   readonly arrow = input(true, { transform: booleanAttribute });
 
-  protected readonly arrowShape = arrowShape;
+  protected readonly bump = new GlideArrow(() => this.surface());
   protected readonly marker = viewChild<ElementRef<HTMLElement>>('marker');
   private readonly surface = viewChild.required(RubyShape);
   private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surfaceEl');
@@ -79,6 +79,7 @@ export class RubyHoverCard {
   constructor() {
     floatMotion({
       enter: glide.track({
+        arrow: this.bump,
         surface: () => this.surfaceEl().nativeElement,
         clip: () => this.clip().nativeElement,
         body: () => this.body().nativeElement,

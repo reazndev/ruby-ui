@@ -86,8 +86,8 @@ import { RubyChip } from '@reazndev/ruby-ui/display';
 - The remove control is a real button with the `removeLabel` name. Keyboard removal moves focus to the
   next chip's remove button, else the previous one. With no neighbour, focus is not moved.
 - A non-removable chip is plain text: no role, no focus.
-- Motion: removal folds the chip to zero width with a fade, a slight shrink and a blur, so the chips
-  after it slide along. At Instant it removes at once. Durations follow the global speed.
+- Removal folds the chip from its full width to zero, even inside a scaled container. The chip
+  fades, shrinks and blurs as the next chips slide into place. At Instant it disappears at once.
 
 ## Restyling
 

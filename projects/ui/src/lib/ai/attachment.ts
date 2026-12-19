@@ -1,6 +1,7 @@
 import { AnimationCallbackEvent, ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, output, viewChild } from '@angular/core';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyChip, foldChip } from '../display/chip';
+import { RubyChip, foldChip, unfoldChip } from '../display/chip';
 import { RubyIcon, RubyIconData, rubyCode, rubyFileText, rubyImage } from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
@@ -50,23 +51,15 @@ export class RubyAttachment {
   constructor() {
     afterNextRender(() => {
       if (this.motion.instant()) return;
-      const el: HTMLElement = this.chip().nativeElement;
-      const width = el.getBoundingClientRect().width;
-      const gap = parseFloat(getComputedStyle(el.parentElement ?? el).columnGap) || 0;
-      el.animate(
-        [
-          { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)', overflow: 'clip' },
-          { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)', overflow: 'clip' },
-        ],
-        { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
-      );
+      const animation = unfoldChip(this.chip().nativeElement, this.motion.ms(RUBY_DURATION.enter));
+      animation.effect?.updateTiming({ easing: RUBY_EASE.out });
     });
   }
 
   /** A chip removed with its own button has folded away already. */
   protected leave(event: AnimationCallbackEvent): void {
     const chip: HTMLElement = this.chip().nativeElement;
-    if (this.motion.instant() || chip.getBoundingClientRect().width < 1) return event.animationComplete();
+    if (this.motion.instant() || layoutSize(chip)[0] < 1) return event.animationComplete();
     foldChip(chip, this.motion.ms(RUBY_DURATION.hover)).finished.then(event.animationComplete, event.animationComplete);
   }
 }

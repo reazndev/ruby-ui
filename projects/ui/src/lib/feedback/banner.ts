@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { RubyIconButton } from '../actions';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { rubyX } from '../icons';
 import { RubyNotice, RubyNoticeBody } from './notice';
@@ -134,7 +135,7 @@ export class RubyBanner extends RubyNotice {
     this.anim?.cancel();
     this.host.hidden = false;
     const base = getComputedStyle(this.host);
-    const full = frame(base, `${this.host.offsetHeight}px`, '1');
+    const full = frame(base, `${layoutSize(this.host, base)[1]}px`, '1');
     const gap = collapseGap(this.host);
     const gone = { height: '0px', marginTop: `${gap.top}px`, marginBottom: `${gap.bottom}px`, opacity: '0' };
     const duration = this.motion.ms(RUBY_DURATION.move);

@@ -8,6 +8,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { layoutSize } from '../foundations/shape/box';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
@@ -55,7 +56,7 @@ export function unfoldChip(chip: HTMLElement, duration: number): Animation {
  * folding and one unfolding in the same row change width together and the row stays steady.
  */
 function foldFrames(chip: HTMLElement): Keyframe[] {
-  const width = chip.getBoundingClientRect().width;
+  const [width] = layoutSize(chip);
   const gap = parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap) || 0;
   return [
     { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },

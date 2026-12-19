@@ -121,7 +121,8 @@ export class RubyPickFloat {
   }
 
   private height(): number {
-    return this.surface()?.offsetHeight ?? 0;
+    const surface = this.surface();
+    return surface ? layoutSize(surface)[1] : 0;
   }
 
   /** Stops any slide and measures the well at full height. Returns the height. */
@@ -189,7 +190,7 @@ export class RubyPickFloat {
     if (!viewport) return;
     const down = !this.host.matches('[data-placement^="top"]');
     const follow = () => {
-      const hidden = down ? Math.max(0, this.rest.height - surface.offsetHeight) : 0;
+      const hidden = down ? Math.max(0, this.rest.height - layoutSize(surface)[1]) : 0;
       viewport.scrollTop = this.rest.scroll + hidden;
       this.frame = requestAnimationFrame(follow);
     };

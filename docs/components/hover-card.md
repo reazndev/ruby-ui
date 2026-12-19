@@ -90,7 +90,9 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 - When the card moves between triggers, its size follows the new content down to fractional pixels.
 - Opens on pointer rest and on keyboard focus.
 - A link keeps its own name. An avatar with no text needs `aria-label`, as the showcase does.
-- Motion: it grows from the trigger. The arrow is redrawn as the card is placed.
+- The card grows from its trigger. When the card changes sides, the arrow retracts into the
+  old edge before it grows from the new one. On the same edge it slides to the next trigger.
+  A plain preview skips its half of the arrow animation.
 
 ## Restyling
 
@@ -105,6 +107,10 @@ around the trigger does not reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
 
+- Set `--ruby-hover-card-width` on `ruby-hover-card` to size the card. A plain `width` on the host
+  changes where the card sits but leaves the visible surface at its own width.
+- For two links on separate lines, open the first preview above and the second below. Check that
+  both links stay reachable when the viewport forces a card to flip.
 - The delays are 500ms to open and 200ms to close. The trigger has no input for them.
 - Moving from one trigger to the next within 300ms of leaving the first one opens the next card at
   once. The card glides over and its content swaps, as in a list of people.

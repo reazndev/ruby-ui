@@ -92,7 +92,7 @@ There is one look. Behaviour is set by inputs:
 - No match shows "No results" as a status message.
 - The field's focus ring hides while the list is open; the highlighted suggestion shows where
   focus is.
-- The suggestion list stays flush with the field as it opens below or above it. The highlight
+- The suggestion list stays flush with the field as it opens above or below it, even at fractional heights. The highlight
   slides between suggestions. Matching letters appear in bold. Durations follow the global speed.
 
 ## Restyling
