@@ -271,6 +271,10 @@ ${menu}`,
     <button rubyButton rubyDialogClose>Cancel</button>
   </ruby-dialog>
 </ng-template>`,
+  'ovl-drawer': `<button rubyButton [rubyDialogTrigger]="details">Details</button>
+<ng-template #details>
+  <ruby-drawer><h2 rubyDialogTitle>Project details</h2></ruby-drawer>
+</ng-template>`,
   'ovl-hover-card': `<a href="/team" [rubyHoverCardTrigger]="profile">Toni Ruby</a>
 <ng-template #profile>
   <ruby-hover-card>Product designer</ruby-hover-card>

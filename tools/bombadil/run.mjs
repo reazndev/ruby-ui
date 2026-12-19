@@ -33,7 +33,7 @@ const routes = [
   'menu',
   'combobox',
   'command-menu',
-  'date-picker',
+  'drawer',
   'context-menu',
   'tabs',
   'form-field',
@@ -51,15 +51,7 @@ const routes = [
   '',
 ];
 const specs = {
-  overlays: [
-    'dialog',
-    'date-picker',
-    'date-range-picker',
-    'popover',
-    'menu',
-    'context-menu',
-    'command-menu',
-  ],
+  overlays: ['dialog', 'drawer', 'popover', 'menu', 'context-menu', 'command-menu'],
   pickers: ['select', 'combobox', 'multi-select'],
   navigation: ['tabs', 'accordion', 'sidebar'],
 };

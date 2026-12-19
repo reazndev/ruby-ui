@@ -443,6 +443,12 @@ export const PAGES: ShowcasePage[] = [
     load: () => import('./ovl-dialog/ovl-dialog-page').then((m) => m.OvlDialogPage),
   },
   {
+    path: 'drawer',
+    title: 'Drawer',
+    group: 'Overlays',
+    load: () => import('./ovl-drawer/ovl-drawer-page').then((m) => m.OvlDrawerPage),
+  },
+  {
     path: 'hover-card',
     title: 'Hover card',
     group: 'Overlays',

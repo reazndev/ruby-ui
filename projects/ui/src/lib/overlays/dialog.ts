@@ -48,7 +48,7 @@ export interface RubyDialogOptions<T> extends Pick<
   data?: T;
 }
 
-/** Opens a dialog template and returns its close handle and result stream. */
+/** Opens a dialog or drawer template and returns its close handle and result stream. */
 @Injectable({ providedIn: 'root' })
 export class RubyDialogs {
   private readonly manager = inject(NgpDialogManager);
@@ -70,7 +70,7 @@ export class RubyDialogs {
 }
 
 /**
- * Opens a dialog template from this element. Focus trap, Escape, focus return and
+ * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
  * outside clicks come from ng-primitives; page scroll is locked with the CDK block strategy, which
  * keeps the scrollbar so nothing shifts.
  *
@@ -323,7 +323,7 @@ export class RubyDialogDescription {}
 @Directive({ selector: '[rubyDialogActions]', host: { class: 'ruby-dialog-actions' } })
 export class RubyDialogActions {}
 
-/** Closes the enclosing dialog on click, with an optional result. */
+/** Closes the enclosing dialog or drawer on click, with an optional result. */
 @Directive({ selector: '[rubyDialogClose]', host: { '(click)': 'close()' } })
 export class RubyDialogClose {
   readonly result = input<unknown>(undefined, { alias: 'rubyDialogClose' });

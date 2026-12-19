@@ -3647,7 +3647,7 @@ div
 ```
 
 A month grid on the ng-primitives date picker: one date, a week strip, or a start and end with a
-range band. Use it directly on a page, or inside a popover or dialog with `bare`.
+range band. Use it directly on a page, or inside a popover or sheet with `bare`.
 
 ## Use it when / not when
 
@@ -3689,8 +3689,8 @@ to = signal<Date | undefined>(undefined);
 |---|---|
 | `view="month"` (default) | The whole month |
 | `view="week"` | One week at a time, with previous and next week buttons; for tight space |
-| `bare` | No card; for a calendar inside a popover or dialog |
-| `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and dialogs |
+| `bare` | No card; for a calendar inside a popover or sheet |
+| `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and sheets |
 | `firstDayOfWeek` | Number, 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it |
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
@@ -3736,7 +3736,7 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-calendar-day-size` | Day size. Narrow dialogs shrink the days to fit seven columns. | 34px (40px in a picker dialog), times `--density` |
+| `--ruby-calendar-day-size` | Width and height of a day, also in the date picker's sheet | 34px (40px in the sheet), times `--density` |
 | `--ruby-calendar-font-size` | Size of the day numbers | 13px |
 | `--ruby-calendar-padding` | Padding of the card | 12px (10px at the bottom) |
 | `--ruby-calendar-radius` | Corner radius of the card; the G2 shape follows it | `--r-card` (20px) |
@@ -6944,8 +6944,8 @@ group: Pickers
 classes: [RubyDatePicker]
 selectors: [ruby-date-picker]
 showcase: /date-picker
-summary: Pick a single date from a calendar, type it in segments or use a preset
-layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover or dialog
+summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
+layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
 related: [calendar, date-range-picker, time-field, select]
 ---
 
@@ -6962,10 +6962,10 @@ div
   p
 ```
 
-Use the calendar to pick one date. The picker works in reactive and template forms.
+A trigger that opens a calendar in a popover, or in a bottom sheet on narrow screens, to pick one
+date. It works in reactive and template forms.
 
-At 560px wide or less, the calendar opens in a centered dialog. Wider screens use a popover.
-On short screens you can scroll inside either one.
+On short screens the calendar scrolls inside the popover.
 
 ## Use it when / not when
 
@@ -7045,15 +7045,15 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ## Accessibility and motion
 
-- The field trigger has a minimum touch target height of 40px.
-- Use the arrow keys and PageUp/PageDown to move through the calendar. Press Enter to pick a day.
+- The field trigger has a minimum touch target height of 40px, including when it opens a sheet.
+- The popover is the calendar: arrows, PageUp/PageDown and Enter pick a day, as on the calendar.
 - In the segmented layout, `aria-label` names the group and identifies its calendar button.
   Moving between segments or into the calendar keeps the field untouched. Reset clears partial dates.
-- The calendar opens focused on the picked day. Picking a day or a preset closes the calendar and
+- The calendar opens focused on the picked day. Picking a day or a preset closes the popover and
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
-- The dialog uses the field's `aria-label` as its accessible name.
+- Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
 - In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 
@@ -7083,6 +7083,7 @@ the days take the [calendar](calendar.md#restyling) variables. See [Restyling](.
   An invalid date leaves the field empty.
 - The default first day comes from `provideRuby({ dates })` or `provideDatePickerConfig`, which the
   calendars respect too. `provideDatePickerConfig` wins.
+- Under 560px the bottom sheet replaces the popover, so the picker behaves differently on phones; test there.
 
 ## Complete example
 
@@ -7133,7 +7134,7 @@ classes: [RubyDateRangePicker]
 selectors: [ruby-date-range-picker]
 showcase: /date-range-picker
 summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
-layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover or dialog
+layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover
 related: [date-picker, calendar, select]
 ---
 
@@ -7153,8 +7154,7 @@ div
 A trigger that opens a range calendar: pick the start, then the end. A neutral band joins the two
 ends and previews the range under the pointer. Closes once both ends are set.
 
-At 560px wide or less, the calendar opens in a centered dialog with any quick ranges above it.
-Wider screens use a popover. On short screens you can scroll inside either one.
+In landscape the popover keeps the month controls and quick ranges in reach.
 
 ## Use it when / not when
 
@@ -7227,7 +7227,7 @@ shortcuts. Presets respect the calendar limits. Both endpoints must be available
 - The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
 - The presets form a group named "Quick ranges".
 - The band previews the range while the end is open. The ends are ruby discs.
-- The dialog uses the field's `aria-label` as its accessible name.
+- Under 560px the trigger opens a bottom sheet, labelled with `aria-label`.
 - In the `field` look, both dates scale with the trigger on hover and press. The popover opens
   from the trigger.
 
@@ -7476,7 +7476,7 @@ selectors: [[rubyDialogTrigger], ruby-dialog, [rubyDialogTitle], [rubyDialogDesc
 showcase: /dialog
 summary: A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
 layer: +1
-related: [popover, inline-alert, toast-card, morphing-dialog, button]
+related: [drawer, popover, inline-alert, toast-card, morphing-dialog, button]
 ---
 
 # Dialog and alert dialog
@@ -7508,6 +7508,7 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 - A destructive action that must be confirmed: alert dialog with `tone="danger"`.
 - Small content tied to one button: [popover](popover.md).
 - A list of commands: [menu](menu.md).
+- A phone sheet, or a panel that snaps to heights: [drawer](drawer.md).
 - A message that stays on the page: [inline-alert](inline-alert.md). A result that needs no answer:
   [toast-card](toast-card.md).
 
@@ -7588,7 +7589,7 @@ Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone chan
 
 ### Open from code
 
-Use `RubyDialogs` to open a dialog. Inside the template,
+Use `RubyDialogs` with either a dialog or a drawer. Inside the template,
 `let-ref` gives you `ref.data` and `ref.close(result)`. The optional `origin` is the
 element the panel opens from and returns focus to.
 
@@ -7620,8 +7621,8 @@ The dialog primitive imports Angular Router, so a standalone consumer may also b
 - The dialog keeps its text on the same layer as it finishes opening.
 - Dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
-- ng-primitives traps focus, handles Escape and restores focus. A tap on the backdrop closes
-  the dialog by default. The CDK locks page scrolling and keeps the scrollbar in place.
+- Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
+  locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
 - Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
   fades in once there is room. Closed while it is still growing, it shrinks back from where it got
@@ -8424,6 +8425,263 @@ export class Example {
     aria-label="Tokens by model"
   />
 </ruby-card>
+```
+
+---
+name: Drawer
+group: Overlays
+classes: [RubyDrawer]
+selectors: [ruby-drawer]
+showcase: /drawer
+summary: A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
+layer: +1 (handle is −1)
+related: [dialog-and-alert-dialog, popover, morphing-dialog, sidebar]
+---
+
+# Drawer
+
+## Example structure
+
+```text
+button rubyButton rubyDialogTrigger
+button rubyButton rubyDialogTrigger
+ruby-drawer
+  ng-container
+  div
+    button rubyButton rubyDialogClose
+ruby-drawer
+  p
+  p
+  div
+    ruby-icon
+    span
+  div
+    button rubyButton rubyDialogClose
+p
+p
+div
+  ruby-icon
+  span
+```
+
+A +1 sheet that slides in from any edge, follows the finger with a rubber band and
+snaps to fractions of its size, or closes when dragged past the lowest point.
+
+## Use it when / not when
+
+- A phone replacement for a dialog or popover: a bottom sheet with a grab handle.
+- Details at two or three heights (a peek and a full view): snap points.
+- A side panel for filters or settings: `side="right"`.
+- A quick confirmation on desktop: [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
+- Small content tied to one button: [popover](popover.md).
+- Persistent navigation: [sidebar](sidebar.md).
+
+## Quick start
+
+```ts
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyMapPin } from '@reazndev/ruby-ui/icons';
+import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
+// imports: [RubyDrawerImports, RubyButtonImports]
+// in the class: protected readonly mapPin = rubyMapPin;
+```
+
+```html
+<button rubyButton [icon]="mapPin" [rubyDialogTrigger]="details">Details</button>
+
+<ng-template #details>
+  <ruby-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
+    <p>Opening hours, rooms and the price for each one.</p>
+    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
+  </ruby-drawer>
+</ng-template>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ruby-drawer` | `side: 'bottom' \| 'top' \| 'right' \| 'left' \| 'start' \| 'end' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`[(snap)]: number = 0`<br>`dismissible: boolean = true`<br>`handleOnly: boolean = false`<br>`label: string = –` |
+<!-- api:end -->
+
+## Options
+
+| Input | Values | Use it for |
+| --- | --- | --- |
+| `side` | `bottom` (default), `top`, `left`, `right`, `start`, `end` | `start` and `end` follow the reading direction |
+| `[(snap)]` | zero-based index | Read or choose a position in the sorted list |
+| `handleOnly` | boolean | Limit dragging to the handle |
+| `dismissible` | boolean | Set to `false` to block drag, Escape and backdrop dismissal. Include a `rubyDialogClose` button |
+| `snapPoints` | `[1]` (default), `[0.45, 1]`, `[0.3, 0.6, 1]` | Visible fractions of the panel, smallest first. `1` is fully open |
+| `label` | string | The accessible name. Set this even if the drawer has a visible heading |
+
+- `[1]` is a plain sheet: drag down to close.
+- Each snap point is a fraction of the panel's height on top and bottom sheets or width on side sheets.
+
+## Patterns
+
+```ts
+import { rubyFunnel } from '@reazndev/ruby-ui/icons';
+
+// In the component
+protected readonly filter = rubyFunnel;
+```
+
+```html
+<!-- Side panel for filters -->
+<button rubyButton [icon]="filter" [rubyDialogTrigger]="filters">Filters</button>
+
+<ng-template #filters>
+  <ruby-drawer side="right" label="Filters">
+    <p class="title">Filters</p>
+    <!-- controls go here -->
+  </ruby-drawer>
+</ng-template>
+```
+
+```html
+<!-- A control inside the sheet that must not start a drag -->
+<ruby-drawer label="Price">
+  <div data-no-drag>
+    <!-- a slider or a map goes here -->
+  </div>
+</ruby-drawer>
+```
+
+## Design advice
+
+- Use two snap points at most. The first shows the key information; the second shows the rest.
+- Put the primary action in the visible part at the bottom, not at the end of long content.
+- Use `side="right"` for settings and filters, not as a phone menu. Bottom is the phone form.
+- Let content scroll inside the sheet. A drag from the top of a scrolled list scrolls it, not the sheet.
+
+## Accessibility and motion
+
+- The content scrolls inside the drawer. The last action has enough space for its focus ring.
+- The drawer is a dialog: focus trap, Escape and focus return come from ng-primitives.
+- The drag is pointer and touch only. Keyboard users close it with Escape. Don't make a snap point
+  the only way to reach something.
+- Motion: the panel follows the finger and pulls back like a rubber band past fully open. On
+  release it snaps to the nearest point, or moves one point on a quick flick, and closes past the
+  lowest point. The backdrop fades as the panel is dragged down.
+- The handle shows where the sheet can go. Fully open, it has a small bump on its lower side,
+  because the sheet can only go down. At a lower snap point it can go both ways, so the handle is
+  a plain pill. The bump grows and shrinks with ease-out when the snap point changes.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-drawer-width` | Width of the sheet | 640px (bottom), 400px (right) |
+| `--ruby-drawer-padding` | Padding at the sides, and at the bottom of a bottom sheet | 20px |
+| `--ruby-drawer-gap` | Space between the content's children | 8px |
+| `--ruby-drawer-radius` | Corner radius; a bottom sheet rounds only its top corners | `--r-card` (20px) |
+
+Set them on the `ruby-drawer` element or on `:root`. It opens in an overlay, so a container around
+the trigger does not reach it. See [Restyling](../restyling.md).
+
+## Gotchas
+
+- Drags do not start in `input`, `textarea`, `select`, `contenteditable` or `data-no-drag`
+  elements. Put a slider or map behind `data-no-drag` if it must take its own gestures.
+- A drag does not start while the content is scrolled down. Scroll first.
+- One finger drags. A second finger on the sheet is ignored until the first lets go.
+- The drawer sorts the fractions, removes duplicates, ignores nonpositive and nonfinite values, and caps each fraction at 1. An empty list falls back to `[1]`.
+- To open a sheet from code, pass its template to [`RubyDialogs.open()`](dialog-and-alert-dialog.md).
+- Set `label` to the visible heading text. Use a plain heading inside a drawer.
+  `rubyDialogTitle` requires a `ruby-dialog` parent.
+
+## Complete example
+
+```ts
+import { Component } from '@angular/core';
+import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyIcon, rubyCalendar, rubyClock, rubyFilter, rubyMapPin } from '@reazndev/ruby-ui/icons';
+import { NgTemplateOutlet } from '@angular/common';
+
+@Component({
+  selector: 'app-example',
+  imports: [RubyDrawerImports, RubyButtonImports, RubyIcon, NgTemplateOutlet],
+  templateUrl: './example.html',
+})
+export class Example {
+  protected readonly mapPin = rubyMapPin;
+  protected readonly filter = rubyFilter;
+  protected readonly rows = [
+    { icon: rubyMapPin, label: 'Langstrasse 12, Zürich' },
+    { icon: rubyClock, label: 'Open until 22:00' },
+    { icon: rubyCalendar, label: 'Next free slot Thursday' },
+  ];
+}
+```
+
+```html
+<button
+    rubyButton
+    [icon]="mapPin"
+    [rubyDialogTrigger]="snapping"
+    >Details</button
+  >
+
+  <button
+    rubyButton
+    [icon]="filter"
+    [rubyDialogTrigger]="sideSheet"
+    >Filters</button
+  >
+
+<ng-template #snapping>
+  <ruby-drawer
+    [snapPoints]="[0.45, 1]"
+    label="Studio Pesto"
+  >
+    <ng-container *ngTemplateOutlet="studio" />
+    <!-- Here, not in the shared template: rubyDialogClose finds its drawer where it is written. -->
+    <div class="row end"
+      ><button
+        rubyButton
+        variant="primary"
+        rubyDialogClose
+        >Book</button
+      ></div
+    >
+  </ruby-drawer>
+</ng-template>
+
+<ng-template #sideSheet>
+  <ruby-drawer
+    side="right"
+    label="Filters"
+  >
+    <p class="title">Filters</p>
+    <p class="muted">Swipe right or press Escape to close.</p>
+    @for (r of rows; track r.label) {
+      <div class="item"
+        ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
+      >
+    }
+    <div class="row end"
+      ><button
+        rubyButton
+        variant="primary"
+        rubyDialogClose
+        >Apply</button
+      ></div
+    >
+  </ruby-drawer>
+</ng-template>
+
+<ng-template #studio>
+  <p class="title">Studio Pesto</p>
+  <p class="muted">Drag up for the full sheet, down to close.</p>
+  @for (r of rows; track r.label) {
+    <div class="item"
+      ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
+    >
+  }
+</ng-template>
 ```
 
 ---

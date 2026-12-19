@@ -6,7 +6,7 @@ selectors: [[rubyDialogTrigger], ruby-dialog, [rubyDialogTitle], [rubyDialogDesc
 showcase: /dialog
 summary: A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
 layer: +1
-related: [popover, inline-alert, toast-card, morphing-dialog, button]
+related: [drawer, popover, inline-alert, toast-card, morphing-dialog, button]
 ---
 
 # Dialog and alert dialog
@@ -38,6 +38,7 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 - A destructive action that must be confirmed: alert dialog with `tone="danger"`.
 - Small content tied to one button: [popover](popover.md).
 - A list of commands: [menu](menu.md).
+- A phone sheet, or a panel that snaps to heights: [drawer](drawer.md).
 - A message that stays on the page: [inline-alert](inline-alert.md). A result that needs no answer:
   [toast-card](toast-card.md).
 
@@ -118,7 +119,7 @@ Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone chan
 
 ### Open from code
 
-Use `RubyDialogs` to open a dialog. Inside the template,
+Use `RubyDialogs` with either a dialog or a drawer. Inside the template,
 `let-ref` gives you `ref.data` and `ref.close(result)`. The optional `origin` is the
 element the panel opens from and returns focus to.
 
@@ -150,8 +151,8 @@ The dialog primitive imports Angular Router, so a standalone consumer may also b
 - The dialog keeps its text on the same layer as it finishes opening.
 - Dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
-- ng-primitives traps focus, handles Escape and restores focus. A tap on the backdrop closes
-  the dialog by default. The CDK locks page scrolling and keeps the scrollbar in place.
+- Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
+  locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
 - Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
   fades in once there is room. Closed while it is still growing, it shrinks back from where it got

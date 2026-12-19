@@ -5,7 +5,7 @@ classes: [RubyDateRangePicker]
 selectors: [ruby-date-range-picker]
 showcase: /date-range-picker
 summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
-layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover or dialog
+layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover
 related: [date-picker, calendar, select]
 ---
 
@@ -14,8 +14,7 @@ related: [date-picker, calendar, select]
 A trigger that opens a range calendar: pick the start, then the end. A neutral band joins the two
 ends and previews the range under the pointer. Closes once both ends are set.
 
-At 560px wide or less, the calendar opens in a centered dialog with any quick ranges above it.
-Wider screens use a popover. On short screens you can scroll inside either one.
+In landscape the popover keeps the month controls and quick ranges in reach.
 
 ## Use it when / not when
 
@@ -88,7 +87,7 @@ shortcuts. Presets respect the calendar limits. Both endpoints must be available
 - The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
 - The presets form a group named "Quick ranges".
 - The band previews the range while the end is open. The ends are ruby discs.
-- The dialog uses the field's `aria-label` as its accessible name.
+- Under 560px the trigger opens a bottom sheet, labelled with `aria-label`.
 - In the `field` look, both dates scale with the trigger on hover and press. The popover opens
   from the trigger.
 

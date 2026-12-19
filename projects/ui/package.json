@@ -166,6 +166,7 @@
     "./dither": "./src/components/dither.ts",
     "./dock": "./src/components/dock.ts",
     "./donut-chart": "./src/components/donut-chart.ts",
+    "./drawer": "./src/components/drawer.ts",
     "./dropzone": "./src/components/dropzone.ts",
     "./empty-state": "./src/components/empty-state.ts",
     "./empty-state-block": "./src/components/empty-state-block.ts",

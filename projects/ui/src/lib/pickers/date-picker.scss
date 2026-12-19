@@ -2,7 +2,7 @@
 @use '../../../styles/text';
 @use '../../../styles/interactions';
 @use '../../../styles/tokens';
-// Date and date range pickers: the triggers and the panel inside the popover or dialog.
+// Date and date range pickers: the triggers and the panel inside the popover or sheet.
 //
 // Public knobs (docs/restyling.md): --ruby-date-picker-height, -padding, -gap, -radius, -font-size
 // (read in trigger.field) and -width, shared by the date range picker. The days take the calendar's.
@@ -72,7 +72,7 @@
   }
 }
 
-// The panel: optional presets beside the calendar (above it in the dialog). The popover's own
+// The panel: optional presets beside the calendar (above it in the sheet). The popover's own
 // width cap is narrower than presets plus a month, so this one sizes to its content.
 .ruby-popover.ruby-date-pop .ruby-float-surface {
   --date-pad: 10px;
@@ -111,33 +111,24 @@
   }
 }
 
-// Leave room for seven days, the calendar gutters and the dialog padding.
-.ruby-date-dialog {
-  --date-day: var(--ruby-calendar-day-size, #{tokens.dense(40px)});
-  --ruby-dialog-and-alert-dialog-padding: var(--space-4);
-  --date-gutters: 16px;
-  --ruby-dialog-and-alert-dialog-width: calc(
-    7 * var(--date-day) + var(--date-gutters) + 2 * var(--ruby-dialog-and-alert-dialog-padding)
-  );
-}
-
-.ruby-date-dialog .ruby-date-panel {
-  container-type: inline-size;
-  flex: none;
+.ruby-date-sheet .ruby-date-panel {
+  --sheet-day: var(--ruby-calendar-day-size, #{tokens.dense(40px)});
   flex-direction: column;
   align-items: center;
+  padding-bottom: 8px;
 
   .ruby-date-presets {
     display: grid;
     grid-template-columns: 1fr 1fr;
     box-sizing: border-box;
-    width: 100%;
-    padding: 0 0 var(--space-3);
+    width: calc(var(--sheet-day) * 7 + 12px);
+    max-width: 100%;
+    padding: 0 0 8px;
     border-right: 0;
     border-bottom: 1px solid var(--row-line);
   }
   .ruby-cal {
-    --day: min(var(--date-day), (100cqi - var(--date-gutters)) / 7);
+    --day: var(--sheet-day);
   }
 }
 

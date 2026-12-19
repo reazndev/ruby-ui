@@ -6,19 +6,23 @@ import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
   rubyCalendar,
   rubyChevronRight,
+  rubyClock,
   rubyCopy,
   rubyExternalLink,
   RubyIcon,
   rubyLayers,
+  rubyMapPin,
   rubyPencil,
   rubySettings,
   rubyShare,
+  rubyStar,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import {
   RubyContextMenu,
   RubyContextMenuTrigger,
   RubyDialogImports,
+  RubyDrawer,
   RubyHoverCard,
   RubyHoverCardTrigger,
   RubyMenu,
@@ -314,4 +318,43 @@ export class HoverCardPreview {
 })
 export class DialogPreview {
   protected readonly pencil = rubyPencil;
+}
+
+@Component({
+  selector: 'sc-drawer-preview',
+  imports: [RubyDialogImports, RubyDrawer, RubyButton, RubyIcon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <button
+      rubyButton
+      [icon]="pin"
+      [rubyDialogTrigger]="drawer"
+      >Studio Pesto</button
+    >
+    <ng-template #drawer>
+      <ruby-drawer
+        [snapPoints]="[0.45, 1]"
+        label="Studio Pesto"
+      >
+        <h2>Studio Pesto</h2>
+        @for (r of rows; track r.label) {
+          <p><ruby-icon [icon]="r.icon" />{{ r.label }}</p>
+        }
+        <button
+          rubyButton
+          rubyDialogClose
+          >Close</button
+        >
+      </ruby-drawer>
+    </ng-template>
+  `,
+  styles: 'p { display: flex; align-items: center; gap: 8px; }',
+})
+export class DrawerPreview {
+  protected readonly pin = rubyMapPin;
+  protected readonly rows = [
+    { label: 'Open until 22:00', icon: rubyClock },
+    { label: '4 Rue des Arts', icon: rubyMapPin },
+    { label: 'Rated 4.8', icon: rubyStar },
+  ];
 }

@@ -49,7 +49,7 @@
 | Key-value inline | One component (`ruby-meta`) and one page (`/disp-meta`). |
 | Loading | The auto skeleton (`[rubySkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
 | Instant navigation | `provideRubyInstantNav()` is the prefetch layer: a preloading strategy that hands Angular's own route loaders to a document-wide link watcher (viewport in idle time, hover/focus/press). Optional, on by default once provided; the showcase uses it. Data prefetch is opt-in per route (`rubyPrefetch` + `RubyNavCache`), and pages render at once with `[rubySkeleton]` instead of blocking on resolvers. |
-| Scroll fade | One directive, `[rubyScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs). |
+| Scroll fade | One directive, `[rubyScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs, drawers). |
 | Overlay settings | `provideRubyOverlays({ scrollBehavior })` sets what open floats do on page scroll for its part of the app. Menus and other triggers read it instead of replacing it with their own config; unset, menus block and context menus close. Floats keep 8px from the screen edge. |
 | Week start | Calendars and date pickers start on Monday. An app-level `provideDatePickerConfig({ firstDayOfWeek })` wins, and each calendar also takes a `firstDayOfWeek` input. |
 | Touch targets | On coarse pointers every control's hit area is at least 40px through the shared `touch-target` mixin or the `ruby-touch` class, without changing its look. |

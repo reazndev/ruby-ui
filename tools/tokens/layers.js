@@ -42,7 +42,7 @@ const light = {
   '--f1-shade': 'transparent',
   '--f1-inset': 'transparent',
   '--f1-drop': `drop-shadow(0 1px 2px ${ink(0.06)}) drop-shadow(0 3px 6px ${ink(0.05)})`,
-  // Dialogs share the float fill; a deeper shadow keeps menus opened from them apart.
+  // Modal floats (dialogs, drawers) share the float fill; a deeper shadow keeps menus opened from them apart.
   '--f1-drop-lift': `drop-shadow(0 1px 3px ${ink(0.06)}) drop-shadow(0 10px 20px ${ink(0.08)})`,
   '--l-0-bg': '#eceae6',
   '--l-0': [off, off, `inset 0 0 0 1px ${ink(0.06, 'ring')}`, off, off, off],

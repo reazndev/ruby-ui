@@ -23,7 +23,7 @@ div
 ```
 
 A month grid on the ng-primitives date picker: one date, a week strip, or a start and end with a
-range band. Use it directly on a page, or inside a popover or dialog with `bare`.
+range band. Use it directly on a page, or inside a popover or sheet with `bare`.
 
 ## Use it when / not when
 
@@ -65,8 +65,8 @@ to = signal<Date | undefined>(undefined);
 |---|---|
 | `view="month"` (default) | The whole month |
 | `view="week"` | One week at a time, with previous and next week buttons; for tight space |
-| `bare` | No card; for a calendar inside a popover or dialog |
-| `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and dialogs |
+| `bare` | No card; for a calendar inside a popover or sheet |
+| `autofocus` | Focuses the picked (or focused) day when it opens; use in popovers and sheets |
 | `firstDayOfWeek` | Number, 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it |
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
@@ -112,7 +112,7 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-calendar-day-size` | Day size. Narrow dialogs shrink the days to fit seven columns. | 34px (40px in a picker dialog), times `--density` |
+| `--ruby-calendar-day-size` | Width and height of a day, also in the date picker's sheet | 34px (40px in the sheet), times `--density` |
 | `--ruby-calendar-font-size` | Size of the day numbers | 13px |
 | `--ruby-calendar-padding` | Padding of the card | 12px (10px at the bottom) |
 | `--ruby-calendar-radius` | Corner radius of the card; the G2 shape follows it | `--r-card` (20px) |

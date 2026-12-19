@@ -1,4 +1,4 @@
-// The CDK block scroll strategy (`rubyDialogTrigger` opens dialogs with it) adds this
+// The CDK block scroll strategy (`rubyDialogTrigger` opens dialogs and drawers with it) adds this
 // class to <html>. Keep the scrollbar so locking the page doesn't shift it. Every modal stylesheet
 // emits it, since only the opened component's styles are loaded.
 @mixin rules {

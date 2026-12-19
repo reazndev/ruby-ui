@@ -105,6 +105,7 @@ Each request has an id.
 | Context menu | A Canvas | Gets `R-menu-fuse` too if it shares the menu surface. |
 | Dialog | B Morph from trigger | |
 | Alert dialog | A Plain danger | |
+| Drawer | A Snap points **default**, B | |
 | Hover card | A Profile, arrow **default**, C | |
 
 ### Navigation

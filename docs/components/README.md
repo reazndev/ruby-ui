@@ -181,7 +181,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Combobox](combobox.md) | `ruby-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
 | [Multi-select](multi-select.md) | `ruby-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
 | [Calendar](calendar.md) | `ruby-calendar`, `ruby-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
-| [Date picker](date-picker.md) | `ruby-date-picker` | Pick a single date from a calendar, type it in segments or use a preset |
+| [Date picker](date-picker.md) | `ruby-date-picker` | A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form |
 | [Date range picker](date-range-picker.md) | `ruby-date-range-picker` | A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time |
 | [Time field](time-field.md) | `ruby-time-field` | Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value |
 | [Color picker](color-picker.md) | `ruby-color-picker` | A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option |
@@ -196,6 +196,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Menu](menu.md) | `ruby-menubar`, `[rubyMenuGroup]`, `[rubyMenuLabel]`, `[rubyMenuTrigger]`, `[rubySubmenuTrigger]`, `ruby-menu`, `[rubyMenuItem]`, `[rubyMenuItemCheckbox]`, `[rubyMenuItemRadioGroup]`, `[rubyMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
 | [Context menu](context-menu.md) | `[rubyContextMenuTrigger]`, `ruby-context-menu` | A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere |
 | [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[rubyDialogTrigger]`, `ruby-dialog`, `[rubyDialogTitle]`, `[rubyDialogDescription]`, `[rubyDialogActions]`, `[rubyDialogClose]` | A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
+| [Drawer](drawer.md) | `ruby-drawer` | A sheet from any edge that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[rubyHoverCardTrigger]`, `ruby-hover-card` | A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
 | [Toast card](toast-card.md) | `ruby-toast-card`, `ruby-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 

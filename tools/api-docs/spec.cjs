@@ -154,6 +154,7 @@ module.exports = [
         ],
         [],
       ],
+      ['Drawer', ['RubyDrawer'], []],
       ['Hover card', ['RubyHoverCardTrigger', 'RubyHoverCard'], []],
       ['Toast card', ['RubyToastCard', 'RubyToast'], []],
     ],

@@ -59,7 +59,7 @@ const presets = (labels: RubyLabels): readonly Preset[] => [
 export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
 
 /**
- * A field that opens a calendar in a popover, or in a centered dialog on narrow screens. Picking a
+ * A field that opens a calendar in a popover, or in a bottom sheet on narrow screens. Picking a
  * day closes it and returns focus to the trigger.
  *
  *   <ruby-date-picker [(date)]="due" aria-label="Due date" />   presets: today, tomorrow, next week
@@ -118,7 +118,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
             [rubyInteractiveDisabled]="isDisabled()"
             [attr.aria-label]="calendarLabel()"
             [disabled]="isDisabled()"
-            [rubyDialogTrigger]="dialog"
+            [rubyDialogTrigger]="sheet"
             ><ng-container [ngTemplateOutlet]="face"
           /></button>
         } @else {
@@ -145,7 +145,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
-          [rubyDialogTrigger]="dialog"
+          [rubyDialogTrigger]="sheet"
           ><ng-container [ngTemplateOutlet]="face"
         /></button>
       } @else {
@@ -177,7 +177,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           [disabled]="isDisabled()"
-          [rubyDialogTrigger]="dialog"
+          [rubyDialogTrigger]="sheet"
           ><ng-container [ngTemplateOutlet]="face"
         /></button>
       } @else {
@@ -248,16 +248,16 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       /></ruby-popover>
     </ng-template>
     <ng-template
-      #dialog
+      #sheet
       let-close="close"
     >
-      <ruby-dialog
-        class="ruby-date-dialog"
-        [attr.aria-label]="label() || labels.pickDate"
+      <ruby-drawer
+        class="ruby-date-sheet"
+        [label]="label() || labels.pickDate"
         ><ng-container
           [ngTemplateOutlet]="body"
           [ngTemplateOutletContext]="{ done: close }"
-      /></ruby-dialog>
+      /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
@@ -326,7 +326,7 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
 
   protected override focusLeft(event: FocusEvent): void {
     const next = relatedNode(event.relatedTarget);
-    // Removing the dialog briefly leaves focus on the document before the trigger regains it.
+    // Removing the sheet briefly leaves focus on the document before the trigger regains it.
     if (!next && this.narrow() && event.currentTarget !== this.host) {
       return;
     }

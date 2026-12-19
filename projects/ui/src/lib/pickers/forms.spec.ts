@@ -60,7 +60,7 @@ describe('Mobile date pickers', () => {
   it.each([
     ['date', 'Due date'],
     ['range', 'Trip dates'],
-  ])('opens a named %s dialog and closes it on preset selection', async (kind, label) => {
+  ])('opens a named %s drawer and closes it on preset selection', async (kind, label) => {
     expect.hasAssertions();
     vi.stubGlobal('matchMedia', (media: string) =>
       Object.assign(new EventTarget(), { matches: media === '(max-width: 560px)', media }),
@@ -75,7 +75,7 @@ describe('Mobile date pickers', () => {
     const trigger = fixtureHost(fixture).querySelector('button')!;
     trigger.click();
     fixture.detectChanges();
-    const dialog = document.querySelector('ruby-dialog[role="dialog"]');
+    const dialog = document.querySelector('ruby-drawer [role="dialog"]');
     expect(dialog?.getAttribute('aria-label')).toBe(label);
     expect(dialog?.querySelector('.ruby-cal-day[autofocus]')).toBeTruthy();
     dialog?.querySelector<HTMLButtonElement>('.ruby-date-presets button')?.click();

@@ -11,6 +11,7 @@ export const STRUCTURE_PREVIEWS: Record<string, PreviewEntry> = {
   'context-menu': { load: () => overlay().then((m) => m.ContextMenuPreview) },
   'hover-card': { load: () => overlay().then((m) => m.HoverCardPreview) },
   dialog: { load: () => overlay().then((m) => m.DialogPreview) },
+  drawer: { load: () => overlay().then((m) => m.DrawerPreview) },
   'navigation-menu': { load: () => nav().then((m) => m.NavMenuPreview) },
   sidebar: { load: () => nav().then((m) => m.SidebarPreview) },
   breadcrumbs: { load: () => nav().then((m) => m.BreadcrumbsPreview) },

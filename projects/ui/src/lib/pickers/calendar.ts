@@ -199,7 +199,7 @@ export class RubyCalendarRow {
 export class RubyCalendarMonth {
   protected readonly labels = injectRubyLabels();
   readonly view = input<RubyCalendarView>('month');
-  /** Marks the focused day `autofocus`, so a popover or dialog that opens the calendar focuses it. */
+  /** Marks the focused day `autofocus`, so a popover or sheet that opens the calendar focuses it. */
   readonly autofocus = input(false, { transform: booleanAttribute });
 
   private readonly single = injectDatePickerState<Date>({ optional: true });
@@ -360,7 +360,7 @@ export class RubyCalendarMonth {
  *                                                         `provideDatePickerConfig`)
  *
  * Today is marked with a dot; the picked day is ruby. `bare` drops the card and `autofocus`
- * focuses the day, for use inside a popover or dialog.
+ * focuses the day, for use inside a popover or sheet.
  */
 @Component({
   selector: 'ruby-calendar',
@@ -397,7 +397,7 @@ export class RubyCalendarMonth {
 export class RubyCalendar {
   readonly view = input<RubyCalendarView>('month');
   readonly bare = input(false, { transform: booleanAttribute });
-  /** Focuses the picked (or focused) day when the calendar opens in a popover or dialog. */
+  /** Focuses the picked (or focused) day when the calendar opens in a popover or sheet. */
   readonly autofocus = input(false, { transform: booleanAttribute });
 }
 
@@ -441,7 +441,7 @@ export class RubyCalendar {
 })
 export class RubyRangeCalendar {
   readonly bare = input(false, { transform: booleanAttribute });
-  /** Focuses the start (or focused) day when the calendar opens in a popover or dialog. */
+  /** Focuses the start (or focused) day when the calendar opens in a popover or sheet. */
   readonly autofocus = input(false, { transform: booleanAttribute });
 }
 

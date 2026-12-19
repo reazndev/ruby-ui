@@ -4,8 +4,8 @@ group: Pickers
 classes: [RubyDatePicker]
 selectors: [ruby-date-picker]
 showcase: /date-picker
-summary: Pick a single date from a calendar, type it in segments or use a preset
-layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover or dialog
+summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
+layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
 related: [calendar, date-range-picker, time-field, select]
 ---
 
@@ -22,10 +22,10 @@ div
   p
 ```
 
-Use the calendar to pick one date. The picker works in reactive and template forms.
+A trigger that opens a calendar in a popover, or in a bottom sheet on narrow screens, to pick one
+date. It works in reactive and template forms.
 
-At 560px wide or less, the calendar opens in a centered dialog. Wider screens use a popover.
-On short screens you can scroll inside either one.
+On short screens the calendar scrolls inside the popover.
 
 ## Use it when / not when
 
@@ -105,15 +105,15 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ## Accessibility and motion
 
-- The field trigger has a minimum touch target height of 40px.
-- Use the arrow keys and PageUp/PageDown to move through the calendar. Press Enter to pick a day.
+- The field trigger has a minimum touch target height of 40px, including when it opens a sheet.
+- The popover is the calendar: arrows, PageUp/PageDown and Enter pick a day, as on the calendar.
 - In the segmented layout, `aria-label` names the group and identifies its calendar button.
   Moving between segments or into the calendar keeps the field untouched. Reset clears partial dates.
-- The calendar opens focused on the picked day. Picking a day or a preset closes the calendar and
+- The calendar opens focused on the picked day. Picking a day or a preset closes the popover and
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
-- The dialog uses the field's `aria-label` as its accessible name.
+- Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
 - In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 
@@ -143,6 +143,7 @@ the days take the [calendar](calendar.md#restyling) variables. See [Restyling](.
   An invalid date leaves the field empty.
 - The default first day comes from `provideRuby({ dates })` or `provideDatePickerConfig`, which the
   calendars respect too. `provideDatePickerConfig` wins.
+- Under 560px the bottom sheet replaces the popover, so the picker behaves differently on phones; test there.
 
 ## Complete example
 
