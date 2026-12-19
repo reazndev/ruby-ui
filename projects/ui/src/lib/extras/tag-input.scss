@@ -14,7 +14,10 @@
     min-height: var(--ruby-tag-input-height, var(--h-md));
     // Chips keep --r and the field grows by its padding around them, capped at one row's pill so
     // a field that wraps keeps its corners.
-    --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--ruby-tag-input-height, var(--h-md)) / 2));
+    --tray-r: min(
+      calc(var(--r) + var(--tray-pad)),
+      calc(var(--ruby-tag-input-height, var(--h-md)) / 2)
+    );
     padding: var(--tray-pad);
     border-radius: var(--ruby-tag-input-radius, var(--tray-r));
   }

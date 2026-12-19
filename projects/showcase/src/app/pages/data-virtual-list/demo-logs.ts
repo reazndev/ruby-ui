@@ -1,6 +1,13 @@
 // Keep the 10,000 virtual rows out of the Table and Selectable List route chunks.
 const LEVELS = ['info', 'warn', 'debug', 'info', 'info'] as const;
-const EVENTS = ['GET /api/usage', 'cache miss', 'shape redraw', 'POST /api/sessions', 'websocket ping', 'render 16ms'];
+const EVENTS = [
+  'GET /api/usage',
+  'cache miss',
+  'shape redraw',
+  'POST /api/sessions',
+  'websocket ping',
+  'render 16ms',
+];
 
 export interface LogRow {
   id: number;

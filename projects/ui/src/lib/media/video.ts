@@ -1,17 +1,19 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   inject,
   input,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpSlider, NgpSliderRange, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
+
 import { RubyIconButton } from '../actions/button';
+import { isNonZero } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyMaximize2, rubyPause, rubyPlay, rubyVolume2, rubyVolumeX } from '../icons/icons';
@@ -36,7 +38,16 @@ const clock = (s: number) => {
  */
 @Component({
   selector: 'ruby-video',
-  imports: [RubyAspectFrame, RubyIconButton, RubyShape, RubyLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
+  imports: [
+    RubyAspectFrame,
+    RubyIconButton,
+    RubyShape,
+    RubyLayer,
+    NgpSlider,
+    NgpSliderTrack,
+    NgpSliderRange,
+    NgpSliderThumb,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -69,14 +80,19 @@ const clock = (s: number) => {
         (emptied)="time.set(0); duration.set(0)"
         (volumechange)="mutedState.set(video.muted)"
       ></video>
-      <div class="ruby-video-pill" rubyShape rubyLayer="1">
+      <div
+        class="ruby-video-pill"
+        rubyShape
+        rubyLayer="1"
+      >
         <button
           rubyIconButton
           round
           size="sm"
           [icon]="playing() ? pauseIcon : playIcon"
           [aria-label]="playing() ? labels.pause : labels.play"
-          (click)="toggle()"></button>
+          (click)="toggle()"
+        ></button>
         <div
           class="ruby-video-scrub"
           ngpSlider
@@ -86,9 +102,15 @@ const clock = (s: number) => {
           (ngpSliderValueChange)="seek($event)"
           (pointerdown)="keyed.set(false)"
         >
-          <div class="ruby-video-track" ngpSliderTrack>
-            <div class="ruby-video-fill" ngpSliderRange></div>
-            <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- ngpSliderThumb makes it focusable -->
+          <div
+            class="ruby-video-track"
+            ngpSliderTrack
+          >
+            <div
+              class="ruby-video-fill"
+              ngpSliderRange
+            ></div>
+            <!-- template-disable-next-line interactive-supports-focus -- ngpSliderThumb makes it focusable -->
             <span
               class="ruby-video-thumb"
               ngpSliderThumb
@@ -100,21 +122,28 @@ const clock = (s: number) => {
             ></span>
           </div>
         </div>
-        <span class="ruby-video-time">{{ clock(time()) }}@if (duration()) {<span> / {{ clock(duration()) }}</span>}</span>
+        <span class="ruby-video-time"
+          >{{ clock(time()) }}
+          @if (duration()) {
+            <span> / {{ clock(duration()) }}</span>
+          }
+        </span>
         <button
           rubyIconButton
           round
           size="sm"
           [icon]="muted() ? mutedIcon : soundIcon"
           [aria-label]="muted() ? labels.unmute : labels.mute"
-          (click)="video.muted = !video.muted"></button>
+          (click)="video.muted = !video.muted"
+        ></button>
         <button
           rubyIconButton
           round
           size="sm"
           [icon]="fullIcon"
           [aria-label]="labels.fullScreen"
-          (click)="fullscreen()"></button>
+          (click)="fullscreen()"
+        ></button>
       </div>
     </ruby-aspect-frame>
   `,
@@ -147,7 +176,7 @@ export class RubyVideo {
   protected readonly mutedIcon = rubyVolumeX;
   protected readonly fullIcon = rubyMaximize2;
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private timer: ReturnType<typeof setTimeout> | undefined;
   /**
    * A touch screen has no pointer to rest, so the controls come back only on a tap. The first tap
@@ -155,22 +184,28 @@ export class RubyVideo {
    */
   protected tapWakes = false;
 
-  /** A tap on a quiet player only brings the controls back; a click plays or pauses. */
-  protected onVideoClick(): void {
-    const wakes = this.tapWakes;
-    this.tapWakes = false;
-    if (wakes) this.wake();
-    else this.toggle();
-  }
-
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 
+  /** A tap on a quiet player only brings the controls back; a click plays or pauses. */
+  protected onVideoClick(): void {
+    const wakes = this.tapWakes;
+    this.tapWakes = false;
+    if (wakes) {
+      this.wake();
+    } else {
+      this.toggle();
+    }
+  }
+
   toggle(): void {
     const v = this.videoRef().nativeElement;
-    if (v.paused) v.play().catch(() => this.playingState.set(false));
-    else v.pause();
+    if (v.paused) {
+      v.play().catch(() => this.playingState.set(false));
+    } else {
+      v.pause();
+    }
   }
 
   protected setDuration(seconds: number): void {
@@ -178,13 +213,16 @@ export class RubyVideo {
   }
 
   protected seek(t: number): void {
-    if (!this.duration()) return;
+    if (!isNonZero(this.duration())) {
+      return;
+    }
     this.videoRef().nativeElement.currentTime = t;
     this.time.set(t);
   }
 
   protected fullscreen(): void {
-    this.host.requestFullscreen?.().catch(() => undefined);
+    const host: Partial<HTMLElement> = this.host;
+    host.requestFullscreen?.().catch(() => undefined);
   }
 
   /**
@@ -194,6 +232,11 @@ export class RubyVideo {
   protected wake(): void {
     this.idle.set(false);
     clearTimeout(this.timer);
-    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true), IDLE);
+    if (this.playing()) {
+      this.timer = setTimeout(
+        () => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true),
+        IDLE,
+      );
+    }
   }
 }

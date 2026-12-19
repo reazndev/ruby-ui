@@ -4,19 +4,20 @@ import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import { RubyContentSwap, RubyInView } from '@reazndev/ruby-ui/effects';
 import {
   RubyAlert,
-  RubyAlertVariant,
+  type RubyAlertVariant,
   RubyAutoSkeleton,
   RubyBanner,
   RubyEmptyState,
-  RubyEmptyStateVariant,
+  type RubyEmptyStateVariant,
   RubySpinner,
-  RubyStatus,
+  type RubyStatus,
   RubyStatusDot,
 } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
-import { REVIEWER } from '../../pages/demo-people';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
+import { REVIEWER } from '@showcase/pages/demo-people';
+
 import { DeployButton } from './button-preview';
 import { FIT } from './fit';
 
@@ -29,19 +30,33 @@ import { FIT } from './fit';
     <div class="sizes">
       <ruby-spinner [size]="16" />
       <ruby-spinner [size]="24" />
-      <ruby-spinner [size]="36" class="accent" />
+      <ruby-spinner
+        [size]="36"
+        class="accent"
+      />
     </div>
     <sc-deploy-button />
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 22px; }
-    .sizes { display: flex; align-items: center; gap: 24px; color: var(--fg-2); }
-    .accent { color: var(--accent-fg); }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 22px;
+    }
+    .sizes {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--fg-2);
+    }
+    .accent {
+      color: var(--accent-fg);
+    }
   `,
 })
 export class SpinnerPreview {}
 
-const BANNERS: { status: RubyStatus; text: string }[] = [
+const BANNERS: Array<{ status: RubyStatus; text: string }> = [
   { status: 'warning', text: 'Billing fails Friday.' },
   { status: 'info', text: 'Maintenance on Sunday.' },
   { status: 'success', text: 'Domain verified.' },
@@ -53,15 +68,39 @@ const BANNERS: { status: RubyStatus; text: string }[] = [
   imports: [RubyBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-banner [status]="banner().status" dismissible [open]="open()">{{ banner().text }}</ruby-banner>
+    <ruby-banner
+      [status]="banner().status"
+      dismissible
+      [open]="open()"
+      >{{ banner().text }}</ruby-banner
+    >
     <div class="lines"><i></i><i></i><i></i></div>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 14px; width: min(100%, 280px); align-self: start; margin-top: 8px; }
-    .lines { display: grid; gap: 8px; padding: 0 14px; }
-    .lines i { height: 8px; border-radius: 4px; background: var(--hover-fill); }
-    .lines i:nth-child(2) { width: 80%; }
-    .lines i:nth-child(3) { width: 55%; }
+    :host {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: min(100%, 280px);
+      align-self: start;
+      margin-top: 8px;
+    }
+    .lines {
+      display: grid;
+      gap: 8px;
+      padding: 0 14px;
+    }
+    .lines i {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--hover-fill);
+    }
+    .lines i:nth-child(2) {
+      width: 80%;
+    }
+    .lines i:nth-child(3) {
+      width: 55%;
+    }
   `,
 })
 export class BannerPreview {
@@ -87,9 +126,24 @@ export class BannerPreview {
   }
 }
 
-const ALERTS: { status: RubyStatus; variant: RubyAlertVariant; heading: string; text: string }[] = [
-  { status: 'warning', variant: 'block', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
-  { status: 'danger', variant: 'block', heading: 'Key revoked', text: 'Requests with it now fail.' },
+const ALERTS: Array<{
+  status: RubyStatus;
+  variant: RubyAlertVariant;
+  heading: string;
+  text: string;
+}> = [
+  {
+    status: 'warning',
+    variant: 'block',
+    heading: 'Unsaved changes',
+    text: 'Leaving now discards them.',
+  },
+  {
+    status: 'danger',
+    variant: 'block',
+    heading: 'Key revoked',
+    text: 'Requests with it now fail.',
+  },
   { status: 'success', variant: 'compact', heading: 'Connected', text: 'GitHub syncs every push.' },
   { status: 'info', variant: 'compact', heading: 'Read only', text: 'Ask an owner for access.' },
 ];
@@ -105,10 +159,13 @@ const ALERTS: { status: RubyStatus; variant: RubyAlertVariant; heading: string; 
         rubyInView
         [status]="a.status"
         [variant]="a.variant"
-        [heading]="a.variant === 'block' ? a.heading : undefined">{{ a.text }}</ruby-alert>
+        [heading]="a.variant === 'block' ? a.heading : undefined"
+        >{{ a.text }}</ruby-alert
+      >
     }
   `,
-  styles: ":host { display: grid; justify-items: center; width: min(100%, 280px); } ruby-alert:not([data-variant='compact']) { width: 100%; }",
+  styles:
+    ":host { display: grid; justify-items: center; width: min(100%, 280px); } ruby-alert:not([data-variant='compact']) { width: 100%; }",
 })
 export class AlertPreview {
   protected readonly shown = signal([{ ...ALERTS[0], key: 0 }]);
@@ -125,9 +182,15 @@ export class AlertPreview {
   imports: [RubyCard, RubyAutoSkeleton, RubyAvatar, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-card class="fit" [rubySkeleton]="loading()">
+    <ruby-card
+      class="fit"
+      [rubySkeleton]="loading()"
+    >
       <div class="head">
-        <ruby-avatar [name]="reviewer.name" [size]="40" />
+        <ruby-avatar
+          [name]="reviewer.name"
+          [size]="40"
+        />
         <div class="who">
           <b>{{ reviewer.name }}</b>
           <small>Design engineer</small>
@@ -135,22 +198,56 @@ export class AlertPreview {
       </div>
       <p>Ships the shape engine and keeps the motion honest.</p>
       <div class="actions">
-        <button rubyButton size="sm" variant="primary">Follow</button>
-        <button rubyButton size="sm">Message</button>
+        <button
+          rubyButton
+          size="sm"
+          variant="primary"
+          >Follow</button
+        >
+        <button
+          rubyButton
+          size="sm"
+          >Message</button
+        >
       </div>
     </ruby-card>
   `,
   styles: [
     FIT,
     `
-    ruby-card { width: min(100% - 32px, 250px); --card-gap: 12px; }
-    .head { display: flex; align-items: center; gap: 10px; }
-    .who { display: grid; gap: 2px; }
-    b { font-size: 14px; font-weight: 600; color: var(--fg); }
-    small { font-size: 12px; color: var(--fg-3); }
-    p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg-2); }
-    .actions { display: flex; gap: 8px; }
-  `,
+      ruby-card {
+        width: min(100% - 32px, 250px);
+        --card-gap: 12px;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .who {
+        display: grid;
+        gap: 2px;
+      }
+      b {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+      small {
+        font-size: 12px;
+        color: var(--fg-3);
+      }
+      p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--fg-2);
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+    `,
   ],
 })
 export class SkeletonPreview {
@@ -169,7 +266,7 @@ interface Service {
   text: string;
 }
 
-const STAGES: Pick<Service, 'status' | 'pulse' | 'text'>[] = [
+const STAGES: Array<Pick<Service, 'status' | 'pulse' | 'text'>> = [
   { status: 'neutral', pulse: false, text: 'Queued' },
   { status: 'warning', pulse: true, text: 'Building' },
   { status: 'info', pulse: true, text: 'Deploying' },
@@ -185,26 +282,55 @@ const STAGES: Pick<Service, 'status' | 'pulse' | 'text'>[] = [
     <ul>
       @for (s of services(); track s.name) {
         <li>
-          <ruby-status-dot [status]="s.status" [pulse]="s.pulse" />
+          <ruby-status-dot
+            [status]="s.status"
+            [pulse]="s.pulse"
+          />
           <span class="name">{{ s.name }}</span>
-          <ruby-content-swap class="state" [key]="s.text" axis="y">{{ s.text }}</ruby-content-swap>
+          <ruby-content-swap
+            class="state"
+            [key]="s.text"
+            axis="y"
+            >{{ s.text }}</ruby-content-swap
+          >
         </li>
       }
     </ul>
   `,
   styles: `
-    :host { width: min(100%, 220px); }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 14px; }
-    li { display: grid; grid-template-columns: auto 44px 1fr; align-items: center; gap: 10px; }
-    .name { color: var(--fg); }
-    .state { color: var(--fg-3); font-size: 13px; }
+    :host {
+      width: min(100%, 220px);
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+      font-size: 14px;
+    }
+    li {
+      display: grid;
+      grid-template-columns: auto 44px 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .name {
+      color: var(--fg);
+    }
+    .state {
+      color: var(--fg-3);
+      font-size: 13px;
+    }
   `,
 })
 export class StatusDotPreview {
   private readonly names = ['web', 'api', 'docs'];
   /** Each service's stage; they start one stage apart. */
   private readonly stages = signal([3, 1, 0]);
-  protected readonly services = computed(() => this.names.map((name, i): Service => ({ name, ...STAGES[this.stages()[i]] })));
+  protected readonly services = computed(() =>
+    this.names.map((name, i): Service => ({ name, ...STAGES[this.stages()[i]] })),
+  );
 
   constructor() {
     const next = () => this.stages.update((s) => s.map((x) => (x + 1) % STAGES.length));
@@ -223,12 +349,15 @@ export class StatusDotPreview {
         rubyInView
         [variant]="v.variant"
         [icon]="inbox"
-        text="No issues yet">
+        text="No issues yet"
+      >
         <button
           rubyButton
           size="sm"
           [variant]="v.variant === 'row' ? 'secondary' : 'primary'"
-          [icon]="plus">{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button>
+          [icon]="plus"
+          >{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button
+        >
       </ruby-empty-state>
     }
   `,
@@ -237,10 +366,16 @@ export class StatusDotPreview {
 export class EmptyStatePreview {
   protected readonly inbox = rubyInbox;
   protected readonly plus = rubyPlus;
-  protected readonly shown = signal<{ variant: RubyEmptyStateVariant; key: number }[]>([{ variant: 'well', key: 0 }]);
+  protected readonly shown = signal<Array<{ variant: RubyEmptyStateVariant; key: number }>>([
+    { variant: 'well', key: 0 },
+  ]);
 
   constructor() {
     let key = 0;
-    previewLoop((['well', 'badge', 'row'] as const).map((variant) => () => this.shown.set([{ variant, key: ++key }])));
+    previewLoop(
+      (['well', 'badge', 'row'] as const).map(
+        (variant) => () => this.shown.set([{ variant, key: ++key }]),
+      ),
+    );
   }
 }

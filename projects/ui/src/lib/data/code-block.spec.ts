@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
+
+import { dedent, RubyCodeBlock } from './code-block';
+import { fixtureHost } from '../../fixture-host';
 import { RubyMotion } from '../foundations/motion/motion';
-import { RubyCodeBlock, dedent } from './code-block';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -14,7 +16,11 @@ afterEach(() => {
 @Component({
   imports: [RubyCodeBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-code-block lang="html" [code]="code()" [maxLines]="maxLines()" />`,
+  template: `<ruby-code-block
+    lang="html"
+    [code]="code()"
+    [maxLines]="maxLines()"
+  />`,
 })
 class Host {
   readonly code = signal('<b>one</b>\ntwo\nthree');
@@ -26,7 +32,7 @@ function render() {
   TestBed.inject(RubyMotion).setSpeed(0);
   const fixture = TestBed.createComponent(Host);
   fixture.detectChanges();
-  const el = fixture.nativeElement as HTMLElement;
+  const el = fixtureHost(fixture);
   const lines = () => [...el.querySelectorAll<HTMLElement>('.ruby-code-line')];
   const update = (change: (host: Host) => void) => {
     change(fixture.componentInstance);
@@ -41,7 +47,11 @@ describe('RubyCodeBlock', () => {
   it('renders each line with its number and highlighted tokens as text', () => {
     const { lines } = render();
     expect(lines().map(text)).toEqual(['<b>one</b>', 'two', 'three']);
-    expect(lines().map((l) => l.querySelector('.ruby-code-no')!.textContent)).toEqual(['1', '2', '3']);
+    expect(lines().map((l) => l.querySelector('.ruby-code-no')!.textContent)).toEqual([
+      '1',
+      '2',
+      '3',
+    ]);
     const first = lines()[0];
     expect(first.querySelector('b')).toBeNull();
     expect(first.querySelector('.t-tag')!.textContent).toBe('<b');

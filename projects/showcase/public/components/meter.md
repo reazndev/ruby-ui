@@ -129,13 +129,16 @@ export class Example {}
 
 ```html
 <div class="demo quota">
-  <div class="row between"><span class="m">Storage</span><span class="s">12 of 20 GB</span></div>
+  <div class="row between"
+    ><span class="m">Storage</span><span class="s">12 of 20 GB</span></div
+  >
   <ruby-meter
     [value]="12"
     [max]="20"
     [warn]="15"
     [danger]="18"
-    aria-label="Storage" />
+    aria-label="Storage"
+  />
 </div>
 
 <ruby-meter
@@ -144,5 +147,6 @@ export class Example {}
   [max]="20"
   [warn]="15"
   [danger]="18"
-  aria-label="Storage" />
+  aria-label="Storage"
+/>
 ```

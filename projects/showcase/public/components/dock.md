@@ -119,7 +119,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
+import { RubyDock, type RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 import {
   rubyCalendar,
   rubyHouse,
@@ -154,5 +154,9 @@ export class Example {
 ```
 
 ```html
-<ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+<ruby-dock
+  [items]="apps()"
+  aria-label="Apps"
+  (activate)="launch($event)"
+/>
 ```

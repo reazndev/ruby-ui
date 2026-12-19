@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { easeIo, easeOut } from './easing';
 import { RubySpring } from './spring';
 
@@ -11,11 +12,13 @@ function expectForward(sample: (t: number) => number) {
 
 describe('Eased motion', () => {
   it('approaches the endpoint without crossing it', () => {
+    expect.assertions(6);
     expectForward(easeIo);
     expectForward(easeOut);
   });
 
   it('stays between the current position and each new target after an interruption', () => {
+    expect.hasAssertions();
     for (const delta of [-5, 0.01]) {
       const move = new RubySpring(0);
       move.to(100, 300, 0);

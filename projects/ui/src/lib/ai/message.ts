@@ -1,26 +1,28 @@
 import {
-  AnimationCallbackEvent,
+  type AnimationCallbackEvent,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
+  ElementRef,
   inject,
   input,
   model,
   output,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpThreadMessage } from 'ng-primitives/ai';
-import { RubyShape } from '../foundations/shape';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+
+import { RubyThread } from './thread';
 import { RubyIconButton } from '../actions/button';
 import { RubyCopyButton } from '../actions/copy-button';
 import { RubyToggleButton } from '../actions/toggle-button';
 import { RubyToolbar, RubyToolbarItem } from '../actions/toolbar';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
 import { rubyPencil, rubyRefreshCw, rubyThumbsDown, rubyThumbsUp } from '../icons';
 import { RubyBreakpoints } from '../services/breakpoints';
-import { RubyThread } from './thread';
 import { injectRubyLabels } from '../services/labels';
 
 export type RubyMessageFrom = 'user' | 'assistant';
@@ -51,7 +53,11 @@ export type RubyMessageFrom = 'user' | 'assistant';
     '(animate.enter)': 'enter($event)',
   },
   template: `
-    <div class="ruby-message-body" rubyShape [attr.data-layer]="from() === 'user' ? -1 : null">
+    <div
+      class="ruby-message-body"
+      rubyShape
+      [attr.data-layer]="from() === 'user' ? -1 : null"
+    >
       <ng-content />
     </div>
     <ng-content select="ruby-message-actions" />
@@ -76,8 +82,13 @@ export type RubyMessageFrom = 'user' | 'assistant';
       max-width: 100%;
       min-width: 0;
     }
-    .ruby-message[data-from='assistant'] > .ruby-message-body { width: 100%; }
-    .ruby-message[data-from='user'] { align-items: flex-end; transform-origin: bottom right; }
+    .ruby-message[data-from='assistant'] > .ruby-message-body {
+      width: 100%;
+    }
+    .ruby-message[data-from='user'] {
+      align-items: flex-end;
+      transform-origin: bottom right;
+    }
     .ruby-message[data-from='user'] > .ruby-message-body {
       max-width: min(82%, 560px);
       padding: var(--ruby-message-padding, 9px 15px 10px);
@@ -93,11 +104,14 @@ export type RubyMessageFrom = 'user' | 'assistant';
       transition: opacity var(--t-hover) var(--ease-out);
     }
     .ruby-message:is(:hover, :focus-within) > ruby-message-actions,
-    .ruby-message > ruby-message-actions:has([data-ruby-open], [aria-pressed='true'], [data-copied]) {
+    .ruby-message
+      > ruby-message-actions:has([data-ruby-open], [aria-pressed='true'], [data-copied]) {
       opacity: 1;
     }
     @media (hover: none) {
-      .ruby-message > ruby-message-actions { opacity: 1; }
+      .ruby-message > ruby-message-actions {
+        opacity: 1;
+      }
     }
     /* Hover screens: a user message's actions wait beside its bubble, so they hold no empty row
        between the question and the reply. Touch screens show them below, always visible. */
@@ -107,19 +121,24 @@ export type RubyMessageFrom = 'user' | 'assistant';
         align-items: flex-end;
       }
     }
-    .ruby-message[data-streaming] > ruby-message-actions { visibility: hidden; }
+    .ruby-message[data-streaming] > ruby-message-actions {
+      visibility: hidden;
+    }
   `,
 })
 export class RubyMessage {
   readonly from = input<RubyMessageFrom>('assistant');
   readonly streaming = input(false, { transform: booleanAttribute });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   private readonly thread = inject(RubyThread, { optional: true });
 
   protected enter(event: AnimationCallbackEvent): void {
-    if (!this.thread?.rendered || this.motion.instant()) return event.animationComplete();
+    if (this.thread?.rendered !== true || this.motion.instant()) {
+      event.animationComplete();
+      return;
+    }
     this.host
       .animate(
         [
@@ -155,7 +174,8 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
         rubyToolbarItem
         [size]="size()"
         [value]="owner.text()"
-        [attr.aria-label]="labels.copy"></button>
+        [attr.aria-label]="labels.copy"
+      ></button>
     }
     @if (a.includes('edit')) {
       <button
@@ -164,7 +184,8 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
         [size]="size()"
         [icon]="icons.edit"
         [aria-label]="labels.edit"
-        (click)="owner.edit.emit()"></button>
+        (click)="owner.edit.emit()"
+      ></button>
     }
     @if (a.includes('retry')) {
       <button
@@ -173,7 +194,8 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
         [size]="size()"
         [icon]="icons.retry"
         [aria-label]="labels.retry"
-        (click)="owner.retry.emit()"></button>
+        (click)="owner.retry.emit()"
+      ></button>
     }
     @if (a.includes('rate')) {
       <button
@@ -205,7 +227,12 @@ export class RubyMessageButtons {
   /** Small under a mouse; a finger gets the next size, with a taller hit area (see styles). */
   protected readonly size = computed(() => (this.breakpoints.pointer() === 'coarse' ? 'md' : 'sm'));
   private readonly breakpoints = inject(RubyBreakpoints);
-  protected readonly icons = { edit: rubyPencil, retry: rubyRefreshCw, up: rubyThumbsUp, down: rubyThumbsDown };
+  protected readonly icons = {
+    edit: rubyPencil,
+    retry: rubyRefreshCw,
+    up: rubyThumbsUp,
+    down: rubyThumbsDown,
+  };
 }
 
 /**
@@ -222,17 +249,33 @@ export class RubyMessageButtons {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-message-actions', '[attr.data-look]': 'look()' },
   template: `
-    <ruby-toolbar [attr.aria-label]="labels.messageActions" [surface]="look() === 'tray' ? 'well' : 'none'" [tooltips]="look() === 'tray'">
+    <ruby-toolbar
+      [attr.aria-label]="labels.messageActions"
+      [surface]="look() === 'tray' ? 'well' : 'none'"
+      [tooltips]="look() === 'tray'"
+    >
       <ruby-message-buttons />
     </ruby-toolbar>
   `,
   styles: `
-    .ruby-message-actions { display: flex; }
-    .ruby-message-actions[data-look='tray'] > .ruby-toolbar { gap: 2px; }
-    .ruby-message-actions[data-look='quiet'] > .ruby-toolbar { gap: 0; padding: 0; margin-left: -6px; }
-    .ruby-message[data-from='user'] > .ruby-message-actions[data-look='quiet'] > .ruby-toolbar { margin: 0 -6px 0 0; }
+    .ruby-message-actions {
+      display: flex;
+    }
+    .ruby-message-actions[data-look='tray'] > .ruby-toolbar {
+      gap: 2px;
+    }
+    .ruby-message-actions[data-look='quiet'] > .ruby-toolbar {
+      gap: 0;
+      padding: 0;
+      margin-left: -6px;
+    }
+    .ruby-message[data-from='user'] > .ruby-message-actions[data-look='quiet'] > .ruby-toolbar {
+      margin: 0 -6px 0 0;
+    }
     @media (hover: hover) {
-      .ruby-message[data-from='user'] > .ruby-message-actions[data-look='quiet'] > .ruby-toolbar { margin: 0; }
+      .ruby-message[data-from='user'] > .ruby-message-actions[data-look='quiet'] > .ruby-toolbar {
+        margin: 0;
+      }
     }
   `,
 })
@@ -248,7 +291,11 @@ export class RubyMessageActions {
 
   /** Selecting one thumb clears the other; unselecting clears the rating. */
   rate(value: 'up' | 'down', on: boolean): void {
-    this.rating.set(on ? value : this.rating() === value ? null : this.rating());
+    if (on) {
+      this.rating.set(value);
+    } else if (this.rating() === value) {
+      this.rating.set(null);
+    }
   }
 }
 

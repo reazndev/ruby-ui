@@ -44,6 +44,31 @@ const COUNT_GAPS_REGEXP = /[\\/_+.#"@[({&]/g;
 const IS_SPACE_REGEXP = /[\s-]/;
 const COUNT_SPACE_REGEXP = /[\s-]/g;
 
+function gapScore(string: string, stringIndex: number, index: number, initial: number): number {
+  let score = initial;
+  if (index === stringIndex) {
+    score *= SCORE_CONTINUE_MATCH;
+  } else if (IS_GAP_REGEXP.test(string.charAt(index - 1))) {
+    score *= SCORE_NON_SPACE_WORD_JUMP;
+    const wordBreaks = string.slice(stringIndex, index - 1).match(COUNT_GAPS_REGEXP);
+    if (wordBreaks && stringIndex > 0) {
+      score *= Math.pow(PENALTY_SKIPPED, wordBreaks.length);
+    }
+  } else if (IS_SPACE_REGEXP.test(string.charAt(index - 1))) {
+    score *= SCORE_SPACE_WORD_JUMP;
+    const spaceBreaks = string.slice(stringIndex, index - 1).match(COUNT_SPACE_REGEXP);
+    if (spaceBreaks && stringIndex > 0) {
+      score *= Math.pow(PENALTY_SKIPPED, spaceBreaks.length);
+    }
+  } else {
+    score *= SCORE_CHARACTER_JUMP;
+    if (stringIndex > 0) {
+      score *= Math.pow(PENALTY_SKIPPED, index - stringIndex);
+    }
+  }
+  return score;
+}
+
 function commandScoreInner(
   string: string,
   abbreviation: string,
@@ -51,52 +76,64 @@ function commandScoreInner(
   lowerAbbreviation: string,
   stringIndex: number,
   abbreviationIndex: number,
-  memo: Record<string, number>,
+  memo: Map<string, number>,
 ): number {
   if (abbreviationIndex === abbreviation.length) {
     return stringIndex === string.length ? SCORE_CONTINUE_MATCH : PENALTY_NOT_COMPLETE;
   }
   const memoKey = `${stringIndex},${abbreviationIndex}`;
-  if (memo[memoKey] !== undefined) return memo[memoKey];
+  const cached = memo.get(memoKey);
+  if (cached !== undefined) {
+    return cached;
+  }
 
   const abbreviationChar = lowerAbbreviation.charAt(abbreviationIndex);
   let index = lowerString.indexOf(abbreviationChar, stringIndex);
   let highScore = 0;
 
   while (index >= 0) {
-    let score = commandScoreInner(string, abbreviation, lowerString, lowerAbbreviation, index + 1, abbreviationIndex + 1, memo);
+    let score = commandScoreInner(
+      string,
+      abbreviation,
+      lowerString,
+      lowerAbbreviation,
+      index + 1,
+      abbreviationIndex + 1,
+      memo,
+    );
     if (score > highScore) {
-      if (index === stringIndex) {
-        score *= SCORE_CONTINUE_MATCH;
-      } else if (IS_GAP_REGEXP.test(string.charAt(index - 1))) {
-        score *= SCORE_NON_SPACE_WORD_JUMP;
-        const wordBreaks = string.slice(stringIndex, index - 1).match(COUNT_GAPS_REGEXP);
-        if (wordBreaks && stringIndex > 0) score *= Math.pow(PENALTY_SKIPPED, wordBreaks.length);
-      } else if (IS_SPACE_REGEXP.test(string.charAt(index - 1))) {
-        score *= SCORE_SPACE_WORD_JUMP;
-        const spaceBreaks = string.slice(stringIndex, index - 1).match(COUNT_SPACE_REGEXP);
-        if (spaceBreaks && stringIndex > 0) score *= Math.pow(PENALTY_SKIPPED, spaceBreaks.length);
-      } else {
-        score *= SCORE_CHARACTER_JUMP;
-        if (stringIndex > 0) score *= Math.pow(PENALTY_SKIPPED, index - stringIndex);
+      score = gapScore(string, stringIndex, index, score);
+      if (string.charAt(index) !== abbreviation.charAt(abbreviationIndex)) {
+        score *= PENALTY_CASE_MISMATCH;
       }
-      if (string.charAt(index) !== abbreviation.charAt(abbreviationIndex)) score *= PENALTY_CASE_MISMATCH;
     }
 
     if (
-      (score < SCORE_TRANSPOSITION && lowerString.charAt(index - 1) === lowerAbbreviation.charAt(abbreviationIndex + 1)) ||
-      (lowerAbbreviation.charAt(abbreviationIndex + 1) === lowerAbbreviation.charAt(abbreviationIndex) &&
+      (score < SCORE_TRANSPOSITION &&
+        lowerString.charAt(index - 1) === lowerAbbreviation.charAt(abbreviationIndex + 1)) ||
+      (lowerAbbreviation.charAt(abbreviationIndex + 1) ===
+        lowerAbbreviation.charAt(abbreviationIndex) &&
         lowerString.charAt(index - 1) !== lowerAbbreviation.charAt(abbreviationIndex))
     ) {
-      const transposed = commandScoreInner(string, abbreviation, lowerString, lowerAbbreviation, index + 1, abbreviationIndex + 2, memo);
-      if (transposed * SCORE_TRANSPOSITION > score) score = transposed * SCORE_TRANSPOSITION;
+      const transposed = commandScoreInner(
+        string,
+        abbreviation,
+        lowerString,
+        lowerAbbreviation,
+        index + 1,
+        abbreviationIndex + 2,
+        memo,
+      );
+      if (transposed * SCORE_TRANSPOSITION > score) {
+        score = transposed * SCORE_TRANSPOSITION;
+      }
     }
 
-    if (score > highScore) highScore = score;
+    highScore = Math.max(highScore, score);
     index = lowerString.indexOf(abbreviationChar, index + 1);
   }
 
-  memo[memoKey] = highScore;
+  memo.set(memoKey, highScore);
   return highScore;
 }
 
@@ -107,22 +144,34 @@ const formatInput = (value: string) => value.toLowerCase().replace(COUNT_SPACE_R
  * How well `abbreviation` (what the user typed) matches `string`, from 0 (no match) to 1 (exact).
  * `aliases` are extra words that also match, e.g. keywords that are not in the label.
  */
-export function commandScore(string: string, abbreviation: string, aliases: readonly string[] = []): number {
-  const full = aliases.length ? `${string} ${aliases.join(' ')}` : string;
+export function commandScore(
+  string: string,
+  abbreviation: string,
+  aliases: readonly string[] = [],
+): number {
+  const full = aliases.length > 0 ? `${string} ${aliases.join(' ')}` : string;
   const text = formatInput(full);
   const query = formatInput(abbreviation);
   // Repeated letters can make the recursive scorer try every pair of positions per query letter.
   if (text.length > 128 || query.length > 32 || text.length * query.length > 1024) {
-    if (text === query) return 1;
-    if (text.startsWith(query)) return PENALTY_NOT_COMPLETE;
-    if (text.includes(query)) return SCORE_SPACE_WORD_JUMP;
+    if (text === query) {
+      return 1;
+    }
+    if (text.startsWith(query)) {
+      return PENALTY_NOT_COMPLETE;
+    }
+    if (text.includes(query)) {
+      return SCORE_SPACE_WORD_JUMP;
+    }
     let cursor = 0;
     for (const char of query) {
       const at = text.indexOf(char, cursor);
-      if (at < 0) return 0;
+      if (at < 0) {
+        return 0;
+      }
       cursor = at + char.length;
     }
     return SCORE_CHARACTER_JUMP;
   }
-  return commandScoreInner(full, abbreviation, text, query, 0, 0, {});
+  return commandScoreInner(full, abbreviation, text, query, 0, 0, new Map());
 }

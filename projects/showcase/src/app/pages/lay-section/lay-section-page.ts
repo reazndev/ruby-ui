@@ -3,18 +3,28 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
 import { RubyCard, RubySection } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-lay-section-page',
   imports: [LAY_IMPORTS, NgTemplateOutlet, RubySection, RubyCard, RubyDescriptionList, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Section" lede="Heading, one line and content. Type and spacing only.">
+    <sc-page
+      title="Section"
+      lede="Heading, one line and content. Type and spacing only."
+    >
       <sc-versions>
-        <sc-version name="Stacked" label="default">
-          <ruby-section class="demo-wide" heading="Billing" description="Plan, seats and invoices.">
+        <sc-version
+          name="Stacked"
+          label="default"
+        >
+          <ruby-section
+            class="demo-wide"
+            heading="Billing"
+            description="Plan, seats and invoices."
+          >
             <ng-container *ngTemplateOutlet="body" />
           </ruby-section>
         </sc-version>
@@ -26,7 +36,8 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             class="demo-wide"
             layout="aside"
             heading="Billing"
-            description="Plan, seats and invoices.">
+            description="Plan, seats and invoices."
+          >
             <ng-container *ngTemplateOutlet="body" />
           </ruby-section>
         </ng-container>
@@ -38,24 +49,37 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             class="demo-wide"
             size="sm"
             heading="Seats"
-            description="Who can sign in to this workspace.">
+            description="Who can sign in to this workspace."
+          >
             <ng-container *ngTemplateOutlet="body" />
           </ruby-section>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ layout: layout(), size: size() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Layout <ruby-select
-            [options]="layoutOptions"
-            [value]="layout()"
-            (valueChange)="layout.set($event ?? 'stacked')"
-            aria-label="Layout" /></label>
-          <label class="ctrl">Size <ruby-select
-            [options]="sizeOptions"
-            [value]="size()"
-            (valueChange)="size.set($event ?? 'md')"
-            aria-label="Size" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ layout: layout(), size: size() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Layout
+            <ruby-select
+              [options]="layoutOptions"
+              [value]="layout()"
+              (valueChange)="layout.set($event ?? 'stacked')"
+              aria-label="Layout"
+          /></label>
+          <label class="ctrl"
+            >Size
+            <ruby-select
+              [options]="sizeOptions"
+              [value]="size()"
+              (valueChange)="size.set($event ?? 'md')"
+              aria-label="Size"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-section
@@ -63,7 +87,8 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             [layout]="layout()"
             [size]="size()"
             heading="Billing"
-            description="Plan, seats and invoices.">
+            description="Plan, seats and invoices."
+          >
             <ruby-card>
               <ruby-description-list surface="none">
                 <div><dt>Plan</dt><dd>Pro, yearly</dd></div>

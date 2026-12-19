@@ -63,10 +63,18 @@
   background: linear-gradient(shape.cap-top(var(--_c), 32%), var(--_c));
   box-shadow: inset 0 0.5px 0 rgb(255 255 255 / calc(0.4 * var(--hl)));
 
-  &[data-status='online'] { --_c: var(--success); }
-  &[data-status='away'] { --_c: var(--warning); }
-  &[data-status='busy'] { --_c: var(--danger); }
-  &[data-status='offline'] { --_c: var(--gray-600); }
+  &[data-status='online'] {
+    --_c: var(--success);
+  }
+  &[data-status='away'] {
+    --_c: var(--warning);
+  }
+  &[data-status='busy'] {
+    --_c: var(--danger);
+  }
+  &[data-status='offline'] {
+    --_c: var(--gray-600);
+  }
 }
 // The dot's centre sits on the circle's rim at 45° ((1 + cos 45°) / 2 = 0.854). Squares use the same
 // spot, so circles and squares in one row keep their dots in line and inside their box.

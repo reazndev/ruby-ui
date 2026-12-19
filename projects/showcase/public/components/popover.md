@@ -172,18 +172,26 @@ export class Example {
 
 ```html
 <div class="row">
-  <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
+  <button
+    rubyButton
+    [icon]="share"
+    [rubyPopoverTrigger]="sharePanel"
+    >Share</button
+  >
   <button
     rubyIconButton
     variant="secondary"
     [icon]="settings"
     aria-label="Invite settings"
-    [rubyPopoverTrigger]="invitePanel"></button>
+    [rubyPopoverTrigger]="invitePanel"
+  ></button>
   <button
     rubyButton
     disabled
     [icon]="invite"
-    [rubyPopoverTrigger]="invitePanel">Invite</button>
+    [rubyPopoverTrigger]="invitePanel"
+    >Invite</button
+  >
 </div>
 
 <ng-template #sharePanel>
@@ -199,7 +207,8 @@ export class Example {
           rubyIconButton
           [icon]="copy"
           aria-label="Copy link"
-          variant="secondary"></button>
+          variant="secondary"
+        ></button>
       </div>
     </div>
   </ruby-popover>
@@ -210,7 +219,12 @@ export class Example {
     <div class="stack">
       <p class="title">Invite people</p>
       <p class="muted">They join as editors.</p>
-      <button rubyButton variant="primary" [icon]="link">Copy invite link</button>
+      <button
+        rubyButton
+        variant="primary"
+        [icon]="link"
+        >Copy invite link</button
+      >
     </div>
   </ruby-popover>
 </ng-template>

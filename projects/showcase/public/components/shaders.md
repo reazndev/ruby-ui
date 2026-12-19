@@ -191,12 +191,16 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="1">
-  <figure class="px-media" rubyPixelFx>
+  <figure
+    class="px-media"
+    rubyPixelFx
+  >
     <img
       [src]="demo.peak"
       alt="Snow peak at dusk"
       width="720"
-      height="900" />
+      height="900"
+    />
   </figure>
 </ruby-aspect-frame>
 
@@ -206,12 +210,14 @@ export class Example {
     rubyPixelFx="pixelate"
     cell="14"
     trigger="hover"
-    [pointer]="false">
+    [pointer]="false"
+  >
     <img
       [src]="demo.lake"
       alt="Boat on a glacier lake"
       width="960"
-      height="640" />
+      height="640"
+    />
   </figure>
 </ruby-aspect-frame>
 ```

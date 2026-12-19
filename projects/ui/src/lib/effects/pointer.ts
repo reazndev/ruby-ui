@@ -1,17 +1,29 @@
-import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input, numberAttribute } from '@angular/core';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+  numberAttribute,
+} from '@angular/core';
+
 import { loadEffectStyles } from './styles';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
 /** Pointer effects follow a mouse or pen only; touch and Instant leave the element still. */
 function listen(
-  target: EventTarget,
-  events: Record<string, (e: PointerEvent) => void>,
+  target: HTMLElement,
+  events: Record<'pointermove' | 'pointerleave', (e: PointerEvent) => void>,
 ): void {
   const destroyRef = inject(DestroyRef);
   afterNextRender(() => {
-    const entries = Object.entries(events) as [string, EventListener][];
-    entries.forEach(([name, fn]) => target.addEventListener(name, fn, { passive: true }));
-    destroyRef.onDestroy(() => entries.forEach(([name, fn]) => target.removeEventListener(name, fn)));
+    const controller = new AbortController();
+    const options = { passive: true, signal: controller.signal };
+    target.addEventListener('pointermove', events.pointermove, options);
+    target.addEventListener('pointerleave', events.pointerleave, options);
+    destroyRef.onDestroy(() => controller.abort());
   });
 }
 
@@ -24,13 +36,19 @@ const PUSH = 'scale var(--t-move) var(--ease-out)';
 
 /** Moves `el` with a quick follow while tracking, and springs it back on release. */
 function follow(el: HTMLElement, motion: RubyMotion, transform: string): void {
-  el.style.transition = `transform ${motion.ms(RUBY_DURATION.hover)}ms ${RUBY_EASE.out}, ${PUSH}`;
-  el.style.transform = transform;
+  el.style.setProperty(
+    'transition',
+    `transform ${motion.ms(RUBY_DURATION.hover)}ms ${RUBY_EASE.out}, ${PUSH}`,
+  );
+  el.style.setProperty('transform', transform);
 }
 
 function release(el: HTMLElement, motion: RubyMotion): void {
-  el.style.transition = `transform ${motion.ms(RUBY_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`;
-  el.style.transform = '';
+  el.style.setProperty(
+    'transition',
+    `transform ${motion.ms(RUBY_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`,
+  );
+  el.style.setProperty('transform', '');
 }
 
 /**
@@ -43,15 +61,21 @@ export class RubyTilt {
   readonly max = input(8, { alias: 'rubyTilt', transform: (v: unknown) => numberAttribute(v, 8) });
 
   constructor() {
-    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const motion = inject(RubyMotion);
     listen(el, {
       pointermove: (e) => {
-        if (e.pointerType === 'touch' || motion.instant() || !this.max()) return;
+        if (e.pointerType === 'touch' || motion.instant() || this.max() === 0) {
+          return;
+        }
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        follow(el, motion, `perspective(800px) rotateX(${-y * this.max()}deg) rotateY(${x * this.max()}deg)`);
+        follow(
+          el,
+          motion,
+          `perspective(800px) rotateX(${-y * this.max()}deg) rotateY(${x * this.max()}deg)`,
+        );
       },
       pointerleave: () => release(el, motion),
     });
@@ -72,10 +96,12 @@ export class RubyTilt {
 export class RubySpotlight {
   constructor() {
     loadEffectStyles();
-    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     listen(el, {
       pointermove: (e) => {
-        if (e.pointerType === 'touch') return;
+        if (e.pointerType === 'touch') {
+          return;
+        }
         const r = el.getBoundingClientRect();
         el.style.setProperty('--ruby-spot-x', `${e.clientX - r.left}px`);
         el.style.setProperty('--ruby-spot-y', `${e.clientY - r.top}px`);

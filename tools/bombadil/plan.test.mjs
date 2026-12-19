@@ -1,7 +1,8 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { affected, dependencies, changedSections, plan, routes } from './plan.mjs';
+import test from 'node:test';
+
 import { exploreTarget } from './campaign.mjs';
+import { affected, changedSections, dependencies, plan, routes } from './plan.mjs';
 import { classify, report, StartupTimeout } from './results.mjs';
 
 test('the weekly jobs cover the entire registry exactly once', () => {
@@ -93,7 +94,9 @@ test('only a driver startup timeout gets one longer attempt in a separate folder
   const attempts = [];
   const run = async (slot) => {
     attempts.push(slot);
-    if (attempts.length === 1) throw new StartupTimeout('Driver timed out');
+    if (attempts.length === 1) {
+      throw new StartupTimeout('Driver timed out');
+    }
     return 'recorded';
   };
   assert.equal(await exploreTarget(run, options), 'recorded');

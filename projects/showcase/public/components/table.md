@@ -207,10 +207,10 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 import { Component, signal } from '@angular/core';
 import {
   RubyTableImports,
-  RubyColumn,
-  RubySort,
-  RubyTableLook,
-  RubyTableNarrow,
+  type RubyColumn,
+  type RubySort,
+  type RubyTableLook,
+  type RubyTableNarrow,
 } from '@reazndev/ruby-ui/data';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import { NgTemplateOutlet, DecimalPipe } from '@angular/common';
@@ -309,7 +309,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 })
 export class Example {
   protected readonly rows = USAGE;
-  protected readonly columns: RubyColumn<Usage>[] = [
+  protected readonly columns: Array<RubyColumn<Usage>> = [
     { key: 'provider', label: 'Provider', sortable: true },
     { key: 'model', label: 'Model' },
     { key: 'status', label: 'Status', sortable: true },
@@ -322,14 +322,25 @@ export class Example {
   protected readonly look = signal<RubyTableLook>('lines');
   protected readonly density = signal<'regular' | 'compact'>('regular');
   protected readonly narrow = signal<RubyTableNarrow>('scroll');
-  protected tone(row: Usage) {
+  protected tone(row: Usage): (typeof STATUS)[Usage['status']] {
     return STATUS[row.status];
   }
 }
 ```
 
 ```html
-<ng-container *ngTemplateOutlet="lookTable; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
+<ng-container
+    *ngTemplateOutlet="
+      lookTable;
+      context: {
+        look: 'lines',
+        density: 'regular',
+        narrow: 'scroll',
+        sel: pickedA,
+        sort: sortA,
+      }
+    "
+  />
 
 <ng-template
   #lookTable
@@ -337,7 +348,8 @@ export class Example {
   let-density="density"
   let-narrow="narrow"
   let-sel="sel"
-  let-sort="sort">
+  let-sort="sort"
+>
   <ruby-table
     class="demo"
     [look]="look"
@@ -352,13 +364,24 @@ export class Example {
     (sortChange)="sort.set($event)"
   >
     @if (look !== 'pills') {
-      <ng-template rubyCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
+      <ng-template
+        rubyCell="status"
+        let-row
+        ><ng-container *ngTemplateOutlet="status; context: { $implicit: row }"
+      /></ng-template>
     }
-    <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+    <ng-template
+      rubyCell="cost"
+      let-row
+      >{{ row.cost | number: '1.2-2' }}</ng-template
+    >
   </ruby-table>
 </ng-template>
 
-<ng-template #status let-row>
+<ng-template
+  #status
+  let-row
+>
   <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
 </ng-template>
 ```

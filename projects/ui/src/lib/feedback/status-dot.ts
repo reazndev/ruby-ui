@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, inject, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+
+import { type RubyStatus } from './status';
 import { RubyMotion } from '../foundations/motion/motion';
-import { RubyStatus } from './status';
 
 /**
  * A colored dot inside a tinted ring, for states like online, building and failed. `pulse` marks

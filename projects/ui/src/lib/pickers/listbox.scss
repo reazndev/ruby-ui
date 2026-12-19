@@ -53,11 +53,20 @@
   @include list-row.row($option: true);
   transition: color var(--t-hover) var(--ease-out);
 
-  &[data-selected] .ruby-option-label { font-weight: var(--weight); }
-  > [rubyOptionLead] { flex: none; }
-  > ruby-icon[rubyOptionLead] { font-size: 18px; color: var(--fg-3); }
+  &[data-selected] .ruby-option-label {
+    font-weight: var(--weight);
+  }
+  > [rubyOptionLead] {
+    flex: none;
+  }
+  > ruby-icon[rubyOptionLead] {
+    font-size: 18px;
+    color: var(--fg-3);
+  }
   &[data-selected] > [rubyMeta],
-  &[data-selected] [rubyOptionHint] { color: var(--fg-2); }
+  &[data-selected] [rubyOptionHint] {
+    color: var(--fg-2);
+  }
 
   .ruby-option-label {
     flex: 1;
@@ -69,7 +78,13 @@
       animation: none;
       mask-image: none;
     }
-    > [rubyOptionLabel], > [rubyOptionHint] { @include text.truncate; }
-    > [rubyOptionHint] { color: var(--fg-3); font-size: 12px; }
+    > [rubyOptionLabel],
+    > [rubyOptionHint] {
+      @include text.truncate;
+    }
+    > [rubyOptionHint] {
+      color: var(--fg-3);
+      font-size: 12px;
+    }
   }
 }

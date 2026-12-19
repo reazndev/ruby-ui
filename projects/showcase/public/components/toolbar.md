@@ -227,23 +227,33 @@ export class Example {
 
 ```html
 <ruby-toolbar aria-label="Format">
-  <ruby-toolbar-group type="multiple" [(value)]="marked" aria-label="Marks">
+  <ruby-toolbar-group
+    type="multiple"
+    [(value)]="marked"
+    aria-label="Marks"
+  >
     @for (t of marks; track t.value) {
       <button
         [rubyToolbarToggle]="t.value"
         iconOnly
         [icon]="t.icon"
-        [aria-label]="t.label"></button>
+        [aria-label]="t.label"
+      ></button>
     }
   </ruby-toolbar-group>
   <ruby-separator orientation="vertical" />
-  <ruby-toolbar-group type="single" [(value)]="align" aria-label="Align">
+  <ruby-toolbar-group
+    type="single"
+    [(value)]="align"
+    aria-label="Align"
+  >
     @for (t of aligns; track t.value) {
       <button
         [rubyToolbarToggle]="t.value"
         iconOnly
         [icon]="t.icon"
-        [aria-label]="t.label"></button>
+        [aria-label]="t.label"
+      ></button>
     }
   </ruby-toolbar-group>
   <ruby-separator orientation="vertical" />
@@ -251,11 +261,13 @@ export class Example {
     rubyIconButton
     rubyToolbarItem
     [icon]="link"
-    aria-label="Link"></button>
+    aria-label="Link"
+  ></button>
   <button
     rubyIconButton
     rubyToolbarItem
     [icon]="code"
-    aria-label="Code"></button>
+    aria-label="Code"
+  ></button>
 </ruby-toolbar>
 ```

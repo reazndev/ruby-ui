@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
-import { RubyShape } from '../foundations/shape/shape';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+
 import { RubyShapeClip } from './shape-clip';
+import { RubyShape } from '../foundations/shape/shape';
 
 /**
  * Holds media at a fixed ratio and clips it to the G2 outline the shape engine draws, cut-outs
@@ -16,10 +17,16 @@ import { RubyShapeClip } from './shape-clip';
   selector: 'ruby-aspect-frame',
   imports: [RubyShapeClip],
   template: `
-    <div class="ruby-frame-media" rubyShapeClip><ng-content /></div>
+    <div
+      class="ruby-frame-media"
+      rubyShapeClip
+      ><ng-content
+    /></div>
     <ng-content select="[rubyFrameAction]" />
   `,
-  hostDirectives: [{ directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }],
+  hostDirectives: [
+    { directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] },
+  ],
   host: { class: 'ruby-aspect-frame', 'data-layer': '-1', '[style.aspect-ratio]': 'ratio()' },
   styles: `
     /* Public knob (docs/restyling.md): --ruby-aspect-frame-radius, read with today's value as the fallback. */
@@ -41,7 +48,12 @@ import { RubyShapeClip } from './shape-clip';
       object-fit: cover;
       border: 0;
     }
-    [rubyFrameAction] { position: absolute; top: 0; right: 0; z-index: var(--z-raised); }
+    [rubyFrameAction] {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: var(--z-raised);
+    }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

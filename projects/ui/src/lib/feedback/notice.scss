@@ -33,7 +33,9 @@
   display: flex;
   flex: none;
   align-self: center;
-  &:empty { display: none; }
+  &:empty {
+    display: none;
+  }
 }
 
 :host([data-variant='compact']) {
@@ -43,9 +45,15 @@
   padding: var(--tray-pad) 16px var(--tray-pad) 12px;
   // Concentric with the action button inside: its pill corner plus the padding.
   border-radius: var(--ruby-inline-alert-radius, calc(var(--r) + var(--tray-pad)));
-  &:has(.action:not(:empty)) { padding-right: var(--tray-pad); }
-  .icon { font-size: 16px; }
-  .body { @include text.truncate; }
+  &:has(.action:not(:empty)) {
+    padding-right: var(--tray-pad);
+  }
+  .icon {
+    font-size: 16px;
+  }
+  .body {
+    @include text.truncate;
+  }
 }
 
 :host([data-variant='banner']) {
@@ -53,7 +61,10 @@
   min-height: var(--ruby-banner-height, 52px);
   padding: 8px var(--ruby-banner-padding, 10px);
   border-radius: var(--ruby-banner-radius, min(var(--r-card), 16px));
-  .text { padding-block: 4px; overflow-wrap: anywhere; }
+  .text {
+    padding-block: 4px;
+    overflow-wrap: anywhere;
+  }
 }
 
 .disc {

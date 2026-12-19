@@ -1,7 +1,9 @@
 // Run node tools/favicon.cjs after replacing the transparent Blender render.
 const fs = require('node:fs');
 const path = require('node:path');
+
 const { chromium } = require('playwright-core');
+
 const { light } = require('./tokens/palette.json');
 
 const out = path.resolve(__dirname, '../projects/showcase/public');
@@ -31,26 +33,29 @@ async function build() {
     const page = await browser.newPage();
     await page.setContent(`<img src="data:image/png;base64,${mark}">`);
     const png = async (size, inset = 0, background) => {
-      const data = await page.evaluate(async ({ size, inset, background }) => {
-        const image = document.images[0];
-        await image.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (background) {
-          ctx.fillStyle = background;
-          ctx.fillRect(0, 0, size, size);
-        }
-        ctx.imageSmoothingQuality = 'high';
-        const width = size - 2 * inset;
-        ctx.drawImage(image, inset, inset, width, width);
-        return canvas.toDataURL().split(',')[1];
-      }, { size, inset, background });
+      const data = await page.evaluate(
+        async ({ size, inset, background }) => {
+          const image = document.images[0];
+          await image.decode();
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (background) {
+            ctx.fillStyle = background;
+            ctx.fillRect(0, 0, size, size);
+          }
+          ctx.imageSmoothingQuality = 'high';
+          const width = size - 2 * inset;
+          ctx.drawImage(image, inset, inset, width, width);
+          return canvas.toDataURL().split(',')[1];
+        },
+        { size, inset, background },
+      );
       return Buffer.from(data, 'base64');
     };
 
     const sizes = [16, 32, 48];
-    const pngs = await Promise.all(sizes.map(size => png(size)));
+    const pngs = await Promise.all(sizes.map((size) => png(size)));
     fs.writeFileSync(path.join(out, 'favicon.ico'), ico(sizes, pngs));
     fs.writeFileSync(path.join(out, 'favicon.png'), await png(64));
     // iOS masks the corners, so leave padding around the mark on the light ground.

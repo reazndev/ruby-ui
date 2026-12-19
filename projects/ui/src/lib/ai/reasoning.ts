@@ -1,24 +1,37 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
   computed,
   effect,
+  ElementRef,
   inject,
   input,
   model,
   signal,
   untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyMotion } from '../foundations/motion/motion';
-import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from '../display/collapsible';
+
+import {
+  RubyCollapsible,
+  RubyCollapsibleContent,
+  RubyCollapsibleTrigger,
+} from '../display/collapsible';
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubyTextShimmer } from '../effects/text-shimmer';
-import { RubyInteractive } from '../foundations/interactions';
-import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoader, rubyLoaderCircle, rubyX } from '../icons';
+import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
+import {
+  rubyCheck,
+  rubyChevronDown,
+  RubyIcon,
+  rubyLoader,
+  rubyLoaderCircle,
+  rubyX,
+} from '../icons';
 import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
 
@@ -33,29 +46,45 @@ import { injectRubyLabels } from '../services/labels';
  */
 @Component({
   selector: 'ruby-reasoning',
-  imports: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyContentSwap, RubyTextShimmer, RubyIcon, RubyInteractive],
+  imports: [
+    RubyCollapsible,
+    RubyCollapsibleTrigger,
+    RubyCollapsibleContent,
+    RubyContentSwap,
+    RubyTextShimmer,
+    RubyIcon,
+    RubyInteractive,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
-    <div rubyCollapsible [(open)]="open">
+    <div
+      rubyCollapsible
+      [(open)]="open"
+    >
       <button
         type="button"
         class="ruby-reasoning-trigger ruby-touch"
         rubyCollapsibleTrigger
-        rubyInteractive>
+        rubyInteractive
+      >
         <ruby-content-swap
           [key]="running()"
           [direction]="running() ? -1 : 1"
           axis="y"
-          distance="8px">
+          distance="8px"
+        >
           @if (running()) {
             <span rubyTextShimmer>{{ labels.thinking }}</span>
           } @else {
             <span>{{ shownSeconds() ? labels.thoughtFor(shownSeconds()) : labels.reasoning }}</span>
           }
         </ruby-content-swap>
-        <ruby-icon class="ruby-chevron" [icon]="chevron" />
+        <ruby-icon
+          class="ruby-chevron"
+          [icon]="chevron"
+        />
       </button>
       <ruby-collapsible-content>
         <div class="ruby-reasoning-body"><ng-content /></div>
@@ -65,7 +94,10 @@ import { injectRubyLabels } from '../services/labels';
   styles: `
     /* Public knobs (docs/restyling.md): --ruby-reasoning-and-tool-call-height, -radius, -gap,
        -font-size. Each is only read, with today's value as the fallback. */
-    .ruby-reasoning { display: block; min-width: 0; }
+    .ruby-reasoning {
+      display: block;
+      min-width: 0;
+    }
     .ruby-reasoning-trigger {
       position: relative;
       display: inline-flex;
@@ -85,11 +117,23 @@ import { injectRubyLabels } from '../services/labels';
         color var(--t-hover) var(--ease-out),
         scale var(--t-move) var(--ease-out);
     }
-    .ruby-reasoning-trigger:is([data-hover], [data-press]) { background: var(--hover-fill); color: var(--fg); }
-    .ruby-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-    .ruby-reasoning-trigger > .ruby-chevron { font-size: 14px; color: var(--fg-3); }
+    .ruby-reasoning-trigger:is([data-hover], [data-press]) {
+      background: var(--hover-fill);
+      color: var(--fg);
+    }
+    .ruby-reasoning-trigger:focus-visible {
+      outline: var(--focus-width) solid var(--focus);
+      outline-offset: var(--focus-offset);
+    }
+    .ruby-reasoning-trigger > .ruby-chevron {
+      font-size: 14px;
+      color: var(--fg-3);
+    }
     /* A softer, slower light keeps the label calm while it thinks. */
-    .ruby-reasoning-trigger .ruby-shimmer { --ruby-shimmer-peak: var(--fg-2); animation-duration: calc(3000ms * var(--speed, 1)); }
+    .ruby-reasoning-trigger .ruby-shimmer {
+      --ruby-shimmer-peak: var(--fg-2);
+      animation-duration: calc(3000ms * var(--speed, 1));
+    }
     .ruby-reasoning-body {
       margin: 6px 0 4px 3px;
       padding: 2px 0 2px 14px;
@@ -97,7 +141,10 @@ import { injectRubyLabels } from '../services/labels';
       color: var(--fg-2);
       font-size: var(--ruby-reasoning-and-tool-call-font-size, 13px);
     }
-    .ruby-reasoning-body .ruby-stream { color: inherit; font-size: inherit; }
+    .ruby-reasoning-body .ruby-stream {
+      color: inherit;
+      font-size: inherit;
+    }
   `,
 })
 export class RubyReasoning {
@@ -116,8 +163,11 @@ export class RubyReasoning {
     effect(() => {
       const running = this.running();
       untracked(() => {
-        if (running) start = performance.now();
-        else if (start) this.measured.set(Math.max(1, Math.round((performance.now() - start) / 1000)));
+        if (running) {
+          start = performance.now();
+        } else if (start !== 0) {
+          this.measured.set(Math.max(1, Math.round((performance.now() - start) / 1000)));
+        }
       });
     });
   }
@@ -149,9 +199,20 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
     '[attr.data-status]': 'status()',
   },
   template: `
-    <span class="ruby-tool-icon" #spin><ruby-icon [icon]="icon()" morph="spring" /></span>
+    <span
+      class="ruby-tool-icon"
+      #spin
+      ><ruby-icon
+        [icon]="icon()"
+        morph="spring"
+    /></span>
     <!-- Two spans: the shimmer and the edge fade are both animations. -->
-    <span class="ruby-tool-label ruby-truncate"><span rubyTextShimmer [class.ruby-tool-still]="status() !== 'running'"><ng-content /></span></span>
+    <span class="ruby-tool-label ruby-truncate"
+      ><span
+        rubyTextShimmer
+        [class.ruby-tool-still]="status() !== 'running'"
+        ><ng-content /></span
+    ></span>
     <span class="ruby-tool-meta"><ng-content select="[rubyToolMeta]" /></span>
   `,
   styles: `
@@ -164,7 +225,8 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
       min-width: 0;
       min-height: var(--ruby-reasoning-and-tool-call-height, 28px);
       color: var(--fg-2);
-      font: var(--weight-content) var(--ruby-reasoning-and-tool-call-font-size, 13px)/1.3 var(--font);
+      font: var(--weight-content) var(--ruby-reasoning-and-tool-call-font-size, 13px)/1.3
+        var(--font);
     }
     .ruby-tool-icon {
       display: inline-grid;
@@ -176,15 +238,40 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
       color: var(--fg-3);
       transition: color var(--t-hover) var(--ease-out);
     }
-    .ruby-tool-call[data-status='done'] .ruby-tool-icon { color: var(--success-fg); }
-    .ruby-tool-call[data-status='error'] .ruby-tool-icon { color: var(--danger-fg); }
-    .ruby-tool-call[data-status='running'] .ruby-tool-icon { animation: ruby-tool-spin calc(900ms * var(--speed)) linear infinite; }
-    .ruby-tool-label { min-width: 0; }
-    .ruby-tool-label .ruby-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
-    .ruby-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
-    .ruby-tool-meta:empty { display: none; }
+    .ruby-tool-call[data-status='done'] .ruby-tool-icon {
+      color: var(--success-fg);
+    }
+    .ruby-tool-call[data-status='error'] .ruby-tool-icon {
+      color: var(--danger-fg);
+    }
+    .ruby-tool-call[data-status='running'] .ruby-tool-icon {
+      animation: ruby-tool-spin calc(900ms * var(--speed)) linear infinite;
+    }
+    .ruby-tool-label {
+      min-width: 0;
+    }
+    .ruby-tool-label .ruby-tool-still {
+      background: none;
+      color: var(--fg);
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+    .ruby-tool-meta {
+      margin-left: auto;
+      flex: none;
+      color: var(--fg-3);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ruby-tool-meta:empty {
+      display: none;
+    }
 
-    @keyframes ruby-tool-spin { to { rotate: 1turn; } }
+    @keyframes ruby-tool-spin {
+      to {
+        rotate: 1turn;
+      }
+    }
   `,
 })
 export class RubyToolCall {
@@ -193,8 +280,10 @@ export class RubyToolCall {
 
   private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly spin = viewChild.required<unknown, ElementRef<HTMLElement>>('spin', {
+    read: ElementRef,
+  });
 
   /** At Instant nothing spins, so a running call shows the spoked loader, which reads as busy standing still. */
   protected readonly icon = computed(() => {
@@ -211,8 +300,12 @@ export class RubyToolCall {
         if (was === 'running' && status !== 'running') {
           this.settle();
           // Only the icon changes, which the status role does not read out.
-          const label = this.host.querySelector('.ruby-tool-label')?.textContent?.trim() ?? '';
-          void this.announcer.polite(status === 'error' ? this.labels.toolFailed(label) : this.labels.toolDone(label));
+          const label = this.host.querySelector('.ruby-tool-label')?.textContent.trim() ?? '';
+          this.announcer
+            .polite(
+              status === 'error' ? this.labels.toolFailed(label) : this.labels.toolDone(label),
+            )
+            .catch((error: unknown) => reportError(error));
         }
         was = status;
       });
@@ -225,8 +318,10 @@ export class RubyToolCall {
    */
   private settle(): void {
     const el = this.spin().nativeElement;
-    const from = parseFloat(getComputedStyle(el).rotate) || 0;
-    if (this.motion.instant() || !from) return;
+    const from = nonZeroOr(parseFloat(getComputedStyle(el).rotate), 0);
+    if (this.motion.instant() || from === 0) {
+      return;
+    }
     const duration = 2 * ((360 - from) / 360) * this.motion.ms(SPIN_PERIOD);
     el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration, easing: SETTLE_EASE });
   }

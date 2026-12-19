@@ -1,6 +1,14 @@
-$dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent) 0.8px, transparent 1px);
+$dots: radial-gradient(
+  circle,
+  color-mix(in oklab, var(--fg-3) 29%, transparent) 0.8px,
+  transparent 1px
+);
 
-:host { display: block; min-width: 0; width: 100%; }
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
 
 .frame {
   border-radius: var(--r-card);
@@ -71,7 +79,9 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
 }
 
 @media (hover: none) {
-  .surfaces { opacity: 1; }
+  .surfaces {
+    opacity: 1;
+  }
 }
 
 .swatch {
@@ -99,7 +109,12 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
   justify-content: space-between;
   padding: 0 14px;
 
-  ruby-segmented button { font-size: 12px; height: 26px; padding-inline: 10px; gap: 5px; }
+  ruby-segmented button {
+    font-size: 12px;
+    height: 26px;
+    padding-inline: 10px;
+    gap: 5px;
+  }
 }
 
 // The source and its controls share the same well.
@@ -112,18 +127,24 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
 
 :host ::ng-deep .source .ruby-code-body {
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 :host ::ng-deep .source ruby-code-block.long {
   &.folded .ruby-code > code {
     mask-image: linear-gradient(black calc(100% - 2lh), transparent);
   }
-  &:not(.folded) .ruby-code-line:last-child { padding-inline-end: 128px; }
+  &:not(.folded) .ruby-code-line:last-child {
+    padding-inline-end: 128px;
+  }
 }
 
 // Not a child of the animate-height area, so the button appears without its enter fade.
-.more-slot { display: contents; }
+.more-slot {
+  display: contents;
+}
 
 .more {
   display: flex;
@@ -134,18 +155,37 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 
-  button { min-inline-size: 6.5rem; }
-  button ::ng-deep ruby-icon { transition: rotate var(--t-move) var(--ease-out); }
-  button[aria-expanded='true'] ::ng-deep ruby-icon { rotate: 180deg; }
+  button {
+    min-inline-size: 6.5rem;
+  }
+  button ::ng-deep ruby-icon {
+    transition: rotate var(--t-move) var(--ease-out);
+  }
+  button[aria-expanded='true'] ::ng-deep ruby-icon {
+    rotate: 180deg;
+  }
 }
 
 @media (max-width: 600px) {
-  .preview { padding: 24px 14px; }
+  .preview {
+    padding: 24px 14px;
+  }
   :host ::ng-deep .source {
-    .ruby-code > code { min-width: 0; }
-    .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-    .ruby-code { font-size: 12px; }
-    .ruby-code-frame { --code-pad: 8px; }
-    .ruby-code-no { padding-right: 10px; }
+    .ruby-code > code {
+      min-width: 0;
+    }
+    .ruby-code-text {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .ruby-code {
+      font-size: 12px;
+    }
+    .ruby-code-frame {
+      --code-pad: 8px;
+    }
+    .ruby-code-no {
+      padding-right: 10px;
+    }
   }
 }

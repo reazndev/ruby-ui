@@ -2,41 +2,43 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import {
   CDK_DROP_LIST_GROUP,
   CdkDrag,
-  CdkDragDrop,
+  type CdkDragDrop,
   CdkDragHandle,
   CdkDragPlaceholder,
   CdkDragPreview,
-  CdkDragStart,
+  type CdkDragStart,
   CdkDropList,
   moveItemInArray,
   transferArrayItem,
 } from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  Directive,
-  ElementRef,
-  Injector,
-  TemplateRef,
-  ViewEncapsulation,
-  afterNextRender,
   contentChild,
+  Directive,
   effect,
+  ElementRef,
   inject,
+  Injector,
   input,
   model,
   output,
+  TemplateRef,
   untracked,
+  ViewEncapsulation,
 } from '@angular/core';
+
+import { RubyEmptyState } from '../feedback/empty-state';
+import { cancelAnimations } from '../foundations/dom';
+import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RubyEmptyState } from '../feedback/empty-state';
-import { RubyIcon, rubyGripVertical, rubyInbox } from '../icons';
+import { rubyGripVertical, RubyIcon, rubyInbox } from '../icons';
 import { injectRubyLabels } from '../services/labels';
-import { cancelAnimations } from '../foundations/dom';
 
 let uid = 0;
 
@@ -65,23 +67,40 @@ export class RubySortableItem<T = unknown> {
  */
 @Component({
   selector: 'ruby-sortable-list',
-  imports: [CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview, CdkDragPlaceholder, NgTemplateOutlet, RubyShape, RubyLayer, RubyIcon, RubyEmptyState],
+  imports: [
+    CdkDropList,
+    CdkDrag,
+    CdkDragHandle,
+    CdkDragPreview,
+    CdkDragPlaceholder,
+    NgTemplateOutlet,
+    RubyShape,
+    RubyLayer,
+    RubyIcon,
+    RubyEmptyState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ruby-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
+  host: {
+    class: 'ruby-sortable',
+    '[attr.data-look]': 'look()',
+    '(document:keydown.escape)': 'cancelDrag()',
+  },
   template: `
     <div
       class="ruby-sortable-list"
       cdkDropList
       [cdkDropListData]="this"
       [cdkDropListLockAxis]="grouped ? null : 'y'"
-      (cdkDropListDropped)="drop($event)">
+      (cdkDropListDropped)="drop($event)"
+    >
       @if (items().length && look() === 'rows') {
         <span
           class="ruby-sortable-tray"
           rubyShape
           rubyLayer="-1"
-          aria-hidden="true"></span>
+          aria-hidden="true"
+        ></span>
       }
       @for (item of items(); track item; let i = $index) {
         <div
@@ -99,7 +118,8 @@ export class RubySortableItem<T = unknown> {
               rubyShape
               rubyLayer="1"
               rubyPaint="control"
-              aria-hidden="true"></span>
+              aria-hidden="true"
+            ></span>
           }
           <button
             type="button"
@@ -112,26 +132,54 @@ export class RubySortableItem<T = unknown> {
             <ruby-icon [icon]="grip" />
           </button>
           <!-- Rows light up as a whole on hover, so with a mouse the whole row picks up. -->
-          <div class="ruby-sortable-body" cdkDragHandle [cdkDragHandleDisabled]="look() !== 'rows' || !finePointer">
-            <ng-container *ngTemplateOutlet="content().template; context: { $implicit: item, index: i }" />
+          <div
+            class="ruby-sortable-body"
+            cdkDragHandle
+            [cdkDragHandleDisabled]="look() !== 'rows' || !finePointer"
+          >
+            <ng-container
+              *ngTemplateOutlet="content().template; context: { $implicit: item, index: i }"
+            />
           </div>
-          <div *cdkDragPlaceholder class="ruby-sortable-slot" rubyShape rubyLayer="-1"></div>
-          <ng-template cdkDragPreview [matchSize]="true">
+          <div
+            *cdkDragPlaceholder
+            class="ruby-sortable-slot"
+            rubyShape
+            rubyLayer="-1"
+          ></div>
+          <ng-template
+            cdkDragPreview
+            [matchSize]="true"
+          >
             <div class="ruby-sortable-preview">
-              <div class="ruby-sortable-item ruby-sortable-lifted" rubyShape rubyLayer="1">
+              <div
+                class="ruby-sortable-item ruby-sortable-lifted"
+                rubyShape
+                rubyLayer="1"
+              >
                 <span class="ruby-sortable-grip"><ruby-icon [icon]="grip" /></span>
                 <div class="ruby-sortable-body">
-                  <ng-container *ngTemplateOutlet="content().template; context: { $implicit: item, index: i }" />
+                  <ng-container
+                    *ngTemplateOutlet="content().template; context: { $implicit: item, index: i }"
+                  />
                 </div>
               </div>
             </div>
           </ng-template>
         </div>
       } @empty {
-        <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" [text]="labels.nothingToSort" /></ng-content>
+        <ng-content select="ruby-empty-state"
+          ><ruby-empty-state
+            [icon]="emptyIcon"
+            [text]="labels.nothingToSort"
+        /></ng-content>
       }
     </div>
-    <span [id]="hintId" hidden>{{ labels.sortHint }}</span>
+    <span
+      [id]="hintId"
+      hidden
+      >{{ labels.sortHint }}</span
+    >
   `,
   styleUrl: './sortable-list.scss',
 })
@@ -150,16 +198,19 @@ export class RubySortableList<T> {
   protected readonly hintId = `ruby-sortable-hint-${++uid}`;
   protected readonly content = contentChild.required(RubySortableItem);
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
   /** Same query as the `interactions.hover` mixin: rows show hover only with a mouse. */
-  protected readonly finePointer = !!this.host.ownerDocument.defaultView?.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+  protected readonly finePointer =
+    this.browser()?.matchMedia?.('(hover: hover) and (pointer: fine)').matches === true;
   private readonly announcer = inject(LiveAnnouncer);
   private readonly injector = inject(Injector);
   /** Where the pointer picked the item up, while a mouse drag runs. */
   protected pickup: { clientX: number; clientY: number } | null = null;
   /** Set by a drop: the CDK has already moved the items on screen. */
   private dropped = false;
+
+  private pendingFocus?: ReturnType<typeof afterNextRender>;
 
   constructor() {
     // A new order from a key or from outside: the items glide from where they stood. The effect
@@ -176,9 +227,13 @@ export class RubySortableList<T> {
       });
     });
   }
+  private browser(): Partial<Window> | null {
+    return this.host.ownerDocument.defaultView;
+  }
 
   protected onDragStart({ event }: CdkDragStart): void {
-    this.pickup = event instanceof MouseEvent ? { clientX: event.clientX, clientY: event.clientY } : null;
+    this.pickup =
+      event instanceof MouseEvent ? { clientX: event.clientX, clientY: event.clientY } : null;
   }
 
   /**
@@ -187,11 +242,15 @@ export class RubySortableList<T> {
    */
   protected cancelDrag(): void {
     const at = this.pickup;
-    if (!at) return;
+    if (!at) {
+      return;
+    }
     const doc = this.host.ownerDocument;
     doc.dispatchEvent(new MouseEvent('mousemove', { ...at, bubbles: true, cancelable: true }));
     doc.dispatchEvent(new MouseEvent('mouseup', { ...at, bubbles: true, cancelable: true }));
-    this.announcer.announce(this.labels.sortCancelled);
+    this.announcer
+      .announce(this.labels.sortCancelled)
+      .catch((error: unknown) => reportError(error));
   }
 
   protected drop(event: CdkDragDrop<RubySortableList<T>>): void {
@@ -203,28 +262,48 @@ export class RubySortableList<T> {
       source.dropped = this.dropped = true;
       source.items.set(from);
       this.items.set(to);
-      this.transfer.emit({ item: to[event.currentIndex], from: event.previousIndex, to: event.currentIndex });
+      this.transfer.emit({
+        item: to[event.currentIndex],
+        from: event.previousIndex,
+        to: event.currentIndex,
+      });
       return;
     }
-    if (event.previousIndex === event.currentIndex) return;
+    if (event.previousIndex === event.currentIndex) {
+      return;
+    }
     this.dropped = true;
     this.move(event.previousIndex, event.currentIndex);
   }
 
-  private pendingFocus?: ReturnType<typeof afterNextRender>;
-
   protected onKey(event: KeyboardEvent, item: T): void {
     const index = this.items().indexOf(item);
-    if (index < 0) return;
+    if (index < 0) {
+      return;
+    }
     const last = this.items().length - 1;
-    const target: Record<string, number> = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: last };
+    const target: Record<string, number> = {
+      ArrowUp: index - 1,
+      ArrowDown: index + 1,
+      Home: 0,
+      End: last,
+    };
     const to = target[event.key] ?? index;
-    if (to === index || to < 0 || to > last) return;
+    if (to === index || to < 0 || to > last) {
+      return;
+    }
     event.preventDefault();
     this.move(index, to);
     this.pendingFocus?.destroy();
-    this.pendingFocus = afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ruby-sortable-grip')?.focus(), { injector: this.injector });
-    this.announcer.announce(this.labels.sortPosition(this.label()(this.items()[to]), to + 1, this.items().length));
+    this.pendingFocus = afterNextRender(
+      () => this.elements()[to]?.querySelector<HTMLElement>('.ruby-sortable-grip')?.focus(),
+      { injector: this.injector },
+    );
+    this.announcer
+      .announce(
+        this.labels.sortPosition(this.label()(this.items()[to]), to + 1, this.items().length),
+      )
+      .catch((error: unknown) => reportError(error));
   }
 
   private move(from: number, to: number): void {
@@ -234,7 +313,9 @@ export class RubySortableList<T> {
   }
 
   private elements(): HTMLElement[] {
-    return [...this.host.querySelectorAll<HTMLElement>('.ruby-sortable-list > .ruby-sortable-item')];
+    return [
+      ...this.host.querySelectorAll<HTMLElement>('.ruby-sortable-list > .ruby-sortable-item'),
+    ];
   }
 
   private rects(): Map<HTMLElement, number> {
@@ -248,12 +329,20 @@ export class RubySortableList<T> {
   private glide(before: Map<HTMLElement, number>): void {
     const elements = this.elements();
     elements.forEach((el) => cancelAnimations(el));
-    if (this.motion.instant()) return;
+    if (this.motion.instant()) {
+      return;
+    }
     elements.forEach((el) => {
-      const dy = (before.get(el) ?? el.getBoundingClientRect().top) - el.getBoundingClientRect().top;
-      if (Math.abs(dy) < 1) return;
+      const dy =
+        (before.get(el) ?? el.getBoundingClientRect().top) - el.getBoundingClientRect().top;
+      if (Math.abs(dy) < 1) {
+        return;
+      }
       const duration = this.motion.ms(RUBY_DURATION.move);
-      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration, easing: RUBY_EASE.io });
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], {
+        duration,
+        easing: RUBY_EASE.io,
+      });
       motionBlur(el, duration, 1.2, 'y');
     });
   }

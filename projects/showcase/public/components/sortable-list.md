@@ -197,20 +197,37 @@ const TASKS: Task[] = [
 export class Example {
   protected readonly a = signal(TASKS.slice(0, 4));
   protected readonly b = signal(TASKS.slice(0, 4));
-  protected readonly title = (t: Task) => t.title;
+  protected readonly title = (t: Task): string => t.title;
 }
 ```
 
 ```html
-<ruby-sortable-list class="demo" [(items)]="a" [label]="title">
-  <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+<ruby-sortable-list
+  class="demo"
+  [(items)]="a"
+  [label]="title"
+>
+  <ng-template
+    rubySortableItem
+    let-t
+    ><span class="row"
+      >{{ t.title }}<span class="due">{{ t.due }}</span></span
+    ></ng-template
+  >
 </ruby-sortable-list>
 
 <ruby-sortable-list
   class="demo"
   look="rows"
   [(items)]="b"
-  [label]="title">
-  <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+  [label]="title"
+>
+  <ng-template
+    rubySortableItem
+    let-t
+    ><span class="row"
+      >{{ t.title }}<span class="due">{{ t.due }}</span></span
+    ></ng-template
+  >
 </ruby-sortable-list>
 ```

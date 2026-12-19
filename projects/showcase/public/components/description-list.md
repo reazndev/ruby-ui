@@ -164,7 +164,10 @@ export class Example {
 ```html
 <ruby-description-list class="demo">
   @for (p of pairs; track p.k) {
-    <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+    <div
+      ><dt>{{ p.k }}</dt
+      ><dd>{{ p.v }}</dd></div
+    >
   }
 </ruby-description-list>
 ```

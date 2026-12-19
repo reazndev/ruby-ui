@@ -1,6 +1,7 @@
 import { DOCUMENT, ViewportScroller } from '@angular/common';
-import { Injectable, Provider, inject, signal } from '@angular/core';
-import { RubyFeature, makeRubyFeature } from '../foundations/config/config';
+import { inject, Injectable, type Provider, signal } from '@angular/core';
+
+import { makeRubyFeature, type RubyFeature } from '../foundations/config/tokens';
 
 /**
  * The element that scrolls the page content: the sidebar's main panel while it scrolls on its own,
@@ -35,8 +36,11 @@ class RubyPanelViewportScroller implements ViewportScroller {
   }
 
   scrollToAnchor(anchor: string, options?: ScrollOptions): void {
-    const el = this.doc.getElementById(anchor) ?? this.doc.getElementsByName(anchor)[0];
-    if (!el) return;
+    const el =
+      this.doc.getElementById(anchor) ?? Array.from(this.doc.getElementsByName(anchor)).at(0);
+    if (!el) {
+      return;
+    }
     const target = this.target();
     // The window's scroller starts at the top of the screen; a panel starts at its own edge.
     const box = target === this.root.panel() ? target.getBoundingClientRect() : { left: 0, top: 0 };
@@ -51,7 +55,9 @@ class RubyPanelViewportScroller implements ViewportScroller {
 
   setHistoryScrollRestoration(scrollRestoration: 'auto' | 'manual'): void {
     const history = this.doc.defaultView?.history;
-    if (history) history.scrollRestoration = scrollRestoration;
+    if (history) {
+      history.scrollRestoration = scrollRestoration;
+    }
   }
 
   private target(): Element {

@@ -39,9 +39,13 @@
 
 // During a fold both trails share the row. Measure each crumb at its own width.
 .ruby-crumbs[data-sizing] .ruby-crumb,
-.ruby-crumbs:has([data-moving]) .ruby-crumb { flex: none; }
+.ruby-crumbs:has([data-moving]) .ruby-crumb {
+  flex: none;
+}
 
-.ruby-crumb[data-moving] > .ruby-crumb-link { overflow: clip; }
+.ruby-crumb[data-moving] > .ruby-crumb-link {
+  overflow: clip;
+}
 
 .ruby-crumb-link {
   box-sizing: border-box;
@@ -67,8 +71,13 @@
     min-width: 0;
     @include text.truncate;
   }
-  ruby-icon { flex: none; font-size: 14px; }
-  &[data-hot] { color: var(--fg); }
+  ruby-icon {
+    flex: none;
+    font-size: 14px;
+  }
+  &[data-hot] {
+    color: var(--fg);
+  }
 }
 
 // A block, not the link's flex box: Firefox only puts its "…" fallback on block text.
@@ -81,7 +90,9 @@
   @include text.truncate;
 }
 
-.ruby-crumb-more { padding: 0 6px; }
+.ruby-crumb-more {
+  padding: 0 6px;
+}
 
 .ruby-crumb-sep {
   display: flex;
@@ -96,7 +107,10 @@
   border-radius: var(--ruby-breadcrumbs-radius, var(--r));
   background: var(--hover-fill);
   transition-property: transform, width, height, opacity;
-  &[data-empty] { visibility: visible; opacity: 0; }
+  &[data-empty] {
+    visibility: visible;
+    opacity: 0;
+  }
 }
 
 // A pill: round ends need no shape engine, and items resize while the trail folds.
@@ -111,4 +125,6 @@
   box-shadow: var(--l-n1);
 }
 
-.ruby-crumb-menu-item { text-decoration: none; }
+.ruby-crumb-menu-item {
+  text-decoration: none;
+}

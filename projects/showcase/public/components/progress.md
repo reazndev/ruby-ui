@@ -128,7 +128,14 @@ export class Example {}
 
 ```html
 <div class="col">
-  <ruby-progress [value]="45" aria-label="Upload" />
-  <ruby-progress [value]="45" aria-label="Upload" style="--track-h: 4px" />
+  <ruby-progress
+    [value]="45"
+    aria-label="Upload"
+  />
+  <ruby-progress
+    [value]="45"
+    aria-label="Upload"
+    style="--track-h: 4px"
+  />
 </div>
 ```

@@ -23,7 +23,8 @@
   // A drag that starts on the text is a swipe; a text selection would swallow it.
   user-select: none;
   opacity: 0;
-  transform: translate(calc(var(--x) + var(--sx)), calc(var(--y) + var(--dy) + var(--sy))) scale(var(--s));
+  transform: translate(calc(var(--x) + var(--sx)), calc(var(--y) + var(--dy) + var(--sy)))
+    scale(var(--s));
   transition:
     transform var(--t-enter) var(--ease-spring),
     opacity var(--t-enter) var(--ease-out);
@@ -41,8 +42,12 @@
   transform-origin: 50% 100%;
   --from: calc(-100% - 32px);
 }
-:host([data-position-x='end']) { right: 0; }
-:host([data-position-x='start']) { left: 0; }
+:host([data-position-x='end']) {
+  right: 0;
+}
+:host([data-position-x='start']) {
+  left: 0;
+}
 :host([data-position-x='center']) {
   left: 0;
   --x: -50%;
@@ -57,10 +62,14 @@
     ruby-toast-fade var(--t-enter) var(--ease-out) backwards;
 }
 @keyframes ruby-toast-in {
-  from { translate: 0 var(--from); }
+  from {
+    translate: 0 var(--from);
+  }
 }
 @keyframes ruby-toast-fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 // Collapsed: older toasts tuck behind the front one, 10px further out and 5% smaller each, at
@@ -83,8 +92,12 @@
   height: calc(var(--ngp-toast-gap) + 2px);
   pointer-events: auto;
 }
-:host([data-position-y='bottom'][data-expanded='true'])::after { bottom: 100%; }
-:host([data-position-y='top'][data-expanded='true'])::after { top: 100%; }
+:host([data-position-y='bottom'][data-expanded='true'])::after {
+  bottom: 100%;
+}
+:host([data-position-y='top'][data-expanded='true'])::after {
+  top: 100%;
+}
 
 :host([data-visible='false']) {
   opacity: 0;

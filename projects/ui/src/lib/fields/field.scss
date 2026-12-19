@@ -18,9 +18,15 @@
   // Keep the last control concentric with the end of the field: a trailing button sits closer to
   // the end so it looks centred in the pill's round cap, and a text button there keeps its corners
   // concentric with the field's.
-  &:has(> :is(button, .ruby-kbd):last-child) { padding-right: var(--trail-inset); }
-  > button.ruby-btn:last-child:not(.ruby-btn-only-icon) { border-radius: max(0px, calc(var(--r) - var(--trail-inset))); }
-  &:has(> .ruby-kbd:last-child) { padding-right: 8px; }
+  &:has(> :is(button, .ruby-kbd):last-child) {
+    padding-right: var(--trail-inset);
+  }
+  > button.ruby-btn:last-child:not(.ruby-btn-only-icon) {
+    border-radius: max(0px, calc(var(--r) - var(--trail-inset)));
+  }
+  &:has(> .ruby-kbd:last-child) {
+    padding-right: 8px;
+  }
 
   // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
   // `.ruby-field-footer` takes its own row below the text (actions, a counter).
@@ -30,7 +36,9 @@
     height: auto;
     padding: 9px var(--ruby-field-padding, 14px);
     border-radius: var(--ruby-field-radius, var(--r-card));
-    > ruby-icon { margin-top: 2px; }
+    > ruby-icon {
+      margin-top: 2px;
+    }
   }
   &:has(> .ruby-field-footer) {
     --footer-pad: 8px;
@@ -38,7 +46,9 @@
   }
   // Square icon buttons in the footer sit in the field's corner, so their corners stay concentric
   // with it; round ones stay circles.
-  > .ruby-field-footer { --r-icon: max(0px, calc(var(--r-card) - var(--footer-pad, 0px))); }
+  > .ruby-field-footer {
+    --r-icon: max(0px, calc(var(--r-card) - var(--footer-pad, 0px)));
+  }
 }
 
 .ruby-input,
@@ -54,13 +64,26 @@
   font: 400 var(--ruby-field-font-size, 0.875rem)/1.45 var(--font);
   outline: none;
 
-  &:focus-visible { outline: none; }
-  &::placeholder { color: var(--fg-3); opacity: 1; }
-  &:disabled { cursor: not-allowed; }
+  &:focus-visible {
+    outline: none;
+  }
+  &::placeholder {
+    color: var(--fg-3);
+    opacity: 1;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
   // Browser autofill keeps our surface instead of painting its own.
-  &:autofill { transition: background-color 600000s 0s, color 600000s 0s; }
+  &:autofill {
+    transition:
+      background-color 600000s 0s,
+      color 600000s 0s;
+  }
   &::-webkit-search-decoration,
-  &::-webkit-search-cancel-button { appearance: none; }
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
 }
 
 // A long value fades at the edge where it is cut (`rubyScrollFade` on the input).
@@ -70,7 +93,9 @@
   padding-block-start: var(--cap-inset);
 
   // Masked dots already sit on the centre line.
-  &[type='password']:not(:placeholder-shown) { --cap-inset: 0px; }
+  &[type='password']:not(:placeholder-shown) {
+    --cap-inset: 0px;
+  }
 }
 
 .ruby-field-footer {
@@ -110,8 +135,12 @@
   height: var(--ruby-field-height, #{tokens.dense(48px)});
 
   // A leading icon takes the first column; trailing items fill implicit columns after the text.
-  &:has(> ruby-icon ~ .ruby-input) { grid-template-columns: auto minmax(0, 1fr); }
-  > :is(.ruby-label, .ruby-input) { grid-area: 1 / -2 / 2 / -1; }
+  &:has(> ruby-icon ~ .ruby-input) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  > :is(.ruby-label, .ruby-input) {
+    grid-area: 1 / -2 / 2 / -1;
+  }
 
   > .ruby-label {
     @include interactions.stable-text;
@@ -131,10 +160,17 @@
   }
 
   // The placeholder leaves fast so the returning label never lands on it.
-  > .ruby-input::placeholder { opacity: 0; transition: opacity var(--t-press) var(--ease-out); }
+  > .ruby-input::placeholder {
+    opacity: 0;
+    transition: opacity var(--t-press) var(--ease-out);
+  }
   // Without a label inside there is nothing to float: the value stays centred.
-  &:has(> .ruby-label) > .ruby-input { padding-block-start: calc(2 * var(--float-shift) + var(--cap-inset)); }
-  &:not(:has(> .ruby-label)) > .ruby-input::placeholder { opacity: 1; }
+  &:has(> .ruby-label) > .ruby-input {
+    padding-block-start: calc(2 * var(--float-shift) + var(--cap-inset));
+  }
+  &:not(:has(> .ruby-label)) > .ruby-input::placeholder {
+    opacity: 1;
+  }
   // The placeholder waits until the floating label has left the value line.
   &:focus-within > .ruby-input::placeholder {
     opacity: 1;
@@ -146,12 +182,20 @@
   &:is(:focus-within, [data-filled], :has(> .ruby-input:autofill)) > .ruby-label {
     transform: translateY(calc(-1 * var(--float-shift))) scale(var(--float-scale));
   }
-  &:focus-within > .ruby-label { color: var(--fg-2); }
-  &:has([aria-invalid='true']) > .ruby-label { color: var(--danger-fg); }
+  &:focus-within > .ruby-label {
+    color: var(--fg-2);
+  }
+  &:has([aria-invalid='true']) > .ruby-label {
+    color: var(--danger-fg);
+  }
 
   // A trailing button or Kbd sits concentric in the pill's round end, as in the well.
-  &:has(> :is(button, .ruby-kbd):last-child) { padding-right: 10px; }
-  &:has(> .ruby-kbd:last-child) { padding-right: 13px; }
+  &:has(> :is(button, .ruby-kbd):last-child) {
+    padding-right: 10px;
+  }
+  &:has(> .ruby-kbd:last-child) {
+    padding-right: 13px;
+  }
 }
 
 // ── Search: clear button and Kbd hint trade places ──────────────────────
@@ -176,9 +220,13 @@
       pointer-events: none;
     }
   }
-  &:not(:has(> .ruby-kbd)) > .ruby-input { padding-right: 26px; }
+  &:not(:has(> .ruby-kbd)) > .ruby-input {
+    padding-right: 26px;
+  }
 
-  > .ruby-kbd { transition: opacity var(--t-hover) var(--ease-out); }
+  > .ruby-kbd {
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
   // The faded hint sits above the clear button in paint order, so it must let clicks through.
   &:not([data-empty]) > .ruby-kbd {
     opacity: 0;
@@ -186,7 +234,9 @@
   }
   // A shortcut hint means nothing on a phone, which has no keyboard to press it with.
   @media (hover: none) and (pointer: coarse) {
-    > .ruby-kbd { display: none; }
+    > .ruby-kbd {
+      display: none;
+    }
   }
 }
 
@@ -200,5 +250,7 @@
   font: var(--weight) var(--ruby-field-font-size, 0.875rem) var(--font);
   outline: none;
   cursor: pointer;
-  &:disabled { cursor: not-allowed; }
+  &:disabled {
+    cursor: not-allowed;
+  }
 }

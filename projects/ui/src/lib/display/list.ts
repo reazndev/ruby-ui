@@ -1,16 +1,17 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
   contentChildren,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
+  ViewEncapsulation,
 } from '@angular/core';
+
 import { RubyIndicator } from '../foundations/indicator/indicator';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -34,7 +35,7 @@ import { RubyShape } from '../foundations/shape/shape';
 })
 export class RubyListItem {
   readonly selected = input(false, { transform: booleanAttribute });
-  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 }
 
 /**
@@ -62,11 +63,16 @@ export type RubyListLook = 'plain' | 'tray';
       class="ruby-list-thumb"
       rubyShape
       rubyLayer="-1"
-      [rubyIndicator]="selected()"></span>
+      [rubyIndicator]="selected()"
+    ></span>
     <ng-content />
   `,
   hostDirectives: [RubyShape],
-  host: { class: 'ruby-list', '[attr.data-look]': 'look()', '[attr.data-layer]': 'look() === "tray" ? -1 : null' },
+  host: {
+    class: 'ruby-list',
+    '[attr.data-look]': 'look()',
+    '[attr.data-layer]': 'look() === "tray" ? -1 : null',
+  },
   styleUrl: './list.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -77,7 +83,7 @@ export class RubyList {
   protected readonly selected = computed(() => this.items().find((i) => i.selected())?.el ?? null);
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       // Only rows that act light up; a display row with a button inside is not one target.

@@ -1,10 +1,10 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  ElementRef,
-  afterNextRender,
   effect,
+  type ElementRef,
   inject,
   signal,
   viewChild,
@@ -12,8 +12,9 @@ import {
 import { RubyMotion } from '@reazndev/ruby-ui';
 import { RubyAscii } from '@reazndev/ruby-ui/pixel';
 import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
-import { watchInView } from './in-view';
+
 import { gearRenderer } from './gears';
+import { watchInView } from './in-view';
 
 @Component({
   selector: 'sc-browse-hero',
@@ -26,8 +27,12 @@ import { gearRenderer } from './gears';
       color="--accent-fg"
       [cell]="mobile() ? 5 : 7"
       [pointer]="false"
-      aria-hidden="true">
-      <canvas #source data-ruby-push></canvas>
+      aria-hidden="true"
+    >
+      <canvas
+        #source
+        data-ruby-push
+      ></canvas>
     </div>
     <h1><span>Tactile</span> components for Angular</h1>
     <div class="collections"><ng-content /></div>
@@ -60,22 +65,30 @@ export class BrowseHero {
     let time = 0;
     effect((cleanup) => {
       const bounds = size();
-      if (!bounds || !visible() || !tabVisible()) return;
+      if (!bounds || !visible() || !tabVisible()) {
+        return;
+      }
       const canvas = this.source().nativeElement;
       canvas.width = Math.round(bounds.width);
       canvas.height = Math.round(bounds.height);
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) {
+        return;
+      }
       const drawGears = gearRenderer(ctx);
       const speed = this.motion.factor();
       let last = performance.now();
       let frame: number;
       const render = (now: number) => {
-        if (speed) time += Math.min(now - last, 100) / 1000 / speed;
+        if (speed !== 0) {
+          time += Math.min(now - last, 100) / 1000 / speed;
+        }
         last = now;
         drawGears(time);
         canvas.dispatchEvent(new Event('ruby-pixels'));
-        if (speed) frame = requestAnimationFrame(render);
+        if (speed !== 0) {
+          frame = requestAnimationFrame(render);
+        }
       };
       render(last);
       cleanup(() => cancelAnimationFrame(frame));

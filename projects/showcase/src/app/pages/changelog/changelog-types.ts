@@ -1,7 +1,7 @@
-export type ChangeType = 'Added' | 'Changed' | 'Fixed' | 'Removed';
+type ChangeType = 'Added' | 'Changed' | 'Fixed' | 'Removed';
 
 /** A paragraph, or a bullet list, of an entry's text. */
-export type ChangeBlock = { text: string } | { items: string[] };
+type ChangeBlock = { text: string } | { items: string[] };
 
 export interface ChangeEntry {
   /** Short commit hash, or `first-build`. Also the entry's element id. */

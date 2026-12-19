@@ -12,7 +12,9 @@ let listening = false;
  * for the life of the page on purpose: one passive pair serves every component, so none removes it.
  */
 export function trackModality(): void {
-  if (listening || typeof document === 'undefined') return;
+  if (listening || typeof document === 'undefined') {
+    return;
+  }
   listening = true;
   document.addEventListener('keydown', () => (last = 'keyboard'), { capture: true, passive: true });
   for (const type of ['pointerdown', 'pointermove'] as const) {

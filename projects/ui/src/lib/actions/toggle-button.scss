@@ -1,5 +1,9 @@
 // Toggle button: off is a ghost button, on rises into a +1 control cap.
 .ruby-toggle {
-  ruby-icon { transition: color var(--t-hover) var(--ease-out); }
-  &[data-selected] { color: var(--fg); }
+  ruby-icon {
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &[data-selected] {
+    color: var(--fg);
+  }
 }

@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 import { RubyInView } from '../effects/in-view';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 
 /**
  * - `well`: a recessed band.
@@ -32,9 +40,15 @@ export type RubyCtaLook = 'well' | 'ruby';
       rubyShape
       [rubyLayer]="ruby() ? 1 : -1"
       [rubyPaint]="'primary'"
-      rubyInView>
-      <ruby-block class="ruby-cta-block" [options]="options">
-        <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
+      rubyInView
+    >
+      <ruby-block
+        class="ruby-cta-block"
+        [options]="options"
+      >
+        <ng-container ngProjectAs="[rubyBlockHead]"
+          ><ng-content select="[rubyBlockHead]"
+        /></ng-container>
         <div class="ruby-cta-actions"><ng-content /></div>
       </ruby-block>
     </div>

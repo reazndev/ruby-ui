@@ -31,16 +31,22 @@ $s-body-even: color-mix(in srgb, var(--s-top), var(--s-bot));
 // color the middle lifts toward on hover.
 @function pillow-top($color, $hover: false) {
   $lift: 0%;
-  @if $hover { $lift: 8%; }
+  @if $hover {
+    $lift: 8%;
+  }
   @return color-mix(in oklab, #{$color}, #fff calc(var(--grad) * 100% + #{$lift}));
 }
 @function pillow-body($color, $bright, $hover: false) {
-  @if $hover { @return color-mix(in oklab, #{$color}, #{$bright} 25%); }
+  @if $hover {
+    @return color-mix(in oklab, #{$color}, #{$bright} 25%);
+  }
   @return $color;
 }
 @function pillow-bot($color, $deep, $hover: false) {
   $sink: 85%;
-  @if $hover { $sink: 60%; }
+  @if $hover {
+    $sink: 60%;
+  }
   @return color-mix(in oklab, #{$color}, #{$deep} $sink);
 }
 
@@ -116,7 +122,9 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
 
 @mixin layers {
   // What sits on the page sits on the ground.
-  :where(:root) { --surface: var(--g0-top); }
+  :where(:root) {
+    --surface: var(--g0-top);
+  }
 
   // Paint does not inherit: every shaped or layered element starts blank.
   :where([data-shape], [data-layer]) {
@@ -133,15 +141,25 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
 
   // Order matters: a surface inside a −1 matches the −1's child rule too, so its own context
   // (ground, raised) comes later and wins.
-  :where([data-layer='-1']) { @include paint('n1'); }
+  :where([data-layer='-1']) {
+    @include paint('n1');
+  }
   :where([data-layer='-2']) {
     @include deepen;
     @include paint('n1');
   }
-  :where([data-layer='0']) { @include paint('g0'); }
-  :where([data-layer='1']) { @include paint('f1'); }
-  :where([data-layer='1'][data-paint='control']) { @include paint('p1'); }
-  :where([data-layer='1'][data-paint='quiet']) { @include quiet-paint; }
+  :where([data-layer='0']) {
+    @include paint('g0');
+  }
+  :where([data-layer='1']) {
+    @include paint('f1');
+  }
+  :where([data-layer='1'][data-paint='control']) {
+    @include paint('p1');
+  }
+  :where([data-layer='1'][data-paint='quiet']) {
+    @include quiet-paint;
+  }
   :where([data-layer='1']#{$pillow}) {
     @include paint('pri');
     --s-body: var(--pri-body);
@@ -150,7 +168,9 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
 
   // Hover: brighter paint and a tighter shadow (the push itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
-  :where(.ruby-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
+  :where(.ruby-interactive[data-layer='-1']#{$hover}) {
+    --s-ring: var(--n1-hover-ring);
+  }
   @each $selector, $bundle in ("[data-paint='control']": 'p1', $pillow: 'pri') {
     :where(.ruby-interactive[data-layer='1']#{$selector}#{$hover}) {
       --s-top: var(--#{$bundle}-hover-top);
@@ -179,7 +199,12 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
     --s-inset: var(--pri-press-inset);
   }
   // Quiet surfaces only deepen their tint on hover and press.
-  :where(.ruby-interactive[data-layer='1'][data-paint='quiet']:is(#{$hover}, [data-press]:not([data-disabled]))) {
+  :where(
+    .ruby-interactive[data-layer='1'][data-paint='quiet']:is(
+        #{$hover},
+        [data-press]:not([data-disabled])
+      )
+  ) {
     --s-top: var(--quiet-fill-hover);
     --s-bot: var(--quiet-fill-hover);
   }
@@ -191,7 +216,9 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
   }
 }
 
-$surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-morph);
+$surface-transition:
+  filter var(--t-hover) var(--ease-out),
+  visibility var(--t-morph);
 $ring-transition: opacity var(--t-hover) var(--ease-out);
 
 @mixin engine {
@@ -222,44 +249,72 @@ $ring-transition: opacity var(--t-hover) var(--ease-out);
     // paint fade, so fading out to no paint still plays.
     transition: $surface-transition;
 
-    .s-top { stop-color: var(--s-top); }
-    .s-body { stop-color: var(--s-body, $s-body-even); }
-    .s-bot { stop-color: var(--s-bot); }
-    .s-hl { stop-color: var(--s-hl); }
-    .s-mid { stop-color: transparent; }
-    .s-shade { stop-color: var(--s-shade); }
-    stop { transition: stop-color var(--t-hover) var(--ease-out); }
-    .s-inset { fill: var(--s-inset); fill-rule: evenodd; }
+    .s-top {
+      stop-color: var(--s-top);
+    }
+    .s-body {
+      stop-color: var(--s-body, $s-body-even);
+    }
+    .s-bot {
+      stop-color: var(--s-bot);
+    }
+    .s-hl {
+      stop-color: var(--s-hl);
+    }
+    .s-mid {
+      stop-color: transparent;
+    }
+    .s-shade {
+      stop-color: var(--s-shade);
+    }
+    stop {
+      transition: stop-color var(--t-hover) var(--ease-out);
+    }
+    .s-inset {
+      fill: var(--s-inset);
+      fill-rule: evenodd;
+    }
     .s-ring {
       fill: none;
       stroke: var(--s-ring);
       stroke-width: 2;
       transition: stroke var(--t-hover) var(--ease-out);
     }
-    .s-edge { fill: none; stroke-width: 2; }
+    .s-edge {
+      fill: none;
+      stroke-width: 2;
+    }
   }
 
   // Skip paint that draws nothing. A blurred transparent inset and a zero transparent drop shadow
   // look the same as none, but each still costs a filter pass per shape on every raster. The
   // queries read the host's --s-* values; browsers without style queries paint as before.
   @container style(--s-inset: transparent) {
-    .ruby-shape .s-inset { display: none; }
+    .ruby-shape .s-inset {
+      display: none;
+    }
   }
   @container style(--s-drop: drop-shadow(0 0 0 transparent)) {
-    .ruby-shape { filter: none; }
+    .ruby-shape {
+      filter: none;
+    }
   }
   // A surface with no paint at all (a ghost control at rest) is hidden, not removed, so its stop
   // and stroke transitions keep running and hover fades in and out as before.
   @container style(--s-top: transparent) and style(--s-bot: transparent) and style(--s-ring: transparent) and
     style(--s-hl: transparent) and style(--s-shade: transparent) and style(--s-inset: transparent) {
-    .ruby-shape { visibility: hidden; }
+    .ruby-shape {
+      visibility: hidden;
+    }
   }
 
   // Shared paint definitions stay outside the layout.
   .ruby-shape-defs {
     position: absolute;
     pointer-events: none;
-    radialGradient stop { stop-color: #fff; }
+    radialGradient stop {
+      stop-color: #fff;
+    }
   }
 
   // Register only the local gradient stops. The shared --s-* tokens must still inherit.
@@ -270,7 +325,8 @@ $ring-transition: opacity var(--t-hover) var(--ease-out);
       initial-value: transparent;
     }
   }
-  .ruby-css-face, .ruby-css-ring {
+  .ruby-css-face,
+  .ruby-css-ring {
     border-radius: inherit;
   }
   // Buttons animate the layer's scale separately from the paint.
@@ -284,8 +340,11 @@ $ring-transition: opacity var(--t-hover) var(--ease-out);
     --ruby-face-bot: var(--s-bot);
     background: linear-gradient(var(--ruby-face-top), var(--ruby-face-body), var(--ruby-face-bot));
     // CSS blur radius is twice the SVG inset filter's standard deviation.
-    box-shadow: inset 0 1px var(--s-hl), inset 0 -1px var(--s-shade),
-      inset 0 0 0 1px var(--s-ring), inset 0 1.4px 4.4px var(--s-inset);
+    box-shadow:
+      inset 0 1px var(--s-hl),
+      inset 0 -1px var(--s-shade),
+      inset 0 0 0 1px var(--s-ring),
+      inset 0 1.4px 4.4px var(--s-inset);
     transition-property: --ruby-face-top, --ruby-face-body, --ruby-face-bot, box-shadow;
     transition-duration: var(--t-hover);
     transition-timing-function: var(--ease-out);

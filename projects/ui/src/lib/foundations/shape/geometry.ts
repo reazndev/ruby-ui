@@ -1,3 +1,4 @@
+import { isNonZero, nonZeroOr } from '../numeric';
 /*
  * Framework-free geometry for SVG surfaces with G1, G2 and inverted corners.
  *
@@ -26,20 +27,38 @@ const fractions = Array.from({ length: 100 }, (_, i) => String(i / 100).slice(1)
 function fx(n: number): string {
   const value = Math.round(n * 100);
   const abs = Math.abs(value);
-  if (!Number.isFinite(abs) || abs > Number.MAX_SAFE_INTEGER / 100) return String(value / 100);
+  if (!Number.isFinite(abs) || abs > Number.MAX_SAFE_INTEGER / 100) {
+    return String(value / 100);
+  }
   const text = String(Math.floor(abs / 100)) + fractions[abs % 100];
   return value < 0 ? '-' + text : text;
 }
 
-const lengthOf = (x: number, y: number) => x === 0 ? Math.abs(y) : y === 0 ? Math.abs(x) : Math.hypot(x, y);
+const lengthOf = (x: number, y: number) => {
+  if (x === 0) {
+    return Math.abs(y);
+  }
+  if (y === 0) {
+    return Math.abs(x);
+  }
+  return Math.hypot(x, y);
+};
 const near = (a: Point, b: Point) => lengthOf(a[0] - b[0], a[1] - b[1]) < 0.5;
 
 /** Clockwise rectangles whose sides survive the half-pixel cleanup threshold. */
 function isRectangle(points: readonly Point[]): boolean {
-  if (points.length !== 4) return false;
+  if (points.length !== 4) {
+    return false;
+  }
   const [a, b, c, d] = points;
-  return a[1] === b[1] && b[0] === c[0] && c[1] === d[1] && d[0] === a[0]
-    && b[0] - a[0] >= 0.5 && c[1] - b[1] >= 0.5;
+  return (
+    a[1] === b[1] &&
+    b[0] === c[0] &&
+    c[1] === d[1] &&
+    d[0] === a[0] &&
+    b[0] - a[0] >= 0.5 &&
+    c[1] - b[1] >= 0.5
+  );
 }
 
 /** Merges repeated points and drops points on a straight line, keeping the larger radius. */
@@ -48,7 +67,7 @@ export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
   const R: number[] = [];
   points.forEach((p, i) => {
     const last = P[P.length - 1];
-    if (last && near(p, last)) {
+    if (Boolean(last) && near(p, last)) {
       R[R.length - 1] = Math.max(R[R.length - 1], radii[i] ?? 0);
       return;
     }
@@ -61,7 +80,7 @@ export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
   }
   // Removing a point changes its neighbour's corner (a spike out and back leaves two equal points),
   // so step back and check that one again.
-  for (let i = 0; i < P.length && P.length > 3; ) {
+  for (let i = 0; i < P.length && P.length > 3;) {
     const h = (i - 1 + P.length) % P.length;
     const a = P[h];
     const b = P[i];
@@ -69,11 +88,15 @@ export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
     const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
     const same = near(a, b);
     if (same || Math.abs(cross) < 0.01) {
-      if (same) R[h] = Math.max(R[h], R[i]);
+      if (same) {
+        R[h] = Math.max(R[h], R[i]);
+      }
       P.splice(i, 1);
       R.splice(i, 1);
       i = Math.max(0, i - 1);
-    } else i++;
+    } else {
+      i++;
+    }
   }
   return { points: P, radii: R };
 }
@@ -105,7 +128,7 @@ function corners({ points, radii }: ShapeGeometry): Corner[] {
     const lout = lengthOf(next[0] - p[0], next[1] - p[1]);
     const u: Point = [(p[0] - prev[0]) / lin, (p[1] - prev[1]) / lin];
     const v: Point = [(next[0] - p[0]) / lout, (next[1] - p[1]) / lout];
-    const want = Math.max(0, radii[i] || 0);
+    const want = Math.max(0, nonZeroOr(radii[i], 0));
     const cross = u[0] * v[1] - u[1] * v[0];
     const dot = u[0] * v[0] + u[1] * v[1];
     const turn = dot === 0 ? Math.PI / 2 : Math.atan2(Math.abs(cross), dot);
@@ -132,15 +155,28 @@ interface CachedCorner {
 const recent: CachedCorner[][] = Array.from({ length: 8 }, () => []);
 
 function cornerPath(corner: Turn): Segment {
-  const { p: [x, y], u, v, r, s, convex } = corner;
-  if (r < 0.05 || (u[0] && u[1]) || (v[0] && v[1]) || corner.tan !== 1) return drawCorner(corner);
-  const direction = u[0] ? (u[0] > 0 ? 0 : 1) : (u[1] > 0 ? 2 : 3);
+  const {
+    p: [x, y],
+    u,
+    v,
+    r,
+    s,
+    convex,
+  } = corner;
+  if (r < 0.05 || diagonal(u) || diagonal(v) || corner.tan !== 1) {
+    return drawCorner(corner);
+  }
+  const direction = cornerDirection(u);
   const entries = recent[direction + (convex ? 0 : 4)];
   for (const entry of entries) {
-    if (entry.x === x && entry.y === y && entry.r === r && entry.s === s) return entry.segment;
+    if (entry.x === x && entry.y === y && entry.r === r && entry.s === s) {
+      return entry.segment;
+    }
   }
   const segment = drawCorner(corner);
-  if (entries.length === 2) entries.shift();
+  if (entries.length === 2) {
+    entries.shift();
+  }
   entries.push({ x, y, r, s, segment });
   return segment;
 }
@@ -148,8 +184,12 @@ function cornerPath(corner: Turn): Segment {
 /** One Figma-style smoothed corner between the incoming direction u and the outgoing direction v. */
 function drawCorner(corner: Turn): Segment {
   const { p, u, v, r, s, convex, tan } = corner;
-  if (r < 0.05) return { start: p, d: `L${fx(p[0])} ${fx(p[1])}` };
-  if (tan !== 1) return turnPath(corner);
+  if (r < 0.05) {
+    return { start: p, d: `L${fx(p[0])} ${fx(p[1])}` };
+  }
+  if (tan !== 1) {
+    return turnPath(corner);
+  }
   const P = (1 + s) * r;
   const arcMeasure = 90 * (1 - s);
   const arcLen = Math.sin(rad(arcMeasure / 2)) * r * Math.SQRT2;
@@ -161,12 +201,17 @@ function drawCorner(corner: Turn): Segment {
   const b = Math.max(0, (P - arcLen - c - d) / 3);
   const a = 2 * b;
   const S: Point = [p[0] - u[0] * P, p[1] - u[1] * P];
-  const at = (du: number, dv: number) => `${fx(S[0] + u[0] * du + v[0] * dv)} ${fx(S[1] + u[1] * du + v[1] * dv)}`;
+  const at = (du: number, dv: number) =>
+    `${fx(S[0] + u[0] * du + v[0] * dv)} ${fx(S[1] + u[1] * du + v[1] * dv)}`;
   let path = `L${at(0, 0)}`;
-  if (b > 0.01) path += `C${at(a, 0)} ${at(a + b, 0)} ${at(a + b + c, d)}`;
+  if (b > 0.01) {
+    path += `C${at(a, 0)} ${at(a + b, 0)} ${at(a + b + c, d)}`;
+  }
   const radius = fx(r);
   path += `A${radius} ${radius} 0 0 ${convex ? 1 : 0} ${at(a + b + c + arcLen, d + arcLen)}`;
-  if (b > 0.01) path += `C${at(P, d + arcLen + c)} ${at(P, d + arcLen + c + b)} ${at(P, P)}`;
+  if (b > 0.01) {
+    path += `C${at(P, d + arcLen + c)} ${at(P, d + arcLen + c + b)} ${at(P, P)}`;
+  }
   return { start: S, d: path };
 }
 
@@ -209,7 +254,7 @@ function turnPath({ p, u, convex, tan, r, s }: Turn): Segment {
 }
 
 const share = (len: number, mine: number, theirs: number) =>
-  mine + theirs <= len ? mine : (len * mine) / (mine + theirs || 1);
+  mine + theirs <= len ? mine : (len * mine) / nonZeroOr(mine + theirs, 1);
 
 const up: Point = [0, -1];
 const right: Point = [1, 0];
@@ -223,8 +268,15 @@ function rectanglePath(points: readonly Point[], radius: number, smooth: number)
   const limit = share(Math.min(b[0] - a[0], d[1] - a[1]), reach, reach);
   const r = Math.min(radius, limit);
   const s = reach > limit && radius > 0 ? Math.max(0, limit / radius - 1) : smooth;
-  const draw = (p: Point, u: Point, v: Point) => cornerPath({ p, u, v, convex: true, tan: 1, r, s });
-  return startPath(draw(a, up, right)) + draw(b, right, down).d + draw(c, down, left).d + draw(d, left, up).d + 'Z';
+  const draw = (p: Point, u: Point, v: Point) =>
+    cornerPath({ p, u, v, convex: true, tan: 1, r, s });
+  return (
+    startPath(draw(a, up, right)) +
+    draw(b, right, down).d +
+    draw(c, down, left).d +
+    draw(d, left, up).d +
+    'Z'
+  );
 }
 
 function startPath({ start, d }: Segment): string {
@@ -239,19 +291,31 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
   const rect = isRectangle(geometry.points);
   const { radii, points } = geometry;
   const radius = radii[0];
-  if (rect && radius >= 0 && radius === radii[1] && radius === radii[2] && radius === radii[3] && smooth >= 0) {
+  if (
+    rect &&
+    radius >= 0 &&
+    radius === radii[1] &&
+    radius === radii[2] &&
+    radius === radii[3] &&
+    smooth >= 0
+  ) {
     return rectanglePath(points, radius, smooth);
   }
   const clean = rect ? geometry : cleanGeometry(geometry);
   const n = clean.points.length;
-  if (n < 3) return '';
+  if (n < 3) {
+    return '';
+  }
   const cs = corners(clean);
   // Each corner may use its share of both neighbouring edges.
   const wantP = (c: Corner) => c.want * (1 + smooth) * c.tan;
   cs.forEach((c, i) => {
     const prev = cs[(i - 1 + n) % n];
     const next = cs[(i + 1) % n];
-    const maxP = Math.min(share(c.lin, wantP(c), wantP(prev)), share(c.lout, wantP(c), wantP(next)));
+    const maxP = Math.min(
+      share(c.lin, wantP(c), wantP(prev)),
+      share(c.lout, wantP(c), wantP(next)),
+    );
     let r = c.want;
     let s = smooth;
     if (r * (1 + s) * c.tan > maxP) {
@@ -261,11 +325,12 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
         s = 0;
       }
     }
-    c.r = r;
-    c.s = s;
+    cs[i] = { ...c, r, s };
   });
   let path = startPath(cornerPath(cs[0]));
-  for (let i = 1; i < n; i++) path += cornerPath(cs[i]).d;
+  for (let i = 1; i < n; i++) {
+    path += cornerPath(cs[i]).d;
+  }
   return path + 'Z';
 }
 
@@ -289,13 +354,20 @@ export function offsetGeometry(geometry: ShapeGeometry, distance: number): Shape
     const y1 = top + (b - top);
     if (x1 > l && y1 > t && r > x0 && b > y0) {
       return {
-        points: [[l, y0], [x1, t], [r, y1], [x0, b]],
-        radii: points.map((_, i) => radii[i] > 0 ? radii[i] + distance : 0),
+        points: [
+          [l, y0],
+          [x1, t],
+          [r, y1],
+          [x0, b],
+        ],
+        radii: points.map((_, i) => (radii[i] > 0 ? radii[i] + distance : 0)),
       };
     }
   }
   const clean = cleanGeometry(geometry);
-  if (clean.points.length < 3) return { points: [], radii: [] };
+  if (clean.points.length < 3) {
+    return { points: [], radii: [] };
+  }
   // Each edge shifted outward along its normal (clockwise on screen: (dy, −dx)). `want` is the
   // radius asked for at the corner where the edge starts.
   let lines: OffsetLine[] = corners(clean).map(({ p, v, want }) => ({
@@ -312,13 +384,19 @@ export function offsetGeometry(geometry: ShapeGeometry, distance: number): Shape
       const b = points[(i + 1) % lines.length];
       return !a || !b || (b[0] - a[0]) * line.d[0] + (b[1] - a[1]) * line.d[1] <= 0;
     });
-    if (gone < 0) {
+    if (gone < 0 && points.every((point) => point != null)) {
       return {
-        points: points as Point[],
+        points,
         radii: lines.map((line, i) => {
           const prev = lines[(i - 1 + lines.length) % lines.length];
           const convex = prev.d[0] * line.d[1] - prev.d[1] * line.d[0] > 0;
-          return convex ? (line.want > 0 ? line.want + distance : 0) : Math.max(0, line.want - distance);
+          if (convex) {
+            if (line.want > 0) {
+              return line.want + distance;
+            }
+            return 0;
+          }
+          return Math.max(0, line.want - distance);
         }),
       };
     }
@@ -337,7 +415,9 @@ interface OffsetLine {
 /** Where two lines cross, or null when they run parallel. */
 function meet(a: OffsetLine, b: OffsetLine): Point | null {
   const cross = a.d[0] * b.d[1] - a.d[1] * b.d[0];
-  if (Math.abs(cross) < 1e-6) return null;
+  if (Math.abs(cross) < 1e-6) {
+    return null;
+  }
   const t = ((b.o[0] - a.o[0]) * b.d[1] - (b.o[1] - a.o[1]) * b.d[0]) / cross;
   return [a.o[0] + t * a.d[0], a.o[1] + t * a.d[1]];
 }
@@ -350,12 +430,16 @@ function meet(a: OffsetLine, b: OffsetLine): Point | null {
 function dropLine(lines: readonly OffsetLine[], i: number): OffsetLine[] {
   const n = lines.length;
   const next = (i + 1) % n;
-  const rest = lines.map((line, j) => (j === next ? { ...line, want: Math.max(line.want, lines[i].want) } : line));
+  const rest = lines.map((line, j) =>
+    j === next ? { ...line, want: Math.max(line.want, lines[i].want) } : line,
+  );
   rest.splice(i, 1);
   const at = i % rest.length;
   const prev = rest[(at - 1 + rest.length) % rest.length];
   const cur = rest[at];
-  if (rest.length < 3 || meet(prev, cur)) return rest;
+  if (rest.length < 3 || meet(prev, cur)) {
+    return rest;
+  }
   const same = prev.d[0] * cur.d[0] + prev.d[1] * cur.d[1] > 0;
   const drop = same ? [at] : [at, (at - 1 + rest.length) % rest.length];
   return rest.filter((_, j) => !drop.includes(j));
@@ -364,4 +448,14 @@ function dropLine(lines: readonly OffsetLine[], i: number): OffsetLine[] {
 /** One path for several outlines, as separate subpaths. */
 export function shapesPath(geometries: readonly ShapeGeometry[], smooth: number): string {
   return geometries.map((g) => shapePath(g, smooth)).join('');
+}
+
+function diagonal([x, y]: Point): boolean {
+  return Boolean(x) && Boolean(y);
+}
+function cornerDirection([x, y]: Point): number {
+  if (isNonZero(x)) {
+    return x > 0 ? 0 : 1;
+  }
+  return y > 0 ? 2 : 3;
 }

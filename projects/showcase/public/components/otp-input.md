@@ -143,11 +143,19 @@ export class Example {}
 <div class="states">
   <div class="state">
     <span class="cap">Rejected code</span>
-    <ruby-otp value="482913" [invalid]="true" aria-label="Rejected code" />
+    <ruby-otp
+      value="482913"
+      [invalid]="true"
+      aria-label="Rejected code"
+    />
   </div>
   <div class="state">
     <span class="cap">Checking</span>
-    <ruby-otp value="482913" busy aria-label="Code being checked" />
+    <ruby-otp
+      value="482913"
+      busy
+      aria-label="Code being checked"
+    />
   </div>
 </div>
 ```

@@ -12,18 +12,27 @@ import {
   rubyShare,
 } from '@reazndev/ruby-ui/icons';
 import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-show-morph-popover-page',
   imports: [SC_KIT, RubyMorphPopover, RubyButton, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Morphing popover" lede="The button you pressed grows into the popover.">
+    <sc-page
+      title="Morphing popover"
+      lede="The button you pressed grows into the popover."
+    >
       <sc-versions>
-        <sc-version name="pill" label="Pill to card (default)">
+        <sc-version
+          name="pill"
+          label="Pill to card (default)"
+        >
           <div class="stage-row">
-            <ruby-morph-popover label="Share" [icon]="rubyShare">
+            <ruby-morph-popover
+              label="Share"
+              [icon]="rubyShare"
+            >
               <div class="share">
                 <div class="targets">
                   <button
@@ -31,19 +40,22 @@ import { SC_KIT } from '../../kit/kit';
                     round
                     variant="secondary"
                     [icon]="rubyMail"
-                    aria-label="Email"></button>
+                    aria-label="Email"
+                  ></button>
                   <button
                     rubyIconButton
                     round
                     variant="secondary"
                     [icon]="rubyMessageCircle"
-                    aria-label="Message"></button>
+                    aria-label="Message"
+                  ></button>
                   <button
                     rubyIconButton
                     round
                     variant="secondary"
                     [icon]="rubyLink"
-                    aria-label="Link"></button>
+                    aria-label="Link"
+                  ></button>
                 </div>
                 <div class="link">
                   <span>ruby.dev/p/dunes</span>
@@ -51,19 +63,43 @@ import { SC_KIT } from '../../kit/kit';
                     rubyButton
                     size="sm"
                     variant="primary"
-                    [icon]="rubyCopy">Copy</button>
+                    [icon]="rubyCopy"
+                    >Copy</button
+                  >
                 </div>
               </div>
             </ruby-morph-popover>
           </div>
         </sc-version>
-        <sc-version name="corner" label="Corner notch">
+        <sc-version
+          name="corner"
+          label="Corner notch"
+        >
           <div class="stage-row end">
-            <ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus">
+            <ruby-morph-popover
+              variant="corner"
+              label="New"
+              [icon]="rubyPlus"
+            >
               <div class="menu">
-                <button rubyButton variant="ghost" [icon]="rubyListChecks">Issue</button>
-                <button rubyButton variant="ghost" [icon]="rubyFolder">Project</button>
-                <button rubyButton variant="ghost" [icon]="rubyFileText">Document</button>
+                <button
+                  rubyButton
+                  variant="ghost"
+                  [icon]="rubyListChecks"
+                  >Issue</button
+                >
+                <button
+                  rubyButton
+                  variant="ghost"
+                  [icon]="rubyFolder"
+                  >Project</button
+                >
+                <button
+                  rubyButton
+                  variant="ghost"
+                  [icon]="rubyFileText"
+                  >Document</button
+                >
               </div>
             </ruby-morph-popover>
           </div>
@@ -72,10 +108,23 @@ import { SC_KIT } from '../../kit/kit';
     </sc-page>
   `,
   styles: `
-    .stage-row { display: flex; width: 100%; min-height: 220px; align-items: flex-start; }
-    .stage-row.end { justify-content: flex-end; }
-    .share { display: grid; gap: 14px; }
-    .targets { display: flex; gap: 10px; }
+    .stage-row {
+      display: flex;
+      width: 100%;
+      min-height: 220px;
+      align-items: flex-start;
+    }
+    .stage-row.end {
+      justify-content: flex-end;
+    }
+    .share {
+      display: grid;
+      gap: 14px;
+    }
+    .targets {
+      display: flex;
+      gap: 10px;
+    }
     .link {
       display: flex;
       align-items: center;
@@ -85,12 +134,21 @@ import { SC_KIT } from '../../kit/kit';
       padding: 0 5px 0 14px;
       border-radius: var(--r);
       background: var(--n1-bot);
-      box-shadow: inset 0 1px 2px var(--n1-inset), inset 0 0 0 1px var(--n1-ring);
+      box-shadow:
+        inset 0 1px 2px var(--n1-inset),
+        inset 0 0 0 1px var(--n1-ring);
       color: var(--fg-2);
       font-size: 13px;
     }
-    .menu { display: grid; margin: 0 -8px -6px; }
-    .menu button { justify-content: flex-start; width: 100%; place-items: center start; }
+    .menu {
+      display: grid;
+      margin: 0 -8px -6px;
+    }
+    .menu button {
+      justify-content: flex-start;
+      width: 100%;
+      place-items: center start;
+    }
   `,
 })
 export class ShowMorphPopoverPage {

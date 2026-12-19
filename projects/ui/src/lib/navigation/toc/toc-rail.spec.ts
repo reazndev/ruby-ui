@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { tocRailPath } from './toc-rail';
 
 describe('TOC progress rail', () => {

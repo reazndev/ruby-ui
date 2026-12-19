@@ -47,7 +47,11 @@
   padding: var(--cup-top) var(--panel-pad) var(--cup-bottom);
   border-radius: var(--ruby-option-list-panel-radius, var(--r-float));
   // The available height is measured from the well's edge, which already lies inside the trigger.
-  max-height: min(calc(var(--cup, 0px) + 340px), var(--ngp-select-available-height, 999px), var(--ngp-combobox-available-height, 999px));
+  max-height: min(
+    calc(var(--cup, 0px) + 340px),
+    var(--ngp-select-available-height, 999px),
+    var(--ngp-combobox-available-height, 999px)
+  );
 
   // The first measurement can precede the shape engine inserting its SVGs.
   > :nth-child(1 of :not(svg)) {

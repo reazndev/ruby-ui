@@ -10,28 +10,29 @@ Read `docs/README.md` first. To use or compose components, start at `docs/compon
 
 ## Workspace
 
-| Path | What it is |
-| --- | --- |
-| `projects/ui` | The library (`@reazndev/ruby-ui`). Each folder of `src/lib` is an entry point (`@reazndev/ruby-ui/<folder>`): export every public piece from its `index.ts`. The root (`src/public-api.ts`) exports only the foundations. |
-| `projects/showcase` | App that shows the components. `npm start` serves it. |
-| `tools/` | Generators: color and layer tokens (`tokens/`), API docs (`api-docs/`), changelog, icons, favicon, screenshots. |
-| `docs/` | Design rules, motion rules, references, decisions and the v1 component list. |
+| Path                | What it is                                                                                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `projects/ui`       | The library (`@reazndev/ruby-ui`). Each folder of `src/lib` is an entry point (`@reazndev/ruby-ui/<folder>`): export every public piece from its `index.ts`. The root (`src/public-api.ts`) exports only the foundations. |
+| `projects/showcase` | App that shows the components. `bun run start` serves it.                                                                                                                                                                 |
+| `tools/`            | Generators: color and layer tokens (`tokens/`), API docs (`api-docs/`), changelog, icons, favicon, screenshots.                                                                                                           |
+| `docs/`             | Design rules, motion rules, references, decisions and the v1 component list.                                                                                                                                              |
 
 Commands:
 
 ```bash
-npm start                      # ng serve showcase at http://localhost:4200
-npx ng build ui                # build the library
-npm run lint                   # ESLint (angular-eslint, typed) on the library and showcase; stylelint
+bun run start                      # ng serve showcase at http://localhost:4200
+bun run ng build ui                # build the library
+bun run format                 # Format with Bun. Run bun run hooks:install once to check staged files.
+bun run lint                   # Bun lint and Angular checks for the library and showcase. Stylelint
                                # rejects hex colors in component SCSS (use a token)
-npm run docs:check             # rebuild the shown examples, lint them and compile them
+bun run docs:check             # rebuild the shown examples, lint them and compile them
 node tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
                                # Playwright screenshot; DPR=2 env for zoom
-npx playwright-core install --with-deps chromium  # install the screenshot browser and Linux fallback fonts
-npm run visual:check           # compare every showcase example (light, dark, Instant) with its baseline;
-                               # needs `npx ng build showcase`; new shots and diffs land in dist/visual
-npm run visual:update          # rewrite the baselines in tools/visual/baselines after an intended change;
-                               # add route names to limit it, e.g. `npm run visual:update -- button tabs`
+bun run playwright-core install --with-deps chromium  # install the screenshot browser and Linux fallback fonts
+bun run visual:check           # compare every showcase example (light, dark, Instant) with its baseline;
+                               # needs `bun run ng build showcase`; new shots and diffs land in dist/visual
+bun run visual:update          # rewrite the baselines in tools/visual/baselines after an intended change;
+                               # add route names to limit it, e.g. `bun run visual:update -- button tabs`
 ```
 
 ## Design rules
@@ -93,3 +94,32 @@ become the changelog entry, so write them for library users. Then run
 - One overlay positioning stack for every floating element (see `docs/decisions.md`).
 - Keep components small; shared logic (shape engine, motion helpers, hover zones) lives in the
   library's foundations, not copied per component.
+
+## JavaScript tooling
+
+Use Bun 1.5.0 and install with `bun install --frozen-lockfile`.
+Run `bun run lint:fast` after edits for quick JavaScript and TypeScript feedback.
+Before committing or handing off changes, run `bun run check:commit` for full lint, strict review and regression tests.
+Run `bun run lint:booleans` separately to flag consecutive boolean arguments.
+For a single file, use `bun lint --no-script --type-aware --config=bun-lint-review.json path/to/file.ts`. Check each promise rejection and narrow unknown values
+before use. Avoid casts or `void` just to silence a diagnostic.
+
+`bun run compile:serve` builds the local benchmark server. Run `dist/serve dist/showcase/browser`
+after building the showcase. Keep `bun run build ui` for the Angular package.
+
+## UI checks
+
+Run `bun run ui:install` once per checkout. Before adding a control, run
+`bun run ui find "save changes" --from <source-file>` and check the local guide or source.
+Use `bun run ui token --property gap --value 8px` to check a design value in that scope.
+Pass the same `--from` path. Check theme and density before replacing a literal.
+Run `bun run lint:tokens --changed` for style feedback and `bun run check:affected` for the
+verification plan. Review design.config.json and scripts before using `--run` on a trusted checkout. Report skipped checks and dynamic styles.
+
+## Before pushing
+
+Run `bun run check:push` to repeat the commit checks, check for new Knip findings and build the library and showcase in production mode. The command does not push code.
+
+Run `bun run check:knip` for the baseline comparison or `bun run knip:full` for the complete scan. The full scan exits nonzero while known findings remain. Each entry in `knip-baseline.json` identifies a category, file and symbol. Remove entries as you fix them. Review new findings individually and keep the baseline out of automatic updates.
+
+Knip treats the library entry points, generators and benchmark scripts as roots. The scanner disables raw AST transfer because the parser crashes on the generated icon collection with that optimization enabled. The design tools have their own manifest under `tools/ui`. The independently installed site-palette worker uses Wrangler for its dev and deploy scripts. Knip cannot resolve its binary from a root-only install.

@@ -166,13 +166,22 @@ export class Example {
   class="region"
   rubyShape
   rubyLayer="-1"
-  rubyCursor>
+  rubyCursor
+>
   <a
     class="work"
     href="#"
     data-cursor-label="View"
-    (click)="$event.preventDefault()">
-    <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
+    (click)="$event.preventDefault()"
+  >
+    <span
+      class="cover"
+      rubyShape
+      ><img
+        rubyShapeClip
+        src="sig/cover-3.jpg"
+        alt="Project cover"
+    /></span>
     <span>Ruby Labs <ruby-icon [icon]="arrow" /></span>
   </a>
   <div class="row">
@@ -180,21 +189,29 @@ export class Example {
       rubyButton
       variant="primary"
       size="sm"
-      [icon]="plus">Add</button>
+      [icon]="plus"
+      >Add</button
+    >
     <button
       rubyIconButton
       round
       [icon]="heart"
-      aria-label="Like"></button>
+      aria-label="Like"
+    ></button>
     <button
       rubyIconButton
       round
       [icon]="star"
-      aria-label="Star"></button>
+      aria-label="Star"
+    ></button>
   </div>
   <ruby-field>
     <ruby-icon [icon]="search" />
-    <input rubyInput placeholder="Search" aria-label="Search" />
+    <input
+      rubyInput
+      placeholder="Search"
+      aria-label="Search"
+    />
   </ruby-field>
 </div>
 ```

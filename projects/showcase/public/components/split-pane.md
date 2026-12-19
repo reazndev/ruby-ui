@@ -185,10 +185,26 @@ export class Example {
 ```
 
 ```html
-<div class="frame" rubyShape data-layer="-1">
-  <ruby-split-pane [(size)]="size" [min]="96" [snaps]="stops">
-    <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-    <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+<div
+  class="frame"
+  rubyShape
+  data-layer="-1"
+>
+  <ruby-split-pane
+    [(size)]="size"
+    [min]="96"
+    [snaps]="stops"
+  >
+    <div
+      rubyStart
+      class="pane"
+      ><ng-container [ngTemplateOutlet]="fileList"
+    /></div>
+    <div
+      rubyEnd
+      class="pane"
+      ><ng-container [ngTemplateOutlet]="doc"
+    /></div>
   </ruby-split-pane>
 </div>
 
@@ -196,7 +212,9 @@ export class Example {
   <ruby-scroll-area class="fill">
     <ul class="files">
       @for (f of files; track f) {
-        <li><ruby-icon [icon]="folder" /> <span class="ruby-truncate">{{ f }}</span></li>
+        <li
+          ><ruby-icon [icon]="folder" /> <span class="ruby-truncate">{{ f }}</span></li
+        >
       }
     </ul>
   </ruby-scroll-area>
@@ -206,7 +224,10 @@ export class Example {
   <ruby-scroll-area class="fill">
     <div class="doc">
       <ruby-icon [icon]="file" />
-      <p>Split panes keep both sides at least their minimum size, also when the window shrinks.</p>
+      <p
+        >Split panes keep both sides at least their minimum size, also when the window
+        shrinks.</p
+      >
     </div>
   </ruby-scroll-area>
 </ng-template>

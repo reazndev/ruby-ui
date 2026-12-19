@@ -86,17 +86,26 @@
 }
 
 .ruby-file-item[data-state='done'] {
-  .ruby-file-icon { color: var(--success); }
+  .ruby-file-icon {
+    color: var(--success);
+  }
 }
 
 .ruby-file-item[data-state='error'] {
   .ruby-file-icon,
-  .ruby-file-meta { color: var(--danger-fg); }
+  .ruby-file-meta {
+    color: var(--danger-fg);
+  }
 }
 
 .ruby-file-item:is([data-state='done'], [data-state='error']) {
-  .ruby-file-main { grid-template-rows: auto 0fr; }
-  .ruby-file-bar { scale: 1 0; opacity: 0; }
+  .ruby-file-main {
+    grid-template-rows: auto 0fr;
+  }
+  .ruby-file-bar {
+    scale: 1 0;
+    opacity: 0;
+  }
 }
 
 @keyframes ruby-file-in {

@@ -7,8 +7,13 @@
 // -icon-size, -inset-inline, -inset-bottom.
 :where(.ruby-fab) {
   --fab-safe-end: env(safe-area-inset-right);
-  &:dir(rtl) { --fab-safe-end: env(safe-area-inset-left); }
-  inset-inline-end: var(--ruby-floating-action-button-inset-inline, calc(20px + var(--fab-safe-end)));
+  &:dir(rtl) {
+    --fab-safe-end: env(safe-area-inset-left);
+  }
+  inset-inline-end: var(
+    --ruby-floating-action-button-inset-inline,
+    calc(20px + var(--fab-safe-end))
+  );
   bottom: var(--ruby-floating-action-button-inset-bottom, calc(20px + env(safe-area-inset-bottom)));
 }
 
@@ -18,8 +23,13 @@
   position: fixed;
   z-index: var(--z-sticky);
   font-size: var(--ruby-floating-action-button-font-size, 15px);
-  ruby-icon { font-size: var(--ruby-floating-action-button-icon-size, 22px); flex: none; }
-  &[data-variant='primary'] { --pri-drop: var(--f1-drop); }
+  ruby-icon {
+    font-size: var(--ruby-floating-action-button-icon-size, 22px);
+    flex: none;
+  }
+  &[data-variant='primary'] {
+    --pri-drop: var(--f1-drop);
+  }
   // Tucking changes the real width (padding, label column) because the shape engine draws the
   // pill from the element's box; a scale would distort its round ends.
   transition:
@@ -30,7 +40,9 @@
   .ruby-fab-slot {
     display: inline-grid;
     grid-template-columns: 1fr;
-    transition: grid-template-columns var(--t-move) var(--ease-io), opacity var(--t-move) var(--ease-out);
+    transition:
+      grid-template-columns var(--t-move) var(--ease-io),
+      opacity var(--t-move) var(--ease-out);
   }
   .ruby-fab-label {
     overflow-x: clip;
@@ -39,14 +51,25 @@
   &:has(.ruby-fab-label:empty) {
     padding: 0;
     width: var(--h);
-    .ruby-fab-slot { display: none; }
+    .ruby-fab-slot {
+      display: none;
+    }
   }
 
   // Tucked: the label folds away and the pill becomes a circle.
   &[data-tucked] {
     padding: 0 calc((var(--h) - var(--ruby-floating-action-button-icon-size, 22px)) / 2);
-    .ruby-fab-slot { grid-template-columns: 0fr; opacity: 0; }
-    .ruby-btn-body { gap: 0; }
+    .ruby-fab-slot {
+      grid-template-columns: 0fr;
+      opacity: 0;
+    }
+    .ruby-btn-body {
+      gap: 0;
+    }
   }
-  .ruby-btn-body { transition: gap var(--t-move) var(--ease-io), interactions.$push-transition; }
+  .ruby-btn-body {
+    transition:
+      gap var(--t-move) var(--ease-io),
+      interactions.$push-transition;
+  }
 }

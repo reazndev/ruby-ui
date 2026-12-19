@@ -1,24 +1,31 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
   contentChildren,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
-import { NgpListbox, injectListboxState, ngpListboxOption, provideListboxOptionState } from 'ng-primitives/listbox';
-import { listen } from '../foundations/dom';
-import { RubyShape } from '../foundations/shape';
-import { RubyIcon } from '../icons/icon';
-import { RubyPickOption } from './option';
+import {
+  injectListboxState,
+  NgpListbox,
+  ngpListboxOption,
+  provideListboxOptionState,
+} from 'ng-primitives/listbox';
+
+import { type RubyPickOption } from './option';
 import { RubyOptionList } from './option-list';
+import { listen } from '../foundations/dom';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { RubyIcon } from '../icons/icon';
 
 /**
  * One row of a listbox. `[rubyOptionLead]` (an avatar or icon) sits before the label and
@@ -38,10 +45,17 @@ import { RubyOptionList } from './option-list';
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
-  host: { class: 'ruby-option ruby-listbox-row', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
+  host: {
+    class: 'ruby-option ruby-listbox-row',
+    '[attr.aria-selected]': 'state.selected() ? "true" : "false"',
+  },
   template: `
     <ng-content select="[rubyOptionLead]" />
-    <span #label class="ruby-option-label"><ng-content /></span>
+    <span
+      #label
+      class="ruby-option-label"
+      ><ng-content
+    /></span>
     <ng-content select="[rubyMeta]" />
   `,
 })
@@ -50,7 +64,7 @@ export class RubyOption<T = unknown> {
   readonly disabled = input(false, { transform: booleanAttribute });
   private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
   /** @internal */
-  readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** @internal */
   readonly state = ngpListboxOption<T>({ value: this.value, disabled: this.disabled });
 
@@ -58,7 +72,7 @@ export class RubyOption<T = unknown> {
     // ng-primitives reads the whole row's text; the lead (avatar initials) and meta would pollute it.
     this.state.getLabel = () => {
       const label = this.label().nativeElement;
-      return (label.querySelector('[rubyOptionLabel]') ?? label).textContent?.trim() ?? '';
+      return (label.querySelector('[rubyOptionLabel]') ?? label).textContent.trim();
     };
   }
 }
@@ -111,11 +125,19 @@ export type RubyListboxLook = 'thumb' | 'pill';
       [quiet]="!state().isFocused()"
       [active]="state().activeDescendantManager.id()"
       [rest]="rest()"
-      (activate)="activate($event)">
+      (activate)="activate($event)"
+    >
       @for (o of options(); track o.value) {
-        <div rubyOption [value]="o.value" [disabled]="!!o.disabled">
+        <div
+          rubyOption
+          [value]="o.value"
+          [disabled]="!!o.disabled"
+        >
           @if (o.icon; as icon) {
-            <ruby-icon rubyOptionLead [icon]="icon" />
+            <ruby-icon
+              rubyOptionLead
+              [icon]="icon"
+            />
           }
           {{ o.label }}
           @if (o.hint) {
@@ -129,7 +151,7 @@ export type RubyListboxLook = 'thumb' | 'pill';
   styleUrl: './listbox.scss',
 })
 export class RubyListbox<T> {
-  readonly options = input<readonly RubyPickOption<T>[]>([]);
+  readonly options = input<ReadonlyArray<RubyPickOption<T>>>([]);
   readonly look = input<RubyListboxLook>('thumb');
   /** No surface of its own, for a listbox inside another surface. */
   readonly bare = input(false, { transform: booleanAttribute });
@@ -142,10 +164,14 @@ export class RubyListbox<T> {
   private readonly rows = computed(() => [...this.generated(), ...this.custom()]);
   /** The sunken pill marks the picked row while the list is idle. */
   protected readonly rest = computed(() =>
-    this.look() === 'thumb' && !this.multiple() ? (this.rows().find((o) => o.state.selected())?.state.id() ?? null) : null,
+    this.look() === 'thumb' && !this.multiple()
+      ? (this.rows()
+          .find((o) => o.state.selected())
+          ?.state.id() ?? null)
+      : null,
   );
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   // Shrinking a range must keep the picks that preceded it.
   private anchor?: RubyOption<T>;
   private base: T[] = [];
@@ -155,18 +181,30 @@ export class RubyListbox<T> {
     afterNextRender(() => {
       // Capture Shift-click before the option toggles, and Shift+Arrow before focus moves.
       const options = { capture: true, destroyRef };
-      listen<MouseEvent>(this.host, 'click', event => this.onClick(event), options);
-      listen<KeyboardEvent>(this.host, 'keydown', event => {
-        if (this.multiple() && this.isRangeKey(event) && !this.hasAnchor()) {
-          this.setAnchor(this.active());
-        }
-      }, options);
+      listen<MouseEvent>(this.host, 'click', (event) => this.onClick(event), options);
+      listen<KeyboardEvent>(
+        this.host,
+        'keydown',
+        (event) => {
+          if (this.multiple() && this.isRangeKey(event) && !this.hasAnchor()) {
+            this.setAnchor(this.active());
+          }
+        },
+        options,
+      );
       // Native key events can flush microtasks between capture and the primitive's listener.
-      listen<KeyboardEvent>(this.host, 'keydown', event => this.onKeydown(event), { destroyRef });
-      listen<MouseEvent>(this.host, 'click', event => {
-        const row = this.clicked(event);
-        if (row) this.setAnchor(row);
-      }, { destroyRef });
+      listen<KeyboardEvent>(this.host, 'keydown', (event) => this.onKeydown(event), { destroyRef });
+      listen<MouseEvent>(
+        this.host,
+        'click',
+        (event) => {
+          const row = this.clicked(event);
+          if (row) {
+            this.setAnchor(row);
+          }
+        },
+        { destroyRef },
+      );
     });
   }
 
@@ -175,12 +213,12 @@ export class RubyListbox<T> {
   }
 
   private enabled() {
-    return this.rows().filter(row => !row.state.disabled());
+    return this.rows().filter((row) => !row.state.disabled());
   }
 
   private active() {
     const id = this.state().activeDescendantManager.id();
-    return this.rows().find(row => row.state.id() === id);
+    return this.rows().find((row) => row.state.id() === id);
   }
 
   private hasAnchor(): boolean {
@@ -196,22 +234,35 @@ export class RubyListbox<T> {
     const rows = this.enabled();
     const from = this.anchor ? rows.indexOf(this.anchor) : -1;
     const to = rows.indexOf(row);
-    if (from < 0 || to < 0) return;
-    const range = rows.slice(Math.min(from, to), Math.max(from, to) + 1).map(item => item.value());
+    if (from < 0 || to < 0) {
+      return;
+    }
+    const range = rows
+      .slice(Math.min(from, to), Math.max(from, to) + 1)
+      .map((item) => item.value());
     const same = this.listbox.compareWith();
-    this.state().setValue([...this.base.filter(value => !range.some(item => same(value, item))), ...range]);
+    this.state().setValue([
+      ...this.base.filter((value) => !range.some((item) => same(value, item))),
+      ...range,
+    ]);
   }
 
   private clicked(event: MouseEvent) {
-    if (!this.multiple() || this.state().disabled()) return;
-    const target = (event.target as Element).closest('.ruby-option');
-    return this.rows().find(item => item.host === target && !item.state.disabled());
+    if (!this.multiple() || this.state().disabled()) {
+      return;
+    }
+    const target = requireElement(event.target, Element).closest('.ruby-option');
+    return this.rows().find((item) => item.host === target && !item.state.disabled());
   }
 
   private onClick(event: MouseEvent): void {
-    if (!event.shiftKey || !this.hasAnchor()) return;
+    if (!event.shiftKey || !this.hasAnchor()) {
+      return;
+    }
     const row = this.clicked(event);
-    if (!row) return;
+    if (!row) {
+      return;
+    }
     event.stopPropagation();
     this.extendTo(row);
     this.state().activateOption(row.value());
@@ -222,18 +273,22 @@ export class RubyListbox<T> {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (!this.multiple() || this.state().disabled()) return;
+    if (!this.multiple() || this.state().disabled()) {
+      return;
+    }
     const key = event.key;
     if (this.isRangeKey(event)) {
       const row = this.active();
-      if (row) this.extendTo(row);
+      if (row) {
+        this.extendTo(row);
+      }
     } else if (key === ' ' || key === 'Enter') {
       this.setAnchor(this.active());
     } else if (key.toLowerCase() === 'a' && (event.ctrlKey || event.metaKey)) {
       event.preventDefault();
-      this.state().setValue(this.enabled().map(row => row.value()));
+      this.state().setValue(this.enabled().map((row) => row.value()));
       this.setAnchor();
-    } else if (key === 'Escape' && this.state().value().length) {
+    } else if (key === 'Escape' && this.state().value().length > 0) {
       event.preventDefault();
       this.state().setValue([]);
       this.setAnchor();

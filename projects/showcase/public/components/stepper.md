@@ -217,7 +217,11 @@ export class Example {
 ```
 
 ```html
-<ruby-stepper #s id="flow" (finish)="s.reset()">
+<ruby-stepper
+  #s
+  id="flow"
+  (finish)="s.reset()"
+>
   @for (step of steps; track step.label) {
     <ruby-step [label]="step.label">
       <p>{{ step.text }}</p>

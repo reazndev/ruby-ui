@@ -169,12 +169,20 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-date-picker [(date)]="a" placeholder="Due date" aria-label="Due date" />
+  <ruby-date-picker
+    [(date)]="a"
+    placeholder="Due date"
+    aria-label="Due date"
+  />
   <p class="note">{{ (a() | date: 'mediumDate') ?? '—' }}</p>
 </div>
 
 <div class="col">
-  <ruby-date-picker look="field" [(date)]="b" aria-label="Due date" />
+  <ruby-date-picker
+    look="field"
+    [(date)]="b"
+    aria-label="Due date"
+  />
   <p class="note">{{ b() | date: 'mediumDate' }}</p>
 </div>
 ```

@@ -8,15 +8,15 @@ import {
   RubyToggleGroup,
 } from '@reazndev/ruby-ui/choice';
 import {
-  RubyIcon,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
   rubyBold,
+  RubyIcon,
   rubyItalic,
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
 
 /** Files get checked one by one; the parent goes from empty to mixed to full. */
 @Component({
@@ -24,9 +24,19 @@ import { previewLoop } from '../preview';
   imports: [RubyCheckbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="pick($event)">All files</ruby-checkbox>
+    <ruby-checkbox
+      [checked]="all()"
+      [indeterminate]="some()"
+      (checkedChange)="pick($event)"
+      >All files</ruby-checkbox
+    >
     @for (file of files; track file; let i = $index) {
-      <ruby-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick($event, i)">{{ file }}</ruby-checkbox>
+      <ruby-checkbox
+        class="child"
+        [checked]="picked()[i]"
+        (checkedChange)="pick($event, i)"
+        >{{ file }}</ruby-checkbox
+      >
     }
   `,
   styles: ':host { display: grid; gap: 10px; } .child { margin-left: 26px; }',
@@ -37,10 +47,6 @@ export class CheckboxPreview {
   protected readonly all = computed(() => this.picked().every(Boolean));
   protected readonly some = computed(() => !this.all() && this.picked().some(Boolean));
 
-  protected pick(checked: boolean, index?: number): void {
-    this.picked.update((files) => files.map((value, i) => index === undefined || index === i ? checked : value));
-  }
-
   constructor() {
     previewLoop([
       () => this.picked.set([false, false, false]),
@@ -48,6 +54,12 @@ export class CheckboxPreview {
       () => this.picked.set([true, false, true]),
       () => this.picked.set([true, true, true]),
     ]);
+  }
+
+  protected pick(checked: boolean, index?: number): void {
+    this.picked.update((files) =>
+      files.map((value, i) => (index === undefined || index === i ? checked : value)),
+    );
   }
 }
 
@@ -57,7 +69,10 @@ export class CheckboxPreview {
   imports: [RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-segmented [(value)]="range" aria-label="Range">
+    <ruby-segmented
+      [(value)]="range"
+      aria-label="Range"
+    >
       @for (r of ranges; track r) {
         <button [rubyToggle]="r">{{ r }}</button>
       }
@@ -79,14 +94,28 @@ export class SegmentedPreview {
   imports: [RubyToggleGroup, RubyToggle, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-toggle-group [(value)]="format" aria-label="Format">
+    <ruby-toggle-group
+      [(value)]="format"
+      aria-label="Format"
+    >
       @for (m of marks; track m.value) {
-        <button [rubyToggle]="m.value" [attr.aria-label]="m.value"><ruby-icon [icon]="m.icon" /></button>
+        <button
+          [rubyToggle]="m.value"
+          [attr.aria-label]="m.value"
+          ><ruby-icon [icon]="m.icon"
+        /></button>
       }
     </ruby-toggle-group>
-    <ruby-toggle-group [(value)]="align" aria-label="Align">
+    <ruby-toggle-group
+      [(value)]="align"
+      aria-label="Align"
+    >
       @for (a of aligns; track a.value) {
-        <button [rubyToggle]="a.value" [attr.aria-label]="a.value"><ruby-icon [icon]="a.icon" /></button>
+        <button
+          [rubyToggle]="a.value"
+          [attr.aria-label]="a.value"
+          ><ruby-icon [icon]="a.icon"
+        /></button>
       }
     </ruby-toggle-group>
   `,
@@ -127,8 +156,14 @@ export class ToggleGroupPreview {
   imports: [RubySlider, RubyRangeSlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-slider [(value)]="volume" label="Volume" />
-    <ruby-range-slider [(value)]="price" label="Price" />
+    <ruby-slider
+      [(value)]="volume"
+      label="Volume"
+    />
+    <ruby-range-slider
+      [(value)]="price"
+      label="Price"
+    />
   `,
   styles: ':host { display: grid; gap: 20px; width: min(100%, 240px); }',
 })

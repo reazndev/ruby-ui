@@ -1,20 +1,23 @@
-import { FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
+import { type FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
 import {
-  DOCUMENT,
-  DestroyRef,
-  Injector,
-  Signal,
-  TemplateRef,
-  ViewContainerRef,
   afterNextRender,
   afterRenderEffect,
+  DestroyRef,
+  DOCUMENT,
   inject,
+  Injector,
+  type Signal,
   signal,
+  type TemplateRef,
   untracked,
+  ViewContainerRef,
 } from '@angular/core';
-import { NgpPortal, createPortal } from 'ng-primitives/portal';
-import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
-import { RubyDrawable, RubyShapeAnimator } from '../../foundations/shape/animator';
+import { createPortal, type NgpPortal } from 'ng-primitives/portal';
+
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { RubySpring } from '../../foundations/motion/spring';
+import { nonZeroOr } from '../../foundations/numeric';
+import { type RubyDrawable, RubyShapeAnimator } from '../../foundations/shape/animator';
 
 /** A box in viewport pixels with its four corner radii (top-left, top-right, bottom-right, bottom-left). */
 export interface RubyBox {
@@ -30,7 +33,13 @@ const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 /** The element's viewport box, with one radius on every corner (default: its computed top-left radius). */
 export function boxOf(el: Element, radius?: number): RubyBox {
   const r = el.getBoundingClientRect();
-  const R = radius ?? Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
+  const R =
+    radius ??
+    Math.min(
+      nonZeroOr(parseFloat(getComputedStyle(el).borderTopLeftRadius), 0),
+      r.width / 2,
+      r.height / 2,
+    );
   return { x: r.left, y: r.top, width: r.width, height: r.height, radii: [R, R, R, R] };
 }
 
@@ -39,7 +48,8 @@ export function mixBox(a: RubyBox, b: RubyBox, p: number): RubyBox {
   const width = Math.max(0, mix(a.width, b.width, p));
   const height = Math.max(0, mix(a.height, b.height, p));
   const cap = Math.min(width, height) / 2;
-  const radii = a.radii.map((r, i) => Math.min(cap, Math.max(0, mix(r, b.radii[i], p)))) as unknown as RubyBox['radii'];
+  const radius = (i: number) => Math.min(cap, Math.max(0, mix(a.radii[i], b.radii[i], p)));
+  const radii: RubyBox['radii'] = [radius(0), radius(1), radius(2), radius(3)];
   return { x: mix(a.x, b.x, p), y: mix(a.y, b.y, p), width, height, radii };
 }
 
@@ -69,7 +79,17 @@ export function placeBox(el: HTMLElement, box: RubyBox): void {
  *   private readonly morph = injectMorph();
  *   this.morph.to(1, (p) => placeBox(shell, mixBox(from, to, p)), () => [shape], () => focus());
  */
-export function injectMorph(base: number = RUBY_DURATION.morph) {
+export function injectMorph(base: number = RUBY_DURATION.morph): {
+  readonly target: number;
+  value: () => number;
+  to(
+    target: number,
+    frame: (p: number) => void,
+    shapes: () => Iterable<RubyDrawable>,
+    done?: () => void,
+  ): void;
+  cancel(): void;
+} {
   const animator = inject(RubyShapeAnimator);
   const motion = inject(RubyMotion);
   const spring = new RubySpring(0);
@@ -86,18 +106,27 @@ export function injectMorph(base: number = RUBY_DURATION.morph) {
      * Springs to `target`. `frame(p)` writes styles every frame (writes only), then `shapes()` redraw
      * in the same batch; `done` runs once the spring rests. A new call replaces the frame and done.
      */
-    to(target: number, frame: (p: number) => void, shapes: () => Iterable<RubyDrawable>, done?: () => void): void {
+    to(
+      target: number,
+      frame: (p: number) => void,
+      shapes: () => Iterable<RubyDrawable>,
+      done?: () => void,
+    ): void {
       spring.to(target, motion.ms(base), performance.now());
       settle = done ?? null;
       stop?.();
       stop = animator.drive((now) => {
         frame(spring.at(now));
-        if (!spring.settled(now)) return true;
+        if (!spring.settled(now)) {
+          return true;
+        }
         stop = null;
         const finish = settle;
         settle = null;
         // After this frame's paint, so `done` sees the final layout.
-        if (finish) queueMicrotask(finish);
+        if (finish) {
+          queueMicrotask(finish);
+        }
         return false;
       }, shapes);
     },
@@ -148,6 +177,75 @@ export interface RubyMorphLayerConfig {
   readonly detached?: () => void;
 }
 
+function layerGeometry(config: RubyMorphLayerConfig, current: () => HTMLElement | null) {
+  const contentAt = config.contentAt ?? 0.55;
+  let from: RubyBox | null = null;
+  let to: RubyBox | null = null;
+  const measureTrigger = () => (from = boxOf(config.trigger()));
+  const reset = () => {
+    from = to = null;
+  };
+  const surface = (r: HTMLElement) => config.surface?.(r) ?? r;
+
+  const place = (p: number): void => {
+    const root = current();
+    if (!root || !from || !to) {
+      return;
+    }
+    const box = mixBox(from, to, p);
+    placeBox(surface(root), box);
+    // Content shows only while open: an interrupted open must not bring it back on the way home.
+    root.toggleAttribute('data-on', config.open() && p > contentAt);
+    config.frame?.(p, box, from, to);
+  };
+
+  const remeasure = (r: HTMLElement): void => {
+    to = config.measure(r, measureTrigger());
+  };
+
+  return { surface, place, remeasure, reset, measureTrigger };
+}
+
+interface LayerLifecycle {
+  show(): void;
+  hide(): void;
+  follow(): boolean;
+  destroy(): void;
+}
+
+function observeLayer(config: RubyMorphLayerConfig, layer: LayerLifecycle): void {
+  // A page can lay itself out again a little after the resize event (breakpoints applied from
+  // script), so the surface follows its trigger for a short while after each resize.
+  let resizing = 0;
+  const resize = (): void => {
+    const until = performance.now() + FOLLOW_RESIZE;
+    cancelAnimationFrame(resizing);
+    const follow = (now: number) => {
+      if (!layer.follow()) {
+        return;
+      }
+      if (now < until) {
+        resizing = requestAnimationFrame(follow);
+      }
+    };
+    resizing = requestAnimationFrame(follow);
+  };
+
+  afterRenderEffect({
+    write: () => {
+      const open = config.open();
+      untracked(() => (open ? layer.show() : layer.hide()));
+    },
+  });
+  const win = inject(DOCUMENT).defaultView;
+  afterNextRender(() => win?.addEventListener('resize', resize));
+  inject(DestroyRef).onDestroy(() => {
+    cancelAnimationFrame(resizing);
+    win?.removeEventListener('resize', resize);
+    layer.destroy();
+  });
+}
+
 /**
  * A trigger that grows into a surface and folds back into it: the shared choreography of the
  * morphing popover and dialog. `open` true portals the layer, measures the trigger and the open
@@ -166,53 +264,41 @@ export interface RubyMorphLayerConfig {
  *   });
  *   // template: [class.away]="layer.shown()" hides the trigger while the layer is out.
  */
-export function injectMorphLayer(config: RubyMorphLayerConfig) {
+export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<boolean> } {
   const doc = inject(DOCUMENT);
   const vcr = inject(ViewContainerRef);
   const injector = inject(Injector);
   const motion = inject(RubyMotion);
   const traps = inject(FocusTrapFactory);
   const morph = injectMorph();
-  const contentAt = config.contentAt ?? 0.55;
   const shown = signal(false);
 
   let portal: NgpPortal | null = null;
   let root: HTMLElement | null = null;
   let trap: FocusTrap | null = null;
-  let from: RubyBox | null = null;
-  let to: RubyBox | null = null;
   let closing: ReturnType<typeof setTimeout> | undefined;
 
-  const surface = (r: HTMLElement) => config.surface?.(r) ?? r;
-
-  const place = (p: number): void => {
-    if (!root || !from || !to) return;
-    const box = mixBox(from, to, p);
-    placeBox(surface(root), box);
-    // Content shows only while open: an interrupted open must not bring it back on the way home.
-    root.toggleAttribute('data-on', config.open() && p > contentAt);
-    config.frame?.(p, box, from, to);
-  };
-
-  const remeasure = (r: HTMLElement): void => {
-    from = boxOf(config.trigger());
-    to = config.measure(r, from);
-  };
+  const { surface, place, remeasure, reset, measureTrigger } = layerGeometry(config, () => root);
 
   const grow = (): void => {
-    if (!root || !config.open()) return;
+    if (!root || !config.open()) {
+      return;
+    }
     remeasure(root);
     config.opening?.(root);
     morph.to(1, place, config.shapes, () => config.opened?.());
     trap ??= traps.create(surface(root));
-    void trap.focusInitialElementWhenReady();
+    trap.focusInitialElementWhenReady().catch((error: unknown) => reportError(error));
   };
 
   const show = (): void => {
     clearTimeout(closing);
-    if (portal) return grow();
+    if (portal) {
+      grow();
+      return;
+    }
     portal = createPortal(config.layer(), vcr, injector).attach(doc.body);
-    root = portal.getElements()[0] as HTMLElement;
+    root = portal.getElements()[0];
     config.attached?.(root);
     // Hiding the trigger renders again; the layer is laid out by then.
     shown.set(true);
@@ -220,7 +306,9 @@ export function injectMorphLayer(config: RubyMorphLayerConfig) {
   };
 
   const hide = (): void => {
-    if (!root) return;
+    if (!root) {
+      return;
+    }
     // With nothing shown yet (closed mid-open) there is nothing to wait for.
     const wait = root.hasAttribute('data-on') ? motion.ms(RUBY_DURATION.hover * 0.6) : 0;
     root.removeAttribute('data-on');
@@ -228,63 +316,57 @@ export function injectMorphLayer(config: RubyMorphLayerConfig) {
     clearTimeout(closing);
     closing = setTimeout(() => {
       // Fold back into the trigger where it is now; the page may have moved since it opened.
-      from = boxOf(config.trigger());
+      measureTrigger();
       morph.to(0, (p) => place(Math.max(0, p)), config.shapes, finish);
     }, wait);
   };
 
   const finish = (): void => {
-    if (config.open() || !root) return;
+    if (config.open() || !root) {
+      return;
+    }
     const hadFocus = root.contains(doc.activeElement);
     teardown();
     shown.set(false);
     // The trigger can take focus once it is visible again, after this render.
     afterNextRender(
       () => {
-        if (hadFocus || doc.activeElement === doc.body) config.trigger().focus();
+        if (hadFocus || doc.activeElement === doc.body) {
+          config.trigger().focus();
+        }
       },
       { injector },
     );
   };
 
   const teardown = (): void => {
-    if (!portal) return;
+    if (!portal) {
+      return;
+    }
     trap?.destroy();
     trap = null;
-    void portal.detach({ immediate: true });
-    portal = root = from = to = null;
+    portal.detach({ immediate: true }).catch((error: unknown) => reportError(error));
+    portal = root = null;
+    reset();
     config.detached?.();
   };
 
-  // A page can lay itself out again a little after the resize event (breakpoints applied from
-  // script), so the surface follows its trigger for a short while after each resize.
-  let resizing = 0;
-  const resize = (): void => {
-    const until = performance.now() + FOLLOW_RESIZE;
-    cancelAnimationFrame(resizing);
-    const follow = (now: number) => {
-      if (!root || !config.open()) return;
+  observeLayer(config, {
+    show,
+    hide,
+    follow: () => {
+      if (!root || !config.open()) {
+        return false;
+      }
       remeasure(root);
       place(morph.value());
-      if (now < until) resizing = requestAnimationFrame(follow);
-    };
-    resizing = requestAnimationFrame(follow);
-  };
-
-  afterRenderEffect({
-    write: () => {
-      const open = config.open();
-      untracked(() => (open ? show() : hide()));
+      return true;
     },
-  });
-  const win = doc.defaultView;
-  afterNextRender(() => win?.addEventListener('resize', resize));
-  inject(DestroyRef).onDestroy(() => {
-    clearTimeout(closing);
-    cancelAnimationFrame(resizing);
-    morph.cancel();
-    win?.removeEventListener('resize', resize);
-    teardown();
+    destroy: () => {
+      clearTimeout(closing);
+      morph.cancel();
+      teardown();
+    },
   });
 
   return {

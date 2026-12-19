@@ -51,3 +51,7 @@ Thumbs.db
 # Site palette Worker
 /tools/site-palette/node_modules
 /tools/site-palette/.wrangler
+
+/.ui-cache/
+
+/.docs-check-*/

@@ -1,24 +1,25 @@
-import { Clipboard } from '@angular/cdk/clipboard';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { Clipboard } from '@angular/cdk/clipboard';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
-  afterNextRender,
   computed,
+  DestroyRef,
+  type ElementRef,
   inject,
   input,
   output,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RubyShape } from '../foundations/shape/shape';
+
 import { RubyContentSwap } from '../effects';
+import { RubyButtonBody, RubyButtonSurface, type RubyButtonVariant } from './button-surface';
+import { RubyShape } from '../foundations/shape/shape';
 import { rubyCheck, rubyCopy } from '../icons';
-import { RubyButtonBody, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 import { injectRubyLabels } from '../services/labels';
 
 /** How long the check stays before the icon morphs back. Feedback time, not motion: not scaled. */
@@ -50,13 +51,23 @@ const COPIED_MS = 1600;
     '(click)': 'copy()',
   },
   template: `
-    <span rubyButtonBody [icon]="copied() ? check : copyIcon" morph="spring">
+    <span
+      rubyButtonBody
+      [icon]="copied() ? check : copyIcon"
+      morph="spring"
+    >
       <ruby-content-swap
         class="ruby-copy-label"
         [key]="copied()"
         axis="y"
-        [direction]="copied() ? 1 : -1">
-        <span #text class="ruby-btn-label" [hidden]="copied()"><ng-content /></span>
+        [direction]="copied() ? 1 : -1"
+      >
+        <span
+          #text
+          class="ruby-btn-label"
+          [hidden]="copied()"
+          ><ng-content
+        /></span>
         @if (copied()) {
           <span class="ruby-btn-label">{{ copiedLabel() }}</span>
         }
@@ -78,7 +89,9 @@ export class RubyCopyButton extends RubyButtonSurface {
 
   readonly copied = signal(false);
   protected readonly hasText = signal(false);
-  protected readonly faceVariant = computed(() => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'));
+  protected readonly faceVariant = computed(
+    () => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'),
+  );
   protected readonly check = rubyCheck;
   protected readonly copyIcon = rubyCopy;
 
@@ -89,14 +102,18 @@ export class RubyCopyButton extends RubyButtonSurface {
 
   constructor() {
     super();
-    afterNextRender(() => this.hasText.set(!!this.text().nativeElement.textContent?.trim()));
+    afterNextRender(() => this.hasText.set(Boolean(this.text().nativeElement.textContent.trim())));
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 
   copy(): void {
-    if (!this.clipboard.copy(this.value())) return;
+    if (!this.clipboard.copy(this.value())) {
+      return;
+    }
     this.set(true);
-    this.announcer.announce(this.announce(), 'polite');
+    this.announcer
+      .announce(this.announce(), 'polite')
+      .catch((error: unknown) => reportError(error));
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.set(false), COPIED_MS);
   }

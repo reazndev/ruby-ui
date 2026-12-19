@@ -169,12 +169,24 @@ export class Example {}
   class="pill"
   rubyShape
   rubyLayer="1"
-  rubyPaint="control">Pill</span>
+  rubyPaint="control"
+  >Pill</span
+>
 <span
   class="pill sm"
   rubyShape
   rubyLayer="1"
-  rubyPaint="control">Small</span>
-<div class="rect" rubyShape rubyLayer="-1"></div>
-<div class="rect wide" rubyShape rubyLayer="-1"></div>
+  rubyPaint="control"
+  >Small</span
+>
+<div
+  class="rect"
+  rubyShape
+  rubyLayer="-1"
+></div>
+<div
+  class="rect wide"
+  rubyShape
+  rubyLayer="-1"
+></div>
 ```

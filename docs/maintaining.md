@@ -29,12 +29,19 @@ in the main page's `variants` array, in switcher order. The first page determine
 ## Where things stand
 
 The picks in `picks.md` are applied: every component has its chosen version, and where several
-were kept they are named options with a default. Run `npm start` and open
+were kept they are named options with a default. Run `bun run start` and open
 http://localhost:4200 to browse the live examples.
 
-After editing a showcase example or a component API, run `npm run docs:check`. It rebuilds
+Install the development tools once with `bun run ui:install`. After editing a showcase example,
+guide, token or component API, run `bun run docs:check`. It rebuilds
 `projects/showcase/public/component-docs.json` and compiles each template and TypeScript pair
-with Angular. Commit the updated JSON with the change. The Pages build also regenerates it.
+with Angular. Run `bun run ui verify` and commit the generated showcase files and
+`projects/ui/design-catalog.json` together. The Pages build also regenerates them.
+
+For consumer checks, build the library first with `bun run ng build ui`. Run
+`bun run check:consumers <path-to-fastfm-web> <path-to-daily-guess>` with trusted checkouts.
+It builds disposable copies against the pinned package and the candidate. Keep any failures
+in the report. The script leaves each original checkout and its lockfile alone.
 
 Keep short templates in `tools/api-docs/usage.mjs`. The generator reads grouped
 imports from exported `Ruby…Imports` arrays. It derives the TypeScript from each template

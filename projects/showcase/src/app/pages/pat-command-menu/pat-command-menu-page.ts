@@ -4,9 +4,10 @@ import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
-import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { RubyCommandMenuImports, RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
-import { SC_KIT } from '../../kit/kit';
+import { injectHotkey, RubyCommandMenuImports, RubyHotkeys } from '@reazndev/ruby-ui/patterns';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+
 import { demoCommands } from './demo-commands';
 
 @Component({
@@ -14,14 +15,23 @@ import { demoCommands } from './demo-commands';
   imports: [SC_KIT, RubyCommandMenuImports, RubyButton, RubyKbd, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Command menu" lede="Search actions and pages. ⌘K on an item lists its actions.">
+    <sc-page
+      title="Command menu"
+      lede="Search actions and pages. ⌘K on an item lists its actions."
+    >
       <sc-section title="Palette">
-        <button rubyButton [icon]="search" [rubyCommandTrigger]="menu">Search<ruby-kbd keys="mod+k" /></button>
+        <button
+          rubyButton
+          [icon]="search"
+          [rubyCommandTrigger]="menu"
+          >Search<ruby-kbd keys="mod+k"
+        /></button>
         <ruby-command-menu
           #menu
           [commands]="commands"
           shortcut="mod+k"
-          storageKey="sc-cmd" />
+          storageKey="sc-cmd"
+        />
       </sc-section>
 
       <sc-section title="No recents">
@@ -30,12 +40,15 @@ import { demoCommands } from './demo-commands';
             rubyButton
             variant="ghost"
             [icon]="search"
-            [rubyCommandTrigger]="plain">Search</button>
+            [rubyCommandTrigger]="plain"
+            >Search</button
+          >
           <ruby-command-menu
             #plain
             [commands]="commands"
             [recents]="0"
-            storageKey="sc-cmd-plain" />
+            storageKey="sc-cmd-plain"
+          />
         </ng-container>
       </sc-section>
 
@@ -50,36 +63,70 @@ import { demoCommands } from './demo-commands';
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ recents: recents(), placeholder: placeholder() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Recents <ruby-select
-            [options]="recentsOptions"
-            [value]="recents()"
-            (valueChange)="recents.set($event ?? 4)"
-            aria-label="Recents" /></label>
-          <label class="ctrl">Placeholder <ruby-select
-            [options]="placeholderOptions"
-            [value]="placeholder()"
-            (valueChange)="placeholder.set($event ?? 'Search')"
-            aria-label="Placeholder" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ recents: recents(), placeholder: placeholder() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Recents
+            <ruby-select
+              [options]="recentsOptions"
+              [value]="recents()"
+              (valueChange)="recents.set($event ?? 4)"
+              aria-label="Recents"
+          /></label>
+          <label class="ctrl"
+            >Placeholder
+            <ruby-select
+              [options]="placeholderOptions"
+              [value]="placeholder()"
+              (valueChange)="placeholder.set($event ?? 'Search')"
+              aria-label="Placeholder"
+          /></label>
         </div>
         <ng-container *rubyLazy>
-          <button rubyButton [icon]="search" [rubyCommandTrigger]="playMenu">Search</button>
+          <button
+            rubyButton
+            [icon]="search"
+            [rubyCommandTrigger]="playMenu"
+            >Search</button
+          >
           <ruby-command-menu
             #playMenu
             [commands]="commands"
             [recents]="recents()"
             [placeholder]="placeholder()"
-            storageKey="sc-cmd-play" />
+            storageKey="sc-cmd-play"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .keys { display: flex; flex-direction: column; gap: 8px; width: min(420px, 100%); }
-    .scope { color: var(--fg-3); font: 600 11px var(--font); }
-    .key { display: flex; align-items: center; gap: 12px; color: var(--fg-2); font-size: 13px; }
-    .key ruby-kbd { min-width: 64px; }
+    .keys {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(420px, 100%);
+    }
+    .scope {
+      color: var(--fg-3);
+      font: 600 11px var(--font);
+    }
+    .key {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--fg-2);
+      font-size: 13px;
+    }
+    .key ruby-kbd {
+      min-width: 64px;
+    }
   `,
 })
 export class PatCommandMenuPage {
@@ -87,10 +134,18 @@ export class PatCommandMenuPage {
   protected readonly hotkeys = inject(RubyHotkeys);
   protected readonly recents = signal(4);
   protected readonly placeholder = signal('Search');
-  protected readonly recentsOptions: RubyPickOption<number>[] = [0, 4, 8].map((value) => ({ value, label: String(value) }));
-  protected readonly placeholderOptions: RubyPickOption<string>[] = ['Search', 'Find a command'].map((value) => ({ value, label: value }));
+  protected readonly recentsOptions: Array<RubyPickOption<number>> = [0, 4, 8].map((value) => ({
+    value,
+    label: String(value),
+  }));
+  protected readonly placeholderOptions: Array<RubyPickOption<string>> = [
+    'Search',
+    'Find a command',
+  ].map((value) => ({ value, label: value }));
   private readonly toaster = inject(RubyToaster);
-  protected readonly commands = demoCommands(inject(RubyTheme), inject(RubyMotion), (text) => this.toaster.show(text));
+  protected readonly commands = demoCommands(inject(RubyTheme), inject(RubyMotion), (text) =>
+    this.toaster.show(text),
+  );
 
   constructor() {
     // The same shortcut the menu shows works on the page too.

@@ -189,26 +189,58 @@ export class Example {
 ```
 
 ```html
-<button rubyButton [icon]="mapPin" [rubyDialogTrigger]="snapping">Details</button>
+<button
+    rubyButton
+    [icon]="mapPin"
+    [rubyDialogTrigger]="snapping"
+    >Details</button
+  >
 
-  <button rubyButton [icon]="filter" [rubyDialogTrigger]="sideSheet">Filters</button>
+  <button
+    rubyButton
+    [icon]="filter"
+    [rubyDialogTrigger]="sideSheet"
+    >Filters</button
+  >
 
 <ng-template #snapping>
-  <ruby-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
+  <ruby-drawer
+    [snapPoints]="[0.45, 1]"
+    label="Studio Pesto"
+  >
     <ng-container *ngTemplateOutlet="studio" />
     <!-- Here, not in the shared template: rubyDialogClose finds its drawer where it is written. -->
-    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
+    <div class="row end"
+      ><button
+        rubyButton
+        variant="primary"
+        rubyDialogClose
+        >Book</button
+      ></div
+    >
   </ruby-drawer>
 </ng-template>
 
 <ng-template #sideSheet>
-  <ruby-drawer side="right" label="Filters">
+  <ruby-drawer
+    side="right"
+    label="Filters"
+  >
     <p class="title">Filters</p>
     <p class="muted">Swipe right or press Escape to close.</p>
     @for (r of rows; track r.label) {
-      <div class="item"><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div>
+      <div class="item"
+        ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
+      >
     }
-    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Apply</button></div>
+    <div class="row end"
+      ><button
+        rubyButton
+        variant="primary"
+        rubyDialogClose
+        >Apply</button
+      ></div
+    >
   </ruby-drawer>
 </ng-template>
 
@@ -216,7 +248,9 @@ export class Example {
   <p class="title">Studio Pesto</p>
   <p class="muted">Drag up for the full sheet, down to close.</p>
   @for (r of rows; track r.label) {
-    <div class="item"><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div>
+    <div class="item"
+      ><ruby-icon [icon]="r.icon" /><span>{{ r.label }}</span></div
+    >
   }
 </ng-template>
 ```

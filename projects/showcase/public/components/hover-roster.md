@@ -165,5 +165,9 @@ export class Example {
 ```
 
 ```html
-<ruby-roster [people]="people" [max]="5" label="Team" />
+<ruby-roster
+  [people]="people"
+  [max]="5"
+  label="Team"
+/>
 ```

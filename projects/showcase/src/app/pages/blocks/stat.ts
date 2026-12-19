@@ -1,15 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  LOCALE_ID,
-  ViewEncapsulation,
   computed,
   inject,
   input,
+  LOCALE_ID,
+  ViewEncapsulation,
 } from '@angular/core';
 import { RubyProgress } from '@reazndev/ruby-ui/display';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
-import { RubyIcon, rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
+import { rubyArrowUpRight, RubyIcon } from '@reazndev/ruby-ui/icons';
 
 const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1 };
 
@@ -35,11 +35,20 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       class="app-stat-value"
       [value]="value()"
       [format]="format()"
-      [locale]="locale()" />
+      [locale]="locale()"
+    />
     @if (trend() !== undefined) {
-      <span class="app-stat-trend" [attr.data-good]="good()" [attr.data-dir]="direction()">
+      <span
+        class="app-stat-trend"
+        [attr.data-good]="good()"
+        [attr.data-dir]="direction()"
+      >
         <ruby-icon [icon]="arrow" />
-        <ruby-sliding-number [value]="magnitude()" [format]="percent" [locale]="locale()" />
+        <ruby-sliding-number
+          [value]="magnitude()"
+          [format]="percent"
+          [locale]="locale()"
+        />
       </span>
     }
     @if (goal() !== undefined) {
@@ -47,15 +56,24 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
         class="app-stat-goal"
         [value]="value()"
         [max]="goal()!"
-        aria-label="Goal" />
+        aria-label="Goal"
+      />
       <span class="app-stat-goal-label">Goal {{ goalText() }}</span>
     }
     <ng-content />
   `,
   host: { class: 'app-stat' },
   styles: `
-    .app-stat { display: grid; gap: 2px; justify-items: start; min-width: 0; }
-    .app-stat-label { font-size: 13px; color: var(--fg-2); }
+    .app-stat {
+      display: grid;
+      gap: 2px;
+      justify-items: start;
+      min-width: 0;
+    }
+    .app-stat-label {
+      font-size: 13px;
+      color: var(--fg-2);
+    }
     .app-stat-value {
       font-size: var(--stat-size, 36px);
       font-weight: 650;
@@ -72,12 +90,28 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       font-variant-numeric: tabular-nums;
       color: var(--fg-3);
     }
-    .app-stat-trend[data-good='true'] { color: var(--success-fg); }
-    .app-stat-trend[data-good='false'] { color: var(--danger-fg); }
-    .app-stat-trend ruby-icon { transition: rotate var(--t-morph) var(--ease-spring); }
-    .app-stat-trend[data-dir='down'] ruby-icon { rotate: 90deg; }
-    .app-stat-goal { justify-self: stretch; margin-top: 12px; }
-    .app-stat-goal-label { margin-top: 6px; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+    .app-stat-trend[data-good='true'] {
+      color: var(--success-fg);
+    }
+    .app-stat-trend[data-good='false'] {
+      color: var(--danger-fg);
+    }
+    .app-stat-trend ruby-icon {
+      transition: rotate var(--t-morph) var(--ease-spring);
+    }
+    .app-stat-trend[data-dir='down'] ruby-icon {
+      rotate: 90deg;
+    }
+    .app-stat-goal {
+      justify-self: stretch;
+      margin-top: 12px;
+    }
+    .app-stat-goal-label {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--fg-3);
+      font-variant-numeric: tabular-nums;
+    }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -99,6 +133,6 @@ export class ScStat {
     new Intl.NumberFormat(this.locale(), this.format()).format(this.goal() ?? 0),
   );
   protected readonly good = computed(() =>
-    this.trend() ? this.direction() === this.goodWhen() : null,
+    (this.trend() ?? 0) !== 0 ? this.direction() === this.goodWhen() : null,
   );
 }

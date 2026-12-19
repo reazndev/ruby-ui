@@ -7,7 +7,13 @@
 //   @use '../../../styles/fan';
 //   .stack { @include fan.fan('.avatar', 14px, 6px); }
 //   .group { @include fan.fan('.avatar', 10px, 4px, '[data-open]', translate var(--t-hover) var(--ease-out)); }
-@mixin fan($item, $overlap: var(--overlap), $gap: var(--gap), $open: ':is(:hover, :focus-within)', $with: null) {
+@mixin fan(
+  $item,
+  $overlap: var(--overlap),
+  $gap: var(--gap),
+  $open: ':is(:hover, :focus-within)',
+  $with: null
+) {
   $transition: margin-left var(--t-move) var(--ease-spring) calc(var(--i, 0) * 12ms * var(--speed));
   @if $with {
     $transition: ($transition, $with);
@@ -15,7 +21,11 @@
   #{$item} {
     transition: $transition;
 
-    & + #{$item} { margin-left: calc(#{$overlap} * -1); }
+    & + #{$item} {
+      margin-left: calc(#{$overlap} * -1);
+    }
   }
-  &#{$open} #{$item} + #{$item} { margin-left: $gap; }
+  &#{$open} #{$item} + #{$item} {
+    margin-left: $gap;
+  }
 }

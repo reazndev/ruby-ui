@@ -25,7 +25,8 @@ export const PALETTE_BASE: Readonly<Record<'light' | 'dark', Readonly<Record<str
     '--f1-top': '#f4f2ee',
     '--f1-bot': '#f4f2ee',
     '--l-0-bg': '#eceae6',
-    '--l-p1-bg': 'linear-gradient(#f9f7f3, color-mix(in oklab, #f9f7f3, #e6e3df calc(var(--grad) * 22%)))',
+    '--l-p1-bg':
+      'linear-gradient(#f9f7f3, color-mix(in oklab, #f9f7f3, #e6e3df calc(var(--grad) * 22%)))',
     '--l-f1-bg': '#f4f2ee',
     '--n1-top': '#e7e4df',
     '--n1-bot': '#e9e6e1',
@@ -66,7 +67,8 @@ export const PALETTE_BASE: Readonly<Record<'light' | 'dark', Readonly<Record<str
     '--f1-top': '#292723',
     '--f1-bot': '#211f1c',
     '--l-0-bg': '#161513',
-    '--l-p1-bg': 'linear-gradient(color-mix(in oklab, #1e1d1a, #32302d calc(var(--grad) * 45%)), #1c1b18)',
+    '--l-p1-bg':
+      'linear-gradient(color-mix(in oklab, #1e1d1a, #32302d calc(var(--grad) * 45%)), #1c1b18)',
     '--l-f1-bg': 'linear-gradient(#292723, #211f1c)',
     '--n1-top': '#131210',
     '--n1-bot': '#151412',

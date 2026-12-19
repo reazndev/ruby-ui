@@ -4,18 +4,24 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
 
 @Component({
   selector: 'sc-pick-time-field-page',
   imports: [SC_KIT, RubyTimeField, RubyButton, ReactiveFormsModule, ScReadout, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Time field" lede="Hours and minutes you type or step with the arrows. Stepped digits roll.">
+    <sc-page
+      title="Time field"
+      lede="Hours and minutes you type or step with the arrows. Stepped digits roll."
+    >
       <sc-section title="24 hours">
         <div class="col">
-          <ruby-time-field [(value)]="a" aria-label="Start" />
+          <ruby-time-field
+            [(value)]="a"
+            aria-label="Start"
+          />
           <p class="note">{{ a() ?? '—' }}</p>
         </div>
       </sc-section>
@@ -23,7 +29,11 @@ import { ScReadout } from '../choice-shared/readout';
       <sc-section title="12 hours">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-time-field hour12 [(value)]="b" aria-label="Start" />
+            <ruby-time-field
+              hour12
+              [(value)]="b"
+              aria-label="Start"
+            />
             <p class="note">{{ b() ?? '—' }}</p>
           </div>
         </ng-container>
@@ -32,7 +42,10 @@ import { ScReadout } from '../choice-shared/readout';
       <sc-section title="Empty">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-time-field [(value)]="c" aria-label="Start" />
+            <ruby-time-field
+              [(value)]="c"
+              aria-label="Start"
+            />
             <p class="note">{{ c() ?? '—' }}</p>
           </div>
         </ng-container>
@@ -40,22 +53,39 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
-          <ruby-time-field disabled [value]="'09:59'" aria-label="Start" />
+          <ruby-time-field
+            disabled
+            [value]="'09:59'"
+            aria-label="Start"
+          />
         </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-time-field [formControl]="start" aria-label="Start" />
+            <ruby-time-field
+              [formControl]="start"
+              aria-label="Start"
+            />
             <sc-readout [value]="value()" />
-            <button rubyButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
+            <button
+              rubyButton
+              (click)="toggle()"
+              >{{ start.disabled ? 'Enable' : 'Disable' }}</button
+            >
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ hour12: hour12(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
+      <sc-section
+        title="Playground"
+        [values]="{ hour12: hour12(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
           <ruby-switch [(checked)]="hour12">12 hours</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -64,7 +94,8 @@ import { ScReadout } from '../choice-shared/readout';
             [hour12]="hour12()"
             [disabled]="disabled()"
             [(value)]="tweaked"
-            aria-label="Start" />
+            aria-label="Start"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -84,7 +115,10 @@ export class PickTimeFieldPage {
   protected readonly value = toSignal(this.start.valueChanges, { initialValue: this.start.value });
 
   protected toggle(): void {
-    if (this.start.disabled) this.start.enable();
-    else this.start.disable();
+    if (this.start.disabled) {
+      this.start.enable();
+    } else {
+      this.start.disable();
+    }
   }
 }

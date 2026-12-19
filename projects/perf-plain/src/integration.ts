@@ -13,14 +13,36 @@ import { RubyTabsImports } from '@reazndev/ruby-ui/navigation';
       <h2 rubyCardHeader>Receive delivery events</h2>
       <ruby-tabs [(value)]="tab">
         <ruby-tab-list aria-label="Webhook setup">
-          <button rubyTab value="handler">Handler</button>
-          <button rubyTab value="payload">Payload</button>
+          <button
+            rubyTab
+            value="handler"
+            >Handler</button
+          >
+          <button
+            rubyTab
+            value="payload"
+            >Payload</button
+          >
         </ruby-tab-list>
-        <div rubyTabPanel value="handler">
-          <ruby-code-block filename="handler.ts" lang="ts" [code]="handler" />
+        <div
+          rubyTabPanel
+          value="handler"
+        >
+          <ruby-code-block
+            filename="handler.ts"
+            lang="ts"
+            [code]="handler"
+          />
         </div>
-        <div rubyTabPanel value="payload">
-          <ruby-code-block filename="delivery.json" lang="json" [code]="payload" />
+        <div
+          rubyTabPanel
+          value="payload"
+        >
+          <ruby-code-block
+            filename="delivery.json"
+            lang="json"
+            [code]="payload"
+          />
         </div>
       </ruby-tabs>
     </ruby-card>

@@ -1,0 +1,94 @@
+<div class="ruby-side-frame">
+  @if (drawer()) {
+    <div
+      class="ruby-side-scrim"
+      aria-hidden="true"
+      [style.opacity]="scrimShown()"
+      (click)="setOpen(false)"
+    ></div>
+  }
+  <!-- template-disable-next-line interactive-supports-focus -- swipe-to-close gesture; Escape and the links cover the keyboard -->
+  <aside
+    #aside
+    class="ruby-side"
+    rubyShape
+    [style.translate]="swipe() ? swipe()!.x * swipe()!.sign + 'px 0' : null"
+    (click)="picked($event)"
+    (pointerdown)="press($event)"
+    (transitionstart)="blurDrawer($event)"
+    [inert]="offscreen()"
+    [attr.role]="drawerOpen() ? 'dialog' : null"
+    [attr.aria-modal]="drawerOpen() ? 'true' : null"
+    [attr.aria-label]="drawerOpen() ? label() : null"
+    (keydown.escape)="drawerOpen() && setOpen(false)"
+  >
+    <div class="ruby-side-top">
+      <ng-content select="[rubySidebarHeader]" />
+      @if (drawer()) {
+        <button
+          rubyIconButton
+          round
+          size="lg"
+          class="ruby-side-toggle"
+          [icon]="close"
+          [aria-label]="labels.closeNavigation"
+          (click)="setOpen(false)"
+        ></button>
+      } @else if (collapsible() && !forcedRail()) {
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          class="ruby-side-toggle"
+          [icon]="panel"
+          [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar"
+          [attr.aria-expanded]="!collapsed()"
+          (click)="collapsed.set(!collapsed())"
+        ></button>
+      }
+    </div>
+    <ng-content select="[rubySidebarTop]" />
+    <!-- template-disable-next-line interactive-supports-focus -- delegated clicks from the links inside, which are focusable -->
+    <nav
+      class="ruby-side-nav"
+      rubyScrollFade="y"
+      [attr.aria-label]="label()"
+      #zone="rubyHoverZone"
+      rubyHoverZone=".ruby-side-heading, .ruby-side-item:not(.ruby-side-body[data-closed] *)"
+      (rubyHoverZoneChange)="hot.set($event)"
+      (scroll)="zone.set(null)"
+      (keydown)="zone.set(null)"
+    >
+      <div class="ruby-side-track">
+        <span
+          class="ruby-side-hover"
+          rubyShape
+          [rubyIndicator]="hoveredEl()"
+        ></span>
+        @if (activeEl(); as active) {
+          <span
+            class="ruby-side-thumb"
+            rubyShape
+            [rubyIndicator]="active"
+          ></span>
+        }
+        <ng-content />
+      </div>
+    </nav>
+    <ng-content select="[rubySidebarFooter]" />
+  </aside>
+  <div
+    class="ruby-side-main"
+    rubyShape
+  >
+    <ng-content select="[rubySidebarBar]" />
+    <div
+      #scroller
+      class="ruby-side-scroll"
+      rubyScrollFade="y"
+      [rubyScrollFadeMask]="panelScroll()"
+    >
+      <ng-content select="[rubySidebarMain]" />
+    </div>
+  </div>
+</div>

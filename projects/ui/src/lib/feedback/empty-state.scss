@@ -41,7 +41,9 @@
 .action {
   display: flex;
   justify-content: center;
-  &:empty { display: none; }
+  &:empty {
+    display: none;
+  }
 }
 
 // B: the stack sits in a recessed well, like an empty tray.
@@ -66,7 +68,9 @@
     padding: 12px 8px 12px 12px;
     text-align: left;
   }
-  .icon { font-size: var(--ruby-empty-state-block-icon-size, 16px); }
+  .icon {
+    font-size: var(--ruby-empty-state-block-icon-size, 16px);
+  }
   .text {
     flex: 1;
     min-width: 0;
@@ -74,5 +78,7 @@
   }
 }
 @media (max-width: 480px) {
-  :host([data-variant='row']) .box { flex-wrap: wrap; }
+  :host([data-variant='row']) .box {
+    flex-wrap: wrap;
+  }
 }

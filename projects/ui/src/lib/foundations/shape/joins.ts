@@ -3,8 +3,8 @@
  * a notch in the middle of an edge. Framework-free and tree-shakable. Group and bridge read their
  * boxes from `rubyShapeTargets`; the edge notch reads `rubyShapeTarget`.
  */
-import { Point, ShapeGeometry } from './geometry';
-import { ShapeBox, ShapeKind, SingleShapeKind, rectShape } from './kinds';
+import { type Point, type ShapeGeometry } from './geometry';
+import { rectShape, type ShapeBox, type ShapeKind, type SingleShapeKind } from './kinds';
 
 /** Boxes closer than this along the stacking axis merge into one outline. */
 const JOIN = 0.5;
@@ -26,7 +26,12 @@ const toSpan = (b: ShapeBox, swap: boolean): Span =>
 
 /** Back out of the stacking frame. Mirroring flips the winding, so the outline is reversed to stay clockwise. */
 const fromFrame = (g: ShapeGeometry, swap: boolean): ShapeGeometry =>
-  swap ? { points: g.points.map(([x, y]) => [y, x] as Point).reverse(), radii: [...g.radii].reverse() } : g;
+  swap
+    ? {
+        points: g.points.map(([x, y]) => [y, x] satisfies Point).reverse(),
+        radii: [...g.radii].reverse(),
+      }
+    : g;
 
 /** Whether the boxes spread more along x than along y, so they stack side by side. */
 function sideBySide(boxes: readonly ShapeBox[]): boolean {
@@ -49,11 +54,16 @@ const spanRect = ({ x0, y0, x1, y1, r }: Span): ShapeGeometry => ({
  * One outline around boxes that touch, top to bottom. Joins are straight where the widths match and
  * step with a concave `join` corner where they don't. `top` and `bottom` scale the outer corners.
  */
-function runOutline(run: readonly Span[], top: number, bottom: number, join: number): ShapeGeometry {
+function runOutline(
+  run: readonly Span[],
+  top: number,
+  bottom: number,
+  join: number,
+): ShapeGeometry {
   const first = run[0];
   const last = run[run.length - 1];
-  const right: [Point, number][] = [[[first.x1, first.y0], first.r * top]];
-  const left: [Point, number][] = [];
+  const right: Array<[Point, number]> = [[[first.x1, first.y0], first.r * top]];
+  const left: Array<[Point, number]> = [];
   run.slice(1).forEach((b, j) => {
     const a = run[j];
     const y = (a.y1 + b.y0) / 2;
@@ -62,7 +72,7 @@ function runOutline(run: readonly Span[], top: number, bottom: number, join: num
     right.push([[a.x1, y], outRight ? join : a.r], [[b.x1, y], outRight ? b.r : join]);
     left.push([[a.x0, y], outLeft ? join : a.r], [[b.x0, y], outLeft ? b.r : join]);
   });
-  const ring: [Point, number][] = [
+  const ring: Array<[Point, number]> = [
     ...right,
     [[last.x1, last.y1], last.r * bottom],
     [[last.x0, last.y1], last.r * bottom],
@@ -77,7 +87,12 @@ function runOutline(run: readonly Span[], top: number, bottom: number, join: num
  * boxes stack (a group guesses the axis from how they spread). Concave `join` corners where widths step.
  */
 export function stackOutline(boxes: readonly ShapeBox[], join: number): ShapeGeometry {
-  return runOutline(boxes.map((b) => toSpan(b, false)), 1, 1, join);
+  return runOutline(
+    boxes.map((b) => toSpan(b, false)),
+    1,
+    1,
+    join,
+  );
 }
 
 /**
@@ -89,19 +104,24 @@ export function stackOutline(boxes: readonly ShapeBox[], join: number): ShapeGeo
  * side, whichever way the boxes spread. Used by the split accordion and joined button groups.
  */
 export const groupShape: ShapeKind = (ctx) => {
-  if (!ctx.targets.length) return rectShape(ctx);
+  if (ctx.targets.length === 0) {
+    return rectShape(ctx);
+  }
   const swap = sideBySide(ctx.targets);
   const parts = ctx.targets.map((b) => toSpan(b, swap)).sort((a, b) => a.y0 - b.y0);
   const split = Math.max(1, ctx.length('--split-gap', 10));
   const join = ctx.length('--join-radius', 8);
   const rounding = (gap: number) => Math.min(1, Math.max(0, gap / split));
   const runs = parts.reduce<Span[][]>((acc, part, i) => {
-    if (i && part.y0 - parts[i - 1].y1 <= JOIN) acc[acc.length - 1].push(part);
-    else acc.push([part]);
+    if (Boolean(i) && part.y0 - parts[i - 1].y1 <= JOIN) {
+      acc[acc.length - 1].push(part);
+    } else {
+      acc.push([part]);
+    }
     return acc;
   }, []);
   return runs.map((run, i) => {
-    const top = i ? rounding(run[0].y0 - runs[i - 1][runs[i - 1].length - 1].y1) : 1;
+    const top = i > 0 ? rounding(run[0].y0 - runs[i - 1][runs[i - 1].length - 1].y1) : 1;
     const bottom = i < runs.length - 1 ? rounding(runs[i + 1][0].y0 - run[run.length - 1].y1) : 1;
     return fromFrame(runOutline(run, top, bottom, join), swap);
   });
@@ -114,20 +134,26 @@ export const groupShape: ShapeKind = (ctx) => {
  * that touch merge as in a group. For a pinch-off, animate `--neck` to zero with `RubyShape.animateTo()`.
  */
 export const bridgeShape: ShapeKind = (ctx) => {
-  if (ctx.targets.length < 2) return groupShape(ctx);
+  if (ctx.targets.length < 2) {
+    return groupShape(ctx);
+  }
   const pair = ctx.targets.slice(0, 2);
   const swap = sideBySide(pair);
   const [a, b] = pair.map((t) => toSpan(t, swap)).sort((p, q) => p.y0 - q.y0);
   const gap = b.y0 - a.y1;
-  if (gap <= JOIN) return fromFrame(runOutline([a, b], 1, 1, ctx.length('--join-radius', 8)), swap);
+  if (gap <= JOIN) {
+    return fromFrame(runOutline([a, b], 1, 1, ctx.length('--join-radius', 8)), swap);
+  }
   const x0 = Math.max(a.x0, b.x0);
   const x1 = Math.min(a.x1, b.x1);
   const neck = Math.min(ctx.length('--neck', Math.min(a.x1 - a.x0, b.x1 - b.x0) / 2), x1 - x0);
-  if (neck < 0.5) return [spanRect(a), spanRect(b)].map((g) => fromFrame(g, swap));
+  if (neck < 0.5) {
+    return [spanRect(a), spanRect(b)].map((g) => fromFrame(g, swap));
+  }
   const left = (x0 + x1) / 2 - neck / 2;
   const right = left + neck;
   const waist = Math.min(gap / 2, ctx.length('--neck-radius', gap / 2));
-  const ring: [Point, number][] = [
+  const ring: Array<[Point, number]> = [
     [[a.x0, a.y0], a.r],
     [[a.x1, a.y0], a.r],
     [[a.x1, a.y1], a.r],
@@ -150,11 +176,34 @@ type Edge = 'top' | 'right' | 'bottom' | 'left';
  * Rotations from a frame where the notch is on the bottom edge (size w × h) to the element, their
  * inverses, and which of the element's corners (tl, tr, br, bl) each frame corner lands on.
  */
-const EDGE_FRAMES: Record<Edge, { swap: boolean; to: (p: Point, w: number, h: number) => Point; from: (p: Point, w: number, h: number) => Point; corners: readonly number[] }> = {
+const EDGE_FRAMES: Record<
+  Edge,
+  {
+    swap: boolean;
+    to: (p: Point, w: number, h: number) => Point;
+    from: (p: Point, w: number, h: number) => Point;
+    corners: readonly number[];
+  }
+> = {
   bottom: { swap: false, to: (p) => p, from: (p) => p, corners: [0, 1, 2, 3] },
-  top: { swap: false, to: ([x, y], w, h) => [w - x, h - y], from: ([x, y], w, h) => [w - x, h - y], corners: [2, 3, 0, 1] },
-  right: { swap: true, to: ([x, y], w) => [y, w - x], from: ([x, y], w) => [w - y, x], corners: [3, 0, 1, 2] },
-  left: { swap: true, to: ([x, y], _w, h) => [h - y, x], from: ([x, y], _w, h) => [y, h - x], corners: [1, 2, 3, 0] },
+  top: {
+    swap: false,
+    to: ([x, y], w, h) => [w - x, h - y],
+    from: ([x, y], w, h) => [w - x, h - y],
+    corners: [2, 3, 0, 1],
+  },
+  right: {
+    swap: true,
+    to: ([x, y], w) => [y, w - x],
+    from: ([x, y], w) => [w - y, x],
+    corners: [3, 0, 1, 2],
+  },
+  left: {
+    swap: true,
+    to: ([x, y], _w, h) => [h - y, x],
+    from: ([x, y], _w, h) => [y, h - x],
+    corners: [1, 2, 3, 0],
+  },
 };
 
 /**
@@ -166,10 +215,12 @@ const EDGE_FRAMES: Record<Edge, { swap: boolean; to: (p: Point, w: number, h: nu
  */
 export const edgeNotchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
-  if (!target) return rectShape(ctx);
+  if (!target) {
+    return rectShape(ctx);
+  }
   const cx = target.x + target.width / 2;
   const cy = target.y + target.height / 2;
-  const distances: [Edge, number][] = [
+  const distances: Array<[Edge, number]> = [
     ['top', cy],
     ['right', W - cx],
     ['bottom', H - cy],
@@ -188,17 +239,23 @@ export const edgeNotchShape: SingleShapeKind = (ctx) => {
   const R = target.radius + gap;
   const top = t.y0 - gap;
   const depth = h - top;
-  if (depth < JOIN) return rectShape(ctx);
+  if (depth < JOIN) {
+    return rectShape(ctx);
+  }
   // The steepest wall that leaves room for the arc and the shoulder along it.
-  const fits = (psi: number) => depth / Math.sin(psi) >= Math.tan(psi / 2) * (R + shoulder * (1 + ctx.smooth));
+  const fits = (psi: number) =>
+    depth / Math.sin(psi) >= Math.tan(psi / 2) * (R + shoulder * (1 + ctx.smooth));
   let psi = Math.PI / 2;
   if (!fits(psi)) {
     let lo = Math.PI / 9;
     let hi = Math.PI / 2;
     for (let i = 0; i < 18; i++) {
       const mid = (lo + hi) / 2;
-      if (fits(mid)) lo = mid;
-      else hi = mid;
+      if (fits(mid)) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
     }
     psi = lo;
   }
@@ -206,7 +263,7 @@ export const edgeNotchShape: SingleShapeKind = (ctx) => {
   const run = depth / Math.tan(psi);
   const kR = Math.min(t.x1 - target.radius + reach, w);
   const kL = Math.max(t.x0 + target.radius - reach, 0);
-  const local: [Point, number][] = [
+  const local: Array<[Point, number]> = [
     [[0, 0], radii[frame.corners[0]]],
     [[w, 0], radii[frame.corners[1]]],
     [[w, h], radii[frame.corners[2]]],
@@ -235,7 +292,7 @@ export const handleShape: SingleShapeKind = (ctx) => {
   const join = ctx.length('--join-radius', 3);
   const cx = W / 2;
   // One bump along an edge at y, reaching out by d (negative is up), listed in clockwise order.
-  const bump = (y: number, d: number, dir: 1 | -1): [Point, number][] => {
+  const bump = (y: number, d: number, dir: 1 | -1): Array<[Point, number]> => {
     const base = tip + Math.abs(d);
     return [
       [[cx - dir * base, y], join],
@@ -246,7 +303,7 @@ export const handleShape: SingleShapeKind = (ctx) => {
   };
   const up = depth * ctx.length('--bump-up', 0);
   const down = depth * ctx.length('--bump-down', 0);
-  const ring: [Point, number][] = [
+  const ring: Array<[Point, number]> = [
     [[0, 0], pill],
     ...(up > JOIN ? bump(0, -up, 1) : []),
     [[W, 0], pill],

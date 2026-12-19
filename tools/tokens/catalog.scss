@@ -1,0 +1,12 @@
+// Emit every supported variant for the offline design catalog.
+@use '../../projects/ui/styles/tokens';
+@use '../../projects/ui/styles/theme';
+@use '../../projects/ui/styles/shape';
+
+:root {
+  @include tokens.root;
+}
+@include tokens.speed;
+@include theme.themes;
+@include shape.layers;
+@include shape.engine;

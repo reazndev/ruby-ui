@@ -1,55 +1,74 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChildren } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+  viewChildren,
+} from '@angular/core';
 import {
   RubyCell,
   RubyCodeBlock,
-  RubyColumn,
-  RubyDiffLayout,
+  type RubyColumn,
+  type RubyDiffLayout,
   RubyDiffView,
-  RubySort,
+  type RubySort,
   RubySparkline,
   RubyTable,
   RubyTimeline,
   RubyTimelineItem,
 } from '@reazndev/ruby-ui/data';
-import { RubyBadge, RubyChip, RubyMeter, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge, RubyChip, RubyMeter, type RubyTone } from '@reazndev/ruby-ui/display';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import {
-  RubyIcon,
   rubyBell,
   rubyGitBranch,
+  RubyIcon,
   rubyMessageSquare,
-  rubyZap,
   rubyUser,
+  rubyZap,
 } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubyRoster } from '@reazndev/ruby-ui/signature';
-import { ScStat } from '../../pages/blocks/stat';
-import { GUEST, REVIEWER, TEAM } from '../../pages/demo-people';
-import { previewLoop, typing } from '../preview';
+import { previewLoop, typing } from '@showcase/browse/preview';
+import { ScStat } from '@showcase/pages/blocks/stat';
+import { GUEST, REVIEWER, TEAM } from '@showcase/pages/demo-people';
 
 /** The pointer moves along the team: the ruby dot springs to each face and the name rolls. */
 @Component({
   selector: 'sc-roster-preview',
   imports: [RubyRoster],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-roster [people]="team" label="Team" />`,
+  template: `<ruby-roster
+    [people]="team"
+    label="Team"
+  />`,
 })
 export class RosterPreview {
   protected readonly team = TEAM.slice(0, 4);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     // The roster answers the pointer only; a pointer event on its row, not bubbling, stands in for one.
     const point = (i: number | null) => () => {
       const row = this.host.querySelector<HTMLElement>('.row');
-      const item = this.host.querySelectorAll<HTMLElement>('.item')[i ?? -1];
-      if (!row) return;
+      const item = i === null ? null : this.host.querySelectorAll<HTMLElement>('.item').item(i);
+      if (!row) {
+        return;
+      }
       if (!item) {
         row.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
         return;
       }
       const r = item.getBoundingClientRect();
-      row.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+      row.dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerType: 'mouse',
+          clientX: r.left + r.width / 2,
+          clientY: r.top + r.height / 2,
+        }),
+      );
       return 1500;
     };
     previewLoop([point(null), point(0), point(1), point(3), point(2)]);
@@ -62,10 +81,18 @@ export class RosterPreview {
   imports: [RubyBadge, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="bell"><ruby-icon [icon]="bell" /><ruby-badge class="on-icon" tone="accent" [count]="count()" /></span>
+    <span class="bell"
+      ><ruby-icon [icon]="bell" /><ruby-badge
+        class="on-icon"
+        tone="accent"
+        [count]="count()"
+    /></span>
     <div class="row">
       @for (t of tones; track t.tone) {
-        <ruby-badge [tone]="t.tone" [count]="count()" />
+        <ruby-badge
+          [tone]="t.tone"
+          [count]="count()"
+        />
       }
     </div>
     <div class="row">
@@ -75,15 +102,34 @@ export class RosterPreview {
     </div>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 14px; }
-    .row { display: flex; gap: 6px; }
-    .bell { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; font-size: 22px; color: var(--fg-2); }
-    .on-icon { position: absolute; top: -2px; left: 18px; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+    }
+    .bell {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      font-size: 22px;
+      color: var(--fg-2);
+    }
+    .on-icon {
+      position: absolute;
+      top: -2px;
+      left: 18px;
+    }
   `,
 })
 export class BadgePreview {
   protected readonly bell = rubyBell;
-  protected readonly tones: { tone: RubyTone; label: string }[] = [
+  protected readonly tones: Array<{ tone: RubyTone; label: string }> = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'success', label: 'Live' },
     { tone: 'danger', label: 'Failed' },
@@ -106,13 +152,16 @@ export class BadgePreview {
         [tone]="t.tone"
         removable
         [removeLabel]="'Remove ' + t.label"
-        (removed)="drop(t.label)">{{ t.label }}</ruby-chip>
+        (removed)="drop(t.label)"
+        >{{ t.label }}</ruby-chip
+      >
     }
   `,
-  styles: ':host { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; width: min(100%, 230px); min-height: 72px; }',
+  styles:
+    ':host { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; width: min(100%, 230px); min-height: 72px; }',
 })
 export class ChipPreview {
-  private readonly all: { label: string; tone: RubyTone }[] = [
+  private readonly all: Array<{ label: string; tone: RubyTone }> = [
     { label: 'Design', tone: 'neutral' },
     { label: 'Motion', tone: 'accent' },
     { label: 'Shipped', tone: 'success' },
@@ -123,8 +172,14 @@ export class ChipPreview {
   private readonly chips = viewChildren(RubyChip);
 
   constructor() {
-    const remove = (label: string) => () => this.chips()[this.tags().findIndex((t) => t.label === label)]?.remove();
-    previewLoop([() => this.tags.set(this.all), remove('Motion'), remove('Review'), remove('Design')]);
+    const remove = (label: string) => () =>
+      this.chips()[this.tags().findIndex((t) => t.label === label)]?.remove();
+    previewLoop([
+      () => this.tags.set(this.all),
+      remove('Motion'),
+      remove('Review'),
+      remove('Design'),
+    ]);
   }
 
   protected drop(label: string): void {
@@ -143,13 +198,18 @@ export class ChipPreview {
         label="Revenue"
         [value]="now().value"
         [format]="eur"
-        [trend]="now().trend" />
+        [trend]="now().trend"
+      />
     </ruby-card>
   `,
   styles: ':host { width: min(100%, 230px); }',
 })
 export class StatPreview {
-  protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 };
+  protected readonly eur: Intl.NumberFormatOptions = {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  };
   private readonly states = [
     { value: 48210, trend: 0.124 },
     { value: 51980, trend: 0.078 },
@@ -169,13 +229,16 @@ export class StatPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="quota">
-      <div class="head"><span>Storage</span><span class="s">{{ used() }} of 20 GB</span></div>
+      <div class="head"
+        ><span>Storage</span><span class="s">{{ used() }} of 20 GB</span></div
+      >
       <ruby-meter
         [value]="used()"
         [max]="20"
         [warn]="15"
         [danger]="18"
-        aria-label="Storage" />
+        aria-label="Storage"
+      />
     </div>
     <ruby-meter
       variant="gauge"
@@ -183,13 +246,30 @@ export class StatPreview {
       [max]="20"
       [warn]="15"
       [danger]="18"
-      aria-label="Storage gauge" />
+      aria-label="Storage gauge"
+    />
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 16px; width: min(100%, 230px); font-size: 13px; }
-    .quota { display: grid; gap: 10px; width: 100%; }
-    .head { display: flex; justify-content: space-between; }
-    .s { color: var(--fg-2); font-variant-numeric: tabular-nums; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      width: min(100%, 230px);
+      font-size: 13px;
+    }
+    .quota {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+    }
+    .s {
+      color: var(--fg-2);
+      font-variant-numeric: tabular-nums;
+    }
   `,
 })
 export class MeterPreview {
@@ -218,15 +298,31 @@ interface Job {
       density="compact"
       selectable
       [(selection)]="picked"
-      [(sort)]="sort">
-      <ng-template rubyCell="status" let-row><span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
+      [(sort)]="sort"
+    >
+      <ng-template
+        rubyCell="status"
+        let-row
+        ><span class="status"
+          ><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span
+        ></ng-template
+      >
     </ruby-table>
   `,
   styles: `
-    :host { width: min(100%, 520px); container-type: inline-size; }
-    .status { display: inline-flex; align-items: center; gap: 6px; }
+    :host {
+      width: min(100%, 520px);
+      container-type: inline-size;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
     @container (max-width: 270px) {
-      ruby-table.ruby-table[data-density] { --cell-x: 4px; }
+      ruby-table.ruby-table[data-density] {
+        --cell-x: 4px;
+      }
     }
   `,
 })
@@ -237,7 +333,7 @@ export class TablePreview {
     { name: 'cron', status: 'Live', cost: 3.4 },
     { name: 'web', status: 'Building', cost: 18.6 },
   ];
-  protected readonly columns: RubyColumn<Job>[] = [
+  protected readonly columns: Array<RubyColumn<Job>> = [
     { key: 'name', label: 'Service', sortable: true },
     { key: 'status', label: 'Status' },
     { key: 'cost', label: 'Cost', numeric: true, sortable: true },
@@ -258,7 +354,10 @@ export class TablePreview {
   }
 
   protected tone(row: Job): 'success' | 'warning' | 'danger' {
-    return row.status === 'Live' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
+    if (row.status === 'Live') {
+      return 'success';
+    }
+    return row.status === 'Building' ? 'warning' : 'danger';
   }
 }
 
@@ -270,10 +369,20 @@ const CLAMP_BODY = 'return Math.min(Math.max(n, lo), hi);';
   selector: 'sc-code-preview',
   imports: [RubyCodeBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-code-block filename="clamp.ts" [code]="code()" />`,
+  template: `<ruby-code-block
+    filename="clamp.ts"
+    [code]="code()"
+  />`,
   styles: `
-    :host { width: min(100%, 520px); container-type: inline-size; }
-    @container (max-width: 440px) { ruby-code-block { zoom: 0.6; } }
+    :host {
+      width: min(100%, 520px);
+      container-type: inline-size;
+    }
+    @container (max-width: 440px) {
+      ruby-code-block {
+        zoom: 0.6;
+      }
+    }
   `,
 })
 export class CodePreview {
@@ -281,7 +390,11 @@ export class CodePreview {
   protected readonly code = computed(() => `${CLAMP_HEAD}${this.body()}\n}`);
 
   constructor() {
-    previewLoop([() => this.body.set(CLAMP_BODY), () => this.body.set(''), ...typing(CLAMP_BODY, (v) => this.body.set(v), 55)]);
+    previewLoop([
+      () => this.body.set(CLAMP_BODY),
+      () => this.body.set(''),
+      ...typing(CLAMP_BODY, (v) => this.body.set(v), 55),
+    ]);
   }
 }
 
@@ -301,11 +414,25 @@ const PATCH = `@@ -1,5 +1,6 @@
   selector: 'sc-diff-preview',
   imports: [RubyDiffView],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-diff filename="clamp.ts" [view]="view()" [diff]="patch" />`,
+  template: `<ruby-diff
+    filename="clamp.ts"
+    [view]="view()"
+    [diff]="patch"
+  />`,
   styles: `
-    :host { width: 100%; container-type: inline-size; }
-    ruby-diff { width: 600px; zoom: 0.8; }
-    @container (max-width: 480px) { ruby-diff { zoom: 0.52; } }
+    :host {
+      width: 100%;
+      container-type: inline-size;
+    }
+    ruby-diff {
+      width: 600px;
+      zoom: 0.8;
+    }
+    @container (max-width: 480px) {
+      ruby-diff {
+        zoom: 0.52;
+      }
+    }
   `,
 })
 export class DiffPreview {
@@ -327,7 +454,11 @@ const MINUTE = 60_000;
   template: `
     <ruby-timeline>
       @for (e of shown(); track e.text) {
-        <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+        <ruby-timeline-item
+          [time]="e.at"
+          [icon]="e.icon"
+          >{{ e.text }}</ruby-timeline-item
+        >
       }
     </ruby-timeline>
   `,
@@ -343,7 +474,9 @@ export class TimelinePreview {
   ];
   /** How many of the newest events have arrived; the list shows the three latest. */
   private readonly arrived = signal(1);
-  protected readonly shown = computed(() => this.events.slice(this.events.length - this.arrived() - 1).slice(0, 3));
+  protected readonly shown = computed(() =>
+    this.events.slice(this.events.length - this.arrived() - 1).slice(0, 3),
+  );
 
   constructor() {
     previewLoop([1, 2, 3].map((n) => () => this.arrived.set(n)));
@@ -366,15 +499,37 @@ const SERIES = [
     @for (s of stats(); track s.label) {
       <span class="label">{{ s.label }}</span>
       <span class="value">{{ s.value }}</span>
-      <ruby-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
+      <ruby-sparkline
+        [values]="s.values"
+        [class.down]="s.down"
+        [attr.aria-label]="s.label + ' trend'"
+      />
     }
   `,
   styles: `
-    :host { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px 12px; width: min(100%, 240px); }
-    .label { color: var(--fg-2); font-size: 13px; }
-    .value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    ruby-sparkline { width: 72px; height: 24px; }
-    ruby-sparkline.down { color: var(--fg-3); }
+    :host {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 14px 12px;
+      width: min(100%, 240px);
+    }
+    .label {
+      color: var(--fg-2);
+      font-size: 13px;
+    }
+    .value {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    ruby-sparkline {
+      width: 72px;
+      height: 24px;
+    }
+    ruby-sparkline.down {
+      color: var(--fg-3);
+    }
   `,
 })
 export class SparklinePreview {

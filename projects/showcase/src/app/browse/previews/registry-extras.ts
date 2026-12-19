@@ -1,4 +1,4 @@
-import { PreviewEntry } from '../preview';
+import { type PreviewEntry } from '@showcase/browse/preview';
 
 const effect = () => import('./effect-previews');
 const pattern = () => import('./pattern-previews');
@@ -15,25 +15,24 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
   'in-view': { load: () => effect().then((m) => m.InViewPreview) },
   'layout-transition': { load: () => effect().then((m) => m.LayoutPreview) },
   'text-scramble': { load: () => effect().then((m) => m.TextScramblePreview) },
-  'spotlight': { load: () => effect().then((m) => m.SpotlightPreview) },
+  spotlight: { load: () => effect().then((m) => m.SpotlightPreview) },
   'progressive-blur': { load: () => effect().then((m) => m.ProgressiveBlurPreview) },
 
   'settings-section': { load: () => pattern().then((m) => m.SettingsPreview) },
   'save-bar': { load: () => pattern().then((m) => m.SaveBarPreview) },
-  'auth': { load: () => pattern().then((m) => m.AuthPreview) },
-  'appearance': { load: () => pattern().then((m) => m.AppearancePreview) },
+  auth: { load: () => pattern().then((m) => m.AuthPreview) },
+  appearance: { load: () => pattern().then((m) => m.AppearancePreview) },
 
-  'cursor': { load: () => showpiece().then((m) => m.CursorTrailPreview) },
-  'preloaders': { load: () => showpiece().then((m) => m.PreloadersPreview) },
-  'dock': { load: () => showpiece().then((m) => m.DockPreview) },
+  cursor: { load: () => showpiece().then((m) => m.CursorTrailPreview) },
+  preloaders: { load: () => showpiece().then((m) => m.PreloadersPreview) },
+  dock: { load: () => showpiece().then((m) => m.DockPreview) },
   'morphing-dialog': { load: () => showpiece().then((m) => m.MorphDialogPreview) },
 
-
-  'hero': { load: () => block().then((m) => m.HeroPreview) },
+  hero: { load: () => block().then((m) => m.HeroPreview) },
   'project-grid': { load: () => block().then((m) => m.ProjectsPreview) },
-  'pricing': { load: () => block().then((m) => m.PricingPreview) },
+  pricing: { load: () => block().then((m) => m.PricingPreview) },
   'call-to-action': { load: () => block().then((m) => m.CtaPreview) },
-  'footer': { load: () => block().then((m) => m.FooterPreview) },
+  footer: { load: () => block().then((m) => m.FooterPreview) },
 
   'area-chart': { load: () => chart().then((m) => m.AreaChartPreview) },
   'bar-chart': { load: () => chart().then((m) => m.BarChartPreview) },

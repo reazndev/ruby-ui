@@ -1,26 +1,40 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="turnstile-site-key" content="0x4AAAAAAG2vpkrIpyxYBHf4">
-  <script>
-    try {
-      const theme = localStorage.getItem('ru-theme');
-      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    } catch {}
-  </script>
-  <title>ruby-ui</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <link
-    rel="icon"
-    type="image/png"
-    href="favicon.png"
-    sizes="64x64">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-</head>
-<body>
-  <ruby-root></ruby-root>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="turnstile-site-key"
+      content="0x4AAAAAAG2vpkrIpyxYBHf4"
+    />
+    <script>
+      try {
+        const theme = localStorage.getItem('ru-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <title>ruby-ui</title>
+    <base href="/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      rel="icon"
+      href="favicon.ico"
+      sizes="16x16 32x32 48x48"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="favicon.png"
+      sizes="64x64"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="apple-touch-icon.png"
+    />
+  </head>
+  <body>
+    <ruby-root></ruby-root>
+  </body>
 </html>

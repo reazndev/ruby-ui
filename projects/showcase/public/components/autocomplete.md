@@ -158,9 +158,15 @@ export class Example {
     (picked)="picked.set($event.label)"
   />
   <div class="meta">
-    <span>Value <strong>{{ city() || '—' }}</strong></span>
-    <span>Last picked <strong>{{ picked() || '—' }}</strong></span>
-    <span>Last submitted <strong>{{ submitted() || '—' }}</strong></span>
+    <span
+      >Value <strong>{{ city() || '—' }}</strong></span
+    >
+    <span
+      >Last picked <strong>{{ picked() || '—' }}</strong></span
+    >
+    <span
+      >Last submitted <strong>{{ submitted() || '—' }}</strong></span
+    >
   </div>
 </div>
 ```

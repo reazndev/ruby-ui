@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, input } from '@angular/core';
-import { RubyIcon, RubyIconData } from '../icons';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import { RubyIcon, type RubyIconData } from '../icons';
 
 export type RubyButtonVariant = 'primary' | 'secondary' | 'float' | 'ghost' | 'danger';
 export type RubyButtonSize = 'sm' | 'md' | 'lg';
@@ -65,9 +72,16 @@ export abstract class RubyButtonSurface extends RubyButtonFace {
     '[attr.data-trailing]': 'iconEnd() ? "" : null',
   },
   template: `
-    @if (icon(); as i) { <ruby-icon [icon]="i" [morph]="morph()" /> }
+    @if (icon(); as i) {
+      <ruby-icon
+        [icon]="i"
+        [morph]="morph()"
+      />
+    }
     <span class="ruby-btn-label"><ng-content /></span>
-    @if (iconEnd(); as i) { <ruby-icon [icon]="i" /> }
+    @if (iconEnd(); as i) {
+      <ruby-icon [icon]="i" />
+    }
   `,
 })
 export class RubyButtonBody {

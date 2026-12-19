@@ -140,7 +140,10 @@ export class Example {
 @for (p of platforms; track p.platform) {
   <div class="keys">
     @for (k of shortcuts; track k) {
-      <ruby-kbd [keys]="k" [platform]="p.platform" />
+      <ruby-kbd
+        [keys]="k"
+        [platform]="p.platform"
+      />
     }
   </div>
 }

@@ -132,7 +132,9 @@ export class Example {
 ```html
 <ruby-list class="demo">
   @for (run of runs; track run.name) {
-    <div rubyListItem>{{ run.name }}<time rubyMeta>{{ run.at | rubyRelativeTime }}</time></div>
+    <div rubyListItem
+      >{{ run.name }}<time rubyMeta>{{ run.at | rubyRelativeTime }}</time></div
+    >
   }
 </ruby-list>
 

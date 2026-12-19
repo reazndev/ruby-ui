@@ -146,9 +146,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/navigation';
 import {
-  RubyIconData,
   rubyArchive,
   rubyClock,
+  type RubyIconData,
   rubySend,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
@@ -197,18 +197,27 @@ export class Example {
 ```
 
 ```html
-<div class="tray" rubyShape rubyLayer="-1">
+<div
+  class="tray"
+  rubyShape
+  rubyLayer="-1"
+>
   @for (t of mail; track t.label) {
     <button
       rubyIconButton
       [icon]="t.icon"
       [aria-label]="t.label"
       [rubyTooltip]="t.label"
-      [rubyTooltipKbd]="t.kbd"></button>
+      [rubyTooltipKbd]="t.kbd"
+    ></button>
   }
 </div>
 
-<div class="tray" rubyShape rubyLayer="-1">
+<div
+  class="tray"
+  rubyShape
+  rubyLayer="-1"
+>
   @for (t of rich; track t.label) {
     <button
       rubyIconButton

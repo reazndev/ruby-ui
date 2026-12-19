@@ -38,15 +38,26 @@
     // The end radius stops at half the height: a 999px pill radius next to the seam radius would
     // scale every corner down (CSS radius scaling), squaring off the seam side.
     --end-r: min(var(--ruby-button-group-radius, var(--r)), var(--h) / 2);
-    &:nth-child(1 of .ruby-btn) { border-top-left-radius: var(--end-r); border-bottom-left-radius: var(--end-r); }
-    &:nth-last-child(1 of .ruby-btn) { border-top-right-radius: var(--end-r); border-bottom-right-radius: var(--end-r); }
-    &#{interactions.$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }
+    &:nth-child(1 of .ruby-btn) {
+      border-top-left-radius: var(--end-r);
+      border-bottom-left-radius: var(--end-r);
+    }
+    &:nth-last-child(1 of .ruby-btn) {
+      border-top-right-radius: var(--end-r);
+      border-bottom-right-radius: var(--end-r);
+    }
+    &#{interactions.$hover} {
+      --s-top: var(--seg-hover);
+      --s-bot: var(--seg-hover);
+    }
     &#{interactions.$press} {
       --s-top: var(--seg-press, var(--seg-hover));
       --s-bot: var(--seg-press, var(--seg-hover));
       --s-inset: var(--n1-inset);
     }
-    &:is(:focus-visible, [data-focus-visible]) { z-index: 1; }
+    &:is(:focus-visible, [data-focus-visible]) {
+      z-index: 1;
+    }
 
     // Seam: a hairline with a highlight on its right, inset from the top and bottom.
     & + .ruby-btn::before {
@@ -65,9 +76,13 @@
 
 // When every segment in a group is disabled (including a disabled split button), dim the whole
 // shared surface once instead of leaving the outer pill at full opacity over dim labels.
-.ruby-btn-group:has(> .ruby-btn-group-surface > .ruby-btn):not(:has(> .ruby-btn-group-surface > .ruby-btn:not([data-disabled]))) {
+.ruby-btn-group:has(> .ruby-btn-group-surface > .ruby-btn):not(
+    :has(> .ruby-btn-group-surface > .ruby-btn:not([data-disabled]))
+  ) {
   opacity: var(--disabled-opacity);
   cursor: not-allowed;
 
-  > .ruby-btn-group-surface > .ruby-btn[data-disabled] { opacity: 1; }
+  > .ruby-btn-group-surface > .ruby-btn[data-disabled] {
+    opacity: 1;
+  }
 }

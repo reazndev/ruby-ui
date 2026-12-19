@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
+
 import { BLUR_IN, enterOnView } from './enter';
 import { loadEffectStyles } from './styles';
 
@@ -15,7 +23,8 @@ import { loadEffectStyles } from './styles';
     <span class="ruby-sr-only">{{ text() }}</span>
     <span aria-hidden="true">
       @for (word of words(); track $index) {
-        <span class="ruby-reveal-word">{{ word }}</span>{{ ' ' }}
+        <span class="ruby-reveal-word">{{ word }}</span
+        >{{ ' ' }}
       }
     </span>
   `,
@@ -30,7 +39,12 @@ export class RubyTextReveal {
 
   constructor() {
     loadEffectStyles();
-    const host: HTMLElement = inject(ElementRef).nativeElement;
-    enterOnView(host, () => [...host.querySelectorAll<HTMLElement>('.ruby-reveal-word')], BLUR_IN, this.step);
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    enterOnView(
+      host,
+      () => [...host.querySelectorAll<HTMLElement>('.ruby-reveal-word')],
+      BLUR_IN,
+      this.step,
+    );
   }
 }

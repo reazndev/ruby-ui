@@ -160,7 +160,10 @@ export class Example {
 </div>
 
 <div class="col">
-  <ruby-calendar view="week" [(date)]="week" />
+  <ruby-calendar
+    view="week"
+    [(date)]="week"
+  />
   <p class="note">{{ week() | date: 'mediumDate' }}</p>
 </div>
 ```

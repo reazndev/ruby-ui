@@ -1,0 +1,35 @@
+{
+  "workspaces": {
+    ".": {
+      "entry": [
+        "projects/*/src/main*.ts",
+        "projects/ui/src/public-api.ts",
+        "projects/ui/src/lib/*/index.ts",
+        "projects/ui/src/components/**/*.ts",
+        "projects/ui/schematics/*.js",
+        "projects/*/src/test-setup.ts",
+        "tools/ui/verify-archive.mjs",
+        "tools/favicon.cjs",
+        "tools/shoot.js",
+        "tools/api-docs/{component-paths,gen}.cjs",
+        "tools/changelog/build.mjs",
+        "tools/bombadil/{navigation,overlays,pickers}.ts",
+        "tools/icons/build.mjs",
+        "tools/perf/{build-plain-package,*-bench,plain-smoke}.mjs",
+        "tools/tokens/{export-scss,layers,palette}.js",
+        "tools/visual/affected.mjs",
+        "tools/consumer/app/{full,lean}.ts"
+      ],
+      "project": [
+        "projects/**/*.{ts,js,sass,scss}",
+        "tools/**/*.{ts,mjs,cjs,js}",
+        "!projects/ui/src/lib/icons/set/**",
+        "!projects/ui/src/components/**"
+      ],
+      "ignore": ["tools/bun-angular/vendor/rules.mjs"],
+      "ignoreBinaries": ["compile", "verify-archive.mjs"],
+      "ignoreDependencies": ["project-design-tokens"]
+    },
+    "tools/site-palette": { "ignoreBinaries": ["wrangler"], "ignoreDependencies": ["wrangler"] }
+  }
+}

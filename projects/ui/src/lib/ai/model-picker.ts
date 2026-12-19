@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, model, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  viewChild,
+  ViewEncapsulation,
+} from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import type { NgpPlacement } from 'ng-primitives/portal';
+
 import { RubyButton } from '../actions/button';
 import { RubySegmented } from '../choice/segmented';
 import { RubyToggle } from '../choice/toggle';
@@ -8,7 +17,7 @@ import { RubyContentSwap } from '../effects/content-swap';
 import { rubyChevronDown } from '../icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 import { RubyListbox } from '../pickers/listbox';
-import { RubyPickOption } from '../pickers/option';
+import { type RubyPickOption } from '../pickers/option';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -22,7 +31,15 @@ import { injectRubyLabels } from '../services/labels';
  */
 @Component({
   selector: 'ruby-model-picker',
-  imports: [RubyButton, RubyPopover, RubyPopoverTrigger, RubyListbox, RubySegmented, RubyToggle, RubyContentSwap],
+  imports: [
+    RubyButton,
+    RubyPopover,
+    RubyPopoverTrigger,
+    RubyListbox,
+    RubySegmented,
+    RubyToggle,
+    RubyContentSwap,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-model-picker' },
@@ -37,11 +54,21 @@ import { injectRubyLabels } from '../services/labels';
       [rubyPopoverTriggerPlacement]="placement()"
       [attr.aria-label]="label() + ': ' + summary()"
     >
-      <ruby-content-swap [key]="current()?.label" [direction]="0">{{ current()?.label ?? placeholder() }}</ruby-content-swap>
+      <ruby-content-swap
+        [key]="current()?.label"
+        [direction]="0"
+        >{{ current()?.label ?? placeholder() }}</ruby-content-swap
+      >
       @if (efforts().length) {
-        <span class="ruby-effort-gauge" aria-hidden="true">
+        <span
+          class="ruby-effort-gauge"
+          aria-hidden="true"
+        >
           @for (e of efforts(); track e.value; let i = $index) {
-            <span [attr.data-on]="i <= effortIndex() ? '' : null" [style.height.%]="35 + (65 * (i + 1)) / efforts().length"></span>
+            <span
+              [attr.data-on]="i <= effortIndex() ? '' : null"
+              [style.height.%]="35 + (65 * (i + 1)) / efforts().length"
+            ></span>
           }
         </span>
       }
@@ -55,11 +82,20 @@ import { injectRubyLabels } from '../services/labels';
           [options]="models()"
           [value]="[model()]"
           (valueChange)="pick($event)"
-          [attr.aria-label]="label()" />
+          [attr.aria-label]="label()"
+        />
         @if (efforts().length) {
           <div class="ruby-model-effort">
-            <span class="ruby-model-effort-label" [id]="effortId">{{ labels.effort }}</span>
-            <ruby-segmented [value]="effort()" (valueChange)="effort.set($event)" [attr.aria-labelledby]="effortId">
+            <span
+              class="ruby-model-effort-label"
+              [id]="effortId"
+              >{{ labels.effort }}</span
+            >
+            <ruby-segmented
+              [value]="effort()"
+              (valueChange)="effort.set($event)"
+              [attr.aria-labelledby]="effortId"
+            >
               @for (e of efforts(); track e.value) {
                 <button [rubyToggle]="e.value">{{ e.label }}</button>
               }
@@ -73,10 +109,10 @@ import { injectRubyLabels } from '../services/labels';
 })
 export class RubyModelPicker<M = string, E = string> {
   protected readonly labels = injectRubyLabels();
-  readonly models = input.required<readonly RubyPickOption<M>[]>();
+  readonly models = input.required<ReadonlyArray<RubyPickOption<M>>>();
   readonly model = model<M | null>(null);
   /** Effort levels, lowest first. Leave empty for models without an effort setting. */
-  readonly efforts = input<readonly RubyPickOption<E>[]>([]);
+  readonly efforts = input<ReadonlyArray<RubyPickOption<E>>>([]);
   readonly effort = model<E | null>(null);
   /** Accessible name of the trigger and the model list. */
   readonly label = input(this.labels.model);
@@ -87,20 +123,29 @@ export class RubyModelPicker<M = string, E = string> {
   protected readonly chevron = rubyChevronDown;
   protected readonly effortId = `ruby-model-effort-${nextId++}`;
   protected readonly current = computed(() => this.models().find((m) => m.value === this.model()));
-  protected readonly effortIndex = computed(() => this.efforts().findIndex((e) => e.value === this.effort()));
+  protected readonly effortIndex = computed(() =>
+    this.efforts().findIndex((e) => e.value === this.effort()),
+  );
   /** What the trigger reads out: the model, and the effort when there is one. */
   protected readonly summary = computed(() => {
-    const effort = this.efforts()[this.effortIndex()];
+    const index = this.effortIndex();
+    const effort = index < 0 ? undefined : this.efforts()[index];
     const name = this.current()?.label ?? this.placeholder();
     return effort ? this.labels.modelWithEffort(name, effort.label) : name;
   });
   private readonly trigger = viewChild.required(NgpPopoverTrigger);
 
-  protected pick(values: readonly (M | null)[]): void {
+  protected pick(values: ReadonlyArray<M | null>): void {
     const [value] = values;
-    if (value === undefined || value === null) return;
+    if (value === undefined || value === null) {
+      return;
+    }
     this.model.set(value);
-    if (!this.efforts().length) void this.trigger().hide();
+    if (this.efforts().length === 0) {
+      this.trigger()
+        .hide()
+        .catch((error: unknown) => reportError(error));
+    }
   }
 }
 

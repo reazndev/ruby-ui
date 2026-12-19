@@ -80,7 +80,9 @@
   color: var(--fg);
   transition: color var(--t-hover) var(--ease-out);
 
-  &.idle { color: var(--fg-3); }
+  &.idle {
+    color: var(--fg-3);
+  }
 }
 
 // Tray: round squares in a well; the hot one grows and pushes its neighbours aside.
@@ -113,11 +115,15 @@
   --face-r: 50%;
   padding-top: 40px;
 
-  .row { @include fan.fan('.item'); }
+  .row {
+    @include fan.fan('.item');
+  }
   .item {
     padding: var(--cut);
 
-    &[data-active] { z-index: 1; }
+    &[data-active] {
+      z-index: 1;
+    }
   }
 
   // The anchor sits at the hot avatar's centre in the fanned layout; the tooltip grows from it.
@@ -127,11 +133,16 @@
     bottom: calc(100% + 6px);
     z-index: var(--z-tooltip);
     width: 0;
-    translate: calc(var(--at) * (var(--size) + 2 * var(--cut) + var(--gap)) + var(--size) / 2 + var(--cut)) 0;
+    translate: calc(
+        var(--at) * (var(--size) + 2 * var(--cut) + var(--gap)) + var(--size) / 2 + var(--cut)
+      )
+      0;
     transition: translate var(--t-move) var(--ease-io);
     pointer-events: none;
 
-    &[data-still] { transition: none; }
+    &[data-still] {
+      transition: none;
+    }
   }
   .tip {
     position: absolute;
@@ -166,8 +177,12 @@
   width: 100%;
   gap: 22px;
 
-  .row { gap: var(--ruby-hover-roster-gap, 10px); }
-  .row:has([data-active]) .item:not([data-active]) .face { opacity: 0.45; }
+  .row {
+    gap: var(--ruby-hover-roster-gap, 10px);
+  }
+  .row:has([data-active]) .item:not([data-active]) .face {
+    opacity: 0.45;
+  }
 
   .dot::after {
     content: '';

@@ -1,33 +1,47 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { RubyNumberField, RubyNumberFieldButtons } from '@reazndev/ruby-ui/fields';
+import { RubyNumberField, type RubyNumberFieldButtons } from '@reazndev/ruby-ui/fields';
 import { rubyUsers } from '@reazndev/ruby-ui/icons';
-import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-field-number-page',
   imports: [FIELD_IMPORTS, RubyNumberField, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Number field" lede="Arrow keys step, Shift steps by ten. Digits roll.">
+    <sc-page
+      title="Number field"
+      lede="Arrow keys step, Shift steps by ten. Digits roll."
+    >
       <sc-versions>
-        <sc-version name="split" label="Split ends, default">
+        <sc-version
+          name="split"
+          label="Split ends, default"
+        >
           <ruby-form-field class="col narrow">
             <label rubyLabel>Quantity</label>
-            <ruby-number-field [(value)]="qty" [min]="0" [max]="99" />
+            <ruby-number-field
+              [(value)]="qty"
+              [min]="0"
+              [max]="99"
+            />
           </ruby-form-field>
         </sc-version>
-        <sc-version name="start" label="Fused at the start">
+        <sc-version
+          name="start"
+          label="Fused at the start"
+        >
           <ruby-form-field class="col">
             <label rubyLabel>Seats</label>
             <ruby-number-field
               buttons="start"
               [(value)]="seats"
               [min]="1"
-              [max]="250">
+              [max]="250"
+            >
               <ruby-icon [icon]="rubyUsers" />
             </ruby-number-field>
           </ruby-form-field>
@@ -42,7 +56,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
               buttons="end"
               [(value)]="opacity"
               [min]="0"
-              [max]="100">
+              [max]="100"
+            >
               <span class="unit">%</span>
             </ruby-number-field>
           </ruby-form-field>
@@ -61,7 +76,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
                   [step]="0.5"
                   [min]="0"
                   [format]="eur"
-                  aria-label="Price" />
+                  aria-label="Price"
+                />
               </div>
             }
           </div>
@@ -74,7 +90,11 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             @for (b of placements; track b) {
               <div class="state">
                 <span class="cap">{{ b }}</span>
-                <ruby-number-field [buttons]="b" placeholder="Any amount" aria-label="Amount" />
+                <ruby-number-field
+                  [buttons]="b"
+                  placeholder="Any amount"
+                  aria-label="Amount"
+                />
               </div>
             }
           </div>
@@ -91,7 +111,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
                   [buttons]="b"
                   [value]="0"
                   [min]="0"
-                  aria-label="Guests" />
+                  aria-label="Guests"
+                />
               </div>
             }
           </div>
@@ -105,8 +126,15 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
               <div class="state">
                 <span class="cap">{{ b }}</span>
                 <ruby-form-field>
-                  <label rubyLabel class="sr">Days</label>
-                  <ruby-number-field [buttons]="b" [formControl]="days" />
+                  <label
+                    rubyLabel
+                    class="sr"
+                    >Days</label
+                  >
+                  <ruby-number-field
+                    [buttons]="b"
+                    [formControl]="days"
+                  />
                   <p rubyError="max">Up to 30 days.</p>
                 </ruby-form-field>
               </div>
@@ -125,25 +153,38 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
                   [buttons]="b"
                   [value]="4"
                   disabled
-                  aria-label="Disabled" />
+                  aria-label="Disabled"
+                />
               </div>
             }
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ buttons: buttons(), step: step(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Buttons <ruby-select
-            [options]="buttonOptions"
-            [value]="buttons()"
-            (valueChange)="buttons.set($event ?? 'split')"
-            aria-label="Buttons" /></label>
-          <label class="ctrl">Step <ruby-select
-            [options]="stepOptions"
-            [value]="step()"
-            (valueChange)="step.set($event ?? 1)"
-            aria-label="Step" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ buttons: buttons(), step: step(), disabled: disabled() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Buttons
+            <ruby-select
+              [options]="buttonOptions"
+              [value]="buttons()"
+              (valueChange)="buttons.set($event ?? 'split')"
+              aria-label="Buttons"
+          /></label>
+          <label class="ctrl"
+            >Step
+            <ruby-select
+              [options]="stepOptions"
+              [value]="step()"
+              (valueChange)="step.set($event ?? 1)"
+              aria-label="Step"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -153,7 +194,8 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             [disabled]="disabled()"
             [(value)]="amount"
             [min]="0"
-            aria-label="Amount" />
+            aria-label="Amount"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -161,9 +203,20 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   styles: [
     FIELD_STYLES,
     `
-      .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
-      .narrow { max-width: 180px; }
-      .unit { color: var(--fg-3); font-size: 13px; }
+      .ctrl {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--fg-2);
+      }
+      .narrow {
+        max-width: 180px;
+      }
+      .unit {
+        color: var(--fg-3);
+        font-size: 13px;
+      }
     `,
   ],
 })
@@ -174,7 +227,10 @@ export class FieldNumberPage {
   protected readonly disabled = signal(false);
   protected readonly amount = signal<number | null>(8);
   protected readonly buttonOptions = pickOptions(this.placements);
-  protected readonly stepOptions: RubyPickOption<number>[] = [1, 5, 10].map((value) => ({ value, label: String(value) }));
+  protected readonly stepOptions: Array<RubyPickOption<number>> = [1, 5, 10].map((value) => ({
+    value,
+    label: String(value),
+  }));
   protected readonly seats = signal<number | null>(12);
   protected readonly qty = signal<number | null>(2);
   protected readonly opacity = signal<number | null>(64);

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyLayer, RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
-import { SC_KIT } from '../../kit/kit';
+import { RubyLayer, type RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
+import { SC_KIT } from '@showcase/kit/kit';
 
 interface Tile {
   layer: RubyLayerLevel;
@@ -22,13 +22,23 @@ const TILES: Tile[] = [
   imports: [SC_KIT, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Layers" lede="Four layers, from a well inside a card to a floating popup. A −1 inside a −1 sinks to −2 on its own.">
+    <sc-page
+      title="Layers"
+      lede="Four layers, from a well inside a card to a floating popup. A −1 inside a −1 sinks to −2 on its own."
+    >
       @for (theme of themes; track theme) {
         <sc-section [title]="theme === 'light' ? 'Light' : 'Dark'">
-          <div class="board" [attr.data-theme]="theme">
+          <div
+            class="board"
+            [attr.data-theme]="theme"
+          >
             <div class="tiles">
               @for (t of tiles; track $index) {
-                <div class="tile" rubyShape [rubyLayer]="t.layer">
+                <div
+                  class="tile"
+                  rubyShape
+                  [rubyLayer]="t.layer"
+                >
                   <b>
                     {{ t.name }}
                     @if (t.knob) {
@@ -36,7 +46,8 @@ const TILES: Tile[] = [
                         class="knob"
                         rubyShape
                         rubyLayer="1"
-                        rubyPaint="control"></i>
+                        rubyPaint="control"
+                      ></i>
                     }
                   </b>
                   <span>{{ t.label }}</span>
@@ -44,22 +55,39 @@ const TILES: Tile[] = [
               }
             </div>
             <div class="nest">
-              <div class="tray" rubyShape rubyLayer="-1">
+              <div
+                class="tray"
+                rubyShape
+                rubyLayer="-1"
+              >
                 @for (b of ['Cut', 'Copy', 'Paste']; track b) {
                   <span
                     class="chip"
                     rubyShape
                     rubyLayer="1"
-                    rubyPaint="control">{{ b }}</span>
+                    rubyPaint="control"
+                    >{{ b }}</span
+                  >
                 }
               </div>
-              <div class="card" rubyShape rubyLayer="-1">
-                <div class="field" rubyShape rubyLayer="-1">Search</div>
+              <div
+                class="card"
+                rubyShape
+                rubyLayer="-1"
+              >
+                <div
+                  class="field"
+                  rubyShape
+                  rubyLayer="-1"
+                  >Search</div
+                >
                 <span
                   class="chip primary"
                   rubyShape
                   rubyLayer="1"
-                  rubyPaint="primary">Go</span>
+                  rubyPaint="primary"
+                  >Go</span
+                >
               </div>
             </div>
           </div>
@@ -68,7 +96,9 @@ const TILES: Tile[] = [
     </sc-page>
   `,
   styles: `
-    :host { display: block; }
+    :host {
+      display: block;
+    }
     .board {
       width: 100%;
       display: grid;
@@ -79,7 +109,11 @@ const TILES: Tile[] = [
       color: var(--fg);
       box-shadow: inset 0 0 0 1px var(--row-line);
     }
-    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
     .tile {
       display: grid;
       align-content: space-between;
@@ -87,11 +121,35 @@ const TILES: Tile[] = [
       padding: 12px;
       border-radius: 14px;
     }
-    .tile b { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
-    .tile span { font-size: 12px; color: var(--fg-2); }
-    .knob { width: 30px; height: 18px; border-radius: 999px; }
-    .nest { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .tray { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r); }
+    .tile b {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .tile span {
+      font-size: 12px;
+      color: var(--fg-2);
+    }
+    .knob {
+      width: 30px;
+      height: 18px;
+      border-radius: 999px;
+    }
+    .nest {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .tray {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--r);
+    }
     .chip {
       display: inline-flex;
       align-items: center;
@@ -101,7 +159,13 @@ const TILES: Tile[] = [
       font-size: 13px;
       font-weight: 500;
     }
-    .card { display: flex; gap: 8px; align-items: center; padding: 12px; border-radius: var(--r-card); }
+    .card {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 12px;
+      border-radius: var(--r-card);
+    }
     .field {
       display: flex;
       align-items: center;
@@ -113,9 +177,15 @@ const TILES: Tile[] = [
       color: var(--fg-3);
     }
     @media (max-width: 760px) {
-      .board { padding: 14px; }
-      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .field { width: 120px; }
+      .board {
+        padding: 14px;
+      }
+      .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .field {
+        width: 120px;
+      }
     }
   `,
 })

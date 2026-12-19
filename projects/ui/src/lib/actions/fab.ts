@@ -2,18 +2,19 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  PLATFORM_ID,
-  ViewEncapsulation,
   effect,
   inject,
   input,
   model,
+  PLATFORM_ID,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { trackScrollDirection } from '../foundations/interactions';
-import { RubyShape } from '../foundations/shape';
-import { RubyIconData } from '../icons';
+
 import { RubyButtonBody, RubyButtonFace } from './button-surface';
+import { trackScrollDirection } from '../foundations/interactions/scroll-direction';
+import { RubyShape } from '../foundations/shape/shape';
+import { type RubyIconData } from '../icons';
 
 /**
  * A floating primary button on layer +1, fixed at the bottom inline end by default (position it with
@@ -36,8 +37,13 @@ import { RubyButtonBody, RubyButtonFace } from './button-surface';
     '[attr.data-tucked]': 'tucked() ? "" : null',
   },
   template: `
-    <span rubyButtonBody [icon]="icon()">
-      <span class="ruby-fab-slot"><span class="ruby-fab-label ruby-btn-label"><ng-content /></span></span>
+    <span
+      rubyButtonBody
+      [icon]="icon()"
+    >
+      <span class="ruby-fab-slot"
+        ><span class="ruby-fab-label ruby-btn-label"><ng-content /></span
+      ></span>
     </span>
   `,
   styleUrl: './fab.scss',
@@ -49,14 +55,18 @@ export class RubyFab extends RubyButtonFace {
   /** Folded into a circle; updated automatically as `scrollTarget` scrolls. */
   readonly tucked = model(false);
 
-  protected readonly size = () => null;
-  protected readonly faceVariant = () => 'primary' as const;
-
   constructor() {
     super();
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
+      return;
+    }
     effect((onCleanup) => {
-      onCleanup(trackScrollDirection(this.scrollTarget() ?? window, (down) => this.tucked.set(down)));
+      onCleanup(
+        trackScrollDirection(this.scrollTarget() ?? window, (down) => this.tucked.set(down)),
+      );
     });
   }
+
+  protected readonly size = (): null => null;
+  protected readonly faceVariant = () => 'primary' as const;
 }

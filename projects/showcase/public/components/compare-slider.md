@@ -131,9 +131,21 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <div class="col">
-  <ruby-compare class="demo" label="Colour grade" [(value)]="split">
-    <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
-    <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
+  <ruby-compare
+    class="demo"
+    label="Colour grade"
+    [(value)]="split"
+  >
+    <img
+      rubyBefore
+      src="media/lake-before.jpg"
+      alt="Before: flat grey"
+    />
+    <img
+      rubyAfter
+      src="media/lake-after.jpg"
+      alt="After: graded"
+    />
   </ruby-compare>
   <span class="s">{{ split() }}% before</span>
 </div>

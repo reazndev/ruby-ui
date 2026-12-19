@@ -1,6 +1,6 @@
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyIcon } from '@reazndev/ruby-ui/icons';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 /** Imports shared by the Media pages. */
 export const MEDIA_IMPORTS = [SC_KIT, RubyIcon, RubyButton, RubyIconButton] as const;

@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { RubyMotion } from '../foundations/motion/motion';
+
 import { RubyListboxImports } from './listbox';
+import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -20,10 +22,15 @@ afterEach(() => {
       [mode]="mode()"
       [options]="custom() ? [] : files"
       [disabled]="disabled()"
-      [(value)]="picked">
+      [(value)]="picked"
+    >
       @if (custom()) {
         @for (file of files; track file.value) {
-          <div rubyOption [value]="file.value" [disabled]="file.disabled">
+          <div
+            rubyOption
+            [value]="file.value"
+            [disabled]="file.disabled"
+          >
             <span rubyOptionLead>X</span>
             <span rubyOptionLabel>{{ file.label }}</span>
             <span rubyOptionHint>Yesterday</span>
@@ -35,14 +42,18 @@ afterEach(() => {
   `,
 })
 class Host {
-  readonly files = ['Alpha', 'Beta', 'Gamma', 'Delta'].map((label, value) => ({ label, value, disabled: value === 1 }));
+  readonly files = ['Alpha', 'Beta', 'Gamma', 'Delta'].map((label, value) => ({
+    label,
+    value,
+    disabled: value === 1,
+  }));
   readonly custom = signal(false);
   readonly disabled = signal(false);
   readonly mode = signal<'single' | 'multiple'>('multiple');
   readonly picked = signal<number[]>([]);
 }
 
-describe.each([false, true])('Listbox with projected rows: %s', custom => {
+describe.each([false, true])('Listbox with projected rows: %s', (custom) => {
   beforeEach(() => TestBed.inject(RubyMotion).setSpeed(0));
 
   function render() {
@@ -50,7 +61,7 @@ describe.each([false, true])('Listbox with projected rows: %s', custom => {
     const host = fixture.componentInstance;
     host.custom.set(custom);
     fixture.detectChanges();
-    const list = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('ruby-listbox')!;
+    const list = fixtureHost(fixture).querySelector<HTMLElement>('ruby-listbox')!;
     const rows = list.querySelectorAll<HTMLElement>('.ruby-option');
     const key = (key: string, init: KeyboardEventInit = {}) => {
       list.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }));

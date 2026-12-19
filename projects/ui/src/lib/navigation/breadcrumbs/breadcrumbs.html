@@ -1,0 +1,176 @@
+<nav
+  ngpBreadcrumbs
+  [attr.aria-label]="label()"
+>
+  <ol
+    #list
+    class="ruby-crumbs"
+    ngpBreadcrumbList
+    rubyShape
+  >
+    <span
+      class="ruby-crumbs-hover"
+      [rubyIndicator]="hot()"
+    ></span>
+    <span
+      #thumb
+      class="ruby-crumbs-thumb"
+      aria-hidden="true"
+    ></span>
+    @for (e of visible(); track e.key; let first = $first) {
+      @if (!first) {
+        <li
+          class="ruby-crumb-sep"
+          ngpBreadcrumbSeparator
+          aria-hidden="true"
+          (animate.enter)="enter($event)"
+          (animate.leave)="leave($event)"
+        >
+          <ruby-icon [icon]="chevronRight" />
+        </li>
+      }
+      <li
+        ngpBreadcrumbItem
+        class="ruby-crumb"
+        [attr.data-key]="e.key"
+        (animate.enter)="enter($event)"
+        (animate.leave)="leave($event)"
+      >
+        @if (e.crumb; as c) {
+          @if (e.page) {
+            @if (c.siblings?.length) {
+              <button
+                #page
+                type="button"
+                class="ruby-crumb-link ruby-crumb-page"
+                ngpBreadcrumbPage
+                [rubyCrumbSiblings]="menu"
+                [rubyCrumbSiblingsOf]="c.siblings"
+                >{{ c.label }}</button
+              >
+            } @else {
+              <span
+                #page
+                tabindex="-1"
+                class="ruby-crumb-link ruby-crumb-page"
+                ngpBreadcrumbPage
+                >{{ c.label }}</span
+              >
+            }
+          } @else if (c.link) {
+            @if (c.siblings?.length) {
+              <a
+                class="ruby-crumb-link"
+                ngpBreadcrumbLink
+                [routerLink]="c.link"
+                [rubyCrumbSiblings]="menu"
+                [rubyCrumbSiblingsOf]="c.siblings"
+                (click)="activate(c, $event)"
+                ><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }"
+              /></a>
+            } @else {
+              <a
+                class="ruby-crumb-link"
+                ngpBreadcrumbLink
+                [routerLink]="c.link"
+                (click)="activate(c, $event)"
+                ><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }"
+              /></a>
+            }
+          } @else if (c.href) {
+            @if (c.siblings?.length) {
+              <a
+                class="ruby-crumb-link"
+                ngpBreadcrumbLink
+                [href]="c.href"
+                [rubyCrumbSiblings]="menu"
+                [rubyCrumbSiblingsOf]="c.siblings"
+                (click)="activate(c, $event)"
+                ><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }"
+              /></a>
+            } @else {
+              <a
+                class="ruby-crumb-link"
+                ngpBreadcrumbLink
+                [href]="c.href"
+                (click)="activate(c, $event)"
+                ><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }"
+              /></a>
+            }
+          } @else if (c.siblings?.length) {
+            <button
+              type="button"
+              class="ruby-crumb-link"
+              ngpBreadcrumbLink
+              [rubyCrumbSiblings]="menu"
+              [rubyCrumbSiblingsOf]="c.siblings"
+              (click)="activate(c, $event)"
+              ><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }"
+            /></button>
+          } @else {
+            <button
+              type="button"
+              class="ruby-crumb-link"
+              ngpBreadcrumbLink
+              (click)="activate(c, $event)"
+              ><ng-container *ngTemplateOutlet="crumbLabel; context: { $implicit: e }"
+            /></button>
+          }
+        } @else {
+          <button
+            type="button"
+            class="ruby-crumb-link ruby-crumb-more"
+            [rubyMenuTrigger]="menu"
+            [rubyMenuTriggerContext]="hidden()"
+            [attr.aria-label]="labels.breadcrumbsMore(hidden().length)"
+          >
+            <ruby-icon [icon]="ellipsis" />
+          </button>
+        }
+      </li>
+    }
+  </ol>
+</nav>
+<ng-template
+  #crumbLabel
+  let-e
+>
+  @if (e.icon) {
+    <ruby-icon [icon]="e.icon" />
+  }
+  <span>{{ e.crumb.label }}</span>
+</ng-template>
+<!-- The fold's hidden crumbs, or a crumb's siblings: the trigger's context, as a signal. -->
+<ng-template
+  #menu
+  let-crumbs
+>
+  <ruby-menu class="ruby-crumb-menu">
+    @for (c of crumbs(); track c.label + $index) {
+      @if (c.link) {
+        <a
+          class="ruby-crumb-menu-item"
+          rubyMenuItem
+          [routerLink]="c.link"
+          (click)="activate(c, $event)"
+          >{{ c.label }}</a
+        >
+      } @else if (c.href) {
+        <a
+          class="ruby-crumb-menu-item"
+          rubyMenuItem
+          [href]="c.href"
+          (click)="activate(c, $event)"
+          >{{ c.label }}</a
+        >
+      } @else {
+        <button
+          type="button"
+          rubyMenuItem
+          (click)="activate(c, $event)"
+          >{{ c.label }}</button
+        >
+      }
+    }
+  </ruby-menu>
+</ng-template>

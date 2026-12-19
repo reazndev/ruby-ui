@@ -1,42 +1,65 @@
-import { ActiveDescendantKeyManager, Highlightable } from '@angular/cdk/a11y';
+import { ActiveDescendantKeyManager, type Highlightable } from '@angular/cdk/a11y';
 import { ScrollStrategyOptions } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  DOCUMENT,
-  DestroyRef,
-  Directive,
-  ElementRef,
-  Injector,
-  TemplateRef,
-  ViewContainerRef,
-  ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  Directive,
+  DOCUMENT,
   effect,
+  ElementRef,
   inject,
+  Injector,
   input,
   output,
   signal,
+  type TemplateRef,
   untracked,
   viewChild,
   viewChildren,
+  ViewContainerRef,
+  ViewEncapsulation,
 } from '@angular/core';
-import { NgpDialog, NgpDialogContext, NgpDialogManager, NgpDialogOverlay, NgpDialogRef } from 'ng-primitives/dialog';
+import {
+  NgpDialog,
+  type NgpDialogContext,
+  NgpDialogManager,
+  NgpDialogOverlay,
+  type NgpDialogRef,
+} from 'ng-primitives/dialog';
 import { NgpMenuTrigger } from 'ng-primitives/menu';
+
+import {
+  findCommand,
+  rankCommands,
+  type RubyCommand,
+  type RubyCommandHit,
+  type RubyCommandSection,
+} from './commands';
+import { RubySheetDrag, SHEET } from './sheet-drag';
 import { RubyButton, RubyIconButton } from '../../actions/button';
 import { RubyAnimateHeight } from '../../effects/animate-height';
 import { RubyContentSwap } from '../../effects/content-swap';
-import { RubyKbd } from '../../fields/kbd';
 import { originFrom } from '../../foundations/motion/effects';
-import { RubyLayer, RubyShape } from '../../foundations/shape';
-import { RubyIcon, rubyChevronLeft, rubyChevronRight, rubyCornerDownLeft, rubySearch, rubyX } from '../../icons';
+import { isNonZero } from '../../foundations/numeric';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { withFallback } from '../../foundations/with-fallback';
+import {
+  rubyChevronLeft,
+  rubyChevronRight,
+  rubyCornerDownLeft,
+  RubyIcon,
+  rubySearch,
+  rubyX,
+} from '../../icons';
+import { injectHotkey, RubyHotkeys, RubyHotkeyScope } from '../../overlays/hotkeys';
+import { RubyKbd } from '../../overlays/kbd';
 import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from '../../pickers/option-list';
-import { RubyHotkeyScope, RubyHotkeys, injectHotkey } from '../hotkeys';
-import { RubyCommand, RubyCommandHit, RubyCommandSection, findCommand, rankCommands } from './commands';
-import { RubySheetDrag, SHEET } from './sheet-drag';
 import { injectRubyLabels } from '../../services/labels';
 
 let nextId = 0;
@@ -55,7 +78,7 @@ let nextId = 0;
 export class RubyCommandOption implements Highlightable {
   readonly hit = input.required<RubyCommandHit>({ alias: 'rubyCommandOption' });
   readonly id = `ruby-cmd-opt-${nextId++}`;
-  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly active = signal(false);
   readonly disabled = false;
 
@@ -128,7 +151,13 @@ export class RubyCommandMenu {
   /** Emits each command that ran, primary or secondary. */
   readonly ran = output<RubyCommand>();
 
-  protected readonly icons = { search: rubySearch, back: rubyChevronLeft, open: rubyChevronRight, enter: rubyCornerDownLeft, close: rubyX };
+  protected readonly icons = {
+    search: rubySearch,
+    back: rubyChevronLeft,
+    open: rubyChevronRight,
+    enter: rubyCornerDownLeft,
+    close: rubyX,
+  };
   protected readonly uid = nextId++;
   protected readonly listId = `ruby-cmd-list-${this.uid}`;
   protected readonly scope = `ruby-command-${this.uid}`;
@@ -147,13 +176,17 @@ export class RubyCommandMenu {
     const page = this.page();
     const query = this.query();
     const ranked = rankCommands(page?.children ?? this.commands(), query);
-    if (page || query.trim() || !this.recents()) return ranked;
+    if (page || Boolean(query.trim()) || !isNonZero(this.recents())) {
+      return ranked;
+    }
     const recent = this.recentIds()
       .map((id) => findCommand(this.commands(), id))
       .filter((hit): hit is RubyCommandHit => !!hit)
       .slice(0, this.recents())
       .map((hit) => ({ ...hit, key: `recent:${hit.key}` }));
-    return recent.length ? [{ name: this.labels.commandRecent, hits: recent }, ...ranked] : ranked;
+    return recent.length > 0
+      ? [{ name: this.labels.commandRecent, hits: recent }, ...ranked]
+      : ranked;
   });
 
   private readonly options = viewChildren(RubyCommandOption);
@@ -173,7 +206,9 @@ export class RubyCommandMenu {
   private readonly injector = inject(Injector);
   private readonly hotkeys = inject(RubyHotkeys);
   private readonly win = inject(DOCUMENT).defaultView;
-  private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector).withWrap().withVerticalOrientation();
+  private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector)
+    .withWrap()
+    .withVerticalOrientation();
   private ref: NgpDialogRef | null = null;
   /** Focus that comes back to the actions button after its panel closes goes on to the search field. */
   private refocus = false;
@@ -189,33 +224,53 @@ export class RubyCommandMenu {
     destroyRef.onDestroy(() => {
       sub.unsubscribe();
       this.keys.destroy();
-      this.ref?.close();
+      this.ref?.close().catch((error: unknown) => reportError(error));
     });
 
     // A new listing highlights its first row.
     afterRenderEffect(() => {
       this.sections();
       const options = this.options();
-      untracked(() => (options.length ? this.keys.setFirstItemActive() : this.activeOption.set(null)));
+      untracked(() =>
+        options.length > 0 ? this.keys.setFirstItemActive() : this.activeOption.set(null),
+      );
     });
 
     // The menu's own keys, live only while its scope is on top.
-    injectHotkey('esc', () => this.escape(), { scope: this.scope, label: this.labels.commandEscape });
-    injectHotkey('mod+k', () => this.toggleActions(), { scope: this.scope, label: this.labels.commandActions });
-    injectHotkey('mod+k', () => this.toggleActions(), { scope: `${this.scope}-actions`, label: this.labels.commandCloseActions });
+    injectHotkey('esc', () => this.escape(), {
+      scope: this.scope,
+      label: this.labels.commandEscape,
+    });
+    injectHotkey('mod+k', () => this.toggleActions(), {
+      scope: this.scope,
+      label: this.labels.commandActions,
+    });
+    injectHotkey('mod+k', () => this.toggleActions(), {
+      scope: `${this.scope}-actions`,
+      label: this.labels.commandCloseActions,
+    });
 
     effect((onCleanup) => {
       const shortcut = this.shortcut();
-      if (shortcut) onCleanup(this.hotkeys.bind(shortcut, () => (this.isOpen() ? this.close() : this.show()), { label: this.labels.commandOpenMenu }));
+      if (shortcut !== '') {
+        onCleanup(
+          this.hotkeys.bind(shortcut, () => (this.isOpen() ? this.close() : this.show()), {
+            label: this.labels.commandOpenMenu,
+          }),
+        );
+      }
     });
 
     // The highlighted item's secondary actions answer to their shortcuts, panel open or not.
     effect((onCleanup) => {
       const hit = this.activeHit();
-      const actions = (hit?.command.actions ?? []).filter((a) => a.shortcut);
+      const actions = (hit?.command.actions ?? []).filter((a) => Boolean(a.shortcut));
       const offs = actions.flatMap((action) =>
         [this.scope, `${this.scope}-actions`].map((scope) =>
-          this.hotkeys.bind(action.shortcut!, () => this.runAction(hit!.command, action), { scope, label: action.label }),
+          this.hotkeys.bind(action.shortcut!, () => this.runAction(hit!.command, action), {
+            scope,
+            label: action.label,
+          }),
         ),
       );
       onCleanup(() => offs.forEach((off) => off()));
@@ -224,8 +279,11 @@ export class RubyCommandMenu {
     effect(() => {
       const open = this.actionsOpen();
       untracked(() => {
-        if (open) this.refocus = true;
-        else if (this.refocus) this.focusField();
+        if (open) {
+          this.refocus = true;
+        } else if (this.refocus) {
+          this.focusField();
+        }
       });
     });
   }
@@ -235,7 +293,9 @@ export class RubyCommandMenu {
    * a button, so the palette appears in place.
    */
   show(trigger?: HTMLElement): void {
-    if (this.ref) return;
+    if (this.ref) {
+      return;
+    }
     const from = trigger ?? null;
     this.inPlace.set(!from);
     this.stack.set([]);
@@ -255,8 +315,10 @@ export class RubyCommandMenu {
   }
 
   close(): void {
-    if (this.actionsOpen()) this.actionsTrigger()?.hide();
-    this.ref?.close();
+    if (this.actionsOpen()) {
+      this.actionsTrigger()?.hide();
+    }
+    this.ref?.close().catch((error: unknown) => reportError(error));
   }
 
   protected onInput(value: string): void {
@@ -269,10 +331,12 @@ export class RubyCommandMenu {
       this.keys.onKeydown(e);
     } else if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) {
       const hit = this.activeHit();
-      if (!hit) return;
+      if (!hit) {
+        return;
+      }
       e.preventDefault();
       this.choose(hit);
-    } else if (e.key === 'Backspace' && !this.query() && this.stack().length) {
+    } else if (e.key === 'Backspace' && this.query() === '' && this.stack().length > 0) {
       e.preventDefault();
       this.back();
     }
@@ -281,7 +345,9 @@ export class RubyCommandMenu {
   /** Highlights the row the option list found nearest the pointer (no dead zones between rows). */
   protected activate(id: string): void {
     const option = this.options().find((o) => o.id === id);
-    if (option && option !== this.keys.activeItem) this.keys.setActiveItem(option);
+    if (option && option !== this.keys.activeItem) {
+      this.keys.setActiveItem(option);
+    }
   }
 
   protected choose(hit: RubyCommandHit): void {
@@ -300,7 +366,9 @@ export class RubyCommandMenu {
   }
 
   protected back(): void {
-    if (!this.stack().length) return;
+    if (this.stack().length === 0) {
+      return;
+    }
     this.direction.set(-1);
     this.stack.update((stack) => stack.slice(0, -1));
     this.query.set('');
@@ -321,21 +389,32 @@ export class RubyCommandMenu {
 
   protected toggleActions(): void {
     const trigger = this.actionsTrigger();
-    if (!trigger || !this.activeHit()) return;
-    if (this.actionsOpen()) trigger.hide('keyboard');
-    else trigger.show();
+    if (!trigger || !this.activeHit()) {
+      return;
+    }
+    if (this.actionsOpen()) {
+      trigger.hide('keyboard');
+    } else {
+      trigger.show();
+    }
   }
 
   protected actionsFocused(): void {
-    if (!this.refocus) return;
+    if (!this.refocus) {
+      return;
+    }
     this.refocus = false;
     this.focusField();
   }
 
   private escape(): void {
-    if (this.query()) this.query.set('');
-    else if (this.stack().length) this.back();
-    else this.close();
+    if (this.query() !== '') {
+      this.query.set('');
+    } else if (this.stack().length > 0) {
+      this.back();
+    } else {
+      this.close();
+    }
   }
 
   private focusField(): void {
@@ -345,28 +424,40 @@ export class RubyCommandMenu {
   /** Entrance: focus the field and grow from the trigger. */
   private enter(from: HTMLElement | null): void {
     const panel = this.panel()?.nativeElement;
-    if (!panel) return;
+    if (!panel) {
+      return;
+    }
     this.field()?.nativeElement.focus();
-    if (from && !this.win?.matchMedia(SHEET).matches) originFrom(from, panel);
+    if (from && this.win?.matchMedia(SHEET).matches !== true) {
+      originFrom(from, panel);
+    }
   }
 
   private remember(command: RubyCommand): void {
-    if (!this.recents()) return;
+    if (!isNonZero(this.recents())) {
+      return;
+    }
     const ids = [command.id, ...this.recentIds().filter((id) => id !== command.id)].slice(0, 12);
     this.recentIds.set(ids);
-    try {
-      this.win?.localStorage.setItem(this.storageKey(), JSON.stringify(ids));
-    } catch {}
+    withFallback(
+      () => {
+        this.win?.localStorage.setItem(this.storageKey(), JSON.stringify(ids));
+      },
+      () => undefined,
+    );
   }
 
   private loadRecents(): string[] {
-    try {
-      const raw = this.win?.localStorage.getItem(this.storageKey());
-      const ids: unknown = raw ? JSON.parse(raw) : [];
-      return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
-    } catch {
-      return [];
-    }
+    return withFallback(
+      () => {
+        const raw = this.win?.localStorage.getItem(this.storageKey());
+        const ids: unknown = raw !== null && raw !== undefined && raw !== '' ? JSON.parse(raw) : [];
+        return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+      },
+      () => {
+        return [];
+      },
+    );
   }
 }
 
@@ -381,7 +472,11 @@ export class RubyCommandMenu {
 })
 export class RubyCommandTrigger {
   readonly menu = input.required<RubyCommandMenu>({ alias: 'rubyCommandTrigger' });
-  protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 }
 
-export const RubyCommandMenuImports = [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption] as const;
+export const RubyCommandMenuImports = [
+  RubyCommandMenu,
+  RubyCommandTrigger,
+  RubyCommandOption,
+] as const;

@@ -5,25 +5,28 @@
  * hover wipe and the scroll position), `clean` the untouched picture there. Framework-free.
  */
 
-export type PixelFxMode =
-  | 'pixelate'
-  | 'halftone'
-  | 'crt'
-  | 'glitch'
-  | 'vhs'
-  | 'film'
-  | 'chromatic'
-  | 'bloom'
-  | 'duotone'
-  | 'thermal'
-  | 'xray'
-  | 'sketch'
-  | 'paint'
-  | 'led'
-  | 'hex'
-  | 'zoom'
-  | 'liquid'
-  | 'kaleidoscope';
+/** Every look, in the order the docs list them. */
+export const PIXEL_FX_MODES = [
+  'pixelate',
+  'halftone',
+  'crt',
+  'glitch',
+  'vhs',
+  'film',
+  'chromatic',
+  'bloom',
+  'duotone',
+  'thermal',
+  'xray',
+  'sketch',
+  'paint',
+  'led',
+  'hex',
+  'zoom',
+  'liquid',
+  'kaleidoscope',
+] as const;
+export type PixelFxMode = (typeof PIXEL_FX_MODES)[number];
 
 export interface PixelFxLook {
   readonly glsl: string;
@@ -31,7 +34,7 @@ export interface PixelFxLook {
   readonly animated?: boolean;
 }
 
-export const FX_PRELUDE = `#version 300 es
+const FX_PRELUDE = `#version 300 es
 precision highp float;
 uniform sampler2D uTex;
 uniform sampler2D uMask;
@@ -105,7 +108,7 @@ float amount(vec2 p) {
 float vignette(vec2 p, float k) { vec2 c = p / uRes - 0.5; return 1.0 - k * dot(c, c); }
 `;
 
-export const FX_MAIN = `
+const FX_MAIN = `
 void main() {
   vec2 p = vec2(vUv.x, 1.0 - vUv.y) * uRes;
   outColor = vec4(clamp(effect(p, amount(p), tex(p, 1.0)), 0.0, 1.0), 1.0);
@@ -422,9 +425,6 @@ vec3 effect(vec2 p, float a, vec3 clean) {
 }`,
   },
 };
-
-/** Every look, in the order the docs list them. */
-export const PIXEL_FX_MODES = Object.keys(FX_LOOKS) as readonly PixelFxMode[];
 
 /** The full fragment shader of one look. */
 export const fxSource = (mode: PixelFxMode): string => FX_PRELUDE + FX_LOOKS[mode].glsl + FX_MAIN;

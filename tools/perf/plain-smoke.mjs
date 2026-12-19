@@ -1,6 +1,7 @@
-import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
+
+import { chromium } from 'playwright-core';
 const [base = 'http://127.0.0.1:4951', out = 'dist/plain-checks'] = process.argv.slice(2);
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -11,7 +12,9 @@ try {
     const errors = [];
     p.on('pageerror', (err) => errors.push(err.message));
     p.on('response', (r) => {
-      if (!r.ok()) errors.push(r.url() + ':' + r.status());
+      if (!r.ok()) {
+        errors.push(r.url() + ':' + r.status());
+      }
     });
     const capture = async (route, sel) => {
       const el = p.locator(sel).first();
@@ -30,8 +33,7 @@ try {
     };
     await p.goto(base + '/installation');
     await capture('installation', 'ruby-code-block code > :first-child');
-    const handler = p.getByRole('tab', { name: 'Handler' }),
-      payload = p.getByRole('tab', { name: 'Payload' });
+    const handler = p.getByRole('tab', { name: 'Handler' });
     await handler.focus();
     await p.keyboard.press('ArrowRight');
     await p.keyboard.press('Enter');

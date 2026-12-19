@@ -1,10 +1,21 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, input, output, viewChild } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
+
 import { RubyButton, RubyIconButton } from '../../actions/button';
-import { RubyLayer, RubyShape } from '../../foundations/shape';
-import { RubyIcon, rubyCircleAlert, rubyX } from '../../icons';
-import { spinWhile } from '../spin';
-import { RUBY_STATUS_ICON, RubyStatus } from '../status';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { rubyCircleAlert, RubyIcon, rubyX } from '../../icons';
 import { injectRubyLabels } from '../../services/labels';
+import { spinWhile } from '../spin';
+import { RUBY_STATUS_ICON, type RubyStatus } from '../status';
 
 /** A status, or `loading` while a task runs. */
 export type RubyToastStatus = RubyStatus | 'loading';
@@ -22,19 +33,31 @@ export type RubyToastStatus = RubyStatus | 'loading';
   imports: [RubyShape, RubyLayer, RubyIcon, RubyButton, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="surface" rubyShape rubyLayer="1">
+    <div
+      class="surface"
+      rubyShape
+      rubyLayer="1"
+    >
       <ruby-icon
         #glyph
         class="glyph"
         [icon]="glyphIcon()"
-        aria-hidden="true" />
-      <span class="text">{{ heading() }}@if (description(); as detail) {<span class="detail">{{ detail }}</span>}</span>
+        aria-hidden="true"
+      />
+      <span class="text"
+        >{{ heading() }}
+        @if (description(); as detail) {
+          <span class="detail">{{ detail }}</span>
+        }
+      </span>
       @if (actionLabel(); as label) {
         <button
           rubyButton
           size="sm"
           class="action"
-          (click)="action.emit()">{{ label }}</button>
+          (click)="action.emit()"
+          >{{ label }}</button
+        >
       }
       @if (closable()) {
         <button
@@ -44,7 +67,8 @@ export type RubyToastStatus = RubyStatus | 'loading';
           class="close"
           [icon]="closeIcon"
           [aria-label]="labels.dismiss"
-          (click)="dismiss.emit()"></button>
+          (click)="dismiss.emit()"
+        ></button>
       }
     </div>
   `,
@@ -67,7 +91,9 @@ export class RubyToastCard {
 
   protected readonly closeIcon = rubyX;
   // The shared danger glyph is an x, which would read as a second dismiss button next to ours.
-  protected readonly glyphIcon = computed(() => (this.status() === 'danger' ? rubyCircleAlert : RUBY_STATUS_ICON[this.status()]));
+  protected readonly glyphIcon = computed(() =>
+    this.status() === 'danger' ? rubyCircleAlert : RUBY_STATUS_ICON[this.status()],
+  );
   private readonly glyph = viewChild('glyph', { read: ElementRef });
 
   constructor() {

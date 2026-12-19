@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RubyConfigOptions, provideRuby } from '../config/config';
+
 import { RubyMotion } from './motion';
+import { provideRuby } from '../config/config';
+import { type RubyConfigOptions } from '../config/tokens';
 
 const html = () => document.documentElement;
 const win = () => document.defaultView!;

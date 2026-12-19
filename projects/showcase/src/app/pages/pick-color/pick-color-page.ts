@@ -1,8 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyColorPicker, RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { RubyColorPicker, type RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import {
+  ALIGN_OPTIONS,
+  placementOf,
+  type ScAlign,
+  type ScSide,
+  SIDE_OPTIONS,
+} from '@showcase/kit/placement';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 /** A short brand set, to show the `swatches` input. */
 const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
@@ -12,48 +18,85 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
   imports: [SC_KIT, RubyColorPicker, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Color picker" lede="Area, hue, hex and swatches.">
+    <sc-page
+      title="Color picker"
+      lede="Area, hue, hex and swatches."
+    >
       <sc-versions>
-        <sc-version name="popover" label="Swatch popover, default">
+        <sc-version
+          name="popover"
+          label="Swatch popover, default"
+        >
           <ruby-color-picker [(value)]="popover" />
         </sc-version>
-        <sc-version name="inline" label="Inline card">
-          <ruby-color-picker look="inline" [(value)]="inline" />
+        <sc-version
+          name="inline"
+          label="Inline card"
+        >
+          <ruby-color-picker
+            look="inline"
+            [(value)]="inline"
+          />
         </sc-version>
       </sc-versions>
 
       <sc-section title="Swatches first">
         <ng-container *rubyLazy>
-          <ruby-color-picker look="swatches" [(value)]="swatches" />
+          <ruby-color-picker
+            look="swatches"
+            [(value)]="swatches"
+          />
         </ng-container>
       </sc-section>
 
       <sc-section title="Brand swatches">
         <ng-container *rubyLazy>
-          <ruby-color-picker [swatches]="brandSwatches" [(value)]="brand" />
+          <ruby-color-picker
+            [swatches]="brandSwatches"
+            [(value)]="brand"
+          />
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), look: look() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Side <ruby-select
-            [options]="sides"
-            [value]="side()"
-            (valueChange)="side.set($event ?? 'bottom')"
-            aria-label="Side" /></label>
-          <label class="ctrl">Align <ruby-select
-            [options]="aligns"
-            [value]="align()"
-            (valueChange)="align.set($event ?? 'start')"
-            aria-label="Align" /></label>
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'popover')"
-            aria-label="Look" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ placement: placement(), look: look() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sides"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'bottom')"
+              aria-label="Side"
+          /></label>
+          <label class="ctrl"
+            >Align
+            <ruby-select
+              [options]="aligns"
+              [value]="align()"
+              (valueChange)="align.set($event ?? 'start')"
+              aria-label="Align"
+          /></label>
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'popover')"
+              aria-label="Look"
+          /></label>
         </div>
         <ng-container *rubyLazy>
-          <ruby-color-picker [placement]="placement()" [look]="look()" [(value)]="tweaked" />
+          <ruby-color-picker
+            [placement]="placement()"
+            [look]="look()"
+            [(value)]="tweaked"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -72,7 +115,11 @@ export class PickColorPage {
 
   protected readonly tweaked = signal('#a50f18');
   protected readonly look = signal<RubyColorPickerLook>('popover');
-  protected readonly lookOptions = pickOptions<RubyColorPickerLook>(['popover', 'inline', 'swatches']);
+  protected readonly lookOptions = pickOptions<RubyColorPickerLook>([
+    'popover',
+    'inline',
+    'swatches',
+  ]);
   protected readonly brand = signal('#a50f18');
   protected readonly brandSwatches = BRAND;
 }

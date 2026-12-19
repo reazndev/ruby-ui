@@ -144,22 +144,30 @@ export class Example {
 ```html
 <!-- Replace demo image paths with files in your app's public folder. -->
 <ruby-aspect-frame ratio="4/5">
-  <figure class="px-media" rubyLivingAscii>
+  <figure
+    class="px-media"
+    rubyLivingAscii
+  >
     <img
       [src]="demo.grass"
       alt="A meadow of tall grass"
       width="640"
-      height="1050" />
+      height="1050"
+    />
   </figure>
 </ruby-aspect-frame>
 
 <ruby-aspect-frame ratio="4/5">
-  <figure class="px-media" rubyLivingAscii="strands">
+  <figure
+    class="px-media"
+    rubyLivingAscii="strands"
+  >
     <img
       [src]="demo.grass"
       alt="A meadow of tall grass"
       width="640"
-      height="1050" />
+      height="1050"
+    />
   </figure>
 </ruby-aspect-frame>
 ```

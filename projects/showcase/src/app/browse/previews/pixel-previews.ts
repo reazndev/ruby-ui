@@ -2,36 +2,41 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RubyField, RubyInput, RubyKbd, RubySearch } from '@reazndev/ruby-ui/fields';
 import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 import {
-  RubyIcon,
   rubyFileText,
-  rubyZap,
+  RubyIcon,
   rubySearch,
   rubySettings,
   rubyUserPlus,
+  rubyZap,
 } from '@reazndev/ruby-ui/icons';
-import { RubyListbox, rankOptions } from '@reazndev/ruby-ui/pickers';
-import { DitherAlgorithm, RubyAscii, RubyDither } from '@reazndev/ruby-ui/pixel';
-import { previewLoop, typing } from '../preview';
+import { rankOptions, RubyListbox } from '@reazndev/ruby-ui/pickers';
+import { type DitherAlgorithm, RubyAscii, RubyDither } from '@reazndev/ruby-ui/pixel';
+import { previewLoop, typing } from '@showcase/browse/preview';
 
-const MEDIA = ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';
+const MEDIA =
+  ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';
 
 /** The same photo through three dithering algorithms. */
 @Component({
   selector: 'sc-dither-preview',
   imports: [RubyDither],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<figure [rubyDither]="algorithm()"><img
-  src="media/lake-after.jpg"
-  alt=""
-  width="960"
-  height="640" /></figure>`,
+  template: `<figure [rubyDither]="algorithm()"
+    ><img
+      src="media/lake-after.jpg"
+      alt=""
+      width="960"
+      height="640"
+  /></figure>`,
   styles: MEDIA,
 })
 export class DitherPreview {
   protected readonly algorithm = signal<DitherAlgorithm>('bayer4');
 
   constructor() {
-    previewLoop((['bayer4', 'atkinson', 'blue-noise'] as const).map((a) => () => this.algorithm.set(a)));
+    previewLoop(
+      (['bayer4', 'atkinson', 'blue-noise'] as const).map((a) => () => this.algorithm.set(a)),
+    );
   }
 }
 
@@ -40,11 +45,16 @@ export class DitherPreview {
   selector: 'sc-ascii-preview',
   imports: [RubyAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<figure rubyAscii [cell]="look().cell" [color]="look().color"><img
-  src="media/hills-after.jpg"
-  alt=""
-  width="960"
-  height="640" /></figure>`,
+  template: `<figure
+    rubyAscii
+    [cell]="look().cell"
+    [color]="look().color"
+    ><img
+      src="media/hills-after.jpg"
+      alt=""
+      width="960"
+      height="640"
+  /></figure>`,
   styles: MEDIA + ' figure { font-family: var(--font-ascii); }',
 })
 export class AsciiPreview {
@@ -75,10 +85,15 @@ export class AsciiPreview {
         placeholder="Type a command"
         aria-label="Command"
         [value]="query()"
-        (input)="query.set(search.value)" />
+        (input)="query.set(search.value)"
+      />
       <ruby-kbd keys="mod+k" />
     </ruby-field>
-    <ruby-listbox [options]="matches()" [value]="[picked()]" aria-label="Commands" />
+    <ruby-listbox
+      [options]="matches()"
+      [value]="[picked()]"
+      aria-label="Commands"
+    />
   `,
   styles: ':host { display: grid; gap: 8px; width: min(100%, 280px); font-size: 13px; }',
 })
@@ -112,7 +127,11 @@ export class CommandMenuPreview {
   selector: 'sc-gradient-preview',
   imports: [RubyGradient],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<canvas rubyGradient [resolution]="0.5"></canvas>`,
-  styles: ':host { position: absolute; inset: 0; } canvas { display: block; width: 100%; height: 100%; }',
+  template: `<canvas
+    rubyGradient
+    [resolution]="0.5"
+  ></canvas>`,
+  styles:
+    ':host { position: absolute; inset: 0; } canvas { display: block; width: 100%; height: 100%; }',
 })
 export class GradientPreview {}

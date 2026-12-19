@@ -12,13 +12,18 @@ function cubicBezierEasing(css: string): Easing {
   const curve = (a: number, b: number, t: number) =>
     3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
   return (x) => {
-    if (x <= 0 || x >= 1) return x <= 0 ? 0 : 1;
+    if (x <= 0 || x >= 1) {
+      return x <= 0 ? 0 : 1;
+    }
     let lo = 0;
     let hi = 1;
     for (let i = 0; i < 24; i++) {
       const mid = (lo + hi) / 2;
-      if (curve(x1, x2, mid) < x) lo = mid;
-      else hi = mid;
+      if (curve(x1, x2, mid) < x) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
     }
     return curve(y1, y2, (lo + hi) / 2);
   };

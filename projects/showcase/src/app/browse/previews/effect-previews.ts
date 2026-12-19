@@ -14,18 +14,17 @@ import {
   RubyTextShimmer,
 } from '@reazndev/ruby-ui/effects';
 import {
-  RubyIcon,
   rubyArrowUpRight,
   rubyBell,
   rubyCheck,
   rubyChevronLeft,
   rubyChevronRight,
   rubyCopy,
+  RubyIcon,
   rubySparkles,
 } from '@reazndev/ruby-ui/icons';
-import { GUEST } from '../../pages/demo-people';
-import { PreviewState, previewLoop } from '../preview';
-
+import { previewLoop, PreviewState } from '@showcase/browse/preview';
+import { GUEST } from '@showcase/pages/demo-people';
 
 /** Rows come and go; the card's height follows instead of jumping. */
 @Component({
@@ -37,7 +36,8 @@ import { PreviewState, previewLoop } from '../preview';
       class="fx-card"
       rubyShape
       rubyLayer="-1"
-      rubyAnimateHeight>
+      rubyAnimateHeight
+    >
       @for (row of rows.slice(0, count()); track row) {
         <div class="row">{{ row }}</div>
       }
@@ -45,10 +45,21 @@ import { PreviewState, previewLoop } from '../preview';
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
-    :host { width: min(100%, 220px); align-self: start; }
-    .fx-card { gap: 0; padding: 4px 0; }
-    .row { padding: 7px 16px; font-size: 13px; }
-    .row + .row { box-shadow: inset 0 1px 0 var(--row-line); }
+    :host {
+      width: min(100%, 220px);
+      align-self: start;
+    }
+    .fx-card {
+      gap: 0;
+      padding: 4px 0;
+    }
+    .row {
+      padding: 7px 16px;
+      font-size: 13px;
+    }
+    .row + .row {
+      box-shadow: inset 0 1px 0 var(--row-line);
+    }
   `,
 })
 export class AnimateHeightPreview {
@@ -60,7 +71,20 @@ export class AnimateHeightPreview {
   }
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 /** A copy button swaps its label up and down; the month slides in the direction of travel. */
 @Component({
@@ -69,7 +93,11 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button rubyButton>
-      <ruby-content-swap axis="y" [key]="copied()" [direction]="copied() ? 1 : -1">
+      <ruby-content-swap
+        axis="y"
+        [key]="copied()"
+        [direction]="copied() ? 1 : -1"
+      >
         @if (copied()) {
           <span class="label"><ruby-icon [icon]="check" />Copied</span>
         } @else {
@@ -82,20 +110,44 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
         rubyIconButton
         round
         [icon]="prev"
-        aria-label="Previous month"></button>
-      <ruby-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ruby-content-swap>
+        aria-label="Previous month"
+      ></button>
+      <ruby-content-swap
+        class="month"
+        [key]="month()"
+        [direction]="dir()"
+        >{{ months[month()] }}</ruby-content-swap
+      >
       <button
         rubyIconButton
         round
         [icon]="next"
-        aria-label="Next month"></button>
+        aria-label="Next month"
+      ></button>
     </div>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 22px; }
-    .label { display: inline-flex; align-items: center; gap: 8px; }
-    .pager { display: flex; align-items: center; gap: 8px; }
-    .month { justify-items: center; min-width: 96px; font-size: 15px; font-weight: 600; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 22px;
+    }
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .month {
+      justify-items: center;
+      min-width: 96px;
+      font-size: 15px;
+      font-weight: 600;
+    }
   `,
 })
 export class ContentSwapPreview {
@@ -113,7 +165,15 @@ export class ContentSwapPreview {
       this.dir.set(dir);
       this.month.update((m) => (m + dir + 12) % 12);
     };
-    previewLoop([() => this.copied.set(false), () => this.copied.set(true), () => this.copied.set(false), step(1), step(1), step(-1), step(-1)]);
+    previewLoop([
+      () => this.copied.set(false),
+      () => this.copied.set(true),
+      () => this.copied.set(false),
+      step(1),
+      step(1),
+      step(-1),
+      step(-1),
+    ]);
   }
 }
 
@@ -130,15 +190,26 @@ export class ContentSwapPreview {
     <p>
       Feels
       @if (playing()) {
-        <ruby-text-loop class="word" [words]="words" />
+        <ruby-text-loop
+          class="word"
+          [words]="words"
+        />
       } @else {
         <span class="word">{{ words[0] }}</span>
       }
     </p>
   `,
   styles: `
-    p { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
-    .word { color: var(--accent-fg); }
+    p {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .word {
+      color: var(--accent-fg);
+    }
   `,
 })
 export class TextLoopPreview {
@@ -153,16 +224,41 @@ export class TextLoopPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="status">
-      <ruby-icon class="fx-muted" [icon]="sparkles" />
-      <ruby-content-swap axis="y" [key]="label()"><span rubyTextShimmer>{{ label() }}</span></ruby-content-swap>
+      <ruby-icon
+        class="fx-muted"
+        [icon]="sparkles"
+      />
+      <ruby-content-swap
+        axis="y"
+        [key]="label()"
+        ><span rubyTextShimmer>{{ label() }}</span></ruby-content-swap
+      >
     </span>
-    <div class="fx-card" rubyShape rubyLayer="-1"><span rubyTextShimmer>Searching 14 files…</span></div>
+    <div
+      class="fx-card"
+      rubyShape
+      rubyLayer="-1"
+      ><span rubyTextShimmer>Searching 14 files…</span></div
+    >
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
-    :host { display: grid; justify-items: center; gap: 18px; }
-    .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
-    .fx-card { padding: 12px 16px; font-size: 13px; }
+    :host {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .fx-card {
+      padding: 12px 16px;
+      font-size: 13px;
+    }
   `,
 })
 export class TextShimmerPreview {
@@ -181,18 +277,37 @@ export class TextShimmerPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (r of [run()]; track 'run:' + r) {
-      <ul rubyStagger [rubyStaggerStep]="step()">
+      <ul
+        rubyStagger
+        [rubyStaggerStep]="step()"
+      >
         @for (item of items; track item) {
-          <li class="fx-card" rubyShape rubyLayer="-1">{{ item }}</li>
+          <li
+            class="fx-card"
+            rubyShape
+            rubyLayer="-1"
+            >{{ item }}</li
+          >
         }
       </ul>
     }
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
-    :host { width: min(100%, 220px); }
-    ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-    .fx-card { padding: 9px 14px; font-size: 13px; }
+    :host {
+      width: min(100%, 220px);
+    }
+    ul {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .fx-card {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
   `,
 })
 export class InViewPreview {
@@ -229,15 +344,21 @@ const ORDERS = [
           class="chip"
           rubyShape
           rubyLayer="-1"
-          rubyLayout>{{ chip }}</span>
+          rubyLayout
+          >{{ chip }}</span
+        >
       }
     </div>
-    <div class="dock" [class.open]="open()">
+    <div
+      class="dock"
+      [class.open]="open()"
+    >
       <div
         class="note"
         rubyShape
         rubyLayer="-1"
-        rubyLayout>
+        rubyLayout
+      >
         <ruby-icon [icon]="bell" />
         @if (open()) {
           <span><b>3 new</b> · {{ guest.first }} mentioned you</span>
@@ -248,14 +369,49 @@ const ORDERS = [
     </div>
   `,
   styles: `
-    :host { display: grid; gap: 18px; width: min(100%, 250px); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { padding: 4px 11px; border-radius: var(--r); font-size: 12px; color: var(--fg-2); }
-    .dock { display: flex; justify-content: flex-end; }
-    .dock.open { justify-content: flex-start; }
-    .note { box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: var(--r-card); font-size: 13px; }
-    .note ruby-icon { flex: none; color: var(--accent-fg); font-size: 15px; }
-    .note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    :host {
+      display: grid;
+      gap: 18px;
+      width: min(100%, 250px);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 4px 11px;
+      border-radius: var(--r);
+      font-size: 12px;
+      color: var(--fg-2);
+    }
+    .dock {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .dock.open {
+      justify-content: flex-start;
+    }
+    .note {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: var(--r-card);
+      font-size: 13px;
+    }
+    .note ruby-icon {
+      flex: none;
+      color: var(--accent-fg);
+      font-size: 15px;
+    }
+    .note span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   `,
 })
 export class LayoutPreview {
@@ -286,15 +442,36 @@ const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live']
   imports: [RubyTextScramble, RubyTextReveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-text-scramble class="line" [text]="lines[index()]" />
+    <ruby-text-scramble
+      class="line"
+      [text]="lines[index()]"
+    />
     @for (r of [index()]; track 'run:' + r) {
-      <ruby-text-reveal class="quote" text="Text that arrives instead of appearing." />
+      <ruby-text-reveal
+        class="quote"
+        text="Text that arrives instead of appearing."
+      />
     }
   `,
   styles: `
-    :host { display: grid; gap: 14px; width: min(100%, 240px); }
-    .line { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
-    .quote { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg-2); }
+    :host {
+      display: grid;
+      gap: 14px;
+      width: min(100%, 240px);
+    }
+    .line {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .quote {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--fg-2);
+    }
   `,
 })
 export class TextScramblePreview {
@@ -331,9 +508,19 @@ export class TextScramblePreview {
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
-    @property --ruby-spot-x { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
-    @property --ruby-spot-y { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
-    :host { width: min(100%, 230px); }
+    @property --ruby-spot-x {
+      syntax: '<length-percentage>';
+      inherits: true;
+      initial-value: 50%;
+    }
+    @property --ruby-spot-y {
+      syntax: '<length-percentage>';
+      inherits: true;
+      initial-value: 50%;
+    }
+    :host {
+      width: min(100%, 230px);
+    }
     .fx-card {
       min-height: 130px;
       justify-content: flex-end;
@@ -342,7 +529,13 @@ export class TextScramblePreview {
         --ruby-spot-x calc(var(--t-morph) * 2) var(--ease-io),
         --ruby-spot-y calc(var(--t-morph) * 2) var(--ease-io);
     }
-    .link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-fg); font-weight: 500; }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent-fg);
+      font-weight: 500;
+    }
   `,
 })
 export class SpotlightPreview {
@@ -374,20 +567,37 @@ const NOTES = [
   imports: [RubyShape, RubyLayer, RubyProgressiveBlur],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="list" [style.translate]="'0 ' + offset() + 'px'">
+    <div
+      class="list"
+      [style.translate]="'0 ' + offset() + 'px'"
+    >
       @for (n of notes; track n[0]) {
-        <div class="fx-card" rubyShape rubyLayer="-1">
+        <div
+          class="fx-card"
+          rubyShape
+          rubyLayer="-1"
+        >
           <b>{{ n[0] }}</b>
           <span class="fx-muted">{{ n[1] }}</span>
         </div>
       }
     </div>
-    <ruby-progressive-blur side="top" [blur]="blur()" />
-    <ruby-progressive-blur side="bottom" [blur]="blur()" />
+    <ruby-progressive-blur
+      side="top"
+      [blur]="blur()"
+    />
+    <ruby-progressive-blur
+      side="bottom"
+      [blur]="blur()"
+    />
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
-    :host { position: absolute; inset: 0; overflow: hidden; }
+    :host {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
     .list {
       display: grid;
       gap: 8px;
@@ -395,8 +605,14 @@ const NOTES = [
       margin: 16px auto;
       transition: translate calc(var(--t-morph) * 2) var(--ease-io);
     }
-    .fx-card { gap: 2px; padding: 10px 14px; font-size: 13px; }
-    ruby-progressive-blur { --ruby-blur-size: 56px; }
+    .fx-card {
+      gap: 2px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    ruby-progressive-blur {
+      --ruby-blur-size: 56px;
+    }
   `,
 })
 export class ProgressiveBlurPreview {

@@ -4,30 +4,67 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyDatePicker, RubyDatePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
-import { SC_KIT } from '../../kit/kit';
-import { ScReadout } from '../choice-shared/readout';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import {
+  RubyDatePicker,
+  type RubyDatePickerLook,
+  type RubyPickOption,
+  RubySelect,
+} from '@reazndev/ruby-ui/pickers';
+import { SC_KIT } from '@showcase/kit/kit';
+import {
+  ALIGN_OPTIONS,
+  placementOf,
+  type ScAlign,
+  type ScSide,
+  SIDE_OPTIONS,
+} from '@showcase/kit/placement';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const today = new Date();
 
 @Component({
   selector: 'sc-pick-date-picker-page',
-  imports: [SC_KIT, RubyDatePicker, DatePipe, RubyButton, ReactiveFormsModule, ScReadout, RubySwitch, RubySelect],
+  imports: [
+    SC_KIT,
+    RubyDatePicker,
+    DatePipe,
+    RubyButton,
+    ReactiveFormsModule,
+    ScReadout,
+    RubySwitch,
+    RubySelect,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Date picker" lede="A field that opens a calendar. A sheet on phones.">
+    <sc-page
+      title="Date picker"
+      lede="A field that opens a calendar. A sheet on phones."
+    >
       <sc-versions>
-        <sc-version name="presets" label="Default">
+        <sc-version
+          name="presets"
+          label="Default"
+        >
           <div class="col">
-            <ruby-date-picker [(date)]="a" placeholder="Due date" aria-label="Due date" />
+            <ruby-date-picker
+              [(date)]="a"
+              placeholder="Due date"
+              aria-label="Due date"
+            />
             <p class="note">{{ (a() | date: 'mediumDate') ?? '—' }}</p>
           </div>
         </sc-version>
-        <sc-version name="field" label="Field">
+        <sc-version
+          name="field"
+          label="Field"
+        >
           <div class="col">
-            <ruby-date-picker look="field" [(date)]="b" aria-label="Due date" />
+            <ruby-date-picker
+              look="field"
+              [(date)]="b"
+              aria-label="Due date"
+            />
             <p class="note">{{ b() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
@@ -36,7 +73,11 @@ const today = new Date();
       <sc-section title="Typed segments">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-date-picker look="segments" [(date)]="c" aria-label="Due date" />
+            <ruby-date-picker
+              look="segments"
+              [(date)]="c"
+              aria-label="Due date"
+            />
             <p class="note">{{ (c() | date: 'mediumDate') ?? '—' }}</p>
           </div>
         </ng-container>
@@ -48,58 +89,96 @@ const today = new Date();
             [firstDayOfWeek]="7"
             [(date)]="sunday"
             placeholder="Due date"
-            aria-label="Due date" />
+            aria-label="Due date"
+          />
         </ng-container>
       </sc-section>
 
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
-          <ruby-date-picker disabled [date]="b()" aria-label="Due date" />
+          <ruby-date-picker
+            disabled
+            [date]="b()"
+            aria-label="Due date"
+          />
           <ruby-date-picker
             look="field"
             disabled
             [date]="b()"
-            aria-label="Due date" />
+            aria-label="Due date"
+          />
           <ruby-date-picker
             look="segments"
             disabled
             [date]="c()"
-            aria-label="Due date" />
+            aria-label="Due date"
+          />
         </ng-container>
       </sc-section>
 
       <sc-section title="Form control">
         <ng-container *rubyLazy>
           <div class="col">
-            <ruby-date-picker look="segments" [formControl]="due" aria-label="Due date" />
+            <ruby-date-picker
+              look="segments"
+              [formControl]="due"
+              aria-label="Due date"
+            />
             <sc-readout [value]="value()" />
-            <button rubyButton (click)="toggle()">{{ due.disabled ? 'Enable' : 'Disable' }}</button>
+            <button
+              rubyButton
+              (click)="toggle()"
+              >{{ due.disabled ? 'Enable' : 'Disable' }}</button
+            >
           </div>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay(), disabled: disabled() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Side <ruby-select
-            [options]="sides"
-            [value]="side()"
-            (valueChange)="side.set($event ?? 'bottom')"
-            aria-label="Side" /></label>
-          <label class="ctrl">Align <ruby-select
-            [options]="aligns"
-            [value]="align()"
-            (valueChange)="align.set($event ?? 'start')"
-            aria-label="Align" /></label>
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'presets')"
-            aria-label="Look" /></label>
-          <label class="ctrl">First day <ruby-select
-            [options]="dayOptions"
-            [value]="firstDay()"
-            (valueChange)="firstDay.set($event ?? 1)"
-            aria-label="Week starts on" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{
+          placement: placement(),
+          look: look(),
+          firstDay: firstDay(),
+          disabled: disabled(),
+        }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sides"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'bottom')"
+              aria-label="Side"
+          /></label>
+          <label class="ctrl"
+            >Align
+            <ruby-select
+              [options]="aligns"
+              [value]="align()"
+              (valueChange)="align.set($event ?? 'start')"
+              aria-label="Align"
+          /></label>
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'presets')"
+              aria-label="Look"
+          /></label>
+          <label class="ctrl"
+            >First day
+            <ruby-select
+              [options]="dayOptions"
+              [value]="firstDay()"
+              (valueChange)="firstDay.set($event ?? 1)"
+              aria-label="Week starts on"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -110,7 +189,8 @@ const today = new Date();
             [disabled]="disabled()"
             [(date)]="tweaked"
             placeholder="Due date"
-            aria-label="Due date" />
+            aria-label="Due date"
+          />
         </ng-container>
       </sc-section>
     </sc-page>
@@ -124,12 +204,23 @@ export class PickDatePickerPage {
   protected readonly align = signal<ScAlign>('start');
   protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly a = signal<Date | undefined>(undefined);
-  protected readonly b = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
-  protected readonly c = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate()));
+  protected readonly b = signal<Date | undefined>(
+    new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3),
+  );
+  protected readonly c = signal<Date | undefined>(
+    new Date(today.getFullYear(), today.getMonth(), today.getDate()),
+  );
 
   protected readonly sunday = signal<Date | undefined>(undefined);
-  protected readonly lookOptions = pickOptions<RubyDatePickerLook>(['presets', 'field', 'segments']);
-  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
+  protected readonly lookOptions = pickOptions<RubyDatePickerLook>([
+    'presets',
+    'field',
+    'segments',
+  ]);
+  protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [
+    { value: 1, label: 'Monday' },
+    { value: 7, label: 'Sunday' },
+  ];
   protected readonly tweaked = signal<Date | undefined>(undefined);
   protected readonly look = signal<RubyDatePickerLook>('presets');
   protected readonly firstDay = signal<1 | 7>(1);
@@ -139,7 +230,10 @@ export class PickDatePickerPage {
   protected readonly value = toSignal(this.due.valueChanges, { initialValue: this.due.value });
 
   protected toggle(): void {
-    if (this.due.disabled) this.due.enable();
-    else this.due.disable();
+    if (this.due.disabled) {
+      this.due.enable();
+    } else {
+      this.due.disable();
+    }
   }
 }

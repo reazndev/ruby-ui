@@ -12,8 +12,13 @@ export function press(el: Target, on = true): void {
 }
 
 /** Writes `value` into a native field and fires `input`, as typing does. */
-export function typeInto(el: HTMLInputElement | HTMLTextAreaElement | null | undefined, value: string): void {
-  if (!el) return;
-  el.value = value;
+export function typeInto(
+  el: HTMLInputElement | HTMLTextAreaElement | null | undefined,
+  value: string,
+): void {
+  if (!el) {
+    return;
+  }
+  Object.assign(el, { value });
   el.dispatchEvent(new Event('input', { bubbles: true }));
 }

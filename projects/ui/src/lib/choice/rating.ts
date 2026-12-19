@@ -1,17 +1,18 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  booleanAttribute,
   computed,
+  type ElementRef,
   input,
   model,
   numberAttribute,
   viewChildren,
 } from '@angular/core';
-import { NgpRatingItem, ngpRating, provideRatingState } from 'ng-primitives/rating';
-import { RubyFuse } from '../foundations/fuse';
-import { RubyFormControl, provideValueAccessor } from './form-control';
+import { ngpRating, NgpRatingItem, provideRatingState } from 'ng-primitives/rating';
+
+import { provideValueAccessor, RubyFormControl } from './form-control';
+import { RubyFuse } from '../foundations/fuse/fuse';
 
 /**
  * A rating input drawn as a meter: a row of sunken pills, and the filled ones fuse into one ruby
@@ -30,12 +31,20 @@ import { RubyFormControl, provideValueAccessor } from './form-control';
   providers: [provideRatingState(), provideValueAccessor(() => RubyRating)],
   host: { class: 'ruby-rating' },
   template: `
-    <span *ngpRatingItem class="item"><span #pill class="pill"></span></span>
+    <span
+      *ngpRatingItem
+      class="item"
+      ><span
+        #pill
+        class="pill"
+      ></span
+    ></span>
     <ruby-fuse
       [items]="pills()"
       [on]="filled()"
       paint="primary"
-      origin="start" />
+      origin="start"
+    />
   `,
   styleUrl: './rating.scss',
 })

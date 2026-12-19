@@ -2,17 +2,18 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  ViewEncapsulation,
   inject,
   input,
   output,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RubyMotion } from '../foundations/motion/motion';
-import { RubyShape } from '../foundations/shape';
-import { RubyIconData } from '../icons';
+
 import { LEADING_ICON_HOST, RubyButtonBody, RubyButtonSurface } from './button-surface';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
+import { type RubyIconData } from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
 /** How long the confirm step waits for the second press at Instant speed. */
@@ -51,7 +52,10 @@ const CONFIRM_WINDOW_MS = 3000;
     '(blur)': 'cancel(); arming.set(false)',
   },
   template: `
-    <span rubyButtonBody [icon]="icon()">
+    <span
+      rubyButtonBody
+      [icon]="icon()"
+    >
       <span class="ruby-hold-label">
         <span class="ruby-hold-idle ruby-btn-label"><ng-content /></span>
         @if (motion.instant() || arming()) {
@@ -66,7 +70,7 @@ export class RubyHoldButton extends RubyButtonSurface {
   private readonly t = injectRubyLabels();
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
   readonly duration = input(1200, {
-    transform: (value: number) => Number.isFinite(value) ? Math.max(300, value) : 1200,
+    transform: (value: number) => (Number.isFinite(value) ? Math.max(300, value) : 1200),
   });
   readonly icon = input<RubyIconData | null>(null);
   /** Label of the confirm step at Instant speed. */
@@ -75,7 +79,6 @@ export class RubyHoldButton extends RubyButtonSurface {
 
   protected readonly motion = inject(RubyMotion);
   protected readonly ngp = inject(NgpButton);
-  protected readonly faceVariant = () => 'danger' as const;
   protected readonly holding = signal(false);
   protected readonly full = signal(false);
   protected readonly arming = signal(false);
@@ -89,16 +92,21 @@ export class RubyHoldButton extends RubyButtonSurface {
       clearTimeout(this.armTimer);
     });
   }
+  protected readonly faceVariant = () => 'danger' as const;
 
   protected start(e?: PointerEvent): void {
-    if (this.ngp.disabled() === true || this.motion.instant() || (e && e.button !== 0)) return;
+    if (this.ngp.disabled() === true || this.motion.instant() || (e && e.button !== 0)) {
+      return;
+    }
     this.holding.set(true);
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.full.set(true), this.motion.ms(this.duration()));
   }
 
   protected release(): void {
-    if (this.full()) this.confirm.emit();
+    if (this.full()) {
+      this.confirm.emit();
+    }
     this.cancel();
   }
 
@@ -109,16 +117,26 @@ export class RubyHoldButton extends RubyButtonSurface {
   }
 
   protected key(e: KeyboardEvent, down: boolean): void {
-    if (e.key !== ' ' && e.key !== 'Enter') return;
-    if (this.ngp.disabled() === true || this.motion.instant()) return;
+    if (e.key !== ' ' && e.key !== 'Enter') {
+      return;
+    }
+    if (this.ngp.disabled() === true || this.motion.instant()) {
+      return;
+    }
     e.preventDefault();
-    if (down && !e.repeat) this.start();
-    if (!down) this.release();
+    if (down && !e.repeat) {
+      this.start();
+    }
+    if (!down) {
+      this.release();
+    }
   }
 
   /** Assistive technology can send a click without a press to time. */
   protected click(event: MouseEvent): void {
-    if (this.ngp.disabled() === true || (!this.motion.instant() && event.detail !== 0)) return;
+    if (this.ngp.disabled() === true || (!this.motion.instant() && event.detail !== 0)) {
+      return;
+    }
     clearTimeout(this.armTimer);
     if (this.arming()) {
       this.arming.set(false);

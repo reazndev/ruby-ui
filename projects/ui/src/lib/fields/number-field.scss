@@ -18,7 +18,10 @@
   --btn-h: calc(var(--ruby-number-field-height, var(--h-md)) - 2 * var(--inset));
   // Concentric with the well: a circle while --r makes the well a pill. Capped at half the button
   // height so the seam corners below keep their size.
-  --btn-r: max(0px, min(calc(var(--ruby-number-field-radius, var(--r)) - var(--inset)), calc(var(--btn-h) / 2)));
+  --btn-r: max(
+    0px,
+    min(calc(var(--ruby-number-field-radius, var(--r)) - var(--inset)), calc(var(--btn-h) / 2))
+  );
   @include field-surface.frame(number-field);
   gap: var(--ruby-number-field-gap, 8px);
   padding: 0 var(--inset);
@@ -31,7 +34,9 @@
   min-width: 0;
   height: 100%;
 
-  > * { grid-area: 1 / 1; }
+  > * {
+    grid-area: 1 / 1;
+  }
 }
 
 .ruby-nf-input,
@@ -55,10 +60,17 @@
   outline: none;
   caret-color: var(--fg);
 
-  &:focus-visible { outline: none; }
-  &::placeholder { color: var(--fg-3); opacity: 1; }
+  &:focus-visible {
+    outline: none;
+  }
+  &::placeholder {
+    color: var(--fg-3);
+    opacity: 1;
+  }
   // The rolling digits draw the value; the input keeps the caret and selection.
-  &.ruby-nf-ghost { color: transparent; }
+  &.ruby-nf-ghost {
+    color: transparent;
+  }
 }
 
 .ruby-nf-roll {
@@ -80,11 +92,21 @@
   background: none;
   color: var(--fg-2);
   cursor: pointer;
-  transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
 
-  ruby-icon { font-size: 14px; }
-  &[data-hover]:not([data-disabled]) { color: var(--fg); }
-  &[data-disabled] { color: var(--fg-3); opacity: var(--disabled-opacity); cursor: not-allowed; }
+  ruby-icon {
+    font-size: 14px;
+  }
+  &[data-hover]:not([data-disabled]) {
+    color: var(--fg);
+  }
+  &[data-disabled] {
+    color: var(--fg-3);
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
 }
 
 // ── Split: a round raised button at each end, the value centred ────────
@@ -95,16 +117,24 @@
 }
 
 .ruby-number-field[data-buttons='split'] {
-  .ruby-nf-input { text-align: center; }
-  .ruby-nf-roll { justify-self: center; }
+  .ruby-nf-input {
+    text-align: center;
+  }
+  .ruby-nf-roll {
+    justify-self: center;
+  }
 }
 
 // ── Start / end: both buttons fused into one raised pill ────────────────
 
-.ruby-number-field:is([data-buttons='start'], [data-buttons='end']) .ruby-nf { padding-left: var(--pad); }
+.ruby-number-field:is([data-buttons='start'], [data-buttons='end']) .ruby-nf {
+  padding-left: var(--pad);
+}
 .ruby-number-field[data-buttons='start'] .ruby-nf {
   padding: 0 var(--pad) 0 var(--inset);
-  > .ruby-nf-pair { order: -1; }
+  > .ruby-nf-pair {
+    order: -1;
+  }
 }
 
 // The pill paints as one surface (`ruby-fuse` with `seam`); its buttons are paintless segments with
@@ -145,7 +175,13 @@
     opacity: 0;
     transition: opacity var(--t-hover) var(--ease-out);
   }
-  & + &::before { border-radius: 6px var(--btn-r) var(--btn-r) 6px; }
-  &:is([data-hover], [data-press]):not([data-disabled])::before { opacity: 1; }
-  > ruby-icon { position: relative; }
+  & + &::before {
+    border-radius: 6px var(--btn-r) var(--btn-r) 6px;
+  }
+  &:is([data-hover], [data-press]):not([data-disabled])::before {
+    opacity: 1;
+  }
+  > ruby-icon {
+    position: relative;
+  }
 }

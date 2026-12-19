@@ -9,7 +9,7 @@
  * The analysis runs on a copy MAP_WIDTH wide, so blur sizes mean the same for any source and a
  * large photo costs a few milliseconds, not a stalled page.
  */
-import { PixelSource, sourceSize } from './source';
+import { type PixelSource, sourceSize } from './source';
 
 const MAP_WIDTH = 320;
 
@@ -26,23 +26,31 @@ export interface LivingMaps {
 
 function blur(src: Float32Array, w: number, h: number, sigma: number): Float32Array {
   const r = Math.ceil(sigma * 3);
-  const k = Float32Array.from({ length: 2 * r + 1 }, (_, i) => Math.exp(-((i - r) ** 2) / (2 * sigma * sigma)));
+  const k = Float32Array.from({ length: 2 * r + 1 }, (_, i) =>
+    Math.exp(-((i - r) ** 2) / (2 * sigma * sigma)),
+  );
   const sum = k.reduce((a, b) => a + b, 0);
   k.forEach((v, i) => (k[i] = v / sum));
   const tmp = new Float32Array(w * h);
   const out = new Float32Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       let s = 0;
-      for (let i = -r; i <= r; i++) s += src[y * w + Math.min(w - 1, Math.max(0, x + i))] * k[i + r];
+      for (let i = -r; i <= r; i++) {
+        s += src[y * w + Math.min(w - 1, Math.max(0, x + i))] * k[i + r];
+      }
       tmp[y * w + x] = s;
     }
-  for (let y = 0; y < h; y++)
+  }
+  for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       let s = 0;
-      for (let i = -r; i <= r; i++) s += tmp[Math.min(h - 1, Math.max(0, y + i)) * w + x] * k[i + r];
+      for (let i = -r; i <= r; i++) {
+        s += tmp[Math.min(h - 1, Math.max(0, y + i)) * w + x] * k[i + r];
+      }
       out[y * w + x] = s;
     }
+  }
   return out;
 }
 
@@ -62,7 +70,10 @@ function readPixels(src: PixelSource, w: number, h: number): Uint8ClampedArray |
   ctx.drawImage(src, 0, 0, w, h);
   try {
     return ctx.getImageData(0, 0, w, h).data;
-  } catch {
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === 'SecurityError')) {
+      reportError(error);
+    }
     return null;
   }
 }
@@ -72,23 +83,34 @@ export function deriveMaps(src: PixelSource): LivingMaps {
   const w = MAP_WIDTH;
   const h = Math.max(2, Math.round((MAP_WIDTH * sh) / sw));
   const px = readPixels(src, w, h);
-  if (!px) return { bytes: new Uint8Array(w * h * 4).fill(128), width: w, height: h, dominant: Math.PI / 2, tint: [1, 1, 1] };
+  if (!px) {
+    return {
+      bytes: new Uint8Array(w * h * 4).fill(128),
+      width: w,
+      height: h,
+      dominant: Math.PI / 2,
+      tint: [1, 1, 1],
+    };
+  }
 
   const L = new Float32Array(w * h);
   const tint = [0, 0, 0];
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
       L[(h - 1 - y) * w + x] = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
-      for (let c = 0; c < 3; c++) tint[c] += (px[i + c] / 255) ** 2.2;
+      for (let c = 0; c < 3; c++) {
+        tint[c] += (px[i + c] / 255) ** 2.2;
+      }
     }
+  }
   const ridge = normalise(blur(L, w, h, 7));
   const clump = normalise(blur(L, w, h, 1.75));
   const fine = blur(L, w, h, 0.5);
   const gxx = new Float32Array(w * h);
   const gyy = new Float32Array(w * h);
   const gxy = new Float32Array(w * h);
-  for (let y = 1; y < h - 1; y++)
+  for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       const i = y * w + x;
       const gx = (fine[i + 1] - fine[i - 1]) * 0.5;
@@ -97,6 +119,7 @@ export function deriveMaps(src: PixelSource): LivingMaps {
       gyy[i] = gy * gy;
       gxy[i] = gx * gy;
     }
+  }
   const Jxx = blur(gxx, w, h, 2);
   const Jyy = blur(gyy, w, h, 2);
   const Jxy = blur(gxy, w, h, 2);
@@ -111,7 +134,10 @@ export function deriveMaps(src: PixelSource): LivingMaps {
     const vy = -(2 * Jxy[i]) / tr;
     sx += vx;
     sy += vy;
-    bytes.set([ridge[i] * 255, clump[i] * 255, (0.5 + 0.5 * vx) * 255, (0.5 + 0.5 * vy) * 255], i * 4);
+    bytes.set(
+      [ridge[i] * 255, clump[i] * 255, (0.5 + 0.5 * vx) * 255, (0.5 + 0.5 * vy) * 255],
+      i * 4,
+    );
   }
   // Halving a doubled angle lands in (-π/2, π/2], which already points right. Near vertical blows up.
   const half = 0.5 * Math.atan2(sy, sx);

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { previewLoop } from '../preview';
+import { previewLoop } from '@showcase/browse/preview';
 
 /** Two settings flip in turn. */
 @Component({

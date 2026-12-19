@@ -104,5 +104,8 @@ export class Example {
 ```
 
 ```html
-<ruby-text-reveal class="quote" [text]="quote" />
+<ruby-text-reveal
+  class="quote"
+  [text]="quote"
+/>
 ```

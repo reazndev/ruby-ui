@@ -10,7 +10,11 @@ import { RubyCard } from '@reazndev/ruby-ui/layout';
     <h1>Traffic</h1>
     <ruby-card>
       <h2 rubyCardHeader>Deliveries by day</h2>
-      <ruby-line-chart aria-label="Daily deliveries by region" [labels]="days" [series]="series" />
+      <ruby-line-chart
+        aria-label="Daily deliveries by region"
+        [labels]="days"
+        [series]="series"
+      />
     </ruby-card>
   `,
 })

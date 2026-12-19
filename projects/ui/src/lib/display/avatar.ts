@@ -1,28 +1,48 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  ViewEncapsulation,
   computed,
-  input,
-  output,
   effect,
-  untracked,
+  type ElementRef,
+  input,
   numberAttribute,
+  output,
   signal,
+  untracked,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
-import { injectAvatarState, NgpAvatarStatus, NgpAvatar, NgpAvatarFallback, NgpAvatarImage } from 'ng-primitives/avatar';
+import {
+  injectAvatarState,
+  NgpAvatar,
+  NgpAvatarFallback,
+  NgpAvatarImage,
+  NgpAvatarStatus,
+} from 'ng-primitives/avatar';
+
 import { rectShape } from '../foundations/shape/kinds';
 import { RubyShape } from '../foundations/shape/shape';
+import { nonEmpty } from '../foundations/text';
 import { cornerNotchShape, ringBiteShape } from '../layout/kinds';
 import { RubyShapeClip } from '../layout/shape-clip';
 
 export type RubyAvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 /** Hues for initials, picked by name so a person keeps their color. */
-const HUES = ['ruby', 'blue', 'green', 'amber', 'violet', 'teal', 'pink', 'indigo', 'orange', 'cyan'];
-const hueOf = (name: string) => HUES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
+const HUES = [
+  'ruby',
+  'blue',
+  'green',
+  'amber',
+  'violet',
+  'teal',
+  'pink',
+  'indigo',
+  'orange',
+  'cyan',
+];
+const hueOf = (name: string) =>
+  HUES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const initialsOf = (name: string) =>
   name
@@ -55,17 +75,27 @@ const squareNotch = cornerNotchShape('bottom-right');
       class="ruby-avatar-body"
       [rubyShape]="kind()"
       [rubyShapeTarget]="target()"
-      aria-hidden="true">
-      <span class="ruby-avatar-face" rubyShapeClip>
+      aria-hidden="true"
+    >
+      <span
+        class="ruby-avatar-face"
+        rubyShapeClip
+      >
         @if (src()) {
           <img
             ngpAvatarImage
             [attr.referrerpolicy]="referrerPolicy()"
             [attr.crossorigin]="crossOrigin()"
             [src]="src()"
-            alt="" />
+            alt=""
+          />
         }
-        <span ngpAvatarFallback [ngpAvatarFallbackDelay]="fallbackDelay()" class="ruby-avatar-initials">{{ label() ?? initials() }}</span>
+        <span
+          ngpAvatarFallback
+          [ngpAvatarFallbackDelay]="fallbackDelay()"
+          class="ruby-avatar-initials"
+          >{{ label() ?? initials() }}</span
+        >
       </span>
     </span>
     @if (status()) {
@@ -73,7 +103,8 @@ const squareNotch = cornerNotchShape('bottom-right');
         #dot
         class="ruby-avatar-status"
         [attr.data-status]="status()"
-        aria-hidden="true"></span>
+        aria-hidden="true"
+      ></span>
     }
   `,
   hostDirectives: [NgpAvatar],
@@ -96,14 +127,6 @@ export class RubyAvatar {
   readonly fallbackDelay = input(0, { transform: numberAttribute });
   readonly loadingStatus = output<NgpAvatarStatus>();
 
-  constructor() {
-    const avatar = injectAvatarState();
-    effect(() => {
-      const status = this.src() ? avatar().status() : NgpAvatarStatus.Idle;
-      untracked(() => this.loadingStatus.emit(status));
-    });
-  }
-
   readonly name = input('');
   readonly src = input<string>();
   /** Text shown instead of initials, e.g. `+4` in a group. */
@@ -121,13 +144,29 @@ export class RubyAvatar {
 
   private readonly dot = viewChild<ElementRef<HTMLElement>>('dot');
   protected readonly initials = computed(() => initialsOf(this.name()));
-  protected readonly hue = computed(() => (this.label() ? 'gray' : hueOf(this.name())));
-  protected readonly description = computed(() =>
-    [this.name() || this.label(), this.status()].filter(Boolean).join(', ') || null,
+  protected readonly hue = computed(() =>
+    nonEmpty(this.label()) !== undefined ? 'gray' : hueOf(this.name()),
   );
-  protected readonly target = computed(() => this.dot()?.nativeElement ?? (this.shape() === 'circle' ? this.bite() : null));
+  protected readonly description = computed(
+    () =>
+      nonEmpty([nonEmpty(this.name()) ?? this.label(), this.status()].filter(Boolean).join(', ')) ??
+      null,
+  );
+  protected readonly target = computed(
+    () => this.dot()?.nativeElement ?? (this.shape() === 'circle' ? this.bite() : null),
+  );
   protected readonly kind = computed(() => {
-    if (this.shape() === 'circle') return ringBiteShape;
-    return this.status() ? squareNotch : rectShape;
+    if (this.shape() === 'circle') {
+      return ringBiteShape;
+    }
+    return nonEmpty(this.status()) !== undefined ? squareNotch : rectShape;
   });
+
+  constructor() {
+    const avatar = injectAvatarState();
+    effect(() => {
+      const status = nonEmpty(this.src()) !== undefined ? avatar().status() : NgpAvatarStatus.Idle;
+      untracked(() => this.loadingStatus.emit(status));
+    });
+  }
 }

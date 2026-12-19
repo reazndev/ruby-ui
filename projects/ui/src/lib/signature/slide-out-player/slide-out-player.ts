@@ -1,18 +1,20 @@
 import {
+  afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  afterNextRender,
-  afterRenderEffect,
   inject,
   input,
   model,
   untracked,
   viewChild,
 } from '@angular/core';
-import { RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
-import { RubyShapeAnimator } from '../../foundations/shape/animator';
+
 import { RubyIconButton } from '../../actions/button';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { RubySpring } from '../../foundations/motion/spring';
+import { RubyShapeAnimator } from '../../foundations/shape/animator';
 import { RubyShape } from '../../foundations/shape/shape';
 import { rubyPause, rubyPlay } from '../../icons/icons';
 import { injectRubyLabels } from '../../services/labels';
@@ -41,9 +43,15 @@ export type RubySlideOutPlayerPaint = 'primary' | 'control';
       class="track"
       rubyShape
       data-layer="-1"
-      aria-hidden="true">
+      aria-hidden="true"
+    >
       <div class="content">
-        <span class="bar"><span class="fill" [style.--p]="progress()"></span></span>
+        <span class="bar"
+          ><span
+            class="fill"
+            [style.--p]="progress()"
+          ></span
+        ></span>
         @if (time()) {
           <span class="time">{{ time() }}</span>
         }
@@ -77,7 +85,7 @@ export class RubySlideOutPlayer {
   protected readonly rubyPause = rubyPause;
   private contentOn = false;
 
-  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly trackShape = viewChild.required('track', { read: RubyShape });
   private readonly motion = inject(RubyMotion);
   private readonly animator = inject(RubyShapeAnimator);
@@ -115,20 +123,26 @@ export class RubySlideOutPlayer {
     }
     this.open.to(target, this.motion.ms(RUBY_DURATION.morph), now);
     // A drive already running follows the retargeted spring.
-    if (this.stop) return;
-    let running = true;
+    if (this.stop) {
+      return;
+    }
+    const drive = { running: true };
     const stop = this.animator.drive(
       (t) => {
         this.layout(this.open.at(t));
-        if (!this.open.settled(t)) return true;
-        running = false;
+        if (!this.open.settled(t)) {
+          return true;
+        }
+        drive.running = false;
         this.stop = null;
         return false;
       },
       () => [this.trackShape()],
     );
     // At Instant the first step settles inside drive(), before there is a drive to remember.
-    if (running) this.stop = stop;
+    if (drive.running) {
+      this.stop = stop;
+    }
   }
 
   /**
@@ -141,7 +155,9 @@ export class RubySlideOutPlayer {
   }
 
   private showContent(on: boolean): void {
-    if (on === this.contentOn) return;
+    if (on === this.contentOn) {
+      return;
+    }
     this.contentOn = on;
     this.host.querySelector('.content')?.toggleAttribute('data-on', on);
   }

@@ -1,8 +1,10 @@
-import { ApplicationInitStatus, CSP_NONCE, PLATFORM_ID, Provider } from '@angular/core';
+import { ApplicationInitStatus, CSP_NONCE, PLATFORM_ID, type Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { provideRuby, RubyConfig } from './config';
+import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, type RubyConfigOptions } from './tokens';
 import { RubyShapeAnimator } from '../shape/animator';
-import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, RubyConfig, RubyConfigOptions, provideRuby } from './config';
 
 const tags = () => [...document.head.querySelectorAll('style#ruby-config')];
 const css = () => tags()[0]?.textContent ?? '';
@@ -84,19 +86,27 @@ describe('provideRuby', () => {
 
   it('drops the labels of an earlier call', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    TestBed.configureTestingModule({ providers: [provideRuby({ labels: { remove: 'Entfernen' } }), provideRuby({})] });
+    TestBed.configureTestingModule({
+      providers: [provideRuby({ labels: { remove: 'Entfernen' } }), provideRuby({})],
+    });
     expect(TestBed.inject(RUBY_LABELS_OVERRIDE)).toEqual({});
   });
 
   it.each(['browser', 'server'])('stamps the CSP nonce on the %s', (platform) => {
-    start({ style: { radius: '10px' } }, { provide: CSP_NONCE, useValue: 'n123' }, { provide: PLATFORM_ID, useValue: platform });
+    start(
+      { style: { radius: '10px' } },
+      { provide: CSP_NONCE, useValue: 'n123' },
+      { provide: PLATFORM_ID, useValue: platform },
+    );
     expect(tags()[0]?.getAttribute('nonce')).toBe('n123');
   });
 
   it('warns when called twice and lets the last call win', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const last: RubyConfigOptions = { style: { radius: '6px' } };
-    TestBed.configureTestingModule({ providers: [provideRuby({ style: { radius: '10px' } }), provideRuby(last)] });
+    TestBed.configureTestingModule({
+      providers: [provideRuby({ style: { radius: '10px' } }), provideRuby(last)],
+    });
     expect(TestBed.inject(RUBY_CONFIG)).toBe(last);
     expect(warn).toHaveBeenCalledOnce();
     expect(css()).toContain('--r: 6px;');
@@ -157,7 +167,9 @@ describe('provideRuby at bootstrap', () => {
   afterEach(clean);
 
   it('writes the configured theme and speed before any component reads them', async () => {
-    TestBed.configureTestingModule({ providers: [provideRuby({ theme: { mode: 'dark' }, motion: { speed: 'swift' } })] });
+    TestBed.configureTestingModule({
+      providers: [provideRuby({ theme: { mode: 'dark' }, motion: { speed: 'swift' } })],
+    });
     await TestBed.inject(ApplicationInitStatus).donePromise;
     TestBed.tick();
     expect(html.getAttribute('data-theme')).toBe('dark');

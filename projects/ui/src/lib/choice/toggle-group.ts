@@ -1,20 +1,21 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ViewEncapsulation,
   computed,
   contentChildren,
   forwardRef,
   model,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
-import { RubyFuse } from '../foundations/fuse';
-import { RubyControlShape } from '../foundations/shape/control-shape';
-import { RubyFormControl, provideValueAccessor } from './form-control';
+
+import { provideValueAccessor, RubyFormControl } from './form-control';
 import { nearestHover } from './group';
-import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
+import { RUBY_TOGGLE_HOST, RubyToggle, type RubyToggleHost } from './toggle';
+import { RubyFuse } from '../foundations/fuse/fuse';
+import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /**
  * Pick several options from a row of toggles. Options are `rubyToggle` buttons, as in the
@@ -43,7 +44,11 @@ import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
   ],
   host: { class: 'ruby-toggle-group ruby-toggles', 'data-layer': '-1' },
   template: `
-    <ruby-fuse [items]="items()" [on]="picked()" paint="quiet" />
+    <ruby-fuse
+      [items]="items()"
+      [on]="picked()"
+      paint="quiet"
+    />
     <ng-content />
   `,
   styleUrl: './toggles.scss',
@@ -58,6 +63,8 @@ export class RubyToggleGroup<T = unknown> extends RubyFormControl<T[]> implement
   protected readonly items = computed(() => this.toggles().map((t) => t.element));
   protected readonly picked = computed(() => this.toggles().map((t) => t.selected()));
 
+  readonly selectOnFocus = false;
+
   constructor() {
     super();
     ngpToggleGroup<T>({
@@ -69,8 +76,6 @@ export class RubyToggleGroup<T = unknown> extends RubyFormControl<T[]> implement
     });
     nearestHover('.ruby-toggle-item');
   }
-
-  readonly selectOnFocus = false;
 }
 
 export const RubyToggleGroupImports = [RubyToggleGroup, RubyToggle] as const;

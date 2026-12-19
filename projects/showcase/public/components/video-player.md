@@ -124,5 +124,6 @@ export class Example {}
   src="media/fog-loop.webm"
   poster="media/wide-1.jpg"
   label="Peaks in drifting fog"
-  ratio="16/10" />
+  ratio="16/10"
+/>
 ```

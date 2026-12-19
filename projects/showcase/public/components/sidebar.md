@@ -363,8 +363,15 @@ export class Example {
 ```
 
 ```html
-<ruby-sidebar class="demo" label="Workspace">
-  <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
+<ruby-sidebar
+  class="demo"
+  label="Workspace"
+>
+  <span
+    rubySidebarHeader
+    class="brand"
+    ><i></i>Ruby Labs</span
+  >
   <ruby-sidebar-section>
     @for (i of top; track i.label) {
       <a
@@ -374,10 +381,14 @@ export class Example {
         [icon]="i.icon"
         [badge]="i.badge"
         [active]="active() === i.label"
-        (click)="go($event, i.label)"></a>
+        (click)="go($event, i.label)"
+      ></a>
     }
   </ruby-sidebar-section>
-  <ruby-sidebar-section label="Projects" [(open)]="projectsOpen">
+  <ruby-sidebar-section
+    label="Projects"
+    [(open)]="projectsOpen"
+  >
     @for (i of projects; track i.label) {
       <a
         rubySidebarItem
@@ -385,15 +396,23 @@ export class Example {
         [label]="i.label"
         [icon]="i.icon"
         [active]="active() === i.label"
-        (click)="go($event, i.label)"></a>
+        (click)="go($event, i.label)"
+      ></a>
     }
   </ruby-sidebar-section>
-  <div rubySidebarMain class="main">
-    <header><button
-      rubyIconButton
-      rubySidebarTrigger
-      [icon]="menu"
-      aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
+  <div
+    rubySidebarMain
+    class="main"
+  >
+    <header
+      ><button
+        rubyIconButton
+        rubySidebarTrigger
+        [icon]="menu"
+        aria-label="Open navigation"
+      ></button
+      ><h3>{{ active() }}</h3></header
+    >
     <p>Nothing new here.</p>
   </div>
 </ruby-sidebar>

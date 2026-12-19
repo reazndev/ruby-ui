@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, expect, it } from 'vitest';
-import { RubyMotion } from '../foundations/motion/motion';
+
 import { RubyTable } from './table';
+import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
 
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
@@ -17,10 +19,10 @@ it('toggles only rows on the current page and ignores hidden selections in the h
   fixture.componentRef.setInput('columns', [{ key: 'name', label: 'File' }]);
   fixture.componentRef.setInput('selectable', true);
   fixture.componentRef.setInput('selection', [first]);
-  const page = (...rows: { name: string }[]) => {
+  const page = (...rows: Array<{ name: string }>) => {
     fixture.componentRef.setInput('data', rows);
     fixture.detectChanges();
-    return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('th ruby-checkbox')!;
+    return fixtureHost(fixture).querySelector<HTMLElement>('th ruby-checkbox')!;
   };
   expect(page().getAttribute('aria-checked')).toBe('false');
   expect(page(first, second).getAttribute('aria-checked')).toBe('mixed');
@@ -37,7 +39,7 @@ it('toggles only rows on the current page and ignores hidden selections in the h
 it('keeps server order and selects by key across refetches', () => {
   TestBed.inject(RubyMotion).setSpeed(0);
   const fixture = TestBed.createComponent(RubyTable);
-  const host = fixture.nativeElement as HTMLElement;
+  const host = fixtureHost(fixture);
   const rows = [{ id: 2 }, { id: 1 }];
   const activated: unknown[] = [];
   fixture.componentInstance.rowActivate.subscribe((row) => activated.push(row));
@@ -52,7 +54,7 @@ it('keeps server order and selects by key across refetches', () => {
   fixture.detectChanges();
   expect(fixture.componentInstance.sort()).toEqual({ key: 'id', dir: 'asc' });
   const first = host.querySelector<HTMLElement>('tbody tr')!;
-  expect(first.textContent?.trim()).toBe('2');
+  expect(first.textContent.trim()).toBe('2');
   expect(first.hasAttribute('data-selected')).toBe(true);
   first.click();
   expect(activated).toEqual([rows[0]]);

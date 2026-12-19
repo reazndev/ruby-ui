@@ -122,5 +122,10 @@ export class Example {
 ```
 
 ```html
-<span class="status"><ruby-icon class="fx-muted" [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
+<span class="status"
+  ><ruby-icon
+    class="fx-muted"
+    [icon]="rubySparkles"
+  /><span rubyTextShimmer>Thinking</span></span
+>
 ```

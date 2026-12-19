@@ -178,7 +178,10 @@ export class Example {
 
 ```html
 <div class="stage-row">
-  <ruby-morph-popover label="Share" [icon]="rubyShare">
+  <ruby-morph-popover
+    label="Share"
+    [icon]="rubyShare"
+  >
     <div class="share">
       <div class="targets">
         <button
@@ -186,19 +189,22 @@ export class Example {
           round
           variant="secondary"
           [icon]="rubyMail"
-          aria-label="Email"></button>
+          aria-label="Email"
+        ></button>
         <button
           rubyIconButton
           round
           variant="secondary"
           [icon]="rubyMessageCircle"
-          aria-label="Message"></button>
+          aria-label="Message"
+        ></button>
         <button
           rubyIconButton
           round
           variant="secondary"
           [icon]="rubyLink"
-          aria-label="Link"></button>
+          aria-label="Link"
+        ></button>
       </div>
       <div class="link">
         <span>ruby.dev/p/dunes</span>
@@ -206,18 +212,39 @@ export class Example {
           rubyButton
           size="sm"
           variant="primary"
-          [icon]="rubyCopy">Copy</button>
+          [icon]="rubyCopy"
+          >Copy</button
+        >
       </div>
     </div>
   </ruby-morph-popover>
 </div>
 
 <div class="stage-row end">
-  <ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus">
+  <ruby-morph-popover
+    variant="corner"
+    label="New"
+    [icon]="rubyPlus"
+  >
     <div class="menu">
-      <button rubyButton variant="ghost" [icon]="rubyListChecks">Issue</button>
-      <button rubyButton variant="ghost" [icon]="rubyFolder">Project</button>
-      <button rubyButton variant="ghost" [icon]="rubyFileText">Document</button>
+      <button
+        rubyButton
+        variant="ghost"
+        [icon]="rubyListChecks"
+        >Issue</button
+      >
+      <button
+        rubyButton
+        variant="ghost"
+        [icon]="rubyFolder"
+        >Project</button
+      >
+      <button
+        rubyButton
+        variant="ghost"
+        [icon]="rubyFileText"
+        >Document</button
+      >
     </div>
   </ruby-morph-popover>
 </div>

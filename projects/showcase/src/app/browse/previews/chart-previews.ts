@@ -1,8 +1,21 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyAreaChart, RubyBarChart, RubyChartSeries, RubyChartSlice, RubyChartState, RubyDonutChart, RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { WEEKDAYS, dayLabels, jitter, requests, tokensByModel } from '../../pages/chart-data/chart-data';
-import { previewLoop } from '../preview';
-
+import {
+  RubyAreaChart,
+  RubyBarChart,
+  type RubyChartSeries,
+  type RubyChartSlice,
+  type RubyChartState,
+  RubyDonutChart,
+  RubyLineChart,
+} from '@reazndev/ruby-ui/charts';
+import { previewLoop } from '@showcase/browse/preview';
+import {
+  dayLabels,
+  jitter,
+  requests,
+  tokensByModel,
+  WEEKDAYS,
+} from '@showcase/pages/chart-data/chart-data';
 
 /** The washes morph from 7 to 30 to 90 days. */
 @Component({
@@ -10,15 +23,19 @@ import { previewLoop } from '../preview';
   imports: [RubyAreaChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-area-chart
-  class="chart"
-  [labels]="labels()"
-  [series]="series()"
-  [format]="compact"
-  aria-label="Tokens per day by model" />`,
+    class="chart"
+    [labels]="labels()"
+    [series]="series()"
+    [format]="compact"
+    aria-label="Tokens per day by model"
+  />`,
   styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class AreaChartPreview {
-  protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
+  protected readonly compact: Intl.NumberFormatOptions = {
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  };
   private readonly days = signal(30);
   protected readonly labels = computed(() => dayLabels(this.days()));
   protected readonly series = computed(() => tokensByModel(this.days()));
@@ -36,17 +53,20 @@ const SESSIONS = [312, 348, 371, 402, 356, 188, 142];
   imports: [RubyBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-bar-chart
-  class="chart"
-  [labels]="weekdays"
-  [series]="series()"
-  [active]="active()"
-  aria-label="Sessions per weekday" />`,
+    class="chart"
+    [labels]="weekdays"
+    [series]="series()"
+    [active]="active()"
+    aria-label="Sessions per weekday"
+  />`,
   styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class BarChartPreview {
   protected readonly weekdays = WEEKDAYS;
   private readonly seed = signal(0);
-  protected readonly series = computed<RubyChartSeries[]>(() => [{ name: 'Sessions', values: this.seed() ? jitter(SESSIONS, this.seed() * 31) : SESSIONS }]);
+  protected readonly series = computed<RubyChartSeries[]>(() => [
+    { name: 'Sessions', values: this.seed() !== 0 ? jitter(SESSIONS, this.seed() * 31) : SESSIONS },
+  ]);
   protected readonly active = signal<number | null>(null);
 
   constructor() {
@@ -67,18 +87,22 @@ const TOKENS = [4_210_000, 2_870_000, 1_140_000, 560_000];
   imports: [RubyDonutChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-donut-chart
-  [slices]="slices()"
-  [active]="active()"
-  [format]="compact"
-  label="Tokens"
-  aria-label="Tokens by model" />`,
+    [slices]="slices()"
+    [active]="active()"
+    [format]="compact"
+    label="Tokens"
+    aria-label="Tokens by model"
+  />`,
   styles: ':host { width: 100%; --chart-h: 104px; font-size: 13px; }',
 })
 export class DonutChartPreview {
-  protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
+  protected readonly compact: Intl.NumberFormatOptions = {
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  };
   private readonly seed = signal(0);
   protected readonly slices = computed<RubyChartSlice[]>(() => {
-    const values = this.seed() ? jitter(TOKENS, this.seed() * 13) : TOKENS;
+    const values = this.seed() !== 0 ? jitter(TOKENS, this.seed() * 13) : TOKENS;
     return NAMES.map((name, i) => ({ name, value: values[i] }));
   });
   protected readonly active = signal<number | null>(null);
@@ -98,11 +122,12 @@ export class DonutChartPreview {
   imports: [RubyLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ruby-line-chart
-  class="chart"
-  [state]="state()"
-  [labels]="days"
-  [series]="state() === 'empty' ? [] : line"
-  aria-label="Requests per day" />`,
+    class="chart"
+    [state]="state()"
+    [labels]="days"
+    [series]="state() === 'empty' ? [] : line"
+    aria-label="Requests per day"
+  />`,
   styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class ChartStatesPreview {
@@ -111,6 +136,10 @@ export class ChartStatesPreview {
   protected readonly state = signal<RubyChartState>('ready');
 
   constructor() {
-    previewLoop((['ready', 'loading', 'ready', 'empty', 'error'] as const).map((s) => () => this.state.set(s)));
+    previewLoop(
+      (['ready', 'loading', 'ready', 'empty', 'error'] as const).map(
+        (s) => () => this.state.set(s),
+      ),
+    );
   }
 }

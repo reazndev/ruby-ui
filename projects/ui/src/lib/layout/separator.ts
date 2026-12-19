@@ -21,8 +21,12 @@ import { NgpSeparator } from 'ng-primitives/separator';
       display: block;
       background: var(--sep-line);
     }
-    .ruby-separator[data-orientation='horizontal'] { height: 1px; }
-    .ruby-separator[data-orientation='vertical'] { width: 1px; }
+    .ruby-separator[data-orientation='horizontal'] {
+      height: 1px;
+    }
+    .ruby-separator[data-orientation='vertical'] {
+      width: 1px;
+    }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -33,9 +33,15 @@
   inset: 0;
   border-radius: inherit;
 }
-.ruby-compare-media { overflow: hidden; }
-.ruby-compare-before { right: calc(100% - var(--pos) * 1% + var(--gap) / 2); }
-.ruby-compare-after { left: calc(var(--pos) * 1% + var(--gap) / 2); }
+.ruby-compare-media {
+  overflow: hidden;
+}
+.ruby-compare-before {
+  right: calc(100% - var(--pos) * 1% + var(--gap) / 2);
+}
+.ruby-compare-after {
+  left: calc(var(--pos) * 1% + var(--gap) / 2);
+}
 
 .ruby-compare-img {
   position: absolute;
@@ -47,7 +53,9 @@
   pointer-events: none;
   -webkit-user-drag: none;
 }
-.ruby-compare-after .ruby-compare-img { left: calc(-1 * (var(--pos) * 1cqw + var(--gap) / 2)); }
+.ruby-compare-after .ruby-compare-img {
+  left: calc(-1 * (var(--pos) * 1cqw + var(--gap) / 2));
+}
 
 .ruby-compare-handle {
   position: absolute;
@@ -57,7 +65,13 @@
   // stays inside the frame instead of hanging over its edge.
   inset-inline-start: calc(var(--pos) * 1%) !important;
   --edge: calc(var(--handle-w) / 2);
-  translate: calc(-50% + max(0px, var(--edge) - var(--pos) * 1cqw) - max(0px, var(--pos) * 1cqw - 100cqw + var(--edge))) -50%;
+  translate: calc(
+      -50% +
+        max(0px, var(--edge) - var(--pos) * 1cqw) - max(
+          0px,
+          var(--pos) * 1cqw - 100cqw + var(--edge)
+        )
+    ) -50%;
   display: grid;
   place-items: center;
   width: var(--handle-w);
@@ -68,12 +82,19 @@
   cursor: grab;
   outline: none;
   touch-action: none;
-  &[data-dragging], &[data-press] { cursor: grabbing; }
+  &[data-dragging],
+  &[data-press] {
+    cursor: grabbing;
+  }
 }
 
 // Touch: the slim handle gets a 40px-wide grip.
-.ruby-compare-handle { @include interactions.touch-target; }
+.ruby-compare-handle {
+  @include interactions.touch-target;
+}
 
 // The slider focuses the handle from code on pointerdown, which the browser counts as
 // :focus-visible; only real keyboard focus (data-focus-visible) shows the ring.
-.ruby-compare-handle:focus-visible:not([data-focus-visible]) { --s-focus: 0; }
+.ruby-compare-handle:focus-visible:not([data-focus-visible]) {
+  --s-focus: 0;
+}

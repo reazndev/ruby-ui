@@ -138,5 +138,8 @@ export class Example {
 ```html
 <ruby-color-picker [(value)]="popover" />
 
-<ruby-color-picker look="inline" [(value)]="inline" />
+<ruby-color-picker
+  look="inline"
+  [(value)]="inline"
+/>
 ```

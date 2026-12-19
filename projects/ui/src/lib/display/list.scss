@@ -41,14 +41,21 @@
     color var(--t-hover) var(--ease-out),
     interactions.$push-transition;
 
-  &:not(:has(> [rubyLead])) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  &:not(:has(> [rubyLead])) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
   // Rows that act push in a little when pressed, like other wide rows (motion rule 6).
   &:is(a, button) {
     cursor: pointer;
     @include interactions.push($on-hover: null, $on-press: ':active', $depth: var(--push-surface));
   }
-  &[data-hot]:not([data-selected]) { background-color: var(--hover-fill); }
-  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
+  &[data-hot]:not([data-selected]) {
+    background-color: var(--hover-fill);
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: calc(var(--focus-width) * -1);
+  }
 }
 
 .ruby-list-title {
@@ -62,7 +69,9 @@
   font-size: 18px;
   color: var(--fg-3);
 }
-.ruby-list-item:is([data-hot], [data-selected]) > [rubyLead] { color: var(--fg-2); }
+.ruby-list-item:is([data-hot], [data-selected]) > [rubyLead] {
+  color: var(--fg-2);
+}
 
 .ruby-list-item > [rubyTrail] {
   display: inline-flex;
@@ -71,4 +80,6 @@
   color: var(--fg-3);
 }
 // A chevron or shortcut at the end belongs to the row, so it lights with the row.
-.ruby-list-item:is([data-hot], [data-selected]) > [rubyTrail] { color: var(--fg-2); }
+.ruby-list-item:is([data-hot], [data-selected]) > [rubyTrail] {
+  color: var(--fg-2);
+}

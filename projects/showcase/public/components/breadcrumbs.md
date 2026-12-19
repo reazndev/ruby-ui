@@ -140,14 +140,14 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, computed, signal } from '@angular/core';
-import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
+import { RubyBreadcrumbs, type RubyCrumb } from '@reazndev/ruby-ui/navigation';
 import { rubyHouse } from '@reazndev/ruby-ui/icons';
 
 const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
 
 const crumbs = (...labels: string[]): RubyCrumb[] => labels.map((label) => ({ label }));
 
-const LEVELS: readonly (readonly RubyCrumb[])[] = [
+const LEVELS: ReadonlyArray<readonly RubyCrumb[]> = [
   [HOME],
   crumbs('Projects'),
   crumbs('Ruby', 'Sapphire', 'Emerald'),
@@ -162,10 +162,8 @@ class Trail {
   /** Walked from where it started, so the stage offers Reset. */
   readonly changed;
   private readonly picks;
-  private readonly levels: readonly (readonly RubyCrumb[])[];
 
-  constructor(levels: readonly (readonly RubyCrumb[])[]) {
-    this.levels = levels;
+  constructor(private readonly levels: ReadonlyArray<readonly RubyCrumb[]>) {
     this.depth = signal(levels.length);
     this.picks = signal<readonly RubyCrumb[]>(levels.map(([first]) => first));
     this.crumbs = computed(() =>
@@ -202,5 +200,8 @@ export class Example {
 ```
 
 ```html
-<ruby-breadcrumbs [items]="trail.crumbs()" (navigate)="trail.go($event)" />
+<ruby-breadcrumbs
+  [items]="trail.crumbs()"
+  (navigate)="trail.go($event)"
+/>
 ```

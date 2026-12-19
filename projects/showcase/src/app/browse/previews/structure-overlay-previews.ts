@@ -4,12 +4,12 @@ import { RubyButton, RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/ac
 import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyIcon,
   rubyCalendar,
   rubyChevronRight,
   rubyClock,
   rubyCopy,
   rubyExternalLink,
+  RubyIcon,
   rubyLayers,
   rubyMapPin,
   rubyPencil,
@@ -19,10 +19,10 @@ import {
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import {
-  RubyDialogImports,
-  RubyDrawer,
   RubyContextMenu,
   RubyContextMenuTrigger,
+  RubyDialogImports,
+  RubyDrawer,
   RubyHoverCard,
   RubyHoverCardTrigger,
   RubyMenu,
@@ -31,7 +31,7 @@ import {
   RubyPopoverTrigger,
   RubySubmenuTrigger,
 } from '@reazndev/ruby-ui/overlays';
-import { REVIEWER } from '../../pages/demo-people';
+import { REVIEWER } from '@showcase/pages/demo-people';
 
 /** Each popover springs out of its own trigger: Share below its button, Invite below the gear. */
 @Component({
@@ -39,19 +39,32 @@ import { REVIEWER } from '../../pages/demo-people';
   imports: [RubyButton, RubyIconButton, RubyCopyButton, RubyPopover, RubyPopoverTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
+    <button
+      rubyButton
+      [icon]="share"
+      [rubyPopoverTrigger]="sharePanel"
+      >Share</button
+    >
     <button
       rubyIconButton
       variant="secondary"
       [icon]="settings"
       aria-label="Invite settings"
-      [rubyPopoverTrigger]="invitePanel"></button>
+      [rubyPopoverTrigger]="invitePanel"
+    ></button>
     <ng-template #sharePanel>
       <ruby-popover>
         <div class="stack">
           <p class="title">Share project</p>
           <p class="muted">Anyone with the link can view.</p>
-          <div class="link"><span>ruby.design/p/pesto</span><button rubyCopyButton value="https://ruby.design/p/pesto" aria-label="Copy link"></button></div>
+          <div class="link"
+            ><span>ruby.design/p/pesto</span
+            ><button
+              rubyCopyButton
+              value="https://ruby.design/p/pesto"
+              aria-label="Copy link"
+            ></button
+          ></div>
         </div>
       </ruby-popover>
     </ng-template>
@@ -60,17 +73,44 @@ import { REVIEWER } from '../../pages/demo-people';
         <div class="stack">
           <p class="title">Invite people</p>
           <p class="muted">They join as editors.</p>
-          <button rubyCopyButton value="https://ruby.design/p/pesto" size="sm">Copy invite link</button>
+          <button
+            rubyCopyButton
+            value="https://ruby.design/p/pesto"
+            size="sm"
+            >Copy invite link</button
+          >
         </div>
       </ruby-popover>
     </ng-template>
   `,
   styles: `
-    :host { display: flex; gap: 8px; }
-    .stack { display: grid; gap: 4px; width: 188px; font-size: 13px; }
-    .title { margin: 0; font-weight: 650; }
-    .muted { margin: 0 0 6px; color: var(--fg-2); font-size: 12px; }
-    .link { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--fg-2); }
+    :host {
+      display: flex;
+      gap: 8px;
+    }
+    .stack {
+      display: grid;
+      gap: 4px;
+      width: 188px;
+      font-size: 13px;
+    }
+    .title {
+      margin: 0;
+      font-weight: 650;
+    }
+    .muted {
+      margin: 0 0 6px;
+      color: var(--fg-2);
+      font-size: 12px;
+    }
+    .link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--fg-2);
+    }
   `,
 })
 export class PopoverPreview {
@@ -81,21 +121,41 @@ export class PopoverPreview {
 /** A right-click opens the menu at the pointer; Arrange grows out of it as one fused surface. */
 @Component({
   selector: 'sc-context-menu-preview',
-  imports: [RubyContextMenu, RubyContextMenuTrigger, RubyMenu, RubyMenuItem, RubySubmenuTrigger, RubyIcon, RubyKbd, RubyShape, RubyLayer],
+  imports: [
+    RubyContextMenu,
+    RubyContextMenuTrigger,
+    RubyMenu,
+    RubyMenuItem,
+    RubySubmenuTrigger,
+    RubyIcon,
+    RubyKbd,
+    RubyShape,
+    RubyLayer,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
       class="area"
       rubyShape
       rubyLayer="-1"
-      [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
+      [rubyContextMenuTrigger]="canvas"
+      >Right-click or long press</div
+    >
     <ng-template #canvas>
       <ruby-context-menu>
         <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>
         <button rubyMenuItem><ruby-icon [icon]="share" />Share</button>
-        <button rubyMenuItem [rubySubmenuTrigger]="arrange"><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevron" /></button>
+        <button
+          rubyMenuItem
+          [rubySubmenuTrigger]="arrange"
+          ><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevron"
+        /></button>
         <hr />
-        <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
+        <button
+          rubyMenuItem
+          danger
+          ><ruby-icon [icon]="trash" />Delete</button
+        >
       </ruby-context-menu>
     </ng-template>
     <ng-template #arrange>
@@ -107,8 +167,19 @@ export class PopoverPreview {
     </ng-template>
   `,
   styles: `
-    :host { position: absolute; inset: 12px; }
-    .area { position: absolute; inset: 0; display: grid; place-items: center; border-radius: calc(var(--r-card) - 12px); color: var(--fg-3); font-size: 13px; }
+    :host {
+      position: absolute;
+      inset: 12px;
+    }
+    .area {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border-radius: calc(var(--r-card) - 12px);
+      color: var(--fg-3);
+      font-size: 13px;
+    }
   `,
 })
 export class ContextMenuPreview {
@@ -125,13 +196,34 @@ export class ContextMenuPreview {
   imports: [RubyHoverCard, RubyHoverCardTrigger, RubyAvatar, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p>Reviewed by <span class="mention" [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</span> today.</p>
-    <p>Read the <span class="mention" [rubyHoverCardTrigger]="notes">motion notes</span>.</p>
+    <p
+      >Reviewed by
+      <span
+        class="mention"
+        [rubyHoverCardTrigger]="profile"
+        >&#64;{{ reviewer.id }}</span
+      >
+      today.</p
+    >
+    <p
+      >Read the
+      <span
+        class="mention"
+        [rubyHoverCardTrigger]="notes"
+        >motion notes</span
+      >.</p
+    >
     <ng-template #profile>
       <ruby-hover-card>
         <div class="who">
-          <ruby-avatar [name]="reviewer.name" [size]="36" />
-          <div><p class="title">{{ reviewer.name }}</p><p class="muted">Design engineer</p></div>
+          <ruby-avatar
+            [name]="reviewer.name"
+            [size]="36"
+          />
+          <div
+            ><p class="title">{{ reviewer.name }}</p
+            ><p class="muted">Design engineer</p></div
+          >
         </div>
         <p class="muted meta"><ruby-icon [icon]="calendar" />Joined March 2024</p>
       </ruby-hover-card>
@@ -145,14 +237,44 @@ export class ContextMenuPreview {
     </ng-template>
   `,
   styles: `
-    :host { display: grid; gap: 4px; font-size: 13px; color: var(--fg-2); }
-    :host > p { margin: 0; }
-    .mention { color: var(--accent-fg); font-weight: 600; }
-    ruby-hover-card { width: 176px; }
-    .who { display: flex; align-items: center; gap: 10px; }
-    .title { margin: 0; font-weight: 650; font-size: 13px; color: var(--fg); }
-    .muted { margin: 0; font-size: 12px; color: var(--fg-2); }
-    .meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    :host {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--fg-2);
+    }
+    :host > p {
+      margin: 0;
+    }
+    .mention {
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+    ruby-hover-card {
+      width: 176px;
+    }
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title {
+      margin: 0;
+      font-weight: 650;
+      font-size: 13px;
+      color: var(--fg);
+    }
+    .muted {
+      margin: 0;
+      font-size: 12px;
+      color: var(--fg-2);
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
   `,
 })
 export class HoverCardPreview {
@@ -166,14 +288,29 @@ export class HoverCardPreview {
   imports: [RubyDialogImports, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button rubyButton [icon]="pencil" [rubyDialogTrigger]="dialog">Rename</button>
+    <button
+      rubyButton
+      [icon]="pencil"
+      [rubyDialogTrigger]="dialog"
+      >Rename</button
+    >
     <ng-template #dialog>
       <ruby-dialog>
         <h2 rubyDialogTitle>Rename project</h2>
         <p rubyDialogDescription>The new name shows up for everyone on the team.</p>
         <footer rubyDialogActions>
-          <button rubyButton variant="ghost" rubyDialogClose>Cancel</button>
-          <button rubyButton variant="primary" rubyDialogClose>Save</button>
+          <button
+            rubyButton
+            variant="ghost"
+            rubyDialogClose
+            >Cancel</button
+          >
+          <button
+            rubyButton
+            variant="primary"
+            rubyDialogClose
+            >Save</button
+          >
         </footer>
       </ruby-dialog>
     </ng-template>
@@ -188,14 +325,26 @@ export class DialogPreview {
   imports: [RubyDialogImports, RubyDrawer, RubyButton, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button rubyButton [icon]="pin" [rubyDialogTrigger]="drawer">Studio Pesto</button>
+    <button
+      rubyButton
+      [icon]="pin"
+      [rubyDialogTrigger]="drawer"
+      >Studio Pesto</button
+    >
     <ng-template #drawer>
-      <ruby-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
+      <ruby-drawer
+        [snapPoints]="[0.45, 1]"
+        label="Studio Pesto"
+      >
         <h2>Studio Pesto</h2>
         @for (r of rows; track r.label) {
           <p><ruby-icon [icon]="r.icon" />{{ r.label }}</p>
         }
-        <button rubyButton rubyDialogClose>Close</button>
+        <button
+          rubyButton
+          rubyDialogClose
+          >Close</button
+        >
       </ruby-drawer>
     </ng-template>
   `,

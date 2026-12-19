@@ -2,23 +2,28 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   CSP_NONCE,
   DOCUMENT,
-  EnvironmentProviders,
-  Injectable,
-  PLATFORM_ID,
+  type EnvironmentProviders,
   inject,
+  Injectable,
   isDevMode,
   makeEnvironmentProviders,
+  PLATFORM_ID,
   provideAppInitializer,
   signal,
 } from '@angular/core';
+
+import { upsertManagedStyle } from './style-tag';
+import {
+  RUBY_CONFIG,
+  RUBY_LABELS_OVERRIDE,
+  type RubyConfigOptions,
+  type RubyFeature,
+  type RubyStyleConfig,
+} from './tokens';
 import { RubyMotion } from '../motion/motion';
 import { RubyShapeAnimator } from '../shape/animator';
 import { RubyPreferences } from '../theme/preferences';
 import { RubyTheme } from '../theme/theme';
-import { upsertManagedStyle } from './style-tag';
-import { RUBY_CONFIG, RUBY_LABELS_OVERRIDE, RubyConfigOptions, RubyFeature, RubyStyleConfig } from './tokens';
-
-export * from './tokens';
 
 /**
  * Sets up ruby-ui for the whole app in one call: app-wide defaults in `config`, and opt-in
@@ -26,7 +31,10 @@ export * from './tokens';
  *
  *   providers: [provideRuby({ style: { radius: '10px', density: 0.9 } })]
  */
-export function provideRuby(config: RubyConfigOptions = {}, ...features: readonly RubyFeature[]): EnvironmentProviders {
+export function provideRuby(
+  config: RubyConfigOptions = {},
+  ...features: readonly RubyFeature[]
+): EnvironmentProviders {
   return makeEnvironmentProviders([
     { provide: RUBY_CONFIG, useValue: config },
     // Always provided, so a later call without labels drops the labels of an earlier one.
@@ -35,15 +43,24 @@ export function provideRuby(config: RubyConfigOptions = {}, ...features: readonl
       // Only the last provideRuby() call reaches RUBY_CONFIG, so an earlier call finds another config.
       const winner = inject(RUBY_CONFIG);
       if (winner !== config) {
-        if (isDevMode()) console.warn('[ruby-ui] provideRuby() is called more than once; the last call wins. Merge them into one call.');
+        if (isDevMode()) {
+          // oxlint-disable-next-line no-console -- Warn library consumers about invalid configuration only in Angular development mode.
+          console.warn(
+            '[ruby-ui] provideRuby() is called more than once; the last call wins. Merge them into one call.',
+          );
+        }
         return;
       }
       // Writes the style tag, data-theme and data-speed during bootstrap, so server-rendered HTML
       // carries them even before a component reads the theme or the speed.
       inject(RubyConfig);
       inject(RubyPreferences);
-      if (winner.theme) inject(RubyTheme);
-      if (winner.motion) inject(RubyMotion);
+      if (winner.theme) {
+        inject(RubyTheme);
+      }
+      if (winner.motion) {
+        inject(RubyMotion);
+      }
     }),
     ...features.flatMap((feature) => feature.providers),
   ]);
@@ -73,7 +90,7 @@ const STYLE_TOKENS: Readonly<Record<keyof RubyStyleConfig, string>> = {
 };
 
 /** Options that change the outline of shapes, which the shape engine then has to redraw. */
-const GEOMETRY: readonly (keyof RubyStyleConfig)[] = [
+const GEOMETRY: ReadonlyArray<keyof RubyStyleConfig> = [
   'radius',
   'cardRadius',
   'floatRadius',
@@ -89,8 +106,14 @@ const GEOMETRY: readonly (keyof RubyStyleConfig)[] = [
 function balanced(value: string): boolean {
   let depth = 0;
   for (const ch of value) {
-    depth += ch === '(' ? 1 : ch === ')' ? -1 : 0;
-    if (depth < 0) return false;
+    if (ch === '(') {
+      depth++;
+    } else if (ch === ')') {
+      depth--;
+    }
+    if (depth < 0) {
+      return false;
+    }
   }
   const even = (quote: string) => [...value].filter((ch) => ch === quote).length % 2 === 0;
   return depth === 0 && even('"') && even("'");
@@ -113,12 +136,14 @@ const safe = (value: string | number) => {
 function configCss(style: RubyStyleConfig, shift: number | undefined): string {
   const declarations = [
     ...Object.entries(STYLE_TOKENS)
-      .map(([key, token]) => [token, style[key as keyof RubyStyleConfig]] as const)
-      .filter(([, value]) => value != null && safe(value))
-      .map(([token, value]) => `  ${token}: ${value};`),
-    ...(Number.isFinite(shift) ? [`  --ruby-vt-shift: ${shift}px;`] : []),
+      .map(([key, token]) => [token, styleValue(style, key)] as const)
+      .filter(
+        ([, value]) => (typeof value === 'string' || typeof value === 'number') && safe(value),
+      )
+      .map(([token, value]) => `  ${token}: ${String(value)};`),
+    ...(shift !== undefined && Number.isFinite(shift) ? [`  --ruby-vt-shift: ${shift}px;`] : []),
   ];
-  return declarations.length ? `:root {\n${declarations.join('\n')}\n}` : '';
+  return declarations.length > 0 ? `:root {\n${declarations.join('\n')}\n}` : '';
 }
 
 /**
@@ -158,10 +183,21 @@ export class RubyConfig {
     const previous = this.current();
     this.current.set(next);
     this.write();
-    if (this.browser && GEOMETRY.some((key) => previous[key] !== next[key])) this.animator.redrawAll();
+    if (this.browser && GEOMETRY.some((key) => previous[key] !== next[key])) {
+      this.animator.redrawAll();
+    }
   }
 
   private write(): void {
-    upsertManagedStyle(this.doc, STYLE_ID, configCss(this.current(), this.options.transitions?.shift), this.nonce);
+    upsertManagedStyle(
+      this.doc,
+      STYLE_ID,
+      configCss(this.current(), this.options.transitions?.shift),
+      this.nonce,
+    );
   }
+}
+
+function styleValue(style: RubyStyleConfig, key: string): unknown {
+  return Reflect.get(style, key);
 }

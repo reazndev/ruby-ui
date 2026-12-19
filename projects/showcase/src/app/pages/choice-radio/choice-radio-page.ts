@@ -2,29 +2,47 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RubyRadio, RubyRadioGroup, RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
-import { ScReadout } from '../choice-shared/readout';
+import { SC_KIT } from '@showcase/kit/kit';
+import { ScReadout } from '@showcase/pages/choice-shared/readout';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-choice-radio-page',
   imports: [SC_KIT, RubyRadioGroup, RubyRadio, RubySwitch, RubySelect, FormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Radio group" lede="Use the arrow keys to change the selection.">
+    <sc-page
+      title="Radio group"
+      lede="Use the arrow keys to change the selection."
+    >
       <sc-section title="Vertical">
-        <ruby-radio-group value="week" aria-label="Digest">
+        <ruby-radio-group
+          value="week"
+          aria-label="Digest"
+        >
           @for (o of digests; track o.value) {
-            <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
+            <ruby-radio
+              [value]="o.value"
+              [disabled]="!!o.off"
+              >{{ o.label }}</ruby-radio
+            >
           }
         </ruby-radio-group>
       </sc-section>
 
       <sc-section title="Horizontal">
         <ng-container *rubyLazy>
-          <ruby-radio-group value="week" orientation="horizontal" aria-label="Digest">
+          <ruby-radio-group
+            value="week"
+            orientation="horizontal"
+            aria-label="Digest"
+          >
             @for (o of digests; track o.value) {
-              <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
+              <ruby-radio
+                [value]="o.value"
+                [disabled]="!!o.off"
+                >{{ o.label }}</ruby-radio
+              >
             }
           </ruby-radio-group>
         </ng-container>
@@ -32,9 +50,16 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Long labels">
         <ng-container *rubyLazy>
-          <ruby-radio-group value="week" aria-label="Digest">
+          <ruby-radio-group
+            value="week"
+            aria-label="Digest"
+          >
             @for (o of digests; track o.value) {
-              <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}, sent at 9:00 in your time zone</ruby-radio>
+              <ruby-radio
+                [value]="o.value"
+                [disabled]="!!o.off"
+                >{{ o.label }}, sent at 9:00 in your time zone</ruby-radio
+              >
             }
           </ruby-radio-group>
         </ng-container>
@@ -42,7 +67,11 @@ import { ScReadout } from '../choice-shared/readout';
 
       <sc-section title="Disabled group">
         <ng-container *rubyLazy>
-          <ruby-radio-group value="day" disabled aria-label="Digest">
+          <ruby-radio-group
+            value="day"
+            disabled
+            aria-label="Digest"
+          >
             @for (o of digests; track o.value) {
               <ruby-radio [value]="o.value">{{ o.label }}</ruby-radio>
             }
@@ -57,7 +86,8 @@ import { ScReadout } from '../choice-shared/readout';
               orientation="horizontal"
               [(ngModel)]="size"
               name="size"
-              aria-label="Size">
+              aria-label="Size"
+            >
               <ruby-radio value="s">Small</ruby-radio>
               <ruby-radio value="m">Medium</ruby-radio>
               <ruby-radio value="l">Large</ruby-radio>
@@ -67,13 +97,22 @@ import { ScReadout } from '../choice-shared/readout';
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ orientation: orientation(), off: off() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Orientation <ruby-select
-            [options]="orientationOptions"
-            [value]="orientation()"
-            (valueChange)="orientation.set($event ?? 'vertical')"
-            aria-label="Orientation" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ orientation: orientation(), off: off() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Orientation
+            <ruby-select
+              [options]="orientationOptions"
+              [value]="orientation()"
+              (valueChange)="orientation.set($event ?? 'vertical')"
+              aria-label="Orientation"
+          /></label>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -81,7 +120,8 @@ import { ScReadout } from '../choice-shared/readout';
             value="week"
             [orientation]="orientation()"
             [disabled]="off()"
-            aria-label="Digest">
+            aria-label="Digest"
+          >
             <ruby-radio value="day">Daily</ruby-radio>
             <ruby-radio value="week">Weekly</ruby-radio>
             <ruby-radio value="month">Monthly</ruby-radio>
@@ -102,5 +142,8 @@ export class ChoiceRadioPage {
   protected readonly size = signal('m');
   protected readonly orientation = signal<'vertical' | 'horizontal'>('vertical');
   protected readonly off = signal(false);
-  protected readonly orientationOptions = pickOptions<'vertical' | 'horizontal'>(['vertical', 'horizontal']);
+  protected readonly orientationOptions = pickOptions<'vertical' | 'horizontal'>([
+    'vertical',
+    'horizontal',
+  ]);
 }

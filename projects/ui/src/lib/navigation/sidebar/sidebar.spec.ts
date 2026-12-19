@@ -1,10 +1,12 @@
 import { Component, signal, viewChild, viewChildren } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { RubySidebar, RubySidebarImports, RubySidebarItem } from './sidebar';
+import { fixtureHost } from '../../../fixture-host';
 import { RubyMotion } from '../../foundations/motion/motion';
 import { RubyHotkeys } from '../../overlays/hotkeys';
 import { RubyBreakpoints } from '../../services/breakpoints';
-import { RubySidebar, RubySidebarImports, RubySidebarItem } from './sidebar';
 
 @Component({
   imports: [RubySidebarImports],
@@ -13,23 +15,41 @@ import { RubySidebar, RubySidebarImports, RubySidebarItem } from './sidebar';
       [persist]="key()"
       [shortcut]="shortcut()"
       [collapseMode]="mode()"
-      side="right">
+      side="right"
+    >
       <ng-container rubySidebarTop>
         <button id="new"><span>New</span></button>
         <input />
       </ng-container>
       <ruby-sidebar-section label="Work">
         <div>
-          <button rubySidebarItem label="Inbox"></button>
+          <button
+            rubySidebarItem
+            label="Inbox"
+          ></button>
           <button rubySidebarItemAction>Compose</button>
         </div>
-        <ruby-sidebar-section label="Projects" [(open)]="projects">
-          <button rubySidebarItem label="Web"></button>
+        <ruby-sidebar-section
+          label="Projects"
+          [(open)]="projects"
+        >
+          <button
+            rubySidebarItem
+            label="Web"
+          ></button>
         </ruby-sidebar-section>
       </ruby-sidebar-section>
       <div rubySidebarFooter>
-        <button id="popup" aria-haspopup="menu">Options</button>
-        <a id="account" href="#account">Account</a>
+        <button
+          id="popup"
+          aria-haspopup="menu"
+          >Options</button
+        >
+        <a
+          id="account"
+          href="#account"
+          >Account</a
+        >
       </div>
       <div rubySidebarMain>
         <button rubySidebarTrigger>Open</button>
@@ -46,15 +66,32 @@ class Host {
   readonly items = viewChildren(RubySidebarItem);
 }
 
-describe('RubySidebar', () => {
-  const narrow = signal(false);
+function press(target: EventTarget = document): void {
+  const apple = TestBed.inject(RubyHotkeys).apple;
+  target.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'b',
+      ctrlKey: !apple,
+      metaKey: apple,
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
+}
+
+const narrow = signal(false);
+
+function setupSidebar(): void {
   beforeEach(() => {
     narrow.set(false);
-    vi.stubGlobal('ResizeObserver', class {
-      observe = vi.fn();
-      unobserve = vi.fn();
-      disconnect = vi.fn();
-    });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
     TestBed.overrideProvider(RubyBreakpoints, { useValue: { isNarrowShell: narrow } });
     TestBed.inject(RubyMotion).setSpeed(0);
   });
@@ -64,16 +101,14 @@ describe('RubySidebar', () => {
     sessionStorage.clear();
     document.documentElement.removeAttribute('data-speed');
   });
+}
 
-  function press(target: EventTarget = document): void {
-    const apple = TestBed.inject(RubyHotkeys).apple;
-    target.dispatchEvent(new KeyboardEvent('keydown', { key: 'b', ctrlKey: !apple, metaKey: apple, bubbles: true, cancelable: true }));
-  }
-
+describe('RubySidebar', () => {
+  setupSidebar();
   it('removes nested items from roving focus when an ancestor closes', () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
+    const root = fixtureHost(fixture);
     const web = root.querySelector<HTMLElement>('.ruby-side-section[data-nested] .ruby-side-item')!;
     expect(web.textContent.trim()).toBe('Web');
     root.querySelector<HTMLElement>('.ruby-side-heading')!.click();
@@ -87,7 +122,7 @@ describe('RubySidebar', () => {
 
   it('restores an offscreen desktop sidebar using the same trigger as the phone drawer', () => {
     const fixture = TestBed.createComponent(Host);
-    const root = fixture.nativeElement as HTMLElement;
+    const root = fixtureHost(fixture);
     fixture.componentInstance.mode.set('offscreen');
     fixture.detectChanges();
     root.querySelector<HTMLElement>('.ruby-side-toggle')!.click();
@@ -131,7 +166,7 @@ describe('RubySidebar', () => {
     expect(host.sidebar().collapsed()).toBe(false);
     host.shortcut.set('mod+b');
     fixture.detectChanges();
-    press(fixture.nativeElement.querySelector('input'));
+    press(fixtureHost(fixture).querySelector('input')!);
     expect(host.sidebar().collapsed()).toBe(false);
     press();
     expect(host.sidebar().collapsed()).toBe(true);
@@ -144,9 +179,10 @@ describe('RubySidebar', () => {
   });
 
   it('closes on projected actions and leaves popups and search controls usable', () => {
+    expect.assertions(6);
     narrow.set(true);
     const fixture = TestBed.createComponent(Host);
-    const root = fixture.nativeElement as HTMLElement;
+    const root = fixtureHost(fixture);
     fixture.detectChanges();
     const sidebar = fixture.componentInstance.sidebar();
     for (const selector of ['#new span', '#account', '.ruby-side-item']) {

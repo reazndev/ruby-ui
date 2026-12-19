@@ -1,30 +1,32 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  Directive,
-  TemplateRef,
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
   booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
   computed,
+  DestroyRef,
+  Directive,
+  ElementRef,
   inject,
   input,
   output,
   signal,
+  TemplateRef,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyFuse } from '../foundations/fuse';
-import { RubyIndicator } from '../foundations/indicator';
+
+import { type RubyPickOption } from './option';
 import { listen } from '../foundations/dom';
-import { HoverZone, hoverZone } from '../foundations/interactions';
-import { RubyShape } from '../foundations/shape';
+import { RubyFuse } from '../foundations/fuse/fuse';
+import { RubyIndicator } from '../foundations/indicator/indicator';
+import { type HoverZone, hoverZone } from '../foundations/interactions/hover-zone';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
 import { RubyIcon } from '../icons/icon';
 import { RubyScrollArea } from '../layout/scroll-area';
-import { RUBY_SCROLL_FADE } from '../layout/scroll-fade';
-import { RubyPickOption } from './option';
+import { RUBY_SCROLL_FADE } from '../layout/scroll-metrics';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -59,10 +61,17 @@ const PICKED = '.ruby-listbox-row[data-selected], :has(> .ruby-option-content[da
     '(pointerleave)': 'pointer.set(false)',
   },
   template: `
-    <ruby-scroll-area edge="fade" [focusable]="false">
+    <ruby-scroll-area
+      edge="fade"
+      [focusable]="false"
+    >
       <div class="ruby-option-track">
         @if (multiple()) {
-          <ruby-fuse [items]="option" [on]="picked" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
+          <ruby-fuse
+            [items]="option"
+            [on]="picked"
+            [paint]="look() === 'thumb' ? 'well' : 'tint'"
+          />
         }
         <span
           class="ruby-option-highlight"
@@ -97,7 +106,7 @@ export class RubyOptionList {
   protected readonly pointer = signal(false);
   protected readonly highlight = signal<HTMLElement | null>(null);
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private zone: HoverZone | null = null;
   private hot: HTMLElement | null = null;
 
@@ -110,9 +119,16 @@ export class RubyOptionList {
       this.viewport = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
       // The primitive owns the keyboard: a press in a gap between rows must not focus the viewport.
       if (this.viewport) {
-        listen(this.viewport, 'mousedown', (e) => {
-          if (!(e.target as Element).closest(OPTION)) e.preventDefault();
-        }, { destroyRef });
+        listen(
+          this.viewport,
+          'mousedown',
+          (e) => {
+            if (!requireElement(e.target, Element).closest(OPTION)) {
+              e.preventDefault();
+            }
+          },
+          { destroyRef },
+        );
       }
       this.zone = hoverZone(this.host, OPTION, (item) => {
         this.hot = item;
@@ -124,9 +140,14 @@ export class RubyOptionList {
       read: () => {
         const engaged = !this.quiet() || this.pointer();
         const id = engaged ? (this.active() ?? this.rest()) : this.rest();
-        const el = id ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+        const el =
+          id !== null && id !== ''
+            ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`)
+            : null;
         this.highlight.set(el);
-        if (el && engaged) this.clearFade(el);
+        if (el && engaged) {
+          this.clearFade(el);
+        }
       },
     });
   }
@@ -142,7 +163,9 @@ export class RubyOptionList {
    */
   private follow(): void {
     const hot = this.hot;
-    if (hot?.isConnected && hot.id && hot.id !== this.active()) this.activate.emit(hot.id);
+    if (hot?.isConnected === true && Boolean(hot.id) && hot.id !== this.active()) {
+      this.activate.emit(hot.id);
+    }
   }
 
   /**
@@ -152,10 +175,15 @@ export class RubyOptionList {
    */
   private clearFade(option: HTMLElement): void {
     const vp = this.viewport;
-    if (!vp || vp.scrollHeight <= vp.clientHeight || performance.now() - this.movedAt < 200) return;
+    if (!vp || vp.scrollHeight <= vp.clientHeight || performance.now() - this.movedAt < 200) {
+      return;
+    }
     const [o, v] = [option.getBoundingClientRect(), vp.getBoundingClientRect()];
-    if (o.top < v.top + RUBY_SCROLL_FADE) vp.scrollTop -= v.top + RUBY_SCROLL_FADE - o.top;
-    else if (o.bottom > v.bottom - RUBY_SCROLL_FADE) vp.scrollTop += o.bottom - (v.bottom - RUBY_SCROLL_FADE);
+    if (o.top < v.top + RUBY_SCROLL_FADE) {
+      vp.scrollTop -= v.top + RUBY_SCROLL_FADE - o.top;
+    } else if (o.bottom > v.bottom - RUBY_SCROLL_FADE) {
+      vp.scrollTop += o.bottom - (v.bottom - RUBY_SCROLL_FADE);
+    }
   }
 }
 
@@ -194,17 +222,25 @@ export class RubyOptionTemplate {
   },
   template: `
     @if (row(); as custom) {
-      <ng-container [ngTemplateOutlet]="custom.template" [ngTemplateOutletContext]="{ $implicit: option(), selected: selected() }" />
+      <ng-container
+        [ngTemplateOutlet]="custom.template"
+        [ngTemplateOutletContext]="{ $implicit: option(), selected: selected() }"
+      />
     } @else {
-    @if (option().icon; as icon) {
-      <ruby-icon class="ruby-option-icon" [icon]="icon" />
-    }
-    <span class="ruby-option-label"
-      >@for (part of parts(); track $index) {<span [class.ruby-option-hit]="part.hit">{{ part.text }}</span>}</span
-    >
-    @if (option().hint; as hint) {
-      <span class="ruby-option-hint">{{ hint }}</span>
-    }
+      @if (option().icon; as icon) {
+        <ruby-icon
+          class="ruby-option-icon"
+          [icon]="icon"
+        />
+      }
+      <span class="ruby-option-label">
+        @for (part of parts(); track $index) {
+          <span [class.ruby-option-hit]="part.hit">{{ part.text }}</span>
+        }
+      </span>
+      @if (option().hint; as hint) {
+        <span class="ruby-option-hint">{{ hint }}</span>
+      }
     }
   `,
   styleUrl: './option-list.scss',
@@ -220,24 +256,33 @@ export class RubyOptionContent {
 }
 
 /** Splits a label into runs that match the query's letters in order (greedy) and runs that don't. */
-function matchParts(label: string, query: string): { text: string; hit: boolean }[] {
+function matchParts(label: string, query: string): Array<{ text: string; hit: boolean }> {
   const q = query.trim().toLowerCase();
-  if (!q) return [{ text: label, hit: false }];
+  if (q === '') {
+    return [{ text: label, hit: false }];
+  }
   const lower = label.toLowerCase();
   const hits = new Set<number>();
   let from = 0;
   for (const ch of q) {
-    if (ch === ' ') continue;
+    if (ch === ' ') {
+      continue;
+    }
     const at = lower.indexOf(ch, from);
-    if (at < 0) break;
+    if (at < 0) {
+      break;
+    }
     hits.add(at);
     from = at + 1;
   }
-  return [...label].reduce<{ text: string; hit: boolean }[]>((runs, ch, i) => {
+  return [...label].reduce<Array<{ text: string; hit: boolean }>>((runs, ch, i) => {
     const hit = hits.has(i);
     const last = runs[runs.length - 1];
-    if (last && last.hit === hit) last.text += ch;
-    else runs.push({ text: ch, hit });
+    if (Boolean(last) && last.hit === hit) {
+      last.text += ch;
+    } else {
+      runs.push({ text: ch, hit });
+    }
     return runs;
   }, []);
 }

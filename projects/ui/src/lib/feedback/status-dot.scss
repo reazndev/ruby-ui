@@ -27,7 +27,12 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, rgb(255 255 255 / calc(0.45 * var(--hl))), transparent 60%) var(--st);
+  background: radial-gradient(
+      circle at 50% 30%,
+      rgb(255 255 255 / calc(0.45 * var(--hl))),
+      transparent 60%
+    )
+    var(--st);
   box-shadow: inset 0 -1px 0 rgb(0 0 0 / calc(0.15 * var(--depth)));
   transition: background-color var(--t-morph) var(--ease-out);
 }
@@ -50,5 +55,7 @@
   animation-play-state: running;
 }
 @keyframes ring-run {
-  to { rotate: 1turn; }
+  to {
+    rotate: 1turn;
+  }
 }

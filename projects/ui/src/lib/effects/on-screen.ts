@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { DestroyRef, Signal, afterNextRender, computed, inject, signal } from '@angular/core';
+import { afterNextRender, computed, DestroyRef, inject, type Signal, signal } from '@angular/core';
 
 /**
  * Whether `host` is in view and its tab is showing, so effects that loop can pause while nobody

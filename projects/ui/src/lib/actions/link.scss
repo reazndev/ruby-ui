@@ -20,7 +20,9 @@
     text-underline-offset: 0.1em;
     transition: text-decoration-color var(--t-hover) var(--ease-out);
   }
-  .ruby-link-text:has(.ruby-link-line path[d]) { text-decoration: none; }
+  .ruby-link-text:has(.ruby-link-line path[d]) {
+    text-decoration: none;
+  }
   .ruby-link-line {
     position: absolute;
     inset: 0 auto auto 0;
@@ -40,8 +42,14 @@
     transition: color var(--t-hover) var(--ease-out);
   }
   @include interactions.hover {
-    &:hover .ruby-link-text { text-decoration-color: currentColor; }
-    &:hover .ruby-link-line { stroke: currentColor; }
-    &:hover .ruby-link-arrow { color: currentColor; }
+    &:hover .ruby-link-text {
+      text-decoration-color: currentColor;
+    }
+    &:hover .ruby-link-line {
+      stroke: currentColor;
+    }
+    &:hover .ruby-link-arrow {
+      color: currentColor;
+    }
   }
 }

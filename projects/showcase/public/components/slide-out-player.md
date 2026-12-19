@@ -102,7 +102,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
 
 const LENGTH = 214;
@@ -126,8 +126,9 @@ export class Example {
   });
   constructor() {
     const timer = setInterval(() => {
-      if (this.playing() || this.a() || this.b() || this.c() || this.d())
+      if (this.playing() || this.a() || this.b() || this.c() || this.d()) {
         this.seconds.update((s) => (s + 1) % LENGTH);
+      }
     }, 1000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
@@ -135,5 +136,9 @@ export class Example {
 ```
 
 ```html
-<ruby-slide-out-player [(playing)]="a" [progress]="progress()" [time]="time()" />
+<ruby-slide-out-player
+  [(playing)]="a"
+  [progress]="progress()"
+  [time]="time()"
+/>
 ```

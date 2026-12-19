@@ -8,7 +8,9 @@
   line-height: 1.4;
   @include status.vars;
 }
-:host([hidden]) { display: none; }
+:host([hidden]) {
+  display: none;
+}
 
 .close {
   position: relative;

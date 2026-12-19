@@ -134,13 +134,27 @@ export class Example {
 ```
 
 ```html
-<ruby-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ruby-split-button>
-<ruby-split-button variant="secondary" [menu]="menu" (action)="last.set('Export')">Export</ruby-split-button>
+<ruby-split-button
+  [menu]="menu"
+  menuLabel="More deploy options"
+  (action)="last.set('Deploy')"
+  >Deploy</ruby-split-button
+>
+<ruby-split-button
+  variant="secondary"
+  [menu]="menu"
+  (action)="last.set('Export')"
+  >Export</ruby-split-button
+>
 
 <ng-template #menu>
   <ruby-menu>
     @for (item of items; track item.label) {
-      <button rubyMenuItem (click)="last.set(item.label)"><ruby-icon [icon]="item.icon" />{{ item.label }}</button>
+      <button
+        rubyMenuItem
+        (click)="last.set(item.label)"
+        ><ruby-icon [icon]="item.icon" />{{ item.label }}</button
+      >
     }
   </ruby-menu>
 </ng-template>

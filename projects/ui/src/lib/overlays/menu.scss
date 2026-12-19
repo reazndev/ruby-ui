@@ -62,7 +62,9 @@
   }
 }
 @keyframes ruby-menu-fused-out {
-  to { opacity: 0; }
+  to {
+    opacity: 0;
+  }
 }
 
 // Phones: the submenu sits in a gap under its row, as wide as the row, inside the parent's surface.
@@ -158,7 +160,9 @@
   }
   &[danger] {
     color: var(--danger-fg);
-    > ruby-icon { color: inherit; }
+    > ruby-icon {
+      color: inherit;
+    }
   }
 }
 
@@ -216,5 +220,7 @@
   --s-bot: var(--selected-fill-hot);
 }
 @keyframes ruby-menu-highlight-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }

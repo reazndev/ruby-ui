@@ -1,0 +1,20 @@
+{
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "no-restricted-syntax": [
+      "warn",
+      "CallExpression > Literal.arguments[raw=/^(true|false)$/] ~ Literal.arguments[raw=/^(true|false)$/]"
+    ]
+  },
+  "ignorePatterns": [
+    "tools/bun-angular/vendor/**",
+    "projects/ui/src/components/**",
+    "projects/ui/src/lib/icons/set/**",
+    "projects/ui/src/lib/icons/all.ts",
+    "projects/ui/src/lib/icons/icons.ts",
+    "projects/ui/src/lib/foundations/theme/palette-base.ts",
+    "projects/showcase/src/app/pages/changelog/latest.ts"
+  ]
+}

@@ -58,7 +58,9 @@
   .ruby-cmd[data-in-place] {
     transition-duration: var(--t-hover);
 
-    &:not([data-enter], [data-exit]) { transform: scale(0.98); }
+    &:not([data-enter], [data-exit]) {
+      transform: scale(0.98);
+    }
   }
 }
 
@@ -71,10 +73,16 @@
   padding: 0 14px 0 16px;
   border-bottom: 1px solid var(--row-line);
 
-  > ruby-icon { flex: none; font-size: 18px; color: var(--fg-3); }
+  > ruby-icon {
+    flex: none;
+    font-size: 18px;
+    color: var(--fg-3);
+  }
 }
 
-.ruby-cmd-close.ruby-btn { display: none; }
+.ruby-cmd-close.ruby-btn {
+  display: none;
+}
 
 .ruby-cmd-input {
   box-sizing: border-box;
@@ -89,7 +97,10 @@
   font: 400 var(--ruby-command-menu-font-size, 15px) var(--font);
   outline: none;
 
-  &::placeholder { color: var(--fg-3); opacity: 1; }
+  &::placeholder {
+    color: var(--fg-3);
+    opacity: 1;
+  }
 }
 
 // The page crumb: the page's name; a click goes back. It arrives from where the row was, its name
@@ -124,10 +135,16 @@
   animation: ruby-cmd-crumb-out var(--t-hover) var(--ease-out) forwards;
 }
 @keyframes ruby-cmd-crumb-in {
-  from { opacity: 0; transform: translateX(8px) scale(0.92); }
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.92);
+  }
 }
 @keyframes ruby-cmd-crumb-out {
-  to { opacity: 0; transform: translateX(8px) scale(0.92); }
+  to {
+    opacity: 0;
+    transform: translateX(8px) scale(0.92);
+  }
 }
 
 .ruby-cmd-list {
@@ -152,7 +169,9 @@
   }
 }
 
-.ruby-cmd-section + .ruby-cmd-section { margin-top: 4px; }
+.ruby-cmd-section + .ruby-cmd-section {
+  margin-top: 4px;
+}
 
 .ruby-cmd-heading {
   padding: 8px 10px 4px;
@@ -169,7 +188,9 @@
 .ruby-option.ruby-cmd-item {
   padding: 0 10px;
 
-  > .ruby-kbd { flex: none; }
+  > .ruby-kbd {
+    flex: none;
+  }
 }
 
 // Pages above a command found by a search: "Theme › Dark".
@@ -181,11 +202,19 @@
   margin-right: -6px;
   color: var(--fg-3);
 
-  > ruby-icon { font-size: 12px; }
+  > ruby-icon {
+    font-size: 12px;
+  }
 }
-.ruby-cmd-chevron { flex: none; font-size: 15px; color: var(--fg-3); }
+.ruby-cmd-chevron {
+  flex: none;
+  font-size: 15px;
+  color: var(--fg-3);
+}
 
-.ruby-cmd-options .ruby-option-empty { padding: 28px 0 30px; }
+.ruby-cmd-options .ruby-option-empty {
+  padding: 28px 0 30px;
+}
 
 // Footer: key hints and the action panel button.
 .ruby-cmd-foot {
@@ -204,8 +233,14 @@
   display: flex;
   gap: 14px;
 
-  > span { display: inline-flex; align-items: center; gap: 6px; }
-  .ruby-kbd + .ruby-kbd { margin-left: -3px; }
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ruby-kbd + .ruby-kbd {
+    margin-left: -3px;
+  }
 }
 .ruby-cmd-actions {
   margin-left: auto;
@@ -227,27 +262,49 @@
     --cmd-list-h: none;
     width: 100%;
     height: calc(100dvh - 12px);
-    border-radius: var(--ruby-command-menu-radius, var(--r-card)) var(--ruby-command-menu-radius, var(--r-card)) 0 0;
+    border-radius: var(--ruby-command-menu-radius, var(--r-card))
+      var(--ruby-command-menu-radius, var(--r-card)) 0 0;
     opacity: 1;
     transform: translateY(100%);
     transition: transform var(--t-enter) var(--ease-out);
 
-    &[data-enter] { transform: none; }
+    &[data-enter] {
+      transform: none;
+    }
     &[data-exit] {
       transform: translateY(100%);
       transition-duration: var(--t-move);
     }
   }
-  .ruby-cmd-list { flex: 1; }
+  .ruby-cmd-list {
+    flex: 1;
+  }
   // The head drags the sheet down (rubySheetDrag), so the browser must not take the gesture.
-  .ruby-cmd-head { touch-action: none; }
+  .ruby-cmd-head {
+    touch-action: none;
+  }
   // Touch has no Escape: the hint becomes a close button.
-  .ruby-cmd-esc { display: none; }
-  .ruby-cmd-close.ruby-btn { display: inline-flex; margin-right: -8px; }
+  .ruby-cmd-esc {
+    display: none;
+  }
+  .ruby-cmd-close.ruby-btn {
+    display: inline-flex;
+    margin-right: -8px;
+  }
   // A thumb-sized Actions button, without the shortcut hint.
-  .ruby-cmd-foot { height: 56px; }
-  .ruby-cmd-actions.ruby-btn { --h: var(--h-lg); }
-  .ruby-cmd-actions .ruby-kbd { display: none; }
-  .ruby-cmd-foot { padding-bottom: env(safe-area-inset-bottom); }
-  .ruby-cmd-keys { display: none; }
+  .ruby-cmd-foot {
+    height: 56px;
+  }
+  .ruby-cmd-actions.ruby-btn {
+    --h: var(--h-lg);
+  }
+  .ruby-cmd-actions .ruby-kbd {
+    display: none;
+  }
+  .ruby-cmd-foot {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ruby-cmd-keys {
+    display: none;
+  }
 }

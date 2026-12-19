@@ -1,6 +1,7 @@
-import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import test from 'node:test';
+
 import { identify } from './content-pixels.mjs';
 
 const { PNG } = createRequire(import.meta.url)('playwright-core/lib/utilsBundle');
@@ -8,7 +9,9 @@ const fixture = (row, heading) => {
   const image = new PNG({ width: 80, height: 80 });
   image.data.fill(255);
   for (let y = 0; y < image.height; y++) {
-    if (y < 20 ? !heading : !row) continue;
+    if (y < 20 ? !heading : !row) {
+      continue;
+    }
     for (let x = 10; x < 70; x += 4) {
       const i = 4 * (y * 80 + x);
       image.data.fill(0, i, i + 3);

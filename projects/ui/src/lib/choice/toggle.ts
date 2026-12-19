@@ -1,7 +1,22 @@
-import { ChangeDetectionStrategy, Component, ElementRef, InjectionToken, ViewEncapsulation, Signal, computed, effect, inject, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  inject,
+  InjectionToken,
+  type Signal,
+  untracked,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ngpInteractions } from 'ng-primitives/interactions';
-import { injectRovingFocusGroupState, injectRovingFocusItemState } from 'ng-primitives/roving-focus';
-import { NgpToggleGroupItem, injectToggleGroupItemState } from 'ng-primitives/toggle-group';
+import {
+  injectRovingFocusGroupState,
+  injectRovingFocusItemState,
+} from 'ng-primitives/roving-focus';
+import { injectToggleGroupItemState, NgpToggleGroupItem } from 'ng-primitives/toggle-group';
+
 import { RubyControlShape } from '../foundations/shape/control-shape';
 
 /** What a toggle reads from the group it sits in (segmented control or toggle group). */
@@ -27,12 +42,16 @@ export const RUBY_TOGGLE_HOST = new InjectionToken<RubyToggleHost>('RUBY_TOGGLE_
   exportAs: 'rubyToggle',
   // The label gets its own box, so a cut label fades on its own and never masks the button's
   // focus ring or touch target. Icons sit before it.
-  template: '<ng-content select="ruby-icon" /><span class="ruby-toggle-label"><ng-content /></span>',
+  template:
+    '<ng-content select="ruby-icon" /><span class="ruby-toggle-label"><ng-content /></span>',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
     RubyControlShape,
-    { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: rubyToggle', 'ngpToggleGroupItemDisabled: disabled'] },
+    {
+      directive: NgpToggleGroupItem,
+      inputs: ['ngpToggleGroupItemValue: rubyToggle', 'ngpToggleGroupItemDisabled: disabled'],
+    },
   ],
   host: {
     class: 'ruby-toggle-item ruby-interactive',
@@ -45,7 +64,7 @@ export const RUBY_TOGGLE_HOST = new InjectionToken<RubyToggleHost>('RUBY_TOGGLE_
   },
 })
 export class RubyToggle {
-  readonly element: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  readonly element: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly state = injectToggleGroupItemState();
   private readonly group = inject(RUBY_TOGGLE_HOST);
 
@@ -55,12 +74,16 @@ export class RubyToggle {
 
   constructor() {
     ngpInteractions({ hover: true, press: true, focusVisible: true });
-    if (!this.group.selectOnFocus) return;
+    if (!this.group.selectOnFocus) {
+      return;
+    }
     // As in ng-primitives' radio item: Tab enters the group on the picked option.
     const roving = injectRovingFocusGroupState();
     const item = injectRovingFocusItemState();
     effect(() => {
-      if (this.selected()) untracked(() => roving().setTabStop(item().id()));
+      if (this.selected()) {
+        untracked(() => roving().setTabStop(item().id()));
+      }
     });
   }
 
@@ -73,9 +96,14 @@ export class RubyToggle {
   protected onFocus(event: FocusEvent): void {
     const pressed = this.pressing;
     this.pressing = false;
-    if (!this.group.selectOnFocus || this.selected() || pressed) return;
+    if (!this.group.selectOnFocus || this.selected() || pressed) {
+      return;
+    }
     const parent = this.element.parentElement;
-    const from = (event.relatedTarget as Element | null)?.closest('.ruby-toggle-item');
+    const from =
+      event.relatedTarget instanceof Element
+        ? event.relatedTarget.closest('.ruby-toggle-item')
+        : null;
     if (from?.parentElement === parent) {
       this.state().toggle();
       return;

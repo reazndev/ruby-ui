@@ -1,16 +1,16 @@
 # Explore the showcase with Bombadil
 
-Run `npm ci` and `npx ng build showcase` first. Use Node 26 and put Chrome or Chromium on
+Run `bun install --frozen-lockfile` and `bun run ng build showcase` first. Use Node 26 and put Chrome or Chromium on
 your PATH. The pinned Bombadil package includes the CLI for Linux x64 and arm64 and macOS arm64.
 
 ```sh
-npm run bombadil
-npm run bombadil -- dialog
-npm run bombadil:overnight
-npm run bombadil:replay -- /absolute/path/to/trace-0.bin
+bun run bombadil
+bun run bombadil dialog
+bun run bombadil:overnight
+bun run bombadil:replay /absolute/path/to/trace-0.bin
 ```
 
-The runner serves a copy of the build on 127.0.0.1 port 43792. Run one command at a time.
+Each run serves its own copy on an available loopback port. Use a separate output directory for each run.
 Rebuild after changing a component. The copy sets the theme and speed before Angular starts.
 The source and the production build stay unchanged.
 
@@ -46,8 +46,7 @@ Chromium viewport covers layout, not physical touch gestures.
 
 ## Check interrupted height animations
 
-Build the showcase and run `node tools/perf/serve.mjs dist/showcase/browser 43792`.
-In another terminal, run `node --test tools/bombadil/animate-height.test.mjs`.
+Build the showcase with `bun run ng build showcase` and run `node --test tools/bombadil/animate-height.test.mjs`.
 Set `CHROMIUM_PATH` if you use a separate Chromium binary. The tests switch account modes
 and remove several files while rows are moving. They fail if Chromium reports a resize loop.
 
@@ -56,14 +55,14 @@ and remove several files while rows are moving. They fail if Chromium reports a 
 Add the `major-release` label to run the longer check before merging a release PR.
 Adding or removing that label restarts Bombadil with the new budget. Other labels leave
 the current run alone. For a local release check, run
-`BOMBADIL_MAJOR_RELEASE=true npm run bombadil:changed`.
+`BOMBADIL_MAJOR_RELEASE=true bun run bombadil:changed`.
 
-| Run | Browser time | What it exercises |
-| --- | --- | --- |
-| Pull request | 3 minutes | Changed examples and pages first, then their consumers |
-| Pull request labeled `major-release` | 30 minutes | Changed targets first, then the rest of the registry |
-| Nightly at 01:17 UTC | 2 hours | Edits from the past 24 hours, then common interaction flows |
-| Sunday at 04:17 UTC | 8 hours | Every registered page across two parallel four-hour jobs |
+| Run                                  | Browser time | What it exercises                                           |
+| ------------------------------------ | ------------ | ----------------------------------------------------------- |
+| Pull request                         | 3 minutes    | Changed examples and pages first, then their consumers      |
+| Pull request labeled `major-release` | 30 minutes   | Changed targets first, then the rest of the registry        |
+| Nightly at 01:17 UTC                 | 2 hours      | Edits from the past 24 hours, then common interaction flows |
+| Sunday at 04:17 UTC                  | 8 hours      | Every registered page across two parallel four-hour jobs    |
 
 Both scheduled checks can also run manually from the Actions tab.
 
@@ -79,10 +78,10 @@ Run these commands from the repository root. The plan needs Git history and depe
 The browser commands also need a current production build.
 
 ```sh
-npm run bombadil:plan
-npm run bombadil:changed
-npm run bombadil:nightly
-npm run bombadil:weekly
+bun run bombadil:plan
+bun run bombadil:changed
+bun run bombadil:nightly
+bun run bombadil:weekly
 ```
 
 Local changes include staged, unstaged and untracked source files. The planner compares

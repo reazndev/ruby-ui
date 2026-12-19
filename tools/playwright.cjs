@@ -2,19 +2,30 @@
 const path = require('path');
 const { chromium } = require(path.join(__dirname, '../node_modules/playwright-core'));
 
-/** Playwright finds the browser build that matches its version (`npx playwright-core install chromium`). CHROME overrides it with a path to any Chrome or Chromium binary. */
+/** Playwright finds the browser build that matches its version (`bun run playwright-core install chromium`). CHROME overrides it with a path to any Chrome or Chromium binary. */
 function launch() {
   return chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 }
 
 /** A page in the given color scheme. `speed` (0..3) is the motion speed the showcase reads from localStorage `ru-speed`; empty keeps the default. */
-async function newPage(browser, { mode = 'light', width = 1280, height = 900, speed = '', dpr = 1 } = {}) {
-  const page = await browser.newPage({ viewport: { width: +width, height: +height }, colorScheme: mode, deviceScaleFactor: +dpr });
+async function newPage(
+  browser,
+  { mode = 'light', width = 1280, height = 900, speed = '', dpr = 1 } = {},
+) {
+  const page = await browser.newPage({
+    viewport: { width: +width, height: +height },
+    colorScheme: mode,
+    deviceScaleFactor: +dpr,
+  });
   await page.addInitScript((value) => {
     try {
       localStorage.clear();
-      if (value !== '') localStorage.setItem('ru-speed', value);
-    } catch {}
+      if (value !== '') {
+        localStorage.setItem('ru-speed', value);
+      }
+    } catch (error) {
+      console.debug('Storage unavailable for screenshot preferences', error);
+    }
   }, String(speed));
   return page;
 }

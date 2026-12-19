@@ -6,17 +6,33 @@
   --field-gap: var(--ruby-form-field-gap, 6px);
   column-gap: var(--field-gap);
 
-  > .ruby-label { margin-block-end: var(--field-gap); }
-  > :is(.ruby-tag-input, .ruby-combobox, .ruby-multi-select, .ruby-date-picker, .ruby-autocomplete) { width: 100%; }
+  > .ruby-label {
+    margin-block-end: var(--field-gap);
+  }
+  > :is(
+    .ruby-tag-input,
+    .ruby-combobox,
+    .ruby-multi-select,
+    .ruby-date-picker,
+    .ruby-autocomplete
+  ) {
+    width: 100%;
+  }
   > .ruby-date-picker {
     display: grid;
-    > button { width: 100%; }
+    > button {
+      width: 100%;
+    }
   }
   &[data-orientation='horizontal']:has(> .ruby-label) {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    > .ruby-label { margin-block-end: 0; }
-    > .ruby-form-field-messages { grid-column: 2; }
+    > .ruby-label {
+      margin-block-end: 0;
+    }
+    > .ruby-form-field-messages {
+      grid-column: 2;
+    }
   }
   min-width: 0;
 }
@@ -27,30 +43,40 @@
   font: 500 var(--ruby-form-field-label-font-size, 0.8125rem)/1.3 var(--font);
   cursor: default;
 
-  &[data-disabled] { opacity: var(--disabled-opacity); }
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
 }
 
 .ruby-form-field-messages {
   position: relative;
   display: grid;
-  &:empty { display: none; }
+  &:empty {
+    display: none;
+  }
 }
 
 .ruby-description,
 .ruby-error {
   margin: var(--field-gap) 0 0;
   font: 400 var(--ruby-form-field-message-font-size, 0.75rem)/1.4 var(--font);
-  transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
+  transition:
+    opacity var(--t-enter) var(--ease-out),
+    visibility 0s;
 }
 
-.ruby-description { color: var(--fg-3); }
+.ruby-description {
+  color: var(--fg-3);
+}
 
 // An error replaces the help text. A hidden message leaves the flow at once, so the message area
 // eases to its new height (rubyAnimateHeight) while the old text fades out in place, a little faster
 // than the new one comes in. A shown error drops in from the field above it with a short blur.
 .ruby-error {
   color: var(--danger-fg);
-  &[data-shown] { animation: ruby-error-in var(--t-enter) var(--ease-out); }
+  &[data-shown] {
+    animation: ruby-error-in var(--t-enter) var(--ease-out);
+  }
 }
 .ruby-error:not([data-shown]),
 .ruby-form-field:has(.ruby-error[data-shown]) .ruby-description {
@@ -59,7 +85,9 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--t-hover) var(--ease-out), visibility 0s var(--t-hover);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    visibility 0s var(--t-hover);
 }
 
 @keyframes ruby-error-in {

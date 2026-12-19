@@ -161,12 +161,15 @@ export class Example {
     class="demo"
     [src]="shown()"
     [alt]="photo.alt"
-    ratio="3/2" />
+    ratio="3/2"
+  />
   <button
     rubyButton
     variant="ghost"
     size="sm"
     [icon]="replay"
-    (click)="reload()">Reload</button>
+    (click)="reload()"
+    >Reload</button
+  >
 </div>
 ```

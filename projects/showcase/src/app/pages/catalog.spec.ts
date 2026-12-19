@@ -1,5 +1,6 @@
+import { PREVIEWS } from '@showcase/browse/previews';
 import { describe, expect, it } from 'vitest';
-import { PREVIEWS } from '../browse/previews';
+
 import { catalogPages, FAMILIES, FAMILY_BY_PATH } from './catalog';
 import { PAGES } from './registry';
 
@@ -20,16 +21,21 @@ describe('Showcase catalog', () => {
   it('places each route in exactly one family', () => {
     const paths = PAGES.map((page) => page.path);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(FAMILIES.flatMap((family) => family.demos.map((demo) => demo.path)).sort()).toEqual(paths.sort());
+    expect(FAMILIES.flatMap((family) => family.demos.map((demo) => demo.path)).sort()).toEqual(
+      paths.sort(),
+    );
   });
 
   it.each(['cursor', 'preloaders'])('keeps the %s URL without listing it', (path) => {
+    expect.assertions(3);
     expect(FAMILY_BY_PATH.has(path)).toBe(true);
-    for (const query of ['', path]) expect(catalogPages(query).some(({ page }) => page.path === path)).toBe(false);
+    for (const query of ['', path]) {
+      expect(catalogPages(query).some(({ page }) => page.path === path)).toBe(false);
+    }
   });
 
   it('keys gallery previews by their public routes', () => {
-    for (const path of Object.keys(PREVIEWS)) expect(FAMILY_BY_PATH.has(path), path).toBe(true);
+    expect(Object.keys(PREVIEWS).filter((path) => !FAMILY_BY_PATH.has(path))).toEqual([]);
   });
 
   it('keeps related demos out of the main list and opens them directly from search', () => {

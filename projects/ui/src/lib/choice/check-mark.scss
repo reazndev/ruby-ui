@@ -20,7 +20,9 @@
 :host([data-bare]) {
   --s-ring: transparent;
   color: var(--fg);
-  .mark { stroke-width: 2.4; }
+  .mark {
+    stroke-width: 2.4;
+  }
 }
 
 // The check and the dash draw on (dash offset over a unit path length), after the fill starts.

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/signature';
-import { SC_KIT } from '../../kit/kit';
+import { SC_KIT } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-sig-hover-expand-gallery-page',
@@ -12,11 +12,17 @@ import { SC_KIT } from '../../kit/kit';
       lede="Hover a narrow strip to give that photograph the frame. The last image stays open, even after you move away."
     >
       <sc-section title="Gallery">
-        <ruby-hover-expand-gallery [items]="covers" aria-label="Alpine light" />
+        <ruby-hover-expand-gallery
+          [items]="covers"
+          aria-label="Alpine light"
+        />
       </sc-section>
 
       <sc-section title="Inspiration">
-        <p>Interaction inspired by <a href="https://skiper-ui.com/v1/skiper52">Skiper UI’s ExpandOnHover</a>.</p>
+        <p
+          >Interaction inspired by
+          <a href="https://skiper-ui.com/v1/skiper52">Skiper UI’s ExpandOnHover</a>.</p
+        >
       </sc-section>
     </sc-page>
   `,

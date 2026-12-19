@@ -125,7 +125,10 @@ export class Example {
 
 ```html
 <div class="col">
-  <ruby-time-field [(value)]="a" aria-label="Start" />
+  <ruby-time-field
+    [(value)]="a"
+    aria-label="Start"
+  />
   <p class="note">{{ a() ?? '—' }}</p>
 </div>
 ```

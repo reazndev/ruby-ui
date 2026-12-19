@@ -177,23 +177,37 @@ export class Example {
 <div class="scroller">
   <ruby-settings-section heading="Workspace">
     <ruby-settings-row label="Name">
-      <ruby-field class="text"><input
-        rubyInput
-        aria-label="Name"
-        [value]="draft().name"
-        (input)="set('name', $any($event.target).value)" /></ruby-field>
+      <ruby-field class="text"
+        ><input
+          rubyInput
+          aria-label="Name"
+          [value]="draft().name"
+          (input)="set('name', $any($event.target).value)"
+      /></ruby-field>
     </ruby-settings-row>
-    <ruby-settings-row label="Daily digest" description="Usage and spend, every morning.">
-      <ruby-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
+    <ruby-settings-row
+      label="Daily digest"
+      description="Usage and spend, every morning."
+    >
+      <ruby-switch
+        aria-label="Daily digest"
+        [checked]="draft().digest"
+        (checkedChange)="set('digest', $event)"
+      />
     </ruby-settings-row>
     <ruby-settings-row label="Mentions">
-      <ruby-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
+      <ruby-switch
+        aria-label="Mentions"
+        [checked]="draft().mentions"
+        (checkedChange)="set('mentions', $event)"
+      />
     </ruby-settings-row>
   </ruby-settings-section>
   <ruby-save-bar
     [dirty]="dirty()"
     [saving]="saving()"
     (save)="save()"
-    (discard)="draft.set(saved())" />
+    (discard)="draft.set(saved())"
+  />
 </div>
 ```

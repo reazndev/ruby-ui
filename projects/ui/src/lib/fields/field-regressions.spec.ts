@@ -2,27 +2,33 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { RubyTagInput } from '../extras/tag-input';
-import { RubyColorPicker } from '../pickers/color-picker';
-import { comboValue, optionValue } from '../pickers/combo-parts';
-import { commandScore } from '../pickers/command-score';
-import { RubyDatePicker, RubyDateRangePicker } from '../pickers/date-picker';
-import { RubyMultiSelect } from '../pickers/multi-select';
-import { isTypingKey } from '../pickers/option';
-import { RubyTimeField } from '../pickers/time-field';
-import { RubyAnnouncer } from '../services/announcer';
+
 import { formatFileSize } from './file-upload';
 import { RubyFormFieldImports } from './form-field';
 import { RubyOtp } from './otp';
 import { passwordBars } from './password';
-import { matchesShortcut } from './shortcut';
+import { fixtureHost } from '../../fixture-host';
+import { RubyTagInput } from '../extras/tag-input';
+import { commandScore } from '../foundations/command-score';
+import { matchesShortcut } from '../overlays/shortcut';
+import { RubyColorPicker } from '../pickers/color-picker';
+import { comboValue, optionValue } from '../pickers/combo-parts';
+import { RubyDatePicker } from '../pickers/date-picker';
+import { RubyDateRangePicker } from '../pickers/date-range-picker';
+import { RubyMultiSelect } from '../pickers/multi-select';
+import { isTypingKey } from '../pickers/option';
+import { RubyTimeField } from '../pickers/time-field';
+import { RubyAnnouncer } from '../services/announcer';
 
 beforeEach(() => {
-  vi.stubGlobal('ResizeObserver', class {
-    observe = vi.fn();
-    unobserve = vi.fn();
-    disconnect = vi.fn();
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+    },
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -34,7 +40,7 @@ it('keeps numeric and file size hints finite at the boundaries', () => {
 });
 
 it('ignores autofill key events with no key', () => {
-  const event = new Event('keydown') as KeyboardEvent;
+  const event = new KeyboardEvent('keydown');
   expect(matchesShortcut(event, 'mod+k')).toBe(false);
   expect(isTypingKey(event)).toBe(false);
 });
@@ -68,7 +74,7 @@ it('keeps a completed OTP valid and ignores paste during verification', () => {
   const fixture = TestBed.createComponent(RubyOtp);
   fixture.componentRef.setInput('pattern', '\\d');
   fixture.detectChanges();
-  const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+  const input = fixtureHost(fixture).querySelector('input')!;
   expect(input.inputMode).toBe('numeric');
   input.value = '123456';
   input.dispatchEvent(new Event('input'));
@@ -87,22 +93,37 @@ it('paints only parsed colors on the picker and its swatches', () => {
   fixture.componentRef.setInput('value', 'url(/invalid)');
   fixture.componentRef.setInput('swatches', ['url(/invalid)', '#ff0000']);
   fixture.detectChanges();
-  const host: HTMLElement = fixture.nativeElement;
+  const host: HTMLElement = fixtureHost(fixture);
   expect(host.style.getPropertyValue('--ruby-color')).toBe('#000000');
-  expect(host.querySelector<HTMLElement>('.ruby-color-swatch')!.style.getPropertyValue('--swatch')).toBe('#000000');
+  expect(
+    host.querySelector<HTMLElement>('.ruby-color-swatch')!.style.getPropertyValue('--swatch'),
+  ).toBe('#000000');
 });
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RubyFormFieldImports, RubyDatePicker, RubyDateRangePicker, RubyMultiSelect],
+  imports: [
+    ReactiveFormsModule,
+    RubyFormFieldImports,
+    RubyDatePicker,
+    RubyDateRangePicker,
+    RubyMultiSelect,
+  ],
   template: `
     <ruby-form-field>
-      <label rubyLabel id="due-label">Due</label>
+      <label
+        rubyLabel
+        id="due-label"
+        >Due</label
+      >
       <ruby-date-picker [formControl]="date" />
       <p rubyError="server"></p>
     </ruby-form-field>
     <ruby-form-field>
-      <ruby-multi-select [options]="[]" [formControl]="tags" />
+      <ruby-multi-select
+        [options]="[]"
+        [formControl]="tags"
+      />
     </ruby-form-field>
     <ruby-date-range-picker [formControl]="range" />
   `,
@@ -116,7 +137,7 @@ class PickerForm {
 it('connects form labels, plain server messages and required picker states', () => {
   const fixture = TestBed.createComponent(PickerForm);
   fixture.detectChanges();
-  const host: HTMLElement = fixture.nativeElement;
+  const host: HTMLElement = fixtureHost(fixture);
   const date = host.querySelector('ruby-date-picker button')!;
   const tags = host.querySelector('ruby-multi-select input')!;
   expect(date.getAttribute('aria-labelledby')).toBe('due-label');
@@ -145,8 +166,9 @@ it('leaves invalid times empty and accepts single digits', () => {
   const parts = (value: string) => {
     fixture.componentRef.setInput('value', value);
     fixture.detectChanges();
-    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('[role="spinbutton"]'),
-      (segment) => segment.getAttribute('aria-valuenow'));
+    return Array.from(fixtureHost(fixture).querySelectorAll('[role="spinbutton"]'), (segment) =>
+      segment.getAttribute('aria-valuenow'),
+    );
   };
   expect(parts('99:99')).toEqual([null, null]);
   expect(parts('9:5')).toEqual(['9', '5']);

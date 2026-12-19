@@ -133,5 +133,8 @@ export class Example {}
 ```
 
 ```html
-<ruby-pagination [pageCount]="12" [page]="1" />
+<ruby-pagination
+  [pageCount]="12"
+  [page]="1"
+/>
 ```

@@ -130,6 +130,9 @@ export class Example {}
 <div class="sizes">
   <ruby-spinner [size]="16" />
   <ruby-spinner [size]="24" />
-  <ruby-spinner [size]="36" class="accent" />
+  <ruby-spinner
+    [size]="36"
+    class="accent"
+  />
 </div>
 ```

@@ -1,18 +1,17 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  Injector,
-  ViewEncapsulation,
-  afterNextRender,
   computed,
   inject,
+  Injector,
   input,
   linkedSignal,
   model,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
-import type { NgpPlacement } from 'ng-primitives/portal';
 import {
   Color,
   NgpColorArea,
@@ -25,17 +24,33 @@ import {
   NgpColorSwatchPicker,
   NgpColorSwatchPickerItem,
 } from 'ng-primitives/color';
-import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
+import type { NgpPlacement } from 'ng-primitives/portal';
+
+import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyField } from '../fields/field';
 import { RubyInteractive } from '../foundations/interactions/interactive';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { requireElement } from '../foundations/targets';
+import { withFallback } from '../foundations/with-fallback';
 import { RubyIcon } from '../icons/icon';
 import { rubyPlus } from '../icons/icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 import { injectRubyLabels } from '../services/labels';
 
 /** Swatch values (data, not theme tokens): ruby and a spread of the palette's 700 steps. */
-const SWATCHES = ['#a50f18', '#e03c1b', '#d97706', '#65a30d', '#0d9488', '#0284c7', '#4f46e5', '#9333ea', '#db2777', '#111827'];
+const SWATCHES = [
+  '#a50f18',
+  '#e03c1b',
+  '#d97706',
+  '#65a30d',
+  '#0d9488',
+  '#0284c7',
+  '#4f46e5',
+  '#9333ea',
+  '#db2777',
+  '#111827',
+];
 
 /**
  * - `popover`: a swatch button that opens the full picker.
@@ -45,11 +60,14 @@ const SWATCHES = ['#a50f18', '#e03c1b', '#d97706', '#65a30d', '#0d9488', '#0284c
 export type RubyColorPickerLook = 'popover' | 'inline' | 'swatches';
 
 const parse = (hex: string) => {
-  try {
-    return Color.parse(hex);
-  } catch {
-    return Color.parse('#000000');
-  }
+  return withFallback(
+    () => {
+      return Color.parse(hex);
+    },
+    () => {
+      return Color.parse('#000000');
+    },
+  );
 };
 
 /**
@@ -84,7 +102,11 @@ const parse = (hex: string) => {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyColorPicker)],
-  host: { class: 'ruby-color-picker', '[attr.data-look]': 'look()', '[style.--ruby-color]': 'color().toHex()' },
+  host: {
+    class: 'ruby-color-picker',
+    '[attr.data-look]': 'look()',
+    '[style.--ruby-color]': 'color().toHex()',
+  },
   template: `
     <ng-template #panel>
       <!-- The popover portals the panel out of the host, so it sets the color variable itself. -->
@@ -94,32 +116,59 @@ const parse = (hex: string) => {
         [inert]="isDisabled()"
         ngpColorPicker
         [ngpColorPickerValue]="color()"
-        (ngpColorPickerValueChange)="set($event)">
-        <div class="ruby-color-mixer" [attr.data-open]="look() !== 'swatches' || custom() ? '' : null" [inert]="look() === 'swatches' && !custom()">
+        (ngpColorPickerValueChange)="set($event)"
+      >
+        <div
+          class="ruby-color-mixer"
+          [attr.data-open]="look() !== 'swatches' || custom() ? '' : null"
+          [inert]="look() === 'swatches' && !custom()"
+        >
           <div class="ruby-color-mixer-clip">
-            <div class="ruby-color-area" ngpColorArea [attr.aria-label]="labels.colorArea">
-              <span class="ruby-color-thumb" ngpColorAreaThumb></span>
+            <div
+              class="ruby-color-area"
+              ngpColorArea
+              [attr.aria-label]="labels.colorArea"
+            >
+              <span
+                class="ruby-color-thumb"
+                ngpColorAreaThumb
+              ></span>
             </div>
             <div
               class="ruby-color-slider"
               ngpColorSlider
               ngpColorSliderChannel="hue"
-              [attr.aria-label]="labels.hue">
-              <div class="ruby-color-track" ngpColorSliderTrack></div>
-              <span class="ruby-color-thumb" ngpColorSliderThumb></span>
+              [attr.aria-label]="labels.hue"
+            >
+              <div
+                class="ruby-color-track"
+                ngpColorSliderTrack
+              ></div>
+              <span
+                class="ruby-color-thumb"
+                ngpColorSliderThumb
+              ></span>
             </div>
             <ruby-field class="ruby-color-hex">
-              <span class="ruby-color-dot" aria-hidden="true"></span>
+              <span
+                class="ruby-color-dot"
+                aria-hidden="true"
+              ></span>
               <input
                 ngpColorField
                 class="ruby-input"
                 [attr.aria-label]="labels.hexColor"
                 spellcheck="false"
-                (keydown.enter)="redrawField($event)" />
+                (keydown.enter)="redrawField($event)"
+              />
             </ruby-field>
           </div>
         </div>
-        <div class="ruby-color-swatches" ngpColorSwatchPicker [attr.aria-label]="labels.swatches">
+        <div
+          class="ruby-color-swatches"
+          ngpColorSwatchPicker
+          [attr.aria-label]="labels.swatches"
+        >
           @for (c of swatchColors(); track $index) {
             <button
               type="button"
@@ -127,7 +176,8 @@ const parse = (hex: string) => {
               rubyInteractive
               [ngpColorSwatchPickerItem]="c.color"
               [attr.aria-label]="c.hex"
-              [style.--swatch]="c.color.toHex()"></button>
+              [style.--swatch]="c.color.toHex()"
+            ></button>
           }
           @if (look() === 'swatches') {
             <button
@@ -155,15 +205,33 @@ const parse = (hex: string) => {
         rubyLayer="-1"
         [attr.aria-label]="labels.colorValue(code().join(''))"
         [rubyPopoverTrigger]="pop"
-        [rubyPopoverTriggerPlacement]="placement()">
-        <span class="ruby-color-dot" aria-hidden="true"></span>
-        <span class="ruby-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
+        [rubyPopoverTriggerPlacement]="placement()"
+      >
+        <span
+          class="ruby-color-dot"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="ruby-color-code"
+          aria-hidden="true"
+        >
+          @for (ch of code(); track $index) {
+            <span>{{ ch }}</span>
+          }
+        </span>
       </button>
       <ng-template #pop>
-        <ruby-popover class="ruby-color-pop"><ng-container [ngTemplateOutlet]="panel" /></ruby-popover>
+        <ruby-popover class="ruby-color-pop"
+          ><ng-container [ngTemplateOutlet]="panel"
+        /></ruby-popover>
       </ng-template>
     } @else {
-      <div class="ruby-color-card" rubyShape rubyLayer="-1"><ng-container [ngTemplateOutlet]="panel" /></div>
+      <div
+        class="ruby-color-card"
+        rubyShape
+        rubyLayer="-1"
+        ><ng-container [ngTemplateOutlet]="panel"
+      /></div>
     }
   `,
   styleUrl: './color-picker.scss',
@@ -192,7 +260,9 @@ export class RubyColorPicker extends RubyFormControl<string> {
   private emitted: string | null = null;
   /** The hex code, one character per cell, so it keeps one width while the color changes. */
   protected readonly code = computed(() => [...this.color().toHex().toUpperCase()]);
-  protected readonly swatchColors = computed(() => this.swatches().map((hex) => ({ hex, color: parse(hex) })));
+  protected readonly swatchColors = computed(() =>
+    this.swatches().map((hex) => ({ hex, color: parse(hex) })),
+  );
 
   /**
    * Enter commits the typed hex, but the field redraws before the picker's binding holds the new
@@ -200,12 +270,14 @@ export class RubyColorPicker extends RubyFormControl<string> {
    * the committed color once the binding has caught up.
    */
   protected redrawField(event: Event): void {
-    const field = event.target as HTMLInputElement;
+    const field = requireElement(event.target, HTMLInputElement);
     afterNextRender(() => (field.value = this.color().toHex()), { injector: this.injector });
   }
 
   protected set(color: Color): void {
-    if (this.isDisabled()) return;
+    if (this.isDisabled()) {
+      return;
+    }
     this.color.set(color);
     this.emitted = color.toHex();
     this.commit(this.emitted);

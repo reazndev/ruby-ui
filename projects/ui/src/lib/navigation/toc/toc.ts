@@ -1,23 +1,25 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
-  ViewEncapsulation,
-  afterNextRender,
   computed,
+  DestroyRef,
   effect,
+  ElementRef,
   inject,
   input,
   signal,
   viewChild,
   viewChildren,
+  ViewEncapsulation,
 } from '@angular/core';
-import { RubyMotion } from '../../foundations/motion/motion';
+
+import { RubyTocRail } from './toc-rail';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { RubyMotion } from '../../foundations/motion/motion';
+import { nonZeroOr } from '../../foundations/numeric';
 import { injectRubyLabels } from '../../services/labels';
-import { RubyTocRail } from './toc-rail';
 import { RubyScrollRoot } from '../../services/scroll-root';
 
 export interface RubyTocItem {
@@ -47,16 +49,30 @@ export type RubyTocLook = 'thumb' | 'progress';
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toc.scss',
   template: `
-    <nav #list class="ruby-toc-list" [attr.aria-label]="label()">
+    <nav
+      #list
+      class="ruby-toc-list"
+      [attr.aria-label]="label()"
+    >
       @if (look() === 'progress') {
-        <svg [rubyTocRail]="railLinks()" [current]="currentIndex()" width="18">
+        <svg
+          [rubyTocRail]="railLinks()"
+          [current]="currentIndex()"
+          width="18"
+        >
           <path class="ruby-toc-groove" />
           <path class="ruby-toc-track" />
           <path class="ruby-toc-fill" />
-          <circle class="ruby-toc-dot" r="3" />
+          <circle
+            class="ruby-toc-dot"
+            r="3"
+          />
         </svg>
       } @else {
-        <span class="ruby-toc-thumb" [rubyIndicator]="currentEl()"></span>
+        <span
+          class="ruby-toc-thumb"
+          [rubyIndicator]="currentEl()"
+        ></span>
       }
       @for (item of items(); track item.id; let i = $index) {
         <a
@@ -85,18 +101,22 @@ export class RubyToc {
   protected readonly current = signal<string | null>(null);
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly links = viewChildren<ElementRef<HTMLElement>>('link');
-  protected readonly currentIndex = computed(() => this.items().findIndex((item) => item.id === this.current()));
-  protected readonly currentEl = computed(() => this.links()[this.currentIndex()]?.nativeElement ?? null);
+  protected readonly currentIndex = computed(() =>
+    this.items().findIndex((item) => item.id === this.current()),
+  );
+  protected readonly currentEl = computed(
+    () => this.links()[this.currentIndex()]?.nativeElement ?? null,
+  );
   protected readonly railLinks = computed(() =>
     this.links().map((link, i) => ({ el: link.nativeElement, level: this.items()[i]?.level ?? 1 })),
   );
   private readonly motion = inject(RubyMotion);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly doc = this.host.ownerDocument;
   private readonly panel = inject(RubyScrollRoot).panel;
   private readonly root = computed(() => {
     const panel = this.panel();
-    return this.scrollRoot() ?? (panel?.contains(this.host) ? panel : null);
+    return this.scrollRoot() ?? (panel?.contains(this.host) === true ? panel : null);
   });
   /** Set while a clicked link holds the thumb; ends the hold. */
   private release?: () => void;
@@ -112,10 +132,14 @@ export class RubyToc {
       const root = this.root();
       const items = this.items();
       const win = this.doc.defaultView;
-      if (!win) return;
+      if (!win) {
+        return;
+      }
       const target: HTMLElement | Window = root ?? win;
       const update = () => {
-        if (this.release) return;
+        if (this.release) {
+          return;
+        }
         const top = root ? root.getBoundingClientRect().top : 0;
         const height = root ? root.clientHeight : win.innerHeight;
         const scrollable = root
@@ -127,7 +151,10 @@ export class RubyToc {
             ? root.scrollTop + root.clientHeight >= root.scrollHeight - 2
             : win.scrollY + win.innerHeight >= this.doc.documentElement.scrollHeight - 2);
         const line = top + height / 3;
-        const passed = items.filter((item) => (this.doc.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= line);
+        const passed = items.filter(
+          (item) =>
+            (this.doc.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= line,
+        );
         this.current.set((atEnd ? items.at(-1) : (passed.at(-1) ?? items[0]))?.id ?? null);
       };
       update();
@@ -138,18 +165,26 @@ export class RubyToc {
 
   protected go(event: Event, id: string): void {
     const heading = this.doc.getElementById(id);
-    if (!heading) return;
+    if (!heading) {
+      return;
+    }
     event.preventDefault();
     this.current.set(id);
     // An instant jump passes no sections on the way, so it needs no hold.
     const instant = this.motion.instant();
-    if (!instant) this.hold();
+    if (!instant) {
+      this.hold();
+    }
     const behavior = instant ? 'instant' : 'smooth';
     const root = this.root();
-    if (!root) return heading.scrollIntoView({ behavior, block: 'start' });
-    const top = heading.getBoundingClientRect().top - root.getBoundingClientRect().top - root.clientTop;
-    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-    const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+    if (!root) {
+      heading.scrollIntoView({ behavior, block: 'start' });
+      return;
+    }
+    const top =
+      heading.getBoundingClientRect().top - root.getBoundingClientRect().top - root.clientTop;
+    const padding = nonZeroOr(parseFloat(getComputedStyle(root).scrollPaddingTop), 0);
+    const margin = nonZeroOr(parseFloat(getComputedStyle(heading).scrollMarginTop), 0);
     root.scrollTo({ top: root.scrollTop + top - padding - margin, behavior });
   }
 
@@ -160,7 +195,9 @@ export class RubyToc {
   private hold(): void {
     this.release?.();
     const target: HTMLElement | Window | null = this.root() ?? this.doc.defaultView;
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     const events = ['scrollend', 'wheel', 'touchstart', 'keydown'];
     const release = () => {
       clearTimeout(timer);

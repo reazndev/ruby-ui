@@ -1,17 +1,18 @@
 import {
-  DOCUMENT,
-  DestroyRef,
-  Directive,
-  ElementRef,
-  Injectable,
   booleanAttribute,
   computed,
+  DestroyRef,
+  Directive,
+  DOCUMENT,
   effect,
+  ElementRef,
   inject,
+  Injectable,
   input,
   signal,
 } from '@angular/core';
 import { NgpOverlayRegistry } from 'ng-primitives/portal';
+
 import { isApplePlatform, matchesShortcut, shortcutKeys, shortcutLabels } from './shortcut';
 
 /** The scope every binding lives in unless it names another one. */
@@ -53,10 +54,19 @@ const MODIFIED = ['mod', 'ctrl', 'alt'];
 
 /** Text fields where plain keys must type instead of trigger. */
 function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  if (target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return true;
-  return target instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'range', 'color'].includes(target.type);
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+  if (target.isContentEditable) {
+    return true;
+  }
+  if (target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) {
+    return true;
+  }
+  return (
+    target instanceof HTMLInputElement &&
+    !['checkbox', 'radio', 'button', 'submit', 'range', 'color'].includes(target.type)
+  );
 }
 
 /**
@@ -78,7 +88,9 @@ export class RubyHotkeys {
   readonly apple = isApplePlatform();
 
   private readonly entries = signal<readonly Entry[]>([]);
-  private readonly scopes = signal<readonly Scope[]>([{ id: 0, name: RUBY_GLOBAL_SCOPE, modal: false }]);
+  private readonly scopes = signal<readonly Scope[]>([
+    { id: 0, name: RUBY_GLOBAL_SCOPE, modal: false },
+  ]);
   private nextId = 1;
 
   /** The top scope's name. */
@@ -89,7 +101,9 @@ export class RubyHotkeys {
     const names: string[] = [];
     for (const scope of [...this.scopes()].reverse()) {
       names.push(scope.name);
-      if (scope.modal) break;
+      if (scope.modal) {
+        break;
+      }
     }
     return names;
   });
@@ -100,7 +114,13 @@ export class RubyHotkeys {
     const seen = new Set<string>();
     return this.reachable()
       .flatMap((name) => entries.filter((e) => e.scope === name).reverse())
-      .filter((e) => !seen.has(e.shortcut) && seen.add(e.shortcut))
+      .filter((e) => {
+        if (seen.has(e.shortcut)) {
+          return false;
+        }
+        seen.add(e.shortcut);
+        return true;
+      })
       .map(({ shortcut, scope, label }) => ({ shortcut, scope, label }));
   });
 
@@ -110,15 +130,26 @@ export class RubyHotkeys {
     // At Instant the document capture listener can remove the popup before the key bubbles.
     const popupEscapes = new WeakSet<KeyboardEvent>();
     const capture = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape') {
+        return;
+      }
       const popup = overlays.getTopmost();
       // A dismissal guard owns this Escape even when it refuses to close the popup.
-      if (!popup?.dismissPolicy.escapeKey) return;
-      if (popup.escapeKeyInsideOnly && !popup.getElements().some((el) => e.composedPath().includes(el))) return;
+      if (popup?.dismissPolicy.escapeKey !== true) {
+        return;
+      }
+      if (
+        popup.escapeKeyInsideOnly === true &&
+        !popup.getElements().some((el) => e.composedPath().includes(el))
+      ) {
+        return;
+      }
       popupEscapes.add(e);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (!popupEscapes.has(e)) this.dispatch(e);
+      if (!popupEscapes.has(e)) {
+        this.dispatch(e);
+      }
     };
     doc.defaultView?.addEventListener('keydown', capture, true);
     doc.addEventListener('keydown', onKey);
@@ -129,17 +160,20 @@ export class RubyHotkeys {
   }
 
   /** Binds one shortcut or several to a handler. Returns the function that unbinds it. */
-  bind(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options: RubyHotkeyOptions = {}): () => void {
-    const added = (typeof shortcut === 'string' ? [shortcut] : shortcut).map(
-      (s): Entry => ({
-        id: this.nextId++,
-        shortcut: s,
-        scope: options.scope ?? RUBY_GLOBAL_SCOPE,
-        label: options.label,
-        inInputs: options.inInputs ?? (s === 'esc' || shortcutKeys(s).some((k) => MODIFIED.includes(k))),
-        handler,
-      }),
-    );
+  bind(
+    shortcut: string | readonly string[],
+    handler: (event: KeyboardEvent) => void,
+    options: RubyHotkeyOptions = {},
+  ): () => void {
+    const added = (typeof shortcut === 'string' ? [shortcut] : shortcut).map((s): Entry => ({
+      id: this.nextId++,
+      shortcut: s,
+      scope: options.scope ?? RUBY_GLOBAL_SCOPE,
+      label: options.label,
+      inInputs:
+        options.inInputs ?? (s === 'esc' || shortcutKeys(s).some((k) => MODIFIED.includes(k))),
+      handler,
+    }));
     this.entries.update((list) => [...list, ...added]);
     const ids = new Set(added.map((e) => e.id));
     return () => this.entries.update((list) => list.filter((e) => !ids.has(e.id)));
@@ -163,7 +197,9 @@ export class RubyHotkeys {
   }
 
   private dispatch(e: KeyboardEvent): void {
-    if (e.defaultPrevented || e.isComposing) return;
+    if (e.defaultPrevented || e.isComposing) {
+      return;
+    }
     const editing = isEditable(e.target);
     const entries = this.entries();
     for (const name of this.reachable()) {
@@ -181,7 +217,11 @@ export class RubyHotkeys {
 }
 
 /** Binds a shortcut for the lifetime of the calling component or service. */
-export function injectHotkey(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options?: RubyHotkeyOptions): void {
+export function injectHotkey(
+  shortcut: string | readonly string[],
+  handler: (event: KeyboardEvent) => void,
+  options?: RubyHotkeyOptions,
+): void {
   const off = inject(RubyHotkeys).bind(shortcut, handler, options);
   inject(DestroyRef).onDestroy(off);
 }
@@ -191,23 +231,42 @@ export function injectHotkey(shortcut: string | readonly string[], handler: (eve
  *
  *   <button rubyButton rubyHotkey="mod+enter">Send</button>
  */
-@Directive({ selector: '[rubyHotkey]', exportAs: 'rubyHotkey', host: { '[attr.aria-keyshortcuts]': 'aria()' } })
+@Directive({
+  selector: '[rubyHotkey]',
+  exportAs: 'rubyHotkey',
+  host: { '[attr.aria-keyshortcuts]': 'aria()' },
+})
 export class RubyHotkey {
   readonly shortcut = input.required<string>({ alias: 'rubyHotkey' });
   readonly scope = input<string>(RUBY_GLOBAL_SCOPE, { alias: 'rubyHotkeyIn' });
 
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly hotkeys = inject(RubyHotkeys);
   /** `aria-keyshortcuts` wants modifier names, with Meta for ⌘. */
   protected readonly aria = computed(() =>
     shortcutKeys(this.shortcut())
-      .map((k) => (k === 'mod' ? (this.hotkeys.apple ? 'Meta' : 'Control') : k.length === 1 ? k.toUpperCase() : k[0].toUpperCase() + k.slice(1)))
+      .map((k) => {
+        if (k === 'mod') {
+          if (this.hotkeys.apple) {
+            return 'Meta';
+          }
+          return 'Control';
+        }
+        if (k.length === 1) {
+          return k.toUpperCase();
+        }
+        return k[0].toUpperCase() + k.slice(1);
+      })
       .join('+'),
   );
 
   constructor() {
     effect((onCleanup) => {
-      const off = this.hotkeys.bind(this.shortcut(), () => !this.host.matches(':disabled') && this.host.click(), { scope: this.scope() });
+      const off = this.hotkeys.bind(
+        this.shortcut(),
+        () => !this.host.matches(':disabled') && this.host.click(),
+        { scope: this.scope() },
+      );
       onCleanup(off);
     });
   }

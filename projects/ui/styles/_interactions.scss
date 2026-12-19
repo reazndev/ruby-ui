@@ -20,7 +20,11 @@ $push-transition: scale var(--t-move) var(--ease-out);
 // Pass `$on-hover: null` for large surfaces, which push only when pressed.
 @mixin push($on-hover: $hover, $on-press: $press, $depth: var(--push)) {
   @include stable-text;
-  @if $on-hover { &#{$on-hover} { scale: var(--push-hover); } }
+  @if $on-hover {
+    &#{$on-hover} {
+      scale: var(--push-hover);
+    }
+  }
   &#{$on-press} {
     scale: $depth;
     transition-duration: var(--t-hover);
@@ -56,15 +60,23 @@ $push-transition: scale var(--t-move) var(--ease-out);
 // Cards and other large surfaces keep still on hover: a whole surface shrinking under the pointer
 // reads as a jolt, not as feedback. Hover keeps its paint change; press pushes in a little.
 @mixin still-on-hover {
-  &.ruby-interactive#{$hover}:not([data-press]) { scale: none; }
-  &.ruby-interactive#{$press} { scale: var(--push-surface); }
+  &.ruby-interactive#{$hover}:not([data-press]) {
+    scale: none;
+  }
+  &.ruby-interactive#{$press} {
+    scale: var(--push-surface);
+  }
 }
 
 // Controls that never push: a label over a separate thumb, dock icons that magnify, strips that
 // share an edge. They answer hover and press with paint only.
 @mixin still {
-  &.ruby-interactive { will-change: auto; }
-  &.ruby-interactive:is(#{$hover}, #{$press}) { scale: none; }
+  &.ruby-interactive {
+    will-change: auto;
+  }
+  &.ruby-interactive:is(#{$hover}, #{$press}) {
+    scale: none;
+  }
 }
 
 // Hover paint for raw `:hover` rules. Touch screens fire a sticky hover on tap, so the paint only
@@ -117,11 +129,17 @@ $touch-size: 40px;
       visibility 0s;
 
     // Snapping moves at once but still fades in, so a thumb that reappears never pops.
-    &[data-still] { transition: opacity var(--t-hover) var(--ease-out), visibility 0s; }
+    &[data-still] {
+      transition:
+        opacity var(--t-hover) var(--ease-out),
+        visibility 0s;
+    }
     &[data-empty] {
       opacity: 0;
       visibility: hidden;
-      transition: opacity var(--t-hover) var(--ease-out), visibility 0s var(--t-hover);
+      transition:
+        opacity var(--t-hover) var(--ease-out),
+        visibility 0s var(--t-hover);
     }
   }
 }

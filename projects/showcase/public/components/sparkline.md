@@ -152,7 +152,11 @@ export class Example {
     <div class="stat">
       <span class="label">{{ s.label }}</span>
       <span class="value">{{ s.value }}</span>
-      <ruby-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
+      <ruby-sparkline
+        [values]="s.values"
+        [class.down]="s.down"
+        [attr.aria-label]="s.label + ' trend'"
+      />
     </div>
   }
 </div>

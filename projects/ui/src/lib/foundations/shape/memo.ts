@@ -10,7 +10,9 @@ export function lru<T>(size: number): (key: string, compute: () => T) => T {
   let latest: string | undefined;
   return (key, compute) => {
     const hit = cache.get(key);
-    if (hit !== undefined && key === latest) return hit;
+    if (hit !== undefined && key === latest) {
+      return hit;
+    }
     latest = key;
     if (hit !== undefined) {
       // Map keeps insertion order, so re-adding marks the key as the most recent.
@@ -20,14 +22,18 @@ export function lru<T>(size: number): (key: string, compute: () => T) => T {
     }
     const value = compute();
     cache.set(key, value);
-    if (cache.size > size) cache.delete(cache.keys().next().value!);
+    if (cache.size > size) {
+      cache.delete(cache.keys().next().value!);
+    }
     return value;
   };
 }
 
 function outlineKey({ points, radii }: ShapeGeometry): string {
   let key = '';
-  for (const [x, y] of points) key += `${x},${y} `;
+  for (const [x, y] of points) {
+    key += `${x},${y} `;
+  }
   return key + '/' + radii.join(' ');
 }
 
@@ -45,7 +51,9 @@ interface RectKey {
 let lastRect: RectKey | undefined;
 
 function uniformRect({ points, radii }: ShapeGeometry): boolean {
-  if (points.length !== 4 || radii.length !== 4) return false;
+  if (points.length !== 4 || radii.length !== 4) {
+    return false;
+  }
   const [a, b, c, d] = points;
   return (
     a[0] === 0 &&
@@ -71,8 +79,7 @@ export function drawingKey(
   const [width, height] = outlines[0].points[2];
   const radius = outlines[0].radii[0];
   if (
-    lastRect &&
-    lastRect.width === width &&
+    lastRect?.width === width &&
     lastRect.height === height &&
     lastRect.radius === radius &&
     lastRect.smooth === smooth &&

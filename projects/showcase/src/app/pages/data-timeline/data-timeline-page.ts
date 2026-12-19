@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyTimeline, RubyTimelineItem, RubyTimelineLook } from '@reazndev/ruby-ui/data';
+import { RubyTimeline, RubyTimelineItem, type RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
   rubyCheck,
   rubyGitBranch,
@@ -9,8 +9,8 @@ import {
   rubyZap,
 } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
-import { SC_KIT } from '../../kit/kit';
-import { pickOptions } from '../pixel-shared/pixel-shared';
+import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const ago = (minutes: number) => Date.now() - minutes * 60_000;
 
@@ -27,13 +27,26 @@ const EVENTS = [
   imports: [SC_KIT, RubyTimeline, RubyTimelineItem, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Timeline" lede="Dated events, newest first.">
+    <sc-page
+      title="Timeline"
+      lede="Dated events, newest first."
+    >
       <sc-versions>
         @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ruby-timeline class="demo" [look]="v.look">
+          <sc-version
+            [name]="v.name"
+            [label]="v.label"
+          >
+            <ruby-timeline
+              class="demo"
+              [look]="v.look"
+            >
               @for (e of events; track e.text) {
-                <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+                <ruby-timeline-item
+                  [time]="e.at"
+                  [icon]="e.icon"
+                  >{{ e.text }}</ruby-timeline-item
+                >
               }
             </ruby-timeline>
           </sc-version>
@@ -43,46 +56,85 @@ const EVENTS = [
       <sc-section title="Single event">
         <ng-container *rubyLazy>
           <ruby-timeline class="demo">
-            <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">{{ events[0].text }}</ruby-timeline-item>
+            <ruby-timeline-item
+              [time]="events[0].at"
+              [icon]="events[0].icon"
+              >{{ events[0].text }}</ruby-timeline-item
+            >
           </ruby-timeline>
         </ng-container>
       </sc-section>
 
       <sc-section title="Loading">
         <ng-container *rubyLazy>
-          <ruby-timeline class="demo" loading>
+          <ruby-timeline
+            class="demo"
+            loading
+          >
             @for (e of events; track e.text) {
-              <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
+              <ruby-timeline-item
+                [time]="e.at"
+                [icon]="e.icon"
+                >{{ e.text }}</ruby-timeline-item
+              >
             }
           </ruby-timeline>
         </ng-container>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), loading: loading() }">
-        <div *rubyLazy class="controls">
-          <label class="ctrl">Look <ruby-select
-            [options]="lookOptions"
-            [value]="look()"
-            (valueChange)="look.set($event ?? 'badges')"
-            aria-label="Look" /></label>
+      <sc-section
+        title="Playground"
+        [values]="{ look: look(), loading: loading() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'badges')"
+              aria-label="Look"
+          /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ng-container *rubyLazy>
-          <ruby-timeline class="demo" [look]="look()" [loading]="loading()">
-            <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">Deployed to production</ruby-timeline-item>
-            <ruby-timeline-item [time]="events[1].at" [icon]="events[1].icon">Review comment on the table</ruby-timeline-item>
-            <ruby-timeline-item [time]="events[2].at" [icon]="events[2].icon">Tagged v0.4.0</ruby-timeline-item>
+          <ruby-timeline
+            class="demo"
+            [look]="look()"
+            [loading]="loading()"
+          >
+            <ruby-timeline-item
+              [time]="events[0].at"
+              [icon]="events[0].icon"
+              >Deployed to production</ruby-timeline-item
+            >
+            <ruby-timeline-item
+              [time]="events[1].at"
+              [icon]="events[1].icon"
+              >Review comment on the table</ruby-timeline-item
+            >
+            <ruby-timeline-item
+              [time]="events[2].at"
+              [icon]="events[2].icon"
+              >Tagged v0.4.0</ruby-timeline-item
+            >
           </ruby-timeline>
         </ng-container>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .demo { width: 100%; max-width: 340px; }
+    .demo {
+      width: 100%;
+      max-width: 340px;
+    }
   `,
 })
 export class DataTimelinePage {
-  protected readonly versions: { name: string; label: string; look: RubyTimelineLook }[] = [
+  protected readonly versions: Array<{ name: string; label: string; look: RubyTimelineLook }> = [
     { name: 'Icon badges', label: 'look="badges", default', look: 'badges' },
     { name: 'Dot rail', label: 'look="rail"', look: 'rail' },
   ];

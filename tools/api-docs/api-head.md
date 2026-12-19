@@ -19,12 +19,12 @@ contains `RubyCard` and `RubyCardAction`. You can also import either on its own.
 
 ## How to read the tables
 
-| Mark | Meaning |
-| --- | --- |
+| Mark                   | Meaning                                                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `name: type = default` | An input. `required` means `input.required()`. A union of quoted values lists every value the input takes. |
-| `[(name)]` | A model: bind it two-way, or listen to `(nameChange)`. |
-| `(name): T` | An output and its payload. |
-| from primitive | Inputs and outputs forwarded from an ng-primitives or CDK host directive, under the name shown. |
+| `[(name)]`             | A model: bind it two-way, or listen to `(nameChange)`.                                                     |
+| `(name): T`            | An output and its payload.                                                                                 |
+| from primitive         | Inputs and outputs forwarded from an ng-primitives or CDK host directive, under the name shown.            |
 
 Inputs named `look` choose between the named options a component kept after the picks (for
 example `ruby-accordion look="tray"`); the default is the picked default. Button `variant` sets the

@@ -1,12 +1,13 @@
+import { isNonZero, nonZeroOr } from '../foundations/numeric';
 /*
  * An animated sculptural ruby melt gradient: broad, softly lit 3D folds rising from and dissolving
  * back into the ground colour, blended in OKLab with sub-LSB dithering so dark ramps never band.
  * WebGL2 when available, Canvas 2D otherwise. Framework-free.
  */
-import { GlProgram, glDraw, glProgram } from '../pixel/core/gl';
-import { Rgb, luma, resolveColor } from '../pixel/core/palette';
+import { glDraw, type GlProgram, glProgram } from '../pixel/core/gl';
+import { luma, resolveColor, type Rgb } from '../pixel/core/palette';
 import { PIXEL_PUSH_ATTR, PIXEL_SOURCE_CHANGE, PIXEL_STILL_ATTR } from '../pixel/core/source';
-import { PixelFrame, PixelSurface, SurfaceOptions } from '../pixel/core/surface';
+import { type PixelFrame, PixelSurface, type SurfaceOptions } from '../pixel/core/surface';
 
 export interface GradientOptions {
   /** Token names or CSS colors: ground first, then shadow → body → light (2 to 8 stops). */
@@ -61,23 +62,23 @@ function rgbToOklab([r, g, b]: Rgb): Lab {
   const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
   const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
   return [
-    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
   ];
 }
 
 function oklabToRgb([L, a, b]: Lab): Rgb {
   const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
   const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
   const l = l_ * l_ * l_;
   const m = m_ * m_ * m_;
   const s = s_ * s_ * s_;
   return [
     linearToSrgb(+4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
     linearToSrgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
-    linearToSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s),
+    linearToSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
   ];
 }
 
@@ -206,20 +207,35 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function sculptField(u: number, v: number, aspect: number, t: number, lightMode: number): readonly [number, number] {
+function sculptField(
+  u: number,
+  v: number,
+  aspect: number,
+  t: number,
+  lightMode: number,
+): readonly [number, number] {
   const x = (u - 0.5) * (1 + (Math.min(aspect, 2.3) - 1) * 0.62);
-  const wx = 0.30 * Math.sin(v * 2.2 - t * 0.11 + 0.7) + 0.16 * Math.cos(x * 1.15 + t * 0.08 + 0.25);
-  const wy = 0.075 * Math.sin(x * 1.4 + t * 0.13 + 0.45) + 0.042 * Math.cos(x * 2.25 - t * 0.09 + 2.1);
+  const wx = 0.3 * Math.sin(v * 2.2 - t * 0.11 + 0.7) + 0.16 * Math.cos(x * 1.15 + t * 0.08 + 0.25);
+  const wy =
+    0.075 * Math.sin(x * 1.4 + t * 0.13 + 0.45) + 0.042 * Math.cos(x * 2.25 - t * 0.09 + 2.1);
   const qx = x + wx;
   const qy = v + wy;
 
   const shift = lightMode * -0.08;
-  const spine1 = 0.36 + shift + 0.195 * Math.sin(qx * 1.55 - 0.45 + t * 0.14) + 0.065 * Math.cos(qx * 2.6 + 1.25 - t * 0.10);
+  const spine1 =
+    0.36 +
+    shift +
+    0.195 * Math.sin(qx * 1.55 - 0.45 + t * 0.14) +
+    0.065 * Math.cos(qx * 2.6 + 1.25 - t * 0.1);
   const w1 = 1.0 + 0.28 * Math.sin(qx * 1.1 - 0.6 + t * 0.09);
   const d1 = (qy - spine1) / w1;
   const lobe1 = Math.exp(-d1 * d1 * (d1 > 0 ? 19.0 : 26.0));
 
-  const spine2 = 0.27 + shift + 0.17 * Math.sin(qx * 1.25 + 1.9 - t * 0.11) + 0.055 * Math.sin(qx * 2.15 - 0.8 + t * 0.15);
+  const spine2 =
+    0.27 +
+    shift +
+    0.17 * Math.sin(qx * 1.25 + 1.9 - t * 0.11) +
+    0.055 * Math.sin(qx * 2.15 - 0.8 + t * 0.15);
   const w2 = 1.0 + 0.24 * Math.cos(qx * 0.95 + 0.8 - t * 0.08);
   const d2 = (qy - spine2) / w2;
   const lobe2 = Math.exp(-d2 * d2 * 22.0);
@@ -228,19 +244,24 @@ function sculptField(u: number, v: number, aspect: number, t: number, lightMode:
   const d3 = qy - spine3;
   const veil = 0.34 * Math.exp(-d3 * d3 * 9.0);
 
-  const rawCover = Math.min(1, Math.max(0, Math.max(lobe1, lobe2 * 0.88) + 0.20 * lobe1 * lobe2 + veil * 0.30));
+  const rawCover = Math.min(
+    1,
+    Math.max(0, Math.max(lobe1, lobe2 * 0.88) + 0.2 * lobe1 * lobe2 + veil * 0.3),
+  );
   const foot = smoothstep(0.0, 0.22, v);
   const crown = smoothstep(1.0, lightMode > 0.5 ? 0.57 : 0.73, v);
-  const headClear = lightMode > 0.5 ? 1.0 - smoothstep(0.45, 0.60, v) * Math.exp(-x * x * 1.15) : 1.0;
+  const headClear =
+    lightMode > 0.5 ? 1.0 - smoothstep(0.45, 0.6, v) * Math.exp(-x * x * 1.15) : 1.0;
   const coverage = smoothstep(0.03, 0.96, rawCover) * foot * crown * headClear;
 
   const beam1 = 0.45 + 0.55 * Math.cos(qx * 1.5 - 0.45 - t * 0.16);
   const rim1 = Math.exp(-(((d1 - 0.022) * 11.5) ** 2)) * beam1;
 
   const beam2 = 0.42 + 0.58 * Math.sin(qx * 1.3 + 1.05 + t * 0.13);
-  const rim2 = Math.exp(-(((d2 - 0.020) * 12.5) ** 2)) * beam2 * 0.58;
+  const rim2 = Math.exp(-(((d2 - 0.02) * 12.5) ** 2)) * beam2 * 0.58;
 
-  const bodyTone = 0.22 + 0.32 * smoothstep(-0.16, 0.06, d1) + 0.16 * lobe1 - 0.26 * lobe2 * (1.0 - lobe1);
+  const bodyTone =
+    0.22 + 0.32 * smoothstep(-0.16, 0.06, d1) + 0.16 * lobe1 - 0.26 * lobe2 * (1.0 - lobe1);
   let shade = Math.min(1, Math.max(0, bodyTone + rim1 * 0.46 + rim2 * 0.26));
   const lightEdge = lightMode * smoothstep(0.92, 0.12, coverage);
   shade = shade + (Math.max(shade, 0.84) - shade) * lightEdge;
@@ -253,10 +274,10 @@ export class MeltGradient {
   private readonly surfaceOptions: SurfaceOptions;
   private options: GradientOptions = GRADIENT_DEFAULTS;
   private gl: GlProgram | null = null;
-  private ctx2d: CanvasRenderingContext2D | null = null;
+  private readonly ctx2d: CanvasRenderingContext2D | null = null;
   private small: HTMLCanvasElement | null = null;
   private stopsLab: Lab[] = [];
-  private stopsFlat = new Float32Array(MAX_STOPS * 3);
+  private readonly stopsFlat = new Float32Array(MAX_STOPS * 3);
   private lightMode = false;
   private theme = -1;
   private perfIndex = 0;
@@ -276,15 +297,25 @@ export class MeltGradient {
     this.surface = new PixelSurface(canvas, 'gradient', this.surfaceOptions);
     canvas.setAttribute(PIXEL_PUSH_ATTR, '');
     // Kept, so effects reading this canvas from their own frame never see a cleared buffer.
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true });
+    const gl = canvas.getContext('webgl2', {
+      antialias: false,
+      alpha: false,
+      preserveDrawingBuffer: true,
+    });
     this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'rubyGradient') : null;
-    if (!gl) this.ctx2d = canvas.getContext('2d');
+    if (!gl) {
+      this.ctx2d = canvas.getContext('2d');
+    }
     const { signal } = this.listeners;
     canvas.addEventListener('webglcontextlost', (e) => e.preventDefault(), { signal });
-    canvas.addEventListener('webglcontextrestored', () => {
-      this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'rubyGradient') : null;
-      this.surface.invalidate();
-    }, { signal });
+    canvas.addEventListener(
+      'webglcontextrestored',
+      () => {
+        this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'rubyGradient') : null;
+        this.surface.invalidate();
+      },
+      { signal },
+    );
   }
 
   /** True when drawing with WebGL2, false on the Canvas 2D fallback. */
@@ -309,10 +340,17 @@ export class MeltGradient {
   }
 
   private targetScale(): number | undefined {
-    const userCap = this.options.resolution && this.options.resolution > 0 ? this.options.resolution : Infinity;
+    const userCap =
+      this.options.resolution !== undefined &&
+      Boolean(this.options.resolution) &&
+      this.options.resolution > 0
+        ? this.options.resolution
+        : Infinity;
     const cw = this.canvas.clientWidth;
     const ch = this.canvas.clientHeight;
-    if (!cw || !ch) return Number.isFinite(userCap) ? userCap : undefined;
+    if (!isNonZero(cw) || !isNonZero(ch)) {
+      return Number.isFinite(userCap) ? userCap : undefined;
+    }
     const budgetCap = Math.sqrt(MAX_PIXELS / (cw * ch));
     const perfScale = Number.isFinite(userCap) ? 1 : PERF_STEPS[this.perfIndex];
     const cap = Math.min(userCap, budgetCap * perfScale);
@@ -325,7 +363,10 @@ export class MeltGradient {
 
   private syncBackingSize(f: PixelFrame): { width: number; height: number } {
     this.updateResolutionCap();
-    const dpr = Math.min(devicePixelRatio || 1, this.surfaceOptions.resolution ?? Infinity);
+    const dpr = Math.min(
+      nonZeroOr(devicePixelRatio, 1),
+      this.surfaceOptions.resolution ?? Infinity,
+    );
     const w = Math.round(this.canvas.clientWidth * dpr);
     const h = Math.round(this.canvas.clientHeight * dpr);
     if (w > 0 && h > 0 && (w !== this.canvas.width || h !== this.canvas.height)) {
@@ -337,9 +378,17 @@ export class MeltGradient {
   }
 
   private adaptPerformance(f: PixelFrame): void {
-    if (f.speed <= 0 || f.dt <= 0 || this.options.resolution) return;
+    if (
+      f.speed <= 0 ||
+      f.dt <= 0 ||
+      (this.options.resolution !== undefined && Boolean(this.options.resolution))
+    ) {
+      return;
+    }
     this.animFrames++;
-    if (this.animFrames <= WARMUP_FRAMES) return;
+    if (this.animFrames <= WARMUP_FRAMES) {
+      return;
+    }
     this.avgDt = this.avgDt * 0.8 + f.dt * 0.2;
     if (this.avgDt > SLOW_FRAME_MS && this.perfIndex < PERF_STEPS.length - 1) {
       this.slowStreak++;
@@ -365,15 +414,30 @@ export class MeltGradient {
   }
 
   private draw(f: PixelFrame): boolean {
-    if (!f.width || !f.height) return false;
-    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(':scope > .ruby-pixel-canvas') ? STACKED_FPS : undefined;
+    if (!isNonZero(f.width) || !isNonZero(f.height)) {
+      return false;
+    }
+    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(
+      ':scope > .ruby-pixel-canvas',
+    )
+      ? STACKED_FPS
+      : undefined;
     this.adaptPerformance(f);
     const size = this.syncBackingSize(f);
-    if (!size.width || !size.height) return false;
-    if (f.theme !== this.theme) this.loadStops(f.theme);
-    if (this.stopsLab.length < 2) return false;
-    if (this.gl) this.drawGl(this.gl, f, size.width, size.height);
-    else if (this.ctx2d) this.draw2d(this.ctx2d, f, size.width, size.height);
+    if (!isNonZero(size.width) || !isNonZero(size.height)) {
+      return false;
+    }
+    if (f.theme !== this.theme) {
+      this.loadStops(f.theme);
+    }
+    if (this.stopsLab.length < 2) {
+      return false;
+    }
+    if (this.gl) {
+      this.drawGl(this.gl, f, size.width, size.height);
+    } else if (this.ctx2d) {
+      this.draw2d(this.ctx2d, f, size.width, size.height);
+    }
     const moving = f.speed > 0;
     this.canvas.toggleAttribute(PIXEL_STILL_ATTR, !moving);
     this.canvas.dispatchEvent(new Event(PIXEL_SOURCE_CHANGE));
@@ -394,11 +458,18 @@ export class MeltGradient {
   }
 
   /** Fallback: the same OKLab sculpture on a smoothed grid. */
-  private draw2d(ctx: CanvasRenderingContext2D, f: PixelFrame, width: number, height: number): void {
+  private draw2d(
+    ctx: CanvasRenderingContext2D,
+    f: PixelFrame,
+    width: number,
+    height: number,
+  ): void {
     const cols = Math.max(2, Math.ceil(width / FALLBACK_STEP));
     const rows = Math.max(2, Math.ceil(height / FALLBACK_STEP));
     const small = (this.small ??= document.createElement('canvas'));
-    if (small.width !== cols || small.height !== rows) Object.assign(small, { width: cols, height: rows });
+    if (small.width !== cols || small.height !== rows) {
+      Object.assign(small, { width: cols, height: rows });
+    }
     const img = new ImageData(cols, rows);
     const count = this.stopsLab.length;
     const bodyTop = count - 2;
@@ -435,8 +506,7 @@ export class MeltGradient {
       }
     }
     small.getContext('2d')!.putImageData(img, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    Object.assign(ctx, { imageSmoothingEnabled: true, imageSmoothingQuality: 'high' });
     ctx.drawImage(small, 0, 0, width, height);
   }
 }
