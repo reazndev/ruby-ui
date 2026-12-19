@@ -4,8 +4,11 @@ import {
   RubyButton,
   RubyIconButton,
   RubyToggleButton,
+  type RubyToolbarGroupType,
   RubyToolbarImports,
 } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
   rubyAlignCenter,
   rubyAlignLeft,
@@ -18,7 +21,6 @@ import {
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
 import { RubySeparator } from '@reazndev/ruby-ui/layout';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
@@ -32,6 +34,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
     RubyToggleButton,
     RubyButton,
     RubySelect,
+    RubySwitch,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -203,7 +206,13 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ surface: surface(), orientation: orientation() }"
+        [values]="{
+          surface: surface(),
+          orientation: orientation(),
+          tooltips: tooltips(),
+          type: type(),
+          disabled: disabled(),
+        }"
       >
         <div
           *rubyLazy
@@ -225,15 +234,27 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="orientation.set($event ?? 'horizontal')"
               aria-label="Orientation"
           /></label>
+          <label class="ctrl"
+            >Type
+            <ruby-select
+              [options]="typeOptions"
+              [value]="type()"
+              (valueChange)="type.set($event ?? 'multiple'); marked.set(marked().slice(0, 1))"
+              aria-label="Type"
+          /></label>
+          <ruby-switch [(checked)]="tooltips">Tooltips</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-toolbar
             aria-label="Format"
             [surface]="surface()"
             [orientation]="orientation()"
+            [tooltips]="tooltips()"
           >
             <ruby-toolbar-group
-              type="multiple"
+              [type]="type()"
+              [disabled]="disabled()"
               [(value)]="marked"
               aria-label="Marks"
             >
@@ -278,6 +299,10 @@ export class ActToolbarPage {
     'horizontal',
     'vertical',
   ]);
+  protected readonly tooltips = signal(false);
+  protected readonly type = signal<RubyToolbarGroupType>('multiple');
+  protected readonly typeOptions = pickOptions<RubyToolbarGroupType>(['single', 'multiple']);
+  protected readonly disabled = signal(false);
   protected readonly bold = rubyBold;
   protected readonly italic = rubyItalic;
   protected readonly underline = rubyUnderline;

@@ -162,7 +162,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component, effect, input, signal } from '@angular/core';
+import { Component, input, signal, effect } from '@angular/core';
 import { RubyFileUploadImports, type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
 
 interface DemoFile {

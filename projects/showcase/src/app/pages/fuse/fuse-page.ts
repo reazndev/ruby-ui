@@ -11,13 +11,14 @@ import {
 import {
   RubyFuse,
   type RubyFuseOrientation,
+  type RubyFuseOrigin,
   type RubyFusePaint,
   RubyInteractive,
   RubyLayer,
   RubyShape,
 } from '@reazndev/ruby-ui';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
@@ -230,7 +231,14 @@ class FuseDemo {
 
       <sc-section
         title="Playground"
-        [values]="{ paint: paint(), orientation: orientation(), seam: seam() }"
+        [values]="{
+          paint: paint(),
+          orientation: orientation(),
+          seam: seam(),
+          maxGap: maxGap(),
+          origin: origin(),
+          duration: duration(),
+        }"
       >
         <div
           *rubyLazy
@@ -253,6 +261,30 @@ class FuseDemo {
               aria-label="Axis"
           /></label>
           <ruby-switch [(checked)]="seam">Seam</ruby-switch>
+          <label class="ctrl"
+            >Max gap
+            <ruby-select
+              [options]="maxGapOptions"
+              [value]="maxGap()"
+              (valueChange)="maxGap.set($event ?? maxGapOptions[0].value)"
+              aria-label="Max gap"
+          /></label>
+          <label class="ctrl"
+            >Origin
+            <ruby-select
+              [options]="originOptions"
+              [value]="origin()"
+              (valueChange)="origin.set($event ?? 'centre')"
+              aria-label="Origin"
+          /></label>
+          <label class="ctrl"
+            >Duration
+            <ruby-select
+              [options]="durationOptions"
+              [value]="duration()"
+              (valueChange)="duration.set($event ?? 260)"
+              aria-label="Duration"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <div
@@ -267,6 +299,9 @@ class FuseDemo {
               [paint]="paint()"
               [orientation]="orientation()"
               [seam]="seam()"
+              [maxGap]="maxGap()"
+              [origin]="origin()"
+              [duration]="duration()"
             />
             @for (item of boxes(); track item.id) {
               <button
@@ -329,6 +364,20 @@ export class FusePage {
   protected readonly paint = signal<RubyFusePaint>('control');
   protected readonly orientation = signal<RubyFuseOrientation>('horizontal');
   protected readonly seam = signal(false);
+  protected readonly maxGapOptions: Array<RubyPickOption<number>> = [
+    { value: Infinity, label: 'Any' },
+    { value: 2, label: '2 px' },
+  ];
+  protected readonly originOptions = pickOptions<RubyFuseOrigin>(['centre', 'start']);
+  protected readonly durationOptions: Array<RubyPickOption<number>> = [260, 480, 1000].map(
+    (value) => ({
+      value,
+      label: `${value} ms`,
+    }),
+  );
+  protected readonly maxGap = signal(Infinity);
+  protected readonly origin = signal<RubyFuseOrigin>('centre');
+  protected readonly duration = signal(260);
 
   protected readonly boxes = signal<BoxItem[]>(BOXES);
   private readonly boxRefs = viewChildren<ElementRef<HTMLElement>>('box');

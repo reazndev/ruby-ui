@@ -1,17 +1,19 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
   RubyCounterPreloader,
   type RubyCounterPreloaderVariant,
   type RubyPreloader,
 } from '@reazndev/ruby-ui/showpiece';
 import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
 
 @Component({
   selector: 'sc-show2-preloaders-page',
-  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RubyShapeClip, RubyCounterPreloader],
+  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RubyShapeClip, RubyCounterPreloader, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template
@@ -91,6 +93,39 @@ import { SHOW2_IMPORTS } from '@showcase/pages/show2-shared/show2';
           </sc-versions>
         </ng-container>
       </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ variant: variant() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'corner')"
+              aria-label="Variant"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <div
+            class="page"
+            rubyShape
+            rubyLayer="-1"
+          >
+            <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i: 0 }" />
+            <ruby-counter-preloader
+              #pre
+              rubyShapeClip
+              [variant]="variant()"
+            />
+          </div>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -143,6 +178,13 @@ export class Show2PreloadersPage {
     { label: 'Corner count (default)', variant: 'corner' },
     { label: 'Ring iris', variant: 'ring' },
   ];
+
+  protected readonly variantOptions = pickOptions<RubyCounterPreloaderVariant>([
+    'corner',
+    'ring',
+    'rise',
+  ]);
+  protected readonly variant = signal<RubyCounterPreloaderVariant>('corner');
 
   protected replay(pre: RubyPreloader): void {
     pre.play();

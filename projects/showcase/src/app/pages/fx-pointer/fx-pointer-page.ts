@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubySpotlight } from '@reazndev/ruby-ui/effects';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui/effects';
 import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-pointer-page',
-  imports: [FX_IMPORTS, RubySpotlight],
+  imports: [FX_IMPORTS, RubySpotlight, RubyTilt, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -23,6 +24,38 @@ import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
           <span class="fx-muted">Design system and motion for a tactile product.</span>
           <span class="link">Open <ruby-icon [icon]="rubyArrowUpRight" /></span>
         </article>
+      </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ tilt: tilt() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Tilt
+            <ruby-select
+              [options]="tiltOptions"
+              [value]="tilt()"
+              (valueChange)="tilt.set($event ?? 8)"
+              aria-label="Tilt"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <article
+            class="fx-card project"
+            rubyShape
+            rubyLayer="-1"
+            rubySpotlight
+            [rubyTilt]="tilt()"
+          >
+            <b>Ruby Labs</b>
+            <span class="fx-muted">Design system and motion for a tactile product.</span>
+            <span class="link">Open <ruby-icon [icon]="rubyArrowUpRight" /></span>
+          </article>
+        </ng-container>
       </sc-section>
     </sc-page>
   `,
@@ -49,4 +82,9 @@ import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 })
 export class FxPointerPage {
   protected readonly rubyArrowUpRight = rubyArrowUpRight;
+  protected readonly tiltOptions: Array<RubyPickOption<number>> = [0, 3, 8].map((value) => ({
+    value,
+    label: value ? `${value}°` : 'Off',
+  }));
+  protected readonly tilt = signal(8);
 }

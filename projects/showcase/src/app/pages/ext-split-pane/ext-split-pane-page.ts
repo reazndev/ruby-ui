@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyShape } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubySplitPane,
   type RubySplitPaneOrientation,
@@ -33,6 +34,7 @@ const STOPS = [25, 50, 75];
     RubyIcon,
     RubyScrollArea,
     RubySelect,
+    RubySwitch,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -214,7 +216,13 @@ const STOPS = [25, 50, 75];
 
       <sc-section
         title="Playground"
-        [values]="{ orientation: orientation(), ticks: ticks(), min: min() }"
+        [values]="{
+          orientation: orientation(),
+          ticks: ticks(),
+          min: min(),
+          collapsible: collapsible(),
+          collapsed: collapsed(),
+        }"
       >
         <div
           *rubyLazy
@@ -244,6 +252,8 @@ const STOPS = [25, 50, 75];
               (valueChange)="min.set($event ?? 96)"
               aria-label="Min"
           /></label>
+          <ruby-switch [(checked)]="collapsible">Collapsible</ruby-switch>
+          <ruby-switch [(checked)]="collapsed">Collapsed</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <div
@@ -257,6 +267,8 @@ const STOPS = [25, 50, 75];
               [min]="min()"
               [snaps]="stops"
               [ticks]="ticks()"
+              [collapsible]="collapsible()"
+              [(collapsed)]="collapsed"
             >
               <div
                 rubyStart
@@ -365,6 +377,8 @@ export class ExtSplitPanePage {
   protected readonly orientation = signal<RubySplitPaneOrientation>('horizontal');
   protected readonly ticks = signal<RubySplitPaneTicks>('end');
   protected readonly min = signal(96);
+  protected readonly collapsible = signal(false);
+  protected readonly collapsed = signal(false);
   protected readonly outer = signal(34);
   protected readonly inner = signal(50);
   protected readonly stacked = signal(50);

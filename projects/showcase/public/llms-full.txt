@@ -9576,7 +9576,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component, effect, input, signal } from '@angular/core';
+import { Component, input, signal, effect } from '@angular/core';
 import { RubyFileUploadImports, type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
 
 interface DemoFile {
@@ -16784,7 +16784,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RubyMeter } from '@reazndev/ruby-ui/display';
 
 @Component({
@@ -16792,7 +16792,9 @@ import { RubyMeter } from '@reazndev/ruby-ui/display';
   imports: [RubyMeter],
   templateUrl: './example.html',
 })
-export class Example {}
+export class Example {
+  protected readonly showValue = signal(true);
+}
 ```
 
 ```html
@@ -16815,6 +16817,7 @@ export class Example {}
   [max]="20"
   [warn]="15"
   [danger]="18"
+  [showValue]="showValue()"
   aria-label="Storage"
 />
 ```
@@ -24403,8 +24406,8 @@ export class Example {}
 ---
 name: Sidebar
 group: Navigation
-classes: [RubySidebar, RubySidebarSection, RubySidebarItem, RubySidebarItemAction, RubySidebarTrigger]
-selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubySidebarItem], button[rubySidebarItemAction], [rubySidebarTrigger]]
+classes: [RubySidebar, RubySidebarSection, RubySidebarGroup, RubySidebarItem, RubySidebarItemAction, RubySidebarTrigger]
+selectors: [ruby-sidebar, ruby-sidebar-section, ruby-sidebar-group, a[rubySidebarItem], button[rubySidebarItem], button[rubySidebarItemAction], [rubySidebarTrigger]]
 showcase: /sidebar
 summary: App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell
 layer: "−1 (chrome), 0 (main panel), −2 (active item)"
@@ -24422,6 +24425,9 @@ ruby-sidebar
   ruby-sidebar-section
     a rubySidebarItem
   ruby-sidebar-section
+    ruby-sidebar-group
+      a rubySidebarItem
+      a rubySidebarItem
     a rubySidebarItem
   div rubySidebarMain
     header
@@ -24510,7 +24516,9 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
 - `[rubySidebarFooter]` slot: pinned to the bottom of the sidebar, for secondary links and settings.
 - `[rubySidebarBar]` slot: page actions above the main panel's content. See [Page actions bar](#page-actions-bar).
 - `ruby-sidebar-section` `label` sets a folding heading. Without a label the section has no heading and
-  stays open. `open` (two-way, default true) folds it.
+  stays open. `open` (two-way, default true) folds it. The heading's chevron shows on hover and
+  focus, and always on touch screens.
+- `ruby-sidebar-group` nests one level: see [Nested items](#nested-items).
 
 ## Patterns
 
@@ -24631,6 +24639,30 @@ To filter a second list with the same rules, import `sidebarSearch` and call
 `const score = sidebarSearch(query)` once per query. For each destination, call
 `score(label, keywords, sectionNames)`. Keep scores above zero and sort highest first.
 
+### Nested items
+
+Wrap a parent and its children in `ruby-sidebar-group`. The first item is the parent: a destination
+of its own, with its icon. The items after it are its children. They start under the parent's
+label and may have an icon of their own. Nesting goes one level deep.
+
+A chevron at the end of the parent's row folds the children away. Like a section heading's, it
+shows when the pointer or focus reaches the row, and always on touch screens. The parent's label
+still navigates. Groups start open; bind `[(open)]` to start one folded or to remember the choice.
+
+```html
+<ruby-sidebar-section label="Projects">
+  <ruby-sidebar-group [(open)]="designOpen">
+    <a rubySidebarItem href="/design" label="Design system" [icon]="rubyLayers"></a>
+    <a rubySidebarItem href="/design/tokens" label="Tokens"></a>
+    <a rubySidebarItem href="/design/components" label="Components" active></a>
+  </ruby-sidebar-group>
+</ruby-sidebar-section>
+```
+
+In the icon rail the children fold away too. While the current page is a hidden child, folded or in
+the rail, the parent carries the active marker for it. Search treats the parent's label like a section name: "design" finds
+the children, and a matching child keeps its parent in the results.
+
 ### Layout
 
 ```html
@@ -24668,9 +24700,14 @@ To filter a second list with the same rules, import `sidebarSearch` and call
 - Put the page's cards inside `rubySidebarMain`. The chrome behind the sidebar is −1 and the main
   panel is ground, so −1 cards sink one step again. Don't restyle those layers.
 - Give every item the same icon style. The rail is icons only when collapsed.
+- Give a group's parent an icon: in the rail it stands for the whole group. When it has one, give
+  the children icons too, so every row keeps the same rhythm.
 
 ## Accessibility and motion
 
+- A group is a `role="group"` named after its parent. The chevron is a button beside the parent's
+  link with `aria-expanded`, named "<parent> subitems" (`sidebarChildren` in the labels). Folded or
+  in the rail, the children leave the tab order.
 - Arrow keys, Home and End move between visible links in the labelled `nav`. If you fold the
   section that holds the current tab stop, Tab can still reach the first visible link.
 - When the drawer opens on a phone it becomes a modal dialog (`role="dialog"`, `aria-modal`, named by
@@ -24726,14 +24763,18 @@ import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import {
   rubyCalendar,
+  rubyComponent,
   rubyFolder,
   rubyHouse,
   rubyInbox,
   rubyLayers,
+  rubyLayoutGrid,
   rubyMenu,
+  rubyPalette,
   rubySettings,
   rubyStar,
   rubyUsers,
+  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -24749,9 +24790,21 @@ export class Example {
     { label: 'Calendar', icon: rubyCalendar, badge: undefined },
     { label: 'Team', icon: rubyUsers, badge: undefined },
   ];
-  protected readonly projects = [
+  protected readonly projects: ReadonlyArray<{
+    label: string;
+    icon: RubyIconData;
+    children?: ReadonlyArray<{ label: string; icon: RubyIconData }>;
+  }> = [
     { label: 'Portfolio', icon: rubyStar },
-    { label: 'Design system', icon: rubyLayers },
+    {
+      label: 'Design system',
+      icon: rubyLayers,
+      children: [
+        { label: 'Tokens', icon: rubyPalette },
+        { label: 'Components', icon: rubyComponent },
+        { label: 'Patterns', icon: rubyLayoutGrid },
+      ],
+    },
     { label: 'Archive', icon: rubyFolder },
     { label: 'Settings', icon: rubySettings },
   ];
@@ -24792,14 +24845,37 @@ export class Example {
     [(open)]="projectsOpen"
   >
     @for (i of projects; track i.label) {
-      <a
-        rubySidebarItem
-        href="#"
-        [label]="i.label"
-        [icon]="i.icon"
-        [active]="active() === i.label"
-        (click)="go($event, i.label)"
-      ></a>
+      @if (i.children) {
+        <ruby-sidebar-group>
+          <a
+            rubySidebarItem
+            href="#"
+            [label]="i.label"
+            [icon]="i.icon"
+            [active]="active() === i.label"
+            (click)="go($event, i.label)"
+          ></a>
+          @for (c of i.children; track c.label) {
+            <a
+              rubySidebarItem
+              href="#"
+              [label]="c.label"
+              [icon]="c.icon"
+              [active]="active() === c.label"
+              (click)="go($event, c.label)"
+            ></a>
+          }
+        </ruby-sidebar-group>
+      } @else {
+        <a
+          rubySidebarItem
+          href="#"
+          [label]="i.label"
+          [icon]="i.icon"
+          [active]="active() === i.label"
+          (click)="go($event, i.label)"
+        ></a>
+      }
     }
   </ruby-sidebar-section>
   <div

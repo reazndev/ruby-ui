@@ -69,7 +69,14 @@ import { TEAM } from '@showcase/pages/demo-people';
 
       <sc-section
         title="Playground"
-        [values]="{ showControls: showControls(), linear: linear() }"
+        [values]="{
+          showControls: showControls(),
+          linear: linear(),
+          current: current(),
+          editable: editable(),
+          optional: optional(),
+          completed: completed(),
+        }"
       >
         <div
           *rubyLazy
@@ -77,14 +84,24 @@ import { TEAM } from '@showcase/pages/demo-people';
         >
           <ruby-switch [(checked)]="showControls">Controls</ruby-switch>
           <ruby-switch [(checked)]="linear">Linear</ruby-switch>
+          @if (linear()) {
+            <ruby-switch [(checked)]="completed">Completed</ruby-switch>
+            <ruby-switch [(checked)]="optional">Optional</ruby-switch>
+          }
+          <ruby-switch [(checked)]="editable">Editable</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-stepper
             [controls]="showControls()"
             [linear]="linear()"
+            [(selectedIndex)]="current"
           >
             @for (step of steps; track step.label) {
-              <ruby-step [label]="step.label"
+              <ruby-step
+                [label]="step.label"
+                [editable]="editable()"
+                [optional]="optional()"
+                [completed]="completed()"
                 ><p>{{ step.text }}</p></ruby-step
               >
             }
@@ -113,6 +130,11 @@ import { TEAM } from '@showcase/pages/demo-people';
 export class NavStepperPage {
   protected readonly showControls = signal(true);
   protected readonly linear = signal(false);
+  /** Moved by the stepper; bound so the code follows the current step. */
+  protected readonly current = signal(0);
+  protected readonly editable = signal(true);
+  protected readonly optional = signal(false);
+  protected readonly completed = signal(false);
   protected readonly steps = [
     { label: 'Account', text: 'Pick a name for the workspace.', rows: [] },
     {

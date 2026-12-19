@@ -12,7 +12,9 @@ import {
   rubyMail,
   rubyX,
 } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { OWNER } from '@showcase/pages/demo-people';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
 
 /** An email control that is already touched and invalid, to show the error state. */
@@ -35,7 +37,7 @@ interface InputState {
 
 @Component({
   selector: 'sc-field-input-page',
-  imports: [FIELD_IMPORTS, RubyIconButton, RubyKbd, RubySwitch],
+  imports: [FIELD_IMPORTS, RubyIconButton, RubyKbd, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -192,19 +194,32 @@ interface InputState {
 
       <sc-section
         title="Playground"
-        [values]="{ disabled: disabled() }"
+        [values]="{ variant: variant(), disabled: disabled() }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'well')"
+              aria-label="Variant"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-form-field class="col">
-            <label rubyLabel>Email</label>
-            <ruby-field>
+            @if (variant() === 'well') {
+              <label rubyLabel>Email</label>
+            }
+            <ruby-field [variant]="variant()">
               <ruby-icon [icon]="rubyMail" />
+              @if (variant() === 'floating') {
+                <label rubyLabel>Email</label>
+              }
               <input
                 rubyInput
                 type="email"
@@ -229,6 +244,8 @@ interface InputState {
 })
 export class FieldInputPage {
   protected readonly disabled = signal(false);
+  protected readonly variant = signal<RubyFieldVariant>('well');
+  protected readonly variantOptions = pickOptions<RubyFieldVariant>(['well', 'floating']);
 
   protected readonly variants: Array<{
     title: string;

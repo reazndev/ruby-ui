@@ -26,6 +26,8 @@ bun run format                 # Format with Bun. Run bun run hooks:install once
 bun run lint                   # Bun lint and Angular checks for the library and showcase. Stylelint
                                # rejects hex colors in component SCSS (use a token)
 bun run docs:check             # rebuild the shown examples, lint them and compile them
+bun run playground:check       # every component's Playground binds each boolean, number and
+                               # fixed-choice input; add deliberate gaps to tools/playground/exempt.mjs
 node tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
                                # Playwright screenshot; DPR=2 env for zoom
 bun run playwright-core install --with-deps chromium  # install the screenshot browser and Linux fallback fonts

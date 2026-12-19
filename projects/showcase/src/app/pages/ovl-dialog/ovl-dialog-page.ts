@@ -11,8 +11,10 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
 import { rubyPencil, rubySettings, rubyTrash2 } from '@reazndev/ruby-ui/icons';
 import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { OVL_STYLES } from '@showcase/pages/ovl-shared/ovl-shared';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
 
 @Component({
@@ -25,6 +27,7 @@ import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
     RubyInput,
     RubyIconButton,
     RubySwitch,
+    RubySelect,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -125,23 +128,37 @@ import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
 
       <sc-section
         title="Playground"
-        [values]="{ closeOnOutside: closeOnOutside() }"
+        [values]="{
+          closeOnOutside: closeOnOutside(),
+          closeOnEscape: closeOnEscape(),
+          tone: tone(),
+        }"
       >
         <div
           *rubyLazy
           class="controls"
         >
           <ruby-switch [(checked)]="closeOnOutside">Outside click closes</ruby-switch>
+          <ruby-switch [(checked)]="closeOnEscape">Escape closes</ruby-switch>
+          <label class="ctrl"
+            >Tone
+            <ruby-select
+              [options]="toneOptions"
+              [value]="tone()"
+              (valueChange)="tone.set($event ?? 'neutral')"
+              aria-label="Tone"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <button
             rubyButton
             [rubyDialogTrigger]="playDialog"
             [rubyDialogTriggerCloseOnOutsideClick]="closeOnOutside()"
+            [rubyDialogTriggerCloseOnEscape]="closeOnEscape()"
             >Rename</button
           >
           <ng-template #playDialog>
-            <ruby-dialog>
+            <ruby-dialog [tone]="tone()">
               <h2 rubyDialogTitle>Rename project</h2>
               <p rubyDialogDescription>The new name lasts until you leave this example.</p>
               <footer rubyDialogActions>
@@ -284,6 +301,9 @@ export class OvlDialogPage {
   protected readonly pencil = rubyPencil;
   protected readonly settings = rubySettings;
   protected readonly closeOnOutside = signal(true);
+  protected readonly closeOnEscape = signal(true);
+  protected readonly tone = signal<'neutral' | 'danger'>('neutral');
+  protected readonly toneOptions = pickOptions<'neutral' | 'danger'>(['neutral', 'danger']);
   protected readonly notes = Array.from(
     { length: 14 },
     (_, i) =>

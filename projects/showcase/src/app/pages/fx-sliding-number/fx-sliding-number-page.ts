@@ -1,12 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui/icons';
 import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+/** The direction input for each choice in the playground; auto leaves it unset. */
+const ROLL_DIRECTION = { auto: undefined, up: 1, down: -1, jump: 0 } as const;
+type Roll = keyof typeof ROLL_DIRECTION;
 
 @Component({
   selector: 'sc-fx-sliding-number-page',
-  imports: [FX_IMPORTS, RubySlidingNumber, RubySwitch],
+  imports: [FX_IMPORTS, RubySlidingNumber, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -130,19 +135,30 @@ import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ announce: announce() }"
+        [values]="{ announce: announce(), direction: direction(), centered: centered() }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <label class="ctrl"
+            >Direction
+            <ruby-select
+              [options]="rollOptions"
+              [value]="roll()"
+              (valueChange)="roll.set($event ?? 'auto')"
+              aria-label="Direction"
+          /></label>
           <ruby-switch [(checked)]="announce">Announce</ruby-switch>
+          <ruby-switch [(checked)]="centered">Centered</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-sliding-number
             class="big"
             [value]="value()"
+            [direction]="direction()"
             [announce]="announce()"
+            [centered]="centered()"
           />
           <button
             rubyButton
@@ -216,6 +232,13 @@ import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 export class FxSlidingNumberPage {
   protected readonly value = signal(1284);
   protected readonly announce = signal(true);
+  protected readonly centered = signal(false);
+  protected readonly roll = signal<Roll>('auto');
+  protected readonly rollOptions = pickOptions<Roll>(
+    ['auto', 'up', 'down', 'jump'],
+    (v) => v[0].toUpperCase() + v.slice(1),
+  );
+  protected readonly direction = computed(() => ROLL_DIRECTION[this.roll()]);
   protected readonly currency: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR' };
   protected readonly percent: Intl.NumberFormatOptions = {
     style: 'percent',

@@ -1,6 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySparkline } from '@reazndev/ruby-ui/data';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+
+type Tone = 'accent' | 'neutral';
 
 const SERIES = [
   [12, 14, 13, 17, 16, 21, 19, 24, 23, 27, 26, 31],
@@ -10,7 +14,7 @@ const SERIES = [
 
 @Component({
   selector: 'sc-data-sparkline-page',
-  imports: [SC_KIT, RubySparkline],
+  imports: [SC_KIT, RubySparkline, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -43,6 +47,33 @@ const SERIES = [
             class="large"
             [values]="stats[2].values"
             aria-label="Sessions trend, large"
+          />
+        </ng-container>
+      </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ tone: tone() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Tone
+            <ruby-select
+              [options]="toneOptions"
+              [value]="tone()"
+              (valueChange)="tone.set($event ?? 'accent')"
+              aria-label="Tone"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <ruby-sparkline
+            class="large"
+            [values]="stats[0].values"
+            [tone]="tone()"
+            aria-label="Tokens trend"
           />
         </ng-container>
       </sc-section>
@@ -90,4 +121,6 @@ export class DataSparklinePage {
     { label: 'Latency', value: '220ms', values: SERIES[1], down: true },
     { label: 'Sessions', value: '106', values: SERIES[2], down: false },
   ];
+  protected readonly tone = signal<Tone>('accent');
+  protected readonly toneOptions = pickOptions<Tone>(['accent', 'neutral']);
 }

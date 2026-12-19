@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   RubyBarChart,
   type RubyBarLayout,
@@ -127,7 +127,13 @@ const SPEND = [412, 268, 97, 74, 21];
 
       <sc-section
         title="Playground"
-        [values]="{ orientation: orientation(), layout: layout(), state: state(), mini: mini() }"
+        [values]="{
+          orientation: orientation(),
+          layout: layout(),
+          state: state(),
+          mini: mini(),
+          focus: focus(),
+        }"
       >
         <div
           *rubyLazy
@@ -157,6 +163,14 @@ const SPEND = [412, 268, 97, 74, 21];
               (valueChange)="state.set($event ?? 'ready')"
               aria-label="State"
           /></label>
+          <label class="ctrl"
+            >Focus
+            <ruby-select
+              [options]="focusOptions"
+              [value]="focusPick()"
+              (valueChange)="focusPick.set($event ?? -1)"
+              aria-label="Focus"
+          /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -167,6 +181,7 @@ const SPEND = [412, 268, 97, 74, 21];
               [layout]="layout()"
               [state]="state()"
               [mini]="mini()"
+              [focus]="focus()"
               [labels]="weekdays"
               [series]="byClient"
               aria-label="Sessions per weekday by client"
@@ -228,4 +243,11 @@ export class ChartBarPage {
     'empty',
     'error',
   ]);
+  /** -1 leaves `focus` unset, so the chart picks the bar itself. */
+  protected readonly focusPick = signal(-1);
+  protected readonly focus = computed(() => (this.focusPick() < 0 ? undefined : this.focusPick()));
+  protected readonly focusOptions = [
+    { value: -1, label: 'Auto' },
+    ...WEEKDAYS.map((label, value) => ({ value, label })),
+  ];
 }

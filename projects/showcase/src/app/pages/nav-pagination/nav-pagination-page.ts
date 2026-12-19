@@ -71,7 +71,7 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
 
       <sc-section
         title="Playground"
-        [values]="{ pageCount: pageCount(), size: size(), disabled: disabled() }"
+        [values]="{ pageCount: pageCount(), size: size(), edges: edges(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -93,12 +93,14 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
               (valueChange)="size.set($event ?? 7)"
               aria-label="Slots"
           /></label>
+          <ruby-switch [(checked)]="edges">Edges</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-pagination
             [pageCount]="pageCount()"
             [size]="size()"
+            [edges]="edges()"
             [disabled]="disabled()"
             [(page)]="page"
           />
@@ -119,6 +121,7 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
 export class NavPaginationPage {
   protected readonly pageCount = signal(12);
   protected readonly size = signal(7);
+  protected readonly edges = signal(false);
   protected readonly disabled = signal(false);
   protected readonly page = signal(3);
   protected readonly countOptions = options([4, 12, 100]);

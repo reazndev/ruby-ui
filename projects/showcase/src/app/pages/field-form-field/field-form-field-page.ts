@@ -3,7 +3,11 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { email, form, FormField, minLength, required } from '@angular/forms/signals';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { rubyAtSign, rubyUser } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+
+type Orientation = 'vertical' | 'horizontal';
 
 /** Sign-up fields bound to a reactive form. */
 @Component({
@@ -75,7 +79,7 @@ class SignupDemo {
 
 @Component({
   selector: 'sc-field-form-field-page',
-  imports: [FIELD_IMPORTS, FormField, RubyButton, SignupDemo],
+  imports: [FIELD_IMPORTS, FormField, RubyButton, RubySelect, SignupDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -124,6 +128,39 @@ class SignupDemo {
           </form>
         </ng-container>
       </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ orientation: orientation() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Orientation
+            <ruby-select
+              [options]="orientationOptions"
+              [value]="orientation()"
+              (valueChange)="orientation.set($event ?? 'vertical')"
+              aria-label="Orientation"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <ruby-form-field [orientation]="orientation()">
+            <label rubyLabel>Email</label>
+            <ruby-field>
+              <ruby-icon [icon]="rubyAtSign" />
+              <input
+                rubyInput
+                type="email"
+                placeholder="you@company.com"
+              />
+            </ruby-field>
+            <p rubyDescription>For sign-in only.</p>
+          </ruby-form-field>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: [
@@ -143,6 +180,8 @@ export class FieldFormFieldPage {
     minLength(p.name, 2);
   });
   protected readonly rubyAtSign = rubyAtSign;
+  protected readonly orientation = signal<Orientation>('vertical');
+  protected readonly orientationOptions = pickOptions<Orientation>(['vertical', 'horizontal']);
 
   protected touchAll(): void {
     this.profile.email().markAsTouched();

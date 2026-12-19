@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { type RubyBlockLayout, RubySiteFooter } from '@reazndev/ruby-ui/blocks';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { FOOTER } from '@showcase/pages/blk-shared/blk-data';
@@ -7,7 +8,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-blk-footer-page',
-  imports: [SC_KIT, RubySiteFooter, RubySelect],
+  imports: [SC_KIT, RubySiteFooter, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -47,7 +48,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ layout: layout() }"
+        [values]="{ layout: layout(), appearance: appearance() }"
       >
         <div
           *rubyLazy
@@ -61,6 +62,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="layout.set($event ?? 'aside')"
               aria-label="Layout"
           /></label>
+          <ruby-switch [(checked)]="appearance">Theme toggle</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-site-footer
@@ -68,6 +70,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [columns]="columns"
             note="© 2026 Ruby Labs"
             [layout]="layout()"
+            [appearance]="appearance()"
           >
             <span
               rubyFooterBrand
@@ -99,5 +102,6 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 export class BlkFooterPage {
   protected readonly columns = FOOTER;
   protected readonly layout = signal<RubyBlockLayout>('aside');
+  protected readonly appearance = signal(true);
   protected readonly layoutOptions = pickOptions<RubyBlockLayout>(['aside', 'stacked']);
 }

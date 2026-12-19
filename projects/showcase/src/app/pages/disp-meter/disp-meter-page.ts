@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyMeter, type RubyMeterVariant } from '@reazndev/ruby-ui/display';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { LAY_IMPORTS, LAY_STYLES } from '@showcase/pages/lay-shared/lay';
@@ -6,7 +7,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-disp-meter-page',
-  imports: [LAY_IMPORTS, RubyMeter, RubySelect],
+  imports: [LAY_IMPORTS, RubyMeter, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -41,6 +42,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [max]="20"
             [warn]="15"
             [danger]="18"
+            [showValue]="showValue()"
             aria-label="Storage"
           />
         </sc-version>
@@ -69,7 +71,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ variant: variant(), value: value() }"
+        [values]="{ variant: variant(), value: value(), min: min(), showValue: showValue() }"
       >
         <div
           *rubyLazy
@@ -91,15 +93,26 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="value.set($event ?? 12)"
               aria-label="Value"
           /></label>
+          <label class="ctrl"
+            >Min
+            <ruby-select
+              [options]="minOptions"
+              [value]="min()"
+              (valueChange)="min.set($event ?? 0)"
+              aria-label="Min"
+          /></label>
+          <ruby-switch [(checked)]="showValue">Show value</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-meter
             class="demo"
             [variant]="variant()"
             [value]="value()"
+            [min]="min()"
             [max]="20"
             [warn]="15"
             [danger]="18"
+            [showValue]="showValue()"
             aria-label="Storage"
           />
         </ng-container>
@@ -127,4 +140,7 @@ export class DispMeterPage {
     value,
     label: `${value}`,
   }));
+  protected readonly min = signal(0);
+  protected readonly minOptions = [0, 5, 10].map((value) => ({ value, label: `${value}` }));
+  protected readonly showValue = signal(true);
 }

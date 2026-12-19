@@ -124,19 +124,26 @@ const NAV: Row[] = [
           >
             <button
               rubyListItem
-              selected
+              [selected]="current() === 0"
+              (click)="current.set(0)"
               ><ruby-icon
                 rubyLead
                 [icon]="nav[0].icon"
               />Inbox<span rubyMeta>12</span></button
             >
-            <button rubyListItem
+            <button
+              rubyListItem
+              [selected]="current() === 1"
+              (click)="current.set(1)"
               ><ruby-icon
                 rubyLead
                 [icon]="nav[1].icon"
               />My issues<span rubyMeta>4</span></button
             >
-            <button rubyListItem
+            <button
+              rubyListItem
+              [selected]="current() === 2"
+              (click)="current.set(2)"
               ><ruby-icon
                 rubyLead
                 [icon]="nav[2].icon"
@@ -158,6 +165,8 @@ export class DispListPage {
   protected readonly look = signal<RubyListLook>('plain');
   protected readonly selected = signal([0, 1]);
   protected readonly loading = signal(false);
+  /** The Playground's selected row; a click moves it. */
+  protected readonly current = signal(0);
   protected readonly lookOptions = pickOptions<RubyListLook>(['plain', 'tray']);
 
   protected select(list: number, row: number): void {

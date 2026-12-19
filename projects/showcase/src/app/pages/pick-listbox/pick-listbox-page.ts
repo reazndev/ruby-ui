@@ -109,7 +109,7 @@ type ListboxMode = 'single' | 'multiple';
 
       <sc-section
         title="Playground"
-        [values]="{ look: look(), mode: mode(), disabled: disabled() }"
+        [values]="{ look: look(), mode: mode(), bare: bare(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -131,6 +131,7 @@ type ListboxMode = 'single' | 'multiple';
               (valueChange)="mode.set($event ?? 'single')"
               aria-label="Mode"
           /></label>
+          <ruby-switch [(checked)]="bare">Bare</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -138,6 +139,7 @@ type ListboxMode = 'single' | 'multiple';
             class="wide"
             [look]="look()"
             [mode]="mode()"
+            [bare]="bare()"
             [disabled]="disabled()"
             [options]="labels"
             [(value)]="tweaked"
@@ -163,5 +165,6 @@ export class PickListboxPage {
   protected readonly mode = signal<ListboxMode>('single');
   protected readonly lookOptions = pickOptions<RubyListboxLook>(['thumb', 'pill']);
   protected readonly modeOptions = pickOptions<ListboxMode>(['single', 'multiple']);
+  protected readonly bare = signal(false);
   protected readonly disabled = signal(false);
 }

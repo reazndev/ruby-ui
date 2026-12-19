@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   RubyAvatar,
   RubyAvatarGroup,
@@ -96,7 +96,12 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
 
       <sc-section
         title="Playground"
-        [values]="{ size: size(), shape: shape() }"
+        [values]="{
+          size: size(),
+          shape: shape(),
+          status: status(),
+          fallbackDelay: fallbackDelay(),
+        }"
       >
         <div
           *rubyLazy
@@ -118,12 +123,30 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
               (valueChange)="shape.set($event ?? 'circle')"
               aria-label="Shape"
           /></label>
+          <label class="ctrl"
+            >Status
+            <ruby-select
+              [options]="statusOptions"
+              [value]="statusPick()"
+              (valueChange)="statusPick.set($event ?? 'none')"
+              aria-label="Status"
+          /></label>
+          <label class="ctrl"
+            >Fallback delay
+            <ruby-select
+              [options]="fallbackDelayOptions"
+              [value]="fallbackDelay()"
+              (valueChange)="fallbackDelay.set($event ?? 0)"
+              aria-label="Fallback delay"
+          /></label>
         </div>
         <ng-container *rubyLazy>
           <ruby-avatar
             name="Toni Ruby"
             [size]="size()"
             [shape]="shape()"
+            [status]="status()"
+            [fallbackDelay]="fallbackDelay()"
           />
         </ng-container>
       </sc-section>
@@ -152,5 +175,22 @@ export class DispAvatarPage {
     value,
     label: `${value}`,
   }));
+  protected readonly fallbackDelay = signal(0);
+  protected readonly fallbackDelayOptions = [0, 300, 600, 1000].map((value) => ({
+    value,
+    label: `${value} ms`,
+  }));
   protected readonly shapeOptions = pickOptions<'circle' | 'square'>(['circle', 'square']);
+  protected readonly statusPick = signal<RubyAvatarStatus | 'none'>('none');
+  protected readonly status = computed(() => {
+    const status = this.statusPick();
+    return status === 'none' ? null : status;
+  });
+  protected readonly statusOptions = pickOptions<RubyAvatarStatus | 'none'>([
+    'none',
+    'online',
+    'away',
+    'busy',
+    'offline',
+  ]);
 }

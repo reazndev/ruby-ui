@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, linkedSignal, signal } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCarousel, RubyImage, RubySlide } from '@reazndev/ruby-ui/media';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '@showcase/pages/media-shared/media';
@@ -6,7 +7,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-media-carousel-page',
-  imports: [MEDIA_IMPORTS, RubyCarousel, RubyImage, RubySlide, RubySelect],
+  imports: [MEDIA_IMPORTS, RubyCarousel, RubyImage, RubySlide, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -56,7 +57,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ look: look(), index: index() }"
+        [values]="{ look: look(), index: index(), loop: loop(), autoplay: autoplay() }"
       >
         <div
           *rubyLazy
@@ -78,6 +79,15 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="index.set($event ?? 0)"
               aria-label="Slide"
           /></label>
+          <label class="ctrl"
+            >Autoplay
+            <ruby-select
+              [options]="autoplayOptions"
+              [value]="autoplay()"
+              (valueChange)="autoplay.set($event ?? 0)"
+              aria-label="Autoplay"
+          /></label>
+          <ruby-switch [(checked)]="loop">Loop</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-carousel
@@ -85,6 +95,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             label="Covers"
             [look]="look()"
             [(index)]="index"
+            [loop]="loop()"
+            [autoplay]="autoplay()"
           >
             @for (c of covers; track c.src) {
               <ruby-image
@@ -122,6 +134,13 @@ export class MediaCarouselPage {
   protected readonly covers = COVERS;
   protected readonly look = signal<'peek' | 'deck'>('peek');
   protected readonly index = signal(0);
+  /** Follows the look until changed, like the carousel's own default: only the deck loops. */
+  protected readonly loop = linkedSignal(() => this.look() === 'deck');
+  protected readonly autoplay = signal(0);
+  protected readonly autoplayOptions = [0, 3000, 5000].map((value) => ({
+    value,
+    label: value ? `${value / 1000} s` : 'Off',
+  }));
   protected readonly lookOptions = pickOptions<'peek' | 'deck'>(['peek', 'deck']);
   protected readonly indexOptions = COVERS.map((_, value) => ({ value, label: String(value + 1) }));
 }

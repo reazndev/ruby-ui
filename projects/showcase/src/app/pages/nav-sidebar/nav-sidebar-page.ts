@@ -27,6 +27,9 @@ import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
+type Side = 'start' | 'end' | 'left' | 'right';
+type CollapseMode = 'rail' | 'offscreen';
+
 @Component({
   selector: 'sc-nav-sidebar-page',
   imports: [SC_KIT, RubySidebarImports, RubySearchImports, RubyIconButton, RubySelect, RubySwitch],
@@ -196,6 +199,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
           collapsible: collapsible() && icons(),
           mobile: mobile(),
           scroll: scroll(),
+          side: side(),
+          collapseMode: collapseMode(),
           query: query(),
         }"
       >
@@ -223,6 +228,22 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="scroll.set($event ?? 'panel')"
               aria-label="Scroll"
           /></label>
+          <label class="ctrl"
+            >Side
+            <ruby-select
+              [options]="sideOptions"
+              [value]="side()"
+              (valueChange)="side.set($event ?? 'start')"
+              aria-label="Side"
+          /></label>
+          <label class="ctrl"
+            >Collapse to
+            <ruby-select
+              [options]="collapseModeOptions"
+              [value]="collapseMode()"
+              (valueChange)="collapseMode.set($event ?? 'rail')"
+              aria-label="Collapse to"
+          /></label>
           <ruby-switch
             [(checked)]="search"
             (checkedChange)="$event || query.set('')"
@@ -243,6 +264,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [collapsible]="collapsible() && icons()"
             [mobile]="mobile()"
             [scroll]="scroll()"
+            [side]="side()"
+            [collapseMode]="collapseMode()"
             [query]="query()"
             label="Workspace"
           >
@@ -405,6 +428,10 @@ export class NavSidebarPage {
   protected readonly collapsible = signal(true);
   protected readonly scroll = signal<RubySidebarScroll>('panel');
   protected readonly scrollOptions = pickOptions<RubySidebarScroll>(['panel', 'page']);
+  protected readonly side = signal<Side>('start');
+  protected readonly sideOptions = pickOptions<Side>(['start', 'end', 'left', 'right']);
+  protected readonly collapseMode = signal<CollapseMode>('rail');
+  protected readonly collapseModeOptions = pickOptions<CollapseMode>(['rail', 'offscreen']);
   protected readonly search = signal(false);
   protected readonly query = signal('');
   protected readonly footer = signal(false);
@@ -420,11 +447,11 @@ export class NavSidebarPage {
     { label: 'Calendar', icon: rubyCalendar, badge: undefined },
     { label: 'Team', icon: rubyUsers, badge: undefined },
   ];
-  protected readonly projects: readonly {
+  protected readonly projects: ReadonlyArray<{
     label: string;
     icon: RubyIconData;
-    children?: readonly { label: string; icon: RubyIconData }[];
-  }[] = [
+    children?: ReadonlyArray<{ label: string; icon: RubyIconData }>;
+  }> = [
     { label: 'Portfolio', icon: rubyStar },
     {
       label: 'Design system',

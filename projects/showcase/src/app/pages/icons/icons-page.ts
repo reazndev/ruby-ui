@@ -12,7 +12,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyCopyButton, RubyToggleButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySlider, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 import { RubyField, RubyInput, RubySearch, RubySearchClear } from '@reazndev/ruby-ui/fields';
 import {
@@ -26,6 +26,7 @@ import {
   RubyIcon,
   type RubyIconData,
   type RubyIconMorph,
+  type RubyIconReaction,
   RubyIconSet,
   type RubyIconSource,
   RubyIconState,
@@ -45,8 +46,9 @@ import {
   rubyVolumeX,
   rubyX,
 } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
-
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { drawingPaths, exportName, loadIcons } from './icon-data';
 
 const PAIRS: ReadonlyArray<readonly [RubyIconData, RubyIconData]> = [
@@ -104,8 +106,10 @@ const SOURCES: ReadonlyArray<{ key: RubyIconSource; label: string; short: string
     RubySearch,
     RubySearchClear,
     RubySegmented,
+    RubySelect,
     RubyShape,
     RubySlider,
+    RubySwitch,
     RubyToggle,
     RubyToggleButton,
   ],
@@ -130,6 +134,26 @@ export class IconsPage {
   /** How often each pair has been flipped; even shows the first icon. */
   protected readonly flips = signal(PAIRS.map(() => 0));
   protected readonly states = signal<RubyIconStatus[]>(RUNS.map(() => 'idle'));
+
+  protected readonly bell = rubyBell;
+  protected readonly heart = rubyHeart;
+  protected readonly iconSource = signal<RubyIconSource>('lucide');
+  protected readonly iconMorph = signal<RubyIconMorph>('ease');
+  protected readonly badge = signal(false);
+  protected readonly state = signal<RubyIconStatus>('idle');
+  protected readonly stateMorph = signal<RubyIconMorph>('stagger');
+  /** A heart pops when no reaction is set, so `pop` is the default here. */
+  protected readonly reaction = signal<RubyIconReaction>('pop');
+  protected readonly sourceOptions = pickOptions<RubyIconSource>(['lucide', 'hugeicons']);
+  protected readonly morphOptions = pickOptions<RubyIconMorph>(['ease', 'spring', 'stagger']);
+  protected readonly stateOptions = pickOptions<RubyIconStatus>(['idle', 'busy', 'done', 'error']);
+  protected readonly reactionOptions = pickOptions<RubyIconReaction>([
+    'spin',
+    'ring',
+    'pop',
+    'fly',
+    'shake',
+  ]);
 
   /**
    * Every icon, fetched as data: importing RUBY_ICONS would put the whole set (several MB) in the

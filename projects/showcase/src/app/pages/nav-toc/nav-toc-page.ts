@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyToc, type RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyToc, type RubyTocItem, type RubyTocLook } from '@reazndev/ruby-ui/navigation';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const sections = (prefix: string): RubyTocItem[] => [
   { id: `${prefix}-intro`, label: 'Introduction' },
@@ -13,7 +15,7 @@ const sections = (prefix: string): RubyTocItem[] => [
 
 @Component({
   selector: 'sc-nav-toc-page',
-  imports: [SC_KIT, RubyToc],
+  imports: [SC_KIT, RubyToc, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -98,6 +100,50 @@ const sections = (prefix: string): RubyTocItem[] => [
           </div>
         </ng-container>
       </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ look: look() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Look
+            <ruby-select
+              [options]="lookOptions"
+              [value]="look()"
+              (valueChange)="look.set($event ?? 'thumb')"
+              aria-label="Look"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <div class="doc">
+            <ruby-toc
+              [look]="look()"
+              [items]="play"
+              [scrollRoot]="playArticle"
+            />
+            <article #playArticle>
+              @for (s of play; track s.id) {
+                <section>
+                  <h3
+                    [id]="s.id"
+                    [class.sub]="s.level === 2"
+                    >{{ s.label }}</h3
+                  >
+                  <p
+                    >Layers, paint and motion come from tokens, so a theme or speed change applies
+                    everywhere at once.</p
+                  >
+                  <p>Every surface is drawn by one shape engine with G2 corners.</p>
+                </section>
+              }
+            </article>
+          </div>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -145,4 +191,7 @@ export class NavTocPage {
   protected readonly nested = sections('nested');
   protected readonly flat = sections('flat').filter((s) => s.level !== 2);
   protected readonly progress = sections('progress');
+  protected readonly play = sections('play');
+  protected readonly look = signal<RubyTocLook>('thumb');
+  protected readonly lookOptions = pickOptions<RubyTocLook>(['thumb', 'progress']);
 }

@@ -191,7 +191,13 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ look: look(), type: type(), bodyAlign: bodyAlign(), disabled: disabled() }"
+        [values]="{
+          look: look(),
+          type: type(),
+          bodyAlign: bodyAlign(),
+          disabled: disabled(),
+          keepMounted: keepMounted(),
+        }"
       >
         <div
           *rubyLazy
@@ -223,6 +229,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
           /></label>
           <ruby-switch [(checked)]="icons">Icons</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="keepMounted">Keep mounted</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-accordion
@@ -235,18 +242,21 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               value="schedule"
               title="Schedule"
               [icon]="icons() ? calendar : undefined"
+              [keepMounted]="keepMounted()"
               >Timelines, reminders and conflict checks.</ruby-accordion-item
             >
             <ruby-accordion-item
               value="payments"
               title="Payments"
               [icon]="icons() ? creditCard : undefined"
+              [keepMounted]="keepMounted()"
               >Cards, invoices and refunds in one place.</ruby-accordion-item
             >
             <ruby-accordion-item
               value="alerts"
               title="Alerts"
               [icon]="icons() ? bell : undefined"
+              [keepMounted]="keepMounted()"
               >Choose what pings you and when.</ruby-accordion-item
             >
           </ruby-accordion>
@@ -268,6 +278,7 @@ export class DispAccordionPage {
   protected readonly bodyAlign = signal<RubyAccordionBodyAlign>('start');
   protected readonly icons = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly keepMounted = signal(true);
   protected readonly lookOptions = pickOptions<RubyAccordionLook>(['stack', 'tray']);
   protected readonly bodyAlignOptions = pickOptions<RubyAccordionBodyAlign>(['start', 'title']);
   protected readonly typeOptions = pickOptions<'single' | 'multiple'>(['single', 'multiple']);

@@ -77,7 +77,13 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 
       <sc-section
         title="Playground"
-        [values]="{ placement: placement(), disabled: disabled() }"
+        [values]="{
+          placement: placement(),
+          disabled: disabled(),
+          itemDisabled: itemDisabled(),
+          closeOnSelect: closeOnSelect(),
+          danger: danger(),
+        }"
       >
         <div
           *rubyLazy
@@ -92,6 +98,9 @@ import type { NgpPlacement } from 'ng-primitives/portal';
               aria-label="Placement"
           /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="itemDisabled">Disabled item</ruby-switch>
+          <ruby-switch [(checked)]="closeOnSelect">Close on select</ruby-switch>
+          <ruby-switch [(checked)]="danger">Danger</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <button
@@ -104,12 +113,22 @@ import type { NgpPlacement } from 'ng-primitives/portal';
           >
           <ng-template #playMenu>
             <ruby-menu>
-              <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
-              <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate</button>
+              <button
+                rubyMenuItem
+                [closeOnSelect]="closeOnSelect()"
+                ><ruby-icon [icon]="pencil" />Rename</button
+              >
+              <button
+                rubyMenuItem
+                [disabled]="itemDisabled()"
+                [closeOnSelect]="closeOnSelect()"
+                ><ruby-icon [icon]="copy" />Duplicate</button
+              >
               <hr />
               <button
                 rubyMenuItem
-                danger
+                [danger]="danger()"
+                [closeOnSelect]="closeOnSelect()"
                 ><ruby-icon [icon]="trash" />Delete</button
               >
             </ruby-menu>
@@ -245,6 +264,9 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 export class OvlMenuPage {
   protected readonly placement = signal<NgpPlacement>('bottom-start');
   protected readonly disabled = signal(false);
+  protected readonly itemDisabled = signal(false);
+  protected readonly closeOnSelect = signal(true);
+  protected readonly danger = signal(true);
   protected readonly placementOptions = pickOptions<NgpPlacement>([
     'top-start',
     'top-end',

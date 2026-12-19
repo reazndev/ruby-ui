@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock, type RubyCodeLang } from '@reazndev/ruby-ui/data';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { SC_KIT } from '@showcase/kit/kit';
 
 const TS = `
@@ -48,7 +50,7 @@ const BASH = `
 
 @Component({
   selector: 'sc-data-code-page',
-  imports: [SC_KIT, RubyCodeBlock, RubySwitch],
+  imports: [SC_KIT, RubyCodeBlock, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -127,22 +129,49 @@ const BASH = `
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ lineNumbers: lineNumbers(), copyable: copyable() }"
+        [values]="{
+          lang: lang(),
+          languageIcon: languageIcon(),
+          lineNumbers: lineNumbers(),
+          copyable: copyable(),
+          shownLines: shownLines(),
+          filename: filename(),
+        }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <label class="ctrl"
+            >Language
+            <ruby-select
+              [options]="langOptions"
+              [value]="lang()"
+              (valueChange)="lang.set($event ?? 'ts')"
+              aria-label="Language"
+          /></label>
+          <label class="ctrl"
+            >Lines
+            <ruby-select
+              [options]="maxLineOptions"
+              [value]="maxLines()"
+              (valueChange)="maxLines.set($event ?? 0)"
+              aria-label="Lines shown"
+          /></label>
+          <ruby-switch [(checked)]="languageIcon">Language icon</ruby-switch>
           <ruby-switch [(checked)]="lineNumbers">Line numbers</ruby-switch>
           <ruby-switch [(checked)]="copyable">Copy button</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-code-block
             class="demo"
-            filename="approach.ts"
+            [lang]="lang()"
+            [filename]="filename()"
+            [languageIcon]="languageIcon()"
             [lineNumbers]="lineNumbers()"
             [copyable]="copyable()"
-            [code]="ts"
+            [maxLines]="shownLines()"
+            [code]="code()"
           />
         </ng-container>
       </sc-section>
@@ -175,4 +204,32 @@ export class DataCodePage {
   protected readonly bash = BASH;
   protected readonly lineNumbers = signal(true);
   protected readonly copyable = signal(true);
+  protected readonly languageIcon = signal(true);
+  protected readonly lang = signal<RubyCodeLang>('ts');
+  /** 0 shows every line. */
+  protected readonly maxLines = signal(0);
+  protected readonly shownLines = computed(() => this.maxLines() || undefined);
+  protected readonly langOptions = pickOptions<RubyCodeLang>([
+    'ts',
+    'html',
+    'scss',
+    'json',
+    'bash',
+    'text',
+  ]);
+  protected readonly maxLineOptions: Array<RubyPickOption<number>> = [
+    { value: 0, label: 'All' },
+    ...[2, 4].map((value) => ({ value, label: String(value) })),
+  ];
+  /** The Playground's code and file name follow the picked language. */
+  private readonly samples: Record<RubyCodeLang, { filename: string; code: string }> = {
+    ts: { filename: 'approach.ts', code: TS },
+    html: { filename: 'card.html', code: HTML },
+    scss: { filename: 'card.scss', code: SCSS },
+    json: { filename: 'package.json', code: JSON_SRC },
+    bash: { filename: 'build.sh', code: BASH },
+    text: { filename: 'notes.txt', code: TS },
+  };
+  protected readonly filename = computed(() => this.samples[this.lang()].filename);
+  protected readonly code = computed(() => this.samples[this.lang()].code);
 }

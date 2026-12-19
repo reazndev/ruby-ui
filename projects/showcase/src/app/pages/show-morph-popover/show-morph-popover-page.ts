@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
   rubyCopy,
@@ -11,12 +11,14 @@ import {
   rubyPlus,
   rubyShare,
 } from '@reazndev/ruby-ui/icons';
-import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { RubyMorphPopover, type RubyMorphPopoverVariant } from '@reazndev/ruby-ui/showpiece';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-show-morph-popover-page',
-  imports: [SC_KIT, RubyMorphPopover, RubyButton, RubyIconButton],
+  imports: [SC_KIT, RubyMorphPopover, RubyButton, RubyIconButton, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -105,6 +107,58 @@ import { SC_KIT } from '@showcase/kit/kit';
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section
+        title="Playground"
+        [values]="{ variant: variant() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Variant
+            <ruby-select
+              [options]="variantOptions"
+              [value]="variant()"
+              (valueChange)="variant.set($event ?? 'pill')"
+              aria-label="Variant"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <div
+            class="stage-row"
+            [class.end]="variant() === 'corner'"
+          >
+            <ruby-morph-popover
+              [variant]="variant()"
+              label="New"
+              [icon]="rubyPlus"
+            >
+              <div class="menu">
+                <button
+                  rubyButton
+                  variant="ghost"
+                  [icon]="rubyListChecks"
+                  >Issue</button
+                >
+                <button
+                  rubyButton
+                  variant="ghost"
+                  [icon]="rubyFolder"
+                  >Project</button
+                >
+                <button
+                  rubyButton
+                  variant="ghost"
+                  [icon]="rubyFileText"
+                  >Document</button
+                >
+              </div>
+            </ruby-morph-popover>
+          </div>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -161,4 +215,6 @@ export class ShowMorphPopoverPage {
   protected readonly rubyListChecks = rubyListChecks;
   protected readonly rubyFolder = rubyFolder;
   protected readonly rubyFileText = rubyFileText;
+  protected readonly variant = signal<RubyMorphPopoverVariant>('pill');
+  protected readonly variantOptions = pickOptions<RubyMorphPopoverVariant>(['pill', 'corner']);
 }

@@ -71,6 +71,8 @@ jobs:
       - run: bun run ui:install
       - name: Check the API docs and examples
         run: bun run docs:check
+      - name: Every playground covers its component's options
+        run: node tools/api-docs/extract.cjs && bun run playground:check
       - name: Generated files are committed
         if: ${{ !cancelled() }}
         run: git diff --exit-code -- projects/showcase/public projects/ui/design-catalog.json

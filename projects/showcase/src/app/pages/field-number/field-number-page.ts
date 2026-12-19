@@ -163,7 +163,14 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ buttons: buttons(), step: step(), disabled: disabled() }"
+        [values]="{
+          buttons: buttons(),
+          step: step(),
+          largeStep: largeStep(),
+          max: max(),
+          disabled: disabled(),
+          readonly: readonly(),
+        }"
       >
         <div
           *rubyLazy
@@ -185,15 +192,35 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="step.set($event ?? 1)"
               aria-label="Step"
           /></label>
+          <label class="ctrl"
+            >Large step
+            <ruby-select
+              [options]="largeStepOptions"
+              [value]="largeStep()"
+              (valueChange)="largeStep.set($event ?? 10)"
+              aria-label="Large step"
+          /></label>
+          <label class="ctrl"
+            >Max
+            <ruby-select
+              [options]="maxOptions"
+              [value]="max()"
+              (valueChange)="max.set($event ?? noMax)"
+              aria-label="Max"
+          /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read-only</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-number-field
             [buttons]="buttons()"
             [step]="step()"
+            [largeStep]="largeStep()"
             [disabled]="disabled()"
+            [readonly]="readonly()"
             [(value)]="amount"
             [min]="0"
+            [max]="max()"
             aria-label="Amount"
           />
         </ng-container>
@@ -225,6 +252,20 @@ export class FieldNumberPage {
   protected readonly buttons = signal<RubyNumberFieldButtons>('split');
   protected readonly step = signal(1);
   protected readonly disabled = signal(false);
+  protected readonly readonly = signal(false);
+  protected readonly largeStep = signal(10);
+  protected readonly largeStepOptions: Array<RubyPickOption<number>> = [10, 25, 50].map(
+    (value) => ({
+      value,
+      label: String(value),
+    }),
+  );
+  protected readonly noMax = Infinity;
+  protected readonly max = signal(this.noMax);
+  protected readonly maxOptions: Array<RubyPickOption<number>> = [
+    { value: this.noMax, label: 'None' },
+    ...[10, 20].map((value) => ({ value, label: String(value) })),
+  ];
   protected readonly amount = signal<number | null>(8);
   protected readonly buttonOptions = pickOptions(this.placements);
   protected readonly stepOptions: Array<RubyPickOption<number>> = [1, 5, 10].map((value) => ({

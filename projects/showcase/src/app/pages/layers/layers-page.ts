@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyLayer, type RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyLayer, type RubyLayerLevel, type RubyPaint, RubyShape } from '@reazndev/ruby-ui';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface Tile {
   layer: RubyLayerLevel;
@@ -19,7 +21,7 @@ const TILES: Tile[] = [
 
 @Component({
   selector: 'sc-layers-page',
-  imports: [SC_KIT, RubyShape, RubyLayer],
+  imports: [SC_KIT, RubyShape, RubyLayer, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -93,6 +95,42 @@ const TILES: Tile[] = [
           </div>
         </sc-section>
       }
+
+      <sc-section
+        title="Playground"
+        [values]="{ layer: layer(), paint: paint() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Layer
+            <ruby-select
+              [options]="layerOptions"
+              [value]="layer()"
+              (valueChange)="layer.set($event ?? 1)"
+              aria-label="Layer"
+          /></label>
+          <label class="ctrl"
+            >Paint
+            <ruby-select
+              [options]="paintOptions"
+              [value]="paint()"
+              (valueChange)="paint.set($event ?? 'float')"
+              aria-label="Paint"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <div
+            class="tile solo"
+            rubyShape
+            [rubyLayer]="layer()"
+            [rubyPaint]="paint()"
+            ><b>{{ layerName() }}</b></div
+          >
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -132,6 +170,9 @@ const TILES: Tile[] = [
     .tile span {
       font-size: 12px;
       color: var(--fg-2);
+    }
+    .solo {
+      width: 200px;
     }
     .knob {
       width: 30px;
@@ -192,4 +233,14 @@ const TILES: Tile[] = [
 export class LayersPage {
   protected readonly themes = ['light', 'dark'] as const;
   protected readonly tiles = TILES;
+  protected readonly layer = signal<RubyLayerLevel>(1);
+  protected readonly layerOptions = TILES.map(({ layer, name }) => ({ value: layer, label: name }));
+  protected readonly layerName = computed(() => TILES.find((t) => t.layer === this.layer())?.name);
+  protected readonly paintOptions = pickOptions<RubyPaint>([
+    'float',
+    'control',
+    'quiet',
+    'primary',
+  ]);
+  protected readonly paint = signal<RubyPaint>('float');
 }

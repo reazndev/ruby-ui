@@ -167,7 +167,11 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ variant: variant(), disableCompany: disableCompany() }"
+        [values]="{
+          variant: variant(),
+          disableCompany: disableCompany(),
+          currentPricing: currentPricing(),
+        }"
       >
         <div
           *rubyLazy
@@ -182,6 +186,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               aria-label="Variant"
           /></label>
           <ruby-switch [(checked)]="disableCompany">Disable Company</ruby-switch>
+          <ruby-switch [(checked)]="currentPricing">Pricing current</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <div class="bar">
@@ -246,6 +251,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               <ruby-nav-item
                 label="Pricing"
                 href="#"
+                [current]="currentPricing()"
               />
             </ruby-nav-menu>
           </div>
@@ -316,6 +322,7 @@ export class NavMenuPage {
   protected readonly rubyUsers = rubyUsers;
   protected readonly rubyGlobe = rubyGlobe;
   protected readonly disableCompany = signal(false);
+  protected readonly currentPricing = signal(false);
   protected readonly variant = signal<RubyNavMenuVariant>('slide');
   protected readonly variantOptions = pickOptions<RubyNavMenuVariant>(['slide', 'morph']);
   protected readonly versions: Array<{ name: string; label: string; variant: RubyNavMenuVariant }> =
