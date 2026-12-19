@@ -113,6 +113,8 @@ export interface RubyLabels {
   closeNavigation: string;
   expandSidebar: string;
   collapseSidebar: string;
+  /** Names the chevron that folds a sidebar parent's children; its state is announced apart. */
+  sidebarChildren: (parent: string) => string;
   // Navigation: pagination
   pagination: string;
   firstPage: string;

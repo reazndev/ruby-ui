@@ -173,6 +173,7 @@ module.exports = [
         [
           'RubySidebar',
           'RubySidebarSection',
+          'RubySidebarGroup',
           'RubySidebarItem',
           'RubySidebarItemAction',
           'RubySidebarTrigger',

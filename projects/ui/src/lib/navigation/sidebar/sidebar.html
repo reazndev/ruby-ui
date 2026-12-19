@@ -54,7 +54,7 @@
       rubyScrollFade="y"
       [attr.aria-label]="label()"
       #zone="rubyHoverZone"
-      rubyHoverZone=".ruby-side-heading, .ruby-side-item:not(.ruby-side-body[data-closed] *)"
+      rubyHoverZone=".ruby-side-heading, .ruby-side-item:not(.ruby-side-body[data-closed] *, [data-collapsed] [data-nested], .ruby-side-group[data-closed] [data-nested])"
       (rubyHoverZoneChange)="hot.set($event)"
       (scroll)="zone.set(null)"
       (keydown)="zone.set(null)"

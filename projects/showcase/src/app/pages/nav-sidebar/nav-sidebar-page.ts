@@ -3,23 +3,33 @@ import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   rubyCalendar,
+  rubyComponent,
   rubyFolder,
   rubyHouse,
   rubyInbox,
   rubyLayers,
+  rubyLayoutGrid,
+  rubyLifeBuoy,
   rubyMenu,
+  rubyPalette,
   rubySettings,
   rubyStar,
   rubyUsers,
+  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
-import { RubySidebarImports, type RubySidebarMobile } from '@reazndev/ruby-ui/navigation';
+import { RubySearchImports } from '@reazndev/ruby-ui/fields';
+import {
+  RubySidebarImports,
+  type RubySidebarMobile,
+  type RubySidebarScroll,
+} from '@reazndev/ruby-ui/navigation';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-nav-sidebar-page',
-  imports: [SC_KIT, RubySidebarImports, RubyIconButton, RubySelect, RubySwitch],
+  imports: [SC_KIT, RubySidebarImports, RubySearchImports, RubyIconButton, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -54,14 +64,37 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [(open)]="projectsOpen"
           >
             @for (i of projects; track i.label) {
-              <a
-                rubySidebarItem
-                href="#"
-                [label]="i.label"
-                [icon]="i.icon"
-                [active]="active() === i.label"
-                (click)="go($event, i.label)"
-              ></a>
+              @if (i.children) {
+                <ruby-sidebar-group>
+                  <a
+                    rubySidebarItem
+                    href="#"
+                    [label]="i.label"
+                    [icon]="i.icon"
+                    [active]="active() === i.label"
+                    (click)="go($event, i.label)"
+                  ></a>
+                  @for (c of i.children; track c.label) {
+                    <a
+                      rubySidebarItem
+                      href="#"
+                      [label]="c.label"
+                      [icon]="c.icon"
+                      [active]="active() === c.label"
+                      (click)="go($event, c.label)"
+                    ></a>
+                  }
+                </ruby-sidebar-group>
+              } @else {
+                <a
+                  rubySidebarItem
+                  href="#"
+                  [label]="i.label"
+                  [icon]="i.icon"
+                  [active]="active() === i.label"
+                  (click)="go($event, i.label)"
+                ></a>
+              }
             }
           </ruby-sidebar-section>
           <div
@@ -110,14 +143,37 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             </ruby-sidebar-section>
             <ruby-sidebar-section label="Projects">
               @for (i of projects; track i.label) {
-                <a
-                  rubySidebarItem
-                  href="#"
-                  [label]="i.label"
-                  [icon]="i.icon"
-                  [active]="active() === i.label"
-                  (click)="go($event, i.label)"
-                ></a>
+                @if (i.children) {
+                  <ruby-sidebar-group>
+                    <a
+                      rubySidebarItem
+                      href="#"
+                      [label]="i.label"
+                      [icon]="i.icon"
+                      [active]="active() === i.label"
+                      (click)="go($event, i.label)"
+                    ></a>
+                    @for (c of i.children; track c.label) {
+                      <a
+                        rubySidebarItem
+                        href="#"
+                        [label]="c.label"
+                        [icon]="c.icon"
+                        [active]="active() === c.label"
+                        (click)="go($event, c.label)"
+                      ></a>
+                    }
+                  </ruby-sidebar-group>
+                } @else {
+                  <a
+                    rubySidebarItem
+                    href="#"
+                    [label]="i.label"
+                    [icon]="i.icon"
+                    [active]="active() === i.label"
+                    (click)="go($event, i.label)"
+                  ></a>
+                }
               }
             </ruby-sidebar-section>
             <div
@@ -135,13 +191,22 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ collapsed: collapsed(), mobile: mobile() }"
+        [values]="{
+          collapsed: collapsed(),
+          collapsible: collapsible() && icons(),
+          mobile: mobile(),
+          scroll: scroll(),
+          query: query(),
+        }"
       >
         <div
           *rubyLazy
           class="controls"
         >
           <ruby-switch [(checked)]="collapsed">Collapsed</ruby-switch>
+          @if (icons()) {
+            <ruby-switch [(checked)]="collapsible">Collapsible</ruby-switch>
+          }
           <label class="ctrl"
             >Phone
             <ruby-select
@@ -150,12 +215,35 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="mobile.set($event ?? 'drawer')"
               aria-label="Phone mode"
           /></label>
+          <label class="ctrl"
+            >Scroll
+            <ruby-select
+              [options]="scrollOptions"
+              [value]="scroll()"
+              (valueChange)="scroll.set($event ?? 'panel')"
+              aria-label="Scroll"
+          /></label>
+          <ruby-switch
+            [(checked)]="search"
+            (checkedChange)="$event || query.set('')"
+            >Search</ruby-switch
+          >
+          <ruby-switch [(checked)]="footer">Footer</ruby-switch>
+          <ruby-switch [(checked)]="icons">Icons</ruby-switch>
+          <ruby-switch [(checked)]="badges">Badges</ruby-switch>
+          <ruby-switch [(checked)]="nesting">Nesting</ruby-switch>
+          @if (nesting()) {
+            <ruby-switch [(checked)]="groupOpen">Children shown</ruby-switch>
+          }
         </div>
         <ng-container *rubyLazy>
           <ruby-sidebar
             class="demo"
             [(collapsed)]="collapsed"
+            [collapsible]="collapsible() && icons()"
             [mobile]="mobile()"
+            [scroll]="scroll()"
+            [query]="query()"
             label="Workspace"
           >
             <span
@@ -163,14 +251,33 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               class="brand"
               ><i></i>Ruby Labs</span
             >
+            @if (search()) {
+              <ruby-field
+                rubySidebarTop
+                rubySearch
+              >
+                <input
+                  rubyInput
+                  type="search"
+                  placeholder="Search"
+                  aria-label="Search pages"
+                  [value]="query()"
+                  (input)="query.set($any($event.target).value)"
+                />
+                <button
+                  rubySearchClear
+                  (click)="query.set('')"
+                ></button>
+              </ruby-field>
+            }
             <ruby-sidebar-section>
               @for (i of top; track i.label) {
                 <a
                   rubySidebarItem
                   href="#"
                   [label]="i.label"
-                  [icon]="i.icon"
-                  [badge]="i.badge"
+                  [icon]="icons() ? i.icon : undefined"
+                  [badge]="badges() ? i.badge : undefined"
                   [active]="active() === i.label"
                   (click)="go($event, i.label)"
                 ></a>
@@ -181,16 +288,51 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               [(open)]="projectsOpen"
             >
               @for (i of projects; track i.label) {
+                @if (i.children && nesting()) {
+                  <ruby-sidebar-group [(open)]="groupOpen">
+                    <a
+                      rubySidebarItem
+                      href="#"
+                      [label]="i.label"
+                      [icon]="icons() ? i.icon : undefined"
+                      [active]="active() === i.label"
+                      (click)="go($event, i.label)"
+                    ></a>
+                    @for (c of i.children; track c.label) {
+                      <a
+                        rubySidebarItem
+                        href="#"
+                        [label]="c.label"
+                        [icon]="icons() ? c.icon : undefined"
+                        [active]="active() === c.label"
+                        (click)="go($event, c.label)"
+                      ></a>
+                    }
+                  </ruby-sidebar-group>
+                } @else {
+                  <a
+                    rubySidebarItem
+                    href="#"
+                    [label]="i.label"
+                    [icon]="icons() ? i.icon : undefined"
+                    [active]="active() === i.label"
+                    (click)="go($event, i.label)"
+                  ></a>
+                }
+              }
+            </ruby-sidebar-section>
+            @if (footer()) {
+              <div rubySidebarFooter>
                 <a
                   rubySidebarItem
                   href="#"
-                  [label]="i.label"
-                  [icon]="i.icon"
-                  [active]="active() === i.label"
-                  (click)="go($event, i.label)"
+                  label="Help"
+                  [icon]="icons() ? help : undefined"
+                  [active]="active() === 'Help'"
+                  (click)="go($event, 'Help')"
                 ></a>
-              }
-            </ruby-sidebar-section>
+              </div>
+            }
             <div
               rubySidebarMain
               class="main"
@@ -224,7 +366,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
     }
     .demo {
       width: 100%;
-      height: 420px;
+      height: 520px;
     }
     .brand {
       display: inline-flex;
@@ -260,6 +402,17 @@ export class NavSidebarPage {
   protected readonly collapsed = signal(false);
   protected readonly mobile = signal<RubySidebarMobile>('drawer');
   protected readonly mobileOptions = pickOptions<RubySidebarMobile>(['drawer', 'rail']);
+  protected readonly collapsible = signal(true);
+  protected readonly scroll = signal<RubySidebarScroll>('panel');
+  protected readonly scrollOptions = pickOptions<RubySidebarScroll>(['panel', 'page']);
+  protected readonly search = signal(false);
+  protected readonly query = signal('');
+  protected readonly footer = signal(false);
+  protected readonly icons = signal(true);
+  protected readonly badges = signal(true);
+  protected readonly nesting = signal(true);
+  protected readonly groupOpen = signal(true);
+  protected readonly help = rubyLifeBuoy;
   protected readonly projectsOpen = signal(true);
   protected readonly top = [
     { label: 'Home', icon: rubyHouse, badge: undefined },
@@ -267,9 +420,21 @@ export class NavSidebarPage {
     { label: 'Calendar', icon: rubyCalendar, badge: undefined },
     { label: 'Team', icon: rubyUsers, badge: undefined },
   ];
-  protected readonly projects = [
+  protected readonly projects: readonly {
+    label: string;
+    icon: RubyIconData;
+    children?: readonly { label: string; icon: RubyIconData }[];
+  }[] = [
     { label: 'Portfolio', icon: rubyStar },
-    { label: 'Design system', icon: rubyLayers },
+    {
+      label: 'Design system',
+      icon: rubyLayers,
+      children: [
+        { label: 'Tokens', icon: rubyPalette },
+        { label: 'Components', icon: rubyComponent },
+        { label: 'Patterns', icon: rubyLayoutGrid },
+      ],
+    },
     { label: 'Archive', icon: rubyFolder },
     { label: 'Settings', icon: rubySettings },
   ];
