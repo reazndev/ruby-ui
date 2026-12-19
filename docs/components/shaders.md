@@ -42,7 +42,7 @@ import { RubyPixelFx } from '@reazndev/ruby-ui/pixel';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyPixelFx]` | `rubyPixelFx:  \| 'pixelate' \| 'halftone' \| 'crt' \| 'glitch' \| 'vhs' \| 'film' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'sketch' \| 'paint' \| 'led' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
+| `[rubyPixelFx]` | `rubyPixelFx: (typeof PIXEL_FX_MODES)[number] = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
 <!-- api:end -->
 
 ## Options

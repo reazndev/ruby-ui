@@ -13,6 +13,7 @@ import {
   output,
   signal,
   type TemplateRef,
+  viewChild,
   ViewContainerRef,
   ViewEncapsulation,
 } from '@angular/core';
@@ -23,6 +24,7 @@ import {
   type NgpDialogContext,
   NgpDialogDescription,
   NgpDialogManager,
+  NgpDialogOverlay,
   type NgpDialogRef,
   NgpDialogTitle,
 } from 'ng-primitives/dialog';
@@ -148,7 +150,7 @@ export class RubyDialogTrigger<R = unknown> {
  */
 @Component({
   selector: 'ruby-dialog',
-  imports: [RubyShape, RubyLayer, RubyScrollFade],
+  imports: [NgpDialogOverlay, RubyShape, RubyLayer, RubyScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }],
@@ -157,6 +159,12 @@ export class RubyDialogTrigger<R = unknown> {
     '[attr.data-tone]': 'tone()',
   },
   template: `
+    <div
+      #scrim
+      ngpDialogOverlay
+      class="ruby-dialog-scrim"
+      aria-hidden="true"
+    ></div>
     <div
       class="ruby-dialog-surface"
       rubyShape
@@ -176,46 +184,43 @@ export class RubyDialog {
   readonly tone = input<'neutral' | 'danger'>('neutral');
 
   private readonly ref = injectDialogRef();
+  private readonly scrim = viewChild.required<ElementRef<HTMLElement>>('scrim');
   private readonly speed = inject(RubyMotion);
   /** The morph and its content fades while they run. */
   private morphing: Animation[] = [];
 
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const destroyRef = inject(DestroyRef);
     if (!inject(RubyHotkeyScope, { self: true, optional: true })) {
       const leave = inject(RubyHotkeys).enter(uniqueId('ruby-dialog'));
-      inject(DestroyRef).onDestroy(leave);
+      destroyRef.onDestroy(leave);
     }
     if (!host.ownerDocument.defaultView?.MutationObserver) {
       return;
     }
-    const scrim = host.ownerDocument.createElement('div');
-    scrim.className = 'ruby-dialog-scrim';
-    scrim.setAttribute('aria-hidden', 'true');
-    // The scrim leaves with the panel: ng-primitives marks the panel data-exit before removing it.
-    const exit = new MutationObserver(() => {
-      const leaving = host.hasAttribute('data-exit');
-      scrim.toggleAttribute('data-exit', leaving);
-      if (leaving) {
-        this.handOver(host);
-      }
-    });
-    exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
 
     afterNextRender(() => {
+      // Keep the backdrop outside the panel's transform as it grows from the trigger.
+      const scrim = this.scrim().nativeElement;
       host.before(scrim);
-      requestAnimationFrame(() => scrim.setAttribute('data-on', ''));
+      const exit = new MutationObserver(() => {
+        if (host.hasAttribute('data-exit')) {
+          this.handOver(host);
+        }
+      });
+      exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
+      destroyRef.onDestroy(() => {
+        exit.disconnect();
+        cancelAnimations(this.morphing);
+        scrim.remove();
+      });
       const trigger = this.ref.config.triggerElement;
       if (trigger?.isConnected !== true) {
         return;
       }
       originFrom(trigger, host);
       this.morph(trigger, host);
-    });
-    inject(DestroyRef).onDestroy(() => {
-      exit.disconnect();
-      cancelAnimations(this.morphing);
-      scrim.remove();
     });
   }
 

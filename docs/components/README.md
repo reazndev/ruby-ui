@@ -332,8 +332,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Command menu](command-menu.md) | `ruby-command-menu`, `[rubyCommandTrigger]`, `[rubyCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
 | [Settings](settings.md) | `ruby-settings-section`, `ruby-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
 | [Save bar](save-bar.md) | `ruby-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
-| [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
-| [Theme toggle](theme-toggle.md) | `button[rubyThemeToggle]` | One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide |
+| [Theme toggle](theme-toggle.md) | `button[rubyThemeToggle]` | A sun and moon button that switches the app between light and dark |
 
 ### Showpieces
 
@@ -356,7 +355,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | [Pricing](pricing.md) | `ruby-pricing`, `ruby-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ruby-logo-strip`, `ruby-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
 | [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page |
-| [Footer](footer.md) | `ruby-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
+| [Footer](footer.md) | `ruby-site-footer` | A site footer with a brand, link columns, a note and an optional theme button |
 
 ### Charts
 

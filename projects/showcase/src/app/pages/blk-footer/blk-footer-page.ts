@@ -12,7 +12,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
   template: `
     <sc-page
       title="Footer"
-      lede="Link columns, a note, and the theme and speed controls for the whole site."
+      lede="Link columns, a note and a theme toggle."
     >
       <sc-section title="Columns">
         <ruby-site-footer

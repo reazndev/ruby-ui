@@ -6,7 +6,7 @@ selectors: [ruby-settings-section, ruby-settings-row]
 showcase: /settings-section
 summary: A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
 layer: −1 card
-related: [switch, segmented-control, select, save-bar, theme-and-motion-settings]
+related: [switch, segmented-control, select, save-bar, theme-toggle]
 ---
 
 # Settings
@@ -17,7 +17,7 @@ A settings group: a heading and description above one card of rows, each row a l
 
 - Preference pages, one section per topic: Notifications, Workspace, Security.
 - Changes saved together with a save step: add a [save-bar](save-bar.md) under the sections.
-- Theme and motion: [theme-and-motion-settings](theme-and-motion-settings.md) brings its own controls.
+- Use the [theme toggle](theme-toggle.md) for dark mode.
 - Rows of records or data: [list](list.md) or [table](table.md).
 
 ## Quick start
@@ -68,15 +68,13 @@ checkbox or button stays beside the label.
 
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
-// imports: [RubyButtonImports, RubyAppearanceSettings]
+import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+// imports: [RubyButtonImports, RubyThemeToggle]
 ```
-
-Use the tiles inside a settings section. The compact version draws its own card and fits a menu.
 
 ```html
 <ruby-settings-section heading="Appearance">
-  <ruby-appearance-settings look="tiles" />
+  <ruby-settings-row label="Dark mode"><button rubyThemeToggle></button></ruby-settings-row>
 </ruby-settings-section>
 ```
 

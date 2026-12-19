@@ -21,7 +21,7 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
   'settings-section': { load: () => pattern().then((m) => m.SettingsPreview) },
   'save-bar': { load: () => pattern().then((m) => m.SaveBarPreview) },
   auth: { load: () => pattern().then((m) => m.AuthPreview) },
-  appearance: { load: () => pattern().then((m) => m.AppearancePreview) },
+  'theme-toggle': { load: () => pattern().then((m) => m.ThemeTogglePreview) },
 
   cursor: { load: () => showpiece().then((m) => m.CursorTrailPreview) },
   preloaders: { load: () => showpiece().then((m) => m.PreloadersPreview) },

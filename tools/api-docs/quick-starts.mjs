@@ -13,7 +13,7 @@ const guides = [
   'number-field',
   'rating',
   'table',
-  'theme-and-motion-settings',
+  'theme-toggle',
   'toast-card',
   'icons',
 ];

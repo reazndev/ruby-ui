@@ -65,7 +65,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Fieldset](components/fieldset.md): Group related form fields under a legend and an optional hint, with spacing and type only and no border
 - [File upload](components/file-upload.md): Take files by drop, paste or picker, and list each one with progress, size, errors and remove
 - [Floating action button](components/floating-action-button.md): A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
-- [Footer](components/footer.md): The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
+- [Footer](components/footer.md): A site footer with a brand, link columns, a note and an optional theme button
 - [Form field](components/form-field.md): The wrapper that ties a label, a control, help text and error messages together for any form control
 - [Fuse](components/fuse.md): One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
 - [Gradient](components/gradient.md): An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect
@@ -160,8 +160,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Text reveal](components/text-reveal.md): Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view
 - [Text scramble](components/text-scramble.md): Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes
 - [Text shimmer](components/text-shimmer.md): A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating)
-- [Theme and motion settings](components/theme-and-motion-settings.md): Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
-- [Theme toggle](components/theme-toggle.md): One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide
+- [Theme toggle](components/theme-toggle.md): A sun and moon button that switches the app between light and dark
 - [Thread](components/thread.md): A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
 - [Tilt and spotlight](components/tilt-spotlight-magnetic.md): Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen
 - [Time field](components/time-field.md): Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value

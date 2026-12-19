@@ -347,11 +347,12 @@ provideRuby({
 })
 ```
 
-Users can override the first three settings in Appearance. The system can also
-request more contrast and reduced transparency. Density stays under app control.
+Bind your own controls to the signals on `RubyPreferences` to let users change
+these settings. The system can also request more contrast and reduced transparency.
+Density stays under app control.
 The table uses the app density unless you set its own density.
 
-Set `preferences.persist` to true to remember the three Appearance switches.
+Set `preferences.persist` to true to remember changes to these preferences.
 By default they reset on reload.
 
 ## Phones and right-to-left layouts

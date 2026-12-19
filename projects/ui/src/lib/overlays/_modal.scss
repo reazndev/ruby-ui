@@ -1,4 +1,4 @@
-@mixin backdrop($shown: data-enter, $blur: null, $exit: var(--t-hover)) {
+@mixin backdrop($blur: null, $exit: var(--t-hover)) {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -14,7 +14,7 @@
   }
   opacity: 0;
   transition: opacity var(--t-enter) var(--ease-out);
-  &[#{$shown}] {
+  &[data-enter] {
     opacity: 1;
   }
   &[data-exit] {
