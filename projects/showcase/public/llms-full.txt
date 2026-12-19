@@ -5491,7 +5491,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -9846,9 +9846,9 @@ group: Page blocks
 classes: [RubySiteFooter]
 selectors: [ruby-site-footer]
 showcase: /footer
-summary: The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
+summary: A site footer with a brand, link columns, a note and an optional theme button
 layer: 0 (on the ground)
-related: [block-frame, call-to-action, logos-and-quotes]
+related: [block-frame, call-to-action, logos-and-quotes, theme-toggle]
 ---
 
 # Footer
@@ -9861,8 +9861,8 @@ ruby-site-footer
     i
 ```
 
-The site footer: a brand on one side, link columns beside it, and a bottom line with a note and
-the appearance controls (theme and motion speed), which apply to the whole site and are remembered.
+The footer shows the brand beside the link columns. A note and a [theme toggle](theme-toggle.md)
+sit below them.
 
 ## Use it when / not when
 
@@ -9906,8 +9906,7 @@ columns: RubyFooterColumn[] = [
 - `layout` `stacked`: the brand sits above the columns at every width.
 - `note`: the bottom line text, such as a copyright.
 - The brand goes in the `[rubyFooterBrand]` slot.
-- The theme and motion controls load when the footer enters the viewport. Use
-  `[appearance]="false"` to omit them and skip that download.
+- Use `[appearance]="false"` to hide the theme button.
 
 ## Patterns
 
@@ -9929,9 +9928,8 @@ columns: RubyFooterColumn[] = [
 
 - The links are in a `nav` labelled "Footer". Each column heading is an `h3`.
 - Links use the link component; focus rings come from it.
-- The appearance controls change the theme and motion speed for the whole site and remember the
-  choice. Motion speed set to Instant turns off motion everywhere, including the other blocks.
-- No motion of its own beyond the appearance controls.
+- The theme button switches the site between light and dark. At Instant, the icon changes
+  without animation.
 
 ## Restyling
 
@@ -9945,7 +9943,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - Without `rubyFooterBrand` the brand area is empty; the footer still renders the columns.
-- `columns` defaults to an empty list, so a footer with no links shows only the note and controls.
+- `columns` defaults to an empty list, so a footer with no links shows only the note and theme button.
 
 ## Complete example
 
@@ -15127,7 +15125,7 @@ picked = signal<string[]>([]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-listbox` (RubyListbox) | `options: readonly RubyPickOption<T>[] = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
+| `ruby-listbox` (RubyListbox) | `options: ReadonlyArray<RubyPickOption<T>> = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
 | `[rubyOption]:not(ng-template)` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
@@ -16899,7 +16897,7 @@ effort = signal('high');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-model-picker` | `models: readonly RubyPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RubyPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
+| `ruby-model-picker` | `models: ReadonlyArray<RubyPickOption<M>> = required`<br>`[(model)]: M \| null = null`<br>`efforts: ReadonlyArray<RubyPickOption<E>> = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
 <!-- api:end -->
 
 ## Options
@@ -17852,7 +17850,7 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
+| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -18593,7 +18591,7 @@ activate(id: string) {
 | `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
 | `ruby-option-content` (RubyOptionContent) | `row: RubyOptionTemplate = –`<br>`option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
 | `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
-| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
+| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: Array<number \| null> = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
 | `ruby-range-band` (RubyRangeBand) | `rows: readonly RubyRangeRow[] = required` |
 | `[rubyPickFloat]` (RubyPickFloat) | `rubyPickFloat: HTMLElement \| null \| undefined = null` |
 | `ruby-calendar-month` (RubyCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false` |
@@ -23268,7 +23266,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` (RubySelect) | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-select` (RubySelect) | `disabled: boolean = false`<br>`(touch): void`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(open)]: boolean = false`<br>`look: 'field' \| 'quiet' = 'field'`<br>`label: string = –`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
 | `ng-template[rubyOption]` (RubyOptionTemplate) | – |
 <!-- api:end -->
 
@@ -23566,7 +23564,7 @@ selectors: [ruby-settings-section, ruby-settings-row]
 showcase: /settings-section
 summary: A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
 layer: −1 card
-related: [switch, segmented-control, select, save-bar, theme-and-motion-settings]
+related: [switch, segmented-control, select, save-bar, theme-toggle]
 ---
 
 # Settings
@@ -23593,7 +23591,7 @@ A settings group: a heading and description above one card of rows, each row a l
 
 - Preference pages, one section per topic: Notifications, Workspace, Security.
 - Changes saved together with a save step: add a [save-bar](save-bar.md) under the sections.
-- Theme and motion: [theme-and-motion-settings](theme-and-motion-settings.md) brings its own controls.
+- Use the [theme toggle](theme-toggle.md) for dark mode.
 - Rows of records or data: [list](list.md) or [table](table.md).
 
 ## Quick start
@@ -23644,15 +23642,13 @@ checkbox or button stays beside the label.
 
 ```ts
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
-// imports: [RubyButtonImports, RubyAppearanceSettings]
+import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+// imports: [RubyButtonImports, RubyThemeToggle]
 ```
-
-Use the tiles inside a settings section. The compact version draws its own card and fits a menu.
 
 ```html
 <ruby-settings-section heading="Appearance">
-  <ruby-appearance-settings look="tiles" />
+  <ruby-settings-row label="Dark mode"><button rubyThemeToggle></button></ruby-settings-row>
 </ruby-settings-section>
 ```
 
@@ -23824,7 +23820,7 @@ import { RubyPixelFx } from '@reazndev/ruby-ui/pixel';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyPixelFx]` | `rubyPixelFx:  \| 'pixelate' \| 'halftone' \| 'crt' \| 'glitch' \| 'vhs' \| 'film' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'sketch' \| 'paint' \| 'led' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
+| `[rubyPixelFx]` | `rubyPixelFx: (typeof PIXEL_FX_MODES)[number] = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
 <!-- api:end -->
 
 ## Options
@@ -26108,7 +26104,7 @@ import { RubySparkline } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sparkline` | `values: readonly (number \| null)[] = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
+| `ruby-sparkline` | `values: ReadonlyArray<number \| null> = required`<br>`tone: 'accent' \| 'neutral' = 'accent'` |
 <!-- api:end -->
 
 ## Options
@@ -28816,7 +28812,7 @@ protected readonly sort = signal<RubySort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: readonly RubyColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: ReadonlyArray<RubyColumn<T>> = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
 | `ng-template[rubyCell]` (RubyCell) | `rubyCell: string = required` |
 <!-- api:end -->
 
@@ -30006,186 +30002,14 @@ export class Example {
 ```
 
 ---
-name: Theme and motion settings
-group: Page-level patterns
-classes: [RubyAppearanceSettings]
-selectors: [ruby-appearance-settings]
-showcase: /appearance
-summary: Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
-layer: −1 panel (compact look); tiles sit on the ground
-related: [settings, theme-toggle, segmented-control, slider, toggle-button, popover]
----
-
-# Theme and motion settings
-
-## Example structure
-
-```text
-ruby-appearance-settings
-```
-
-The app's appearance controls. They are wired to the theme and motion services, so a change applies to the whole app at once and is remembered in the browser.
-
-## Use it when / not when
-
-- A preferences page: the default `tiles` look.
-- A user menu or popover: the `compact` look.
-- One small control for the theme alone, in a sidebar or header: [theme toggle](theme-toggle.md).
-- Preferences of your own app, such as notification or density settings: [settings](settings.md) rows.
-- Theming one part of the page differently: set `data-theme` on that subtree instead; the roles follow it (see [design.md](../design.md)).
-
-## Quick start
-
-```ts
-import { RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
-// imports: [RubyAppearanceSettings]
-```
-
-```html
-<ruby-appearance-settings />
-<ruby-appearance-settings look="compact" />
-```
-
-## API
-
-<!-- api:start (generated, do not edit) -->
-| Selector | Inputs, models, outputs |
-|---|---|
-| `ruby-appearance-settings` | `look: 'tiles' \| 'compact' = 'tiles'` |
-<!-- api:end -->
-
-## Options
-
-| `look` | Looks like | Use it for |
-|---|---|---|
-| `tiles` (default) | Two theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
-| `compact` | A small −1 panel: an icon theme switch and a speed slider | Menus and popovers |
-
-Under the hood: `RubyTheme` holds the theme (`light` or `dark`). It starts from the device setting and follows it until the user picks the other theme, which it stores under `ru-theme`. There is no separate "System" choice: picking the device's own theme goes back to following the device. `RubyMotion` holds the speed index and stores it under `ru-speed`.
-
-The app picks the starting theme and speed in `provideRuby({ theme, motion })`. A configured `light`
-or `dark` mode no longer follows the device, and a stored user pick still wins over it.
-`persist: false` neither reads nor writes the stored picks. See [configuration.md](../configuration.md).
-
-## Paint the saved theme before Angular starts
-
-When the app follows the device and remembers a user's choice, put this script in the head
-before the stylesheet. Give it a nonce or hash if your content security policy requires one.
-Skip the script if you set `persist: false`.
-
-```html
-<script>
-  try {
-    const theme = localStorage.getItem('ru-theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-  } catch {}
-</script>
-```
-
-If the first frame still flashes light in system dark mode, set
-`optimization.styles.inlineCritical` to `false` in the production build options in `angular.json`.
-The browser then waits for the full theme stylesheet, including the dark media query, before it paints.
-
-## Patterns
-
-```ts
-import { inject } from '@angular/core';
-import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
-
-// In your component
-readonly theme = inject(RubyTheme);
-readonly motion = inject(RubyMotion);
-
-goDark() {
-  this.theme.mode.set('dark');
-}
-
-setInstant() {
-  this.motion.setSpeed(0); // index into RUBY_SPEEDS: 0 is Instant
-}
-```
-
-```html
-<!-- Compact look inside a popover opened from the user's avatar -->
-<ruby-appearance-settings look="compact" />
-```
-
-## Design advice
-
-- Use `tiles` on a settings page and `compact` in a menu. Do not show both on one screen.
-- Keep one source of truth: do not add a second theme switch that writes elsewhere.
-- Keep Instant as a choice. It is the default under reduced-motion preferences.
-- Do not put the compact panel on a card; it is already a −1 panel.
-
-## Accessibility and motion
-
-- The theme tiles are radio buttons in a group labelled "Theme", each named by its theme.
-- In the tiles look, the speed is a segmented control labelled "Motion speed", and a slider labelled "Motion speed" shows the speed name as its value text.
-- Motion: the ring slides between the theme tiles. A tile brightens on hover and pushes in a little when pressed. The speed name cross-fades when it changes. At Instant nothing moves.
-- Reduced motion starts at Instant until the user picks a speed in the session.
-
-## Restyling
-
-| Variable | Changes | Default |
-|---|---|---|
-| `--ruby-theme-and-motion-settings-radius` | Corner radius of the compact panel; the G2 shape follows it | `--r-card` (20px) |
-| `--ruby-theme-and-motion-settings-padding` | Padding inside the compact panel | `16px 16px 20px` |
-| `--ruby-theme-and-motion-settings-gap` | Space between rows in the compact panel | 14px |
-
-Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
-
-## Gotchas
-
-- Changes apply at once and need no save step.
-- Both settings live in the browser's localStorage. They are per browser, not per account; store them yourself if they must follow the user.
-- The speed is an index into the four speeds (Instant, Swift, Default, Calm), not a number of milliseconds. See [motion.md](../motion.md).
-
-## App preferences
-
-Both layouts include Smooth caret, Increase contrast and Reduce transparency.
-Use `provideRuby({ preferences: { smoothCaret: false, persist: false } })` to
-change the initial state and keep changes in memory. The default stores choices
-in local storage. Use `inject(RubyPreferences)` from `@reazndev/ruby-ui` to read
-or set the `smoothCaret`, `moreContrast` and `reduceTransparency` signals.
-System requests for higher contrast or reduced transparency still apply.
-Instant speed and forced colors keep the native caret.
-
-## Complete example
-
-```ts
-import { Component } from '@angular/core';
-import { RubyAppearanceSettings, type RubyAppearanceLook } from '@reazndev/ruby-ui/patterns';
-
-@Component({
-  selector: 'app-example',
-  imports: [RubyAppearanceSettings],
-  templateUrl: './example.html',
-})
-export class Example {
-  protected readonly looks: Array<{ look: RubyAppearanceLook; label: string }> = [
-    { look: 'tiles', label: 'Preview tiles, default' },
-    { look: 'compact', label: 'Compact panel' },
-  ];
-}
-```
-
-```html
-@for (v of looks; track v.look) {
-
-    <ruby-appearance-settings [look]="v.look" />
-
-}
-```
-
----
 name: Theme toggle
 group: Page-level patterns
 classes: [RubyThemeToggle]
 selectors: [button[rubyThemeToggle]]
-showcase: /appearance
-summary: One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide
+showcase: /theme-toggle
+summary: A sun and moon button that switches the app between light and dark
 layer: −1 field
-related: [theme-and-motion-settings, toggle-button, icon-button, segmented-control]
+related: [switch, toggle-button, icon-button, segmented-control]
 ---
 
 # Theme toggle
@@ -30194,16 +30018,16 @@ related: [theme-and-motion-settings, toggle-button, icon-button, segmented-contr
 
 ```text
 button rubyThemeToggle
+ruby-switch
 ```
 
-A −1 square that flips the whole app between light and dark. It is bound to `RubyTheme`, shows
-the theme in effect, and its sun and moon morph into each other.
+The button shows a sun in light mode and a moon in dark mode. Click it to change the theme
+for the whole app.
 
 ## Use it when / not when
 
 - A sidebar footer, a toolbar or a site header, where the theme needs one small control.
-- A preferences page or a user menu that also sets the motion speed:
-  [theme and motion settings](theme-and-motion-settings.md).
+- For a settings row, bind a [switch](switch.md) to the same theme.
 - Two or more modes that both need to stay visible: [segmented-control](segmented-control.md).
 - Any other on/off state: [toggle-button](toggle-button.md).
 
@@ -30228,12 +30052,22 @@ import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 
 ## Options
 
-- It has no inputs. A click sets `RubyTheme.mode` to the other theme, which applies to the whole
-  app and is remembered, the same way [theme and motion settings](theme-and-motion-settings.md)
-  does.
+- A click changes `RubyTheme.mode`. Set `disabled` to prevent changes.
 - `toggle()` flips the theme from code, for a shortcut or a command menu entry.
 
 ## Patterns
+
+For a settings row, inject `RubyTheme` from `@reazndev/ruby-ui` as `theme` and import
+`RubySwitch` from `@reazndev/ruby-ui/choice`.
+
+```html
+<ruby-switch
+  aria-label="Dark mode"
+  [checked]="theme.mode() === 'dark'"
+  (checkedChange)="theme.mode.set($event ? 'dark' : 'light')" />
+```
+
+To use the button in a sidebar or header, add these imports.
 
 ```ts
 import { RubyShape, RubyInteractive } from '@reazndev/ruby-ui';
@@ -30256,11 +30090,9 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 
 ## Design advice
 
-- Use one theme control per screen. Do not show the toggle next to
-  [theme and motion settings](theme-and-motion-settings.md).
+- Use one theme control per screen.
 - Keep it at the end of a row of controls. It is a square, so it sits well beside a full-width
   field of the same height.
-- It shows the theme in effect, not the one a click leads to: the sun in light, the moon in dark.
 
 ## Accessibility and motion
 
@@ -30289,19 +30121,28 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubyTheme } from '@reazndev/ruby-ui';
 
 @Component({
   selector: 'app-example',
-  imports: [RubyThemeToggle],
+  imports: [RubySwitch, RubyThemeToggle],
   templateUrl: './example.html',
 })
-export class Example {}
+export class Example {
+  protected readonly theme = inject(RubyTheme);
+}
 ```
 
 ```html
 <button rubyThemeToggle></button>
+<ruby-switch
+  aria-label="Dark mode"
+  [checked]="theme.mode() === 'dark'"
+  (checkedChange)="theme.mode.set($event ? 'dark' : 'light')"
+/>
 ```
 
 ---

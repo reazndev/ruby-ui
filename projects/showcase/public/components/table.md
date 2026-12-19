@@ -71,7 +71,7 @@ protected readonly sort = signal<RubySort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: readonly RubyColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: ReadonlyArray<RubyColumn<T>> = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
 | `ng-template[rubyCell]` (RubyCell) | `rubyCell: string = required` |
 <!-- api:end -->
 

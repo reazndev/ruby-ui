@@ -61,7 +61,7 @@ picked = signal<string[]>([]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-listbox` (RubyListbox) | `options: readonly RubyPickOption<T>[] = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
+| `ruby-listbox` (RubyListbox) | `options: ReadonlyArray<RubyPickOption<T>> = []`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>`(valueChange): T[]` |
 | `[rubyOption]:not(ng-template)` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 

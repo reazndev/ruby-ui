@@ -8,7 +8,7 @@ import {
 
 import { RubyBlock, type RubyBlockLayout } from './block';
 import { RubyLink } from '../actions/link';
-import { RubyAppearanceSettings } from '../patterns/appearance/appearance';
+import { RubyThemeToggle } from '../patterns/theme-toggle/theme-toggle';
 import { injectRubyLabels } from '../services/labels';
 
 export interface RubyFooterLink {
@@ -22,9 +22,9 @@ export interface RubyFooterColumn {
 }
 
 /**
- * A site footer: the brand (projected as `[rubyFooterBrand]`), link columns, a short note and the
- * theme and motion speed controls, which apply to the whole site and are remembered. `layout`
- * places the brand beside the columns (`aside`, stacked on narrow containers) or above them.
+ * The footer shows a brand, link columns, a note and an optional theme button.
+ * The brand sits beside the columns in the aside layout and above them on narrow
+ * screens or in the stacked layout.
  *
  *   <ruby-site-footer [columns]="links" note="© 2026 Ruby Labs">
  *     <a rubyFooterBrand href="/">Ruby</a>
@@ -32,7 +32,7 @@ export interface RubyFooterColumn {
  */
 @Component({
   selector: 'ruby-site-footer',
-  imports: [RubyBlock, RubyLink, RubyAppearanceSettings],
+  imports: [RubyBlock, RubyLink, RubyThemeToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-site-footer' },
@@ -73,14 +73,7 @@ export interface RubyFooterColumn {
       <div class="ruby-footer-bottom">
         <p class="ruby-footer-note">{{ note() }}</p>
         @if (appearance()) {
-          @defer (on viewport) {
-            <ruby-appearance-settings look="compact" />
-          } @placeholder {
-            <div
-              class="ruby-footer-space"
-              aria-hidden="true"
-            ></div>
-          }
+          <button rubyThemeToggle></button>
         }
       </div>
     </footer>

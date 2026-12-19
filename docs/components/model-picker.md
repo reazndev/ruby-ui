@@ -50,7 +50,7 @@ effort = signal('high');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-model-picker` | `models: readonly RubyPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RubyPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
+| `ruby-model-picker` | `models: ReadonlyArray<RubyPickOption<M>> = required`<br>`[(model)]: M \| null = null`<br>`efforts: ReadonlyArray<RubyPickOption<E>> = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
 <!-- api:end -->
 
 ## Options

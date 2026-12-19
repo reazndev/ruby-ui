@@ -217,7 +217,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
     >
       <ruby-drawer
         class="ruby-date-sheet"
-        [label]="label() || labels.pickDate"
+        [label]="label() || labels.pickDates"
         ><ng-container
           [ngTemplateOutlet]="body"
           [ngTemplateOutletContext]="{ done: close }"

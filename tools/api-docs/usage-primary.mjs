@@ -287,7 +287,7 @@ ${menu}`,
 </ng-template>`,
   'ovl-tooltip':
     '<button rubyButton rubyTooltip="Save changes" rubyTooltipKbd="mod+s">Save</button>',
-  'pat-appearance': '<ruby-appearance-settings />',
+  'pat-theme-toggle': '<button rubyThemeToggle></button>',
   'pat-command-menu': `<button rubyButton [rubyCommandTrigger]="menu">Search</button>
 <ruby-command-menu #menu [commands]="[{ id: 'new', label: 'New file' }]" />`,
   'pat-save-bar': '<ruby-save-bar [dirty]="true" note="Unsaved preferences" />',

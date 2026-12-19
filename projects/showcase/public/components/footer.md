@@ -4,9 +4,9 @@ group: Page blocks
 classes: [RubySiteFooter]
 selectors: [ruby-site-footer]
 showcase: /footer
-summary: The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
+summary: A site footer with a brand, link columns, a note and an optional theme button
 layer: 0 (on the ground)
-related: [block-frame, call-to-action, logos-and-quotes]
+related: [block-frame, call-to-action, logos-and-quotes, theme-toggle]
 ---
 
 # Footer
@@ -19,8 +19,8 @@ ruby-site-footer
     i
 ```
 
-The site footer: a brand on one side, link columns beside it, and a bottom line with a note and
-the appearance controls (theme and motion speed), which apply to the whole site and are remembered.
+The footer shows the brand beside the link columns. A note and a [theme toggle](theme-toggle.md)
+sit below them.
 
 ## Use it when / not when
 
@@ -64,8 +64,7 @@ columns: RubyFooterColumn[] = [
 - `layout` `stacked`: the brand sits above the columns at every width.
 - `note`: the bottom line text, such as a copyright.
 - The brand goes in the `[rubyFooterBrand]` slot.
-- The theme and motion controls load when the footer enters the viewport. Use
-  `[appearance]="false"` to omit them and skip that download.
+- Use `[appearance]="false"` to hide the theme button.
 
 ## Patterns
 
@@ -87,9 +86,8 @@ columns: RubyFooterColumn[] = [
 
 - The links are in a `nav` labelled "Footer". Each column heading is an `h3`.
 - Links use the link component; focus rings come from it.
-- The appearance controls change the theme and motion speed for the whole site and remember the
-  choice. Motion speed set to Instant turns off motion everywhere, including the other blocks.
-- No motion of its own beyond the appearance controls.
+- The theme button switches the site between light and dark. At Instant, the icon changes
+  without animation.
 
 ## Restyling
 
@@ -103,7 +101,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - Without `rubyFooterBrand` the brand area is empty; the footer still renders the columns.
-- `columns` defaults to an empty list, so a footer with no links shows only the note and controls.
+- `columns` defaults to an empty list, so a footer with no links shows only the note and theme button.
 
 ## Complete example
 

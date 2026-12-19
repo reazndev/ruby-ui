@@ -40,7 +40,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Design tokens | Built `/colors`; one status set (tomato danger) | SCSS maps that emit color, type, radius, spacing and layer CSS variables. | Custom | `tools/tokens/` | P0 | Gray, ruby and status scales; radius `--r` (pill) and `--r-card` (20px). Needs status colors (see open questions). |
-| Theme service | Built `/appearance` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | — | P0 | Signal for current theme. No layout shift between themes. |
+| Theme service | Built `/theme-toggle` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | — | P0 | Signal for current theme. No layout shift between themes. |
 | Elevation layer directive | Built `/layers` | `[rubyLayer]` sets the `--s-*` paint bundle for a layer from −1 to +2. | Custom | — | P0 | Also exposes hover and pressed paint. |
 | Shape directive | Built `/shape` | `[rubyShape]` draws the element's surface as an SVG path with G2 corners. | Custom | MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
 | Shape kind registry | Built `/shape` | Lets a component register a geometry kind (points + radii) for the shape engine. | Custom | — | P0 | Kinds ship as tree-shakable functions, not globals. |
@@ -251,8 +251,8 @@ Directives that add motion to any element. All read the motion service and do no
 | Settings section | Built `/settings-section`; options: `layout` stacked (default), aside | A titled group of settings rows. | Custom | Linear settings | P1 | Section on 0, rows on +1 card. |
 | Settings row | Built `/settings-section` | Label, description and one control on the right. | Custom | Linear settings | P1 | Takes switch, select, segmented control or button in a slot. |
 | Auth form | Example `/auth` | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
-| Theme and motion settings | Built `/appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | — | P1 | Dogfoods segmented control and the motion service. |
 | Save bar | Built `/save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ruby-save-bar`. |
+| Theme toggle | Built `/theme-toggle` | Switch between light and dark with a button or switch. | Custom | — | P1 | Uses the shared theme service. |
 
 ## Added during the night run and the picks
 

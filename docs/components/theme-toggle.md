@@ -3,22 +3,21 @@ name: Theme toggle
 group: Page-level patterns
 classes: [RubyThemeToggle]
 selectors: [button[rubyThemeToggle]]
-showcase: /appearance
-summary: One small square button that flips the app between light and dark; reach for it in a sidebar footer, toolbar or site header where a two-option switch is too wide
+showcase: /theme-toggle
+summary: A sun and moon button that switches the app between light and dark
 layer: −1 field
-related: [theme-and-motion-settings, toggle-button, icon-button, segmented-control]
+related: [switch, toggle-button, icon-button, segmented-control]
 ---
 
 # Theme toggle
 
-A −1 square that flips the whole app between light and dark. It is bound to `RubyTheme`, shows
-the theme in effect, and its sun and moon morph into each other.
+The button shows a sun in light mode and a moon in dark mode. Click it to change the theme
+for the whole app.
 
 ## Use it when / not when
 
 - A sidebar footer, a toolbar or a site header, where the theme needs one small control.
-- A preferences page or a user menu that also sets the motion speed:
-  [theme and motion settings](theme-and-motion-settings.md).
+- For a settings row, bind a [switch](switch.md) to the same theme.
 - Two or more modes that both need to stay visible: [segmented-control](segmented-control.md).
 - Any other on/off state: [toggle-button](toggle-button.md).
 
@@ -43,12 +42,22 @@ import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
 
 ## Options
 
-- It has no inputs. A click sets `RubyTheme.mode` to the other theme, which applies to the whole
-  app and is remembered, the same way [theme and motion settings](theme-and-motion-settings.md)
-  does.
+- A click changes `RubyTheme.mode`. Set `disabled` to prevent changes.
 - `toggle()` flips the theme from code, for a shortcut or a command menu entry.
 
 ## Patterns
+
+For a settings row, inject `RubyTheme` from `@reazndev/ruby-ui` as `theme` and import
+`RubySwitch` from `@reazndev/ruby-ui/choice`.
+
+```html
+<ruby-switch
+  aria-label="Dark mode"
+  [checked]="theme.mode() === 'dark'"
+  (checkedChange)="theme.mode.set($event ? 'dark' : 'light')" />
+```
+
+To use the button in a sidebar or header, add these imports.
 
 ```ts
 import { RubyShape, RubyInteractive } from '@reazndev/ruby-ui';
@@ -71,11 +80,9 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 
 ## Design advice
 
-- Use one theme control per screen. Do not show the toggle next to
-  [theme and motion settings](theme-and-motion-settings.md).
+- Use one theme control per screen.
 - Keep it at the end of a row of controls. It is a square, so it sits well beside a full-width
   field of the same height.
-- It shows the theme in effect, not the one a click leads to: the sun in light, the moon in dark.
 
 ## Accessibility and motion
 

@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "theme-toggle": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Appearance Settings"
+  },
+  "footer": {
+    "id": "a01c17d",
+    "date": "2026-12-19",
+    "title": "Remove Appearance Settings"
+  },
   "sidebar": {
     "id": "7b0885e",
     "date": "2026-12-18",
@@ -127,16 +137,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "appearance": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "footer": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
   },
   "progress": {
     "id": "c40f2f2",

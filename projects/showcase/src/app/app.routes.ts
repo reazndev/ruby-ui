@@ -10,6 +10,7 @@ export const routes: Routes = [
     loadComponent: load,
     children,
   })),
+  { path: 'appearance', pathMatch: 'full', redirectTo: 'theme-toggle' },
   {
     path: '**',
     title: 'Page not found · ruby-ui',
