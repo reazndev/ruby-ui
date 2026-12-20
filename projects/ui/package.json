@@ -307,6 +307,7 @@
     "./shape": "./src/components/shape.ts",
     "./shape-clip": "./src/components/shape-clip.ts",
     "./sidebar": "./src/components/sidebar.ts",
+    "./sidebar-group": "./src/components/sidebar-group.ts",
     "./sidebar-item": "./src/components/sidebar-item.ts",
     "./sidebar-item-action": "./src/components/sidebar-item-action.ts",
     "./sidebar-section": "./src/components/sidebar-section.ts",
