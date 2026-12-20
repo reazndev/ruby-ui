@@ -1,7 +1,7 @@
 // Browser checks for withRubyPalette: the custom palette wins in light, system dark, explicit dark
 // and a scoped light section, and the managed style tags apply under a strict CSP with a nonce.
-// Also checks the stylesheet defaults provideRuby() leaves alone (radius, density, card padding),
-// which jsdom cannot compute. It bundles the framework-free palette code with esbuild and compiles
+// Also checks the stylesheet defaults provideRuby() leaves alone (radius, density, card padding,
+// font) for the Base default and the Ruby preset, which jsdom cannot compute. It bundles the framework-free palette code with esbuild and compiles
 // ruby.scss and card.scss with Sass (both come with @angular/build), serves them behind a
 // Content-Security-Policy, and reads computed values.
 //
@@ -76,9 +76,12 @@ const page = `<!doctype html>
   </head>
   <body><section>Scoped</section></body>
 </html>`;
-/** No config or palette tag: what an app gets from provideRuby() or no provideRuby at all. */
-const plain = `<!doctype html>
-<html lang="en">
+/**
+ * No config or palette tag: what an app gets from provideRuby() or no provideRuby at all. Base is
+ * the library default; `data-ruby-appearance="ruby"` is what provideRuby writes for the Ruby preset.
+ */
+const plain = (attributes = '') => `<!doctype html>
+<html lang="en"${attributes}>
   <head>
     <link rel="stylesheet" href="/ruby.css">
     <link rel="stylesheet" href="/card.css">
@@ -92,7 +95,8 @@ const plain = `<!doctype html>
 </html>`;
 const files = {
   '/': ['text/html', page],
-  '/plain': ['text/html', plain],
+  '/plain': ['text/html', plain()],
+  '/plain-ruby': ['text/html', plain(' data-ruby-appearance="ruby"')],
   '/ruby.css': ['text/css', ruby],
   '/card.css': ['text/css', card],
   '/palette.js': ['text/javascript', library.text],
@@ -103,8 +107,8 @@ const server = createServer((req, res) => {
   if (!file) {
     return res.writeHead(404).end();
   }
-  // The plain page sets --card-pad inline on a wrapper, which the strict policy would block.
-  const policy = req.url === '/plain' ? {} : { 'content-security-policy': csp };
+  // The plain pages set --card-pad inline on a wrapper, which the strict policy would block.
+  const policy = req.url?.startsWith('/plain') ? {} : { 'content-security-policy': csp };
   res.writeHead(200, { 'content-type': file[0], ...policy }).end(file[1]);
 });
 
@@ -222,62 +226,85 @@ test('the managed style tags apply under a strict CSP with a nonce', async () =>
   }
 });
 
-test('the stylesheet defaults stand without config, and a wrapper cannot pad nested cards', async () => {
-  const tab = await browser.newPage();
-  try {
-    await tab.goto(origin + '/plain');
-    const computed = await tab.evaluate(() => {
-      const root = getComputedStyle(document.documentElement);
-      const padding = (id) =>
-        getComputedStyle(document.querySelector(`#${id} .ruby-card-surface`)).padding;
-      return {
-        radius: root.getPropertyValue('--r').trim(),
-        cardRadius: root.getPropertyValue('--r-card').trim(),
-        density: root.getPropertyValue('--density').trim(),
-        cardPad: root.getPropertyValue('--card-pad-default').trim(),
-        card: padding('card'),
-        nested: padding('nested'),
-      };
-    });
-    assert.deepEqual(computed, {
-      radius: '999px',
-      cardRadius: '20px',
-      density: '0.95',
-      cardPad: '16px 18px 18px',
-      card: '16px 18px 18px',
-      nested: '16px 18px 18px',
-    });
-  } finally {
-    await tab.close();
-  }
-});
+const appearances = [
+  {
+    name: 'Base',
+    path: '/plain',
+    radius: '8px',
+    cardRadius: '12px',
+    font: /^system-ui, sans-serif$/,
+  },
+  {
+    name: 'Ruby',
+    path: '/plain-ruby',
+    radius: '999px',
+    cardRadius: '20px',
+    font: /^"?Figtree Round"?,/,
+  },
+];
 
-for (const colorScheme of ['light', 'dark']) {
-  test(`one global stylesheet paints body and accepts :root overrides in ${colorScheme} mode`, async () => {
-    const tab = await browser.newPage({ colorScheme });
+for (const { name, path, radius, cardRadius } of appearances) {
+  test(`the ${name} stylesheet defaults stand without config, and a wrapper cannot pad nested cards`, async () => {
+    const tab = await browser.newPage();
     try {
-      await tab.goto(origin + '/plain');
-      const body = await tab.evaluate(() => {
-        const style = getComputedStyle(document.body);
-        const sample = document.createElement('div');
-        sample.style.color = 'var(--fg)';
-        sample.style.backgroundColor = 'var(--page)';
-        document.body.append(sample);
-        const expected = getComputedStyle(sample);
+      await tab.goto(origin + path);
+      const computed = await tab.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        const padding = (id) =>
+          getComputedStyle(document.querySelector(`#${id} .ruby-card-surface`)).padding;
         return {
-          font: style.fontFamily,
-          foreground: style.color === expected.color,
-          background: style.backgroundColor === expected.backgroundColor,
+          radius: root.getPropertyValue('--r').trim(),
+          cardRadius: root.getPropertyValue('--r-card').trim(),
+          density: root.getPropertyValue('--density').trim(),
+          cardPad: root.getPropertyValue('--card-pad-default').trim(),
+          card: padding('card'),
+          nested: padding('nested'),
         };
       });
-      assert.match(body.font, /Figtree Round/);
-      assert.ok(body.foreground && body.background);
-      await tab.addStyleTag({ content: ':root { --ruby-700: #2458ba; }' });
-      assert.equal((await read(tab, 'html'))['--ruby-700'], '#2458ba');
+      assert.deepEqual(computed, {
+        radius,
+        cardRadius,
+        density: '0.95',
+        cardPad: '16px 18px 18px',
+        card: '16px 18px 18px',
+        nested: '16px 18px 18px',
+      });
     } finally {
       await tab.close();
     }
   });
+}
+
+for (const { name, path, font } of appearances) {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`the ${name} stylesheet paints body and accepts :root overrides in ${colorScheme} mode`, async () => {
+      const tab = await browser.newPage({ colorScheme });
+      try {
+        await tab.goto(origin + path);
+        const body = await tab.evaluate(() => {
+          const style = getComputedStyle(document.body);
+          const sample = document.createElement('div');
+          sample.style.color = 'var(--fg)';
+          sample.style.backgroundColor = 'var(--page)';
+          document.body.append(sample);
+          const expected = getComputedStyle(sample);
+          return {
+            font: style.fontFamily,
+            foreground: style.color === expected.color,
+            background: style.backgroundColor === expected.backgroundColor,
+          };
+        });
+        assert.match(body.font, font);
+        assert.ok(body.foreground && body.background);
+        await tab.addStyleTag({ content: ':root { --ruby-700: #2458ba; --r: 6px; }' });
+        const computed = await read(tab, 'html');
+        assert.equal(computed['--ruby-700'], '#2458ba');
+        assert.equal(computed['--r'], '6px');
+      } finally {
+        await tab.close();
+      }
+    });
+  }
 }
 
 test('forced colors keep a boundary around CSS-painted controls', async () => {
