@@ -5393,7 +5393,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 | `--ruby-color-picker-gap` | Space between the trigger's icon, value and chevron | 8px |
 | `--ruby-color-picker-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
 | `--ruby-color-picker-font-size` | Size of the trigger's text | 14px |
-| `--ruby-color-picker-width` | Width of the panel | 232px |
+| `--ruby-color-picker-width` | Panel width, including the mixer when text is enlarged | 232px |
 
 Set them on one element, a container or `:root`. The panel opens in an overlay in the popover look,
 so set `--ruby-color-picker-width` on `:root` there. See [Restyling](../restyling.md).
@@ -10346,6 +10346,8 @@ div rubyShape rubyLayer
 
 Draws one shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar
 buttons reads as one piece that stretches and splits with ease-out.
+
+When the appearance changes, the surface reads each item's corner radius again, even if the item keeps its size.
 
 ## Use it when / not when
 
@@ -24439,6 +24441,9 @@ ruby-sidebar
     p
 ```
 
+The showcase uses one segmented control in the footer to switch between Base and Ruby.
+Changing the appearance keeps the mobile drawer open.
+
 A collapsible app sidebar with sections, a sunken active item that slides between items, and a
 drawer on phones, next to the main content.
 
@@ -24487,6 +24492,7 @@ readonly collapsed = signal(false);
 |---|---|
 | `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
+| `ruby-sidebar-group` (RubySidebarGroup) | `[(open)]: boolean = true` |
 | `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>from primitive: label |
 | `button[rubySidebarItemAction]` (RubySidebarItemAction) | – |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
@@ -25412,6 +25418,8 @@ div rubyShape rubyLayer rubyHoverZone
 
 A thumb that slides to the active item's box and blurs as it travels, for segmented controls,
 tabs, nav rows and hover highlights.
+
+The thumb follows its item when a new font or appearance changes the width of earlier items.
 
 ## Use it when / not when
 
@@ -28506,7 +28514,7 @@ div
   ruby-switch
 ```
 
-An on/off switch whose knob holds an icon that morphs from a cross to a check, with a ruby track
+An on/off switch whose knob holds an icon that morphs from a cross to a check, with an accent track
 when on. The text is the label, placed before the track.
 
 ## Use it when / not when
@@ -28589,7 +28597,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 | `--ruby-switch-width` | Width of the track | 46px |
 | `--ruby-switch-height` | Height of the track; the knob follows it | 26px |
 | `--ruby-switch-padding` | Space between track and knob | 3px |
-| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | `--r` (pill) |
+| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | Pill in Base, `--r` in Ruby |
 | `--ruby-switch-gap` | Space between label and track | 12px |
 | `--ruby-switch-font-size` | Label size | 14px |
 

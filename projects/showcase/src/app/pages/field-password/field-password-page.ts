@@ -135,7 +135,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
     FIELD_STYLES,
     `
       .states {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
       }
       .ctrl {
         display: inline-flex;

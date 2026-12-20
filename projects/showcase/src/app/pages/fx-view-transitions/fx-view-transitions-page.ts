@@ -235,6 +235,7 @@ const TABS = [
       justify-content: flex-start;
     }
     .view {
+      container-type: inline-size;
       flex: 1;
       min-width: 0;
       min-height: 0;
@@ -243,6 +244,32 @@ const TABS = [
     }
     .side .view {
       padding-top: 28px;
+    }
+    @container (max-width: 760px) {
+      .side {
+        flex-direction: column;
+      }
+      .rail {
+        width: auto;
+      }
+      .rail,
+      .top {
+        flex-flow: row wrap;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+      }
+      .rail .brand {
+        padding: 0;
+      }
+      .stack,
+      .bar {
+        flex-flow: row wrap;
+      }
+      .view,
+      .side .view {
+        padding: var(--space-5) var(--space-4);
+      }
     }
   `,
 })

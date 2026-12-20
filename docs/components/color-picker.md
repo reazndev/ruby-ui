@@ -95,7 +95,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 | `--ruby-color-picker-gap` | Space between the trigger's icon, value and chevron | 8px |
 | `--ruby-color-picker-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
 | `--ruby-color-picker-font-size` | Size of the trigger's text | 14px |
-| `--ruby-color-picker-width` | Width of the panel | 232px |
+| `--ruby-color-picker-width` | Panel width, including the mixer when text is enlarged | 232px |
 
 Set them on one element, a container or `:root`. The panel opens in an overlay in the popover look,
 so set `--ruby-color-picker-width` on `:root` there. See [Restyling](../restyling.md).
