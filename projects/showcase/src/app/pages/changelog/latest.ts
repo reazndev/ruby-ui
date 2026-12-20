@@ -3,6 +3,21 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "tag-input": {
+    "id": "134024f",
+    "date": "2026-12-20",
+    "title": "Keep the caret steady when chips are added or removed"
+  },
+  "multi-select": {
+    "id": "134024f",
+    "date": "2026-12-20",
+    "title": "Keep the caret steady when chips are added or removed"
+  },
+  "layout-transition": {
+    "id": "134024f",
+    "date": "2026-12-20",
+    "title": "Keep the caret steady when chips are added or removed"
+  },
   "menu": {
     "id": "52036bf",
     "date": "2026-12-20",
@@ -159,11 +174,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
   "combobox": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "multi-select": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
@@ -444,16 +454,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep text and controls steady as animations finish"
   },
   "input": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "layout-transition": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "tag-input": {
     "id": "db999d4",
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
