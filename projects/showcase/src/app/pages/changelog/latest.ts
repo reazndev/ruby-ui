@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sliding-number": {
+    "id": "14bde6d",
+    "date": "2026-12-20",
+    "title": "Line up the digits of sliding numbers"
+  },
+  "time-field": {
+    "id": "14bde6d",
+    "date": "2026-12-20",
+    "title": "Line up the digits of sliding numbers"
+  },
   "sidebar": {
     "id": "6af8d64",
     "date": "2026-12-19",
@@ -198,11 +208,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Respect number formats, form errors and server results"
   },
-  "sliding-number": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
   "navigation-menu": {
     "id": "41409d3",
     "date": "2026-12-18",
@@ -309,11 +314,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Prerender collapsibles and form fields"
   },
   "segmented-control": {
-    "id": "9dffc29",
-    "date": "2026-12-18",
-    "title": "Prerender pages with sliding indicators"
-  },
-  "time-field": {
     "id": "9dffc29",
     "date": "2026-12-18",
     "title": "Prerender pages with sliding indicators"
