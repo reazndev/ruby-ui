@@ -39,7 +39,7 @@ const same = (a: string, b: string) =>
  * what was typed, Backspace in an empty field removes the last chip, and a pasted list splits on
  * commas, semicolons, tabs and new lines. With `suggestions`, a list narrows as you type; Enter
  * takes the best match and a comma always takes the text as typed. Adding a tag that is already
- * there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play out.
+ * there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play out; the text entry moves with them at once.
  *
  *   <ruby-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
  *   <ruby-tag-input formControlName="tags" aria-label="Tags" />
@@ -78,9 +78,10 @@ const same = (a: string, b: string) =>
             >{{ tag }}</ruby-chip
           >
         }
+        <!-- No rubyLayout: the caret must land with the new chip, and a folding chip already
+             carries the input along through layout. A glide hid the caret until it settled. -->
         <input
           #input
-          rubyLayout
           ngpComboboxInput
           class="ruby-input"
           enterkeyhint="enter"

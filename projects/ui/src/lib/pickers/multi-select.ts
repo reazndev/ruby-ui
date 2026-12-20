@@ -75,10 +75,9 @@ export type RubyMultiSelectLook = 'chips' | 'count';
             >
           }
         }
-        <div
-          class="ruby-multi-entry"
-          rubyLayout
-        >
+        <!-- No rubyLayout: the caret must land with a new chip, and a folding chip already carries
+             the entry along through layout. A glide hid the caret until it settled. -->
+        <div class="ruby-multi-entry">
           <input
             ngpComboboxInput
             [id]="id()"

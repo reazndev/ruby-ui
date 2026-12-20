@@ -203,6 +203,12 @@ export class RubyLayout {
       return;
     }
 
+    // A fold or unfold owns the size; measuring mid-way would start a resize that fights it.
+    if (this.resizingItself()) {
+      this.box = undefined;
+      return;
+    }
+
     const saved = anim && prev ? this.pause(anim, prev, flight) : undefined;
     const next = layoutBox(el);
     const sameParent = el.offsetParent === this.parent;
@@ -220,6 +226,18 @@ export class RubyLayout {
       this.host.offsetParent === this.parent &&
       this.host.offsetTop === flight.to.y
     );
+  }
+
+  private resizingItself(): boolean {
+    return this.host
+      .getAnimations()
+      .some(
+        (a) =>
+          a !== this.anim &&
+          a.playState === 'running' &&
+          a.effect instanceof KeyframeEffect &&
+          a.effect.getKeyframes().some((k) => 'width' in k || 'height' in k),
+      );
   }
 
   private running(): Animation | undefined {
