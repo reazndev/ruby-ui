@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sidebar": {
+    "id": "d2cb6b2",
+    "date": "2026-12-20",
+    "title": "Export the sidebar group from its entry points"
+  },
   "tag-input": {
     "id": "134024f",
     "date": "2026-12-20",
@@ -104,11 +109,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Grow overlays from their triggers and close them faster"
   },
   "avatar": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "sidebar": {
     "id": "52036bf",
     "date": "2026-12-20",
     "title": "Grow overlays from their triggers and close them faster"
