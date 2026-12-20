@@ -10,8 +10,8 @@
 | [decisions.md](decisions.md) | Decisions made so far and the open questions. |
 | [picks.md](picks.md) | The record of which versions the user kept on 2026-11-20 (applied). |
 
-Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
-[consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md).
+Reviews from the night run, kept as records: [a11y-audit.md](research/night-2026-11-20/a11y-audit.md),
+[consistency-review.md](research/night-2026-11-20/consistency-review.md), [mobile-review.md](research/night-2026-11-20/mobile-review.md).
 
 Records of the user-testing night of 2026-12-17, in [research/night-2026-12-17](research/night-2026-12-17):
 [user-testing.md](research/night-2026-12-17/user-testing.md),
@@ -35,8 +35,13 @@ http://localhost:4200 to browse the live examples.
 Install the development tools once with `bun run ui:install`. After editing a showcase example,
 guide, token or component API, run `bun run docs:check`. It rebuilds
 `projects/showcase/public/component-docs.json` and compiles each template and TypeScript pair
-with Angular. Run `bun run ui verify` and commit the generated showcase files and
+with Angular. Run `bun run ui verify` and commit the tracked showcase files and
 `projects/ui/design-catalog.json` together. The Pages build also regenerates them.
+
+Edit guides in `docs/components/`. The install and build scripts add complete examples to the
+copies in `projects/showcase/public/components/`. Git ignores those copies. If you install with
+`--ignore-scripts`, run `bun run docs:guides` before using the Angular CLI directly or running
+`bun run ui verify` or `bun run ui show <id> --example`.
 
 For consumer checks, build the library first with `bun run ng build ui`. Run
 `bun run check:consumers <path-to-fastfm-web> <path-to-daily-guess>` with trusted checkouts.

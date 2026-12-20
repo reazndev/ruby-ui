@@ -14,8 +14,8 @@ import {
 } from '@reazndev/ruby-ui/icons';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { OWNER } from '@showcase/pages/demo-people';
-import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 /** An email control that is already touched and invalid, to show the error state. */
 const badEmail = () => {

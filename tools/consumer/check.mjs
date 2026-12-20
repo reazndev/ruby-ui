@@ -25,6 +25,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { generateGuides } from '../api-docs/component-guides.mjs';
+
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const ng = join(root, 'node_modules/@angular/cli/bin/ng.js');
 const temp = mkdtempSync(join(tmpdir(), 'ruby-consumer-'));
@@ -46,6 +48,8 @@ const optIn = [
   'Previous page',
 ];
 
+// Release builds install with --ignore-scripts, so the guides may not exist yet.
+generateGuides();
 execFileSync(process.execPath, [ng, 'build', 'ui'], { cwd: root, env, stdio: 'inherit' });
 
 // The repo's own dependencies stand in for the app's; only ruby-ui comes from the tarball.

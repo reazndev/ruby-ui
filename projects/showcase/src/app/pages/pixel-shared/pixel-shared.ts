@@ -1,11 +1,13 @@
 import { notchShape } from '@reazndev/ruby-ui';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
-import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubyAscii, RubyAsciiArt, RubyDither, RubyPixelFx } from '@reazndev/ruby-ui/pixel';
 import { SC_KIT } from '@showcase/kit/kit';
-import { TWEAK_IMPORTS } from '@showcase/pages/dot-kit/dot-kit';
+import { TweakSlider } from '@showcase/pages/dot-kit/tweak-slider';
 
 /** Imports shared by the Pixel effects pages, including the controls of their Tweak sections. */
 export const PIXEL_IMPORTS = [
@@ -16,7 +18,13 @@ export const PIXEL_IMPORTS = [
   RubyAscii,
   RubyAsciiArt,
   RubyPixelFx,
-  TWEAK_IMPORTS,
+  RubySegmented,
+  RubyToggle,
+  TweakSlider,
+  RubySwitch,
+  RubySelect,
+  RubyField,
+  RubyInput,
 ] as const;
 
 /** Demo media: Unsplash photos (see docs/research/demo-photos.md) and a zoom loop made from `media/wide-1.jpg`. The grass is from living-ascii (MIT). */

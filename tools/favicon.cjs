@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core');
 const { light } = require('./tokens/palette.json');
 
 const out = path.resolve(__dirname, '../projects/showcase/public');
-const mark = fs.readFileSync(path.join(__dirname, 'ruby-ui.png')).toString('base64');
+const mark = fs.readFileSync(path.join(out, 'brand', 'ruby-ui.png')).toString('base64');
 
 function ico(sizes, pngs) {
   const head = Buffer.alloc(6 + 16 * sizes.length);

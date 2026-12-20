@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySearchImports } from '@reazndev/ruby-ui/fields';
 import {
   rubyCalendar,
   rubyComponent,
   rubyFolder,
   rubyHouse,
+  type RubyIconData,
   rubyInbox,
   rubyLayers,
   rubyLayoutGrid,
@@ -15,9 +17,7 @@ import {
   rubySettings,
   rubyStar,
   rubyUsers,
-  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
-import { RubySearchImports } from '@reazndev/ruby-ui/fields';
 import {
   RubySidebarImports,
   type RubySidebarMobile,

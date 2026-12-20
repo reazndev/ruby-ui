@@ -22,7 +22,7 @@ The package includes the same index and a single-file reference, `llms-full.txt`
 Treat the pixel, effects, showpiece, signature, gradient and AI entry points as
 experimental. Check their changes before upgrading. The showcase has Chromium
 screenshot tests. These cover rendering, not accessibility conformance. See the
-[accessibility audit](a11y-audit.md) for the scope of manual checks.
+[accessibility audit](research/night-2026-11-20/a11y-audit.md) for the scope of manual checks.
 
 ## License and compatibility
 

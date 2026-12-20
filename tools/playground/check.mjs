@@ -7,10 +7,11 @@
 //
 // Usage: node tools/playground/check.mjs [guide names…]
 // Reads tools/api-docs/api.json and projects/showcase/public/component-docs.json, so run
-// `node tools/api-docs/extract.cjs && npm run docs:showcase` after changing inputs or a playground.
+// `node tools/api-docs/extract.cjs && bun run docs:showcase` after changing inputs or a playground.
 import fs from 'node:fs';
-import path from 'node:path';
 import { createRequire } from 'node:module';
+import path from 'node:path';
+
 import { EXEMPT } from './exempt.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -30,10 +31,12 @@ const sources = fs
 // Filled in declaration order, so an alias of other aliases resolves once they are known.
 const literalAliases = new Set();
 for (const [, name, body] of sources.matchAll(/export type (\w+)\s*=\s*([^;]+);/g)) {
-  if (isLiteralUnion(body)) literalAliases.add(name);
+  if (isLiteralUnion(body)) {
+    literalAliases.add(name);
+  }
 }
 
-function isLiteralUnion(type) {
+function isLiteralUnion(type = '') {
   const parts = type
     .split('|')
     .map((part) => part.trim())
@@ -45,14 +48,21 @@ function isLiteralUnion(type) {
 
 /** What kind of control the member needs in a playground, or null when it is content. */
 function optionKind({ fn, type, args, doc }) {
-  if (!['input', 'model'].includes(fn) || /@internal/.test(doc)) return null;
+  if (!['input', 'model'].includes(fn) || /@internal/.test(doc)) {
+    return null;
+  }
   const [initial = '', options = ''] = args;
-  if (/^(true|false)$/.test(initial) || /booleanAttribute/.test(options) || /^boolean\b/.test(type))
+  if (
+    /^(true|false)$/.test(initial) ||
+    /booleanAttribute/.test(options) ||
+    /^boolean\b/.test(type)
+  ) {
     return 'switch';
-  if (/numberAttribute/.test(options) || /^-?\d/.test(initial) || /^number\b/.test(type))
+  }
+  if (/numberAttribute/.test(options) || /^-?\d/.test(initial) || /^number\b/.test(type)) {
     return 'number';
-  if (type && isLiteralUnion(type)) return 'select';
-  return null;
+  }
+  return isLiteralUnion(type) ? 'select' : null;
 }
 
 function frontmatter(text) {

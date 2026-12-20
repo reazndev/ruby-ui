@@ -55,3 +55,4 @@ Thumbs.db
 /.ui-cache/
 
 /.docs-check-*/
+/projects/showcase/public/components/

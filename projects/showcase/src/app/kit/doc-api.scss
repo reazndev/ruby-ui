@@ -101,16 +101,19 @@ dd {
   margin: 0;
 }
 
+ruby-code-block {
+  --ruby-code-block-radius: calc(var(--r-card) - var(--inset));
+  --ruby-code-block-font-size: 14px;
+}
+
 :host ::ng-deep .details {
   .ruby-code-well {
     --s-top: var(--g0-top);
     --s-bot: var(--g0-bot);
     --s-ring: var(--row-line);
     --s-inset: transparent;
-    border-radius: calc(var(--r-card) - var(--inset));
   }
   .ruby-code {
-    font-size: 14px;
     line-height: 1.5;
   }
   .ruby-code > code {
@@ -149,12 +152,12 @@ dd {
   dl > div {
     gap: 8px;
   }
-  code,
-  :host ::ng-deep .details .ruby-code {
+  code {
     font-size: 12px;
   }
-  :host ::ng-deep .details .ruby-code-frame {
-    --code-pad: 10px;
+  ruby-code-block {
+    --ruby-code-block-font-size: 12px;
+    --ruby-code-block-padding: 10px;
   }
   .details {
     gap: 12px;

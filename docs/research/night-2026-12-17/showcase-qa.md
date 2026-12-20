@@ -167,7 +167,7 @@ q04-02 merged with q11-04, Moderate. Pages that scroll sideways:
 | otp-input | 320 | 336px | `minmax(300px, 1fr)` at `field-otp-page.ts:74` | q11-04 |
 | prompt-composer | 320 | 336px | same rule at `ai-composer-page.ts:125` | q11-04 |
 
-`docs/a11y-audit.md` claims nothing overflows at 320px. Evidence: `q04-data-display-charts/chart-states-390-loading.png`, `cs.cjs`; `q11-preferences/reflow-320.png`, `reflow.cjs`, `out/w320.json`.
+`docs/research/night-2026-11-20/a11y-audit.md` claims nothing overflows at 320px. Evidence: `q04-data-display-charts/chart-states-390-loading.png`, `cs.cjs`; `q11-preferences/reflow-320.png`, `reflow.cjs`, `out/w320.json`.
 
 q04-03, Minor. `/sortable-list`: nine arrow presses a few ms apart end in the wrong order in 3 of 4 runs; at 33ms apart all runs are right. Cause: `projects/ui/src/lib/data/sortable-list.ts:109` passes the template index to `onKey` (line 198). Evidence: `q04-data-display-charts/sortable3.log`, `sortable3-33ms.log`.
 
@@ -289,7 +289,7 @@ These come from logs the partial agents left. Nobody confirmed them twice. They 
 | Overlay outside the viewport | q03-11 |
 | Text hidden or cut | q04-01, q04-04, q04-09, q05-01, q06-05 |
 | Keyboard order | q06-06 |
-| Docs and content | q06-11 (Copy for AI); `docs/a11y-audit.md` overflow claim is wrong (q11-04); `docs/components/compare.md:86` and `command-menu.md:94` describe behaviour that does not happen (q05-04, q03-06) |
+| Docs and content | q06-11 (Copy for AI); `docs/research/night-2026-11-20/a11y-audit.md` overflow claim is wrong (q11-04); `docs/components/compare.md:86` and `command-menu.md:94` describe behaviour that does not happen (q05-04, q03-06) |
 
 ## Browser differences
 
@@ -360,7 +360,7 @@ Idle cost from evidence (rAF callbacks per 4s at the top of the page; q10 `idle.
 - q08 WebKit, partial. Desktop sweep missed footer and all five chart routes; the iPhone sweep stopped after 123 routes (33 missing, from select onward). No deep dives written up.
 - q09 fuzz, partial. 22 routes, about 16,900 interactions, light, 1280, speed 2 only. No findings confirmed.
 - q10 performance, partial. Leak test stopped at date-picker; context menu, tooltip, hover card, split button, navigation menu, command menu and toast were not cycled. Frame cost done for 41 components. No Method, Coverage or Not tested sections.
-- q11 preferences, partial. Sweeps of all 15 modes finished, but only four modes went deep (theme flash, forced colors, font size, 320 reflow). Print, RTL, text spacing, `prefers-contrast` and slow-network layout shift were not analysed beyond the sweep. Which `docs/a11y-audit.md` items are fixed was not reported.
+- q11 preferences, partial. Sweeps of all 15 modes finished, but only four modes went deep (theme flash, forced colors, font size, 320 reflow). Print, RTL, text spacing, `prefers-contrast` and slow-network layout shift were not analysed beyond the sweep. Which `docs/research/night-2026-11-20/a11y-audit.md` items are fixed was not reported.
 - q12 shape, partial. The lag audit stopped at breadcrumbs (102 routes); DPR 1.25 to 3 and browser zoom were not written up; tabs scripts left no results.
 - Real devices: nothing ran on a real phone or a hardware GPU.
 

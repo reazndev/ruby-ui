@@ -139,7 +139,7 @@ export class MediaCarouselPage {
   protected readonly autoplay = signal(0);
   protected readonly autoplayOptions = [0, 3000, 5000].map((value) => ({
     value,
-    label: value ? `${value / 1000} s` : 'Off',
+    label: value !== 0 ? `${value / 1000} s` : 'Off',
   }));
   protected readonly lookOptions = pickOptions<'peek' | 'deck'>(['peek', 'deck']);
   protected readonly indexOptions = COVERS.map((_, value) => ({ value, label: String(value + 1) }));

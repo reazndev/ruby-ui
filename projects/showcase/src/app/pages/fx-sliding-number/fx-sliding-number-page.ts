@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { FX_IMPORTS } from '@showcase/pages/fx-shared/fx';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 /** The direction input for each choice in the playground; auto leaves it unset. */

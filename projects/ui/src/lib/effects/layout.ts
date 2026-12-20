@@ -174,6 +174,9 @@ export class RubyLayout {
   }
 
   private watchNeighbours(): void {
+    if (typeof ResizeObserver === 'undefined') {
+      return;
+    }
     const parent = this.host.parentElement;
     if (parent === this.watching) {
       return;
@@ -189,9 +192,7 @@ export class RubyLayout {
   }
 
   private measure(): void {
-    if (typeof ResizeObserver !== 'undefined') {
-      this.watchNeighbours();
-    }
+    this.watchNeighbours();
     const el = this.host;
     const prev = this.box;
     const anim = this.running();

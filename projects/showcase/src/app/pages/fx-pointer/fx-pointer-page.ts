@@ -84,7 +84,7 @@ export class FxPointerPage {
   protected readonly rubyArrowUpRight = rubyArrowUpRight;
   protected readonly tiltOptions: Array<RubyPickOption<number>> = [0, 3, 8].map((value) => ({
     value,
-    label: value ? `${value}°` : 'Off',
+    label: value !== 0 ? `${value}°` : 'Off',
   }));
   protected readonly tilt = signal(8);
 }

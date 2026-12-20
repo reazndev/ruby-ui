@@ -106,7 +106,7 @@ and are the model for the fixes below:
      pointers (padding, not a bigger box).
   4. Leave dense desktop surfaces (table row checkboxes, code-block copy, toolbar in a desktop
      editor) to their own `pointer: coarse` padding where they appear in phone layouts.
-- **Overlap:** `docs/a11y-audit.md` Mo1, Mo5, Mi8 and Mi10 list the 24 px (WCAG 2.5.8) floor for
+- **Overlap:** `docs/research/night-2026-11-20/a11y-audit.md` Mo1, Mo5, Mi8 and Mi10 list the 24 px (WCAG 2.5.8) floor for
   the smallest of these. This finding is the 44 px touch goal on top.
 - **Screens:** `…-mobile-act-button-sizes.png`, `…-mobile-choice-toggle-group.png`.
 
@@ -172,7 +172,7 @@ and are the model for the fixes below:
 
 ### M6 · Small single targets worth fixing now
 
-Each is under 24 px and also listed in `docs/a11y-audit.md`; they matter more on touch:
+Each is under 24 px and also listed in `docs/research/night-2026-11-20/a11y-audit.md`; they matter more on touch:
 
 | Component | Size | Where | Fix |
 | --- | --- | --- | --- |

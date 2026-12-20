@@ -29,19 +29,14 @@ const { values: opts } = parseArgs({
   },
 });
 const app = opts.app ?? 'showcase';
-const chart = 'ruby-line-chart .ruby-chart-line[d]';
+if (app !== 'showcase') {
+  throw Error('Only --app showcase is supported.');
+}
 const targets = {
-  showcase: {
-    table: 'sc-versions:first-of-type ruby-table tbody tr.ruby-table-row:not(.ruby-table-empty)',
-    tabs: 'ruby-tabs [role="tabpanel"]:not([hidden])',
-    'line-chart': chart,
-  },
-  plain: {
-    table: 'ruby-table tbody tr.ruby-table-row:not(.ruby-table-empty)',
-    installation: 'ruby-code-block code',
-    chart,
-  },
-}[app];
+  table: 'sc-versions:first-of-type ruby-table tbody tr.ruby-table-row:not(.ruby-table-empty)',
+  tabs: 'ruby-tabs [role="tabpanel"]:not([hidden])',
+  'line-chart': 'ruby-line-chart .ruby-chart-line[d]',
+};
 const pages = (opts.pages ?? 'table').split(',');
 const cpus = (opts.cpus ?? '1,4').split(',').map(Number);
 const modes = (opts.modes ?? 'cold,first-hover,revisit').split(',');
@@ -49,7 +44,6 @@ const bases = (opts.bases ?? 'http://127.0.0.1:4290').split(',').map((x) => new 
 const runs = Number(opts.runs ?? 10);
 const out = opts.out ?? 'content-results';
 if (
-  !targets ||
   pages.some((p) => !Object.hasOwn(targets, p)) ||
   cpus.some((c) => ![1, 4].includes(c)) ||
   modes.some((m) => !['cold', 'first-hover', 'revisit'].includes(m)) ||
@@ -57,12 +51,10 @@ if (
   runs < (opts.smoke ? 1 : 10) ||
   new Set(bases).size !== bases.length
 ) {
-  throw Error(
-    'Invalid fixture, page, CPU, mode, duplicate base, or runs (minimum 10 except --smoke)',
-  );
+  throw Error('Invalid page, CPU, mode, duplicate base, or runs (minimum 10 except --smoke)');
 }
-const root = app === 'plain' ? 'main router-outlet + *' : '#sc-main router-outlet + *';
-const links = app === 'plain' ? 'nav a' : 'a[rubySidebarItem]';
+const root = '#sc-main router-outlet + *';
+const links = 'a[rubySidebarItem]';
 const viewport = { width: 1440, height: 900 };
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -260,7 +252,7 @@ async function openTarget({ page, cdp, cpu, mode, base, target }) {
       }
     });
   }
-  const neutral = target === 'installation' ? 'table' : 'installation';
+  const neutral = 'installation';
   const link = (p) => page.locator(links + '[href="/' + p + '"]').first();
   await page.goto(base + '/' + neutral, { waitUntil: 'domcontentloaded' });
   await page

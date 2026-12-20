@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubyDropzone,
@@ -204,7 +204,9 @@ export class FieldUploadPage {
   protected readonly disabled = signal(false);
   /** In bytes; 0 sets no limit. */
   protected readonly maxFileSize = signal(0);
-  protected readonly maxBytes = computed(() => this.maxFileSize() || undefined);
+  protected readonly maxBytes = computed(() =>
+    this.maxFileSize() > 0 ? this.maxFileSize() : undefined,
+  );
   protected readonly sizeOptions: Array<RubyPickOption<number>> = [
     { value: 0, label: 'No limit' },
     { value: 1_000_000, label: '1 MB' },

@@ -9576,7 +9576,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Complete example
 
 ```ts
-import { Component, input, signal, effect } from '@angular/core';
+import { Component, effect, input, signal } from '@angular/core';
 import { RubyFileUploadImports, type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
 
 interface DemoFile {
@@ -24769,6 +24769,7 @@ import {
   rubyComponent,
   rubyFolder,
   rubyHouse,
+  type RubyIconData,
   rubyInbox,
   rubyLayers,
   rubyLayoutGrid,
@@ -24777,7 +24778,6 @@ import {
   rubySettings,
   rubyStar,
   rubyUsers,
-  type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 
 @Component({

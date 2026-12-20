@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCodeBlock, type RubyCodeLang } from '@reazndev/ruby-ui/data';
 import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
-import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const TS = `
   import { clamp } from './math';
@@ -208,7 +208,9 @@ export class DataCodePage {
   protected readonly lang = signal<RubyCodeLang>('ts');
   /** 0 shows every line. */
   protected readonly maxLines = signal(0);
-  protected readonly shownLines = computed(() => this.maxLines() || undefined);
+  protected readonly shownLines = computed(() =>
+    this.maxLines() > 0 ? this.maxLines() : undefined,
+  );
   protected readonly langOptions = pickOptions<RubyCodeLang>([
     'ts',
     'html',

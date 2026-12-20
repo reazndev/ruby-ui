@@ -4,7 +4,7 @@ import { dragVelocity, NO_DRAG, rubberBand } from '../../foundations/motion/drag
 import { requireElement } from '../../foundations/targets';
 
 /** Below this width the command menu is a full-height sheet that rises from the bottom. */
-export const SHEET = '(max-width: 640px)';
+const SHEET = '(max-width: 640px)';
 
 /** Pointer travel before a press becomes a drag, so taps on the head's buttons still work. */
 const DRAG_SLOP = 6;

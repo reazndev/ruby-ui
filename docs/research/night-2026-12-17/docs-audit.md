@@ -82,11 +82,11 @@ Ids in this table are shortened: d01-06 is d01-docs-audit-a-l-06, p06-05 is p06-
 - p12-tech-lead-10: npm `latest` is 0.0.1 (`ru` prefix); the docs and tarball describe 0.1.0. `npm install @reazndev/ruby-ui` from the Installation page gets a version none of the guides compile against. Registry metadata only, not installed.
 - p12-tech-lead-02: the changelog is grouped by date, names no version, and lists 10 Removed entries plus a prefix rename "without aliases". No semver or deprecation statement. `docs/changelog.md` is maintainer material.
 - p12-tech-lead-03: no browser support statement anywhere.
-- p12-tech-lead-11: no current a11y target or test claim; `docs/a11y-audit.md` is dated 2026-11-20 and predates the fixes.
+- p12-tech-lead-11: no current a11y target or test claim; `docs/research/night-2026-11-20/a11y-audit.md` is dated 2026-11-20 and predates the fixes.
 - Evidence: `evidence/p12-tech-lead/changelog.txt`, session log greps.
 
 5. Phone, RTL and server rendering are undocumented (Moderate each)
-- p07-mobile-07: no user doc mentions `safe-area`, `viewport-fit`, the keyboard or `visualViewport`. The only mobile doc, `docs/mobile-review.md`, is an internal audit.
+- p07-mobile-07: no user doc mentions `safe-area`, `viewport-fit`, the keyboard or `visualViewport`. The only mobile doc, `docs/research/night-2026-11-20/mobile-review.md`, is an internal audit.
 - p07-mobile-10: opening a drawer from code needs `NgpDialogManager.open()` with `TemplateRef<NgpDialogContext>` from `ng-primitives/dialog`; the dialog guide names it only in a comment.
 - p13-rtl-i18n-01: `grep -rni "rtl\|right-to-left" docs` hits only `docs/plans/`. Physical directions (sidebar drawer "from the left", drawer `side="right"`, submenu `right-start`) say nothing about `dir="rtl"`.
 - p09-marketing-10: SSR appears only as an open question in `decisions.md`; 13 font files (304 KB) ship with no preload advice. The crash behind this is p09-marketing-01 (known issue e).
