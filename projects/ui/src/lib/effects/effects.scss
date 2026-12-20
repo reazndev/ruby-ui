@@ -54,7 +54,9 @@
 // ── Sliding number ───────────────────────────────────────────────────────
 
 .ruby-sliding-number {
-  --ruby-num-h: 1.15em;
+  // Whole pixels: the strip's lines snap to the pixel grid while the roll offset is an exact
+  // multiple, so a fractional pitch drifted each column by its digit (the 0 of "09" sat higher).
+  --ruby-num-h: round(1.15em, 1px);
   position: relative;
   display: inline-flex;
   // Digits are a flex row: in a right-to-left page it would run backwards (12,480 as 084,21).
