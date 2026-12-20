@@ -3,10 +3,45 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "sidebar": {
-    "id": "d2cb6b2",
+  "color-picker": {
+    "id": "6751535",
     "date": "2026-12-20",
-    "title": "Export the sidebar group from its entry points"
+    "title": "Keep the color picker inside its panel with larger text"
+  },
+  "button": {
+    "id": "6751535",
+    "date": "2026-12-20",
+    "title": "Keep the color picker inside its panel with larger text"
+  },
+  "password-field": {
+    "id": "6751535",
+    "date": "2026-12-20",
+    "title": "Keep the color picker inside its panel with larger text"
+  },
+  "view-transitions": {
+    "id": "6751535",
+    "date": "2026-12-20",
+    "title": "Keep the color picker inside its panel with larger text"
+  },
+  "switch": {
+    "id": "cea60c4",
+    "date": "2026-12-20",
+    "title": "Make Base the default appearance and keep Ruby as an option"
+  },
+  "sidebar": {
+    "id": "cea60c4",
+    "date": "2026-12-20",
+    "title": "Make Base the default appearance and keep Ruby as an option"
+  },
+  "fuse": {
+    "id": "cea60c4",
+    "date": "2026-12-20",
+    "title": "Make Base the default appearance and keep Ruby as an option"
+  },
+  "sliding-indicator": {
+    "id": "cea60c4",
+    "date": "2026-12-20",
+    "title": "Make Base the default appearance and keep Ruby as an option"
   },
   "tag-input": {
     "id": "134024f",
@@ -98,11 +133,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Grow overlays from their triggers and close them faster"
   },
-  "color-picker": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
   "prompt-composer": {
     "id": "52036bf",
     "date": "2026-12-20",
@@ -122,11 +152,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "14bde6d",
     "date": "2026-12-20",
     "title": "Line up the digits of sliding numbers"
-  },
-  "sliding-indicator": {
-    "id": "8ffef53",
-    "date": "2026-12-19",
-    "title": "Keep buttons inside hover groups from also clicking the nearest item"
   },
   "theme-toggle": {
     "id": "a01c17d",
@@ -214,11 +239,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
   "progress": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "switch": {
     "id": "c40f2f2",
     "date": "2026-12-18",
     "title": "Apply theme colors before first paint and preserve controls in forced colors"
@@ -328,11 +348,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
-  "button": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
   "floating-action-button": {
     "id": "54ed670",
     "date": "2026-12-18",
@@ -377,11 +392,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "436ee3c",
     "date": "2026-12-18",
     "title": "Correct the configuration docs for card padding, prefetch and icon sets"
-  },
-  "view-transitions": {
-    "id": "0b225d0",
-    "date": "2026-12-18",
-    "title": "Fix provideRuby start-up, card padding and CSP details"
   },
   "calendar": {
     "id": "43f82c7",
@@ -593,17 +603,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "password-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "search-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "fuse": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
