@@ -103,22 +103,11 @@ dd {
 
 :host ::ng-deep .details {
   .ruby-code-well {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    padding-inline-end: 8px;
     --s-top: var(--g0-top);
     --s-bot: var(--g0-bot);
     --s-ring: var(--row-line);
     --s-inset: transparent;
     border-radius: calc(var(--r-card) - var(--inset));
-  }
-  .ruby-code-copy {
-    position: relative;
-    inset: auto;
-    grid-area: 1 / 2;
-  }
-  .ruby-code-body {
-    grid-area: 1 / 1;
   }
   .ruby-code {
     font-size: 14px;
@@ -127,7 +116,6 @@ dd {
   .ruby-code > code {
     min-width: 0;
   }
-  .ruby-code-well .ruby-code > code > .ruby-code-line:first-child,
   .ruby-code-line {
     padding-inline-end: 8px;
   }
