@@ -1,8 +1,8 @@
 ---
 name: Model picker
 group: AI
-classes: [RubyModelPicker]
-selectors: [ruby-model-picker]
+classes: [RubyModelPicker, RubyOptionTemplate]
+selectors: [ruby-model-picker, ng-template[rubyOption]]
 showcase: /prompt-composer
 summary: One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools
 layer: ghost trigger; +1 popover holding the model list and an effort segmented control
@@ -50,7 +50,8 @@ effort = signal('high');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-model-picker` | `models: ReadonlyArray<RubyPickOption<M>> = required`<br>`[(model)]: M \| null = null`<br>`efforts: ReadonlyArray<RubyPickOption<E>> = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
+| `ruby-model-picker` (RubyModelPicker) | `models: ReadonlyArray<RubyPickOption<M>> = required`<br>`[(model)]: M \| null = null`<br>`efforts: ReadonlyArray<RubyPickOption<E>> = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'`<br>`compareWith: (a: M, b: M) => boolean = Object.is`<br>`loading: boolean = false` |
+| `ng-template[rubyOption]` (RubyOptionTemplate) | `rubyOption: ReadonlyArray<RubyPickOption<T>> \| '' = ''` |
 <!-- api:end -->
 
 ## Options
@@ -58,6 +59,9 @@ effort = signal('high');
 - `models` (required): the models, as `RubyPickOption`s. `hint` shows as quiet trailing text, a short tag such as "Fast".
 - `efforts`: effort levels, lowest first. Leave it empty for models without an effort setting; the gauge and the effort row then do not show.
 - `label` (default "Model"): accessible name of the trigger and the list. `placeholder` shows while no model is picked.
+- `compareWith` matches model values that are objects but not the same instance, such as a model a server sends again. Default `Object.is`.
+- `loading` shows skeleton rows in the open list while the models load.
+- An `ng-template rubyOption` child draws each model row in place of the label and hint. Its context is the option and `selected`. Pass the models to type it: `[rubyOption]="models"`. Mark a title `[rubyOptionLabel]` and a second line `[rubyOptionHint]` for a two-line row.
 - `placement` sets where the list opens: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `top-start`, above a composer.
 
 ## Patterns
@@ -65,6 +69,31 @@ effort = signal('high');
 ```html
 <!-- Efforts depend on the model: pass none for a model that has no effort setting -->
 <ruby-model-picker [models]="models" [(model)]="model" [efforts]="model() === 'swift' ? [] : efforts" [(effort)]="effort" />
+```
+
+```ts
+import { computed, signal } from '@angular/core';
+import { RubyOptionTemplate, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+// imports: [RubyModelPicker, RubyOptionTemplate]
+
+interface Model { id: string; name: string; context: string }
+
+// In the component
+readonly models = computed<RubyPickOption<Model>[]>(() =>
+  (this.catalog.value() ?? []).map((m) => ({ value: m, label: m.name })),
+);
+readonly model = signal<Model | null>(null);
+readonly byId = (a: Model, b: Model) => a.id === b.id;
+```
+
+```html
+<!-- Models from a server: a second line with the context size -->
+<ruby-model-picker [models]="models()" [(model)]="model" [compareWith]="byId" [loading]="catalog.isLoading()">
+  <ng-template [rubyOption]="models()" let-option>
+    <span rubyOptionLabel>{{ option.label }}</span>
+    <span rubyOptionHint>{{ option.value.context }} context</span>
+  </ng-template>
+</ruby-model-picker>
 ```
 
 ## Design advice
@@ -76,6 +105,7 @@ effort = signal('high');
 ## Accessibility and motion
 
 - The trigger reads "Model: Deep, High effort".
+- A custom row keeps the option's `label` as its accessible name, whatever the template draws. While `loading`, the list is `aria-busy` and the skeleton rows cannot be picked.
 - The popover opens with focus on the model list (arrow keys, Enter). Tab moves to the effort row, a radio group where arrow keys pick.
 - Without efforts, picking a model closes the panel. With efforts it stays open so both can be set; Escape or a click outside closes it.
 - The popover grows from the trigger, as every float does. A new model's name cross-fades into the trigger, and the trigger's width follows.

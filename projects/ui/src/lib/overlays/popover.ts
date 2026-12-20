@@ -85,7 +85,12 @@ export class RubyPopoverTrigger {
       rubyShape
       rubyLayer="1"
     >
-      <div class="ruby-popover-content"><ng-content /></div>
+      <div
+        class="ruby-float-clip"
+        style="border-radius: inherit"
+      >
+        <div class="ruby-popover-content"><ng-content /></div>
+      </div>
     </div>
   `,
   styleUrl: './popover.scss',

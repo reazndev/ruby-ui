@@ -14,6 +14,7 @@ import {
 
 import { RubyCodeFrame } from './code-frame';
 import { canReusePrefix, highlightLines, type RubyCodeLang, type RubyToken } from './highlight';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { nonZeroOr } from '../foundations/numeric';
 
 /** Drops blank lines at both ends and the indent every line shares, so template literals read naturally. */
@@ -108,8 +109,12 @@ export class RubyCodeBlock {
   readonly filename = input<string>();
   /** Shows the language's logo in the file tab, picked from `filename`. */
   readonly languageIcon = input(true, { transform: booleanAttribute });
-  readonly lineNumbers = input(true, { transform: booleanAttribute });
-  readonly copyable = input(true, { transform: booleanAttribute });
+  readonly lineNumbers = input(injectRubyDefaults('codeBlock').lineNumbers ?? true, {
+    transform: booleanAttribute,
+  });
+  readonly copyable = input(injectRubyDefaults('codeBlock').copyable ?? true, {
+    transform: booleanAttribute,
+  });
   /** Renders only the first lines, for a folded preview. Copy still copies the whole source. */
   readonly maxLines = input<number>();
 

@@ -1,8 +1,8 @@
 ---
 name: Autocomplete
 group: Form controls
-classes: [RubyAutocomplete]
-selectors: [ruby-autocomplete]
+classes: [RubyAutocomplete, RubyOptionTemplate, RubyOptionGroupTemplate, RubyOptionEmptyTemplate]
+selectors: [ruby-autocomplete, ng-template[rubyOption], ng-template[rubyOptionGroup], ng-template[rubyOptionEmpty]]
 showcase: /autocomplete
 summary: Enter free text and optionally pick a suggestion. The field keeps values outside the list.
 layer: −1 tray, ground-level field
@@ -43,7 +43,10 @@ searchIcon = rubySearch;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-autocomplete` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyAutocompleteOption[] = []`<br>`[(value)]: string = ''`<br>`placeholder: string = 'Type to search'`<br>`aria-label: string \| undefined = undefined`<br>`icon: RubyIconData \| null = null`<br>`loading: boolean = false`<br>`filter: boolean = true`<br>`openOnFocus: boolean = true`<br>`clearable: boolean = true`<br>`emptyText: string \| null = null`<br>`(picked): RubyPickOption<string>`<br>`(submitted): string` |
+| `ruby-autocomplete` (RubyAutocomplete) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`options: readonly RubyAutocompleteOption[] = []`<br>`[(value)]: string = ''`<br>`placeholder: string = 'Type to search'`<br>`aria-label: string \| undefined = undefined`<br>`icon: RubyIconData \| null = null`<br>`loading: boolean = false`<br>`filter: boolean = true`<br>`openOnFocus: boolean = true`<br>`clearable: boolean = true`<br>`emptyText: string \| null = null`<br>`[(open)]: boolean = false`<br>`(scrollEnd): void`<br>`(picked): RubyPickOption<string>`<br>`(submitted): string` |
+| `ng-template[rubyOption]` (RubyOptionTemplate) | `rubyOption: ReadonlyArray<RubyPickOption<T>> \| '' = ''` |
+| `ng-template[rubyOptionGroup]` (RubyOptionGroupTemplate) | – |
+| `ng-template[rubyOptionEmpty]` (RubyOptionEmptyTemplate) | – |
 <!-- api:end -->
 
 ## Suggestions
@@ -74,13 +77,31 @@ Use `[filter]="false"` to preserve the server’s ranking. Set `loading` while y
 />
 ```
 
+Append the next page to `options` on `(scrollEnd)`, which fires when the user scrolls to the last
+suggestions. Bind `[(open)]` to open or close the suggestions from code. A request to open with
+no suggestions to show sets it back to `false`.
+
 ## Accessibility and motion
 
 Give the input a label. The list opens on focus unless you set `[openOnFocus]="false"`. Use the arrow keys to highlight a suggestion and Enter to accept it. While you compose text with an input method editor, it handles these keys. Escape and Tab preserve the text. Clear empties the field and returns focus to it.
 
 The value and placeholder line up with the optional search icon and clear button. Suggestions expand in a tray directly below the field. Only the tray changes height, so the input and its shadow stay in place. Leave room for up to five rows. Longer lists scroll inside the tray. When you pick a suggestion, the field updates immediately and the rows fade out at their current scroll position.
 
-The list closes when nothing matches. Set `emptyText` to show a message instead.
+The list closes when nothing matches. Set `emptyText`, or add a `rubyOptionEmpty` template, to show a message instead.
+
+`openOnFocus` and `clearable` can start from app defaults. See [Component defaults](../configuration.md#component-defaults).
+
+Options with a `group` show a heading. The `rubyOption`, `rubyOptionGroup` and `rubyOptionEmpty` templates work as in [Select](select.md#grouped-options-and-custom-rows). A `rubyOption` row receives the suggestion as you passed it, so `value` is its string. Pass `RubyPickOption<string>` objects to type it:
+
+```html
+<ruby-autocomplete [options]="commands" [(value)]="command" aria-label="Command">
+  <ng-template [rubyOption]="commands" let-command let-picked="selected">
+    <code [class.active]="picked">{{ command.value }}</code>
+  </ng-template>
+</ruby-autocomplete>
+```
+
+Each option keeps its label as its accessible name when a custom row replaces the text, for example a row with only an icon. While `loading` is on, the list shows skeleton rows instead of your template.
 
 ## Restyling
 

@@ -28,6 +28,7 @@ import {
   provideAccordionConfig,
 } from 'ng-primitives/accordion';
 
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyHoverZone } from '../foundations/interactions/hover-zone';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -275,7 +276,9 @@ export class RubyAccordionBody {
 export class RubyAccordionItem {
   readonly title = input('');
   /** Keep a rubyAccordionBody template alive while the item is closed. */
-  readonly keepMounted = input(true, { transform: booleanAttribute });
+  readonly keepMounted = input(injectRubyDefaults('accordion').keepMounted ?? true, {
+    transform: booleanAttribute,
+  });
   protected readonly bodyTemplate = contentChild(RubyAccordionBody, { descendants: false });
   protected readonly closing = signal(false);
   protected readonly heading = contentChild(RubyAccordionTitle, { descendants: false });

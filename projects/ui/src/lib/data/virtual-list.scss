@@ -1,7 +1,8 @@
 // Virtual list. Rows recycle as they scroll, so they never use the shape engine.
 //
 // Public knobs (docs/restyling.md): --ruby-virtual-list-row-radius, -padding, -font-size. Each is
-// only read, with today's value as the fallback. Row height is the `itemSize` input.
+// only read, with today's value as the fallback. Row height is the `itemSize` input; with a
+// `strategy` the rows take the height of their content.
 
 @use '../../../styles/interactions';
 
@@ -62,6 +63,12 @@ div.ruby-vlist-viewport {
   display: grid;
   place-items: center;
   height: 100%;
+}
+
+// Rows of different heights wrap their text; the strategy measures or knows each height.
+.ruby-vlist[data-rows='auto'] .ruby-vlist-row {
+  height: auto;
+  white-space: normal;
 }
 
 .ruby-vlist[data-look='lines'] .ruby-vlist-row {

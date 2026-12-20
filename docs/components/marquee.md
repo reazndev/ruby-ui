@@ -56,6 +56,8 @@ A speed of zero or less holds the row still.
 - `reverse` travels right instead of left. It does not change the speed.
 - The gap and fade are `--marquee-gap` and `--marquee-fade` on the element. Each look sets its own.
 
+Set an app-wide default with `provideRuby({ defaults: { marquee: { speed: 30 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 Additional imports for these examples

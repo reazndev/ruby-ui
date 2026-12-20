@@ -4,6 +4,7 @@
 @use 'sass:list';
 @use 'sass:map';
 @use 'palette';
+@use 'base';
 @use 'layers';
 @use 'tokens';
 
@@ -169,8 +170,8 @@ $status-mute: 40%;
 
 // Primary action paint: the ruby fill used by primary buttons, checked switches and the like.
 @mixin primary {
-  --pri-ink: 118 8 16;
-  --ruby-accent-on: #ffffff;
+  --pri-ink: var(--preset-ink, 118 8 16);
+  --ruby-accent-on: var(--ruby-on);
   --pri-fg: var(--ruby-accent-on);
   --pri-top: color-mix(in oklab, var(--accent), #fff calc(var(--grad) * 18%));
   --pri-bot: var(--accent);
@@ -217,10 +218,27 @@ $hover-dark: (
   --n1-hover-ring: var(--choice-hover-ring);
 }
 
+// Match the root and local theme scopes without outranking app overrides.
+@mixin appearance($colors, $accent, $deep, $on) {
+  &:where(:not([data-ruby-appearance='ruby'], [data-ruby-appearance='ruby'] *)) {
+    @include tokens.emit($colors);
+    @each $step in 100, 200, 300, 400, 500, 600, 900, 1000 {
+      --ruby-#{$step}: var(--gray-#{$step});
+    }
+    --ruby-700: #{$accent};
+    --ruby-800: #{$deep};
+    --ruby-deep: #{$deep};
+    --ruby-bright: #{$accent};
+    --ruby-on: #{$on};
+    --preset-ink: 20 20 20;
+  }
+}
+
 @mixin light {
   color-scheme: light;
   @include tokens.emit(palette.$palette-light);
   @include tokens.emit(layers.$layers-light);
+  @include appearance(base.$light, #252527, #19191b, #ffffff);
   @include neutrals($neutrals-light);
   @include tokens.emit($hover-light);
   @include tokens.emit($roles);
@@ -238,6 +256,7 @@ $hover-dark: (
   color-scheme: dark;
   @include tokens.emit(palette.$palette-dark);
   @include tokens.emit(layers.$layers-dark);
+  @include appearance(base.$dark, #f3f3f4, #dededf, #191919);
   @include neutrals($neutrals-dark);
   @include tokens.emit($hover-dark);
   @include tokens.emit($roles);

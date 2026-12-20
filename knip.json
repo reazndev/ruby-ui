@@ -15,7 +15,8 @@
         "tools/changelog/build.mjs",
         "tools/bombadil/{navigation,overlays,pickers}.ts",
         "tools/icons/build.mjs",
-        "tools/perf/{build-plain-package,*-bench,plain-smoke}.mjs",
+        "tools/perf/*-bench.mjs",
+        "tools/perf/overlay-scroll.mjs",
         "tools/tokens/{export-scss,layers,palette}.js",
         "tools/visual/affected.mjs",
         "tools/consumer/app/{full,lean}.ts"

@@ -1,5 +1,6 @@
 import {
   afterRenderEffect,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -7,12 +8,14 @@ import {
   inject,
   input,
   model,
+  output,
   untracked,
   viewChild,
   viewChildren,
   ViewEncapsulation,
 } from '@angular/core';
-import { NgpCombobox } from 'ng-primitives/combobox';
+import { type NgpCombobox } from 'ng-primitives/combobox';
+import { uniqueId } from 'ng-primitives/utils';
 
 import { provideValueAccessor } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
@@ -20,26 +23,54 @@ import { RubyLayout } from '../effects/layout';
 import { itemAt } from '../foundations/indexed';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION } from '../foundations/motion/motion';
-import { requireElement } from '../foundations/targets';
+import { relatedNode, requireElement } from '../foundations/targets';
 import { rubyPlus } from '../icons/icons';
 import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
-import { rankOptions, type RubyPickOption } from '../pickers/option';
+import {
+  compareValues,
+  optionRows,
+  pickedOptions,
+  type RubyPickOption,
+  sameText,
+} from '../pickers/option';
 import { RubyAnnouncer } from '../services/announcer';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
-/** Characters that end a tag when typed or pasted. */
-const SEPARATORS = /[,;\n\t]+/;
+/**
+ * Why an entry was not added:
+ * - `duplicate`: it is already a tag (its chip dims briefly).
+ * - `invalid`: `validate` returned false.
+ * - `max`: the field already holds `max` tags.
+ * - `unknown`: `allowCreate` is off and no suggestion has this label.
+ */
+export type RubyTagRejectReason = 'duplicate' | 'invalid' | 'max' | 'unknown';
 
-const same = (a: string, b: string) =>
-  a.localeCompare(b, undefined, { sensitivity: 'accent' }) === 0;
+/** An entry the field could not add, with the text the user typed, pasted or picked. */
+export interface RubyTagRejection {
+  readonly text: string;
+  readonly reason: RubyTagRejectReason;
+}
+
+/** A known tag: a plain string, or an option whose value is any type. */
+export type RubyTagSuggestion<T> = RubyPickOption<T> | (T & string);
+
+const DEFAULT_SEPARATORS: readonly string[] = [',', ';', '\n', '\t'];
+
+const escapeRegExp = (text: string) => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
+/** Strings match ignoring case, so "Design" and "design" are one tag. Other values by identity. */
+function sameTag<T>(a: T, b: T): boolean {
+  return typeof a === 'string' && typeof b === 'string' ? sameText(a, b) : Object.is(a, b);
+}
 
 /**
  * A field that turns entries into removable chips, on ng-primitives combobox. The chips sit in the
- * field before the text, and the field grows a row at a time to fit them. Enter or a comma adds
- * what was typed, Backspace in an empty field removes the last chip, and a pasted list splits on
- * commas, semicolons, tabs and new lines. With `suggestions`, a list narrows as you type; Enter
- * takes the best match and a comma always takes the text as typed. Adding a tag that is already
- * there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play out.
+ * field before the text, and the field grows a row at a time to fit them. Enter or a separator
+ * (comma by default) adds what was typed, Backspace in an empty field removes the last chip, and a
+ * pasted list splits on the separators. With `suggestions`, a list narrows as you type; Enter
+ * takes the best match and a separator always takes the text as typed. Adding a tag that is
+ * already there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play
+ * out; the text entry moves with them at once.
  *
  *   <ruby-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
  *   <ruby-tag-input formControlName="tags" aria-label="Tags" />
@@ -50,7 +81,7 @@ const same = (a: string, b: string) =>
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyTagInput)],
-  host: { class: 'ruby-tag-input' },
+  host: { '[attr.id]': 'null', class: 'ruby-tag-input' },
   template: `
     <ruby-field
       #field
@@ -58,7 +89,9 @@ const same = (a: string, b: string) =>
       #cb="ngpCombobox"
       ngpComboboxMultiple
       [ngpComboboxValue]="primitiveValue()"
+      [ngpComboboxCompareWith]="compareOptions"
       (ngpComboboxValueChange)="picked($event)"
+      (ngpComboboxOpenChange)="$event && frozen() && cb.closeDropdown()"
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
     >
@@ -66,32 +99,36 @@ const same = (a: string, b: string) =>
         #track
         class="ruby-chip-track ruby-tag-track"
       >
-        @for (tag of value(); track tag) {
+        @for (tag of value(); track tag; let i = $index) {
           <ruby-chip
             rubyLayout
             variant="sunken"
-            [removable]="!isDisabled()"
-            [removeLabel]="labels.removeItem(tag)"
+            [removable]="!frozen()"
+            [removeLabel]="labels.removeItem(chipLabels()[i])"
             (removed)="drop(tag)"
             animate.enter="ruby-chip-in"
             (animate.leave)="fold($event)"
-            >{{ tag }}</ruby-chip
+            >{{ chipLabels()[i] }}</ruby-chip
           >
         }
+        <!-- No rubyLayout: the caret must land with the new chip, and a folding chip already
+             carries the input along through layout. A glide hid the caret until it settled. -->
         <input
           #input
-          rubyLayout
           ngpComboboxInput
+          [id]="id()"
           class="ruby-input"
           enterkeyhint="enter"
           [value]="query()"
-          [placeholder]="value().length ? '' : placeholder()"
+          [readOnly]="readonly()"
+          [placeholder]="value().length || readonly() ? '' : placeholder()"
           [attr.aria-label]="label()"
+          [attr.aria-readonly]="readonly() || null"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
           (input)="typed($event)"
           (paste)="pasted($event)"
-          (click)="suggestions().length && cb.openDropdown()"
+          (click)="offers() && !frozen() && cb.openDropdown()"
           (keydown.enter)="enter($event, cb)"
           (keydown.backspace)="back()"
         />
@@ -109,6 +146,9 @@ const same = (a: string, b: string) =>
             rubyLayer="-2"
             [combo]="cb"
             [rows]="shown()"
+            [row]="optionTemplate()"
+            [groupTemplate]="groupTemplate()"
+            [loading]="loading()"
             [query]="query()"
           ></div>
         }
@@ -122,32 +162,99 @@ const same = (a: string, b: string) =>
     '../pickers/multi-select.scss',
   ],
 })
-export class RubyTagInput extends RubyChipField<string> {
+export class RubyTagInput<T = string> extends RubyChipField<T> {
   protected readonly labels = injectRubyLabels();
-  readonly value = model<string[]>([]);
+  /** The text input's id, so a `<label for>` can name it. */
+  public readonly id = input(uniqueId('ruby-tag-input'));
+  public readonly value = model<T[]>([]);
   protected readonly primitiveValue = computed(() => this.value().map(comboValue));
   protected readonly control = this.value;
-  /** Known tags offered while typing. Tags already added are left out. */
-  readonly suggestions = input<readonly string[]>([]);
-  readonly placeholder = input(this.labels.tagPlaceholder);
+  /** The ARIA state sits on the text input, which carries the combobox role. */
+  protected override readonly ariaOnHost = false;
+  /** Disabled or read-only: chips and text stay as they are; read-only keeps focus and the form value. */
+  protected readonly frozen = computed(() => this.isDisabled() || this.readonly());
+  /** Known tags offered while typing: strings, or options for other value types. Tags already added are left out. */
+  public readonly suggestions = input<ReadonlyArray<RubyTagSuggestion<T>>>([]);
+  public readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  public readonly placeholder = injectLabelOr(this.placeholderOverride, 'tagPlaceholder');
+  /** Strings that end a tag when typed or pasted. Enter always ends one. */
+  public readonly separators = input<readonly string[]>(DEFAULT_SEPARATORS);
+  /** Turns typed text into a value, after trimming. Default: the text itself. */
+  public readonly transform = input<((text: string) => T) | undefined>(undefined);
+  /** Returns false for a value the field should not take; it is reported through `rejected`. */
+  public readonly validate = input<((value: T) => boolean) | undefined>(undefined);
+  /** The most tags the field takes. */
+  public readonly max = input<number | undefined>(undefined);
+  /** Off: only suggestions can be added, and typed text must match a suggestion's label. */
+  public readonly allowCreate = input(true, { transform: booleanAttribute });
+  /** Adds the typed text when focus leaves the field. */
+  public readonly addOnBlur = input(false, { transform: booleanAttribute });
+  /** Off: `suggestions` show as given, for a server search fed from `queryChange`. */
+  public readonly filter = input(true, { transform: booleanAttribute });
+  /** The suggestions are on their way: the open list shows skeleton rows. */
+  public readonly loading = input(false, { transform: booleanAttribute });
+  /** Tells two values apart. Default: strings ignoring case, other values by identity. */
+  public readonly compareWith = input<(a: T, b: T) => boolean>(sameTag);
+  /** The chip text for a value no suggestion names. Default: `String(value)`. */
+  public readonly displayWith = input<(value: T) => string>(String);
+  public readonly queryChange = output<string>();
+  /** Entries from one add that the field did not take. */
+  public readonly rejected = output<readonly RubyTagRejection[]>();
 
-  /** The matching suggestions, best first, then the typed text as a new tag. */
-  protected readonly shown = computed<Array<RubyPickOption<string>>>(() => {
-    const tags = this.value();
-    const q = this.query().trim();
-    const known = rankOptions(
-      this.suggestions()
-        .filter((s) => !tags.some((t) => same(t, s)))
-        .map((s) => ({ value: s, label: s })),
-      q,
-    );
-    const isNew = q !== '' && !tags.some((t) => same(t, q)) && !known.some((o) => same(o.value, q));
-    return Boolean(isNew) && this.suggestions().length > 0
-      ? [...known, { value: q, label: q, icon: rubyPlus, hint: this.labels.tagNew }]
-      : known;
+  protected readonly options = computed<Array<RubyPickOption<T>>>(() =>
+    this.suggestions().map((s) => (typeof s === 'string' ? { value: s, label: s } : s)),
+  );
+  /** A dropdown exists: there are suggestions, or a server search provides them. */
+  protected readonly offers = computed(() => this.suggestions().length > 0 || !this.filter());
+
+  /** A server search keeps the chip labels while its results swap or load. */
+  private readonly known = pickedOptions(
+    this.options,
+    this.value,
+    this.compareWith,
+    () => !this.filter(),
+  );
+  protected readonly chipLabels = computed(() => {
+    const known = this.known();
+    return this.value().map((v, i) => known[i]?.label ?? this.displayWith()(v));
   });
 
-  private readonly combobox = viewChild.required(NgpCombobox);
+  /** The matching suggestions, best first, then the typed text as a new tag. */
+  protected readonly shown = computed<ReadonlyArray<RubyPickOption<T>>>(() => {
+    if (this.frozen()) {
+      return [];
+    }
+    const has = (v: T) => this.value().some((t) => this.compareWith()(t, v));
+    const q = this.query().trim();
+    const rows = optionRows(
+      this.options().filter((o) => !has(o.value)),
+      this.filter() ? q : '',
+      this.loading(),
+    );
+    if (this.loading() || !this.offers() || !this.allowCreate() || q === '') {
+      return rows;
+    }
+    const known = this.options().some((o) => sameText(o.label, q));
+    const created = known ? undefined : this.create(q);
+    const isNew = created !== undefined && !has(created) && this.validate()?.(created) !== false;
+    return isNew
+      ? [
+          ...rows,
+          {
+            value: created,
+            label: q,
+            icon: rubyPlus,
+            hint: this.labels.tagNew,
+          },
+        ]
+      : rows;
+  });
+
+  private readonly separatorPattern = computed(() => {
+    const parts = this.separators().filter(Boolean).map(escapeRegExp);
+    return parts.length > 0 ? new RegExp(`(?:${parts.join('|')})+`) : undefined;
+  });
+
   private readonly inputEl = viewChild.required<unknown, ElementRef<HTMLInputElement>>('input', {
     read: ElementRef,
   });
@@ -156,7 +263,7 @@ export class RubyTagInput extends RubyChipField<string> {
   });
   private readonly announcer = inject(RubyAnnouncer);
 
-  constructor() {
+  public constructor() {
     super();
     // While typing, the best match is active so Enter takes it; with nothing to offer, the list closes.
     afterRenderEffect(() => {
@@ -176,78 +283,83 @@ export class RubyTagInput extends RubyChipField<string> {
     });
   }
 
+  protected readonly compareOptions = (a: T, b: T): boolean =>
+    compareValues(this.compareWith(), optionValue(a), optionValue(b));
+
   /** Adds each tag, skipping blanks. A tag that is already there gets a nudge instead. */
-  add(...raw: string[]): void {
-    this.append(raw);
+  public add(...raw: string[]): void {
+    this.addTexts(raw);
   }
 
-  private append(raw: string[]): void {
-    if (this.isDisabled()) {
+  protected override drop(tag: T): void {
+    if (this.frozen()) {
       return;
     }
-    const key = (tag: string) => tag.normalize().toLocaleLowerCase();
-    const current = this.value();
-    const seen = new Map(current.map((tag, i) => [key(tag), i]));
-    const added: string[] = [];
-    for (const tag of raw.map((t) => t.trim()).filter(Boolean)) {
-      const id = key(tag);
-      const at = seen.get(id);
-      if (at !== undefined) {
-        if (raw.length === 1) {
-          this.nudge(at);
-        }
-        continue;
-      }
-      seen.set(id, seen.size);
-      added.push(tag);
-    }
-    if (added.length === 0) {
-      return;
-    }
-    this.commit([...current, ...added]);
-    this.announcer
-      .polite(
-        added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length),
-      )
-      .catch((error: unknown) => reportError(error));
-  }
-
-  protected override drop(tag: string): void {
-    if (this.isDisabled()) {
-      return;
-    }
+    const label = this.chipLabels().at(this.value().findIndex((v) => this.compareWith()(v, tag)));
     super.drop(tag);
     this.announcer
-      .polite(this.labels.tagRemoved(tag))
+      .polite(this.labels.tagRemoved(label ?? this.displayWith()(tag)))
       .catch((error: unknown) => reportError(error));
   }
 
-  /** A comma (typed, or from a phone keyboard that sends no key name) ends the tag before it. */
+  protected override back(): void {
+    if (!this.readonly()) {
+      super.back();
+    }
+  }
+
+  /** A separator (typed, or from a phone keyboard that sends no key name) ends the tag before it. */
   protected typed(event: Event): void {
     const input = requireElement(event.target, HTMLInputElement);
-    const parts = input.value.split(SEPARATORS);
-    const rest = parts.pop() ?? '';
-    if (parts.length > 0) {
-      this.append(parts);
-      input.value = rest;
+    if (this.frozen()) {
+      input.value = this.query();
+      return;
     }
-    this.query.set(rest);
+    const parts = this.split(input.value);
+    const rest = parts.pop() ?? '';
+    if (parts.length === 0) {
+      this.setQuery(rest, this.queryChange);
+      return;
+    }
+    const kept = this.addTexts(parts);
+    this.setInput(rest === '' ? kept : rest);
   }
 
   protected pasted(event: ClipboardEvent): void {
+    if (this.frozen()) {
+      event.preventDefault();
+      return;
+    }
     const text = event.clipboardData?.getData('text') ?? '';
-    if (!SEPARATORS.test(text)) {
+    if (this.split(text).length < 2) {
       return;
     }
     event.preventDefault();
-    this.append((this.query() + text).split(SEPARATORS));
-    this.clearQuery();
+    this.setInput(this.addTexts(this.split(this.query() + text)));
   }
 
-  /** A pick from the list (Enter on the active option, or a click). */
-  protected picked(next: string[]): void {
-    this.append(next.map(optionValue).filter((t) => !this.value().includes(t)));
-    this.clearQuery();
+  /**
+   * A pick from the list (Enter on the active option, or a click). The bound
+   * `ngpComboboxValue` keeps the primitive controlled, so a rejected pick stays unselected and
+   * can be tried again.
+   */
+  protected picked(next: T[]): void {
+    if (this.frozen()) {
+      return;
+    }
+    const rows = this.shown();
+    const entries = next
+      .map(optionValue)
+      .filter((v) => !this.value().some((t) => this.compareWith()(t, v)))
+      .map((value) => ({
+        text:
+          rows.find((o) => this.compareWith()(o.value, value))?.label ?? this.displayWith()(value),
+        found: { value },
+      }));
+    this.addEntries(entries, entries.length === 1);
+    // The computation is lazy. Read it before queryChange, whose handler may clear the suggestions.
+    this.known();
+    this.setInput('');
   }
 
   /** Enter with no active option adds the text as typed; otherwise the combobox picks it. */
@@ -256,13 +368,122 @@ export class RubyTagInput extends RubyChipField<string> {
       return;
     }
     event.preventDefault();
-    this.add(this.query());
-    this.clearQuery();
+    if (this.frozen()) {
+      return;
+    }
+    this.setInput(this.addTexts(this.split(this.query())));
   }
 
-  private clearQuery(): void {
-    this.query.set('');
-    this.inputEl().nativeElement.value = '';
+  /** Focus moving into the suggestion list is still inside the field. */
+  protected override focusLeft(event: FocusEvent): void {
+    const to = relatedNode(event.relatedTarget);
+    const inside = (el: HTMLElement | undefined) => to !== null && el?.contains(to) === true;
+    const left =
+      !inside(requireElement(event.currentTarget, HTMLElement)) &&
+      !inside(this.combobox().dropdown()?.elementRef.nativeElement);
+    if (left && this.addOnBlur() && !this.frozen() && this.query().trim() !== '') {
+      this.setInput(this.addTexts(this.split(this.query())));
+    }
+    super.focusLeft(event);
+  }
+
+  private split(text: string): string[] {
+    const pattern = this.separatorPattern();
+    return pattern ? text.split(pattern) : [text];
+  }
+
+  private create(text: string): T {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Without transform the value type is string, the documented default.
+    return this.transform()?.(text) ?? (text as T);
+  }
+
+  /**
+   * The value typed text stands for: a suggestion with exactly this label, or with allowCreate
+   * off one whose label matches ignoring case; otherwise the transformed text. Null when it
+   * names no suggestion and new tags are off.
+   */
+  private resolve(text: string): { value: T } | null {
+    const options = this.options();
+    const known =
+      options.find((o) => o.label === text) ??
+      (this.allowCreate() ? undefined : options.find((o) => sameText(o.label, text)));
+    if (known) {
+      return { value: known.value };
+    }
+    return this.allowCreate() ? { value: this.create(text) } : null;
+  }
+
+  /** Returns the text to leave in the input: the one entry that could not be added, if any. */
+  private addTexts(raw: readonly string[]): string {
+    const entries = raw
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((text) => ({ text, found: this.resolve(text) }));
+    return this.addEntries(entries, raw.length === 1);
+  }
+
+  private addEntries(
+    entries: ReadonlyArray<{
+      readonly text: string;
+      readonly found: { value: T } | null;
+    }>,
+    single: boolean,
+  ): string {
+    if (this.frozen() || entries.length === 0) {
+      return '';
+    }
+    const next = [...this.value()];
+    const added: string[] = [];
+    const rejected: RubyTagRejection[] = [];
+    // A loop: each accepted entry changes what the next one is checked against.
+    for (const { text, found } of entries) {
+      const reason = found ? this.rejectReason(found.value, next, single) : 'unknown';
+      if (reason !== null) {
+        rejected.push({ text, reason });
+      } else if (found) {
+        next.push(found.value);
+        added.push(
+          this.options().find((o) => this.compareWith()(o.value, found.value))?.label ?? text,
+        );
+      }
+    }
+    this.report(next, added, rejected);
+    const kept = rejected.filter((r) => r.reason !== 'duplicate');
+    return kept.length === 1 ? kept[0].text : '';
+  }
+
+  /** Why `value` cannot join `tags`, or null when it can. A lone duplicate nudges its chip. */
+  private rejectReason(value: T, tags: readonly T[], single: boolean): RubyTagRejectReason | null {
+    const at = tags.findIndex((v) => this.compareWith()(v, value));
+    if (at !== -1) {
+      if (single) {
+        this.nudge(at);
+      }
+      return 'duplicate';
+    }
+    if (this.validate()?.(value) === false) {
+      return 'invalid';
+    }
+    return tags.length >= (this.max() ?? Infinity) ? 'max' : null;
+  }
+
+  private report(next: T[], added: readonly string[], rejected: readonly RubyTagRejection[]): void {
+    if (added.length > 0) {
+      this.commit(next);
+      this.announcer
+        .polite(
+          added.length === 1 ? this.labels.tagAdded(added[0]) : this.labels.tagsAdded(added.length),
+        )
+        .catch((error: unknown) => reportError(error));
+    }
+    if (rejected.length > 0) {
+      this.rejected.emit(rejected);
+    }
+  }
+
+  private setInput(text: string): void {
+    this.setQuery(text, this.queryChange);
+    this.inputEl().nativeElement.value = text;
   }
 
   /** Highlight the existing chip when a tag repeats. */

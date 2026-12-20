@@ -55,7 +55,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ state: state(), mini: mini() }"
+        [values]="{ state: state(), mini: mini(), selectable: selectable() }"
       >
         <div
           *rubyLazy
@@ -70,6 +70,11 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               aria-label="State"
           /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
+          <ruby-switch
+            [(checked)]="selectable"
+            (checkedChange)="selected.set(null)"
+            >Selectable</ruby-switch
+          >
         </div>
         <ng-container *rubyLazy>
           <ruby-card class="card wide">
@@ -77,6 +82,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             <ruby-area-chart
               [state]="state()"
               [mini]="mini()"
+              [selectable]="selectable()"
+              [(selected)]="selected"
               [labels]="labels"
               [series]="series"
               [format]="compact"
@@ -114,6 +121,8 @@ export class ChartAreaPage {
   protected readonly single = this.series.slice(0, 1);
   protected readonly state = signal<RubyChartState>('ready');
   protected readonly mini = signal(false);
+  protected readonly selectable = signal(false);
+  protected readonly selected = signal<number | null>(null);
   protected readonly stateOptions = pickOptions<RubyChartState>([
     'ready',
     'loading',

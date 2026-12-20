@@ -37,7 +37,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-checkbox` | `disabled: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-checkbox` | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -47,6 +47,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
 | `[(checked)]` | On or off. Works with signals, reactive forms and template forms |
 | `[(indeterminate)]` | The dash state: a parent with some children picked |
 | `disabled` | Locks the box. A form that disables the control locks it too |
+| `readonly` | Shows the value and keeps it in the form, but the user cannot change it. It stays focusable and announces read-only. Signal forms set it from the field's `readonly` state |
 | `required` | Announces the requirement. Use `Validators.requiredTrue` from `@angular/forms` to reject an unchecked value. |
 
 ## Patterns

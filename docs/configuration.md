@@ -1,8 +1,9 @@
 # Configuration
 
 Set up ruby-ui for the whole app with one `provideRuby(config, ...features)` call in
-`app.config.ts`. The first argument holds app-wide defaults. The rest are opt-in features. Every
-option is optional, and an app that passes nothing looks and behaves exactly as before.
+`app.config.ts`. The first argument holds app-wide defaults. The rest are opt-in features. An empty
+`provideRuby()` selects Base. To keep the previous design when upgrading, add
+`appearance: 'ruby'` to the existing options.
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -13,6 +14,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRuby(
       {
+        appearance: 'ruby',
         theme: { mode: 'system' },
         motion: { speed: 'default' },
         style: { radius: '999px', cardRadius: '20px', density: 0.95 },
@@ -31,6 +33,8 @@ Call `provideRuby` once, in the root providers. A second call replaces the first
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
+| `appearance` | `'base' \| 'ruby'` | `'base'` | Select the visual defaults independently of theme and motion. |
+| `defaults` | `RubyComponentDefaults` | built-in values | Behavior defaults per component, see [Component defaults](#component-defaults). |
 | `theme.mode` | `'system' \| 'light' \| 'dark'` | `'system'` | The starting theme when the user has no stored pick. |
 | `theme.persist` | `boolean` | `true` | Remember theme picks in localStorage (`ru-theme`). |
 | `motion.speed` | `'instant' \| 'swift' \| 'default' \| 'calm'` or `0` to `3` | `'default'` | The starting speed when the user has no stored pick. |
@@ -46,6 +50,7 @@ Call `provideRuby` once, in the root providers. A second call replaces the first
 | `dates.firstDayOfWeek` | `1` to `7` | `1` (Monday) | First day of the week in calendars and date pickers. |
 | `dates.hour12` | `boolean` | `false` | 12-hour clock with AM/PM in time fields. |
 | `dates.currency` | ISO 4217 code | `'EUR'` | Currency of `ruby-pricing`. |
+| `dates.displayFormat` | `Intl.DateTimeFormatOptions` | each component's format | How date fields show a date, in the current locale. |
 | `transitions.enabled` | `boolean` | `true` | Turn route transitions off without removing `withRubyViewTransitions()`. |
 | `transitions.defaultAxis` | `'x' \| 'y' \| 'morph'` | `'x'` | The mode of a `rubyRouteTransition` region that names none. |
 | `transitions.shift` | `number` | `24` | How far sliding pages travel, in px. |
@@ -53,7 +58,98 @@ Call `provideRuby` once, in the root providers. A second call replaces the first
 An input on the element always wins over these defaults, for example
 `<ruby-time-field [hour12]="false">` or `<ruby-chip removeLabel="Weg">`.
 
-Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in charts too.
+Numbers and dates follow Angular's `LOCALE_ID`, in charts too. To switch language without a
+reload, see [Change the language live](#change-the-language-live).
+
+### Component defaults
+
+`defaults` sets the behavior an app repeats on every instance of a component, keyed by component.
+Use the property names below in the provider. On the component, use its public input name.
+For example, `autoSkeleton.delay` sets the default for `rubySkeletonDelay`.
+
+```ts
+provideRuby({
+  defaults: {
+    select: { search: true },
+    codeBlock: { lineNumbers: false },
+    badge: { max: 9 },
+  },
+})
+```
+
+| Key | Properties (built-in value) |
+| --- | --- |
+| `select` | `search` (`false`), `searchIcon` (`true`), `placement` (`'bottom-start'`), `clearable` (`false`) |
+| `autocomplete` | `openOnFocus` (`true`), `clearable` (`true`) |
+| `combobox` | `placement` (`'bottom-start'`), `clearable` (`false`), `openOnFocus` (`false`), `searchIcon` (`true`) |
+| `multiSelect` | `placement` (`'bottom-start'`), `clearable` (`false`), `openOnFocus` (`false`), `searchIcon` (unset: only the `count` look) |
+| `datePicker` | `clearable` (`false`) |
+| `dateRangePicker` | `clearable` (`false`) |
+| `timeField` | `minuteStep` (`1`) |
+| `breadcrumbs` | `max` (`4`) |
+| `pagination` | `size` (`7`), `edges` (`false`) |
+| `stepper` | `controls` (`true`) |
+| `toolbar` | `tooltips` (`false`) |
+| `holdButton` | `duration` (`1200` ms) |
+| `table` | `selectOnRowClick` (`true`) |
+| `codeBlock` | `copyable` (`true`), `lineNumbers` (`true`) |
+| `accordion` | `keepMounted` (`true`), on each item |
+| `avatar` | `fallbackDelay` (`0` ms) |
+| `badge` | `max` (`99`) |
+| `autoSkeleton` | `delay` (`150` ms), `minDuration` (`400` ms) |
+| `image` | `lazy` (`true`) |
+| `video` | `loop` (`true`), `controls` (`true`), `idleDelay` (`1800` ms) |
+| `carousel` | `autoplay` (`0`, off), `autoplayPause` (`'hover'`) |
+| `marquee` | `speed` (`40` px per second) |
+| `numberField` | `largeStep` (`10`) |
+| `drawer` | `dismissible` (`true`), `handleOnly` (`false`) |
+| `kbd` | `platform` (`'auto'`) |
+| `commandMenu` | `recents` (`4`) |
+| `textLoop` | `interval` (`2600` ms) |
+| `promptComposer` | `dictation` (`true`), `submitOn` (`'enter'`), `clearOnSend` (`true`) |
+
+To change them for one part of the app, put `provideRubyDefaults` in the `providers` of a route or
+component:
+
+```ts
+import { provideRubyDefaults } from '@reazndev/ruby-ui';
+
+@Component({
+  providers: [provideRubyDefaults({ select: { search: false } })],
+})
+```
+
+- Each property is looked up on its own: an input on the element, then the nearest
+  `provideRubyDefaults` that sets it, then `provideRuby({ defaults })`, then the built-in value.
+  `provideRubyDefaults({ select: { search: false } })` keeps the app's `select.placement`.
+- `false` and `0` count as set. A property left out or set to `undefined` falls through to the
+  next level.
+- Components read their defaults when they are created. Changing a provider does not update
+  components already on screen.
+- `provideRubyDefaults` also works in the root providers, with or without `provideRuby`. There it
+  merges over `provideRuby({ defaults })`.
+- Data, selection, loading state, validation and callbacks stay on the instance. Look and size
+  stay with the inputs and the [restyling](restyling.md) variables.
+
+### Custom content
+
+Use a template when the data stays the same but a component needs to show it differently.
+For example, a people picker can show an email beside each name and just the name after
+selection. Import the template directive alongside the component. Leave the template out
+to use the built-in content.
+
+| Where | What you can replace |
+| --- | --- |
+| [Select](components/select.md#grouped-options-and-custom-rows) | The selected value, option rows, group headings and empty message |
+| [Combobox](components/combobox.md), [Multi-select](components/multi-select.md) and [Autocomplete](components/autocomplete.md) | Option rows, group headings and empty messages |
+| [Breadcrumbs](components/breadcrumbs.md), [Table of contents](components/table-of-contents.md) and [Stepper](components/stepper.md) | Trail and menu labels, section links and the current step label |
+| [Tree](components/tree.md) and [Dock](components/dock.md) | The contents of a tree row or dock tile |
+| [Footer](components/footer.md) | The contents of each link |
+| [Expand gallery](components/expand-gallery.md) and [Hover expand gallery](components/hover-expand-gallery.md) | The caption for each image |
+
+Keep interactive elements out of a template inside a button, link or option. Keep the data
+label meaningful even if a template shows only an icon. For a breadcrumb that marks the
+current page, include its name in the template so readers can identify it.
 
 ### Theme
 
@@ -79,6 +175,18 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 - A speed the server reads per request, such as from a cookie, and passes as `motion.speed` only
   reaches the server HTML with `respectReducedMotion: false`.
 
+### Appearance
+
+Read `inject(RubyConfig).appearance()` for the current preset. Call
+`config.setAppearance('ruby')` or `config.setAppearance('base')` on that service to change
+the whole document, including overlays. The server and browser set `data-ruby-appearance`
+on `<html>`. The library leaves persistence to the app.
+
+Base uses neutral surfaces and the system font. Use `style.font` for your app's font stack.
+Ruby uses warm surfaces, pill controls and Figtree Round. Both keep the same motion settings.
+Style overrides and site colors survive a switch. Calling `resetStyle()` restores the app's
+style options on the selected preset.
+
 ### Style
 
 `style` sets global tokens. The library writes them into `<style id="ruby-config">` at the end of
@@ -86,20 +194,20 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 
 | Option | Token | Default |
 | --- | --- | --- |
-| `radius` | `--r` | `999px` |
-| `cardRadius` | `--r-card` | `20px` |
+| `radius` | `--r` | 8px in Base, 999px in Ruby |
+| `cardRadius` | `--r-card` | 12px in Base, 20px in Ruby |
 | `floatRadius` | `--r-float` | `14px` |
 | `tipRadius` | `--r-tip` | `10px` |
 | `smooth` | `--smooth` | `0.6` |
 | `density` | `--density` | `0.95` |
 | `floatPadding` | `--float-pad` | `4px` |
 | `cardPadding` | `--card-pad-default` | `16px 18px 18px` |
-| `depth` | `--depth` | `0.45` |
-| `highlight` | `--hl` | `0.6` |
-| `gradient` | `--grad` | `0.35` |
+| `depth` | `--depth` | 0.24 in Base, 0.45 in Ruby |
+| `highlight` | `--hl` | 0.34 in Base, 0.6 in Ruby |
+| `gradient` | `--grad` | 0.16 in Base, 0.35 in Ruby |
 | `ring` | `--ring` | `1.15` |
 | `glass` | `--glass` | `0` |
-| `font` | `--font` | Figtree Round stack |
+| `font` | `--font` | System UI in Base, Figtree Round in Ruby |
 | `fontMono` | `--font-mono` | Paper Mono stack |
 | `focusWidth` | `--focus-width` | `2px` |
 | `focusOffset` | `--focus-offset` | `1px` |
@@ -130,8 +238,31 @@ When an option that changes outlines moves (radii, smoothing, density, float pad
 every shaped element redraws.
 
 Theme, speed, icon set and instant nav keep their own live signals: `RubyTheme.mode`,
-`RubyMotion.setSpeed()`, `RubyIconSet.set` and `RubyInstantNav.enabled`. Labels are read when a
-component is created.
+`RubyMotion.setSpeed()`, `RubyIconSet.set` and `RubyInstantNav.enabled`.
+
+### Change the language live
+
+`RubyConfig` also holds the locale and the app's labels as signals. Switch both to change the
+language of everything on screen, overlays included, without recreating components:
+
+```ts
+const config = inject(RubyConfig);
+config.setLocale('de-CH'); // numbers and dates
+config.setLabels(RUBY_LABELS_DE); // built-in texts, your own Partial<RubyLabels>
+```
+
+- `config.locale()` starts from Angular's `LOCALE_ID`. `setLocale` takes a BCP 47 tag, stores
+  its canonical form (`'DE-ch'` becomes `'de-CH'`) and throws a `RangeError` for an invalid one.
+- `config.labels()` starts from `provideRuby({ labels })`. `setLabels` replaces them, so keys
+  you leave out show English. To go back, pass `config.options.labels ?? {}`.
+- Keys set with `provideRubyLabels`, at the root or in a subtree, keep winning over `setLabels`.
+  Keep the labels you switch in `provideRuby({ labels })` and `setLabels`.
+- An input set on one instance still wins, for example `placeholder` or `nextLabel`.
+- The locale and labels live in the app's root injector, so on the server each request starts
+  from its own `LOCALE_ID`. Pass the request's locale as `LOCALE_ID` to render it.
+- The library leaves `<html lang>` and persistence to the app.
+
+See [labels.md](labels.md) for the label keys.
 
 ## Features
 
@@ -179,7 +310,7 @@ The `provideRuby*` functions stay, with no deprecation. They still work at the r
 `providers` of a route or component.
 
 - In a route or component subtree, `provideRubyLabels`, `provideRubyOverlays`,
-  `provideDatePickerConfig` and `provideShapeKinds` win inside it.
+  `provideRubyDefaults`, `provideDatePickerConfig` and `provideShapeKinds` win inside it.
 - `provideRubyIconSet` works at the root only. Icons read the app-wide `RubyIconSet`, so in a
   subtree it has no effect.
 - At the root, in either order:

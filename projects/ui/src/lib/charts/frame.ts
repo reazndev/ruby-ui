@@ -146,13 +146,33 @@ export class RubyChartFrame {
     return { title, rows, flip, nudge, x: a[0], y };
   });
 
+  /** What each `rubyChartPoint` template gets, while the chart shows data. */
+  protected readonly points = computed(() => {
+    if (!this.chart.pointTemplate() || this.cover()) {
+      return [];
+    }
+    const active = this.chart.active();
+    const selected = this.chart.selected();
+    return this.chart.anchors().map(([x, y], index) => ({
+      $implicit: {
+        index,
+        title: this.chart.tip(index).title,
+        x,
+        y,
+        active: index === active,
+        selected: index === selected,
+      },
+    }));
+  });
+
   protected readonly announcement = computed(() => {
     const i = this.chart.active();
     if (i === null || !this.focused()) {
       return '';
     }
     const { title, rows } = this.chart.tip(i);
-    return `${title}: ${rows.map((r) => `${r.name} ${r.value}`).join(', ')}`;
+    const point = `${title}: ${rows.map((r) => `${r.name} ${r.value}`).join(', ')}`;
+    return i === this.chart.selected() ? this.labels.chartSelected(point) : point;
   });
 
   // Behind an empty or error message: the hairline rows of a plot without its data.
@@ -243,6 +263,17 @@ export class RubyChartFrame {
     this.chart.active.set(this.chart.pick(e.clientX - r.left, e.clientY - r.top));
   }
 
+  protected click(e: MouseEvent): void {
+    if (!this.interactive()) {
+      return;
+    }
+    const r = this.body().nativeElement.getBoundingClientRect();
+    const i = this.chart.pick(e.clientX - r.left, e.clientY - r.top);
+    if (i !== null) {
+      this.chart.activate(i, 'pointer');
+    }
+  }
+
   protected leave(): void {
     if (!this.focused()) {
       this.chart.active.set(null);
@@ -277,6 +308,13 @@ export class RubyChartFrame {
     };
     if (e.key === 'Escape') {
       this.chart.active.set(null);
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (i >= 0) {
+        this.chart.activate(i, 'keyboard');
+      }
       return;
     }
     if (!(e.key in next)) {

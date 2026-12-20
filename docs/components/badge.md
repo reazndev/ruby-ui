@@ -56,6 +56,8 @@ import { RubyBadge } from '@reazndev/ruby-ui/display';
 - `count`: the number shown. Leave it unset to show only the projected content.
 - `max` (99): above it the badge shows `max+`, such as `99+`.
 
+Set an app-wide default with `provideRuby({ defaults: { badge: { max: 9 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```ts

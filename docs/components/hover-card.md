@@ -91,7 +91,8 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 - When the card moves between triggers, its size follows the new content down to fractional pixels.
 - Opens on pointer rest and on keyboard focus.
 - A link keeps its own name. An avatar with no text needs `aria-label`, as the showcase does.
-- Motion: it grows from the trigger. The arrow is redrawn as the card is placed.
+- The card grows from the trigger and shrinks back into it faster. Content nearest the trigger
+  appears first and disappears last.
 
 ## Restyling
 

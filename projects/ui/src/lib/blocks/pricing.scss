@@ -80,7 +80,8 @@
   gap: 6px;
   margin: 0;
 
-  .ruby-sliding-number {
+  .ruby-sliding-number,
+  .ruby-price-value {
     font-size: var(--ruby-pricing-font-size, 40px);
     font-weight: 650;
     letter-spacing: -0.035em;

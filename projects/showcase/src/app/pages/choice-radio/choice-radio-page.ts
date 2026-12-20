@@ -99,7 +99,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ orientation: orientation(), off: off() }"
+        [values]="{ orientation: orientation(), readonly: readonly(), off: off() }"
       >
         <div
           *rubyLazy
@@ -113,12 +113,14 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="orientation.set($event ?? 'vertical')"
               aria-label="Orientation"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-radio-group
             value="week"
             [orientation]="orientation()"
+            [readonly]="readonly()"
             [disabled]="off()"
             aria-label="Digest"
           >
@@ -141,6 +143,7 @@ export class ChoiceRadioPage {
   ];
   protected readonly size = signal('m');
   protected readonly orientation = signal<'vertical' | 'horizontal'>('vertical');
+  protected readonly readonly = signal(false);
   protected readonly off = signal(false);
   protected readonly orientationOptions = pickOptions<'vertical' | 'horizontal'>([
     'vertical',

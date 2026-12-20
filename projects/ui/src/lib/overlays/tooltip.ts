@@ -174,7 +174,7 @@ const glide = new RubyFloatGlide();
     >
       <span
         #clip
-        class="ruby-tooltip-clip"
+        class="ruby-float-clip ruby-tooltip-clip"
       >
         <span
           #body

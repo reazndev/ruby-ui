@@ -46,13 +46,20 @@ protected readonly rubyPaperclip = rubyPaperclip;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-prompt-composer` as rubyPromptComposer (RubyPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>`(send): string` |
-| `ruby-attachment` (RubyAttachment) | `name: string = required`<br>`(removed): void` |
+| `ruby-prompt-composer` as rubyPromptComposer (RubyPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`[(value)]: string = ''`<br>`clearOnSend: boolean = true`<br>`submitOn: 'enter' \| 'mod-enter' = 'enter'`<br>`disabled: boolean = false`<br>`maxLength: number = –`<br>`triggers: readonly string[] = []`<br>`(trigger): RubyComposerTrigger \| null`<br>`(triggerKeydown): KeyboardEvent`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>`(send): string` |
+| `ruby-attachment` (RubyAttachment) | `name: string = required`<br>`thumbnail: string \| null = null`<br>`progress: number \| null = null`<br>`error: string \| null = null`<br>`retryable: boolean = false`<br>`(removed): void`<br>`(retry): void` |
 <!-- api:end -->
 
 ## Options
 
 `(send)` emits the prompt as a string. Read attachments from your own file list.
+
+- `[(value)]` binds the draft. Typing, dictation, suggestions and sending write it back, so you can save a draft per chat and restore it.
+- `clearOnSend` (default on) empties the text after a send. Turn it off to keep the text until you clear `value` yourself, for example after the server accepts the message.
+- `submitOn`: `enter` (default) sends on Enter and adds a line on Shift+Enter. `mod-enter` sends on Ctrl+Enter (Cmd+Enter on a Mac) and adds a line on Enter, for long prompts.
+- `disabled` locks the text, the mic and the send button. Disable your own tools as well. It also disables Stop, so leave it off while an answer streams.
+- `maxLength` caps what the user can type or paste. Text you set through `value` is not cut.
+- `triggers` lists the characters that start a mention or command, such as `['@', '/']`. Empty by default, which turns triggers off. See the mention pattern below.
 
 | `look` | Looks like | Use it for |
 |---|---|---|
@@ -64,6 +71,16 @@ protected readonly rubyPaperclip = rubyPaperclip;
 - `placeholder` and `label`: the empty-text hint, and the accessible name of the text box.
 - `dictation` (default on): a mic button that types what you say into the text, through the browser's speech recognition (ng-primitives dictation). It grows into a level meter that moves with your voice. Browsers without speech recognition (Firefox) do not show it. `dictationLanguage` sets the BCP 47 language; the page's `lang` is used when unset.
 - `ruby-attachment` (`name` required): a removable file chip. Its icon comes from the file extension.
+  - `thumbnail`: a preview image URL, such as an object URL you made, shown in place of the icon.
+    It loads without a referrer. The chip never revokes it, so call `URL.revokeObjectURL()` when
+    you remove the file.
+  - `progress`: from 0 to 1 while the file uploads; a ring fills in place of the icon. `null` or 1
+    means done.
+  - `error`: tints the chip red and shows the message on hover.
+  - `retryable`: while the chip has an `error`, its icon turns into a retry button that emits
+    `(retry)`.
+
+Set an app-wide default with `provideRuby({ defaults: { promptComposer: { dictation: false } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
 ## Patterns
 
@@ -93,6 +110,79 @@ names = (files: File[]) => files.map(file => file.name);
 ```
 
 ```html
+<!-- Upload state on each attachment; your code uploads and tracks progress -->
+@for (f of chat.files(); track f.id) {
+  <ruby-attachment [name]="f.name" [thumbnail]="f.previewUrl" [progress]="f.progress" [error]="f.error"
+    retryable (retry)="chat.upload(f.id)" (removed)="chat.detach(f.id)" />
+}
+```
+
+```html
+<!-- Keep each chat's draft, and send on Ctrl/Cmd+Enter -->
+<ruby-prompt-composer [(value)]="drafts[chatId()]" submitOn="mod-enter" [maxLength]="4000" (send)="send($event)" />
+```
+
+```html
+<!-- Keep the text until the server accepts it; clear it then by setting the draft to '' -->
+<ruby-prompt-composer [(value)]="draft" [clearOnSend]="false" [disabled]="offline()" (send)="post($event)" />
+```
+
+Mentions and commands. The composer finds the trigger and hands you the keys; your app filters, shows the list and inserts the pick.
+
+```ts
+import { computed, signal } from '@angular/core';
+import { type RubyComposerTrigger, type RubyPromptComposer } from '@reazndev/ruby-ui/ai';
+import { RubyListbox, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+// imports: [RubyListbox]
+
+// In the component
+readonly people: RubyPickOption[] = [
+  { value: 'ada', label: 'Ada' },
+  { value: 'alan', label: 'Alan' },
+];
+readonly mention = signal<RubyComposerTrigger | null>(null);
+readonly active = signal(0);
+readonly matches = computed(() => {
+  const query = this.mention()?.query.toLowerCase() ?? '';
+  return this.people.filter((p) => p.label.toLowerCase().startsWith(query));
+});
+
+onTrigger(trigger: RubyComposerTrigger | null): void {
+  this.mention.set(trigger);
+  this.active.set(0);
+}
+
+onTriggerKey(event: KeyboardEvent, composer: RubyPromptComposer): void {
+  const count = this.matches().length;
+  if (event.key === 'ArrowDown') {
+    this.active.update((i) => (i + 1) % count);
+  } else if (event.key === 'ArrowUp') {
+    this.active.update((i) => (i - 1 + count) % count);
+  } else if (event.key === 'Enter' || event.key === 'Tab') {
+    this.insert(this.matches()[this.active()]?.value, composer);
+  }
+}
+
+insert(value: string | undefined, composer: RubyPromptComposer): void {
+  const person = this.people.find((p) => p.value === value);
+  if (person) {
+    composer.replaceTrigger(`@${person.label} `);
+  }
+}
+```
+
+```html
+<div rubyThreadFooter class="foot">
+  @if (mention() && matches().length) {
+    <ruby-listbox look="pill" aria-label="People" [options]="matches()" [value]="[matches()[active()].value]"
+      (valueChange)="insert($event[0], composer)" />
+  }
+  <ruby-prompt-composer #composer [triggers]="['@']" (trigger)="onTrigger($event)"
+    (triggerKeydown)="onTriggerKey($event, composer)" (send)="send($event)" />
+</div>
+```
+
+```html
 <!-- Focus the text box from outside; `composer` is the #composer ref on the same template -->
 <button rubyIconButton [icon]="rubyPencil" aria-label="Edit" (click)="composer.focus()"></button>
 ```
@@ -104,13 +194,19 @@ names = (files: File[]) => files.map(file => file.name);
 - Leave `look` on `auto` unless a parent is always narrow or always wide.
 - Name the context in `placeholder` only when it helps ("Ask about this issue").
 - Use one composer per chat. Two composers on one screen compete for focus.
+- Block send while an attachment uploads or has an error, or send without the failed ones and say so.
+- `(attach)` passes every pasted or dropped file unchecked. Check type, size and count in your handler, and again on the server.
 
 ## Accessibility and motion
 
+- A failed attachment's error is read out with its name. Its retry button is labelled "Retry" and
+  described by the file name. An uploading attachment's ring is a progress bar named after the file.
 - The microphone uses a ghost button at rest. While dictating, the level bars appear beside the icon on a quiet background.
 - The text box is labelled by `label` (default "Prompt"). Set it when a page has more than one composer.
 - Send is a labelled button, disabled while the text is empty. While streaming it becomes "Stop".
-- Enter sends, Shift+Enter adds a line. Enter does nothing while streaming and during IME composition.
+- Enter sends, Shift+Enter adds a line (with `submitOn="mod-enter"`, Ctrl/Cmd+Enter sends and Enter adds a line). Enter does nothing while streaming, while disabled and during IME composition.
+- While a trigger is open, Arrow up, Arrow down, Enter, Tab and Escape go to `(triggerKeydown)` instead of the text: no caret move, newline or send. Escape closes the trigger until the caret leaves its word. Shift+Tab still moves focus out.
+- Disabled, the text and files dim to the disabled opacity and the send and mic buttons show their disabled state.
 - A click on empty space in the frame focuses the text box. The caret shows where typing will start.
 - Pasted and dropped files go to `(attach)`; pasted text still pastes. While files are dragged over it the card shows its focus ring.
 - The mic is a toggle button ("Dictate", then "Stop dictation", with `aria-pressed`). A second press or Escape stops. Words appear in the text as they are spoken; typing during dictation wins over the transcript.
@@ -128,7 +224,12 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
+- Revoke an object URL you passed as `thumbnail` once the attachment is gone.
 - The component keeps no file list. Render one `ruby-attachment` per file yourself; `(attach)` only reports pasted and dropped files, so the attach button needs its own file picker.
 - Chrome's speech recognition sends audio to a server, so it needs a network connection; turn `dictation` off where audio must stay on the device.
 - A model picker in the pill layout is cramped. Hide it with `@if (composer.layout() === 'tray')`, as the showcase does.
-- Sending clears the text box (`submitPrompt` empties it), so keep the text from `(send)` if you need it.
+- Sending clears the text box unless `clearOnSend` is off, so keep the text from `(send)` if you need it.
+- The composer owns Enter in the text box: a `(keydown)` listener on the element does not see it. Use `submitOn` and `(triggerKeydown)` instead.
+- A trigger only starts at the beginning of the text or after a space, so `ada@example.com` opens nothing. The composer keeps no list of people or commands, and it does not close the trigger on blur, so a click in your list can still pick.
+- Text inserted with `replaceTrigger` is not on the browser's undo stack.
+- The types `RubyComposerTrigger`, `RubyComposerTriggerRange` and `RubyComposerSubmitOn`, and `findComposerTrigger` for your own fields, come from `@reazndev/ruby-ui/ai`.

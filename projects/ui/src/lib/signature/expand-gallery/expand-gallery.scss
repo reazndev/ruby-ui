@@ -62,6 +62,7 @@
 }
 
 img,
+.art,
 .scrim,
 .sheen {
   position: absolute;
@@ -74,6 +75,15 @@ img,
 img {
   object-fit: cover;
   user-select: none;
+}
+// Custom media fills the strip like the photo does.
+.art {
+  display: grid;
+}
+.art ::ng-deep > * {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 // Lowkey 3D on media: a faint top highlight.
 .sheen {

@@ -1,11 +1,11 @@
 ---
 name: Date picker
 group: Pickers
-classes: [RubyDatePicker]
-selectors: [ruby-date-picker]
+classes: [RubyDatePicker, RubyCalendarDayTemplate]
+selectors: [ruby-date-picker, 'ng-template[rubyCalendarDay]']
 showcase: /date-picker
 summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
-layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
+layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover, layer 0 selected preset
 related: [calendar, date-range-picker, time-field, select]
 ---
 
@@ -14,7 +14,7 @@ related: [calendar, date-range-picker, time-field, select]
 A trigger that opens a calendar in a popover, or in a bottom sheet on narrow screens, to pick one
 date. It works in reactive and template forms.
 
-On short screens the calendar scrolls inside the popover.
+The popover follows the field as you scroll. On short screens the calendar scrolls inside the popover.
 
 ## Use it when / not when
 
@@ -43,7 +43,8 @@ due = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placement: NgpPlacement = –`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`min: Date = –`<br>`max: Date = –`<br>`dateDisabled: (date: Date) => boolean = () => false`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)`<br>`presets: readonly RubyDatePreset[] = –` |
+| `ruby-date-picker` (RubyDatePicker) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placement: NgpPlacement = –`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`min: Date = –`<br>`max: Date = –`<br>`dateDisabled: (date: Date) => boolean = () => false`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideRuby dates or provideDatePickerConfig)`<br>`displayFormat: Intl.DateTimeFormatOptions = –`<br>`clearable: boolean = false`<br>`[(open)]: boolean = false`<br>`jumps: boolean = false`<br>`presets: readonly RubyDatePreset[] = –` |
+| `ng-template[rubyCalendarDay]` (RubyCalendarDayTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -57,6 +58,15 @@ due = signal<Date | undefined>(undefined);
 - `placeholder` defaults to "Pick a date". `aria-label` names the trigger.
 - `firstDayOfWeek` is 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it.
 - `placement` sets where the calendar opens: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Unset, it opens below, lined up with the calendar button in `segments` and with the start otherwise.
+- `displayFormat` takes `Intl.DateTimeFormat` options for the trigger text, such as
+  `{ dateStyle: 'medium' }`. Unset, it uses `provideRuby({ dates: { displayFormat } })`, else
+  weekday, month and day ("Thu, Nov 19"). The text follows the current locale.
+- `clearable` adds a button at the end of the trigger that empties the date, including partly typed
+  segments. It fades in once there is something to clear; the trigger keeps room for it.
+- `[(open)]` opens and closes the calendar from code and reports when the user opens or closes it.
+  It drives the bottom sheet the same way on narrow screens.
+- `jumps` lets the calendar title open month and year grids, as on the [calendar](calendar.md#jumping-to-a-month-or-year).
+- A projected `ng-template[rubyCalendarDay]` customizes the day buttons, as on the [calendar](calendar.md#custom-day-content).
 
 ## Patterns
 
@@ -71,6 +81,12 @@ shortcuts. Presets respect the calendar limits. The same limits apply to dates t
 
 <!-- Week starts on Sunday -->
 <ruby-date-picker [firstDayOfWeek]="7" [(date)]="start" aria-label="Start date" />
+
+<!-- A birth date: typed, or picked by jumping to the year -->
+<ruby-date-picker look="segments" jumps clearable [(date)]="born" aria-label="Date of birth" />
+
+<!-- Opened from code -->
+<ruby-date-picker look="field" [(open)]="choosing" [(date)]="due" aria-label="Due date" />
 
 <!-- Read-only -->
 <ruby-date-picker [disabled]="true" [(date)]="signedOn" aria-label="Signed on" />
@@ -91,6 +107,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Use `field` in a form row next to other fields, so the date reads like the others.
 - Use `segments` when users know the date already, such as a birth date.
 - Set `placeholder` to what is missing ("Due date"), not to instructions.
+- Add `clearable` when an empty date is a valid answer. The presets look already offers "No date".
 
 ## Accessibility and motion
 
@@ -103,6 +120,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
+- The clear button is named "Clear" and returns focus to the trigger. While there is nothing to
+  clear it is hidden from assistive tech and out of the tab order.
 - In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 

@@ -1,6 +1,11 @@
 import { ChangeDetectionStrategy, Component, linkedSignal, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyCarousel, RubyImage, RubySlide } from '@reazndev/ruby-ui/media';
+import {
+  RubyCarousel,
+  type RubyCarouselAutoplayPause,
+  RubyImage,
+  RubySlide,
+} from '@reazndev/ruby-ui/media';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '@showcase/pages/media-shared/media';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
@@ -57,7 +62,13 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ look: look(), index: index(), loop: loop(), autoplay: autoplay() }"
+        [values]="{
+          look: look(),
+          index: index(),
+          loop: loop(),
+          autoplay: autoplay(),
+          autoplayPause: autoplayPause(),
+        }"
       >
         <div
           *rubyLazy
@@ -87,6 +98,16 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="autoplay.set($event ?? 0)"
               aria-label="Autoplay"
           /></label>
+          @if (autoplay() > 0) {
+            <label class="ctrl"
+              >Pause on
+              <ruby-select
+                [options]="pauseOptions"
+                [value]="autoplayPause()"
+                (valueChange)="autoplayPause.set($event ?? 'hover')"
+                aria-label="Pause on"
+            /></label>
+          }
           <ruby-switch [(checked)]="loop">Loop</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -97,6 +118,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [(index)]="index"
             [loop]="loop()"
             [autoplay]="autoplay()"
+            [autoplayPause]="autoplayPause()"
           >
             @for (c of covers; track c.src) {
               <ruby-image
@@ -137,9 +159,15 @@ export class MediaCarouselPage {
   /** Follows the look until changed, like the carousel's own default: only the deck loops. */
   protected readonly loop = linkedSignal(() => this.look() === 'deck');
   protected readonly autoplay = signal(0);
+  protected readonly autoplayPause = signal<RubyCarouselAutoplayPause>('hover');
+  protected readonly pauseOptions = pickOptions<RubyCarouselAutoplayPause>([
+    'hover',
+    'focus',
+    'interaction',
+  ]);
   protected readonly autoplayOptions = [0, 3000, 5000].map((value) => ({
     value,
-    label: value ? `${value / 1000} s` : 'Off',
+    label: value !== 0 ? `${value / 1000} s` : 'Off',
   }));
   protected readonly lookOptions = pickOptions<'peek' | 'deck'>(['peek', 'deck']);
   protected readonly indexOptions = COVERS.map((_, value) => ({ value, label: String(value + 1) }));

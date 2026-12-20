@@ -22,7 +22,13 @@ export class RubyThemeWatch {
     const themes = new MutationObserver(bump);
     themes.observe(doc.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme', 'data-ruby-palette', 'class', 'style'],
+      attributeFilter: [
+        'data-theme',
+        'data-ruby-appearance',
+        'data-ruby-palette',
+        'class',
+        'style',
+      ],
     });
     destroyRef.onDestroy(() => themes.disconnect());
     if (typeof win.matchMedia !== 'function') {

@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { RUBY_SPEEDS, RubyInteractive, RubyMotion, RubyShape } from '@reazndev/ruby-ui';
+import { RUBY_SPEEDS, RubyConfig, RubyInteractive, RubyMotion, RubyShape } from '@reazndev/ruby-ui';
 import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
 import { RubyKbd, RubySearchImports } from '@reazndev/ruby-ui/fields';
 import { RubyIconButton } from '@reazndev/ruby-ui/icon-button';
@@ -29,7 +29,7 @@ import { filter } from 'rxjs';
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
 import { catalogPages, COLLECTIONS, FAMILY_BY_PATH } from './pages/catalog';
-import { withStorage } from './preferences';
+import { parseAppearance, saveAppearance, withStorage } from './preferences';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
@@ -52,7 +52,7 @@ function isEditable(target: EventTarget | null): boolean {
   );
 }
 
-/** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and theme and motion controls. */
+/** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and appearance, theme and motion controls. */
 @Component({
   selector: 'ruby-root',
   imports: [
@@ -131,6 +131,7 @@ function isEditable(target: EventTarget | null): boolean {
       >
         <div class="side-controls">
           @defer (on immediate) {
+            <ng-container [ngTemplateOutlet]="appearance" />
             <ruby-select
               class="side-speed"
               label="Motion speed"
@@ -286,6 +287,19 @@ function isEditable(target: EventTarget | null): boolean {
       </ruby-field>
     </ng-template>
 
+    <!-- Declare outside the sidebar so arrow keys stay in this horizontal group. -->
+    <ng-template #appearance>
+      <ruby-segmented
+        class="side-appearance"
+        [value]="config.appearance()"
+        (valueChange)="setAppearance($event)"
+        aria-label="Appearance"
+      >
+        <button rubyToggle="base">Base</button>
+        <button rubyToggle="ruby">Ruby</button>
+      </ruby-segmented>
+    </ng-template>
+
     <ng-template #variants>
       @if (family(); as active) {
         @if (active.demos.length > 1) {
@@ -309,6 +323,7 @@ function isEditable(target: EventTarget | null): boolean {
   `,
 })
 export class App {
+  protected readonly config = inject(RubyConfig);
   protected readonly motion = inject(RubyMotion);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
@@ -481,6 +496,15 @@ export class App {
     if (this.home()) {
       this.scroller.scrollToPosition([0, 0]);
     }
+  }
+
+  protected setAppearance(value: unknown): void {
+    const appearance = parseAppearance(value);
+    if (appearance === null) {
+      return;
+    }
+    this.config.setAppearance(appearance);
+    saveAppearance(appearance);
   }
 
   protected setSpeed(value: unknown): void {

@@ -8,7 +8,6 @@ import {
   RubyToolbarImports,
 } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
   rubyAlignCenter,
   rubyAlignLeft,
@@ -21,6 +20,7 @@ import {
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
 import { RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 

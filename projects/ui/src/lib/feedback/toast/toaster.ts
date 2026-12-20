@@ -1,4 +1,11 @@
-import { DOCUMENT, inject, Injectable, InjectionToken, type Provider } from '@angular/core';
+import {
+  DOCUMENT,
+  inject,
+  Injectable,
+  InjectionToken,
+  type Provider,
+  type TemplateRef,
+} from '@angular/core';
 import {
   type NgpToastConfig,
   NgpToastManager,
@@ -6,7 +13,7 @@ import {
   provideToastConfig,
 } from 'ng-primitives/toast';
 
-import { RubyToast, type RubyToastContext } from './toast';
+import { RubyToast, type RubyToastContentContext, type RubyToastContext } from './toast';
 import { type RubyToastStatus } from './toast-card';
 import { makeRubyFeature, type RubyFeature } from '../../foundations/config/tokens';
 import { RubyAnnouncer } from '../../services/announcer';
@@ -19,11 +26,25 @@ export interface RubyToastData {
   description?: string;
   closable?: boolean;
   status?: RubyToastStatus;
-  /** One action; running it also dismisses the toast. */
+  /**
+   * One action; running it also dismisses the toast. The toast starts to leave first, so a toast the
+   * action shows with the same id stacks fresh instead of being dismissed with it.
+   */
   action?: { label: string; run: () => void };
+  /**
+   * Replaces the text of the pill. The glyph, action and dismiss button stay. `title` is still
+   * required: an assertive `danger` announcement reads it. Take it from a `rubyToastContent` template.
+   */
+  content?: TemplateRef<RubyToastContentContext>;
 }
 
 export interface RubyToastOptions extends RubyToastData {
+  /**
+   * A stable key, such as `'sync'` or a record id. While a toast with this id is on screen, showing
+   * another one replaces its content and restarts its timer instead of stacking a copy, and returns
+   * the same ref.
+   */
+  id?: string;
   placement?: RubyToastPlacement;
   /** Time on screen in ms. Loading toasts stay until they are updated. */
   duration?: number;
@@ -149,6 +170,16 @@ export class RubyToaster {
   private readonly labels = injectRubyLabels();
 
   private readonly active = new Set<RubyToastRef>();
+  private readonly byId = new Map<
+    string,
+    {
+      toast: RubyToastRef;
+      live: () => boolean;
+      replace: (data: RubyToastData, duration?: number, fresh?: boolean) => void;
+    }
+  >();
+  /** The latest task each toast follows: an older task that settles later leaves it alone. */
+  private readonly tasks = new Map<RubyToastRef, Promise<unknown>>();
 
   dismissAll(): void {
     this.active.forEach((toast) => toast.dismiss());
@@ -156,50 +187,91 @@ export class RubyToaster {
 
   show(input: string | RubyToastOptions | WithHeading<RubyToastOptions>): RubyToastRef {
     const {
+      id,
       placement = this.defaults.placement,
-      duration: asked,
+      duration,
       ...data
     } = asData(input) as RubyToastOptions;
-    const duration =
+    const open = id === undefined ? undefined : this.byId.get(id);
+    // A toast already on its way out takes no updates, so the same id stacks a new one.
+    if (open?.live() === true) {
+      this.tasks.delete(open.toast);
+      open.replace(data, duration, true);
+      return open.toast;
+    }
+    let asked = duration;
+    const timeFor = (next: RubyToastData): number =>
       asked ??
-      (data.action
+      (next.action
         ? Math.max(this.defaults.duration, ACTION_MIN_DURATION)
         : this.defaults.duration);
-    const loading = data.status === 'loading';
+    let closed = false;
+    let leaving = (): boolean => false;
+    const live = (): boolean => !closed && !leaving();
     let resolve!: () => void;
     const dismissed = new Promise<void>((done) => {
       resolve = done;
     });
-    let context: RubyToastContext = { data, dismissed: resolve };
+    let context: RubyToastContext = {
+      data,
+      dismissed: resolve,
+      connect: (check) => {
+        leaving = check;
+      },
+    };
     const ref: NgpToastRef<RubyToastContext> = this.manager.show(RubyToast, {
       context,
       placement,
-      duration,
-      persistent: loading,
+      duration: timeFor(data),
+      persistent: data.status === 'loading',
       swipeDirections: swipeDirections(placement),
     });
     this.nameRegions();
     this.announceDanger(data);
+    // A replacement is a new message; an update speaks only when the status or the title changes.
+    const replace = (next: RubyToastData, nextDuration = asked, fresh = false): void => {
+      if (!live()) {
+        return;
+      }
+      const speaks =
+        fresh || next.status !== context.data.status || next.title !== context.data.title;
+      asked = nextDuration;
+      context = { ...context, data: next };
+      ref.update({ context, persistent: next.status === 'loading', duration: timeFor(next) });
+      if (speaks) {
+        this.announceDanger(next);
+      }
+    };
+    // Runs as the toast starts to leave, so a toast on its way out never takes new content.
+    const forget = (): void => {
+      closed = true;
+      if (id !== undefined && this.byId.get(id)?.toast === toast) {
+        this.byId.delete(id);
+      }
+    };
     const toast: RubyToastRef = {
       dismissed,
-      dismiss: () => void ref.dismiss(),
-      update: ({ heading, ...changes }) => {
-        const update = heading === undefined ? changes : { ...changes, title: heading };
-        const persistent = (changes.status ?? context.data.status) === 'loading';
-        context = { ...context, data: { ...context.data, ...update } };
-        const nextDuration =
-          asked ??
-          (context.data.action
-            ? Math.max(this.defaults.duration, ACTION_MIN_DURATION)
-            : this.defaults.duration);
-        ref.update({ context, persistent, duration: nextDuration });
-        if (changes.status !== undefined) {
-          this.announceDanger(context.data);
-        }
+      dismiss: () => {
+        forget();
+        ref.dismiss().catch((error: unknown) => reportError(error));
       },
+      update: ({ heading, ...changes }) =>
+        replace({
+          ...context.data,
+          ...(heading === undefined ? changes : { ...changes, title: heading }),
+        }),
     };
     this.active.add(toast);
-    dismissed.then(() => this.active.delete(toast)).catch((error: unknown) => reportError(error));
+    if (id !== undefined) {
+      this.byId.set(id, { toast, live, replace });
+    }
+    dismissed
+      .then(() => {
+        forget();
+        this.active.delete(toast);
+        this.tasks.delete(toast);
+      })
+      .catch((error: unknown) => reportError(error));
     return toast;
   }
 
@@ -210,11 +282,19 @@ export class RubyToaster {
     }
   }
 
-  /** F6 lands on a toast region, so each one gets a name. */
+  /**
+   * F6 lands on a toast region, so each one gets a name. Regions named here are marked, so the next
+   * toast renames them after a label change while a name set by the app stays.
+   */
   private nameRegions(): void {
     this.doc
-      .querySelectorAll('[data-ngp-toast-container]:not([aria-label])')
-      .forEach((region) => region.setAttribute('aria-label', this.labels.notifications));
+      .querySelectorAll(
+        '[data-ngp-toast-container]:not([aria-label]), [data-ngp-toast-container][data-ruby-named]',
+      )
+      .forEach((region) => {
+        region.setAttribute('aria-label', this.labels.notifications);
+        region.setAttribute('data-ruby-named', '');
+      });
   }
 
   /** A loading toast that turns into success or error when the task settles. Returns the task. */
@@ -224,11 +304,16 @@ export class RubyToaster {
     options: Omit<RubyToastOptions, keyof RubyToastData> = {},
   ): Promise<T> {
     const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
+    this.tasks.set(ref, task);
     const settle = <V>(
       message: ToastMessage | ((value: V) => ToastMessage),
       value: V,
       status: RubyToastStatus,
     ) => {
+      if (this.tasks.get(ref) !== task) {
+        return;
+      }
+      this.tasks.delete(ref);
       try {
         const resolved = typeof message === 'function' ? message(value) : message;
         ref.update({ status, ...asData(resolved) });

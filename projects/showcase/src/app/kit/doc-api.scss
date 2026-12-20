@@ -101,33 +101,24 @@ dd {
   margin: 0;
 }
 
+ruby-code-block {
+  --ruby-code-block-radius: calc(var(--r-card) - var(--inset));
+  --ruby-code-block-font-size: 14px;
+}
+
 :host ::ng-deep .details {
   .ruby-code-well {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    padding-inline-end: 8px;
     --s-top: var(--g0-top);
     --s-bot: var(--g0-bot);
     --s-ring: var(--row-line);
     --s-inset: transparent;
-    border-radius: calc(var(--r-card) - var(--inset));
-  }
-  .ruby-code-copy {
-    position: relative;
-    inset: auto;
-    grid-area: 1 / 2;
-  }
-  .ruby-code-body {
-    grid-area: 1 / 1;
   }
   .ruby-code {
-    font-size: 14px;
     line-height: 1.5;
   }
   .ruby-code > code {
     min-width: 0;
   }
-  .ruby-code-well .ruby-code > code > .ruby-code-line:first-child,
   .ruby-code-line {
     padding-inline-end: 8px;
   }
@@ -161,12 +152,12 @@ dd {
   dl > div {
     gap: 8px;
   }
-  code,
-  :host ::ng-deep .details .ruby-code {
+  code {
     font-size: 12px;
   }
-  :host ::ng-deep .details .ruby-code-frame {
-    --code-pad: 10px;
+  ruby-code-block {
+    --ruby-code-block-font-size: 12px;
+    --ruby-code-block-padding: 10px;
   }
   .details {
     gap: 12px;

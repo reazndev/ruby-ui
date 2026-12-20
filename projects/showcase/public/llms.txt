@@ -32,7 +32,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Block frame](components/block-frame.md): The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section
 - [Breadcrumbs](components/breadcrumbs.md): The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies
 - [Button group](components/button-group.md): Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together
-- [Button](components/button.md): A pill button with a label that runs an action; `primary` marks the one call to action in a view
+- [Button](components/button.md): A labeled button that runs an action; `primary` marks the one call to action in a view
 - [Calendar](components/calendar.md): A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover
 - [Call to action](components/call-to-action.md): A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page
 - [Card and notch card](components/card-and-notch-card.md): A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
@@ -63,7 +63,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Expand gallery](components/expand-gallery.md): A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
 - [Field (text input, textarea)](components/field.md): The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors
 - [Fieldset](components/fieldset.md): Group related form fields under a legend and an optional hint, with spacing and type only and no border
-- [File upload](components/file-upload.md): Take files by drop, paste or picker, and list each one with progress, size, errors and remove
+- [File upload](components/file-upload.md): Take files by drop, paste or picker, with limits, your own checks and form binding, and list each one with progress, size, errors, retry and remove
 - [Floating action button](components/floating-action-button.md): A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
 - [Footer](components/footer.md): A site footer with a brand, link columns, a note and an optional theme button
 - [Form field](components/form-field.md): The wrapper that ties a label, a control, help text and error messages together for any form control
@@ -88,7 +88,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Layer](components/layer.md): Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set
 - [Layout transition](components/layout-transition.md): Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place
 - [Lazy](components/lazy.md): A structural directive that builds content below the first screen after the page paints; reach for it on long pages that open slowly
-- [Lightbox](components/lightbox.md): Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through
+- [Lightbox](components/lightbox.md): Opens a thumbnail's photo or video full screen and morphs it back on close; use it for any image that should open larger, with a group to page through
 - [Line chart](components/line-chart.md): A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat
 - [Link](components/link.md): An inline text link with a faint underline that darkens on hover, for navigation inside running text
 - [List](components/list.md): A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection
@@ -148,7 +148,7 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Status dot](components/status-dot.md): A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label
 - [Step track](components/step-track.md): A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is
 - [Stepper](components/stepper.md): Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps
-- [Streaming text](components/streaming-text.md): Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token
+- [Streaming text](components/streaming-text.md): Markdown-lite text that reveals each new word with a soft blur as a stream grows, with safe links, quotes and tables; reach for it for any answer that arrives token by token
 - [Suggestions](components/suggestions.md): Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step
 - [Surface and well](components/surface-and-well.md): A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits
 - [Switch](components/switch.md): An on/off toggle for a setting that takes effect as soon as it is flipped
@@ -174,4 +174,4 @@ Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-
 - [Video player](components/video-player.md): A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page
 - [Video source](components/video-source.md): How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component
 - [View transitions](components/view-transitions.md): Animates router navigations, sliding route content the way the user travels, morphing shared elements between pages, or moving every shared element to its place as when a list view becomes a grid view, without delaying ordinary swaps
-- [Virtual list](components/virtual-list.md): A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
+- [Virtual list](components/virtual-list.md): A scrolling list that renders only the rows in view, for thousands of rows such as logs, search results or a chat history

@@ -43,7 +43,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-color-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: string = this.empty`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`swatches: readonly string[] = SWATCHES` |
+| `ruby-color-picker` | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(value)]: string = '#a50f18'`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`swatches: readonly string[] = SWATCHES` |
 <!-- api:end -->
 
 ## Options
@@ -55,6 +55,8 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 | `swatches` | Swatches first; a plus swatch unfolds the area and hue for a custom color | Palettes where most picks are brand colors |
 
 - `swatches` replaces the default ten swatches. Pass the brand palette as hex strings.
+- `readonly` shows the value and keeps it in the form, but drags, arrow keys, typing and swatch picks
+  change nothing. Every part stays focusable, and the popover still opens.
 - `placement` sets where the palette opens in the `popover` look: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `bottom-start`.
 
 ## Patterns
@@ -79,6 +81,8 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 - The trigger keeps its focus ring while the color panel is open.
 - Area and hue slider take arrows (Shift for bigger steps) and drag. Swatches are one tab stop with
   arrow keys.
+- While `readonly`, the thumbs and swatch group carry `aria-readonly` and the hex field is a native
+  read-only input. Focus stays where it is.
 - The trigger is named "Color" plus its hex code, automatically. The hex field is "Hex color".
 - The area, hue slider and swatch group have built-in names ("Saturation and brightness", "Hue",
   "Swatches"). The custom swatch button shows `aria-expanded`.
@@ -95,7 +99,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 | `--ruby-color-picker-gap` | Space between the trigger's icon, value and chevron | 8px |
 | `--ruby-color-picker-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
 | `--ruby-color-picker-font-size` | Size of the trigger's text | 14px |
-| `--ruby-color-picker-width` | Width of the panel | 232px |
+| `--ruby-color-picker-width` | Panel width, including the mixer when text is enlarged | 232px |
 
 Set them on one element, a container or `:root`. The panel opens in an overlay in the popover look,
 so set `--ruby-color-picker-width` on `:root` there. See [Restyling](../restyling.md).
@@ -106,7 +110,7 @@ so set `--ruby-color-picker-width` on `:root` there. See [Restyling](../restylin
   The form receives a hex string. Invalid color values display as black.
 - The picker converts swatches to hex before painting them. Each swatch keeps its own position, even if colors repeat.
 
-- There is no `aria-label` or `disabled` input. Name the picker with the label next to it.
+- There is no `aria-label` input. Name the picker with the label next to it.
 - The value is always a hex string. Alpha is not emitted: the picker writes `#rrggbb`.
 - An invalid hex from outside falls back to black (`#000000`) in the picker.
 - Enter in the hex field commits the typed value; the field then redraws to the committed color.

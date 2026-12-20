@@ -1,14 +1,19 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  DestroyRef,
+  Directive,
   ElementRef,
   inject,
   input,
   linkedSignal,
   output,
   signal,
+  TemplateRef,
   untracked,
   viewChild,
   viewChildren,
@@ -18,6 +23,7 @@ import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-fo
 import { RubyLetterRoll } from './letter-roll';
 import { FAN_STAGGER } from '../../display/avatar-group';
 import { RubyContentSwap } from '../../effects/content-swap';
+import { cancelAnimations } from '../../foundations/dom';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
@@ -29,6 +35,7 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { relatedNode, requireElement } from '../../foundations/targets';
 import { ringBiteShape } from '../../layout/kinds';
 import { RubyShapeClip } from '../../layout/shape-clip';
+import { closeSurface, growFloat, openTiming, reverseSurface } from '../../overlays/float-grow';
 import { injectRubyLabels } from '../../services/labels';
 import { RubyAutoFit } from '../shared/auto-fit';
 
@@ -38,6 +45,31 @@ export interface RubyRosterPerson {
   readonly image?: string;
   /** A palette hue (`ruby`, `teal`, `amber`…). Defaults cycle through the palette. */
   readonly hue?: string;
+}
+
+export interface RubyRosterFaceContext {
+  readonly $implicit: RubyRosterPerson;
+  readonly index: number;
+  /** The avatar is the hot one, under the pointer or keyboard focus. */
+  readonly active: boolean;
+}
+
+/**
+ * Custom content for each avatar's face, in place of the photo or initials. The avatar keeps its
+ * button, its shape, its hue and the person's name as its accessible name, so the face is visual
+ * only. Put `rubyShapeClip` on a picture to clip it to the face.
+ *
+ *   <ng-template rubyRosterFace let-person><img rubyShapeClip [src]="person.image" alt="" /></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyRosterFace]' })
+export class RubyRosterFace {
+  static ngTemplateContextGuard(
+    _dir: RubyRosterFace,
+    _context: unknown,
+  ): _context is RubyRosterFaceContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyRosterFaceContext>>(TemplateRef);
 }
 
 /**
@@ -52,13 +84,15 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
 /**
  * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
  * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
- * While loading under `rubySkeleton` the avatars become bones and the group label stays.
+ * While loading under `rubySkeleton` the avatars become bones and the group label stays. A
+ * `rubyRosterFace` template replaces each avatar's photo or initials.
  *
  *   <ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
  */
 @Component({
   selector: 'ruby-roster',
   imports: [
+    NgTemplateOutlet,
     NgpRovingFocusGroup,
     NgpRovingFocusItem,
     RubyShape,
@@ -114,7 +148,14 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
             [style.--face]="'var(--' + hue(p, i) + '-700)'"
             [style.color]="'var(--' + hue(p, i) + '-on)'"
           >
-            @if (p.image) {
+            @if (faceSlot(); as custom) {
+              <ng-container
+                *ngTemplateOutlet="
+                  custom.template;
+                  context: { $implicit: p, index: i, active: active() === i }
+                "
+              />
+            } @else if (p.image) {
               <img
                 rubyShapeClip
                 [src]="p.image"
@@ -153,14 +194,16 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           [style.--at]="tipAt()"
         >
           <span
-            class="tip"
+            class="tip ruby-float-surface"
             rubyShape
             data-layer="1"
           >
-            <ruby-content-swap
-              [key]="tipKey()"
-              [direction]="direction()"
-              >{{ nameAt(tipAt()) }}</ruby-content-swap
+            <span class="ruby-float-clip"
+              ><ruby-content-swap
+                [key]="tipKey()"
+                [direction]="direction()"
+                >{{ nameAt(tipAt()) }}</ruby-content-swap
+              ></span
             >
           </span>
         </span>
@@ -198,6 +241,7 @@ export class RubyRoster {
   /** How many avatars to show; the rest gather in a `+N` chip. All by default. */
   readonly max = input(Infinity);
   readonly picked = output<RubyRosterPerson>();
+  protected readonly faceSlot = contentChild(RubyRosterFace);
 
   protected readonly hovered = signal<number | null>(null);
   protected readonly focused = signal<number | null>(null);
@@ -236,6 +280,7 @@ export class RubyRoster {
   });
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
+  private tipMotion: Animation[] = [];
   private readonly tip = viewChild<ElementRef<HTMLElement>>('tip');
   private readonly motion = inject(RubyMotion);
   protected readonly activeItem = computed(() => {
@@ -273,7 +318,7 @@ export class RubyRoster {
         );
       });
     });
-    // The tooltip slides between avatars with a light blur; it appears in place without sliding.
+    inject(DestroyRef).onDestroy(() => cancelAnimations(this.tipMotion));
     let shownAt: number | null = null;
     afterRenderEffect({
       write: () => {
@@ -288,6 +333,9 @@ export class RubyRoster {
             tip.setAttribute('data-still', '');
             void tip.offsetWidth;
             tip.removeAttribute('data-still');
+            this.toggleTip(tip, at);
+          } else if (at === null && shownAt !== null) {
+            this.toggleTip(tip, null);
           } else if (at !== null && shownAt !== null && at !== shownAt) {
             motionBlur(
               tip,
@@ -300,6 +348,33 @@ export class RubyRoster {
         });
       },
     });
+  }
+
+  private toggleTip(tip: HTMLElement, index: number | null): void {
+    const face = this.faces().at(index ?? this.tipAt())?.nativeElement;
+    if (!face || this.motion.instant()) {
+      return;
+    }
+    const enter = this.motion.ms(RUBY_DURATION.enter);
+    if (index === null) {
+      const exit = closeSurface(this.tipMotion, this.motion.ms(RUBY_DURATION.move), (timing) =>
+        growFloat(face, tip, timing),
+      );
+      this.tipMotion = exit;
+      exit[0]?.addEventListener(
+        'finish',
+        () => {
+          if (!tip.hasAttribute('data-on')) {
+            cancelAnimations(exit);
+          }
+        },
+        { once: true },
+      );
+    } else if (this.tipMotion[0]?.playState === 'running') {
+      reverseSurface(this.tipMotion, enter);
+    } else {
+      this.tipMotion = growFloat(face, tip, openTiming(enter));
+    }
   }
 
   protected biteOf(i: number): HTMLElement | null {

@@ -46,6 +46,7 @@
   (pointermove)="point($event)"
   (pointerdown)="point($event)"
   (pointerleave)="leave()"
+  (click)="click($event)"
   (focus)="focus()"
   (blur)="blur()"
   (keydown)="key($event)"
@@ -135,7 +136,7 @@
         [style.translate]="a[0] + 'px 0'"
       />
     }
-    @for (d of chart.cursor(); track $index) {
+    @for (d of cover() ? [] : chart.cursor(); track $index) {
       <circle
         class="ruby-chart-cursor"
         r="4"
@@ -145,6 +146,20 @@
     }
   </svg>
   <ng-content select="[rubyChartOverlay]" />
+  @if (chart.pointTemplate(); as point) {
+    @for (p of points(); track $index) {
+      <div
+        class="ruby-chart-point"
+        [style.translate]="p.$implicit.x + 'px ' + p.$implicit.y + 'px'"
+        aria-hidden="true"
+      >
+        <ng-container
+          [ngTemplateOutlet]="point.template"
+          [ngTemplateOutletContext]="p"
+        />
+      </div>
+    }
+  }
 
   @if (tip(); as t) {
     <div

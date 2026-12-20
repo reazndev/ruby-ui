@@ -8,176 +8,193 @@
       class="ruby-cmd"
       ngpDialog
       [attr.aria-label]="labels.commandMenu"
-      rubyShape
-      rubyLayer="1"
       [rubyHotkeyScope]="scope"
       [attr.data-in-place]="inPlace() ? '' : null"
     >
-      <div
-        class="ruby-cmd-head"
-        [rubySheetDrag]="panel"
-        (dismissed)="close()"
+      <ruby-modal-surface
+        rubyShape
+        rubyLayer="1"
       >
-        @if (page(); as p) {
+        <div
+          class="ruby-cmd-head"
+          [rubySheetDrag]="panel"
+          [rubySheetDragAllows]="allowsSwipe"
+          (dismissed)="close()"
+        >
+          @if (page(); as p) {
+            <button
+              rubyButton
+              variant="ghost"
+              size="sm"
+              class="ruby-cmd-crumb"
+              animate.leave="ruby-cmd-crumb-out"
+              [icon]="icons.back"
+              (click)="back()"
+              [attr.aria-label]="labels.commandBackFrom(p.label)"
+            >
+              <ruby-content-swap
+                [key]="stack().length"
+                [direction]="direction()"
+                >{{ p.label }}</ruby-content-swap
+              >
+            </button>
+          } @else {
+            <ruby-icon
+              class="ruby-cmd-glass"
+              [icon]="icons.search"
+            />
+          }
+          <input
+            #field
+            class="ruby-cmd-input"
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            autocomplete="off"
+            spellcheck="false"
+            [attr.aria-controls]="listId"
+            [attr.aria-activedescendant]="activeOption()?.id ?? null"
+            [placeholder]="page()?.placeholder ?? placeholder()"
+            [value]="query()"
+            (input)="onInput($any($event.target).value)"
+            (keydown)="keydown($event)"
+          />
+          <ruby-kbd
+            class="ruby-cmd-esc"
+            keys="esc"
+          />
+          <button
+            rubyIconButton
+            class="ruby-cmd-close"
+            size="lg"
+            [icon]="icons.close"
+            [aria-label]="labels.close"
+            (click)="dismiss('close')"
+          ></button>
+        </div>
+
+        <!-- The field drives the list (active descendant), so the scrolling list is not a tab stop. -->
+        <div
+          class="ruby-cmd-list"
+          rubyAnimateHeight
+          role="listbox"
+          tabindex="-1"
+          [id]="listId"
+          [attr.aria-label]="labels.commandList"
+        >
+          <ruby-content-swap
+            class="ruby-cmd-pages"
+            [key]="stack().length"
+            [direction]="direction()"
+            distance="32px"
+          >
+            <!-- One list per page, so its highlight snaps onto the new page instead of sliding over. -->
+            @for (page of [{ depth: stack().length }]; track page.depth) {
+              <ruby-option-list
+                class="ruby-cmd-options"
+                [rubySkeleton]="loading()"
+                [active]="activeOption()?.id"
+                (activate)="activate($event)"
+              >
+                @for (section of sections(); track section.name; let s = $index) {
+                  <div
+                    class="ruby-cmd-section"
+                    role="group"
+                    [attr.aria-labelledby]="section.name ? listId + '-g' + s : null"
+                  >
+                    @if (section.name) {
+                      <div
+                        class="ruby-cmd-heading"
+                        [id]="listId + '-g' + s"
+                        >{{ section.name }}</div
+                      >
+                    }
+                    @for (hit of section.hits; track hit.key) {
+                      <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- listbox option; the search input handles arrows and Enter -->
+                      <div
+                        [rubyCommandOption]="hit"
+                        [attr.aria-label]="itemTemplate() && !loading() ? hit.command.label : null"
+                        (click)="choose(hit)"
+                      >
+                        @if (!loading() && itemTemplate(); as custom) {
+                          <ng-container
+                            [ngTemplateOutlet]="custom.template"
+                            [ngTemplateOutletContext]="{ $implicit: hit, command: hit.command }"
+                          />
+                        } @else {
+                          @if (hit.command.icon; as icon) {
+                            <ruby-icon
+                              class="ruby-option-icon"
+                              [icon]="icon"
+                            />
+                          }
+                          @if (hit.path.length) {
+                            <span class="ruby-cmd-path">
+                              @for (p of hit.path; track p.id) {
+                                {{ p.label }}<ruby-icon [icon]="icons.open" />
+                              }
+                            </span>
+                          }
+                          <ruby-option-content
+                            [option]="{
+                              value: hit.key,
+                              label: hit.command.label,
+                              hint: hit.command.hint,
+                            }"
+                            [query]="query()"
+                          />
+                          @if (hit.command.shortcut) {
+                            <ruby-kbd [keys]="hit.command.shortcut" />
+                          }
+                          @if (hit.command.children) {
+                            <ruby-icon
+                              class="ruby-cmd-chevron"
+                              [icon]="icons.open"
+                            />
+                          }
+                        }
+                      </div>
+                    }
+                  </div>
+                } @empty {
+                  <ruby-option-empty
+                    [text]="emptyText()"
+                    [template]="emptyTemplate()"
+                    [query]="query()"
+                  />
+                }
+              </ruby-option-list>
+            }
+          </ruby-content-swap>
+        </div>
+
+        <div class="ruby-cmd-foot">
+          <span
+            class="ruby-cmd-keys"
+            aria-hidden="true"
+          >
+            <span><ruby-kbd keys="up" /><ruby-kbd keys="down" /></span>
+            <span
+              ><ruby-kbd keys="enter" />{{
+                activeHit() ? primaryLabel(activeHit()!.command) : labels.commandOpen
+              }}</span
+            >
+          </span>
           <button
             rubyButton
             variant="ghost"
             size="sm"
-            class="ruby-cmd-crumb"
-            animate.leave="ruby-cmd-crumb-out"
-            [icon]="icons.back"
-            (click)="back()"
-            [attr.aria-label]="labels.commandBackFrom(p.label)"
+            class="ruby-cmd-actions"
+            [rubyMenuTrigger]="actionsTpl"
+            rubyMenuTriggerPlacement="top-end"
+            [rubyMenuTriggerDisabled]="!activeHit()"
+            (focus)="actionsFocused()"
           >
-            <ruby-content-swap
-              [key]="stack().length"
-              [direction]="direction()"
-              >{{ p.label }}</ruby-content-swap
-            >
+            {{ labels.commandActions }}<ruby-kbd keys="mod+k" />
           </button>
-        } @else {
-          <ruby-icon
-            class="ruby-cmd-glass"
-            [icon]="icons.search"
-          />
-        }
-        <input
-          #field
-          class="ruby-cmd-input"
-          type="text"
-          role="combobox"
-          aria-expanded="true"
-          aria-autocomplete="list"
-          autocomplete="off"
-          spellcheck="false"
-          [attr.aria-controls]="listId"
-          [attr.aria-activedescendant]="activeOption()?.id ?? null"
-          [placeholder]="page()?.placeholder ?? placeholder()"
-          [value]="query()"
-          (input)="onInput($any($event.target).value)"
-          (keydown)="keydown($event)"
-        />
-        <ruby-kbd
-          class="ruby-cmd-esc"
-          keys="esc"
-        />
-        <button
-          rubyIconButton
-          class="ruby-cmd-close"
-          size="lg"
-          [icon]="icons.close"
-          [aria-label]="labels.close"
-          (click)="close()"
-        ></button>
-      </div>
-
-      <!-- The field drives the list (active descendant), so the scrolling list is not a tab stop. -->
-      <div
-        class="ruby-cmd-list"
-        rubyAnimateHeight
-        role="listbox"
-        tabindex="-1"
-        [id]="listId"
-        [attr.aria-label]="labels.commandList"
-      >
-        <ruby-content-swap
-          class="ruby-cmd-pages"
-          [key]="stack().length"
-          [direction]="direction()"
-          distance="32px"
-        >
-          <!-- One list per page, so its highlight snaps onto the new page instead of sliding over. -->
-          @for (page of [{ depth: stack().length }]; track page.depth) {
-            <ruby-option-list
-              class="ruby-cmd-options"
-              [active]="activeOption()?.id"
-              (activate)="activate($event)"
-            >
-              @for (section of sections(); track section.name; let s = $index) {
-                <div
-                  class="ruby-cmd-section"
-                  role="group"
-                  [attr.aria-labelledby]="section.name ? listId + '-g' + s : null"
-                >
-                  @if (section.name) {
-                    <div
-                      class="ruby-cmd-heading"
-                      [id]="listId + '-g' + s"
-                      >{{ section.name }}</div
-                    >
-                  }
-                  @for (hit of section.hits; track hit.key) {
-                    <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- listbox option; the search input handles arrows and Enter -->
-                    <div
-                      [rubyCommandOption]="hit"
-                      (click)="choose(hit)"
-                    >
-                      @if (hit.command.icon; as icon) {
-                        <ruby-icon
-                          class="ruby-option-icon"
-                          [icon]="icon"
-                        />
-                      }
-                      @if (hit.path.length) {
-                        <span class="ruby-cmd-path">
-                          @for (p of hit.path; track p.id) {
-                            {{ p.label }}<ruby-icon [icon]="icons.open" />
-                          }
-                        </span>
-                      }
-                      <ruby-option-content
-                        [option]="{
-                          value: hit.key,
-                          label: hit.command.label,
-                          hint: hit.command.hint,
-                        }"
-                        [query]="query()"
-                      />
-                      @if (hit.command.shortcut) {
-                        <ruby-kbd [keys]="hit.command.shortcut" />
-                      }
-                      @if (hit.command.children) {
-                        <ruby-icon
-                          class="ruby-cmd-chevron"
-                          [icon]="icons.open"
-                        />
-                      }
-                    </div>
-                  }
-                </div>
-              } @empty {
-                <ruby-option-empty />
-              }
-            </ruby-option-list>
-          }
-        </ruby-content-swap>
-      </div>
-
-      <div class="ruby-cmd-foot">
-        <span
-          class="ruby-cmd-keys"
-          aria-hidden="true"
-        >
-          <span><ruby-kbd keys="up" /><ruby-kbd keys="down" /></span>
-          <span
-            ><ruby-kbd keys="enter" />{{
-              activeHit() ? primaryLabel(activeHit()!.command) : labels.commandOpen
-            }}</span
-          >
-        </span>
-        <button
-          rubyButton
-          variant="ghost"
-          size="sm"
-          class="ruby-cmd-actions"
-          [rubyMenuTrigger]="actionsTpl"
-          rubyMenuTriggerPlacement="top-end"
-          [rubyMenuTriggerDisabled]="!activeHit()"
-          (focus)="actionsFocused()"
-        >
-          {{ labels.commandActions }}<ruby-kbd keys="mod+k" />
-        </button>
-      </div>
+        </div>
+      </ruby-modal-surface>
     </div>
   </div>
 </ng-template>
@@ -200,6 +217,7 @@
       @for (action of hit.command.actions ?? []; track action.id) {
         <button
           rubyMenuItem
+          [disabled]="!!action.disabled"
           (click)="runAction(hit.command, action)"
         >
           @if (action.icon; as icon) {

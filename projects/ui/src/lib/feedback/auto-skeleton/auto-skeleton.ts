@@ -26,6 +26,7 @@ import {
   untrack,
 } from './placement';
 import { revealAt, sweepFront } from './reveal';
+import { injectRubyDefaults } from '../../foundations/config/defaults';
 import { cancelAnimations } from '../../foundations/dom';
 import { RUBY_EASE } from '../../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
@@ -92,9 +93,12 @@ export function skeletonSamples<T>(count: number, sample: T | ((index: number) =
 export class RubyAutoSkeleton {
   readonly loading = input(false, { alias: 'rubySkeleton', transform: booleanAttribute });
   /** Wait this long (ms) before showing bones, so fast loads never flash. */
-  readonly delay = input(150, { alias: 'rubySkeletonDelay', transform: numberAttribute });
+  readonly delay = input(injectRubyDefaults('autoSkeleton').delay ?? 150, {
+    alias: 'rubySkeletonDelay',
+    transform: numberAttribute,
+  });
   /** Once bones appear, keep them at least this long (ms) so they never blink. */
-  readonly minDuration = input(400, {
+  readonly minDuration = input(injectRubyDefaults('autoSkeleton').minDuration ?? 400, {
     alias: 'rubySkeletonMinDuration',
     transform: numberAttribute,
   });

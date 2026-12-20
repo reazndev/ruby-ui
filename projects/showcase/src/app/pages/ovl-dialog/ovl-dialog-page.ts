@@ -132,6 +132,7 @@ import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
           closeOnOutside: closeOnOutside(),
           closeOnEscape: closeOnEscape(),
           tone: tone(),
+          modal: modal(),
         }"
       >
         <div
@@ -140,6 +141,7 @@ import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
         >
           <ruby-switch [(checked)]="closeOnOutside">Outside click closes</ruby-switch>
           <ruby-switch [(checked)]="closeOnEscape">Escape closes</ruby-switch>
+          <ruby-switch [(checked)]="modal">Modal</ruby-switch>
           <label class="ctrl"
             >Tone
             <ruby-select
@@ -155,6 +157,7 @@ import { type NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
             [rubyDialogTrigger]="playDialog"
             [rubyDialogTriggerCloseOnOutsideClick]="closeOnOutside()"
             [rubyDialogTriggerCloseOnEscape]="closeOnEscape()"
+            [rubyDialogTriggerModal]="modal()"
             >Rename</button
           >
           <ng-template #playDialog>
@@ -302,6 +305,7 @@ export class OvlDialogPage {
   protected readonly settings = rubySettings;
   protected readonly closeOnOutside = signal(true);
   protected readonly closeOnEscape = signal(true);
+  protected readonly modal = signal(true);
   protected readonly tone = signal<'neutral' | 'danger'>('neutral');
   protected readonly toneOptions = pickOptions<'neutral' | 'danger'>(['neutral', 'danger']);
   protected readonly notes = Array.from(

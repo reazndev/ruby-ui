@@ -139,7 +139,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ pick: pick(), off: off() }"
+        [values]="{ pick: pick(), readonly: readonly(), off: off() }"
       >
         <div
           *rubyLazy
@@ -153,11 +153,13 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="pick.set($event ?? 'week')"
               aria-label="Value"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-segmented
             [(value)]="pick"
+            [readonly]="readonly()"
             [disabled]="off()"
             aria-label="Range"
           >
@@ -197,6 +199,7 @@ export class ChoiceSegmentedPage {
   protected readonly options = ['1', '2', '3', '4', '5'];
   protected readonly pick = signal<string | null>('week');
   protected readonly rangeOptions = pickOptions(['day', 'week', 'month', 'year']);
+  protected readonly readonly = signal(false);
   protected readonly off = signal(false);
 
   protected readonly range = new FormControl('month');

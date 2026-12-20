@@ -16,6 +16,7 @@ import { NgpToolbar } from 'ng-primitives/toolbar';
 
 import { RubyToolbarGroup, RubyToolbarToggle } from './toolbar-group';
 import { RubyToolbarTip } from './toolbar-tip';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyFuse } from '../foundations/fuse/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 import { RubyShape } from '../foundations/shape/shape';
@@ -138,7 +139,9 @@ export class RubyToolbar {
   readonly surface = input<RubyBarSurface>('well');
 
   /** Slide one tooltip between items with an accessible label. */
-  readonly tooltips = input(false, { transform: booleanAttribute });
+  readonly tooltips = input(injectRubyDefaults('toolbar').tooltips ?? false, {
+    transform: booleanAttribute,
+  });
 
   private readonly tip = viewChild(RubyToolbarTip);
 

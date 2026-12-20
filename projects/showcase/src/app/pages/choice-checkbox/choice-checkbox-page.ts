@@ -83,7 +83,7 @@ import { map } from 'rxjs';
 
       <sc-section
         title="Playground"
-        [values]="{ on: on(), mixed: mixed(), off: off() }"
+        [values]="{ on: on(), mixed: mixed(), readonly: readonly(), off: off() }"
       >
         <div
           *rubyLazy
@@ -91,12 +91,14 @@ import { map } from 'rxjs';
         >
           <ruby-switch [(checked)]="on">Checked</ruby-switch>
           <ruby-switch [(checked)]="mixed">Indeterminate</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="off">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-checkbox
             [(checked)]="on"
             [(indeterminate)]="mixed"
+            [readonly]="readonly()"
             [disabled]="off()"
             >Email</ruby-checkbox
           >
@@ -114,6 +116,7 @@ import { map } from 'rxjs';
 export class ChoiceCheckboxPage {
   protected readonly on = signal(true);
   protected readonly mixed = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly off = signal(false);
   protected readonly longLabel =
     'Email me a weekly summary of new comments, mentions and review requests';

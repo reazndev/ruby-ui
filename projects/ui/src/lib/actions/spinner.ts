@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, numberAttribute } from '@angular/core';
 
 import { RubyMotion } from '../foundations/motion/motion';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /** Eight dots on a circle with falling opacity: the still form it takes at Instant. */
 const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
@@ -111,10 +111,10 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
   },
 })
 export class RubySpinner {
-  private readonly t = injectRubyLabels();
   /** Width and height in px. */
   readonly size = input(16, { transform: numberAttribute });
-  readonly label = input(this.t.loading);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'loading');
 
   protected readonly motion = inject(RubyMotion);
   protected readonly still = STILL_DOTS;

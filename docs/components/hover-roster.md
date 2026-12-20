@@ -1,8 +1,8 @@
 ---
 name: Hover roster
 group: Data display
-classes: [RubyRoster, RubyLetterRoll, RubyAutoFit]
-selectors: [ruby-roster, ruby-letter-roll, [rubyAutoFit]]
+classes: [RubyRoster, RubyRosterFace, RubyLetterRoll, RubyAutoFit]
+selectors: [ruby-roster, ng-template[rubyRosterFace], ruby-letter-roll, [rubyAutoFit]]
 showcase: /hover-roster
 summary: An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
 layer: none (the tray variant sits in a −1 well; the stack tooltip is +1)
@@ -43,6 +43,7 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 | `ruby-roster` (RubyRoster) | `people: readonly RubyRosterPerson[] = required`<br>`variant: 'display' \| 'tray' \| 'stack' = 'display'`<br>`label: string = ''`<br>`max: number = Infinity`<br>`(picked): RubyRosterPerson` |
 | `ruby-letter-roll` (RubyLetterRoll) | `text: string = required`<br>`direction: number = 1` |
 | `[rubyAutoFit]` (RubyAutoFit) | `rubyAutoFit: string = required`<br>`rubyAutoFitMax: number = 44`<br>`rubyAutoFitMin: number = 18` |
+| `ng-template[rubyRosterFace]` (RubyRosterFace) | – |
 <!-- api:end -->
 
 ## Options
@@ -56,6 +57,27 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 - `max` shows that many avatars; the rest gather in a `+N` chip. The default shows all.
 - `label` is the group's name. In `display` and `tray` it is the rolling name while no avatar is hot.
 - `RubyRosterPerson.hue` takes a palette name (`ruby`, `teal`, `amber`…). Unset, the hues cycle.
+
+## Custom content
+
+`ng-template rubyRosterFace` replaces each avatar's photo or initials, for an icon, an emoji or a
+composed picture. Its context, `RubyRosterFaceContext`, has the person as `let-person`, plus `index`
+and `active` (the avatar is hot). The avatar keeps its button, its shape, its hue, its motion and
+the person's name as its accessible name, so keep the face visual only, with no buttons or links.
+Put `rubyShapeClip` on a picture to clip it to the face.
+
+```ts
+import { RubyRoster, RubyRosterFace, RubyShapeClip } from '@reazndev/ruby-ui/signature';
+// imports: [RubyRoster, RubyRosterFace, RubyShapeClip]
+```
+
+```html
+<ruby-roster [people]="team" variant="tray" label="Design">
+  <ng-template rubyRosterFace let-person>
+    <img rubyShapeClip [src]="person.image ?? fallback" alt="" />
+  </ng-template>
+</ruby-roster>
+```
 
 ## Patterns
 
@@ -86,7 +108,8 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 - The rolling name is decorative. The group's `label` names the group for screen readers.
 - The `+N` chip is an image labelled "N more"; it is not a button.
 - The name rolls in the direction of travel. The display dot slides to the hovered avatar.
-  The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
+  The stack fans out. The tooltip grows from the hovered or focused avatar, slides between
+  avatars and shrinks back faster on close. In the tray, the hovered avatar
   grows and stays enlarged during a press.
 
 ## Restyling

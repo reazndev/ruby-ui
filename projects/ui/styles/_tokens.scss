@@ -86,6 +86,15 @@ $z: (
   --font: 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Paper Mono', ui-monospace, monospace;
   @include emit($knobs);
+  &:where(:not([data-ruby-appearance='ruby'])) {
+    --font: system-ui, sans-serif;
+    --r: 8px;
+    --r-card: 12px;
+    --depth: 0.24;
+    --hl: 0.34;
+    --grad: 0.16;
+    --switch-radius: 999px;
+  }
 
   --speed: #{list.nth($speeds, 3)}; // Default, until the motion service writes data-speed
   @each $name, $base in $durations {

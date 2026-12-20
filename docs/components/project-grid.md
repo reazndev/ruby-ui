@@ -1,8 +1,8 @@
 ---
 name: Project grid
 group: Page blocks
-classes: [RubyProjectGrid]
-selectors: [ruby-project-grid]
+classes: [RubyProjectGrid, RubyProjectBody, RubyProjectCover, RubyProjectTitle, RubyProjectMeta]
+selectors: [ruby-project-grid, ng-template[rubyProjectBody], ng-template[rubyProjectCover], ng-template[rubyProjectTitle], ng-template[rubyProjectMeta]]
 showcase: /project-grid
 summary: A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
 layer: −1 cards; the open dialog is +1
@@ -13,7 +13,7 @@ related: [block-frame, stack-cluster-grid, morphing-dialog, expand-gallery]
 
 A work section built from library parts: tag filters, then the projects as an expand gallery or
 a grid of cards. Each project opens into a [morphing dialog](morphing-dialog.md) that grows out of
-its card.
+its card. The dialog folds back into the card faster on close.
 
 ## Use it when / not when
 
@@ -42,7 +42,11 @@ projects: RubyProject[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
+| `ruby-project-grid` (RubyProjectGrid) | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []`<br>`filterWith: RubyProjectFilter = anyPickedTag`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
+| `ng-template[rubyProjectBody]` (RubyProjectBody) | – |
+| `ng-template[rubyProjectCover]` (RubyProjectCover) | – |
+| `ng-template[rubyProjectTitle]` (RubyProjectTitle) | – |
+| `ng-template[rubyProjectMeta]` (RubyProjectMeta) | – |
 <!-- api:end -->
 
 `RubyProject` fields: `title`, `meta` (one short line: role and year), `cover` (image URL), `tags`,
@@ -60,7 +64,54 @@ projects: RubyProject[] = [
 - `filters`: show the tag filter chips (default on). They appear only when there is more than one tag.
 - `[(picked)]`: the picked tags. Empty shows every project; picked tags keep projects with any of
   them.
+- `filterWith`: a function `(project, picked) => boolean` that decides which projects show while a
+  tag is picked. By default a project needs any one of the picked tags. Pass
+  `(p, picked) => picked.every((t) => p.tags.includes(t))` to require all of them.
 - `linkLabel`: text of the link button in the dialog.
+
+## Custom content
+
+Four templates replace parts of each project. Each gets the project as `let-project`
+(`RubyProjectContext`). Use any of them alone; the parts you leave out keep their default.
+
+| Template | Replaces | Shown |
+| --- | --- | --- |
+| `ng-template rubyProjectCover` | The `cover` image | On the card and in the open dialog |
+| `ng-template rubyProjectTitle` | The `title` text | On the card and as the dialog heading |
+| `ng-template rubyProjectMeta` | The `meta` line | On the card and in the open dialog |
+| `ng-template rubyProjectBody` | The text, tags and link | In the open dialog, under the title and meta |
+
+- The cover, title and meta are stamped twice, once on the card and once in the dialog, and travel
+  between them like the defaults. Keep both copies the same so the morph lines up.
+- The cover fills the cover box and is cropped like the image (`object-fit: cover` on its child).
+  It is decorative and hidden from screen readers.
+- The title and meta sit inside the card button and the dialog heading. Give them text and inline
+  elements only, never links or buttons. The title is the card's accessible name and labels the
+  dialog.
+- The body sits in the dialog, outside the card button, so it may hold links and buttons. The
+  dialog keeps its close button and focus handling.
+- In the `gallery` look the strip shows `cover` and `title` as before; the templates apply to the
+  card below it.
+
+```ts
+import {
+  RubyProjectBody, RubyProjectCover, RubyProjectGrid, RubyProjectMeta, RubyProjectTitle,
+} from '@reazndev/ruby-ui/blocks';
+// imports: [RubyProjectGrid, RubyProjectCover, RubyProjectTitle, RubyProjectMeta, RubyProjectBody]
+```
+
+```html
+<ruby-project-grid [projects]="work" look="covers">
+  <ng-template rubyProjectCover let-project>
+    <video [src]="project.cover" muted autoplay loop playsinline></video>
+  </ng-template>
+  <ng-template rubyProjectTitle let-project>{{ project.title }}</ng-template>
+  <ng-template rubyProjectMeta let-project>{{ project.tags.join(' · ') }}</ng-template>
+  <ng-template rubyProjectBody let-project>
+    <app-case-study [project]="project" />
+  </ng-template>
+</ruby-project-grid>
+```
 
 ## Patterns
 

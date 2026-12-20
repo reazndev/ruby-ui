@@ -49,17 +49,25 @@ export function provideValueAccessor(type: () => Type<unknown>): Provider {
  * so both kinds of form mark the field touched.
  *
  * User changes go through `commit()`, so the form hears them; writes from the form or a binding
- * set the model only.
+ * set the model only. While `readonly`, `commit()` drops user changes: the value still shows,
+ * submits and takes form writes, and the control stays focusable.
  */
 @Directive({
   host: {
     '(focusout)': 'focusLeft($event)',
-    '[attr.aria-required]': 'formRequired()',
-    '[attr.aria-invalid]': 'showInvalid() || null',
+    '[attr.aria-required]': 'ariaOnHost ? formRequired() : null',
+    '[attr.aria-invalid]': '(ariaOnHost && showInvalid()) || null',
+    '[attr.aria-readonly]': '(ariaOnHost && readonly()) || null',
+    '[attr.data-readonly]': 'readonly() ? "" : null',
   },
 })
 export abstract class RubyFormControl<T> implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
+  /**
+   * Shows the value and keeps it in the form, but the user cannot change it. Signal forms bind it
+   * from the field's `readonly` state.
+   */
+  readonly readonly = input(false, { transform: booleanAttribute });
   /** Focus left the control. Signal forms listen to this to mark the field touched. */
   readonly touch = output<void>();
 
@@ -72,6 +80,12 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
 
   private readonly controlHost: HTMLElement =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  /**
+   * Whether the host carries the control's role, so its ARIA state goes on the host. A subclass
+   * whose role sits on an inner element sets this to false and binds the state there.
+   */
+  protected readonly ariaOnHost: boolean = true;
 
   private readonly formDisabled = signal(false);
   /** Disabled by the input or by the form. */
@@ -114,6 +128,9 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
   }
 
   protected commit(value: T): void {
+    if (this.readonly()) {
+      return;
+    }
     this.control.set(value);
     this.changed(value);
   }

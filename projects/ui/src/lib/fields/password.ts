@@ -108,13 +108,13 @@ export class RubyPasswordInput implements DoCheck {
         class="ruby-password-word"
         aria-hidden="true"
       >
-        <span>{{ words.show }}</span>
-        <span>{{ words.hide }}</span>
+        <span>{{ words().show }}</span>
+        <span>{{ words().hide }}</span>
         <ruby-content-swap
           [key]="visible()"
           [direction]="0"
           ><span class="ruby-password-label">{{
-            visible() ? words.hide : words.show
+            visible() ? words().hide : words().show
           }}</span></ruby-content-swap
         >
       </span>
@@ -128,12 +128,24 @@ export class RubyPasswordToggle extends RubyButtonFace {
   protected readonly visible = computed(() => this.password().visible());
   protected readonly filled = computed(() => this.field?.filled() ?? true);
   private readonly labels = injectRubyLabels();
-  protected readonly words = { show: this.labels.passwordShow, hide: this.labels.passwordHide };
+  protected readonly words = computed(() => ({
+    show: this.labels.passwordShow,
+    hide: this.labels.passwordHide,
+  }));
   protected readonly eye = rubyEye;
   protected readonly eyeOff = rubyEyeOff;
   protected readonly size = () => 'sm' as const;
   protected readonly faceVariant = () => 'ghost' as const;
 }
+
+/**
+ * Scores a password as the fill of the strength meter's three bars, each from 0 to 1: the first
+ * is the required minimum, the other two are extra strength. `passwordBars` is the default.
+ */
+export type RubyPasswordScorer = (
+  password: string,
+  minLength: number,
+) => readonly [number, number, number];
 
 /** Keep the default goal of 16 characters even when the minimum is shorter. */
 const LONG_LENGTH = 16;
@@ -161,6 +173,8 @@ export function passwordBars(password: string, minLength: number): [number, numb
  * A three-bar strength meter for a new password: the first bar counts up to the minimum length,
  * the other two show extra strength. The hint counts down the characters still missing, then rates
  * the password. Inside a `ruby-form-field` the hint describes the input and gives way to an error.
+ * Pass `scorer` to rate with your own rules, such as a dictionary check; the rating reads the bars
+ * it returns, and the countdown still counts to `minLength`.
  *
  *   <ruby-password-strength [value]="password.value()" [minLength]="12" />
  */
@@ -213,8 +227,12 @@ export class RubyPasswordStrength {
   readonly value = input<string | null | undefined>('');
   /** The shortest password the form accepts. Pass the same value its validator uses. */
   readonly minLength = input(12);
+  /** Rates the password as three bar fills. Defaults to `passwordBars`: length, digits, symbols. */
+  readonly scorer = input<RubyPasswordScorer>(passwordBars);
 
-  protected readonly fills = computed(() => passwordBars(this.value() ?? '', this.minLength()));
+  protected readonly fills = computed(() =>
+    this.scorer()(this.value() ?? '', this.minLength()).map(clamp),
+  );
   protected readonly level = computed(() => this.fills().reduce((sum, fill) => sum + fill, 0));
   /** How many characters the password still lacks to reach the minimum. */
   protected readonly missing = computed(() =>

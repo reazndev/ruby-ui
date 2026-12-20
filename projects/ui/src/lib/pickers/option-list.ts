@@ -100,6 +100,11 @@ export class RubyOptionList {
   readonly rest = input<string | null>(null);
   /** Asks the primitive to activate the option with this id (the pointer is nearest to it). */
   readonly activate = output<string>();
+  /**
+   * The user scrolled to the last rows: load the next page. Fires once per arrival, and again
+   * after the list grows or the user scrolls back up and down.
+   */
+  readonly scrollEnd = output<void>();
 
   protected readonly option = OPTION;
   protected readonly picked = PICKED;
@@ -129,6 +134,7 @@ export class RubyOptionList {
           },
           { destroyRef },
         );
+        this.watchEnd(this.viewport, destroyRef);
       }
       this.zone = hoverZone(this.host, OPTION, (item) => {
         this.hot = item;
@@ -150,6 +156,25 @@ export class RubyOptionList {
         }
       },
     });
+  }
+
+  private watchEnd(viewport: HTMLElement, destroyRef: DestroyRef): void {
+    let reachedAt: number | null = null;
+    listen(
+      viewport,
+      'scroll',
+      () => {
+        const { scrollTop, clientHeight, scrollHeight } = viewport;
+        const atEnd = scrollTop + clientHeight >= scrollHeight - 2 * RUBY_SCROLL_FADE;
+        if (!atEnd) {
+          reachedAt = null;
+        } else if (reachedAt !== scrollHeight) {
+          reachedAt = scrollHeight;
+          this.scrollEnd.emit();
+        }
+      },
+      { destroyRef, passive: true },
+    );
   }
 
   protected moved(): void {
@@ -187,22 +212,113 @@ export class RubyOptionList {
   }
 }
 
+/** What a `rubyOption` row template receives. */
+export interface RubyOptionContext<T> {
+  readonly $implicit: RubyPickOption<T>;
+  readonly selected: boolean;
+}
+
+/** What a `rubyOptionEmpty` template receives: the query that matched nothing. */
+export interface RubyOptionEmptyContext {
+  readonly $implicit: string;
+}
+
+/** What a `rubyOptionGroup` template receives: the group name. */
+export interface RubyOptionGroupContext {
+  readonly $implicit: string;
+}
+
+/**
+ * A custom row for select, combobox and multi-select. Pass the options to type the row:
+ * `<ng-template [rubyOption]="people" let-person>` gives `person` the option type. A bare
+ * `rubyOption` keeps the untyped row of earlier versions.
+ */
+@Directive({ selector: 'ng-template[rubyOption]' })
+// oxlint-disable-next-line typescript/no-explicit-any -- A bare rubyOption infers nothing; any keeps templates written before typing compiling.
+export class RubyOptionTemplate<T = any> {
+  static ngTemplateContextGuard<T>(
+    _dir: RubyOptionTemplate<T>,
+    _ctx: unknown,
+  ): _ctx is RubyOptionContext<T> {
+    return true;
+  }
+  /** Only types the template context; the picker's own options are the rows. */
+  readonly options = input<ReadonlyArray<RubyPickOption<T>> | ''>('', { alias: 'rubyOption' });
+  readonly template = inject<TemplateRef<RubyOptionContext<T>>>(TemplateRef);
+}
+
+/** Custom content for the line a filtered list shows when nothing matches. */
+@Directive({ selector: 'ng-template[rubyOptionEmpty]' })
+export class RubyOptionEmptyTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyOptionEmptyTemplate,
+    _ctx: unknown,
+  ): _ctx is RubyOptionEmptyContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyOptionEmptyContext>>(TemplateRef);
+}
+
+/** Custom content for a group heading. */
+@Directive({ selector: 'ng-template[rubyOptionGroup]' })
+export class RubyOptionGroupTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyOptionGroupTemplate,
+    _ctx: unknown,
+  ): _ctx is RubyOptionGroupContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyOptionGroupContext>>(TemplateRef);
+}
+
 /** The quiet line a filtered list shows when nothing matches. */
 @Component({
   selector: 'ruby-option-empty',
+  imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-option-empty', role: 'status' },
-  template: `{{ text() ?? labels.noResults }}`,
+  template: `
+    @if (template(); as custom) {
+      <ng-container
+        [ngTemplateOutlet]="custom.template"
+        [ngTemplateOutletContext]="{ $implicit: query() }"
+      />
+    } @else {
+      {{ text() ?? labels.noResults }}
+    }
+  `,
 })
 export class RubyOptionEmpty {
   readonly text = input<string | null>(null);
+  /** Replaces the text. */
+  readonly template = input<RubyOptionEmptyTemplate>();
+  /** The query that matched nothing, for the template. */
+  readonly query = input('');
   protected readonly labels = injectRubyLabels();
 }
 
-@Directive({ selector: 'ng-template[rubyOption]' })
-export class RubyOptionTemplate {
-  readonly template = inject(TemplateRef);
+/** The heading above consecutive options of one group. Hidden from screen readers: each option names its group. */
+@Component({
+  selector: 'ruby-option-group',
+  imports: [NgTemplateOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: { class: 'ruby-option-group', 'aria-hidden': 'true' },
+  template: `
+    @if (template(); as custom) {
+      <ng-container
+        [ngTemplateOutlet]="custom.template"
+        [ngTemplateOutletContext]="{ $implicit: name() }"
+      />
+    } @else {
+      {{ name() }}
+    }
+  `,
+})
+export class RubyOptionGroup {
+  readonly name = input.required<string>();
+  readonly template = input<RubyOptionGroupTemplate>();
 }
 
 /**
@@ -246,7 +362,7 @@ export class RubyOptionTemplate {
   styleUrl: './option-list.scss',
 })
 export class RubyOptionContent {
-  readonly row = input<RubyOptionTemplate>();
+  readonly row = input<RubyOptionTemplate<unknown>>();
   readonly option = input.required<RubyPickOption<unknown>>();
   readonly selected = input(false);
   /** Bolds the letters of the label that match this query. */
@@ -287,4 +403,9 @@ function matchParts(label: string, query: string): Array<{ text: string; hit: bo
   }, []);
 }
 
-export const RubyOptionListImports = [RubyOptionList, RubyOptionContent, RubyOptionEmpty] as const;
+export const RubyOptionListImports = [
+  RubyOptionList,
+  RubyOptionContent,
+  RubyOptionEmpty,
+  RubyOptionGroup,
+] as const;

@@ -2,6 +2,15 @@ const ts = require(require('path').join(__dirname, '../../node_modules/typescrip
 const fs = require('fs'),
   path = require('path');
 const root = require('path').join(__dirname, '../../projects/ui/src/lib');
+
+const {
+  documentedDefault,
+  fieldLiterals,
+  labelledInputs,
+  publicName,
+  withLiveLabel,
+} = require('./defaults.cjs');
+
 const files = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d)) {
@@ -33,6 +42,8 @@ const english = (() => {
 })();
 const label = (arg) =>
   arg.replace(/^this\.(t|labels)\.(\w+)$/, (raw, _, key) => english[key] ?? raw);
+/** `this.empty` as the literal the class field holds. */
+const fieldValue = (arg, literals) => literals.get(arg.match(/^this\.(\w+)$/)?.[1]) ?? arg;
 const out = [];
 const groups = {};
 function recordGroup(node, t) {
@@ -86,8 +97,19 @@ function classMetadata(node, t, src) {
   return { kind, meta };
 }
 
-function classMembers(node, t) {
+function classMembers(node, t, src) {
   const members = [];
+  const defaultsFields = node.members
+    .filter(
+      (m) =>
+        ts.isPropertyDeclaration(m) &&
+        m.initializer &&
+        ts.isCallExpression(m.initializer) &&
+        t(m.initializer.expression) === 'injectRubyDefaults',
+    )
+    .map((m) => t(m.name));
+  const labelled = labelledInputs(node);
+  const literals = fieldLiterals(node);
   for (const m of node.members) {
     if (!ts.isPropertyDeclaration(m) || !m.initializer) {
       continue;
@@ -105,8 +127,11 @@ function classMembers(node, t) {
       continue;
     }
     const typeArgs = (init.typeArguments || []).map(t).join(', ');
-    const args = init.arguments.map(t).map(label);
-    members.push({
+    const args = init.arguments
+      .map((arg, i) => (i === 0 ? documentedDefault(init, src, defaultsFields) : t(arg)))
+      .map(label)
+      .map((arg, i) => (i === 0 ? fieldValue(arg, literals) : arg));
+    const member = {
       name: t(m.name),
       fn,
       type: typeArgs,
@@ -117,7 +142,8 @@ function classMembers(node, t) {
         .replace(/\/\*\*|\*\//g, '')
         .replace(/\s*\*\s*/g, ' ')
         .trim(),
-    });
+    };
+    members.push(withLiveLabel(member, english[labelled.get(member.name)]));
   }
   return members;
 }
@@ -142,7 +168,7 @@ for (const file of files.sort()) {
     }
     if (ts.isClassDeclaration(node) && node.name) {
       const { kind, meta } = classMetadata(node, t, src);
-      const members = classMembers(node, t);
+      const members = classMembers(node, t, src);
       // Injectable services: list public methods briefly
       if (kind || members.length) {
         out.push({
@@ -192,7 +218,13 @@ for (const cls of stepper.statements.filter(ts.isClassDeclaration)) {
         entry.type.members.find((m) => m.name.text === 'alias').type.literal.text;
       const field = cls.members.find((m) => m.name?.text === entry.name.text && m.type);
       const type = fn === 'output' ? field.type.typeArguments[0] : field.type;
-      record.members.push({ name, fn, type: type.getText(), args: [], doc: '' });
+      record.members.push({
+        name,
+        fn,
+        type: type.getText(),
+        args: [],
+        doc: '',
+      });
     }
   }
 }
@@ -205,7 +237,7 @@ let s = '';
 for (const c of out) {
   s += `\n## ${c.file} :: ${c.cls} ${c.kind || ''} ${c.meta.selector || c.meta.name || ''} ${c.meta.exportAs ? 'as ' + c.meta.exportAs : ''} ${c.ext}${c.meta.hostDirectives ? ' HD:' + c.meta.hostDirectives : ''}\n`;
   for (const m of c.members) {
-    s += `  ${m.fn} ${m.name}<${m.type}>(${m.args.join(', ')})${m.doc ? '  // ' + m.doc : ''}\n`;
+    s += `  ${m.fn} ${publicName(m)}<${m.type}>(${m.args.join(', ')})${m.doc ? '  // ' + m.doc : ''}\n`;
   }
 }
 fs.writeFileSync(require('path').join(__dirname, 'api.txt'), s);

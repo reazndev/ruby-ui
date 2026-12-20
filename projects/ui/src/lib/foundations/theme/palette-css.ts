@@ -148,15 +148,13 @@ function neutralTokens(ground: string, mode: RubyThemeMode): Array<[string, stri
     const [l, c] = toLch(hex);
     return c > NEUTRAL ? hex : toHex([layer ? Math.min(1, Math.max(0, l + shift)) : l, tint, gH]);
   };
-  return Object.entries(base)
-    .map(([name, value]): [string, string] => {
-      // Light shadows and hairlines are a warm ink; dark ones stay black.
-      if (name === '--ink') {
-        return [name, mode === 'light' ? toTriplet(lean(fromTriplet(value), false)) : value];
-      }
-      return [name, value.replace(HEX, (hex) => lean(hex, LAYER.test(name)))];
-    })
-    .filter(([name, value]) => value !== base[name]);
+  return Object.entries(base).map(([name, value]): [string, string] => {
+    // Light shadows and hairlines are a warm ink; dark ones stay black.
+    if (name === '--ink') {
+      return [name, mode === 'light' ? toTriplet(lean(fromTriplet(value), false)) : value];
+    }
+    return [name, value.replace(HEX, (hex) => lean(hex, LAYER.test(name)))];
+  });
 }
 
 /**
@@ -171,23 +169,12 @@ export function paletteCss({ accent, ground }: RubyPaletteConfig): string {
   if (brand === null && neutral === null) {
     return '';
   }
-  const changed = (mode: RubyThemeMode) =>
-    new Map([
+  // Both presets must receive the complete ramp, even where a color matches Ruby.
+  const block = (mode: RubyThemeMode) =>
+    [
       ...(neutral !== null ? neutralTokens(neutral, mode) : []),
       ...(brand !== null ? accentTokens(brand, mode) : []),
-    ]);
-  const modes = { light: changed('light'), dark: changed('dark') };
-  // Both blocks set the same names. `:root` matches the light block too, after the library's dark
-  // rule, so a name set only for light would leak into dark.
-  const names = [...new Set([...modes.light.keys(), ...modes.dark.keys()])];
-  // A color equal to the base changes no token: write no tag.
-  if (names.length === 0) {
-    return '';
-  }
-  const block = (mode: RubyThemeMode) =>
-    names
-      .map((name) => [name, modes[mode].get(name) ?? PALETTE_BASE[mode][name]] as const)
-      .filter(([, value]) => Boolean(value))
+    ]
       .map(([name, value]) => `  ${name}: ${value};`)
       .join('\n');
   const light = block('light');

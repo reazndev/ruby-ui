@@ -1,8 +1,8 @@
 ---
 name: Toast card
 group: Overlays
-classes: [RubyToastCard, RubyToast]
-selectors: [ruby-toast-card, ruby-toast]
+classes: [RubyToastCard, RubyToast, RubyToastContent]
+selectors: [ruby-toast-card, ruby-toast, ng-template[rubyToastContent]]
 showcase: /toast
 summary: A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
 layer: +1
@@ -62,6 +62,7 @@ save(): void {
 |---|---|
 | `ruby-toast-card` (RubyToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`description: string = –`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
 | `ruby-toast` (RubyToast) | – |
+| `ng-template[rubyToastContent]` (RubyToastContent) | – |
 <!-- api:end -->
 
 ## Options
@@ -74,9 +75,12 @@ save(): void {
 | `action` | `{ label, run }` | One action, such as Undo. Running it also dismisses the toast |
 | `placement` | `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end` (default) | Where the stack sits |
 | `duration` | ms, default 4000 | Time on screen. Loading toasts stay until updated, whatever the duration |
+| `id` | a stable string | One toast per id: showing the same id again replaces the open toast and returns its ref |
+| `content` | a `rubyToastContent` template | Your own text in the pill. The glyph, the one action and the dismiss button stay |
 
 The static `ruby-toast-card` has the same `status` and `heading`, plus `actionLabel`
-(outputs `action`), and `closable` (outputs `dismiss`).
+(outputs `action`), and `closable` (outputs `dismiss`). Content you project into it replaces the
+heading and description.
 
 ## Load the toaster on demand
 
@@ -123,6 +127,42 @@ const ref = this.toaster.show({ title: 'Deploying', status: 'loading' });
 ref.update({ title: 'Deployed', status: 'success' });
 ```
 
+### One toast per subject
+
+Give toasts about the same thing a stable `id`. While that toast is open, `show()` and
+`promise()` with the same id replace its content, restart its timer and return the same ref,
+so repeated saves or sync events never stack copies. Once it starts to close (timer, swipe, dismiss
+button or action), the id starts a new toast. An action runs after its toast starts to close, so a
+Retry that shows or `promise()`s the same id gets a toast of its own.
+When two tasks share one toast, only the latest one settles it; an older task that finishes later
+leaves it alone.
+
+```ts
+this.toaster.promise(this.save(), { loading: 'Saving', success: 'Saved', error: 'Could not save' }, { id: 'save' });
+```
+
+### Custom content
+
+Pass a `rubyToastContent` template as `content` for text you cannot express as a title and a
+description, such as a name in bold. The context has the toast's data and `dismiss()`. Keep
+`title`: an assertive `danger` announcement reads it. Keep the single `action` for the button.
+
+```ts
+import { viewChild } from '@angular/core';
+import { RubyToastContent, RubyToaster } from '@reazndev/ruby-ui/feedback';
+// imports: [RubyToastContent]
+
+private readonly shared = viewChild.required(RubyToastContent);
+
+share(name: string): void {
+  this.toaster.show({ title: `Shared with ${name}`, description: name, content: this.shared().template });
+}
+```
+
+```html
+<ng-template rubyToastContent let-toast>Shared with <b>{{ toast.description }}</b></ng-template>
+```
+
 ## Design advice
 
 - One short line in sentence case, no full stop ("Link copied"). There is no body: put a long
@@ -161,7 +201,8 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
 - A toast with an action lasts at least 10 seconds, but a `duration` you pass wins over that minimum.
 - `update()` restarts the timer, so an update late in a toast's life gives it a full duration again.
 - The glyph is decorative (`aria-hidden`), so the line has to say the outcome ("Can't save while
-  offline"). A `danger` toast is announced assertively.
+  offline"). A `danger` toast is announced assertively, again when the same id shows another one or
+  `update()` changes its title, but not for other updates.
 - `danger` uses an alert circle here, not the x the other feedback components use, so it never
   reads as a second dismiss button.
 

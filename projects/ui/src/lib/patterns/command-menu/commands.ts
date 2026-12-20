@@ -27,6 +27,8 @@ export interface RubyCommand {
   readonly actions?: readonly RubyCommand[];
   /** The primary action, run on Enter or click. */
   readonly run?: () => void;
+  /** Listed but dimmed: the highlight skips it, and Enter, a click or its shortcut does nothing. */
+  readonly disabled?: boolean;
 }
 
 /** A command as listed: with the pages it sits in when it was found by a search from further up. */
@@ -77,14 +79,16 @@ function sectionize(hits: ReadonlyArray<RubyCommandHit & { group: string }>): Ru
  * The sections to list for a page and a query. With no query, the page's commands in their order.
  * With one, every command below the page is ranked by cmdk's command-score, so a nested command
  * is found from the top; it keeps the group of the top-level page it lives under and shows that
- * page path. Sections follow their best hit.
+ * page path. Sections follow their best hit. With `filter` off the commands already are the
+ * results (a server search), so they keep their order and nothing is ranked or dropped.
  */
 export function rankCommands(
   commands: readonly RubyCommand[],
   query: string,
+  filter = true,
 ): RubyCommandSection[] {
   const q = query.trim();
-  if (q === '') {
+  if (q === '' || !filter) {
     return sectionize(
       commands.map((command) => ({
         key: command.id,

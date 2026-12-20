@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RubyConfig } from '@reazndev/ruby-ui';
 import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
-import { CONFIG, INSTALL, INSTALL_EXAMPLE, REQUIREMENTS, STYLES } from '@showcase/kit/doc-content';
+import { INSTALL, INSTALL_EXAMPLE, REQUIREMENTS, STYLES } from '@showcase/kit/doc-content';
 import { ScPage } from '@showcase/kit/kit';
 
 @Component({
@@ -63,13 +64,13 @@ import { ScPage } from '@showcase/kit/kit';
       <section>
         <h2>Configure the app</h2>
         <p
-          >Set app-wide defaults in one provideRuby() call in app.config.ts. Every option is
-          optional.</p
+          >Use provideRuby() in app.config.ts for Base. Set appearance to 'ruby' to keep the
+          original design.</p
         >
         <ruby-code-block
           lang="ts"
           [lineNumbers]="false"
-          [code]="config"
+          [code]="config()"
         />
       </section>
       <section>
@@ -120,7 +121,10 @@ import { ScPage } from '@showcase/kit/kit';
 export class InstallationPage {
   protected readonly install = INSTALL;
   protected readonly styles = STYLES;
-  protected readonly config = CONFIG;
+  private readonly appearance = inject(RubyConfig).appearance;
+  protected readonly config = computed(() =>
+    this.appearance() === 'ruby' ? "provideRuby({ appearance: 'ruby' })" : 'provideRuby()',
+  );
   protected readonly requirements = REQUIREMENTS;
   protected readonly example = INSTALL_EXAMPLE;
 }

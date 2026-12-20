@@ -59,6 +59,8 @@ The block strips common indentation and preserves tabs within the code. A negati
 | `lang` | `ts` (default), `html`, `scss`, `json`, `bash`, `text` | Pick the language that matches the code. `text` has no highlighting |
 | `[maxLines]` | Renders only the first lines; unset shows all. Copy still copies the whole source | Folded previews with a "Show more" button of your own |
 
+Set an app-wide default with `provideRuby({ defaults: { codeBlock: { lineNumbers: false } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```html

@@ -48,6 +48,19 @@
   }
 }
 
+// Disabled: the text and files dim; send and mic dim as disabled buttons. Tools are the app's to
+// disable.
+.ruby-composer[data-disabled] {
+  .ruby-composer-frame,
+  .ruby-composer-text {
+    cursor: not-allowed;
+  }
+  .ruby-composer-text,
+  .ruby-composer-files {
+    opacity: var(--disabled-opacity);
+  }
+}
+
 // The files row folds to nothing when empty (its height animates), so its spacing is padding.
 .ruby-composer-files {
   display: flex;

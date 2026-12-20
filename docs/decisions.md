@@ -1,5 +1,58 @@
 # Decisions
 
+## Made (2026-12-20, live localization and dismissal)
+
+Angular's `LOCALE_ID` supplies the initial formatting locale on the server and in the browser.
+An app can change both formatting and built-in labels while components stay mounted. This
+supersedes the static locale and label behavior in the central configuration decision. Keep
+translations scoped to the app injector. A subtree's label overrides and explicit component
+inputs still win. Other component defaults remain initial values.
+
+Dialogs and drawers consult the app's dismissal guard when the user presses Escape, clicks
+outside, swipes to dismiss or uses a close control. Keep the panel open while the app decides.
+A dragged drawer settles back into place. One attempt can be pending at a time. A rejected
+promise leaves the panel open. An explicit programmatic close, for example after saving,
+bypasses the user dismissal guard.
+
+## Made (2026-12-20, component API review)
+
+Each component guide should say which behavior the app can override, which content it can
+replace and which interactions Ruby handles. Check these boundaries before shipping a new
+component. Keep existing behavior when the app leaves new options unset.
+
+Ruby exposes state and events for search, pagination, editing and selection. The app owns
+requests, cancellation, caching, URL state, permission checks, validation rules and draft
+storage. The same division applies to file uploads. Ruby reports what the user chose and
+shows the progress or error the app supplies.
+
+## Made (2026-12-20, component behavior and content)
+
+Use `provideRuby({ defaults })` for behavior that an app repeats across instances of a
+component. Use `provideRubyDefaults` in a subtree to override individual settings. An explicit
+input wins, followed by the nearest provider that sets that property, the app setting and the
+built-in value. An override of `false` or `0` counts. Components read these defaults at creation.
+
+Keep each setting in one place. Existing date, overlay, transition and label settings keep
+their keys. Data, selection, loading state and callbacks belong to the component instance.
+Keep the config types in foundations so an app can configure a component without importing it.
+The [configuration guide](configuration.md) lists the supported settings.
+
+For components that render data, let callers replace content with a named `ng-template`.
+Use the same directive when components share a part and its template context. Keep existing
+markup as the fallback. Ruby owns the interactive element, focus, accessible name and keyboard
+handling. Keep buttons and links out of templates inside interactive elements. Use the data
+label for typeahead and keep loading samples out of consumer templates.
+
+Use existing content projection when callers already own the markup. Add a second way to
+assemble a component only when a concrete use case requires control of its structure.
+
+## Made (2026-12-20, appearance)
+
+Base is the default for the library. Ruby preserves the original warm palette, pill controls
+and Figtree Round. Both share the shape engine, surface layers, motion and component APIs.
+The showcase starts in Ruby and remembers its own selection. Apps choose their preset in
+`provideRuby` and can switch through `RubyConfig`. App overrides take precedence over presets.
+
 ## Made (2026-11-19)
 
 | Decision | Choice |
@@ -7,7 +60,7 @@
 | Name, package, prefix | `ruby-ui`, `@reazndev/ruby-ui`, `ruby-` |
 | Stack | Angular 22, standalone, signals, SCSS; ng-primitives 0.132 + Angular CDK 22 for behavior |
 | Workspace | Angular CLI: library `projects/ui` + app `projects/showcase` (no Nx, no Storybook yet) |
-| Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |
+| Style | Superseded by the appearance decision on 2026-12-20. Ruby keeps pill controls, 20px cards, Linear colors, ruby primary |
 | Corners | SVG with G2 smoothing 0.6 for custom outlines, cards and joins. Simple controls use CSS `border-radius`. No CSS `corner-shape` or CornerKit. |
 | Inverted corners | Core shape, drawn by the engine |
 | Depth | Lowkey 3D on every component. Superseded on 2026-12-11: lowered first, four layers −2, −1, 0, +1. −1 is the default surface, −2 is automatic for a well inside a −1, and +1 is only for floats, knobs and primary buttons (float and raised merged) |

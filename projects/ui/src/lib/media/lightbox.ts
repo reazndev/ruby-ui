@@ -1,17 +1,23 @@
 import { ScrollStrategyOptions } from '@angular/cdk/overlay';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   contentChildren,
   DestroyRef,
   Directive,
+  effect,
   ElementRef,
   inject,
   Injector,
   input,
+  model,
   signal,
+  TemplateRef,
+  untracked,
   viewChild,
   ViewContainerRef,
   ViewEncapsulation,
@@ -25,6 +31,7 @@ import {
 } from 'ng-primitives/dialog';
 
 import { roundedClip } from './kinds';
+import { RubyVideo } from './video';
 import { RubyIconButton } from '../actions/button';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RUBY_EASE } from '../foundations/motion/easing';
@@ -50,6 +57,38 @@ interface Box {
 interface LightboxData {
   readonly items: readonly RubyLightbox[];
   readonly index: WritableSignal<number>;
+  readonly group: RubyLightboxGroup | null;
+}
+
+/** What a lightbox item opens: its photo, or the video its `rubyLightbox` value points to. */
+export type RubyLightboxKind = 'image' | 'video';
+
+/** What a `rubyLightboxActions` template gets for the item the viewer shows. */
+export interface RubyLightboxActionsContext {
+  /** The full-size source of the photo or video on screen. */
+  readonly $implicit: string;
+  /** Its position in the group. */
+  readonly index: number;
+  /** Closes the viewer, morphing back into the thumbnail. */
+  readonly close: () => void;
+}
+
+/** Room kept under a video in a group, so its controls clear the pager. */
+const PAGER_ROOM = 72;
+
+/** Elements inside the stage that are not the photo's drag or close area. */
+const CONTROLS = 'button, .ruby-lightbox-pager, .ruby-lightbox-actions, .ruby-video-pill';
+
+/** The natural size of the photo or video in the media box, once it is known. */
+function sizeOf(box: HTMLElement): [number, number] | null {
+  const video = box.querySelector('video');
+  if (video) {
+    return isNonZero(video.videoWidth) ? [video.videoWidth, video.videoHeight] : null;
+  }
+  const img = box.querySelector('img');
+  return img?.complete === true && isNonZero(img.naturalWidth)
+    ? [img.naturalWidth, img.naturalHeight]
+    : null;
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -59,9 +98,11 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  * its corners easing from the card radius to square, and morphs back into the thumbnail it belongs
  * to on close. Escape, a click beside the photo, the close button or a vertical swipe close it;
  * focus returns to the thumbnail. Inside `rubyLightboxGroup` the viewer pages through the group with
- * arrow keys, buttons or a sideways swipe.
+ * arrow keys, buttons or a sideways swipe. With `rubyLightboxKind="video"` the value is a video,
+ * played in the viewer with the video player's controls and the thumbnail as its poster.
  *
  *   <button rubyLightbox="full.jpg" aria-label="Open dunes"><ruby-image src="thumb.jpg" alt="Dunes" /></button>
+ *   <button rubyLightbox="tour.mp4" rubyLightboxKind="video" aria-label="Play tour"><img src="tour.jpg" alt="Product tour" /></button>
  */
 @Directive({
   selector: '[rubyLightbox]',
@@ -74,11 +115,16 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 })
 export class RubyLightbox {
   /** The full-size source; empty uses the thumbnail's. */
-  readonly referrerPolicy = input<ReferrerPolicy>('', { alias: 'rubyLightboxReferrerPolicy' });
+  readonly referrerPolicy = input<ReferrerPolicy>('', {
+    alias: 'rubyLightboxReferrerPolicy',
+  });
   readonly crossOrigin = input<'anonymous' | 'use-credentials' | undefined>(undefined, {
     alias: 'rubyLightboxCrossOrigin',
   });
   readonly src = input<string>('', { alias: 'rubyLightbox' });
+  readonly kind = input<RubyLightboxKind>('image', {
+    alias: 'rubyLightboxKind',
+  });
 
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly open = signal(false);
@@ -97,7 +143,11 @@ export class RubyLightbox {
     );
   }
 
+  /** The source the viewer shows. A video item has no fallback: the thumbnail is only its poster. */
   fullSrc(): string {
+    if (this.kind() === 'video') {
+      return this.src();
+    }
     return (
       nonEmpty(this.src()) ??
       nonEmpty(this.image()?.currentSrc) ??
@@ -111,7 +161,11 @@ export class RubyLightbox {
       return;
     }
     const items = this.group?.items() ?? [this];
-    const data: LightboxData = { items, index: signal(Math.max(0, items.indexOf(this))) };
+    const data: LightboxData = {
+      items,
+      index: signal(Math.max(0, items.indexOf(this))),
+      group: this.group,
+    };
     const ref = this.manager.open(RubyLightboxView, {
       data,
       viewContainerRef: this.vcr,
@@ -120,6 +174,7 @@ export class RubyLightbox {
       closeOnOutsideClick: false,
     });
     this.open.set(true);
+    this.group?.index.set(data.index());
     ref.afterClosed.subscribe(() => {
       this.open.set(false);
       // After paging, focus goes to the thumbnail the viewer closed on.
@@ -131,16 +186,66 @@ export class RubyLightbox {
   }
 }
 
-/** Groups `rubyLightbox` thumbnails so the viewer pages between them. */
+/**
+ * Buttons the viewer shows beside its close button, such as download or share. Put it inside
+ * `rubyLightboxGroup`; a single photo can sit in a group of one.
+ */
+@Directive({ selector: 'ng-template[rubyLightboxActions]' })
+export class RubyLightboxActions {
+  static ngTemplateContextGuard(
+    _dir: RubyLightboxActions,
+    _context: unknown,
+  ): _context is RubyLightboxActionsContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyLightboxActionsContext>>(TemplateRef);
+}
+
+/**
+ * Groups `rubyLightbox` thumbnails so the viewer pages between them. Bind
+ * `[(rubyLightboxGroupIndex)]` to open, page and close the viewer from code: a number opens or
+ * pages to that item, `null` closes it.
+ */
 @Directive({ selector: '[rubyLightboxGroup]' })
 export class RubyLightboxGroup {
   readonly items = contentChildren(RubyLightbox, { descendants: true });
+  /** The position of the item the viewer shows; `null` while it is closed. */
+  readonly index = model<number | null>(null, {
+    alias: 'rubyLightboxGroupIndex',
+  });
+  readonly actions = contentChild(RubyLightboxActions, { descendants: true });
+  /** The open viewer. The viewer sets it; not for app code. */
+  viewer: RubyLightboxView | null = null;
+
+  constructor() {
+    effect(() => {
+      const i = this.index();
+      const items = this.items();
+      untracked(() => {
+        if (i === null) {
+          this.viewer?.close();
+        } else if (this.viewer) {
+          this.viewer.goTo(i);
+        } else if (Number.isInteger(i) && i >= 0) {
+          items[i]?.show();
+        }
+      });
+    });
+  }
 }
 
 /** The full-screen viewer. Opened by `rubyLightbox`; not used directly. */
 @Component({
   selector: 'ruby-lightbox-view',
-  imports: [NgpDialog, RubyIconButton, RubySlidingNumber, RubyShape, RubyLayer],
+  imports: [
+    NgpDialog,
+    NgTemplateOutlet,
+    RubyIconButton,
+    RubySlidingNumber,
+    RubyShape,
+    RubyLayer,
+    RubyVideo,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
@@ -154,31 +259,58 @@ export class RubyLightboxGroup {
     <div
       class="ruby-lightbox-stage"
       ngpDialog
-      [attr.aria-label]="alt() || labels.image"
+      [attr.aria-label]="name()"
       (pointerdown)="onPointerDown($event)"
       (click)="onStageClick($event)"
       (keydown)="onKey($event)"
     >
-      <img
-        #img
-        class="ruby-lightbox-img"
-        [attr.referrerpolicy]="
-          current().referrerPolicy() || current().image()?.referrerPolicy || null
-        "
-        [attr.crossorigin]="current().crossOrigin() ?? current().image()?.crossOrigin ?? null"
-        [src]="current().fullSrc()"
-        [alt]="alt()"
-        draggable="false"
-      />
-      <button
-        rubyIconButton
-        round
-        variant="float"
-        class="ruby-lightbox-close"
-        [icon]="closeIcon"
-        [aria-label]="labels.close"
-        (click)="close()"
-      ></button>
+      <div
+        #media
+        class="ruby-lightbox-media"
+      >
+        @if (current().kind() === 'video') {
+          <!-- One player per item, so paging never carries playback over to the next video. -->
+          @for (item of [current()]; track item) {
+            <ruby-video
+              class="ruby-lightbox-video"
+              [referrerPolicy]="item.referrerPolicy() || undefined"
+              [crossOrigin]="item.crossOrigin()"
+              [src]="item.fullSrc()"
+              [poster]="item.image()?.currentSrc || item.image()?.src || ''"
+              [label]="name()"
+              [loop]="false"
+            />
+          }
+        } @else {
+          <img
+            class="ruby-lightbox-img"
+            [attr.referrerpolicy]="
+              current().referrerPolicy() || current().image()?.referrerPolicy || null
+            "
+            [attr.crossorigin]="current().crossOrigin() ?? current().image()?.crossOrigin ?? null"
+            [src]="current().fullSrc()"
+            [alt]="alt()"
+            draggable="false"
+          />
+        }
+      </div>
+      <div class="ruby-lightbox-actions">
+        @if (data.group?.actions(); as actions) {
+          <ng-container
+            [ngTemplateOutlet]="actions.template"
+            [ngTemplateOutletContext]="actionsContext()"
+          />
+        }
+        <button
+          rubyIconButton
+          round
+          variant="float"
+          class="ruby-lightbox-close"
+          [icon]="closeIcon"
+          [aria-label]="labels.close"
+          (click)="close()"
+        ></button>
+      </div>
       @if (data.items.length > 1) {
         <div
           class="ruby-lightbox-pager"
@@ -218,12 +350,25 @@ export class RubyLightboxView {
   protected readonly data = this.ref.config.data!;
   protected readonly current = computed(() => this.data.items[this.data.index()]);
   protected readonly alt = computed(() => this.current().image()?.alt ?? '');
+  /** The item's accessible name: its thumbnail's alt text, else what kind of item it is. */
+  protected readonly name = computed(() => {
+    if (this.alt() !== '') {
+      return this.alt();
+    }
+    return this.current().kind() === 'video' ? this.labels.video : this.labels.image;
+  });
+  protected readonly actionsContext = computed<RubyLightboxActionsContext>(() => ({
+    $implicit: this.current().fullSrc(),
+    index: this.data.index(),
+    close: () => this.close(),
+  }));
   protected readonly closeIcon = rubyX;
   protected readonly prevIcon = rubyChevronLeft;
   protected readonly nextIcon = rubyChevronRight;
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly img = viewChild.required<ElementRef<HTMLImageElement>>('img');
+  /** The box that morphs and slides: it holds the photo or the video player. */
+  private readonly media = viewChild.required<ElementRef<HTMLElement>>('media');
   private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
   private readonly motion = inject(RubyMotion);
   private smooth = 0.6;
@@ -243,8 +388,21 @@ export class RubyLightboxView {
       );
       this.hideThumb(this.current(), true);
       this.morph(this.thumbBox(this.current()), this.fitBox(this.current()), [0, 1]);
+      // A video's shape is known only from its metadata; the poster may be cropped differently.
+      if (this.current().kind() === 'video') {
+        this.fitWhenSized();
+      }
     });
-    this.ref.closed.subscribe(() => this.morphBack());
+    if (this.data.group) {
+      this.data.group.viewer = this;
+    }
+    this.ref.closed.subscribe(() => {
+      if (this.data.group?.viewer === this) {
+        this.data.group.viewer = null;
+        this.data.group.index.set(null);
+      }
+      this.morphBack();
+    });
     const onResize = () => this.place(this.fitBox(this.current()), 1);
     window.addEventListener('resize', onResize);
     inject(DestroyRef).onDestroy(() => {
@@ -263,23 +421,40 @@ export class RubyLightboxView {
   /** Shows the next (`1`) or previous (`-1`) photo; the old one leaves the other way. */
   page(dir: 1 | -1, fromOffset = 0): void {
     const n = this.data.items.length;
-    if (n < 2) {
+    this.slide((this.data.index() + dir + n) % n, dir, fromOffset);
+  }
+
+  /** Shows item `index` of the group, sliding in the direction of travel. */
+  goTo(index: number): void {
+    const now = this.data.index();
+    if (Number.isInteger(index) && index >= 0 && index < this.data.items.length && index !== now) {
+      this.slide(index, index > now ? 1 : -1);
+    }
+  }
+
+  private slide(to: number, dir: 1 | -1, fromOffset = 0): void {
+    if (this.data.items.length < 2 || to === this.data.index()) {
       return;
     }
     const old = this.current();
-    const el = this.img().nativeElement;
+    const el = this.media().nativeElement;
     const duration = this.motion.ms(RUBY_DURATION.morph);
     if (isNonZero(duration)) {
-      const ghost = requireElement(el.cloneNode(), HTMLImageElement);
-      ghost.removeAttribute('alt');
+      const ghost = requireElement(el.cloneNode(true), HTMLElement);
+      ghost.inert = true;
       ghost.setAttribute('aria-hidden', 'true');
+      // A cloned video would load its file again; without a source it shows its poster.
+      ghost.querySelectorAll('video').forEach((v) => v.removeAttribute('src'));
       el.after(ghost);
       const shift = window.innerWidth * 0.35;
       ghost
         .animate(
           [
             { transform: `translateX(${fromOffset}px)`, opacity: 1 },
-            { transform: `translateX(${-dir * shift + fromOffset}px)`, opacity: 0 },
+            {
+              transform: `translateX(${-dir * shift + fromOffset}px)`,
+              opacity: 0,
+            },
           ],
           { duration: duration * 0.8, easing: RUBY_EASE.io, fill: 'forwards' },
         )
@@ -299,42 +474,59 @@ export class RubyLightboxView {
       motionBlur(el, duration * 0.6, 1.8, 'x');
     }
     this.hideThumb(old, false);
-    this.data.index.set((this.data.index() + dir + n) % n);
+    this.data.index.set(to);
+    this.data.group?.index.set(to);
     this.hideThumb(this.current(), true);
     el.style.transform = '';
-    // The new photo may have another aspect; once its size is known, the frame eases to it with
-    // the slide instead of snapping.
+    this.fitWhenSized();
+  }
+
+  /**
+   * The new photo or video may have another aspect; once its size is known, the frame eases to it
+   * instead of snapping.
+   */
+  private fitWhenSized(): void {
     this.cancelFit?.();
+    const el = this.media().nativeElement;
     const fit = () => {
-      this.cancelFit = null;
+      cancel();
+      const backdrop = parseFloat(nonEmpty(this.backdrop().nativeElement.style.opacity) ?? '1');
       const [from, to] = [this.placedBox(), this.fitBox(this.current())];
       if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) {
         this.place(to, 1);
       } else {
-        this.morph(from, to, [1, 1]);
+        this.morph(from, to, [backdrop, 1]);
       }
     };
-    // Checked after render: until then the img still holds the previous, already loaded photo.
+    // Checked after render: until then the box still holds the previous, already loaded media.
+    // Load events do not bubble, so the box listens in the capture phase.
     let raf = 0;
     const rendered = afterNextRender(
       () => {
-        if (el.complete) {
+        if (sizeOf(el)) {
           raf = requestAnimationFrame(fit);
         } else {
-          el.addEventListener('load', fit, { once: true });
+          el.addEventListener('load', fit, { capture: true });
+          el.addEventListener('loadedmetadata', fit, { capture: true });
         }
       },
       { injector: this.injector },
     );
-    this.cancelFit = () => {
+    const cancel = () => {
       rendered.destroy();
       cancelAnimationFrame(raf);
-      el.removeEventListener('load', fit);
+      el.removeEventListener('load', fit, { capture: true });
+      el.removeEventListener('loadedmetadata', fit, { capture: true });
       this.cancelFit = null;
     };
+    this.cancelFit = cancel;
   }
 
   protected onKey(event: KeyboardEvent): void {
+    // The video's scrubber seeks with the same keys.
+    if (event.defaultPrevented) {
+      return;
+    }
     const dir = new Map<string, 1 | -1>([
       ['ArrowRight', 1],
       ['ArrowLeft', -1],
@@ -351,7 +543,7 @@ export class RubyLightboxView {
       return;
     }
     const target = requireElement(event.target, HTMLElement);
-    if (target.closest('button, .ruby-lightbox-pager') || target === this.img().nativeElement) {
+    if (target.closest(CONTROLS) || this.media().nativeElement.contains(target)) {
       return;
     }
     this.close();
@@ -362,13 +554,13 @@ export class RubyLightboxView {
     if (
       event.button !== 0 ||
       this.pointer !== null ||
-      requireElement(event.target, Element).closest('button, .ruby-lightbox-pager')
+      requireElement(event.target, Element).closest(CONTROLS)
     ) {
       return;
     }
     const id = (this.pointer = event.pointerId);
     const stage = requireElement(event.currentTarget, HTMLElement);
-    const el = this.img().nativeElement;
+    const el = this.media().nativeElement;
     const backdrop = this.backdrop().nativeElement;
     const [x0, y0] = [event.clientX, event.clientY];
     let samples: Array<[number, number, number]> = [[event.timeStamp, x0, y0]];
@@ -451,7 +643,7 @@ export class RubyLightboxView {
   /** Back into the thumbnail the viewer shows now. Holds the dialog open until it lands. */
   private morphBack(): void {
     this.cancelFit?.();
-    const el = this.img().nativeElement;
+    const el = this.media().nativeElement;
     const r = el.getBoundingClientRect();
     el.style.transform = '';
     const from: Box = { x: r.left, y: r.top, w: r.width, h: r.height, r: 0 };
@@ -512,7 +704,7 @@ export class RubyLightboxView {
     // Fast travel: blur along the longer axis of the move.
     const [mx, my] = [Math.abs(to.x - from.x), Math.abs(to.y - from.y)];
     motionBlur(
-      this.img().nativeElement,
+      this.media().nativeElement,
       duration * 0.5,
       Math.min(1.8, Math.hypot(mx, my) / 160),
       mx >= my ? 'x' : 'y',
@@ -521,7 +713,7 @@ export class RubyLightboxView {
   }
 
   private place(box: Box, fade: number): void {
-    const el = this.img().nativeElement;
+    const el = this.media().nativeElement;
     Object.assign(el.style, {
       left: `${box.x}px`,
       top: `${box.y}px`,
@@ -534,8 +726,14 @@ export class RubyLightboxView {
 
   /** Where the photo is placed now, before any drag or slide transform. */
   private placedBox(): Box {
-    const el = this.img().nativeElement;
-    return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, r: 0 };
+    const el = this.media().nativeElement;
+    return {
+      x: el.offsetLeft,
+      y: el.offsetTop,
+      w: el.offsetWidth,
+      h: el.offsetHeight,
+      r: 0,
+    };
   }
 
   private thumbBox(item: RubyLightbox): Box {
@@ -552,16 +750,23 @@ export class RubyLightboxView {
     };
   }
 
-  /** The photo fitted into the screen, edge to edge. */
+  /** The photo fitted into the screen, edge to edge; a paged video keeps clear of the pager. */
   private fitBox(item: RubyLightbox): Box {
     const thumb = item.image();
-    const full = this.img().nativeElement;
-    const [nw, nh] = isNonZero(full.naturalWidth)
-      ? [full.naturalWidth, full.naturalHeight]
-      : [nonZeroOr(thumb?.naturalWidth, 4), nonZeroOr(thumb?.naturalHeight, 3)];
-    const [vw, vh] = [window.innerWidth, window.innerHeight];
+    const [nw, nh] = sizeOf(this.media().nativeElement) ?? [
+      nonZeroOr(thumb?.naturalWidth, 4),
+      nonZeroOr(thumb?.naturalHeight, 3),
+    ];
+    const room = item.kind() === 'video' && this.data.items.length > 1 ? PAGER_ROOM : 0;
+    const [vw, vh] = [window.innerWidth, window.innerHeight - room];
     const s = Math.min(vw / nw, vh / nh);
-    return { x: (vw - nw * s) / 2, y: (vh - nh * s) / 2, w: nw * s, h: nh * s, r: 0 };
+    return {
+      x: (vw - nw * s) / 2,
+      y: (vh - nh * s) / 2,
+      w: nw * s,
+      h: nh * s,
+      r: 0,
+    };
   }
 
   private hideThumb(item: RubyLightbox, hidden: boolean): void {
@@ -572,4 +777,4 @@ export class RubyLightboxView {
   }
 }
 
-export const RubyLightboxImports = [RubyLightbox, RubyLightboxGroup] as const;
+export const RubyLightboxImports = [RubyLightbox, RubyLightboxGroup, RubyLightboxActions] as const;

@@ -1,8 +1,8 @@
 ---
 name: Table of contents
 group: Navigation
-classes: [RubyToc]
-selectors: [ruby-toc]
+classes: [RubyToc, RubyTocLinkTemplate]
+selectors: [ruby-toc, ng-template[rubyTocLink]]
 showcase: /table-of-contents
 summary: In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages
 layer: "−1 (rail), ruby thumb or ruby fill on the rail"
@@ -52,7 +52,8 @@ readonly sections: RubyTocItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toc` | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'`<br>`look: 'thumb' \| 'progress' = 'thumb'` |
+| `ruby-toc` (RubyToc) | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'`<br>`look: 'thumb' \| 'progress' = 'thumb'` |
+| `ng-template[rubyTocLink]` (RubyTocLinkTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -66,6 +67,10 @@ readonly sections: RubyTocItem[] = [
   in ruby from the top to the end of the current link, with a dot at the end of the fill. The rail
   bends in around subsections and the fill follows the bend. Links already read and the current one
   turn `--fg`; links below stay muted.
+- `ng-template rubyTocLink` (`RubyTocLinkTemplate`): your own content inside each link, in place of
+  the label. The context is the item and `current`, true for the section being read. The link,
+  its `href`, the click and `aria-current` stay the same, and the item's `label` becomes the
+  link's accessible name, so an icon-only template still reads out.
 
 ## Patterns
 
@@ -83,6 +88,11 @@ readonly sections: RubyTocItem[] = [
 <ruby-toc [items]="shown()" [scrollRoot]="article" />
 
 // shown = computed(() => (this.nested() ? this.sections : this.sections.filter((s) => s.level !== 2)))
+
+<!-- A section number before each label; import RubyTocLinkTemplate too -->
+<ruby-toc [items]="sections">
+  <ng-template rubyTocLink let-item>{{ numbers[item.id] }} {{ item.label }}</ng-template>
+</ruby-toc>
 ```
 
 ## Design advice
@@ -127,3 +137,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   Otherwise the TOC listens to the window and never updates.
 - `items` is read as a whole. Pass a new array when the headings change; mutating one in place does not
   update the list.
+- A `rubyTocLink` template sits inside the link, which fades long text at its edge. Keep it to one
+  line of inline content, and leave out buttons and links.

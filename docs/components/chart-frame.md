@@ -1,8 +1,8 @@
 ---
 name: Chart frame
 group: Charts
-classes: [RubyChartFrame, RubyChartTip, RubyChartLegend]
-selectors: [ruby-chart-frame, ng-template[rubyChartTip], ng-template[rubyChartLegend]]
+classes: [RubyChartFrame, RubyChartTip, RubyChartLegend, RubyChartPoint]
+selectors: [ruby-chart-frame, ng-template[rubyChartTip], ng-template[rubyChartLegend], ng-template[rubyChartPoint]]
 showcase: /chart-states
 summary: The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
 layer: none
@@ -49,6 +49,7 @@ readonly rubyRefreshCw = rubyRefreshCw;
 | `ruby-chart-frame` (RubyChartFrame) | – |
 | `ng-template[rubyChartTip]` (RubyChartTip) | – |
 | `ng-template[rubyChartLegend]` (RubyChartLegend) | – |
+| `ng-template[rubyChartPoint]` (RubyChartPoint) | – |
 <!-- api:end -->
 
 ## Options
@@ -90,6 +91,63 @@ import { RubyChartLegend, RubyChartTip, RubyLineChart } from '@reazndev/ruby-ui/
 </ruby-line-chart>
 ```
 
+### Select a point and react to clicks
+
+Every chart emits `pointActivate` with `{ index, title, source }` when someone clicks or taps a
+point, or presses Enter or Space on the active one. Add `selectable` to let the same gesture
+toggle `[(selected)]`. Binding `selected` without `selectable` selects from outside only. The
+selected point keeps the hover look while nothing is hovered: the dots on a line or area chart,
+the colored bar (it wins over `focus`), or the slice in the donut's centre. Screen readers hear
+"selected" after the point's values when focus lands on it or it becomes selected (the
+`chartSelected` label).
+
+```ts
+import { RubyBarChart } from '@reazndev/ruby-ui/charts';
+import type { RubyChartPointEvent } from '@reazndev/ruby-ui/charts';
+// imports: [RubyBarChart]
+
+readonly day = signal<number | null>(null);
+open(event: RubyChartPointEvent): void {
+  // event.index is the position in labels
+}
+```
+
+```html
+<ruby-bar-chart selectable [(selected)]="day" (pointActivate)="open($event)" [labels]="days" [series]="sessions" aria-label="Sessions per day" />
+```
+
+### Draw content at each point
+
+A `rubyChartPoint` template renders once per point, centred on the tooltip anchor (the top of
+the highest mark). The context has `index`, `title`, `x`, `y`, `active` and `selected`. The
+content is decorative and takes no pointer events, so hover and keyboard focus keep working.
+Use it for annotations or markers, and leave values to the tooltip and the data table.
+
+```ts
+import { RubyChartPoint, RubyLineChart } from '@reazndev/ruby-ui/charts';
+// imports: [RubyLineChart, RubyChartPoint]
+```
+
+```html
+<ruby-line-chart [labels]="days" [series]="series()" aria-label="Deploys per day">
+  <ng-template rubyChartPoint let-point>
+    @if (releases.has(point.index)) {
+      <span class="release-pin"></span>
+    }
+  </ng-template>
+</ruby-line-chart>
+```
+
+### Set the value range and category labels
+
+On line, area and bar charts, `valueAxis` sets where the value axis must reach, such as
+`{ max: 100 }` for a percentage. The axis still rounds out to nice ticks and keeps zero.
+`categoryFormat` replaces the category axis text. On a time axis it receives each tick's Date.
+
+```html
+<ruby-line-chart [valueAxis]="{ max: 100 }" [categoryFormat]="quarter" [labels]="months" [series]="uptime" aria-label="Uptime" />
+```
+
 ### Chart states
 
 Additional imports for these examples
@@ -119,7 +177,10 @@ import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
 
 - The plot is `role="img"`, named by the chart's `aria-label`. A hidden summary and data table follow it.
 - While interactive, the plot is focusable. Arrow keys move the active point, Home and End jump to the
-  first and last, and Escape clears it. The active point is announced.
+  first and last, and Escape clears it. The active point is announced. Enter and Space activate it,
+  which emits `pointActivate` and toggles the selection on a `selectable` chart.
+- Numbers, dates and built-in labels follow the app's locale and labels, also when the app changes
+  them while the chart is on screen.
 - Pointer movement snaps to the nearest point. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
 - While `state` is `busy`, the marks dim, and they brighten again when the data lands.
 - Charts draw in when they scroll into view. Data changes morph with ease-out. At Instant nothing

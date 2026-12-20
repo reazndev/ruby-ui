@@ -79,6 +79,11 @@ const light = {
   '--shape-filter': `drop-shadow(0 0 .5px ${ink(0.32, 'ring')}) drop-shadow(0 1px 1px ${ink(0.05)}) drop-shadow(0 5px 8px ${ink(0.06)})`,
 };
 
+const darkFloatBottom = '#1e1c19';
+const darkFloatTop = `color-mix(in srgb, #23211e 30%, ${darkFloatBottom})`;
+// At the default highlight and ring settings, the edges are 3.5% and 1.5% white.
+const darkFloatHighlight = white(0.0583);
+const darkFloatRing = white(0.013, 'ring');
 const dark = {
   '--ink': '0 0 0',
   '--n1-ring': `${black(0.2, 'ring')}`,
@@ -104,10 +109,10 @@ const dark = {
   '--p1-hover-ring': 'rgb(255 255 255 / calc(.1 * var(--ring)))',
   '--p1-hover-hl': `${white(0.2)}`,
   '--p1-hover-shade': `${black(0.4)}`,
-  '--f1-top': '#292723',
-  '--f1-bot': '#211f1c',
-  '--f1-ring': 'rgb(255 255 255 / calc(.035 * var(--ring)))',
-  '--f1-hl': `${white(0.11)}`,
+  '--f1-top': darkFloatTop,
+  '--f1-bot': darkFloatBottom,
+  '--f1-ring': darkFloatRing,
+  '--f1-hl': darkFloatHighlight,
   '--f1-shade': 'transparent',
   '--f1-inset': 'transparent',
   '--f1-drop': `drop-shadow(0 0 .5px ${black(0.9, 'ring')}) drop-shadow(0 1px 3px ${black(0.35)}) drop-shadow(0 3px 8px ${black(0.25)})`,
@@ -132,11 +137,11 @@ const dark = {
     `0 1px 2px 0 ${black(0.45)}`,
     `0 6px 12px -4px ${black(0.5)}`,
   ],
-  '--l-f1-bg': 'linear-gradient(#292723, #211f1c)',
+  '--l-f1-bg': `linear-gradient(${darkFloatTop}, ${darkFloatBottom})`,
   '--l-f1': [
-    `inset 0 1px 0 0 ${white(0.11)}`,
+    `inset 0 1px 0 0 ${darkFloatHighlight}`,
     off,
-    `inset 0 0 0 1px rgb(255 255 255 / calc(.035 * var(--ring)))`,
+    `inset 0 0 0 1px ${darkFloatRing}`,
     `0 0 0 1px ${black(0.6, 'ring')}`,
     `0 1px 3px 0 ${black(0.35)}`,
     `0 3px 8px -2px ${black(0.25)}`,

@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyPagination } from '@reazndev/ruby-ui/navigation';
-import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
+
+/** The page count a cursor demo falls back to, so the code leaves it out. */
+const PAGES = 12;
 
 const options = (values: number[]) => values.map((value) => ({ value, label: String(value) }));
 
@@ -71,20 +74,40 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
 
       <sc-section
         title="Playground"
-        [values]="{ pageCount: pageCount(), size: size(), edges: edges(), disabled: disabled() }"
+        [values]="{
+          pageCount: pageCount(),
+          size: size(),
+          edges: edges(),
+          disabled: disabled(),
+          hasPrevious: hasPrevious(),
+          hasNext: hasNext(),
+        }"
       >
         <div
           *rubyLazy
           class="controls"
         >
           <label class="ctrl"
-            >Pages
+            >Mode
             <ruby-select
-              [options]="countOptions"
-              [value]="pageCount()"
-              (valueChange)="pageCount.set($event ?? 12)"
-              aria-label="Pages"
+              [options]="modeOptions"
+              [value]="mode()"
+              (valueChange)="mode.set($event ?? 'total')"
+              aria-label="Mode"
           /></label>
+          @if (mode() === 'total') {
+            <label class="ctrl"
+              >Pages
+              <ruby-select
+                [options]="countOptions"
+                [value]="pagesPick()"
+                (valueChange)="pagesPick.set($event ?? 12)"
+                aria-label="Pages"
+            /></label>
+          } @else {
+            <ruby-switch [(checked)]="previousPick">Has previous</ruby-switch>
+            <ruby-switch [(checked)]="nextPick">Has next</ruby-switch>
+          }
           <label class="ctrl"
             >Slots
             <ruby-select
@@ -102,6 +125,8 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
             [size]="size()"
             [edges]="edges()"
             [disabled]="disabled()"
+            [hasPrevious]="hasPrevious()"
+            [hasNext]="hasNext()"
             [(page)]="page"
           />
         </ng-container>
@@ -119,7 +144,24 @@ const options = (values: number[]) => values.map((value) => ({ value, label: Str
   `,
 })
 export class NavPaginationPage {
-  protected readonly pageCount = signal(12);
+  protected readonly mode = signal<'total' | 'cursor'>('total');
+  protected readonly pagesPick = signal(PAGES);
+  protected readonly previousPick = signal(true);
+  protected readonly nextPick = signal(true);
+  // A cursor API knows only its neighbours, so the count stays at its default and drops from the code.
+  protected readonly pageCount = computed(() =>
+    this.mode() === 'total' ? this.pagesPick() : PAGES,
+  );
+  protected readonly hasPrevious = computed(() =>
+    this.mode() === 'cursor' ? this.previousPick() : undefined,
+  );
+  protected readonly hasNext = computed(() =>
+    this.mode() === 'cursor' ? this.nextPick() : undefined,
+  );
+  protected readonly modeOptions: Array<RubyPickOption<'total' | 'cursor'>> = [
+    { value: 'total', label: 'Known total' },
+    { value: 'cursor', label: 'Cursor' },
+  ];
   protected readonly size = signal(7);
   protected readonly edges = signal(false);
   protected readonly disabled = signal(false);

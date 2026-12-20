@@ -32,6 +32,13 @@ const SCREEN_STYLES = `
   p { margin: 0; color: var(--fg-2); font-size: 14px; }
   small { color: var(--fg-3); font-size: 13px; }
   .swatch { flex: none; width: 28px; height: 28px; border-radius: var(--r); }
+  .cols, .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @container (min-width: 481px) {
+    .cols, .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .section { display: flex; flex-direction: column; gap: 12px; }
   .card { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--r-card); }
 `;
@@ -50,6 +57,7 @@ const SCREEN_STYLES = `
   styles: `
     :host {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
@@ -164,7 +172,7 @@ class VtHead {
       }
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
         gap: 12px;
       }
       a.card {
@@ -310,9 +318,24 @@ export class VtProjects {
         font-weight: 600;
       }
       .cols {
-        display: grid;
-        grid-template-columns: 3fr 2fr;
-        gap: 32px;
+        gap: var(--space-7);
+      }
+      @container (min-width: 481px) {
+        .cols {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+      }
+      @container (max-width: 480px) {
+        .hero {
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: var(--space-4);
+          padding: var(--space-5);
+        }
+        .title {
+          order: 1;
+          flex-basis: 100%;
+        }
       }
       .person {
         display: flex;
@@ -445,9 +468,7 @@ export class VtActivity {
     SCREEN_STYLES,
     `
       .fields {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
+        gap: var(--space-5);
       }
     `,
   ],
@@ -505,7 +526,7 @@ export class VtSettings {}
     `
       .stats {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
         gap: 12px;
       }
       .stat {
@@ -522,6 +543,15 @@ export class VtSettings {}
         align-items: center;
         gap: 14px;
         font-size: 14px;
+      }
+      @container (max-width: 480px) {
+        .row {
+          grid-template-columns: auto 1fr auto;
+          gap: var(--space-3);
+        }
+        .row ruby-progress {
+          grid-column: 2 / -1;
+        }
       }
       .name {
         display: flex;
@@ -644,9 +674,7 @@ export class VtMembers {
     SCREEN_STYLES,
     `
       .cols {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: var(--space-4);
       }
       .state {
         display: inline-flex;
@@ -707,21 +735,25 @@ export class VtBilling {
         flex-direction: column;
         gap: 8px;
       }
-      .items:not(.grid) .card {
-        flex-direction: row;
-        align-items: center;
-        gap: 24px;
-        padding: 12px 16px;
-      }
-      .items:not(.grid) .top {
-        flex: 1;
-      }
-      .items:not(.grid) .foot {
-        width: 280px;
+      @container (min-width: 600px) {
+        .items.grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .items:not(.grid) .card {
+          flex-direction: row;
+          align-items: center;
+          gap: 24px;
+          padding: 12px 16px;
+        }
+        .items:not(.grid) .top {
+          flex: 1;
+        }
+        .items:not(.grid) .foot {
+          width: 280px;
+        }
       }
       .items.grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
       .top {

@@ -17,21 +17,27 @@ import { NgpTooltipTrigger, provideTooltipConfig } from 'ng-primitives/tooltip';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { provideRuby, RubyConfig } from './config';
+import { injectRubyDefaults, provideRubyDefaults } from './defaults';
 import { configToken } from './provider';
 import { type RubyConfigOptions } from './tokens';
+import { RubyPromptComposer } from '../../ai/prompt-composer';
 import { RubyPricing } from '../../blocks/pricing';
+import { RubyBadge } from '../../display/badge';
 import {
   RubyRouteTransition,
   RubyViewTransitions,
   withRubyViewTransitions,
 } from '../../effects/view-transitions';
 import { provideRubyIconSet, RubyIconSet } from '../../icons/icon-set';
+import { RubyCarousel } from '../../media/carousel';
+import { RubyVideo } from '../../media/video';
 import { provideRubyOverlays } from '../../overlays/float';
 import { RubyHoverCardTrigger } from '../../overlays/hover-card';
 import { RubyContextMenuTrigger } from '../../overlays/menu';
 import { RubyPopoverTrigger } from '../../overlays/popover';
 import { RubyTooltipTrigger } from '../../overlays/tooltip';
 import { RubyDatePicker } from '../../pickers/date-picker';
+import { RubyMultiSelect } from '../../pickers/multi-select';
 import { RubyTimeField } from '../../pickers/time-field';
 import { injectRubyLabels, provideRubyLabels, RUBY_LABELS_EN } from '../../services/labels';
 import { RubyMotion } from '../motion/motion';
@@ -66,8 +72,9 @@ const POPOVER = configToken<FloatSettings>(providePopoverConfig({}));
       class="own-tip"
       rubyTooltip="Snooze"
       [rubyTooltipShowDelay]="0"
-      >Snooze</button
     >
+      Snooze
+    </button>
     <a
       class="card"
       [rubyHoverCardTrigger]="float"
@@ -87,8 +94,9 @@ const POPOVER = configToken<FloatSettings>(providePopoverConfig({}));
       class="own-card"
       [rubyHoverCardTrigger]="float"
       [rubyHoverCardTriggerHideDelay]="0"
-      >Preview</button
     >
+      Preview
+    </button>
     <ng-template #float />
   `,
 })
@@ -149,8 +157,9 @@ class SubtreeDates {}
     <aside
       class="own"
       rubyRouteTransition="morph"
-      ><router-outlet name="side"
-    /></aside>
+    >
+      <router-outlet name="side" />
+    </aside>
   `,
 })
 class Shell {}
@@ -192,6 +201,75 @@ const labels = () => TestBed.runInInjectionContext(injectRubyLabels);
 /** The transition options are private; the specs read them to pin their values. */
 const transitions = () => TestBed.inject(RubyViewTransitions);
 
+@Component({
+  imports: [RubyMultiSelect, RubyPromptComposer],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ruby-multi-select
+      class="app"
+      aria-label="Tags"
+      [options]="[]"
+    />
+    <ruby-multi-select
+      class="own"
+      aria-label="Labels"
+      [options]="[]"
+      [searchIcon]="false"
+      [openOnFocus]="false"
+    />
+    <ruby-prompt-composer class="app" />
+    <ruby-prompt-composer
+      class="own"
+      submitOn="enter"
+    />
+  `,
+})
+class Pickers {}
+
+/** Reads the pagination defaults where it sits, as a component's inputs would. */
+@Component({
+  selector: 'ruby-test-probe',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
+class Probe {
+  readonly pagination = injectRubyDefaults('pagination');
+  readonly badge = injectRubyDefaults('badge');
+}
+
+@Component({
+  selector: 'ruby-test-inner',
+  imports: [Probe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideRubyDefaults({ pagination: { size: 5 }, badge: { max: undefined } })],
+  template: `<ruby-test-probe />`,
+})
+class Inner {}
+
+@Component({
+  selector: 'ruby-test-region',
+  imports: [RubyBadge, Inner],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideRubyDefaults({ badge: { max: 0 }, pagination: { edges: false } })],
+  template: `<ruby-badge /><ruby-test-inner />`,
+})
+class Region {}
+
+@Component({
+  imports: [RubyBadge, Region, Probe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ruby-badge class="app" />
+    <ruby-badge
+      class="own"
+      [max]="5"
+    />
+    <ruby-test-probe class="app" />
+    <ruby-test-region />
+  `,
+})
+class Components {}
+
 describe('provideRuby defaults', () => {
   afterEach(() => {
     document.head.querySelectorAll('style#ruby-config').forEach((tag) => tag.remove());
@@ -217,6 +295,10 @@ describe('provideRuby defaults', () => {
     transitionDefaults();
   });
 
+  describe('component defaults', () => {
+    componentDefaults();
+  });
+
   describe('mixed with the provideRuby* functions at the root', () => {
     rootDefaults();
   });
@@ -236,16 +318,28 @@ describe('provideRuby defaults', () => {
       });
       // ng-primitives' own tooltip default; the library adds none.
       expect(tooltip.scrollBehavior).toBe('reposition');
-      expect(hoverCard).toMatchObject({ showDelay: 500, hideDelay: 200, shift: { padding: 8 } });
+      expect(hoverCard).toMatchObject({
+        showDelay: 500,
+        hideDelay: 200,
+        shift: { padding: 8 },
+      });
       expect(popover.shift).toEqual({ padding: 8, crossAxis: true });
-      expect(dates(create(Dates))).toEqual({ firstDayOfWeek: 1, hour12: false, currency: 'EUR' });
+      expect(dates(create(Dates))).toEqual({
+        firstDayOfWeek: 1,
+        hour12: false,
+        currency: 'EUR',
+      });
       expect(TestBed.inject(RubyIconSet).set()).toBe('lucide');
-      expect(labels()).toBe(RUBY_LABELS_EN);
+      expect(labels()).toStrictEqual(RUBY_LABELS_EN);
     });
 
     it('keeps the route transitions', () => {
       render(Shell, provideRouter([], withRubyViewTransitions()), ...providers);
-      expect(transitions()).toMatchObject({ enabled: true, shift: 24, defaultAxis: 'x' });
+      expect(transitions()).toMatchObject({
+        enabled: true,
+        shift: 24,
+        defaultAxis: 'x',
+      });
     });
 
     it('keeps the motion speed and the theme', () => {
@@ -301,7 +395,9 @@ function overlayDefaults() {
     const tooltip = at(
       render(
         SubtreeFloats,
-        provideRuby({ overlays: { ...overlays.overlays, scrollBehavior: 'block' } }),
+        provideRuby({
+          overlays: { ...overlays.overlays, scrollBehavior: 'block' },
+        }),
       ),
       '.tip',
       TOOLTIP,
@@ -321,7 +417,9 @@ function overlayDefaults() {
 }
 
 function dateDefaults() {
-  const config: RubyConfigOptions = { dates: { firstDayOfWeek: 7, hour12: true, currency: 'USD' } };
+  const config: RubyConfigOptions = {
+    dates: { firstDayOfWeek: 7, hour12: true, currency: 'USD' },
+  };
 
   it('read the app defaults', () => {
     expect(dates(render(Dates, provideRuby(config)))).toEqual({
@@ -351,7 +449,9 @@ function dateDefaults() {
 
 function iconDefaults() {
   it('reads the app default', () => {
-    TestBed.configureTestingModule({ providers: [provideRuby({ iconSet: 'hugeicons' })] });
+    TestBed.configureTestingModule({
+      providers: [provideRuby({ iconSet: 'hugeicons' })],
+    });
     expect(TestBed.inject(RubyIconSet).set()).toBe('hugeicons');
   });
 }
@@ -367,7 +467,11 @@ function transitionDefaults() {
       provideRouter([], withRubyViewTransitions()),
       provideRuby(config),
     );
-    expect(transitions()).toMatchObject({ enabled: false, shift: 40, defaultAxis: 'y' });
+    expect(transitions()).toMatchObject({
+      enabled: false,
+      shift: 40,
+      defaultAxis: 'y',
+    });
     expect(at(fixture, 'main', RubyRouteTransition).mode()).toBe('y');
   });
 
@@ -377,7 +481,11 @@ function transitionDefaults() {
       provideRouter([], withRubyViewTransitions({ defaultAxis: 'x', shift: 16 })),
       provideRuby(config),
     );
-    expect(transitions()).toMatchObject({ enabled: false, shift: 16, defaultAxis: 'x' });
+    expect(transitions()).toMatchObject({
+      enabled: false,
+      shift: 16,
+      defaultAxis: 'x',
+    });
   });
 
   it('let an input on the element win', () => {
@@ -423,7 +531,11 @@ function rootDefaults() {
   it.each(
     orders(
       provideRuby({
-        overlays: { scrollBehavior: 'block', edgePadding: 12, tooltip: { showDelay: 300 } },
+        overlays: {
+          scrollBehavior: 'block',
+          edgePadding: 12,
+          tooltip: { showDelay: 300 },
+        },
       }),
       provideRubyOverlays({ scrollBehavior: 'reposition' }),
     ),
@@ -443,5 +555,109 @@ function rootDefaults() {
     ),
   )('provideDatePickerConfig wins, %s', (_, providers) => {
     expect(dates(render(Dates, ...providers)).firstDayOfWeek).toBe(3);
+  });
+}
+
+function componentDefaults() {
+  const config: RubyConfigOptions = {
+    defaults: { badge: { max: 9 }, pagination: { size: 9, edges: true } },
+  };
+  const badgeMax = (fixture: ComponentFixture<unknown>, selector: string) =>
+    at(fixture, selector, RubyBadge).max();
+  const probe = (fixture: ComponentFixture<unknown>, selector: string) =>
+    at(fixture, selector, Probe);
+
+  it('read the app defaults', () => {
+    const fixture = render(Components, provideRuby(config));
+    expect(badgeMax(fixture, 'ruby-badge.app')).toBe(9);
+    expect(probe(fixture, 'ruby-test-probe.app').pagination).toEqual({
+      size: 9,
+      edges: true,
+    });
+  });
+
+  it('let provideRubyDefaults on a subtree win per property, false and 0 included', () => {
+    const fixture = render(Components, provideRuby(config));
+    expect(badgeMax(fixture, 'ruby-test-region > ruby-badge')).toBe(0);
+    const inner = probe(fixture, 'ruby-test-inner ruby-test-probe');
+    expect(inner.pagination).toEqual({ size: 5, edges: false });
+    // An unset property in the nearer provider keeps the ancestor's value.
+    expect(inner.badge).toEqual({ max: 0 });
+  });
+
+  it('let an input on the element win', () => {
+    expect(badgeMax(render(Components, provideRuby(config)), 'ruby-badge.own')).toBe(5);
+  });
+
+  it('keep the built-in value when nothing sets one', () => {
+    const fixture = render(Components);
+    expect(badgeMax(fixture, 'ruby-badge.app')).toBe(99);
+    expect(probe(fixture, 'ruby-test-probe.app').pagination).toEqual({});
+  });
+
+  it('wire picker and composer defaults, with false on the element winning', () => {
+    const fixture = render(
+      Pickers,
+      provideRuby({
+        defaults: {
+          multiSelect: { searchIcon: true, openOnFocus: true, clearable: true },
+          promptComposer: { submitOn: 'mod-enter', clearOnSend: false },
+        },
+      }),
+    );
+    const app = at(fixture, 'ruby-multi-select.app', RubyMultiSelect);
+    const own = at(fixture, 'ruby-multi-select.own', RubyMultiSelect);
+    expect([app.searchIcon(), app.openOnFocus(), app.clearable()]).toEqual([true, true, true]);
+    expect([own.searchIcon(), own.openOnFocus()]).toEqual([false, false]);
+    const composer = at(fixture, 'ruby-prompt-composer.app', RubyPromptComposer);
+    expect([composer.submitOn(), composer.clearOnSend()]).toEqual(['mod-enter', false]);
+    expect(at(fixture, 'ruby-prompt-composer.own', RubyPromptComposer).submitOn()).toBe('enter');
+  });
+
+  it('wire time field, video and carousel defaults', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRuby({
+          defaults: {
+            timeField: { minuteStep: 15 },
+            video: { controls: false, idleDelay: 900 },
+            carousel: { autoplayPause: 'interaction' },
+          },
+        }),
+      ],
+    });
+    expect(TestBed.createComponent(RubyTimeField).componentInstance.minuteStep()).toBe(15);
+    const video = TestBed.createComponent(RubyVideo).componentInstance;
+    expect([video.controls(), video.idleDelay()]).toEqual([false, 900]);
+    expect(TestBed.createComponent(RubyCarousel).componentInstance.autoplayPause()).toBe(
+      'interaction',
+    );
+  });
+
+  it('keep the multi-select magnifier unset when nothing sets it', () => {
+    const fixture = render(Pickers);
+    expect(at(fixture, 'ruby-multi-select.app', RubyMultiSelect).searchIcon()).toBeUndefined();
+  });
+
+  const rootOwn = provideRubyDefaults({ pagination: { edges: false } });
+
+  it('let provideRubyDefaults work at the root without provideRuby', () => {
+    const fixture = render(Components, rootOwn);
+    expect(probe(fixture, 'ruby-test-probe.app').pagination).toEqual({
+      edges: false,
+    });
+    expect(badgeMax(fixture, 'ruby-badge.app')).toBe(99);
+  });
+
+  it.each([
+    ['provideRuby first', [provideRuby(config), rootOwn]],
+    ['provideRuby last', [rootOwn, provideRuby(config)]],
+  ] as const)('merge provideRubyDefaults at the root over provideRuby, %s', (_, providers) => {
+    const fixture = render(Components, ...providers);
+    expect(probe(fixture, 'ruby-test-probe.app').pagination).toEqual({
+      size: 9,
+      edges: false,
+    });
+    expect(badgeMax(fixture, 'ruby-badge.app')).toBe(9);
   });
 }

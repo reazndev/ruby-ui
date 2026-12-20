@@ -42,9 +42,11 @@ bounce arguments have no effect.
 
 ## Rules for every component
 
-1. **Origin.** Motion starts where the user acted. A popup grows from the element that opened it
-   (`originFrom(trigger, popup)` points `transform-origin` at the trigger's centre). Never from a
-   centre or a fixed corner.
+1. **Origin.** Motion starts where the user acted. A +1 popup with a trigger starts inside its trigger's
+   outline and grows toward its final position. Reveal the content at its normal size, starting
+   at the edge nearest the trigger. Keep text still as the edges move. On close, shrink the
+   popup back into the trigger from its current position, even if placement has flipped.
+   Use Enter for opening and Move for closing. At Default speed that’s 280 ms in and 228 ms out.
 2. **Direction.** Content that changes moves in the direction of travel: moving right, the old
    content leaves left and the new arrives from the right (`swapContent`).
 3. **Motion blur.** Travelling things get a short blur along their axis that peaks mid-way

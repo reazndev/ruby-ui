@@ -48,7 +48,7 @@ protected readonly rubyItalic = rubyItalic;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T[] = []` |
+| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(value)]: T[] = []` |
 | `[rubyToggle]` as rubyToggle (RubyToggle) | from primitive: rubyToggle, disabled |
 <!-- api:end -->
 
@@ -60,6 +60,8 @@ There are no variants. The behaviour is fixed:
 - A picked option can be turned off again, so the group can end up empty.
 - `disabled` on `ruby-toggle-group` locks the whole row. `disabled` on one `rubyToggle` locks that
   option.
+- `readonly` on `ruby-toggle-group` shows the picked options, and the user cannot change them.
+  The options stay focusable. A group role has no read-only state, so say why in nearby text.
 - Focus only moves; it does not pick. Enter or Space toggles the focused option.
 
 | Content | When | Note |

@@ -110,7 +110,7 @@ import { map } from 'rxjs';
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ max: max(), step: step(), disabled: disabled() }"
+        [values]="{ max: max(), step: step(), readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -132,6 +132,7 @@ import { map } from 'rxjs';
               (valueChange)="step.set($event ?? 1)"
               aria-label="Step"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -140,6 +141,7 @@ import { map } from 'rxjs';
               [(value)]="one"
               [max]="max()"
               [step]="step()"
+              [readonly]="readonly()"
               [disabled]="disabled()"
               label="Amount"
             />
@@ -164,6 +166,7 @@ export class ChoiceSliderPage {
   protected readonly steps = [1, 5, 25].map((value) => ({ value, label: String(value) }));
   protected readonly max = signal(100);
   protected readonly step = signal(1);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly one = signal(40);
 

@@ -79,12 +79,13 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
 
       <sc-section
         title="Playground"
-        [values]="{ disabled: disabled() }"
+        [values]="{ readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -96,6 +97,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 type="search"
                 placeholder="Find a component"
                 aria-label="Find a component"
+                [readonly]="readonly()"
                 [disabled]="disabled()"
               />
               <button rubySearchClear></button>
@@ -109,6 +111,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
   styles: [FIELD_STYLES],
 })
 export class FieldSearchPage {
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly rubySearch = rubySearch;
 }

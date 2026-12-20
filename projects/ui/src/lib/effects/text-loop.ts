@@ -12,6 +12,7 @@ import {
 import { RubyContentSwap } from './content-swap';
 import { onScreen } from './on-screen';
 import { loadEffectStyles } from './styles';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyMotion } from '../foundations/motion/motion';
 
 /**
@@ -46,7 +47,7 @@ import { RubyMotion } from '../foundations/motion/motion';
 export class RubyTextLoop {
   readonly words = input.required<readonly string[]>();
   /** Time each word stays, in ms. Not scaled by the motion speed: it is reading time. */
-  readonly interval = input(2600);
+  readonly interval = input<number>(injectRubyDefaults('textLoop').interval ?? 2600);
 
   protected readonly index = signal(0);
   protected readonly word = computed(() => this.words()[this.index() % this.words().length] ?? '');

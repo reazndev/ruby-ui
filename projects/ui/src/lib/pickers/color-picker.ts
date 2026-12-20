@@ -73,7 +73,8 @@ const parse = (hex: string) => {
 /**
  * A color picker on ng-primitives color: a saturation/brightness area, a hue slider, a hex field
  * and swatches. Area and slider take arrows (Shift for bigger steps) and drag; swatches are one tab
- * stop with arrow keys. `value` is a hex string.
+ * stop with arrow keys. `value` is a hex string. `readonly` keeps every part focusable but ignores
+ * drags, keys, typing and swatch picks.
  *
  *   <ruby-color-picker [(value)]="tint" />
  *   <ruby-color-picker look="inline" [(value)]="tint" [swatches]="brand" />
@@ -114,6 +115,7 @@ const parse = (hex: string) => {
         class="ruby-color-panel"
         [style.--ruby-color]="color().toHex()"
         [inert]="isDisabled()"
+        [attr.data-readonly]="readonly() ? '' : null"
         ngpColorPicker
         [ngpColorPickerValue]="color()"
         (ngpColorPickerValueChange)="set($event)"
@@ -132,6 +134,7 @@ const parse = (hex: string) => {
               <span
                 class="ruby-color-thumb"
                 ngpColorAreaThumb
+                [attr.aria-readonly]="readonly() || null"
               ></span>
             </div>
             <div
@@ -147,6 +150,7 @@ const parse = (hex: string) => {
               <span
                 class="ruby-color-thumb"
                 ngpColorSliderThumb
+                [attr.aria-readonly]="readonly() || null"
               ></span>
             </div>
             <ruby-field class="ruby-color-hex">
@@ -158,6 +162,7 @@ const parse = (hex: string) => {
                 ngpColorField
                 class="ruby-input"
                 [attr.aria-label]="labels.hexColor"
+                [readOnly]="readonly()"
                 spellcheck="false"
                 (keydown.enter)="redrawField($event)"
               />
@@ -168,6 +173,7 @@ const parse = (hex: string) => {
           class="ruby-color-swatches"
           ngpColorSwatchPicker
           [attr.aria-label]="labels.swatches"
+          [attr.aria-readonly]="readonly() || null"
         >
           @for (c of swatchColors(); track $index) {
             <button
@@ -274,8 +280,12 @@ export class RubyColorPicker extends RubyFormControl<string> {
     afterNextRender(() => (field.value = this.color().toHex()), { injector: this.injector });
   }
 
+  /**
+   * The parts are controlled by `color`, so leaving it unset while read-only keeps every thumb,
+   * swatch and the hex where the value puts them; focus and arrow keys still move between parts.
+   */
   protected set(color: Color): void {
-    if (this.isDisabled()) {
+    if (this.isDisabled() || this.readonly()) {
       return;
     }
     this.color.set(color);

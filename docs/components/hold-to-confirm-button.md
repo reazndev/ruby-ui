@@ -56,6 +56,8 @@ import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 - No variant: the button is always the danger look.
 - `disabled` comes from ng-primitives.
 
+Set an app-wide default with `provideRuby({ defaults: { holdButton: { duration: 2000 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```html

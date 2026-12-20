@@ -1,13 +1,17 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  contentChild,
   DestroyRef,
+  Directive,
   ElementRef,
   inject,
   input,
   output,
   signal,
+  TemplateRef,
   viewChild,
   viewChildren,
   ViewEncapsulation,
@@ -35,6 +39,26 @@ export interface RubyDockItem {
   readonly running?: boolean;
 }
 
+/** What a `rubyDockItem` template gets for one item. */
+export interface RubyDockItemContext {
+  readonly $implicit: RubyDockItem;
+}
+
+/**
+ * Custom content on every tile, in place of the icon. The tile keeps its button, its `label` as
+ * the accessible name and tooltip, and its swell; size the content in `cqw` to grow with it.
+ */
+@Directive({ selector: 'ng-template[rubyDockItem]' })
+export class RubyDockItemTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyDockItemTemplate,
+    _context: unknown,
+  ): _context is RubyDockItemContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyDockItemContext>>(TemplateRef);
+}
+
 /** Peak scale under the pointer, and how far the swell reaches (in icon sizes, Gaussian sigma). */
 const PEAK = 1.55;
 const REACH = 1.35;
@@ -56,6 +80,7 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
  * A row of app icons on a +1 tray that magnify near the pointer, like a dock. Icons grow out of the
  * tray, neighbours swell with the icon under the pointer and the tray widens smoothly around them,
  * so nothing jumps. One tooltip follows pointer and keyboard focus. Touch and Instant skip magnification.
+ * An `ng-template rubyDockItem` replaces the icon on every tile.
  *
  *   <ruby-dock [items]="apps" aria-label="Apps" (activate)="open($event)" />
  *
@@ -63,7 +88,15 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
  */
 @Component({
   selector: 'ruby-dock',
-  imports: [RubyShape, RubyLayer, RubyInteractive, RubyIcon, RubyToolbarItem, RubyContentSwap],
+  imports: [
+    NgTemplateOutlet,
+    RubyShape,
+    RubyLayer,
+    RubyInteractive,
+    RubyIcon,
+    RubyToolbarItem,
+    RubyContentSwap,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpToolbar],
@@ -97,8 +130,16 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
             rubyShape
             rubyLayer="1"
             rubyPaint="control"
-            ><ruby-icon [icon]="item.icon"
-          /></span>
+          >
+            @if (custom(); as t) {
+              <ng-container
+                [ngTemplateOutlet]="t.template"
+                [ngTemplateOutletContext]="{ $implicit: item }"
+              />
+            } @else {
+              <ruby-icon [icon]="item.icon" />
+            }
+          </span>
         </button>
       }
       <span
@@ -126,6 +167,7 @@ export class RubyDock {
   readonly items = input.required<readonly RubyDockItem[]>();
   /** Emits the item that was clicked or tapped. */
   readonly activate = output<RubyDockItem>();
+  protected readonly custom = contentChild(RubyDockItemTemplate);
 
   protected readonly tip = signal('');
   protected readonly tipOn = signal(false);

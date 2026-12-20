@@ -39,6 +39,31 @@ const base = (mode) =>
       .map(([k, v]) => [k, String(value(v))])
       .filter(([k, v]) => k === '--ink' || (SOURCE.test(k) && HEX.test(v))),
   );
+// Keep the same spacing between layers as Ruby, but remove the warm cast.
+// Lift the surfaces toward white without lightening the text on them.
+function baseColors(mode) {
+  const lift = mode === 'light' ? 9 : 2;
+  const neutral = (hex, offset) => {
+    const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
+    const gray = Math.min(255, Math.round((channels[0] + channels[1] + channels[2]) / 3) + offset);
+    return `rgb(${gray} ${gray} ${Math.min(255, gray + 1)})`;
+  };
+  return Object.fromEntries(
+    Object.entries(base(mode)).map(([name, source]) => {
+      if (name === '--ink') {
+        return [name, mode === 'light' ? '25 25 25' : source];
+      }
+      const text = /^--gray-(?:[6-9]00|1000)$/.test(name);
+      return [name, source.replace(/#[\da-f]{6}\b/gi, (hex) => neutral(hex, text ? 0 : lift))];
+    }),
+  );
+}
+
+fs.writeFileSync(
+  path.join(out, '_base.scss'),
+  `${header('tools/tokens/palette.json and tools/tokens/layers.js')}\n${map('light', baseColors('light'))}\n${map('dark', baseColors('dark'))}`,
+);
+
 const entries = (tokens) =>
   Object.entries(tokens)
     .map(([k, v]) => `    '${k}': '${v.replace(/'/g, "\\'")}',`)
@@ -57,4 +82,4 @@ ${entries(base('dark'))}
 };
 `,
 );
-console.log('wrote _palette.scss, _layers.scss and palette-base.ts');
+console.log('wrote _base.scss, _palette.scss, _layers.scss and palette-base.ts');

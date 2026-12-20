@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyNumberField } from '@reazndev/ruby-ui/fields';
 import { RubyMultiSelect, type RubyMultiSelectLook, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { PICK_SIDE_OPTIONS, placementOf } from '@showcase/kit/placement';
@@ -8,7 +9,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-pick-multi-select-page',
-  imports: [SC_KIT, RubyMultiSelect, RubySwitch, RubySelect],
+  imports: [SC_KIT, RubyMultiSelect, RubyNumberField, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -99,8 +100,14 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
         [values]="{
           placement: placement(),
           look: look(),
+          maxChips: maxChips(),
+          maxSelected: maxSelected(),
           filter: filter(),
+          searchIcon: searchIcon(),
+          openOnFocus: openOnFocus(),
+          clearable: clearable(),
           loading: loading(),
+          readonly: readonly(),
           disabled: disabled(),
         }"
       >
@@ -124,18 +131,48 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="look.set($event ?? 'chips')"
               aria-label="Look"
           /></label>
+          @if (look() === 'chips') {
+            <label class="ctrl"
+              >Visible chips
+              <ruby-number-field
+                [(value)]="maxChips"
+                [min]="1"
+                aria-label="Visible chips"
+            /></label>
+          }
+          <label class="ctrl"
+            >Maximum
+            <ruby-number-field
+              [(value)]="maxSelected"
+              [min]="1"
+              aria-label="Maximum"
+          /></label>
           <ruby-switch [(checked)]="filter">Filter</ruby-switch>
+          <ruby-switch
+            [checked]="searchIcon() ?? look() === 'count'"
+            (checkedChange)="searchIcon.set($event)"
+            >Search icon</ruby-switch
+          >
+          <ruby-switch [(checked)]="openOnFocus">Open on focus</ruby-switch>
+          <ruby-switch [(checked)]="clearable">Clearable</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-multi-select
             [placement]="placement()"
             [look]="look()"
+            [maxChips]="maxChips()"
+            [maxSelected]="maxSelected()"
             [options]="labels"
             [(value)]="tweaked"
             [filter]="filter()"
+            [searchIcon]="searchIcon()"
+            [openOnFocus]="openOnFocus()"
+            [clearable]="clearable()"
             [loading]="loading()"
+            [readonly]="readonly()"
             [disabled]="disabled()"
             placeholder="Add"
             aria-label="Labels"
@@ -160,7 +197,14 @@ export class PickMultiSelectPage {
   protected readonly look = signal<RubyMultiSelectLook>('chips');
   protected readonly lookOptions = pickOptions<RubyMultiSelectLook>(['chips', 'count']);
   protected readonly owners = signal<string[]>([]);
+  protected readonly maxChips = signal<number | null>(null);
+  protected readonly maxSelected = signal<number | null>(null);
   protected readonly filter = signal(true);
+  /** Unset follows the look, the way the component does. */
+  protected readonly searchIcon = signal<boolean | undefined>(undefined);
+  protected readonly openOnFocus = signal(false);
+  protected readonly clearable = signal(false);
   protected readonly loading = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
 }

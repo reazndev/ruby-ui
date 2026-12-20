@@ -11,13 +11,20 @@ import {
 import { NgpButton } from 'ng-primitives/button';
 
 import { LEADING_ICON_HOST, RubyButtonBody, RubyButtonSurface } from './button-surface';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape/shape';
 import { type RubyIconData } from '../icons';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /** How long the confirm step waits for the second press at Instant speed. */
 const CONFIRM_WINDOW_MS = 3000;
+
+/** Hold time at speed ×1 when none is set, or when the one set is not a finite number. */
+const HOLD_MS = 1200;
+
+/** Angular skips an input's transform for the initial value, so the default runs through it here. */
+const holdMs = (value: number) => (Number.isFinite(value) ? Math.max(300, value) : HOLD_MS);
 
 /**
  * A destructive button whose fill sweeps left to right while held and fires `confirm` on release once full. Releasing
@@ -67,14 +74,14 @@ const CONFIRM_WINDOW_MS = 3000;
   styleUrl: './hold-button.scss',
 })
 export class RubyHoldButton extends RubyButtonSurface {
-  private readonly t = injectRubyLabels();
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
-  readonly duration = input(1200, {
-    transform: (value: number) => (Number.isFinite(value) ? Math.max(300, value) : 1200),
+  readonly duration = input(holdMs(injectRubyDefaults('holdButton').duration ?? HOLD_MS), {
+    transform: holdMs,
   });
   readonly icon = input<RubyIconData | null>(null);
   /** Label of the confirm step at Instant speed. */
-  readonly confirmLabel = input(this.t.holdConfirm);
+  readonly confirmLabelOverride = input<string>(undefined, { alias: 'confirmLabel' });
+  readonly confirmLabel = injectLabelOr(this.confirmLabelOverride, 'holdConfirm');
   readonly confirm = output<void>();
 
   protected readonly motion = inject(RubyMotion);

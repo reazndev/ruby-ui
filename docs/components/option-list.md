@@ -1,8 +1,8 @@
 ---
 name: Option list (internal parts)
 group: Pickers
-classes: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, RubySegments, RubyRangeBand, RubyPickFloat, RubyCalendarMonth, RubyCalendarRow]
-selectors: [ruby-option-list, ruby-option-content, ruby-option-empty, ruby-segments, ruby-range-band, [rubyPickFloat], ruby-calendar-month, [rubyCalendarRow]]
+classes: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, RubyOptionGroup, RubySegments, RubyRangeBand, RubyPickFloat, RubyCalendarMonth, RubyCalendarRow, RubyOptionTemplate, RubyOptionGroupTemplate, RubyOptionEmptyTemplate]
+selectors: [ruby-option-list, ruby-option-content, ruby-option-empty, ruby-option-group, ruby-segments, ruby-range-band, [rubyPickFloat], ruby-calendar-month, [rubyCalendarRow], ng-template[rubyOption], ng-template[rubyOptionGroup], ng-template[rubyOptionEmpty]]
 showcase: /skeleton
 summary: The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive
 layer: none (the highlight is a sunken pill with `look="thumb"`, the host sets the rest)
@@ -59,14 +59,18 @@ activate(id: string) {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
-| `ruby-option-content` (RubyOptionContent) | `row: RubyOptionTemplate = –`<br>`option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
-| `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
-| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: Array<number \| null> = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
+| `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string`<br>`(scrollEnd): void` |
+| `ruby-option-content` (RubyOptionContent) | `row: RubyOptionTemplate<unknown> = –`<br>`option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
+| `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null`<br>`template: RubyOptionEmptyTemplate = –`<br>`query: string = ''` |
+| `ruby-option-group` (RubyOptionGroup) | `name: string = required`<br>`template: RubyOptionGroupTemplate = –` |
+| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: Array<number \| null> = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false`<br>`readonly: boolean = false` |
 | `ruby-range-band` (RubyRangeBand) | `rows: readonly RubyRangeRow[] = required` |
 | `[rubyPickFloat]` (RubyPickFloat) | `rubyPickFloat: HTMLElement \| null \| undefined = null` |
-| `ruby-calendar-month` (RubyCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false` |
+| `ruby-calendar-month` (RubyCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false`<br>`dayTemplate: TemplateRef<RubyCalendarDayContext> = –`<br>`jumps: boolean = false` |
 | `[rubyCalendarRow]` (RubyCalendarRow) | – |
+| `ng-template[rubyOption]` (RubyOptionTemplate) | `rubyOption: ReadonlyArray<RubyPickOption<T>> \| '' = ''` |
+| `ng-template[rubyOptionGroup]` (RubyOptionGroupTemplate) | – |
+| `ng-template[rubyOptionEmpty]` (RubyOptionEmptyTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -78,6 +82,9 @@ activate(id: string) {
 - `ruby-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
 - `ruby-option-list` `rest`: the option the highlight rests on while the list is quiet.
+- `ruby-option-list` `(scrollEnd)`: fires when the user scrolls to the last rows, once each time
+  the list reaches its end and again after it grows. The pickers pass it on as their own
+  `(scrollEnd)` for paged results.
 - `ruby-option-content` shows no check or box. A selected option's label turns bold; in a `multiple`
   list its row is tinted too, so nothing appears or shifts when the selection changes. `query` bolds
   the matching letters of the label.
@@ -86,7 +93,10 @@ activate(id: string) {
 
 ## Patterns
 
-Pass `text` to `ruby-option-empty` to replace the default “No results” message.
+Pass `text` to `ruby-option-empty` to replace the default “No results” message, or `template`
+(a `RubyOptionEmptyTemplate`) and `query` for custom content. `ruby-option-group` draws a group
+heading from `name`, or from a `RubyOptionGroupTemplate` passed as `template`. It is hidden from
+screen readers, so give each option an `aria-label` that names its group.
 
 ```html
 <!-- A list in the page: quiet until the pointer or focus is in it -->
@@ -111,6 +121,7 @@ Pass `text` to `ruby-option-empty` to replace the default “No results” messa
 
 - The primitive owns the keyboard, the active option and `role="option"`. Do not add key handlers to
   the list.
+- With `reposition`, the open panel follows its field as the page scrolls.
 - A press in a gap between rows does not move focus out of the list.
 - The highlight slides to the active option and follows the pointer to the nearest row, so the
   gaps between rows are never dead.
@@ -131,7 +142,8 @@ in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- Custom row templates use `RubyOptionTemplate` from `@reazndev/ruby-ui/pickers`. See [Select](select.md#grouped-options-and-custom-rows).
+- Custom row, group and empty templates use `RubyOptionTemplate`, `RubyOptionGroupTemplate` and
+  `RubyOptionEmptyTemplate` from `@reazndev/ruby-ui/pickers`. See [Select](select.md#grouped-options-and-custom-rows).
 
 - Rows must carry the primitive's option directive (`ngpSelectOption`, `ngpListboxOption` or
   `ngpComboboxOption`). A row without `role="option"` gets no pointer following.

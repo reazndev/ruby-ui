@@ -108,7 +108,7 @@ const glide = new RubyFloatGlide();
       }
       <div
         #clip
-        class="ruby-hover-card-clip"
+        class="ruby-float-clip ruby-hover-card-clip"
       >
         <div
           #body

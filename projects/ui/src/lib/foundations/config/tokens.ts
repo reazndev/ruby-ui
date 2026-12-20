@@ -28,9 +28,9 @@ export interface RubyMotionConfig {
 }
 
 export interface RubyStyleConfig {
-  /** Control radius (`--r`). Default `'999px'`. */
+  /** Control radius (`--r`). Base uses `8px`, Ruby uses `999px`. */
   readonly radius?: string;
-  /** Card and modal radius (`--r-card`). Default `'20px'`. */
+  /** Card and modal radius (`--r-card`). Base uses `12px`, Ruby uses `20px`. */
   readonly cardRadius?: string;
   /** Non-modal float radius (`--r-float`). Default `'14px'`. */
   readonly floatRadius?: string;
@@ -44,17 +44,17 @@ export interface RubyStyleConfig {
   readonly floatPadding?: string;
   /** Default card padding (`--card-pad-default`). Default `'16px 18px 18px'`. */
   readonly cardPadding?: string;
-  /** Shadow strength (`--depth`). Default `0.45`. */
+  /** Shadow strength (`--depth`). Base uses `0.24`, Ruby uses `0.45`. */
   readonly depth?: number;
-  /** Top highlight strength (`--hl`). Default `0.6`. */
+  /** Top highlight strength (`--hl`). Base uses `0.34`, Ruby uses `0.6`. */
   readonly highlight?: number;
-  /** Raised-fill gradient strength (`--grad`). Default `0.35`. */
+  /** Raised-fill gradient strength (`--grad`). Base uses `0.16`, Ruby uses `0.35`. */
   readonly gradient?: number;
   /** 1px ring strength (`--ring`). Default `1.15`. */
   readonly ring?: number;
   /** Frosted floating layer strength (`--glass`). Default `0`. */
   readonly glass?: number;
-  /** UI font stack (`--font`). Default Figtree Round stack. */
+  /** UI font stack (`--font`). System UI in Base, Figtree Round in Ruby. */
   readonly font?: string;
   /** Monospace font stack (`--font-mono`). Default Paper Mono stack. */
   readonly fontMono?: string;
@@ -96,6 +96,11 @@ export interface RubyDatesConfig {
   readonly hour12?: boolean;
   /** Default ISO 4217 currency code for `ruby-pricing`. Default `'EUR'`. */
   readonly currency?: string;
+  /**
+   * Default `Intl.DateTimeFormat` options for the dates that date fields show, in the current
+   * locale. Unset, each component keeps its built-in format.
+   */
+  readonly displayFormat?: Intl.DateTimeFormatOptions;
 }
 
 export interface RubyTransitionsConfig {
@@ -115,7 +120,117 @@ export interface RubyPreferenceConfig {
   readonly persist?: boolean;
 }
 
+export type RubyAppearance = 'base' | 'ruby';
+
+/**
+ * Where a pick list opens: above or below its field. `RubyPickPlacement` in
+ * `@reazndev/ruby-ui/pickers` is this type, so an app can set it without importing the pickers.
+ */
+export type RubyDefaultPlacement =
+  'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
+
+/**
+ * Which keys send in a prompt composer. `RubyComposerSubmitOn` in `@reazndev/ruby-ui/ai` is this
+ * type, so an app can set it without importing the composer.
+ */
+export type RubyDefaultSubmitOn = 'enter' | 'mod-enter';
+
+/**
+ * What pauses a carousel's autoplay. `RubyCarouselAutoplayPause` in `@reazndev/ruby-ui/media` is
+ * this type, so an app can set it without importing the carousel.
+ */
+export type RubyDefaultAutoplayPause = 'hover' | 'focus' | 'interaction';
+
+/**
+ * Behavior defaults per component, for `provideRuby({ defaults })` and `provideRubyDefaults`.
+ * Each property is the input of the same name; an input on the element wins over it.
+ */
+export interface RubyComponentDefaults {
+  // Pickers
+  readonly select?: {
+    readonly search?: boolean;
+    readonly searchIcon?: boolean;
+    readonly placement?: RubyDefaultPlacement;
+    readonly clearable?: boolean;
+  };
+  readonly autocomplete?: {
+    readonly openOnFocus?: boolean;
+    readonly clearable?: boolean;
+  };
+  readonly combobox?: {
+    readonly placement?: RubyDefaultPlacement;
+    readonly clearable?: boolean;
+    readonly openOnFocus?: boolean;
+    readonly searchIcon?: boolean;
+  };
+  readonly multiSelect?: {
+    readonly placement?: RubyDefaultPlacement;
+    readonly clearable?: boolean;
+    readonly openOnFocus?: boolean;
+    /** Unset, only the `count` look shows the magnifier. */
+    readonly searchIcon?: boolean;
+  };
+  readonly datePicker?: { readonly clearable?: boolean };
+  readonly dateRangePicker?: { readonly clearable?: boolean };
+  readonly timeField?: { readonly minuteStep?: number };
+  // Navigation
+  readonly breadcrumbs?: { readonly max?: number };
+  readonly pagination?: { readonly size?: number; readonly edges?: boolean };
+  readonly stepper?: { readonly controls?: boolean };
+  // Actions
+  readonly toolbar?: { readonly tooltips?: boolean };
+  readonly holdButton?: { readonly duration?: number };
+  // Data
+  readonly table?: { readonly selectOnRowClick?: boolean };
+  readonly codeBlock?: {
+    readonly copyable?: boolean;
+    readonly lineNumbers?: boolean;
+  };
+  // Display
+  readonly accordion?: { readonly keepMounted?: boolean };
+  readonly avatar?: { readonly fallbackDelay?: number };
+  readonly badge?: { readonly max?: number };
+  // Feedback
+  readonly autoSkeleton?: {
+    readonly delay?: number;
+    readonly minDuration?: number;
+  };
+  // Media
+  readonly image?: { readonly lazy?: boolean };
+  readonly video?: {
+    readonly loop?: boolean;
+    readonly controls?: boolean;
+    readonly idleDelay?: number;
+  };
+  readonly carousel?: {
+    readonly autoplay?: number;
+    readonly autoplayPause?: RubyDefaultAutoplayPause;
+  };
+  readonly marquee?: { readonly speed?: number };
+  // Fields
+  readonly numberField?: { readonly largeStep?: number };
+  // Overlays
+  readonly drawer?: {
+    readonly dismissible?: boolean;
+    readonly handleOnly?: boolean;
+  };
+  readonly kbd?: { readonly platform?: 'auto' | 'apple' | 'other' };
+  // Patterns
+  readonly commandMenu?: { readonly recents?: number };
+  // Effects
+  readonly textLoop?: { readonly interval?: number };
+  // AI
+  readonly promptComposer?: {
+    readonly dictation?: boolean;
+    readonly submitOn?: RubyDefaultSubmitOn;
+    readonly clearOnSend?: boolean;
+  };
+}
+
 export interface RubyConfigOptions {
+  /** Behavior defaults per component. See `RubyComponentDefaults`. */
+  readonly defaults?: RubyComponentDefaults;
+  readonly appearance?: RubyAppearance;
   readonly preferences?: RubyPreferenceConfig;
   readonly theme?: RubyThemeConfig;
   readonly motion?: RubyMotionConfig;

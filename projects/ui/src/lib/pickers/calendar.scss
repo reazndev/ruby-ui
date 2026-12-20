@@ -37,6 +37,7 @@
 
 .ruby-cal {
   --day: var(--ruby-calendar-day-size, #{tokens.dense(34px)});
+  position: relative;
   display: block;
   width: calc(var(--day) * 7 + 12px);
   max-width: 100%;
@@ -50,6 +51,8 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  // The arrows set the height; the month and year grids hide them without moving anything.
+  min-height: 28px;
   margin: 0 0 6px;
   padding-left: 6px;
 }
@@ -61,6 +64,42 @@
   letter-spacing: -0.005em;
   @include text.truncate;
 }
+.ruby-cal-today {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-2);
+  font: 500 12px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  animation: ruby-cal-today-in var(--t-enter) var(--ease-out);
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.push;
+
+  &#{interactions.$hover} {
+    background: var(--hover-fill);
+    color: var(--fg);
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+@keyframes ruby-cal-today-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
 .ruby-cal-nav {
   display: inline-grid;
   place-items: center;
@@ -106,6 +145,7 @@
 // Clips the leaving month; the padding keeps focus rings and disc shadows at the edges visible.
 .ruby-cal-viewport {
   position: relative;
+  box-sizing: border-box;
   margin: -6px;
   padding: 6px;
   overflow: hidden;
@@ -117,10 +157,6 @@
   flex-direction: column;
   gap: 2px;
   outline: none;
-}
-// Months span five or six weeks; room for six keeps the card (and a popover around it) still.
-.ruby-cal[data-view='month'] .ruby-cal-grid {
-  min-height: calc(var(--day) * 6 + 2px * 5);
 }
 .ruby-cal-row {
   position: relative;
@@ -229,6 +265,30 @@
   animation: none;
 }
 
+// Two months side by side (`months="2"`): they stack when the row has no room for both. Each hides
+// the days of its neighbours, so no day shows twice, and its arrow sits on the outer edge.
+.ruby-cal-months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 24px;
+}
+.ruby-cal[data-page] {
+  .ruby-cal-head {
+    padding-left: 0;
+  }
+  .ruby-cal-title {
+    text-align: center;
+  }
+  .ruby-cal-day[data-outside-month] {
+    visibility: hidden;
+  }
+}
+// Without the arrow beside it, the last month's title would sit off centre against the first's.
+.ruby-cal[data-page]:not([data-page='0']) .ruby-cal-head {
+  padding-left: 28px;
+}
+
 // Week strip: only the row that holds the focused day.
 .ruby-cal[data-view='week'] {
   .ruby-cal-row:not([data-current]) {
@@ -258,4 +318,95 @@
 }
 .ruby-cal-nav:dir(rtl) ruby-icon {
   scale: -1 1;
+}
+
+// Month jumps (`jumps`): the title is a button that opens a month grid, then a year grid. The grids
+// cover the weekdays and days, which keep their room, so the card never changes size.
+.ruby-cal-title-btn {
+  max-width: 100%;
+  margin: -4px 0 -4px -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.push;
+
+  &#{interactions.$hover},
+  &[aria-expanded='true'] {
+    background: var(--hover-fill);
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+.ruby-cal:not([data-level='days']) :is(.ruby-cal-weekdays, .ruby-cal-viewport) {
+  visibility: hidden;
+}
+.ruby-cal-jump {
+  position: absolute;
+  inset: calc(28px + 6px) 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: 2px;
+  animation: ruby-cal-jump-in var(--t-enter) var(--ease-out);
+
+  &[data-level='months'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  &[data-level='years'] {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: #{tokens.dense(36px)};
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+@keyframes ruby-cal-jump-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.ruby-cal-jump-cell {
+  display: grid;
+  place-items: center;
+  min-height: #{tokens.dense(36px)};
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.push;
+
+  &#{interactions.$hover}:not([data-selected], :disabled) {
+    background: var(--hover-fill);
+  }
+  &:focus-visible {
+    box-shadow:
+      0 0 0 var(--focus-width) var(--page),
+      0 0 0 calc(var(--focus-width) * 2) var(--focus);
+  }
+  &:disabled {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+  &[data-selected] {
+    @include ruby-disc;
+  }
 }

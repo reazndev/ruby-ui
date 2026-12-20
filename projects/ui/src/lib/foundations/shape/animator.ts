@@ -1,4 +1,6 @@
-import { DOCUMENT, inject, Injectable } from '@angular/core';
+import { DestroyRef, DOCUMENT, inject, Injectable } from '@angular/core';
+
+import { listen } from '../dom';
 
 /** Something drawn in two passes, so many of them share one layout per frame. */
 export interface RubyDrawable {
@@ -28,6 +30,8 @@ interface Driver {
 @Injectable({ providedIn: 'root' })
 export class RubyShapeAnimator {
   private readonly win = inject(DOCUMENT).defaultView;
+  private readonly layouts = new Set<RubyDrawable>();
+  private refreshLayout = false;
   private readonly drivers = new Set<Driver>();
   private readonly queued = new Set<RubyDrawable>();
   /** Shapes painted by the latest frame, so their ResizeObservers can skip the same redraw. */
@@ -36,6 +40,20 @@ export class RubyShapeAnimator {
   /** One ResizeObserver for every shape: the shapes to redraw when each element resizes. */
   private observer: ResizeObserver | null = null;
   private readonly watched = new Map<Element, Set<RubyDrawable>>();
+
+  constructor() {
+    const fonts = this.win?.document.fonts;
+    if (fonts) {
+      listen(fonts, 'loadingdone', () => this.redrawAll());
+    }
+  }
+
+  /** @internal Measure cached positions and radii before drawing the shapes that use them. */
+  beforeRedraw(measure: RubyDrawable['measure']): void {
+    const layout = { measure };
+    this.layouts.add(layout);
+    inject(DestroyRef).onDestroy(() => this.layouts.delete(layout));
+  }
 
   /**
    * Redraws `shape` whenever `el` resizes, and once in the next batch (before the next paint).
@@ -109,9 +127,10 @@ export class RubyShapeAnimator {
    * changes the outline without resizing anything, so no ResizeObserver would notice.
    */
   redrawAll(): void {
-    if (!(this.watched.size > 0)) {
+    if (this.watched.size === 0 && this.layouts.size === 0) {
       return;
     }
+    this.refreshLayout = true;
     this.queue(...[...this.watched.values()].flatMap((shapes) => [...shapes]));
   }
 
@@ -132,6 +151,10 @@ export class RubyShapeAnimator {
 
   private tick(now: number): void {
     this.frame = 0;
+    if (this.refreshLayout) {
+      this.refreshLayout = false;
+      this.paint(this.layouts);
+    }
     const shapes = new Set(this.queued);
     this.queued.clear();
     // Writes: every driver moves its elements.

@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyTree, type RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyTree, type RubyTreeNode, type RubyTreeSelection } from '@reazndev/ruby-ui/data';
 import { rubyCode, rubyFileText, rubyImage } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const FILES: RubyTreeNode[] = [
   {
@@ -52,7 +55,7 @@ const FILES: RubyTreeNode[] = [
 
 @Component({
   selector: 'sc-data-tree-page',
-  imports: [SC_KIT, RubyTree],
+  imports: [SC_KIT, RubyTree, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -77,6 +80,36 @@ const FILES: RubyTreeNode[] = [
           />
         </ng-container>
       </sc-section>
+      <sc-section
+        title="Playground"
+        [values]="{ selection: selection(), expandOnSelect: expandOnSelect() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Selection mode
+            <ruby-select
+              [options]="selections"
+              [value]="selection()"
+              (valueChange)="selection.set($event ?? 'single')"
+              aria-label="Selection mode"
+          /></label>
+          <ruby-switch [(checked)]="expandOnSelect">Expand on select</ruby-switch>
+        </div>
+        <ng-container *rubyLazy>
+          <ruby-tree
+            class="demo"
+            [nodes]="files"
+            [selection]="selection()"
+            [expandOnSelect]="expandOnSelect()"
+            [(selected)]="picked"
+            [(selectedNodes)]="pickedMany"
+            aria-label="Files"
+          />
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -84,6 +117,13 @@ const FILES: RubyTreeNode[] = [
       width: 100%;
       max-width: 340px;
       align-self: flex-start;
+    }
+    .ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--fg-2);
     }
   `,
 })
@@ -98,4 +138,9 @@ export class DataTreePage {
     FILES[0].children![0].children![1].children![0],
   );
   protected readonly b = signal<RubyTreeNode | null>(null);
+  protected readonly picked = signal<RubyTreeNode | null>(null);
+  protected readonly pickedMany = signal<readonly RubyTreeNode[]>([]);
+  protected readonly selection = signal<RubyTreeSelection>('single');
+  protected readonly expandOnSelect = signal(true);
+  protected readonly selections = pickOptions<RubyTreeSelection>(['single', 'multiple', 'none']);
 }

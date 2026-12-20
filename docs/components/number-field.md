@@ -41,7 +41,7 @@ protected readonly qty = signal<number | null>(1);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-number-field` | `id = uniqueId('ruby-number-field')`<br>`[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`disabled: boolean = false`<br>`readonly: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
+| `ruby-number-field` | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`id = uniqueId('ruby-number-field')`<br>`[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
 <!-- api:end -->
 
 ## Options
@@ -57,8 +57,15 @@ protected readonly qty = signal<number | null>(1);
 - `format`: `Intl.NumberFormatOptions` for the display, e.g. `{ style: 'currency', currency: 'EUR' }`.
   Defaults to the plain number with no grouping.
 - Project a `ruby-icon` to lead the value and any other content (a unit) to follow it.
+- `readonly`: the value stays selectable and copyable, and keys, the wheel and the step buttons
+  leave it unchanged. `disabled` locks the field and dims it; a form that disables the control
+  disables it too.
+- `(touch)` emits once focus leaves the field, not when it moves to a step button. Reactive and
+  signal forms mark the control touched then, and an invalid value turns the edge red.
 - `placeholder`, `aria-label`, `decreaseLabel` and `increaseLabel` for the text. The step labels
   default to the app's labels (see [labels.md](../labels.md)).
+
+Set an app-wide default with `provideRuby({ defaults: { numberField: { largeStep: 5 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
 ## Patterns
 

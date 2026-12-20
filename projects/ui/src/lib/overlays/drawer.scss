@@ -33,6 +33,19 @@
   }
 }
 
+// Nonmodal: the page stays visible and usable around the panel.
+.ruby-drawer-backdrop[data-nonmodal],
+:root[data-ruby-reduce-transparency] .ruby-drawer-backdrop[data-nonmodal] {
+  pointer-events: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+
+  .ruby-drawer {
+    pointer-events: auto;
+  }
+}
+
 .ruby-drawer {
   // Modal: the deeper float shadow, so a menu opened from it still separates.
   --s-drop: var(--f1-drop-lift);

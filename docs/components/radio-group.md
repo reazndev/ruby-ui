@@ -41,7 +41,7 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-radio-group` (RubyRadioGroup) | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null`<br>`orientation: NgpOrientation = 'vertical'` |
+| `ruby-radio-group` (RubyRadioGroup) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null`<br>`orientation: NgpOrientation = 'vertical'` |
 | `ruby-radio` (RubyRadio) | from primitive: value, disabled |
 <!-- api:end -->
 
@@ -52,6 +52,7 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
 | `orientation`: `vertical` (default) or `horizontal` | Vertical for labels of any length. Horizontal lays options in a row and wraps; use it for two or three short options |
 | `[(value)]` | The picked `ruby-radio` value. `null` for none |
 | `disabled` (group) | Locks every option |
+| `readonly` (group) | Shows the value and keeps it in the form, but the user cannot change it. It stays focusable and announces read-only. Signal forms set it from the field's `readonly` state. Arrow keys still move focus between options |
 | `value`, `disabled` (`ruby-radio`) | One option's value, and whether that option is locked |
 
 ## Patterns

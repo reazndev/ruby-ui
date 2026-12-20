@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 
 import { RubySkeleton } from '../feedback/skeleton';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyAspectFrame } from '../layout/aspect-frame';
 
 /**
@@ -66,7 +67,7 @@ export class RubyImage {
   readonly alt = input.required<string>();
   /** CSS aspect ratio, e.g. `7/5`, `16/9`, `1`. */
   readonly ratio = input<string | number>('7/5');
-  readonly lazy = input(true, { transform: booleanAttribute });
+  readonly lazy = input(injectRubyDefaults('image').lazy ?? true, { transform: booleanAttribute });
   readonly errored = output<Event>();
   protected readonly failed = linkedSignal({ source: this.src, computation: () => false });
 

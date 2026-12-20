@@ -11,7 +11,7 @@ related: [checkbox, toggle-button, segmented-control, toggle-group, settings]
 
 # Switch
 
-An on/off switch whose knob holds an icon that morphs from a cross to a check, with a ruby track
+An on/off switch whose knob holds an icon that morphs from a cross to a check, with an accent track
 when on. The text is the label, placed before the track.
 
 ## Use it when / not when
@@ -38,7 +38,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-switch` | `disabled: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-switch` | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -47,6 +47,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/choice';
 |---|---|
 | `[(checked)]` | On or off. Works with signals, reactive forms and template forms |
 | `disabled` | Locks the switch. A form that disables the control locks it too |
+| `readonly` | Shows the value and keeps it in the form, but the user cannot change it. It stays focusable and announces read-only. Signal forms set it from the field's `readonly` state |
 | `required` | Announces the requirement. Use `Validators.requiredTrue` from `@angular/forms` to reject an unchecked value. |
 | Text content | The label, before the track. No text: set `aria-label` |
 
@@ -94,7 +95,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 | `--ruby-switch-width` | Width of the track | 46px |
 | `--ruby-switch-height` | Height of the track; the knob follows it | 26px |
 | `--ruby-switch-padding` | Space between track and knob | 3px |
-| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | `--r` (pill) |
+| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | Pill in Base, `--r` in Ruby |
 | `--ruby-switch-gap` | Space between label and track | 12px |
 | `--ruby-switch-font-size` | Label size | 14px |
 

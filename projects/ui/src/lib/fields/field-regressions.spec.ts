@@ -82,7 +82,9 @@ it('keeps a completed OTP valid and ignores paste during verification', () => {
   expect(fixture.componentInstance.value()).toBe('123456');
   fixture.componentRef.setInput('busy', true);
   fixture.detectChanges();
-  const paste = Object.assign(new Event('paste'), { clipboardData: { getData: () => '999999' } });
+  const paste = Object.assign(new Event('paste'), {
+    clipboardData: { getData: () => '999999' },
+  });
   input.dispatchEvent(paste);
   expect(fixture.componentInstance.value()).toBe('123456');
 });
@@ -131,7 +133,10 @@ it('paints only parsed colors on the picker and its swatches', () => {
 class PickerForm {
   readonly date = new FormControl<string | Date | null>('2026-12-17', Validators.required);
   readonly tags = new FormControl<string[]>([], Validators.required);
-  readonly range = new FormControl({ start: new Date(2026, 0, 1), end: new Date(2026, 0, 5) });
+  readonly range = new FormControl({
+    start: new Date(2026, 0, 1),
+    end: new Date(2026, 0, 5),
+  });
 }
 
 it('connects form labels, plain server messages and required picker states', () => {
@@ -146,7 +151,9 @@ it('connects form labels, plain server messages and required picker states', () 
   expect(tags.hasAttribute('aria-invalid')).toBe(false);
   fixture.componentInstance.tags.markAsTouched();
   fixture.componentInstance.date.markAsTouched();
-  fixture.componentInstance.date.setErrors({ server: { message: '<b>Busy</b>' } });
+  fixture.componentInstance.date.setErrors({
+    server: { message: '<b>Busy</b>' },
+  });
   fixture.detectChanges();
   expect(date.getAttribute('aria-invalid')).toBe('true');
   expect(tags.getAttribute('aria-invalid')).toBe('true');
@@ -173,4 +180,18 @@ it('leaves invalid times empty and accepts single digits', () => {
   expect(parts('99:99')).toEqual([null, null]);
   expect(parts('9:5')).toEqual(['9', '5']);
   expect(parts('09:30:15')).toEqual([null, null]);
+});
+
+it('reads seconds only when the field shows them and still takes HH:mm', () => {
+  const fixture = TestBed.createComponent(RubyTimeField);
+  fixture.componentRef.setInput('seconds', true);
+  const parts = (value: string) => {
+    fixture.componentRef.setInput('value', value);
+    fixture.detectChanges();
+    return Array.from(fixtureHost(fixture).querySelectorAll('[role="spinbutton"]'), (segment) =>
+      segment.getAttribute('aria-valuenow'),
+    );
+  };
+  expect(parts('09:30:15')).toEqual(['9', '30', '15']);
+  expect(parts('09:30')).toEqual(['9', '30', '0']);
 });

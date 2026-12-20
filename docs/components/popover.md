@@ -14,6 +14,9 @@ related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialo
 A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
 opening from the trigger.
 
+With `reposition`, the panel follows its trigger as you scroll. Browsers with CSS anchor positioning
+can move both together before the next scroll event. Floating UI still decides when to flip or shift
+the panel and handles scrolling in other browsers.
 When neither side of the trigger has enough room, the panel shifts into view. Tall content scrolls inside the panel.
 
 ## Use it when / not when
@@ -100,9 +103,8 @@ protected readonly copy = rubyCopy;
 
 - Placement, focus, Escape and outside clicks come from ng-primitives (floating-ui).
 - An icon-only trigger needs `aria-label`, as in the patterns above.
-- Motion: once placed, the panel grows from a 0.92 scale with its origin at the trigger's
-  centre. Nothing comes from the page centre. Reopened while it is still fading out, it grows back
-  from where the exit got to.
+- The panel grows from the trigger and shrinks back into it faster. Its contents stay in place.
+  Reopening the panel as it closes reverses the motion.
 
 ## Restyling
 

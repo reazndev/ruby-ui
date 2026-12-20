@@ -10,9 +10,10 @@
   > .ruby-aspect-frame {
     border-radius: inherit;
   }
-  video {
-    cursor: pointer;
-  }
+}
+// Without controls the picture is not a play button.
+.ruby-video[data-controls] video {
+  cursor: pointer;
 }
 
 // The controls fade and sink a little while a playing video rests.
@@ -21,7 +22,7 @@
   translate: 0 6px;
   pointer-events: none;
 }
-.ruby-video[data-idle] video {
+.ruby-video[data-controls][data-idle] video {
   cursor: none;
 }
 

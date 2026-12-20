@@ -1,8 +1,8 @@
 ---
 name: Stepper
 group: Navigation
-classes: [RubyStepper, RubyStep]
-selectors: [ruby-stepper, ruby-step]
+classes: [RubyStepper, RubyStep, RubyStepLabelTemplate]
+selectors: [ruby-stepper, ruby-step, ng-template[rubyStepLabel]]
 showcase: /stepper
 summary: Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps
 layer: "−1 (step grooves, ruby fill), +1 (Continue button)"
@@ -43,6 +43,7 @@ import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
 |---|---|
 | `ruby-stepper` (RubyStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void`<br>`(blocked): number`<br>`linear: boolean = –`<br>`selectedIndex: number = –`<br>`selected: CdkStep \| undefined = –`<br>`orientation: StepperOrientation = –`<br>`(selectionChange): StepperSelectionEvent`<br>`(selectedIndexChange): number` |
 | `ruby-step` (RubyStep) | `stepControl: StepControl = –`<br>`label: string = –`<br>`errorMessage: string = –`<br>`aria-label: string = –`<br>`aria-labelledby: string = –`<br>`state: StepState = –`<br>`editable: boolean = –`<br>`optional: boolean = –`<br>`completed: boolean = –`<br>`hasError: boolean = –`<br>`(interacted): CdkStep` |
+| `ng-template[rubyStepLabel]` (RubyStepLabelTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -60,6 +61,11 @@ The CDK's error and state inputs do not add icons or messages to that row.
 - `linear` (CDK stepper input, used in the showcase): the user cannot move past a step that is not
   completed.
 - `(finish)`: fires when Continue is pressed on the last step.
+- `ng-template rubyStepLabel` (`RubyStepLabelTemplate`, in `RubyStepperImports`) inside a
+  `ruby-step`: your own content for the step's name in the caption, after "2 of 4 ·". The context is
+  the step's `label`. Keep setting `label`: it still names the step's groove for screen readers.
+- Set `controls` for an app or a route with `provideRubyDefaults({ stepper: { controls: false } })`
+  ([configuration](../configuration.md)); `controls` on the element wins.
 
 ## Patterns
 
@@ -144,5 +150,7 @@ root CDK direction at its initial value.
   Back or Finish next to the built-in ones.
 - Only the current step's content is in the DOM. Anything a step keeps in local component state is
   lost when the user moves on.
+- The caption is a live region, so a `rubyStepLabel` template is read out when its step becomes
+  current. Keep it short and text-only.
 - The stepper draws its own grooves; it does not render `ruby-step-track`. Use [step-track](step-track.md)
   for progress outside a stepper.

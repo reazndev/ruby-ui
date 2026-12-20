@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 
 import { onScreen } from '../effects/on-screen';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { isNonZero, nonZeroOr } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -80,7 +81,7 @@ export type RubyMarqueeLook = 'strip' | 'rail' | 'tray';
 export class RubyMarquee {
   readonly look = input<RubyMarqueeLook>('strip');
   /** Pixels per second at the default speed; the global speed scales it. */
-  readonly speed = input(40, { transform: numberAttribute });
+  readonly speed = input(injectRubyDefaults('marquee').speed ?? 40, { transform: numberAttribute });
   /** Travel right instead of left. */
   readonly reverse = input(false, { transform: booleanAttribute });
 

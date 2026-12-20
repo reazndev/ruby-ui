@@ -108,7 +108,11 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
           placement: placement(),
           look: look(),
           search: search(),
+          searchIcon: searchIcon(),
+          filter: filter(),
+          clearable: clearable(),
           loading: loading(),
+          readonly: readonly(),
           disabled: disabled(),
         }"
       >
@@ -133,7 +137,13 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               aria-label="Look"
           /></label>
           <ruby-switch [(checked)]="search">Search</ruby-switch>
+          @if (search()) {
+            <ruby-switch [(checked)]="searchIcon">Search icon</ruby-switch>
+            <ruby-switch [(checked)]="filter">Filter</ruby-switch>
+          }
+          <ruby-switch [(checked)]="clearable">Clearable</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -141,7 +151,11 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             [placement]="placement()"
             [look]="look()"
             [search]="search()"
+            [searchIcon]="searchIcon()"
+            [filter]="filter()"
+            [clearable]="clearable()"
             [loading]="loading()"
+            [readonly]="readonly()"
             [disabled]="disabled()"
             [options]="statuses"
             [(value)]="tweaked"
@@ -166,7 +180,11 @@ export class PickSelectPage {
   protected readonly tweaked = signal<string | undefined>(undefined);
   protected readonly look = signal<RubySelectLook>('field');
   protected readonly search = signal(false);
+  protected readonly searchIcon = signal(true);
+  protected readonly filter = signal(true);
   protected readonly lookOptions = pickOptions<RubySelectLook>(['field', 'quiet']);
+  protected readonly clearable = signal(false);
   protected readonly loading = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
 }

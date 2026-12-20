@@ -45,12 +45,15 @@ import { RubyMessageImports, RubyPromptComposerImports, RubyThread } from '@reaz
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-thread` as rubyThread | – |
+| `ruby-thread` as rubyThread | `(reachedStart): void` |
 <!-- api:end -->
 
 ## Options
 
-No options. The look comes from [message](message.md) and the composer.
+The look comes from [message](message.md) and the composer.
+
+- `(reachedStart)` fires when the reader scrolls to the top of the list. Load the previous page and put its messages first. It fires once each time the top is reached, so it fires again after the new messages push the reader away from the top.
+- Anything you put inside that is not a message or the footer scrolls with the messages, such as an unread line between two messages.
 
 ## Patterns
 
@@ -84,6 +87,45 @@ import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
 .foot { display: flex; flex-direction: column; gap: 10px; }
 ```
 
+```html
+<!-- Older history on demand, and an unread line before the first new message -->
+<ruby-thread (reachedStart)="loadOlder()">
+  @if (loadingOlder()) {
+    <ruby-spinner class="older" label="Loading earlier messages" />
+  }
+  @for (m of messages(); track m.id) {
+    @if (m.id === firstUnreadId()) {
+      <p class="unread" role="separator">New messages</p>
+    }
+    <ruby-message [from]="m.from">{{ m.text }}</ruby-message>
+  }
+  <ruby-prompt-composer rubyThreadFooter (send)="ask($event)" />
+</ruby-thread>
+```
+
+```css
+.older { align-self: center; }
+.unread { margin: 0; text-align: center; font: 500 12px/16px var(--font); color: var(--fg-3); }
+```
+
+```ts
+import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+// imports: [RubySpinner]
+
+// In the component: ignore a second call while a page loads, and stop when the history ends
+loadOlder(): void {
+  if (this.loadingOlder() || this.reachedEnd()) {
+    return;
+  }
+  this.loadingOlder.set(true);
+  this.chat
+    .loadPage()
+    .then((older) => this.messages.update((list) => [...older, ...list]))
+    .catch((error: unknown) => this.chat.report(error))
+    .finally(() => this.loadingOlder.set(false));
+}
+```
+
 ## Design advice
 
 - One thread per view. Its height is the view's height; let the messages scroll inside it, not the page.
@@ -95,6 +137,7 @@ import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
 
 - The list is a `log` region with `aria-live="off"`, so screen readers do not read every streamed token. Announce the finished answer with the streaming text's own "Reply ready" (it fires when `streaming` turns off).
 - When the reader is scrolled up, the jump button appears. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
+- Older messages put before the first one keep the reader's place: ng-primitives moves the scroll by their height, so the message being read does not move. They appear without motion.
 - Motion: new messages rise in (see [message](message.md)). The thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at Instant.
 
 ## Restyling
@@ -111,3 +154,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Without a height the thread grows with its content and never scrolls. Give the thread, or a parent it fills, a height.
 - Anything that is not marked `rubyThreadFooter` goes into the scrolling list. Mark the composer and suggestions as footer.
 - Outside a thread a `ruby-message` does not keep the newest message in view; always put messages inside a thread.
+- `(reachedStart)` comes from scrolling only. If the first page does not fill the thread, the reader cannot scroll, so load enough messages to fill it.
+- Put older messages as direct children of the thread (an `@for` straight inside it). Wrapped in an extra element, they no longer keep the reader's place.

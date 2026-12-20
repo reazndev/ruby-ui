@@ -42,7 +42,11 @@ import { RubyControlShape } from '../foundations/shape/control-shape';
     provideValueAccessor(() => RubyToggleGroup),
     { provide: RUBY_TOGGLE_HOST, useExisting: forwardRef(() => RubyToggleGroup) },
   ],
-  host: { class: 'ruby-toggle-group ruby-toggles', 'data-layer': '-1' },
+  host: {
+    class: 'ruby-toggle-group ruby-toggles',
+    'data-layer': '-1',
+    '[attr.aria-invalid]': 'showInvalid() || null',
+  },
   template: `
     <ruby-fuse
       [items]="items()"
@@ -64,6 +68,8 @@ export class RubyToggleGroup<T = unknown> extends RubyFormControl<T[]> implement
   protected readonly picked = computed(() => this.toggles().map((t) => t.selected()));
 
   readonly selectOnFocus = false;
+  // A group role has no required or read-only state; only the invalid state stays on the host.
+  protected override readonly ariaOnHost = false;
 
   constructor() {
     super();

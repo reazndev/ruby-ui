@@ -82,6 +82,8 @@ import { RubySeparator } from '@reazndev/ruby-ui/layout';
   highlight under its pick, with the picked button's corner, and its items never fuse.
 - Put a separator on each side of a group when it sits between other items.
 
+Set an app-wide default with `provideRuby({ defaults: { toolbar: { tooltips: true } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```ts

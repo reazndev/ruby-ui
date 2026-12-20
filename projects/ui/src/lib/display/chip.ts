@@ -16,7 +16,7 @@ import { nonZeroOr } from '../foundations/numeric';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyX } from '../icons/icons';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /**
  * While the width clips the content, its cut side fades out instead of ending hard. The fade sits in
@@ -206,11 +206,11 @@ export type RubyChipVariant = 'sunken' | 'tint';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyChip {
-  private readonly t = injectRubyLabels();
   readonly variant = input<RubyChipVariant>('sunken');
   readonly tone = input<RubyTone>('neutral');
   readonly removable = input(false, { transform: booleanAttribute });
-  readonly removeLabel = input(this.t.remove);
+  readonly removeLabelOverride = input<string>(undefined, { alias: 'removeLabel' });
+  readonly removeLabel = injectLabelOr(this.removeLabelOverride, 'remove');
   readonly removed = output<void>();
 
   protected readonly x = rubyX;

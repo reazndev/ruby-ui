@@ -72,7 +72,7 @@ export class SitePalette {
   private readonly colors = inject(RubyPalette);
   private request: AbortController | null = null;
 
-  /** The applied palette, or null for ruby. */
+  /** The applied palette, or null for the active appearance. */
   readonly palette = signal<SitePaletteResult | null>(this.stored());
   readonly state = signal<SitePaletteState>({ kind: 'idle' });
 
@@ -111,7 +111,10 @@ export class SitePalette {
       this.state.set(
         palette.accent !== null
           ? { kind: 'idle' }
-          : { kind: 'note', message: 'No accent color found, so ruby stays' },
+          : {
+              kind: 'note',
+              message: 'No accent color found. Your accent stays the same.',
+            },
       );
     } catch (e) {
       if (request.signal.aborted) {

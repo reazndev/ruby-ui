@@ -6,12 +6,15 @@ import {
   Component,
   computed,
   contentChild,
+  Directive,
   effect,
   ElementRef,
   inject,
   input,
   model,
+  output,
   signal,
+  TemplateRef,
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
@@ -26,31 +29,71 @@ import {
 } from 'ng-primitives/select';
 import { uniqueId } from 'ng-primitives/utils';
 
-import { isTypingKey, optionRows, type RubyPickOption, typeahead } from './option';
+import {
+  compareValues,
+  isTypingKey,
+  listOf,
+  optionName,
+  optionRows,
+  pickedOptions,
+  type RubyPickOption,
+  typeahead,
+  updateQuery,
+} from './option';
 import {
   RubyOptionContent,
   RubyOptionEmpty,
+  RubyOptionEmptyTemplate,
+  RubyOptionGroup,
+  RubyOptionGroupTemplate,
   RubyOptionList,
   RubyOptionTemplate,
 } from './option-list';
 import { PICK_OFFSET, RubyPickFloat, type RubyPickPlacement } from './pick-float';
+import { RubyIconButton } from '../actions/button';
 import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField, RubyInput } from '../fields/field';
 import { RubySearch, RubySearchClear } from '../fields/search';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { cupShape } from '../foundations/shape/kinds';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { relatedNode, requireElement } from '../foundations/targets';
 import { RubyIcon } from '../icons/icon';
-import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
-import { injectRubyLabels } from '../services/labels';
+import { rubyChevronsUpDown, rubySearch, rubyX } from '../icons/icons';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
 /**
  * - `field`: a −1 well with a chevron, like a text field.
  * - `quiet`: no paint until hovered or open, for toolbars and other dense rows.
  */
 export type RubySelectLook = 'field' | 'quiet';
+
+/** What a `rubySelectValue` template receives: the picked option. */
+export interface RubySelectValueContext<T> {
+  readonly $implicit: RubyPickOption<T>;
+}
+
+/**
+ * Custom content for a picked value: the select's trigger, or each multi-select chip. Pass the
+ * options to type it: `<ng-template [rubySelectValue]="people" let-person>`.
+ */
+@Directive({ selector: 'ng-template[rubySelectValue]' })
+// oxlint-disable-next-line typescript/no-explicit-any -- A bare rubySelectValue infers nothing; any matches the bare rubyOption row.
+export class RubySelectValueTemplate<T = any> {
+  static ngTemplateContextGuard<T>(
+    _dir: RubySelectValueTemplate<T>,
+    _ctx: unknown,
+  ): _ctx is RubySelectValueContext<T> {
+    return true;
+  }
+  /** Only types the template context; the picker's own options are the source. */
+  readonly options = input<ReadonlyArray<RubyPickOption<T>> | ''>('', {
+    alias: 'rubySelectValue',
+  });
+  readonly template = inject<TemplateRef<RubySelectValueContext<T>>>(TemplateRef);
+}
 
 /**
  * A −1 field that opens a list to pick one value, on ng-primitives select (arrows, Home/End,
@@ -66,7 +109,8 @@ export type RubySelectLook = 'field' | 'quiet';
  *
  * `search` puts the library search field on top of the list. It takes focus on open, arrows still
  * move through the options, and results are ranked like the combobox's (cmdk's command score).
- * Typing on the closed trigger opens it with those letters.
+ * Typing on the closed trigger opens it with those letters. Turn `filter` off to rank on a server:
+ * `(queryChange)` reports the text and the list keeps the order of `options`.
  */
 @Component({
   selector: 'ruby-select',
@@ -86,8 +130,10 @@ export type RubySelectLook = 'field' | 'quiet';
     RubyOptionList,
     RubyOptionContent,
     RubyOptionEmpty,
+    RubyOptionGroup,
     RubyPickFloat,
     RubyAutoSkeleton,
+    RubyIconButton,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -102,21 +148,48 @@ export type RubySelectLook = 'field' | 'quiet';
     '[attr.aria-disabled]': 'state.disabled() || null',
     '[attr.data-ruby-open]': 'state.open() ? "" : null',
     '(keydown)': 'type($event)',
+    '(keydown.delete)': 'clear($event)',
+    '(keydown.backspace)': 'clear($event)',
   },
   template: `
     @if (label(); as l) {
       <span class="ruby-select-label">{{ l }}</span>
     }
     @if (selected(); as o) {
-      @if (o.icon; as icon) {
-        <ruby-icon
-          class="ruby-select-icon"
-          [icon]="icon"
-        />
+      @if (valueTemplate(); as custom) {
+        <span class="ruby-select-value">
+          <ng-container
+            [ngTemplateOutlet]="custom.template"
+            [ngTemplateOutletContext]="{ $implicit: o }"
+          />
+        </span>
+      } @else {
+        @if (o.icon; as icon) {
+          <ruby-icon
+            class="ruby-select-icon"
+            [icon]="icon"
+          />
+        }
+        <span class="ruby-select-value">{{ o.label }}</span>
       }
-      <span class="ruby-select-value">{{ o.label }}</span>
     } @else {
       <span class="ruby-select-value ruby-select-placeholder">{{ placeholder() }}</span>
+    }
+    @if (clearable() && !locked()) {
+      <button
+        rubyIconButton
+        type="button"
+        size="sm"
+        round
+        class="ruby-pick-clear"
+        tabindex="-1"
+        aria-hidden="true"
+        [icon]="clearIcon"
+        [attr.data-empty]="selected() ? null : ''"
+        [aria-label]="t.clear"
+        (mousedown)="$event.preventDefault()"
+        (click)="$event.stopPropagation(); clear()"
+      ></button>
     }
     <ruby-icon
       class="ruby-select-chevron"
@@ -142,14 +215,16 @@ export type RubySelectLook = 'field' | 'quiet';
             class="ruby-pick-search"
             rubySearch
           >
-            <ruby-icon [icon]="searchIcon" />
+            @if (searchIcon()) {
+              <ruby-icon [icon]="searchGlyph" />
+            }
             <input
               rubyInput
               ngpSelectInput
               [id]="searchId"
               [placeholder]="searchPlaceholder()"
               [value]="query()"
-              (input)="filter($event)"
+              (input)="searched($event)"
             />
             <button rubySearchClear></button>
           </ruby-field>
@@ -159,6 +234,7 @@ export type RubySelectLook = 'field' | 'quiet';
             [attr.aria-label]="host.getAttribute('aria-label')"
             [active]="state.activeDescendantManager.id()"
             (activate)="activate($event)"
+            (scrollEnd)="scrollEnd.emit()"
           >
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ruby-option-list>
@@ -167,6 +243,7 @@ export type RubySelectLook = 'field' | 'quiet';
             [rubySkeleton]="loading()"
             [active]="state.activeDescendantManager.id()"
             (activate)="activate($event)"
+            (scrollEnd)="scrollEnd.emit()"
           >
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ruby-option-list>
@@ -174,17 +251,16 @@ export type RubySelectLook = 'field' | 'quiet';
         <ng-template #optionRows>
           @for (o of rows(); track o.value) {
             @if (o.group && o.group !== rows()[$index - 1]?.group) {
-              <div
-                class="ruby-option-group"
-                aria-hidden="true"
-                >{{ o.group }}</div
-              >
+              <ruby-option-group
+                [name]="o.group"
+                [template]="groupTemplate()"
+              />
             }
             <div
               class="ruby-option"
               ngpSelectOption
               [ngpSelectOptionValue]="o.value"
-              [attr.aria-label]="o.group ? o.group + ', ' + o.label : null"
+              [attr.aria-label]="optionName(o, !!optionTemplate() && !loading())"
               [ngpSelectOptionDisabled]="!!o.disabled"
             >
               <ruby-option-content
@@ -195,7 +271,11 @@ export type RubySelectLook = 'field' | 'quiet';
               />
             </div>
           } @empty {
-            <ruby-option-empty />
+            <ruby-option-empty
+              [text]="emptyText()"
+              [template]="emptyTemplate()"
+              [query]="query()"
+            />
           }
         </ng-template>
       </div>
@@ -204,53 +284,97 @@ export type RubySelectLook = 'field' | 'quiet';
   styleUrls: ['./select.scss', './pick-panel.scss'],
 })
 export class RubySelect<T> extends RubyFormControl<T | undefined> {
+  protected readonly optionName = optionName;
   protected readonly optionTemplate = contentChild(RubyOptionTemplate);
-  private readonly t = injectRubyLabels();
+  protected readonly valueTemplate = contentChild(RubySelectValueTemplate);
+  protected readonly emptyTemplate = contentChild(RubyOptionEmptyTemplate);
+  protected readonly groupTemplate = contentChild(RubyOptionGroupTemplate);
+  protected readonly t = injectRubyLabels();
+  private readonly defaults = injectRubyDefaults('select');
   readonly options = input.required<ReadonlyArray<RubyPickOption<T>>>();
   readonly value = model<T | undefined>(undefined);
   /** How two values are matched, for object values that are not the same instance. */
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
   /** Above or below the trigger (see RubyPickPlacement). */
-  readonly placement = input<RubyPickPlacement>('bottom-start');
+  readonly placement = input<RubyPickPlacement>(this.defaults.placement ?? 'bottom-start');
   readonly open = model(false);
   readonly look = input<RubySelectLook>('field');
   /** A quiet name at the start of the field, with the value after it, for a select without a label above it. */
   readonly label = input<string>();
-  readonly placeholder = input(this.t.selectPlaceholder);
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = injectLabelOr(this.placeholderOverride, 'selectPlaceholder');
   /** A filter field on top of the list. */
-  readonly search = input(false, { transform: booleanAttribute });
-  readonly searchPlaceholder = input(this.t.search);
+  readonly search = input(this.defaults.search ?? false, { transform: booleanAttribute });
+  readonly searchPlaceholderOverride = input<string>(undefined, {
+    alias: 'searchPlaceholder',
+  });
+  readonly searchPlaceholder = injectLabelOr(this.searchPlaceholderOverride, 'search');
+  /** The magnifier at the start of the search field. */
+  readonly searchIcon = input(this.defaults.searchIcon ?? true, { transform: booleanAttribute });
+  /** Rank and filter options by the search text. Turn off when a server filters them. */
+  readonly filter = input(true, { transform: booleanAttribute });
+  /** Message shown when nothing matches. Defaults to "No results". */
+  readonly emptyText = input<string | null>(null);
+  /** The search text as the user types, clears it, or closes the list. */
+  readonly queryChange = output<string>();
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
+  /**
+   * The option of a picked value that `options` does not hold yet, such as a saved value before
+   * a server search returns it. A fresh option in `options` wins, matched with `compareWith`.
+   */
+  readonly selectedOption = input<RubyPickOption<T> | null>(null);
+  /** A button on the trigger that clears the picked value. Delete or Backspace does the same. */
+  readonly clearable = input(this.defaults.clearable ?? false, { transform: booleanAttribute });
+  /** The list scrolled to its last rows: append the next page to `options`. */
+  readonly scrollEnd = output<void>();
 
   protected readonly control = this.value;
   protected readonly empty = undefined;
+  /** Blocks every edit: picking and clearing. A read-only select does not open. */
+  protected readonly locked = computed(() => this.isDisabled() || this.readonly());
   protected readonly state: ReturnType<typeof ngpSelect<T>> = ngpSelect<T>({
     value: this.value,
     disabled: this.isDisabled,
-    compareWith: this.compareWith,
+    compareWith: computed(() => {
+      const compare = this.compareWith();
+      return (a: T | undefined, b: T | undefined) => compareValues(compare, a, b);
+    }),
     placement: this.placement,
     offset: signal(PICK_OFFSET),
-    onValueChange: (value) => this.commit(value),
-    onOpenChange: (open) => this.open.set(open),
+    onValueChange: (value) => {
+      if (!this.locked()) {
+        this.commit(value);
+      }
+    },
+    // ng-primitives reports the open before its overlay exists, so a close here would do nothing:
+    // the constructor's read-only effect closes the list once it is open.
+    onOpenChange: (open) => {
+      if (!(open && this.readonly())) {
+        this.open.set(open);
+      }
+    },
   });
   protected readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly chevrons = rubyChevronsUpDown;
   protected readonly cup = cupShape;
-  protected readonly searchIcon = rubySearch;
+  protected readonly searchGlyph = rubySearch;
+  protected readonly clearIcon = rubyX;
   protected readonly query = signal('');
   /** One id for both directives on the search input (ng-primitives input and select input). */
   protected readonly searchId = uniqueId('ruby-select-search');
 
-  protected readonly selected = computed(() => {
-    const value = this.state.value();
-    const same = this.state.compareWith();
-    return value === undefined || value === null
-      ? null
-      : (this.options().find((o) => same(o.value, value)) ?? null);
-  });
+  /** A server search (`filter` off) keeps the picked label while its results swap or load. */
+  private readonly known = pickedOptions(
+    this.options,
+    () => listOf(this.state.value()),
+    this.state.compareWith,
+    () => !this.filter(),
+    () => listOf(this.selectedOption()),
+  );
+  protected readonly selected = computed(() => this.known()[0] ?? null);
   protected readonly rows = computed(() =>
-    optionRows(this.options(), this.search() ? this.query() : '', this.loading()),
+    optionRows(this.options(), this.search() && this.filter() ? this.query() : '', this.loading()),
   );
 
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);
@@ -259,7 +383,7 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     super();
     afterRenderEffect(() => {
       const requested = this.open();
-      if (this.state.disabled()) {
+      if (this.locked()) {
         return;
       }
       untracked(() => {
@@ -270,12 +394,19 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
         }
       });
     });
+    // Read only keeps focus and ARIA (unlike disabled), so ng-primitives still opens on click and
+    // keys. Close at once, before the list paints; this also closes a list open when readonly turns on.
+    effect(() => {
+      if (this.readonly() && this.state.open()) {
+        untracked(() => this.state.closeDropdown({ immediate: true }));
+      }
+    });
     // A closed search list starts empty next time.
     let wasOpen = false;
     effect(() => {
       const open = this.state.open();
       if (wasOpen && !open) {
-        untracked(() => this.query.set(''));
+        untracked(() => this.setQuery(''));
       }
       wasOpen = open;
     });
@@ -302,8 +433,23 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     this.state.activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
   }
 
-  protected filter(event: Event): void {
-    this.query.set(requireElement(event.target, HTMLInputElement).value);
+  /** The clear button, or Delete and Backspace on the closed trigger (`key`). */
+  protected clear(key?: Event): void {
+    const ignored =
+      key !== undefined && (!this.clearable() || this.state.open() || key.target !== this.host);
+    if (ignored || this.locked() || !this.selected()) {
+      return;
+    }
+    key?.preventDefault();
+    this.commit(undefined);
+  }
+
+  protected searched(event: Event): void {
+    this.setQuery(requireElement(event.target, HTMLInputElement).value);
+  }
+
+  private setQuery(text: string): void {
+    updateQuery(this.query, this.queryChange, text);
   }
 
   protected isSelected(value: T): boolean {
@@ -313,13 +459,13 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
 
   /** Type-ahead: jump to the matching option, or pick it when closed (like a native select). */
   protected type(event: KeyboardEvent): void {
-    if (!isTypingKey(event) || this.state.disabled()) {
+    if (!isTypingKey(event) || this.locked()) {
       return;
     }
     if (this.search()) {
       // Typing on the closed trigger opens it and starts the search with that letter.
       if (!this.state.open()) {
-        this.query.set(event.key);
+        this.setQuery(event.key);
         this.state.openDropdown().catch((error: unknown) => reportError(error));
       }
       return;
@@ -339,9 +485,8 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
 
   /** The value of the highlighted option while open. */
   private activeValue(): T | undefined {
-    if (!this.state.open()) {
-      return undefined;
-    }
-    return this.rows()[this.state.activeDescendantManager.index()]?.value;
+    return this.state.open()
+      ? this.rows()[this.state.activeDescendantManager.index()]?.value
+      : undefined;
   }
 }

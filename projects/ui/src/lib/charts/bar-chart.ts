@@ -81,7 +81,9 @@ export class RubyBarChart extends RubyCartesianChart {
   readonly orientation = input<RubyBarOrientation>('vertical');
   readonly layout = input<RubyBarLayout>('grouped');
 
-  readonly kind = this.t.barChart;
+  get kind(): string {
+    return this.t.barChart;
+  }
   readonly key = 'box';
   readonly hover = 'band';
   protected readonly grow = true;
@@ -91,13 +93,13 @@ export class RubyBarChart extends RubyCartesianChart {
   protected readonly color = chartColor;
 
   /**
-   * The category that carries color and its value while nothing is hovered. By default the last
-   * column (the latest on a time axis) or, on horizontal ranked bars, the largest.
+   * The category that carries color and its value while nothing is hovered or selected. By default
+   * the last column (the latest on a time axis) or, on horizontal ranked bars, the largest.
    */
   readonly focus = input<number>();
 
   private readonly restIndex = computed(() => {
-    const focus = this.focus();
+    const focus = this.selected() ?? this.focus();
     if (focus !== undefined) {
       return focus;
     }

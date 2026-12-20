@@ -170,6 +170,10 @@ $dots: radial-gradient(
   .preview {
     padding: 24px 14px;
   }
+  .source ruby-code-block {
+    --ruby-code-block-font-size: 12px;
+    --ruby-code-block-padding: 8px;
+  }
   :host ::ng-deep .source {
     .ruby-code > code {
       min-width: 0;
@@ -177,12 +181,6 @@ $dots: radial-gradient(
     .ruby-code-text {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-    }
-    .ruby-code {
-      font-size: 12px;
-    }
-    .ruby-code-frame {
-      --code-pad: 8px;
     }
     .ruby-code-no {
       padding-right: 10px;

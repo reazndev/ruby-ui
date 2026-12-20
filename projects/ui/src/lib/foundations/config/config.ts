@@ -12,10 +12,13 @@ import {
   signal,
 } from '@angular/core';
 
+import type { RubyLabels } from './labels';
+import { RubyLocaleState } from './locale';
 import { upsertManagedStyle } from './style-tag';
 import {
   RUBY_CONFIG,
   RUBY_LABELS_OVERRIDE,
+  type RubyAppearance,
   type RubyConfigOptions,
   type RubyFeature,
   type RubyStyleConfig,
@@ -98,6 +101,8 @@ const GEOMETRY: ReadonlyArray<keyof RubyStyleConfig> = [
   'floatPadding',
   'smooth',
   'density',
+  'font',
+  'fontMono',
   'focusWidth',
   'focusOffset',
 ];
@@ -162,11 +167,39 @@ export class RubyConfig {
   private readonly animator = inject(RubyShapeAnimator);
   private readonly current = signal<Readonly<RubyStyleConfig>>(this.options.style ?? {});
 
+  private readonly preset = signal<RubyAppearance>(this.options.appearance ?? 'base');
+  readonly appearance = this.preset.asReadonly();
+
   /** The style options in effect. */
   readonly style = this.current.asReadonly();
 
+  private readonly localeState = inject(RubyLocaleState);
+
+  /** The locale numbers and dates use. Starts from Angular's `LOCALE_ID`. */
+  readonly locale = this.localeState.locale.asReadonly();
+
+  /** The app's own labels, merged over English. Starts from `provideRuby({ labels })`. */
+  readonly labels = this.localeState.labels.asReadonly();
+
   constructor() {
+    this.writeAppearance();
     this.write();
+  }
+
+  /** Keep app overrides, theme and motion when changing the preset. */
+  setAppearance(appearance: RubyAppearance): void {
+    if (this.preset() === appearance) {
+      return;
+    }
+    this.preset.set(appearance);
+    this.writeAppearance();
+    if (this.browser) {
+      this.animator.redrawAll();
+    }
+  }
+
+  private writeAppearance(): void {
+    this.doc.documentElement.setAttribute('data-ruby-appearance', this.preset());
   }
 
   /** Changes some style options and keeps the rest. */
@@ -177,6 +210,24 @@ export class RubyConfig {
   /** Goes back to the style options passed to `provideRuby`. */
   resetStyle(): void {
     this.apply(this.options.style ?? {});
+  }
+
+  /**
+   * Switches the locale of numbers and dates on screen. Throws a `RangeError` for a tag that is
+   * not a valid BCP 47 language tag.
+   */
+  setLocale(locale: string): void {
+    // A single tag canonicalizes to exactly one tag, or throws.
+    const [canonical] = Intl.getCanonicalLocales(locale);
+    this.localeState.locale.set(canonical);
+  }
+
+  /**
+   * Replaces the app's labels; keys left out show English. Labels set by `provideRubyLabels` keep
+   * winning over these.
+   */
+  setLabels(labels: Partial<RubyLabels>): void {
+    this.localeState.labels.set(labels);
   }
 
   private apply(next: RubyStyleConfig): void {

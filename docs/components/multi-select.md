@@ -1,8 +1,8 @@
 ---
 name: Multi-select
 group: Pickers
-classes: [RubyMultiSelect]
-selectors: [ruby-multi-select]
+classes: [RubyMultiSelect, RubySelectValueTemplate, RubyOptionTemplate, RubyOptionGroupTemplate, RubyOptionEmptyTemplate]
+selectors: [ruby-multi-select, ng-template[rubySelectValue], ng-template[rubyOption], ng-template[rubyOptionGroup], ng-template[rubyOptionEmpty]]
 showcase: /multi-select
 summary: A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees
 layer: −1 field with sunken chips, −2 suggestion well that slides out from under it
@@ -45,7 +45,11 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-multi-select')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
+| `ruby-multi-select` (RubyMultiSelect) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`id = uniqueId('ruby-multi-select')`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false`<br>`selectedOptions: ReadonlyArray<RubyPickOption<T>> = []`<br>`clearable: boolean = false`<br>`[(open)]: boolean = false`<br>`openOnFocus: boolean = false`<br>`searchIcon: boolean \| undefined = undefined`<br>`maxChips: number \| null = null`<br>`maxSelected: number \| null = null`<br>`(scrollEnd): void` |
+| `ng-template[rubySelectValue]` (RubySelectValueTemplate) | `rubySelectValue: ReadonlyArray<RubyPickOption<T>> \| '' = ''` |
+| `ng-template[rubyOption]` (RubyOptionTemplate) | `rubyOption: ReadonlyArray<RubyPickOption<T>> \| '' = ''` |
+| `ng-template[rubyOptionGroup]` (RubyOptionGroupTemplate) | – |
+| `ng-template[rubyOptionEmpty]` (RubyOptionEmptyTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -59,16 +63,43 @@ picked = signal<string[]>(['bug']);
 - `loading` shows skeleton rows in the open list.
 - `placement` opens the list below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
   When you zoom in and pan, the list stays aligned with the field.
+- `placement` can start from an app default. See [Component defaults](../configuration.md#component-defaults).
+- `maxChips` shows that many chips and folds the rest into one "2 more" chip. Backspace still
+  removes the last picked value, hidden or not.
+- `maxSelected` caps the number of picks. At the cap, the options not picked are disabled until
+  the user removes one.
+- `clearable` (off by default) adds a button that removes every pick.
+- `openOnFocus` (off by default) opens the list when the field takes focus, including by Tab.
+- `searchIcon` shows the magnifier at the start of the field. Unset, only `look="count"` shows it.
+- Bind `[(open)]` to open or close the list from code, or to follow it.
+- `readonly` shows the chips without remove buttons, keeps the list closed and ignores typing.
+- `selectedOptions` labels saved values that `options` does not hold yet, and `(scrollEnd)` asks
+  for the next page. See [a saved value and paged results](select.md#a-saved-value-and-paged-results).
 
 ## Patterns
+
+### Custom chips
+
+A `rubySelectValue` template replaces the text of each chip. The chip keeps its shape and its
+remove button, named "Remove <label>". Pass the options to type the variable.
+
+```html
+<ruby-multi-select [options]="people" [(value)]="watchers" aria-label="Watchers">
+  <ng-template [rubySelectValue]="people" let-person>
+    {{ person.label }} · {{ person.value.team }}
+  </ng-template>
+</ruby-multi-select>
+```
 
 ### Server search
 
 Listen to `(queryChange)` and set `[filter]="false"` to keep server order. Set `loading` while
 the request runs and ignore stale responses. Clearing the query emits an empty string.
 For object values, compare stable keys with `[compareWith]="sameUser"`, where
-`sameUser = (a?: User, b?: User) => a?.id === b?.id`. Keep selected options in the options
-array so the field can show their labels. Pass `id` for the inner input or call `focus()`
+`sameUser = (a?: User, b?: User) => a?.id === b?.id`. While `filter` is off,
+the chips keep the labels of the picked options when the results swap or
+`loading` empties them. A fresh option for a value in `options` replaces its kept label, and a
+cleared or removed value forgets it. Pass `id` for the inner input or call `focus()`
 on the component to send focus there.
 
 
@@ -106,6 +137,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Disabling the field hides the chip removal buttons and blocks Backspace. The current selection stays visible.
 - Combobox keys come from ng-primitives. Backspace in an empty field removes the last chip.
 - Each chip's remove button is named "Remove <label>".
+- The clear button is named "Clear" and joins the tab order only while something is picked.
+- The "2 more" chip is plain text with no button, so screen readers read it as part of the field.
 - Name the field with `aria-label`.
 - The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
   New chips scale in, removed chips fold away and their neighbours slide into place.
@@ -128,7 +161,8 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
   with a remove button. Supply matching options with labels for object values.
 
 - Set `emptyText` to change the message shown when there are no matches.
-- Give options unique values. See [grouped options and custom rows](select.md#grouped-options-and-custom-rows).
+- Give options unique values. See [grouped options and custom rows](select.md#grouped-options-and-custom-rows)
+  for the row, group heading and empty templates.
 - Long labels and queries use exact, prefix, substring and ordered-letter matches to keep search responsive.
   The literal value `'all'` selects only its own row.
 

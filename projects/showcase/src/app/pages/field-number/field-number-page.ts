@@ -209,7 +209,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               aria-label="Max"
           /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-          <ruby-switch [(checked)]="readonly">Read-only</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-number-field

@@ -3,8 +3,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
-  type ElementRef,
+  ElementRef,
   forwardRef,
   inject,
   input,
@@ -30,14 +31,15 @@ import { RubyIndicator } from '../foundations/indicator/indicator';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /**
  * A one-time code input on ng-primitives input-otp: one hidden native input (autocomplete
  * `one-time-code`, paste anywhere, SMS autofill) drawn as separate −1 cells. While focused, a raised
  * thumb slides to the cell the next character goes into. New characters ease into place.
  * While `busy`, the cells slide together into one bar with a light sweeping across it; a rejected
- * code (`invalid`) uses the danger colour. Works with `[(value)]`, reactive forms and signal forms.
+ * code (`invalid`) uses the danger colour. `readonly` keeps the code focusable and copyable but
+ * blocks typing and pasting. Works with `[(value)]`, reactive forms and signal forms.
  *
  *   <ruby-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
  */
@@ -55,6 +57,7 @@ import { injectRubyLabels } from '../services/labels';
     '[attr.data-complete]': 'value().length === length() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '[attr.data-busy]': 'busy() ? "" : null',
+    '[attr.data-readonly]': 'readonly() ? "" : null',
     '[attr.aria-busy]': 'busy() || null',
     '[style.--gaps]': 'length() - 1',
     '[style.--seps]': 'separators()',
@@ -66,7 +69,7 @@ import { injectRubyLabels } from '../services/labels';
     <input
       #code
       ngpInputOtpInput
-      [readOnly]="busy()"
+      [readOnly]="busy() || readonly()"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-invalid]="invalid() || null"
     />
@@ -118,7 +121,6 @@ import { injectRubyLabels } from '../services/labels';
   styleUrl: './otp.scss',
 })
 export class RubyOtp implements ControlValueAccessor {
-  private readonly t = injectRubyLabels();
   readonly value = model('');
   /** Number of characters. */
   readonly length = input(6, { transform: numberAttribute });
@@ -140,7 +142,13 @@ export class RubyOtp implements ControlValueAccessor {
   readonly invalid = input(false, { transform: booleanAttribute });
   /** The code is being checked: the cells close into one bar with a sweeping light and take no input. */
   readonly busy = input(false, { transform: booleanAttribute });
-  readonly ariaLabel = input(this.t.oneTimeCode, { alias: 'aria-label' });
+  /**
+   * Shows the code and keeps it in the form, but the user cannot type, delete or paste. The input
+   * stays focusable, so the code can be selected and copied.
+   */
+  readonly readonly = input(false, { transform: booleanAttribute });
+  readonly ariaLabelOverride = input<string>(undefined, { alias: 'aria-label' });
+  readonly ariaLabel = injectLabelOr(this.ariaLabelOverride, 'oneTimeCode');
   /** Emits the code once every cell is filled. */
   readonly complete = output<string>();
 
@@ -191,6 +199,19 @@ export class RubyOtp implements ControlValueAccessor {
   constructor() {
     // The checking sweep is the skeleton's.
     inject(RubySkeletonStyleLoader).load();
+    // A read-only input still fires `paste`, and the primitive writes the pasted code itself.
+    // Capturing on the host stops the event before it reaches the primitive's listener.
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const blockPaste = (event: ClipboardEvent): void => {
+      if (this.readonly()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    host.addEventListener('paste', blockPaste, { capture: true });
+    inject(DestroyRef).onDestroy(() =>
+      host.removeEventListener('paste', blockPaste, { capture: true }),
+    );
     // A check that ends before the cells start sliding, or a single cell that never slides, fires
     // no transition event. The cells are back in place after one move at the latest.
     effect((onCleanup) => {

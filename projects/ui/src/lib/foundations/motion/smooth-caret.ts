@@ -336,8 +336,9 @@ export class RubySmoothCaret {
     const parent = el.parentElement!.getBoundingClientRect();
     const box = el.getBoundingClientRect();
     const contentLeft = (box.left - parent.left) / k + el.clientLeft + parseFloat(cs.paddingLeft);
+    // From the border box, not clientWidth: Firefox leaves an input's padding out of clientWidth.
     const contentRight =
-      (box.left - parent.left) / k + el.clientLeft + el.clientWidth - parseFloat(cs.paddingRight);
+      (box.right - parent.left) / k - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
     const position = cs.direction === 'rtl' ? contentRight - width : contentLeft + width;
     const x = Math.min(contentRight, Math.max(contentLeft, position - el.scrollLeft));
 

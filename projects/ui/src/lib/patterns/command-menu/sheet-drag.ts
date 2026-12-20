@@ -2,9 +2,10 @@ import { DestroyRef, Directive, ElementRef, inject, input, output } from '@angul
 
 import { dragVelocity, NO_DRAG, rubberBand } from '../../foundations/motion/drag';
 import { requireElement } from '../../foundations/targets';
+import { whenAllowed } from '../../overlays/modal-surface';
 
 /** Below this width the command menu is a full-height sheet that rises from the bottom. */
-export const SHEET = '(max-width: 640px)';
+const SHEET = '(max-width: 640px)';
 
 /** Pointer travel before a press becomes a drag, so taps on the head's buttons still work. */
 const DRAG_SLOP = 6;
@@ -29,6 +30,13 @@ const SAMPLE_WINDOW = 90;
 })
 export class RubySheetDrag {
   readonly sheet = input.required<HTMLElement>({ alias: 'rubySheetDrag' });
+  /**
+   * Asked when a release would close the sheet. Refused, or still deciding, the sheet eases back;
+   * a late yes slides it out from its resting place.
+   */
+  readonly allows = input<() => boolean | Promise<boolean>>(() => true, {
+    alias: 'rubySheetDragAllows',
+  });
   /** The sheet was dragged away; it is already on its way out. */
   readonly dismissed = output<void>();
 
@@ -101,7 +109,7 @@ export class RubySheetDrag {
         e.type === 'pointerup' &&
         (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)
       ) {
-        this.dismiss();
+        this.release();
       } else {
         this.settle();
       }
@@ -116,6 +124,19 @@ export class RubySheetDrag {
     win.addEventListener('pointerup', up);
     win.addEventListener('pointercancel', up);
     this.endPress = end;
+  }
+
+  private release(): void {
+    const decision = this.allows()();
+    if (decision === true) {
+      this.dismiss();
+      return;
+    }
+    this.settle();
+    if (decision !== false) {
+      // The panel may have closed some other way while the app decided.
+      whenAllowed(decision, () => this.host.isConnected && this.dismiss());
+    }
   }
 
   /** Back to the stylesheet, which eases the sheet home from where it was let go. */

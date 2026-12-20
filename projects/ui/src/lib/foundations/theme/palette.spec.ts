@@ -50,6 +50,14 @@ describe('paletteCss', () => {
     expect(block(sheet, "[data-theme='dark'] {")).toContain('--ruby-700: #0271f3;');
   });
 
+  it('keeps floats on the custom ramp when the ground matches Ruby', () => {
+    const sheet = paletteCss({ ground: '#eceae6' });
+    const light = block(sheet, ":root, [data-theme='light'] {");
+    expect(light).toContain('--l-f1-bg: #f4f2ee;');
+    expect(light).toContain('--f1-top: #f4f2ee;');
+    expect(light).not.toContain('--ruby-700');
+  });
+
   it('tints the light ink toward the ground and keeps the dark ink black', () => {
     const sheet = paletteCss(BLUE);
     expect(block(sheet, ":root, [data-theme='light'] {")).not.toContain('--ink: 36 30 24;');

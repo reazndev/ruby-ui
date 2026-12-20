@@ -1,8 +1,10 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   inject,
   input,
   model,
@@ -17,7 +19,11 @@ import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RubyShapeClip } from '../../layout/shape-clip';
-import type { RubyGalleryItem } from '../expand-gallery/expand-gallery';
+import {
+  RubyGalleryCaption,
+  type RubyGalleryItem,
+  RubyGalleryMedia,
+} from '../expand-gallery/expand-gallery';
 
 /**
  * A selection-only photo showpiece inspired by Skiper UI's ExpandOnHover.
@@ -28,6 +34,7 @@ import type { RubyGalleryItem } from '../expand-gallery/expand-gallery';
 @Component({
   selector: 'ruby-hover-expand-gallery',
   imports: [
+    NgTemplateOutlet,
     NgpRovingFocusGroup,
     NgpRovingFocusItem,
     RubyHoverZone,
@@ -72,12 +79,34 @@ import type { RubyGalleryItem } from '../expand-gallery/expand-gallery';
             rubyShapeClip
             aria-hidden="true"
           >
-            <img
-              [src]="item.src"
-              alt=""
-              draggable="false"
-            />
-            <span class="caption">{{ item.label ?? number(i) }}</span>
+            @if (media(); as media) {
+              <span class="art">
+                <ng-container
+                  *ngTemplateOutlet="
+                    media.template;
+                    context: { $implicit: item, index: i, active: selected() === i }
+                  "
+                />
+              </span>
+            } @else {
+              <img
+                [src]="item.src"
+                alt=""
+                draggable="false"
+              />
+            }
+            <span class="caption">
+              @if (caption(); as caption) {
+                <ng-container
+                  *ngTemplateOutlet="
+                    caption.template;
+                    context: { $implicit: item, index: i, active: selected() === i }
+                  "
+                />
+              } @else {
+                <ng-container>{{ item.label ?? number(i) }}</ng-container>
+              }
+            </span>
           </span>
         </button>
       }
@@ -90,6 +119,8 @@ export class RubyHoverExpandGallery {
   readonly items = input.required<readonly RubyGalleryItem[]>();
   /** Index of the expanded image. Defaults to the second image, or the first if there is only one. */
   readonly active = model(1);
+  protected readonly caption = contentChild(RubyGalleryCaption);
+  protected readonly media = contentChild(RubyGalleryMedia);
 
   protected readonly selected = computed(() => {
     const index = this.active();

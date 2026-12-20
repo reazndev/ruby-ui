@@ -42,7 +42,7 @@ protected readonly score = signal(3);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-rating` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
+| `ruby-rating` | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(value)]: number = 0`<br>`count: number = 5` |
 <!-- api:end -->
 
 ## Options
@@ -53,7 +53,7 @@ There are no variants. The scale is set with inputs:
 |---|---|---|
 | `count` | 5 | The number of pills, and the top value. |
 | `value` | 0 | The score. `0` is unrated: no pill is filled. |
-| `readonly` | false | Shows the score; the user cannot change it. |
+| `readonly` | false | Shows the score; the user cannot change it. Signal forms set it from the field's `readonly` state. |
 | `disabled` | false | Locks and dims it. Also set by a form's disabled state. |
 
 ## Patterns

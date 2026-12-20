@@ -392,6 +392,25 @@ $item-transition:
   transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
 }
 
+// Trailing content (a status dot, a shortcut) sits after the count and leaves with it in the rail.
+.ruby-side-item > [rubySidebarItemTrailing] {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
+}
+
+// Unread reads in bold, as Slack marks unread channels, so no extra colour is needed.
+.ruby-side-item[data-unread] {
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.ruby-side-item[data-disabled] {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}
+
 // Keep the active marker above the travelling hover fill.
 .ruby-side-hover,
 .ruby-side-thumb {
@@ -499,6 +518,7 @@ $item-transition:
   }
   .ruby-side-label,
   .ruby-side-badge,
+  .ruby-side-item > [rubySidebarItemTrailing],
   .ruby-side-heading > span,
   .ruby-side-heading ruby-icon {
     opacity: 0;

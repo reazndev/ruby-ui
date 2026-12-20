@@ -1,8 +1,8 @@
 ---
 name: Logos and quotes
 group: Page blocks
-classes: [RubyLogoStrip, RubyQuotes]
-selectors: [ruby-logo-strip, ruby-quotes]
+classes: [RubyLogoStrip, RubyQuotes, RubyQuoteTemplate]
+selectors: [ruby-logo-strip, ruby-quotes, ng-template[rubyQuote]]
 showcase: /marquee
 summary: A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing
 layer: 0 (logos on the ground); quote cards are −1 cards
@@ -47,6 +47,7 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 |---|---|
 | `ruby-logo-strip` (RubyLogoStrip) | `logos: readonly RubyLogo[] = required`<br>`speed: number = 32`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 | `ruby-quotes` (RubyQuotes) | `quotes: readonly RubyQuote[] = required`<br>`equalHeight: boolean = false`<br>`speed: number = 24`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
+| `ng-template[rubyQuote]` (RubyQuoteTemplate) | – |
 <!-- api:end -->
 
 - `RubyLogo` always shows the company name (`label`). Pass an SVG path string (`path`) for a custom
@@ -64,6 +65,28 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 - `ruby-quotes` splits `quotes` into two rows of about equal length; the second row runs in reverse.
 - Add `equalHeight` to match every card in both rows to the tallest quote and align author details
   at the bottom. By default, each card sizes to its own content.
+
+## Custom content
+
+`ng-template rubyQuote` replaces what each testimonial card shows: the quote, the avatar, the name
+and the role. Its context, `RubyQuoteContext`, has the quote as `let-quote`, plus `index` (its place
+in `quotes`). The card keeps its surface and its place in the looping rows.
+
+The rows loop by copying their cards, and the copies are static. Keep buttons and links out of the
+template.
+
+```ts
+import { RubyQuotes, RubyQuoteTemplate } from '@reazndev/ruby-ui/blocks';
+// imports: [RubyQuotes, RubyQuoteTemplate]
+```
+
+```html
+<ruby-quotes heading="Teams ship with it" [quotes]="quotes">
+  <ng-template rubyQuote let-quote>
+    <app-review [stars]="5" [text]="quote.text" [author]="quote.name" />
+  </ng-template>
+</ruby-quotes>
+```
 
 ## Patterns
 

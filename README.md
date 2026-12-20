@@ -43,6 +43,10 @@ Add the global styles once, at the top of your app's `styles.scss`.
 @use '@reazndev/ruby-ui/styles/ruby';
 ```
 
+Base is the default appearance. To keep the original Ruby design, set
+`provideRuby({ appearance: 'ruby' })` in your app providers. Both appearances share the
+same components and motion. See [configuration](docs/configuration.md) for live changes.
+
 Import the components you use in each template.
 
 ```ts

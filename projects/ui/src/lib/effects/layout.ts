@@ -174,6 +174,9 @@ export class RubyLayout {
   }
 
   private watchNeighbours(): void {
+    if (typeof ResizeObserver === 'undefined') {
+      return;
+    }
     const parent = this.host.parentElement;
     if (parent === this.watching) {
       return;
@@ -189,9 +192,7 @@ export class RubyLayout {
   }
 
   private measure(): void {
-    if (typeof ResizeObserver !== 'undefined') {
-      this.watchNeighbours();
-    }
+    this.watchNeighbours();
     const el = this.host;
     const prev = this.box;
     const anim = this.running();
@@ -200,6 +201,12 @@ export class RubyLayout {
     // A render during a fold must not restart the wrap on every change of available width.
     if (this.following(flight)) {
       this.follow(0);
+      return;
+    }
+
+    // A fold or unfold owns the size; measuring mid-way would start a resize that fights it.
+    if (this.resizingItself()) {
+      this.box = undefined;
       return;
     }
 
@@ -220,6 +227,18 @@ export class RubyLayout {
       this.host.offsetParent === this.parent &&
       this.host.offsetTop === flight.to.y
     );
+  }
+
+  private resizingItself(): boolean {
+    return this.host
+      .getAnimations()
+      .some(
+        (a) =>
+          a !== this.anim &&
+          a.playState === 'running' &&
+          a.effect instanceof KeyframeEffect &&
+          a.effect.getKeyframes().some((k) => 'width' in k || 'height' in k),
+      );
   }
 
   private running(): Animation | undefined {

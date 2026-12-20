@@ -11,6 +11,9 @@ related: [navigation-menu, tabs, breadcrumbs]
 
 # Sidebar
 
+The showcase uses one segmented control in the footer to switch between Base and Ruby.
+Changing the appearance keeps the mobile drawer open.
+
 A collapsible app sidebar with sections, a sunken active item that slides between items, and a
 drawer on phones, next to the main content.
 
@@ -57,9 +60,10 @@ readonly collapsed = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
-| `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
-| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>from primitive: label |
+| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`searchPredicate: RubySidebarSearchPredicate = –`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
+| `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true`<br>`persist: string = ''` |
+| `ruby-sidebar-group` (RubySidebarGroup) | `[(open)]: boolean = true`<br>`persist: string = ''` |
+| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>`disabled: boolean = false`<br>`unread: boolean = false`<br>from primitive: label |
 | `button[rubySidebarItemAction]` (RubySidebarItemAction) | – |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
 <!-- api:end -->
@@ -94,6 +98,16 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
   stays open. `open` (two-way, default true) folds it. The heading's chevron shows on hover and
   focus, and always on touch screens.
 - `ruby-sidebar-group` nests one level: see [Nested items](#nested-items).
+- `persist` on `ruby-sidebar-section` or `ruby-sidebar-group`: a local storage key that remembers
+  whether it is open. Empty (the default) stores nothing.
+
+| `rubySidebarItem` input | What it does |
+|---|---|
+| `disabled` | The item stays in the arrow-key order and screen readers read it as dimmed (`aria-disabled`), but a click, Enter or a middle click does nothing, and the pointer highlight skips it |
+| `unread` | Shows the label in bold, as Slack marks unread channels, and describes the item as unread to screen readers |
+
+Put an element with the `rubySidebarItemTrailing` attribute inside an item to add content at the end
+of its row, after the count, such as a status dot. It fades out in the icon rail with the label.
 
 ## Patterns
 
@@ -210,6 +224,22 @@ Import `RubySearchImports` alongside `RubySidebarImports` and declare `readonly 
 Matching sections open while you search. Clearing the field restores the sections you had open.
 Keyboard navigation skips hidden destinations.
 
+To match your own way, pass `searchPredicate`. It replaces the built-in search and gets the query
+and each destination's `label`, `keywords` and `context` (the names of its section and parent item).
+Return true to keep the destination. Parents of a match stay in the results, and sections still open
+while you search.
+
+```ts
+import { type RubySidebarSearchPredicate } from '@reazndev/ruby-ui/navigation';
+
+readonly startsWith: RubySidebarSearchPredicate = (query, item) =>
+  item.label.toLowerCase().startsWith(query.trim().toLowerCase());
+```
+
+```html
+<ruby-sidebar [query]="query()" [searchPredicate]="startsWith">…</ruby-sidebar>
+```
+
 To filter a second list with the same rules, import `sidebarSearch` and call
 `const score = sidebarSearch(query)` once per query. For each destination, call
 `score(label, keywords, sectionNames)`. Keep scores above zero and sort highest first.
@@ -272,6 +302,9 @@ the children, and a matching child keeps its parent in the results.
 - One active item at a time. Set `active` from the current route, not from a click handler alone.
 - Two or three sections. Fold the secondary ones with `[(open)]` instead of adding a fourth.
 - Badges carry a count only (a number or a short string such as "4" or "9+").
+- Mark new activity with `unread` before reaching for a badge. Use the badge when the count matters.
+- Prefer hiding a destination the user can never reach. Use `disabled` when they can unlock it, and
+  explain how on the page or in a tooltip.
 - Put the page's cards inside `rubySidebarMain`. The chrome behind the sidebar is −1 and the main
   panel is ground, so −1 cards sink one step again. Don't restyle those layers.
 - Give every item the same icon style. The rail is icons only when collapsed.
@@ -290,6 +323,8 @@ the children, and a matching child keeps its parent in the results.
   towards the edge closes it, and focus returns to the trigger without scrolling the page. A swipe closes the drawer past 30%
   of its width or on a quick flick; a shorter one lets it ease back.
 - Icons move to the center of the rail as the sidebar narrows.
+- An `unread` item keeps its label as its name and adds the `sidebarUnread` label ("Unread") as
+  its description (`aria-description`). Replace the text with `provideRubyLabels`.
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).
 - The nav scrolls on its own and fades its edges while more items hide there. The header, top and
   footer slots stay in place.

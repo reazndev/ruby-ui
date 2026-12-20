@@ -1,8 +1,8 @@
 ---
 name: Expand gallery
 group: Media
-classes: [RubyExpandGallery]
-selectors: [ruby-expand-gallery]
+classes: [RubyExpandGallery, RubyGalleryCaption, RubyGalleryMedia]
+selectors: [ruby-expand-gallery, ng-template[rubyGalleryCaption], ng-template[rubyGalleryMedia]]
 showcase: /gallery
 summary: A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
 layer: −1 (the strips)
@@ -41,7 +41,9 @@ protected readonly covers: RubyGalleryItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RubyGalleryItem` |
+| `ruby-expand-gallery` (RubyExpandGallery) | `items: readonly RubyGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RubyGalleryItem` |
+| `ng-template[rubyGalleryCaption]` (RubyGalleryCaption) | – |
+| `ng-template[rubyGalleryMedia]` (RubyGalleryMedia) | – |
 <!-- api:end -->
 
 ## Options
@@ -55,6 +57,24 @@ If the active index falls outside the collection, the first item takes its place
 | `[(active)]` | `0` | Index of the wide strip, two-way. |
 | `(opened)` | – | Emits the item when its wide strip is opened. |
 
+To draw your own caption, add an `ng-template rubyGalleryCaption`. It replaces the label text on
+each strip. The context is typed `RubyGalleryCaptionContext`: the item as `let-item`, plus `index`
+and `active`. The same template works in [hover-expand-gallery](hover-expand-gallery.md).
+
+To show something other than the photo, such as a muted video or a composed cover, add an
+`ng-template rubyGalleryMedia`. It has the same context as the caption. Its content fills the strip
+and is clipped to the strip's outline. The strip stays the button and keeps `alt` as its name, so
+keep the media visual only, with no buttons, links or controls. `src` stays required: it is the
+strip's key, and the template may use it.
+
+```html
+<ruby-expand-gallery [items]="reels">
+  <ng-template rubyGalleryMedia let-item let-active="active">
+    <video [src]="item.src" muted loop playsinline [autoplay]="active"></video>
+  </ng-template>
+</ruby-expand-gallery>
+```
+
 ## Patterns
 
 ```html
@@ -66,6 +86,13 @@ If the active index falls outside the collection, the first item takes its place
 
 <!-- Three items, forced row -->
 <ruby-expand-gallery [items]="featured" orientation="horizontal" />
+
+<!-- Custom caption: the label on the wide strip, the number on the others -->
+<ruby-expand-gallery [items]="projects">
+  <ng-template rubyGalleryCaption let-item let-index="index" let-active="active">
+    {{ active ? item.label : index + 1 }}
+  </ng-template>
+</ruby-expand-gallery>
 ```
 
 `openProject(item)` and `current` (a `signal(0)`) are yours to define.

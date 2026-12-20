@@ -132,12 +132,21 @@
     left: 0;
     bottom: calc(100% + 6px);
     z-index: var(--z-tooltip);
-    width: 0;
+    width: max-content;
+    transform: translateX(-50%);
+    visibility: hidden;
     translate: calc(
         var(--at) * (var(--size) + 2 * var(--cut) + var(--gap)) + var(--size) / 2 + var(--cut)
       )
       0;
-    transition: translate var(--t-move) var(--ease-io);
+    transition:
+      translate var(--t-move) var(--ease-io),
+      visibility 0s var(--t-move);
+
+    &[data-on] {
+      visibility: visible;
+      transition-delay: 0s;
+    }
     pointer-events: none;
 
     &[data-still] {
@@ -145,9 +154,7 @@
     }
   }
   .tip {
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    position: relative;
     display: flex;
     align-items: center;
     height: 28px;
@@ -156,16 +163,11 @@
     font: 500 13px / 1 var(--font);
     color: var(--fg);
     white-space: nowrap;
-    transform: translateX(-50%) scale(0.85);
-    transform-origin: 50% 100%;
-    opacity: 0;
-    transition:
-      transform var(--t-enter) var(--ease-spring),
-      opacity var(--t-hover) var(--ease-out);
   }
-  .tip-anchor[data-on] .tip {
-    transform: translateX(-50%);
-    opacity: 1;
+  .ruby-float-clip {
+    display: grid;
+    align-items: center;
+    min-width: 0;
   }
 }
 

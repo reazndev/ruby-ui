@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 import { rubyFileText, rubyGitBranch, RubyIcon, rubyTable } from '@reazndev/ruby-ui/icons';
 import { RubyTabsImports, type RubyTabsVariant } from '@reazndev/ruby-ui/navigation';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
@@ -9,7 +10,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-nav-tabs-page',
-  imports: [SC_KIT, RubyTabsImports, RubyIcon, RubySelect, RubySwitch, NAV_DEMO],
+  imports: [SC_KIT, RubyTabsImports, RubyFieldImports, RubyIcon, RubySelect, RubySwitch, NAV_DEMO],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -291,7 +292,12 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ variant: variant(), fill: fill(), activateOnFocus: activateOnFocus() }"
+        [values]="{
+          variant: variant(),
+          fill: fill(),
+          activateOnFocus: activateOnFocus(),
+          keepMounted: keepMounted(),
+        }"
       >
         <div
           *rubyLazy
@@ -307,6 +313,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
           /></label>
           <ruby-switch [(checked)]="fill">Fill height</ruby-switch>
           <ruby-switch [(checked)]="activateOnFocus">Activate on focus</ruby-switch>
+          <ruby-switch [(checked)]="keepMounted">Keep mounted</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <div
@@ -333,8 +340,18 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
                 <div
                   rubyTabPanel
                   [value]="t.value"
+                  [keepMounted]="keepMounted()"
                 >
-                  <p class="note">{{ t.note }}</p>
+                  <ng-template rubyTabContent>
+                    <p class="note">{{ t.note }}</p>
+                    <ruby-field class="notes">
+                      <input
+                        rubyInput
+                        placeholder="Type, then switch tabs"
+                        [attr.aria-label]="t.label + ' notes'"
+                      />
+                    </ruby-field>
+                  </ng-template>
                 </div>
               }
             </ruby-tabs>
@@ -376,6 +393,9 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
       color: var(--fg-2);
       font-size: 13px;
     }
+    .notes {
+      margin: 0 8px 8px;
+    }
   `,
 })
 export class NavTabsPage {
@@ -385,6 +405,7 @@ export class NavTabsPage {
   protected readonly variant = signal<RubyTabsVariant>('well');
   protected readonly fill = signal(false);
   protected readonly activateOnFocus = signal(true);
+  protected readonly keepMounted = signal(false);
   protected scrollTab = 'readme';
   protected fillTab = 'readme';
   protected readonly variantOptions = pickOptions<RubyTabsVariant>(['well', 'pill', 'ghost']);

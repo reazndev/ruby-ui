@@ -13,7 +13,7 @@ import { RubyButton } from './button';
 import { RubyButtonGroup, type RubyButtonGroupVariant } from './button-group';
 import { type RubyButtonSize } from './button-surface';
 import { RubyMenuTrigger } from '../overlays/menu';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /**
  * A primary action joined to a menu toggle. The menu is a `<ruby-menu>` template opened from the
@@ -69,7 +69,6 @@ import { injectRubyLabels } from '../services/labels';
   `,
 })
 export class RubySplitButton {
-  private readonly t = injectRubyLabels();
   /** primary (default) or secondary quiet fill, as on a button group. */
   readonly variant = input<RubyButtonGroupVariant>('primary');
   readonly size = input<RubyButtonSize>('md');
@@ -79,7 +78,8 @@ export class RubySplitButton {
   /** Where the menu opens: a side, plus `-start` or `-end` to align it there (centred without). */
   readonly placement = input<NgpPlacement>('bottom-end');
   /** Accessible name of the toggle. */
-  readonly menuLabel = input(this.t.moreOptions);
+  readonly menuLabelOverride = input<string>(undefined, { alias: 'menuLabel' });
+  readonly menuLabel = injectLabelOr(this.menuLabelOverride, 'moreOptions');
   /** The main action was clicked. */
   readonly action = output<void>();
 

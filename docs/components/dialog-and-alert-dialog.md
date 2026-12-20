@@ -58,7 +58,7 @@ Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone chan
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyDialogTrigger]` as rubyDialogTrigger (RubyDialogTrigger) | `rubyDialogTrigger: TemplateRef<NgpDialogContext> = required`<br>`rubyDialogTriggerCloseOnOutsideClick: boolean = true`<br>`rubyDialogTriggerCloseOnEscape: NgpDismissGuard<KeyboardEvent> = true`<br>`(rubyDialogTriggerOpened): void`<br>`(rubyDialogTriggerClosed): R \| undefined` |
+| `[rubyDialogTrigger]` as rubyDialogTrigger (RubyDialogTrigger) | `rubyDialogTrigger: TemplateRef<NgpDialogContext> = required`<br>`rubyDialogTriggerCloseOnOutsideClick: boolean = true`<br>`rubyDialogTriggerCloseOnEscape: NgpDismissGuard<KeyboardEvent> = true`<br>`rubyDialogTriggerCanClose: RubyDialogCloseGuard<R> = true`<br>`rubyDialogTriggerModal: boolean = true`<br>`(rubyDialogTriggerOpened): void`<br>`(rubyDialogTriggerClosed): R \| undefined` |
 | `ruby-dialog` (RubyDialog) | `tone: 'neutral' \| 'danger' = 'neutral'`<br>from primitive: role |
 | `[rubyDialogTitle]` (RubyDialogTitle) | – |
 | `[rubyDialogDescription]` (RubyDialogDescription) | – |
@@ -74,6 +74,8 @@ Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone chan
 | `ruby-dialog` `tone` | `neutral` (default), `danger` | `danger` turns the title red. The danger colour belongs on the action button, not the whole panel |
 | `rubyDialogTriggerCloseOnOutsideClick` | boolean, default true | `"false"` for an alert dialog, so a stray click cannot dismiss the question |
 | `rubyDialogClose` | any value | The result the dialog closes with. The trigger emits it on `(rubyDialogTriggerClosed)` |
+| `[rubyDialogTriggerCanClose]` | boolean or guard function, default true | Asked before the user closes the panel. See [Keep unsaved work open](#keep-unsaved-work-open) |
+| `rubyDialogTriggerModal` | boolean, default true | `"false"` opens a dialog or [drawer](drawer.md) that leaves the page usable |
 
 ## Patterns
 
@@ -101,8 +103,8 @@ Set `rubyDialogTriggerCloseOnOutsideClick="false"` on its trigger. The tone chan
 
 ### Open from code
 
-Use `RubyDialogs` with either a dialog or a drawer. Inside the template,
-`let-ref` gives you `ref.data` and `ref.close(result)`. The optional `origin` is the
+Use `RubyDialogs` with either a dialog or a drawer, from a template or a component. Inside the
+template, `let-ref` gives you `ref.data` and `ref.close(result)`. The optional `origin` is the
 element the panel opens from and returns focus to.
 
 ```ts
@@ -116,10 +118,60 @@ open(tpl: TemplateRef<NgpDialogContext<string, boolean>>, origin: HTMLElement) {
 }
 ```
 
+A component reads its data and closes with `injectDialogRef<T, R>()`. Its template holds the
+`ruby-dialog` or `ruby-drawer`. Pass the same types to `open` to type the returned ref.
+
+```ts
+import { Component } from '@angular/core';
+import { injectDialogRef } from 'ng-primitives/dialog';
+import { RubyDialogImports, RubyDialogs } from '@reazndev/ruby-ui/overlays';
+
+@Component({
+  imports: [RubyDialogImports],
+  template: `<ruby-dialog><h2 rubyDialogTitle>Rename {{ ref.data.name }}</h2>…</ruby-dialog>`,
+})
+class RenameDialog {
+  protected readonly ref = injectDialogRef<{ name: string }, string>();
+}
+
+// In the opener
+this.dialogs.open<{ name: string }, string>(RenameDialog, { data: { name: 'Pesto' } });
+```
+
 For a trigger, `(rubyDialogTriggerOpened)` fires when the panel opens.
 `[rubyDialogTriggerCloseOnEscape]` accepts a boolean or a function that receives the
 keyboard event and returns a boolean or a promise of one. Return false to keep the form open.
 The dialog primitive imports Angular Router, so a standalone consumer may also bundle router code.
+
+### Leave the page usable
+
+Set `rubyDialogTriggerModal="false"`, or pass `modal: false` to `RubyDialogs.open()`, for a
+panel the user works beside, such as an inspector. It has no scrim, no scroll lock and no focus
+trap. Page shortcuts keep working, a click on the page does not close it, and Escape closes it
+only while focus is inside. A second click on the trigger closes it.
+
+### Keep unsaved work open
+
+Pass `canClose` to `RubyDialogs.open()`, or `[rubyDialogTriggerCanClose]` to a trigger. The
+guard runs when the user presses Escape, clicks outside, swipes a drawer away, clicks a
+`rubyDialogClose` button or clicks the trigger of a nonmodal panel. It receives
+`{ reason, result }` and returns a boolean or a promise of one. `reason` is `escape`, `outside`,
+`swipe`, `close` or `trigger`. `result` is the value of the `rubyDialogClose` button.
+
+```ts
+canClose: ({ reason }) => !this.form.dirty() || this.confirmDiscard(reason)
+```
+
+- The panel stays open while a promise is pending. Attempts made meanwhile are ignored, so the
+  guard runs once.
+- A guard that throws or rejects is passed to `reportError` and the panel stays open.
+- `closeOnEscape` and `closeOnOutsideClick` run first. When they block a route, the guard is
+  not asked.
+- `ref.close(result)` and the template's `close` skip the guard. Call them after a save.
+  A Save button that uses `rubyDialogClose` goes through the guard, so read `result` there or
+  close from code.
+- For a close control of your own, call `RubyDialogs.dismiss(ref, { reason: 'close' })`.
+  `RubyDialogs.allowsClose(ref, request)` only asks.
 
 ## Design advice
 
@@ -131,14 +183,14 @@ The dialog primitive imports Angular Router, so a standalone consumer may also b
 ## Accessibility and motion
 
 - The dialog keeps its text on the same layer as it finishes opening.
-- Dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
+- Modal dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
 - Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
   locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
-- Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
-  fades in once there is room. Closed while it is still growing, it shrinks back from where it got
-  to. At Instant it appears in place.
+- The panel grows from its trigger and reveals the content at full size. It returns to the trigger
+  faster on close. Closing partway through reverses the motion from the current frame.
+  At Instant the panel appears in place.
 
 ## Restyling
 

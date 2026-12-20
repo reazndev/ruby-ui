@@ -65,6 +65,18 @@
   }
 }
 
+// A custom cover (coverTemplate) fills its box on the card and in the dialog, like the image.
+.ruby-md-cover:not(img) {
+  overflow: clip;
+
+  > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 // The card stays in the layout while its parts are away in the dialog.
 .ruby-md-card.ruby-md-away {
   visibility: hidden;

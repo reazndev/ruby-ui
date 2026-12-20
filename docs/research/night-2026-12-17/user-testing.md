@@ -332,7 +332,7 @@ Critical first, then by how many personas hit it and how badly it blocks them. "
 | --- | --- | --- | --- | --- |
 | U48 | Moderate | Measured hit areas with a coarse pointer: buttons and switches about 40px; tabs 32px (guide says `--h-lg`), time segments 24px, inputs 32px, date picker trigger 37px (guide says 40). | p07-mobile-05 | `p07-mobile/scripts/hit.cjs` |
 | U49 | Moderate | No bottom tab bar; the dock is "not for primary navigation" and shows labels on hover. Built one from pill tabs. | p07-mobile-06 | `p07-mobile/light-390-today.png` |
-| U50 | Moderate | No user doc covers viewport meta, safe areas or the keyboard; `docs/mobile-review.md` is an internal audit. | p07-mobile-07 | session log step 3 |
+| U50 | Moderate | No user doc covers viewport meta, safe areas or the keyboard; `docs/research/night-2026-11-20/mobile-review.md` is an internal audit. | p07-mobile-07 | session log step 3 |
 | U51 | Moderate | Crumb `href: '/products'` does a full page load and loses state; `(navigate)` is "not to route". | p11-crud-backend-06 | `p11-crud-backend/scripts/probe4.cjs` |
 | U80 | Minor | `heading` on empty state failed: empty state takes `text`, section and toast card `heading`, toaster `title`. | p07-mobile-09 | session log step 6 |
 | U95 | Minor | "New chat" in `rubySidebarTop` leaves the phone drawer open over the new chat. | p06-ai-coder-10 | `p06-ai-coder/scripts/shoot-stream.cjs` |

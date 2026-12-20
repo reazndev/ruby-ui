@@ -56,6 +56,8 @@ Key tokens in `keys`, joined with `+`:
 - `enter` ↵ / Enter, `esc` Esc, `tab`, `backspace`, `up`, `down`, `left`, `right`, `space`.
 - Letters and digits show in upper case. Any other token shows upper-cased as typed.
 
+Set an app-wide default with `provideRuby({ defaults: { kbd: { platform: 'apple' } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```ts

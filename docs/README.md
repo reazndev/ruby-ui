@@ -3,7 +3,7 @@
 | Doc | What it covers |
 | --- | --- |
 | [components/](components/README.md) | **Start here to use a component.** One usage guide per component (when to use, quick start, API, options, patterns, design advice, a11y, gotchas) and an index with "Which one?" tables. |
-| [configuration.md](configuration.md) | One `provideRuby()` call for the app: theme, speed, style tokens, palette, labels, icons, overlays, dates, page transitions and the opt-in features, plus server rendering and CSP. |
+| [configuration.md](configuration.md) | Set component defaults for the app or a subtree. Configure the theme, motion, labels, icons, overlays, dates and opt-in features with `provideRuby()`. Includes server rendering and CSP. |
 | [design.md](design.md) | Colors, type, the lowered-first layers, the shape engine, inverted corners and the current knob values. |
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
 | [labels.md](labels.md) | Translating the text components show and announce with `provideRubyLabels`. |
@@ -22,7 +22,7 @@ The package includes the same index and a single-file reference, `llms-full.txt`
 Treat the pixel, effects, showpiece, signature, gradient and AI entry points as
 experimental. Check their changes before upgrading. The showcase has Chromium
 screenshot tests. These cover rendering, not accessibility conformance. See the
-[accessibility audit](a11y-audit.md) for the scope of manual checks.
+[accessibility audit](research/night-2026-11-20/a11y-audit.md) for the scope of manual checks.
 
 ## License and compatibility
 

@@ -27,13 +27,17 @@ $march-lap: 700ms;
   transition: interactions.$push-transition;
   @include interactions.push($on-hover: null, $depth: var(--push-surface));
 
+  &[data-readonly] {
+    cursor: default;
+  }
+
   .ruby-dropzone-icon {
     font-size: 22px;
     color: var(--fg-3);
     transition: color var(--t-hover) var(--ease-out);
   }
 
-  &[data-hover]:not([data-disabled]) {
+  &[data-hover]:not([aria-disabled='true']) {
     --s-ring: var(--n1-hover-ring);
     .ruby-dropzone-icon {
       color: var(--fg-2);
@@ -51,7 +55,8 @@ $march-lap: 700ms;
     }
   }
 
-  &[data-disabled] {
+  // Not `data-disabled`: ng-primitives sets it while read only too, which must not dim.
+  &[aria-disabled='true'] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }

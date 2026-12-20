@@ -42,7 +42,7 @@ import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
 | `ruby-field[rubyPassword]` (RubyPassword) | from primitive: visible, defaultVisible<br>`(visibleChange): boolean` |
 | `input[rubyPasswordInput]` (RubyPasswordInput) | from primitive: id, disabled |
 | `button[rubyPasswordToggle]` (RubyPasswordToggle) | – |
-| `ruby-password-strength` (RubyPasswordStrength) | `value: string \| null \| undefined = ''`<br>`minLength: number = 12` |
+| `ruby-password-strength` (RubyPasswordStrength) | `value: string \| null \| undefined = ''`<br>`minLength: number = 12`<br>`scorer: RubyPasswordScorer = passwordBars` |
 <!-- api:end -->
 
 ## Options
@@ -54,11 +54,25 @@ import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
 | `button[rubyPasswordToggle]` | The show/hide button: the eye plus a Show or Hide word. It fades in once the input has text. Its accessible label is set by ng-primitives. |
 | `ruby-password-strength` `value` | The text to rate. The meter does not read the input; pass it in. |
 | `ruby-password-strength` `minLength` | The shortest password the form accepts. Pass the same value as its `minlength` validator. |
+| `ruby-password-strength` `scorer` | Your own rating, such as a dictionary check. A function `(password, minLength) => [required, extra, extra]` that returns each bar's fill from 0 to 1. Defaults to `passwordBars`. |
 
 The first bar fills one step per character up to `minLength`, while the hint counts down "At least
 4 more characters." Once the minimum is met the bars turn ruby and the other two show extra
 strength: a digit and a symbol fill half of them, and length up to the larger of 16 or `minLength + 4` fills the other
 half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, not a policy check; enforce rules with validators.
+
+A `scorer` changes the bars and the rating: one full extra bar reads "pretty", two read "very".
+The countdown still counts characters to `minLength`.
+
+```ts
+import { passwordBars, type RubyPasswordScorer } from '@reazndev/ruby-ui/fields';
+
+const common = new Set(['password123', 'qwertyuiop']);
+
+// A common password never rates above the minimum.
+protected readonly score: RubyPasswordScorer = (password, minLength) =>
+  common.has(password.toLowerCase()) ? [1, 0, 0] : passwordBars(password, minLength);
+```
 
 ## Patterns
 

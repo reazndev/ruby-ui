@@ -10,6 +10,7 @@ import {
   Injectable,
   input,
   signal,
+  untracked,
 } from '@angular/core';
 import { NgpOverlayRegistry } from 'ng-primitives/portal';
 
@@ -28,6 +29,11 @@ export interface RubyHotkeyOptions {
   inInputs?: boolean;
   /** What the shortcut does, for shortcut lists. */
   label?: string;
+  /**
+   * Turns the binding off while true. A signal or function is read on every key, so the binding
+   * follows the app's state. A disabled binding lets the key through to the bindings below it.
+   */
+  disabled?: boolean | (() => boolean);
 }
 
 /** A registered shortcut, as shortcut lists and the command menu read it. */
@@ -39,7 +45,10 @@ export interface RubyHotkeyBinding {
 
 interface Entry extends RubyHotkeyBinding {
   readonly id: number;
+  /** The chords to press one after another; one step for a plain shortcut. */
+  readonly steps: readonly string[];
   readonly inInputs: boolean;
+  readonly disabled: () => boolean;
   readonly handler: (event: KeyboardEvent) => void;
 }
 
@@ -51,6 +60,23 @@ interface Scope {
 }
 
 const MODIFIED = ['mod', 'ctrl', 'alt'];
+const MODIFIER_KEYS = ['Shift', 'Control', 'Alt', 'Meta', 'AltGraph', 'CapsLock'];
+
+/** How long a sequence such as `g o` waits for its next key. */
+const SEQUENCE_MS = 1000;
+
+/**
+ * Splits `g o` into its steps, one chord each. Spaces around `+` belong to the chord, so
+ * `mod + k` is still one step.
+ */
+function shortcutSteps(shortcut: string): string[] {
+  return shortcut
+    .trim()
+    .replace(/\s*\+\s*/g, '+')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((step) => shortcutKeys(step).join('+'));
+}
 
 /** Text fields where plain keys must type instead of trigger. */
 function isEditable(target: EventTarget | null): boolean {
@@ -78,6 +104,9 @@ function isEditable(target: EventTarget | null): boolean {
  * The newest binding in a scope wins. Handlers that already called `preventDefault()` win over
  * every binding, so a focused component's own keys come first.
  *
+ * A shortcut with spaces is a sequence, pressed one key after another: `g o` waits a second after
+ * G for O. A complete shortcut wins over a longer sequence that starts the same way.
+ *
  *   const hotkeys = inject(RubyHotkeys);
  *   const off = hotkeys.bind('mod+k', () => menu.show());
  *   const leave = hotkeys.enter('command-menu');      // while the overlay is open
@@ -92,6 +121,9 @@ export class RubyHotkeys {
     { id: 0, name: RUBY_GLOBAL_SCOPE, modal: false },
   ]);
   private nextId = 1;
+  /** Steps of a sequence pressed so far, such as `['g']` while `g o` waits for `o`. */
+  private pending: readonly string[] = [];
+  private pendingTimer: ReturnType<typeof setTimeout> | undefined;
 
   /** The top scope's name. */
   readonly scope = computed(() => this.scopes().at(-1)!.name);
@@ -114,6 +146,7 @@ export class RubyHotkeys {
     const seen = new Set<string>();
     return this.reachable()
       .flatMap((name) => entries.filter((e) => e.scope === name).reverse())
+      .filter((e) => !e.disabled())
       .filter((e) => {
         if (seen.has(e.shortcut)) {
           return false;
@@ -135,7 +168,7 @@ export class RubyHotkeys {
       }
       const popup = overlays.getTopmost();
       // A dismissal guard owns this Escape even when it refuses to close the popup.
-      if (popup?.dismissPolicy.escapeKey !== true) {
+      if (!popup || popup.dismissPolicy.escapeKey === false) {
         return;
       }
       if (
@@ -156,24 +189,38 @@ export class RubyHotkeys {
     inject(DestroyRef).onDestroy(() => {
       doc.defaultView?.removeEventListener('keydown', capture, true);
       doc.removeEventListener('keydown', onKey);
+      this.resetSequence();
     });
   }
 
-  /** Binds one shortcut or several to a handler. Returns the function that unbinds it. */
+  /**
+   * Binds one shortcut or several to a handler. Returns the function that unbinds it. A shortcut
+   * with spaces is a sequence: `g o` fires on G, then O within a second.
+   */
   bind(
     shortcut: string | readonly string[],
     handler: (event: KeyboardEvent) => void,
     options: RubyHotkeyOptions = {},
   ): () => void {
-    const added = (typeof shortcut === 'string' ? [shortcut] : shortcut).map((s): Entry => ({
-      id: this.nextId++,
-      shortcut: s,
-      scope: options.scope ?? RUBY_GLOBAL_SCOPE,
-      label: options.label,
-      inInputs:
-        options.inInputs ?? (s === 'esc' || shortcutKeys(s).some((k) => MODIFIED.includes(k))),
-      handler,
-    }));
+    const { disabled } = options;
+    const isDisabled = typeof disabled === 'function' ? disabled : (): boolean => disabled === true;
+    const added = (typeof shortcut === 'string' ? [shortcut] : shortcut).map((s): Entry => {
+      const steps = shortcutSteps(s);
+      return {
+        id: this.nextId++,
+        shortcut: s,
+        steps,
+        scope: options.scope ?? RUBY_GLOBAL_SCOPE,
+        label: options.label,
+        inInputs:
+          options.inInputs ??
+          steps.every(
+            (step) => step === 'esc' || shortcutKeys(step).some((k) => MODIFIED.includes(k)),
+          ),
+        disabled: isDisabled,
+        handler,
+      };
+    });
     this.entries.update((list) => [...list, ...added]);
     const ids = new Set(added.map((e) => e.id));
     return () => this.entries.update((list) => list.filter((e) => !ids.has(e.id)));
@@ -181,38 +228,86 @@ export class RubyHotkeys {
 
   /** Pushes a scope on top. Returns the function that removes it again. */
   enter(name: string, options: { modal?: boolean } = {}): () => void {
-    const scope: Scope = { id: this.nextId++, name, modal: options.modal ?? true };
+    const scope: Scope = {
+      id: this.nextId++,
+      name,
+      modal: options.modal ?? true,
+    };
     this.scopes.update((list) => [...list, scope]);
     return () => this.scopes.update((list) => list.filter((s) => s !== scope));
   }
 
-  /** What each key shows on this platform: `mod+k` → ['⌘', 'K'] or ['Ctrl', 'K']. */
+  /**
+   * What each key shows on this platform: `mod+k` → ['⌘', 'K'] or ['Ctrl', 'K']. A sequence lists
+   * the keys of every step: `g o` → ['G', 'O'].
+   */
   labels(shortcut: string): string[] {
-    return shortcutLabels(shortcut, this.apple);
+    return shortcutSteps(shortcut).flatMap((step) => shortcutLabels(step, this.apple));
   }
 
-  /** The shortcut as one string: `⌘K` on Apple platforms, `Ctrl+K` elsewhere. */
+  /** The shortcut as one string: `⌘K` on Apple platforms, `Ctrl+K` elsewhere, `G O` for a sequence. */
   text(shortcut: string): string {
-    return this.labels(shortcut).join(this.apple ? '' : '+');
+    return shortcutSteps(shortcut)
+      .map((step) => shortcutLabels(step, this.apple).join(this.apple ? '' : '+'))
+      .join(' ');
   }
 
   private dispatch(e: KeyboardEvent): void {
-    if (e.defaultPrevented || e.isComposing) {
+    // A modifier on its own is part of the next chord, so it must not break a sequence.
+    if (e.defaultPrevented || e.isComposing || MODIFIER_KEYS.includes(e.key)) {
       return;
     }
+    // A key that continues no pending sequence starts over, so `g x g o` still reaches `g o`.
+    if (this.pending.length > 0 && this.press(e, this.pending)) {
+      return;
+    }
+    this.resetSequence();
+    this.press(e, []);
+  }
+
+  /** Looks for bindings that continue `done` with this key. Returns whether one took the key. */
+  private press(e: KeyboardEvent, done: readonly string[]): boolean {
     const editing = isEditable(e.target);
     const entries = this.entries();
+    const step = done.length;
     for (const name of this.reachable()) {
-      const hit = entries
-        .filter((entry) => entry.scope === name && (!editing || entry.inInputs))
-        .reverse()
-        .find((entry) => matchesShortcut(e, entry.shortcut, this.apple));
-      if (hit) {
-        e.preventDefault();
-        hit.handler(e);
-        return;
+      const hits = entries
+        .filter(
+          (entry) =>
+            entry.scope === name &&
+            entry.steps.length > step &&
+            (!editing || entry.inInputs) &&
+            done.every((s, i) => entry.steps[i] === s) &&
+            matchesShortcut(e, entry.steps[step], this.apple) &&
+            !untracked(entry.disabled),
+        )
+        .reverse();
+      if (hits.length === 0) {
+        continue;
       }
+      e.preventDefault();
+      // A shortcut that is complete wins over a longer sequence that starts the same way.
+      const hit = hits.find((entry) => entry.steps.length === step + 1);
+      if (hit) {
+        this.resetSequence();
+        hit.handler(e);
+      } else {
+        this.waitFor([...done, hits[0].steps[step]]);
+      }
+      return true;
     }
+    return false;
+  }
+
+  private waitFor(steps: readonly string[]): void {
+    clearTimeout(this.pendingTimer);
+    this.pending = steps;
+    this.pendingTimer = setTimeout(() => this.resetSequence(), SEQUENCE_MS);
+  }
+
+  private resetSequence(): void {
+    clearTimeout(this.pendingTimer);
+    this.pending = [];
   }
 }
 
@@ -239,12 +334,27 @@ export function injectHotkey(
 export class RubyHotkey {
   readonly shortcut = input.required<string>({ alias: 'rubyHotkey' });
   readonly scope = input<string>(RUBY_GLOBAL_SCOPE, { alias: 'rubyHotkeyIn' });
+  /** What the shortcut does, for shortcut lists. */
+  readonly label = input<string | undefined>(undefined, {
+    alias: 'rubyHotkeyLabel',
+  });
+  /** Turns the shortcut off and lets the key through to other bindings. */
+  readonly disabled = input(false, {
+    alias: 'rubyHotkeyDisabled',
+    transform: booleanAttribute,
+  });
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly hotkeys = inject(RubyHotkeys);
-  /** `aria-keyshortcuts` wants modifier names, with Meta for ⌘. */
-  protected readonly aria = computed(() =>
-    shortcutKeys(this.shortcut())
+  /**
+   * `aria-keyshortcuts` wants modifier names, with Meta for ⌘. It has no way to say "then": spaces
+   * in it separate alternatives, so a sequence gets none. A disabled shortcut is not advertised.
+   */
+  protected readonly aria = computed(() => {
+    if (this.disabled() || shortcutSteps(this.shortcut()).length !== 1) {
+      return null;
+    }
+    return shortcutKeys(this.shortcut())
       .map((k) => {
         if (k === 'mod') {
           if (this.hotkeys.apple) {
@@ -257,15 +367,15 @@ export class RubyHotkey {
         }
         return k[0].toUpperCase() + k.slice(1);
       })
-      .join('+'),
-  );
+      .join('+');
+  });
 
   constructor() {
     effect((onCleanup) => {
       const off = this.hotkeys.bind(
         this.shortcut(),
-        () => !this.host.matches(':disabled') && this.host.click(),
-        { scope: this.scope() },
+        () => !this.host.matches(':disabled, [aria-disabled="true"]') && this.host.click(),
+        { scope: this.scope(), label: this.label(), disabled: this.disabled },
       );
       onCleanup(off);
     });
@@ -281,7 +391,10 @@ export class RubyHotkey {
 @Directive({ selector: '[rubyHotkeyScope]' })
 export class RubyHotkeyScope {
   readonly name = input.required<string>({ alias: 'rubyHotkeyScope' });
-  readonly modal = input(true, { alias: 'rubyHotkeyScopeModal', transform: booleanAttribute });
+  readonly modal = input(true, {
+    alias: 'rubyHotkeyScopeModal',
+    transform: booleanAttribute,
+  });
 
   constructor() {
     const hotkeys = inject(RubyHotkeys);

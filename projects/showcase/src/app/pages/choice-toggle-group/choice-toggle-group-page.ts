@@ -113,17 +113,19 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ disabled: disabled() }"
+        [values]="{ readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-toggle-group
             [value]="['tue', 'wed']"
+            [readonly]="readonly()"
             [disabled]="disabled()"
             aria-label="Days"
           >
@@ -146,6 +148,7 @@ export class ChoiceToggleGroupPage {
   ];
   protected readonly days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   protected readonly picked = signal(['mon', 'wed', 'thu']);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly aligns = [
     { value: 'left', icon: rubyAlignLeft },

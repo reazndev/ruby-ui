@@ -33,6 +33,10 @@ export type RubyMessageFrom = 'user' | 'assistant';
  * keyboard focus (always on touch screens) and stays hidden while the message streams. Must sit
  * inside `ruby-thread`, which keeps the newest message in view as it grows. A message added after
  * the thread opens rises in; a user's bubble grows from its bottom-right corner, by the composer.
+ * A message put before others (an older page) appears without motion.
+ *
+ * `[rubyMessageHeader]` goes above the body (an author name, a time) and `[rubyMessageFooter]`
+ * below it (a delivery status, a Retry button). Both stay visible, unlike the actions.
  *
  *   <ruby-message from="assistant" [streaming]="busy()">
  *     <ruby-streaming-text [text]="answer()" [streaming]="busy()" />
@@ -53,6 +57,7 @@ export type RubyMessageFrom = 'user' | 'assistant';
     '(animate.enter)': 'enter($event)',
   },
   template: `
+    <ng-content select="[rubyMessageHeader]" />
     <div
       class="ruby-message-body"
       rubyShape
@@ -61,6 +66,7 @@ export type RubyMessageFrom = 'user' | 'assistant';
       <ng-content />
     </div>
     <ng-content select="ruby-message-actions" />
+    <ng-content select="[rubyMessageFooter]" />
   `,
   styles: `
     /* Public knobs (docs/restyling.md): --ruby-message-radius, -padding, -font-size for the user
@@ -124,6 +130,32 @@ export type RubyMessageFrom = 'user' | 'assistant';
     .ruby-message[data-streaming] > ruby-message-actions {
       visibility: hidden;
     }
+
+    .ruby-message > :is([rubyMessageHeader], [rubyMessageFooter]) {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font: var(--weight) 12px/16px var(--font);
+      color: var(--fg-3);
+    }
+    /* Beside the hover actions, header and footer take lines of their own above and below. */
+    @media (hover: hover) {
+      .ruby-message[data-from='user']:has(> ruby-message-actions):has(
+          > [rubyMessageHeader],
+          > [rubyMessageFooter]
+        ) {
+        flex-wrap: wrap;
+      }
+      .ruby-message[data-from='user']:has(> ruby-message-actions)
+        > :is([rubyMessageHeader], [rubyMessageFooter]) {
+        flex-basis: 100%;
+        justify-content: flex-end;
+      }
+      .ruby-message[data-from='user']:has(> ruby-message-actions) > [rubyMessageHeader] {
+        order: -1;
+      }
+    }
   `,
 })
 export class RubyMessage {
@@ -135,7 +167,7 @@ export class RubyMessage {
   private readonly thread = inject(RubyThread, { optional: true });
 
   protected enter(event: AnimationCallbackEvent): void {
-    if (this.thread?.rendered !== true || this.motion.instant()) {
+    if (this.thread?.rendered !== true || this.motion.instant() || this.isPrepended()) {
       event.animationComplete();
       return;
     }
@@ -148,6 +180,16 @@ export class RubyMessage {
         { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
       )
       .finished.then(event.animationComplete, event.animationComplete);
+  }
+
+  /** A message with a message after it was put before others, as an older page is. */
+  private isPrepended(): boolean {
+    for (let next = this.host.nextElementSibling; next; next = next.nextElementSibling) {
+      if (next.classList.contains('ruby-message')) {
+        return true;
+      }
+    }
+    return false;
   }
 }
 

@@ -90,6 +90,8 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     const from = this.dragFrom();
     return this.repeating() || (from !== null && from !== String(this.control()));
   });
+  // The thumbs carry the slider role, so they carry its ARIA state.
+  protected override readonly ariaOnHost = false;
 
   constructor() {
     super();
@@ -107,6 +109,9 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   }
 
   protected override commit(value: T): void {
+    if (this.readonly()) {
+      return;
+    }
     this.changedByUser = true;
     super.commit(value);
   }
@@ -249,6 +254,8 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
           class="thumb"
           ngpSliderThumb
           [attr.aria-disabled]="isDisabled() || null"
+          [attr.aria-readonly]="readonly() || null"
+          [attr.aria-invalid]="showInvalid() || null"
           [attr.aria-label]="label()"
           [attr.aria-valuetext]="valueText()?.(value())"
           (ngpSliderThumbDragStart)="dragStart()"
@@ -323,12 +330,14 @@ export class RubySlider extends RubySliderBase<number> {
           rubyLayer="1"
           rubyPaint="primary"
         ></div>
-        @for (end of ends; track end.index) {
+        @for (end of ends(); track end.index) {
           <span
             class="thumb"
             ngpRangeSliderThumb
             [attr.aria-disabled]="isDisabled() || null"
-            [attr.data-end]="end.name"
+            [attr.aria-readonly]="readonly() || null"
+            [attr.aria-invalid]="showInvalid() || null"
+            [attr.data-end]="end.end"
             [attr.data-upper]="end.index === 0 && upper() ? '' : null"
             [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
             [attr.aria-valuetext]="valueText()?.(value()[end.index])"
@@ -378,10 +387,10 @@ export class RubyRangeSlider extends RubySliderBase<[number, number]> {
     return [this.min(), this.max()];
   }
   private readonly labels = injectRubyLabels();
-  protected readonly ends = [
-    { index: 0, name: this.labels.sliderMinimum },
-    { index: 1, name: this.labels.sliderMaximum },
-  ];
+  protected readonly ends = computed(() => [
+    { index: 0, end: 'minimum', name: this.labels.sliderMinimum },
+    { index: 1, end: 'maximum', name: this.labels.sliderMaximum },
+  ]);
 
   /** The low end sits in the upper half, so where the ends meet only it can still move. */
   protected readonly upper = computed(() => this.value()[0] > (this.min() + this.max()) / 2);

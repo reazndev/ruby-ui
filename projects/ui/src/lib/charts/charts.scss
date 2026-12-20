@@ -248,6 +248,19 @@ ruby-donut-chart {
 // Tooltip: the overlays tooltip paint (inverted), sliding along with the crosshair
 // ---------------------------------------------------------------------------------------------
 // A zero-size point at the anchor; the surface hangs off it to either side.
+// A `rubyChartPoint` template, centred on its point.
+.ruby-chart-point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 .ruby-chart-tip {
   position: absolute;
   top: 0;

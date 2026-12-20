@@ -54,7 +54,15 @@ $bar-height: 56px;
 
   .side-controls-space {
     width: 100%;
-    height: calc(2 * var(--h-md) + 8px);
+    height: calc(3 * var(--h-md) + 16px);
+  }
+
+  .side-appearance {
+    width: 100%;
+
+    button {
+      flex: 1 1 0;
+    }
   }
 
   .side-speed {

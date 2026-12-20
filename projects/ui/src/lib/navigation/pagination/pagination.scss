@@ -65,6 +65,13 @@
   }
 }
 
+// Custom labels can be wider than digits: the slot grows from the digit width instead of cutting them.
+.ruby-pagination[data-labels] .ruby-page:not(.ruby-page-step) {
+  width: auto;
+  min-width: var(--page-w);
+  padding-inline: 8px;
+}
+
 // The number glides on its own when the window of pages moves; the button stays in its slot.
 .ruby-page-num {
   @include interactions.stable-text;

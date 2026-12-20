@@ -115,6 +115,12 @@
     visibility: visible;
     transition-delay: 0s;
   }
+  &:not([data-open]) {
+    // The surface returns to its trigger before the viewport hides.
+    transition:
+      opacity var(--t-move) var(--ease-io),
+      visibility 0s var(--t-move);
+  }
   &[data-still] {
     transition: none;
   }
@@ -125,15 +131,12 @@
   position: absolute;
   inset: 0;
   border-radius: var(--ruby-navigation-menu-radius, var(--r-card));
-  transition: transform var(--t-hover) var(--ease-out);
-  :not([data-open]) > & {
-    transform: scale(0.97);
-  }
 }
 
 .ruby-nav-clip {
   position: absolute;
   inset: var(--band, 0) 0 0 0;
+  max-height: calc(100% - var(--band, 0px));
   overflow: clip;
   border-radius: 0 0 var(--ruby-navigation-menu-radius, var(--r-card))
     var(--ruby-navigation-menu-radius, var(--r-card));
@@ -185,9 +188,6 @@
 .ruby-nav-menu[data-variant='morph'] {
   .ruby-nav-viewport {
     top: 0;
-  }
-  .ruby-nav-surface {
-    transform-origin: top center;
   }
   &:has(.ruby-nav-viewport[data-open]) .ruby-nav-hover {
     opacity: 0;

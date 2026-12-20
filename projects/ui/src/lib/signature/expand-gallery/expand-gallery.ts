@@ -1,12 +1,16 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  Directive,
   inject,
   input,
   model,
   output,
+  TemplateRef,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
@@ -29,6 +33,49 @@ export interface RubyGalleryItem {
   readonly label?: string;
 }
 
+export interface RubyGalleryCaptionContext {
+  readonly $implicit: RubyGalleryItem;
+  readonly index: number;
+  /** The strip is the wide one. */
+  readonly active: boolean;
+}
+
+/**
+ * Custom caption for each strip of `ruby-expand-gallery` and `ruby-hover-expand-gallery`. The strip
+ * keeps `alt` as its accessible name, so the caption is visual only.
+ *
+ *   <ng-template rubyGalleryCaption let-item let-index="index">{{ item.label }}</ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyGalleryCaption]' })
+export class RubyGalleryCaption {
+  static ngTemplateContextGuard(
+    _dir: RubyGalleryCaption,
+    _context: unknown,
+  ): _context is RubyGalleryCaptionContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyGalleryCaptionContext>>(TemplateRef);
+}
+
+/**
+ * Custom media for each strip of `ruby-expand-gallery` and `ruby-hover-expand-gallery`, in place of
+ * the photo: a video, an illustration or a composed cover. It fills the strip and is clipped to its
+ * outline. The strip stays the button, named by `alt`, so keep the media visual only, with no
+ * buttons, links or controls.
+ *
+ *   <ng-template rubyGalleryMedia let-item><video [src]="item.src" muted autoplay loop></video></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyGalleryMedia]' })
+export class RubyGalleryMedia {
+  static ngTemplateContextGuard(
+    _dir: RubyGalleryMedia,
+    _context: unknown,
+  ): _context is RubyGalleryCaptionContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyGalleryCaptionContext>>(TemplateRef);
+}
+
 /** `auto` is horizontal on wide screens and vertical below 640px. */
 export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
 
@@ -43,6 +90,7 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
 @Component({
   selector: 'ruby-expand-gallery',
   imports: [
+    NgTemplateOutlet,
     NgpRovingFocusGroup,
     NgpRovingFocusItem,
     RubyHoverZone,
@@ -79,12 +127,27 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           (focus)="active.set(i)"
           (click)="activate(i, item, $event)"
         >
-          <img
-            rubyShapeClip
-            [src]="item.src"
-            alt=""
-            draggable="false"
-          />
+          @if (media(); as media) {
+            <span
+              class="art"
+              rubyShapeClip
+              aria-hidden="true"
+            >
+              <ng-container
+                *ngTemplateOutlet="
+                  media.template;
+                  context: { $implicit: item, index: i, active: selected() === i }
+                "
+              />
+            </span>
+          } @else {
+            <img
+              rubyShapeClip
+              [src]="item.src"
+              alt=""
+              draggable="false"
+            />
+          }
           <span
             class="scrim"
             rubyShapeClip
@@ -93,7 +156,18 @@ export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
             class="sheen"
             rubyShapeClip
           ></span>
-          <span class="label">{{ item.label ?? number(i) }}</span>
+          <span class="label">
+            @if (caption(); as caption) {
+              <ng-container
+                *ngTemplateOutlet="
+                  caption.template;
+                  context: { $implicit: item, index: i, active: selected() === i }
+                "
+              />
+            } @else {
+              <ng-container>{{ item.label ?? number(i) }}</ng-container>
+            }
+          </span>
           <span
             #badge
             class="badge"
@@ -123,6 +197,8 @@ export class RubyExpandGallery {
     return Number.isInteger(index) && index >= 0 && index < this.items().length ? index : 0;
   });
   readonly opened = output<RubyGalleryItem>();
+  protected readonly caption = contentChild(RubyGalleryCaption);
+  protected readonly media = contentChild(RubyGalleryMedia);
 
   private readonly narrow = toSignal(
     inject(BreakpointObserver)

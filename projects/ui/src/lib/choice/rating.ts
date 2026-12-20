@@ -1,5 +1,4 @@
 import {
-  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -51,7 +50,6 @@ import { RubyFuse } from '../foundations/fuse/fuse';
 export class RubyRating extends RubyFormControl<number> {
   readonly value = model(0);
   readonly count = input(5, { transform: numberAttribute });
-  readonly readonly = input(false, { transform: booleanAttribute });
 
   protected readonly control = this.value;
   protected readonly empty = 0;

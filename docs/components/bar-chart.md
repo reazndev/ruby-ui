@@ -45,12 +45,12 @@ sessions = [420, 510, 480, 530, 390];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-bar-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`tickFormat: (value: number) => string = –`<br>`tipFormat: (value: number) => string = –`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
+| `ruby-bar-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`selectable: boolean = false`<br>`[(selected)]: number \| null = null`<br>`(pointActivate): RubyChartPointEvent`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`tickFormat: (value: number) => string = –`<br>`tipFormat: (value: number) => string = –`<br>`categoryFormat: (label: RubyChartLabel) => string = –`<br>`valueAxis: RubyChartValueAxis = –`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
 <!-- api:end -->
 
 ## Options
 
-Stacked segments keep their series colors in every category. Use unique series names so each legend button controls one series.
+Stacked segments keep their series colors in every category. Use unique series names so each legend button controls one series. A `selected` category takes the colors and value while nothing is hovered, ahead of `focus`. See the [selection, point templates and axis options](chart-frame.md#select-a-point-and-react-to-clicks).
 
 - `orientation`: `vertical` (default) for columns; `horizontal` for bars with category names at the
   left. Horizontal bars label every value at the bar end.

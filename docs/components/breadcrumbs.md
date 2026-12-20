@@ -1,8 +1,8 @@
 ---
 name: Breadcrumbs
 group: Navigation
-classes: [RubyBreadcrumbs]
-selectors: [ruby-breadcrumbs]
+classes: [RubyBreadcrumbs, RubyCrumbTemplate]
+selectors: [ruby-breadcrumbs, ng-template[rubyCrumb]]
 showcase: /breadcrumbs
 summary: The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies
 layer: "−1 (tray), +1 (current page pill)"
@@ -45,14 +45,17 @@ readonly crumbs: RubyCrumb[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-breadcrumbs` | `items: readonly RubyCrumb[] = required`<br>`max: number = 4`<br>`label: string = 'Breadcrumb'`<br>`(navigate): RubyCrumb` |
+| `ruby-breadcrumbs` (RubyBreadcrumbs) | `items: readonly RubyCrumb[] = required`<br>`max: number = 4`<br>`label: string = 'Breadcrumb'`<br>`(navigate): RubyCrumb` |
+| `ng-template[rubyCrumb]` (RubyCrumbTemplate) | – |
 <!-- api:end -->
 
 ## Options
 
 - `max` (default 4): the most crumbs shown, the current page included. When the middle folds, the
   first crumb and the last few stay visible, and the rest go into a `…` menu. The component also
-  folds further by itself when a label is cut off.
+  folds further by itself when a label is cut off. Set the default for an app or a route with
+  `provideRubyDefaults({ breadcrumbs: { max: 3 } })` ([configuration](../configuration.md)); `max`
+  on the element wins.
 - `label` (default `Breadcrumb`): names the navigation landmark.
 - Set `link` to Angular router commands, a URL string or a `UrlTree`. The crumb remains a link
   that opens in a new tab on middle-click. Use `href` for native navigation. Without either,
@@ -62,6 +65,11 @@ readonly crumbs: RubyCrumb[] = [
   in the trail. Hovering the crumb lists them in a menu; picking one emits `(navigate)` with it. The
   crumb's own click still navigates. Leave the crumb itself out of the list.
 - `(navigate)` emits the selected crumb. Only handle routing yourself for button crumbs.
+- `ng-template rubyCrumb` (`RubyCrumbTemplate`): your own content in place of each label, in the
+  trail, on the current page and in the fold and sibling menus. The context is the crumb, `place`
+  (`trail`, `page` or `menu`) and `icon`, the icon the default content would show there. The crumb
+  keeps its link or button and takes the crumb's `label` as its accessible name, so an icon-only
+  template still reads out.
 
 ## Patterns
 
@@ -80,6 +88,21 @@ readonly crumbs: RubyCrumb[] = [
   { label: 'Ruby', link: ['/p', 'ruby'], siblings: [{ label: 'Sapphire', link: ['/p', 'sapphire'] }] },
   { label: 'Settings' },
 ];
+```
+
+```html
+<!-- Mark the current page as a draft; import RubyCrumbTemplate, RubyIcon and RubyBadge too -->
+<ruby-breadcrumbs [items]="crumbs">
+  <ng-template rubyCrumb let-crumb let-place="place" let-icon="icon">
+    @if (icon) {
+      <ruby-icon [icon]="icon" />
+    }
+    {{ crumb.label }}
+    @if (place === 'page') {
+      <ruby-badge>Draft</ruby-badge>
+    }
+  </ng-template>
+</ruby-breadcrumbs>
 ```
 
 ## Design advice
@@ -127,5 +150,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - `items` is read as a whole. Pass a new array when the trail changes; mutating the same array does
   not update the trail.
 - Values of `max` below 2 behave as 2.
+- A `rubyCrumb` template replaces the icon as well as the label. Draw `icon` from the context to
+  keep it. Keep the content inline and free of buttons and links: it sits inside one.
 
 - After a click, the hover menu waits for pointer movement before opening again.

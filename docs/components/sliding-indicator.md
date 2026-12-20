@@ -14,6 +14,8 @@ related: [hover-zone, segmented-control, tabs, toggle-group, fuse]
 A thumb that slides to the active item's box and blurs as it travels, for segmented controls,
 tabs, nav rows and hover highlights.
 
+The thumb follows its item when a new font or appearance changes the width of earlier items.
+
 ## Use it when / not when
 
 - Use it when one item of a row is active and the highlight should slide to the next one:

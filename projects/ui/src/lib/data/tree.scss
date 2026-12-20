@@ -88,6 +88,29 @@
   rotate: 90deg;
 }
 
+// With expandOnSelect off the chevron toggles on its own; its hit area covers the row's left edge.
+.ruby-tree-chevron[data-toggle] {
+  position: relative;
+  align-self: stretch;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 -3px 0 -7px;
+  }
+  @include interactions.hover {
+    &:hover {
+      color: var(--fg);
+    }
+  }
+}
+
+.ruby-tree-node[data-disabled] > .ruby-tree-row {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+  pointer-events: none;
+}
+
 .ruby-tree-icon {
   flex: none;
   color: var(--fg-3);

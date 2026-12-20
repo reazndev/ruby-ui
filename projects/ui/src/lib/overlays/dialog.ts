@@ -13,6 +13,7 @@ import {
   output,
   signal,
   type TemplateRef,
+  type Type,
   viewChild,
   ViewContainerRef,
   ViewEncapsulation,
@@ -29,44 +30,143 @@ import {
   NgpDialogTitle,
 } from 'ng-primitives/dialog';
 import { dismissGuardAttribute, type NgpDismissGuard } from 'ng-primitives/portal';
-import { uniqueId } from 'ng-primitives/utils';
 
-import { RubyHotkeys, RubyHotkeyScope } from './hotkeys';
-import { cancelAnimations } from '../foundations/dom';
-import { RUBY_EASE } from '../foundations/motion/easing';
-import { commitRunning, originFrom } from '../foundations/motion/effects';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { isolateModalHotkeys, RubyModalSurface, whenAllowed } from './modal-surface';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyScrollFade } from '../layout/scroll-fade';
 
-export interface RubyDialogOptions<T> extends Pick<
+/** How the user tried to close a dialog or drawer. */
+export type RubyDialogDismissal = 'escape' | 'outside' | 'swipe' | 'close' | 'trigger';
+
+/** What a `canClose` guard receives. */
+export interface RubyDialogCloseRequest<R = unknown> {
+  readonly reason: RubyDialogDismissal;
+  /** The result a `rubyDialogClose` button closes with. */
+  readonly result?: R;
+}
+
+/**
+ * Decides whether a user dismissal may close the panel: a boolean, or a function that returns a
+ * boolean or a promise of one. An explicit `ref.close(result)` does not consult it.
+ */
+export type RubyDialogCloseGuard<R = unknown> = NgpDismissGuard<RubyDialogCloseRequest<R>>;
+
+export interface RubyDialogOptions<T, R = unknown> extends Pick<
   NgpDialogConfig<T>,
-  'closeOnEscape' | 'closeOnOutsideClick' | 'viewContainerRef'
+  'closeOnEscape' | 'closeOnOutsideClick' | 'viewContainerRef' | 'modal'
 > {
   origin?: HTMLElement;
   data?: T;
+  /** Asked before Escape, an outside click, a swipe or a `rubyDialogClose` button closes the panel. */
+  canClose?: RubyDialogCloseGuard<R>;
 }
 
-/** Opens a dialog or drawer template and returns its close handle and result stream. */
+/** Opens a dialog or drawer, from a template or a component, and returns its close handle and result stream. */
 @Injectable({ providedIn: 'root' })
 export class RubyDialogs {
   private readonly manager = inject(NgpDialogManager);
   private readonly scroll = inject(ScrollStrategyOptions);
+  private readonly guards = new WeakMap<object, RubyDialogCloseGuard<never>>();
+  private readonly pending = new WeakSet<object>();
 
+  /**
+   * A component opened here reads its data and closes with `injectDialogRef<T, R>()`. Pass the same
+   * `T` and `R` to `open` to type the returned ref.
+   */
   open<T = unknown, R = unknown>(
-    template: TemplateRef<NgpDialogContext<T, R>>,
-    options: RubyDialogOptions<T> = {},
+    content: TemplateRef<NgpDialogContext<T, R>> | Type<unknown>,
+    options: RubyDialogOptions<T, R> = {},
   ): NgpDialogRef<T, R> {
-    const { origin, data, ...config } = options;
-    return this.manager.open<T, R>(template, {
+    const { origin, data, canClose, ...config } = options;
+    // The guards run only after open() has returned the ref.
+    const ask = (reason: RubyDialogDismissal) => (): boolean | Promise<boolean> =>
+      this.allowsClose(ref, { reason });
+    if (canClose !== undefined) {
+      config.closeOnEscape = bothGuards(config.closeOnEscape ?? true, ask('escape'));
+      config.closeOnOutsideClick = bothGuards(config.closeOnOutsideClick ?? true, ask('outside'));
+    }
+    const ref = this.manager.open<T, R>(content, {
       ...config,
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- NgpDialogManager requires data even when a template has no context.
       data: data as T,
       triggerElement: origin,
       scrollStrategy: this.scroll.block(),
     });
+    if (canClose !== undefined) {
+      this.guards.set(ref, canClose);
+    }
+    return ref;
   }
+
+  /**
+   * Asks the `canClose` guard the panel was opened with whether a user dismissal may close it.
+   * Answers at once when the guard is a boolean or returns one. While a promise is pending, every
+   * other request gets false, so repeated gestures ask once. A guard that throws or rejects is
+   * reported and keeps the panel open.
+   */
+  allowsClose<R>(
+    ref: NgpDialogRef<unknown, R>,
+    request: RubyDialogCloseRequest<R>,
+  ): boolean | Promise<boolean> {
+    const guard = this.guards.get(ref);
+    if (guard === undefined || guard === true) {
+      return true;
+    }
+    if (guard === false || this.pending.has(ref)) {
+      return false;
+    }
+    let decision: boolean | Promise<boolean>;
+    try {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- open() stored this guard for the ref's own result type.
+      decision = (guard as Exclude<RubyDialogCloseGuard<R>, boolean>)(request);
+    } catch (error) {
+      reportError(error);
+      return false;
+    }
+    if (typeof decision === 'boolean') {
+      return decision;
+    }
+    this.pending.add(ref);
+    return decision
+      .catch((error: unknown) => {
+        reportError(error);
+        return false;
+      })
+      .finally(() => this.pending.delete(ref));
+  }
+
+  /** Closes the panel with `result` once its `canClose` guard allows it. */
+  dismiss<T, R>(ref: NgpDialogRef<T, R>, request: RubyDialogCloseRequest<R>): void {
+    whenAllowed(this.allowsClose(ref, request), () => {
+      ref.close(request.result).catch((error: unknown) => reportError(error));
+    });
+  }
+}
+
+/**
+ * @internal A guard that reads `current()` on every dismissal, so a binding that changes while the
+ * panel is open takes effect at once, including one that starts out true.
+ */
+export function liveCloseGuard<R>(current: () => RubyDialogCloseGuard<R>): RubyDialogCloseGuard<R> {
+  return (request) => {
+    const guard = current();
+    return typeof guard === 'boolean' ? guard : guard(request);
+  };
+}
+
+/** The path's own guard first, then the app's `canClose`. */
+function bothGuards<E>(
+  own: NgpDismissGuard<E>,
+  app: () => boolean | Promise<boolean>,
+): NgpDismissGuard<E> {
+  if (own === false) {
+    return false;
+  }
+  return (target) => {
+    const first = own === true ? true : own(target);
+    return typeof first === 'boolean' ? first && app() : first.then((allowed) => allowed && app());
+  };
 }
 
 /**
@@ -88,7 +188,9 @@ export class RubyDialogs {
   },
 })
 export class RubyDialogTrigger<R = unknown> {
-  readonly template = input.required<TemplateRef<NgpDialogContext>>({ alias: 'rubyDialogTrigger' });
+  readonly template = input.required<TemplateRef<NgpDialogContext>>({
+    alias: 'rubyDialogTrigger',
+  });
   /** Close on a click outside the panel. Turn it off for alert dialogs. */
   readonly closeOnOutsideClick = input(true, {
     alias: 'rubyDialogTriggerCloseOnOutsideClick',
@@ -101,6 +203,22 @@ export class RubyDialogTrigger<R = unknown> {
     alias: 'rubyDialogTriggerCloseOnEscape',
     transform: dismissGuardAttribute<KeyboardEvent>,
   });
+  /**
+   * Asked before a user dismissal closes the panel. See `RubyDialogCloseGuard`. Read on every
+   * attempt, so a binding that changes while the panel is open takes effect at once.
+   */
+  readonly canClose = input<RubyDialogCloseGuard<R>, RubyDialogCloseGuard<R> | string>(true, {
+    alias: 'rubyDialogTriggerCanClose',
+    transform: dismissGuardAttribute<RubyDialogCloseRequest<R>>,
+  });
+  /**
+   * Set to false for a dialog or drawer that leaves the page usable, such as an inspector. The
+   * trigger then closes it on a second click.
+   */
+  readonly modal = input(true, {
+    alias: 'rubyDialogTriggerModal',
+    transform: booleanAttribute,
+  });
   readonly opened = output<void>({ alias: 'rubyDialogTriggerOpened' });
   /** Emits the result the dialog closed with. */
   readonly closed = output<R | undefined>({ alias: 'rubyDialogTriggerClosed' });
@@ -110,22 +228,32 @@ export class RubyDialogTrigger<R = unknown> {
   private readonly vcr = inject(ViewContainerRef);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
+  private ref?: NgpDialogRef<unknown, R>;
+
   show(): void {
-    if (this.open()) {
+    if (this.ref) {
+      if (this.ref.config.modal === false) {
+        this.dialogs.dismiss(this.ref, { reason: 'trigger' });
+      }
       return;
     }
-    const ref = this.dialogs.open(this.template(), {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- TemplateRef erases the close result type supplied by the trigger.
+    const template = this.template() as TemplateRef<NgpDialogContext<unknown, R>>;
+    const ref = this.dialogs.open<unknown, R>(template, {
       viewContainerRef: this.vcr,
       origin: this.host,
       closeOnEscape: this.closeOnEscape(),
       closeOnOutsideClick: this.closeOnOutsideClick(),
+      modal: this.modal(),
+      canClose: liveCloseGuard(this.canClose),
     });
+    this.ref = ref;
     this.open.set(true);
     this.opened.emit();
     ref.afterClosed.subscribe((result) => {
+      this.ref = undefined;
       this.open.set(false);
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- TemplateRef erases the close result type supplied by the trigger.
-      this.closed.emit(result as R | undefined);
+      this.closed.emit(result);
     });
   }
 }
@@ -133,7 +261,7 @@ export class RubyDialogTrigger<R = unknown> {
 /**
  * A modal panel on layer +1 with 20px corners over a blurred backdrop. Content taller than the screen
  * scrolls inside it while the actions stay in view. It grows out of the
- * trigger's box on the spring and its content fades in once it has room; it shrinks back toward
+ * trigger's box, revealing the content at its resting size. It shrinks back toward
  * the trigger as it closes.
  *
  *   <ruby-dialog>
@@ -150,13 +278,14 @@ export class RubyDialogTrigger<R = unknown> {
  */
 @Component({
   selector: 'ruby-dialog',
-  imports: [NgpDialogOverlay, RubyShape, RubyLayer, RubyScrollFade],
+  imports: [NgpDialogOverlay, RubyShape, RubyLayer, RubyScrollFade, RubyModalSurface],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }],
   host: {
     class: 'ruby-dialog',
     '[attr.data-tone]': 'tone()',
+    '[attr.data-nonmodal]': 'modal ? null : ""',
   },
   template: `
     <div
@@ -164,8 +293,9 @@ export class RubyDialogTrigger<R = unknown> {
       ngpDialogOverlay
       class="ruby-dialog-scrim"
       aria-hidden="true"
+      [attr.data-nonmodal]="modal ? null : ''"
     ></div>
-    <div
+    <ruby-modal-surface
       class="ruby-dialog-surface"
       rubyShape
       rubyLayer="1"
@@ -173,10 +303,11 @@ export class RubyDialogTrigger<R = unknown> {
       <div
         class="ruby-dialog-body"
         rubyScrollFade="y"
-        ><ng-content
-      /></div>
+      >
+        <ng-content />
+      </div>
       <ng-content select="[rubyDialogActions]" />
-    </div>
+    </ruby-modal-surface>
   `,
   styleUrl: './dialog.scss',
 })
@@ -184,122 +315,26 @@ export class RubyDialog {
   readonly tone = input<'neutral' | 'danger'>('neutral');
 
   private readonly ref = injectDialogRef();
+  /** A nonmodal dialog leaves the page usable: no scrim, no scroll lock, page shortcuts stay on. */
+  protected readonly modal = this.ref.config.modal !== false;
   private readonly scrim = viewChild.required<ElementRef<HTMLElement>>('scrim');
-  private readonly speed = inject(RubyMotion);
-  /** The morph and its content fades while they run. */
-  private morphing: Animation[] = [];
 
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
-    if (!inject(RubyHotkeyScope, { self: true, optional: true })) {
-      const leave = inject(RubyHotkeys).enter(uniqueId('ruby-dialog'));
-      destroyRef.onDestroy(leave);
+    if (this.modal) {
+      isolateModalHotkeys('ruby-dialog');
     }
-    if (!host.ownerDocument.defaultView?.MutationObserver) {
-      return;
-    }
-
     afterNextRender(() => {
-      // Keep the backdrop outside the panel's transform as it grows from the trigger.
       const scrim = this.scrim().nativeElement;
       host.before(scrim);
-      const exit = new MutationObserver(() => {
-        if (host.hasAttribute('data-exit')) {
-          this.handOver(host);
-        }
-      });
-      exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
-      destroyRef.onDestroy(() => {
-        exit.disconnect();
-        cancelAnimations(this.morphing);
-        scrim.remove();
-      });
-      const trigger = this.ref.config.triggerElement;
-      if (trigger?.isConnected !== true) {
-        return;
-      }
-      originFrom(trigger, host);
-      this.morph(trigger, host);
+      destroyRef.onDestroy(() => scrim.remove());
     });
   }
 
   /** Close with an optional result. */
   close(result?: unknown): void {
     this.ref.close(result).catch((error: unknown) => reportError(error));
-  }
-
-  /** Grows the panel out of the trigger's box with the spring; the content fades in late. The exit reverses it. */
-  private morph(trigger: HTMLElement, panel: HTMLElement): void {
-    if (this.speed.instant()) {
-      return;
-    }
-    const t = trigger.getBoundingClientRect();
-    // The layout box, not the bounding box: the CSS entrance has already scaled the panel down.
-    const p = {
-      left: panel.offsetLeft,
-      top: panel.offsetTop,
-      width: panel.offsetWidth,
-      height: panel.offsetHeight,
-    };
-    const duration = this.speed.ms(RUBY_DURATION.morph);
-    const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
-    panel.style.setProperty('transform-origin', '0 0');
-    panel.style.setProperty('--dialog-exit', inTrigger);
-    const grow = panel.animate(
-      [
-        { transform: inTrigger, opacity: 0.6 },
-        { transform: 'none', opacity: 1 },
-      ],
-      { duration, easing: this.speed.spring },
-    );
-    const content = [...(panel.firstElementChild?.children ?? [])].filter(
-      (el) => !(el instanceof SVGElement),
-    );
-    // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
-    // the text while the panel is still squashed.
-    const fades = content.map((el) =>
-      el.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: duration * 0.65,
-        delay: duration * 0.35,
-        easing: RUBY_EASE.out,
-        fill: 'backwards',
-      }),
-    );
-    this.morphing = [grow, ...fades];
-  }
-
-  /**
-   * A close during the morph. The CSS exit transitions started from the panel's resting style,
-   * hidden under the morph, so dropping the morph would jump. They start from where the morph got
-   * to instead, and the panel shrinks back from there. ng-primitives already waits for these
-   * transitions, so they are retargeted in place, not replaced.
-   */
-  private handOver(panel: HTMLElement): void {
-    const live = this.morphing.filter((a) => a.playState === 'running');
-    this.morphing = [];
-    if (live.length === 0) {
-      return;
-    }
-    const now = getComputedStyle(panel);
-    for (const t of panel.getAnimations()) {
-      if (!(t instanceof CSSTransition) || !(t.effect instanceof KeyframeEffect)) {
-        continue;
-      }
-      const prop = t.transitionProperty;
-      if (prop !== 'transform' && prop !== 'opacity') {
-        continue;
-      }
-      const [from, to] = t.effect.getKeyframes();
-      t.effect.setKeyframes([{ ...from, [prop]: now[prop] }, to]);
-    }
-    // Content keeps the opacity it reached; the panel fades it out with itself.
-    live.forEach((a) => {
-      if (!a.effect || !('target' in a.effect) || a.effect.target !== panel) {
-        commitRunning(a);
-      }
-      a.cancel();
-    });
   }
 }
 
@@ -320,17 +355,24 @@ export class RubyDialogTitle {}
 export class RubyDialogDescription {}
 
 /** The action row. The primary action goes last, on the right. */
-@Directive({ selector: '[rubyDialogActions]', host: { class: 'ruby-dialog-actions' } })
+@Directive({
+  selector: '[rubyDialogActions]',
+  host: { class: 'ruby-dialog-actions' },
+})
 export class RubyDialogActions {}
 
-/** Closes the enclosing dialog or drawer on click, with an optional result. */
+/**
+ * Closes the enclosing dialog or drawer on click, with an optional result, once the `canClose`
+ * guard allows it.
+ */
 @Directive({ selector: '[rubyDialogClose]', host: { '(click)': 'close()' } })
 export class RubyDialogClose {
   readonly result = input<unknown>(undefined, { alias: 'rubyDialogClose' });
   private readonly ref = injectDialogRef();
+  private readonly dialogs = inject(RubyDialogs);
 
   protected close(): void {
-    this.ref.close(this.result()).catch((error: unknown) => reportError(error));
+    this.dialogs.dismiss(this.ref, { reason: 'close', result: this.result() });
   }
 }
 

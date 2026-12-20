@@ -4,20 +4,21 @@ group: Disclosure and lists
 classes: [RubyVirtualList, RubyVirtualItem]
 selectors: [ruby-virtual-list, ng-template[rubyVirtualItem]]
 showcase: /virtual-list
-summary: A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
+summary: A scrolling list that renders only the rows in view, for thousands of rows such as logs, search results or a chat history
 layer: −1 (well look), none (lines look)
 related: [list, listbox, table, sortable-list]
 ---
 
 # Virtual list
 
-A fixed-height list on the CDK virtual scroll viewport: it draws only the rows in view, and its
-well fades at the top and bottom edges while it scrolls.
+A list on the CDK virtual scroll viewport: it draws only the rows in view, and its well fades at
+the top and bottom edges while it scrolls. It tells the app when the user nears an edge, so the app
+can load the next page.
 
 ## Use it when / not when
 
-- Use it for a long list of rows with one height: logs, events, search results, a long command
-  menu.
+- Use it for a long list of rows: logs, events, search results, a long command menu, a chat
+  history that loads older messages as the user scrolls up.
 - A short list (a few dozen rows) that needs no scroll engine: [list](list.md).
 - Rows the user picks from: [listbox](listbox.md). It does not virtualize, so keep
   the picked set small.
@@ -45,7 +46,7 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-virtual-list` (RubyVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-virtual-list` (RubyVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = byIndex`<br>`strategy: VirtualScrollStrategy \| undefined = undefined`<br>`anchor: 'top' \| 'bottom' = 'top'`<br>`reachThreshold: number = 200`<br>`(reachedStart): void`<br>`(reachedEnd): void`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
 | `ng-template[rubyVirtualItem]` (RubyVirtualItem) | – |
 <!-- api:end -->
 
@@ -62,6 +63,16 @@ Supply a `rubyVirtualItem` template whenever the list has items. Its root elemen
   row template draws (the showcase uses 28, 34 and 44).
 - The list's height comes from `--vlist-h` (default 320px). Set it on the element:
   `style="--vlist-h: 480px"`, or in CSS on a wrapper.
+- `(reachedEnd)` and `(reachedStart)` fire when the user scrolls within `reachThreshold` px
+  (default 200) of an edge. An edge fires again after the user leaves it, or after rows are added
+  on its side while the user is still there. That way a short page keeps asking until the rows
+  fill the list. The edge the list opens at does not fire on load.
+- `anchor="bottom"` opens the list at the last row and keeps it there while new rows arrive below.
+  When rows are added above, the rows in view stay still. The default `top` keeps the CDK
+  behavior.
+- `strategy` takes a CDK `VirtualScrollStrategy` for rows of different heights. `itemSize` is then
+  ignored, rows take the height of their content and wrap their text. The CDK reads the strategy
+  once, when the list first shows rows.
 
 ## Patterns
 
@@ -91,11 +102,36 @@ import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
 </ruby-virtual-list>
 ```
 
-`byId` is `(_: number, item: Event) => item.id`, defined on the component.
+```html
+<!-- Infinite scroll: load the next page near the bottom -->
+<ruby-virtual-list [items]="results()" [trackBy]="byId" (reachedEnd)="loadMore()">
+  <ng-template rubyVirtualItem let-r>{{ r.title }}</ng-template>
+</ruby-virtual-list>
+
+<!-- Chat: open at the newest message and load older ones above -->
+<ruby-virtual-list
+  [items]="messages()"
+  [trackBy]="byId"
+  anchor="bottom"
+  (reachedStart)="loadOlder()"
+>
+  <ng-template rubyVirtualItem let-m>{{ m.text }}</ng-template>
+</ruby-virtual-list>
+
+<!-- Rows of different heights through a CDK strategy -->
+<ruby-virtual-list [items]="notes" [strategy]="noteHeights">
+  <ng-template rubyVirtualItem let-n>{{ n.body }}</ng-template>
+</ruby-virtual-list>
+```
+
+`byId` is `(_: number, item: Event) => item.id`, defined on the component. `noteHeights` is an
+object that implements `VirtualScrollStrategy` from `@angular/cdk/scrolling`; the library ships
+none for varying heights. Ignore `reachedEnd` while a page is loading or when there are no more.
 
 ## Design advice
 
-- Keep every row the same height. A row taller than `itemSize` is clipped; a shorter one leaves a gap.
+- Keep every row the same height unless you pass a `strategy`. A row taller than `itemSize` is
+  clipped; a shorter one leaves a gap.
 - Use `well` in a card or panel, and `lines` for dense data that sits on the page.
 - Keep rows to one line. Truncate the long part with an ellipsis instead of wrapping.
 - Give the list a clear empty state with `ruby-empty-state` when a filter can return nothing.
@@ -110,6 +146,8 @@ import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
 - Motion: the hover fill follows the pointer over rows, at the hover speed. The well's edges fade
   while it scrolls.
 - Loading draws skeleton bones over sample rows, with the global delay and minimum duration.
+- The list moves no rows on its own except with `anchor="bottom"`, which follows new rows only
+  while the user is at the bottom.
 
 ## Restyling
 
@@ -126,7 +164,10 @@ Row height is the `itemSize` input, because the scroller measures with it. Set t
 - `items` is required. The list shows its empty state only when there are no items and it is not
   loading.
 - `trackBy` defaults to the index. With a list that changes order or gets new rows at the top, pass
-  `trackBy` on a stable id, or rows are reused for the wrong data.
+  `trackBy` on a stable id, or rows are reused for the wrong data. The bottom anchor finds rows
+  added above by that id, or by object identity with the default.
 - `itemSize` sets the row height through `--row-h`; changing the template's height without changing
   `itemSize` breaks the scroll math.
+- A strategy object belongs to one list. Pass a new one to each list, and keep the same one across
+  updates.
 - The template is a single `ng-template[rubyVirtualItem]`. Only the first one is used.
