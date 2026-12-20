@@ -4,7 +4,7 @@
 
 // Scrim: a sibling behind the panel that dims and blurs the page.
 .ruby-dialog-scrim {
-  @include modal.backdrop($blur: 6px);
+  @include modal.backdrop($blur: 6px, $exit: var(--t-move));
 }
 
 @include scroll-lock.rules;
@@ -36,11 +36,11 @@
     opacity: 1;
     transform: none;
   }
-  // Shrinks back into the trigger's box (set by the morph), or settles in place without one.
+  // Dialogs without a trigger settle in place.
   &[data-exit] {
     pointer-events: none;
     opacity: 0;
-    transform: var(--dialog-exit, scale(0.97));
+    transform: scale(0.97);
     transition:
       opacity var(--t-move) var(--ease-io),
       transform var(--t-move) var(--ease-io);
@@ -52,10 +52,10 @@
   // Modal: the deeper float shadow, so a menu opened from it still separates.
   --s-drop: var(--f1-drop-lift);
   max-height: inherit;
-  padding: var(--ruby-dialog-and-alert-dialog-padding, 22px);
   border-radius: var(--ruby-dialog-and-alert-dialog-radius, var(--r-card));
-  display: flex;
-  flex-direction: column;
+}
+.ruby-dialog-surface .ruby-modal-content {
+  padding: var(--ruby-dialog-and-alert-dialog-padding, 22px);
 }
 .ruby-dialog-body {
   @include modal.body($gap: var(--ruby-dialog-and-alert-dialog-gap, 8px));

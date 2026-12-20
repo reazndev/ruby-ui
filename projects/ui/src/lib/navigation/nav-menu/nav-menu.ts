@@ -35,11 +35,11 @@ import { RubyNavContent } from './nav-content';
 import { RubyNavItem } from './nav-item';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
+import { cancelAnimations } from '../../foundations/dom';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { RUBY_EASE } from '../../foundations/motion/easing';
-import { originFrom } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { nonZeroOr } from '../../foundations/numeric';
 import { rectShape, type ShapeKind, tabsShape } from '../../foundations/shape/kinds';
@@ -47,6 +47,13 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { relatedNode } from '../../foundations/targets';
 import { RubyIcon } from '../../icons/icon';
 import { rubyChevronDown } from '../../icons/icons';
+import {
+  closeSurface,
+  growSurface,
+  openTiming,
+  reverseSurface,
+  type SurfaceTiming,
+} from '../../overlays/float-grow';
 import { shapeFollower } from '../shared/follow';
 
 /**
@@ -227,6 +234,7 @@ export class RubyNavMenu {
   private readonly motion = inject(RubyMotion);
   private readonly injector = inject(Injector);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private growth: Animation[] = [];
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly surface = viewChild.required<ElementRef<HTMLElement>>('surface');
@@ -326,6 +334,7 @@ export class RubyNavMenu {
   /** Runs when the open item changes, before the DOM updates. */
   private change(next: string | null): void {
     if (next === null) {
+      this.leave();
       return;
     }
     const prev = this.shown();
@@ -336,6 +345,12 @@ export class RubyNavMenu {
     const keys = this.items().map((i) => i.key());
     const dir = Math.sign(keys.indexOf(next) - keys.indexOf(prev ?? ''));
     const swap = wasOpen && prev !== null && prev !== next && !this.motion.instant();
+    if (prev !== next || !wasOpen) {
+      cancelAnimations(this.growth);
+      this.growth = [];
+    } else {
+      reverseSurface(this.growth, this.motion.ms(RUBY_DURATION.enter));
+    }
     const snap = swap ? snapshotSwap(this.clip().nativeElement, this.body().nativeElement) : null;
     this.shown.set(next);
     afterNextRender(
@@ -396,10 +411,29 @@ export class RubyNavMenu {
     this.follow();
   }
 
+  private leave(): void {
+    const trigger = this.shownScope()?.el;
+    if (trigger && !this.motion.instant()) {
+      this.growth = closeSurface(this.growth, this.motion.ms(RUBY_DURATION.move), (timing) =>
+        this.grow(trigger, timing),
+      );
+    }
+  }
+
+  private grow(trigger: Element, timing: SurfaceTiming): Animation[] {
+    return growSurface(
+      trigger,
+      this.surface().nativeElement,
+      this.clip().nativeElement,
+      this.body().nativeElement,
+      timing,
+      this.viewport().nativeElement,
+    );
+  }
+
   /** The panel grows from the trigger that opened it. */
   private enter(): void {
     const trigger = this.shownScope()?.el;
-    const surface = this.surface().nativeElement;
     // The join may still be travelling from where the panel last closed; land it on the trigger.
     const join = this.join().nativeElement;
     join.setAttribute('data-still', '');
@@ -408,14 +442,7 @@ export class RubyNavMenu {
     if (!trigger || this.motion.instant()) {
       return;
     }
-    originFrom(trigger, surface);
-    surface.animate(
-      [
-        { opacity: 0, transform: 'scale(0.94)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: this.motion.ms(RUBY_DURATION.enter), easing: this.motion.spring },
-    );
+    this.growth = this.grow(trigger, openTiming(this.motion.ms(RUBY_DURATION.enter)));
   }
 }
 

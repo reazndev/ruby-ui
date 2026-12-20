@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   ElementRef,
   inject,
   input,
@@ -18,6 +19,7 @@ import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-fo
 import { RubyLetterRoll } from './letter-roll';
 import { FAN_STAGGER } from '../../display/avatar-group';
 import { RubyContentSwap } from '../../effects/content-swap';
+import { cancelAnimations } from '../../foundations/dom';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
@@ -29,6 +31,7 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { relatedNode, requireElement } from '../../foundations/targets';
 import { ringBiteShape } from '../../layout/kinds';
 import { RubyShapeClip } from '../../layout/shape-clip';
+import { closeSurface, growFloat, openTiming, reverseSurface } from '../../overlays/float-grow';
 import { injectRubyLabels } from '../../services/labels';
 import { RubyAutoFit } from '../shared/auto-fit';
 
@@ -153,14 +156,16 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           [style.--at]="tipAt()"
         >
           <span
-            class="tip"
+            class="tip ruby-float-surface"
             rubyShape
             data-layer="1"
           >
-            <ruby-content-swap
-              [key]="tipKey()"
-              [direction]="direction()"
-              >{{ nameAt(tipAt()) }}</ruby-content-swap
+            <span class="ruby-float-clip"
+              ><ruby-content-swap
+                [key]="tipKey()"
+                [direction]="direction()"
+                >{{ nameAt(tipAt()) }}</ruby-content-swap
+              ></span
             >
           </span>
         </span>
@@ -236,6 +241,7 @@ export class RubyRoster {
   });
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
+  private tipMotion: Animation[] = [];
   private readonly tip = viewChild<ElementRef<HTMLElement>>('tip');
   private readonly motion = inject(RubyMotion);
   protected readonly activeItem = computed(() => {
@@ -273,7 +279,7 @@ export class RubyRoster {
         );
       });
     });
-    // The tooltip slides between avatars with a light blur; it appears in place without sliding.
+    inject(DestroyRef).onDestroy(() => cancelAnimations(this.tipMotion));
     let shownAt: number | null = null;
     afterRenderEffect({
       write: () => {
@@ -288,6 +294,9 @@ export class RubyRoster {
             tip.setAttribute('data-still', '');
             void tip.offsetWidth;
             tip.removeAttribute('data-still');
+            this.toggleTip(tip, at);
+          } else if (at === null && shownAt !== null) {
+            this.toggleTip(tip, null);
           } else if (at !== null && shownAt !== null && at !== shownAt) {
             motionBlur(
               tip,
@@ -300,6 +309,33 @@ export class RubyRoster {
         });
       },
     });
+  }
+
+  private toggleTip(tip: HTMLElement, index: number | null): void {
+    const face = this.faces().at(index ?? this.tipAt())?.nativeElement;
+    if (!face || this.motion.instant()) {
+      return;
+    }
+    const enter = this.motion.ms(RUBY_DURATION.enter);
+    if (index === null) {
+      const exit = closeSurface(this.tipMotion, this.motion.ms(RUBY_DURATION.move), (timing) =>
+        growFloat(face, tip, timing),
+      );
+      this.tipMotion = exit;
+      exit[0]?.addEventListener(
+        'finish',
+        () => {
+          if (!tip.hasAttribute('data-on')) {
+            cancelAnimations(exit);
+          }
+        },
+        { once: true },
+      );
+    } else if (this.tipMotion[0]?.playState === 'running') {
+      reverseSurface(this.tipMotion, enter);
+    } else {
+      this.tipMotion = growFloat(face, tip, openTiming(enter));
+    }
   }
 
   protected biteOf(i: number): HTMLElement | null {

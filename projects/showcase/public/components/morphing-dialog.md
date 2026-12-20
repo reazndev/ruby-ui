@@ -109,8 +109,8 @@ protected readonly rubyArrowUpRight = rubyArrowUpRight;
   information, put it in the body text.
 - Pressing scales the cover and text with the card.
 - The card surface, cover, title and meta travel to their places in the dialog (the body
-  and close button fade in once there is room), the page scrim fades in, and the close runs back
-  along the same path. Everything scales with the global speed; at Instant it opens at once.
+  and close button fade in once there is room), the page scrim fades in, and the dialog returns
+  to the card faster along the same path. Everything scales with the global speed; at Instant it opens at once.
 
 ## Gotchas
 

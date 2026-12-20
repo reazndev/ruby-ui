@@ -86,7 +86,8 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 - The rolling name is decorative. The group's `label` names the group for screen readers.
 - The `+N` chip is an image labelled "N more"; it is not a button.
 - The name rolls in the direction of travel. The display dot slides to the hovered avatar.
-  The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
+  The stack fans out. The tooltip grows from the hovered or focused avatar, slides between
+  avatars and shrinks back faster on close. In the tray, the hovered avatar
   grows and stays enlarged during a press.
 
 ## Restyling

@@ -154,9 +154,9 @@ The dialog primitive imports Angular Router, so a standalone consumer may also b
 - Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
   locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
-- Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
-  fades in once there is room. Closed while it is still growing, it shrinks back from where it got
-  to. At Instant it appears in place.
+- The panel grows from its trigger and reveals the content at full size. It returns to the trigger
+  faster on close. Closing partway through reverses the motion from the current frame.
+  At Instant the panel appears in place.
 
 ## Restyling
 

@@ -32,10 +32,7 @@ import { dismissGuardAttribute, type NgpDismissGuard } from 'ng-primitives/porta
 import { uniqueId } from 'ng-primitives/utils';
 
 import { RubyHotkeys, RubyHotkeyScope } from './hotkeys';
-import { cancelAnimations } from '../foundations/dom';
-import { RUBY_EASE } from '../foundations/motion/easing';
-import { commitRunning, originFrom } from '../foundations/motion/effects';
-import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyModalSurface } from './modal-surface';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyScrollFade } from '../layout/scroll-fade';
@@ -133,7 +130,7 @@ export class RubyDialogTrigger<R = unknown> {
 /**
  * A modal panel on layer +1 with 20px corners over a blurred backdrop. Content taller than the screen
  * scrolls inside it while the actions stay in view. It grows out of the
- * trigger's box on the spring and its content fades in once it has room; it shrinks back toward
+ * trigger's box, revealing the content at its resting size. It shrinks back toward
  * the trigger as it closes.
  *
  *   <ruby-dialog>
@@ -150,7 +147,7 @@ export class RubyDialogTrigger<R = unknown> {
  */
 @Component({
   selector: 'ruby-dialog',
-  imports: [NgpDialogOverlay, RubyShape, RubyLayer, RubyScrollFade],
+  imports: [NgpDialogOverlay, RubyShape, RubyLayer, RubyScrollFade, RubyModalSurface],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }],
@@ -165,7 +162,7 @@ export class RubyDialogTrigger<R = unknown> {
       class="ruby-dialog-scrim"
       aria-hidden="true"
     ></div>
-    <div
+    <ruby-modal-surface
       class="ruby-dialog-surface"
       rubyShape
       rubyLayer="1"
@@ -176,7 +173,7 @@ export class RubyDialogTrigger<R = unknown> {
         ><ng-content
       /></div>
       <ng-content select="[rubyDialogActions]" />
-    </div>
+    </ruby-modal-surface>
   `,
   styleUrl: './dialog.scss',
 })
@@ -185,9 +182,6 @@ export class RubyDialog {
 
   private readonly ref = injectDialogRef();
   private readonly scrim = viewChild.required<ElementRef<HTMLElement>>('scrim');
-  private readonly speed = inject(RubyMotion);
-  /** The morph and its content fades while they run. */
-  private morphing: Animation[] = [];
 
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -196,110 +190,16 @@ export class RubyDialog {
       const leave = inject(RubyHotkeys).enter(uniqueId('ruby-dialog'));
       destroyRef.onDestroy(leave);
     }
-    if (!host.ownerDocument.defaultView?.MutationObserver) {
-      return;
-    }
-
     afterNextRender(() => {
-      // Keep the backdrop outside the panel's transform as it grows from the trigger.
       const scrim = this.scrim().nativeElement;
       host.before(scrim);
-      const exit = new MutationObserver(() => {
-        if (host.hasAttribute('data-exit')) {
-          this.handOver(host);
-        }
-      });
-      exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
-      destroyRef.onDestroy(() => {
-        exit.disconnect();
-        cancelAnimations(this.morphing);
-        scrim.remove();
-      });
-      const trigger = this.ref.config.triggerElement;
-      if (trigger?.isConnected !== true) {
-        return;
-      }
-      originFrom(trigger, host);
-      this.morph(trigger, host);
+      destroyRef.onDestroy(() => scrim.remove());
     });
   }
 
   /** Close with an optional result. */
   close(result?: unknown): void {
     this.ref.close(result).catch((error: unknown) => reportError(error));
-  }
-
-  /** Grows the panel out of the trigger's box with the spring; the content fades in late. The exit reverses it. */
-  private morph(trigger: HTMLElement, panel: HTMLElement): void {
-    if (this.speed.instant()) {
-      return;
-    }
-    const t = trigger.getBoundingClientRect();
-    // The layout box, not the bounding box: the CSS entrance has already scaled the panel down.
-    const p = {
-      left: panel.offsetLeft,
-      top: panel.offsetTop,
-      width: panel.offsetWidth,
-      height: panel.offsetHeight,
-    };
-    const duration = this.speed.ms(RUBY_DURATION.morph);
-    const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
-    panel.style.setProperty('transform-origin', '0 0');
-    panel.style.setProperty('--dialog-exit', inTrigger);
-    const grow = panel.animate(
-      [
-        { transform: inTrigger, opacity: 0.6 },
-        { transform: 'none', opacity: 1 },
-      ],
-      { duration, easing: this.speed.spring },
-    );
-    const content = [...(panel.firstElementChild?.children ?? [])].filter(
-      (el) => !(el instanceof SVGElement),
-    );
-    // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
-    // the text while the panel is still squashed.
-    const fades = content.map((el) =>
-      el.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: duration * 0.65,
-        delay: duration * 0.35,
-        easing: RUBY_EASE.out,
-        fill: 'backwards',
-      }),
-    );
-    this.morphing = [grow, ...fades];
-  }
-
-  /**
-   * A close during the morph. The CSS exit transitions started from the panel's resting style,
-   * hidden under the morph, so dropping the morph would jump. They start from where the morph got
-   * to instead, and the panel shrinks back from there. ng-primitives already waits for these
-   * transitions, so they are retargeted in place, not replaced.
-   */
-  private handOver(panel: HTMLElement): void {
-    const live = this.morphing.filter((a) => a.playState === 'running');
-    this.morphing = [];
-    if (live.length === 0) {
-      return;
-    }
-    const now = getComputedStyle(panel);
-    for (const t of panel.getAnimations()) {
-      if (!(t instanceof CSSTransition) || !(t.effect instanceof KeyframeEffect)) {
-        continue;
-      }
-      const prop = t.transitionProperty;
-      if (prop !== 'transform' && prop !== 'opacity') {
-        continue;
-      }
-      const [from, to] = t.effect.getKeyframes();
-      t.effect.setKeyframes([{ ...from, [prop]: now[prop] }, to]);
-    }
-    // Content keeps the opacity it reached; the panel fades it out with itself.
-    live.forEach((a) => {
-      if (!a.effect || !('target' in a.effect) || a.effect.target !== panel) {
-        commitRunning(a);
-      }
-      a.cancel();
-    });
   }
 }
 

@@ -100,9 +100,8 @@ protected readonly copy = rubyCopy;
 
 - Placement, focus, Escape and outside clicks come from ng-primitives (floating-ui).
 - An icon-only trigger needs `aria-label`, as in the patterns above.
-- Motion: once placed, the panel grows from a 0.92 scale with its origin at the trigger's
-  centre. Nothing comes from the page centre. Reopened while it is still fading out, it grows back
-  from where the exit got to.
+- The panel grows from the trigger and shrinks back into it faster. Its contents stay in place.
+  Reopening the panel as it closes reverses the motion.
 
 ## Restyling
 

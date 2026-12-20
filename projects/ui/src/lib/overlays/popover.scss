@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 @use 'float';
 
 // Public knobs (docs/restyling.md): --ruby-popover-padding, --ruby-popover-radius.
@@ -13,6 +14,7 @@
 
 // Scroll the content independently of the fixed shape and its shadow.
 .ruby-popover-content {
+  @include interactions.stable-text;
   box-sizing: border-box;
   max-height: calc(100dvh - 16px);
   padding: var(--ruby-popover-padding, 14px);

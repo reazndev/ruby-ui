@@ -94,7 +94,7 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 - In the open palette, `mod+k` opens actions for the highlighted result. With no result it does nothing.
 - Escape returns from actions to search, clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
-- Motion: the palette grows from its trigger. Opened by its shortcut, or by `show()` without a trigger, it appears in place with a quick fade. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. Below 640px it is a full-height sheet that rises from the bottom. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
+- The palette grows from its trigger and returns to it faster on close. With a shortcut or `show()` without a trigger, it fades in on desktop and rises from the bottom on phones. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. At 640px and below it fills the screen as a sheet. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
 
 ## Restyling
 

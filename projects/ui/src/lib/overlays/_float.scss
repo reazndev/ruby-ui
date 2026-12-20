@@ -16,11 +16,21 @@
   &[data-exit] {
     animation: ruby-float-out var(--t-hover) var(--ease-out) forwards;
     pointer-events: none;
+    // The portal waits on the host. Its children draw the return to the trigger.
+    &[data-ruby-grow] {
+      animation: ruby-float-hide 0s var(--t-move) forwards;
+    }
   }
 }
 
 // Emit once per stylesheet that uses float().
 @mixin keyframes {
+  @keyframes ruby-float-hide {
+    to {
+      visibility: hidden;
+    }
+  }
+
   // floatMotion's EXIT_SCALE mirrors the scale, to rise back from it when a float reopens mid-exit.
   @keyframes ruby-float-out {
     to {
@@ -46,6 +56,10 @@
     box-sizing: border-box;
     color: var(--fg);
     font: 400 14px/1.45 var(--font);
+  }
+  // WebKit repaints the arrow and rim when it drops the opacity layer after entry.
+  [data-ruby-grow] > .ruby-float-surface > .ruby-shape {
+    will-change: opacity;
   }
   // The previous float's content, leaving while a float glides over from it (float-glide.ts).
   // Inside the surface, so it beats the content's own position (`.ruby-menu-rows` is relative).

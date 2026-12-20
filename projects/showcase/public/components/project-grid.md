@@ -19,7 +19,7 @@ ruby-project-grid
 
 A work section built from library parts: tag filters, then the projects as an expand gallery or
 a grid of cards. Each project opens into a [morphing dialog](morphing-dialog.md) that grows out of
-its card.
+its card. The dialog folds back into the card faster on close.
 
 ## Use it when / not when
 

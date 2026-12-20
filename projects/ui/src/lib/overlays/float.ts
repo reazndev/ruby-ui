@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 
+import { closeSurface, growFloat, openTiming, reverseSurface } from './float-grow';
 import { triggerElement } from './trigger-element';
 import { configToken, configValue } from '../foundations/config/provider';
 import { RUBY_CONFIG, type RubyOverlaysConfig } from '../foundations/config/tokens';
@@ -183,11 +184,11 @@ export function watchFloatOpen(open: () => boolean, changed: { emit(value: boole
 
 export interface FloatMotionOptions {
   /**
-   * Grow from the centre of the trigger (motion rule 1). Turn it off when the float opens somewhere
+   * Grow from the outline of the trigger (motion rule 1). Turn it off when the float opens somewhere
    * else, like a context menu at the pointer; it then grows from the corner floating-ui placed.
    */
   fromTrigger?: boolean;
-  /** Scale the float starts from (0.92; the tooltip uses 0.94). */
+  /** Fallback scale when there is no trigger (0.92; the tooltip uses 0.94). */
   from?: number;
   /**
    * Runs once the float is placed, at every speed; return true to replace the default entrance, e.g.
@@ -199,15 +200,18 @@ export interface FloatMotionOptions {
 /**
  * Entrance motion for anything ng-primitives floats (popover, menu, tooltip, hover card).
  * Call it in the constructor of the floating component. Once floating-ui has placed the element,
- * it points `transform-origin` at the trigger and springs in from a slight scale with a fade.
- * The exit is CSS (`float-exit` in _float.scss) on ng-primitives' `data-exit`, so the portal waits
- * for it. Cooldown swaps (`instantTransition`) and Instant speed skip the entrance.
+ * the surface grows from the trigger while the host keeps its final size.
+ * The host CSS exit keeps the portal mounted while the surface returns to its trigger.
+ * Cooldown swaps and Instant speed skip the entrance.
  */
 export function floatMotion(options: FloatMotionOptions = {}): void {
   const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const overlay = injectOverlay();
   const motion = inject(RubyMotion);
   let running: Animation[] = [];
+  let growth: Animation[] = [];
+  let anchor: Element | undefined;
+  let returning = false;
   let shown = false;
 
   afterRenderEffect(() => {
@@ -222,13 +226,19 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
       host.style.transformOrigin = overlay.transformOrigin();
     }
     host.setAttribute('data-ruby-in', '');
-    if (options.enter?.(host) === true) {
+    const custom = options.enter?.(host);
+    if (isGrowable(trigger, host)) {
+      anchor = trigger;
+      host.setAttribute('data-ruby-grow', '');
+    }
+    if (custom === true) {
       return;
     }
-    if (motion.instant()) {
+    if (motion.instant() || overlay.instantTransition()) {
       return;
     }
-    if (overlay.instantTransition()) {
+    if (anchor) {
+      growth = growFloat(anchor, host, openTiming(motion.ms(RUBY_DURATION.enter)));
       return;
     }
     running = [
@@ -247,8 +257,24 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
 
   let closingSince: number | null = null;
   afterRenderEffect(() => {
-    if (overlay.isClosing()) {
-      // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
+    const closing = overlay.isClosing();
+    if (anchor && closing !== returning && !motion.instant()) {
+      returning = closing;
+      const trigger = anchor;
+      if (closing) {
+        growth = closeSurface(growth, motion.ms(RUBY_DURATION.move), (timing) =>
+          growFloat(trigger, host, timing),
+        );
+      } else {
+        reverseSurface(growth, motion.ms(RUBY_DURATION.enter));
+      }
+      return;
+    }
+    if (anchor) {
+      return;
+    }
+    if (closing) {
+      // Pointer menus hand their entrance over to the CSS exit.
       running.forEach(commitRunning);
       cancelAnimations(running);
       running = [];
@@ -280,7 +306,15 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     ];
   });
 
-  inject(DestroyRef).onDestroy(() => cancelAnimations(running));
+  inject(DestroyRef).onDestroy(() => cancelAnimations([...running, ...growth]));
+}
+
+function isGrowable(trigger: unknown, host: HTMLElement): trigger is Element {
+  return (
+    trigger instanceof Element &&
+    !host.hasAttribute('data-fused') &&
+    host.querySelector(':scope > .ruby-float-surface > .ruby-float-clip') !== null
+  );
 }
 
 function alignFloat(host: HTMLElement, overlay: ReturnType<typeof injectOverlay>): void {

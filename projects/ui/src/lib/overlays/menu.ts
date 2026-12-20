@@ -226,7 +226,7 @@ export class RubyContextMenuTrigger {
 
 const PANEL_TEMPLATE = `
   <div #surface class="ruby-float-surface ruby-menu-surface" [rubyShape]="surfaceShape" rubyLayer="1">
-    <div #clip class="ruby-menu-clip">
+    <div #clip class="ruby-float-clip ruby-menu-clip">
       <div #rows class="ruby-menu-rows">
         @if (active(); as item) {
           <span class="ruby-menu-highlight" [rubyIndicator]="item" rubyShape></span>

@@ -126,9 +126,8 @@ protected readonly newOpen = signal(false);
   button fold it back and return focus to the trigger.
 - Give icon-only content its own labels (`aria-label` on each icon button), as the showcase does.
 - Motion: the shell slides from the trigger's box to the card (corner radius goes from pill to the
-  card radius), the content fades in at 55% of the way, and the close runs back along the same
-  path with the content leaving first. Everything scales with the global speed; at Instant the
-  card appears at once.
+  card radius). The content fades in at 55% of the way and fades out as the card returns
+  to the trigger. The return trip takes less time. At Instant the card appears at once.
 
 ## Gotchas
 

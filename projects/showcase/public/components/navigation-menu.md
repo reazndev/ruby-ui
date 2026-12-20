@@ -130,9 +130,9 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
 - Escape and a click outside close the open panel; Escape returns focus to its trigger. Don't add
   your own handlers for this.
 - `showDelay` and `hideDelay` control the time in milliseconds before a panel opens or closes. The defaults are 90 and 220.
-- The panel grows out of the trigger that opened it. Content swapped between triggers slides in the
-  direction of travel. Coming back to a trigger while its panel is still fading out turns the fade
-  around instead of growing the panel again.
+- Both variants grow from the active trigger and shrink back into it faster.
+  Returning to the same trigger as the panel closes reverses the motion. Switching
+  triggers slides the content in the direction of travel.
 
 ## Restyling
 

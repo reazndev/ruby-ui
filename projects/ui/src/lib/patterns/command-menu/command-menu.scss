@@ -14,7 +14,7 @@
 
 // The palette sits near the top so the field never moves while the list grows and shrinks under it.
 .ruby-cmd-backdrop {
-  @include modal.backdrop($blur: 4px);
+  @include modal.backdrop($blur: 4px, $exit: var(--t-move));
   display: grid;
   justify-items: center;
   align-items: start;
@@ -53,10 +53,14 @@
 }
 
 // Opened by its shortcut there is no trigger to grow from: the palette appears in place, at once
-// nearly full size. The phone sheet rises either way.
+// nearly full size.
 @media not all and (max-width: 640px) {
   .ruby-cmd[data-in-place] {
     transition-duration: var(--t-hover);
+
+    &[data-exit] {
+      transition-duration: var(--t-press);
+    }
 
     &:not([data-enter], [data-exit]) {
       transform: scale(0.98);
@@ -261,7 +265,8 @@
   .ruby-cmd {
     --cmd-list-h: none;
     width: 100%;
-    height: calc(100dvh - 12px);
+    --cmd-height: calc(100dvh - 12px);
+    height: var(--cmd-height);
     border-radius: var(--ruby-command-menu-radius, var(--r-card))
       var(--ruby-command-menu-radius, var(--r-card)) 0 0;
     opacity: 1;
@@ -275,6 +280,9 @@
       transform: translateY(100%);
       transition-duration: var(--t-move);
     }
+  }
+  .ruby-cmd :is(ruby-modal-surface, .ruby-float-clip, .ruby-modal-content) {
+    height: var(--cmd-height);
   }
   .ruby-cmd-list {
     flex: 1;

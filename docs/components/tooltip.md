@@ -100,10 +100,9 @@ The app-wide timing (show 450ms, hide 60ms, cooldown 450ms) and the 8px edge pad
   showcase does.
 - Touch has no hover: a long press shows the tooltip, it stays about 1.5s after the finger lifts,
   and a plain tap shows nothing. Put anything a touch user needs in the UI itself.
-- Motion: it grows from 0.94 at the trigger. Inside a delay group, the label glides from the
-  previous trigger in the direction the pointer travelled, and the label swaps in the same
-  motion. Hovered again while it fades out, it grows back from where the exit got to. At Instant it
-  is immediate and does not glide.
+- The tooltip grows from the trigger and shrinks back into it faster. Hover again as it closes
+  to reverse the motion. Inside a delay group, the tooltip glides between triggers and swaps
+  labels in the direction the pointer travels. Instant skips both animations.
 
 ## Restyling
 

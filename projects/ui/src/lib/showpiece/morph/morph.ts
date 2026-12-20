@@ -79,7 +79,14 @@ export function placeBox(el: HTMLElement, box: RubyBox): void {
  *   private readonly morph = injectMorph();
  *   this.morph.to(1, (p) => placeBox(shell, mixBox(from, to, p)), () => [shape], () => focus());
  */
-export function injectMorph(base: number = RUBY_DURATION.morph): {
+export function injectMorph(base: number = RUBY_DURATION.morph): RubyMorph {
+  return createMorph(base, base);
+}
+
+function createMorph(
+  enter: number,
+  exit: number,
+): {
   readonly target: number;
   value: () => number;
   to(
@@ -112,7 +119,7 @@ export function injectMorph(base: number = RUBY_DURATION.morph): {
       shapes: () => Iterable<RubyDrawable>,
       done?: () => void,
     ): void {
-      spring.to(target, motion.ms(base), performance.now());
+      spring.to(target, motion.ms(target === 0 ? exit : enter), performance.now());
       settle = done ?? null;
       stop?.();
       stop = animator.drive((now) => {
@@ -139,7 +146,7 @@ export function injectMorph(base: number = RUBY_DURATION.morph): {
   };
 }
 
-export type RubyMorph = ReturnType<typeof injectMorph>;
+export type RubyMorph = ReturnType<typeof createMorph>;
 
 /** How long (ms) an open surface keeps following its trigger after a resize. */
 const FOLLOW_RESIZE = 500;
@@ -249,11 +256,9 @@ function observeLayer(config: RubyMorphLayerConfig, layer: LayerLifecycle): void
 /**
  * A trigger that grows into a surface and folds back into it: the shared choreography of the
  * morphing popover and dialog. `open` true portals the layer, measures the trigger and the open
- * surface, and springs the surface from one box to the other (`injectMorph`); `data-on` goes on the
- * root once the surface has room, so content can fade in with CSS. `open` false takes the content
- * away first, then folds the surface back into the trigger where it is now, removes the layer and
- * gives focus back. Focus is trapped (CDK) while it is out. A resize places it again. Call it in an
- * injection context.
+ * surface, then animates between them. Once there is room, `data-on` reveals the content.
+ * On close the content fades as the surface returns to the trigger's current position.
+ * The CDK traps focus until the layer closes and restores focus to the trigger.
  *
  *   protected readonly layer = injectMorphLayer({
  *     layer: () => this.template(),
@@ -268,15 +273,13 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
   const doc = inject(DOCUMENT);
   const vcr = inject(ViewContainerRef);
   const injector = inject(Injector);
-  const motion = inject(RubyMotion);
   const traps = inject(FocusTrapFactory);
-  const morph = injectMorph();
+  const morph = createMorph(RUBY_DURATION.enter, RUBY_DURATION.move);
   const shown = signal(false);
 
   let portal: NgpPortal | null = null;
   let root: HTMLElement | null = null;
   let trap: FocusTrap | null = null;
-  let closing: ReturnType<typeof setTimeout> | undefined;
 
   const { surface, place, remeasure, reset, measureTrigger } = layerGeometry(config, () => root);
 
@@ -292,7 +295,6 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
   };
 
   const show = (): void => {
-    clearTimeout(closing);
     if (portal) {
       grow();
       return;
@@ -309,16 +311,11 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
     if (!root) {
       return;
     }
-    // With nothing shown yet (closed mid-open) there is nothing to wait for.
-    const wait = root.hasAttribute('data-on') ? motion.ms(RUBY_DURATION.hover * 0.6) : 0;
     root.removeAttribute('data-on');
     config.closing?.(root);
-    clearTimeout(closing);
-    closing = setTimeout(() => {
-      // Fold back into the trigger where it is now; the page may have moved since it opened.
-      measureTrigger();
-      morph.to(0, (p) => place(Math.max(0, p)), config.shapes, finish);
-    }, wait);
+    // The page may have moved since the trigger opened the panel.
+    measureTrigger();
+    morph.to(0, (p) => place(Math.max(0, p)), config.shapes, finish);
   };
 
   const finish = (): void => {
@@ -363,7 +360,6 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
       return true;
     },
     destroy: () => {
-      clearTimeout(closing);
       morph.cancel();
       teardown();
     },

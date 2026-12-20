@@ -12,7 +12,7 @@ related: [context-menu, popover, split-button, select, command-menu, button, ico
 # Menu
 
 A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
-submenus that grow out of the same surface. An `ruby-kbd` in a row shows as quiet text, not keycaps.
+submenus that grow out of the same surface. A row shows `ruby-kbd` as quiet text. The Backspace icon matches the height of the capital letters.
 
 Menu rows are at least 40 px tall on touch screens.
 
@@ -142,8 +142,11 @@ On short screens the menu shifts to fit. Long menus scroll to keep keyboard focu
   the menu opens. Screen readers hear the checked state from `aria-checked`.
 - A submenu opens on hover intent, ArrowRight or Enter. Below the `mobile` breakpoint (640px) it
   opens inline under its row instead.
-- Motion: the menu grows from its trigger. An open submenu grows out of its row and joins the
-  menu's outline; its rows arrive one after another.
+- The menu grows from behind its trigger and shrinks back behind it faster. The trigger stays
+  visible and clickable throughout. The fill starts solid in the
+  button’s shade and blends into the menu color as it grows. The rows stay in place.
+  The nearest rows appear first and disappear last. A submenu grows out of its row
+  and joins the menu's outline.
 
 ## Restyling
 

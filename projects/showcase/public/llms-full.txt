@@ -5757,7 +5757,7 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 - In the open palette, `mod+k` opens actions for the highlighted result. With no result it does nothing.
 - Escape returns from actions to search, clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
-- Motion: the palette grows from its trigger. Opened by its shortcut, or by `show()` without a trigger, it appears in place with a quick fade. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. Below 640px it is a full-height sheet that rises from the bottom. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
+- The palette grows from its trigger and returns to it faster on close. With a shortcut or `show()` without a trigger, it fades in on desktop and rises from the bottom on phones. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. At 640px and below it fills the screen as a sheet. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
 
 ## Restyling
 
@@ -7624,9 +7624,9 @@ The dialog primitive imports Angular Router, so a standalone consumer may also b
 - Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
   locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
-- Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
-  fades in once there is room. Closed while it is still growing, it shrinks back from where it got
-  to. At Instant it appears in place.
+- The panel grows from its trigger and reveals the content at full size. It returns to the trigger
+  faster on close. Closing partway through reverses the motion from the current frame.
+  At Instant the panel appears in place.
 
 ## Restyling
 
@@ -11394,7 +11394,8 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 - When the card moves between triggers, its size follows the new content down to fractional pixels.
 - Opens on pointer rest and on keyboard focus.
 - A link keeps its own name. An avatar with no text needs `aria-label`, as the showcase does.
-- Motion: it grows from the trigger. The arrow is redrawn as the card is placed.
+- The card grows from the trigger and shrinks back into it faster. Content nearest the trigger
+  appears first and disappears last.
 
 ## Restyling
 
@@ -11701,7 +11702,8 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 - The rolling name is decorative. The group's `label` names the group for screen readers.
 - The `+N` chip is an image labelled "N more"; it is not a button.
 - The name rolls in the direction of travel. The display dot slides to the hovered avatar.
-  The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
+  The stack fans out. The tooltip grows from the hovered or focused avatar, slides between
+  avatars and shrinks back faster on close. In the tray, the hovered avatar
   grows and stays enlarged during a press.
 
 ## Restyling
@@ -15856,7 +15858,7 @@ ruby-menu
 ```
 
 A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
-submenus that grow out of the same surface. An `ruby-kbd` in a row shows as quiet text, not keycaps.
+submenus that grow out of the same surface. A row shows `ruby-kbd` as quiet text. The Backspace icon matches the height of the capital letters.
 
 Menu rows are at least 40 px tall on touch screens.
 
@@ -15986,8 +15988,11 @@ On short screens the menu shifts to fit. Long menus scroll to keep keyboard focu
   the menu opens. Screen readers hear the checked state from `aria-checked`.
 - A submenu opens on hover intent, ArrowRight or Enter. Below the `mobile` breakpoint (640px) it
   opens inline under its row instead.
-- Motion: the menu grows from its trigger. An open submenu grows out of its row and joins the
-  menu's outline; its rows arrive one after another.
+- The menu grows from behind its trigger and shrinks back behind it faster. The trigger stays
+  visible and clickable throughout. The fill starts solid in the
+  button’s shade and blends into the menu color as it grows. The rows stay in place.
+  The nearest rows appear first and disappear last. A submenu grows out of its row
+  and joins the menu's outline.
 
 ## Restyling
 
@@ -17484,8 +17489,8 @@ protected readonly rubyArrowUpRight = rubyArrowUpRight;
   information, put it in the body text.
 - Pressing scales the cover and text with the card.
 - The card surface, cover, title and meta travel to their places in the dialog (the body
-  and close button fade in once there is room), the page scrim fades in, and the close runs back
-  along the same path. Everything scales with the global speed; at Instant it opens at once.
+  and close button fade in once there is room), the page scrim fades in, and the dialog returns
+  to the card faster along the same path. Everything scales with the global speed; at Instant it opens at once.
 
 ## Gotchas
 
@@ -17675,9 +17680,8 @@ protected readonly newOpen = signal(false);
   button fold it back and return focus to the trigger.
 - Give icon-only content its own labels (`aria-label` on each icon button), as the showcase does.
 - Motion: the shell slides from the trigger's box to the card (corner radius goes from pill to the
-  card radius), the content fades in at 55% of the way, and the close runs back along the same
-  path with the content leaving first. Everything scales with the global speed; at Instant the
-  card appears at once.
+  card radius). The content fades in at 55% of the way and fades out as the card returns
+  to the trigger. The return trip takes less time. At Instant the card appears at once.
 
 ## Gotchas
 
@@ -18124,9 +18128,9 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
 - Escape and a click outside close the open panel; Escape returns focus to its trigger. Don't add
   your own handlers for this.
 - `showDelay` and `hideDelay` control the time in milliseconds before a panel opens or closes. The defaults are 90 and 220.
-- The panel grows out of the trigger that opened it. Content swapped between triggers slides in the
-  direction of travel. Coming back to a trigger while its panel is still fading out turns the fade
-  around instead of growing the panel again.
+- Both variants grow from the active trigger and shrink back into it faster.
+  Returning to the same trigger as the panel closes reverses the motion. Switching
+  triggers slides the content in the direction of travel.
 
 ## Restyling
 
@@ -19766,9 +19770,8 @@ protected readonly copy = rubyCopy;
 
 - Placement, focus, Escape and outside clicks come from ng-primitives (floating-ui).
 - An icon-only trigger needs `aria-label`, as in the patterns above.
-- Motion: once placed, the panel grows from a 0.92 scale with its origin at the trigger's
-  centre. Nothing comes from the page centre. Reopened while it is still fading out, it grows back
-  from where the exit got to.
+- The panel grows from the trigger and shrinks back into it faster. Its contents stay in place.
+  Reopening the panel as it closes reverses the motion.
 
 ## Restyling
 
@@ -20592,7 +20595,7 @@ ruby-project-grid
 
 A work section built from library parts: tag filters, then the projects as an expand gallery or
 a grid of cards. Each project opens into a [morphing dialog](morphing-dialog.md) that grows out of
-its card.
+its card. The dialog folds back into the card faster on close.
 
 ## Use it when / not when
 
@@ -32287,10 +32290,9 @@ The app-wide timing (show 450ms, hide 60ms, cooldown 450ms) and the 8px edge pad
   showcase does.
 - Touch has no hover: a long press shows the tooltip, it stays about 1.5s after the finger lifts,
   and a plain tap shows nothing. Put anything a touch user needs in the UI itself.
-- Motion: it grows from 0.94 at the trigger. Inside a delay group, the label glides from the
-  previous trigger in the direction the pointer travelled, and the label swaps in the same
-  motion. Hovered again while it fades out, it grows back from where the exit got to. At Instant it
-  is immediate and does not glide.
+- The tooltip grows from the trigger and shrinks back into it faster. Hover again as it closes
+  to reverse the motion. Inside a delay group, the tooltip glides between triggers and swaps
+  labels in the direction the pointer travels. Instant skips both animations.
 
 ## Restyling
 

@@ -142,6 +142,11 @@
     padding: 0;
     color: inherit;
     font-size: 12px;
+
+    // Match the visible Backspace outline to the capital letters beside it.
+    > ruby-icon {
+      font-size: 1.125em;
+    }
   }
   &:is([data-hot], :focus) > .ruby-kbd {
     color: var(--fg-2);

@@ -39,11 +39,10 @@ import {
   type RubyCommandHit,
   type RubyCommandSection,
 } from './commands';
-import { RubySheetDrag, SHEET } from './sheet-drag';
+import { RubySheetDrag } from './sheet-drag';
 import { RubyButton, RubyIconButton } from '../../actions/button';
 import { RubyAnimateHeight } from '../../effects/animate-height';
 import { RubyContentSwap } from '../../effects/content-swap';
-import { originFrom } from '../../foundations/motion/effects';
 import { isNonZero } from '../../foundations/numeric';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
@@ -59,6 +58,7 @@ import {
 import { injectHotkey, RubyHotkeys, RubyHotkeyScope } from '../../overlays/hotkeys';
 import { RubyKbd } from '../../overlays/kbd';
 import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
+import { RubyModalSurface } from '../../overlays/modal-surface';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from '../../pickers/option-list';
 import { injectRubyLabels } from '../../services/labels';
 
@@ -118,6 +118,7 @@ export class RubyCommandOption implements Highlightable {
     RubyIconButton,
     RubyShape,
     RubyLayer,
+    RubyModalSurface,
     RubyIcon,
     RubyKbd,
     RubyOptionList,
@@ -194,7 +195,6 @@ export class RubyCommandMenu {
   protected readonly activeHit = computed(() => this.activeOption()?.hit() ?? null);
 
   private readonly template = viewChild.required<TemplateRef<NgpDialogContext>>('panelTpl');
-  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   private readonly actionsTrigger = viewChild(NgpMenuTrigger);
   /** The action panel is open while its hotkey scope is on top. */
@@ -311,7 +311,7 @@ export class RubyCommandMenu {
       this.ref = null;
       this.isOpen.set(false);
     });
-    afterNextRender(() => this.enter(from), { injector: this.injector });
+    this.focusField();
   }
 
   close(): void {
@@ -419,18 +419,6 @@ export class RubyCommandMenu {
 
   private focusField(): void {
     afterNextRender(() => this.field()?.nativeElement.focus(), { injector: this.injector });
-  }
-
-  /** Entrance: focus the field and grow from the trigger. */
-  private enter(from: HTMLElement | null): void {
-    const panel = this.panel()?.nativeElement;
-    if (!panel) {
-      return;
-    }
-    this.field()?.nativeElement.focus();
-    if (from && this.win?.matchMedia(SHEET).matches !== true) {
-      originFrom(from, panel);
-    }
   }
 
   private remember(command: RubyCommand): void {
