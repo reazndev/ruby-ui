@@ -3,35 +3,375 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "color-picker": {
-    "id": "6751535",
+  "accordion": {
+    "id": "27fb4bf",
     "date": "2026-12-20",
-    "title": "Keep the color picker inside its panel with larger text"
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "area-chart": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "skeleton": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "autocomplete": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "avatar": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "badge": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "bar-chart": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "breadcrumbs": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
   },
   "button": {
-    "id": "6751535",
+    "id": "27fb4bf",
     "date": "2026-12-20",
-    "title": "Keep the color picker inside its panel with larger text"
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "calendar": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "carousel": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "chart-states": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "checkbox": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "code-block": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "collapsible": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "color-picker": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "combobox": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "command-menu": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "date-picker": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "date-range-picker": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "dialog": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "dock": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "donut-chart": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "drawer": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "gallery": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "file-upload": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "footer": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "form-field": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "hold-button": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "hover-expand-gallery": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "hover-roster": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "image": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "kbd": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "lightbox": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "line-chart": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "marquee": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "menu": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "message": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "prompt-composer": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "morphing-dialog": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "multi-select": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "number-field": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "otp-input": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "pagination": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
   },
   "password-field": {
-    "id": "6751535",
+    "id": "27fb4bf",
     "date": "2026-12-20",
-    "title": "Keep the color picker inside its panel with larger text"
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "popover": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "pricing": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "project-grid": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "radio-group": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "rating": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "relative-time": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "save-bar": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "segmented-control": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "select": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "sidebar": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "slider": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "sliding-number": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "stepper": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "streaming-text": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "switch": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "table-of-contents": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "table": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "tabs": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "tag-input": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "text-loop": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "time-field": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "timeline": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "toast": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "toggle-group": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "toolbar": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "tree": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "video-player": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
+  },
+  "virtual-list": {
+    "id": "27fb4bf",
+    "date": "2026-12-20",
+    "title": "Set component defaults and change languages while the app runs"
   },
   "view-transitions": {
     "id": "6751535",
     "date": "2026-12-20",
     "title": "Keep the color picker inside its panel with larger text"
-  },
-  "switch": {
-    "id": "cea60c4",
-    "date": "2026-12-20",
-    "title": "Make Base the default appearance and keep Ruby as an option"
-  },
-  "sidebar": {
-    "id": "cea60c4",
-    "date": "2026-12-20",
-    "title": "Make Base the default appearance and keep Ruby as an option"
   },
   "fuse": {
     "id": "cea60c4",
@@ -43,30 +383,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Make Base the default appearance and keep Ruby as an option"
   },
-  "tag-input": {
-    "id": "134024f",
-    "date": "2026-12-20",
-    "title": "Keep the caret steady when chips are added or removed"
-  },
-  "multi-select": {
-    "id": "134024f",
-    "date": "2026-12-20",
-    "title": "Keep the caret steady when chips are added or removed"
-  },
   "layout-transition": {
     "id": "134024f",
     "date": "2026-12-20",
     "title": "Keep the caret steady when chips are added or removed"
-  },
-  "menu": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "popover": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
   },
   "hover-card": {
     "id": "52036bf",
@@ -83,32 +403,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Grow overlays from their triggers and close them faster"
   },
-  "dialog": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "command-menu": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "hover-roster": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "morphing-dialog": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
   "morphing-popover": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "project-grid": {
     "id": "52036bf",
     "date": "2026-12-20",
     "title": "Grow overlays from their triggers and close them faster"
@@ -118,47 +413,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Grow overlays from their triggers and close them faster"
   },
-  "breadcrumbs": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "date-picker": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "date-range-picker": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "prompt-composer": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "avatar": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "sliding-number": {
-    "id": "14bde6d",
-    "date": "2026-12-20",
-    "title": "Line up the digits of sliding numbers"
-  },
-  "time-field": {
-    "id": "14bde6d",
-    "date": "2026-12-20",
-    "title": "Line up the digits of sliding numbers"
-  },
   "theme-toggle": {
-    "id": "a01c17d",
-    "date": "2026-12-19",
-    "title": "Remove Appearance Settings"
-  },
-  "footer": {
     "id": "a01c17d",
     "date": "2026-12-19",
     "title": "Remove Appearance Settings"
@@ -178,61 +433,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Add nested sidebars, collapsible panes and chart legend templates"
   },
-  "accordion": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
-  },
-  "chart-states": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
-  },
-  "line-chart": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
-  },
-  "form-field": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "combobox": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "file-upload": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "table": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "drawer": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "pagination": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "tabs": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "toast": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
   "smooth-caret": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
@@ -243,47 +443,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Apply theme colors before first paint and preserve controls in forced colors"
   },
-  "checkbox": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "radio-group": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "carousel": {
-    "id": "56a9fe2",
-    "date": "2026-12-18",
-    "title": "Keep keyboard focus and scroll position during navigation"
-  },
   "compare-slider": {
     "id": "56a9fe2",
     "date": "2026-12-18",
     "title": "Keep keyboard focus and scroll position during navigation"
   },
-  "table-of-contents": {
-    "id": "56a9fe2",
-    "date": "2026-12-18",
-    "title": "Keep keyboard focus and scroll position during navigation"
-  },
-  "number-field": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "slider": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
   "sortable-list": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "stepper": {
     "id": "9ca4e12",
     "date": "2026-12-18",
     "title": "Respect number formats, form errors and server results"
@@ -318,17 +483,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Show localized digits and keep animation copies out of forms"
   },
-  "code-block": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
   "diff-view": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "streaming-text": {
     "id": "41409d3",
     "date": "2026-12-18",
     "title": "Show localized digits and keep animation copies out of forms"
@@ -338,50 +493,15 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
-  "select": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
-  "save-bar": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
   "floating-action-button": {
     "id": "54ed670",
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
-  "virtual-list": {
-    "id": "a2fee94",
-    "date": "2026-12-18",
-    "title": "Export host directives from the entry points that use them"
-  },
-  "timeline": {
-    "id": "a2fee94",
-    "date": "2026-12-18",
-    "title": "Export host directives from the entry points that use them"
-  },
   "suggestions": {
     "id": "a2fee94",
     "date": "2026-12-18",
     "title": "Export host directives from the entry points that use them"
-  },
-  "collapsible": {
-    "id": "40399c9",
-    "date": "2026-12-18",
-    "title": "Prerender collapsibles and form fields"
-  },
-  "segmented-control": {
-    "id": "9dffc29",
-    "date": "2026-12-18",
-    "title": "Prerender pages with sliding indicators"
-  },
-  "pricing": {
-    "id": "9dffc29",
-    "date": "2026-12-18",
-    "title": "Prerender pages with sliding indicators"
   },
   "card": {
     "id": "436ee3c",
@@ -393,40 +513,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Correct the configuration docs for card padding, prefetch and icon sets"
   },
-  "calendar": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "area-chart": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "bar-chart": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
-  "donut-chart": {
-    "id": "43f82c7",
-    "date": "2026-12-18",
-    "title": "Set component defaults in provideRuby"
-  },
   "gradient": {
     "id": "55b727a",
     "date": "2026-12-18",
     "title": "Render pages and icons on the server"
-  },
-  "marquee": {
-    "id": "73cba93",
-    "date": "2026-12-17",
-    "title": "Simplify marquee examples and add equal-height quote cards"
-  },
-  "toolbar": {
-    "id": "78d4ca9",
-    "date": "2026-12-17",
-    "title": "Keep toolbar highlights full size and tooltip labels centered"
   },
   "listbox": {
     "id": "b82a88b",
@@ -434,11 +524,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Combine Selectable list and Listbox"
   },
   "list": {
-    "id": "b82a88b",
-    "date": "2026-12-17",
-    "title": "Combine Selectable list and Listbox"
-  },
-  "skeleton": {
     "id": "b82a88b",
     "date": "2026-12-17",
     "title": "Combine Selectable list and Listbox"
@@ -478,11 +563,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
   },
-  "toggle-group": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
   "toggle-button": {
     "id": "16422b9",
     "date": "2026-12-16",
@@ -492,21 +572,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "16422b9",
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "kbd": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "dock": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "gallery": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
   },
   "surface": {
     "id": "21cdd4a",
@@ -518,27 +583,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-14",
     "title": "Render icons, buttons and code blocks with far fewer elements"
   },
-  "badge": {
-    "id": "ad4d461",
-    "date": "2026-12-15",
-    "title": "Centre counts and readouts in their pills"
-  },
-  "otp-input": {
-    "id": "fec3e65",
-    "date": "2026-12-15",
-    "title": "Split OTP codes into groups only when the length suits it"
-  },
-  "hover-expand-gallery": {
-    "id": "c218800",
-    "date": "2026-12-15",
-    "title": "Add a hover-expand photo gallery"
-  },
   "button-group": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "hold-button": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -554,11 +599,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "hero": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "rating": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -613,11 +653,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "text-loop": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "text-scramble": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -638,27 +673,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "image": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "video-player": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "step-track": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
   "settings-section": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "autocomplete": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -673,11 +693,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "tree": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "spotlight": {
     "id": "17823ec",
     "date": "2026-12-13",
@@ -688,20 +703,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
-  "lightbox": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "preloaders": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
-  },
-  "message": {
-    "id": "6c933f4",
-    "date": "2026-12-13",
-    "title": "Restyle any component with --ruby-* variables"
   },
   "block-frame": {
     "id": "012022b",
@@ -714,11 +719,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "layers": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "relative-time": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
