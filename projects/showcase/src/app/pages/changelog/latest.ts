@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "pagination": {
+    "id": "95ca390",
+    "date": "2026-12-20",
+    "title": "Keep pagination working on prerendered pages"
+  },
   "accordion": {
     "id": "27fb4bf",
     "date": "2026-12-20",
@@ -214,11 +219,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Set component defaults and change languages while the app runs"
   },
   "otp-input": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "pagination": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
