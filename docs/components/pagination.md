@@ -163,7 +163,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- Pages are numbered from 1; `page` is 1-based.
+- Page numbers start at 1. For server rendering, pass the same initial `page` on the server
+  and in the browser so the current page stays selected during hydration.
 - The component doesn't clamp `page`. When `pageCount` shrinks below the current page, set `page` to
   the new last page yourself (the showcase does).
 - Gaps (`…`) are plain text, not buttons. The component hides them from screen readers.

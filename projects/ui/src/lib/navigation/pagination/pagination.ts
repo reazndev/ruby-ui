@@ -393,7 +393,10 @@ export class RubyPagination {
   private readonly nums = viewChildren<ElementRef<HTMLElement>>('num');
   protected readonly currentEl = computed(() => {
     const page = String(this.page());
-    return this.nums().find((n) => n.nativeElement.dataset['page'] === page)?.nativeElement ?? null;
+    return (
+      this.nums().find((n) => n.nativeElement.getAttribute('data-page') === page)?.nativeElement ??
+      null
+    );
   });
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
