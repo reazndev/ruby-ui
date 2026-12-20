@@ -223,6 +223,13 @@ async function imagesLoaded(page, preview) {
     ),
   );
   await Promise.race([decoded, new Promise((resolve) => setTimeout(resolve, 3000))]);
+  // Shapes that measure text (a select's inner label, a composer's field) redraw when fonts finish
+  // loading. That event fires in real time, often before the page has those shapes or between clock
+  // steps, so its redraw can be lost. Send it again; the run below delivers the queued redraw.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.fonts.dispatchEvent(new Event('loadingdone'));
+  });
   // Let fade-ins that start on load finish.
   await page.clock.runFor(600);
 }
