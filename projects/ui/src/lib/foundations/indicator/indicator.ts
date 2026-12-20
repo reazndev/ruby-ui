@@ -15,6 +15,7 @@ import { easeOut } from '../motion/easing';
 import { motionBlur } from '../motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { nonZeroOr } from '../numeric';
+import { RubyShapeAnimator } from '../shape/animator';
 import { layoutSize } from '../shape/box';
 
 /**
@@ -65,6 +66,8 @@ export class RubyIndicator {
 
   constructor() {
     trackModality();
+    // A sibling's new font can move the item without resizing it or its track.
+    inject(RubyShapeAnimator).beforeRedraw(() => (this.mounted ? this.measure(false) : null));
     // No measuring in a render hook: during a page build the first read would lay the page out,
     // and the next write would make the browser do it again. The shared observer's first delivery
     // comes after the browser's own layout, where reading is free.

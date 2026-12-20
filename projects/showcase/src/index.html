@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  data-ruby-appearance="ruby"
+>
   <head>
     <meta charset="utf-8" />
     <meta
@@ -10,6 +13,10 @@
       try {
         const theme = localStorage.getItem('ru-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        const appearance = localStorage.getItem('sc-appearance');
+        if (appearance === 'base' || appearance === 'ruby') {
+          document.documentElement.dataset.rubyAppearance = appearance;
+        }
       } catch {}
     </script>
     <title>ruby-ui</title>

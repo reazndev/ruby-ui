@@ -1,5 +1,8 @@
 # Restyling
 
+Choose [Base or Ruby](configuration.md#appearance) for the whole app. Component overrides
+apply to both appearances and stay in place when you switch.
+
 Start with [color roles](design.md#color-roles). Override `--ruby-accent`,
 `--ruby-accent-fg`, `--ruby-accent-on`, `--ruby-muted-fg` or a status role
 such as `--ruby-danger` on the same root that defines the theme.

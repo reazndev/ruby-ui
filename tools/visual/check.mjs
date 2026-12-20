@@ -3,6 +3,7 @@
 //
 //   node tools/visual/check.mjs            compare every example with its baseline
 //   node tools/visual/check.mjs --update   write new baselines
+//   node tools/visual/check.mjs --base button tabs   compare the separate Base baselines
 //   node tools/visual/check.mjs button tabs   only these routes
 //
 // Needs a built showcase (`bun run ng build showcase`). The examples come from
@@ -21,7 +22,8 @@ const { launch, newPage } = require('../playwright.cjs');
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const site = path.join(root, 'dist/showcase/browser');
-const baselines = path.join(root, 'tools/visual/baselines');
+const appearance = process.argv.includes('--base') ? 'base' : 'ruby';
+const baselines = path.join(root, 'tools/visual/baselines', appearance === 'base' ? 'base' : '');
 const output = path.join(root, 'dist/visual', crypto.randomUUID());
 const THEMES = ['light', 'dark'];
 const WORKERS = 4;
@@ -226,9 +228,12 @@ async function imagesLoaded(page, preview) {
 }
 
 async function shootRoute({ route, keys }, theme) {
-  const page = await newPage(browser, { mode: theme, speed: 0 });
+  const page = await newPage(browser, { mode: theme, speed: 0, appearance });
   try {
     await prepareRoute(page, route);
+    if ((await page.locator('html').getAttribute('data-ruby-appearance')) !== appearance) {
+      throw Error(`Expected the ${appearance} appearance on /${route}`);
+    }
     await shootExamples(page, route, keys, theme);
   } finally {
     await page.close();
@@ -296,7 +301,7 @@ async function shootExamples(page, route, keys, theme) {
     }
     if (!fs.existsSync(baseline)) {
       record.status = 'new';
-      record.reason = 'no baseline: run bun run visual:update';
+      record.reason = `no baseline: run bun run visual:update ${appearance === 'base' ? '--base ' : ''}${route}`;
       fs.mkdirSync(path.join(output, 'actual', theme), { recursive: true });
       fs.writeFileSync(path.join(output, 'actual', theme, name), shot);
       continue;

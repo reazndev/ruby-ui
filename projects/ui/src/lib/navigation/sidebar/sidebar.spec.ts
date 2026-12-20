@@ -45,6 +45,18 @@ import { RubyBreakpoints } from '../../services/breakpoints';
           aria-haspopup="menu"
           >Options</button
         >
+        <div
+          role="radiogroup"
+          aria-label="Appearance"
+        >
+          <button
+            id="appearance-base"
+            type="button"
+            role="radio"
+            aria-checked="false"
+            >Base</button
+          >
+        </div>
         <a
           id="account"
           href="#account"
@@ -178,7 +190,7 @@ describe('RubySidebar', () => {
     expect(TestBed.inject(RubyHotkeys).active()).toHaveLength(0);
   });
 
-  it('closes on projected actions and leaves popups and search controls usable', () => {
+  it('closes on projected actions and leaves popups, checkable controls and search controls usable', () => {
     expect.assertions(6);
     narrow.set(true);
     const fixture = TestBed.createComponent(Host);
@@ -189,6 +201,7 @@ describe('RubySidebar', () => {
       sidebar.setOpen(true);
       fixture.detectChanges();
       root.querySelector<HTMLElement>('#popup')!.click();
+      root.querySelector<HTMLElement>('#appearance-base')!.click();
       root.querySelector('input')!.click();
       expect(sidebar.open()).toBe(true);
       root.querySelector<HTMLElement>(selector)!.click();

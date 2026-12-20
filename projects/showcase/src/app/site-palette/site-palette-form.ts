@@ -45,7 +45,7 @@ declare global {
             aria-hidden="true"
           >
             <i [style.background]="p.bg"></i>
-            <i [style.background]="p.accent ?? 'var(--ruby-700)'"></i>
+            <i [style.background]="p.accent ?? 'var(--accent)'"></i>
           </span>
         } @else {
           <ruby-icon [icon]="linkIcon" />
@@ -70,7 +70,7 @@ declare global {
             size="sm"
             round
             [icon]="resetIcon"
-            aria-label="Back to ruby"
+            aria-label="Reset site colors"
             (click)="reset()"
           ></button>
         }

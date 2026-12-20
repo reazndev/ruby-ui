@@ -28,9 +28,9 @@ export interface RubyMotionConfig {
 }
 
 export interface RubyStyleConfig {
-  /** Control radius (`--r`). Default `'999px'`. */
+  /** Control radius (`--r`). Base uses `8px`, Ruby uses `999px`. */
   readonly radius?: string;
-  /** Card and modal radius (`--r-card`). Default `'20px'`. */
+  /** Card and modal radius (`--r-card`). Base uses `12px`, Ruby uses `20px`. */
   readonly cardRadius?: string;
   /** Non-modal float radius (`--r-float`). Default `'14px'`. */
   readonly floatRadius?: string;
@@ -44,17 +44,17 @@ export interface RubyStyleConfig {
   readonly floatPadding?: string;
   /** Default card padding (`--card-pad-default`). Default `'16px 18px 18px'`. */
   readonly cardPadding?: string;
-  /** Shadow strength (`--depth`). Default `0.45`. */
+  /** Shadow strength (`--depth`). Base uses `0.24`, Ruby uses `0.45`. */
   readonly depth?: number;
-  /** Top highlight strength (`--hl`). Default `0.6`. */
+  /** Top highlight strength (`--hl`). Base uses `0.34`, Ruby uses `0.6`. */
   readonly highlight?: number;
-  /** Raised-fill gradient strength (`--grad`). Default `0.35`. */
+  /** Raised-fill gradient strength (`--grad`). Base uses `0.16`, Ruby uses `0.35`. */
   readonly gradient?: number;
   /** 1px ring strength (`--ring`). Default `1.15`. */
   readonly ring?: number;
   /** Frosted floating layer strength (`--glass`). Default `0`. */
   readonly glass?: number;
-  /** UI font stack (`--font`). Default Figtree Round stack. */
+  /** UI font stack (`--font`). System UI in Base, Figtree Round in Ruby. */
   readonly font?: string;
   /** Monospace font stack (`--font-mono`). Default Paper Mono stack. */
   readonly fontMono?: string;
@@ -115,7 +115,10 @@ export interface RubyPreferenceConfig {
   readonly persist?: boolean;
 }
 
+export type RubyAppearance = 'base' | 'ruby';
+
 export interface RubyConfigOptions {
+  readonly appearance?: RubyAppearance;
   readonly preferences?: RubyPreferenceConfig;
   readonly theme?: RubyThemeConfig;
   readonly motion?: RubyMotionConfig;

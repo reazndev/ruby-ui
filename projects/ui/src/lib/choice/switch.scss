@@ -11,7 +11,7 @@
   --tw: var(--ruby-switch-width, 46px);
   --th: var(--ruby-switch-height, 26px);
   --pad: var(--ruby-switch-padding, 3px);
-  --track-r: min(var(--ruby-switch-radius, var(--r)), calc(var(--th) / 2));
+  --track-r: min(var(--ruby-switch-radius, var(--switch-radius, var(--r))), calc(var(--th) / 2));
   --kh: calc(var(--th) - 2 * var(--pad));
   --kw: var(--kh);
   --stretch: 0px;

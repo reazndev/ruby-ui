@@ -11,7 +11,7 @@ related: [checkbox, toggle-button, segmented-control, toggle-group, settings]
 
 # Switch
 
-An on/off switch whose knob holds an icon that morphs from a cross to a check, with a ruby track
+An on/off switch whose knob holds an icon that morphs from a cross to a check, with an accent track
 when on. The text is the label, placed before the track.
 
 ## Use it when / not when
@@ -94,7 +94,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 | `--ruby-switch-width` | Width of the track | 46px |
 | `--ruby-switch-height` | Height of the track; the knob follows it | 26px |
 | `--ruby-switch-padding` | Space between track and knob | 3px |
-| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | `--r` (pill) |
+| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | Pill in Base, `--r` in Ruby |
 | `--ruby-switch-gap` | Space between label and track | 12px |
 | `--ruby-switch-font-size` | Label size | 14px |
 

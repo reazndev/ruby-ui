@@ -14,6 +14,8 @@ related: [toggle-group, toolbar, rating, listbox, sliding-indicator, shape]
 Draws one shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar
 buttons reads as one piece that stretches and splits with ease-out.
 
+When the appearance changes, the surface reads each item's corner radius again, even if the item keeps its size.
+
 ## Use it when / not when
 
 - Use it for a row of items where "on" means picked: toggle group, rating, toolbar, listbox,

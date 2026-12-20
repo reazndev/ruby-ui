@@ -1,12 +1,18 @@
 # Design
 
-The Linear base. Source files: `tools/tokens/palette.js` (colors), `tools/tokens/layers.js` (layers
+Base uses neutral layers and a charcoal accent that turns off-white in dark mode.
+Ruby uses warm layers and a ruby accent in both themes. Both keep the concave joins,
+round switch thumbs and all [motion](motion.md). The [configuration guide](configuration.md)
+covers switching appearances.
+
+Source files: `tools/tokens/palette.js` (colors), `tools/tokens/layers.js` (layers
 and paint bundles), `projects/ui/styles/_tokens.scss` (knobs), `projects/ui/src/lib/foundations/shape/`
 and `projects/ui/styles/_shape.scss` (shape engine).
 
 ## Knob values
 
-The base preset in `projects/ui/styles/_tokens.scss`. Everything scales from these. An app sets
+The Ruby preset in `projects/ui/styles/_tokens.scss`. Base changes the control radius to 8px, card radius to 12px, depth to 0.24,
+highlight to 0.34 and gradient to 0.16. The table lists Ruby values. An app sets
 the global ones in `provideRuby({ style })` and its brand and ground colors with `withRubyPalette`
 (see [configuration.md](configuration.md)).
 
@@ -137,7 +143,7 @@ is the one place danger has to stop the hand. Decided 2026-12-10.
 
 ## Type
 
-Figtree Round, our own cut of Figtree with rounded corners and stroke ends, is the default UI font
+Figtree Round, our own cut of Figtree with rounded corners and stroke ends, is the Ruby UI font
 (`--font`). Plain Figtree is the alternative. Two
 weights carry most text: 500 (`--weight`) for control labels, so controls read as controls, and 400
 (`--weight-content`) for what you read in rows, cells and body copy. Headings and emphasis go

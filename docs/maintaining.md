@@ -83,3 +83,11 @@ an identity token. It downloads the tarball without checking out the repository.
 For each new wrapper, compare its public API with the ng-primitives directive.
 List each input and output in the guide as forwarded, configured app-wide or
 fixed. Explain any fixed value that protects placement, motion or focus behavior.
+
+## Appearance checks
+
+Run `bun run visual:check` against the Ruby baselines after building the showcase.
+For the Base pilot, run
+`bun run visual:check --base button tabs switch input select card dialog settings-section`.
+Use the same routes and flag with `visual:update` only after reviewing intended changes.
+Base screenshots live in `tools/visual/baselines/base`.

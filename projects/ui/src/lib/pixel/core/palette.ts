@@ -53,7 +53,7 @@ export function onThemeChange(fn: () => void): () => void {
     const mo = new MutationObserver(notify);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme', 'data-ruby-palette', 'class'],
+      attributeFilter: ['data-theme', 'data-ruby-appearance', 'data-ruby-palette', 'class'],
     });
     const mq = matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change', notify);

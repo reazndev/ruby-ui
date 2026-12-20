@@ -16,6 +16,7 @@ import { upsertManagedStyle } from './style-tag';
 import {
   RUBY_CONFIG,
   RUBY_LABELS_OVERRIDE,
+  type RubyAppearance,
   type RubyConfigOptions,
   type RubyFeature,
   type RubyStyleConfig,
@@ -98,6 +99,8 @@ const GEOMETRY: ReadonlyArray<keyof RubyStyleConfig> = [
   'floatPadding',
   'smooth',
   'density',
+  'font',
+  'fontMono',
   'focusWidth',
   'focusOffset',
 ];
@@ -162,11 +165,31 @@ export class RubyConfig {
   private readonly animator = inject(RubyShapeAnimator);
   private readonly current = signal<Readonly<RubyStyleConfig>>(this.options.style ?? {});
 
+  private readonly preset = signal<RubyAppearance>(this.options.appearance ?? 'base');
+  readonly appearance = this.preset.asReadonly();
+
   /** The style options in effect. */
   readonly style = this.current.asReadonly();
 
   constructor() {
+    this.writeAppearance();
     this.write();
+  }
+
+  /** Keep app overrides, theme and motion when changing the preset. */
+  setAppearance(appearance: RubyAppearance): void {
+    if (this.preset() === appearance) {
+      return;
+    }
+    this.preset.set(appearance);
+    this.writeAppearance();
+    if (this.browser) {
+      this.animator.redrawAll();
+    }
+  }
+
+  private writeAppearance(): void {
+    this.doc.documentElement.setAttribute('data-ruby-appearance', this.preset());
   }
 
   /** Changes some style options and keeps the rest. */

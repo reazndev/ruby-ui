@@ -11,6 +11,9 @@ related: [navigation-menu, tabs, breadcrumbs]
 
 # Sidebar
 
+The showcase uses one segmented control in the footer to switch between Base and Ruby.
+Changing the appearance keeps the mobile drawer open.
+
 A collapsible app sidebar with sections, a sunken active item that slides between items, and a
 drawer on phones, next to the main content.
 
@@ -59,6 +62,7 @@ readonly collapsed = signal(false);
 |---|---|
 | `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
+| `ruby-sidebar-group` (RubySidebarGroup) | `[(open)]: boolean = true` |
 | `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>from primitive: label |
 | `button[rubySidebarItemAction]` (RubySidebarItemAction) | – |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |

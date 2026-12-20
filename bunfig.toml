@@ -26,6 +26,7 @@ ignorePatterns = [
   "projects/ui/src/lib/icons/set/**",
   "projects/ui/src/lib/icons/all.ts",
   "projects/ui/src/lib/icons/icons.ts",
+  "projects/ui/styles/_base.scss",
   "projects/ui/styles/_layers.scss",
   "projects/ui/styles/_palette.scss",
   "projects/ui/design-catalog.json",

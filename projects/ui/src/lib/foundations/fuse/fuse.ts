@@ -320,6 +320,8 @@ export class RubyFuse {
       });
     };
 
+    this.animator.beforeRedraw(() => (mounted ? this.measureUpdate() : null));
+
     afterNextRender(() => {
       mounted = true;
       resize = new ResizeObserver(() => this.update(syncObservers));
@@ -471,14 +473,18 @@ export class RubyFuse {
   }
 
   private update(onElements?: (els: readonly HTMLElement[]) => void): void {
+    this.measureUpdate(onElements)?.();
+  }
+
+  private measureUpdate(onElements?: (els: readonly HTMLElement[]) => void): (() => void) | null {
     const els = this.resolveElements();
     onElements?.(els);
 
     const measured = this.measureSlots(els);
     if (!measured) {
-      return;
+      return null;
     }
-    const { slots, vertical, edgeInset, showSeam, maxGap, origin } = measured;
+    const { slots, vertical, edgeInset, showSeam, maxGap } = measured;
     if (
       this.initialized &&
       vertical === this.lastVertical &&
@@ -487,9 +493,14 @@ export class RubyFuse {
       maxGap === this.lastMaxGap &&
       sameSlots(slots, this.lastSlots)
     ) {
-      return;
+      return null;
     }
 
+    return () => this.applySlots(measured);
+  }
+
+  private applySlots(measured: NonNullable<ReturnType<RubyFuse['measureSlots']>>): void {
+    const { slots, vertical, edgeInset, showSeam, maxGap, origin } = measured;
     const lastIndex = new Map(this.lastSlots.map((s, i) => [s.el, i]));
     this.vertical = vertical;
     this.lastSlots = slots;

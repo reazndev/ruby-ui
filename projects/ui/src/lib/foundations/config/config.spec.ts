@@ -14,12 +14,71 @@ function start(config: RubyConfigOptions, ...providers: Provider[]): RubyConfig 
   return TestBed.inject(RubyConfig);
 }
 
-describe('provideRuby', () => {
-  afterEach(() => {
-    tags().forEach((tag) => tag.remove());
-    vi.restoreAllMocks();
+afterEach(() => {
+  document.documentElement.removeAttribute('data-ruby-appearance');
+  tags().forEach((tag) => tag.remove());
+  vi.restoreAllMocks();
+});
+
+describe('Appearance', () => {
+  it('starts in Base and preserves overrides across appearance changes', () => {
+    const config = start({ style: { radius: '6px' } });
+    const redraw = vi.spyOn(TestBed.inject(RubyShapeAnimator), 'redrawAll');
+    const root = document.documentElement;
+    expect(config.appearance()).toBe('base');
+    expect(root.dataset['rubyAppearance']).toBe('base');
+    config.setStyle({ depth: 0.7 });
+    config.setAppearance('ruby');
+    config.setAppearance('ruby');
+    expect(config.appearance()).toBe('ruby');
+    expect(root.dataset['rubyAppearance']).toBe('ruby');
+    expect(redraw).toHaveBeenCalledOnce();
+    expect(css()).toContain('--depth: 0.7');
+    config.resetStyle();
+    expect(config.appearance()).toBe('ruby');
+    config.setAppearance('base');
+    expect(css()).toContain('--r: 6px');
+    expect(root.dataset['rubyAppearance']).toBe('base');
   });
 
+  it('refreshes layout before drawing dependent shapes after a preset or font change', () => {
+    const config = start({});
+    const animator = TestBed.inject(RubyShapeAnimator);
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((job) => frames.push(job));
+    let revision = 0;
+    const measured: number[] = [];
+    TestBed.runInInjectionContext(() =>
+      animator.beforeRedraw(() => () => {
+        revision++;
+      }),
+    );
+    const shape = {
+      measure: () => {
+        measured.push(revision);
+        return null;
+      },
+    };
+    config.setAppearance('ruby');
+    animator.queue(shape);
+    frames.shift()?.(0);
+    config.setStyle({ font: 'system-ui' });
+    animator.queue(shape);
+    frames.shift()?.(1);
+    expect(measured).toStrictEqual([1, 2]);
+  });
+
+  it('renders the requested appearance on the server without a style tag', () => {
+    const config = start({ appearance: 'ruby' }, { provide: PLATFORM_ID, useValue: 'server' });
+    expect(document.documentElement.dataset['rubyAppearance']).toBe('ruby');
+    expect(tags()).toHaveLength(0);
+    const redraw = vi.spyOn(TestBed.inject(RubyShapeAnimator), 'redrawAll');
+    config.setAppearance('base');
+    expect(redraw).not.toHaveBeenCalled();
+  });
+});
+
+describe('provideRuby', () => {
   it('writes the style options into one style tag at the end of head', () => {
     start({ style: { radius: '10px', density: 0.9, cardPadding: '12px 14px 14px' } });
     expect(tags()).toHaveLength(1);
@@ -114,11 +173,6 @@ describe('provideRuby', () => {
 });
 
 describe('RubyConfig', () => {
-  afterEach(() => {
-    tags().forEach((tag) => tag.remove());
-    vi.restoreAllMocks();
-  });
-
   it('updates the tokens live and redraws shapes only when outlines change', () => {
     const config = start({ style: { radius: '10px' } });
     const redraw = vi.spyOn(TestBed.inject(RubyShapeAnimator), 'redrawAll');

@@ -1,8 +1,9 @@
 # Configuration
 
 Set up ruby-ui for the whole app with one `provideRuby(config, ...features)` call in
-`app.config.ts`. The first argument holds app-wide defaults. The rest are opt-in features. Every
-option is optional, and an app that passes nothing looks and behaves exactly as before.
+`app.config.ts`. The first argument holds app-wide defaults. The rest are opt-in features. An empty
+`provideRuby()` selects Base. To keep the previous design when upgrading, add
+`appearance: 'ruby'` to the existing options.
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -13,6 +14,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRuby(
       {
+        appearance: 'ruby',
         theme: { mode: 'system' },
         motion: { speed: 'default' },
         style: { radius: '999px', cardRadius: '20px', density: 0.95 },
@@ -31,6 +33,7 @@ Call `provideRuby` once, in the root providers. A second call replaces the first
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
+| `appearance` | `'base' \| 'ruby'` | `'base'` | Select the visual defaults independently of theme and motion. |
 | `theme.mode` | `'system' \| 'light' \| 'dark'` | `'system'` | The starting theme when the user has no stored pick. |
 | `theme.persist` | `boolean` | `true` | Remember theme picks in localStorage (`ru-theme`). |
 | `motion.speed` | `'instant' \| 'swift' \| 'default' \| 'calm'` or `0` to `3` | `'default'` | The starting speed when the user has no stored pick. |
@@ -79,6 +82,18 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 - A speed the server reads per request, such as from a cookie, and passes as `motion.speed` only
   reaches the server HTML with `respectReducedMotion: false`.
 
+### Appearance
+
+Read `inject(RubyConfig).appearance()` for the current preset. Call
+`config.setAppearance('ruby')` or `config.setAppearance('base')` on that service to change
+the whole document, including overlays. The server and browser set `data-ruby-appearance`
+on `<html>`. The library leaves persistence to the app.
+
+Base uses neutral surfaces and the system font. Use `style.font` for your app's font stack.
+Ruby uses warm surfaces, pill controls and Figtree Round. Both keep the same motion settings.
+Style overrides and site colors survive a switch. Calling `resetStyle()` restores the app's
+style options on the selected preset.
+
 ### Style
 
 `style` sets global tokens. The library writes them into `<style id="ruby-config">` at the end of
@@ -86,20 +101,20 @@ Locale is not an option. Numbers and dates follow Angular's `LOCALE_ID`, in char
 
 | Option | Token | Default |
 | --- | --- | --- |
-| `radius` | `--r` | `999px` |
-| `cardRadius` | `--r-card` | `20px` |
+| `radius` | `--r` | 8px in Base, 999px in Ruby |
+| `cardRadius` | `--r-card` | 12px in Base, 20px in Ruby |
 | `floatRadius` | `--r-float` | `14px` |
 | `tipRadius` | `--r-tip` | `10px` |
 | `smooth` | `--smooth` | `0.6` |
 | `density` | `--density` | `0.95` |
 | `floatPadding` | `--float-pad` | `4px` |
 | `cardPadding` | `--card-pad-default` | `16px 18px 18px` |
-| `depth` | `--depth` | `0.45` |
-| `highlight` | `--hl` | `0.6` |
-| `gradient` | `--grad` | `0.35` |
+| `depth` | `--depth` | 0.24 in Base, 0.45 in Ruby |
+| `highlight` | `--hl` | 0.34 in Base, 0.6 in Ruby |
+| `gradient` | `--grad` | 0.16 in Base, 0.35 in Ruby |
 | `ring` | `--ring` | `1.15` |
 | `glass` | `--glass` | `0` |
-| `font` | `--font` | Figtree Round stack |
+| `font` | `--font` | System UI in Base, Figtree Round in Ruby |
 | `fontMono` | `--font-mono` | Paper Mono stack |
 | `focusWidth` | `--focus-width` | `2px` |
 | `focusOffset` | `--focus-offset` | `1px` |

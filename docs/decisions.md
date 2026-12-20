@@ -1,5 +1,12 @@
 # Decisions
 
+## Made (2026-12-20, appearance)
+
+Base is the default for the library. Ruby preserves the original warm palette, pill controls
+and Figtree Round. Both share the shape engine, surface layers, motion and component APIs.
+The showcase starts in Ruby and remembers its own selection. Apps choose their preset in
+`provideRuby` and can switch through `RubyConfig`. App overrides take precedence over presets.
+
 ## Made (2026-11-19)
 
 | Decision | Choice |
@@ -7,7 +14,7 @@
 | Name, package, prefix | `ruby-ui`, `@reazndev/ruby-ui`, `ruby-` |
 | Stack | Angular 22, standalone, signals, SCSS; ng-primitives 0.132 + Angular CDK 22 for behavior |
 | Workspace | Angular CLI: library `projects/ui` + app `projects/showcase` (no Nx, no Storybook yet) |
-| Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |
+| Style | Superseded by the appearance decision on 2026-12-20. Ruby keeps pill controls, 20px cards, Linear colors, ruby primary |
 | Corners | SVG with G2 smoothing 0.6 for custom outlines, cards and joins. Simple controls use CSS `border-radius`. No CSS `corner-shape` or CornerKit. |
 | Inverted corners | Core shape, drawn by the engine |
 | Depth | Lowkey 3D on every component. Superseded on 2026-12-11: lowered first, four layers −2, −1, 0, +1. −1 is the default surface, −2 is automatic for a well inside a −1, and +1 is only for floats, knobs and primary buttons (float and raised merged) |

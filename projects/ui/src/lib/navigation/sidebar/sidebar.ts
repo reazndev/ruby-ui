@@ -696,7 +696,7 @@ export class RubySidebar {
     if (
       action &&
       !action.closest(
-        '.ruby-side-nav, .ruby-side-top, [aria-haspopup], [aria-pressed], [rubySearchClear], ruby-field',
+        '.ruby-side-nav, .ruby-side-top, [aria-haspopup], [aria-pressed], [aria-checked], [rubySearchClear], ruby-field',
       )
     ) {
       this.setOpen(false);
