@@ -3,6 +3,101 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "menu": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "popover": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "hover-card": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "tooltip": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "navigation-menu": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "dialog": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "command-menu": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "hover-roster": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "morphing-dialog": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "morphing-popover": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "project-grid": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "split-button": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "breadcrumbs": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "date-picker": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "date-range-picker": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "color-picker": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "prompt-composer": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "avatar": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
+  "sidebar": {
+    "id": "52036bf",
+    "date": "2026-12-20",
+    "title": "Grow overlays from their triggers and close them faster"
+  },
   "sliding-number": {
     "id": "14bde6d",
     "date": "2026-12-20",
@@ -12,11 +107,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "14bde6d",
     "date": "2026-12-20",
     "title": "Line up the digits of sliding numbers"
-  },
-  "sidebar": {
-    "id": "6af8d64",
-    "date": "2026-12-19",
-    "title": "Nest sidebar items under a parent that folds"
   },
   "sliding-indicator": {
     "id": "8ffef53",
@@ -63,27 +153,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Add nested sidebars, collapsible panes and chart legend templates"
   },
-  "popover": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
-  },
-  "hover-card": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
-  },
   "form-field": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "date-picker": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "date-range-picker": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
@@ -113,16 +183,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
-  "menu": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "dialog": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
   "pagination": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
@@ -138,17 +198,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
   },
-  "breadcrumbs": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
   "smooth-caret": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "morphing-popover": {
     "id": "9fe9ce0",
     "date": "2026-12-18",
     "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
@@ -208,11 +258,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Respect number formats, form errors and server results"
   },
-  "navigation-menu": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
   "content-swap": {
     "id": "41409d3",
     "date": "2026-12-18",
@@ -263,22 +308,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
-  "tooltip": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
   "select": {
     "id": "54ed670",
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
   },
   "save-bar": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
-  },
-  "command-menu": {
     "id": "54ed670",
     "date": "2026-12-18",
     "title": "Keep Escape inside popups and dialog actions above menus"
@@ -423,11 +458,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep text and controls steady as animations finish"
   },
-  "avatar": {
-    "id": "b61853c",
-    "date": "2026-12-16",
-    "title": "Keep the ring around avatar status dots even"
-  },
   "shape": {
     "id": "16422b9",
     "date": "2026-12-16",
@@ -468,25 +498,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
   },
-  "hover-roster": {
-    "id": "21cdd4a",
-    "date": "2026-12-16",
-    "title": "Keep table selections across pages and focus the time segment you tap"
-  },
   "surface": {
     "id": "21cdd4a",
     "date": "2026-12-16",
     "title": "Keep table selections across pages and focus the time segment you tap"
-  },
-  "prompt-composer": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
-  },
-  "project-grid": {
-    "id": "10549ae",
-    "date": "2026-12-14",
-    "title": "Lay out once per frame in tabs, accordions, sliders and other measuring components"
   },
   "icon-button": {
     "id": "953b719",
@@ -507,16 +522,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "c218800",
     "date": "2026-12-15",
     "title": "Add a hover-expand photo gallery"
-  },
-  "color-picker": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "split-button": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
   },
   "button-group": {
     "id": "42bea1a",
@@ -684,11 +689,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "lightbox": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "morphing-dialog": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
