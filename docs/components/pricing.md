@@ -1,8 +1,8 @@
 ---
 name: Pricing
 group: Page blocks
-classes: [RubyPricing, RubyPriceTierCard]
-selectors: [ruby-pricing, ruby-price-tier]
+classes: [RubyPricing, RubyPriceTierCard, RubyPriceAmount, RubyPriceFeature]
+selectors: [ruby-pricing, ruby-price-tier, ng-template[rubyPriceAmount], ng-template[rubyPriceFeature]]
 showcase: /pricing
 summary: A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans
 layer: 0 (tiers on the ground); the badged tier is −1
@@ -50,19 +50,26 @@ period = signal<RubyPricingPeriod>('month');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
+| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`yearlyNote: string = ''`<br>`periods: readonly RubyPricingPeriod[] = ['month', 'year']`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier`<br>`heading: string = ''`<br>`eyebrow: string = ''`<br>`lede: string = ''`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`align: 'center' \| 'start' = 'center'` |
 | `ruby-price-tier` (RubyPriceTierCard) | `tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR' (or the app's provideRuby dates.currency)`<br>`(choose): void` |
+| `ng-template[rubyPriceAmount]` (RubyPriceAmount) | – |
+| `ng-template[rubyPriceFeature]` (RubyPriceFeature) | – |
 <!-- api:end -->
 
-`RubyPriceTier` fields: `name`, `monthly`, `yearly` (both per month), `features`, `cta` (button label,
-starting with a verb), optional `blurb` and `badge`. `ruby-pricing` also takes the block heading
+`RubyPriceTier` fields: `name`, `monthly`, `yearly` (both per month, a number or text), `features`,
+`cta` (button label, starting with a verb), optional `href`, `blurb` and `badge`. `ruby-pricing` also takes the block heading
 inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 
 ## Options
 
 - `[(period)]`: `month` (default) or `year`. The switch is a segmented control; prices show the
   `monthly` or `yearly` value.
+- `periods`: the billing periods on offer, `['month', 'year']` by default. Pass one period, such as
+  `['month']`, to hide the switch.
 - `yearlyNote`: a short label on the yearly switch, such as "−20%".
+- A text price, such as `monthly: 'Custom'`, shows as it is, without "/ month" or the rolling digits.
+- `href` on a tier makes its call to action a link, for a sales form or a checkout page. `(choose)`
+  still fires on click.
 - `currency`: ISO code for the price format (default `EUR`).
 - `badge` on a tier: sets that tier on a −1 card with the badge on its top edge, cut into the card. The
   badged tier's button becomes a primary (ruby) button; the others are secondary.
@@ -86,6 +93,50 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 <!-- Heading action above the plans -->
 <ruby-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period">
   <a rubyBlockHead rubyButton variant="ghost" href="/compare">Compare plans</a>
+</ruby-pricing>
+```
+
+## Custom content
+
+Two templates change what each tier shows. Put them inside `ruby-pricing` to apply them to every
+tier, or inside a standalone `ruby-price-tier`.
+
+- `ng-template rubyPriceAmount` replaces the price line: the rolling number and "/ month". Its
+  context, `RubyPriceAmountContext`, has the tier as `let-tier`, plus `period` and `price` (the
+  tier's `monthly` or `yearly` value). Use it for decimals, "per seat" or "from" prices. Add a
+  `ruby-sliding-number` yourself to keep the rolling digits.
+- `ng-template rubyPriceFeature` replaces each row of the feature list: the check and the text. Its
+  context, `RubyPriceFeatureContext`, has the feature as `let-feature`, plus `tier` and `index`.
+
+The tier keeps its heading, its call to action and its badge. Keep buttons and links out of the
+templates, since each tier already has one action.
+
+```ts
+import { RubyPricingImports } from '@reazndev/ruby-ui/blocks';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
+// imports: [RubyPricingImports, RubySlidingNumber, RubyIcon]
+
+protected readonly check = rubyCheck;
+```
+
+```html
+<ruby-pricing [tiers]="tiers" [(period)]="period">
+  <ng-template rubyPriceAmount let-price="price">
+    @if (typeof price === 'number') {
+      <ruby-sliding-number [value]="price" [format]="{ style: 'currency', currency: 'USD' }" />
+      <span class="ruby-price-per">per seat / month</span>
+    } @else {
+      {{ price }}
+    }
+  </ng-template>
+  <ng-template rubyPriceFeature let-feature let-index="index">
+    @if (index === 0 && feature.startsWith('Everything in')) {
+      <b>{{ feature }}</b>
+    } @else {
+      <ruby-icon [icon]="check" />{{ feature }}
+    }
+  </ng-template>
 </ruby-pricing>
 ```
 
@@ -119,7 +170,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- `tiers` is required, and every tier needs both `monthly` and `yearly` numbers.
+- `tiers` is required, and every tier needs both `monthly` and `yearly`, as numbers or text.
+- When `periods` leaves out the bound `period`, the tiers show the first period on offer.
 - `ruby-price-tier` draws a card only when the tier has a `badge`; the surface is −1 only then.
 - The currency is formatted with no decimals (`maximumFractionDigits: 0`); enter prices in whole
   units or format them yourself.

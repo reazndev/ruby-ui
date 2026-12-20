@@ -43,7 +43,7 @@ protected readonly rubyArrowUpRight = rubyArrowUpRight;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-morph-dialog` | `variant: 'stack' \| 'split' = 'stack'`<br>`src: string = required`<br>`title: string = required`<br>`meta: string = ''`<br>`[(open)]: boolean = false` |
+| `ruby-morph-dialog` | `variant: 'stack' \| 'split' = 'stack'`<br>`src: string = required`<br>`title: string = required`<br>`meta: string = ''`<br>`[(open)]: boolean = false`<br>`coverTemplate: TemplateRef<unknown> = –`<br>`titleTemplate: TemplateRef<unknown> = –`<br>`metaTemplate: TemplateRef<unknown> = –`<br>`templateContext: object \| null = null` |
 <!-- api:end -->
 
 ## Options
@@ -57,6 +57,12 @@ protected readonly rubyArrowUpRight = rubyArrowUpRight;
 - `src` is the cover image; `title` and `meta` are shown on the card and in the dialog.
 - `[(open)]` is two-way, so the parent can open or close it.
 - The body is the projected content. Put text and actions there.
+- `coverTemplate`, `titleTemplate` and `metaTemplate` take an `ng-template` that replaces the
+  cover image, title text or meta text. Each is stamped on the card and again in the dialog and
+  travels like the default. `templateContext` is the context they are stamped with. A custom cover
+  fills the cover box and is decorative; the title and meta sit inside the card button and the
+  dialog heading, so they take text and inline elements only. With `metaTemplate` the meta shows
+  even when `meta` is empty. `src` and `title` stay required: `title` is the fallback text.
 
 ## Patterns
 

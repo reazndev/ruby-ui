@@ -8,6 +8,7 @@ export { paletteCss, type RubyPaletteConfig } from './theme/palette-css';
 export { RubyPalette, withRubyPalette } from './theme/palette';
 export * from './config/config';
 export * from './config/tokens';
+export { provideRubyDefaults } from './config/defaults';
 export * from './shape/geometry';
 export * from './shape/kinds';
 export * from './shape/joins';

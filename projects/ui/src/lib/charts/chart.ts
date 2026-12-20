@@ -6,8 +6,8 @@ import {
   effect,
   inject,
   input,
-  LOCALE_ID,
   model,
+  output,
   type Signal,
   signal,
   TemplateRef,
@@ -34,6 +34,7 @@ import {
   valueFormat,
 } from './scale';
 import { type Matrix, MatrixTween } from './tween';
+import { injectRubyLocale } from '../foundations/config/locale';
 import { easeOut } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
@@ -104,6 +105,46 @@ export class RubyChartLegend {
   readonly template = inject<TemplateRef<{ $implicit: ChartLegendItem }>>(TemplateRef);
 }
 
+/** One point (a category, a moment or a slice) as a `rubyChartPoint` template sees it. */
+export interface ChartPointContext {
+  readonly index: number;
+  /** The point's long label, as in the tooltip title. */
+  readonly title: string;
+  /** Position in the plot box, in px: the tooltip anchor (the top of the highest mark). */
+  readonly x: number;
+  readonly y: number;
+  /** Under the pointer or keyboard focus. */
+  readonly active: boolean;
+  readonly selected: boolean;
+}
+/**
+ * Content drawn at every point of the chart, over the plot, such as an annotation or a marker. It
+ * is decorative (`aria-hidden`) and takes no pointer events, so hover and keyboard focus still work.
+ */
+@Directive({ selector: 'ng-template[rubyChartPoint]' })
+export class RubyChartPoint {
+  static ngTemplateContextGuard(
+    _dir: RubyChartPoint,
+    _context: unknown,
+  ): _context is { $implicit: ChartPointContext } {
+    return true;
+  }
+  readonly template = inject<TemplateRef<{ $implicit: ChartPointContext }>>(TemplateRef);
+}
+
+/** What `pointActivate` reports: a click or tap, or Enter or Space on the active point. */
+export interface RubyChartPointEvent {
+  readonly index: number;
+  readonly title: string;
+  readonly source: 'pointer' | 'keyboard';
+}
+
+/** Where the value axis must reach. The axis still rounds out to nice ticks and keeps zero. */
+export interface RubyChartValueAxis {
+  readonly min?: number;
+  readonly max?: number;
+}
+
 export interface ChartTable {
   readonly head: readonly string[];
   readonly rows: ReadonlyArray<readonly string[]>;
@@ -130,8 +171,19 @@ export abstract class RubyChartBase {
   readonly legend = input<'auto' | 'none'>('auto');
   readonly tipTemplate = contentChild(RubyChartTip);
   readonly legendTemplate = contentChild(RubyChartLegend);
+  readonly pointTemplate = contentChild(RubyChartPoint);
   /** The point or mark under the pointer or keyboard focus. */
   readonly active = model<number | null>(null);
+  /**
+   * Lets a click, tap, Enter or Space select the point under it; the same again clears it. The
+   * selected point keeps the hover look (dots, the colored bar, the slice in the centre) while
+   * nothing is hovered.
+   */
+  readonly selectable = input(false, { transform: booleanAttribute });
+  /** The selected point. Bind it to select from outside, also without `selectable`. */
+  readonly selected = model<number | null>(null);
+  /** A click, tap, Enter or Space on a point, selectable or not. */
+  readonly pointActivate = output<RubyChartPointEvent>();
 
   /** @internal Size of the plot box, written by the frame. */
   readonly size = signal({ w: 0, h: 0 });
@@ -142,8 +194,8 @@ export abstract class RubyChartBase {
   readonly hidden = signal<ReadonlySet<string>>(new Set());
 
   protected readonly motion = inject(RubyMotion);
-  /** Numbers and dates follow Angular's LOCALE_ID. */
-  protected readonly locale = inject(LOCALE_ID);
+  /** Numbers and dates follow the app's live locale (Angular's `LOCALE_ID` until the app changes it). */
+  protected readonly locale = injectRubyLocale();
   private readonly animator = inject(RubyShapeAnimator);
   /** Ticks every frame while something moves. */
   protected readonly clock = signal(0);
@@ -151,12 +203,14 @@ export abstract class RubyChartBase {
   private running = false;
 
   /** @internal */
-  readonly fmt = computed(() => valueFormat(this.format(), this.locale));
+  readonly fmt = computed(() => valueFormat(this.format(), this.locale()));
   /**
    * @internal The first load (no data yet) shows the auto skeleton: the plot as one bone and the legend's
    * keys and names as bars. A reload with data on screen dims the last render instead.
    */
   readonly bones = computed(() => this.state() === 'loading' && this.empty());
+  /** @internal The point that shows the hover look: the active one, else the selected one. */
+  readonly marked = computed(() => this.active() ?? this.selected());
 
   /** Spoken chart type, e.g. "Line chart". */
   abstract readonly kind: string;
@@ -199,6 +253,14 @@ export abstract class RubyChartBase {
     this.hidden.set(next);
   }
 
+  /** @internal Reports a click or key on a point, and toggles the selection when `selectable`. */
+  activate(index: number, source: RubyChartPointEvent['source']): void {
+    if (this.selectable()) {
+      this.selected.set(this.selected() === index ? null : index);
+    }
+    this.pointActivate.emit({ index, title: this.tip(index).title, source });
+  }
+
   /** Runs the shared frame loop until `endsAt`, ticking `clock`. */
   protected play(endsAt: number): void {
     this.until = Math.max(this.until, endsAt);
@@ -229,6 +291,9 @@ export abstract class RubyCartesianChart extends RubyChartBase {
 
   readonly tickFormat = input<(value: number) => string>();
   readonly tipFormat = input<(value: number) => string>();
+  /** Category axis text. On a time axis it receives each tick's Date. */
+  readonly categoryFormat = input<(label: RubyChartLabel) => string>();
+  readonly valueAxis = input<RubyChartValueAxis>();
 
   /** Bars grow from the baseline; lines reveal left to right. */
   protected abstract readonly grow: boolean;
@@ -272,7 +337,9 @@ export abstract class RubyCartesianChart extends RubyChartBase {
 
   /** Target domain with nice ticks (or the raw extent in mini mode). */
   readonly domain = computed(() => {
-    const [lo, hi] = this.extent(this.target(), this.visible());
+    const [low, high] = this.extent(this.target(), this.visible());
+    const { min: axisMin = low, max: axisMax = high } = this.valueAxis() ?? {};
+    const [lo, hi] = [Math.min(low, axisMin), Math.max(high, axisMax)];
     if (this.mini()) {
       const low = this.grow || this.stacked() ? Math.min(0, lo) : lo;
       return { min: low, max: hi === low ? low + 1 : hi, ticks: Array<number>() };
@@ -316,7 +383,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       ? Math.min(
           w * 0.4,
           this.labels().reduce<number>(
-            (max, l) => Math.max(max, textWidth(labelText(l, this.locale), 12)),
+            (max, l) => Math.max(max, textWidth(this.categoryText(l), 12)),
             0,
           ),
         ) + 12
@@ -410,11 +477,15 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     if (this.time()) {
       const [t0, t1] = this.timeSpan();
       const toX = linearMap(t0, t1, p.x, p.x + p.w);
-      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22)), this.locale).map(
-        ({ t, label }) => ({ pos: toX(t), label, anchor: edge(toX(t), label) }),
+      const custom = this.categoryFormat();
+      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22)), this.locale()).map(
+        ({ t, label: text }) => {
+          const label = custom ? custom(new Date(t)) : text;
+          return { pos: toX(t), label, anchor: edge(toX(t), label) };
+        },
       );
     }
-    const texts = labels.map((l) => labelText(l, this.locale));
+    const texts = labels.map((l) => this.categoryText(l));
     const pos = this.positions();
     if (this.horizontal()) {
       return categoryTicks(labels.length, p.h, 0).map((i) => ({
@@ -474,7 +545,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   });
 
   readonly cursor = computed<readonly ChartDot[]>(() => {
-    const i = this.active();
+    const i = this.marked();
     if (i === null || this.hover !== 'x') {
       return [];
     }
@@ -501,7 +572,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     return {
       head: ['', ...this.series().map((s) => s.name)],
       rows: this.labels().map((l, i) => [
-        labelTitle(l, this.locale),
+        labelTitle(l, this.locale()),
         ...this.series().map((s) => (finite(s.values[i]) ? fmt(s.values[i]) : '')),
       ]),
     };
@@ -516,8 +587,8 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const range =
       labels.length > 1
         ? this.t.chartRange(
-            labelText(labels[0], this.locale),
-            labelText(labels.at(-1)!, this.locale),
+            labelText(labels[0], this.locale()),
+            labelText(labels.at(-1)!, this.locale()),
           )
         : '';
     const parts = this.series().flatMap((s) => {
@@ -565,6 +636,10 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     return 0;
   }
 
+  private categoryText(label: RubyChartLabel): string {
+    return this.categoryFormat()?.(label) ?? labelText(label, this.locale());
+  }
+
   /** Axis tick text. */
   private tickText(v: number): string {
     const custom = this.tickFormat();
@@ -576,9 +651,9 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     }
     const { min, max, ticks } = this.domain();
     if (ticks.length > 1 && ticks[1] - ticks[0] < 0.01) {
-      return valueFormat({ maximumSignificantDigits: 10 }, this.locale)(v);
+      return valueFormat({ maximumSignificantDigits: 10 }, this.locale())(v);
     }
-    return axisFormat(Math.max(Math.abs(min), max), this.locale)(v);
+    return axisFormat(Math.max(Math.abs(min), max), this.locale())(v);
   }
 
   /**
@@ -639,7 +714,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const fmt = this.tipFormat() ?? this.fmt();
     const vis = this.visible();
     return {
-      title: labelTitle(this.labels()[i] ?? '', this.locale),
+      title: labelTitle(this.labels()[i] ?? '', this.locale()),
       rows: this.series()
         .map((s, k) => ({
           name: s.name,

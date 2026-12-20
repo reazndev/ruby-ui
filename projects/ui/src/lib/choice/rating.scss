@@ -22,9 +22,6 @@
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
 }
-:host([data-readonly]) {
-  cursor: default;
-}
 
 // Items touch each other (padding, no gap), so the pointer is always over one: no dead zones.
 .item {

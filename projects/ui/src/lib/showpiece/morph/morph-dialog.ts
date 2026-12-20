@@ -1,7 +1,9 @@
 import { ViewportRuler } from '@angular/cdk/scrolling';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DOCUMENT,
   type ElementRef,
   inject,
@@ -65,7 +67,7 @@ interface Flight {
  */
 @Component({
   selector: 'ruby-morph-dialog',
-  imports: [RubyShape, RubyLayer, RubyInteractive, RubyIconButton],
+  imports: [NgTemplateOutlet, RubyShape, RubyLayer, RubyInteractive, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-morph-dialog', '[attr.data-variant]': 'variant()' },
@@ -82,15 +84,33 @@ interface Flight {
       [class.ruby-md-away]="layer.shown()"
       (click)="open.set(true)"
     >
-      <img
-        class="ruby-md-cover"
-        [src]="src()"
-        alt=""
-      />
+      @if (coverTemplate(); as cover) {
+        <span
+          class="ruby-md-cover"
+          aria-hidden="true"
+          ><ng-container
+            [ngTemplateOutlet]="cover"
+            [ngTemplateOutletContext]="templateContext()"
+        /></span>
+      } @else {
+        <img
+          class="ruby-md-cover"
+          [src]="src()"
+          alt=""
+        />
+      }
       <span class="ruby-md-text">
-        <span class="ruby-md-title">{{ title() }}</span>
-        @if (meta()) {
-          <span class="ruby-md-meta">{{ meta() }}</span>
+        <span class="ruby-md-title"
+          ><ng-container
+            [ngTemplateOutlet]="titleTemplate() ?? titleText"
+            [ngTemplateOutletContext]="templateContext()"
+        /></span>
+        @if (hasMeta()) {
+          <span class="ruby-md-meta"
+            ><ng-container
+              [ngTemplateOutlet]="metaTemplate() ?? metaText"
+              [ngTemplateOutletContext]="templateContext()"
+          /></span>
         }
       </span>
     </button>
@@ -120,19 +140,35 @@ interface Flight {
           <div class="ruby-md-clip">
             <div class="ruby-md-inner">
               <div class="ruby-md-cover-slot"></div>
-              <img
-                class="ruby-md-cover ruby-md-fly"
-                [src]="src()"
-                alt=""
-              />
+              @if (coverTemplate(); as cover) {
+                <div
+                  class="ruby-md-cover ruby-md-fly"
+                  aria-hidden="true"
+                  ><ng-container
+                    [ngTemplateOutlet]="cover"
+                    [ngTemplateOutletContext]="templateContext()"
+                /></div>
+              } @else {
+                <img
+                  class="ruby-md-cover ruby-md-fly"
+                  [src]="src()"
+                  alt=""
+                />
+              }
               <div class="ruby-md-text">
                 <h2
                   class="ruby-md-title ruby-md-fly"
                   [id]="titleId"
-                  >{{ title() }}</h2
-                >
-                @if (meta()) {
-                  <p class="ruby-md-meta ruby-md-fly">{{ meta() }}</p>
+                  ><ng-container
+                    [ngTemplateOutlet]="titleTemplate() ?? titleText"
+                    [ngTemplateOutletContext]="templateContext()"
+                /></h2>
+                @if (hasMeta()) {
+                  <p class="ruby-md-meta ruby-md-fly"
+                    ><ng-container
+                      [ngTemplateOutlet]="metaTemplate() ?? metaText"
+                      [ngTemplateOutletContext]="templateContext()"
+                  /></p>
                 }
                 <div class="ruby-md-body"><ng-content /></div>
               </div>
@@ -150,6 +186,9 @@ interface Flight {
         </div>
       </div>
     </ng-template>
+
+    <ng-template #titleText>{{ title() }}</ng-template>
+    <ng-template #metaText>{{ meta() }}</ng-template>
   `,
   styleUrl: './morph-dialog.scss',
 })
@@ -160,6 +199,19 @@ export class RubyMorphDialog {
   readonly title = input.required<string>();
   readonly meta = input('');
   readonly open = model(false);
+  /**
+   * Custom cover, title and meta. Each is stamped on the card and again in the dialog, and travels
+   * between them like the default. The cover is decorative and fills the cover box; the title and
+   * meta sit inside the card button and the dialog heading, so they take phrasing content only.
+   */
+  readonly coverTemplate = input<TemplateRef<unknown>>();
+  readonly titleTemplate = input<TemplateRef<unknown>>();
+  readonly metaTemplate = input<TemplateRef<unknown>>();
+  /** The context the cover, title and meta templates are stamped with. */
+  readonly templateContext = input<object | null>(null);
+  protected readonly hasMeta = computed(
+    () => this.meta() !== '' || this.metaTemplate() !== undefined,
+  );
 
   protected readonly rubyX = rubyX;
   protected readonly titleId = `ruby-md-title-${++uid}`;

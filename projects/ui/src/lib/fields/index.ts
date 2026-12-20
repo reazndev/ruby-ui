@@ -7,4 +7,5 @@ export * from './password';
 export * from './number-field';
 export * from './otp';
 export * from './file-upload';
+export type { RubyFileItemState } from './file-state';
 export * from './fieldset';

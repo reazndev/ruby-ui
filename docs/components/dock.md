@@ -1,8 +1,8 @@
 ---
 name: Dock
 group: Showpieces
-classes: [RubyDock]
-selectors: [ruby-dock]
+classes: [RubyDock, RubyDockItemTemplate]
+selectors: [ruby-dock, ng-template[rubyDockItem]]
 showcase: /dock
 summary: A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation
 layer: +1 (tray)
@@ -50,13 +50,17 @@ launch(item: RubyDockItem) {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-dock` | `items: readonly RubyDockItem[] = required`<br>`(activate): RubyDockItem` |
+| `ruby-dock` (RubyDock) | `items: readonly RubyDockItem[] = required`<br>`(activate): RubyDockItem` |
+| `ng-template[rubyDockItem]` (RubyDockItemTemplate) | – |
 <!-- api:end -->
 
 ## Options
 
 - `RubyDockItem`: `id` (track key), `label` (accessible name and tooltip), `icon` (icon data),
   `running` (optional; shows a small dot under the icon).
+- `ng-template rubyDockItem` (`RubyDockItemTemplate`): your own content on every tile, in place of
+  the icon, such as an app's logo. The context is the item. The tile keeps its button, its swell and
+  its `label` as the accessible name and tooltip.
 - `aria-label` on `ruby-dock` names the toolbar.
 - `(activate)` emits the item that was clicked or tapped.
 
@@ -68,8 +72,12 @@ launch(item: RubyDockItem) {
 
 <!-- Smaller icons and tighter spacing -->
 <ruby-dock [items]="apps()" aria-label="Apps" style="--ruby-dock-size: 36px; --ruby-dock-gap: 4px" />
-```
 
+<!-- App logos on the tiles; import RubyDockItemTemplate too -->
+<ruby-dock [items]="apps()" aria-label="Apps">
+  <ng-template rubyDockItem let-app><img class="app-logo" [src]="logos[app.id]" alt="" /></ng-template>
+</ruby-dock>
+```
 
 ## Design advice
 
@@ -105,6 +113,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - `items` is required; replace the array (do not mutate it) to update `running`, or the dock may
   not redraw the dot.
+- Tiles are square containers that grow with the swell. Size custom content in `cqw` or as a
+  percentage, as the icon does at 46cqw, so it grows with its tile. Give images `alt=""`: the
+  button already has the item's `label` as its name.
 - The tooltip is the only visible label. A dock of icons with no `label` gives screen readers
   nothing to read.
 - Items are 44px at rest by default; the tray is sized in the host's width, so give the host a width.

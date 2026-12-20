@@ -194,7 +194,7 @@ interface InputState {
 
       <sc-section
         title="Playground"
-        [values]="{ variant: variant(), disabled: disabled() }"
+        [values]="{ variant: variant(), readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -208,6 +208,7 @@ interface InputState {
               (valueChange)="variant.set($event ?? 'well')"
               aria-label="Variant"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -224,6 +225,7 @@ interface InputState {
                 rubyInput
                 type="email"
                 placeholder="you@company.com"
+                [readonly]="readonly()"
                 [disabled]="disabled()"
               />
             </ruby-field>
@@ -243,6 +245,7 @@ interface InputState {
   ],
 })
 export class FieldInputPage {
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly variant = signal<RubyFieldVariant>('well');
   protected readonly variantOptions = pickOptions<RubyFieldVariant>(['well', 'floating']);

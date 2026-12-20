@@ -1,8 +1,8 @@
 ---
 name: Calendar
 group: Pickers
-classes: [RubyCalendar, RubyRangeCalendar]
-selectors: [ruby-calendar, ruby-range-calendar]
+classes: [RubyCalendar, RubyRangeCalendar, RubyCalendarDayTemplate]
+selectors: [ruby-calendar, ruby-range-calendar, 'ng-template[rubyCalendarDay]']
 showcase: /calendar
 summary: A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover
 layer: −1 card (none when `bare`)
@@ -44,8 +44,9 @@ to = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-calendar` (RubyCalendar) | `view: 'month' \| 'week' = 'month'`<br>`bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: date, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>`(dateChange): T \| undefined`<br>`(focusedDateChange): T` |
-| `ruby-range-calendar` (RubyRangeCalendar) | `bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: startDate, endDate, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>`(startDateChange): T \| undefined`<br>`(endDateChange): T \| undefined`<br>`(focusedDateChange): T` |
+| `ruby-calendar` (RubyCalendar) | `view: 'month' \| 'week' = 'month'`<br>`bare: boolean = false`<br>`autofocus: boolean = false`<br>`dayTemplate: TemplateRef<RubyCalendarDayContext> = –`<br>`jumps: boolean = false`<br>from primitive: date, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>`(dateChange): T \| undefined`<br>`(focusedDateChange): T` |
+| `ruby-range-calendar` (RubyRangeCalendar) | `bare: boolean = false`<br>`autofocus: boolean = false`<br>`dayTemplate: TemplateRef<RubyCalendarDayContext> = –`<br>`jumps: boolean = false`<br>`months: 1 \| 2 = 1`<br>from primitive: startDate, endDate, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>`(startDateChange): T \| undefined`<br>`(endDateChange): T \| undefined`<br>`(focusedDateChange): T` |
+| `ng-template[rubyCalendarDay]` (RubyCalendarDayTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -59,8 +60,10 @@ to = signal<Date | undefined>(undefined);
 | `firstDayOfWeek` | Number, 1 (Monday) to 7 (Sunday). Default Monday, or the app's `provideRuby({ dates: { firstDayOfWeek } })`; `provideDatePickerConfig` wins over it |
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
+| `jumps` | The month title becomes a button that opens a month grid, then a year grid, for dates far from today |
+| `dayTemplate` | Custom content for each day button; a projected `ng-template[rubyCalendarDay]` does the same |
 
-`ruby-range-calendar` has `bare` and `autofocus` only. Its ends are ruby discs, like primary buttons, joined by a neutral band in the secondary button fill. Week rows that share a column join into one shape.
+`ruby-range-calendar` has `bare`, `autofocus`, `jumps`, `dayTemplate` and `months`, and no `view`. Its ends are ruby discs, like primary buttons, joined by a neutral band in the secondary button fill. Week rows that share a column join into one shape.
 
 ## Patterns
 
@@ -76,12 +79,56 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 <ruby-calendar [firstDayOfWeek]="7" [(date)]="due" />
 ```
 
+### Custom day content
+
+Project an `ng-template[rubyCalendarDay]` to put your own content inside each day button, such as a
+busy dot. The template gets the day as `$implicit`, plus `day` (the number in the locale's digits),
+`today`, `selected`, `disabled` and `outside`. The button, its focus, keys and selection stay the
+calendar's. The date pickers take the same template and pass it to their calendar.
+
+```html
+<ruby-calendar [(date)]="due">
+  <ng-template rubyCalendarDay let-date let-day="day">
+    {{ day }}
+    @if (isBusy(date)) {
+      <span class="busy-dot"></span>
+    }
+  </ng-template>
+</ruby-calendar>
+```
+
+### Jumping to a month or year
+
+With `jumps`, the title opens a grid of the year's months, and its title opens a list of years
+(within `min` and `max`, else 100 years each side of today). Picking a year shows its months;
+picking a month shows its days. Escape goes back to the days. The grids cover the days and keep
+their room, so the card stays the same size.
+
+```html
+<ruby-calendar jumps [(date)]="birthday" />
+```
+
+### Two months side by side
+
+`[months]="2"` on `ruby-range-calendar` shows two adjacent months, also across a year (December
+and January). Both are live: a range can start in one month and end in the other, in either order,
+and the band and its preview run across both. The previous arrow sits on the first month and the
+next arrow on the second; each moves both months by one. Each month hides the days of its
+neighbours, so no day shows twice. Where the row has no room for both, the months stack.
+
+```html
+<ruby-range-calendar [months]="2" [(startDate)]="from" [(endDate)]="to" />
+```
+
 ## Design advice
 
 - Use the month view by default. Use the week strip only where a month would not fit.
 - The picked day is a ruby disc; today is marked with a dot. Do not add a second highlight.
 - Inside a popover, use `bare`: the popover already provides the +1 surface.
 - Set `firstDayOfWeek` only when the audience needs it; the default is Monday.
+- Use `[months]="2"` for ranges that often cross a month, such as stays and trips. Keep one month for short ranges.
+- Turn on `jumps` for dates years away, such as a birth date. Leave it off for scheduling near today.
+- Keep day templates small: the number plus one mark. The button stays 34px wide.
 
 ## Accessibility and motion
 
@@ -89,13 +136,21 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 - When a picker opens the calendar, `autofocus` puts focus on the selected day or today if the field is empty.
 - The grid follows the ARIA date grid pattern: arrows, Home/End, PageUp/PageDown and Enter from
   ng-primitives.
-- Buttons are named "Previous month", "Next month", "Previous week" and "Next week".
+- Buttons are named "Previous month", "Next month", "Previous week" and "Next week". When the
+  calendar is not in the current month (or current week in the week strip), a "Today" button
+  appears in the header to jump back to it.
 - The weekday row is hidden from assistive tech. Each day button carries its date.
 - The number stays centered as the day button shrinks on hover and press.
-- Motion: a month or week slides in the direction of travel with a motion blur. Under reduced motion
-  it is instant. The ruby disc springs in only on the day the user picks, not when a month swap shows
-  a day that was already picked.
+- The header stays put while months or weeks slide past with a directional blur. With reduced
+  motion, the grid changes instantly. The ruby disc springs in only when you pick a day.
 - The range band previews the range to the day under the pointer while the end is open.
+- With two months, each grid is named by its own month title and keeps one tab stop. Arrow keys
+  cross from one month into the other without moving the view; stepping past the last month moves
+  both by one. Focus lands only in the month that holds the focused day.
+- With `jumps`, the title button is named after what it shows and what it opens ("November 2026,
+  Choose month"). Left and Right move through the month and year grids, Up and Down move a row,
+  Home and End jump to the ends, and Escape returns to the days. Focus lands on the current month
+  or year, and back on the focused day after a pick. The grids fade and scale in.
 
 ## Restyling
 
@@ -110,12 +165,13 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- Day numbers follow Angular's `LOCALE_ID`. In RTL, the previous and next arrows point in the reading direction.
+- Day numbers, weekdays and titles follow the app locale: Angular's `LOCALE_ID`, or the one set with `RubyConfig.setLocale`, and change with it. In RTL, the previous and next arrows point in the reading direction.
 
 - Import `provideDatePickerConfig` from `ng-primitives/date-picker` to set the first day of the week for the app.
 
 - `firstDayOfWeek` is a number, not a weekday name. `7` is Sunday.
 - `ruby-range-calendar` takes `startDate` and `endDate`. The date range picker uses `start` and `end`.
 - `ruby-range-calendar` has no `view` input; the week strip is for the single-date calendar only.
+- A range calendar shows one month. Two months side by side are not available yet.
 - The calendar is a card. Put it on the ground or in a dialog, not on another card.
 

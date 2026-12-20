@@ -3,15 +3,19 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   contentChild,
   DestroyRef,
   Directive,
+  effect,
   ElementRef,
   inject,
   input,
   output,
+  untracked,
   ViewEncapsulation,
 } from '@angular/core';
+import { injectButtonState, provideButtonState } from 'ng-primitives/button';
 import {
   injectContextMenuTriggerState,
   NgpContextMenu,
@@ -109,6 +113,7 @@ export class RubyMenuTrigger {
 
 /**
  * Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `rubyMenuItem`.
+ * While that row is disabled, soft or not, the submenu stays shut.
  * The submenu sits flush against the menu with its first row level with this one, so the two
  * surfaces fuse into one (see `ruby-menu`). On phones (below the `mobile` breakpoint) it opens under
  * its row instead, inside the menu, which makes room for it.
@@ -128,6 +133,18 @@ export class RubySubmenuTrigger {
     const state = injectSubmenuTriggerState();
     const row: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const inline = inject(RubyBreakpoints).isMobile;
+    // A soft-disabled row stays enabled for the menu primitive, so the submenu needs its own lock
+    // against hover, ArrowRight and Enter. Close it first: a disabled trigger ignores hide().
+    const item = inject(RubyMenuItem, { self: true, optional: true });
+    effect(() => {
+      const locked = item !== null && item.disabled() !== false;
+      untracked(() => {
+        if (locked) {
+          state().hide();
+        }
+        state().setDisabled(locked);
+      });
+    });
     afterRenderEffect(() => {
       if (inline()) {
         state().setPlacement('bottom-start');
@@ -289,23 +306,51 @@ export class RubyContextMenu extends RubyMenuPanel {
   }
 }
 
-/** A menu row. Put an `ruby-icon` first and an `ruby-kbd` last; they line up. */
+/**
+ * A menu row. Put an `ruby-icon` first and an `ruby-kbd` last; they line up.
+ *
+ * `disabled="soft"` keeps the row focusable so the arrow keys and screen readers still reach it,
+ * as with a soft-disabled button. It is `aria-disabled`, and a click or Enter does nothing: the
+ * row's own `(click)` does not run and the menu stays open.
+ */
 @Directive({
   selector: '[rubyMenuItem]',
-  providers: [provideMenuItemState({ inherit: false }), provideRovingFocusItemState()],
+  providers: [
+    provideMenuItemState({ inherit: false }),
+    provideRovingFocusItemState(),
+    provideButtonState({ inherit: false }),
+  ],
   host: { class: 'ruby-menu-item', '[attr.danger]': 'danger() ? "" : null' },
 })
 export class RubyMenuItem {
   readonly danger = input(false, { transform: booleanAttribute });
-  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, {
+    transform: (value: unknown): boolean | 'soft' =>
+      value === 'soft' ? 'soft' : booleanAttribute(value),
+  });
   // A dialog needs its trigger to stay mounted for focus return.
   readonly closeOnSelect = input(!inject(RubyDialogTrigger, { self: true, optional: true }), {
     transform: booleanAttribute,
   });
 
   constructor() {
-    ngpMenuItem({ disabled: this.disabled, closeOnSelect: this.closeOnSelect });
-    ngpRovingFocusItem({ disabled: this.disabled });
+    // The menu primitive treats any disabled row as inert, so a soft one goes in as enabled. Its
+    // button state still learns 'soft' for aria-disabled, and this directive blocks the click.
+    const hard = computed(() => this.disabled() === true);
+    ngpMenuItem({ disabled: hard, closeOnSelect: this.closeOnSelect });
+    ngpRovingFocusItem({ disabled: hard });
+    const button = injectButtonState();
+    effect(() => button().setDisabled(this.disabled()));
+    // A capture listener on the row runs before its own `(click)` and the primitive's.
+    const row: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const block = (event: Event) => {
+      if (this.disabled() === 'soft') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    };
+    row.addEventListener('click', block, { capture: true });
+    inject(DestroyRef).onDestroy(() => row.removeEventListener('click', block, { capture: true }));
   }
 }
 

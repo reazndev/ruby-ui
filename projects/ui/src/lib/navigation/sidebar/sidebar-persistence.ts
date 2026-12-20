@@ -1,9 +1,13 @@
 import { effect, type Signal, type WritableSignal } from '@angular/core';
 
-export function persistSidebar(
+/**
+ * Keeps a flag in local storage under the key `persist` gives. The stored value wins when the key
+ * is first set or changes; after that every change is written. An empty key stores nothing.
+ */
+export function persistFlag(
   host: HTMLElement,
   persist: Signal<string>,
-  collapsed: WritableSignal<boolean>,
+  flag: WritableSignal<boolean>,
 ): void {
   let restoredKey = '';
   effect(() => {
@@ -13,18 +17,18 @@ export function persistSidebar(
     if (key === '') {
       return;
     }
-    const value = collapsed();
+    const value = flag();
     try {
       const storage = host.ownerDocument.defaultView?.localStorage;
       if (key !== previous) {
         const stored = storage?.getItem(key);
         if (stored === 'true' || stored === 'false') {
-          collapsed.set(stored === 'true');
+          flag.set(stored === 'true');
           return;
         }
       }
       storage?.setItem(key, String(value));
-      // oxlint-disable-next-line preserve-caught-error -- Blocked storage leaves the sidebar preference in memory.
+      // oxlint-disable-next-line preserve-caught-error -- Blocked storage leaves the preference in memory.
     } catch {
       // Nothing to persist.
     }

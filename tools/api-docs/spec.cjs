@@ -24,7 +24,7 @@ module.exports = [
     [
       [
         'Button',
-        ['RubyButton'],
+        ['RubyButton', 'RubyButtonStyle', 'RubyButtonBody'],
         [],
         '<button rubyButton variant="primary" [loading]="saving()">Save</button>',
       ],
@@ -42,7 +42,16 @@ module.exports = [
   [
     'Form controls',
     [
-      ['Autocomplete', ['RubyAutocomplete'], []],
+      [
+        'Autocomplete',
+        [
+          'RubyAutocomplete',
+          'RubyOptionTemplate',
+          'RubyOptionGroupTemplate',
+          'RubyOptionEmptyTemplate',
+        ],
+        [],
+      ],
       [
         'Form field',
         ['RubyFormField', 'RubyLabel', 'RubyDescription', 'RubyError'],
@@ -76,9 +85,13 @@ module.exports = [
       ['Toggle group', ['RubyToggleGroup', 'RubyToggle'], []],
       ['Slider', ['RubySlider', 'RubyRangeSlider'], []],
       ['Rating', ['RubyRating'], []],
-      ['File upload', ['RubyDropzone', 'RubyFileList', 'RubyFileItem'], []],
+      [
+        'File upload',
+        ['RubyDropzone', 'RubyFileList', 'RubyFileItem', 'RubyFileItemMeta', 'RubyFileItemActions'],
+        [],
+      ],
       ['Fieldset', ['RubyFieldset'], []],
-      ['Tag input', ['RubyTagInput'], []],
+      ['Tag input', ['RubyTagInput', 'RubyOptionTemplate', 'RubyOptionGroupTemplate'], []],
       ['Smooth caret', ['RubySmoothCaret'], []],
     ],
   ],
@@ -86,12 +99,41 @@ module.exports = [
     'Pickers',
     [
       ['Listbox', ['RubyListbox', 'RubyOption'], []],
-      ['Select', ['RubySelect', 'RubyOptionTemplate'], []],
-      ['Combobox', ['RubyCombobox'], []],
-      ['Multi-select', ['RubyMultiSelect'], []],
-      ['Calendar', ['RubyCalendar', 'RubyRangeCalendar'], []],
-      ['Date picker', ['RubyDatePicker'], []],
-      ['Date range picker', ['RubyDateRangePicker'], []],
+      [
+        'Select',
+        [
+          'RubySelect',
+          'RubyOptionTemplate',
+          'RubySelectValueTemplate',
+          'RubyOptionGroupTemplate',
+          'RubyOptionEmptyTemplate',
+        ],
+        [],
+      ],
+      [
+        'Combobox',
+        [
+          'RubyCombobox',
+          'RubyOptionTemplate',
+          'RubyOptionGroupTemplate',
+          'RubyOptionEmptyTemplate',
+        ],
+        [],
+      ],
+      [
+        'Multi-select',
+        [
+          'RubyMultiSelect',
+          'RubySelectValueTemplate',
+          'RubyOptionTemplate',
+          'RubyOptionGroupTemplate',
+          'RubyOptionEmptyTemplate',
+        ],
+        [],
+      ],
+      ['Calendar', ['RubyCalendar', 'RubyRangeCalendar', 'RubyCalendarDayTemplate'], []],
+      ['Date picker', ['RubyDatePicker', 'RubyCalendarDayTemplate'], []],
+      ['Date range picker', ['RubyDateRangePicker', 'RubyCalendarDayTemplate'], []],
       ['Time field', ['RubyTimeField'], []],
       ['Color picker', ['RubyColorPicker'], []],
       [
@@ -100,11 +142,15 @@ module.exports = [
           'RubyOptionList',
           'RubyOptionContent',
           'RubyOptionEmpty',
+          'RubyOptionGroup',
           'RubySegments',
           'RubyRangeBand',
           'RubyPickFloat',
           'RubyCalendarMonth',
           'RubyCalendarRow',
+          'RubyOptionTemplate',
+          'RubyOptionGroupTemplate',
+          'RubyOptionEmptyTemplate',
         ],
         [],
       ],
@@ -156,13 +202,25 @@ module.exports = [
       ],
       ['Drawer', ['RubyDrawer'], []],
       ['Hover card', ['RubyHoverCardTrigger', 'RubyHoverCard'], []],
-      ['Toast card', ['RubyToastCard', 'RubyToast'], []],
+      ['Toast card', ['RubyToastCard', 'RubyToast', 'RubyToastContent'], []],
     ],
   ],
   [
     'Navigation',
     [
-      ['Tabs (joined, pill)', ['RubyTabs', 'RubyTabList', 'RubyTab', 'RubyTabPanel'], []],
+      [
+        'Tabs (joined, pill)',
+        [
+          'RubyTabs',
+          'RubyTabList',
+          'RubyTab',
+          'RubyTabPanel',
+          'RubyTabContent',
+          'RubyTabNav',
+          'RubyTabLink',
+        ],
+        [],
+      ],
       [
         'Navigation menu',
         ['RubyNavMenu', 'RubyNavItem', 'RubyNavContent', 'RubyNavLink', 'RubyNavScope'],
@@ -180,24 +238,33 @@ module.exports = [
         ],
         [],
       ],
-      ['Breadcrumbs', ['RubyBreadcrumbs'], []],
+      ['Breadcrumbs', ['RubyBreadcrumbs', 'RubyCrumbTemplate'], []],
       ['Pagination', ['RubyPagination'], []],
-      ['Stepper', ['RubyStepper', 'RubyStep'], []],
+      ['Stepper', ['RubyStepper', 'RubyStep', 'RubyStepLabelTemplate'], []],
       ['Step track', ['RubyStepTrack'], []],
-      ['Table of contents', ['RubyToc'], []],
+      ['Table of contents', ['RubyToc', 'RubyTocLinkTemplate'], []],
     ],
   ],
   [
     'Disclosure and lists',
     [
-      ['Collapsible', ['RubyCollapsible', 'RubyCollapsibleTrigger', 'RubyCollapsibleContent'], []],
+      [
+        'Collapsible',
+        [
+          'RubyCollapsible',
+          'RubyCollapsibleTrigger',
+          'RubyCollapsibleContent',
+          'RubyCollapsibleLazy',
+        ],
+        [],
+      ],
       [
         'Accordion',
         ['RubyAccordion', 'RubyAccordionItem', 'RubyAccordionTitle', 'RubyAccordionBody'],
         [],
       ],
       ['List', ['RubyList', 'RubyListItem'], []],
-      ['Tree', ['RubyTree'], []],
+      ['Tree', ['RubyTree', 'RubyTreeNodeTemplate'], []],
       ['Virtual list', ['RubyVirtualList', 'RubyVirtualItem'], []],
       ['Sortable list', ['RubySortableList', 'RubySortableItem'], []],
       ['Description list', ['RubyDescriptionList'], []],
@@ -206,11 +273,11 @@ module.exports = [
   [
     'Data display',
     [
-      ['Table', ['RubyTable', 'RubyCell'], []],
+      ['Table', ['RubyTable', 'RubyCell', 'RubyCellOf', 'RubyHeaderCell', 'RubyExpandedRow'], []],
       ['Badge', ['RubyBadge'], []],
       ['Chip', ['RubyChip'], []],
       ['Avatar', ['RubyAvatar'], []],
-      ['Avatar group', ['RubyAvatarGroup'], []],
+      ['Avatar group', ['RubyAvatarGroup', 'RubyAvatarGroupItem', 'RubyAvatarGroupMore'], []],
       ['Progress', ['RubyProgress'], []],
       ['Meter', ['RubyMeter'], []],
       ['Code block', ['RubyCodeBlock', 'RubyCodeFrame', 'RubyCodeTokens'], []],
@@ -218,7 +285,7 @@ module.exports = [
       ['Timeline', ['RubyTimeline', 'RubyTimelineItem'], []],
       ['Relative time', ['RubyRelativeTimePipe'], [], '{{ updatedAt | rubyRelativeTime }}'],
       ['Sparkline', ['RubySparkline'], []],
-      ['Hover roster', ['RubyRoster', 'RubyLetterRoll', 'RubyAutoFit'], []],
+      ['Hover roster', ['RubyRoster', 'RubyLetterRoll', 'RubyAutoFit', 'RubyRosterFace'], []],
     ],
   ],
   [
@@ -264,11 +331,19 @@ module.exports = [
     [
       ['Image', ['RubyImage'], []],
       ['Video player', ['RubyVideo'], []],
-      ['Carousel', ['RubyCarousel', 'RubySlide'], []],
-      ['Lightbox', ['RubyLightbox', 'RubyLightboxGroup', 'RubyLightboxView'], []],
+      [
+        'Carousel',
+        ['RubyCarousel', 'RubySlide', 'RubyCarouselIndicator', 'RubyCarouselControls'],
+        [],
+      ],
+      [
+        'Lightbox',
+        ['RubyLightbox', 'RubyLightboxGroup', 'RubyLightboxView', 'RubyLightboxActions'],
+        [],
+      ],
       ['Compare slider', ['RubyCompare', 'RubyBefore', 'RubyAfter'], []],
       ['Marquee', ['RubyMarquee'], []],
-      ['Expand gallery', ['RubyExpandGallery'], []],
+      ['Expand gallery', ['RubyExpandGallery', 'RubyGalleryCaption', 'RubyGalleryMedia'], []],
       ['Slide-out player', ['RubySlideOutPlayer'], []],
     ],
   ],
@@ -276,7 +351,7 @@ module.exports = [
     'AI',
     [
       ['Prompt composer', ['RubyPromptComposer', 'RubyAttachment'], []],
-      ['Model picker', ['RubyModelPicker'], []],
+      ['Model picker', ['RubyModelPicker', 'RubyOptionTemplate'], []],
       ['Thread', ['RubyThread'], []],
       ['Message', ['RubyMessage', 'RubyMessageActions', 'RubyMessageButtons'], []],
       ['Streaming text', ['RubyStreamingText'], []],
@@ -326,7 +401,17 @@ module.exports = [
   [
     'Page-level patterns',
     [
-      ['Command menu', ['RubyCommandMenu', 'RubyCommandTrigger', 'RubyCommandOption'], []],
+      [
+        'Command menu',
+        [
+          'RubyCommandMenu',
+          'RubyCommandTrigger',
+          'RubyCommandOption',
+          'RubyCommandItemTemplate',
+          'RubyOptionEmptyTemplate',
+        ],
+        [],
+      ],
       ['Settings', ['RubySettingsSection', 'RubySettingsRow'], []],
       ['Save bar', ['RubySaveBar'], []],
       ['Theme toggle', ['RubyThemeToggle'], []],
@@ -337,7 +422,7 @@ module.exports = [
     [
       [
         'Hover expand gallery',
-        ['RubyHoverExpandGallery'],
+        ['RubyHoverExpandGallery', 'RubyGalleryCaption', 'RubyGalleryMedia'],
         ['hover-roster'],
         '<ruby-hover-expand-gallery [items]="photos" />',
       ],
@@ -345,7 +430,7 @@ module.exports = [
       ['Cursor', ['RubyCursor', 'RubyCursorLayer', 'RubyCursorTrail'], []],
       ['Morphing popover', ['RubyMorphPopover'], []],
       ['Morphing dialog', ['RubyMorphDialog'], []],
-      ['Dock', ['RubyDock'], []],
+      ['Dock', ['RubyDock', 'RubyDockItemTemplate'], []],
     ],
   ],
   [
@@ -353,17 +438,27 @@ module.exports = [
     [
       ['Block frame', ['RubyBlock'], []],
       ['Hero', ['RubyHero'], []],
-      ['Project grid', ['RubyProjectGrid'], []],
-      ['Pricing', ['RubyPricing', 'RubyPriceTierCard'], []],
-      ['Logos and quotes', ['RubyLogoStrip', 'RubyQuotes'], []],
+      [
+        'Project grid',
+        [
+          'RubyProjectGrid',
+          'RubyProjectBody',
+          'RubyProjectCover',
+          'RubyProjectTitle',
+          'RubyProjectMeta',
+        ],
+        [],
+      ],
+      ['Pricing', ['RubyPricing', 'RubyPriceTierCard', 'RubyPriceAmount', 'RubyPriceFeature'], []],
+      ['Logos and quotes', ['RubyLogoStrip', 'RubyQuotes', 'RubyQuoteTemplate'], []],
       ['Call to action', ['RubyCtaBand'], []],
-      ['Footer', ['RubySiteFooter'], []],
+      ['Footer', ['RubySiteFooter', 'RubyFooterLinkTemplate'], []],
     ],
   ],
   [
     'Charts',
     [
-      ['Chart frame', ['RubyChartFrame', 'RubyChartTip', 'RubyChartLegend'], []],
+      ['Chart frame', ['RubyChartFrame', 'RubyChartTip', 'RubyChartLegend', 'RubyChartPoint'], []],
       ['Line chart', ['RubyLineChart'], []],
       ['Area chart', ['RubyAreaChart'], []],
       ['Bar chart', ['RubyBarChart'], []],

@@ -141,6 +141,7 @@ const COMMANDS: Array<RubyPickOption<string>> = [
         title="Playground"
         [values]="{
           loading: loading(),
+          readonly: readonly(),
           disabled: disabled(),
           filter: filter(),
           openOnFocus: openOnFocus(),
@@ -152,6 +153,7 @@ const COMMANDS: Array<RubyPickOption<string>> = [
           class="controls"
         >
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
           <ruby-switch [(checked)]="filter">Filter</ruby-switch>
           <ruby-switch [(checked)]="openOnFocus">Open on focus</ruby-switch>
@@ -162,6 +164,7 @@ const COMMANDS: Array<RubyPickOption<string>> = [
             [options]="commands"
             [(value)]="playground"
             [loading]="loading()"
+            [readonly]="readonly()"
             [disabled]="disabled()"
             [filter]="filter()"
             [openOnFocus]="openOnFocus()"
@@ -214,6 +217,7 @@ export class PickAutocompletePage {
   protected readonly picked = signal('');
   protected readonly submitted = signal('');
   protected readonly loading = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly filter = signal(true);
   protected readonly openOnFocus = signal(true);

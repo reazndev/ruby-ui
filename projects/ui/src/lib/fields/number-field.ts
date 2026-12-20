@@ -1,21 +1,17 @@
 import {
-  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
   ElementRef,
-  forwardRef,
   inject,
   input,
-  LOCALE_ID,
   model,
   numberAttribute,
   signal,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   ngpNumberField,
   NgpNumberFieldDecrement,
@@ -25,15 +21,17 @@ import {
 } from 'ng-primitives/number-field';
 import { uniqueId } from 'ng-primitives/utils';
 
-import { controlRequired } from '../choice/form-control';
+import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { injectRubyDefaults } from '../foundations/config/defaults';
+import { injectRubyLocale, rubyNumberFormat } from '../foundations/config/locale';
 import { RubyFuse } from '../foundations/fuse/fuse';
 import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { requireElement } from '../foundations/targets';
 import { RubyIcon, rubyMinus, rubyPlus } from '../icons';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /**
  * Where the step buttons sit.
@@ -48,7 +46,9 @@ const REPEAT_DELAY = 400;
 /**
  * A numeric field on ng-primitives number-field: arrow keys step, Shift and Page keys take large
  * steps, Home and End jump to the bounds. While the field is not being typed in, the digits roll
- * to each new value (sliding number). Works with `[(value)]`, reactive forms and signal forms.
+ * to each new value (sliding number). Works with `[(value)]`, reactive forms and signal forms, and
+ * shares the form behaviour of the choice controls: `readonly`, `(touch)` once focus leaves the
+ * field, and `aria-invalid` on the input once the form marks it touched.
  *
  *   <ruby-number-field [(value)]="seats" [min]="1" [max]="50" aria-label="Seats" />
  *   <ruby-number-field formControlName="price" [step]="0.5" buttons="end" [format]="{ style: 'currency', currency: 'EUR' }" />
@@ -70,10 +70,7 @@ const REPEAT_DELAY = 400;
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [
-    provideNumberFieldState(),
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true },
-  ],
+  providers: [provideNumberFieldState(), provideValueAccessor(() => RubyNumberField)],
   host: {
     class: 'ruby-number-field',
     '[attr.id]': 'null',
@@ -115,7 +112,7 @@ const REPEAT_DELAY = 400;
           [attr.aria-label]="ariaLabel()"
           [attr.aria-required]="formRequired()"
           (input)="typing.set(true)"
-          (blur)="typing.set(false); onTouched()"
+          (blur)="typing.set(false)"
           (keydown.enter)="typing.set(false)"
         />
         @if (rolling()) {
@@ -171,25 +168,37 @@ const REPEAT_DELAY = 400;
   `,
   styleUrl: './number-field.scss',
 })
-export class RubyNumberField implements ControlValueAccessor {
-  private readonly t = injectRubyLabels();
+export class RubyNumberField extends RubyFormControl<number | null> {
   readonly id = input(uniqueId('ruby-number-field'));
   readonly value = model<number | null>(null);
   readonly min = input(-Infinity, { transform: numberAttribute });
   readonly max = input(Infinity, { transform: numberAttribute });
   readonly step = input(1, { transform: numberAttribute });
-  readonly largeStep = input(10, { transform: numberAttribute });
-  readonly disabled = input(false, { transform: booleanAttribute });
-  readonly readonly = input(false, { transform: booleanAttribute });
+  readonly largeStep = input(injectRubyDefaults('numberField').largeStep ?? 10, {
+    transform: numberAttribute,
+  });
   /** How the value shows while not being edited. Defaults to the plain number. */
   readonly format = input<Intl.NumberFormatOptions>();
   readonly buttons = input<RubyNumberFieldButtons>('split');
   readonly placeholder = input('');
-  protected readonly formRequired = controlRequired();
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
-  readonly decreaseLabel = input(this.t.decrease);
-  readonly increaseLabel = input(this.t.increase);
+  readonly decreaseLabelOverride = input<string>(undefined, { alias: 'decreaseLabel' });
+  readonly decreaseLabel = injectLabelOr(this.decreaseLabelOverride, 'decrease');
+  readonly increaseLabelOverride = input<string>(undefined, { alias: 'increaseLabel' });
+  readonly increaseLabel = injectLabelOr(this.increaseLabelOverride, 'increase');
 
+  private readonly locale = injectRubyLocale();
+  /**
+   * The locale's separators, read at each keystroke. The input holds only dots, so a locale switch
+   * mid-edit keeps the typed text and applies to the next keystroke.
+   */
+  private readonly separators = computed(() => {
+    const parts = rubyNumberFormat(this.locale()).formatToParts(12345.6);
+    return {
+      decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.',
+      group: parts.find((p) => p.type === 'group')?.value,
+    };
+  });
   protected readonly minus = rubyMinus;
   protected readonly plus = rubyPlus;
   private readonly inputRef = viewChild.required<ElementRef<HTMLInputElement>>('input');
@@ -207,9 +216,13 @@ export class RubyNumberField implements ControlValueAccessor {
   protected readonly repeating = signal(false);
   private holdTimer?: ReturnType<typeof setTimeout>;
 
-  private readonly formDisabled = signal(false);
+  protected readonly control = this.value;
+  protected readonly empty = null;
+  // The input carries the spinbutton role and its ARIA state (ng-primitives sets aria-invalid).
+  protected override readonly ariaOnHost = false;
 
   constructor() {
+    super();
     const field = ngpNumberField({
       id: this.id,
       value: this.value,
@@ -217,12 +230,11 @@ export class RubyNumberField implements ControlValueAccessor {
       max: this.max,
       step: this.step,
       largeStep: this.largeStep,
-      disabled: computed(() => this.disabled() || this.formDisabled()),
+      disabled: this.isDisabled,
       readonly: this.readonly,
       onValueChange: (value) => {
         this.typing.set(false);
-        this.value.set(value);
-        this.onChange(value);
+        this.commit(value);
       },
     });
     // The silent commit in ng-primitives cannot update a controlled value. Commit before
@@ -230,9 +242,6 @@ export class RubyNumberField implements ControlValueAccessor {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     // The primitive accepts only a dot. Validate the translated insertion through the
     // same beforeinput listener, including paste and replacement of selected text.
-    const parts = new Intl.NumberFormat(inject(LOCALE_ID)).formatToParts(12345.6);
-    const decimal = parts.find((p) => p.type === 'decimal')?.value ?? '.';
-    const group = parts.find((p) => p.type === 'group')?.value;
     let translated: InputEvent | undefined;
     const normalize = (event: InputEvent) => {
       if (event === translated || !canTranslate(event) || !hasInput(event.data)) {
@@ -242,6 +251,7 @@ export class RubyNumberField implements ControlValueAccessor {
       if (event.target !== input || input.disabled || input.readOnly) {
         return;
       }
+      const { decimal, group } = this.separators();
       const digits =
         group !== undefined && group !== '' ? event.data.replaceAll(group, '') : event.data;
       const data = digits.replaceAll(decimal, '.');
@@ -286,14 +296,7 @@ export class RubyNumberField implements ControlValueAccessor {
       clearTimeout(this.holdTimer);
     });
   }
-  private onChange: (value: number | null) => void = () => {
-    /* Angular registers this callback when the control connects. */
-  };
-  protected onTouched: () => void = () => {
-    /* Angular registers this callback when the control connects. */
-  };
-
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.inputRef().nativeElement.focus(options);
   }
 
@@ -314,22 +317,6 @@ export class RubyNumberField implements ControlValueAccessor {
     }
     event.preventDefault();
     input.focus();
-  }
-
-  writeValue(value: number | null): void {
-    this.value.set(value ?? null);
-  }
-
-  registerOnChange(fn: (value: number | null) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(disabled: boolean): void {
-    this.formDisabled.set(disabled);
   }
 }
 

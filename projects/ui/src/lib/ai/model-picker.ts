@@ -1,7 +1,10 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   input,
   model,
   viewChild,
@@ -14,11 +17,13 @@ import { RubyButton } from '../actions/button';
 import { RubySegmented } from '../choice/segmented';
 import { RubyToggle } from '../choice/toggle';
 import { RubyContentSwap } from '../effects/content-swap';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { rubyChevronDown } from '../icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
-import { RubyListbox } from '../pickers/listbox';
-import { type RubyPickOption } from '../pickers/option';
-import { injectRubyLabels } from '../services/labels';
+import { RubyListbox, RubyOption } from '../pickers/listbox';
+import { compareValues, optionName, optionRows, type RubyPickOption } from '../pickers/option';
+import { RubyOptionTemplate } from '../pickers/option-list';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
 /**
  * Picks the model of a chat, and how hard it thinks (effort), from one quiet trigger in the
@@ -26,6 +31,10 @@ import { injectRubyLabels } from '../services/labels';
  * popover with the models (hint = a short tag such as "Fast") and, when `efforts` are given, an
  * effort row. A new pick cross-fades into the trigger, whose width follows. Without efforts, picking a model closes the panel; with them it stays open so both
  * can be set in one go.
+ *
+ * An `ng-template rubyOption` child draws each model row (a logo, a context size); its context is
+ * the option and `selected`. Object values match by `compareWith`. While `loading`, the open list
+ * shows skeleton rows.
  *
  *   <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
  */
@@ -39,6 +48,9 @@ import { injectRubyLabels } from '../services/labels';
     RubySegmented,
     RubyToggle,
     RubyContentSwap,
+    RubyOption,
+    RubyAutoSkeleton,
+    NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -79,11 +91,29 @@ import { injectRubyLabels } from '../services/labels';
           autofocus
           bare
           look="pill"
-          [options]="models()"
+          [rubySkeleton]="loading()"
+          [options]="row() ? [] : rows()"
+          [compareWith]="same()"
           [value]="[model()]"
           (valueChange)="pick($event)"
           [attr.aria-label]="label()"
-        />
+        >
+          @if (row(); as custom) {
+            @for (m of rows(); track m.value) {
+              <div
+                rubyOption
+                [value]="m.value"
+                [disabled]="!!m.disabled"
+                [attr.aria-label]="optionName(m, true)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="custom.template"
+                  [ngTemplateOutletContext]="{ $implicit: m, selected: same()(m.value, model()) }"
+                />
+              </div>
+            }
+          }
+        </ruby-listbox>
         @if (efforts().length) {
           <div class="ruby-model-effort">
             <span
@@ -115,14 +145,35 @@ export class RubyModelPicker<M = string, E = string> {
   readonly efforts = input<ReadonlyArray<RubyPickOption<E>>>([]);
   readonly effort = model<E | null>(null);
   /** Accessible name of the trigger and the model list. */
-  readonly label = input(this.labels.model);
-  readonly placeholder = input(this.labels.model);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'model');
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = injectLabelOr(this.placeholderOverride, 'model');
   /** Where the list opens: a side, plus `-start` or `-end` to align it there (centred without). */
   readonly placement = input<NgpPlacement>('top-start');
+  /** How two model values are matched, for object values that are not the same instance. */
+  readonly compareWith = input<(a: M, b: M) => boolean>(Object.is);
+  /** The models are on their way: the open list shows skeleton rows. */
+  readonly loading = input(false, { transform: booleanAttribute });
+
+  protected readonly optionName = optionName;
+  private readonly optionTemplate = contentChild<RubyOptionTemplate<M>>(RubyOptionTemplate);
+  /** Skeleton rows keep the default look: their sample values mean nothing to a custom row. */
+  protected readonly row = computed(() => (this.loading() ? undefined : this.optionTemplate()));
+  protected readonly rows = computed(() => optionRows(this.models(), '', this.loading()));
+  /** `compareWith`, with no model picked (null) matching only itself. */
+  protected readonly same = computed(() => {
+    const compare = this.compareWith();
+    return (a: M | null, b: M | null) =>
+      a === null || b === null ? a === b : compareValues(compare, a, b);
+  });
 
   protected readonly chevron = rubyChevronDown;
   protected readonly effortId = `ruby-model-effort-${nextId++}`;
-  protected readonly current = computed(() => this.models().find((m) => m.value === this.model()));
+  protected readonly current = computed(() => {
+    const same = this.same();
+    return this.models().find((m) => same(m.value, this.model()));
+  });
   protected readonly effortIndex = computed(() =>
     this.efforts().findIndex((e) => e.value === this.effort()),
   );

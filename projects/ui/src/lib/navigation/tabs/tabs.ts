@@ -9,13 +9,18 @@ import {
   contentChildren,
   DestroyRef,
   Directive,
+  effect,
   ElementRef,
+  type EmbeddedViewRef,
   inject,
   Injector,
   input,
+  type Signal,
   signal,
+  TemplateRef,
   untracked,
   viewChild,
+  ViewContainerRef,
   ViewEncapsulation,
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
@@ -162,6 +167,32 @@ export class RubyTab {
 }
 
 /**
+ * A tab that is a link, for tabs that each have a route. Put it inside `ruby-tab-nav` and set
+ * `routerLink` and `active` yourself, for example from `routerLinkActive`. It stays a plain link:
+ * Tab moves between links, Enter follows one, and the active one is marked `aria-current="page"`.
+ */
+@Directive({
+  selector: 'a[rubyTabLink]',
+  host: {
+    class: 'ruby-tab',
+    '[attr.data-active]': 'active() ? "" : null',
+    '[attr.aria-current]': 'active() ? "page" : null',
+  },
+})
+export class RubyTabLink {
+  readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  readonly active = input(false, { transform: booleanAttribute });
+}
+
+/** What an `ng-template rubyTabContent` gets. */
+export interface RubyTabContentContext {
+  /** The panel's value. */
+  readonly $implicit: string | undefined;
+  /** Whether the panel shows; stays readable while `keepMounted` keeps hidden content. */
+  readonly active: Signal<boolean>;
+}
+
+/**
  * The content of one tab. Inactive panels are not rendered visible.
  *
  * The tabset holds the tab list's roving focus state, and a roving group below it (a toolbar, an
@@ -176,19 +207,49 @@ export class RubyTab {
 })
 export class RubyTabPanel {
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  readonly active = inject(NgpTabPanel).active;
+  private readonly panel = inject(NgpTabPanel);
+  readonly active = this.panel.active;
+  readonly value = this.panel.value;
+  /** With an `ng-template rubyTabContent`, keep its content after it first shows instead of removing it. */
+  readonly keepMounted = input(false, { transform: booleanAttribute });
 }
 
 /**
- * The row of tabs. Holds the sliding thumb and the nearest-item hover (no dead zones). Arrow keys,
- * Home and End move between tabs (ng-primitives roving focus).
+ * Content a `rubyTabPanel` creates only while it shows, for heavy or data-loading panels:
+ * `<div rubyTabPanel value="log"><ng-template rubyTabContent>…</ng-template></div>`. The panel
+ * removes it when another tab opens, unless it has `keepMounted`.
  */
-@Component({
-  selector: 'ruby-tab-list',
-  imports: [RubyIndicator, RubyShape, RubyScrollFade],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NgpTabList, RubyShape],
-  template: `
+@Directive({ selector: 'ng-template[rubyTabContent]' })
+export class RubyTabContent {
+  static ngTemplateContextGuard(
+    _dir: RubyTabContent,
+    _context: unknown,
+  ): _context is RubyTabContentContext {
+    return true;
+  }
+
+  constructor() {
+    const template = inject<TemplateRef<RubyTabContentContext>>(TemplateRef);
+    const container = inject(ViewContainerRef);
+    const panel = inject(RubyTabPanel);
+    let view: EmbeddedViewRef<RubyTabContentContext> | null = null;
+    // Runs while the view updates, so the new content is in place before the swap measures it.
+    effect(() => {
+      const show = panel.active() || (view !== null && panel.keepMounted());
+      if (show && !view) {
+        view = container.createEmbeddedView(template, {
+          $implicit: untracked(panel.value),
+          active: panel.active,
+        });
+      } else if (!show && view) {
+        view.destroy();
+        view = null;
+      }
+    });
+  }
+}
+
+const TAB_ROW_TEMPLATE = `
     <div
       #scroll
       class="ruby-tab-scroll"
@@ -211,10 +272,11 @@ export class RubyTabPanel {
         <ng-content />
       </div>
     </div>
-  `,
-  host: { class: 'ruby-tab-list' },
-})
-export class RubyTabList {
+  `;
+
+/** The look and motion shared by a row of tab buttons and a row of tab links. */
+@Directive()
+abstract class RubyTabRow {
   protected readonly tabs = inject(RubyTabs);
   private readonly motion = inject(RubyMotion);
   protected readonly hot = signal<HTMLElement | null>(null);
@@ -285,6 +347,35 @@ export class RubyTabList {
 }
 
 /**
+ * The row of tabs. Holds the sliding thumb and the nearest-item hover (no dead zones). Arrow keys,
+ * Home and End move between tabs (ng-primitives roving focus).
+ */
+@Component({
+  selector: 'ruby-tab-list',
+  imports: [RubyIndicator, RubyShape, RubyScrollFade],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [NgpTabList, RubyShape],
+  template: TAB_ROW_TEMPLATE,
+  host: { class: 'ruby-tab-list' },
+})
+export class RubyTabList extends RubyTabRow {}
+
+/**
+ * A row of `rubyTabLink` links with the same look and thumb as `ruby-tab-list`, for tabs that are
+ * routes. It is a navigation landmark, not a tab list: give it an `aria-label`, and put the
+ * `router-outlet` inside `ruby-tabs` as the panel.
+ */
+@Component({
+  selector: 'ruby-tab-nav',
+  imports: [RubyIndicator, RubyShape, RubyScrollFade],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [RubyShape],
+  template: TAB_ROW_TEMPLATE,
+  host: { class: 'ruby-tab-list ruby-tab-nav', role: 'navigation' },
+})
+export class RubyTabNav extends RubyTabRow {}
+
+/**
  * Tabs on ng-primitives. The panel content swaps in the direction of travel with a motion blur,
  * and the panel's height follows the new content.
  *
@@ -323,7 +414,7 @@ export class RubyTabList {
       [rubyShape]="frameKind()"
       [rubyShapeTarget]="join()"
     >
-      <ng-content select="ruby-tab-list" />
+      <ng-content select="ruby-tab-list, ruby-tab-nav" />
       <div
         #panels
         class="ruby-tabs-panels"
@@ -347,7 +438,9 @@ export class RubyTabs {
   private readonly injector = inject(Injector);
   private readonly tabset = inject(NgpTabset);
   private readonly list = contentChild(RubyTabList);
+  private readonly nav = contentChild(RubyTabNav);
   private readonly tabs = contentChildren(RubyTab, { descendants: true });
+  private readonly links = contentChildren(RubyTabLink, { descendants: true });
   private readonly panelList = contentChildren(RubyTabPanel, { descendants: true });
   private readonly frame = viewChild.required(RubyShape);
   private readonly panels = viewChild.required<ElementRef<HTMLElement>>('panels');
@@ -357,7 +450,9 @@ export class RubyTabs {
   ]);
 
   readonly vertical = computed(() => this.tabset.orientation() === 'vertical');
-  readonly activeTab = computed(() => this.tabs().find((t) => t.active())?.el ?? null);
+  readonly activeTab = computed(
+    () => [...this.tabs(), ...this.links()].find((t) => t.active())?.el ?? null,
+  );
   protected readonly joined = computed(() => this.variant() === 'well');
   protected readonly frameKind = computed<ShapeKind>(() => {
     if (!this.joined()) {
@@ -366,7 +461,7 @@ export class RubyTabs {
     return this.vertical() ? verticalTabsShape : joinedTabsShape;
   });
   protected readonly join = computed(() =>
-    this.joined() ? (this.list()?.thumb().nativeElement ?? null) : null,
+    this.joined() ? ((this.list() ?? this.nav())?.thumb().nativeElement ?? null) : null,
   );
 
   constructor() {
@@ -442,4 +537,12 @@ export class RubyTabs {
   }
 }
 
-export const RubyTabsImports = [RubyTabs, RubyTabList, RubyTab, RubyTabPanel] as const;
+export const RubyTabsImports = [
+  RubyTabs,
+  RubyTabList,
+  RubyTab,
+  RubyTabPanel,
+  RubyTabContent,
+  RubyTabNav,
+  RubyTabLink,
+] as const;

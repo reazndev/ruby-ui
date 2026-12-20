@@ -35,7 +35,7 @@ import {
 } from 'ng-primitives/roving-focus';
 import { injectTooltipTriggerState } from 'ng-primitives/tooltip';
 
-import { persistSidebar } from './sidebar-persistence';
+import { persistFlag } from './sidebar-persistence';
 import { sidebarSearch } from './sidebar-search';
 import { RubyIconButton } from '../../actions/button';
 import { RubyCollapsibleContent } from '../../display/collapsible';
@@ -55,7 +55,7 @@ import { RubyScrollFade } from '../../layout/scroll-fade';
 import { RubyHotkeys } from '../../overlays/hotkeys';
 import { RubyTooltipTrigger } from '../../overlays/tooltip';
 import { RubyBreakpoints } from '../../services/breakpoints';
-import { injectRubyLabels } from '../../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../../services/labels';
 import { RubyScrollLock } from '../../services/scroll-lock';
 import { RubyScrollRoot } from '../../services/scroll-root';
 
@@ -76,6 +76,8 @@ export class RubySidebarSection {
   readonly label = input<string>();
   /** Open by default; two-way bindable. */
   readonly open = model(true);
+  /** Local storage key for whether the section is open. Empty disables persistence. */
+  readonly persist = input('');
   protected readonly chevron = rubyChevronDown;
   protected readonly parent = inject(RubySidebarSection, { skipSelf: true, optional: true });
   private readonly sidebar = inject(RubySidebar);
@@ -96,6 +98,7 @@ export class RubySidebarSection {
       open: this.expanded,
       onOpenChange: (open) => (this.sidebar.search() ? this.searchOpen : this.open).set(open),
     });
+    persistFlag(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, this.persist, this.open);
   }
 
   /** @internal A collapsed ancestor also takes its descendants out of keyboard navigation. */
@@ -133,6 +136,8 @@ export class RubySidebarSection {
 export class RubySidebarGroup {
   /** Open by default; two-way bindable. */
   readonly open = model(true);
+  /** Local storage key for whether the children show. Empty disables persistence. */
+  readonly persist = input('');
   protected readonly chevron = rubyChevronDown;
   protected readonly labels = injectRubyLabels();
   protected readonly sidebar = inject(RubySidebar);
@@ -154,12 +159,17 @@ export class RubySidebarGroup {
       open: this.expanded,
       onOpenChange: (open) => (this.sidebar.search() ? this.searchOpen : this.open).set(open),
     });
+    persistFlag(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, this.persist, this.open);
   }
 }
 
 /**
  * A sidebar destination: icon, label and an optional count. Works on `a` and `button`. In the icon
  * rail its label shows in a tooltip beside it, which glides from item to item.
+ *
+ * Content with the `rubySidebarItemTrailing` attribute sits at the end of the row, after the
+ * count, and hides in the rail like it. A `disabled` item stays focusable and announced but does
+ * not navigate; an `unread` one shows its label in bold.
  */
 @Component({
   selector: 'a[rubySidebarItem], button[rubySidebarItem]',
@@ -181,6 +191,10 @@ export class RubySidebarGroup {
     '[attr.data-nested]': 'nested() ? "" : null',
     '[attr.data-parent]': 'isParent() ? "" : null',
     '[attr.data-filtered]': 'filtered() ? "" : null',
+    '[attr.data-unread]': 'unread() ? "" : null',
+    '[attr.aria-description]': 'unread() ? labels.sidebarUnread : null',
+    '[attr.aria-disabled]': 'disabled() ? "true" : null',
+    '[attr.data-disabled]': 'disabled() ? "" : null',
   },
 })
 export class RubySidebarItem {
@@ -190,6 +204,11 @@ export class RubySidebarItem {
   readonly icon = input<RubyIconData>();
   readonly badge = input<string | number>();
   readonly active = input(false, { transform: booleanAttribute });
+  /** Focusable and announced as unavailable, but a click or Enter does nothing. */
+  readonly disabled = input(false, { transform: booleanAttribute });
+  /** Bold label for new activity, as Slack marks unread channels; announced as a description. */
+  readonly unread = input(false, { transform: booleanAttribute });
+  protected readonly labels = injectRubyLabels();
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly section = inject(RubySidebarSection, { optional: true });
   private readonly group = inject(RubySidebarGroup, { optional: true });
@@ -236,6 +255,21 @@ export class RubySidebarItem {
     tooltip().setPlacement('right');
     // The open sidebar shows the label itself; only the rail needs it in a tooltip.
     effect(() => tooltip().setDisabled(!this.sidebar.rail() || this.label().trim() === ''));
+    // Capture on the row runs before its own `(click)`, a routerLink and the drawer closing.
+    const block = (event: Event) => {
+      if (this.disabled()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    };
+    for (const type of ['click', 'auxclick']) {
+      this.el.addEventListener(type, block, { capture: true });
+    }
+    inject(DestroyRef).onDestroy(() => {
+      for (const type of ['click', 'auxclick']) {
+        this.el.removeEventListener(type, block, { capture: true });
+      }
+    });
   }
 }
 
@@ -316,6 +350,17 @@ export type RubySidebarMobile = 'drawer' | 'rail';
  */
 export type RubySidebarScroll = 'panel' | 'page';
 
+/** What a custom sidebar search sees of each destination. */
+export interface RubySidebarSearchItem {
+  readonly label: string;
+  readonly keywords: readonly string[];
+  /** Names of the section and parent item around it, outermost first. */
+  readonly context: readonly string[];
+}
+
+/** Replaces the built-in sidebar search: return true to keep the destination in the results. */
+export type RubySidebarSearchPredicate = (query: string, item: RubySidebarSearchItem) => boolean;
+
 /**
  * An app sidebar with sections, a sunken active item that slides between items and a collapse toggle, next to the main
  * content. Arrow keys, Home and End move between items (ng-primitives roving focus).
@@ -380,13 +425,25 @@ export class RubySidebar {
   readonly shortcut = input('');
   /** Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty. */
   readonly collapsible = input(true, { transform: booleanAttribute });
-  readonly label = input(this.labels.sidebar);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'sidebar');
   /** Filter by destination, related terms, keywords or section name. */
   readonly query = input('');
+  /** Your own matching for `query`, in place of the built-in search. */
+  readonly searchPredicate = input<RubySidebarSearchPredicate>();
   /** @internal */
-  readonly search = computed(() =>
-    this.query().trim() !== '' ? sidebarSearch(this.query()) : null,
-  );
+  readonly search = computed(() => {
+    const query = this.query();
+    if (query.trim() === '') {
+      return null;
+    }
+    const predicate = this.searchPredicate();
+    if (!predicate) {
+      return sidebarSearch(query);
+    }
+    return (label: string, keywords: readonly string[] = [], context: readonly string[] = []) =>
+      predicate(query, { label, keywords, context }) ? 1 : 0;
+  });
   readonly mobile = input<RubySidebarMobile>('drawer');
   readonly scroll = input<RubySidebarScroll>('panel');
   /** Whether the phone drawer is open. */
@@ -506,7 +563,7 @@ export class RubySidebar {
         ),
       );
     });
-    persistSidebar(host, this.persist, this.collapsed);
+    persistFlag(host, this.persist, this.collapsed);
     effect((onCleanup) => {
       if (!this.panelScroll() || host.parentElement?.closest('.ruby-side-scroll')) {
         return;

@@ -1,3 +1,4 @@
+import { rubyDateFormat, rubyNumberFormat } from '../foundations/config/locale';
 import { nonZeroOr } from '../foundations/numeric';
 /*
  * Scales, ticks and number formats for the charts. Framework-free.
@@ -69,16 +70,9 @@ export function niceDomain(
   return { min: start, max: end, ticks };
 }
 
-// Every formatter takes the app's locale (Angular's LOCALE_ID), like the other formatted components.
-const formats = new Map<string, Intl.NumberFormat>();
-function numberFormat(options: Intl.NumberFormatOptions, locale: string): Intl.NumberFormat {
-  const key = locale + JSON.stringify(options);
-  let f = formats.get(key);
-  if (!f) {
-    formats.set(key, (f = new Intl.NumberFormat(locale, options)));
-  }
-  return f;
-}
+// Every formatter takes the app's live locale (`injectRubyLocale`), like the other formatted components.
+const numberFormat = (options: Intl.NumberFormatOptions, locale: string): Intl.NumberFormat =>
+  rubyNumberFormat(locale, options);
 
 /** Axis numbers: in full under 10,000, compact (10K) on an axis that reaches it. */
 export function axisFormat(max: number, locale: string): (v: number) => string {
@@ -103,15 +97,8 @@ export function valueFormat(
 export const percentFormat = (v: number, locale: string): string =>
   numberFormat({ style: 'percent', maximumFractionDigits: 0 }, locale).format(v / 100);
 
-const dates = new Map<string, Intl.DateTimeFormat>();
-function dateFormat(options: Intl.DateTimeFormatOptions, locale: string): Intl.DateTimeFormat {
-  const key = locale + JSON.stringify(options);
-  let f = dates.get(key);
-  if (!f) {
-    dates.set(key, (f = new Intl.DateTimeFormat(locale, options)));
-  }
-  return f;
-}
+const dateFormat = (options: Intl.DateTimeFormatOptions, locale: string): Intl.DateTimeFormat =>
+  rubyDateFormat(locale, options);
 
 /** The short form for axes and legends. */
 export function labelText(label: RubyChartLabel, locale: string): string {

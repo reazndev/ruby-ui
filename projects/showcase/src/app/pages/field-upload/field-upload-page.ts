@@ -5,6 +5,7 @@ import {
   type RubyDropzoneVariant,
   RubyFileItem,
   RubyFileList,
+  RubyNumberField,
 } from '@reazndev/ruby-ui/fields';
 import { type RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
@@ -12,6 +13,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 interface DemoFile {
   id: number;
+  /** What the dropzone holds, so `maxFiles` counts the listed files. */
+  file: File;
   name: string;
   size: number;
   progress: number | null;
@@ -19,11 +22,63 @@ interface DemoFile {
 }
 
 let uid = 0;
+const demoFile = (
+  file: File,
+  size: number,
+  progress: number | null,
+  error: string | null,
+): DemoFile => ({ id: ++uid, file, name: file.name, size, progress, error });
+/** Empty stand-ins with the sizes a real upload would list. */
 const seed = (): DemoFile[] => [
-  { id: ++uid, name: 'brand-guidelines.pdf', size: 4_200_000, progress: null, error: null },
-  { id: ++uid, name: 'hero-shot@2x.png', size: 1_860_000, progress: 0.42, error: null },
-  { id: ++uid, name: 'recording.mov', size: 812_000_000, progress: null, error: 'Over 500 MB' },
+  demoFile(new File([], 'brand-guidelines.pdf'), 4_200_000, null, null),
+  demoFile(new File([], 'hero-shot@2x.png'), 1_860_000, 0.42, null),
+  demoFile(new File([], 'recording.mov'), 812_000_000, null, 'Connection lost'),
 ];
+
+/**
+ * The demo's upload queue, standing in for the app's transport: it mirrors the dropzone's value and
+ * advances each upload on a timer. Create it in an injection context.
+ */
+class DemoUploads {
+  readonly list = signal(seed());
+  readonly files = computed(() => this.list().map((item) => item.file));
+
+  constructor() {
+    effect((onCleanup) => {
+      if (!this.list().some((item) => item.progress !== null && item.progress < 1)) {
+        return;
+      }
+      const timer = setTimeout(() => this.tick(), 160);
+      onCleanup(() => clearTimeout(timer));
+    });
+  }
+
+  /** Keeps the listed files and queues the new ones, in the dropzone's order. */
+  sync(files: File[]): void {
+    const listed = new Map(this.list().map((item) => [item.file, item]));
+    this.list.set(files.map((file) => listed.get(file) ?? demoFile(file, file.size, 0, null)));
+  }
+
+  remove(id: number): void {
+    this.list.update((list) => list.filter((item) => item.id !== id));
+  }
+
+  retry(id: number): void {
+    this.list.update((list) =>
+      list.map((item) => (item.id === id ? { ...item, progress: 0, error: null } : item)),
+    );
+  }
+
+  private tick(): void {
+    this.list.update((list) =>
+      list.map((item) =>
+        item.progress === null || item.progress >= 1
+          ? item
+          : { ...item, progress: Math.min(1, item.progress + 0.04 + Math.random() * 0.05) },
+      ),
+    );
+  }
+}
 
 /** A dropzone plus a file list whose uploads advance on a timer (demo data). */
 @Component({
@@ -32,19 +87,19 @@ const seed = (): DemoFile[] => [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-dropzone
+      multiple
       [variant]="variant()"
-      [multiple]="multiple()"
-      [disabled]="disabled()"
-      (selected)="add($event)"
+      [value]="uploads.files()"
+      (valueChange)="uploads.sync($event)"
     />
     <ruby-file-list>
-      @for (f of files(); track f.id) {
+      @for (f of uploads.list(); track f.id) {
         <ruby-file-item
           [name]="f.name"
           [size]="f.size"
           [progress]="f.progress"
           [error]="f.error"
-          (remove)="remove(f.id)"
+          (remove)="uploads.remove(f.id)"
         />
       }
     </ruby-file-list>
@@ -60,54 +115,30 @@ const seed = (): DemoFile[] => [
 })
 class UploadDemo {
   readonly variant = input<RubyDropzoneVariant>('well');
-  readonly multiple = input(true);
-  readonly disabled = input(false);
-  protected readonly files = signal(seed());
-
-  constructor() {
-    effect((onCleanup) => {
-      if (!this.files().some((file) => file.progress !== null && file.progress < 1)) {
-        return;
-      }
-      const timer = setTimeout(() => this.tick(), 160);
-      onCleanup(() => clearTimeout(timer));
-    });
-  }
-
-  protected add(list: FileList | null): void {
-    const added = [...(list ?? [])].map((f) => ({
-      id: ++uid,
-      name: f.name,
-      size: f.size,
-      progress: 0,
-      error: null,
-    }));
-    this.files.update((files) => [...files, ...added]);
-  }
-
-  protected remove(id: number): void {
-    this.files.update((files) => files.filter((f) => f.id !== id));
-  }
-
-  private tick(): void {
-    this.files.update((files) =>
-      files.map((f) =>
-        f.progress === null || f.progress >= 1
-          ? f
-          : { ...f, progress: Math.min(1, f.progress + 0.04 + Math.random() * 0.05) },
-      ),
-    );
-  }
+  protected readonly uploads = new DemoUploads();
 }
 
 @Component({
   selector: 'sc-field-upload-page',
-  imports: [SC_KIT, UploadDemo, RubyDropzone, RubySwitch, RubySelect],
+  imports: [
+    SC_KIT,
+    UploadDemo,
+    RubyDropzone,
+    RubyFileItem,
+    RubyFileList,
+    RubyNumberField,
+    RubySwitch,
+    RubySelect,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .col {
       width: 100%;
       max-width: 360px;
+    }
+    .stack {
+      display: grid;
+      gap: 12px;
     }
   `,
   template: `
@@ -157,8 +188,11 @@ class UploadDemo {
         [values]="{
           variant: variant(),
           multiple: multiple(),
+          fileLimit: fileLimit(),
           maxBytes: maxBytes(),
+          readonly: readonly(),
           disabled: disabled(),
+          retryable: retryable(),
         }"
       >
         <div
@@ -182,17 +216,47 @@ class UploadDemo {
               aria-label="Largest file"
           /></label>
           <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
+          @if (multiple()) {
+            <label class="ctrl"
+              >Maximum files
+              <ruby-number-field
+                [(value)]="maxFiles"
+                [min]="1"
+                aria-label="Maximum files"
+            /></label>
+          }
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="retryable">Retry on error</ruby-switch>
         </div>
-        <ng-container *rubyLazy>
+        <div
+          *rubyLazy
+          class="col stack"
+        >
           <ruby-dropzone
-            class="col"
             [variant]="variant()"
             [multiple]="multiple()"
+            [maxFiles]="fileLimit()"
             [maxFileSize]="maxBytes()"
+            [readonly]="readonly()"
             [disabled]="disabled()"
+            [value]="uploads.files()"
+            (valueChange)="uploads.sync($event)"
           />
-        </ng-container>
+          <ruby-file-list>
+            @for (f of uploads.list(); track f.id) {
+              <ruby-file-item
+                [name]="f.name"
+                [size]="f.size"
+                [progress]="f.progress"
+                [error]="f.error"
+                [retryable]="retryable()"
+                (retry)="uploads.retry(f.id)"
+                (remove)="uploads.remove(f.id)"
+              />
+            }
+          </ruby-file-list>
+        </div>
       </sc-section>
     </sc-page>
   `,
@@ -201,7 +265,13 @@ export class FieldUploadPage {
   protected readonly variantOptions = pickOptions<RubyDropzoneVariant>(['well', 'row']);
   protected readonly variant = signal<RubyDropzoneVariant>('well');
   protected readonly multiple = signal(true);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly retryable = signal(false);
+  protected readonly uploads = new DemoUploads();
+  protected readonly maxFiles = signal<number | null>(null);
+  /** A single dropzone holds one file, so the limit applies only with `multiple`. */
+  protected readonly fileLimit = computed(() => (this.multiple() ? this.maxFiles() : null));
   /** In bytes; 0 sets no limit. */
   protected readonly maxFileSize = signal(0);
   protected readonly maxBytes = computed(() =>

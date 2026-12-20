@@ -4,14 +4,18 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   contentChild,
+  DestroyRef,
   Directive,
   ElementRef,
   inject,
   input,
   type ModelSignal,
+  output,
   type OutputEmitterRef,
   signal,
+  untracked,
   viewChild,
   viewChildren,
 } from '@angular/core';
@@ -24,10 +28,13 @@ import {
   NgpComboboxPortal,
 } from 'ng-primitives/combobox';
 
-import { type RubyPickOption } from './option';
+import { optionName, type RubyPickOption, updateQuery } from './option';
 import {
   RubyOptionContent,
   RubyOptionEmpty,
+  RubyOptionEmptyTemplate,
+  RubyOptionGroup,
+  RubyOptionGroupTemplate,
   RubyOptionList,
   type RubyOptionLook,
   RubyOptionTemplate,
@@ -58,27 +65,119 @@ export function optionValue<T>(value: T | symbol): T {
   return (value === allOption ? 'all' : value) as T;
 }
 
+/**
+ * Keeps an `[(open)]` model and a combobox in step. The model opens and closes the list; the
+ * component writes the list's own changes back from `(ngpComboboxOpenChange)`. A request the list
+ * cannot follow (disabled, or nothing to show) sets the model back to false.
+ */
+export function syncComboOpen(
+  open: ModelSignal<boolean>,
+  combobox: () => NgpCombobox,
+  blocked: () => boolean,
+  show: (cb: NgpCombobox) => Promise<void> = (cb) => cb.openDropdown(),
+): void {
+  afterRenderEffect(() => {
+    const requested = open();
+    const cb = combobox();
+    untracked(() => {
+      if (requested === cb.open()) {
+        return;
+      }
+      if (!requested) {
+        cb.closeDropdown();
+      } else if (blocked()) {
+        open.set(false);
+      } else {
+        show(cb).then(
+          () => {
+            if (!cb.open()) {
+              open.set(false);
+            }
+          },
+          (error: unknown) => reportError(error),
+        );
+      }
+    });
+  });
+}
+
+/** Keys that make the combobox input open its list: arrows, Backspace and typed characters. */
+function opensList(event: KeyboardEvent): boolean {
+  const { key } = event;
+  if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'Backspace') {
+    return true;
+  }
+  return (
+    key === 'Unidentified' ||
+    (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey)
+  );
+}
+
+/**
+ * Keeps a read-only (or disabled) combobox closed while its input stays focusable. The primitive
+ * opens on a key or a button click before our handlers run, and announces the open before the
+ * list shows, so closing from `(ngpComboboxOpenChange)` comes too late. The opening keys and
+ * clicks are stopped on the way down, and a list that is open when the lock turns on closes.
+ */
+export function closeWhileLocked(combobox: () => NgpCombobox, locked: () => boolean): void {
+  const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const keydown = (event: KeyboardEvent) => {
+    if (locked() && event.target instanceof HTMLInputElement && opensList(event)) {
+      event.stopPropagation();
+    }
+  };
+  const click = (event: MouseEvent) => {
+    if (
+      locked() &&
+      event.target instanceof Element &&
+      event.target.closest('[ngpComboboxButton]') !== null
+    ) {
+      event.stopPropagation();
+    }
+  };
+  host.addEventListener('keydown', keydown, true);
+  host.addEventListener('click', click, true);
+  inject(DestroyRef).onDestroy(() => {
+    host.removeEventListener('keydown', keydown, true);
+    host.removeEventListener('click', click, true);
+  });
+  afterRenderEffect(() => {
+    const cb = combobox();
+    if (locked() && cb.open()) {
+      untracked(() => cb.closeDropdown());
+    }
+  });
+}
+
 /** The combobox-based fields. `V` is the value: one option, or a list for the chip fields. */
 @Directive()
 export abstract class RubyComboField<V> extends RubyFormControl<V> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   protected readonly optionTemplate = contentChild(RubyOptionTemplate);
+  protected readonly emptyTemplate = contentChild(RubyOptionEmptyTemplate);
+  protected readonly groupTemplate = contentChild(RubyOptionGroupTemplate);
   protected readonly fieldEl = viewChild.required<unknown, ElementRef<HTMLElement>>('field', {
     read: ElementRef,
   });
   protected readonly query = signal('');
+  /** Blocks every edit: picking, typing a query, clearing and removing chips. */
+  protected readonly locked = computed(() => this.isDisabled() || this.readonly());
+  protected readonly combobox = viewChild.required(NgpCombobox);
+  /** The role and its ARIA state sit on the inner input. */
+  protected override readonly ariaOnHost: boolean = false;
 
   /** Above or below the field (see RubyPickPlacement). */
   readonly placement = input<RubyPickPlacement>('bottom-start');
   /** The panel's well, cut out under the field (see RubyPickFloat). */
   protected readonly cup = cupShape;
 
+  constructor() {
+    super();
+    closeWhileLocked(this.combobox, this.locked);
+  }
+
   protected setQuery(text: string, change: OutputEmitterRef<string>): void {
-    if (this.query() === text) {
-      return;
-    }
-    this.query.set(text);
-    change.emit(text);
+    updateQuery(this.query, change, text);
   }
 }
 
@@ -148,14 +247,14 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
   }
 
   protected drop(value: T): void {
-    if (this.isDisabled()) {
+    if (this.locked()) {
       return;
     }
     this.commit(this.value().filter((v) => !this.same(v, value)));
   }
 
   protected back(): void {
-    if (this.isDisabled() || Boolean(this.query())) {
+    if (this.locked() || Boolean(this.query())) {
       return;
     }
     const chips = this.chips();
@@ -175,6 +274,7 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     RubyOptionList,
     RubyOptionContent,
     RubyOptionEmpty,
+    RubyOptionGroup,
     NgpComboboxOption,
     RubyAutoSkeleton,
   ],
@@ -193,22 +293,22 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
       (activate)="
         combo().activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })
       "
+      (scrollEnd)="scrollEnd.emit()"
     >
       <!-- Ranking can move a row without changing its identity. Keep keyboard order in sync. -->
       @for (o of rows(); track o.value) {
         @if (o.group && o.group !== rows()[$index - 1]?.group) {
-          <div
-            class="ruby-option-group"
-            aria-hidden="true"
-            >{{ o.group }}</div
-          >
+          <ruby-option-group
+            [name]="o.group"
+            [template]="groupTemplate()"
+          />
         }
         <div
           class="ruby-option"
           ngpComboboxOption
           [ngpComboboxOptionIndex]="$index"
           [ngpComboboxOptionValue]="comboValue(o.value)"
-          [attr.aria-label]="o.group ? o.group + ', ' + o.label : null"
+          [attr.aria-label]="optionName(o, !!row() && !loading())"
           [ngpComboboxOptionDisabled]="!!o.disabled"
         >
           <ruby-option-content
@@ -218,8 +318,23 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
             [query]="query()"
           />
         </div>
-      } @empty {
-        <ruby-option-empty [text]="emptyText()" />
+      }
+      @if (create(); as c) {
+        <!-- Always the default row: a custom row template expects a real option. -->
+        <div
+          class="ruby-option"
+          ngpComboboxOption
+          [ngpComboboxOptionIndex]="rows().length"
+          [ngpComboboxOptionValue]="c.value"
+        >
+          <ruby-option-content [option]="c" />
+        </div>
+      } @else if (rows().length === 0) {
+        <ruby-option-empty
+          [text]="emptyText()"
+          [template]="emptyTemplate()"
+          [query]="query()"
+        />
       }
     </ruby-option-list>
   `,
@@ -227,7 +342,10 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
 /** @public Angular imports this class by name via RUBY_COMBO_INPUT_IMPORTS (NG3004). */
 export class RubyComboPanel<T> {
   protected readonly comboValue = comboValue;
-  readonly row = input<RubyOptionTemplate>();
+  protected readonly optionName = optionName;
+  readonly row = input<RubyOptionTemplate<unknown>>();
+  readonly emptyTemplate = input<RubyOptionEmptyTemplate>();
+  readonly groupTemplate = input<RubyOptionGroupTemplate>();
   readonly combo = input.required<NgpCombobox>();
   readonly rows = input.required<ReadonlyArray<RubyPickOption<T>>>();
   readonly selection = input<ReadonlyArray<T | undefined>>([]);
@@ -236,6 +354,10 @@ export class RubyComboPanel<T> {
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly emptyText = input<string | null>(null);
   readonly look = input<RubyOptionLook>('pill');
+  /** A row after the options that offers to add what was typed (combobox `createLabel`). */
+  readonly create = input<RubyPickOption<unknown> | null>(null);
+  /** The list reached its last rows (see RubyOptionList). */
+  readonly scrollEnd = output<void>();
 
   protected selected(value: T): boolean {
     return (

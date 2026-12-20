@@ -14,6 +14,9 @@ related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialo
 A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
 opening from the trigger.
 
+With `reposition`, the panel follows its trigger as you scroll. Browsers with CSS anchor positioning
+can move both together before the next scroll event. Floating UI still decides when to flip or shift
+the panel and handles scrolling in other browsers.
 When neither side of the trigger has enough room, the panel shifts into view. Tall content scrolls inside the panel.
 
 ## Use it when / not when

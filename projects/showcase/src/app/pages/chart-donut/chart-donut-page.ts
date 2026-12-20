@@ -73,7 +73,7 @@ const slicesOf = (count: number): RubyChartSlice[] =>
 
       <sc-section
         title="Playground"
-        [values]="{ state: state(), mini: mini() }"
+        [values]="{ state: state(), mini: mini(), selectable: selectable() }"
       >
         <div
           *rubyLazy
@@ -88,6 +88,11 @@ const slicesOf = (count: number): RubyChartSlice[] =>
               aria-label="State"
           /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
+          <ruby-switch
+            [(checked)]="selectable"
+            (checkedChange)="selected.set(null)"
+            >Selectable</ruby-switch
+          >
         </div>
         <ng-container *rubyLazy>
           <ruby-card class="card">
@@ -95,6 +100,8 @@ const slicesOf = (count: number): RubyChartSlice[] =>
             <ruby-donut-chart
               [state]="state()"
               [mini]="mini()"
+              [selectable]="selectable()"
+              [(selected)]="selected"
               [slices]="slices"
               [format]="compact"
               label="Tokens"
@@ -130,6 +137,8 @@ export class ChartDonutPage {
   protected readonly all = slicesOf(6);
   protected readonly state = signal<RubyChartState>('ready');
   protected readonly mini = signal(false);
+  protected readonly selectable = signal(false);
+  protected readonly selected = signal<number | null>(null);
   protected readonly stateOptions = pickOptions<RubyChartState>([
     'ready',
     'loading',

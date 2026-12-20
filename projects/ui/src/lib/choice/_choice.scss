@@ -6,8 +6,9 @@
 
 @use '../../../styles/interactions';
 
-$hover: ':host([data-hover]:not([data-disabled]))';
-$press: ':host([data-press]:not([data-disabled]))';
+// A read-only control takes focus but no changes, so it does not answer hover or press.
+$hover: ':host([data-hover]:not([data-disabled], [data-readonly]))';
+$press: ':host([data-press]:not([data-disabled], [data-readonly]))';
 
 // Hover paint of a +1 bundle (p1 or pri) on a part inside the hovered host.
 @mixin hover-paint($bundle) {
@@ -74,6 +75,9 @@ $press: ':host([data-press]:not([data-disabled]))';
   :host([data-disabled]) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
+  }
+  :host([data-readonly]) {
+    cursor: default;
   }
 }
 

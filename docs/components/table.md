@@ -1,8 +1,8 @@
 ---
 name: Table
 group: Data display
-classes: [RubyTable, RubyCell, RubyCellOf, RubyHeaderCell]
-selectors: [ruby-table, ng-template[rubyCell], ng-template[rubyCell][rubyCellOf], ng-template[rubyHeaderCell]]
+classes: [RubyTable, RubyCell, RubyCellOf, RubyHeaderCell, RubyExpandedRow]
+selectors: [ruby-table, ng-template[rubyCell], ng-template[rubyCell][rubyCellOf], ng-template[rubyHeaderCell], ng-template[rubyExpandedRow]]
 showcase: /table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
 layer: 0 ground (lines, pills); −1 panel with a −2 header well (panel)
@@ -61,8 +61,11 @@ protected readonly sort = signal<RubySort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: ReadonlyArray<RubyColumn<T>> = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: ReadonlyArray<AnyColumn<T>> = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = –`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`selectionMode: 'single' \| 'multiple' = 'multiple'`<br>`selectOnRowClick: boolean = true`<br>`rowSelectable: (row: T) => boolean = () => true`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`rowKey: (row: T) => unknown = (row) => row`<br>`sortMode: 'client' \| 'server' = 'client'`<br>`(rowActivate): T`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>`[(expanded)]: readonly unknown[] = []`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
 | `ng-template[rubyCell]` (RubyCell) | `rubyCell: string = required` |
+| `ng-template[rubyCell][rubyCellOf]` (RubyCellOf) | `rubyCellOf: readonly T[] = required` |
+| `ng-template[rubyHeaderCell]` (RubyHeaderCell) | `rubyHeaderCell: string = required` |
+| `ng-template[rubyExpandedRow]` (RubyExpandedRow) | `rubyExpandedRowOf: readonly T[] = []` |
 <!-- api:end -->
 
 ## Options
@@ -85,8 +88,23 @@ Bind `[rubyCellOf]="rows"` to let Angular check `let-row` against the row type. 
   Set `rowKey` to a stable ID function when a request returns fresh objects. The header shows a mixed state only when some of
   the current rows are selected. A click anywhere on a row selects it too, except on a link,
   button or field inside the row, or at the end of a text selection.
+- `selectOnRowClick` (default `true`): set it to `false` so a row click only emits `rowActivate`.
+  The checkboxes still select.
+- `rowSelectable`: a function that returns `false` for rows that cannot be selected. Their checkbox
+  is disabled, a row click leaves them alone, and the header box and Shift ranges skip them.
+- `selectionMode`: `multiple` (default) or `single`. In `single`, the header box is gone and picking
+  a row replaces the selection, on any page.
+- Shift ranges: in `multiple`, Shift-click on a row or checkbox, or Shift+Space on a checkbox,
+  selects every selectable row between the last row toggled alone and this one, in the order shown.
+  Shrinking a range keeps what was selected before it, as in [listbox](listbox.md).
 - `sort`: `{ key, dir }`. A header click cycles ascending, descending, none. Only columns with
   `sortable: true` respond. Client sorting only sees the rows in `data`. If the server returns one page at a time, use `sortMode="server"` to sort across pages.
+- Column `compare`: `(a, b) => number` orders two rows ascending for a client sort; the table flips
+  it for descending. Without it, the table compares `value`.
+- Column `sticky`: `'start'` or `'end'` keeps the column in view while the table scrolls sideways.
+  A sticky start column keeps the checkbox column pinned too. Stacked rows ignore it.
+- `expanded`: the `rowKey` of each row that shows its `rubyExpandedRow` detail. The app owns the
+  keys; see [Expandable rows](#expandable-rows).
 - `loading`: keeps the column labels and sort buttons visible while the rows load. Bind `[loading]` to the request state when you
   import the table from `@reazndev/ruby-ui/data`; no separate skeleton import is needed. The
   `--table-max-h` CSS variable caps the height and scrolls the body under a sticky header.
@@ -121,7 +139,54 @@ Load a page when either the sort or the page changes. Use a stable `rowKey` such
 
 `(rowActivate)` emits the row when someone clicks outside its controls without selecting text.
 Keep a link or button in a cell for keyboard users. With `selectable`, the same row click also
-toggles selection.
+toggles selection unless `selectOnRowClick` is `false`. A Shift-click that extends a range does not
+emit `rowActivate`.
+
+### Computed and action columns
+
+Name keys that are not row properties as the second type argument. Row keys stay checked, so a
+typo in `'cost'` still fails the build.
+
+```ts
+protected readonly columns: RubyColumn<Order, 'total' | 'actions'>[] = [
+  { key: 'title', label: 'Order', sticky: 'start' },
+  { key: 'total', label: 'Total', numeric: true, sortable: true, value: (r) => r.qty * r.price },
+  { key: 'status', label: 'Status', sortable: true, compare: (a, b) => rank(a) - rank(b) },
+  { key: 'actions', label: 'Actions', sticky: 'end' },
+];
+```
+
+```html
+<ng-template rubyCell="actions" [rubyCellOf]="orders()" let-row>
+  <button rubyButton variant="ghost" (click)="edit(row)">Edit</button>
+</ng-template>
+```
+
+### Expandable rows
+
+Project one `rubyExpandedRow` template and bind `expanded` to the keys of the open rows. The table
+adds no toggle of its own: put a button in a cell and set `aria-expanded` on it.
+
+```ts
+protected readonly open = signal<readonly unknown[]>([]);
+protected toggleOpen(row: Order): void {
+  this.open.update((keys) => (keys.includes(row.id) ? keys.filter((k) => k !== row.id) : [...keys, row.id]));
+}
+```
+
+```html
+<ruby-table [data]="orders()" [columns]="columns" [rowKey]="rowId" [(expanded)]="open">
+  <ng-template rubyCell="title" [rubyCellOf]="orders()" let-row>
+    <button rubyButton variant="ghost" [attr.aria-expanded]="open().includes(row.id)" (click)="toggleOpen(row)">
+      {{ row.title }}
+    </button>
+  </ng-template>
+  <ng-template rubyExpandedRow [rubyExpandedRowOf]="orders()" let-row>{{ row.notes }}</ng-template>
+</ruby-table>
+```
+
+The detail spans every column and wraps like text. It moves with its row when the rows sort, and
+loading hides it. With the default `rowKey`, the keys are the row objects themselves.
 
 
 ```html
@@ -165,9 +230,11 @@ toggles selection.
 ## Accessibility and motion
 
 - Semantics come from the CDK table. Sort buttons set `aria-sort` on their header; checkboxes are
-  labelled "Select all rows" and "Select row".
+  labelled "Select all rows" and "Select row". Rows that `rowSelectable` rejects get a disabled
+  checkbox.
 - Give every column a real `label`; it is the header text and, in stack mode, the cell label.
-- Keyboard and focus come from the native buttons and checkboxes; nothing to add.
+- Keyboard and focus come from the native buttons and checkboxes. Shift+Space on a row checkbox
+  extends a range.
 - Motion: after a sort, rows glide to their new places, blurred along the way. Hover follows the
   nearest row. Loading shows bones. All of it follows the global speed.
 
@@ -190,3 +257,7 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 - Without a `rubyCell`, numbers print with `toLocaleString()` and dates with `toLocaleDateString()`. Use
   a `rubyCell` for currency or other formats.
 - A `rubyCell` only applies to a column whose `key` matches its `rubyCell` name; other names are ignored.
+- `expanded` holds `rowKey` values, not rows. Set `rowKey` to an ID function so open rows stay open
+  after a refetch.
+- `rowSelectable` does not remove rows the app already put in `selection`; the header box leaves
+  them as they are.

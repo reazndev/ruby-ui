@@ -25,17 +25,34 @@
   user-select: none;
 }
 
-.ruby-lightbox-img {
+.ruby-lightbox-media {
   position: absolute;
-  object-fit: cover;
-  -webkit-user-drag: none;
   cursor: grab;
 }
+.ruby-lightbox-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+// The box morphs its own corners, so the player inside stays square and fills it.
+.ruby-lightbox-video {
+  --ruby-video-player-radius: 0;
+  --ruby-aspect-frame-radius: 0;
+  width: 100%;
+  height: 100%;
+  > .ruby-aspect-frame {
+    height: 100%;
+  }
+}
 
-.ruby-lightbox-close {
+.ruby-lightbox-actions {
   position: absolute;
   top: 16px;
   right: 16px;
+  display: flex;
+  gap: 8px;
 }
 
 .ruby-lightbox-pager {
@@ -65,11 +82,11 @@
 }
 
 // The controls arrive after the photo has started to move, and leave first.
-.ruby-lightbox :is(.ruby-lightbox-close, .ruby-lightbox-pager) {
+.ruby-lightbox :is(.ruby-lightbox-actions, .ruby-lightbox-pager) {
   animation: ruby-lightbox-in var(--t-enter) var(--ease-out) var(--t-hover) backwards;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-.ruby-lightbox[data-exit] :is(.ruby-lightbox-close, .ruby-lightbox-pager) {
+.ruby-lightbox[data-exit] :is(.ruby-lightbox-actions, .ruby-lightbox-pager) {
   opacity: 0;
 }
 @keyframes ruby-lightbox-in {

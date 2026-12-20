@@ -2,7 +2,14 @@ import { Component, signal, viewChild, viewChildren } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RubySidebar, RubySidebarImports, RubySidebarItem } from './sidebar';
+import {
+  RubySidebar,
+  RubySidebarGroup,
+  RubySidebarImports,
+  RubySidebarItem,
+  type RubySidebarSearchPredicate,
+  RubySidebarSection,
+} from './sidebar';
 import { fixtureHost } from '../../../fixture-host';
 import { RubyMotion } from '../../foundations/motion/motion';
 import { RubyHotkeys } from '../../overlays/hotkeys';
@@ -208,5 +215,110 @@ describe('RubySidebar', () => {
       fixture.detectChanges();
       expect(sidebar.open()).toBe(false);
     }
+  });
+});
+
+@Component({
+  imports: [RubySidebarImports],
+  template: `
+    <ruby-sidebar
+      [query]="query()"
+      [searchPredicate]="predicate()"
+    >
+      <ruby-sidebar-section
+        label="Work"
+        persist="work-open"
+      >
+        <button
+          rubySidebarItem
+          label="Inbox"
+          unread
+          (click)="clicks = clicks + 1"
+        >
+          <span
+            rubySidebarItemTrailing
+            class="dot"
+          ></span>
+        </button>
+        <button
+          rubySidebarItem
+          label="Archive"
+          disabled
+          (click)="clicks = clicks + 1"
+        ></button>
+        <ruby-sidebar-group persist="design-open">
+          <button
+            rubySidebarItem
+            label="Design"
+          ></button>
+          <button
+            rubySidebarItem
+            label="Tokens"
+            [keywords]="['colors']"
+          ></button>
+        </ruby-sidebar-group>
+      </ruby-sidebar-section>
+      <div rubySidebarMain></div>
+    </ruby-sidebar>
+  `,
+})
+class ItemsHost {
+  readonly query = signal('');
+  readonly predicate = signal<RubySidebarSearchPredicate | undefined>(undefined);
+  readonly section = viewChild.required(RubySidebarSection);
+  readonly group = viewChild.required(RubySidebarGroup);
+  readonly items = viewChildren(RubySidebarItem);
+  clicks = 0;
+}
+
+describe('RubySidebar items', () => {
+  setupSidebar();
+
+  it('keeps a disabled item focusable but inert, and marks unread items', () => {
+    const fixture = TestBed.createComponent(ItemsHost);
+    fixture.detectChanges();
+    const root = fixtureHost(fixture);
+    const [inbox, archive] = root.querySelectorAll<HTMLElement>('.ruby-side-item');
+    expect(inbox.hasAttribute('data-unread')).toBe(true);
+    expect(inbox.getAttribute('aria-description')).toBe('Unread');
+    expect(inbox.textContent.trim()).toBe('Inbox');
+    expect(archive.hasAttribute('aria-description')).toBe(false);
+    expect(inbox.querySelector('.ruby-side-label + [rubySidebarItemTrailing]')).not.toBeNull();
+    expect(archive.getAttribute('aria-disabled')).toBe('true');
+    expect(fixture.componentInstance.items()[1].focusItem.disabled()).toBe(false);
+    archive.click();
+    expect(fixture.componentInstance.clicks).toBe(0);
+    inbox.click();
+    expect(fixture.componentInstance.clicks).toBe(1);
+  });
+
+  it('restores and saves section and group state under their keys', () => {
+    localStorage.setItem('work-open', 'false');
+    const fixture = TestBed.createComponent(ItemsHost);
+    fixture.detectChanges();
+    const host = fixture.componentInstance;
+    expect(host.section().open()).toBe(false);
+    host.group().open.set(false);
+    fixture.detectChanges();
+    expect(localStorage.getItem('design-open')).toBe('false');
+    host.section().open.set(true);
+    fixture.detectChanges();
+    expect(localStorage.getItem('work-open')).toBe('true');
+  });
+
+  it('filters with a custom predicate that sees labels, keywords and context', () => {
+    const fixture = TestBed.createComponent(ItemsHost);
+    const host = fixture.componentInstance;
+    const seen: string[][] = [];
+    host.predicate.set((query, item) => {
+      seen.push([item.label, ...item.context]);
+      return item.keywords.includes(query);
+    });
+    host.query.set('colors');
+    fixture.detectChanges();
+    const filtered = host.items().map((item) => item.filtered());
+    // Design stays as the parent of the matching Tokens.
+    expect(filtered).toEqual([true, true, false, false]);
+    expect(seen).toContainEqual(['Tokens', 'Work', 'Design']);
   });
 });

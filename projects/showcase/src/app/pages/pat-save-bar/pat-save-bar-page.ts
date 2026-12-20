@@ -63,7 +63,12 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
 
       <sc-section
         title="Playground"
-        [values]="{ barDirty: barDirty(), barSaving: barSaving(), barConfirm: barConfirm() }"
+        [values]="{
+          barDirty: barDirty(),
+          barSaving: barSaving(),
+          barConfirm: barConfirm(),
+          barSaveDisabled: barSaveDisabled(),
+        }"
       >
         <div
           *rubyLazy
@@ -72,6 +77,9 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
           <ruby-switch [(checked)]="barDirty">Dirty</ruby-switch>
           <ruby-switch [(checked)]="barSaving">Saving</ruby-switch>
           <ruby-switch [(checked)]="barConfirm">Ask before discarding</ruby-switch>
+          @if (barDirty()) {
+            <ruby-switch [(checked)]="barSaveOff">Disable save</ruby-switch>
+          }
         </div>
         <ng-container *rubyLazy>
           <div class="scroller short">
@@ -79,6 +87,7 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
               [dirty]="barDirty()"
               [saving]="barSaving()"
               [confirmDiscard]="barConfirm()"
+              [saveDisabled]="barSaveDisabled()"
               (save)="barDirty.set(false)"
               (discard)="barDirty.set(false)"
             />
@@ -112,6 +121,9 @@ export class PatSaveBarPage {
   protected readonly barDirty = signal(true);
   protected readonly barSaving = signal(false);
   protected readonly barConfirm = signal(true);
+  protected readonly barSaveOff = signal(false);
+  // The bar hides while clean, so the code drops the setting until it shows.
+  protected readonly barSaveDisabled = computed(() => this.barDirty() && this.barSaveOff());
   protected readonly dirty = computed(
     () => JSON.stringify(this.saved()) !== JSON.stringify(this.draft()),
   );

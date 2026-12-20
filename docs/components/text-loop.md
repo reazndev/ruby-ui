@@ -50,6 +50,8 @@ protected readonly words = ['tactile', 'quick', 'quiet'];
 | `words` | Required. The words to cycle through, in order. |
 | `interval` | Milliseconds each word stays. Default 2600. Not scaled by motion speed, because it is reading time. The showcase offers 1400, 2600 and 4000. |
 
+Set an app-wide default with `provideRuby({ defaults: { textLoop: { interval: 4000 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```html

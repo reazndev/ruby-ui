@@ -22,9 +22,9 @@ import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
-import { RubyHotkeys } from '../../overlays/hotkeys';
+import { RUBY_GLOBAL_SCOPE, RubyHotkeys } from '../../overlays/hotkeys';
 import { RubyAnnouncer } from '../../services/announcer';
-import { injectRubyLabels } from '../../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../../services/labels';
 
 /** How long a first Escape waits for the second one. */
 const ARM_MS = 4000;
@@ -34,7 +34,7 @@ const ARM_MS = 4000;
  * the form: it rises from the bottom while `dirty` is true and sticks to the bottom of the scroll
  * container, floating over long content. While it shows, ⌘S / Ctrl+S saves and Escape discards.
  * With `confirmDiscard` (the default) the first Escape only asks, and a second one within a few
- * seconds discards.
+ * seconds discards. Extra buttons with the `rubySaveBarAction` attribute sit before Discard.
  *
  *   <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
  */
@@ -71,19 +71,21 @@ const ARM_MS = 4000;
           >{{ armed() ? labels.discardAsk : note() }}</ruby-content-swap
         >
       </span>
+      <ng-content select="[rubySaveBarAction]" />
       <button
         rubyButton
         [variant]="armed() ? 'danger' : 'ghost'"
         [disabled]="saving()"
         (click)="discardNow()"
-        >{{ labels.discard }}</button
+        >{{ discardLabel() }}</button
       >
       <button
         rubyButton
         variant="primary"
         [loading]="saving()"
+        [disabled]="saveDisabled()"
         (click)="saveNow()"
-        >{{ labels.save }}</button
+        >{{ saveLabel() }}</button
       >
     </div>
   `,
@@ -92,9 +94,18 @@ export class RubySaveBar {
   protected readonly labels = injectRubyLabels();
   readonly dirty = input(false, { transform: booleanAttribute });
   readonly saving = input(false, { transform: booleanAttribute });
-  readonly note = input(this.labels.unsavedChanges);
+  readonly noteOverride = input<string>(undefined, { alias: 'note' });
+  readonly note = injectLabelOr(this.noteOverride, 'unsavedChanges');
   /** The first Escape asks before discarding. */
   readonly confirmDiscard = input(true, { transform: booleanAttribute });
+  /** Save is disabled and ⌘S does nothing, for changes that cannot be saved yet. */
+  readonly saveDisabled = input(false, { transform: booleanAttribute });
+  /** The hotkey scope ⌘S and Escape belong to, such as a dialog's `rubyHotkeyScope`. */
+  readonly shortcutScope = input(RUBY_GLOBAL_SCOPE);
+  readonly saveLabelOverride = input<string>(undefined, { alias: 'saveLabel' });
+  readonly saveLabel = injectLabelOr(this.saveLabelOverride, 'save');
+  readonly discardLabelOverride = input<string>(undefined, { alias: 'discardLabel' });
+  readonly discardLabel = injectLabelOr(this.discardLabelOverride, 'discard');
   readonly save = output<void>();
   readonly discard = output<void>();
 
@@ -130,16 +141,26 @@ export class RubySaveBar {
         },
         { injector: this.injector },
       );
-      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.saveNow(), {
+      onCleanup(() => this.setArmed(false));
+    });
+    // Apart from the effect above, so moving the keys to another scope does not announce again.
+    effect((onCleanup) => {
+      if (!this.dirty()) {
+        return;
+      }
+      const scope = this.shortcutScope();
+      // ⌘S stays bound while Save is disabled, so the browser's Save page dialog never opens.
+      const offSave = hotkeys.bind('mod+s', () => this.canSave() && this.saveNow(), {
+        scope,
         label: this.labels.saveChanges,
       });
       const offDiscard = hotkeys.bind('esc', () => this.escape(), {
+        scope,
         label: this.labels.discardChanges,
       });
       onCleanup(() => {
         offSave();
         offDiscard();
-        this.setArmed(false);
       });
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(this.disarm));
@@ -159,6 +180,10 @@ export class RubySaveBar {
     }
     const target = this.returnTo?.isConnected === true ? this.returnTo : this.host;
     target.focus({ preventScroll: true });
+  }
+
+  private canSave(): boolean {
+    return !this.saving() && !this.saveDisabled();
   }
 
   protected saveNow(): void {

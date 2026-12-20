@@ -53,7 +53,7 @@ readonly group = new FormGroup({
 | `ruby-form-field` (RubyFormField) | `orientation: 'vertical' \| 'horizontal' = 'vertical'` |
 | `[rubyLabel]` (RubyLabel) | from primitive: id |
 | `[rubyDescription]` (RubyDescription) | from primitive: id |
-| `[rubyError]` (RubyError) | from primitive: id, rubyError |
+| `[rubyError]` (RubyError) | `rubyErrorOf: AbstractControl \| null = null`<br>from primitive: id, rubyError |
 <!-- api:end -->
 
 ## Options
@@ -68,6 +68,10 @@ readonly group = new FormGroup({
 | `[(ngModel)]` with `name` | Template-driven forms. |
 
 Several `rubyError` lines can sit in one field; each shows only for its own validator.
+
+| Input | Use |
+|---|---|
+| `rubyErrorOf` on `rubyError` | Reads the errors of another control, usually the `FormGroup` around the field, for a validator on the group. The message still waits until the field's own control is touched or dirty. A form field without a control of its own waits for the group. |
 
 ## Patterns
 
@@ -109,6 +113,10 @@ Extend `RubyFormControl<T>`, set `protected readonly control = this.value` for y
 `value = model<T>(initial)`, and set `protected readonly empty` to the reset value.
 Register `providers: [provideValueAccessor(() => MyControl)]`. Bind `isDisabled()` on the
 interactive element and call `this.commit(value)` for user edits. The base reports touch on blur.
+It also has a `readonly` input: while it is set, `commit()` drops user edits, and the host gets
+`aria-readonly` and `data-readonly`. Stop opening popups or typing yourself where that applies.
+When the role sits on an inner element, set `protected override readonly ariaOnHost = false` and
+bind `aria-readonly` and `aria-invalid` (from `showInvalid()`) on that element.
 
 ```html
 <!-- Errors show after the user has touched the form, so submit marks every field touched -->

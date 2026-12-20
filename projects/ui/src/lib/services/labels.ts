@@ -1,7 +1,7 @@
-import { inject, InjectionToken, type Provider } from '@angular/core';
+import { computed, inject, InjectionToken, type Provider, type Signal } from '@angular/core';
 
 import type { RubyLabels } from '../foundations/config/labels';
-import { RUBY_LABELS_OVERRIDE } from '../foundations/config/tokens';
+import { RubyLocaleState } from '../foundations/config/locale';
 
 export const RUBY_LABELS_EN: RubyLabels = {
   close: 'Close',
@@ -19,6 +19,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   holdConfirm: 'Confirm',
 
   image: 'Image',
+  video: 'Video',
   previousImage: 'Previous image',
   nextImage: 'Next image',
   previousSlide: 'Previous slide',
@@ -100,6 +101,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   expandSidebar: 'Expand sidebar',
   collapseSidebar: 'Collapse sidebar',
   sidebarChildren: (parent) => `${parent} subitems`,
+  sidebarUnread: 'Unread',
   pagination: 'Pagination',
   firstPage: 'First page',
   lastPage: 'Last page',
@@ -117,9 +119,14 @@ export const RUBY_LABELS_EN: RubyLabels = {
   nextMonth: 'Next month',
   previousWeek: 'Previous week',
   nextWeek: 'Next week',
+  today: 'Today',
+  chooseMonth: 'Choose month',
+  chooseYear: 'Choose year',
   openCalendar: 'Open calendar',
   pickDate: 'Pick a date',
   pickDates: 'Pick dates',
+  startDate: 'Start date',
+  endDate: 'End date',
   quickPicks: 'Quick picks',
   quickRanges: 'Quick ranges',
   presetToday: 'Today',
@@ -138,6 +145,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   yearPlaceholder: 'yyyy',
   hours: 'Hours',
   minutes: 'Minutes',
+  seconds: 'Seconds',
   dayPeriod: 'AM or PM',
   colorValue: (code) => `Color ${code}`,
   colorArea: 'Saturation and brightness',
@@ -173,6 +181,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   chartPoints: (chart, count) => `${chart}, ${count} points`,
   chartRange: (from, to) => `, ${from} to ${to}`,
   chartSeriesRange: (series, min, max, last) => `${series}: ${min} to ${max}, last ${last}.`,
+  chartSelected: (point) => `${point}, selected`,
 
   selectAllRows: 'Select all rows',
   selectRow: 'Select row',
@@ -218,10 +227,31 @@ export const RUBY_LABELS_EN: RubyLabels = {
   openProject: 'Open project',
 };
 
-/** English with the app's `provideRuby({ labels })` on top. */
+/**
+ * A labels object whose property reads follow `source`. Read in a template or a `computed`, a
+ * label updates when the labels change; a value copied once stays as it was.
+ */
+function live(source: Signal<RubyLabels>): RubyLabels {
+  return new Proxy(RUBY_LABELS_EN, {
+    get: (_, key): unknown => {
+      const label: unknown = Reflect.get(source(), key);
+      return label;
+    },
+    set: () => false,
+    defineProperty: () => false,
+    deleteProperty: () => false,
+  });
+}
+
+/** English with the app's labels on top: `provideRuby({ labels })`, then `RubyConfig.setLabels`. */
 function appLabels(): RubyLabels {
-  const own = inject(RUBY_LABELS_OVERRIDE);
-  return Object.keys(own).length > 0 ? { ...RUBY_LABELS_EN, ...own } : RUBY_LABELS_EN;
+  const own = inject(RubyLocaleState).labels;
+  return live(
+    computed(() => {
+      const labels = own();
+      return Object.keys(labels).length > 0 ? { ...RUBY_LABELS_EN, ...labels } : RUBY_LABELS_EN;
+    }),
+  );
 }
 
 /** The labels in effect. English unless `provideRuby` or an injector up the tree provides others. */
@@ -233,20 +263,41 @@ export const RUBY_LABELS = new InjectionToken<RubyLabels>('RUBY_LABELS', {
 /**
  * Replaces built-in labels for everything under this injector. Keys you leave out keep the labels
  * of the injector above, so a route or component can override a few on top of the app's set.
+ * Keys you set here win over `RubyConfig.setLabels`; the others follow it.
  *
  *   providers: [provideRubyLabels({ close: 'Schliessen', removeItem: (label) => `${label} entfernen` })]
  */
 export function provideRubyLabels(labels: Partial<RubyLabels>): Provider {
   return {
     provide: RUBY_LABELS,
-    useFactory: (): RubyLabels => ({
-      ...(inject(RUBY_LABELS, { skipSelf: true, optional: true }) ?? appLabels()),
-      ...labels,
-    }),
+    useFactory: (): RubyLabels => {
+      const parent = inject(RUBY_LABELS, { skipSelf: true, optional: true }) ?? appLabels();
+      return live(computed(() => ({ ...parent, ...labels })));
+    },
   };
 }
 
-/** The labels for the current injector. Call in an injection context. */
+/**
+ * The labels for the current injector. Call in an injection context. Each property read is live:
+ * read labels in a template or a `computed` so they follow `RubyConfig.setLabels`.
+ */
 export function injectRubyLabels(): RubyLabels {
   return inject(RUBY_LABELS);
+}
+
+/**
+ * @internal The text of an input that takes its default from a label: the bound value, else the
+ * live label. Call in an injection context. Binding `undefined` shows the label again. Keep the
+ * input under the public binding name and a different property name, so the property with the
+ * binding name reads the shown text.
+ *
+ *   readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+ *   readonly placeholder = injectLabelOr(this.placeholderOverride, 'search');
+ */
+export function injectLabelOr<Key extends keyof RubyLabels>(
+  own: () => RubyLabels[Key] | undefined,
+  key: Key,
+): Signal<RubyLabels[Key]> {
+  const labels = injectRubyLabels();
+  return computed(() => own() ?? labels[key]);
 }

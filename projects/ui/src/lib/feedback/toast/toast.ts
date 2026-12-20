@@ -1,11 +1,15 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
+  Directive,
   ElementRef,
   inject,
   signal,
+  TemplateRef,
 } from '@angular/core';
 import { injectToastContextSignal, NgpToast, NgpToastManager } from 'ng-primitives/toast';
 
@@ -18,6 +22,31 @@ import { relatedNode } from '../../foundations/targets';
 export interface RubyToastContext {
   data: RubyToastData;
   dismissed: () => void;
+  /** Receives a check for whether the toast has started to leave, after which it takes no updates. */
+  connect?: (leaving: () => boolean) => void;
+}
+
+/** What a `content` template gets: the toast's data and a way to close it. */
+export interface RubyToastContentContext {
+  $implicit: RubyToastData;
+  dismiss: () => void;
+}
+
+/**
+ * Types a template for `RubyToastData.content`. Read it with `viewChild.required(RubyToastContent)`
+ * and pass its `template`.
+ *
+ *   <ng-template rubyToastContent let-toast>Shared with <b>{{ toast.description }}</b></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyToastContent]' })
+export class RubyToastContent {
+  static ngTemplateContextGuard(
+    _dir: RubyToastContent,
+    _context: unknown,
+  ): _context is RubyToastContentContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyToastContentContext>>(TemplateRef);
 }
 
 /**
@@ -28,20 +57,34 @@ export interface RubyToastContext {
  */
 @Component({
   selector: 'ruby-toast',
-  imports: [RubyToastCard],
+  imports: [RubyToastCard, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NgpToast],
   template: `
     @let c = context();
-    <ruby-toast-card
-      [status]="c.data.status ?? 'neutral'"
-      [heading]="c.data.title"
-      [actionLabel]="c.data.action?.label"
-      [description]="c.data.description"
-      [closable]="c.data.closable ?? true"
-      (action)="runAction()"
-      (dismiss)="dismiss()"
-    />
+    @if (c.data.content; as content) {
+      <ruby-toast-card
+        [status]="c.data.status ?? 'neutral'"
+        [heading]="c.data.title"
+        [actionLabel]="c.data.action?.label"
+        [closable]="c.data.closable ?? true"
+        (action)="runAction()"
+        (dismiss)="dismiss()"
+        ><ng-container
+          [ngTemplateOutlet]="content"
+          [ngTemplateOutletContext]="contentContext()"
+      /></ruby-toast-card>
+    } @else {
+      <ruby-toast-card
+        [status]="c.data.status ?? 'neutral'"
+        [heading]="c.data.title"
+        [actionLabel]="c.data.action?.label"
+        [description]="c.data.description"
+        [closable]="c.data.closable ?? true"
+        (action)="runAction()"
+        (dismiss)="dismiss()"
+      />
+    }
   `,
   styleUrl: './toast.scss',
 })
@@ -51,11 +94,18 @@ export class RubyToast {
   private readonly manager = inject(NgpToastManager);
   private readonly motion = inject(RubyMotion);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  protected readonly contentContext = computed<RubyToastContentContext>(() => ({
+    $implicit: this.context().data,
+    dismiss: () => this.dismiss(),
+  }));
   /** Whether the stack is spread out, read from NgpToast's public `data-expanded` attribute. */
   protected readonly expanded = signal(false);
+  private leaving = false;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.context().dismissed());
+    // ng-primitives marks the host `data-exit` as soon as any exit starts: timer, swipe or dismiss.
+    this.context().connect?.(() => this.leaving || this.host.hasAttribute('data-exit'));
     if (!this.host.ownerDocument.defaultView?.MutationObserver) {
       return;
     }
@@ -105,11 +155,13 @@ export class RubyToast {
   }
 
   protected runAction(): void {
-    this.context().data.action?.run();
+    const action = this.context().data.action;
     this.dismiss();
+    action?.run();
   }
 
   protected dismiss(): void {
+    this.leaving = true;
     this.manager.dismiss(this.toast).catch((error: unknown) => reportError(error));
   }
 }

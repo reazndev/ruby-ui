@@ -44,7 +44,8 @@ import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/data';
 
 ## Options
 
-An invalid date leaves the label blank.
+An invalid date leaves the label blank. The pipe formats in the app's locale: Angular's `LOCALE_ID`
+until [`RubyConfig.setLocale`](../configuration.md#change-the-language-live) changes it, and the text follows a change.
 
 | Style | Output for two hours ago | Use it for |
 |---|---|---|
@@ -87,7 +88,7 @@ An invalid date leaves the label blank.
 
 ## Gotchas
 
-- Invalid dates throw. Pass a `Date`, an ISO string or epoch milliseconds that parses.
+- `relativeTime()` outside a template takes the locale as its fourth argument and defaults to `'en'`.
 - `null` and `undefined` render an empty string, so a missing value shows nothing rather than an error.
 - Only values within the last or next day refresh. Older values stay as rendered until the page
   re-renders. The refresh is one 30-second timer for the whole page.

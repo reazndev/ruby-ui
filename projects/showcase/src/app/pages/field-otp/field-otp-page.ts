@@ -66,6 +66,7 @@ const numberOptions = (values: number[]): Array<RubyPickOption<number>> =>
           invalid: invalid(),
           busy: busy(),
           disabled: disabled(),
+          readonly: readonly(),
         }"
       >
         <div
@@ -91,6 +92,7 @@ const numberOptions = (values: number[]): Array<RubyPickOption<number>> =>
           <ruby-switch [(checked)]="invalid">Invalid</ruby-switch>
           <ruby-switch [(checked)]="busy">Busy</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-otp
@@ -100,6 +102,7 @@ const numberOptions = (values: number[]): Array<RubyPickOption<number>> =>
             [invalid]="invalid()"
             [busy]="busy()"
             [disabled]="disabled()"
+            [readonly]="readonly()"
           />
         </ng-container>
       </sc-section>
@@ -131,6 +134,7 @@ export class FieldOtpPage {
   protected readonly invalid = signal(false);
   protected readonly busy = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly lengthOptions = numberOptions([4, 6, 8]);
   protected readonly groupOptions = numberOptions([0, 2, 3, 4]);
 }

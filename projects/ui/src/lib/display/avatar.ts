@@ -20,6 +20,7 @@ import {
   NgpAvatarStatus,
 } from 'ng-primitives/avatar';
 
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { rectShape } from '../foundations/shape/kinds';
 import { RubyShape } from '../foundations/shape/shape';
 import { nonEmpty } from '../foundations/text';
@@ -60,11 +61,12 @@ const squareNotch = cornerNotchShape('bottom-right');
  * A user picture with an initials fallback (ng-primitives avatar) and an optional status dot. The
  * dot sits in a cut-out drawn by the shape engine: a concentric ring on circles, a corner notch on
  * squares. Everything inside (photo, initials) is clipped to the same outline, so a cut shows what
- * lies behind it.
+ * lies behind it. Projected content replaces the initials and, like them, gives way to a loaded photo.
  *
  *   <ruby-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
  *   <ruby-avatar name="Deniz" shape="square" [size]="48" />
  *   <ruby-avatar label="+4" />                       a count in the same shape
+ *   <ruby-avatar name="Build bot"><ruby-icon name="bot" /></ruby-avatar>
  */
 @Component({
   selector: 'ruby-avatar',
@@ -94,7 +96,7 @@ const squareNotch = cornerNotchShape('bottom-right');
           ngpAvatarFallback
           [ngpAvatarFallbackDelay]="fallbackDelay()"
           class="ruby-avatar-initials"
-          >{{ label() ?? initials() }}</span
+          ><ng-content>{{ label() ?? initials() }}</ng-content></span
         >
       </span>
     </span>
@@ -124,7 +126,9 @@ const squareNotch = cornerNotchShape('bottom-right');
 export class RubyAvatar {
   readonly referrerPolicy = input<ReferrerPolicy>();
   readonly crossOrigin = input<'anonymous' | 'use-credentials'>();
-  readonly fallbackDelay = input(0, { transform: numberAttribute });
+  readonly fallbackDelay = input(injectRubyDefaults('avatar').fallbackDelay ?? 0, {
+    transform: numberAttribute,
+  });
   readonly loadingStatus = output<NgpAvatarStatus>();
 
   readonly name = input('');

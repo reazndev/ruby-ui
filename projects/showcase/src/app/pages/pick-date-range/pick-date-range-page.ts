@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubyDateRangePicker,
   type RubyDateRangePickerLook,
@@ -22,7 +23,7 @@ const day = (offset: number) =>
 
 @Component({
   selector: 'sc-pick-date-range-page',
-  imports: [SC_KIT, RubyDateRangePicker, DatePipe, RubySelect],
+  imports: [SC_KIT, RubyDateRangePicker, DatePipe, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -63,20 +64,17 @@ const day = (offset: number) =>
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Week starts on Sunday">
-        <ng-container *rubyLazy>
-          <ruby-date-range-picker
-            [firstDayOfWeek]="7"
-            [(start)]="d1"
-            [(end)]="d2"
-            aria-label="Dates"
-          />
-        </ng-container>
-      </sc-section>
-
       <sc-section
         title="Playground"
-        [values]="{ placement: placement(), look: look(), firstDay: firstDay() }"
+        [values]="{
+          placement: placement(),
+          look: look(),
+          firstDay: firstDay(),
+          months: months(),
+          jumps: jumps(),
+          readonly: readonly(),
+          clearable: clearable(),
+        }"
       >
         <div
           *rubyLazy
@@ -114,12 +112,29 @@ const day = (offset: number) =>
               (valueChange)="firstDay.set($event ?? 1)"
               aria-label="Week starts on"
           /></label>
+          <label class="ctrl"
+            >Months
+            <ruby-select
+              [options]="monthOptions"
+              [value]="months()"
+              (valueChange)="months.set($event ?? 1)"
+              aria-label="Months"
+          /></label>
+          <ruby-switch [(checked)]="jumps">Month and year navigation</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
+          @if (!readonly()) {
+            <ruby-switch [(checked)]="clearable">Clearable</ruby-switch>
+          }
         </div>
         <ng-container *rubyLazy>
           <ruby-date-range-picker
             [placement]="placement()"
             [look]="look()"
             [firstDayOfWeek]="firstDay()"
+            [months]="months()"
+            [jumps]="jumps()"
+            [readonly]="readonly()"
+            [clearable]="clearable()"
             [(start)]="c1"
             [(end)]="c2"
             aria-label="Dates"
@@ -141,9 +156,19 @@ export class PickDateRangePage {
   protected readonly b1 = signal<Date | undefined>(day(-2));
   protected readonly b2 = signal<Date | undefined>(day(9));
 
-  protected readonly d1 = signal<Date | undefined>(undefined);
-  protected readonly d2 = signal<Date | undefined>(undefined);
-  protected readonly lookOptions = pickOptions<RubyDateRangePickerLook>(['presets', 'field']);
+  protected readonly lookOptions = pickOptions<RubyDateRangePickerLook>([
+    'presets',
+    'field',
+    'segments',
+  ]);
+  protected readonly monthOptions: Array<RubyPickOption<1 | 2>> = [
+    { value: 1, label: '1' },
+    { value: 2, label: '2' },
+  ];
+  protected readonly months = signal<1 | 2>(1);
+  protected readonly jumps = signal(false);
+  protected readonly readonly = signal(false);
+  protected readonly clearable = signal(false);
   protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [
     { value: 1, label: 'Monday' },
     { value: 7, label: 'Sunday' },

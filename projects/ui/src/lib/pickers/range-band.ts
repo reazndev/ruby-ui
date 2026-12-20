@@ -7,10 +7,17 @@ import {
   inject,
   InjectionToken,
   input,
+  type Signal,
+  signal,
   ViewEncapsulation,
   type WritableSignal,
 } from '@angular/core';
-import { injectDatePickerWeek, injectDateRangePickerState } from 'ng-primitives/date-picker';
+import {
+  injectDatePickerWeek,
+  injectDateRangePickerState,
+  type NgpDatePickerDateButtonState,
+  NgpDateRangePickerStateToken,
+} from 'ng-primitives/date-picker';
 
 import { dayKey } from './dates';
 import { isNonZero } from '../foundations/numeric';
@@ -22,6 +29,114 @@ import { RubyShape } from '../foundations/shape/shape';
 export const RUBY_CALENDAR_HOVER = new InjectionToken<WritableSignal<Date | null>>(
   'RUBY_CALENDAR_HOVER',
 );
+
+/**
+ * The months a range calendar shows side by side. Provided by `ruby-range-calendar`; absent when a
+ * month view stands alone.
+ */
+export interface RubyRangePages {
+  /** How many months are shown. */
+  readonly count: Signal<number>;
+  /** The first month shown, as `year * 12 + month`. */
+  readonly first: Signal<number>;
+  /** The focused day across all months: the day keys move and the preview reaches. */
+  readonly focus: Signal<Date>;
+}
+
+export const RUBY_RANGE_PAGES = new InjectionToken<RubyRangePages>('RUBY_RANGE_PAGES');
+
+/** `year * 12 + month`, so adjacent months differ by one across years. */
+export function monthNumber(date: Date): number {
+  return date.getFullYear() * 12 + date.getMonth();
+}
+
+/**
+ * Which month comes first when the focused day moves to `page`. Focus inside the shown months
+ * keeps them; stepping one month past the last slides them by one, so arrows, PageDown and the
+ * next-month button page one month at a time; any other jump puts the focused month first.
+ */
+export function firstPage(page: number, count: number, previous: number | undefined): number {
+  if (previous === undefined) {
+    return page;
+  }
+  const last = previous + count - 1;
+  if (page >= previous && page <= last) {
+    return previous;
+  }
+  return page === last + 1 ? previous + 1 : page;
+}
+
+/**
+ * One month of a multi-month range calendar. It gives the month view inside it its own date range
+ * picker state: selection, preview, limits and the focused day are the calendar's, shared by every
+ * month, while this month renders `first + index`. The grid keeps its own label, and the day
+ * buttons take focus only while the focused day is in this month.
+ */
+@Directive({
+  selector: '[rubyRangeMonth]',
+  providers: [
+    {
+      provide: NgpDateRangePickerStateToken,
+      useFactory: () => inject(RubyRangeMonth).state,
+    },
+  ],
+})
+export class RubyRangeMonth {
+  /** Where this month sits, from 0. */
+  readonly index = input.required<number>({ alias: 'rubyRangeMonth' });
+
+  private readonly pages = inject(RUBY_RANGE_PAGES);
+  private readonly main = inject(NgpDateRangePickerStateToken, { skipSelf: true });
+
+  readonly count = this.pages.count;
+  readonly month = computed(() => this.pages.first() + this.index());
+  /** The calendar's focused day is in this month: this grid holds the keyboard. */
+  readonly active = computed(() => monthNumber(this.pages.focus()) === this.month());
+  /** The focused day if it is here, else the same day of this month, as the grid's tab stop. */
+  private readonly focusedDate = computed(() => {
+    const focus = this.pages.focus();
+    if (this.active()) {
+      return focus;
+    }
+    const month = this.month();
+    const [year, m] = [Math.floor(month / 12), month % 12];
+    const last = new Date(year, m + 1, 0).getDate();
+    return new Date(year, m, Math.min(focus.getDate(), last));
+  });
+  private readonly labelId = signal<string | undefined>(undefined);
+  private readonly buttons = new Map<NgpDatePickerDateButtonState, NgpDatePickerDateButtonState>();
+
+  readonly state = signal({
+    ...this.main(),
+    focusedDate: this.focusedDate,
+    labelledBy: this.labelId.asReadonly(),
+    setLabel: (id: string) => this.labelId.set(id),
+    removeLabel: (id: string) => {
+      if (this.labelId() === id) {
+        this.labelId.set(undefined);
+      }
+    },
+    registerButton: (button: NgpDatePickerDateButtonState) => {
+      const held = {
+        ...button,
+        focus: () => {
+          if (this.active()) {
+            button.focus();
+          }
+        },
+      };
+      this.buttons.set(button, held);
+      this.main().registerButton(held);
+    },
+    unregisterButton: (button: NgpDatePickerDateButtonState) => {
+      const held = this.buttons.get(button);
+      this.buttons.delete(button);
+      if (held) {
+        this.main().unregisterButton(held);
+      }
+    },
+  });
+}
 
 /** The part of the range inside one week row, as column indices 0–6. */
 export interface RangeSpan {
@@ -86,6 +201,7 @@ export class RubyRangeRow {
   private readonly week = injectDatePickerWeek<Date>();
   private readonly range = injectDateRangePickerState<Date>({ optional: true });
   private readonly hover = inject(RUBY_CALENDAR_HOVER);
+  private readonly pages = inject(RUBY_RANGE_PAGES, { optional: true });
 
   /**
    * The picked range, or while only the start is picked, the preview to the day under the pointer
@@ -95,7 +211,7 @@ export class RubyRangeRow {
     // oxlint-disable-next-line typescript/no-unnecessary-condition -- Optional ng-primitives state is absent outside a range picker despite its declared signal type.
     const range = this.range?.();
     const start = range?.startDate();
-    const end = range?.endDate() ?? this.hover() ?? range?.focusedDate();
+    const end = range?.endDate() ?? this.hover() ?? this.pages?.focus() ?? range?.focusedDate();
     if (!start || !end) {
       return null;
     }
@@ -109,7 +225,11 @@ export class RubyRangeRow {
       if (!bounds) {
         return null;
       }
-      const keys = this.week.map(dayKey);
+      // Side by side, each month hides the days of its neighbours, so the band skips them too.
+      const month = (this.pages?.count() ?? 1) > 1 ? this.range()?.focusedDate() : undefined;
+      const keys = this.week.map((d) =>
+        month && monthNumber(d) !== monthNumber(month) ? Number.NaN : dayKey(d),
+      );
       const from = keys.findIndex((k) => k >= bounds.a);
       const to = keys.reduce((last, k, i) => (k <= bounds.b ? i : last), -1);
       return from < 0 || to < 0 || from > to ? null : { from, to };

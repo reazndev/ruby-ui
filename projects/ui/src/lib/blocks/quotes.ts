@@ -1,11 +1,15 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  Directive,
   inject,
   input,
   numberAttribute,
+  TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
 
@@ -21,6 +25,30 @@ export interface RubyQuote {
   readonly name: string;
   readonly role: string;
   readonly avatar?: string;
+}
+
+export interface RubyQuoteContext {
+  readonly $implicit: RubyQuote;
+  /** The quote's place in `quotes`. */
+  readonly index: number;
+}
+
+/**
+ * Custom content for each testimonial card, in place of the quote, avatar, name and role. The card
+ * keeps its surface and its place in the looping rows. Loop copies are static clones, so keep
+ * buttons and links out of it.
+ *
+ *   <ng-template rubyQuote let-quote><app-review [review]="quote" /></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyQuote]' })
+export class RubyQuoteTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyQuoteTemplate,
+    _context: unknown,
+  ): _context is RubyQuoteContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyQuoteContext>>(TemplateRef);
 }
 
 export interface RubyLogo {
@@ -81,13 +109,13 @@ export class RubyLogoStrip {
 
 /**
  * Testimonials: quote cards in two rows that loop in opposite directions. Pointing at a row eases
- * it to a stop. Takes the shared block heading.
+ * it to a stop. Takes the shared block heading, and a `rubyQuote` template for the cards.
  *
  *   <ruby-quotes heading="Teams ship with it" [quotes]="quotes" />
  */
 @Component({
   selector: 'ruby-quotes',
-  imports: [RubyBlock, RubyMarquee, RubyAvatar, RubyCard],
+  imports: [NgTemplateOutlet, RubyBlock, RubyMarquee, RubyAvatar, RubyCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [RUBY_BLOCK_OPTIONS],
@@ -101,7 +129,7 @@ export class RubyLogoStrip {
         class="ruby-quotes-rows"
         [class.ruby-quotes-equal]="equalHeight()"
       >
-        @for (row of rows(); track $index) {
+        @for (row of rows(); track $index; let r = $index) {
           <ruby-marquee
             class="ruby-quotes-row"
             [speed]="speed()"
@@ -109,20 +137,29 @@ export class RubyLogoStrip {
           >
             @for (q of row; track q.name) {
               <ruby-card class="ruby-quote-card">
-                <figure>
-                  <blockquote>{{ q.text }}</blockquote>
-                  <figcaption>
-                    <ruby-avatar
-                      [name]="q.name"
-                      [src]="q.avatar"
-                      [size]="28"
-                    />
-                    <span
-                      ><b>{{ q.name }}</b
-                      >{{ q.role }}</span
-                    >
-                  </figcaption>
-                </figure>
+                @if (quoteSlot(); as custom) {
+                  <ng-container
+                    *ngTemplateOutlet="
+                      custom.template;
+                      context: { $implicit: q, index: r * firstRow() + $index }
+                    "
+                  />
+                } @else {
+                  <figure>
+                    <blockquote>{{ q.text }}</blockquote>
+                    <figcaption>
+                      <ruby-avatar
+                        [name]="q.name"
+                        [src]="q.avatar"
+                        [size]="28"
+                      />
+                      <span
+                        ><b>{{ q.name }}</b
+                        >{{ q.role }}</span
+                      >
+                    </figcaption>
+                  </figure>
+                }
               </ruby-card>
             }
           </ruby-marquee>
@@ -139,10 +176,13 @@ export class RubyQuotes {
   readonly speed = input(24, { transform: numberAttribute });
 
   protected readonly options = inject(RubyBlockOptions);
+  protected readonly quoteSlot = contentChild(RubyQuoteTemplate);
+  /** How many quotes the first row holds; the second row takes the rest. */
+  protected readonly firstRow = computed(() => Math.ceil(this.quotes().length / 2));
   /** Two rows, each long enough to loop. */
   protected readonly rows = computed(() => {
     const q = this.quotes();
-    const half = Math.ceil(q.length / 2);
+    const half = this.firstRow();
     return [q.slice(0, half), q.slice(half)].filter((r) => r.length > 0);
   });
 }

@@ -15,7 +15,7 @@ import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyX } from '../icons';
 import { matchesShortcut } from '../overlays/shortcut';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /**
  * Turns a `ruby-field` into a search field (ng-primitives search): Escape clears it, and the clear
@@ -84,8 +84,8 @@ export class RubySearch {
   ></span>`,
 })
 export class RubySearchClear extends RubyButtonFace {
-  private readonly t = injectRubyLabels();
-  readonly label = input(this.t.clearSearch, { alias: 'aria-label' });
+  readonly labelOverride = input<string>(undefined, { alias: 'aria-label' });
+  readonly label = injectLabelOr(this.labelOverride, 'clearSearch');
   protected readonly icon = rubyX;
   protected readonly search = inject(RubySearch, { optional: true });
   protected readonly size = () => 'sm' as const;

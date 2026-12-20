@@ -8,10 +8,11 @@ import {
   ElementRef,
   inject,
   input,
+  signal,
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
-import { NgControl } from '@angular/forms';
+import { type AbstractControl, NgControl } from '@angular/forms';
 import {
   injectErrorState,
   injectFormFieldState,
@@ -38,6 +39,11 @@ import { nonEmpty } from '../foundations/text';
  *     <p rubyError="required">Enter your email.</p>
  *     <p rubyError="email">That is not an email address.</p>
  *   </ruby-form-field>
+ *
+ * A validator on a group, such as "the passwords match", sets its error on the group. Point the
+ * message at the group with `rubyErrorOf` to show it under one of the group's fields:
+ *
+ *   <p rubyError="mismatch" [rubyErrorOf]="form">The passwords do not match.</p>
  */
 @Component({
   selector: 'ruby-form-field',
@@ -81,6 +87,11 @@ export class RubyDescription {}
 /**
  * An error message. `rubyError="required"` shows only for that validator; a bare `rubyError` shows for
  * any error. It shows once the control is touched or dirty, never on a fresh form.
+ *
+ * With `rubyErrorOf`, it reads the errors of that control (usually the `FormGroup` around the field)
+ * instead. It still waits for the field's own control to be touched or dirty, so a mismatch under
+ * "Confirm password" waits for that field; a form field without a control of its own waits for
+ * the group.
  */
 @Directive({
   selector: '[rubyError]',
@@ -91,38 +102,66 @@ export class RubyDescription {}
   },
 })
 export class RubyError {
+  /** The control whose errors this message reads in place of the field's own control. */
+  readonly of = input<AbstractControl | null>(null, { alias: 'rubyErrorOf' });
+
   private readonly error = injectErrorState();
   private readonly validator = inject(NgpError).validator;
   private readonly owner = inject(RubyFormField, { optional: true });
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly field = injectFormFieldState({ optional: true });
 
+  /** Bumps on every event of `of`, whose state is not a signal. */
+  private readonly groupEvents = signal(0);
+  private readonly failing = computed(() => {
+    const group = this.of();
+    if (!group) {
+      return this.error().hasError();
+    }
+    this.groupEvents();
+    const validator = nonEmpty(this.validator());
+    return validator !== undefined ? group.hasError(validator) : group.invalid;
+  });
+
+  /** What the form reports for the message's validator, such as `{ message }` from an API. */
+  private readonly detail = computed<unknown>(() => {
+    const group = this.of();
+    this.groupEvents();
+    const validator =
+      nonEmpty(this.validator()) ??
+      (group ? Object.keys(group.errors ?? {})[0] : this.field()?.errors()[0]);
+    const source = group ?? this.owner?.formControl();
+    return validator !== undefined && validator !== '' ? source?.errors?.[validator] : undefined;
+  });
+
   protected readonly shown = computed(() => {
     const field = this.field();
-    return this.error().hasError() && !!(field?.touched() === true || field?.dirty() === true);
+    const group = this.of();
+    this.groupEvents();
+    const fieldUsed = field?.touched() === true || field?.dirty() === true;
+    const groupUsed = !!group && !this.owner?.formControl() && (group.touched || group.dirty);
+    return this.failing() && (fieldUsed || groupUsed);
   });
 
   constructor() {
+    effect((onCleanup) => {
+      const subscription = this.of()?.events.subscribe(() => this.groupEvents.update((n) => n + 1));
+      onCleanup(() => subscription?.unsubscribe());
+    });
     // Preserve projected copy and render API messages as text, never markup.
     const fallback = this.host.ownerDocument.createTextNode('');
     effect(() => {
-      const errors = this.field()?.errors();
-      const validator = nonEmpty(this.validator()) ?? errors?.[0];
-      const detail: unknown =
-        validator !== undefined && validator !== ''
-          ? this.owner?.formControl()?.errors?.[validator]
-          : undefined;
       if (!fallback.parentNode && !this.host.hasChildNodes()) {
         this.host.appendChild(fallback);
       }
-      fallback.data = this.shown() ? errorMessage(detail) : '';
+      fallback.data = this.shown() ? errorMessage(this.detail()) : '';
     });
     // NgpError registers every failing validator, even while its message is hidden.
     effect(() => {
       const field = this.field();
       const id = this.error().id();
-      // A new failure can register its ID while shown() stays false.
-      const shown = this.error().hasError() && this.shown();
+      // A new failure can register its ID while shown() stays false, so the failure is read too.
+      const shown = this.failing() && this.shown();
       untracked(() => (shown ? field?.addDescription(id) : field?.removeDescription(id)));
     });
   }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { type NgpOrientation } from 'ng-primitives/common';
 import {
   injectRadioItemState,
@@ -74,11 +74,19 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
    */
   protected crossArrows(event: KeyboardEvent): void {
     const vertical = this.orientation() === 'vertical';
-    const map: Record<string, string> = vertical
-      ? { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' }
-      : { ArrowDown: 'ArrowRight', ArrowUp: 'ArrowLeft' };
-    const key = map[event.key];
-    if (key === '' || !event.isTrusted) {
+    const map = new Map(
+      vertical
+        ? [
+            ['ArrowRight', 'ArrowDown'],
+            ['ArrowLeft', 'ArrowUp'],
+          ]
+        : [
+            ['ArrowDown', 'ArrowRight'],
+            ['ArrowUp', 'ArrowLeft'],
+          ],
+    );
+    const key = map.get(event.key);
+    if (key === undefined || !event.isTrusted) {
       return;
     }
     event.preventDefault();
@@ -102,7 +110,7 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
       inputs: ['ngpRadioItemValue: value', 'ngpRadioItemDisabled: disabled'],
     },
   ],
-  host: { class: 'ruby-radio' },
+  host: { class: 'ruby-radio', '[attr.data-readonly]': 'group.readonly() ? "" : null' },
   template: `
     <span
       class="mark"
@@ -116,6 +124,7 @@ export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {
 })
 export class RubyRadio {
   private readonly state = injectRadioItemState();
+  protected readonly group = inject(RubyRadioGroup);
   /** Whether this option is the picked one. */
   readonly checked = computed(() => this.state().checked());
 

@@ -39,6 +39,9 @@
 :host([data-disabled]) .track {
   cursor: not-allowed;
 }
+:host([data-readonly]) :is(.track, .thumb) {
+  cursor: default;
+}
 
 // The fill springs to a clicked or keyed value and follows the pointer directly while dragging.
 .fill {
@@ -62,7 +65,7 @@
   width: calc(var(--high) * 1% - var(--start));
 }
 @include interactions.hover {
-  :host(:not([data-disabled])) .track:hover .fill {
+  :host(:not([data-disabled], [data-readonly])) .track:hover .fill {
     @include choice.hover-paint('pri');
     --s-drop: drop-shadow(0 0 0 transparent);
   }

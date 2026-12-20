@@ -10,6 +10,13 @@
   box-sizing: border-box;
   outline: none;
 
+  // Override the portal's inline coordinates only while the trigger is a CSS anchor.
+  &[data-ruby-anchored] {
+    position-visibility: always;
+    left: calc(anchor(center) + var(--ruby-anchor-x)) !important;
+    top: calc(anchor(center) + var(--ruby-anchor-y)) !important;
+  }
+
   &:not([data-ruby-in]) {
     opacity: 0;
   }

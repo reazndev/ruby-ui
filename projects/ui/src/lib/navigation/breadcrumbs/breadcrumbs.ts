@@ -6,6 +6,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   DestroyRef,
   Directive,
   ElementRef,
@@ -14,6 +15,7 @@ import {
   input,
   output,
   signal,
+  TemplateRef,
   untracked,
   viewChild,
   ViewEncapsulation,
@@ -30,6 +32,7 @@ import {
 import { NgpMenuTrigger, provideMenuConfig } from 'ng-primitives/menu';
 
 import { foldChip, resizeChip, unfoldChip } from '../../display/chip';
+import { injectRubyDefaults } from '../../foundations/config/defaults';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
@@ -43,7 +46,7 @@ import { RubyIcon } from '../../icons/icon';
 import { rubyChevronRight, rubyEllipsis } from '../../icons/icons';
 import { floatConfig } from '../../overlays/float';
 import { RUBY_MENU_FLOAT, RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
-import { injectRubyLabels } from '../../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../../services/labels';
 
 export interface RubyCrumb {
   readonly label: string;
@@ -53,6 +56,30 @@ export interface RubyCrumb {
   readonly icon?: RubyIconData;
   /** The other places at this level. Hovering the crumb (or ArrowDown on it) lists them in a menu. */
   readonly siblings?: readonly RubyCrumb[];
+}
+
+/** What a `rubyCrumb` template gets for one crumb. */
+export interface RubyCrumbContext {
+  readonly $implicit: RubyCrumb;
+  /** Where the crumb shows: in the trail, as the current page, or in a menu (the fold or siblings). */
+  readonly place: 'trail' | 'page' | 'menu';
+  /** The icon the default content shows here; a folded trail keeps only the first crumb's. */
+  readonly icon?: RubyIconData;
+}
+
+/**
+ * Custom content for every crumb, in the trail, on the current page and in its menus. The crumb
+ * keeps its link or button, so the content needs no interactive elements of its own.
+ */
+@Directive({ selector: 'ng-template[rubyCrumb]' })
+export class RubyCrumbTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyCrumbTemplate,
+    _context: unknown,
+  ): _context is RubyCrumbContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyCrumbContext>>(TemplateRef);
 }
 
 /**
@@ -132,6 +159,7 @@ const crumbKey = (_crumb: RubyCrumb, i: number) => String(i);
  * folds into a menu. The tray grows and shrinks with its crumbs. The sunken pill stays
  * inset from its end as it moves.
  * A crumb with `siblings` lists them in a menu on hover; picking one emits `navigate` with it.
+ * An `ng-template rubyCrumb` replaces the label inside every crumb and menu item.
  *
  *   <ruby-breadcrumbs [items]="[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/p' }, { label: 'Ruby' }]" />
  */
@@ -164,10 +192,12 @@ export class RubyBreadcrumbs {
   protected readonly labels = injectRubyLabels();
   readonly items = input.required<readonly RubyCrumb[]>();
   /** Most crumbs shown, the current page included; the middle folds into a menu. */
-  readonly max = input(4);
-  readonly label = input(this.labels.breadcrumbs);
+  readonly max = input(injectRubyDefaults('breadcrumbs').max ?? 4);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'breadcrumbs');
   /** Emits the crumb that was clicked, for router navigation. */
   readonly navigate = output<RubyCrumb>();
+  protected readonly custom = contentChild(RubyCrumbTemplate);
 
   protected readonly chevronRight = rubyChevronRight;
   protected readonly ellipsis = rubyEllipsis;

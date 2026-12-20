@@ -27,6 +27,8 @@ export type RubyToastStatus = RubyStatus | 'loading';
  *
  *   <ruby-toast-card status="success" heading="Link copied" />
  *   <ruby-toast-card heading="Block deleted" actionLabel="Undo" closable />
+ *
+ * Projected content replaces the heading and description in the pill.
  */
 @Component({
   selector: 'ruby-toast-card',
@@ -45,11 +47,13 @@ export type RubyToastStatus = RubyStatus | 'loading';
         aria-hidden="true"
       />
       <span class="text"
-        >{{ heading() }}
-        @if (description(); as detail) {
-          <span class="detail">{{ detail }}</span>
-        }
-      </span>
+        ><ng-content
+          >{{ heading() }}
+          @if (description(); as detail) {
+            <span class="detail">{{ detail }}</span>
+          }
+        </ng-content></span
+      >
       @if (actionLabel(); as label) {
         <button
           rubyButton

@@ -36,7 +36,7 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number \| undefined = undefined`<br>`pattern: string = '[0-9]'`<br>`inputMode: NgpInputOtpInputMode = –`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
+| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number \| undefined = undefined`<br>`pattern: string = '[0-9]'`<br>`inputMode: NgpInputOtpInputMode = –`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`readonly: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
 <!-- api:end -->
 
 ## Options
@@ -50,6 +50,7 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 | `invalid` | false | Shows the cells in the danger colour for a rejected code |
 | `busy` | false | The code is being checked: the cells close into one bar with a sweeping light and take no input |
 | `disabled` | false | Locks the cells |
+| `readonly` | false | Shows the code and keeps it in the form, but typing and pasting do nothing. The input stays focusable, so the code can be selected and copied |
 
 ## Patterns
 
@@ -83,6 +84,9 @@ import { RubyOtp } from '@reazndev/ruby-ui/fields';
 - The hidden input has `autocomplete="one-time-code"`, so paste and SMS autofill work.
 - `aria-label` defaults to "One-time code"; give a specific name when the form has more than one.
 - `aria-invalid` is set while `invalid` is true.
+- `readonly` sets the native `readonly` attribute, so screen readers announce it, and the host
+  gets `data-readonly`. The input keeps focus and the thumb's focus ring; a form can still write
+  the value.
 - The quiet thumb slides to the next cell and returns to the first when you clear the code. A filled cell grows to full size.
 - While `busy`, the cells slide toward the middle until they touch and one well replaces theirs,
   with the skeleton's light sweep across it. Transforms only, so nothing around the cells moves.

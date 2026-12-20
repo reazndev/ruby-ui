@@ -28,12 +28,14 @@ const sources = fs
   .join('\n');
 
 /** Type aliases that are a union of string literals, e.g. `type Look = 'pill' | 'thumb'`. */
-// Filled in declaration order, so an alias of other aliases resolves once they are known.
+// Repeated until nothing changes, so an alias of an alias resolves whichever file is read first.
 const literalAliases = new Set();
-for (const [, name, body] of sources.matchAll(/export type (\w+)\s*=\s*([^;]+);/g)) {
-  if (isLiteralUnion(body)) {
-    literalAliases.add(name);
-  }
+const typeAliases = [...sources.matchAll(/export type (\w+)\s*=\s*([^;]+);/g)];
+for (let size = -1; size !== literalAliases.size;) {
+  size = literalAliases.size;
+  typeAliases
+    .filter(([, , body]) => isLiteralUnion(body))
+    .forEach(([, name]) => literalAliases.add(name));
 }
 
 function isLiteralUnion(type = '') {

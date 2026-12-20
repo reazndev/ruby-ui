@@ -46,12 +46,12 @@ slices = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-donut-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`slices: readonly RubyChartSlice[] = required`<br>`label: string = 'Total'` |
+| `ruby-donut-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`selectable: boolean = false`<br>`[(selected)]: number \| null = null`<br>`(pointActivate): RubyChartPointEvent`<br>`slices: readonly RubyChartSlice[] = required`<br>`label: string = 'Total'` |
 <!-- api:end -->
 
 ## Options
 
-Negative and nonfinite values contribute zero to the total.
+Negative and nonfinite values contribute zero to the total. A `selected` slice stays in the centre while nothing is hovered, and `label` defaults to the translated "Total". See the [selection, point templates and axis options](chart-frame.md#select-a-point-and-react-to-clicks).
 
 - `slices` (required): `{ name, value, slot? }` objects. Colors follow the position unless `slot` is
   set (1–8).

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyColorPicker, type RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import {
@@ -15,7 +16,7 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
 
 @Component({
   selector: 'sc-pick-color-page',
-  imports: [SC_KIT, RubyColorPicker, RubySelect],
+  imports: [SC_KIT, RubyColorPicker, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -60,7 +61,11 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
 
       <sc-section
         title="Playground"
-        [values]="{ placement: placement(), look: look() }"
+        [values]="{
+          placement: placement(),
+          look: look(),
+          readonly: readonly(),
+        }"
       >
         <div
           *rubyLazy
@@ -90,11 +95,13 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
               (valueChange)="look.set($event ?? 'popover')"
               aria-label="Look"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <ruby-color-picker
             [placement]="placement()"
             [look]="look()"
+            [readonly]="readonly()"
             [(value)]="tweaked"
           />
         </ng-container>
@@ -115,6 +122,7 @@ export class PickColorPage {
 
   protected readonly tweaked = signal('#a50f18');
   protected readonly look = signal<RubyColorPickerLook>('popover');
+  protected readonly readonly = signal(false);
   protected readonly lookOptions = pickOptions<RubyColorPickerLook>([
     'popover',
     'inline',

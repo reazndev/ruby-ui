@@ -47,7 +47,7 @@
     "ui": "bun --no-env-file tools/ui/node_modules/project-design-tokens/cli.mjs",
     "lint:booleans": "bun lint --no-script --config=bun-lint-boolean.json --format=agent projects tools",
     "lint:project": "bun lint --no-script --config=bun-lint-project.json --type-aware --format=agent \"projects/ui/**/*.ts\" \"projects/showcase/**/*.ts\"",
-    "test:lint": "bun test tools/check-knip.test.mjs && bun test tools/angular-ts/check.test.mjs tools/bun-angular/templates.test.mjs tools/lint/ruby.test.mjs"
+    "test:lint": "bun test tools/check-knip.test.mjs && bun test tools/angular-ts/check.test.mjs tools/bun-angular/templates.test.mjs tools/lint/ruby.test.mjs tools/api-docs/defaults.test.mjs"
   },
   "private": true,
   "trustedDependencies": [],

@@ -92,7 +92,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
 
       <sc-section
         title="Playground"
-        [values]="{ minLength: minLength(), disabled: disabled() }"
+        [values]="{ minLength: minLength(), readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -106,6 +106,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
               (valueChange)="minLength.set($event ?? 12)"
               aria-label="Minimum length"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -117,6 +118,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '@showcase/pages/field-shared/field'
                 type="password"
                 autocomplete="new-password"
                 [value]="pw()"
+                [readonly]="readonly()"
                 [disabled]="disabled()"
                 (input)="pw.set($any($event.target).value)"
               />
@@ -155,6 +157,7 @@ export class FieldPasswordPage {
     value,
     label: String(value),
   }));
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly samples = ['rubyrose', 'rubyrosegarden', 'Ruby-2026-ab', 'Ruby-2026-night!'];
 }

@@ -1,8 +1,8 @@
 ---
 name: Hover expand gallery
 group: Showpieces
-classes: [RubyHoverExpandGallery]
-selectors: [ruby-hover-expand-gallery]
+classes: [RubyHoverExpandGallery, RubyGalleryCaption, RubyGalleryMedia]
+selectors: [ruby-hover-expand-gallery, ng-template[rubyGalleryCaption], ng-template[rubyGalleryMedia]]
 showcase: /hover-expand-gallery
 summary: A strip of photographs where hovering, focusing or tapping shifts the wide frame to a new image
 layer: −1 (the tiles)
@@ -32,12 +32,32 @@ protected readonly photos: RubyGalleryItem[] = [
 <ruby-hover-expand-gallery [items]="photos" aria-label="Alpine light" />
 ```
 
+To draw your own caption, add the `rubyGalleryCaption` template from
+[expand-gallery](expand-gallery.md). Its context has the item, `index` and `active`. To replace the
+photo, add the `rubyGalleryMedia` template with the same context. It fills the frame, is clipped to
+it, and must stay visual only: the tile is the button and `alt` is its name.
+
+```ts
+import { RubyGalleryCaption } from '@reazndev/ruby-ui/signature';
+// Component imports: [RubyHoverExpandGallery, RubyGalleryCaption]
+```
+
+```html
+<ruby-hover-expand-gallery [items]="photos" aria-label="Alpine light">
+  <ng-template rubyGalleryCaption let-item let-active="active">
+    {{ active ? item.alt : item.label }}
+  </ng-template>
+</ruby-hover-expand-gallery>
+```
+
 ## API
 
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-hover-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`[(active)]: number = 1` |
+| `ruby-hover-expand-gallery` (RubyHoverExpandGallery) | `items: readonly RubyGalleryItem[] = required`<br>`[(active)]: number = 1` |
+| `ng-template[rubyGalleryCaption]` (RubyGalleryCaption) | – |
+| `ng-template[rubyGalleryMedia]` (RubyGalleryMedia) | – |
 <!-- api:end -->
 
 ## Gotchas
@@ -49,6 +69,7 @@ protected readonly photos: RubyGalleryItem[] = [
 
 ## Accessibility and motion
 
+- Each tile keeps `alt` as its accessible name. A caption template only changes what shows.
 - Hover, click, or tap to choose an image. The last image stays open when you leave.
 - Tab enters the strip; use the arrow keys to move between tiles. Below 640px the
   strip stacks vertically, and Up/Down take over from Left/Right.

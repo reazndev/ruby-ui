@@ -7,6 +7,15 @@
   @include modal.backdrop($blur: 6px, $exit: var(--t-move));
 }
 
+// Nonmodal: the page stays visible and usable around the panel.
+.ruby-dialog-scrim[data-nonmodal],
+:root[data-ruby-reduce-transparency] .ruby-dialog-scrim[data-nonmodal] {
+  pointer-events: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 @include scroll-lock.rules;
 
 // Public knobs (docs/restyling.md): --ruby-dialog-and-alert-dialog-width, -padding, -radius, -gap.

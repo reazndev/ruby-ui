@@ -133,6 +133,7 @@ const SPEND = [412, 268, 97, 74, 21];
           state: state(),
           mini: mini(),
           focus: focus(),
+          selectable: selectable(),
         }"
       >
         <div
@@ -172,6 +173,11 @@ const SPEND = [412, 268, 97, 74, 21];
               aria-label="Focus"
           /></label>
           <ruby-switch [(checked)]="mini">Mini</ruby-switch>
+          <ruby-switch
+            [(checked)]="selectable"
+            (checkedChange)="selected.set(null)"
+            >Selectable</ruby-switch
+          >
         </div>
         <ng-container *rubyLazy>
           <ruby-card class="card">
@@ -181,6 +187,8 @@ const SPEND = [412, 268, 97, 74, 21];
               [layout]="layout()"
               [state]="state()"
               [mini]="mini()"
+              [selectable]="selectable()"
+              [(selected)]="selected"
               [focus]="focus()"
               [labels]="weekdays"
               [series]="byClient"
@@ -232,6 +240,8 @@ export class ChartBarPage {
   protected readonly layout = signal<RubyBarLayout>('grouped');
   protected readonly state = signal<RubyChartState>('ready');
   protected readonly mini = signal(false);
+  protected readonly selectable = signal(false);
+  protected readonly selected = signal<number | null>(null);
   protected readonly orientationOptions = pickOptions<RubyBarOrientation>([
     'vertical',
     'horizontal',

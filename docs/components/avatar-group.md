@@ -1,8 +1,8 @@
 ---
 name: Avatar group
 group: Data display
-classes: [RubyAvatarGroup]
-selectors: [ruby-avatar-group]
+classes: [RubyAvatarGroup, RubyAvatarGroupItem, RubyAvatarGroupMore]
+selectors: [ruby-avatar-group, ng-template[rubyAvatarGroupItem], ng-template[rubyAvatarGroupMore]]
 showcase: /avatar
 summary: Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row
 layer: none
@@ -25,7 +25,7 @@ show a "+n" count for the rest.
 
 ```ts
 import { RubyAvatarGroup, RubyAvatarPerson } from '@reazndev/ruby-ui/display';
-// imports: [RubyAvatarGroup]
+// imports: [RubyAvatarGroup], plus RubyAvatarGroupItem or RubyAvatarGroupMore for custom faces
 
 protected readonly team: RubyAvatarPerson[] = [
   { name: 'Tess Ruby' },
@@ -42,7 +42,9 @@ protected readonly team: RubyAvatarPerson[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-avatar-group` | `referrerPolicy: ReferrerPolicy = –`<br>`crossOrigin: 'anonymous' \| 'use-credentials' = –`<br>`people: readonly RubyAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36` |
+| `ruby-avatar-group` (RubyAvatarGroup) | `referrerPolicy: ReferrerPolicy = –`<br>`crossOrigin: 'anonymous' \| 'use-credentials' = –`<br>`people: readonly RubyAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36`<br>`(picked): void`<br>`(pickedMore): void` |
+| `ng-template[rubyAvatarGroupItem]` (RubyAvatarGroupItem) | – |
+| `ng-template[rubyAvatarGroupMore]` (RubyAvatarGroupMore) | – |
 <!-- api:end -->
 
 ## Options
@@ -54,6 +56,15 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 - `total`: everyone in the group. The difference from `people` becomes the "+n" avatar. Leave it at
   the default (0) to show no count.
 - `size` (36): px, shared by every avatar in the group. The showcase uses 24, 28, 32, 40 and 56.
+- `(picked)`: a person's avatar was clicked or pressed with Enter or Space. Listening to it turns
+  every person's avatar into a button. Use it to open a profile.
+- `(pickedMore)`: the "+n" count was clicked or pressed. Listening to it turns the count into a
+  button. Use it to open the full list.
+- `<ng-template rubyAvatarGroupItem let-person let-i="index">`: replaces each person's photo or
+  initials. Each avatar keeps its shape, hue, tooltip, focus, role and the person's name as its
+  accessible name, so keep the face visual. Put `rubyShapeClip` on a picture to clip it to the face.
+- `<ng-template rubyAvatarGroupMore let-rest>`: replaces the "+n" text. `rest` is the number of people
+  it stands for. The count keeps its gray hue and its "n more" name.
 
 ## Patterns
 
@@ -63,6 +74,18 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 
 <!-- Everyone fits: no count -->
 <ruby-avatar-group [people]="assignees" [size]="24" />
+
+<!-- Custom faces: the photo, or an icon for people without one -->
+<ruby-avatar-group [people]="members" [total]="count" aria-label="Members">
+  <ng-template rubyAvatarGroupItem let-person>
+    @if (person.src) {
+      <img rubyShapeClip [src]="person.src" alt="" />
+    } @else {
+      <ruby-icon name="user" />
+    }
+  </ng-template>
+  <ng-template rubyAvatarGroupMore let-rest>{{ rest > 99 ? '99+' : rest }}</ng-template>
+</ruby-avatar-group>
 
 <!-- In a row with a label -->
 <div class="row">
@@ -82,6 +105,8 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 
 - The host is `role="group"` and the avatars are roving-focus items: the arrow keys move between them.
 - Each avatar has a tooltip with the person's name; the "+n" avatar reads "n more".
+- Avatars are pictures (`role="img"`) until the app listens to `(picked)`; then they are buttons with
+  the same name. The same goes for the count and `(pickedMore)`.
 - Keyboard focus fans the stack. A click's focus does not.
 - The component sets no name for the group: give it an `aria-label`, such as "Assignees".
 - Motion: the stack fans with ease-out, one avatar a beat after the other, and the tooltip glides

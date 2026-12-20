@@ -54,18 +54,20 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ disabled: disabled() }"
+        [values]="{ readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
           class="controls"
         >
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <div class="rows">
             <ruby-switch
               [(checked)]="checked"
+              [readonly]="readonly()"
               [disabled]="disabled()"
               >Auto-deploy</ruby-switch
             >
@@ -78,6 +80,7 @@ import { ScReadout } from '@showcase/pages/choice-shared/readout';
 })
 export class ChoiceSwitchPage {
   protected readonly checked = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly longLabel = 'Deploy every push to the main branch after checks pass';
 

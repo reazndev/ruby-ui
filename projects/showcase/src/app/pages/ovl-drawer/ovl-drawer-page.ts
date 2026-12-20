@@ -84,6 +84,7 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
           snap: snap(),
           dismissible: dismissible(),
           handleOnly: handleOnly(),
+          modal: modal(),
         }"
       >
         <div
@@ -116,11 +117,13 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
           /></label>
           <ruby-switch [(checked)]="dismissible">Dismissible</ruby-switch>
           <ruby-switch [(checked)]="handleOnly">Drag by handle only</ruby-switch>
+          <ruby-switch [(checked)]="modal">Modal</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <button
             rubyButton
             [rubyDialogTrigger]="live"
+            [rubyDialogTriggerModal]="modal()"
             >Open</button
           >
           <ng-template #live>
@@ -274,6 +277,7 @@ export class OvlDrawerPage {
   );
   protected readonly dismissible = signal(true);
   protected readonly handleOnly = signal(false);
+  protected readonly modal = signal(true);
   protected readonly sideOptions = pickOptions<RubyDrawerSide>(['bottom', 'right']);
   protected readonly snapOptions: Array<RubyPickOption<keyof typeof SNAPS>> = [
     { value: 'full', label: '[1]' },

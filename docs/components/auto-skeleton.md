@@ -70,6 +70,8 @@ Attributes used inside the region:
 `skeletonSamples(count, sample)` lays out rows before data arrives. Each sample's text sets the
 length of its bar. Pass a function to vary each sample.
 
+Set an app-wide default with `provideRuby({ defaults: { autoSkeleton: { delay: 200, minDuration: 500 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```ts

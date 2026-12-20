@@ -5,8 +5,10 @@ import {
   Component,
   computed,
   effect,
+  ElementRef,
   inject,
   input,
+  output,
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
@@ -15,6 +17,7 @@ import { answerParser, type RubySegment } from './markdown';
 import { RubyCodeBlock } from '../data/code-block';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyMotion } from '../foundations/motion/motion';
+import { RubyScrollFade } from '../layout/scroll-fade';
 import { RubyAnnouncer } from '../services/announcer';
 import { injectRubyLabels } from '../services/labels';
 
@@ -32,6 +35,13 @@ interface Reveal {
   readonly delay: number;
 }
 const AT_ONCE: Reveal = { look: '', delay: 0 };
+
+/** A click on a link in the answer. Call `event.preventDefault()` to route it yourself. */
+export interface RubyStreamLinkClick {
+  /** The link's target, already checked: http(s), mailto or a path inside the app. */
+  readonly href: string;
+  readonly event: MouseEvent;
+}
 
 // Completed chunks keep their input reference, so Angular only checks the growing tail.
 @Component({
@@ -62,6 +72,17 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
           }
         </strong>
       }
+      @case ('em') {
+        <em>
+          @for (w of segment().words; track w.i) {
+            <span
+              class="ruby-w {{ reveal()(w.i).look }}"
+              [style.animation-delay.ms]="reveal()(w.i).delay"
+              >{{ w.text }}</span
+            >{{ w.space }}
+          }
+        </em>
+      }
       @default {
         @for (w of segment().words; track w.i) {
           <span
@@ -82,7 +103,9 @@ class StreamSegment {
 /**
  * Text that grows as tokens arrive and reveals each new word from a soft blur, word by word. Words
  * already on screen keep their DOM nodes, so nothing re-renders, jumps or restarts. Understands
- * paragraphs, headings, lists, inline code, bold and fenced code blocks (shown in `ruby-code-block`).
+ * paragraphs, headings, lists, quotes, tables, inline code, bold, italics, links and fenced code
+ * blocks (shown in `ruby-code-block`). A link stays plain text until it is complete, and only
+ * http(s), mailto and in-app paths become links; `(linkClick)` lets the app route them.
  * Text that is already there when the component appears, or arrives while `streaming` is off,
  * shows at once. Streaming with no text yet, skeleton lines hold its place.
  *
@@ -90,13 +113,14 @@ class StreamSegment {
  */
 @Component({
   selector: 'ruby-streaming-text',
-  imports: [NgTemplateOutlet, RubyCodeBlock, RubyAutoSkeleton, StreamSegment],
+  imports: [NgTemplateOutlet, RubyCodeBlock, RubyAutoSkeleton, RubyScrollFade, StreamSegment],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ruby-stream',
     '[attr.data-streaming]': 'streaming() ? "" : null',
     '[attr.aria-busy]': 'streaming() || null',
+    '(click)': 'clicked($event)',
   },
   template: `
     <ng-template
@@ -104,12 +128,30 @@ class StreamSegment {
       let-segments
     >
       @for (s of segments; track $index) {
-        <ng-container>{{ s.lead }}</ng-container
-        ><span
-          rubyStreamSegment
-          [segment]="s"
-          [reveal]="reveal"
-        ></span>
+        <ng-container>{{ s.lead }}</ng-container>
+        @if (s.style === 'link') {
+          <!-- No href until the link is complete and its target is allowed: plain text till then. -->
+          <a
+            class="ruby-stream-link"
+            [attr.href]="s.href"
+            [attr.rel]="s.href && external.test(s.href) ? 'noopener noreferrer' : null"
+          >
+            @for (p of s.parts; track $index) {
+              <ng-container>{{ p.lead }}</ng-container
+              ><span
+                rubyStreamSegment
+                [segment]="p"
+                [reveal]="reveal"
+              ></span>
+            }
+          </a>
+        } @else {
+          <span
+            rubyStreamSegment
+            [segment]="s"
+            [reveal]="reveal"
+          ></span>
+        }
       }
     </ng-template>
     @if (waiting()) {
@@ -145,6 +187,49 @@ class StreamSegment {
             }
           </ol>
         }
+        @case ('quote') {
+          <blockquote>
+            @for (para of b.paragraphs; track $index) {
+              <p><ng-container *ngTemplateOutlet="line; context: { $implicit: para }" /></p>
+            }
+          </blockquote>
+        }
+        @case ('table') {
+          <!-- Focusable only while it scrolls, so keyboard users can scroll a wide table. -->
+          <div
+            class="ruby-stream-table"
+            rubyScrollFade
+            #fade="rubyScrollFade"
+            [attr.tabindex]="fade.start() || fade.end() ? 0 : null"
+          >
+            <table>
+              <thead>
+                <tr>
+                  @for (cell of b.head; track $index) {
+                    <th
+                      scope="col"
+                      [style.text-align]="b.align[$index]"
+                      ><ng-container *ngTemplateOutlet="line; context: { $implicit: cell }"
+                    /></th>
+                  }
+                </tr>
+              </thead>
+              @if (b.rows.length) {
+                <tbody>
+                  @for (row of b.rows; track $index) {
+                    <tr>
+                      @for (cell of row; track $index) {
+                        <td [style.text-align]="b.align[$index]"
+                          ><ng-container *ngTemplateOutlet="line; context: { $implicit: cell }"
+                        /></td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              }
+            </table>
+          </div>
+        }
         @case ('code') {
           <ruby-code-block
             class="ruby-stream-block"
@@ -170,7 +255,8 @@ class StreamSegment {
       font: 400 var(--ruby-streaming-text-font-size, 15px)/1.6 var(--font);
       overflow-wrap: anywhere;
     }
-    .ruby-stream > :is(p, h4, ul, ol) {
+    .ruby-stream > :is(p, h4, ul, ol, blockquote),
+    .ruby-stream blockquote > p {
       margin: 0;
     }
     .ruby-stream > h4 {
@@ -190,6 +276,55 @@ class StreamSegment {
     }
     .ruby-stream strong {
       font-weight: 650;
+    }
+    .ruby-stream-link {
+      border-radius: 4px;
+    }
+    .ruby-stream-link[href] {
+      color: var(--accent-fg);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+      text-underline-offset: 0.15em;
+      transition: text-decoration-color var(--t-hover) var(--ease-out);
+    }
+    .ruby-stream-link[href]:hover {
+      text-decoration-color: currentColor;
+    }
+    .ruby-stream > blockquote {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 14px;
+      box-shadow: inset 2px 0 var(--row-line);
+      color: var(--fg-2);
+    }
+    .ruby-stream-table {
+      overflow-x: auto;
+      border-radius: 6px;
+    }
+    .ruby-stream-table table {
+      min-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      overflow-wrap: normal;
+    }
+    .ruby-stream-table :is(th, td) {
+      padding: 6px 12px;
+      box-shadow: inset 0 -1px var(--row-line);
+      text-align: start;
+      vertical-align: top;
+    }
+    .ruby-stream-table :is(th, td):first-child {
+      padding-left: 0;
+    }
+    .ruby-stream-table th {
+      color: var(--fg-2);
+      font-weight: 600;
+    }
+    .ruby-stream-table tbody tr:last-child td {
+      box-shadow: none;
     }
     .ruby-stream-code {
       padding: 1px 5px;
@@ -232,7 +367,16 @@ export class RubyStreamingText {
   readonly text = input.required<string>();
   /** While on, new words reveal; turn it off when the stream ends. */
   readonly streaming = input(false, { transform: booleanAttribute });
+  /**
+   * A link in the answer was clicked. Links only have allowed targets, and the browser follows
+   * them unless the handler calls `event.preventDefault()`, for example to route inside the app.
+   * In-app paths come from the model's text too: check the target against the routes the user
+   * may open before you navigate.
+   */
+  readonly linkClick = output<RubyStreamLinkClick>();
 
+  /** An http(s) link, in any letter case, which opens with `rel="noopener noreferrer"`. */
+  protected readonly external = /^https?:/i;
   /** Streaming with nothing received yet: skeleton lines hold the answer's place. */
   protected readonly waiting = computed(() => this.streaming() && this.text() === '');
   /** Sets the skeleton's line lengths: one full line and a shorter one. */
@@ -240,6 +384,7 @@ export class RubyStreamingText {
     'An answer is on its way and will begin streaming here in a moment, word by word.';
 
   private readonly motion = inject(RubyMotion);
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** How each word appears, by word index. */
   private reveals: Reveal[] = [];
   /** The time the next new word may start, so each burst flows in word by word. */
@@ -254,7 +399,8 @@ export class RubyStreamingText {
       this.reveals = [];
     }
     this.parsed = text;
-    return this.parse(text);
+    // Once the stream ends, a link or marker left unfinished at the end reads as text.
+    return this.parse(text, !this.streaming());
   });
 
   constructor() {
@@ -271,6 +417,16 @@ export class RubyStreamingText {
         was = streaming;
       });
     });
+  }
+
+  protected clicked(event: MouseEvent): void {
+    const link =
+      event.target instanceof Element ? event.target.closest('a.ruby-stream-link') : null;
+    const href = link?.getAttribute('href');
+    // A nested answer reports its own links.
+    if (href != null && link?.closest('.ruby-stream') === this.host) {
+      this.linkClick.emit({ href, event });
+    }
   }
 
   /**

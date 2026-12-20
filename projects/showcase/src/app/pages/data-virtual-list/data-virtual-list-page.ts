@@ -1,7 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyVirtualItem, RubyVirtualList, type RubyVirtualListLook } from '@reazndev/ruby-ui/data';
+import {
+  RubyVirtualItem,
+  RubyVirtualList,
+  type RubyVirtualListAnchor,
+  type RubyVirtualListLook,
+} from '@reazndev/ruby-ui/data';
 import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
@@ -103,7 +108,13 @@ import { LOGS } from './demo-logs';
 
       <sc-section
         title="Playground"
-        [values]="{ look: look(), itemSize: itemSize(), loading: loading() }"
+        [values]="{
+          look: look(),
+          itemSize: itemSize(),
+          anchor: anchor(),
+          reachThreshold: reachThreshold(),
+          loading: loading(),
+        }"
       >
         <div
           *rubyLazy
@@ -125,6 +136,22 @@ import { LOGS } from './demo-logs';
               (valueChange)="itemSize.set($event ?? 34)"
               aria-label="Row height"
           /></label>
+          <label class="ctrl"
+            >Anchor
+            <ruby-select
+              [options]="anchorOptions"
+              [value]="anchor()"
+              (valueChange)="anchor.set($event ?? 'top')"
+              aria-label="Anchor"
+          /></label>
+          <label class="ctrl"
+            >Reach threshold
+            <ruby-select
+              [options]="thresholdOptions"
+              [value]="reachThreshold()"
+              (valueChange)="reachThreshold.set($event ?? 200)"
+              aria-label="Reach threshold"
+          /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -133,6 +160,8 @@ import { LOGS } from './demo-logs';
             [items]="logs"
             [look]="look()"
             [itemSize]="itemSize()"
+            [anchor]="anchor()"
+            [reachThreshold]="reachThreshold()"
             [loading]="loading()"
           >
             <ng-template
@@ -225,7 +254,17 @@ export class DataVirtualListPage {
   protected readonly logs = LOGS;
   protected readonly look = signal<RubyVirtualListLook>('well');
   protected readonly itemSize = signal(34);
+  protected readonly anchor = signal<RubyVirtualListAnchor>('top');
+  protected readonly reachThreshold = signal(200);
   protected readonly loading = signal(false);
   protected readonly lookOptions = pickOptions<RubyVirtualListLook>(['well', 'lines']);
-  protected readonly sizeOptions = [28, 34, 44].map((value) => ({ value, label: `${value} px` }));
+  protected readonly sizeOptions = [28, 34, 44].map((value) => ({
+    value,
+    label: `${value} px`,
+  }));
+  protected readonly anchorOptions = pickOptions<RubyVirtualListAnchor>(['top', 'bottom']);
+  protected readonly thresholdOptions = [100, 200, 400].map((value) => ({
+    value,
+    label: `${value} px`,
+  }));
 }

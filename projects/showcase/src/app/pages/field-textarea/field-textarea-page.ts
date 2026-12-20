@@ -126,7 +126,7 @@ Locked while the review runs.</textarea>
       </sc-section>
       <sc-section
         title="Playground"
-        [values]="{ rows: rows(), disabled: disabled() }"
+        [values]="{ rows: rows(), readonly: readonly(), disabled: disabled() }"
       >
         <div
           *rubyLazy
@@ -140,6 +140,7 @@ Locked while the review runs.</textarea>
               (valueChange)="rows.set($event ?? 2)"
               aria-label="Minimum rows"
           /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -149,6 +150,7 @@ Locked while the review runs.</textarea>
               <textarea
                 rubyTextarea
                 [rows]="rows()"
+                [readonly]="readonly()"
                 [disabled]="disabled()"
                 placeholder="Type, then press Enter for a new line"
               ></textarea>
@@ -182,6 +184,7 @@ export class FieldTextareaPage {
   protected readonly comment = signal('');
   protected readonly rows = signal(2);
   protected readonly rowOptions = [1, 2, 4].map((value) => ({ value, label: String(value) }));
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
   protected readonly long = Array.from(
     { length: 8 },

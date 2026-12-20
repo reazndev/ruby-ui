@@ -78,6 +78,8 @@ For a richer heading, project `<ng-template rubyAccordionTitle>Billing</ng-templ
   one. `bodyAlign="title"` indents it past the icon so it lines up with the title text. Without
   icons both give the same result.
 
+Set an app-wide default with `provideRuby({ defaults: { accordion: { keepMounted: false } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ### Mount expensive content only while open

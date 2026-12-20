@@ -20,7 +20,7 @@ import { RubyContentSwap } from '../effects';
 import { RubyButtonBody, RubyButtonSurface, type RubyButtonVariant } from './button-surface';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyCheck, rubyCopy } from '../icons';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr } from '../services/labels';
 
 /** How long the check stays before the icon morphs back. Feedback time, not motion: not scaled. */
 const COPIED_MS = 1600;
@@ -77,14 +77,15 @@ const COPIED_MS = 1600;
   styleUrl: './copy-button.scss',
 })
 export class RubyCopyButton extends RubyButtonSurface {
-  private readonly t = injectRubyLabels();
   readonly value = input.required<string>();
   /** Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text. */
   readonly variant = input<Extract<RubyButtonVariant, 'ghost' | 'secondary'> | null>(null);
   /** Announced to screen readers after copying. */
-  readonly announce = input(this.t.copied);
+  readonly announceOverride = input<string>(undefined, { alias: 'announce' });
+  readonly announce = injectLabelOr(this.announceOverride, 'copied');
   /** The label shown while copied, when the button has text. */
-  readonly copiedLabel = input(this.t.copied);
+  readonly copiedLabelOverride = input<string>(undefined, { alias: 'copiedLabel' });
+  readonly copiedLabel = injectLabelOr(this.copiedLabelOverride, 'copied');
   readonly copiedChange = output<boolean>();
 
   readonly copied = signal(false);

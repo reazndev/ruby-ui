@@ -1,10 +1,17 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyImage, RubyLightbox, RubyLightboxGroup } from '@reazndev/ruby-ui/media';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  RubyImage,
+  RubyLightbox,
+  RubyLightboxGroup,
+  type RubyLightboxKind,
+} from '@reazndev/ruby-ui/media';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/media-shared/media';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-media-lightbox-page',
-  imports: [MEDIA_IMPORTS, RubyImage, RubyLightbox, RubyLightboxGroup],
+  imports: [MEDIA_IMPORTS, RubyImage, RubyLightbox, RubyLightboxGroup, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -49,6 +56,40 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/med
           </button>
         </ng-container>
       </sc-section>
+
+      <sc-section
+        title="Playground"
+        [values]="{ kind: kind() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Media
+            <ruby-select
+              [options]="kindOptions"
+              [value]="kind()"
+              (valueChange)="kind.set($event ?? 'image')"
+              aria-label="Media"
+          /></label>
+        </div>
+        <ng-container *rubyLazy>
+          <button
+            class="thumb demo"
+            [rubyLightbox]="kind() === 'video' ? video : scenes[0].src"
+            [rubyLightboxKind]="kind()"
+            [attr.aria-label]="(kind() === 'video' ? 'Play ' : 'Open ') + scenes[0].alt"
+          >
+            <ruby-image
+              [src]="scenes[0].src"
+              [alt]="scenes[0].alt"
+              ratio="3/2"
+              [lazy]="false"
+            />
+          </button>
+        </ng-container>
+      </sc-section>
     </sc-page>
   `,
   styles: [
@@ -80,4 +121,8 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '@showcase/pages/med
 export class MediaLightboxPage {
   protected readonly covers = COVERS;
   protected readonly scenes = SCENES;
+  /** The video player demo's clip; its first frame matches the thumbnail. */
+  protected readonly video = 'media/fog-loop.webm';
+  protected readonly kind = signal<RubyLightboxKind>('image');
+  protected readonly kindOptions = pickOptions<RubyLightboxKind>(['image', 'video']);
 }

@@ -48,6 +48,7 @@ protected readonly rubyChevronDown = rubyChevronDown;
 | `[rubyCollapsible], ruby-collapsible` (RubyCollapsible) | from primitive: open, defaultOpen, disabled<br>`(openChange): boolean` |
 | `[rubyCollapsibleTrigger]` (RubyCollapsibleTrigger) | – |
 | `ruby-collapsible-content, [rubyCollapsibleContent]` (RubyCollapsibleContent) | – |
+| `ng-template[rubyCollapsibleLazy]` (RubyCollapsibleLazy) | – |
 <!-- api:end -->
 
 ## Options

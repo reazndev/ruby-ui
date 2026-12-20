@@ -1,14 +1,18 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   DestroyRef,
+  Directive,
   effect,
   ElementRef,
   inject,
   input,
   signal,
+  TemplateRef,
   viewChild,
   viewChildren,
   ViewEncapsulation,
@@ -19,7 +23,7 @@ import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyMotion } from '../../foundations/motion/motion';
 import { nonZeroOr } from '../../foundations/numeric';
-import { injectRubyLabels } from '../../services/labels';
+import { injectLabelOr } from '../../services/labels';
 import { RubyScrollRoot } from '../../services/scroll-root';
 
 export interface RubyTocItem {
@@ -30,6 +34,25 @@ export interface RubyTocItem {
   readonly level?: 1 | 2;
 }
 
+/** What a `rubyTocLink` template gets for one link. */
+export interface RubyTocLinkContext {
+  readonly $implicit: RubyTocItem;
+  /** True for the section the reader is in. */
+  readonly current: boolean;
+}
+
+/** Custom content inside every link; the link itself, its `href` and its click stay the same. */
+@Directive({ selector: 'ng-template[rubyTocLink]' })
+export class RubyTocLinkTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyTocLinkTemplate,
+    _context: unknown,
+  ): _context is RubyTocLinkContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyTocLinkContext>>(TemplateRef);
+}
+
 /** `thumb`: a ruby thumb slides to the current link. `progress`: the rail fills down to it. */
 export type RubyTocLook = 'thumb' | 'progress';
 
@@ -38,13 +61,13 @@ export type RubyTocLook = 'thumb' | 'progress';
  * third of the scroller is current, and a ruby thumb slides to it along a −1 rail. With
  * `look="progress"` the rail fills from the top down to the current link instead, jogging in around
  * subsections, and the links already read light up. Clicking a link moves the mark straight to it
- * and scrolls to its heading.
+ * and scrolls to its heading. An `ng-template rubyTocLink` replaces the label inside each link.
  *
  *   <ruby-toc [items]="sections" [scrollRoot]="article" />
  */
 @Component({
   selector: 'ruby-toc',
-  imports: [RubyIndicator, RubyTocRail],
+  imports: [NgTemplateOutlet, RubyIndicator, RubyTocRail],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toc.scss',
@@ -82,8 +105,18 @@ export type RubyTocLook = 'thumb' | 'progress';
           [attr.data-level]="item.level ?? 1"
           [attr.data-read]="i <= currentIndex() ? '' : null"
           [attr.aria-current]="current() === item.id ? 'location' : null"
+          [attr.aria-label]="custom() ? item.label : null"
           (click)="go($event, item.id)"
-          ><span class="ruby-toc-label">{{ item.label }}</span></a
+          ><span class="ruby-toc-label">
+            @if (custom(); as t) {
+              <ng-container
+                [ngTemplateOutlet]="t.template"
+                [ngTemplateOutletContext]="{ $implicit: item, current: current() === item.id }"
+              />
+            } @else {
+              {{ item.label }}
+            }
+          </span></a
         >
       }
     </nav>
@@ -91,12 +124,13 @@ export type RubyTocLook = 'thumb' | 'progress';
   host: { class: 'ruby-toc', '[attr.data-look]': 'look()' },
 })
 export class RubyToc {
-  private readonly t = injectRubyLabels();
   readonly items = input.required<readonly RubyTocItem[]>();
   /** The element that scrolls. Empty: the sidebar's main panel while it scrolls around the table, otherwise the window. */
   readonly scrollRoot = input<HTMLElement | null>(null);
-  readonly label = input(this.t.toc);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'toc');
   readonly look = input<RubyTocLook>('thumb');
+  protected readonly custom = contentChild(RubyTocLinkTemplate);
 
   protected readonly current = signal<string | null>(null);
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');

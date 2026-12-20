@@ -78,7 +78,12 @@ export class RubyAutoFit {
       return;
     }
     const cs = getComputedStyle(box);
-    const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    // Firefox leaves an input's padding out of clientWidth, so an input is measured from its border box.
+    const inner =
+      box instanceof HTMLInputElement
+        ? box.offsetWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth)
+        : box.clientWidth;
+    const room = inner - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const max = this.max();
     const width = this.measure(nonEmpty(text) ?? '0', max);
     if (room === 0 || width === 0) {

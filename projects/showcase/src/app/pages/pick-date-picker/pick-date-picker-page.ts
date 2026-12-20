@@ -83,17 +83,6 @@ const today = new Date();
         </ng-container>
       </sc-section>
 
-      <sc-section title="Week starts on Sunday">
-        <ng-container *rubyLazy>
-          <ruby-date-picker
-            [firstDayOfWeek]="7"
-            [(date)]="sunday"
-            placeholder="Due date"
-            aria-label="Due date"
-          />
-        </ng-container>
-      </sc-section>
-
       <sc-section title="Disabled">
         <ng-container *rubyLazy>
           <ruby-date-picker
@@ -141,6 +130,9 @@ const today = new Date();
           look: look(),
           firstDay: firstDay(),
           disabled: disabled(),
+          readonly: readonly(),
+          clearable: clearable(),
+          jumps: jumps(),
         }"
       >
         <div
@@ -179,7 +171,12 @@ const today = new Date();
               (valueChange)="firstDay.set($event ?? 1)"
               aria-label="Week starts on"
           /></label>
+          <ruby-switch [(checked)]="jumps">Month and year navigation</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
+          @if (!disabled() && !readonly()) {
+            <ruby-switch [(checked)]="clearable">Clearable</ruby-switch>
+          }
         </div>
         <ng-container *rubyLazy>
           <ruby-date-picker
@@ -187,6 +184,9 @@ const today = new Date();
             [look]="look()"
             [firstDayOfWeek]="firstDay()"
             [disabled]="disabled()"
+            [readonly]="readonly()"
+            [clearable]="clearable()"
+            [jumps]="jumps()"
             [(date)]="tweaked"
             placeholder="Due date"
             aria-label="Due date"
@@ -211,7 +211,6 @@ export class PickDatePickerPage {
     new Date(today.getFullYear(), today.getMonth(), today.getDate()),
   );
 
-  protected readonly sunday = signal<Date | undefined>(undefined);
   protected readonly lookOptions = pickOptions<RubyDatePickerLook>([
     'presets',
     'field',
@@ -225,6 +224,9 @@ export class PickDatePickerPage {
   protected readonly look = signal<RubyDatePickerLook>('presets');
   protected readonly firstDay = signal<1 | 7>(1);
   protected readonly disabled = signal(false);
+  protected readonly readonly = signal(false);
+  protected readonly clearable = signal(false);
+  protected readonly jumps = signal(false);
 
   protected readonly due = new FormControl<Date | undefined>(undefined);
   protected readonly value = toSignal(this.due.valueChanges, { initialValue: this.due.value });

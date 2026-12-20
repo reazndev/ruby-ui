@@ -41,7 +41,7 @@ readonly page = signal(1);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-pagination` | `size: number = 7`<br>`edges: boolean = false`<br>`hrefFor: (page: number) => string \| null = –`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>`(pageChange): number` |
+| `ruby-pagination` | `size: number = 7`<br>`edges: boolean = false`<br>`hrefFor: (page: number) => string \| null = –`<br>`linkFor: (page: number) => RubyPageLink \| null = –`<br>`hasPrevious: boolean = –`<br>`hasNext: boolean = –`<br>`pageLabel: (page: number) => string = –`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>`(pageChange): number` |
 <!-- api:end -->
 
 ## Options
@@ -49,9 +49,23 @@ readonly page = signal(1);
 - `pageCount`: the number of pages. Values below 1 show one page.
 - `size` (default 7): the most slots shown, gaps included. The showcase uses odd sizes (5, 7, 9).
   On narrow containers the component shows fewer slots by itself so the tray stays inside the width.
+- Set `size` and `edges` for an app or a route with
+  `provideRubyDefaults({ pagination: { size: 5, edges: true } })` ([configuration](../configuration.md));
+  inputs on the element win.
 - `label` (default `Pagination`): names the navigation landmark.
 - `disabled`: greys out the tray and stops every control.
 - `page` (two-way): the current page, counting from 1.
+- `linkFor`: a router link per page, in any form `routerLink` takes (commands, a URL tree or a
+  URL). Numbers and arrows become links, so Ctrl or Cmd click and middle click open a new tab.
+  A plain click also emits `pageChange`, so `[(page)]` moves at once. Return `null` to keep a button.
+- `hrefFor`: a native URL per page, for pages outside the Angular router. Numbers and arrows become
+  links and load the URL. Return `null` to keep a button.
+- `hasNext`: set it when the total is unknown. The numbers run up to the next page and a gap
+  follows, `pageCount` is ignored, and Last is hidden. `false` disables Next.
+- `hasPrevious`: whether a previous page exists, for cursor paging. Unset, every page after the
+  first has one.
+- `pageLabel`: the text of each number, such as `(page) => months[page - 1]`. The label is also the
+  number's accessible name, so screen readers read what sighted users see. Slots grow to fit it.
 
 ## Patterns
 
@@ -74,6 +88,46 @@ readonly perPage = 20;
 readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 ```
 
+### Page in the URL
+
+`linkFor` turns numbers and arrows into router links. They open in a new tab on Ctrl or Cmd click
+and keep the page on reload. Return a URL tree to change only the `page` query parameter.
+
+```ts
+import { inject, input, numberAttribute } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+
+private readonly router = inject(Router);
+private readonly route = inject(ActivatedRoute);
+// With withComponentInputBinding(), ?page=3 sets this input.
+readonly page = input(1, { transform: numberAttribute });
+readonly pageLink = (page: number) =>
+  this.router.createUrlTree([], {
+    relativeTo: this.route,
+    queryParams: { page },
+    queryParamsHandling: 'merge',
+  });
+```
+
+```html
+<ruby-pagination [page]="page()" [pageCount]="pageCount()" [linkFor]="pageLink" />
+```
+
+### Unknown total or cursor paging
+
+Bind `hasNext` to what the server reports. Keep the cursor of each page you have loaded, so the
+numbers up to the current page and Previous can go back. The app fetches and caches the pages.
+
+```ts
+readonly page = signal(1);
+readonly cursors = signal<(string | null)[]>([null]);
+readonly nextCursor = signal<string | null>(null);
+```
+
+```html
+<ruby-pagination [(page)]="page" [hasNext]="nextCursor() !== null" (pageChange)="load($event)" />
+```
+
 ## Design advice
 
 - Put it under the content it pages, aligned to the end. The tray is the surface; don't wrap it in a
@@ -86,7 +140,11 @@ readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 
 - Each number stays on the same layer as it slides into its slot.
 - The host is a navigation landmark named by `label` ("Pagination" by default).
-- Previous and Next are labelled "Previous page" and "Next page"; each number is labelled "Page N".
+- Previous and Next are labelled "Previous page" and "Next page"; each number is labelled "Page N",
+  or with `pageLabel`, by its label.
+- With `linkFor` or `hrefFor` the numbers and arrows are links. Tab moves between them, Enter
+  follows one, and the current page has `aria-current="page"`. An arrow at either end is a disabled
+  button, not a link.
 - The arrow at the first or last page is disabled, and it stops being hovered there.
 - Motion: the current thumb slides from one number to the next; the hover pill follows the pointer
   across numbers and arrows alike, with no dead zones. When the window of pages moves, the numbers
@@ -109,5 +167,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - The component doesn't clamp `page`. When `pageCount` shrinks below the current page, set `page` to
   the new last page yourself (the showcase does).
 - Gaps (`…`) are plain text, not buttons. The component hides them from screen readers.
-
-- Set `edges` to show first and last buttons when seven page slots fit. Supply `[hrefFor]="pageUrl"` with `pageUrl = (page: number) => "?page=" + page` for native numbered links. Return `null` for a button.
+- Set `edges` to show first and last buttons when seven page slots fit. With an unknown total only
+  First shows.
+- `hasNext` switches the pager to an unknown total. Leave it unset when you know `pageCount`.
+- Don't navigate again in a `pageChange` handler when you use `linkFor`; the link already did.

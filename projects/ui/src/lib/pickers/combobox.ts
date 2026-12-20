@@ -13,16 +13,35 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { NgpCombobox } from 'ng-primitives/combobox';
+import { type NgpCombobox } from 'ng-primitives/combobox';
 import { uniqueId } from 'ng-primitives/utils';
 
-import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
-import { optionRows, type RubyPickOption } from './option';
+import {
+  comboValue,
+  optionValue,
+  RUBY_COMBO_IMPORTS,
+  RubyComboField,
+  syncComboOpen,
+} from './combo-parts';
+import {
+  compareValues,
+  listOf,
+  optionRows,
+  pickedOptions,
+  type RubyPickOption,
+  sameText,
+} from './option';
+import { type RubyPickPlacement } from './pick-float';
+import { RubyIconButton } from '../actions/button';
 import { provideValueAccessor } from '../choice/form-control';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import { requireElement } from '../foundations/targets';
-import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
-import { injectRubyLabels } from '../services/labels';
+import { rubyChevronsUpDown, rubyPlus, rubySearch, rubyX } from '../icons/icons';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
+
+/** The value of the create row. It never reaches `value`. */
+const CREATE = Symbol('create');
 
 /**
  * A text field with a list of suggestions that narrows as you type, on ng-primitives combobox
@@ -32,10 +51,11 @@ import { injectRubyLabels } from '../services/labels';
  *   <ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
  *   <ruby-combobox [options]="people" formControlName="owner" aria-label="Owner" />
  *   <ruby-combobox [options]="people" [formField]="form.owner" aria-label="Owner" />
+ *   <ruby-combobox [options]="tags" createLabel="Create" (create)="addTag($event)" … />
  */
 @Component({
   selector: 'ruby-combobox',
-  imports: [RubySmoothCaret, RUBY_COMBO_IMPORTS],
+  imports: [RubySmoothCaret, RubyIconButton, RUBY_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyCombobox)],
@@ -52,7 +72,9 @@ import { injectRubyLabels } from '../services/labels';
       [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement()"
     >
-      <ruby-icon [icon]="searchIcon" />
+      @if (searchIcon()) {
+        <ruby-icon [icon]="searchGlyph" />
+      }
       <input
         #input
         rubySmoothCaret
@@ -64,11 +86,30 @@ import { injectRubyLabels } from '../services/labels';
         [attr.aria-label]="label()"
         [attr.aria-required]="formRequired()"
         [attr.aria-invalid]="showInvalid() || null"
+        [readOnly]="readonly()"
+        [attr.aria-readonly]="readonly() || null"
         (input)="typed($event)"
-        (focus)="selectLabel()"
-        (click)="cb.openDropdown()"
+        (focus)="focused(cb)"
+        (click)="!locked() && cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
+      @if (clearable() && !locked()) {
+        <button
+          rubyIconButton
+          type="button"
+          size="sm"
+          round
+          class="ruby-pick-clear"
+          [icon]="clearIcon"
+          [attr.data-empty]="picked().length ? null : ''"
+          [attr.tabindex]="picked().length ? 0 : -1"
+          [attr.aria-hidden]="!picked().length || null"
+          [aria-label]="labels.clear"
+          (keydown.enter)="$event.stopPropagation()"
+          (mousedown)="$event.preventDefault()"
+          (click)="clear()"
+        ></button>
+      }
       <button
         ngpComboboxButton
         type="button"
@@ -93,9 +134,13 @@ import { injectRubyLabels } from '../services/labels';
           [rows]="rows()"
           [emptyText]="emptyText()"
           [row]="optionTemplate()"
+          [emptyTemplate]="emptyTemplate()"
+          [groupTemplate]="groupTemplate()"
           [loading]="loading()"
-          [selection]="[value()]"
+          [selection]="picked()"
           [query]="query()"
+          [create]="createRow()"
+          (scrollEnd)="scrollEnd.emit()"
         >
         </div>
       </div>
@@ -105,30 +150,75 @@ import { injectRubyLabels } from '../services/labels';
 })
 export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   protected readonly labels = injectRubyLabels();
-  readonly id = input(uniqueId('ruby-combobox'));
-  readonly emptyText = input<string | null>(null);
-  readonly filter = input(true, { transform: booleanAttribute });
-  readonly queryChange = output<string>();
-  readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
-  readonly options = input.required<ReadonlyArray<RubyPickOption<T>>>();
-  readonly value = model<T | undefined>(undefined);
+  private readonly defaults = injectRubyDefaults('combobox');
+  public readonly id = input(uniqueId('ruby-combobox'));
+  public override readonly placement = input<RubyPickPlacement>(
+    this.defaults.placement ?? 'bottom-start',
+  );
+  public readonly emptyText = input<string | null>(null);
+  public readonly filter = input(true, { transform: booleanAttribute });
+  public readonly queryChange = output<string>();
+  public readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
+  public readonly options = input.required<ReadonlyArray<RubyPickOption<T>>>();
+  public readonly value = model<T | undefined>(undefined);
   protected readonly primitiveValue = computed(() => comboValue(this.value()));
   protected readonly control = this.value;
   protected readonly empty = undefined;
-  readonly placeholder = input(this.labels.search);
+  public readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  public readonly placeholder = injectLabelOr(this.placeholderOverride, 'search');
   /** The options are on their way: the open list shows skeleton rows. */
-  readonly loading = input(false, { transform: booleanAttribute });
+  public readonly loading = input(false, { transform: booleanAttribute });
+  /**
+   * The option of a picked value that `options` does not hold yet, such as a saved value before
+   * a server search returns it. A fresh option in `options` wins, matched with `compareWith`.
+   */
+  public readonly selectedOption = input<RubyPickOption<T> | null>(null);
+  /** A button in the field that clears the picked value. */
+  public readonly clearable = input(this.defaults.clearable ?? false, {
+    transform: booleanAttribute,
+  });
+  /** Whether the list is open. Bind `[(open)]` to open it from code or follow it. */
+  public readonly open = model(false);
+  /** Open the list when the field takes focus, not only on a click or a key. */
+  public readonly openOnFocus = input(this.defaults.openOnFocus ?? false, {
+    transform: booleanAttribute,
+  });
+  /** The magnifier at the start of the field. */
+  public readonly searchIcon = input(this.defaults.searchIcon ?? true, {
+    transform: booleanAttribute,
+  });
+  /**
+   * Adds a last row that offers the typed text when no option has that label. A string shows as
+   * `Create "text"`; a function returns the whole row label. Picking the row emits `(create)`.
+   */
+  public readonly createLabel = input<string | ((query: string) => string) | null>(null);
+  /**
+   * The user picked the create row. Carries the typed text, trimmed. Add the option and set
+   * `value` (or the form control) to pick it; the field does not change `value` itself.
+   */
+  public readonly create = output<string>();
+  /** The list scrolled to its last rows: append the next page to `options`. */
+  public readonly scrollEnd = output<void>();
 
-  protected readonly searchIcon = rubySearch;
+  protected readonly searchGlyph = rubySearch;
+  protected readonly clearIcon = rubyX;
   protected readonly chevrons = rubyChevronsUpDown;
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
   /** What the user typed since the list opened. While not typing, the field shows the picked label. */
   private readonly typing = signal(false);
 
-  private readonly selected = computed(
-    () => this.options().find((o) => this.compareWith()(o.value, this.value())) ?? null,
+  /** A form reset writes null: it means nothing is picked, and never reaches compareWith. */
+  protected readonly picked = computed(() => listOf(this.value()));
+  /** A server search (`filter` off) keeps the picked label while its results swap or load. */
+  private readonly known = pickedOptions(
+    this.options,
+    this.picked,
+    this.compareWith,
+    () => !this.filter(),
+    () => listOf(this.selectedOption()),
   );
+  private readonly selected = computed(() => this.known()[0] ?? null);
   protected readonly text = computed(() =>
     this.typing() ? this.query() : (this.selected()?.label ?? ''),
   );
@@ -136,14 +226,33 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
     optionRows(this.options(), this.filter() && this.typing() ? this.query() : '', this.loading()),
   );
 
-  private readonly combobox = viewChild.required(NgpCombobox);
+  /** The row that offers the typed text, while no option has that label. */
+  protected readonly createRow = computed((): RubyPickOption<unknown> | null => {
+    const label = this.createLabel();
+    const text = this.query().trim();
+    if (
+      label === null ||
+      text === '' ||
+      !this.typing() ||
+      this.loading() ||
+      this.options().some((o) => sameText(o.label, text))
+    ) {
+      return null;
+    }
+    return {
+      value: CREATE,
+      label: typeof label === 'string' ? `${label} "${text}"` : label(text),
+      icon: rubyPlus,
+    };
+  });
 
-  constructor() {
+  public constructor() {
     super();
+    syncComboOpen(this.open, this.combobox, this.locked);
     // While typing, the best match is the active one, so Enter picks it.
     afterRenderEffect(() => {
       const rows = this.rows();
-      if (!this.typing() || rows.length === 0) {
+      if (!this.typing() || (rows.length === 0 && !this.createRow())) {
         return;
       }
       untracked(() => {
@@ -155,7 +264,16 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
     });
   }
   protected readonly compareOptions = (a: T | undefined, b: T | undefined): boolean =>
-    this.compareWith()(optionValue(a), optionValue(b));
+    a == null || b == null || Object.is(a, CREATE) || Object.is(b, CREATE)
+      ? Object.is(a, b)
+      : compareValues(this.compareWith(), optionValue(a), optionValue(b));
+
+  protected focused(cb: NgpCombobox): void {
+    this.selectLabel();
+    if (this.openOnFocus() && !this.locked() && !cb.open()) {
+      cb.openDropdown().catch((error: unknown) => reportError(error));
+    }
+  }
 
   /**
    * Focus and a pick select the picked label, so typing replaces it. A frame later: the click
@@ -171,12 +289,28 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   }
 
   protected typed(event: Event): void {
+    if (this.locked()) {
+      return;
+    }
     this.setQuery(requireElement(event.target, HTMLInputElement).value, this.queryChange);
     this.typing.set(true);
   }
 
+  /**
+   * The bound `ngpComboboxValue` keeps the primitive controlled: a create pick, which leaves
+   * `value` as it is, never marks the create row or drops the old selection.
+   */
   protected pick(value: T): void {
+    if (this.locked()) {
+      return;
+    }
+    if (Object.is(value, CREATE)) {
+      this.createTyped();
+      return;
+    }
     this.commit(optionValue(value));
+    // The computation is lazy. Read it before queryChange, whose handler may clear the options.
+    this.known();
     this.typing.set(false);
     this.setQuery('', this.queryChange);
     this.selectLabel();
@@ -188,19 +322,40 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
    */
   protected enter(cb: NgpCombobox): void {
     const best = this.rows().at(0);
-    if (
-      !this.typing() ||
-      !best ||
-      best.disabled === true ||
-      Boolean(cb.activeDescendantManager.id())
-    ) {
+    if (!this.typing() || Boolean(cb.activeDescendantManager.id())) {
       return;
     }
-    this.pick(best.value);
+    if (best && best.disabled !== true) {
+      this.pick(best.value);
+    } else if (!best && this.createRow()) {
+      this.createTyped();
+    } else {
+      return;
+    }
     cb.closeDropdown();
   }
 
+  protected clear(): void {
+    this.commit(undefined);
+    this.typing.set(false);
+    this.setQuery('', this.queryChange);
+    this.input().nativeElement.focus();
+  }
+
+  private createTyped(): void {
+    const text = this.query().trim();
+    this.typing.set(false);
+    this.setQuery('', this.queryChange);
+    this.combobox().closeDropdown();
+    this.create.emit(text);
+  }
+
   protected opened(open: boolean): void {
+    // closeWhileLocked closes a list that opens anyway; the open model never reports it.
+    if (open && this.readonly()) {
+      return;
+    }
+    this.open.set(open);
     if (open) {
       return;
     }

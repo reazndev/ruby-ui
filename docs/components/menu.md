@@ -75,7 +75,7 @@ protected readonly trash = rubyTrash2;
 
 | Element or input | Values | Use it for |
 | --- | --- | --- |
-| `rubyMenuItem` | `closeOnSelect` (false for dialog triggers, true otherwise), `disabled` | A command. `closeOnSelect="false"` keeps the menu open after it runs |
+| `rubyMenuItem` | `closeOnSelect` (false for dialog triggers, true otherwise), `disabled` (`true` or `'soft'`) | A command. `closeOnSelect="false"` keeps the menu open after it runs |
 | `rubyMenuItemCheckbox` `[(checked)]` | boolean | A toggle row. The menu stays open |
 | `rubyMenuItemRadioGroup` `[(value)]` with `rubyMenuItemRadio value="…"` | any value | One choice among several |
 | `rubySubmenuTrigger` `[rubySubmenuTrigger]="sub"` | `rubySubmenuTriggerPlacement`: default `right-start`; `left-start` in the showcase | A row that opens a nested list |
@@ -95,6 +95,15 @@ protected readonly chevronRight = rubyChevronRight;
 Put `[rubyDialogTrigger]="confirm"` on a menu item to keep the menu behind the scrim while the dialog
 is open. The menu ignores clicks until the dialog closes. Escape returns focus to the item. Press Escape again to return to the menu trigger.
 To close the menu first, open the dialog from a persistent trigger outside the menu.
+
+Set `disabled="soft"` on a `rubyMenuItem` that is unavailable for a reason the user should find,
+such as a missing permission. The arrow keys still stop on it and screen readers read it as
+dimmed, but a click or Enter does nothing: its `(click)` does not run and the menu stays open.
+`disabled` (true) skips the row instead.
+
+```html
+<button rubyMenuItem danger disabled="soft">Delete</button>
+```
 
 On short screens the menu shifts to fit. Long menus scroll to keep keyboard focus in view.
 
@@ -170,6 +179,9 @@ trigger does not reach it. The context menu reads the same variables. See
 - Set `danger` on a destructive `rubyMenuItem`. A `rubyMenuGroup` uses its `rubyMenuLabel` as the accessible name.
 - Wrap adjacent triggers in `<ruby-menubar>` and set `[rubyMenuTriggerOpenTriggers]="['click', 'hover']"` on each button to switch menus as the pointer moves between them. Sibling tracking keeps the current menu open when the pointer crosses another button on its way to the panel.
 - `rubyMenuTriggerModal` controls interaction outside the menu. Set `rubyMenuTriggerOpenTriggers` to choose how it opens. Use `rubyMenuTriggerShowDelay`, `rubyMenuTriggerHideDelay` and `rubyMenuTriggerCooldown` to tune the timing.
+- A disabled `rubySubmenuTrigger` row, soft or not, never opens its submenu: hover, ArrowRight and
+  Enter do nothing. A soft one stays focusable and is announced as unavailable. Disabling the row
+  while its submenu is open closes the submenu.
 - Escape in a submenu closes the whole menu. Use Left Arrow to return to the parent menu.
 - Put `[rubySubmenuTrigger]` on the `rubyMenuItem` row itself, as the showcase does. A submenu that
   has no room beside the menu floats as its own card instead of fusing.

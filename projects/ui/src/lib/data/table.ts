@@ -6,6 +6,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   contentChildren,
   DestroyRef,
   Directive,
@@ -14,7 +15,6 @@ import {
   inject,
   Injector,
   input,
-  LOCALE_ID,
   model,
   output,
   TemplateRef,
@@ -26,7 +26,9 @@ import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { sampleRows, sampleText } from './placeholder';
 import { RubyCheckbox } from '../choice/checkbox';
 import { RubyEmptyState } from '../feedback/empty-state';
-import { cancelAnimations } from '../foundations/dom';
+import { injectRubyDefaults } from '../foundations/config/defaults';
+import { injectRubyLocale, rubyDateFormat, rubyNumberFormat } from '../foundations/config/locale';
+import { cancelAnimations, listen } from '../foundations/dom';
 import { RubyFuse } from '../foundations/fuse/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 import { RUBY_EASE } from '../foundations/motion/easing';
@@ -50,8 +52,13 @@ import { injectRubyLabels } from '../services/labels';
 const ROW_CONTROLS =
   'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
 
-export interface RubyColumn<T> {
-  readonly key: Extract<keyof T, string>;
+/**
+ * One column. `key` names a property of the row. Name extra keys in `K` for columns that are not
+ * row properties, such as a computed total (give it a `value`) or an actions cell (give it a
+ * `rubyCell`): `RubyColumn<Order, 'total' | 'actions'>`. Row keys stay checked either way.
+ */
+export interface RubyColumn<T, K extends string = never> {
+  readonly key: Extract<keyof T, string> | K;
   /** CSS width reserved for this column. */
   readonly width?: string;
   readonly label: string;
@@ -60,7 +67,14 @@ export interface RubyColumn<T> {
   readonly sortable?: boolean;
   /** The value shown and sorted on. Defaults to `row[key]`. */
   readonly value?: (row: T) => string | number | Date | null | undefined;
+  /** Orders two rows ascending, for a client sort. Defaults to comparing `value`. */
+  readonly compare?: (a: T, b: T) => number;
+  /** Keeps the column in view at the start or end edge while the table scrolls sideways. */
+  readonly sticky?: 'start' | 'end';
 }
+
+/** Any column of a table of `T`, extra keys included. */
+type AnyColumn<T> = RubyColumn<T, string>;
 
 export interface RubySort {
   readonly key: string;
@@ -77,6 +91,9 @@ export type RubyTableLook = 'lines' | 'panel' | 'pills';
 
 /** Below 520px wide: `scroll` sideways with fading edges, or `stack` each row as a block of label/value pairs. */
 export type RubyTableNarrow = 'scroll' | 'stack';
+
+/** `multiple` (default) keeps any number of rows selected; `single` keeps at most one. */
+export type RubyTableSelectionMode = 'single' | 'multiple';
 
 /**
  * A custom cell for one column; the row is the implicit context.
@@ -104,7 +121,25 @@ export class RubyCellOf<T> {
 @Directive({ selector: 'ng-template[rubyHeaderCell]' })
 export class RubyHeaderCell<T = unknown> {
   readonly key = input.required<string>({ alias: 'rubyHeaderCell' });
-  readonly template = inject<TemplateRef<{ $implicit: RubyColumn<T> }>>(TemplateRef);
+  readonly template = inject<TemplateRef<{ $implicit: AnyColumn<T> }>>(TemplateRef);
+}
+
+/**
+ * The detail shown under a row whose key is in the table's `expanded` keys. Bind
+ * `[rubyExpandedRowOf]="rows"` to type `let-row`.
+ *
+ *   <ng-template rubyExpandedRow [rubyExpandedRowOf]="rows" let-row>{{ row.notes }}</ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyExpandedRow]' })
+export class RubyExpandedRow<T = unknown> {
+  static ngTemplateContextGuard<T>(
+    _dir: RubyExpandedRow<T>,
+    _context: unknown,
+  ): _context is { $implicit: T } {
+    return true;
+  }
+  readonly rows = input<readonly T[]>([], { alias: 'rubyExpandedRowOf' });
+  readonly template = inject<TemplateRef<{ $implicit: T }>>(TemplateRef);
 }
 
 type Value = string | number | Date | null | undefined;
@@ -132,6 +167,12 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
   asc: 'desc',
   desc: null,
 };
+
+interface RangeAnchor<T> {
+  readonly key: unknown;
+  readonly base: readonly T[];
+  readonly picked: readonly unknown[];
+}
 
 /**
  * A data table on the CDK table: sticky header, sortable columns, row selection and tabular numbers.
@@ -179,7 +220,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
     '[attr.data-look]': 'look()',
     '[attr.data-density]': 'density()',
     '[attr.data-narrow]': 'narrow()',
-    '[attr.data-selectable]': 'selectable() ? "" : null',
+    '[attr.data-selectable]': 'selectable() && selectOnRowClick() ? "" : null',
   },
   template: `
     @if (look() === 'panel') {
@@ -217,40 +258,67 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
             cdk-table
             [dataSource]="rows()"
             [trackBy]="trackBy()"
+            [multiTemplateDataRows]="!!expandedRow()"
           >
-            <ng-container cdkColumnDef="ruby-select">
+            <ng-container
+              cdkColumnDef="ruby-select"
+              [sticky]="stickyStart()"
+            >
               <th
                 cdk-header-cell
                 *cdkHeaderCellDef
                 class="ruby-table-select"
+                [attr.data-sticky]="stickyStart() ? 'start' : null"
               >
-                <ruby-checkbox
-                  [attr.aria-label]="labels.selectAllRows"
-                  [checked]="allSelected()"
-                  [indeterminate]="someSelected()"
-                  (checkedChange)="selectAll($event)"
-                />
+                @if (selectionMode() === 'multiple') {
+                  <ruby-checkbox
+                    [attr.aria-label]="labels.selectAllRows"
+                    [checked]="allSelected()"
+                    [indeterminate]="someSelected()"
+                    [disabled]="!selectableRows().length"
+                    (checkedChange)="selectAll($event)"
+                  />
+                }
               </th>
               <td
                 cdk-cell
                 *cdkCellDef="let row"
                 class="ruby-table-select"
+                [attr.data-sticky]="stickyStart() ? 'start' : null"
               >
                 <ruby-checkbox
                   [attr.aria-label]="labels.selectRow"
                   [checked]="isSelected(row)"
-                  (checkedChange)="toggle(row, $event)"
+                  [disabled]="!canSelect(row)"
+                  (checkedChange)="pick(row, $event)"
                 />
               </td>
             </ng-container>
 
+            <ng-container cdkColumnDef="ruby-detail">
+              <td
+                cdk-cell
+                *cdkCellDef="let row"
+                [attr.colspan]="shown().length"
+              >
+                @if (expandedRow(); as detail) {
+                  <ng-container *ngTemplateOutlet="detail.template; context: { $implicit: row }" />
+                }
+              </td>
+            </ng-container>
+
             @for (col of columns(); track col.key; let c = $index) {
-              <ng-container [cdkColumnDef]="col.key">
+              <ng-container
+                [cdkColumnDef]="col.key"
+                [sticky]="col.sticky === 'start'"
+                [stickyEnd]="col.sticky === 'end'"
+              >
                 <!-- The column names are known while rows load, so they stay as they are. -->
                 <th
                   cdk-header-cell
                   *cdkHeaderCellDef
                   [style.width]="col.width"
+                  [attr.data-sticky]="col.sticky"
                   [attr.data-numeric]="col.numeric ? '' : null"
                   [attr.aria-sort]="ariaSort(col)"
                   rubySkeletonSkip
@@ -282,6 +350,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
                   *cdkCellDef="let row"
                   [attr.data-numeric]="col.numeric ? '' : null"
                   [attr.data-label]="col.label"
+                  [attr.data-sticky]="col.sticky"
                 >
                   @if (sampling()) {
                     {{ sample(row, c, col) }}
@@ -304,7 +373,15 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
               *cdkRowDef="let row; columns: shown()"
               class="ruby-table-row"
               [attr.data-selected]="isSelected(row) ? '' : null"
+              [attr.data-unselectable]="selectable() && !canSelect(row) ? '' : null"
+              [attr.data-expanded]="isExpanded(row) ? '' : null"
+              (mousedown)="rowPress($event)"
               (click)="rowClick($event, row)"
+            ></tr>
+            <tr
+              cdk-row
+              *cdkRowDef="let row; columns: detailColumns; when: showDetail"
+              class="ruby-table-detail"
             ></tr>
             <tr
               *cdkNoDataRow
@@ -327,14 +404,21 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = {
   styleUrl: './table.scss',
 })
 export class RubyTable<T> {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = injectRubyLocale();
   protected readonly labels = injectRubyLabels();
   readonly data = input.required<readonly T[]>();
-  readonly columns = input.required<ReadonlyArray<RubyColumn<T>>>();
+  readonly columns = input.required<ReadonlyArray<AnyColumn<T>>>();
   readonly look = input<RubyTableLook>('lines');
   readonly density = input<'regular' | 'compact'>();
   readonly narrow = input<RubyTableNarrow>('scroll');
   readonly selectable = input(false, { transform: booleanAttribute });
+  readonly selectionMode = input<RubyTableSelectionMode>('multiple');
+  /** A click on a row outside its controls toggles its selection. `rowActivate` fires either way. */
+  readonly selectOnRowClick = input(injectRubyDefaults('table').selectOnRowClick ?? true, {
+    transform: booleanAttribute,
+  });
+  /** Rows that may be selected. Others get a disabled checkbox and stay out of select-all and ranges. */
+  readonly rowSelectable = input<(row: T) => boolean>(() => true);
   /** Identifies a row across data changes; defaults to the row itself. */
   readonly trackBy = input<(index: number, row: T) => unknown>((_, row) => row);
   /** Stable selection identity when the server returns new row objects. */
@@ -343,9 +427,12 @@ export class RubyTable<T> {
   readonly rowActivate = output<T>();
   readonly selection = model<readonly T[]>([]);
   readonly sort = model<RubySort | null>(null);
+  /** The `rowKey` of each row that shows its `rubyExpandedRow` detail. */
+  readonly expanded = model<readonly unknown[]>([]);
 
   private readonly headers = contentChildren(RubyHeaderCell);
   private readonly cells = contentChildren(RubyCell);
+  protected readonly expandedRow = contentChild(RubyExpandedRow);
   private readonly skeleton = inject(RubyAutoSkeleton);
 
   protected readonly emptyIcon = rubyInbox;
@@ -353,6 +440,9 @@ export class RubyTable<T> {
     ...(this.selectable() ? ['ruby-select'] : []),
     ...this.columns().map((c) => c.key),
   ]);
+  protected readonly detailColumns = ['ruby-detail'];
+  /** A sticky first data column keeps the checkboxes in view beside it. */
+  protected readonly stickyStart = computed(() => this.columns().some((c) => c.sticky === 'start'));
 
   /** Loading with no rows yet: the table lays out sample rows (their indexes) for the bones. */
   protected readonly sampling = computed(() => this.skeleton.loading() && this.data().length === 0);
@@ -363,24 +453,38 @@ export class RubyTable<T> {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CDK requires one row type. The skeleton branch renders only indexes and blocks selection.
       return placeholders as readonly T[];
     }
+    // A new array re-renders the rows, so the CDK adds and removes detail rows.
+    this.openKeys();
     const sort = this.sort();
     const col = sort && this.columns().find((c) => c.key === sort.key);
     if (this.sortMode() === 'server' || !sort || !col) {
       return [...this.data()];
     }
     const sign = sort.dir === 'asc' ? 1 : -1;
-    return [...this.data()].sort(
-      (a, b) => sign * compare(this.raw(col, a), this.raw(col, b), this.locale),
-    );
+    const locale = this.locale();
+    const order =
+      col.compare ?? ((a: T, b: T) => compare(this.raw(col, a), this.raw(col, b), locale));
+    return [...this.data()].sort((a, b) => sign * order(a, b));
   });
 
   private readonly selected = computed(() => new Set(this.selection().map(this.rowKey())));
+  private readonly openKeys = computed(() => new Set(this.expanded()));
+  /** Rows of the current page that select-all and ranges may pick. */
+  protected readonly selectableRows = computed(() =>
+    this.data().filter((row) => this.rowSelectable()(row)),
+  );
   protected readonly allSelected = computed(
-    () => this.data().length > 0 && this.data().every((r) => this.isSelected(r)),
+    () =>
+      this.selectableRows().length > 0 && this.selectableRows().every((r) => this.isSelected(r)),
   );
   protected readonly someSelected = computed(
-    () => !this.allSelected() && this.data().some((row) => this.isSelected(row)),
+    () => !this.allSelected() && this.selectableRows().some((row) => this.isSelected(row)),
   );
+
+  // Shift-click and Shift+Space extend from the last row toggled alone. Shrinking a range keeps the
+  // picks made before it (`base`), as in the listbox. `picked` holds the keys this table last wrote,
+  // so a selection the app changed since then drops the anchor instead of bringing old picks back.
+  private anchor?: RangeAnchor<T>;
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
@@ -408,10 +512,26 @@ export class RubyTable<T> {
     afterNextRender(() => {
       const zone = hoverZone(this.host.querySelector<HTMLElement>('tbody')!, 'tr.ruby-table-row');
       destroyRef.onDestroy(() => zone.destroy());
+      // Capture a Shift range on a row checkbox before the checkbox toggles itself.
+      const capture = { capture: true, destroyRef };
+      listen<MouseEvent>(this.host, 'click', (event) => this.checkboxRange(event), capture);
+      listen<KeyboardEvent>(
+        this.host,
+        'keydown',
+        (event) => {
+          if (event.key === ' ') {
+            this.checkboxRange(event);
+          }
+        },
+        capture,
+      );
     });
   }
 
-  protected sample(row: number, col: number, column: RubyColumn<T>): string {
+  /** The CDK calls this unbound, for each row, when the rows change. */
+  protected readonly showDetail = (_index: number, row: T): boolean => this.isExpanded(row);
+
+  protected sample(row: number, col: number, column: AnyColumn<T>): string {
     return sampleText(row, col, column.numeric);
   }
 
@@ -419,9 +539,98 @@ export class RubyTable<T> {
     return !this.sampling() && this.selected().has(this.rowKey()(row));
   }
 
-  protected toggle(row: T, on: boolean): void {
+  protected canSelect(row: T): boolean {
+    return !this.sampling() && this.rowSelectable()(row);
+  }
+
+  protected isExpanded(row: T): boolean {
+    return !this.sampling() && this.openKeys().has(this.rowKey()(row));
+  }
+
+  /** A row toggled alone, by its checkbox or a row click. It becomes the anchor of the next range. */
+  protected pick(row: T, on: boolean): void {
+    if (!this.canSelect(row)) {
+      return;
+    }
     const key = this.rowKey();
+    if (this.selectionMode() === 'single') {
+      this.selection.set(on ? [row] : this.selection().filter((r) => key(r) !== key(row)));
+      return;
+    }
     this.selection.update((sel) => (on ? [...sel, row] : sel.filter((r) => key(r) !== key(row))));
+    const base = this.selection();
+    this.anchor = { key: key(row), base, picked: base.map(key) };
+  }
+
+  /** The anchor, unless the selection changed outside this table since it was set. */
+  private liveAnchor(): RangeAnchor<T> | undefined {
+    const anchor = this.anchor;
+    const now = this.selection().map(this.rowKey());
+    const same =
+      anchor?.picked.length === now.length && now.every((k, i) => k === anchor.picked[i]);
+    if (!same) {
+      this.anchor = undefined;
+    }
+    return this.anchor;
+  }
+
+  /** Selects the selectable rows between the anchor and `row`, in the order shown. */
+  private extendTo(row: T): boolean {
+    const anchor = this.liveAnchor();
+    if (this.selectionMode() !== 'multiple' || !anchor || !this.canSelect(row)) {
+      return false;
+    }
+    const key = this.rowKey();
+    const order = this.rows().filter((r) => this.canSelect(r));
+    const from = order.findIndex((r) => key(r) === anchor.key);
+    const to = order.findIndex((r) => key(r) === key(row));
+    if (from < 0 || to < 0) {
+      return false;
+    }
+    const range = order.slice(Math.min(from, to), Math.max(from, to) + 1);
+    const inRange = new Set(range.map(key));
+    // A refresh swaps row objects in the selection; take the base rows from it by key.
+    const current = new Map(this.selection().map((r) => [key(r), r]));
+    const next = [
+      ...anchor.base.map((r) => current.get(key(r)) ?? r).filter((r) => !inRange.has(key(r))),
+      ...range,
+    ];
+    this.selection.set(next);
+    this.anchor = { ...anchor, picked: next.map(key) };
+    return true;
+  }
+
+  /** The row of an event on this table's own body, not on a table nested in a detail row. */
+  private rowOf(target: Element): T | undefined {
+    const tr = target.closest('tr');
+    const body = this.host.querySelector('table')?.tBodies[0];
+    if (!tr || tr.parentElement !== body || !tr.classList.contains('ruby-table-row')) {
+      return undefined;
+    }
+    const index = [...body.rows].filter((r) => r.classList.contains('ruby-table-row')).indexOf(tr);
+    return this.rows()[index];
+  }
+
+  private checkboxRange(event: MouseEvent | KeyboardEvent): void {
+    const target = requireElement(event.target, Element);
+    const cell = target.closest('td.ruby-table-select');
+    const row = event.shiftKey && cell && !this.sampling() ? this.rowOf(cell) : undefined;
+    if (row !== undefined && this.extendTo(row)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
+  /** Keeps a Shift-click on a selectable row from also selecting text. */
+  protected rowPress(event: MouseEvent): void {
+    const target = requireElement(event.target, Element);
+    if (event.shiftKey && this.rowSelects() && this.liveAnchor() && !target.closest(ROW_CONTROLS)) {
+      event.preventDefault();
+    }
+  }
+
+  private rowSelects(): boolean {
+    return this.selectable() && this.selectOnRowClick() && this.selectionMode() === 'multiple';
   }
 
   /**
@@ -434,20 +643,25 @@ export class RubyTable<T> {
     if (this.sampling() || selecting || target.closest(ROW_CONTROLS)) {
       return;
     }
+    if (event.shiftKey && this.rowSelects() && this.extendTo(row)) {
+      return;
+    }
     this.rowActivate.emit(row);
-    if (this.selectable()) {
-      this.toggle(row, !this.isSelected(row));
+    if (this.selectable() && this.selectOnRowClick()) {
+      this.pick(row, !this.isSelected(row));
     }
   }
 
+  /** Toggles the selectable rows of the current page; selections elsewhere stay. */
   protected selectAll(on: boolean): void {
     const key = this.rowKey();
-    const visible = new Set(this.data().map(key));
-    const hidden = this.selection().filter((row) => !visible.has(key(row)));
-    this.selection.set(on ? [...hidden, ...this.data()] : hidden);
+    const visible = new Set(this.selectableRows().map(key));
+    const kept = this.selection().filter((row) => !visible.has(key(row)));
+    this.selection.set(on ? [...kept, ...this.selectableRows()] : kept);
+    this.anchor = undefined;
   }
 
-  protected sortBy(col: RubyColumn<T>): void {
+  protected sortBy(col: AnyColumn<T>): void {
     const current = this.sort();
     const dir = NEXT_SORT[current?.key === col.key ? current.dir : 'none'];
     const before = this.sortMode() === 'client' && !this.motion.instant() ? this.rowBoxes() : null;
@@ -458,7 +672,9 @@ export class RubyTable<T> {
   }
 
   private rowBoxes(): Map<HTMLElement, DOMRect> {
-    const rows = [...this.host.querySelectorAll<HTMLElement>('tr.ruby-table-row')];
+    const rows = [
+      ...this.host.querySelectorAll<HTMLElement>('tr:is(.ruby-table-row, .ruby-table-detail)'),
+    ];
     return new Map(rows.map((tr) => [tr, tr.getBoundingClientRect()]));
   }
 
@@ -495,7 +711,7 @@ export class RubyTable<T> {
       });
   }
 
-  protected sortIcon(col: RubyColumn<T>): RubyIconData {
+  protected sortIcon(col: AnyColumn<T>): RubyIconData {
     const sort = this.sort();
     if (sort?.key !== col.key) {
       return rubyChevronsUpDown;
@@ -503,7 +719,7 @@ export class RubyTable<T> {
     return sort.dir === 'asc' ? rubyArrowUp : rubyArrowDown;
   }
 
-  protected ariaSort(col: RubyColumn<T>): string | null {
+  protected ariaSort(col: AnyColumn<T>): string | null {
     if (col.sortable !== true) {
       return null;
     }
@@ -525,18 +741,18 @@ export class RubyTable<T> {
     return this.cells().find((c) => c.key() === key);
   }
 
-  protected valueOf(col: RubyColumn<T>, row: T): string {
+  protected valueOf(col: AnyColumn<T>, row: T): string {
     const v = this.raw(col, row);
     if (v == null) {
       return '';
     }
     if (v instanceof Date) {
-      return v.toLocaleDateString(this.locale);
+      return rubyDateFormat(this.locale()).format(v);
     }
-    return typeof v === 'number' ? v.toLocaleString(this.locale) : v;
+    return typeof v === 'number' ? rubyNumberFormat(this.locale()).format(v) : v;
   }
 
-  private raw(col: RubyColumn<T>, row: T): Value {
+  private raw(col: AnyColumn<T>, row: T): Value {
     if (col.value) {
       return col.value(row);
     }
@@ -553,4 +769,10 @@ export class RubyTable<T> {
   }
 }
 
-export const RubyTableImports = [RubyTable, RubyCell, RubyCellOf, RubyHeaderCell] as const;
+export const RubyTableImports = [
+  RubyTable,
+  RubyCell,
+  RubyCellOf,
+  RubyHeaderCell,
+  RubyExpandedRow,
+] as const;

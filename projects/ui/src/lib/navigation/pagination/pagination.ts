@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   afterRenderEffect,
@@ -15,6 +16,8 @@ import {
   viewChildren,
   ViewEncapsulation,
 } from '@angular/core';
+import { RouterLink, type UrlTree } from '@angular/router';
+import { NgpButton } from 'ng-primitives/button';
 import {
   injectPaginationState,
   NgpPagination,
@@ -25,6 +28,7 @@ import {
   NgpPaginationPrevious,
 } from 'ng-primitives/pagination';
 
+import { injectRubyDefaults } from '../../foundations/config/defaults';
 import { cancelAnimations } from '../../foundations/dom';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { type HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
@@ -42,7 +46,7 @@ import {
   rubyChevronsLeft,
   rubyChevronsRight,
 } from '../../icons/icons';
-import { injectRubyLabels } from '../../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../../services/labels';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -68,6 +72,29 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
 }
 
 /**
+ * Slots for a list of unknown length: pages 1 to `page`, the next page when there is one, and a
+ * gap after it because more pages may follow. Matches `pageWindow` when there is no next page.
+ */
+function openWindow(page: number, hasNext: boolean, size: number): Slot[] {
+  const range = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const last = hasNext ? page + 1 : page;
+  const room = hasNext ? size - 1 : size;
+  const tail: Slot[] = hasNext ? [null] : [];
+  if (last <= room) {
+    return [...range(1, last), ...tail];
+  }
+  return [1, null, ...range(last - (room - 3), last), ...tail];
+}
+
+/** Where a page link goes inside the app: router commands, a URL tree or a URL. */
+export type RubyPageLink = readonly unknown[] | UrlTree | string;
+
+/** A click that opens a link in place, not in a new tab or window. */
+const plainClick = (e: MouseEvent) =>
+  e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+
+/**
  * Page numbers with previous and next, on ng-primitives pagination, all in one −1 tray. The current
  * page is a sunken pill that slides between numbers; a hover pill follows the nearest item,
  * arrows included (no dead zones). When the window of pages moves, the numbers glide to their new
@@ -78,6 +105,8 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
 @Component({
   selector: 'ruby-pagination',
   imports: [
+    NgTemplateOutlet,
+    NgpButton,
     NgpPaginationButton,
     NgpPaginationFirst,
     NgpPaginationLast,
@@ -86,6 +115,7 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
     RubyShape,
     RubyIndicator,
     RubyIcon,
+    RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -116,20 +146,42 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
         rubyShape
         [rubyIndicator]="currentEl()"
       ></span>
-      @if (showEdges()) {
+      @if (ownSteps()) {
+        @if (showEdges()) {
+          <ng-container
+            *ngTemplateOutlet="
+              step;
+              context: { $implicit: 1, off: noPrevious(), icon: first, label: labels.firstPage }
+            "
+          />
+        }
+        <ng-container
+          *ngTemplateOutlet="
+            step;
+            context: {
+              $implicit: page() - 1,
+              off: noPrevious(),
+              icon: prev,
+              label: labels.previousPage,
+            }
+          "
+        />
+      } @else {
+        @if (showEdges()) {
+          <button
+            class="ruby-page ruby-page-step"
+            ngpPaginationFirst
+            [attr.aria-label]="labels.firstPage"
+            ><ruby-icon [icon]="first"
+          /></button>
+        }
         <button
           class="ruby-page ruby-page-step"
-          ngpPaginationFirst
-          [attr.aria-label]="labels.firstPage"
-          ><ruby-icon [icon]="first"
+          ngpPaginationPrevious
+          [attr.aria-label]="labels.previousPage"
+          ><ruby-icon [icon]="prev"
         /></button>
       }
-      <button
-        class="ruby-page ruby-page-step"
-        ngpPaginationPrevious
-        [attr.aria-label]="labels.previousPage"
-        ><ruby-icon [icon]="prev"
-      /></button>
       @for (slot of slots(); track slot ?? 'gap' + $index) {
         @if (slot === null) {
           <span
@@ -137,6 +189,20 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
             aria-hidden="true"
             >…</span
           >
+        } @else if (linkFor()?.(slot!); as link) {
+          <a
+            #num
+            class="ruby-page"
+            [routerLink]="state().disabled() ? null : link"
+            [attr.data-page]="slot"
+            [attr.data-disabled]="state().disabled() ? '' : null"
+            [attr.aria-disabled]="state().disabled() ? 'true' : null"
+            [attr.aria-current]="slot === page() ? 'page' : null"
+            [attr.aria-label]="pageName(slot)"
+            (click)="follow($event, slot)"
+          >
+            <span class="ruby-page-num">{{ pageText(slot) }}</span>
+          </a>
         } @else if (hrefFor()?.(slot!); as href) {
           <a
             #num
@@ -146,10 +212,24 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
             [attr.data-disabled]="state().disabled() ? '' : null"
             [attr.aria-disabled]="state().disabled() ? 'true' : null"
             [attr.aria-current]="slot === page() ? 'page' : null"
-            [attr.aria-label]="labels.page(slot)"
+            [attr.aria-label]="pageName(slot)"
           >
-            <span class="ruby-page-num">{{ slot }}</span>
+            <span class="ruby-page-num">{{ pageText(slot) }}</span>
           </a>
+        } @else if (open()) {
+          <button
+            #num
+            type="button"
+            class="ruby-page"
+            ngpButton
+            [disabled]="state().disabled()"
+            [attr.data-page]="slot"
+            [attr.aria-current]="slot === page() ? 'page' : null"
+            [attr.aria-label]="pageName(slot)"
+            (click)="go(slot)"
+          >
+            <span class="ruby-page-num">{{ pageText(slot) }}</span>
+          </button>
         } @else {
           <button
             #num
@@ -157,64 +237,163 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
             ngpPaginationButton
             [ngpPaginationButtonPage]="slot"
             [attr.data-page]="slot"
-            [attr.aria-label]="labels.page(slot)"
+            [attr.aria-label]="pageName(slot)"
           >
-            <span class="ruby-page-num">{{ slot }}</span>
+            <span class="ruby-page-num">{{ pageText(slot) }}</span>
           </button>
         }
       }
-      <button
-        class="ruby-page ruby-page-step"
-        ngpPaginationNext
-        [attr.aria-label]="labels.nextPage"
-        ><ruby-icon [icon]="next"
-      /></button>
-      @if (showEdges()) {
+      @if (ownSteps()) {
+        <ng-container
+          *ngTemplateOutlet="
+            step;
+            context: { $implicit: page() + 1, off: noNext(), icon: next, label: labels.nextPage }
+          "
+        />
+        @if (showEdges() && !open()) {
+          <ng-container
+            *ngTemplateOutlet="
+              step;
+              context: {
+                $implicit: count(),
+                off: state().disabled() || page() >= count(),
+                icon: last,
+                label: labels.lastPage,
+              }
+            "
+          />
+        }
+      } @else {
         <button
           class="ruby-page ruby-page-step"
-          ngpPaginationLast
-          [attr.aria-label]="labels.lastPage"
-          ><ruby-icon [icon]="last"
+          ngpPaginationNext
+          [attr.aria-label]="labels.nextPage"
+          ><ruby-icon [icon]="next"
         /></button>
+        @if (showEdges()) {
+          <button
+            class="ruby-page ruby-page-step"
+            ngpPaginationLast
+            [attr.aria-label]="labels.lastPage"
+            ><ruby-icon [icon]="last"
+          /></button>
+        }
       }
     </div>
+    <!-- A step arrow as a router link, a native link or a button. Off, it is a disabled button. -->
+    <ng-template
+      #step
+      let-to
+      let-off="off"
+      let-icon="icon"
+      let-label="label"
+    >
+      @if (!off && linkFor()?.(to); as link) {
+        <a
+          class="ruby-page ruby-page-step"
+          [routerLink]="link"
+          [attr.aria-label]="label"
+          (click)="follow($event, to)"
+          ><ruby-icon [icon]="icon"
+        /></a>
+      } @else if (!off && hrefFor()?.(to); as href) {
+        <a
+          class="ruby-page ruby-page-step"
+          [attr.href]="href"
+          [attr.aria-label]="label"
+          ><ruby-icon [icon]="icon"
+        /></a>
+      } @else {
+        <button
+          type="button"
+          class="ruby-page ruby-page-step"
+          ngpButton
+          [disabled]="off"
+          [attr.aria-label]="label"
+          (click)="go(to)"
+          ><ruby-icon [icon]="icon"
+        /></button>
+      }
+    </ng-template>
   `,
   host: {
     class: 'ruby-pagination',
     role: 'navigation',
     '[attr.aria-label]': 'label()',
     '[style.--page-digits]': 'digits()',
+    '[attr.data-labels]': 'pageLabel() ? "" : null',
   },
 })
 export class RubyPagination {
   protected readonly labels = injectRubyLabels();
+  private readonly defaults = injectRubyDefaults('pagination');
   /** Most page slots shown, gaps included. */
-  readonly size = input(7);
-  readonly edges = input(false, { transform: booleanAttribute });
+  readonly size = input(this.defaults.size ?? 7);
+  readonly edges = input(this.defaults.edges ?? false, { transform: booleanAttribute });
+  /** A native URL per page; numbers and arrows become links. Return null to keep a button. */
   readonly hrefFor = input<(page: number) => string | null>();
+  /** A router link per page, like `routerLink`; numbers and arrows become links. Null keeps a button. */
+  readonly linkFor = input<(page: number) => RubyPageLink | null>();
+  /** Whether a previous page exists, for cursor paging. Unset, any page after the first has one. */
+  readonly hasPrevious = input<boolean>();
+  /**
+   * Whether a next page exists. Set it when the total is unknown: `pageCount` is then ignored and
+   * the numbers run up to the next page, followed by a gap.
+   */
+  readonly hasNext = input<boolean>();
+  /** The text of each page number; it also becomes the number's accessible name. */
+  readonly pageLabel = input<(page: number) => string>();
   protected readonly first = rubyChevronsLeft;
   protected readonly last = rubyChevronsRight;
-  readonly label = input(this.labels.pagination);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'pagination');
 
   protected readonly prev = rubyChevronLeft;
   protected readonly next = rubyChevronRight;
   protected readonly state = injectPaginationState();
   protected readonly page = computed(() => this.state().page());
-  protected readonly count = computed(() => Math.max(1, this.state().pageCount()));
-  /** Every slot is as wide as the longest page number, so the tray keeps its width from page to page. */
-  protected readonly digits = computed(() => String(this.count()).length);
+  /** True when the total is unknown and `hasNext` decides whether more pages follow. */
+  protected readonly open = computed(() => this.hasNext() !== undefined);
+  protected readonly count = computed(() =>
+    this.open()
+      ? this.page() + (this.hasNext() === true ? 1 : 0)
+      : Math.max(1, this.state().pageCount()),
+  );
+  /** ng-primitives arrows know only a fixed page count and buttons; links and cursors need our own. */
+  protected readonly ownSteps = computed(
+    () =>
+      this.open() ||
+      this.hasPrevious() !== undefined ||
+      this.linkFor() !== undefined ||
+      this.hrefFor() !== undefined,
+  );
+  protected readonly noPrevious = computed(
+    () => this.state().disabled() || !(this.hasPrevious() ?? this.page() > 1),
+  );
+  protected readonly noNext = computed(
+    () => this.state().disabled() || !(this.hasNext() ?? this.page() < this.count()),
+  );
   /** Narrow viewports keep the tray inside 390px even when `size` is large. */
   private readonly fitSize = signal(Infinity);
   protected readonly showEdges = computed(() => this.edges() && this.fitSize() >= 7);
   protected readonly slots = computed(() => {
     const want = Math.max(5, Math.min(this.size(), this.fitSize() - (this.showEdges() ? 2 : 0)));
-    return pageWindow(this.page(), this.count(), want);
+    return this.open()
+      ? openWindow(this.page(), this.hasNext() === true, want)
+      : pageWindow(this.page(), this.count(), want);
+  });
+  /** Every slot is as wide as the longest page label, so the tray keeps its width from page to page. */
+  protected readonly digits = computed(() => {
+    const label = this.pageLabel();
+    const longest = String(this.count()).length;
+    return label
+      ? Math.max(longest, ...this.slots().map((s) => (s === null ? 0 : label(s).length)))
+      : longest;
   });
   private readonly nums = viewChildren<ElementRef<HTMLElement>>('num');
   protected readonly currentEl = computed(() => {
-    const pages = this.slots().filter((s): s is number => s !== null);
-    const i = pages.indexOf(this.page());
-    return this.nums()[i]?.nativeElement ?? null;
+    const page = String(this.page());
+    return this.nums().find((n) => n.nativeElement.dataset['page'] === page)?.nativeElement ?? null;
   });
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
@@ -272,6 +451,29 @@ export class RubyPagination {
       this.slots();
       untracked(() => this.glide());
     });
+  }
+
+  protected pageText(page: number): string {
+    return this.pageLabel()?.(page) ?? String(page);
+  }
+
+  /** A custom label is the visible text, so it is the name too; the default reads "Page N". */
+  protected pageName(page: number): string | null {
+    return this.pageLabel() ? null : this.labels.page(page);
+  }
+
+  /** Goes to a page without the primitive's `pageCount` bounds, which an unknown total lacks. */
+  protected go(page: number): void {
+    if (!this.state().disabled() && page >= 1) {
+      this.state().setPage(page);
+    }
+  }
+
+  /** A router link moves the current page at once, unless it opens in a new tab. */
+  protected follow(event: MouseEvent, page: number): void {
+    if (plainClick(event)) {
+      this.go(page);
+    }
   }
 
   /**

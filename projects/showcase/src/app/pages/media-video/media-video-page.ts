@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyNumberField } from '@reazndev/ruby-ui/fields';
 import { RubyVideo } from '@reazndev/ruby-ui/media';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { MEDIA_IMPORTS, MEDIA_STYLES } from '@showcase/pages/media-shared/media';
@@ -7,7 +8,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-media-video-page',
-  imports: [MEDIA_IMPORTS, RubyVideo, RubySwitch, RubySelect],
+  imports: [MEDIA_IMPORTS, RubyVideo, RubySwitch, RubySelect, RubyNumberField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -26,7 +27,7 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
       <sc-section
         title="Playground"
-        [values]="{ loop: loop(), ratio: ratio() }"
+        [values]="{ loop: loop(), ratio: ratio(), controls: controls(), idleDelay: idleDelay() }"
       >
         <div
           *rubyLazy
@@ -41,6 +42,19 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
               (valueChange)="ratio.set($event ?? '16/9')"
               aria-label="Ratio"
           /></label>
+          <ruby-switch [(checked)]="controls">Controls</ruby-switch>
+          @if (controls()) {
+            <label class="ctrl"
+              >Idle delay
+              <ruby-number-field
+                [value]="idleDelay()"
+                (valueChange)="idleDelay.set($event ?? 1800)"
+                [min]="0"
+                [step]="200"
+                [largeStep]="1000"
+                aria-label="Idle delay"
+            /></label>
+          }
         </div>
         <ng-container *rubyLazy>
           <ruby-video
@@ -49,6 +63,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
             label="Peaks in drifting fog"
             [ratio]="ratio()"
             [loop]="loop()"
+            [controls]="controls()"
+            [idleDelay]="idleDelay()"
           />
         </ng-container>
       </sc-section>
@@ -71,5 +87,8 @@ import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 export class MediaVideoPage {
   protected readonly loop = signal(true);
   protected readonly ratio = signal('16/9');
+  protected readonly controls = signal(true);
+  /** Milliseconds, the player's own default. */
+  protected readonly idleDelay = signal(1800);
   protected readonly ratioOptions = pickOptions(['16/9', '16/10', '1']);
 }

@@ -42,13 +42,13 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-area-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`tickFormat: (value: number) => string = –`<br>`tipFormat: (value: number) => string = –` |
+| `ruby-area-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`legend: 'auto' \| 'none' = 'auto'`<br>`[(active)]: number \| null = null`<br>`selectable: boolean = false`<br>`[(selected)]: number \| null = null`<br>`(pointActivate): RubyChartPointEvent`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`tickFormat: (value: number) => string = –`<br>`tipFormat: (value: number) => string = –`<br>`categoryFormat: (label: RubyChartLabel) => string = –`<br>`valueAxis: RubyChartValueAxis = –` |
 <!-- api:end -->
 
 ## Options
 
 The inputs are the same as [line-chart](line-chart.md): `labels`, `series`, `mini`, `format`, `state`,
-`active` and `aria-label`. Set `format` for consistent numbers across the chart, or override only the axis with `tickFormat` and the tooltip with `tipFormat`. The differences:
+`active` and `aria-label`. Set `format` for consistent numbers across the chart, or override only the axis with `tickFormat` and the tooltip with `tipFormat`. `valueAxis`, `categoryFormat`, `selectable`, `[(selected)]` and `(pointActivate)` work as on the line chart; see the [selection, point templates and axis options](chart-frame.md#select-a-point-and-react-to-clicks). The differences:
 
 - Every visible series gets a wash, not only the first. Each wash fades from about 22% at the line to
   about 2% at the baseline.

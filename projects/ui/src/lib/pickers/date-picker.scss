@@ -1,4 +1,5 @@
 @use 'trigger';
+@use '../../../styles/shape';
 @use '../../../styles/text';
 @use '../../../styles/interactions';
 @use '../../../styles/tokens';
@@ -7,6 +8,7 @@
 // Public knobs (docs/restyling.md): --ruby-date-picker-height, -padding, -gap, -radius, -font-size
 // (read in trigger.field) and -width, shared by the date range picker. The days take the calendar's.
 .ruby-date-picker {
+  position: relative;
   display: inline-block;
   max-width: 100%;
   vertical-align: top;
@@ -72,6 +74,39 @@
   }
 }
 
+// Typed range: start, a dash, end.
+.ruby-date-range-sep {
+  flex: none;
+  color: var(--fg-3);
+}
+
+// The clear button (`clearable`). On the field and preset triggers it sits over the trigger's end,
+// which keeps room for it, so the text never shifts when it appears. In the segments it sits before
+// the calendar button. It fades and scales out while there is nothing to clear.
+.ruby-date-clear[data-size] {
+  --h: calc(22px * var(--density));
+  flex: none;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-spring),
+    interactions.$push-transition;
+
+  &[data-empty] {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+  }
+  .ruby-date-picker:not([data-look='segments']) > & {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 6px;
+    margin-block-start: calc(var(--h) / -2);
+  }
+}
+.ruby-date-picker[data-clearable]:not([data-look='segments']) > button:first-child {
+  padding-inline-end: calc(22px * var(--density) + 10px);
+}
+
 // The panel: optional presets beside the calendar (above it in the sheet). The popover's own
 // width cap is narrower than presets plus a month, so this one sizes to its content.
 .ruby-popover.ruby-date-pop .ruby-float-surface {
@@ -89,16 +124,24 @@
   > .ruby-calendar {
     flex: none;
   }
+  // Two months may shrink to one column, so they stack instead of pushing past a narrow popup.
+  > .ruby-calendar:has(.ruby-cal-months) {
+    flex-shrink: 1;
+    min-width: 0;
+  }
 }
 
-// Presets are list rows: the nearest row takes the hover fill, the matching one sits on the
-// sunken thumb, and keyboard focus draws the rows' inset ring.
 .ruby-date-presets {
   --row-r: 10px;
   flex: none;
   min-width: 120px;
   padding-right: 10px;
   border-right: 1px solid var(--row-line);
+
+  // Keep the selected preset one step below the raised panel.
+  > .ruby-list-thumb {
+    @include shape.paint('g0');
+  }
 
   // The first and last rows sit in the popover's corners, so they stay concentric with it.
   .ruby-date-pop & {

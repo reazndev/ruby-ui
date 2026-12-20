@@ -54,6 +54,8 @@ Set `referrerPolicy` and `crossOrigin` to control the image request. Both `lazy=
 
 Extra content (a caption, a badge) goes in the default slot and is laid over the photo.
 
+Set an app-wide default with `provideRuby({ defaults: { image: { lazy: false } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
+
 ## Patterns
 
 ```html

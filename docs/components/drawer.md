@@ -59,12 +59,14 @@ import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
 | `side` | `bottom` (default), `top`, `left`, `right`, `start`, `end` | `start` and `end` follow the reading direction |
 | `[(snap)]` | zero-based index | Read or choose a position in the sorted list |
 | `handleOnly` | boolean | Limit dragging to the handle |
-| `dismissible` | boolean | Set to `false` to block drag, Escape and backdrop dismissal. Include a `rubyDialogClose` button |
+| `dismissible` | boolean | Set to `false` to block drag, Escape and backdrop dismissal. Include a `rubyDialogClose` button. A guard is not asked when this blocks a route |
 | `snapPoints` | `[1]` (default), `[0.45, 1]`, `[0.3, 0.6, 1]` | Visible fractions of the panel, smallest first. `1` is fully open |
 | `label` | string | The accessible name. Set this even if the drawer has a visible heading |
 
 - `[1]` is a plain sheet: drag down to close.
 - Each snap point is a fraction of the panel's height on top and bottom sheets or width on side sheets.
+
+Set an app-wide default with `provideRuby({ defaults: { drawer: { handleOnly: true } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
 ## Patterns
 
@@ -88,6 +90,30 @@ protected readonly filter = rubyFunnel;
 ```
 
 ```html
+<!-- An inspector beside the page: no backdrop, the page stays usable -->
+<button
+  rubyButton
+  [rubyDialogTrigger]="inspector"
+  rubyDialogTriggerModal="false"
+>Inspect</button>
+
+<ng-template #inspector>
+  <ruby-drawer side="right" label="Inspector">
+    <!-- properties go here -->
+  </ruby-drawer>
+</ng-template>
+```
+
+A nonmodal drawer has no backdrop, no scroll lock and no focus trap. Page shortcuts keep
+working. A second click on the trigger closes it, and so does Escape while focus is inside.
+`RubyDialogs.open(tpl, { modal: false })` does the same from code. Dialogs can be nonmodal too;
+see [Dialog](dialog-and-alert-dialog.md).
+
+To keep unsaved work open, pass a `canClose` guard. A swipe past the lowest point asks it. The
+sheet settles back at the lowest point while the app decides and closes if the answer is yes.
+See [Keep unsaved work open](dialog-and-alert-dialog.md#keep-unsaved-work-open).
+
+```html
 <!-- A control inside the sheet that must not start a drag -->
 <ruby-drawer label="Price">
   <div data-no-drag>
@@ -107,6 +133,8 @@ protected readonly filter = rubyFunnel;
 
 - The content scrolls inside the drawer. The last action has enough space for its focus ring.
 - The drawer is a dialog: focus trap, Escape and focus return come from ng-primitives.
+- A modal drawer suspends page shortcuts until it closes, like a dialog. To bind shortcuts inside
+  it, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - The drag is pointer and touch only. Keyboard users close it with Escape. Don't make a snap point
   the only way to reach something.
 - Motion: the panel follows the finger and pulls back like a rubber band past fully open. On

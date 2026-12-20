@@ -1,6 +1,14 @@
 export { RubyChartFrame } from './frame';
-export { chartColor, RubyChartBase, RubyChartLegend, RubyChartTip } from './chart';
-export type { ChartLegendItem, ChartTip, RubyChartSeries, RubyChartState } from './chart';
+export { chartColor, RubyChartBase, RubyChartLegend, RubyChartPoint, RubyChartTip } from './chart';
+export type {
+  ChartLegendItem,
+  ChartPointContext,
+  ChartTip,
+  RubyChartPointEvent,
+  RubyChartSeries,
+  RubyChartState,
+  RubyChartValueAxis,
+} from './chart';
 export type { RubyChartLabel } from './scale';
 export * from './line-chart';
 export * from './area-chart';

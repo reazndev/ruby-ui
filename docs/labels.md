@@ -33,7 +33,7 @@ bootstrapApplication(App, {
   app's labels, so a section can change a few of them.
 - An input set on one instance still wins: `<ruby-chip removeLabel="Weg">` keeps "Weg" whatever
   the labels say. Inputs such as `placeholder`, `nextLabel` or `copiedLabel` only take their
-  default from the labels.
+  default from the labels. Bind `undefined` to show the label again.
 - Read the labels in your own components with `injectRubyLabels()`. `RUBY_LABELS_EN` holds the
   English set.
 
@@ -42,8 +42,35 @@ Use `sliderMinimum` and `sliderMaximum` for the range thumbs, and `tagsAdded(cou
 Bind `[aria-label]="translatedName"` on combobox, multi-select, date, date range and time fields.
 An attribute binding such as `[attr.aria-label]` stays on the outer element.
 
-Labels are read once, when a component is created. Changing the language at runtime means
-creating the components again, for example by reloading the route.
+## Change the language live
+
+Switch the labels and the locale at runtime through `RubyConfig`. Components on screen update
+without being created again:
+
+```ts
+import { RubyConfig } from '@reazndev/ruby-ui';
+
+const config = inject(RubyConfig);
+config.setLocale('fr-CH');
+config.setLabels({ close: 'Fermer', removeItem: (label) => `Retirer ${label}` });
+```
+
+- `setLabels` replaces the labels from `provideRuby({ labels })`. Keys you leave out show
+  English.
+- Keys set with `provideRubyLabels` keep winning, at the root and in a subtree. The keys a
+  subtree leaves out follow `setLabels`.
+- Reading a label input from TypeScript, such as `select.placeholder()`, returns the text the
+  component shows: your binding, or the current label when you bound nothing or `undefined`.
+  It follows a label change like the template does.
+- In your own components, read `injectRubyLabels()` in a template or a `computed`, so the text
+  follows a change. A label copied into a field when the component is created stays as it was.
+
+  ```ts
+  private readonly labels = injectRubyLabels();
+  protected readonly closeName = computed(() => `${this.labels.close} ${this.name()}`);
+  ```
+
+See [Change the language live](configuration.md#change-the-language-live) for the locale.
 
 ## Label keys
 
@@ -67,6 +94,7 @@ interface RubyLabels {
 
   // Media: lightbox
   image: string;
+  video: string;
   previousImage: string;
   nextImage: string;
   // Media: carousel
@@ -159,6 +187,10 @@ interface RubyLabels {
   closeNavigation: string;
   expandSidebar: string;
   collapseSidebar: string;
+  /** Names the chevron that folds a sidebar parent's children; its state is announced apart. */
+  sidebarChildren: (parent: string) => string;
+  /** Describes an unread sidebar item; its label stays its name. */
+  sidebarUnread: string;
   // Navigation: pagination
   pagination: string;
   firstPage: string;
@@ -179,10 +211,15 @@ interface RubyLabels {
   nextMonth: string;
   previousWeek: string;
   nextWeek: string;
+  today: string;
+  chooseMonth: string;
+  chooseYear: string;
   // Pickers: date picker and date range picker
   openCalendar: string;
   pickDate: string;
   pickDates: string;
+  startDate: string;
+  endDate: string;
   quickPicks: string;
   quickRanges: string;
   presetToday: string;
@@ -202,6 +239,7 @@ interface RubyLabels {
   // Pickers: time field
   hours: string;
   minutes: string;
+  seconds: string;
   dayPeriod: string;
   // Pickers: color picker
   colorValue: (code: string) => string;
@@ -241,6 +279,8 @@ interface RubyLabels {
   chartPoints: (chart: string, count: number) => string;
   chartRange: (from: string, to: string) => string;
   chartSeriesRange: (series: string, min: string, max: string, last: string) => string;
+  /** A point's announcement while it is the selected one. */
+  chartSelected: (point: string) => string;
 
   // Data: table, virtual list, diff view, code frame
   selectAllRows: string;

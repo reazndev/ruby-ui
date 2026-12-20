@@ -1,8 +1,8 @@
 ---
 name: Combobox
 group: Pickers
-classes: [RubyCombobox]
-selectors: [ruby-combobox]
+classes: [RubyCombobox, RubyOptionTemplate, RubyOptionGroupTemplate, RubyOptionEmptyTemplate]
+selectors: [ruby-combobox, ng-template[rubyOption], ng-template[rubyOptionGroup], ng-template[rubyOptionEmpty]]
 showcase: /combobox
 summary: A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
 layer: −1 field, −2 suggestion well that slides out from under it
@@ -46,7 +46,10 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`id = uniqueId('ruby-combobox')`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-combobox` (RubyCombobox) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`id = uniqueId('ruby-combobox')`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`emptyText: string \| null = null`<br>`filter: boolean = true`<br>`(queryChange): string`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`options: ReadonlyArray<RubyPickOption<T>> = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false`<br>`selectedOption: RubyPickOption<T> \| null = null`<br>`clearable: boolean = false`<br>`[(open)]: boolean = false`<br>`openOnFocus: boolean = false`<br>`searchIcon: boolean = true`<br>`createLabel: string \| ((query: string) => string) \| null = null`<br>`(create): string`<br>`(scrollEnd): void` |
+| `ng-template[rubyOption]` (RubyOptionTemplate) | `rubyOption: ReadonlyArray<RubyPickOption<T>> \| '' = ''` |
+| `ng-template[rubyOptionGroup]` (RubyOptionGroupTemplate) | – |
+| `ng-template[rubyOptionEmpty]` (RubyOptionEmptyTemplate) | – |
 <!-- api:end -->
 
 ## Options
@@ -59,16 +62,55 @@ There is one look. Behaviour is set by inputs:
 - `disabled`: no typing and no list.
 - `placement` opens the list below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
   When you zoom in and pan, the list stays aligned with the field.
+- `placement` can start from an app default. See [Component defaults](../configuration.md#component-defaults).
+- `clearable` (off by default) adds a clear button to the field once a value is picked.
+- `openOnFocus` (off by default) opens the list when the field takes focus, including by Tab.
+- `searchIcon` (on by default) shows the magnifier at the start of the field.
+- Bind `[(open)]` to open or close the list from code, or to follow it.
+- `readonly` shows the picked label but keeps the list closed and ignores typing and clearing.
+- `selectedOption` labels a saved value that `options` does not hold yet, and `(scrollEnd)` asks
+  for the next page. See [a saved value and paged results](select.md#a-saved-value-and-paged-results).
 
 ## Patterns
+
+### Create a missing item
+
+Set `createLabel` to add a last row that offers the typed text when no option has that label
+(case is ignored, accents are not). A string shows as `Create "Acme"`; pass a function to word
+the whole row. Picking the row, or pressing Enter while it is the only row, emits `(create)`
+with the trimmed text. The combobox does not change `value` itself: add the option, then set
+`value` or the form control.
+
+```html
+<ruby-combobox
+  [options]="companies()"
+  [(value)]="company"
+  createLabel="Create"
+  (create)="addCompany($event)"
+  aria-label="Company"
+/>
+```
+
+```ts
+addCompany(name: string): void {
+  const option = { value: slug(name), label: name };
+  this.companies.update((list) => [...list, option]);
+  this.company.set(option.value);
+}
+```
+
+The create row always uses the default row, with a plus icon, even when a `rubyOption` template
+replaces the others.
 
 ### Server search
 
 Listen to `(queryChange)` and set `[filter]="false"` to keep server order. Set `loading` while
 the request runs and ignore stale responses. Clearing the query emits an empty string.
 For object values, compare stable keys with `[compareWith]="sameUser"`, where
-`sameUser = (a?: User, b?: User) => a?.id === b?.id`. Keep selected options in the options
-array so the field can show their labels. Pass `id` for the inner input or call `focus()`
+`sameUser = (a?: User, b?: User) => a?.id === b?.id`. While `filter` is off,
+the field keeps the label of the picked option when the results swap or
+`loading` empties them. A fresh option for a value in `options` replaces its kept label, and a
+cleared or removed value forgets it. Pass `id` for the inner input or call `focus()`
 on the component to send focus there.
 
 
@@ -109,6 +151,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   order and labelled "Show suggestions".
 - While typing, the best match is active, so Enter picks it. With no match, Enter does nothing.
 - Focusing the field selects its text, so typing replaces the picked label.
+- The clear button is named "Clear" and joins the tab order only while a value is picked.
+- With `readonly`, the input is read-only and says so (`aria-readonly`), and the list stays closed.
 - No match shows "No results" as a status message.
 - The field's focus ring hides while the list is open; the highlighted suggestion shows where
   focus is.
@@ -128,7 +172,8 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 ## Gotchas
 
 - Set `emptyText` to change the message shown when there are no matches.
-- Give options unique values. See [grouped options and custom rows](select.md#grouped-options-and-custom-rows).
+- Give options unique values. See [grouped options and custom rows](select.md#grouped-options-and-custom-rows)
+  for the row, group heading and empty templates.
 - Long labels and queries use exact, prefix, substring and ordered-letter matches to keep search responsive.
   The literal value `'all'` selects only its own row.
 

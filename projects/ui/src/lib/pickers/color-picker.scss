@@ -54,6 +54,10 @@
   touch-action: none;
   cursor: pointer;
 }
+.ruby-color-panel[data-readonly]
+  :is(.ruby-color-area, .ruby-color-slider, .ruby-color-swatch:not(.ruby-color-custom)) {
+  cursor: default;
+}
 .ruby-color-track {
   position: absolute;
   inset: 0;

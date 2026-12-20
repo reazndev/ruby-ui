@@ -9,12 +9,12 @@ import {
   type ElementRef,
   inject,
   input,
-  LOCALE_ID,
   untracked,
   viewChild,
 } from '@angular/core';
 
 import { loadEffectStyles } from './styles';
+import { injectRubyLocale, rubyNumberFormat } from '../foundations/config/locale';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubySpring } from '../foundations/motion/spring';
@@ -138,7 +138,8 @@ function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
 export class RubySlidingNumber {
   readonly value = input.required<number>();
   readonly format = input<Intl.NumberFormatOptions>();
-  readonly locale = input<string>(inject(LOCALE_ID));
+  /** The locale that formats the number. Unset follows the app's locale (`RubyConfig.setLocale`). */
+  readonly localeOverride = input<string>(undefined, { alias: 'locale' });
   /**
    * The direction of the next change when the value alone cannot tell, as in a clock that wraps
    * from 59 to 00: 1 rolls up, -1 down, 0 jumps without rolling. Unset follows the value.
@@ -161,7 +162,9 @@ export class RubySlidingNumber {
    */
   readonly centered = input(false, { transform: booleanAttribute });
 
-  private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), this.format()));
+  private readonly appLocale = injectRubyLocale();
+  readonly locale = computed(() => this.localeOverride() ?? this.appLocale());
+  private readonly formatter = computed(() => rubyNumberFormat(this.locale(), this.format()));
   private readonly numberingSystem = computed(
     () => this.formatter().resolvedOptions().numberingSystem,
   );

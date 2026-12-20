@@ -202,6 +202,8 @@ type CollapseMode = 'rail' | 'offscreen';
           side: side(),
           collapseMode: collapseMode(),
           query: query(),
+          unread: unread(),
+          disabled: disabled(),
         }"
       >
         <div
@@ -252,6 +254,8 @@ type CollapseMode = 'rail' | 'offscreen';
           <ruby-switch [(checked)]="footer">Footer</ruby-switch>
           <ruby-switch [(checked)]="icons">Icons</ruby-switch>
           <ruby-switch [(checked)]="badges">Badges</ruby-switch>
+          <ruby-switch [(checked)]="unread">Unread</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
           <ruby-switch [(checked)]="nesting">Nesting</ruby-switch>
           @if (nesting()) {
             <ruby-switch [(checked)]="groupOpen">Children shown</ruby-switch>
@@ -301,6 +305,8 @@ type CollapseMode = 'rail' | 'offscreen';
                   [label]="i.label"
                   [icon]="icons() ? i.icon : undefined"
                   [badge]="badges() ? i.badge : undefined"
+                  [unread]="unread() && i.unread"
+                  [disabled]="disabled() && i.disabled"
                   [active]="active() === i.label"
                   (click)="go($event, i.label)"
                 ></a>
@@ -435,6 +441,8 @@ export class NavSidebarPage {
   protected readonly search = signal(false);
   protected readonly query = signal('');
   protected readonly footer = signal(false);
+  protected readonly unread = signal(false);
+  protected readonly disabled = signal(false);
   protected readonly icons = signal(true);
   protected readonly badges = signal(true);
   protected readonly nesting = signal(true);
@@ -443,9 +451,9 @@ export class NavSidebarPage {
   protected readonly projectsOpen = signal(true);
   protected readonly top = [
     { label: 'Home', icon: rubyHouse, badge: undefined },
-    { label: 'Inbox', icon: rubyInbox, badge: 4 },
+    { label: 'Inbox', icon: rubyInbox, badge: 4, unread: true },
     { label: 'Calendar', icon: rubyCalendar, badge: undefined },
-    { label: 'Team', icon: rubyUsers, badge: undefined },
+    { label: 'Team', icon: rubyUsers, badge: undefined, disabled: true },
   ];
   protected readonly projects: ReadonlyArray<{
     label: string;

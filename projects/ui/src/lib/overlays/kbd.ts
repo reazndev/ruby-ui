@@ -19,6 +19,7 @@ import {
   shortcutLabels,
   shortcutSpoken,
 } from './shortcut';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { listen } from '../foundations/dom';
 import { RubyControlShape } from '../foundations/shape/control-shape';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -94,7 +95,9 @@ export class RubyKbd {
   /** The shortcut, e.g. `mod+k`, `shift+enter`, `esc`. */
   readonly shortcut = input.required<string>({ alias: 'keys' });
   /** Which symbols to show; `auto` detects the platform. */
-  readonly platform = input<'auto' | 'apple' | 'other'>('auto');
+  readonly platform = input<'auto' | 'apple' | 'other'>(
+    injectRubyDefaults('kbd').platform ?? 'auto',
+  );
 
   private readonly apple = computed(() =>
     this.platform() === 'auto' ? isApplePlatform() : this.platform() === 'apple',

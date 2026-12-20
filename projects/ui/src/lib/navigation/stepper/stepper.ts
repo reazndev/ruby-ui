@@ -6,14 +6,17 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  contentChild,
   ContentChildren,
   DestroyRef,
+  Directive,
   ElementRef,
   inject,
   Injector,
   input,
   output,
   QueryList,
+  TemplateRef,
   ViewChildren,
   ViewEncapsulation,
 } from '@angular/core';
@@ -22,12 +25,33 @@ import { takeUntil } from 'rxjs';
 import { RubyButton } from '../../actions/button';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
+import { injectRubyDefaults } from '../../foundations/config/defaults';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { RUBY_EASE } from '../../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { layoutSize } from '../../foundations/shape/box';
-import { injectRubyLabels } from '../../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../../services/labels';
+
+/** What a `rubyStepLabel` template gets: the step's `label`. */
+export interface RubyStepLabelContext {
+  readonly $implicit: string;
+}
+
+/**
+ * Custom content for a step's name in the caption, after "2 of 4 ·". The step's `label` still names
+ * its groove for screen readers, so keep setting it.
+ */
+@Directive({ selector: 'ng-template[rubyStepLabel]' })
+export class RubyStepLabelTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyStepLabelTemplate,
+    _context: unknown,
+  ): _context is RubyStepLabelContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyStepLabelContext>>(TemplateRef);
+}
 
 /** One step: `<ruby-step label="Details">…content…</ruby-step>`. */
 @Component({
@@ -36,7 +60,10 @@ import { injectRubyLabels } from '../../services/labels';
   providers: [{ provide: CdkStep, useExisting: RubyStep }],
   template: `<ng-template><ng-content /></ng-template>`,
 })
-export class RubyStep extends CdkStep {}
+export class RubyStep extends CdkStep {
+  /** The step's `rubyStepLabel` template, drawn in the caption while the step is current. */
+  readonly labelTemplate = contentChild(RubyStepLabelTemplate);
+}
 
 /**
  * Steps of a multi-step flow on the CDK stepper (selection, linear mode, form validation): one
@@ -95,8 +122,16 @@ export class RubyStep extends CdkStep {}
       class="ruby-steps-caption"
       aria-live="polite"
       aria-atomic="true"
-      >{{ labels.stepPosition(selectedIndex + 1, steps.length) }} · {{ selected?.label }}</p
-    >
+      >{{ labels.stepPosition(selectedIndex + 1, steps.length) }} ·
+      @if (current()?.labelTemplate(); as t) {
+        <ng-container
+          [ngTemplateOutlet]="t.template"
+          [ngTemplateOutletContext]="{ $implicit: selected?.label ?? '' }"
+        />
+      } @else {
+        {{ selected?.label }}
+      }
+    </p>
     <div
       #body
       class="ruby-steps-body"
@@ -154,12 +189,18 @@ export class RubyStep extends CdkStep {}
 export class RubyStepper extends CdkStepper implements AfterContentInit {
   protected readonly labels = injectRubyLabels();
   /** Names the row of steps for screen readers. */
-  readonly label = input(this.labels.steps);
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'steps');
   /** Shows the Back and Continue buttons under the content. */
-  readonly controls = input(true, { transform: booleanAttribute });
-  readonly backLabel = input(this.labels.stepperBack);
-  readonly nextLabel = input(this.labels.stepperNext);
-  readonly finishLabel = input(this.labels.stepperFinish);
+  readonly controls = input(injectRubyDefaults('stepper').controls ?? true, {
+    transform: booleanAttribute,
+  });
+  readonly backLabelOverride = input<string>(undefined, { alias: 'backLabel' });
+  readonly backLabel = injectLabelOr(this.backLabelOverride, 'stepperBack');
+  readonly nextLabelOverride = input<string>(undefined, { alias: 'nextLabel' });
+  readonly nextLabel = injectLabelOr(this.nextLabelOverride, 'stepperNext');
+  readonly finishLabelOverride = input<string>(undefined, { alias: 'finishLabel' });
+  readonly finishLabel = injectLabelOr(this.finishLabelOverride, 'stepperFinish');
   /** Emits when the user presses Finish on the last step. */
   readonly finish = output<void>();
   readonly blocked = output<number>();
@@ -200,6 +241,11 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
       );
       destroy.onDestroy(() => zone.destroy());
     });
+  }
+
+  /** The selected step as a `ruby-step`, for its label template. */
+  protected current(): RubyStep | undefined {
+    return this.steps.get(this.selectedIndex);
   }
 
   protected onLast(): boolean {
@@ -317,4 +363,4 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
   }
 }
 
-export const RubyStepperImports = [RubyStepper, RubyStep] as const;
+export const RubyStepperImports = [RubyStepper, RubyStep, RubyStepLabelTemplate] as const;

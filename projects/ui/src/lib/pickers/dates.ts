@@ -20,7 +20,10 @@ const CONFIG_TOKEN = configToken<DatePickerConfig>(provideDatePickerConfig({}));
  * Monday. 1 is Monday … 7 Sunday.
  */
 export function appFirstDayOfWeek(): NgpDatePickerFirstDayOfWeekNumber {
-  const own = inject(CONFIG_TOKEN, { optional: true, skipSelf: true })?.firstDayOfWeek;
+  const own = inject(CONFIG_TOKEN, {
+    optional: true,
+    skipSelf: true,
+  })?.firstDayOfWeek;
   return transformToFirstDayOfWeekNumber(own ?? inject(RUBY_CONFIG).dates?.firstDayOfWeek ?? 1);
 }
 

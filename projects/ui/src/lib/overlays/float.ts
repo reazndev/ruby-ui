@@ -12,6 +12,7 @@ import {
 import { injectOverlay } from 'ng-primitives/portal';
 
 import { closeSurface, growFloat, openTiming, reverseSurface } from './float-grow';
+import { floatPosition } from './float-position';
 import { triggerElement } from './trigger-element';
 import { configToken, configValue } from '../foundations/config/provider';
 import { RUBY_CONFIG, type RubyOverlaysConfig } from '../foundations/config/tokens';
@@ -207,6 +208,7 @@ export interface FloatMotionOptions {
 export function floatMotion(options: FloatMotionOptions = {}): void {
   const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const overlay = injectOverlay();
+  overlay.updateConfig({ additionalMiddleware: [floatPosition()] });
   const motion = inject(RubyMotion);
   let running: Animation[] = [];
   let growth: Animation[] = [];

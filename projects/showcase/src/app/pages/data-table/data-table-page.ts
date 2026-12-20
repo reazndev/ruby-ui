@@ -1,5 +1,5 @@
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubyCell,
@@ -8,11 +8,13 @@ import {
   RubyTable,
   type RubyTableLook,
   type RubyTableNarrow,
+  type RubyTableSelectionMode,
 } from '@reazndev/ruby-ui/data';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { USAGE, type Usage } from '@showcase/pages/data-shared/demo-data';
+import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
 
 const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as const;
 
@@ -133,6 +135,8 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           density: density(),
           narrow: narrow(),
           selectable: selectable(),
+          selectionMode: selectionMode(),
+          rowClick: rowClick(),
           sortMode: sortMode(),
         }"
       >
@@ -173,6 +177,17 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
               aria-label="Sort mode"
           /></label>
           <ruby-switch [(checked)]="selectable">Selectable</ruby-switch>
+          @if (selectable()) {
+            <label class="ctrl"
+              >Selection mode
+              <ruby-select
+                [options]="selectionModes"
+                [value]="selectionPick()"
+                (valueChange)="selectionPick.set($event ?? 'multiple')"
+                aria-label="Selection mode"
+            /></label>
+            <ruby-switch [(checked)]="rowClickPick">Select on row click</ruby-switch>
+          }
         </div>
         <ng-container *rubyLazy>
           <ruby-table
@@ -181,6 +196,8 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             [density]="density()"
             [narrow]="narrow()"
             [selectable]="selectable()"
+            [selectionMode]="selectionMode()"
+            [selectOnRowClick]="rowClick()"
             [sortMode]="sortMode()"
             [data]="rows"
             [columns]="columns"
@@ -278,6 +295,14 @@ export class DataTablePage {
   protected readonly density = signal<'regular' | 'compact'>('regular');
   protected readonly narrow = signal<RubyTableNarrow>('scroll');
   protected readonly selectable = signal(false);
+  protected readonly selectionPick = signal<RubyTableSelectionMode>('multiple');
+  protected readonly rowClickPick = signal(true);
+  // Without selection both settings do nothing, so the code keeps them at their defaults.
+  protected readonly selectionMode = computed(() =>
+    this.selectable() ? this.selectionPick() : 'multiple',
+  );
+  protected readonly rowClick = computed(() => !this.selectable() || this.rowClickPick());
+  protected readonly selectionModes = pickOptions<RubyTableSelectionMode>(['multiple', 'single']);
   protected readonly sortMode = signal<'client' | 'server'>('client');
   protected readonly looks = (['lines', 'panel', 'pills'] as const).map((value) => ({
     value,

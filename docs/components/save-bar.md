@@ -41,7 +41,7 @@ import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`(save): void`<br>`(discard): void` |
+| `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`saveDisabled: boolean = false`<br>`shortcutScope = RUBY_GLOBAL_SCOPE`<br>`saveLabel: string = 'Save'`<br>`discardLabel: string = 'Discard'`<br>`(save): void`<br>`(discard): void` |
 <!-- api:end -->
 
 ## Options
@@ -52,6 +52,10 @@ import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
 | `saving` | Save shows a spinner; Discard is disabled; the shortcuts stop working |
 | `note` | The text on the left. Default "Unsaved changes" |
 | `confirmDiscard` | On by default. The first Escape asks "Discard changes?"; a second Escape within four seconds discards. Off: the first Escape discards |
+| `saveDisabled` | Save is disabled and ⌘S does nothing, for example while a field is invalid. ⌘S still stays with the bar, so the browser's Save page dialog does not open. Discard keeps working |
+| `shortcutScope` | The [hotkey](hotkey.md) scope for ⌘S and Escape. Default `global`. Use a dialog's `rubyHotkeyScope` name for a bar inside the dialog |
+| `saveLabel`, `discardLabel` | Button text. Defaults "Save" and "Discard" from the labels |
+| `[rubySaveBarAction]` | Extra buttons, placed before Discard |
 | `(save)` | Save pressed, by the button or ⌘S / Ctrl+S |
 | `(discard)` | Discard pressed, by the button, or Escape once confirmed |
 
@@ -77,6 +81,21 @@ Keep a copy of the saved values in `original`. After a successful save, update t
 ```
 
 ```html
+<!-- Save stays off until the form is valid; a preview button sits before Discard -->
+<ruby-save-bar saveLabel="Publish" [saveDisabled]="form.invalid" [dirty]="dirty()" (save)="publish()" (discard)="reset()">
+  <button rubyButton rubySaveBarAction variant="ghost" (click)="preview()">Preview</button>
+</ruby-save-bar>
+```
+
+```html
+<!-- Inside a dialog: the dialog suspends page shortcuts, so bind them in its scope -->
+<div rubyHotkeyScope="edit-profile">
+  …
+  <ruby-save-bar shortcutScope="edit-profile" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
+</div>
+```
+
+```html
 <!-- Discard on the first Escape, for changes that are cheap to make again -->
 <ruby-save-bar [confirmDiscard]="false" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
 ```
@@ -85,6 +104,8 @@ Keep a copy of the saved values in `original`. After a successful save, update t
 
 - Put the bar after the form, in the same scroll container. It sticks to that container's bottom edge and floats over long content.
 - Keep `note` short. The default is usually right.
+- Add one `rubySaveBarAction` at most. More buttons crowd the pill on phones.
+- With `saveDisabled`, say what blocks saving next to the field, not in the bar.
 - Set `dirty` from a real comparison with the saved values, not from "the user touched a field".
 - Keep `confirmDiscard` on for data that is hard to recreate.
 - Do not show the bar on load. Turn it on after a real change.

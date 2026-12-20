@@ -47,8 +47,8 @@ protected readonly price = signal<[number, number]>([20, 70]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`(touch): void`<br>`(valueCommit): T`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
-| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`(touch): void`<br>`(valueCommit): T`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
+| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`(valueCommit): T`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
+| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`(valueCommit): T`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
 <!-- api:end -->
 
 ## Options
@@ -62,6 +62,8 @@ protected readonly price = signal<[number, number]>([20, 70]);
 - `valueText`: a function that gives screen readers the words for a value, such as "60 percent".
   Without it they hear the number.
 - `disabled` locks the bar and dims it.
+- `readonly` shows the value, and drags and keys leave it unchanged. The thumb stays focusable and
+  announces read-only. It applies to both sliders.
 
 ## Patterns
 

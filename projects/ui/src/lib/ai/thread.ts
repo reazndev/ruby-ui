@@ -2,13 +2,16 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   type ElementRef,
   inject,
+  output,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 
+import { listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -17,12 +20,20 @@ import { rubyArrowDown, RubyIcon } from '../icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
 
+/** How close to the top, in pixels, counts as the start; the same reach the primitive gives the bottom. */
+const START_THRESHOLD = 70;
+
 /**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
  * footer slot for the composer. Built on ng-primitives thread: scrolling up lets go of the bottom,
  * and a floating round arrow brings the reader back. Messages (`ruby-message`) go straight inside;
  * anything marked `rubyThreadFooter` (usually `ruby-prompt-composer`) sits below the list. Give the
  * thread a height.
+ *
+ * Older messages load on demand: `(reachedStart)` fires when the reader scrolls to the top, and
+ * messages the app then puts before the first one keep the reader's place (ng-primitives
+ * compensates the scroll) and do not animate in. Anything else inside, such as an unread line
+ * between two messages, scrolls with them.
  *
  *   <ruby-thread>
  *     @for (m of messages(); track m.id) { <ruby-message [from]="m.from">…</ruby-message> }
@@ -149,9 +160,31 @@ export class RubyThread {
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
   /** False during the first render: messages already there when the thread opens do not animate in. */
   rendered = false;
+  /**
+   * The reader scrolled to the top of the list: load older messages and put them first. Fires
+   * once each time the top is reached, so it fires again after the new messages push it away.
+   */
+  readonly reachedStart = output<void>();
 
   constructor() {
-    afterNextRender(() => (this.rendered = true));
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      this.rendered = true;
+      const log = this.log().nativeElement;
+      let atStart = log.scrollTop <= START_THRESHOLD;
+      listen(
+        log,
+        'scroll',
+        () => {
+          const near = log.scrollTop <= START_THRESHOLD;
+          if (near && !atStart) {
+            this.reachedStart.emit();
+          }
+          atStart = near;
+        },
+        { destroyRef, passive: true },
+      );
+    });
   }
 
   /** Scrolls to the newest message; the thread then follows the stream again. */

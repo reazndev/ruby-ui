@@ -23,7 +23,7 @@ import {
   rubyPanelTopClose,
   rubyPanelTopOpen,
 } from '../icons';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
 /** `horizontal` puts the panes side by side; `vertical` stacks them. */
 export type RubySplitPaneOrientation = 'horizontal' | 'vertical';
@@ -175,7 +175,8 @@ export class RubySplitPane {
   readonly snaps = input<readonly number[]>([]);
   /** The edge that shows a tick for each snap stop, or `none`. */
   readonly ticks = input<RubySplitPaneTicks>('end');
-  readonly label = input(this.t.resizePanes, { alias: 'aria-label' });
+  readonly labelOverride = input<string | undefined>(undefined, { alias: 'aria-label' });
+  readonly label = injectLabelOr(this.labelOverride, 'resizePanes');
 
   protected readonly percent = PERCENT;
   protected readonly dragging = signal(false);

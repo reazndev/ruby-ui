@@ -55,7 +55,8 @@ protected readonly events = signal([
 
 ## Options
 
-Dates follow Angular’s `LOCALE_ID`. An invalid date leaves the time blank.
+Dates follow the app's locale: Angular's `LOCALE_ID` until [`RubyConfig.setLocale`](../configuration.md#change-the-language-live) changes it. The relative
+time and the full date in its tooltip update with a change. An invalid date leaves the time blank.
 
 | Look | Looks like | Use it for |
 |---|---|---|

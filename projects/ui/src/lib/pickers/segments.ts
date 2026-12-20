@@ -32,6 +32,8 @@ export interface RubySegmentSpec {
   readonly placeholder: string;
   /** What follows this segment, e.g. ":" or "/". */
   readonly separator?: string;
+  /** What the arrow keys step by; they land on multiples of it. Default 1. */
+  readonly step?: number;
 }
 
 /**
@@ -51,8 +53,31 @@ interface SegmentStep {
   dir: number;
 }
 
+const withModifier = (event: KeyboardEvent): boolean =>
+  event.ctrlKey || event.metaKey || event.altKey;
+
 const wrap = (v: number, min: number, max: number) =>
   min + ((((v - min) % (max - min + 1)) + (max - min + 1)) % (max - min + 1));
+
+/** An arrow press: on to the next multiple of the spec's step that way, wrapping at the ends. */
+function snapStep(spec: RubySegmentSpec, value: number | null, dir: 1 | -1): SegmentStep {
+  const size = spec.step ?? 1;
+  const last = spec.min + Math.floor((spec.max - spec.min) / size) * size;
+  let next: number;
+  if (value === null) {
+    next = dir > 0 ? spec.min : last;
+  } else if (dir > 0) {
+    next = spec.min + (Math.floor((value - spec.min) / size) + 1) * size;
+  } else {
+    next = spec.min + (Math.ceil((value - spec.min) / size) - 1) * size;
+  }
+  if (next > last) {
+    next = spec.min;
+  } else if (next < spec.min) {
+    next = last;
+  }
+  return { value: next, buffer: '', advance: false, dir };
+}
 
 /**
  * The keyboard model of one segment, shared by every segmented field. Arrows step and wrap,
@@ -75,9 +100,9 @@ export function segmentKey(
   const big = Math.max(1, Math.round((spec.max - spec.min + 1) / 10));
   switch (key) {
     case 'ArrowUp':
-      return step(1);
+      return snapStep(spec, value, 1);
     case 'ArrowDown':
-      return step(-1);
+      return snapStep(spec, value, -1);
     case 'PageUp':
       return step(big);
     case 'PageDown':
@@ -165,6 +190,7 @@ export function segmentKey(
         [attr.aria-valuemax]="spec.max"
         [attr.aria-valuenow]="values()[i]"
         [attr.aria-valuetext]="text(spec, values()[i])"
+        [attr.aria-readonly]="readonly() || null"
         [attr.data-empty]="values()[i] === null ? '' : null"
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
@@ -206,6 +232,8 @@ export class RubySegments {
   readonly values = model.required<Array<number | null>>();
   readonly look = input<RubySegmentsLook>('tint');
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** The segments still take focus and move with Left and Right, but keys do not change them. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   protected readonly focused = signal<number | null>(null);
   private readonly segments = viewChildren<ElementRef<HTMLElement>>('segment');
@@ -254,7 +282,7 @@ export class RubySegments {
       this.move(i + (event.key === 'ArrowRight' ? 1 : -1));
       return;
     }
-    if (event.ctrlKey || event.metaKey || event.altKey) {
+    if (this.readonly() || withModifier(event)) {
       return;
     }
     const spec = this.specs()[i];

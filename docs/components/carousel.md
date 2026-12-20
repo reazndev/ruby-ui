@@ -1,8 +1,8 @@
 ---
 name: Carousel
 group: Media
-classes: [RubyCarousel, RubySlide]
-selectors: [ruby-carousel, [rubySlide]]
+classes: [RubyCarousel, RubySlide, RubyCarouselIndicator, RubyCarouselControls]
+selectors: [ruby-carousel, [rubySlide], ng-template[rubyCarouselIndicator], ng-template[rubyCarouselControls]]
 showcase: /carousel
 summary: A row of slides you swipe or step through with buttons and dots, or a stacked card deck; use it for a few photos or cards in one place
 layer: −1 (dot tray), +1 (buttons and thumb)
@@ -43,13 +43,23 @@ i = 0;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-carousel` (RubyCarousel) | `look: 'peek' \| 'deck' = 'peek'`<br>`label: string = required`<br>`[(index)]: number = 0`<br>`loop: boolean \| undefined = undefined`<br>`autoplay: number = 0` |
+| `ruby-carousel` (RubyCarousel) | `look: 'peek' \| 'deck' = 'peek'`<br>`label: string = required`<br>`[(index)]: number = 0`<br>`loop: boolean \| undefined = undefined`<br>`autoplay: number = 0`<br>`autoplayPause: 'hover' \| 'focus' \| 'interaction' = 'hover'` |
 | `[rubySlide]` (RubySlide) | – |
+| `ng-template[rubyCarouselIndicator]` (RubyCarouselIndicator) | – |
+| `ng-template[rubyCarouselControls]` (RubyCarouselControls) | – |
 <!-- api:end -->
 
 ## Options
 
 Set `[autoplay]="5000"` to advance every five seconds. Hover, keyboard focus and Instant motion pause it. Use `loop` or `[loop]="false"` to override the default.
+
+`autoplayPause` sets what pauses autoplay. Keyboard focus inside always pauses it, and Instant motion, which `prefers-reduced-motion` starts at, turns it off.
+
+| `autoplayPause` | Pauses on | Use it for |
+|---|---|---|
+| `hover` (default) | Hover and focus | Most carousels. It resumes when the pointer leaves. |
+| `focus` | Focus only | A hero that keeps moving under a resting pointer. |
+| `interaction` | Hover and focus; the first press or key inside stops it | Carousels people read slide by slide. It starts again when `autoplay` changes. |
 
 | Look | Looks like | Use it for |
 |---|---|---|
@@ -59,6 +69,17 @@ Set `[autoplay]="5000"` to advance every five seconds. Hover, keyboard focus and
 - `label` names the carousel for screen readers. Required.
 - `[(index)]` is the active slide, two-way. Set it to jump; read it to sync other UI.
 - Peek slides take 72% of the row, up to 280px. Plan content for that width.
+
+### Custom controls
+
+| Template | Replaces | Context |
+|---|---|---|
+| `ng-template[rubyCarouselIndicator]` | The dots (`peek`) or the count (`deck`); the buttons stay | `$implicit` index, `count`, `go(i)` |
+| `ng-template[rubyCarouselControls]` | The whole bar under the slides | The indicator's context plus `previous()`, `next()`, `canGoPrevious`, `canGoNext` |
+
+`go`, `previous` and `next` travel in the direction of the move, like the built-in controls. Put the template inside `ruby-carousel`.
+
+Set an app-wide default with `provideRuby({ defaults: { carousel: { autoplay: 6000 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
 ## Patterns
 
@@ -81,6 +102,23 @@ readonly current = signal(0);
 </ruby-carousel>
 <button rubyButton variant="ghost" (click)="current.set(0)">Back to first</button>
 
+<!-- Count text instead of dots -->
+<ruby-carousel label="Covers">
+  …
+  <ng-template rubyCarouselIndicator let-i let-count="count">
+    <span class="count">{{ i + 1 }} of {{ count }}</span>
+  </ng-template>
+</ruby-carousel>
+
+<!-- Own bar: text buttons -->
+<ruby-carousel label="Steps" autoplayPause="interaction" [autoplay]="6000">
+  …
+  <ng-template rubyCarouselControls let-previous="previous" let-next="next" let-canGoPrevious="canGoPrevious" let-canGoNext="canGoNext">
+    <button rubyButton variant="ghost" [disabled]="!canGoPrevious" (click)="previous()">Back</button>
+    <button rubyButton [disabled]="!canGoNext" (click)="next()">Next step</button>
+  </ng-template>
+</ruby-carousel>
+
 <!-- Deck of hero cards -->
 <ruby-carousel look="deck" label="Featured">
   <article rubySlide class="card">…</article>
@@ -95,6 +133,7 @@ readonly current = signal(0);
 - Keep slides to a handful. Twenty slides is a list problem: use a grid or a table.
 - Give slides one ratio so the row does not jump in height as it moves.
 - The buttons and dots are +1 controls in a −1 tray.
+- Build custom controls from library buttons, so they match the rest of the page. Keep the default bar unless the design needs something it cannot show.
 
 ## Accessibility and motion
 
@@ -103,6 +142,8 @@ readonly current = signal(0);
 - The track is focusable. Arrow keys, Home and End move one slide or go to the ends; the active slide shows a focus ring.
 - The buttons are labelled Previous and Next slide; dots are labelled Slide 1, Slide 2 and so on. Each slide reads as "n of m".
 - The track is a polite live region, so slide changes are announced.
+- Custom controls replace the labelled buttons and dots. Give every control in them an accessible name, and keep buttons disabled at the ends of a row that does not loop.
+- Autoplay always pauses while focus is inside, whatever `autoplayPause` says. `focus` keeps moving under the pointer, so use it only for content that can be read in passing.
 - Motion: peek travels as a scrolling row with blur while it moves fast; a mouse drag coasts after release and stretches like a rubber band past either end, then eases back; touch scrolls natively with snapping. Held arrow keys take short moves that keep up with key repeat. Buttons and dots move the thumb in the direction of travel. The deck drops the top card down and fades it in at the back; a dragged card flies out to the side it was thrown. At Instant every move jumps.
 
 ## Restyling

@@ -21,6 +21,7 @@ export interface RubyLabels {
 
   // Media: lightbox
   image: string;
+  video: string;
   previousImage: string;
   nextImage: string;
   // Media: carousel
@@ -115,6 +116,8 @@ export interface RubyLabels {
   collapseSidebar: string;
   /** Names the chevron that folds a sidebar parent's children; its state is announced apart. */
   sidebarChildren: (parent: string) => string;
+  /** Describes an unread sidebar item; its label stays its name. */
+  sidebarUnread: string;
   // Navigation: pagination
   pagination: string;
   firstPage: string;
@@ -135,10 +138,15 @@ export interface RubyLabels {
   nextMonth: string;
   previousWeek: string;
   nextWeek: string;
+  today: string;
+  chooseMonth: string;
+  chooseYear: string;
   // Pickers: date picker and date range picker
   openCalendar: string;
   pickDate: string;
   pickDates: string;
+  startDate: string;
+  endDate: string;
   quickPicks: string;
   quickRanges: string;
   presetToday: string;
@@ -158,6 +166,7 @@ export interface RubyLabels {
   // Pickers: time field
   hours: string;
   minutes: string;
+  seconds: string;
   dayPeriod: string;
   // Pickers: color picker
   colorValue: (code: string) => string;
@@ -197,6 +206,8 @@ export interface RubyLabels {
   chartPoints: (chart: string, count: number) => string;
   chartRange: (from: string, to: string) => string;
   chartSeriesRange: (series: string, min: string, max: string, last: string) => string;
+  /** A point's announcement while it is the selected one. */
+  chartSelected: (point: string) => string;
 
   // Data: table, virtual list, diff view, code frame
   selectAllRows: string;

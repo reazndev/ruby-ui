@@ -13,6 +13,9 @@
 .ruby-avatar-group-row > .ruby-avatar {
   outline: none;
 }
+.ruby-avatar-group-row > .ruby-avatar[role='button'] {
+  cursor: pointer;
+}
 // Each avatar's hit area reaches halfway into the gaps around it, so the pointer is always over the
 // nearest one and its tooltip stays up between avatars.
 .ruby-avatar-group-row > .ruby-avatar::after {

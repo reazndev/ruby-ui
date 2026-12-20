@@ -8,8 +8,10 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { injectDialogRef } from 'ng-primitives/dialog';
+import { uniqueId } from 'ng-primitives/utils';
 
 import { closeSurface, growFloat, openTiming } from './float-grow';
+import { RubyHotkeys, RubyHotkeyScope } from './hotkeys';
 import { cancelAnimations } from '../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
@@ -90,4 +92,31 @@ export class RubyModalSurface {
       });
     });
   }
+}
+
+/**
+ * Suspends page shortcuts while a modal panel is open, unless the panel has its own
+ * `rubyHotkeyScope`. Call it in the panel's constructor.
+ */
+export function isolateModalHotkeys(name: string): void {
+  if (!inject(RubyHotkeyScope, { self: true, optional: true })) {
+    inject(DestroyRef).onDestroy(inject(RubyHotkeys).enter(uniqueId(name)));
+  }
+}
+
+/** Runs `then` when the decision allows it: right away for a boolean, later for a promise. */
+export function whenAllowed(decision: boolean | Promise<boolean>, then: () => void): void {
+  if (typeof decision === 'boolean') {
+    if (decision) {
+      then();
+    }
+    return;
+  }
+  decision
+    .then((allowed) => {
+      if (allowed) {
+        then();
+      }
+    })
+    .catch((error: unknown) => reportError(error));
 }

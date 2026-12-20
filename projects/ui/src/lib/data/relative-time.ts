@@ -3,13 +3,13 @@ import {
   DestroyRef,
   inject,
   Injectable,
-  LOCALE_ID,
   Pipe,
   type PipeTransform,
   PLATFORM_ID,
   signal,
 } from '@angular/core';
 
+import { injectRubyLocale } from '../foundations/config/locale';
 import { isNonZero } from '../foundations/numeric';
 
 export type RubyTimeInput = Date | string | number;
@@ -87,7 +87,7 @@ export class RubyRelativeClock {
  */
 @Pipe({ name: 'rubyRelativeTime', pure: false })
 export class RubyRelativeTimePipe implements PipeTransform {
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = injectRubyLocale();
   private readonly clock = inject(RubyRelativeClock);
 
   transform(value: RubyTimeInput | null | undefined, style: RubyRelativeStyle = 'narrow'): string {
@@ -99,6 +99,6 @@ export class RubyRelativeTimePipe implements PipeTransform {
     if (Math.abs(new Date(value).getTime() - now) < RECENT_MS) {
       this.clock.track();
     }
-    return relativeTime(value, now, style, this.locale);
+    return relativeTime(value, now, style, this.locale());
   }
 }

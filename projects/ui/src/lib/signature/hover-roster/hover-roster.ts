@@ -1,15 +1,19 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   DestroyRef,
+  Directive,
   ElementRef,
   inject,
   input,
   linkedSignal,
   output,
   signal,
+  TemplateRef,
   untracked,
   viewChild,
   viewChildren,
@@ -43,6 +47,31 @@ export interface RubyRosterPerson {
   readonly hue?: string;
 }
 
+export interface RubyRosterFaceContext {
+  readonly $implicit: RubyRosterPerson;
+  readonly index: number;
+  /** The avatar is the hot one, under the pointer or keyboard focus. */
+  readonly active: boolean;
+}
+
+/**
+ * Custom content for each avatar's face, in place of the photo or initials. The avatar keeps its
+ * button, its shape, its hue and the person's name as its accessible name, so the face is visual
+ * only. Put `rubyShapeClip` on a picture to clip it to the face.
+ *
+ *   <ng-template rubyRosterFace let-person><img rubyShapeClip [src]="person.image" alt="" /></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyRosterFace]' })
+export class RubyRosterFace {
+  static ngTemplateContextGuard(
+    _dir: RubyRosterFace,
+    _context: unknown,
+  ): _context is RubyRosterFaceContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyRosterFaceContext>>(TemplateRef);
+}
+
 /**
  * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
  * - `tray`: round-square avatars in a well; the hot one grows and the name below rolls letter by letter.
@@ -55,13 +84,15 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
 /**
  * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
  * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
- * While loading under `rubySkeleton` the avatars become bones and the group label stays.
+ * While loading under `rubySkeleton` the avatars become bones and the group label stays. A
+ * `rubyRosterFace` template replaces each avatar's photo or initials.
  *
  *   <ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
  */
 @Component({
   selector: 'ruby-roster',
   imports: [
+    NgTemplateOutlet,
     NgpRovingFocusGroup,
     NgpRovingFocusItem,
     RubyShape,
@@ -117,7 +148,14 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
             [style.--face]="'var(--' + hue(p, i) + '-700)'"
             [style.color]="'var(--' + hue(p, i) + '-on)'"
           >
-            @if (p.image) {
+            @if (faceSlot(); as custom) {
+              <ng-container
+                *ngTemplateOutlet="
+                  custom.template;
+                  context: { $implicit: p, index: i, active: active() === i }
+                "
+              />
+            } @else if (p.image) {
               <img
                 rubyShapeClip
                 [src]="p.image"
@@ -203,6 +241,7 @@ export class RubyRoster {
   /** How many avatars to show; the rest gather in a `+N` chip. All by default. */
   readonly max = input(Infinity);
   readonly picked = output<RubyRosterPerson>();
+  protected readonly faceSlot = contentChild(RubyRosterFace);
 
   protected readonly hovered = signal<number | null>(null);
   protected readonly focused = signal<number | null>(null);

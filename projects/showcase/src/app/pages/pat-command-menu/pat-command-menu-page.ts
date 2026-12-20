@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
@@ -12,7 +13,7 @@ import { demoCommands } from './demo-commands';
 
 @Component({
   selector: 'sc-pat-command-menu-page',
-  imports: [SC_KIT, RubyCommandMenuImports, RubyButton, RubyKbd, RubySelect],
+  imports: [SC_KIT, RubyCommandMenuImports, RubyButton, RubyKbd, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -65,7 +66,12 @@ import { demoCommands } from './demo-commands';
 
       <sc-section
         title="Playground"
-        [values]="{ recents: recents(), placeholder: placeholder() }"
+        [values]="{
+          recents: recents(),
+          placeholder: placeholder(),
+          filter: filter(),
+          loading: loading(),
+        }"
       >
         <div
           *rubyLazy
@@ -87,6 +93,8 @@ import { demoCommands } from './demo-commands';
               (valueChange)="placeholder.set($event ?? 'Search')"
               aria-label="Placeholder"
           /></label>
+          <ruby-switch [(checked)]="filter">Filter</ruby-switch>
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
         </div>
         <ng-container *rubyLazy>
           <button
@@ -100,6 +108,8 @@ import { demoCommands } from './demo-commands';
             [commands]="commands"
             [recents]="recents()"
             [placeholder]="placeholder()"
+            [filter]="filter()"
+            [loading]="loading()"
             storageKey="sc-cmd-play"
           />
         </ng-container>
@@ -133,6 +143,8 @@ export class PatCommandMenuPage {
   protected readonly search = rubySearch;
   protected readonly hotkeys = inject(RubyHotkeys);
   protected readonly recents = signal(4);
+  protected readonly filter = signal(true);
+  protected readonly loading = signal(false);
   protected readonly placeholder = signal('Search');
   protected readonly recentsOptions: Array<RubyPickOption<number>> = [0, 4, 8].map((value) => ({
     value,

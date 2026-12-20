@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { RubyStepperImports } from './stepper';
 import { fixtureHost } from '../../../fixture-host';
+import { provideRubyDefaults } from '../../foundations/config/defaults';
 import { RubyMotion } from '../../foundations/motion/motion';
 
 beforeEach(() => {
@@ -102,4 +103,44 @@ it('writes back refused indices and blocks Finish on an invalid final step', asy
   wizard.last.setValue('valid');
   next.click();
   expect(wizard.finished).toBe(1);
+});
+
+@Component({
+  imports: [RubyStepperImports],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideRubyDefaults({ stepper: { controls: false } })],
+  template: `
+    <ruby-stepper>
+      <ruby-step label="Team">
+        <ng-template
+          rubyStepLabel
+          let-label
+          ><b>{{ label }} (3)</b></ng-template
+        >
+      </ruby-step>
+      <ruby-step label="Billing" />
+    </ruby-stepper>
+  `,
+})
+class LabelledWizard {}
+
+it('draws a rubyStepLabel template in the caption and keeps the groove name', () => {
+  // jsdom has no Web Animations; at Instant the step change does not animate.
+  vi.spyOn(TestBed.inject(RubyMotion), 'instant').mockReturnValue(true);
+  const fixture = TestBed.createComponent(LabelledWizard);
+  fixture.detectChanges();
+  const host = fixtureHost(fixture);
+  const caption = host.querySelector('.ruby-steps-caption')!;
+  expect(caption.querySelector('b')?.textContent).toBe('Team (3)');
+  expect(caption.textContent.replace(/\s+/g, ' ').trim()).toBe('1 of 2 · Team (3)');
+  expect(host.querySelector('[role="tab"]')?.getAttribute('aria-label')).toBe('Team');
+  host.querySelectorAll<HTMLElement>('[role="tab"]')[1].click();
+  fixture.detectChanges();
+  expect(caption.textContent.replace(/\s+/g, ' ').trim()).toBe('2 of 2 · Billing');
+});
+
+it('reads controls from the nearest defaults', () => {
+  const fixture = TestBed.createComponent(LabelledWizard);
+  fixture.detectChanges();
+  expect(fixtureHost(fixture).querySelector('.ruby-steps-foot')).toBeNull();
 });

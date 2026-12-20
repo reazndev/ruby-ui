@@ -49,7 +49,7 @@ constructor() {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubyHotkey]` as rubyHotkey (RubyHotkey) | `rubyHotkey: string = required`<br>`rubyHotkeyIn: string = RUBY_GLOBAL_SCOPE` |
+| `[rubyHotkey]` as rubyHotkey (RubyHotkey) | `rubyHotkey: string = required`<br>`rubyHotkeyIn: string = RUBY_GLOBAL_SCOPE`<br>`rubyHotkeyLabel: string \| undefined = undefined`<br>`rubyHotkeyDisabled: boolean = false` |
 | `[rubyHotkeyScope]` (RubyHotkeyScope) | `rubyHotkeyScope: string = required`<br>`rubyHotkeyScopeModal: boolean = true` |
 <!-- api:end -->
 
@@ -60,14 +60,33 @@ constructor() {
 | `scope` (`bind` and `injectHotkey`) | `global` | The scope the binding lives in. It fires only while that scope is reachable |
 | `inInputs` | `true` for `mod`, `ctrl`, `alt` and `esc`; `false` for plain keys | Whether it fires while typing in a field |
 | `label` | none | The name shown in shortcut lists |
+| `disabled` | `false` | Turns the binding off. Pass a signal or function to follow app state. The key then goes to the bindings below |
 | `rubyHotkeyIn` (on `rubyHotkey`) | `global` | The scope the element's shortcut belongs to |
+| `rubyHotkeyLabel` (on `rubyHotkey`) | none | The name shown in shortcut lists |
+| `rubyHotkeyDisabled` (on `rubyHotkey`) | `false` | Turns the element's shortcut off |
 | `rubyHotkeyScopeModal` (on `rubyHotkeyScope`) | `true` | Whether the scope hides the scopes below it |
 
 `RubyHotkeys` (inject it) also offers `bind()`, which returns the function that unbinds, `enter()`, which
 pushes a scope, `active()`, the bindings that can fire now, and `text('mod+k')`, which returns `⌘K`
-on Apple and `Ctrl+K` elsewhere.
+on Apple and `Ctrl+K` elsewhere. `text('g o')` returns `G O`.
 
 ## Patterns
+
+### Sequences
+
+Write a shortcut with spaces to make it a sequence: `g o` fires when someone presses G, then O within
+a second. A different key in between starts over. Sequences of plain keys skip text fields, like
+single plain keys.
+
+```ts
+injectHotkey('g i', () => this.router.navigate(['/inbox']), { label: 'Go to inbox' });
+injectHotkey('g s', () => this.router.navigate(['/settings']), { label: 'Go to settings' });
+```
+
+```ts
+// Off while nothing is selected; the key falls through to the page
+injectHotkey('mod+d', () => this.duplicate(), { label: 'Duplicate', disabled: () => !this.selected() });
+```
 
 ```ts
 // Unbind by hand when the binding is not tied to the component's lifetime
@@ -109,7 +128,13 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
   open, page shortcuts stop working.
 - Plain keys (`g`, `?`) skip text fields. `mod`, `ctrl`, `alt` and `esc` fire in fields unless you pass
   `inInputs: false`.
-- `rubyHotkey` does nothing when the host is `:disabled`.
+- `rubyHotkey` does nothing when the host is `:disabled` or `aria-disabled="true"`, as on a
+  soft-disabled button or menu row. It still takes the key, so nothing else fires. Use
+  `rubyHotkeyDisabled` to let the key through instead.
+- A complete shortcut wins over a longer sequence that starts the same way. Do not bind `g` alone
+  in the same scope as `g o`, or the sequence never fires.
+- `aria-keyshortcuts` cannot describe a sequence, so `rubyHotkey` sets none for one. Show the keys with
+  a [kbd](kbd.md) or in a shortcut list.
 - `bind()` returns an unbind function you must call yourself. `injectHotkey()` unbinds with the
   component's lifetime.
 - There is no page of its own. The command menu page shows it in use.

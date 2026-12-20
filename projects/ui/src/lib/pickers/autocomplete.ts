@@ -1,9 +1,11 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   DestroyRef,
   ElementRef,
   inject,
@@ -18,11 +20,17 @@ import {
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
 
-import { RUBY_COMBO_INPUT_IMPORTS } from './combo-parts';
+import { closeWhileLocked, RUBY_COMBO_INPUT_IMPORTS, syncComboOpen } from './combo-parts';
 import { optionRows, type RubyPickOption } from './option';
+import {
+  RubyOptionEmptyTemplate,
+  RubyOptionGroupTemplate,
+  RubyOptionTemplate,
+} from './option-list';
 import { RubyIconButton } from '../actions/button';
 import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyAnimateHeight } from '../effects/animate-height';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyShape } from '../foundations/shape/shape';
 import { requireElement } from '../foundations/targets';
 import { nonEmpty } from '../foundations/text';
@@ -30,7 +38,7 @@ import { type RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
 import { rubyX } from '../icons/icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
 /** Either a plain suggestion string or a full option with icon, hint and keywords. */
 export type RubyAutocompleteOption = string | RubyPickOption<string>;
@@ -43,7 +51,15 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
  */
 @Component({
   selector: 'ruby-autocomplete',
-  imports: [RUBY_COMBO_INPUT_IMPORTS, RubyIcon, RubyIconButton, RubyScrollFade, RubyAnimateHeight],
+  imports: [
+    RUBY_COMBO_INPUT_IMPORTS,
+    RubyIcon,
+    RubyIconButton,
+    RubyScrollFade,
+    RubyAnimateHeight,
+    RubyOptionTemplate,
+    NgTemplateOutlet,
+  ],
   providers: [provideValueAccessor(() => RubyAutocomplete)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -73,6 +89,8 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
         [attr.aria-label]="label()"
         [attr.aria-required]="formRequired()"
         [attr.aria-invalid]="showInvalid() || null"
+        [readOnly]="readonly()"
+        [attr.aria-readonly]="readonly() || null"
         (input)="typed($event, cb)"
         (focus)="onFocus(cb)"
         (click)="onFocus(cb)"
@@ -80,7 +98,7 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
         (keydown.arrowup)="skipDisabledEdge(cb, 'last')"
         (keydown.enter)="onEnter($event, cb)"
       />
-      @if (clearable() && !isDisabled()) {
+      @if (clearable() && !locked()) {
         <button
           rubyIconButton
           type="button"
@@ -114,11 +132,28 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
             [selection]="[panel.selected]"
             [query]="panel.query"
             [emptyText]="panel.emptyText"
+            [row]="optionTemplate() ? unwrappedRow() : undefined"
+            [emptyTemplate]="emptyTemplate()"
+            [groupTemplate]="groupTemplate()"
+            (scrollEnd)="scrollEnd.emit()"
           >
           </div>
         }
       </div>
     </ruby-field>
+    <!-- Panel rows carry the whole option as their value. Give the custom row the option itself. -->
+    <ng-template
+      rubyOption
+      let-row
+      let-picked="selected"
+    >
+      @if (optionTemplate(); as custom) {
+        <ng-container
+          [ngTemplateOutlet]="custom.template"
+          [ngTemplateOutletContext]="{ $implicit: row.value, selected: picked }"
+        />
+      }
+    </ng-template>
     <div
       rubyAnimateHeight
       class="ruby-auto-tray"
@@ -129,11 +164,17 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
 })
 export class RubyAutocomplete extends RubyFormControl<string> {
   protected readonly labels = injectRubyLabels();
+  private readonly defaults = injectRubyDefaults('autocomplete');
+  protected readonly optionTemplate = contentChild(RubyOptionTemplate);
+  protected readonly emptyTemplate = contentChild(RubyOptionEmptyTemplate);
+  protected readonly groupTemplate = contentChild(RubyOptionGroupTemplate);
+  protected readonly unwrappedRow = viewChild(RubyOptionTemplate);
   /** Suggestions shown while typing: plain strings or `RubyPickOption<string>` objects. */
   readonly options = input<readonly RubyAutocompleteOption[]>([]);
   /** The current free-text value. Always reflects what the user typed or picked. */
   readonly value = model('');
-  readonly placeholder = input(this.labels.autocompletePlaceholder);
+  readonly placeholderOverride = input<string>(undefined, { alias: 'placeholder' });
+  readonly placeholder = injectLabelOr(this.placeholderOverride, 'autocompletePlaceholder');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** Optional leading icon inside the field. */
   readonly icon = input<RubyIconData | null>(null);
@@ -142,14 +183,21 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   /** Rank and filter options client-side with `commandScore`. Turn off for server-side filtering. */
   readonly filter = input(true, { transform: booleanAttribute });
   /** Open the suggestion panel when the field is focused or clicked. */
-  readonly openOnFocus = input(true, { transform: booleanAttribute });
+  readonly openOnFocus = input(this.defaults.openOnFocus ?? true, {
+    transform: booleanAttribute,
+  });
   /** Show a clear button while the field has text. */
-  readonly clearable = input(true, { transform: booleanAttribute });
+  readonly clearable = input(this.defaults.clearable ?? true, { transform: booleanAttribute });
   /**
-   * Message shown when nothing matches. Leave unset (default) to hide the panel instead, since
-   * free-text input is always valid.
+   * Message shown when nothing matches. Leave it and the `rubyOptionEmpty` template unset (default)
+   * to hide the panel instead, since free-text input is always valid.
    */
   readonly emptyText = input<string | null>(null);
+
+  /** Whether the list is open. Bind `[(open)]` to open it from code or follow it. */
+  readonly open = model(false);
+  /** The list scrolled to its last rows: append the next page to `options`. */
+  readonly scrollEnd = output<void>();
 
   /** Emits when the user selects a suggestion from the list. */
   readonly picked = output<RubyPickOption<string>>();
@@ -162,6 +210,10 @@ export class RubyAutocomplete extends RubyFormControl<string> {
 
   protected readonly control = this.value;
   protected readonly empty = '';
+  /** The role and its ARIA state sit on the inner input. */
+  protected override readonly ariaOnHost: boolean = false;
+  /** Blocks every edit; a read-only field keeps its list closed. */
+  protected readonly locked = computed(() => this.isDisabled() || this.readonly());
 
   private readonly normalized = computed(() => {
     const unique = new Map<string, RubyPickOption<string>>();
@@ -183,7 +235,7 @@ export class RubyAutocomplete extends RubyFormControl<string> {
     const loading = this.loading();
     const emptyText = this.emptyText();
     const rows = optionRows(this.optionsForPanel(), this.filter() ? query : '', loading);
-    return rows.length > 0 || Boolean(emptyText)
+    return rows.length > 0 || Boolean(emptyText) || this.emptyTemplate() !== undefined
       ? { rows, query, loading, emptyText, selected: this.selected() }
       : null;
   });
@@ -213,6 +265,8 @@ export class RubyAutocomplete extends RubyFormControl<string> {
     };
     host.addEventListener('keydown', composing, true);
     inject(DestroyRef).onDestroy(() => host.removeEventListener('keydown', composing, true));
+    closeWhileLocked(this.combobox, this.locked);
+    syncComboOpen(this.open, this.combobox, this.locked, (cb) => this.openForText(cb));
 
     afterRenderEffect(() => {
       const combo = this.combobox();
@@ -235,6 +289,11 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   }
 
   protected opened(open: boolean): void {
+    // closeWhileLocked closes a list that opens anyway; the open model never reports it.
+    if (open && this.readonly()) {
+      return;
+    }
+    this.open.set(open);
     this.presenting.set(open);
     if (!open) {
       this.editing = false;
@@ -243,22 +302,22 @@ export class RubyAutocomplete extends RubyFormControl<string> {
 
   protected onFocus(cb: NgpCombobox): void {
     if (this.openOnFocus() && !cb.open()) {
-      this.openForText(cb);
+      this.openForText(cb).catch((error: unknown) => reportError(error));
     }
   }
 
   protected typed(event: Event, cb: NgpCombobox): void {
     this.commit(requireElement(event.target, HTMLInputElement).value);
-    this.openForText(cb);
+    this.openForText(cb).catch((error: unknown) => reportError(error));
   }
 
-  private openForText(cb: NgpCombobox): void {
+  private openForText(cb: NgpCombobox): Promise<void> {
     cb.activeDescendantManager.reset();
-    if (!this.panel()) {
-      return;
+    if (!this.panel() || this.locked()) {
+      return Promise.resolve();
     }
     this.editing = true;
-    cb.openDropdown().catch((error: unknown) => reportError(error));
+    return cb.openDropdown();
   }
 
   protected pick(option: RubyPickOption<string> | undefined): void {

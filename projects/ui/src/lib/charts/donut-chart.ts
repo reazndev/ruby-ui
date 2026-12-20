@@ -29,6 +29,7 @@ import { itemAt } from '../foundations/indexed';
 import { easeOut } from '../foundations/motion/easing';
 import { RUBY_DURATION } from '../foundations/motion/motion';
 import { nonZeroOr } from '../foundations/numeric';
+import { injectLabelOr } from '../services/labels';
 
 export interface RubyChartSlice {
   readonly name: string;
@@ -61,7 +62,7 @@ const TAU = Math.PI * 2;
       <svg:g
         rubyChartMarks
         class="ruby-chart-marks"
-        [attr.data-hot]="active() !== null || null"
+        [attr.data-hot]="marked() !== null || null"
       >
         @for (a of arcs(); track $index) {
           <svg:path
@@ -111,10 +112,13 @@ export class RubyDonutChart extends RubyChartBase {
       value: Number.isFinite(s.value) ? Math.max(0, s.value) : 0,
     })),
   );
-  /** What the total counts, under the centre value. */
-  readonly label = input(this.t.chartTotal);
+  /** What the total counts, under the centre value. Defaults to the `chartTotal` label ("Total"). */
+  readonly labelOverride = input<string>(undefined, { alias: 'label' });
+  readonly label = injectLabelOr(this.labelOverride, 'chartTotal');
 
-  readonly kind = this.t.donutChart;
+  get kind(): string {
+    return this.t.donutChart;
+  }
   readonly key = 'box';
   readonly hover = 'none';
   override readonly legendPlace = 'side';
@@ -172,7 +176,7 @@ export class RubyDonutChart extends RubyChartBase {
     // ring has square ends (round ones would turn its slices into dots).
     const pad = r > 0 ? (gap + (this.mini() ? 0 : thickness)) / r / 2 : 0;
     const count = this.target().filter((v) => v > 0).length;
-    const active = this.active();
+    const active = this.marked();
     return this.angles().map(([a0, a1], i) => {
       const full = count === 1;
       const [s, e] = full ? [a0, a1] : [a0 + pad, a1 - pad];
@@ -197,8 +201,8 @@ export class RubyDonutChart extends RubyChartBase {
   });
 
   protected readonly center = computed(() => {
-    const i = this.active();
-    const slice = i === null ? null : this.normalized()[i];
+    const i = this.marked();
+    const slice = i === null ? null : itemAt(this.normalized(), i);
     return slice
       ? { value: slice.value, label: slice.name }
       : { value: this.total(), label: this.label() };
@@ -260,7 +264,7 @@ export class RubyDonutChart extends RubyChartBase {
   }
 
   private share(v: number): string {
-    return percentFormat((v / nonZeroOr(this.total(), 1)) * 100, this.locale);
+    return percentFormat((v / nonZeroOr(this.total(), 1)) * 100, this.locale());
   }
 
   tip(i: number): ChartTip {

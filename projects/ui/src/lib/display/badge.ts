@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 
 /** Status colors from the theme, plus neutral gray and the ruby accent. */
 export type RubyTone = 'neutral' | 'accent' | 'success' | 'warning' | 'info' | 'danger';
@@ -102,7 +103,7 @@ export class RubyBadge {
     transform: (v) =>
       v === undefined || v === null || v === '' ? undefined : numberAttribute(v, 0),
   });
-  readonly max = input(99, { transform: numberAttribute });
+  readonly max = input(injectRubyDefaults('badge').max ?? 99, { transform: numberAttribute });
   readonly tone = input<RubyTone>('neutral');
 
   protected readonly over = computed(() => (this.count() ?? 0) > this.max());

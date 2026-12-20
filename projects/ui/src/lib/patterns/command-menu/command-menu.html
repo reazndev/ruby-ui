@@ -18,6 +18,7 @@
         <div
           class="ruby-cmd-head"
           [rubySheetDrag]="panel"
+          [rubySheetDragAllows]="allowsSwipe"
           (dismissed)="close()"
         >
           @if (page(); as p) {
@@ -69,7 +70,7 @@
             size="lg"
             [icon]="icons.close"
             [aria-label]="labels.close"
-            (click)="close()"
+            (click)="dismiss('close')"
           ></button>
         </div>
 
@@ -92,6 +93,7 @@
             @for (page of [{ depth: stack().length }]; track page.depth) {
               <ruby-option-list
                 class="ruby-cmd-options"
+                [rubySkeleton]="loading()"
                 [active]="activeOption()?.id"
                 (activate)="activate($event)"
               >
@@ -112,43 +114,55 @@
                       <!-- template-disable-next-line click-events-have-key-events, interactive-supports-focus -- listbox option; the search input handles arrows and Enter -->
                       <div
                         [rubyCommandOption]="hit"
+                        [attr.aria-label]="itemTemplate() && !loading() ? hit.command.label : null"
                         (click)="choose(hit)"
                       >
-                        @if (hit.command.icon; as icon) {
-                          <ruby-icon
-                            class="ruby-option-icon"
-                            [icon]="icon"
+                        @if (!loading() && itemTemplate(); as custom) {
+                          <ng-container
+                            [ngTemplateOutlet]="custom.template"
+                            [ngTemplateOutletContext]="{ $implicit: hit, command: hit.command }"
                           />
-                        }
-                        @if (hit.path.length) {
-                          <span class="ruby-cmd-path">
-                            @for (p of hit.path; track p.id) {
-                              {{ p.label }}<ruby-icon [icon]="icons.open" />
-                            }
-                          </span>
-                        }
-                        <ruby-option-content
-                          [option]="{
-                            value: hit.key,
-                            label: hit.command.label,
-                            hint: hit.command.hint,
-                          }"
-                          [query]="query()"
-                        />
-                        @if (hit.command.shortcut) {
-                          <ruby-kbd [keys]="hit.command.shortcut" />
-                        }
-                        @if (hit.command.children) {
-                          <ruby-icon
-                            class="ruby-cmd-chevron"
-                            [icon]="icons.open"
+                        } @else {
+                          @if (hit.command.icon; as icon) {
+                            <ruby-icon
+                              class="ruby-option-icon"
+                              [icon]="icon"
+                            />
+                          }
+                          @if (hit.path.length) {
+                            <span class="ruby-cmd-path">
+                              @for (p of hit.path; track p.id) {
+                                {{ p.label }}<ruby-icon [icon]="icons.open" />
+                              }
+                            </span>
+                          }
+                          <ruby-option-content
+                            [option]="{
+                              value: hit.key,
+                              label: hit.command.label,
+                              hint: hit.command.hint,
+                            }"
+                            [query]="query()"
                           />
+                          @if (hit.command.shortcut) {
+                            <ruby-kbd [keys]="hit.command.shortcut" />
+                          }
+                          @if (hit.command.children) {
+                            <ruby-icon
+                              class="ruby-cmd-chevron"
+                              [icon]="icons.open"
+                            />
+                          }
                         }
                       </div>
                     }
                   </div>
                 } @empty {
-                  <ruby-option-empty />
+                  <ruby-option-empty
+                    [text]="emptyText()"
+                    [template]="emptyTemplate()"
+                    [query]="query()"
+                  />
                 }
               </ruby-option-list>
             }
@@ -203,6 +217,7 @@
       @for (action of hit.command.actions ?? []; track action.id) {
         <button
           rubyMenuItem
+          [disabled]="!!action.disabled"
           (click)="runAction(hit.command, action)"
         >
           @if (action.icon; as icon) {

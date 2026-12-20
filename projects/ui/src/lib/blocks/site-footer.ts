@@ -1,8 +1,13 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  contentChild,
+  Directive,
+  inject,
   input,
+  TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
 
@@ -21,6 +26,27 @@ export interface RubyFooterColumn {
   readonly links: readonly RubyFooterLink[];
 }
 
+export interface RubyFooterLinkContext {
+  readonly $implicit: RubyFooterLink;
+}
+
+/**
+ * Custom content for every footer link. The footer keeps the anchor and its `href`, and names the
+ * link by `label`.
+ *
+ *   <ng-template rubyFooterLink let-link>{{ link.label }} <ruby-badge>New</ruby-badge></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyFooterLink]' })
+export class RubyFooterLinkTemplate {
+  static ngTemplateContextGuard(
+    _dir: RubyFooterLinkTemplate,
+    _context: unknown,
+  ): _context is RubyFooterLinkContext {
+    return true;
+  }
+  readonly template = inject<TemplateRef<RubyFooterLinkContext>>(TemplateRef);
+}
+
 /**
  * The footer shows a brand, link columns, a note and an optional theme button.
  * The brand sits beside the columns in the aside layout and above them on narrow
@@ -32,7 +58,7 @@ export interface RubyFooterColumn {
  */
 @Component({
   selector: 'ruby-site-footer',
-  imports: [RubyBlock, RubyLink, RubyThemeToggle],
+  imports: [NgTemplateOutlet, RubyBlock, RubyLink, RubyThemeToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-site-footer' },
@@ -61,8 +87,16 @@ export interface RubyFooterColumn {
                     ><a
                       rubyLink
                       [href]="link.href"
-                      >{{ link.label }}</a
-                    ></li
+                      [attr.aria-label]="linkTemplate() ? link.label : null"
+                    >
+                      @if (linkTemplate(); as custom) {
+                        <ng-container
+                          *ngTemplateOutlet="custom.template; context: { $implicit: link }"
+                        />
+                      } @else {
+                        <ng-container>{{ link.label }}</ng-container>
+                      }
+                    </a></li
                   >
                 }
               </ul>
@@ -86,4 +120,5 @@ export class RubySiteFooter {
   readonly note = input('');
   readonly appearance = input(true, { transform: booleanAttribute });
   readonly layout = input<RubyBlockLayout>('aside');
+  protected readonly linkTemplate = contentChild(RubyFooterLinkTemplate);
 }

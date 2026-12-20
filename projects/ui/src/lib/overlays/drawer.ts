@@ -22,9 +22,12 @@ import {
   RubyDialogActions,
   RubyDialogClose,
   RubyDialogDescription,
+  RubyDialogs,
   RubyDialogTitle,
   RubyDialogTrigger,
 } from './dialog';
+import { isolateModalHotkeys, whenAllowed } from './modal-surface';
+import { injectRubyDefaults } from '../foundations/config/defaults';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { NO_DRAG } from '../foundations/motion/drag';
 import { nonZeroOr } from '../foundations/numeric';
@@ -61,6 +64,7 @@ const FLICK = 0.45;
   host: {
     class: 'ruby-drawer-backdrop',
     '[attr.data-side]': 'side()',
+    '[attr.data-nonmodal]': 'modal ? null : ""',
     '[attr.data-dragging]': 'dragging() ? "" : null',
     '[style.--drawer-shown]': 'shown()',
   },
@@ -110,8 +114,12 @@ export class RubyDrawer {
   });
   /** Zero-based index into the sorted snap points. */
   readonly snap = model(0);
-  readonly dismissible = input(true, { transform: booleanAttribute });
-  readonly handleOnly = input(false, { transform: booleanAttribute });
+  readonly dismissible = input(injectRubyDefaults('drawer').dismissible ?? true, {
+    transform: booleanAttribute,
+  });
+  readonly handleOnly = input(injectRubyDefaults('drawer').handleOnly ?? false, {
+    transform: booleanAttribute,
+  });
   /** The dialog's name when the content has no `rubyDialogTitle`. One of the two is required. */
   readonly label = input<string>();
 
@@ -131,7 +139,10 @@ export class RubyDrawer {
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
   private readonly handle = viewChild('handle', { read: RubyShape });
   private readonly ref = injectDialogRef();
+  private readonly dialogs = inject(RubyDialogs);
   private readonly injector = inject(Injector);
+  /** A nonmodal drawer leaves the page usable: no backdrop, no scroll lock, page shortcuts stay on. */
+  protected readonly modal = this.ref.config.modal !== false;
   private readonly snapIndex = computed(() =>
     Math.max(0, Math.min(this.snapPoints().length - 1, nonZeroOr(Math.trunc(this.snap()), 0))),
   );
@@ -143,6 +154,9 @@ export class RubyDrawer {
   private readonly atTop = computed(() => this.snapIndex() >= this.snapPoints().length - 1);
 
   constructor() {
+    if (this.modal) {
+      isolateModalHotkeys('ruby-drawer');
+    }
     let panel: HTMLElement | undefined;
     const registry = inject(NgpOverlayRegistry);
     const outside = this.ref.closeOnOutsideClick;
@@ -316,21 +330,26 @@ export class RubyDrawer {
               offsets[offsets.length - 1],
             );
     }
-    if (target >= closeAt && !this.dismissible()) {
-      target = offsets[0];
-    }
     if (target >= closeAt) {
-      // Close once data-dragging is gone, so the exit transition runs from where the finger let go.
-      afterNextRender(
-        () => {
-          this.ref.close().catch((error: unknown) => reportError(error));
-        },
-        { injector: this.injector },
-      );
-      return;
+      const decision =
+        this.dismissible() && this.dialogs.allowsClose(this.ref, { reason: 'swipe' });
+      if (decision === true) {
+        // Close once data-dragging is gone, so the exit transition runs from where the finger let go.
+        afterNextRender(() => this.close(), { injector: this.injector });
+        return;
+      }
+      // Refused, or the app is still deciding: settle back in place and close later if it agrees.
+      target = offsets[0];
+      if (decision !== false) {
+        whenAllowed(decision, () => this.close());
+      }
     }
     this.snap.set(offsets.indexOf(target));
     this.offset.set(target);
+  }
+
+  private close(): void {
+    this.ref.close().catch((error: unknown) => reportError(error));
   }
 }
 

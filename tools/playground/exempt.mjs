@@ -27,4 +27,26 @@ export const EXEMPT = {
     'A network setting for images from another origin; the demo images look the same.',
   'RubyVideo.crossOrigin':
     'A network setting for media from another origin; the demo video looks the same.',
+  'RubyMultiSelect.open':
+    'The open state; clicking the field opens the list, so a switch would fight it.',
+  'RubyCombobox.open':
+    'The open state; typing or clicking the field opens the list, so a switch would fight it.',
+  'RubyAutocomplete.open':
+    'The open state; typing in the field opens the list, so a switch would fight it.',
+  'RubyDatePicker.open':
+    'The open state; clicking the trigger opens the calendar, so a switch would fight it.',
+  'RubyDateRangePicker.open':
+    'The open state; clicking the trigger opens the calendar, so a switch would fight it.',
+  'RubyCommandMenu.open':
+    'The open state; the trigger and the shortcut open the palette, so a switch would fight it.',
+  'RubyCommandMenu.canClose':
+    'A callback that can refuse a dismissal; a switch could only show the always-closable default.',
+  'RubyDialogTrigger.canClose':
+    'A callback that can refuse a dismissal; a switch could only show the always-closable default.',
+  'RubyLightboxGroup.index':
+    'The open item; clicking a thumbnail opens it and the viewer moves it, so a control would fight it.',
+  'RubyVideo.playing':
+    "The play state; the video's own play button changes it, so a switch would fight it.",
+  'RubyVideo.muted':
+    "The sound state; the video's own mute button changes it, so a switch would fight it.",
 };

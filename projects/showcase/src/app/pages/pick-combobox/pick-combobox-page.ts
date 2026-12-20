@@ -66,7 +66,11 @@ import { PEOPLE } from '@showcase/pages/pick-shared/data';
         [values]="{
           placement: placement(),
           filter: filter(),
+          searchIcon: searchIcon(),
+          openOnFocus: openOnFocus(),
+          clearable: clearable(),
           loading: loading(),
+          readonly: readonly(),
           disabled: disabled(),
         }"
       >
@@ -83,7 +87,11 @@ import { PEOPLE } from '@showcase/pages/pick-shared/data';
               aria-label="Side"
           /></label>
           <ruby-switch [(checked)]="filter">Filter</ruby-switch>
+          <ruby-switch [(checked)]="searchIcon">Search icon</ruby-switch>
+          <ruby-switch [(checked)]="openOnFocus">Open on focus</ruby-switch>
+          <ruby-switch [(checked)]="clearable">Clearable</ruby-switch>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ng-container *rubyLazy>
@@ -92,7 +100,11 @@ import { PEOPLE } from '@showcase/pages/pick-shared/data';
             [options]="people"
             [(value)]="chosen"
             [filter]="filter()"
+            [searchIcon]="searchIcon()"
+            [openOnFocus]="openOnFocus()"
+            [clearable]="clearable()"
             [loading]="loading()"
+            [readonly]="readonly()"
             [disabled]="disabled()"
             placeholder="Assign to"
             aria-label="Owner"
@@ -112,6 +124,10 @@ export class PickComboboxPage {
   protected readonly chosen = signal<string | undefined>(undefined);
   protected readonly empty = signal<string | undefined>(undefined);
   protected readonly filter = signal(true);
+  protected readonly searchIcon = signal(true);
+  protected readonly openOnFocus = signal(false);
+  protected readonly clearable = signal(false);
   protected readonly loading = signal(false);
+  protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);
 }

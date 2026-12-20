@@ -161,13 +161,21 @@
     background: var(--selected-fill-hot);
   }
   // A selectable row selects on a click anywhere in it.
-  .ruby-table[data-selectable] & {
+  .ruby-table[data-selectable] &:not([data-unselectable]) {
     cursor: pointer;
   }
   // While rows glide after a sort, each carries the surface under it so crossing rows never mix.
   &[data-gliding] {
     background: var(--table-row-bg, var(--table-bg));
   }
+}
+
+// Expanded detail: one cell under its row that spans the table and wraps like text.
+.ruby-table-detail > td {
+  height: auto;
+  padding: 8px var(--cell-x) 12px;
+  color: var(--fg-2);
+  white-space: normal;
 }
 
 // No rows: the empty state spans the table.
@@ -261,6 +269,31 @@
   }
 }
 
+// Sticky columns: the CDK pins them; they carry the surface under them so scrolled cells pass
+// behind, and row tints paint over that surface instead of showing the cells beneath.
+.ruby-table {
+  // Read on each cell: the panel sets --table-row-bg below the host.
+  td[data-sticky] {
+    background: var(--table-row-bg, var(--table-bg));
+  }
+  .ruby-table-row[data-hot] > td[data-sticky] {
+    background: linear-gradient(var(--hover-fill), var(--hover-fill))
+      var(--table-row-bg, var(--table-bg));
+  }
+  .ruby-table-row[data-selected] > td[data-sticky] {
+    background: linear-gradient(var(--selected-fill), var(--selected-fill))
+      var(--table-row-bg, var(--table-bg));
+  }
+  .ruby-table-row[data-selected][data-hot] > td[data-sticky] {
+    background: linear-gradient(var(--selected-fill-hot), var(--selected-fill-hot))
+      var(--table-row-bg, var(--table-bg));
+  }
+  &[data-look='panel'] th[data-sticky] {
+    // The header well's fill, read inside the panel where wells are one step deeper.
+    background: var(--n1-top);
+  }
+}
+
 // Narrow, stack: each row becomes a block of label and value pairs; the first column is its title.
 @container ruby-table (max-width: 520px) {
   .ruby-table[data-narrow='stack'] {
@@ -309,7 +342,10 @@
       &[data-selected] {
         background: var(--selected-fill);
       }
+      // Stacked rows do not scroll sideways, so sticky columns sit in the flow (over the CDK's
+      // inline position).
       > td {
+        position: static !important;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -330,7 +366,7 @@
         text-align: left;
       }
       > td.ruby-table-select {
-        position: absolute;
+        position: absolute !important;
         top: 10px;
         right: 12px;
         width: auto;
@@ -348,6 +384,10 @@
     }
     .ruby-table-row + .ruby-table-row {
       box-shadow: inset 0 1px 0 var(--row-line);
+    }
+    .ruby-table-detail > td {
+      position: static !important;
+      padding: 4px 12px 12px;
     }
     .ruby-table-row[data-hot] + .ruby-table-row,
     .ruby-table-row + .ruby-table-row[data-hot] {

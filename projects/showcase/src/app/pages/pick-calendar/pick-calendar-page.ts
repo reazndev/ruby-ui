@@ -49,19 +49,27 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Week starts on Sunday">
+      <sc-section
+        title="Range"
+        [values]="{ months: months() }"
+      >
+        <div
+          *rubyLazy
+          class="controls"
+        >
+          <label class="ctrl"
+            >Months
+            <ruby-select
+              [options]="monthOptions"
+              [value]="months()"
+              (valueChange)="months.set($event ?? 1)"
+              aria-label="Months"
+          /></label>
+        </div>
         <ng-container *rubyLazy>
-          <ruby-calendar
-            [firstDayOfWeek]="7"
-            [(date)]="sunday"
-          />
-        </ng-container>
-      </sc-section>
-
-      <sc-section title="Range">
-        <ng-container *rubyLazy>
-          <div class="col">
+          <div class="col full">
             <ruby-range-calendar
+              [months]="months()"
               [(startDate)]="from"
               [(endDate)]="to"
             />
@@ -99,7 +107,13 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
       <sc-section
         title="Playground"
-        [values]="{ view: view(), firstDay: firstDay(), bare: bare(), disabled: disabled() }"
+        [values]="{
+          view: view(),
+          firstDay: firstDay(),
+          bare: bare(),
+          disabled: disabled(),
+          jumps: jumps(),
+        }"
       >
         <div
           *rubyLazy
@@ -121,6 +135,7 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
               (valueChange)="firstDay.set($event ?? 1)"
               aria-label="Week starts on"
           /></label>
+          <ruby-switch [(checked)]="jumps">Month and year navigation</ruby-switch>
           <ruby-switch [(checked)]="bare">Bare</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
@@ -130,6 +145,7 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
             [firstDayOfWeek]="firstDay()"
             [bare]="bare()"
             [disabled]="disabled()"
+            [jumps]="jumps()"
             [(date)]="tweaked"
           />
         </ng-container>
@@ -143,11 +159,15 @@ export class PickCalendarPage {
   protected readonly week = signal<Date | undefined>(day(1));
   protected readonly from = signal<Date | undefined>(day(-2));
   protected readonly to = signal<Date | undefined>(day(9));
+  protected readonly monthOptions: Array<RubyPickOption<1 | 2>> = [
+    { value: 1, label: '1' },
+    { value: 2, label: '2' },
+  ];
+  protected readonly months = signal<1 | 2>(1);
   protected readonly workday = signal<Date | undefined>(undefined);
   protected readonly weekend = weekend;
   protected readonly min = day(-1);
 
-  protected readonly sunday = signal<Date | undefined>(day(0));
   protected readonly viewOptions = pickOptions<RubyCalendarView>(['month', 'week']);
   protected readonly dayOptions: Array<RubyPickOption<1 | 7>> = [
     { value: 1, label: 'Monday' },
@@ -158,4 +178,5 @@ export class PickCalendarPage {
   protected readonly firstDay = signal<1 | 7>(1);
   protected readonly bare = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly jumps = signal(false);
 }

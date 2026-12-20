@@ -115,3 +115,8 @@
     filter: blur(1.2px);
   }
 }
+
+// Retry and your own actions sit close to the remove button, as one group.
+.ruby-file > button + button {
+  margin-left: -8px;
+}

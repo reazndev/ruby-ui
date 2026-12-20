@@ -49,6 +49,8 @@ Set `fallbackDelay` in milliseconds to delay initials while the image loads. Lis
 - `name`: source of the initials (first and last word), of the colour (picked by name, so a person
   keeps it), and of the accessible name.
 - `label`: replaces the initials, such as `+4`. It also turns the background gray.
+- Content: anything inside the element replaces the initials, such as an icon for a bot. A loaded
+  photo still covers it. The name stays the accessible name, so keep the content visual.
 - `size` (36): diameter or side in px. The showcase uses 24, 32, 40, 56 and 72.
 - `shape`: `circle` (default) or `square`. A square with a status dot gets a corner notch.
 
@@ -58,6 +60,8 @@ Set `fallbackDelay` in milliseconds to delay initials while the image loads. Lis
 | `away` | Amber | Away for a while |
 | `busy` | Red | Unavailable, do not interrupt |
 | `offline` | Gray | Not available |
+
+Set an app-wide default with `provideRuby({ defaults: { avatar: { fallbackDelay: 300 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
 ## Patterns
 
@@ -72,6 +76,9 @@ Set `fallbackDelay` in milliseconds to delay initials while the image loads. Lis
 
 <!-- A count in the same shape -->
 <ruby-avatar label="+4" />
+
+<!-- An icon in place of initials -->
+<ruby-avatar name="Build bot"><ruby-icon name="bot" /></ruby-avatar>
 ```
 
 ## Design advice

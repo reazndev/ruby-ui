@@ -7,11 +7,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  Directive,
   ElementRef,
   inject,
   input,
   linkedSignal,
   model,
+  TemplateRef,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
@@ -32,7 +35,7 @@ import { isNonZero } from '../foundations/numeric';
 import { requireElement } from '../foundations/targets';
 import { rubyArrowUpRight } from '../icons/icons';
 import { RubyCluster, RubyGrid, RubyStack } from '../layout/stack';
-import { injectRubyLabels } from '../services/labels';
+import { injectLabelOr, injectRubyLabels } from '../services/labels';
 import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
 import {
   RubyExpandGallery,
@@ -48,6 +51,72 @@ export interface RubyProject {
   /** A sentence or two shown once the project is open. */
   readonly text?: string;
   readonly href?: string;
+}
+
+/** Decides whether a project shows for the picked tags; it runs only while a tag is picked. */
+export type RubyProjectFilter = (project: RubyProject, picked: readonly string[]) => boolean;
+
+/** The default filter: a project shows when it has any picked tag. */
+const anyPickedTag: RubyProjectFilter = (project, picked) =>
+  project.tags.some((t) => picked.includes(t));
+
+/** What every project template receives: the project as `let-project`. */
+export interface RubyProjectContext {
+  readonly $implicit: RubyProject;
+}
+
+export type RubyProjectBodyContext = RubyProjectContext;
+
+function guardProjectContext(_dir: unknown, _context: unknown): _context is RubyProjectContext {
+  return true;
+}
+
+/**
+ * Custom content for an open project, under its title and meta, in place of the text, tags and
+ * link. The dialog keeps its cover, title, close button and focus handling.
+ *
+ *   <ng-template rubyProjectBody let-project><app-case-study [project]="project" /></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyProjectBody]' })
+export class RubyProjectBody {
+  static ngTemplateContextGuard = guardProjectContext;
+  readonly template = inject<TemplateRef<RubyProjectContext>>(TemplateRef);
+}
+
+/**
+ * Custom cover for a project card, in place of the `cover` image. It is stamped on the card and
+ * again in the open dialog, travels between them, and fills the cover box. It is decorative.
+ *
+ *   <ng-template rubyProjectCover let-project><video [src]="project.cover" muted autoplay loop></video></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyProjectCover]' })
+export class RubyProjectCover {
+  static ngTemplateContextGuard = guardProjectContext;
+  readonly template = inject<TemplateRef<RubyProjectContext>>(TemplateRef);
+}
+
+/**
+ * Custom title for a project, on the card and as the open dialog's heading. It sits inside the card
+ * button and the heading, so it takes text and inline elements, never links or buttons.
+ *
+ *   <ng-template rubyProjectTitle let-project>{{ project.title }} <em>new</em></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyProjectTitle]' })
+export class RubyProjectTitle {
+  static ngTemplateContextGuard = guardProjectContext;
+  readonly template = inject<TemplateRef<RubyProjectContext>>(TemplateRef);
+}
+
+/**
+ * Custom meta line under a project's title, on the card and in the open dialog, in place of `meta`.
+ * Like the title it takes text and inline elements only.
+ *
+ *   <ng-template rubyProjectMeta let-project><time>{{ project.meta }}</time></ng-template>
+ */
+@Directive({ selector: 'ng-template[rubyProjectMeta]' })
+export class RubyProjectMeta {
+  static ngTemplateContextGuard = guardProjectContext;
+  readonly template = inject<TemplateRef<RubyProjectContext>>(TemplateRef);
 }
 
 /**
@@ -68,7 +137,9 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = {
  * A portfolio's work section, arranged from library pieces: tag filters (toggle group), the
  * projects (expand gallery or a grid of morphing-dialog cards) and, once open, the project's text,
  * tags (badges) and link. Picking tags keeps projects with any picked tag (none picked shows
- * all); the cards glide to their new places. Takes the shared block heading.
+ * all); `filterWith` changes that rule. The cards glide to their new places. Takes the shared
+ * block heading, and `rubyProjectCover`, `rubyProjectTitle`, `rubyProjectMeta` and
+ * `rubyProjectBody` templates.
  *
  *   <ruby-project-grid heading="Selected work" [projects]="work" look="covers" />
  */
@@ -134,9 +205,13 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = {
                 [src]="p.cover"
                 [title]="p.title"
                 [meta]="p.meta"
+                [coverTemplate]="coverSlot()?.template"
+                [titleTemplate]="titleSlot()?.template"
+                [metaTemplate]="metaSlot()?.template"
+                [templateContext]="{ $implicit: p }"
               >
                 <ng-container
-                  [ngTemplateOutlet]="body"
+                  [ngTemplateOutlet]="bodySlot()?.template ?? body"
                   [ngTemplateOutletContext]="{ $implicit: p }"
                 />
               </ruby-morph-dialog>
@@ -163,9 +238,13 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = {
                 [src]="p.cover"
                 [title]="p.title"
                 [meta]="p.meta"
+                [coverTemplate]="coverSlot()?.template"
+                [titleTemplate]="titleSlot()?.template"
+                [metaTemplate]="metaSlot()?.template"
+                [templateContext]="{ $implicit: p }"
               >
                 <ng-container
-                  [ngTemplateOutlet]="body"
+                  [ngTemplateOutlet]="bodySlot()?.template ?? body"
                   [ngTemplateOutletContext]="{ $implicit: p }"
                 />
               </ruby-morph-dialog>
@@ -243,9 +322,16 @@ export class RubyProjectGrid {
   readonly cardWidth = input<string>();
   /** Shows the tag filter chips. */
   readonly filters = input(true, { transform: booleanAttribute });
-  readonly linkLabel = input(this.labels.openProject);
+  readonly linkLabelOverride = input<string>(undefined, { alias: 'linkLabel' });
+  readonly linkLabel = injectLabelOr(this.linkLabelOverride, 'openProject');
   /** Picked filter tags; empty shows every project. */
   readonly picked = model<string[]>([]);
+  /** Which projects show for the picked tags. By default a project needs any one of them. */
+  readonly filterWith = input<RubyProjectFilter>(anyPickedTag);
+  protected readonly bodySlot = contentChild(RubyProjectBody);
+  protected readonly coverSlot = contentChild(RubyProjectCover);
+  protected readonly titleSlot = contentChild(RubyProjectTitle);
+  protected readonly metaSlot = contentChild(RubyProjectMeta);
 
   protected readonly options = inject(RubyBlockOptions);
   protected readonly arrow = rubyArrowUpRight;
@@ -256,9 +342,8 @@ export class RubyProjectGrid {
   protected readonly tags = computed(() => [...new Set(this.projects().flatMap((p) => p.tags))]);
   protected readonly shown = computed(() => {
     const picked = this.picked();
-    return picked.length > 0
-      ? this.projects().filter((p) => p.tags.some((t) => picked.includes(t)))
-      : this.projects();
+    const filter = this.filterWith();
+    return picked.length > 0 ? this.projects().filter((p) => filter(p, picked)) : this.projects();
   });
   /** The wide strip in the gallery; a new filter starts again at the first project. */
   protected readonly active = linkedSignal({ source: this.shown, computation: () => 0 });

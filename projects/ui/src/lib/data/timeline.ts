@@ -5,12 +5,12 @@ import {
   contentChildren,
   inject,
   input,
-  LOCALE_ID,
   ViewEncapsulation,
 } from '@angular/core';
 import { RubyStagger } from '@reazndev/ruby-ui/effects';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 
+import { injectRubyLocale, rubyDateFormat } from '../foundations/config/locale';
 import { rubyCircle, RubyIcon, type RubyIconData } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
 import { RubyRelativeTimePipe, type RubyTimeInput } from './relative-time';
@@ -20,6 +20,8 @@ import { RubyRelativeTimePipe, type RubyTimeInput } from './relative-time';
  * - `rail`: small dots on a thin connector; the time sits on the right.
  */
 export type RubyTimelineLook = 'badges' | 'rail';
+
+const FULL: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'short' };
 
 /**
  * One dated event. Its content is the description.
@@ -55,13 +57,13 @@ export class RubyTimelineItem {
   readonly time = input.required<RubyTimeInput>();
   readonly icon = input<RubyIconData>();
 
-  private readonly locale = inject(LOCALE_ID);
+  private readonly locale = injectRubyLocale();
   private readonly date = computed(() => new Date(this.time()));
   protected readonly iso = computed(() =>
     Number.isFinite(this.date().getTime()) ? this.date().toISOString() : null,
   );
   protected readonly full = computed(() =>
-    this.date().toLocaleString(this.locale, { dateStyle: 'medium', timeStyle: 'short' }),
+    this.iso() === null ? '' : rubyDateFormat(this.locale(), FULL).format(this.date()),
   );
 }
 

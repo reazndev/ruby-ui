@@ -48,7 +48,7 @@ range = 'day';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-segmented` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null` |
+| `ruby-segmented` | `disabled: boolean = false`<br>`readonly: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null` |
 <!-- api:end -->
 
 ## Options
@@ -64,6 +64,8 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 - `value`: the picked option. `null` means none is picked.
 - `disabled` on `ruby-segmented`: dims and locks the whole tray.
 - `disabled` on one `rubyToggle`: locks that option only.
+- `readonly` on `ruby-segmented`: shows the picked option, and the user cannot change it. Focus
+  still moves between options, and screen readers hear read-only.
 
 ## Patterns
 

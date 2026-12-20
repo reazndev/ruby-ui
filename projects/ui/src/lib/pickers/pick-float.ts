@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 
+import { type RubyDefaultPlacement } from '../foundations/config/tokens';
 import { cancelAnimations } from '../foundations/dom';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
@@ -19,18 +20,18 @@ import { isNonZero, nonZeroOr } from '../foundations/numeric';
 import { layoutSize } from '../foundations/shape/box';
 import { RubyShape } from '../foundations/shape/shape';
 import { restingOffset } from '../overlays/float';
+import { floatPosition } from '../overlays/float-position';
+
+/**
+ * Where a pick list opens: above or below its field. The list is as wide as the field, so the
+ * alignment shows only when the field is narrower than the list's minimum width.
+ */
+export type RubyPickPlacement = RubyDefaultPlacement;
 
 /**
  * The floating-ui offset of a pick panel: its near edge sits on the trigger's centre line, so the
  * trigger covers the panel's cut-out top (`cupShape`) and there is no gap between them.
  */
-/**
- * Where a pick list opens: above or below its field. The list is as wide as the field, so the
- * alignment shows only when the field is narrower than the list's minimum width.
- */
-export type RubyPickPlacement =
-  'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
-
 export const PICK_OFFSET = restingOffset((trigger) => -trigger / 2);
 
 /** Motion rule 3: the rows riding the well's edge smear a little, as text does. */
@@ -70,7 +71,11 @@ export class RubyPickFloat {
     // A joined panel can flip above or below its field. Shifting it sideways to fit the
     // visual viewport would detach the cut-out when the user pans while zoomed in.
     // The combobox input coerces a function to zero. Give floating-ui the live offset directly.
-    overlay.updateConfig({ shift: false, offset: PICK_OFFSET });
+    overlay.updateConfig({
+      shift: false,
+      offset: PICK_OFFSET,
+      additionalMiddleware: [floatPosition()],
+    });
 
     // Reserve the cut before the overlay measures its first position. A chip field can grow later.
     effect((onCleanup) => {

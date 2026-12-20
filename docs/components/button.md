@@ -4,14 +4,14 @@ group: Actions
 classes: [RubyButton, RubyButtonStyle, RubyButtonBody]
 selectors: [button[rubyButton], a[rubyButton], button[rubyButtonStyle], a[rubyButtonStyle], span[rubyButtonBody]]
 showcase: /button
-summary: A pill button with a label that runs an action; `primary` marks the one call to action in a view
+summary: A labeled button that runs an action; `primary` marks the one call to action in a view
 layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
 related: [icon-button, split-button, button-group, toggle-button, hold-to-confirm-button, copy-button, link]
 ---
 
 # Button
 
-A pill button on the ng-primitives button, drawn by the shape engine, with an optional icon on
+A button with rounded corners in Base and pill ends in Ruby, built on ng-primitives, drawn by the shape engine, with an optional icon on
 either side and a loading state.
 
 ## Use it when / not when
@@ -41,7 +41,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[rubyButton], a[rubyButton]` as rubyButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RubyIconData \| null = null`<br>`iconEnd: RubyIconData \| null = null`<br>from primitive: disabled, loading |
+| `button[rubyButton], a[rubyButton]` as rubyButton (RubyButton) | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RubyIconData \| null = null`<br>`iconEnd: RubyIconData \| null = null`<br>from primitive: disabled, loading |
+| `button[rubyButtonStyle], a[rubyButtonStyle]` (RubyButtonStyle) | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`disabled: boolean = false` |
+| `span[rubyButtonBody]` (RubyButtonBody) | `icon: RubyIconData \| null = null`<br>`iconEnd: RubyIconData \| null = null`<br>`morph: 'ease' \| 'spring' = 'ease'` |
 <!-- api:end -->
 
 ## Options
@@ -146,7 +148,7 @@ On a regular button, `#action="rubyButton"` exposes the native button or link as
 | `--ruby-button-height` | Height, at every size | `--h-sm` / `--h-md` / `--h-lg` (28 / 34 / 40px) |
 | `--ruby-button-padding` | Left and right padding | 10 / 14 / 18px |
 | `--ruby-button-gap` | Space between icon and label | 6px (sm), 8px |
-| `--ruby-button-radius` | Corner radius; the G2 shape follows it | `--r` (pill) |
+| `--ruby-button-radius` | Corner radius; the G2 shape follows it | `--r` (8px in Base, pill in Ruby) |
 | `--ruby-button-font-size` | Label size | 13 / 14 / 15px |
 
 Set them on one button, a container or `:root`. A set variable wins over `size`. For the primary
