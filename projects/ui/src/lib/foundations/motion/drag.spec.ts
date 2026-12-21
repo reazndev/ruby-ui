@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { dragVelocity, rubberBand, tween } from './drag';
+import { dragVelocity, rubberBand, tween, undoRubberBand } from './drag';
 import { easeOut } from './easing';
 
 describe('Drag helpers', () => {
@@ -11,6 +11,13 @@ describe('Drag helpers', () => {
     expect(reach[0]).toBeLessThan(10);
     expect(rubberBand(-50, 100)).toBe(-rubberBand(50, 100));
     expect(rubberBand(0, 0)).toBe(0);
+  });
+
+  it('finds the drag distance behind a rubber band', () => {
+    [0, 30, -80, 400].forEach((over) =>
+      expect(undoRubberBand(rubberBand(over, 100), 100)).toBeCloseTo(over),
+    );
+    expect(undoRubberBand(0, 0)).toBe(0);
   });
 
   it('reads the speed from the first and last sample', () => {

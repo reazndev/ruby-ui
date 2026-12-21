@@ -17,6 +17,12 @@ export function rubberBand(over: number, limit: number): number {
   return Math.sign(over) * reach;
 }
 
+/** The undamped distance behind a rubber band drawn at `band`, so a drag can pick it up where it is. */
+export function undoRubberBand(band: number, limit: number): number {
+  const reach = Math.abs(band);
+  return reach < limit ? (Math.sign(band) * reach * limit) / ((limit - reach) * 0.55) : 0;
+}
+
 /** Speed (px/ms) along one axis over the recent `[time, position]` samples of a drag. */
 export function dragVelocity(samples: ReadonlyArray<readonly [number, number]>): number {
   if (samples.length < 2) {
