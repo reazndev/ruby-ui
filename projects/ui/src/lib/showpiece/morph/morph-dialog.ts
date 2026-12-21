@@ -361,9 +361,10 @@ export class RubyMorphDialog {
       return;
     }
     const id = event.pointerId;
-    const y0 = event.clientY;
+    // Caught while it eases back, the sheet goes on from where it is.
+    const y0 = event.clientY - Math.max(0, this.drop);
     const height = shell.offsetHeight;
-    let samples: Array<[number, number]> = [[event.timeStamp, y0]];
+    let samples: Array<[number, number]> = [[event.timeStamp, event.clientY]];
     this.stopDrop?.();
     this.stopDrop = null;
     shell.setPointerCapture(id);
