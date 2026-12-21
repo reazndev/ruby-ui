@@ -116,9 +116,14 @@ export class PeekTrack implements CarouselEngine {
     const startScroll = track.scrollLeft;
     let samples: Array<[number, number]> = [[event.timeStamp, event.clientX]];
     let moved = false;
+    // The press catches a moving row where it is. `data-moving` stays on, since snapping would
+    // jump the row to a slide under the pointer.
     this.stopScroll?.();
     this.stopScroll = null;
-    track.removeAttribute('data-moving');
+    this.stopStretch?.();
+    this.stopStretch = null;
+    const limit = track.clientWidth * STRETCH;
+    const pulled = undoRubberBand(this.stretch, limit);
     const move = (e: PointerEvent) => {
       if (e.pointerId !== id) {
         return;
@@ -131,13 +136,12 @@ export class PeekTrack implements CarouselEngine {
         moved = true;
         track.setPointerCapture(id);
         track.setAttribute('data-dragging', '');
-        this.stopStretch?.();
       }
       // The browser stops the scroll at either end; what is left over stretches the row.
-      const want = startScroll - dx;
+      const want = startScroll - dx - pulled;
       const left = this.clamp(want);
       track.scrollLeft = left;
-      this.setStretch(rubberBand(left - want, track.clientWidth * STRETCH));
+      this.setStretch(rubberBand(left - want, limit));
       samples = [...samples, [e.timeStamp, e.clientX] satisfies [number, number]].filter(
         ([t]) => e.timeStamp - t < 90,
       );
@@ -149,14 +153,17 @@ export class PeekTrack implements CarouselEngine {
       track.removeEventListener('pointermove', move);
       track.removeEventListener('pointerup', up);
       track.removeEventListener('pointercancel', up);
+      this.releaseStretch();
       if (!moved) {
+        if (track.hasAttribute('data-moving')) {
+          this.settleOn(this.shown);
+        }
         return;
       }
       // A drag is not a click on the slide under the pointer.
       const swallow = (e: Event) => e.stopPropagation();
       track.addEventListener('click', swallow, { capture: true, once: true });
       setTimeout(() => track.removeEventListener('click', swallow, { capture: true }));
-      this.releaseStretch();
       const scrollVelocity = -dragVelocity(samples);
       let target = this.nearest(track.scrollLeft + scrollVelocity * COAST);
       const from = this.nearest(startScroll);
@@ -170,7 +177,7 @@ export class PeekTrack implements CarouselEngine {
           : Math.max(0, Math.min(count - 1, target));
       this.shown = target;
       this.host.settle(target);
-      this.scrollTo(this.snapLeft(target), this.host.motion.ms(RUBY_DURATION.enter * 1.2), easeOut);
+      this.settleOn(target);
       // Snapping comes back only once the coast holds it off; the layout reads above would
       // otherwise let the browser snap the row in one jump.
       track.removeAttribute('data-dragging');
@@ -244,6 +251,11 @@ export class PeekTrack implements CarouselEngine {
           Math.abs(this.snapLeft(i) - x) < Math.abs(this.snapLeft(best) - x) ? i : best,
         0,
       );
+  }
+
+  /** Coasts from where the pointer let go to slide `i`. */
+  private settleOn(i: number): void {
+    this.scrollTo(this.snapLeft(i), this.host.motion.ms(RUBY_DURATION.enter * 1.2), easeOut);
   }
 
   /** Tweens scrollLeft with snapping paused; at Instant it jumps. */
