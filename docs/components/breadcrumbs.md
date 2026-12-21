@@ -130,7 +130,8 @@ readonly crumbs: RubyCrumb[] = [
 - When you go up a level, the old crumbs fold away as the new current page changes width.
   Going deeper or resetting the trail opens space for each new crumb. The sunken pill keeps
   the same inset from the end of the tray throughout. Picking a sibling keeps its separator
-  in place. The hover pill follows the nearest crumb. Resizing the window refits the trail
+  in place. A shorter trail shows as many crumbs as fit right away, so a folded trail opens up when
+  you go up. The hover pill follows the nearest crumb. Resizing the window refits the trail
   without animation.
   Long labels fade out at the edge instead of ending in "…".
 
