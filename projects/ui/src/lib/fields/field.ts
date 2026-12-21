@@ -178,10 +178,16 @@ export class RubyTextarea {
     // A running height animation overrides the inline height, so the measure below would read
     // the animated box instead of the text.
     cancelAnimations(el);
+    // Hold the space around the measure. A page scrolled to its end would otherwise get shorter
+    // for a moment, and the browser would scroll it up.
+    const frame = el.parentElement;
+    const minHeight = frame?.style.minHeight ?? '';
+    frame?.style.setProperty('min-height', `${frame.offsetHeight}px`);
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;
     const to = el.offsetHeight;
+    frame?.style.setProperty('min-height', minHeight);
     if (!animate || Math.abs(to - from) < 1 || this.motion.instant()) {
       return;
     }
