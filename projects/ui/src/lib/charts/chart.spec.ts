@@ -320,6 +320,26 @@ describe('Chart interaction', () => {
     expect(chart.categoryTicks().map((t) => t.label)).toEqual(['A', 'B']);
   });
 
+  it('picks the date ticks from the new range while the axis still moves', async () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const line = TestBed.createComponent(RubyLineChart);
+    const days = (n: number) =>
+      Array.from({ length: n }, (_, i) => new Date(2026, 2, 31 - i)).reverse();
+    line.componentRef.setInput('labels', days(8));
+    line.componentRef.setInput('series', [{ name: 'Visits', values: Array(60).fill(1) }]);
+    line.componentInstance.size.set({ w: 600, h: 240 });
+    line.detectChanges();
+    line.componentRef.setInput('labels', days(60));
+    const dates = () => line.componentInstance.categoryTicks().map((t) => t.value);
+    // The axis still shows the old week here; its ticks already belong to the new range.
+    const during = dates();
+    line.detectChanges();
+    await new Promise((done) => setTimeout(done, 60));
+    expect(during.length).toBeGreaterThan(0);
+    expect(dates().length).toBeGreaterThan(during.length);
+    expect(dates()).toEqual(expect.arrayContaining(during));
+  });
+
   it('formats again when the app changes the locale while the chart is mounted', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(RubyLineChart);

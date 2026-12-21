@@ -481,12 +481,19 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       const [t0, t1] = this.timeSpan();
       const toX = linearMap(t0, t1, p.x, p.x + p.w);
       const custom = this.categoryFormat();
-      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22)), this.locale()).map(
-        ({ t, label: text }) => {
+      // The ticks of the new range, sliding in with the axis. Picking them from the range as drawn
+      // would rewrite the dates on every frame of the morph.
+      return timeTicks(
+        timestamp(labels[0]),
+        timestamp(labels.at(-1)),
+        Math.floor(p.w / (textWidth('Mar 30') + 22)),
+        this.locale(),
+      )
+        .map(({ t, label: text }) => {
           const label = custom ? custom(new Date(t)) : text;
-          return { pos: toX(t), label, anchor: edge(toX(t), label) };
-        },
-      );
+          return { value: t, pos: toX(t), label, anchor: edge(toX(t), label) };
+        })
+        .filter((t) => t.pos >= p.x - 1 && t.pos <= p.x + p.w + 1);
     }
     const texts = labels.map((l) => this.categoryText(l));
     const pos = this.positions();

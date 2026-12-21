@@ -94,7 +94,7 @@
             </text>
           }
         }
-        @for (t of chart.categoryTicks(); track $index) {
+        @for (t of chart.categoryTicks(); track t.value ?? $index) {
           @if (chart.horizontal()) {
             <text
               class="ruby-chart-cat"
