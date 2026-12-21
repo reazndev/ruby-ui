@@ -267,6 +267,14 @@
   .ruby-table-row[data-selected][data-hot] > td {
     background: var(--hover-fill);
   }
+  // A gliding row covers the fused tint behind it, so it carries its own until it lands. An image,
+  // because the cells' colour transition would fade it in late and out on top of the fused one.
+  .ruby-table-row[data-selected][data-gliding] > td {
+    background-image: linear-gradient(var(--selected-fill), var(--selected-fill));
+  }
+  .ruby-table-inner:has([data-gliding]) > ruby-fuse {
+    opacity: 0;
+  }
 }
 
 // Sticky columns: the CDK pins them; they carry the surface under them so scrolled cells pass
