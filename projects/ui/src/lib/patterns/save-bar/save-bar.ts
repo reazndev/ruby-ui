@@ -15,6 +15,10 @@ import {
 
 import { RubyButton } from '../../actions/button';
 import { RubyContentSwap } from '../../effects/content-swap';
+import { tween } from '../../foundations/motion/drag';
+import { easeIo } from '../../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { nonZeroOr } from '../../foundations/numeric';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RUBY_GLOBAL_SCOPE, RubyHotkeys } from '../../overlays/hotkeys';
@@ -106,6 +110,8 @@ export class RubySaveBar {
   protected readonly armed = signal(false);
   private readonly announcer = inject(RubyAnnouncer);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly motion = inject(RubyMotion);
+  private stopScroll?: () => void;
   private returnTo?: HTMLElement;
   private outcome?: string;
   private disarm: ReturnType<typeof setTimeout> | undefined;
@@ -123,7 +129,11 @@ export class RubySaveBar {
       untracked(() => this.announcer.polite(this.note())).catch((error: unknown) =>
         reportError(error),
       );
-      onCleanup(() => this.setArmed(false));
+      this.stopScroll?.();
+      onCleanup(() => {
+        this.setArmed(false);
+        this.closeSpace();
+      });
     });
     // Apart from the effect above, so moving the keys to another scope does not announce again.
     effect((onCleanup) => {
@@ -145,7 +155,28 @@ export class RubySaveBar {
         offDiscard();
       });
     });
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.disarm));
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.disarm);
+      this.stopScroll?.();
+    });
+  }
+
+  /**
+   * The bar's space below the content goes in one step once the bar has sunk out. A container
+   * scrolled into that space would jump back by it, so it scrolls back while the bar sinks.
+   */
+  private closeSpace(): void {
+    const scroller = scrollerOf(this.host);
+    const margin = nonZeroOr(parseFloat(getComputedStyle(this.host).marginTop), 0);
+    const space = this.host.offsetHeight + margin;
+    const from = scroller.scrollTop;
+    const to = Math.max(0, scroller.scrollHeight - scroller.clientHeight - space);
+    if (from <= to) {
+      return;
+    }
+    this.stopScroll = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) =>
+      scroller.scrollTo({ top: from + (to - from) * p, behavior: 'instant' }),
+    );
   }
 
   protected rememberFocus(event: FocusEvent): void {
@@ -200,4 +231,14 @@ export class RubySaveBar {
       this.disarm = setTimeout(() => this.armed.set(false), ARM_MS);
     }
   }
+}
+
+/** The container the bar sticks to: the nearest ancestor that scrolls, or the page. */
+function scrollerOf(host: HTMLElement): Element {
+  for (let el = host.parentElement; el; el = el.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(el).overflowY)) {
+      return el;
+    }
+  }
+  return host.ownerDocument.scrollingElement ?? host.ownerDocument.documentElement;
 }

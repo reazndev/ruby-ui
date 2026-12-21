@@ -4,7 +4,7 @@
 // Save bar. The host sits after the content and sticks to the bottom of the scroll container. It
 // takes no space while nothing is dirty; while the bar shows it adds its height below the content,
 // so the bar never covers the last row and nothing above it moves. The space goes only once the bar
-// has sunk out.
+// has sunk out; by then a page scrolled to its end has slid back (`closeSpace`).
 //
 // Public knobs (docs/restyling.md): --ruby-save-bar-radius, -padding, -gap, -font-size. Each is
 // only read, with today's value as the fallback, so an unset knob changes nothing.
