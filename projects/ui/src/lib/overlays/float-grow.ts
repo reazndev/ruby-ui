@@ -291,7 +291,7 @@ function blendFill(
 // icon cannot show through the panel as the two shapes separate.
 let shadeProbe: CanvasRenderingContext2D | null = null;
 
-function triggerShade(trigger: Element): string | undefined {
+export function triggerShade(trigger: Element): string | undefined {
   const face = trigger.querySelector(':scope > .ruby-shape .s-body');
   if (!face || !trigger.parentElement) {
     return undefined;

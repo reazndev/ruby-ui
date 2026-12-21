@@ -54,8 +54,10 @@
   font: var(--weight) 14px/1 var(--font);
   white-space: nowrap;
 
+  // The trigger's own icon, so it keeps its weight as the shell takes over.
   ruby-icon {
     font-size: 16px;
+    --icon-stroke: var(--icon-stroke-mark);
   }
 }
 

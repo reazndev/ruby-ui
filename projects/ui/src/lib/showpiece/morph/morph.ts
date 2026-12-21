@@ -14,10 +14,12 @@ import {
 } from '@angular/core';
 import { createPortal, type NgpPortal } from 'ng-primitives/portal';
 
+import { cancelAnimations } from '../../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubySpring } from '../../foundations/motion/spring';
 import { nonZeroOr } from '../../foundations/numeric';
 import { type RubyDrawable, RubyShapeAnimator } from '../../foundations/shape/animator';
+import { triggerShade } from '../../overlays/float-grow';
 
 /** A box in viewport pixels with its four corner radii (top-left, top-right, bottom-right, bottom-left). */
 export interface RubyBox {
@@ -168,6 +170,8 @@ export interface RubyMorphLayerConfig {
   readonly measure: (root: HTMLElement, from: RubyBox) => RubyBox;
   /** Shapes redrawn after each frame. */
   readonly shapes: () => Iterable<RubyDrawable>;
+  /** Whose paint the surface starts from and returns to (default: the trigger's); null keeps its own. */
+  readonly paintFrom?: () => HTMLElement | null;
   /** Extra writes after the surface is placed at `box`, progress `p` of the way from `from` to `to`. */
   readonly frame?: (p: number, box: RubyBox, from: RubyBox, to: RubyBox) => void;
   /** Share of the way open at which the content shows (`data-on` on the root). */
@@ -184,13 +188,67 @@ export interface RubyMorphLayerConfig {
   readonly detached?: () => void;
 }
 
+/**
+ * Paused animations that paint `surface` like the trigger at time 0 and like itself at time 1, so
+ * neither end of the morph changes colour, rim or shadow in one frame. `place` moves them along.
+ */
+function matchPaint(trigger: Element, surface: Element): Animation[] {
+  const from = trigger.querySelector(':scope > .ruby-shape');
+  const to = surface.querySelector(':scope > .ruby-shape');
+  const shade = triggerShade(trigger);
+  if (!from || !to || shade === undefined) {
+    return [];
+  }
+  const timing = { duration: 1, fill: 'both' } as const;
+  // The same list of shadows without their colours, so the browser can interpolate it.
+  const flat = getComputedStyle(to).filter.replace(
+    /(?:rgba?|oklab|oklch|color)\([^)]*\)/g,
+    'transparent',
+  );
+  const animations = [
+    to.animate([{ filter: flat }, {}], timing),
+    ...Array.from(to.querySelectorAll('.s-top, .s-body, .s-bot'), (stop) =>
+      stop.animate([{ stopColor: shade }, {}], timing),
+    ),
+    ...['.s-hl', '.s-shade'].flatMap((part) => {
+      const [own, other] = [to, from].map((shape) => shape.querySelector(part));
+      return own && other
+        ? [own.animate([{ stopColor: getComputedStyle(other).stopColor }, {}], timing)]
+        : [];
+    }),
+    ...Array.from(to.querySelectorAll('.s-ring'), (ring) =>
+      ring.animate([{ stroke: 'transparent' }, {}], timing),
+    ),
+  ];
+  animations.forEach((animation) => animation.pause());
+  return animations;
+}
+
 function layerGeometry(config: RubyMorphLayerConfig, current: () => HTMLElement | null) {
   const contentAt = config.contentAt ?? 0.55;
   let from: RubyBox | null = null;
   let to: RubyBox | null = null;
+  let paint: Animation[] = [];
+  let matched = false;
   const measureTrigger = () => (from = boxOf(config.trigger()));
+  const paintAt = (r: HTMLElement, p: number): void => {
+    if (!matched) {
+      matched = true;
+      cancelAnimations(paint);
+      const trigger = config.paintFrom ? config.paintFrom() : config.trigger();
+      paint = trigger ? matchPaint(trigger, surface(r)) : [];
+    }
+    for (const animation of paint) {
+      animation.currentTime = p;
+    }
+  };
+  /** Reads the trigger's paint again, which may have changed since the last move. */
+  const rematch = () => (matched = false);
   const reset = () => {
     from = to = null;
+    cancelAnimations(paint);
+    paint = [];
+    matched = false;
   };
   const surface = (r: HTMLElement) => config.surface?.(r) ?? r;
 
@@ -203,6 +261,7 @@ function layerGeometry(config: RubyMorphLayerConfig, current: () => HTMLElement 
     placeBox(surface(root), box);
     // Content shows only while open: an interrupted open must not bring it back on the way home.
     root.toggleAttribute('data-on', config.open() && p > contentAt);
+    paintAt(root, p);
     config.frame?.(p, box, from, to);
   };
 
@@ -210,7 +269,7 @@ function layerGeometry(config: RubyMorphLayerConfig, current: () => HTMLElement 
     to = config.measure(r, measureTrigger());
   };
 
-  return { surface, place, remeasure, reset, measureTrigger };
+  return { surface, place, remeasure, reset, measureTrigger, rematch };
 }
 
 interface LayerLifecycle {
@@ -281,7 +340,10 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
   let root: HTMLElement | null = null;
   let trap: FocusTrap | null = null;
 
-  const { surface, place, remeasure, reset, measureTrigger } = layerGeometry(config, () => root);
+  const { surface, place, remeasure, reset, measureTrigger, rematch } = layerGeometry(
+    config,
+    () => root,
+  );
 
   const grow = (): void => {
     if (!root || !config.open()) {
@@ -289,6 +351,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
     }
     root.style.pointerEvents = '';
     remeasure(root);
+    rematch();
     config.opening?.(root);
     morph.to(1, place, config.shapes, () => config.opened?.());
     trap ??= traps.create(surface(root));
@@ -304,9 +367,10 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
     portal = createPortal(config.layer(), vcr, injector).attach(doc.body);
     root = portal.getElements()[0];
     config.attached?.(root);
-    // Hiding the trigger renders again; the layer is laid out by then.
+    // Hiding the trigger renders again; the layer is laid out by then, and its shapes, which are
+    // added in the same phase, are in place to be painted like the trigger.
     shown.set(true);
-    afterNextRender({ write: grow }, { injector });
+    afterNextRender({ mixedReadWrite: grow }, { injector });
   };
 
   const hide = (): void => {
@@ -319,6 +383,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
     config.closing?.(root);
     // The page may have moved since the trigger opened the panel.
     measureTrigger();
+    rematch();
     morph.to(0, (p) => place(Math.max(0, p)), config.shapes, finish);
   };
 
