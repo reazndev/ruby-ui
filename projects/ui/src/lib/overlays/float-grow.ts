@@ -1,3 +1,4 @@
+import { cancelAnimations } from '../foundations/dom';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlurFilter } from '../foundations/motion/effects';
 import { nonZeroOr } from '../foundations/numeric';
@@ -22,6 +23,8 @@ export function closeSurface(
     reverseSurface(growth, duration);
     return growth;
   }
+  // A panel still easing to a new content height would be measured mid-way.
+  cancelAnimations(growth.filter((animation) => animation.playState === 'running'));
   // Start at full size before any layout reads. A gentler curve spreads the
   // change in height across the return instead of rushing through the middle.
   return measure({ duration, direction: 'reverse', easing: 'ease-in-out', fill: 'forwards' });
@@ -71,7 +74,7 @@ export function growFloat(trigger: Element, host: HTMLElement, timing: SurfaceTi
     growth[0].addEventListener('finish', () => {
       if (growth[0].effect?.getComputedTiming().progress !== 0) {
         release();
-        settleHeight(host, surface, height, timing.duration);
+        settleHeight(growth, host, surface, height, timing.duration);
       }
     });
     growth[0].addEventListener('cancel', release);
@@ -81,7 +84,9 @@ export function growFloat(trigger: Element, host: HTMLElement, timing: SurfaceTi
 
 // The content can change while the panel opens at its first size, such as a command menu filtered by
 // the first keys. Ease the difference once that size is let go, and again if the content moved on.
+// Its animations join `growth`, so whoever closes or destroys the panel stops them too.
 function settleHeight(
+  growth: Animation[],
   host: HTMLElement,
   surface: HTMLElement,
   from: number,
@@ -93,14 +98,15 @@ function settleHeight(
   }
   // Measure both before animating either: the surface fills some hosts.
   const heights = [host, surface].map((element) => ({ element, to: restingSize(element)[1] }));
-  const [settling] = heights.map(({ element, to }) =>
+  const settling = heights.map(({ element, to }) =>
     element.animate([{ height: `${to + difference}px` }, { height: `${to}px` }], {
       duration,
       easing: RUBY_EASE.io,
     }),
   );
-  settling.addEventListener('finish', () => {
-    settleHeight(host, surface, heights[0].to, duration);
+  growth.push(...settling);
+  settling[0].addEventListener('finish', () => {
+    settleHeight(growth, host, surface, heights[0].to, duration);
   });
 }
 

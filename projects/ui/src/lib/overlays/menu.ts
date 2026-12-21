@@ -196,6 +196,7 @@ export class RubySubmenuTrigger {
 export class RubyContextMenuTrigger {
   readonly openChange = output<boolean>({ alias: 'rubyContextMenuTriggerOpenChange' });
   private readonly state = injectContextMenuTriggerState();
+  private readonly trigger = inject(NgpContextMenuTrigger);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
@@ -204,8 +205,8 @@ export class RubyContextMenuTrigger {
 
   /** The primitive only moves a menu that is still open. One on its way out has to come back too. */
   protected onRequest(): void {
-    if (this.state().open()) {
-      this.show();
+    if (this.state().open() && !this.trigger.disabled()) {
+      this.state().show(this.state().openOrigin());
     }
   }
 

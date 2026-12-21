@@ -336,9 +336,12 @@ function refocusOnReopen(host: HTMLElement, overlay: ReturnType<typeof injectOve
     }
     trap = traps.create(host);
     const preferred = host.querySelector<HTMLElement>('[autofocus]:not(:disabled)');
-    if (preferred) {
-      preferred.focus({ preventScroll: true });
-    } else if (!trap.focusFirstTabbableElement({ preventScroll: true })) {
+    preferred?.focus({ preventScroll: true });
+    // A hidden element refuses the focus.
+    if (preferred && host.ownerDocument.activeElement === preferred) {
+      return;
+    }
+    if (!trap.focusFirstTabbableElement({ preventScroll: true })) {
       host.focus({ preventScroll: true });
     }
   });
