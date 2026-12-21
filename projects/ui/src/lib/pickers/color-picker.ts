@@ -60,6 +60,13 @@ const SWATCHES = [
  */
 export type RubyColorPickerLook = 'popover' | 'inline' | 'swatches';
 
+/** The value as `#rrggbb`, or null when it is not a color. */
+const hexOf = (value: string) =>
+  withFallback(
+    () => Color.parse(value).toHex(),
+    () => null,
+  );
+
 const parse = (hex: string) => {
   return withFallback(
     () => {
@@ -293,8 +300,15 @@ export class RubyColorPicker extends RubyFormControl<string> {
     if (this.isDisabled() || this.readonly()) {
       return;
     }
-    this.color.set(color);
-    this.emitted = color.toHex();
-    this.commit(this.emitted);
+    const hex = color.toHex();
+    const shown = this.color();
+    // The hex field commits its text on every blur. Unchanged, it would only lose the hue of a grey.
+    if (hex !== shown.toHex() || color.getColorSpace() !== 'rgb') {
+      this.color.set(color.getChannelValue('alpha') < 1 ? Color.parse(hex) : color);
+    }
+    if (hex !== hexOf(this.value())) {
+      this.emitted = hex;
+      this.commit(hex);
+    }
   }
 }
