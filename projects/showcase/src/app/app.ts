@@ -1,6 +1,7 @@
 import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
+  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -298,7 +299,7 @@ function isEditable(target: EventTarget | null): boolean {
           @if (narrow()) {
             <ng-container [ngTemplateOutlet]="variants" />
           }
-          <router-outlet />
+          <router-outlet (activate)="pages.tick()" />
         </main>
       </div>
     </ruby-sidebar>
@@ -377,6 +378,8 @@ export class App {
   protected readonly motion = inject(RubyMotion);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
+  /** Renders a page the moment the router creates it. Angular's own render can come after the browser has drawn a frame of the page without its text. */
+  protected readonly pages = inject(ApplicationRef);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly speeds: Array<RubyPickOption<number>> = RUBY_SPEEDS.map((s, i) => ({
