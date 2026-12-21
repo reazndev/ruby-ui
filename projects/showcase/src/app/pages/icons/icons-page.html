@@ -1,151 +1,8 @@
 <sc-page
   title="Icons"
-  lede="Icons from Lucide (L) and Hugeicons (H) can morph into one another. Switch sets to see the alternate drawings. Pick an icon for its export."
+  [lede]="lede()"
   [style.--icon-stroke]="stroke()"
 >
-  <div class="demos">
-    <sc-section title="Pairs">
-      <div
-        class="row"
-        rubyHoverZone=".demo"
-      >
-        @for (pair of pairs; track $index; let i = $index) {
-          <button
-            class="demo"
-            rubyInteractive
-            [attr.aria-label]="pair[flips()[i] % 2].name"
-            (click)="flip(i)"
-          >
-            <ruby-icon
-              [icon]="pair[flips()[i] % 2]"
-              [morph]="morph()"
-            />
-          </button>
-        }
-      </div>
-    </sc-section>
-
-    <sc-section title="States">
-      <div
-        class="row"
-        rubyHoverZone=".demo"
-      >
-        @for (run of runs; track $index; let i = $index) {
-          <button
-            class="demo"
-            rubyInteractive
-            [attr.aria-label]="run.icon.name + ', ' + states()[i]"
-            (click)="start(i)"
-          >
-            <ruby-icon-state
-              [icon]="run.icon"
-              [state]="states()[i]"
-            />
-          </button>
-        }
-        @for (icon of reacts; track icon.name) {
-          <button
-            class="demo"
-            rubyInteractive
-            [attr.aria-label]="icon.name"
-            (click)="glyph.play()"
-          >
-            <ruby-icon-state
-              #glyph
-              [icon]="icon"
-            />
-          </button>
-        }
-      </div>
-    </sc-section>
-  </div>
-
-  <sc-section
-    title="Playground"
-    [values]="{
-      iconSource: iconSource(),
-      iconMorph: iconMorph(),
-      badge: badge(),
-      state: state(),
-      stateMorph: stateMorph(),
-      reaction: reaction(),
-    }"
-  >
-    <div
-      *rubyLazy
-      class="controls"
-    >
-      <label class="ctrl"
-        >Set
-        <ruby-select
-          [options]="sourceOptions"
-          [value]="iconSource()"
-          (valueChange)="iconSource.set($event ?? 'lucide')"
-          aria-label="Set"
-      /></label>
-      <label class="ctrl"
-        >Icon morph
-        <ruby-select
-          [options]="morphOptions"
-          [value]="iconMorph()"
-          (valueChange)="iconMorph.set($event ?? 'ease')"
-          aria-label="Icon morph"
-      /></label>
-      <ruby-switch [(checked)]="badge">Badge</ruby-switch>
-      <label class="ctrl"
-        >State
-        <ruby-select
-          [options]="stateOptions"
-          [value]="state()"
-          (valueChange)="state.set($event ?? 'idle')"
-          aria-label="State"
-      /></label>
-      <label class="ctrl"
-        >State morph
-        <ruby-select
-          [options]="morphOptions"
-          [value]="stateMorph()"
-          (valueChange)="stateMorph.set($event ?? 'stagger')"
-          aria-label="State morph"
-      /></label>
-      <label class="ctrl"
-        >Reaction
-        <ruby-select
-          [options]="reactionOptions"
-          [value]="reaction()"
-          (valueChange)="reaction.set($event ?? 'pop')"
-          aria-label="Reaction"
-      /></label>
-    </div>
-    <ng-container *rubyLazy>
-      <div
-        class="play"
-        rubyHoverZone=".demo"
-      >
-        <ruby-icon
-          [icon]="bell"
-          [morph]="iconMorph()"
-          [badge]="badge()"
-          [set]="iconSource()"
-        />
-        <button
-          class="demo"
-          rubyInteractive
-          aria-label="Play reaction"
-          (click)="glyph.play()"
-        >
-          <ruby-icon-state
-            #glyph
-            [icon]="heart"
-            [state]="state()"
-            [morph]="stateMorph()"
-            [reaction]="reaction()"
-          />
-        </button>
-      </div>
-    </ng-container>
-  </sc-section>
-
   <div class="find">
     <ruby-field
       rubySearch="/"
@@ -229,11 +86,14 @@
             </button>
           }
         </div>
-        <div
-          #more
-          class="more"
-          aria-hidden="true"
-        ></div>
+        @if (shown().length < matches().length) {
+          <button
+            rubyButton
+            class="more"
+            (click)="showMore()"
+            >Show more icons</button
+          >
+        }
       }
     </div>
 
@@ -321,8 +181,145 @@
           [code]="usage()"
         />
       } @else {
-        <p class="empty">Pick an icon.</p>
+        <div class="intro">
+          <p>Every icon can morph into any other. Try these, then pick an icon for its import.</p>
+          <div
+            class="row"
+            rubyHoverZone=".demo"
+          >
+            @for (pair of pairs; track $index; let i = $index) {
+              <button
+                class="demo"
+                rubyInteractive
+                [attr.aria-label]="pair[flips()[i] % 2].name"
+                (click)="flip(i)"
+              >
+                <ruby-icon
+                  [icon]="pair[flips()[i] % 2]"
+                  [morph]="morph()"
+                />
+              </button>
+            }
+          </div>
+          <div
+            class="row"
+            rubyHoverZone=".demo"
+          >
+            @for (run of runs; track $index; let i = $index) {
+              <button
+                class="demo"
+                rubyInteractive
+                [attr.aria-label]="run.icon.name + ', ' + states()[i]"
+                (click)="start(i)"
+              >
+                <ruby-icon-state
+                  [icon]="run.icon"
+                  [state]="states()[i]"
+                />
+              </button>
+            }
+            @for (icon of reacts; track icon.name) {
+              <button
+                class="demo"
+                rubyInteractive
+                [attr.aria-label]="icon.name"
+                (click)="glyph.play()"
+              >
+                <ruby-icon-state
+                  #glyph
+                  [icon]="icon"
+                />
+              </button>
+            }
+          </div>
+        </div>
       }
     </aside>
   </div>
+
+  <sc-section
+    title="Playground"
+    [values]="{
+      iconSource: iconSource(),
+      iconMorph: iconMorph(),
+      badge: badge(),
+      state: state(),
+      stateMorph: stateMorph(),
+      reaction: reaction(),
+    }"
+  >
+    <div
+      *rubyLazy
+      class="controls"
+    >
+      <label class="ctrl"
+        >Set
+        <ruby-select
+          [options]="sourceOptions"
+          [value]="iconSource()"
+          (valueChange)="iconSource.set($event ?? 'lucide')"
+          aria-label="Set"
+      /></label>
+      <label class="ctrl"
+        >Icon morph
+        <ruby-select
+          [options]="morphOptions"
+          [value]="iconMorph()"
+          (valueChange)="iconMorph.set($event ?? 'ease')"
+          aria-label="Icon morph"
+      /></label>
+      <ruby-switch [(checked)]="badge">Badge</ruby-switch>
+      <label class="ctrl"
+        >State
+        <ruby-select
+          [options]="stateOptions"
+          [value]="state()"
+          (valueChange)="state.set($event ?? 'idle')"
+          aria-label="State"
+      /></label>
+      <label class="ctrl"
+        >State morph
+        <ruby-select
+          [options]="morphOptions"
+          [value]="stateMorph()"
+          (valueChange)="stateMorph.set($event ?? 'stagger')"
+          aria-label="State morph"
+      /></label>
+      <label class="ctrl"
+        >Reaction
+        <ruby-select
+          [options]="reactionOptions"
+          [value]="reaction()"
+          (valueChange)="reaction.set($event ?? 'pop')"
+          aria-label="Reaction"
+      /></label>
+    </div>
+    <ng-container *rubyLazy>
+      <div
+        class="play"
+        rubyHoverZone=".demo"
+      >
+        <ruby-icon
+          [icon]="bell"
+          [morph]="iconMorph()"
+          [badge]="badge()"
+          [set]="iconSource()"
+        />
+        <button
+          class="demo"
+          rubyInteractive
+          aria-label="Play reaction"
+          (click)="glyph.play()"
+        >
+          <ruby-icon-state
+            #glyph
+            [icon]="heart"
+            [state]="state()"
+            [morph]="stateMorph()"
+            [reaction]="reaction()"
+          />
+        </button>
+      </div>
+    </ng-container>
+  </sc-section>
 </sc-page>
