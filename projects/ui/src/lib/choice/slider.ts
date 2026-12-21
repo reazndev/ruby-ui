@@ -28,6 +28,7 @@ import {
 
 import { provideValueAccessor, RubyFormControl } from './form-control';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { dragFromTrack } from '../foundations/interactions/drag-from-track';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { nonZeroOr } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -134,7 +135,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     this.commitGesture();
   }
 
-  /** `pressTrack` passes presses on without bubbling; those drag from the pointer itself. */
+  /** `dragFromTrack` passes presses on without bubbling; those drag from the pointer itself. */
   protected grab(event: PointerEvent): void {
     if (this.isDisabled() || !event.bubbles) {
       return;
@@ -160,28 +161,11 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     });
   }
 
-  /**
-   * ng-primitives' track only sets the value on press; passing the press on to the thumb it
-   * focused lets the pointer keep dragging from anywhere on the bar, as on a value bar it should.
-   */
   protected pressTrack(event: PointerEvent): void {
     if (this.isDisabled() || requireElement(event.target, Element).closest('.thumb')) {
       return;
     }
-    queueMicrotask(() =>
-      this.host.querySelector('.thumb:focus')?.dispatchEvent(
-        new PointerEvent('pointerdown', {
-          pointerId: event.pointerId,
-          pointerType: event.pointerType,
-          isPrimary: event.isPrimary,
-          button: event.button,
-          buttons: event.buttons,
-          clientX: event.clientX,
-          clientY: event.clientY,
-          cancelable: true,
-        }),
-      ),
-    );
+    dragFromTrack(event);
   }
 
   /** Where a value sits on the track, in percent of its length. */

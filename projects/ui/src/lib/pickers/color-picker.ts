@@ -28,6 +28,7 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 
 import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyField } from '../fields/field';
+import { dragFromTrack } from '../foundations/interactions/drag-from-track';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -148,6 +149,7 @@ const parse = (hex: string) => {
               <div
                 class="ruby-color-track"
                 ngpColorSliderTrack
+                (pointerdown)="dragFromTrack($event)"
               ></div>
               <span
                 class="ruby-color-thumb"
@@ -255,6 +257,7 @@ export class RubyColorPicker extends RubyFormControl<string> {
   readonly swatches = input<readonly string[]>(SWATCHES);
 
   protected readonly plus = rubyPlus;
+  protected readonly dragFromTrack = dragFromTrack;
   private readonly injector = inject(Injector);
   protected readonly custom = signal(false);
   /**
