@@ -213,7 +213,8 @@
   .ruby-md-cover-slot {
     height: auto;
     min-height: 400px;
-    margin: var(--md-gap) 0 var(--md-gap) var(--md-gap);
+    margin-block: var(--md-gap);
+    margin-inline: var(--md-gap) 0;
   }
   .ruby-md-text {
     padding: 28px 26px;

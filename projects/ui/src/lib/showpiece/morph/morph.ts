@@ -2,6 +2,7 @@ import { type FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
 import {
   afterNextRender,
   afterRenderEffect,
+  type AfterRenderRef,
   DestroyRef,
   DOCUMENT,
   inject,
@@ -339,6 +340,8 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
   let portal: NgpPortal | null = null;
   let root: HTMLElement | null = null;
   let trap: FocusTrap | null = null;
+  /** The render in which a folded layer leaves. */
+  let leaving: AfterRenderRef | undefined;
 
   const { surface, place, remeasure, reset, measureTrigger, rematch } = layerGeometry(
     config,
@@ -359,6 +362,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
   };
 
   const show = (): void => {
+    leaving?.destroy();
     if (portal) {
       shown.set(true);
       grow();
@@ -395,7 +399,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
     shown.set(false);
     // The layer leaves in the render that shows the trigger again, so no frame is without both. The
     // trigger can take focus from then on.
-    afterNextRender(
+    leaving = afterNextRender(
       () => {
         if (config.open()) {
           return;

@@ -17,8 +17,9 @@ import { BlockScrollStrategy } from 'ng-primitives/portal';
 
 import { injectMorphLayer, mixBox, placeBox, type RubyBox } from './morph';
 import { RubyIconButton } from '../../actions/button';
+import { isRtl } from '../../foundations/dom';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
-import { dragVelocity, rubberBand, tween } from '../../foundations/motion/drag';
+import { dragVelocity, rubberBand, tween, undoRubberBand } from '../../foundations/motion/drag';
 import { easeOut } from '../../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { nonZeroOr } from '../../foundations/numeric';
@@ -353,7 +354,10 @@ export class RubyMorphDialog {
         const { scale, inset } = template
           ? { scale: from.height / nonZeroOr(to.height, 1), inset: 0 }
           : textFit(small, el);
-        return [{ el, from: { ...from, y: from.y + inset }, to, scale }];
+        // The dialog's text is as wide as its words; the card's fills its line, and right to left
+        // the words sit at its far end.
+        const x = isRtl(card) ? from.x + from.width - to.width * scale : from.x;
+        return [{ el, from: { ...from, x, y: from.y + inset }, to, scale }];
       }),
     ];
     return sheet
@@ -381,7 +385,7 @@ export class RubyMorphDialog {
     }
     const id = event.pointerId;
     // Caught while it eases back, the sheet goes on from where it is.
-    const y0 = event.clientY - Math.max(0, this.drop);
+    const y0 = event.clientY - (this.drop < 0 ? undoRubberBand(this.drop, SHEET_TOP) : this.drop);
     const height = shell.offsetHeight;
     let samples: Array<[number, number]> = [[event.timeStamp, event.clientY]];
     this.stopDrop?.();
