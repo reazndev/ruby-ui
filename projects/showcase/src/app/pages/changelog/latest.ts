@@ -3,6 +3,106 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "tabs": {
+    "id": "5e0fa87",
+    "date": "2026-12-21",
+    "title": "Set the padding of tab panels"
+  },
+  "save-bar": {
+    "id": "ee17881",
+    "date": "2026-12-21",
+    "title": "Say in the save bar that a save failed"
+  },
+  "video-player": {
+    "id": "7e5f95a",
+    "date": "2026-12-21",
+    "title": "Say Exit full screen in the video player"
+  },
+  "toolbar": {
+    "id": "ee8b138",
+    "date": "2026-12-21",
+    "title": "Open a toolbar tooltip below when there is no room above"
+  },
+  "message": {
+    "id": "ee8b138",
+    "date": "2026-12-21",
+    "title": "Open a toolbar tooltip below when there is no room above"
+  },
+  "copy-button": {
+    "id": "b00090c",
+    "date": "2026-12-21",
+    "title": "Keep the copy button's width while it says Copied"
+  },
+  "multi-select": {
+    "id": "d1fae91",
+    "date": "2026-12-21",
+    "title": "Clear a multi-select's search when focus leaves"
+  },
+  "tag-input": {
+    "id": "cf3ae70",
+    "date": "2026-12-21",
+    "title": "Draw the smooth caret in the tag input"
+  },
+  "smooth-caret": {
+    "id": "cf3ae70",
+    "date": "2026-12-21",
+    "title": "Draw the smooth caret in the tag input"
+  },
+  "number-field": {
+    "id": "122b1d6",
+    "date": "2026-12-21",
+    "title": "Show the plain number while a formatted number field is edited"
+  },
+  "breadcrumbs": {
+    "id": "81a2a74",
+    "date": "2026-12-21",
+    "title": "Unfold breadcrumbs when the trail gets shorter"
+  },
+  "sliding-indicator": {
+    "id": "036b95a",
+    "date": "2026-12-21",
+    "title": "Match the highlight's motion blur to its real speed"
+  },
+  "accordion": {
+    "id": "be33f55",
+    "date": "2026-12-21",
+    "title": "Animate an open accordion item when its content changes"
+  },
+  "empty-state": {
+    "id": "183430a",
+    "date": "2026-12-21",
+    "title": "Give the empty row's action its own line on phones"
+  },
+  "date-picker": {
+    "id": "8205d18",
+    "date": "2026-12-21",
+    "title": "Fit typed dates to the locale and to phones"
+  },
+  "date-range-picker": {
+    "id": "8205d18",
+    "date": "2026-12-21",
+    "title": "Fit typed dates to the locale and to phones"
+  },
+  "scroll-area": {
+    "id": "0618dc5",
+    "date": "2026-12-21",
+    "title": "Put the vertical scrollbar on the left in right-to-left pages"
+  },
+  "progress": {
+    "id": "fcc2c3c",
+    "date": "2026-12-21",
+    "title": "Fill progress and meter bars from the right in right-to-left pages"
+  },
+  "meter": {
+    "id": "fcc2c3c",
+    "date": "2026-12-21",
+    "title": "Fill progress and meter bars from the right in right-to-left pages"
+  },
+  "switch": {
+    "id": "2800fc7",
+    "date": "2026-12-21",
+    "title": "Mirror the switch in right-to-left pages"
+  },
   "table-of-contents": {
     "id": "6648605",
     "date": "2026-12-21",
@@ -43,11 +143,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Hide a dock's label when its icon leaves the list"
   },
-  "save-bar": {
-    "id": "d3d02f2",
-    "date": "2026-12-21",
-    "title": "Leave the page's scroll alone when a save bar goes with its page"
-  },
   "morphing-dialog": {
     "id": "bcadead",
     "date": "2026-12-21",
@@ -58,11 +153,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Start a morph dialog's title on the card's own words right to left"
   },
-  "progress": {
-    "id": "580218c",
-    "date": "2026-12-21",
-    "title": "Render an indeterminate progress ring without Web Animations"
-  },
   "spinner": {
     "id": "580218c",
     "date": "2026-12-21",
@@ -72,16 +162,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "d6ee101",
     "date": "2026-12-21",
     "title": "Slide the input steadily when several chips fold at once"
-  },
-  "tag-input": {
-    "id": "d6ee101",
-    "date": "2026-12-21",
-    "title": "Slide the input steadily when several chips fold at once"
-  },
-  "message": {
-    "id": "fc03ca7",
-    "date": "2026-12-21",
-    "title": "Keep a thread following after a press or key that scrolls nothing"
   },
   "line-chart": {
     "id": "1ca0010",
@@ -119,11 +199,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
   },
   "tooltip": {
-    "id": "235d503",
-    "date": "2026-12-21",
-    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
-  },
-  "multi-select": {
     "id": "235d503",
     "date": "2026-12-21",
     "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
@@ -168,11 +243,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Close the autocomplete tray smoothly"
   },
-  "date-picker": {
-    "id": "4bdc43c",
-    "date": "2026-12-21",
-    "title": "Start picker labels at the edge inside centred text"
-  },
   "color-picker": {
     "id": "4bdc43c",
     "date": "2026-12-21",
@@ -199,11 +269,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Fill step grooves from the start in right-to-left layouts"
   },
   "pagination": {
-    "id": "6f2e7c1",
-    "date": "2026-12-21",
-    "title": "Point pagination arrows and breadcrumb separators the reading way"
-  },
-  "breadcrumbs": {
     "id": "6f2e7c1",
     "date": "2026-12-21",
     "title": "Point pagination arrows and breadcrumb separators the reading way"
@@ -288,11 +353,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Stop the compare slider jumping when a press turns into a drag"
   },
-  "video-player": {
-    "id": "b979b4f",
-    "date": "2026-12-21",
-    "title": "Keep the video controls in reach on touch and in full screen"
-  },
   "file-upload": {
     "id": "c473d3c",
     "date": "2026-12-21",
@@ -302,11 +362,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "f09f555",
     "date": "2026-12-21",
     "title": "Stop the page from scrolling up while typing in a textarea"
-  },
-  "number-field": {
-    "id": "2132487",
-    "date": "2026-12-21",
-    "title": "Fade long numbers inside a narrow number field"
   },
   "split-pane": {
     "id": "dd2409d",
@@ -327,11 +382,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "827d0d0",
     "date": "2026-12-21",
     "title": "Mirror the fields in right-to-left layouts"
-  },
-  "smooth-caret": {
-    "id": "9ae4fbb",
-    "date": "2026-12-21",
-    "title": "Place the drawn caret on the text in centred and floating fields"
   },
   "donut-chart": {
     "id": "536e8c2",
@@ -368,22 +418,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Round relative times up to the larger unit"
   },
-  "accordion": {
-    "id": "309f35d",
-    "date": "2026-12-21",
-    "title": "Mirror disclosure, chip and notice layouts right to left"
-  },
   "collapsible": {
     "id": "309f35d",
     "date": "2026-12-21",
     "title": "Mirror disclosure, chip and notice layouts right to left"
   },
   "description-list": {
-    "id": "309f35d",
-    "date": "2026-12-21",
-    "title": "Mirror disclosure, chip and notice layouts right to left"
-  },
-  "empty-state": {
     "id": "309f35d",
     "date": "2026-12-21",
     "title": "Mirror disclosure, chip and notice layouts right to left"
@@ -402,11 +442,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "6150b3f",
     "date": "2026-12-21",
     "title": "Ease the badge's width when its count passes the maximum"
-  },
-  "meter": {
-    "id": "e9e3a51",
-    "date": "2026-12-21",
-    "title": "Fade the progress ring and the gauge out at zero"
   },
   "button": {
     "id": "dc9588f",
@@ -448,11 +483,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Interrupt a rolling number without a jump"
   },
-  "sliding-indicator": {
-    "id": "7892ee8",
-    "date": "2026-12-21",
-    "title": "Hide the sliding thumb while its item is hidden"
-  },
   "fuse": {
     "id": "cdc9dc0",
     "date": "2026-12-21",
@@ -462,11 +492,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "263c506",
     "date": "2026-12-21",
     "title": "Redraw a shape that resizes after it was drawn in the same frame"
-  },
-  "toolbar": {
-    "id": "5125199",
-    "date": "2026-12-21",
-    "title": "Keep toolbar tooltips inside the viewport"
   },
   "kbd": {
     "id": "f2fa301",
@@ -478,11 +503,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Redraw a link's underline when text before it re-wraps the line"
   },
-  "copy-button": {
-    "id": "5c4a7d6",
-    "date": "2026-12-21",
-    "title": "Line up the copy button's label with other buttons"
-  },
   "button-group": {
     "id": "27bf2fe",
     "date": "2026-12-21",
@@ -492,11 +512,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "27bf2fe",
     "date": "2026-12-21",
     "title": "Mirror button groups, icon buttons and external links in RTL"
-  },
-  "date-range-picker": {
-    "id": "5798821",
-    "date": "2026-12-21",
-    "title": "Correct a lone 0 in date and time segments"
   },
   "time-field": {
     "id": "5798821",
@@ -522,11 +537,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "736b7a4",
     "date": "2026-12-21",
     "title": "Fuse picked neighbours in right-to-left layouts"
-  },
-  "switch": {
-    "id": "e15820f",
-    "date": "2026-12-21",
-    "title": "Line the switch up with the first line of a long label"
   },
   "checkbox": {
     "id": "d25127e",
@@ -573,11 +583,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
-  "tabs": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
   "virtual-list": {
     "id": "27fb4bf",
     "date": "2026-12-20",
@@ -592,11 +597,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "a01c17d",
     "date": "2026-12-19",
     "title": "Remove Appearance Settings"
-  },
-  "scroll-area": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
   },
   "section": {
     "id": "7b0885e",
