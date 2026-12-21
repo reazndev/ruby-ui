@@ -100,7 +100,8 @@ export class RubyFloatGlide {
       clearTimeout(this.expiry);
       this.expiry = setTimeout(() => (this.last = null), 500);
       const body = parts.body();
-      const ghost = overlay.instantTransition() && !motion.instant() ? leaveGhost(host, placed) : null;
+      const ghost =
+        overlay.instantTransition() && !motion.instant() ? leaveGhost(host, placed) : null;
       this.last = {
         ...placed,
         body: stillCopy(body),

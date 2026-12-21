@@ -310,6 +310,7 @@ describe('dialog trigger during the exit', () => {
   afterEach(() => document.body.replaceChildren());
 
   it.each(['#trigger', '#panel'])('opens again when %s is clicked mid-exit', async (id) => {
+    expect.hasAssertions();
     const { fixture } = setup();
     const trigger = fixtureHost(fixture).querySelector<HTMLElement>(id)!;
     trigger.click();
