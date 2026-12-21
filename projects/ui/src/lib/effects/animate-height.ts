@@ -126,6 +126,7 @@ export class RubyAnimateHeight {
       this.anim?.cancel();
       mutations?.disconnect();
       rubySizes.unobserve(this.host, this.boot);
+      rubySizes.unobserve(this.host, this.widened);
       this.watched.forEach((el) => this.forget(el));
     });
   }
@@ -139,6 +140,18 @@ export class RubyAnimateHeight {
     this.booted = true;
     this.follow();
     this.watch(this.host.children);
+    rubySizes.observe(this.host, this.widened);
+  };
+
+  /**
+   * An empty host has no children to report that its column changed width. Without this, the next
+   * child added would look like part of a window resize and appear without a tween. The tween's own
+   * height changes arrive here too and are ignored.
+   */
+  private readonly widened: RubyMeasure = () => {
+    if (!this.running() && Math.abs(layoutSize(this.host)[0] - this.width) > 0.5) {
+      this.follow();
+    }
   };
 
   /**
