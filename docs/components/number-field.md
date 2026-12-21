@@ -122,7 +122,9 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   (ng-primitives).
 - Pass `aria-label` when there is no `rubyLabel`.
 - When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
-- The field centres both the typed number and the rolling digits between the controls. Formatting returns when the value commits.
+- The field centres both the typed number and the rolling digits between the controls. While the
+  input has focus the field shows the plain number, so the caret matches the digits. Formatting
+  returns when focus leaves.
 - A held step button or arrow key repeats fast. The digits then change at once instead of rolling,
   so they never trail the value.
 - With `buttons="start"` or `"end"`, pressing a step button sinks the shared pill; the buttons
@@ -152,5 +154,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - The value commits on blur, Enter or a step. A step starts from the number you just typed, even before you leave the field.
 - The default `format` has no grouping, so 1234 shows as "1234". Set `format` for thousands.
-- `format` applies to the rolling display, not to the text inside the input while typing.
+- `format` applies while the input has no focus. A focused input shows the plain number, unless the
+  field is read-only.
 - The step button labels come from `provideRubyLabels` (`decrease`, `increase`); English by default.
