@@ -122,6 +122,8 @@ export class RubySmoothCaret {
   private smear = 1;
   /** The pointer placed the caret: always a full move, whatever came before. */
   private pointer = false;
+  /** The next move lands at once: see `land()`. */
+  private landing = false;
   private shown = false;
   private frame = 0;
   private queued = 0;
@@ -216,6 +218,14 @@ export class RubySmoothCaret {
     !this.motion.instant() &&
     this.input.selectionStart != null;
 
+  /**
+   * The next move lands at once. For text the field itself takes away while it moves on, such as a
+   * typed tag that turns into a chip: there is no journey to show.
+   */
+  land(): void {
+    this.landing = true;
+  }
+
   private schedule(win: Window): void {
     if (Boolean(this.queued) || !this.caret) {
       return;
@@ -280,6 +290,11 @@ export class RubySmoothCaret {
    */
   private travel(now: number, chars: number): number {
     const full = this.motion.ms(RUBY_DURATION.move);
+    if (this.landing) {
+      this.landing = false;
+      this.smear = 0;
+      return 0;
+    }
     if (this.pointer) {
       this.smear = 1;
       return full;
@@ -296,6 +311,7 @@ export class RubySmoothCaret {
 
   private hide(): void {
     this.shown = false;
+    this.landing = false;
     this.stopBlink();
     this.doc.defaultView?.cancelAnimationFrame(this.frame);
     this.frame = 0;

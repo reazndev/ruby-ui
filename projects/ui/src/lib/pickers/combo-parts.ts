@@ -52,7 +52,7 @@ import { layoutSize } from '../foundations/shape/box';
 import { cupShape } from '../foundations/shape/kinds';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { requireElement } from '../foundations/targets';
+import { relatedNode, requireElement } from '../foundations/targets';
 import { RubyIcon } from '../icons/icon';
 
 // ng-primitives reserves the literal 'all' for its bulk selection command.
@@ -178,6 +178,17 @@ export abstract class RubyComboField<V> extends RubyFormControl<V> {
 
   protected setQuery(text: string, change: OutputEmitterRef<string>): void {
     updateQuery(this.query, change, text);
+  }
+
+  /**
+   * Whether focus went elsewhere on the page. The list is still part of the field, and a window
+   * that loses focus keeps its active element.
+   */
+  protected hasLeft(event: FocusEvent): boolean {
+    const field = requireElement(event.currentTarget, Element);
+    const list = this.combobox().dropdown()?.elementRef.nativeElement;
+    const to = relatedNode(event.relatedTarget) ?? field.ownerDocument.activeElement;
+    return !field.contains(to) && list?.contains(to) !== true;
   }
 }
 

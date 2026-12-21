@@ -222,6 +222,12 @@ describe('RubyTagInput', () => {
     expect(app.tags()).toEqual(['a', 'alpha']);
   });
 
+  it('draws its caret in the entry, so a chip that folds or wraps takes it along', () => {
+    const { input } = render(StringHost);
+    expect(input.parentElement?.className).toBe('ruby-tag-entry');
+    expect(input.parentElement?.querySelector('.ruby-caret')).not.toBeNull();
+  });
+
   it('adds the typed text on blur only with addOnBlur', async () => {
     expect.hasAssertions();
     const { app, host, settle, input } = render(StringHost);

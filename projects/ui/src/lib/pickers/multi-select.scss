@@ -29,7 +29,7 @@
     align-self: flex-start;
     min-width: 0;
 
-    > :is(.ruby-chip, .ruby-input, .ruby-multi-entry) {
+    > :is(.ruby-chip, .ruby-tag-entry, .ruby-multi-entry) {
       @include interactions.stable-text;
     }
   }
