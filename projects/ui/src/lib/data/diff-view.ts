@@ -208,8 +208,7 @@ export class RubyDiffView {
   protected readonly pairs = computed(() => pairDiff(this.lines()));
   /** Digits of the longest line number, so every row reserves the same gutter. */
   protected readonly digits = computed(
-    () =>
-      String(this.lines().reduce((max, l) => Math.max(max, l.old ?? 0, l.new ?? 0), 0)).length,
+    () => String(this.lines().reduce((max, l) => Math.max(max, l.old ?? 0, l.new ?? 0), 0)).length,
   );
   private readonly wide = signal(true);
   protected readonly split = computed(() => this.view() === 'split' && this.wide());
