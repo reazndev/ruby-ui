@@ -8,7 +8,11 @@
 .ruby-copy.ruby-btn-only-icon .ruby-copy-label {
   display: none;
 }
-// Keep descenders out of the fade at the bottom of the swapping label.
-.ruby-copy-label .ruby-swap-body {
-  min-height: 1.5em;
+// The slot fills the face, so its text layer starts on a whole pixel and the label sits level with
+// other buttons. It also keeps descenders out of the fade at the bottom while the label swaps.
+.ruby-copy-label {
+  align-self: stretch;
+  .ruby-swap-body {
+    height: 100%;
+  }
 }
