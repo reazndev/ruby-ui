@@ -42,6 +42,8 @@ const IDLE = 10;
 const SNAP_PAD = 6;
 /** Share of the pointer's offset from the control's centre the highlight follows. */
 const SNAP_PULL = 0.12;
+/** Scale of the cursor while the button is down. */
+const PRESSED = 0.86;
 
 /** The fixed layer the cursor draws in. Created once per `[rubyCursor]` region, appended to <body>. */
 @Component({
@@ -142,6 +144,8 @@ export class RubyCursor {
     [this.x, this.y, this.w, this.h, this.r].forEach((s, i) =>
       s.to([goal.x, goal.y, goal.w, goal.h, goal.r][i], 0, now),
     );
+    // A press that ended outside the region sent no pointerup here.
+    this.scale.to(e.buttons === 0 ? 1 : PRESSED, 0, now);
     this.visible = true;
     this.region.setAttribute('data-ruby-cursor', '');
     this.layer!.host.toggleAttribute('data-visible', true);
@@ -173,7 +177,7 @@ export class RubyCursor {
       return;
     }
     this.scale.to(
-      down ? 0.86 : 1,
+      down ? PRESSED : 1,
       this.motion.ms(down ? RUBY_DURATION.press * 2 : RUBY_DURATION.enter),
       performance.now(),
     );
@@ -279,6 +283,11 @@ export class RubyCursor {
     const layer = this.layer;
     if (!layer) {
       return;
+    }
+    // A control that closed or left the page has no box to hold on to: look at what is there now.
+    if (this.visible && this.target?.getClientRects().length === 0) {
+      this.inspect(this.doc.elementFromPoint(this.px, this.py));
+      this.retarget();
     }
     // A snapped control can move under a still pointer (scroll, layout), so follow it every frame.
     if (this.visible && this.state === 'hover') {
