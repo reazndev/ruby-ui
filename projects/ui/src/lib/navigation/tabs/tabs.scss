@@ -1,8 +1,8 @@
 @use '../../../../styles/interactions';
 @use '../../../../styles/shape';
 
-// Public knobs (docs/restyling.md): --ruby-tabs-height, -padding, -radius (the well frame),
-// -font-size. Each is only read, with today's value as the fallback, so an unset knob changes
+// Public knobs (docs/restyling.md): --ruby-tabs-height, -padding, -panel-padding, -radius (the well
+// frame), -font-size. Each is only read, with today's value as the fallback, so an unset knob changes
 // nothing and a set one wins in every variant and at every screen width.
 
 .ruby-tabs {
@@ -111,6 +111,7 @@
 .ruby-tabs-panels {
   box-sizing: border-box;
   position: relative;
+  padding: var(--ruby-tabs-panel-padding, 0);
   overflow: clip;
 }
 .ruby-tab-panel {
@@ -155,7 +156,7 @@
     padding-inline: clamp(var(--r-tabs), 5%, calc(var(--r-tabs) + var(--inv)));
   }
   .ruby-tabs-panels {
-    padding: 6px 10px 10px;
+    padding: var(--ruby-tabs-panel-padding, 6px 10px 10px);
   }
 }
 .ruby-tabs[data-variant='well'] .ruby-tabs-frame {
