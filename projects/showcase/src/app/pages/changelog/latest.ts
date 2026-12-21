@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "multi-select": {
+    "id": "721b6a4",
+    "date": "2026-12-21",
+    "title": "Draw the smooth caret in the multi-select"
+  },
+  "smooth-caret": {
+    "id": "721b6a4",
+    "date": "2026-12-21",
+    "title": "Draw the smooth caret in the multi-select"
+  },
   "tabs": {
     "id": "5e0fa87",
     "date": "2026-12-21",
@@ -33,17 +43,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Keep the copy button's width while it says Copied"
   },
-  "multi-select": {
-    "id": "d1fae91",
-    "date": "2026-12-21",
-    "title": "Clear a multi-select's search when focus leaves"
-  },
   "tag-input": {
-    "id": "cf3ae70",
-    "date": "2026-12-21",
-    "title": "Draw the smooth caret in the tag input"
-  },
-  "smooth-caret": {
     "id": "cf3ae70",
     "date": "2026-12-21",
     "title": "Draw the smooth caret in the tag input"
