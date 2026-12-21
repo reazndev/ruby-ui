@@ -1,11 +1,14 @@
 import {
+  afterEveryRender,
   afterNextRender,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   type ElementRef,
   inject,
   output,
+  signal,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
@@ -22,6 +25,11 @@ import { injectRubyLabels } from '../services/labels';
 
 /** How close to the top, in pixels, counts as the start; the same reach the primitive gives the bottom. */
 const START_THRESHOLD = 70;
+/** How close to the bottom, in pixels, counts as the newest message. */
+const END_THRESHOLD = 70;
+/** The most that rounding can leave below a list scrolled all the way down. */
+const ROUNDING = 1;
+const SCROLL_UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home', ' ']);
 
 /**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
@@ -54,6 +62,7 @@ const START_THRESHOLD = 70;
         #log
         class="ruby-thread-viewport"
         ngpThreadViewport
+        [ngpThreadViewportThreshold]="released() ? rounding : endThreshold"
         #viewport="ngpThreadViewport"
         rubyScrollFade="y"
         role="log"
@@ -158,6 +167,18 @@ export class RubyThread {
   private readonly thread = inject(NgpThread);
   private readonly motion = inject(RubyMotion);
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
+  private readonly changes = inject(ChangeDetectorRef);
+  protected readonly endThreshold = END_THRESHOLD;
+  protected readonly rounding = ROUNDING;
+  /**
+   * The reader scrolled up, even by a little, so new words must not pull the list back down. It
+   * lasts until they scroll down to the bottom again.
+   */
+  protected readonly released = signal(false);
+  /** The reader is scrolling. Anything else that moves the list is the thread, or content that shrank. */
+  private reading = false;
+  /** The height the list had when it set off for the newest message, or null when it is not on its way. */
+  private heading: number | null = null;
   /** False during the first render: messages already there when the thread opens do not animate in. */
   rendered = false;
   /**
@@ -184,7 +205,65 @@ export class RubyThread {
         },
         { destroyRef, passive: true },
       );
+      this.followReader(log, destroyRef);
     });
+    // A message added on the way down moves the bottom, so the scroll carries on to the new one.
+    afterEveryRender({
+      read: () => {
+        if (this.heading !== null && this.log().nativeElement.scrollHeight !== this.heading) {
+          this.head();
+        }
+      },
+    });
+  }
+
+  private followReader(log: HTMLElement, destroyRef: DestroyRef): void {
+    const options = { destroyRef, passive: true };
+    const read = (started: boolean) => {
+      if (started) {
+        this.reading = true;
+        this.heading = null;
+      }
+    };
+    listen<WheelEvent>(log, 'wheel', (e) => read(e.deltaY < 0), options);
+    listen(log, 'touchmove', () => read(true), options);
+    listen<KeyboardEvent>(log, 'keydown', (e) => read(SCROLL_UP_KEYS.has(e.key)), options);
+    // Only a press on the scrollbar lands on the list itself.
+    listen(log, 'pointerdown', (e) => read(e.target === log), options);
+    listen(log, 'scrollend', () => (this.reading = false), options);
+    let last = log.scrollTop;
+    listen(
+      log,
+      'scroll',
+      () => {
+        const top = log.scrollTop;
+        const below = log.scrollHeight - top - log.clientHeight;
+        if (below <= END_THRESHOLD) {
+          this.heading = null;
+        }
+        if (this.reading && top < last && below > ROUNDING) {
+          this.release(true);
+        } else if (below <= ROUNDING || (top > last && below <= END_THRESHOLD)) {
+          this.release(false);
+        }
+        last = top;
+      },
+      options,
+    );
+  }
+
+  /** Lands at once: the next word may arrive before the coming render would pass the threshold on. */
+  private release(released: boolean): void {
+    if (this.released() !== released) {
+      this.released.set(released);
+      this.changes.detectChanges();
+    }
+  }
+
+  private head(): void {
+    const { scrollHeight, scrollTop, clientHeight } = this.log().nativeElement;
+    this.heading = scrollHeight - scrollTop - clientHeight > END_THRESHOLD ? scrollHeight : null;
+    this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
   }
 
   /** Scrolls to the newest message; the thread then follows the stream again. */
@@ -193,7 +272,9 @@ export class RubyThread {
     // The button hides once at the bottom; focus on it moves to the log instead of the page.
     const hadFocus =
       log.parentElement?.querySelector('.ruby-thread-jump') === document.activeElement;
-    this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
+    this.reading = false;
+    this.release(false);
+    this.head();
     if (hadFocus) {
       log.focus({ preventScroll: true });
     }
