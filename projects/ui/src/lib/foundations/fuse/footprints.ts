@@ -79,6 +79,14 @@ export class Footprint {
     this.crossInset.to(inset, duration, now);
   }
 
+  /** Follows a layout change without restarting the move under way. */
+  aim(a0: number, a1: number, b0: number, b1: number): void {
+    this.aStart.aim(a0);
+    this.aEnd.aim(a1);
+    this.bStart.aim(b0);
+    this.bEnd.aim(b1);
+  }
+
   settled(now: number): boolean {
     return (
       this.aStart.settled(now) &&
@@ -377,25 +385,22 @@ function shrink(prints: Prints, transition: Transition, wasOn: readonly boolean[
   }
 }
 
-function durationFor(
-  i: number,
-  print: Footprint,
-  transition: Transition,
-  wasOn: readonly boolean[],
-): number {
-  const { slots, joinable, now, ms, lastIndex } = transition;
-  const n = slots.length;
-  const s = slots[i];
-  const neighbourChanged =
+/**
+ * State changes and reorders (a sorted table) spring. A pure layout resize is followed as it comes,
+ * also during a move: restarting it on every frame of the resize would leave the surface behind.
+ */
+function springs(i: number, transition: Transition, wasOn: readonly boolean[]): boolean {
+  const { slots, joinable, lastIndex } = transition;
+  const before = lastIndex.get(slots[i].el);
+  return (
     (i > 0 && joinable[i - 1] && slots[i - 1].on !== wasOn[i - 1]) ||
-    (i < n - 1 && joinable[i] && slots[i + 1].on !== wasOn[i + 1]);
-  // State changes and reorders (a sorted table) spring; pure layout resizes follow immediately.
-  const moved = lastIndex.has(s.el) && lastIndex.get(s.el) !== i;
-  return neighbourChanged || moved || !print.settled(now) ? ms : 0;
+    (i < slots.length - 1 && joinable[i] && slots[i + 1].on !== wasOn[i + 1]) ||
+    (before !== undefined && before !== i)
+  );
 }
 
 function retain(prints: Prints, transition: Transition, wasOn: readonly boolean[]): void {
-  const { slots, tStart, tEnd, now, edgeInset, origin } = transition;
+  const { slots, tStart, tEnd, now, ms, edgeInset, origin } = transition;
   const n = slots.length;
   // 3. Items staying ON or staying OFF.
   for (let i = 0; i < n; i++) {
@@ -403,10 +408,13 @@ function retain(prints: Prints, transition: Transition, wasOn: readonly boolean[
     if (s.on && wasOn[i]) {
       const print = prints.get(s.el)!;
       const tMid = (tStart[i] + tEnd[i]) / 2;
-      const dur = durationFor(i, print, transition, wasOn);
       print.slot = s;
       print.leaving = false;
-      print.to(tStart[i], tMid, tMid, tEnd[i], 0, dur, now);
+      if (springs(i, transition, wasOn)) {
+        print.to(tStart[i], tMid, tMid, tEnd[i], 0, ms, now);
+      } else {
+        print.aim(tStart[i], tMid, tMid, tEnd[i]);
+      }
     } else if (!s.on && !wasOn[i]) {
       const print = prints.get(s.el);
       if (print) {

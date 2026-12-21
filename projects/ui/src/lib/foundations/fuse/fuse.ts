@@ -539,19 +539,17 @@ export class RubyFuse {
       ms: this.motion.ms(this.duration()),
     });
 
-    if (this.running) {
+    // Drawn at once also during a move: the layout may have changed in the frame about to be shown.
+    this.step(now);
+    this.surface().redraw();
+    if (this.running || [...this.prints.values()].every((p) => p.settled(now))) {
       return;
     }
-    if ([...this.prints.values()].some((p) => !p.settled(now))) {
-      this.running = true;
-      this.stop = this.animator.drive(
-        (t) => (this.running = this.step(t)),
-        () => [this.surface()],
-      );
-    } else {
-      this.step(now);
-      this.surface().redraw();
-    }
+    this.running = true;
+    this.stop = this.animator.drive(
+      (t) => (this.running = this.step(t)),
+      () => [this.surface()],
+    );
   }
 
   private detectVertical(
