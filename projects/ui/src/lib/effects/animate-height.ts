@@ -1,6 +1,7 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
 
 import { resumeAnimation } from './resume-animation';
+import { inertCopy } from './swap';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -293,16 +294,15 @@ export class RubyAnimateHeight {
       return;
     }
     for (const node of nodes) {
-      const box = node instanceof HTMLElement && !isGhost(node) ? this.boxes.get(node) : undefined;
+      if (!(node instanceof HTMLElement)) {
+        continue;
+      }
+      const box = this.boxes.get(node);
       if (!box || box.height === 0) {
         continue;
       }
-      const ghost = requireElement(node.cloneNode(true), HTMLElement);
+      const ghost = inertCopy(node);
       ghost.classList.add(GHOST);
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.inert = true;
-      // The original may come back while its copy fades: ids must stay unique.
-      [ghost, ...ghost.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
       Object.assign(ghost.style, {
         position: 'absolute',
         boxSizing: 'border-box',

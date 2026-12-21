@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { playSwap, snapshotSwap } from './swap';
+import { inertCopy, playSwap, snapshotSwap } from './swap';
 import { requireElement } from '../foundations/targets';
 
 it('keeps a leaving panel out of radio groups and removes duplicate ids and media', () => {
@@ -12,6 +12,18 @@ it('keeps a leaving panel out of radio groups and removes duplicate ids and medi
   expect(host.querySelector('input')!.checked).toBe(true);
   expect(ghost.id).toBe('');
   expect(ghost.querySelector('[id], [name], iframe, video')).toBeNull();
+});
+
+it('keeps the live choice of a radio group when a checked copy joins the page', () => {
+  const form = document.createElement('form');
+  form.innerHTML =
+    '<label><input type="radio" name="size" checked></label><input type="radio" name="size">';
+  const [old, next] = form.querySelectorAll('input');
+  const copy = inertCopy(old);
+  const wrapped = inertCopy(requireElement(old.parentElement, HTMLElement));
+  next.checked = true;
+  form.append(copy, wrapped);
+  expect(next.checked).toBe(true);
 });
 
 it('keeps SVG paint references local to the outgoing copy', () => {

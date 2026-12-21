@@ -68,18 +68,25 @@ function isolatePaint(ghost: HTMLElement): void {
   }
 }
 
+/** A copy of old content that can fade out in the page without taking part in it. */
+export function inertCopy(el: HTMLElement): HTMLElement {
+  const copy = requireElement(el.cloneNode(true), HTMLElement);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  isolatePaint(copy);
+  // Inert copies still join radio groups, where a checked one would uncheck the live choice.
+  [copy, ...copy.querySelectorAll('[name]')].forEach((part) => part.removeAttribute('name'));
+  return copy;
+}
+
 /** Clones `body` (the element that holds the slot's content) before its content changes. */
 export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot {
-  const ghost = requireElement(body.cloneNode(true), HTMLElement);
+  const ghost = inertCopy(body);
   const style = getComputedStyle(body);
   ghost.classList.add('ruby-swap-ghost');
   // A cloned grid can bring its own positioning rules and double the slot's height.
   ghost.style.position = 'absolute';
-  ghost.setAttribute('aria-hidden', 'true');
-  ghost.inert = true;
-  // Inert copies still join radio groups and load embedded media when attached.
-  isolatePaint(ghost);
-  ghost.querySelectorAll('[name]').forEach((el) => el.removeAttribute('name'));
+  // Copies load embedded media when attached.
   const media = 'iframe, video, audio, object, embed';
   const originals = body.querySelectorAll<HTMLElement>(media);
   ghost.querySelectorAll(media).forEach((el, index) => {
