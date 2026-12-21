@@ -82,6 +82,9 @@
   width: var(--page-h);
   color: var(--fg-2);
   font-size: 15px;
+  &:dir(rtl) ruby-icon {
+    scale: -1 1;
+  }
 }
 
 .ruby-page-gap {
