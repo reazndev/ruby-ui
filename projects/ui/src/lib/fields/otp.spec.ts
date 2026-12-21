@@ -79,6 +79,20 @@ it('keeps a read-only code focusable and unchanged by typing and pasting', () =>
   expect(input.value).toBe('4829');
 });
 
+it('copies the whole code, not only the selected last character', () => {
+  const { fixture, host, input } = render();
+  host.code.setValue('482913');
+  fixture.detectChanges();
+
+  const setData = vi.fn();
+  const event = new Event('copy', { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'clipboardData', { value: { setData } });
+  input.dispatchEvent(event);
+
+  expect(setData).toHaveBeenCalledWith('text/plain', '482913');
+  expect(event.defaultPrevented).toBe(true);
+});
+
 it('accepts a paste again once read-only turns off', () => {
   const { fixture, host, otp, input } = render();
   host.readonly.set(false);

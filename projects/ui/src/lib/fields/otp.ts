@@ -62,6 +62,7 @@ import { injectLabelOr } from '../services/labels';
     '[style.--gaps]': 'length() - 1',
     '[style.--seps]': 'separators()',
     '(focusout)': 'onTouched()',
+    '(copy)': 'copyCode($event)',
     '(transitionend)': 'onTransitionEnd($event)',
     '(transitioncancel)': 'onTransitionEnd($event)',
   },
@@ -229,6 +230,14 @@ export class RubyOtp implements ControlValueAccessor {
   protected onTouched: () => void = () => {
     /* Angular registers this callback when the control connects. */
   };
+
+  /** The primitive keeps only the last character selected, so a plain copy would take that one alone. */
+  protected copyCode(event: ClipboardEvent): void {
+    if (this.value() !== '') {
+      event.clipboardData?.setData('text/plain', this.value());
+      event.preventDefault();
+    }
+  }
 
   protected separatorBefore(i: number): boolean {
     const group = this.groupSize();
