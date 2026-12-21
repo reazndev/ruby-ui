@@ -1,3 +1,4 @@
+@use '../../../../styles/interactions';
 @use '../../../../styles/text';
 
 // Save bar. The host sits after the content and sticks to the bottom of the scroll container. It
@@ -38,6 +39,8 @@
   border-radius: var(--ruby-save-bar-radius, calc(var(--r) + var(--tray-pad)));
   color: var(--fg);
   font: 400 var(--ruby-save-bar-font-size, 13px)/1.3 var(--font);
+  // Centred, the bar can rest on a half pixel; this keeps its text from snapping when it lands.
+  @include interactions.stable-text;
   // Sinks back out to the bottom edge, then leaves the layout.
   opacity: 0;
   transform: translateY(calc(100% + 16px)) scale(0.96);
