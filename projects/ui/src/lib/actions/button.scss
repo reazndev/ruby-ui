@@ -175,6 +175,8 @@ $hover: interactions.$hover;
     }
     &:has(> *) {
       display: contents;
+      // For a content swap in the label, which takes its gap from its parent.
+      gap: inherit;
     }
   }
 
