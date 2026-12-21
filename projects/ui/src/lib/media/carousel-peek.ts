@@ -8,7 +8,8 @@ import type { CarouselEngine, CarouselHost } from './carousel';
 import { type LiveBlur, liveBlur } from './live-blur';
 import { itemAt } from '../foundations/indexed';
 import { lastModality, trackModality } from '../foundations/interactions/modality';
-import { dragVelocity, rubberBand, tween } from '../foundations/motion/drag';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { dragVelocity, rubberBand, tween, undoRubberBand } from '../foundations/motion/drag';
 import { easeIo, easeOut, type Easing } from '../foundations/motion/easing';
 import { RUBY_DURATION } from '../foundations/motion/motion';
 import { isNonZero, nonZeroOr } from '../foundations/numeric';
@@ -33,6 +34,23 @@ export class PeekTrack implements CarouselEngine {
   private velocity = 0;
   private readonly blur: LiveBlur;
   private readonly listeners = new AbortController();
+  /** The track's width at the last render, so a resize can be told from the first delivery. */
+  private width: number;
+  /** The browser re-snaps a resized row to whichever slide is nearest: keep the active one centred. */
+  private readonly resized: RubyMeasure = () => {
+    const width = this.host.stage.clientWidth;
+    if (width === this.width) {
+      return;
+    }
+    this.width = width;
+    if (this.host.stage.hasAttribute('data-dragging')) {
+      return;
+    }
+    return () => {
+      this.scrollTo(this.snapLeft(this.shown), 0, easeOut);
+      this.update();
+    };
+  };
 
   constructor(private readonly host: CarouselHost) {
     const track = host.stage;
@@ -41,7 +59,9 @@ export class PeekTrack implements CarouselEngine {
     this.shown = host.index();
     track.scrollLeft = this.snapLeft(this.shown);
     this.lastX = track.scrollLeft;
+    this.width = track.clientWidth;
     this.update();
+    rubySizes.observe(track, this.resized);
     const { signal } = this.listeners;
     track.addEventListener(
       'scroll',
@@ -76,6 +96,7 @@ export class PeekTrack implements CarouselEngine {
 
   destroy(): void {
     this.listeners.abort();
+    rubySizes.unobserve(this.host.stage, this.resized);
     this.stopScroll?.();
     this.stopStretch?.();
     cancelAnimationFrame(this.frame);
@@ -169,7 +190,8 @@ export class PeekTrack implements CarouselEngine {
     this.lastX = x;
     this.lastT = now;
     this.update();
-    if (!this.stopScroll && !track.hasAttribute('data-dragging')) {
+    // A scroll at a new width is the browser re-snapping, not a swipe; `resized` puts it right.
+    if (track.clientWidth === this.width && !track.matches('[data-moving], [data-dragging]')) {
       const i = this.nearest(x);
       if (i !== this.host.index()) {
         this.shown = i;
