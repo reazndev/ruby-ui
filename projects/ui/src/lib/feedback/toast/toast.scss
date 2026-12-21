@@ -73,15 +73,16 @@
 }
 
 // Collapsed: older toasts tuck behind the front one, 10px further out and 5% smaller each, at
-// the front toast's height so only their edge shows.
-:host([data-enter][data-expanded='false'][data-front='false']) {
+// the front toast's height so only their edge shows. A leaving toast has data-exit instead of
+// data-enter; it keeps its place in the stack and leaves from there.
+:host(:is([data-enter], [data-exit])[data-expanded='false'][data-front='false']) {
   --y: calc(var(--lift) * var(--i) * 10px);
   --s: calc(1 - var(--i) * 0.05);
   --ruby-toast-h: var(--ngp-toast-front-height);
   --ruby-toast-content: 0;
 }
 // Expanded (hover): every toast at its own offset; a bridge fills the gap so hover holds.
-:host([data-enter][data-expanded='true']) {
+:host(:is([data-enter], [data-exit])[data-expanded='true']) {
   --y: calc(var(--lift) * var(--ngp-toast-offset));
 }
 :host([data-expanded='true'])::after {
