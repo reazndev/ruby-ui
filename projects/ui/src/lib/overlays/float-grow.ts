@@ -71,11 +71,37 @@ export function growFloat(trigger: Element, host: HTMLElement, timing: SurfaceTi
     growth[0].addEventListener('finish', () => {
       if (growth[0].effect?.getComputedTiming().progress !== 0) {
         release();
+        settleHeight(host, surface, height, timing.duration);
       }
     });
     growth[0].addEventListener('cancel', release);
   }
   return growth;
+}
+
+// The content can change while the panel opens at its first size, such as a command menu filtered by
+// the first keys. Ease the difference once that size is let go, and again if the content moved on.
+function settleHeight(
+  host: HTMLElement,
+  surface: HTMLElement,
+  from: number,
+  duration: number,
+): void {
+  const difference = from - restingSize(host)[1];
+  if (Math.abs(difference) < 1) {
+    return;
+  }
+  // Measure both before animating either: the surface fills some hosts.
+  const heights = [host, surface].map((element) => ({ element, to: restingSize(element)[1] }));
+  const [settling] = heights.map(({ element, to }) =>
+    element.animate([{ height: `${to + difference}px` }, { height: `${to}px` }], {
+      duration,
+      easing: RUBY_EASE.io,
+    }),
+  );
+  settling.addEventListener('finish', () => {
+    settleHeight(host, surface, heights[0].to, duration);
+  });
 }
 
 // Anchor the content to the part of the final panel that overlaps the trigger.
