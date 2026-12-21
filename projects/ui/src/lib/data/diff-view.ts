@@ -124,6 +124,7 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
       @if (split()) {
         <div
           class="ruby-diff-split"
+          [style.--code-digits]="digits()"
           role="table"
           [attr.aria-label]="labels.diffSideBySide"
         >
@@ -156,6 +157,7 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
       } @else {
         <pre
           class="ruby-code ruby-diff-unified"
+          [style.--code-digits]="digits()"
         ><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ruby-diff-hunk"><span
           class="ruby-code-text"
           [rubyCodeTokens]="line.tokens"></span></span>} @else {<span
@@ -204,6 +206,11 @@ export class RubyDiffView {
 
   protected readonly lines = computed(() => parseDiff(this.diff(), this.lang()));
   protected readonly pairs = computed(() => pairDiff(this.lines()));
+  /** Digits of the longest line number, so every row reserves the same gutter. */
+  protected readonly digits = computed(
+    () =>
+      String(this.lines().reduce((max, l) => Math.max(max, l.old ?? 0, l.new ?? 0), 0)).length,
+  );
   private readonly wide = signal(true);
   protected readonly split = computed(() => this.view() === 'split' && this.wide());
 

@@ -107,6 +107,7 @@ export class RubyCodeTokens {
       <pre
         class="ruby-code"
         [attr.data-numbers]="lineNumbers() ? '' : null"
+        [style.--code-digits]="digits()"
       ><code #code></code></pre>
     </ruby-code-frame>
   `,
@@ -147,6 +148,8 @@ export class RubyCodeBlock {
     this.cached = { source, lang, lines };
     return lines;
   });
+  /** Digits of the last line number, folded lines included, so every line reserves the same gutter. */
+  protected readonly digits = computed(() => String(this.lines().length).length);
   private readonly codeEl = viewChild.required<ElementRef<HTMLElement>>('code');
 
   constructor() {
