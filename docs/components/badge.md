@@ -96,7 +96,7 @@ protected readonly rubyBell = rubyBell;
 - The badge does not say what it counts. Put that in the surrounding text or the control's label
   (for example a button's `aria-label`).
 - Colour is not the only cue: status badges also carry a word.
-- Motion: counts roll to the new value and the global speed applies.
+- Motion: counts roll to the new value and the badge eases to its new width. The global speed applies.
 
 ## Restyling
 
