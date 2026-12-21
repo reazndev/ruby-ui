@@ -287,6 +287,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
     if (!root || !config.open()) {
       return;
     }
+    root.style.pointerEvents = '';
     remeasure(root);
     config.opening?.(root);
     morph.to(1, place, config.shapes, () => config.opened?.());
@@ -313,6 +314,8 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
       return;
     }
     root.removeAttribute('data-on');
+    // On its way out it no longer covers the page.
+    root.style.pointerEvents = 'none';
     config.closing?.(root);
     // The page may have moved since the trigger opened the panel.
     measureTrigger();
