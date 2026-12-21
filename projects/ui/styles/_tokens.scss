@@ -83,8 +83,9 @@ $z: (
 
 @mixin root {
   --off: 0 0 #0000;
-  --font: 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Paper Mono', ui-monospace, monospace;
+  --font:
+    'Figtree Round', 'Figtree', 'Figtree Round Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Paper Mono', 'Paper Mono Fallback', ui-monospace, monospace;
   @include emit($knobs);
   &:where(:not([data-ruby-appearance='ruby'])) {
     --font: system-ui, sans-serif;
