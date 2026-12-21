@@ -192,6 +192,7 @@ export function segmentKey(
         [attr.aria-valuenow]="values()[i]"
         [attr.aria-valuetext]="text(spec, values()[i])"
         [attr.aria-readonly]="readonly() || null"
+        [attr.data-texts]="texts(spec)"
         [attr.data-empty]="values()[i] === null ? '' : null"
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
@@ -258,6 +259,10 @@ export class RubySegments {
       return spec.names[value - spec.min];
     }
     return String(value).padStart(spec.digits, '0');
+  }
+
+  protected texts(spec: RubySegmentSpec): string {
+    return [spec.placeholder, ...(spec.names ?? ['0'.repeat(spec.digits)])].join('\n');
   }
 
   protected focus(i: number): void {
