@@ -9,6 +9,8 @@ class StillMatrix {
   readonly m41 = 0;
   readonly m42 = 0;
 }
-browser.DOMMatrixReadOnly ??= StillMatrix as unknown as typeof DOMMatrixReadOnly;
+if (!browser.DOMMatrixReadOnly) {
+  Reflect.set(globalThis, 'DOMMatrixReadOnly', StillMatrix);
+}
 const element: Partial<Element> = Element.prototype;
 element.getAnimations ??= () => [];

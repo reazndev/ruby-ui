@@ -117,7 +117,8 @@ export class RubySheetDrag {
       }
       if (
         e.type === 'pointerup' &&
-        (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples, e.timeStamp) > FLICK)
+        (offset > this.sheet().offsetHeight * CLOSE_AT ||
+          dragVelocity(samples, e.timeStamp) > FLICK)
       ) {
         this.release();
       } else {
