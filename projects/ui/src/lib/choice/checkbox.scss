@@ -24,6 +24,7 @@
   --s-focus: 1;
 }
 
-:host(:is([data-checked], [data-indeterminate])[data-hover]:not([data-disabled])) .box {
+:host(:is([data-checked], [data-indeterminate])[data-hover]:not([data-disabled], [data-readonly]))
+  .box {
   @include choice.hover-paint('pri');
 }
