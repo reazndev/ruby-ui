@@ -29,7 +29,7 @@ import {
 import { isolateModalHotkeys, whenAllowed } from './modal-surface';
 import { injectRubyDefaults } from '../foundations/config/defaults';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
-import { NO_DRAG } from '../foundations/motion/drag';
+import { dragVelocity, NO_DRAG } from '../foundations/motion/drag';
 import { nonZeroOr } from '../foundations/numeric';
 import { handleShape } from '../foundations/shape/joins';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -246,7 +246,7 @@ export class RubyDrawer {
       (reverse ? -1 : 1) * (this.vertical ? ev.clientY : ev.clientX);
     const start = axis(e);
     const from = this.offset();
-    let samples: Array<{ t: number; at: number }> = [{ t: e.timeStamp, at: start }];
+    let samples: Array<readonly [number, number]> = [[e.timeStamp, start]];
     this.pointer = e.pointerId;
 
     const move = (ev: PointerEvent) => {
@@ -267,10 +267,7 @@ export class RubyDrawer {
       const raw = from + delta;
       // Past fully open the panel resists, like pulling a rubber band.
       this.offset.set(raw < 0 ? -Math.sqrt(-raw) * 2.2 : raw);
-      samples = [
-        ...samples.filter((s) => ev.timeStamp - s.t < 90),
-        { t: ev.timeStamp, at: axis(ev) },
-      ];
+      samples = [...samples.filter(([t]) => ev.timeStamp - t < 90), [ev.timeStamp, axis(ev)]];
     };
     // The finger leaves the panel as soon as it drags, so follow it on the window.
     const win = panel.ownerDocument.defaultView ?? window;
@@ -294,10 +291,7 @@ export class RubyDrawer {
       const swallow = (ev: Event) => ev.stopPropagation();
       win.addEventListener('click', swallow, { capture: true, once: true });
       setTimeout(() => win.removeEventListener('click', swallow, { capture: true }));
-      const first = samples[0];
-      const last = samples[samples.length - 1];
-      const velocity = (last.at - first.at) / Math.max(1, last.t - first.t);
-      this.release(velocity);
+      this.release(dragVelocity(samples, ev.timeStamp));
     };
     win.addEventListener('pointermove', move);
     win.addEventListener('pointerup', up);

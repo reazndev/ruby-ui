@@ -164,7 +164,7 @@ export class DeckStack implements CarouselEngine {
       }
       this.dragging = false;
       card.removeAttribute('data-dragging');
-      const v = dragVelocity(samples);
+      const v = dragVelocity(samples, e.timeStamp);
       // A cancelled drag (the browser took the touch) throws nothing.
       const thrown = Math.abs(dx) > card.offsetWidth * 0.25 || Math.abs(v) > 0.5;
       if (thrown && e.type === 'pointerup') {

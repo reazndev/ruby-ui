@@ -164,7 +164,7 @@ export class PeekTrack implements CarouselEngine {
       const swallow = (e: Event) => e.stopPropagation();
       track.addEventListener('click', swallow, { capture: true, once: true });
       setTimeout(() => track.removeEventListener('click', swallow, { capture: true }));
-      const scrollVelocity = -dragVelocity(samples);
+      const scrollVelocity = -dragVelocity(samples, e.timeStamp);
       let target = this.nearest(track.scrollLeft + scrollVelocity * COAST);
       const from = this.nearest(startScroll);
       if (target === from && Math.abs(scrollVelocity) > 0.35) {

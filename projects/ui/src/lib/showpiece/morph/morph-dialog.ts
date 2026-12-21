@@ -384,7 +384,7 @@ export class RubyMorphDialog {
       if (
         e.type === 'pointerup' &&
         this.drop > 0 &&
-        (this.drop > height * DISMISS_AT || dragVelocity(samples) > FLICK)
+        (this.drop > height * DISMISS_AT || dragVelocity(samples, e.timeStamp) > FLICK)
       ) {
         this.dropFade = this.scrimLeft(this.drop, height);
         this.open.set(false);

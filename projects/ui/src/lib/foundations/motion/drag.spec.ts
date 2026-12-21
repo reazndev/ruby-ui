@@ -21,21 +21,36 @@ describe('Drag helpers', () => {
   });
 
   it('reads the speed from the first and last sample', () => {
-    expect(dragVelocity([])).toBe(0);
-    expect(dragVelocity([[0, 0]])).toBe(0);
+    expect(dragVelocity([], 0)).toBe(0);
+    expect(dragVelocity([[0, 0]], 0)).toBe(0);
     expect(
-      dragVelocity([
-        [0, 10],
-        [40, 30],
-        [80, 50],
-      ]),
+      dragVelocity(
+        [
+          [0, 10],
+          [40, 30],
+          [80, 50],
+        ],
+        80,
+      ),
     ).toBe(0.5);
     expect(
-      dragVelocity([
-        [0, 50],
-        [50, 0],
-      ]),
+      dragVelocity(
+        [
+          [0, 50],
+          [50, 0],
+        ],
+        50,
+      ),
     ).toBe(-1);
+  });
+
+  it('has no speed left once the pointer rested before the release', () => {
+    const fast = [
+      [0, 0],
+      [40, 80],
+    ] as const;
+    expect(dragVelocity(fast, 50)).toBe(2);
+    expect(dragVelocity(fast, 600)).toBe(0);
   });
 
   it('lands at once at Instant', () => {
