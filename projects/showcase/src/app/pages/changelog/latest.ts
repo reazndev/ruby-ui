@@ -3,82 +3,547 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "code-block": {
-    "id": "d8a392e",
+  "table-of-contents": {
+    "id": "6648605",
     "date": "2026-12-21",
-    "title": "Show each component's own import path, and bun by default"
+    "title": "Keep the progress outline's easing after a move at Instant"
+  },
+  "select": {
+    "id": "1492809",
+    "date": "2026-12-21",
+    "title": "Clear a select from the keyboard while its list closes"
+  },
+  "listbox": {
+    "id": "1492809",
+    "date": "2026-12-21",
+    "title": "Clear a select from the keyboard while its list closes"
+  },
+  "combobox": {
+    "id": "1492809",
+    "date": "2026-12-21",
+    "title": "Clear a select from the keyboard while its list closes"
+  },
+  "popover": {
+    "id": "9096942",
+    "date": "2026-12-21",
+    "title": "Close a panel cleanly while it is still easing to a new height"
+  },
+  "command-menu": {
+    "id": "9096942",
+    "date": "2026-12-21",
+    "title": "Close a panel cleanly while it is still easing to a new height"
+  },
+  "context-menu": {
+    "id": "9096942",
+    "date": "2026-12-21",
+    "title": "Close a panel cleanly while it is still easing to a new height"
+  },
+  "dock": {
+    "id": "2afa585",
+    "date": "2026-12-21",
+    "title": "Hide a dock's label when its icon leaves the list"
   },
   "save-bar": {
-    "id": "ea61376",
+    "id": "d3d02f2",
     "date": "2026-12-21",
-    "title": "Drop the motion blur from the save bar and toasts"
+    "title": "Leave the page's scroll alone when a save bar goes with its page"
   },
-  "toast": {
-    "id": "ea61376",
+  "morphing-dialog": {
+    "id": "bcadead",
     "date": "2026-12-21",
-    "title": "Drop the motion blur from the save bar and toasts"
+    "title": "Start a morph dialog's title on the card's own words right to left"
   },
-  "sidebar": {
-    "id": "78a33b9",
+  "morphing-popover": {
+    "id": "bcadead",
     "date": "2026-12-21",
-    "title": "Fold sidebar categories and mark their children with a guide line"
+    "title": "Start a morph dialog's title on the card's own words right to left"
   },
-  "pagination": {
-    "id": "95ca390",
-    "date": "2026-12-20",
-    "title": "Keep pagination working on prerendered pages"
+  "progress": {
+    "id": "580218c",
+    "date": "2026-12-21",
+    "title": "Render an indeterminate progress ring without Web Animations"
   },
-  "accordion": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
+  "spinner": {
+    "id": "580218c",
+    "date": "2026-12-21",
+    "title": "Render an indeterminate progress ring without Web Animations"
+  },
+  "chip": {
+    "id": "d6ee101",
+    "date": "2026-12-21",
+    "title": "Slide the input steadily when several chips fold at once"
+  },
+  "tag-input": {
+    "id": "d6ee101",
+    "date": "2026-12-21",
+    "title": "Slide the input steadily when several chips fold at once"
+  },
+  "message": {
+    "id": "fc03ca7",
+    "date": "2026-12-21",
+    "title": "Keep a thread following after a press or key that scrolls nothing"
+  },
+  "line-chart": {
+    "id": "1ca0010",
+    "date": "2026-12-21",
+    "title": "Redraw a chart that changes twice at the same moment"
   },
   "area-chart": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "skeleton": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "autocomplete": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "avatar": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "badge": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
+    "id": "1ca0010",
+    "date": "2026-12-21",
+    "title": "Redraw a chart that changes twice at the same moment"
   },
   "bar-chart": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
+    "id": "1ca0010",
+    "date": "2026-12-21",
+    "title": "Redraw a chart that changes twice at the same moment"
   },
-  "breadcrumbs": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
+  "banner": {
+    "id": "d2ab4ce",
+    "date": "2026-12-21",
+    "title": "Center a banner's close button on its first line"
   },
-  "button": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
+  "form-field": {
+    "id": "280ee5e",
+    "date": "2026-12-21",
+    "title": "Settle an animated-height box without a resize loop"
   },
-  "calendar": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
+  "prompt-composer": {
+    "id": "235d503",
+    "date": "2026-12-21",
+    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
+  },
+  "menu": {
+    "id": "235d503",
+    "date": "2026-12-21",
+    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
+  },
+  "tooltip": {
+    "id": "235d503",
+    "date": "2026-12-21",
+    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
+  },
+  "multi-select": {
+    "id": "235d503",
+    "date": "2026-12-21",
+    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
+  },
+  "settings-section": {
+    "id": "235d503",
+    "date": "2026-12-21",
+    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
+  },
+  "pricing": {
+    "id": "235d503",
+    "date": "2026-12-21",
+    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
+  },
+  "dialog": {
+    "id": "24087ec",
+    "date": "2026-12-21",
+    "title": "Open menus and popovers from their trigger in right-to-left pages"
+  },
+  "hover-card": {
+    "id": "f1b6d12",
+    "date": "2026-12-21",
+    "title": "Point a hover card's arrow at its trigger"
+  },
+  "drawer": {
+    "id": "a3e4b98",
+    "date": "2026-12-21",
+    "title": "Reopen a dialog when its trigger is clicked during the exit"
+  },
+  "sidebar": {
+    "id": "af3835d",
+    "date": "2026-12-21",
+    "title": "Stop a held drag from closing or flicking on release"
   },
   "carousel": {
+    "id": "af3835d",
+    "date": "2026-12-21",
+    "title": "Stop a held drag from closing or flicking on release"
+  },
+  "autocomplete": {
+    "id": "96df2e7",
+    "date": "2026-12-21",
+    "title": "Close the autocomplete tray smoothly"
+  },
+  "date-picker": {
+    "id": "4bdc43c",
+    "date": "2026-12-21",
+    "title": "Start picker labels at the edge inside centred text"
+  },
+  "color-picker": {
+    "id": "4bdc43c",
+    "date": "2026-12-21",
+    "title": "Start picker labels at the edge inside centred text"
+  },
+  "skeleton": {
+    "id": "153b1d8",
+    "date": "2026-12-21",
+    "title": "Keep the highlight with the keyboard under a resting pointer"
+  },
+  "navigation-menu": {
+    "id": "4aff6aa",
+    "date": "2026-12-21",
+    "title": "Open the navigation menu from its trigger in right-to-left layouts"
+  },
+  "stepper": {
+    "id": "1e001c8",
+    "date": "2026-12-21",
+    "title": "Fill step grooves from the start in right-to-left layouts"
+  },
+  "step-track": {
+    "id": "1e001c8",
+    "date": "2026-12-21",
+    "title": "Fill step grooves from the start in right-to-left layouts"
+  },
+  "pagination": {
+    "id": "6f2e7c1",
+    "date": "2026-12-21",
+    "title": "Point pagination arrows and breadcrumb separators the reading way"
+  },
+  "breadcrumbs": {
+    "id": "6f2e7c1",
+    "date": "2026-12-21",
+    "title": "Point pagination arrows and breadcrumb separators the reading way"
+  },
+  "footer": {
+    "id": "cdd7993",
+    "date": "2026-12-21",
+    "title": "Give a link in the footer's brand slot the brand's look"
+  },
+  "project-grid": {
+    "id": "c0708b1",
+    "date": "2026-12-21",
+    "title": "Slide what follows a project grid when a filter changes its height"
+  },
+  "streaming-text": {
+    "id": "f7d0641",
+    "date": "2026-12-21",
+    "title": "Hold back markdown markers until their text arrives"
+  },
+  "code-block": {
+    "id": "298f009",
+    "date": "2026-12-21",
+    "title": "Keep a code line while it is still being written"
+  },
+  "animate-height": {
+    "id": "643240c",
+    "date": "2026-12-21",
+    "title": "Ease the first child into an empty animated box"
+  },
+  "preloaders": {
+    "id": "87415be",
+    "date": "2026-12-21",
+    "title": "Stop dark digits showing through the rising fill preloader"
+  },
+  "cursor": {
+    "id": "d4a8956",
+    "date": "2026-12-21",
+    "title": "Keep the custom cursor on the pointer"
+  },
+  "dither": {
+    "id": "d5b82b7",
+    "date": "2026-12-21",
+    "title": "Keep a hovered picture clear of its effect when it resizes"
+  },
+  "shaders": {
+    "id": "d5b82b7",
+    "date": "2026-12-21",
+    "title": "Keep a hovered picture clear of its effect when it resizes"
+  },
+  "ascii": {
+    "id": "a25c120",
+    "date": "2026-12-21",
+    "title": "Keep pixel effects drawn while they resize"
+  },
+  "ascii-art": {
+    "id": "a25c120",
+    "date": "2026-12-21",
+    "title": "Keep pixel effects drawn while they resize"
+  },
+  "living-ascii": {
+    "id": "a25c120",
+    "date": "2026-12-21",
+    "title": "Keep pixel effects drawn while they resize"
+  },
+  "hover-roster": {
+    "id": "8c2907f",
+    "date": "2026-12-21",
+    "title": "Keep the page still when the tray roster grows a face"
+  },
+  "lightbox": {
+    "id": "5306cf4",
+    "date": "2026-12-21",
+    "title": "Open, page and close the lightbox without blank frames or jumps"
+  },
+  "marquee": {
+    "id": "1c099f6",
+    "date": "2026-12-21",
+    "title": "Keep the marquee moving without jumps"
+  },
+  "compare-slider": {
+    "id": "05f077b",
+    "date": "2026-12-21",
+    "title": "Stop the compare slider jumping when a press turns into a drag"
+  },
+  "video-player": {
+    "id": "b979b4f",
+    "date": "2026-12-21",
+    "title": "Keep the video controls in reach on touch and in full screen"
+  },
+  "file-upload": {
+    "id": "c473d3c",
+    "date": "2026-12-21",
+    "title": "Fade a file row out from where its entrance stopped"
+  },
+  "input": {
+    "id": "f09f555",
+    "date": "2026-12-21",
+    "title": "Stop the page from scrolling up while typing in a textarea"
+  },
+  "number-field": {
+    "id": "2132487",
+    "date": "2026-12-21",
+    "title": "Fade long numbers inside a narrow number field"
+  },
+  "split-pane": {
+    "id": "dd2409d",
+    "date": "2026-12-21",
+    "title": "Keep a split pane's content visible while it collapses"
+  },
+  "otp-input": {
+    "id": "bfef6f7",
+    "date": "2026-12-21",
+    "title": "Copy the whole one-time code"
+  },
+  "search-field": {
+    "id": "8b56b5e",
+    "date": "2026-12-21",
+    "title": "Keep search text clear of the clear button on phones"
+  },
+  "password-field": {
+    "id": "827d0d0",
+    "date": "2026-12-21",
+    "title": "Mirror the fields in right-to-left layouts"
+  },
+  "smooth-caret": {
+    "id": "9ae4fbb",
+    "date": "2026-12-21",
+    "title": "Place the drawn caret on the text in centred and floating fields"
+  },
+  "donut-chart": {
+    "id": "536e8c2",
+    "date": "2026-12-21",
+    "title": "Draw a chart that scrolls into view on a busy page"
+  },
+  "tree": {
+    "id": "90713bc",
+    "date": "2026-12-21",
+    "title": "Mirror the data components in right-to-left pages"
+  },
+  "timeline": {
+    "id": "90713bc",
+    "date": "2026-12-21",
+    "title": "Mirror the data components in right-to-left pages"
+  },
+  "table": {
+    "id": "90713bc",
+    "date": "2026-12-21",
+    "title": "Mirror the data components in right-to-left pages"
+  },
+  "sortable-list": {
+    "id": "90713bc",
+    "date": "2026-12-21",
+    "title": "Mirror the data components in right-to-left pages"
+  },
+  "diff-view": {
+    "id": "90713bc",
+    "date": "2026-12-21",
+    "title": "Mirror the data components in right-to-left pages"
+  },
+  "relative-time": {
+    "id": "f693293",
+    "date": "2026-12-21",
+    "title": "Round relative times up to the larger unit"
+  },
+  "accordion": {
+    "id": "309f35d",
+    "date": "2026-12-21",
+    "title": "Mirror disclosure, chip and notice layouts right to left"
+  },
+  "collapsible": {
+    "id": "309f35d",
+    "date": "2026-12-21",
+    "title": "Mirror disclosure, chip and notice layouts right to left"
+  },
+  "description-list": {
+    "id": "309f35d",
+    "date": "2026-12-21",
+    "title": "Mirror disclosure, chip and notice layouts right to left"
+  },
+  "empty-state": {
+    "id": "309f35d",
+    "date": "2026-12-21",
+    "title": "Mirror disclosure, chip and notice layouts right to left"
+  },
+  "inline-alert": {
+    "id": "309f35d",
+    "date": "2026-12-21",
+    "title": "Mirror disclosure, chip and notice layouts right to left"
+  },
+  "toast": {
+    "id": "e876ae1",
+    "date": "2026-12-21",
+    "title": "Let a toast dismissed on arrival leave from where it is"
+  },
+  "badge": {
+    "id": "6150b3f",
+    "date": "2026-12-21",
+    "title": "Ease the badge's width when its count passes the maximum"
+  },
+  "meter": {
+    "id": "e9e3a51",
+    "date": "2026-12-21",
+    "title": "Fade the progress ring and the gauge out at zero"
+  },
+  "button": {
+    "id": "dc9588f",
+    "date": "2026-12-21",
+    "title": "Space the icon from the text in a button's content swap"
+  },
+  "content-swap": {
+    "id": "dc9588f",
+    "date": "2026-12-21",
+    "title": "Space the icon from the text in a button's content swap"
+  },
+  "text-loop": {
+    "id": "bb4cb44",
+    "date": "2026-12-21",
+    "title": "Keep flags and joined emoji whole in animated text"
+  },
+  "text-scramble": {
+    "id": "bb4cb44",
+    "date": "2026-12-21",
+    "title": "Keep flags and joined emoji whole in animated text"
+  },
+  "in-view": {
+    "id": "0e8e6f9",
+    "date": "2026-12-21",
+    "title": "Print content that has not scrolled into view yet"
+  },
+  "layout-transition": {
+    "id": "415dd81",
+    "date": "2026-12-21",
+    "title": "Glide the first layout change after a window resize"
+  },
+  "icons": {
+    "id": "e29724e",
+    "date": "2026-12-21",
+    "title": "Keep the busy icon's turn when its state or the speed changes"
+  },
+  "sliding-number": {
+    "id": "5ac4364",
+    "date": "2026-12-21",
+    "title": "Interrupt a rolling number without a jump"
+  },
+  "sliding-indicator": {
+    "id": "7892ee8",
+    "date": "2026-12-21",
+    "title": "Hide the sliding thumb while its item is hidden"
+  },
+  "fuse": {
+    "id": "cdc9dc0",
+    "date": "2026-12-21",
+    "title": "Keep a fused surface on its items while they resize"
+  },
+  "shape": {
+    "id": "263c506",
+    "date": "2026-12-21",
+    "title": "Redraw a shape that resizes after it was drawn in the same frame"
+  },
+  "toolbar": {
+    "id": "5125199",
+    "date": "2026-12-21",
+    "title": "Keep toolbar tooltips inside the viewport"
+  },
+  "kbd": {
+    "id": "f2fa301",
+    "date": "2026-12-21",
+    "title": "Release every keycap when the keys are let go"
+  },
+  "link": {
+    "id": "ca60598",
+    "date": "2026-12-21",
+    "title": "Redraw a link's underline when text before it re-wraps the line"
+  },
+  "copy-button": {
+    "id": "5c4a7d6",
+    "date": "2026-12-21",
+    "title": "Line up the copy button's label with other buttons"
+  },
+  "button-group": {
+    "id": "27bf2fe",
+    "date": "2026-12-21",
+    "title": "Mirror button groups, icon buttons and external links in RTL"
+  },
+  "split-button": {
+    "id": "27bf2fe",
+    "date": "2026-12-21",
+    "title": "Mirror button groups, icon buttons and external links in RTL"
+  },
+  "date-range-picker": {
+    "id": "5798821",
+    "date": "2026-12-21",
+    "title": "Correct a lone 0 in date and time segments"
+  },
+  "time-field": {
+    "id": "5798821",
+    "date": "2026-12-21",
+    "title": "Correct a lone 0 in date and time segments"
+  },
+  "calendar": {
+    "id": "ed25f0e",
+    "date": "2026-12-21",
+    "title": "Give the month and year grids room in every calendar"
+  },
+  "slider": {
+    "id": "fdc1cee",
+    "date": "2026-12-21",
+    "title": "Animate the slider again after focus leaves during a held key"
+  },
+  "rating": {
+    "id": "736b7a4",
+    "date": "2026-12-21",
+    "title": "Fuse picked neighbours in right-to-left layouts"
+  },
+  "toggle-group": {
+    "id": "736b7a4",
+    "date": "2026-12-21",
+    "title": "Fuse picked neighbours in right-to-left layouts"
+  },
+  "switch": {
+    "id": "e15820f",
+    "date": "2026-12-21",
+    "title": "Line the switch up with the first line of a long label"
+  },
+  "checkbox": {
+    "id": "d25127e",
+    "date": "2026-12-21",
+    "title": "Stop read-only checkboxes and radios from lighting up on hover"
+  },
+  "radio-group": {
+    "id": "d25127e",
+    "date": "2026-12-21",
+    "title": "Stop read-only checkboxes and radios from lighting up on hover"
+  },
+  "segmented-control": {
+    "id": "b819d3f",
+    "date": "2026-12-21",
+    "title": "Make the height variables of segmented controls and toggle groups work"
+  },
+  "avatar": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
@@ -88,77 +553,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
-  "checkbox": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "collapsible": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "color-picker": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "combobox": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "command-menu": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "date-picker": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "date-range-picker": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "dialog": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "dock": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "donut-chart": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "drawer": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
   "gallery": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "file-upload": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "footer": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "form-field": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
@@ -173,192 +568,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
-  "hover-roster": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
   "image": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
-  "kbd": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "lightbox": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "line-chart": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "marquee": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "menu": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "message": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "prompt-composer": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "morphing-dialog": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "multi-select": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "number-field": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "otp-input": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "password-field": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "popover": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "pricing": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "project-grid": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "radio-group": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "rating": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "relative-time": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "segmented-control": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "select": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "slider": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "sliding-number": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "stepper": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "streaming-text": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "switch": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "table-of-contents": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "table": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
   "tabs": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "tag-input": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "text-loop": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "time-field": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "timeline": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "toggle-group": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "toolbar": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "tree": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "video-player": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
@@ -373,55 +588,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Keep the color picker inside its panel with larger text"
   },
-  "fuse": {
-    "id": "cea60c4",
-    "date": "2026-12-20",
-    "title": "Make Base the default appearance and keep Ruby as an option"
-  },
-  "sliding-indicator": {
-    "id": "cea60c4",
-    "date": "2026-12-20",
-    "title": "Make Base the default appearance and keep Ruby as an option"
-  },
-  "layout-transition": {
-    "id": "134024f",
-    "date": "2026-12-20",
-    "title": "Keep the caret steady when chips are added or removed"
-  },
-  "hover-card": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "tooltip": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "navigation-menu": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "morphing-popover": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
-  "split-button": {
-    "id": "52036bf",
-    "date": "2026-12-20",
-    "title": "Grow overlays from their triggers and close them faster"
-  },
   "theme-toggle": {
     "id": "a01c17d",
     "date": "2026-12-19",
     "title": "Remove Appearance Settings"
-  },
-  "split-pane": {
-    "id": "7b0885e",
-    "date": "2026-12-18",
-    "title": "Add nested sidebars, collapsible panes and chart legend templates"
   },
   "scroll-area": {
     "id": "7b0885e",
@@ -432,66 +602,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "7b0885e",
     "date": "2026-12-18",
     "title": "Add nested sidebars, collapsible panes and chart legend templates"
-  },
-  "smooth-caret": {
-    "id": "9fe9ce0",
-    "date": "2026-12-18",
-    "title": "Fix form validation, overlay focus and mobile layouts across Ruby UI"
-  },
-  "progress": {
-    "id": "c40f2f2",
-    "date": "2026-12-18",
-    "title": "Apply theme colors before first paint and preserve controls in forced colors"
-  },
-  "compare-slider": {
-    "id": "56a9fe2",
-    "date": "2026-12-18",
-    "title": "Keep keyboard focus and scroll position during navigation"
-  },
-  "sortable-list": {
-    "id": "9ca4e12",
-    "date": "2026-12-18",
-    "title": "Respect number formats, form errors and server results"
-  },
-  "content-swap": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "in-view": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "ascii": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "dither": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "shaders": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "living-ascii": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "diff-view": {
-    "id": "41409d3",
-    "date": "2026-12-18",
-    "title": "Show localized digits and keep animation copies out of forms"
-  },
-  "context-menu": {
-    "id": "54ed670",
-    "date": "2026-12-18",
-    "title": "Keep Escape inside popups and dialog actions above menus"
   },
   "floating-action-button": {
     "id": "54ed670",
@@ -508,67 +618,17 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Correct the configuration docs for card padding, prefetch and icon sets"
   },
-  "icons": {
-    "id": "436ee3c",
-    "date": "2026-12-18",
-    "title": "Correct the configuration docs for card padding, prefetch and icon sets"
-  },
   "gradient": {
     "id": "55b727a",
     "date": "2026-12-18",
     "title": "Render pages and icons on the server"
-  },
-  "listbox": {
-    "id": "b82a88b",
-    "date": "2026-12-17",
-    "title": "Combine Selectable list and Listbox"
   },
   "list": {
     "id": "b82a88b",
     "date": "2026-12-17",
     "title": "Combine Selectable list and Listbox"
   },
-  "link": {
-    "id": "4dd527e",
-    "date": "2026-12-17",
-    "title": "Round link underlines and leave gaps around descenders"
-  },
-  "inline-alert": {
-    "id": "b1a2b51",
-    "date": "2026-12-17",
-    "title": "Make status icons larger in block alerts"
-  },
-  "animate-height": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "chip": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "input": {
-    "id": "db999d4",
-    "date": "2026-12-16",
-    "title": "Keep text and controls steady as animations finish"
-  },
-  "shape": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "cursor": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
   "toggle-button": {
-    "id": "16422b9",
-    "date": "2026-12-16",
-    "title": "Speed up G2 corners and simplify repeated controls"
-  },
-  "copy-button": {
     "id": "16422b9",
     "date": "2026-12-16",
     "title": "Speed up G2 corners and simplify repeated controls"
@@ -582,11 +642,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "953b719",
     "date": "2026-12-14",
     "title": "Render icons, buttons and code blocks with far fewer elements"
-  },
-  "button-group": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
   },
   "reasoning": {
     "id": "42bea1a",
@@ -608,31 +663,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "description-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "meter": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "banner": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "empty-state": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "spinner": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "status-dot": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -643,17 +673,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "search-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "progressive-blur": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "text-scramble": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -673,21 +693,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "step-track": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "settings-section": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "ascii-art": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "player": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -699,11 +704,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "separator": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "preloaders": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
