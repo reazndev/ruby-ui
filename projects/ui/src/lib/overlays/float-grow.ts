@@ -145,8 +145,8 @@ export function growSurface(
   const style = getComputedStyle(surface);
   const insetX = parseFloat(style.paddingLeft);
   const insetY = parseFloat(style.paddingTop);
-  const tight =
-    w < insetX + parseFloat(style.paddingRight) || h < insetY + parseFloat(style.paddingBottom);
+  const padX = insetX + parseFloat(style.paddingRight);
+  const tight = w < padX || h < insetY + parseFloat(style.paddingBottom);
   const [clipWidth, clipHeight] = restingSize(clip);
   const horizontal = revealAxis(x, w, width, clipWidth);
   const vertical = revealAxis(y, h, height, clipHeight);
@@ -168,7 +168,13 @@ export function growSurface(
     width: `${bodyWidth}px`,
     position: position === 'static' ? 'relative' : position,
   };
-  const shiftX = horizontal.shift + (tight ? insetX : 0);
+  // Right to left, a box narrower than its container starts at the right, and its offset counts from
+  // there. The surface and the clip both start narrower, so take that distance back out.
+  const slack = (el: Element, room: number) =>
+    getComputedStyle(el).position === 'absolute' || style.direction !== 'rtl' ? 0 : room;
+  const surfaceSlack = slack(surface, width - w);
+  const bodySlack = slack(body, clipWidth - (tight ? w : w - padX));
+  const shiftX = horizontal.shift + (tight ? insetX : 0) + bodySlack;
   const shiftY = vertical.shift + (tight ? insetY : 0);
   // Release the edge fades once less than a pixel of content is hidden.
   const reveal = 1 - 1 / Math.max(1, width, height);
@@ -183,7 +189,7 @@ export function growSurface(
           ...bounds,
           width: `${w}px`,
           height: `${h}px`,
-          left: `${x}px`,
+          left: `${x - surfaceSlack}px`,
           top: `${y}px`,
           borderRadius: `${radius}px`,
           ...(tight && { padding: '0px' }),
