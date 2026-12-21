@@ -173,7 +173,7 @@ export class RubySubmenuTrigger {
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
   selector: '[rubyContextMenuTrigger]',
-  host: { '(pointerup)': 'onRelease($event)' },
+  host: { '(contextmenu)': 'onRequest()', '(pointerup)': 'onRelease($event)' },
   exportAs: 'rubyContextMenuTrigger',
   providers: [floatConfig(provideContextMenuConfig, { offset: 2, shift: { crossAxis: true } })],
   hostDirectives: [
@@ -199,6 +199,13 @@ export class RubyContextMenuTrigger {
 
   constructor() {
     watchFloatOpen(() => this.state().open(), this.openChange);
+  }
+
+  /** The primitive only moves a menu that is still open. One on its way out has to come back too. */
+  protected onRequest(): void {
+    if (this.state().open()) {
+      this.show();
+    }
   }
 
   protected onRelease(event: PointerEvent): void {
