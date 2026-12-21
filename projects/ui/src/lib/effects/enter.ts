@@ -53,8 +53,9 @@ export function enterOnView(
       return anim;
     });
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (destroyRef.destroyed || !entry.isIntersecting) {
+      (entries) => {
+        // A busy page can deliver several crossings at once.
+        if (destroyRef.destroyed || !entries.some((entry) => entry.isIntersecting)) {
           return;
         }
         io.disconnect();
