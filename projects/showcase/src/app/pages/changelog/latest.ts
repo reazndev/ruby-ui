@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "save-bar": {
+    "id": "f94fd23",
+    "date": "2026-12-21",
+    "title": "Keep the save bar's text still when it lands"
+  },
+  "sidebar": {
+    "id": "78a33b9",
+    "date": "2026-12-21",
+    "title": "Fold sidebar categories and mark their children with a guide line"
+  },
   "pagination": {
     "id": "95ca390",
     "date": "2026-12-20",
@@ -258,22 +268,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
-  "save-bar": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
   "segmented-control": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
   "select": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "sidebar": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
