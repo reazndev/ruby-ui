@@ -10,6 +10,7 @@ import {
 
 import { staggerStep } from '../../effects/enter';
 import { cancelAnimations } from '../../foundations/dom';
+import { drawnTranslate } from '../../foundations/motion/drag';
 import { RUBY_EASE } from '../../foundations/motion/easing';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
@@ -124,8 +125,8 @@ export class RubyLetterRoll {
     const incoming = Array.from(line.querySelectorAll<HTMLElement>(':scope > *'));
     // A leaving letter starts from where its own animation left it, so interrupted rolls never jump.
     outgoing.forEach((ch) => {
-      const { transform, opacity } = getComputedStyle(ch);
-      const y = new DOMMatrixReadOnly(transform).f;
+      const { opacity } = getComputedStyle(ch);
+      const { y } = drawnTranslate(ch);
       ch.style.setProperty('opacity', opacity);
       cancelAnimations(ch);
       ch.style.setProperty('transform', `translateY(${y}px)`);

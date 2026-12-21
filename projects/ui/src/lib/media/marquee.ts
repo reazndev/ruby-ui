@@ -16,6 +16,7 @@ import {
 
 import { onScreen } from '../effects/on-screen';
 import { injectRubyDefaults } from '../foundations/config/defaults';
+import { isRtl } from '../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { isNonZero, nonZeroOr } from '../foundations/numeric';
 import { layoutSize } from '../foundations/shape/box';
@@ -210,7 +211,7 @@ export class RubyMarquee {
       return;
     }
     // Right to left, the copies continue the row to the left, so the lap runs on that side.
-    const rtl = track.matches(':dir(rtl)');
+    const rtl = isRtl(track);
     const backwards = this.reverse() !== rtl;
     this.anim = track.animate(
       [{ transform: 'translateX(0)' }, { transform: `translateX(${rtl ? span : -span}px)` }],

@@ -35,7 +35,8 @@ import { roundedClip } from './kinds';
 import { RubyVideo } from './video';
 import { RubyIconButton } from '../actions/button';
 import { RubySlidingNumber } from '../effects/sliding-number';
-import { cancelAnimations } from '../foundations/dom';
+import { cancelAnimations, isRtl } from '../foundations/dom';
+import { drawnTranslate } from '../foundations/motion/drag';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -455,7 +456,7 @@ export class RubyLightboxView {
 
   /** Which way the next photo lies: to the right (`1`), or to the left in RTL, as in the carousel. */
   private forward(): 1 | -1 {
-    return this.host.matches(':dir(rtl)') ? -1 : 1;
+    return isRtl(this.host) ? -1 : 1;
   }
 
   /** Marks the full-size photo as ready to cover its preview. */
@@ -491,8 +492,8 @@ export class RubyLightboxView {
       el.after(ghost);
       const shift = window.innerWidth * 0.35 * this.forward();
       // The old photo leaves from where a swipe or an unfinished slide has it.
-      const { transform, opacity } = getComputedStyle(el);
-      const at = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).e;
+      const { opacity } = getComputedStyle(el);
+      const at = drawnTranslate(el).x;
       cancelAnimations(el);
       ghost
         .animate(
