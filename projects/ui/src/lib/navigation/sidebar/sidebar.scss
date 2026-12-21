@@ -97,11 +97,10 @@
     }
   }
 
-  // Keeps its width: the column's clip hides it as the rail closes, so the fade shows.
+  // Narrow until the column has opened: the cut edge fades, as on the labels below.
   > [rubySidebarHeader] {
     min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
+    @include text.truncate;
     transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
   }
 }
@@ -134,6 +133,10 @@
 .ruby-side > [rubySidebarFooter] {
   flex: none;
   min-width: 0;
+  // Clips content wider than the column, which is narrow until it has opened, but not the hairline
+  // and focus rings reaching past the block's edges.
+  overflow: clip;
+  overflow-clip-margin: var(--side-pad);
   transition:
     opacity var(--t-hover) var(--ease-out) var(--side-reveal),
     visibility 0s;
@@ -649,9 +652,6 @@ $item-transition:
     transition-delay: 0s;
   }
   .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
-    // Clips content wider than the rail, but not the hairline reaching past the block's edges.
-    overflow: clip;
-    overflow-clip-margin: var(--side-pad);
     &:not(:has(> [rubySidebarRail])),
     &:has(> [rubySidebarRail]) > :not([rubySidebarRail]) {
       @include rail-hidden;
