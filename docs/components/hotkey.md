@@ -28,9 +28,10 @@ the page's while it is open.
 
 ```ts
 import { inject, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
-import { RubyHotkeyImports, RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
+import { RubyHotkeyImports } from '@reazndev/ruby-ui/hotkey';
+import { RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyHotkeyImports, RubyButtonImports]
 // Add RubyKbd to imports for the shortcut list below.
 readonly searchOpen = signal(false);

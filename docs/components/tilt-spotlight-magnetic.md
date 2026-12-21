@@ -26,7 +26,8 @@ draws a soft light that follows it.
 
 ```ts
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
-import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui/effects';
+import { RubySpotlight } from '@reazndev/ruby-ui/spotlight';
+import { RubyTilt } from '@reazndev/ruby-ui/tilt';
 // imports: [RubyTilt, RubySpotlight, RubyShape, RubyLayer]
 ```
 

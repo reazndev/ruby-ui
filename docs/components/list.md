@@ -29,7 +29,7 @@ light up on hover; display rows stay still.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyListImports } from '@reazndev/ruby-ui/display';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
 import { RubyIcon, rubyInbox, rubyStar } from '@reazndev/ruby-ui/icons';
 // imports: [RubyListImports, RubyIcon]
 
@@ -73,7 +73,7 @@ protected readonly rubyStar = rubyStar;
 ## Patterns
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 import { rubyFile, rubyChevronRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyAutoSkeleton]
 

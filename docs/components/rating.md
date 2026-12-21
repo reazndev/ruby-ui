@@ -26,7 +26,7 @@ previews a value, a click sets it.
 ```ts
 import { signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RubyRating } from '@reazndev/ruby-ui/choice';
+import { RubyRating } from '@reazndev/ruby-ui/rating';
 // imports: [RubyRating, ReactiveFormsModule]
 protected readonly effort = new FormControl(3, { nonNullable: true });
 protected readonly score = signal(3);

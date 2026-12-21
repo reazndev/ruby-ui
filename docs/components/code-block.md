@@ -1,8 +1,8 @@
 ---
 name: Code block
 group: Data display
-classes: [RubyCodeBlock, RubyCodeFrame, RubyCodeTokens]
-selectors: [ruby-code-block, ruby-code-frame, [rubyCodeTokens]]
+classes: [RubyCodeBlock, RubyCodeFrame, RubyCodeTokens, RubyCodeTab]
+selectors: [ruby-code-block, ruby-code-frame, [rubyCodeTokens], [rubyCodeTab]]
 showcase: /code-block
 summary: Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
 layer: −1 (the well; the file name tab and copy button sit on it)
@@ -27,7 +27,7 @@ Long lines scroll beside the copy button so you can read the last character with
 ## Quick start
 
 ```ts
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 // imports: [RubyCodeBlock]
 ```
 
@@ -58,6 +58,7 @@ The block strips common indentation and preserves tabs within the code. A negati
 | `copyable` (default on) | Copy button that copies the dedented source | Commands and snippets people paste |
 | `lang` | `ts` (default), `html`, `scss`, `json`, `bash`, `text` | Pick the language that matches the code. `text` has no highlighting |
 | `[maxLines]` | Renders only the first lines; unset shows all. Copy still copies the whole source | Folded previews with a "Show more" button of your own |
+| `[rubyCodeTab]` child | Takes the file name's place in the tab. A `rubyButton` there shrinks to fit the tab | A menu that switches the code, such as bun or npm for an install command |
 
 Set an app-wide default with `provideRuby({ defaults: { codeBlock: { lineNumbers: false } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 

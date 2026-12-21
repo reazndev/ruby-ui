@@ -23,7 +23,7 @@ A wrapping row of starter-prompt pills that stagger in. Picking one fills the th
 ## Quick start
 
 ```ts
-import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
 import { RubyIcon, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubySuggestionsImports, RubyIcon]
 
@@ -60,7 +60,9 @@ There are no look options; the pills are always −1.
 Additional imports for these examples
 
 ```ts
-import { RubyThread, RubyMessageImports, RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 // imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
 ```
 

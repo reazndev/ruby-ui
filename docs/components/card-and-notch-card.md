@@ -24,7 +24,7 @@ A 20px panel with header, body and footer slots. Put a `rubyCardAction` button i
 ## Quick start
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports]
 ```
 
@@ -39,9 +39,9 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 For a corner action, add `RubyButtonImports` to the component imports and expose the icon on the component.
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports, RubyButtonImports]
 
 // Inside the component
@@ -85,7 +85,7 @@ padding from `--card-pad-default` on `:root`, so
 ## Patterns
 
 ```ts
-import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySurface } from '@reazndev/ruby-ui/surface';
 // imports: [RubySurface]
 ```
 

@@ -23,7 +23,8 @@ A titled group: an `h2` heading, an optional one-line description and the conten
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubySection } from '@reazndev/ruby-ui/section';
 // imports: [RubyCardImports, RubySection]
 ```
 
@@ -61,7 +62,7 @@ from a CMS. Render Markdown to HTML before binding it. Angular sanitizes the nor
 `[innerHTML]` binding.
 
 ```ts
-import { RubyProse } from '@reazndev/ruby-ui/layout';
+import { RubyProse } from '@reazndev/ruby-ui/prose';
 // imports: [RubyProse]
 ```
 
@@ -74,7 +75,7 @@ import { RubyProse } from '@reazndev/ruby-ui/layout';
 ```
 
 ```ts
-import { RubyStack } from '@reazndev/ruby-ui/layout';
+import { RubyStack } from '@reazndev/ruby-ui/stack';
 // imports: [RubyStack]
 ```
 

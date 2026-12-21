@@ -9,7 +9,7 @@ import type { DocApiGroup } from './doc-api';
 import type { DocSource } from './doc-example';
 
 export const INSTALL_EXAMPLE = `import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 
 @Component({
   selector: 'app-save',
@@ -17,7 +17,9 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
   template: '<button rubyButton variant="primary">Save changes</button>',
 })
 export class SaveButton {}`;
-export const INSTALL = 'npm install @reazndev/ruby-ui@0.1.0';
+/** The package spec install commands add, with the package manager's own verb in front. */
+export const PACKAGE = '@reazndev/ruby-ui@0.1.0';
+export const INSTALL = 'bun add ' + PACKAGE;
 export const STYLES = "@use '@reazndev/ruby-ui/styles/ruby';";
 export const REQUIREMENTS =
   'This version uses Angular 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.';
@@ -26,6 +28,8 @@ interface ComponentDoc {
   examples: Record<string, DocSource>;
   api?: DocApiGroup[];
   guides?: string[];
+  /** The page's own import line, from its component path. */
+  imports?: string;
 }
 
 function isDocIndex(value: unknown): value is Record<string, ComponentDoc> {
@@ -44,10 +48,12 @@ function isDocIndex(value: unknown): value is Record<string, ComponentDoc> {
 
 const setup = [
   REQUIREMENTS,
-  'Run ng add @reazndev/ruby-ui or install manually.',
+  'Run bunx ng add @reazndev/ruby-ui (npx with npm) or install manually.',
   'API reference: https://ui.rubylabs.design/api.md',
   '```bash',
   INSTALL,
+  '# or',
+  'npm install ' + PACKAGE,
   '```',
   'Add this to the top of the global styles.scss file.',
   '```scss',

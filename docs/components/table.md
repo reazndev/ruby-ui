@@ -29,7 +29,8 @@ and a loading state.
 ```ts
 import { CurrencyPipe } from '@angular/common';
 import { signal } from '@angular/core';
-import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
+import { RubyTableImports } from '@reazndev/ruby-ui/table';
+import { RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
 // imports: [RubyTableImports, CurrencyPipe]
 
 interface Usage {
@@ -116,8 +117,9 @@ Additional imports for the examples below
 ```ts
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyStatusDot, RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 // imports: [DecimalPipe, RouterLink, RubyButtonImports, RubyStatusDot, RubyEmptyState]
 ```
 

@@ -24,7 +24,8 @@ sit below them.
 ## Quick start
 
 ```ts
-import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
+import { RubySiteFooter } from '@reazndev/ruby-ui/site-footer';
+import { RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 // imports: [RubySiteFooter]
 
 columns: RubyFooterColumn[] = [

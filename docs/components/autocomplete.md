@@ -20,7 +20,7 @@ Use it for a city, job title or search term when suggestions save typing. If the
 ```ts
 import { signal } from '@angular/core';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
-import { RubyAutocomplete } from '@reazndev/ruby-ui/pickers';
+import { RubyAutocomplete } from '@reazndev/ruby-ui/autocomplete';
 // imports: [RubyAutocomplete]
 
 city = signal('Lisbon');

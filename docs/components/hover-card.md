@@ -26,7 +26,7 @@ curve pointing toward the trigger. Set `[arrow]="false"` for a straight edge.
 ## Quick start
 
 ```ts
-import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
+import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 // imports: [RubyHoverCardImports]
 ```
 

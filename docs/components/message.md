@@ -23,7 +23,8 @@ One chat turn: a recessed bubble for the user, a full-width answer on the ground
 ## Quick start
 
 ```ts
-import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui/ai';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 // imports: [RubyMessageImports, RubyStreamingText]
 ```
 
@@ -93,7 +94,7 @@ Keep each rating with its own reply.
 ```
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 

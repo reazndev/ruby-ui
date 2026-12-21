@@ -40,7 +40,8 @@ providers: [provideRuby({}, withRubyToaster())]
 ```ts
 // in a component
 import { inject } from '@angular/core';
-import { RubyToastCard, RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyToastCard } from '@reazndev/ruby-ui/toast-card';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyToastCard] for the static card below
 
 private readonly toaster = inject(RubyToaster);
@@ -149,7 +150,8 @@ description, such as a name in bold. The context has the toast's data and `dismi
 
 ```ts
 import { viewChild } from '@angular/core';
-import { RubyToastContent, RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyToastContent } from '@reazndev/ruby-ui/toast-content';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyToastContent]
 
 private readonly shared = viewChild.required(RubyToastContent);

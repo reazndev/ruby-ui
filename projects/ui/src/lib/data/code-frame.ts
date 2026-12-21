@@ -3,6 +3,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  Directive,
   type ElementRef,
   input,
   viewChild,
@@ -19,6 +21,13 @@ import { nonEmpty } from '../foundations/text';
 import { rubyFile, RubyIcon } from '../icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
+
+/**
+ * Content for the file tab in place of the file name, such as a menu trigger that switches the
+ * code: `<button rubyCodeTab …>bun</button>`.
+ */
+@Directive({ selector: '[rubyCodeTab]', host: { class: 'ruby-code-tab' } })
+export class RubyCodeTab {}
 
 /**
  * The −1 well that code blocks and diff views sit in: the file name is a tab joined to the well
@@ -39,7 +48,13 @@ import { injectRubyLabels } from '../services/labels';
       [rubyShapeTarget]="name()"
       rubyLayer="-1"
     >
-      @if (filename()) {
+      @if (tabbed()) {
+        <span
+          class="ruby-code-name"
+          #name
+          ><ng-content select="[rubyCodeTab]"
+        /></span>
+      } @else if (filename()) {
         <span
           class="ruby-code-name"
           #name
@@ -91,6 +106,10 @@ export class RubyCodeFrame {
   readonly copy = input<string>();
   /** Shows the language's logo in the file tab, picked from the file extension. Off, or for an unknown type: a plain file icon. */
   readonly languageIcon = input(true, { transform: booleanAttribute });
+  /** Set by a wrapper that projects a `[rubyCodeTab]` element on to this frame. */
+  readonly tab = input(false, { transform: booleanAttribute });
+  private readonly tabContent = contentChild(RubyCodeTab);
+  protected readonly tabbed = computed(() => this.tab() || this.tabContent() !== undefined);
 
   protected readonly fileIcon = rubyFile;
   protected readonly language = computed(() => {
@@ -101,6 +120,6 @@ export class RubyCodeFrame {
   });
   protected readonly name = viewChild<ElementRef<HTMLElement>>('name');
   protected readonly kind = computed<ShapeKind>(() =>
-    nonEmpty(this.filename()) !== undefined ? fileTabShape : rectShape,
+    this.tabbed() || nonEmpty(this.filename()) !== undefined ? fileTabShape : rectShape,
   );
 }

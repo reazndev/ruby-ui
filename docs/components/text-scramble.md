@@ -25,7 +25,7 @@ character settles at its own moment.
 ## Quick start
 
 ```ts
-import { RubyTextScramble } from '@reazndev/ruby-ui/effects';
+import { RubyTextScramble } from '@reazndev/ruby-ui/text-scramble';
 // imports: [RubyTextScramble]
 ```
 

@@ -25,8 +25,8 @@ stacked in a well or laid out in a row.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyEmptyState, RubyButtonImports]
 
@@ -62,7 +62,7 @@ Use `heading` for the main line. The original `text` input still works when you 
 ## Patterns
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports]
 ```
 

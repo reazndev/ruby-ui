@@ -136,6 +136,7 @@
     "./cluster": "./src/components/cluster.ts",
     "./code-block": "./src/components/code-block.ts",
     "./code-frame": "./src/components/code-frame.ts",
+    "./code-tab": "./src/components/code-tab.ts",
     "./code-tokens": "./src/components/code-tokens.ts",
     "./collapsible": "./src/components/collapsible.ts",
     "./collapsible-content": "./src/components/collapsible-content.ts",

@@ -24,7 +24,7 @@ works in both themes.
 ## Quick start
 
 ```ts
-import { RubyTextShimmer } from '@reazndev/ruby-ui/effects';
+import { RubyTextShimmer } from '@reazndev/ruby-ui/text-shimmer';
 // imports: [RubyTextShimmer]
 ```
 

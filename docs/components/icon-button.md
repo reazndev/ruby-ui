@@ -26,7 +26,7 @@ ghost G2 square by default, or a circle with `round`.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 // in the class: protected readonly plus = rubyPlus;
@@ -62,7 +62,7 @@ import { rubyPlus } from '@reazndev/ruby-ui/icons';
 ## Patterns
 
 ```ts
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 import { rubyEllipsis, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTooltipTrigger]
 

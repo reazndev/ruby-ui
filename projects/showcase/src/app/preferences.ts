@@ -24,3 +24,22 @@ export function loadAppearance(): RubyAppearance {
 export function saveAppearance(appearance: RubyAppearance): void {
   withStorage((storage) => storage.setItem(APPEARANCE_KEY, appearance));
 }
+
+export const PACKAGE_MANAGER_KEY = 'sc-package-manager';
+export const PACKAGE_MANAGERS = ['bun', 'npm'] as const;
+export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+
+export function parsePackageManager(value: unknown): PackageManager | null {
+  return PACKAGE_MANAGERS.find((manager) => manager === value) ?? null;
+}
+
+/** Restores the package manager the docs' commands use; bun until the reader picks npm. */
+export function loadPackageManager(): PackageManager {
+  return (
+    withStorage((storage) => parsePackageManager(storage.getItem(PACKAGE_MANAGER_KEY))) ?? 'bun'
+  );
+}
+
+export function savePackageManager(manager: PackageManager): void {
+  withStorage((storage) => storage.setItem(PACKAGE_MANAGER_KEY, manager));
+}

@@ -23,7 +23,8 @@ A floating pill at the bottom of a scroll container that shows while there are u
 ## Quick start
 
 ```ts
-import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
+import { RubySaveBar } from '@reazndev/ruby-ui/save-bar';
+import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 // imports: [RubySaveBar, RubySettingsImports]
 ```
 

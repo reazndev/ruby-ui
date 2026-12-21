@@ -25,7 +25,7 @@ the picked well turns ruby with a dot that grows into place.
 ## Quick start
 
 ```ts
-import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyRadioGroupImports } from '@reazndev/ruby-ui/radio-group';
 // imports: [RubyRadioGroupImports]
 ```
 

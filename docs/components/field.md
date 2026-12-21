@@ -26,7 +26,7 @@ A `ruby-field` holds a native input or textarea in a recessed well.
 
 ```ts
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 // imports: [ReactiveFormsModule, RubyFieldImports]
 readonly email = new FormControl('', { nonNullable: true });
 ```
@@ -73,8 +73,8 @@ For a native menu, use `RubyNativeSelect` inside `RubyField`. Both are in `RubyF
 ```
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLabel } from '@reazndev/ruby-ui/fields';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLabel } from '@reazndev/ruby-ui/label';
 import { RubyIcon, rubyMail, rubyX } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyLabel, RubyIcon]
 

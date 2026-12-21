@@ -32,9 +32,9 @@ When neither side of the trigger has enough room, the panel shifts into view. Ta
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyShare, rubyCopy } from '@reazndev/ruby-ui/icons';
-import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
+import { RubyPopoverImports } from '@reazndev/ruby-ui/popover';
 // imports: [RubyButtonImports, RubyPopoverImports]
 
 protected readonly share = rubyShare;

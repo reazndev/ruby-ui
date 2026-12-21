@@ -24,7 +24,7 @@ A row of items that loops sideways forever, copied to fill the width, and stops 
 ## Quick start
 
 ```ts
-import { RubyMarquee } from '@reazndev/ruby-ui/media';
+import { RubyMarquee } from '@reazndev/ruby-ui/marquee';
 // imports: [RubyMarquee]
 ```
 
@@ -63,7 +63,7 @@ Set an app-wide default with `provideRuby({ defaults: { marquee: { speed: 30 } }
 Additional imports for these examples
 
 ```ts
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 // imports: [RubyImage]
 ```
 

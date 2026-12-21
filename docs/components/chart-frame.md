@@ -26,8 +26,8 @@ error states. You use it through the charts, not directly.
 There is no frame to place. The chart's `state` input drives the frame:
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLineChart, RubyButtonImports]
 
@@ -73,7 +73,9 @@ crosshair or band, and the keyboard focus.
 The chart keeps the color key, keyboard behavior and pressed state of each legend button. Use `rubyChartLegend` for the label inside that button. The template receives `name`, `slot`, `hidden` and an optional formatted `value`. Keep nested controls out of the button. A tooltip template receives `title` and `rows` with a name, formatted value and palette slot for each series.
 
 ```ts
-import { RubyChartLegend, RubyChartTip, RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyChartLegend } from '@reazndev/ruby-ui/chart-legend';
+import { RubyChartTip } from '@reazndev/ruby-ui/chart-tip';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 // imports: [RubyLineChart, RubyChartLegend, RubyChartTip]
 ```
 
@@ -102,7 +104,7 @@ the colored bar (it wins over `focus`), or the slice in the donut's centre. Scre
 `chartSelected` label).
 
 ```ts
-import { RubyBarChart } from '@reazndev/ruby-ui/charts';
+import { RubyBarChart } from '@reazndev/ruby-ui/bar-chart';
 import type { RubyChartPointEvent } from '@reazndev/ruby-ui/charts';
 // imports: [RubyBarChart]
 
@@ -124,7 +126,8 @@ content is decorative and takes no pointer events, so hover and keyboard focus k
 Use it for annotations or markers, and leave values to the tooltip and the data table.
 
 ```ts
-import { RubyChartPoint, RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyChartPoint } from '@reazndev/ruby-ui/chart-point';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 // imports: [RubyLineChart, RubyChartPoint]
 ```
 
@@ -153,7 +156,7 @@ On line, area and bar charts, `valueAxis` sets where the value axis must reach, 
 Additional imports for these examples
 
 ```ts
-import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
+import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
 // imports: [RubyAreaChart]
 ```
 

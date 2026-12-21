@@ -26,7 +26,7 @@ time, or `null` while incomplete.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
+import { RubyTimeField } from '@reazndev/ruby-ui/time-field';
 // imports: [RubyTimeField]
 
 start = signal<string | null>(null);

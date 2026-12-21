@@ -25,7 +25,9 @@ block heading.
 ## Quick start
 
 ```ts
-import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
+import { RubyLogoStrip } from '@reazndev/ruby-ui/logo-strip';
+import { RubyQuotes } from '@reazndev/ruby-ui/quotes';
+import { RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyLogoStrip, RubyQuotes]
 
 clients: RubyLogo[] = [
@@ -76,7 +78,8 @@ The rows loop by copying their cards, and the copies are static. Keep buttons an
 template.
 
 ```ts
-import { RubyQuotes, RubyQuoteTemplate } from '@reazndev/ruby-ui/blocks';
+import { RubyQuotes } from '@reazndev/ruby-ui/quotes';
+import { RubyQuoteTemplate } from '@reazndev/ruby-ui/quote-template';
 // imports: [RubyQuotes, RubyQuoteTemplate]
 ```
 
@@ -91,7 +94,7 @@ import { RubyQuotes, RubyQuoteTemplate } from '@reazndev/ruby-ui/blocks';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 

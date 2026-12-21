@@ -26,7 +26,7 @@ another slides and resizes that panel instead of closing and reopening it.
 ## Quick start
 
 ```ts
-import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
+import { RubyNavMenuImports } from '@reazndev/ruby-ui/nav-menu';
 // imports: [RubyNavMenuImports]
 ```
 

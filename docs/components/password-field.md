@@ -23,7 +23,7 @@ eye morphs to a crossed eye, and an optional three-bar strength meter.
 ## Quick start
 
 ```ts
-import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
+import { RubyPasswordImports } from '@reazndev/ruby-ui/password';
 // imports: [RubyPasswordImports]
 ```
 
@@ -78,7 +78,7 @@ protected readonly score: RubyPasswordScorer = (password, minLength) =>
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyFormFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
 // imports: [RubyFormFieldImports]
 
 // In the component

@@ -25,7 +25,8 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 ## Quick start
 
 ```ts
-import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyCarouselImports } from '@reazndev/ruby-ui/carousel';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 // imports: [RubyCarouselImports, RubyImage]
 
 i = 0;
@@ -87,7 +88,7 @@ Additional imports for these examples
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 
 readonly current = signal(0);

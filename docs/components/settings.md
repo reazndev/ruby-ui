@@ -23,8 +23,9 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
-import { RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySettingsImports } from '@reazndev/ruby-ui/patterns';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
+import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 // imports: [RubySettingsImports, RubySwitch, RubySegmentedImports]
 ```
 
@@ -67,8 +68,8 @@ The exact width depends on the control and the translated labels. A single switc
 checkbox or button stays beside the label.
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyThemeToggle } from '@reazndev/ruby-ui/theme-toggle';
 // imports: [RubyButtonImports, RubyThemeToggle]
 ```
 

@@ -26,9 +26,9 @@ optional second line.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyArchive, rubyTrash, rubySend } from '@reazndev/ruby-ui/icons';
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 // imports: [RubyButtonImports, RubyTooltipTrigger]
 
 protected readonly archive = rubyArchive;

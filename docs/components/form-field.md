@@ -24,7 +24,8 @@ messages, with the ids and ARIA links wired for screen readers.
 ## Quick start
 
 ```ts
-import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 // imports: [ReactiveFormsModule, RubyFormFieldImports, RubyFieldImports]
 
@@ -76,7 +77,7 @@ Several `rubyError` lines can sit in one field; each shows only for its own vali
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 

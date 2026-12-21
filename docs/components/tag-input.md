@@ -27,7 +27,7 @@ types, and can offer known tags as suggestions.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTagInput } from '@reazndev/ruby-ui/extras';
+import { RubyTagInput } from '@reazndev/ruby-ui/tag-input';
 // imports: [RubyTagInput]
 protected readonly tags = signal(['design', 'motion']);
 protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];

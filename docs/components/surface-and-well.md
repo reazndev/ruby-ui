@@ -26,7 +26,7 @@ A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` 
 Import `RubySurface` alone. Angular resolves its shape and layer directives through the layout entry point.
 
 ```ts
-import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySurface } from '@reazndev/ruby-ui/surface';
 // imports: [RubySurface]
 ```
 
@@ -59,7 +59,7 @@ A well inside a −1 surface steps down to −2 automatically. Set the padding i
 
 ```ts
 import { RubyIcon, rubyUpload } from '@reazndev/ruby-ui/icons';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyIcon, RubyButtonImports]
 
 // In the component

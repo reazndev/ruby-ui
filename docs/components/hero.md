@@ -24,10 +24,10 @@ copy, and the copy enters in order: eyebrow, title, lede, actions.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyHero } from '@reazndev/ruby-ui/blocks';
-import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
-import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyHero } from '@reazndev/ruby-ui/hero';
+import { RubyTextLoop } from '@reazndev/ruby-ui/text-loop';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/ascii-art';
 // imports: [RubyHero, RubyAsciiArt, RubyTextLoop, RubyButtonImports]
 ```
 

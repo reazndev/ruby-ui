@@ -54,7 +54,7 @@ splits the stack and rounds every corner it touches.
 ## Quick start
 
 ```ts
-import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
+import { RubyAccordionImports } from '@reazndev/ruby-ui/accordion';
 import { rubyCreditCard, rubyBell, rubyLock } from '@reazndev/ruby-ui/icons';
 // imports: [RubyAccordionImports]
 
@@ -185,7 +185,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
+import { RubyAccordionImports } from '@reazndev/ruby-ui/accordion';
 
 @Component({
   selector: 'app-example',
@@ -257,7 +257,7 @@ fades new children in.
 ## Quick start
 
 ```ts
-import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
+import { RubyAnimateHeight } from '@reazndev/ruby-ui/animate-height';
 // imports: [RubyAnimateHeight]
 ```
 
@@ -344,9 +344,10 @@ import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAnimateHeight } from '@reazndev/ruby-ui/animate-height';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import { rubyMinus, rubyPlus } from '@reazndev/ruby-ui/icons';
 
 const ROWS = [
@@ -443,8 +444,8 @@ rather than stack, so the shape of each series stays readable against the others
 ## Quick start
 
 ```ts
-import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyAreaChart, RubyCardImports]
 ```
 
@@ -518,8 +519,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAreaChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
+import { type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const END = new Date(2026, 10, 19);
 
@@ -616,7 +618,7 @@ until you remove it.
 ## Quick start
 
 ```ts
-import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/ascii-art';
 // imports: [RubyAsciiArt]
 ```
 
@@ -701,7 +703,7 @@ readonly heat = ['--fg-3', '--fg', '--ruby-900'];
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/ascii-art';
 
 const HEAT = ['--fg-3', '--fg', '--ruby-900'];
 
@@ -770,7 +772,7 @@ bright that part of the picture is.
 ## Quick start
 
 ```ts
-import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyAscii } from '@reazndev/ruby-ui/ascii';
 // imports: [RubyAscii]
 ```
 
@@ -804,7 +806,7 @@ import { RubyAscii } from '@reazndev/ruby-ui/pixel';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 
@@ -860,9 +862,9 @@ readonly blocks = ' .·:░▒▓█';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
-import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
+import { RubyAscii } from '@reazndev/ruby-ui/ascii';
 import { notchShape } from '@reazndev/ruby-ui';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
@@ -982,7 +984,7 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 Import `RubyAspectFrame` alone, even when you bind `shape` and `shapeTarget`.
 
 ```ts
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
 // imports: [RubyAspectFrame]
 ```
 
@@ -1014,8 +1016,8 @@ a `rubyFrameAction` element.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLayout } from '@reazndev/ruby-ui/effects';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
 import { rubyExpand } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyLayout]
 
@@ -1086,8 +1088,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
 import { notchShape } from '@reazndev/ruby-ui';
 import { rubyExpand } from '@reazndev/ruby-ui/icons';
 
@@ -1232,8 +1234,9 @@ turns false, the bones dissolve and the content sharpens in.
 
 ```ts
 import { signal, computed } from '@angular/core';
-import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { skeletonSamples } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyAutoSkeleton, RubyCardImports]
 
 data = signal<{ name: string; role: string }[] | null>(null);
@@ -1279,7 +1282,7 @@ Set an app-wide default with `provideRuby({ defaults: { autoSkeleton: { delay: 2
 ## Patterns
 
 ```ts
-import { RubyListImports } from '@reazndev/ruby-ui/display';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
 // imports: [RubyListImports]
 ```
 
@@ -1339,21 +1342,21 @@ import {
   LOCALE_ID,
   ViewEncapsulation,
 } from '@angular/core';
-import { RubyTableImports, RubyAutoSkeleton, type RubyColumn } from '@reazndev/ruby-ui/data';
-import {
-  RubyListImports,
-  RubyAvatarGroup,
-  RubyAvatar,
-  RubyDescriptionList,
-  type RubyAvatarPerson,
-  RubyProgress,
-} from '@reazndev/ruby-ui/display';
-import { RubyOptionListImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { RubyStatusDot, skeletonSamples } from '@reazndev/ruby-ui/feedback';
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyTableImports } from '@reazndev/ruby-ui/table';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
+import { RubyOptionListImports } from '@reazndev/ruby-ui/option-list';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
+import { RubyAvatarGroup } from '@reazndev/ruby-ui/avatar-group';
+import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/description-list';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { RubyImage } from '@reazndev/ruby-ui/image';
+import { type RubyColumn } from '@reazndev/ruby-ui/data';
+import { type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import {
   rubyGlobe,
   rubyServer,
@@ -1361,7 +1364,9 @@ import {
   rubyArrowUpRight,
   RubyIcon,
 } from '@reazndev/ruby-ui/icons';
-import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyProgress } from '@reazndev/ruby-ui/progress';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 
 const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1 };
 
@@ -1848,7 +1853,7 @@ Use it for a city, job title or search term when suggestions save typing. If the
 ```ts
 import { signal } from '@angular/core';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
-import { RubyAutocomplete } from '@reazndev/ruby-ui/pickers';
+import { RubyAutocomplete } from '@reazndev/ruby-ui/autocomplete';
 // imports: [RubyAutocomplete]
 
 city = signal('Lisbon');
@@ -1949,7 +1954,7 @@ and the suggestion rows the [option list](option-list.md#restyling) variables. S
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyAutocomplete } from '@reazndev/ruby-ui/pickers';
+import { RubyAutocomplete } from '@reazndev/ruby-ui/autocomplete';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
 
 const CITIES = [
@@ -2039,7 +2044,8 @@ show a "+n" count for the rest.
 ## Quick start
 
 ```ts
-import { RubyAvatarGroup, RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { RubyAvatarGroup } from '@reazndev/ruby-ui/avatar-group';
+import { RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 // imports: [RubyAvatarGroup], plus RubyAvatarGroupItem or RubyAvatarGroupMore for custom faces
 
 protected readonly team: RubyAvatarPerson[] = [
@@ -2138,7 +2144,8 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAvatarGroup, type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { RubyAvatarGroup } from '@reazndev/ruby-ui/avatar-group';
+import { type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -2233,7 +2240,7 @@ status dot cut into its edge.
 ## Quick start
 
 ```ts
-import { RubyAvatar } from '@reazndev/ruby-ui/display';
+import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
 // imports: [RubyAvatar]
 ```
 
@@ -2325,11 +2332,8 @@ Size is the `size` input. Set them on one element, a container or `:root`. See [
 
 ```ts
 import { Component } from '@angular/core';
-import {
-  RubyAvatar,
-  type RubyAvatarPerson,
-  type RubyAvatarStatus,
-} from '@reazndev/ruby-ui/display';
+import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
+import { type RubyAvatarPerson, type RubyAvatarStatus } from '@reazndev/ruby-ui/display';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -2436,7 +2440,7 @@ roll to their new value.
 ## Quick start
 
 ```ts
-import { RubyBadge } from '@reazndev/ruby-ui/display';
+import { RubyBadge } from '@reazndev/ruby-ui/badge';
 // imports: [RubyBadge]
 ```
 
@@ -2530,7 +2534,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBadge, type RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyBadge } from '@reazndev/ruby-ui/badge';
+import { type RubyTone } from '@reazndev/ruby-ui/display';
 
 @Component({
   selector: 'app-example',
@@ -2593,8 +2598,8 @@ optional action and an optional dismiss that collapses its height.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyBanner } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyBanner } from '@reazndev/ruby-ui/banner';
 // imports: [RubyBanner, RubyButtonImports]
 ```
 
@@ -2686,7 +2691,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBanner, type RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyBanner } from '@reazndev/ruby-ui/banner';
+import { type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -2755,8 +2761,8 @@ its value, and the others stay quiet gray. Several series can sit side by side o
 ## Quick start
 
 ```ts
-import { RubyBarChart } from '@reazndev/ruby-ui/charts';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyBarChart } from '@reazndev/ruby-ui/bar-chart';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyBarChart, RubyCardImports]
 
 weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
@@ -2840,8 +2846,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyBarChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyBarChart } from '@reazndev/ruby-ui/bar-chart';
+import { type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -2902,8 +2909,8 @@ page block (pricing, project grid, quotes, CTA band) is built on it.
 ## Quick start
 
 ```ts
-import { RubyBlock } from '@reazndev/ruby-ui/blocks';
-import { RubyGrid } from '@reazndev/ruby-ui/layout';
+import { RubyBlock } from '@reazndev/ruby-ui/block';
+import { RubyGrid } from '@reazndev/ruby-ui/grid';
 // imports: [RubyBlock, RubyGrid]
 ```
 
@@ -2938,8 +2945,8 @@ same options and pass them to their inner `ruby-block`.
 ## Patterns
 
 ```ts
-import { RubyProjectGrid } from '@reazndev/ruby-ui/blocks';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyProjectGrid, RubyButtonImports]
 ```
 
@@ -2990,7 +2997,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyBlock, RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyBlock } from '@reazndev/ruby-ui/block';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {
@@ -3099,7 +3108,8 @@ pill. Long trails fold their middle into a menu.
 
 ```ts
 import { rubyHouse } from '@reazndev/ruby-ui/icons';
-import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
+import { RubyBreadcrumbs } from '@reazndev/ruby-ui/breadcrumbs';
+import { RubyCrumb } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyBreadcrumbs]
 
 readonly crumbs: RubyCrumb[] = [
@@ -3232,8 +3242,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, computed, signal } from '@angular/core';
-import { RubyBreadcrumbs, type RubyCrumb } from '@reazndev/ruby-ui/navigation';
+import { RubyBreadcrumbs } from '@reazndev/ruby-ui/breadcrumbs';
 import { rubyHouse } from '@reazndev/ruby-ui/icons';
+import { type RubyCrumb } from '@reazndev/ruby-ui/navigation';
 
 const HOME: RubyCrumb = { label: 'Home', icon: rubyHouse };
 
@@ -3337,7 +3348,8 @@ segments with their own focus rings and seams.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyButtonGroup } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyButtonGroup } from '@reazndev/ruby-ui/button-group';
 import { rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyButtonGroup]
 // in the class: protected readonly left = rubyAlignLeft; center = rubyAlignCenter; right = rubyAlignRight;
@@ -3437,7 +3449,8 @@ Set them on one element, a container or `:root`. The segments are buttons, so th
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports, RubyButtonGroup } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyButtonGroup } from '@reazndev/ruby-ui/button-group';
 import {
   rubyAlignCenter,
   rubyAlignLeft,
@@ -3534,7 +3547,7 @@ either side and a loading state.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -3571,7 +3584,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 ## Patterns
 
 ```ts
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 import { rubyUpload, rubyArrowRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTooltipTrigger]
 
@@ -3604,7 +3617,8 @@ positions the label and icons.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonBody, RubyButtonStyle } from '@reazndev/ruby-ui/actions';
+import { RubyButtonBody } from '@reazndev/ruby-ui/button-body';
+import { RubyButtonStyle } from '@reazndev/ruby-ui/button-style';
 
 @Component({
   selector: 'button[appButton]',
@@ -3671,7 +3685,7 @@ color, change the brand palette instead: see [Restyling](../restyling.md).
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -3746,7 +3760,7 @@ range band. Use it directly on a page, or inside a popover or sheet with `bare`.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyCalendarImports } from '@reazndev/ruby-ui/pickers';
+import { RubyCalendarImports } from '@reazndev/ruby-ui/calendar';
 // imports: [RubyCalendarImports]
 
 due = signal<Date | undefined>(undefined);
@@ -3900,7 +3914,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyCalendarImports } from '@reazndev/ruby-ui/pickers';
+import { RubyCalendarImports } from '@reazndev/ruby-ui/calendar';
 import { DatePipe } from '@angular/common';
 
 const today = new Date();
@@ -3967,8 +3981,8 @@ either a recessed band or a raised ruby surface.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyCtaBand } from '@reazndev/ruby-ui/blocks';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCtaBand } from '@reazndev/ruby-ui/cta-band';
 // imports: [RubyCtaBand, RubyButtonImports]
 ```
 
@@ -4047,8 +4061,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyCtaBand } from '@reazndev/ruby-ui/blocks';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCtaBand } from '@reazndev/ruby-ui/cta-band';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -4124,7 +4138,7 @@ A 20px panel with header, body and footer slots. Put a `rubyCardAction` button i
 ## Quick start
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports]
 ```
 
@@ -4139,9 +4153,9 @@ import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 For a corner action, add `RubyButtonImports` to the component imports and expose the icon on the component.
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports, RubyButtonImports]
 
 // Inside the component
@@ -4185,7 +4199,7 @@ padding from `--card-pad-default` on `:root`, so
 ## Patterns
 
 ```ts
-import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySurface } from '@reazndev/ruby-ui/surface';
 // imports: [RubySurface]
 ```
 
@@ -4255,8 +4269,9 @@ The notch card is the same component, so these variables cover it too. `--notch-
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports, RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 import { RubyIcon, rubyGitBranch } from '@reazndev/ruby-ui/icons';
+import { RubySurface } from '@reazndev/ruby-ui/surface';
 
 @Component({
   selector: 'app-example',
@@ -4329,7 +4344,8 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 ## Quick start
 
 ```ts
-import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyCarouselImports } from '@reazndev/ruby-ui/carousel';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 // imports: [RubyCarouselImports, RubyImage]
 
 i = 0;
@@ -4391,7 +4407,7 @@ Additional imports for these examples
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 
 readonly current = signal(0);
@@ -4472,7 +4488,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyCarouselImports } from '@reazndev/ruby-ui/carousel';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 
 interface DemoPhoto {
   readonly src: string;
@@ -4580,8 +4597,8 @@ error states. You use it through the charts, not directly.
 There is no frame to place. The chart's `state` input drives the frame:
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLineChart, RubyButtonImports]
 
@@ -4627,7 +4644,9 @@ crosshair or band, and the keyboard focus.
 The chart keeps the color key, keyboard behavior and pressed state of each legend button. Use `rubyChartLegend` for the label inside that button. The template receives `name`, `slot`, `hidden` and an optional formatted `value`. Keep nested controls out of the button. A tooltip template receives `title` and `rows` with a name, formatted value and palette slot for each series.
 
 ```ts
-import { RubyChartLegend, RubyChartTip, RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyChartLegend } from '@reazndev/ruby-ui/chart-legend';
+import { RubyChartTip } from '@reazndev/ruby-ui/chart-tip';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 // imports: [RubyLineChart, RubyChartLegend, RubyChartTip]
 ```
 
@@ -4656,7 +4675,7 @@ the colored bar (it wins over `focus`), or the slice in the donut's centre. Scre
 `chartSelected` label).
 
 ```ts
-import { RubyBarChart } from '@reazndev/ruby-ui/charts';
+import { RubyBarChart } from '@reazndev/ruby-ui/bar-chart';
 import type { RubyChartPointEvent } from '@reazndev/ruby-ui/charts';
 // imports: [RubyBarChart]
 
@@ -4678,7 +4697,8 @@ content is decorative and takes no pointer events, so hover and keyboard focus k
 Use it for annotations or markers, and leave values to the tooltip and the data table.
 
 ```ts
-import { RubyChartPoint, RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyChartPoint } from '@reazndev/ruby-ui/chart-point';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 // imports: [RubyLineChart, RubyChartPoint]
 ```
 
@@ -4707,7 +4727,7 @@ On line, area and bar charts, `valueAxis` sets where the value axis must reach, 
 Additional imports for these examples
 
 ```ts
-import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
+import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
 // imports: [RubyAreaChart]
 ```
 
@@ -4752,13 +4772,11 @@ import { RubyAreaChart } from '@reazndev/ruby-ui/charts';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import {
-  RubyBarChart,
-  RubyDonutChart,
-  RubyLineChart,
-  type RubyChartSeries,
-} from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyBarChart } from '@reazndev/ruby-ui/bar-chart';
+import { RubyDonutChart } from '@reazndev/ruby-ui/donut-chart';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
+import { type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const END = new Date(2026, 10, 19);
 
@@ -4883,7 +4901,7 @@ control, and its text is the label.
 ## Quick start
 
 ```ts
-import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
+import { RubyCheckbox } from '@reazndev/ruby-ui/checkbox';
 // imports: [RubyCheckbox]
 ```
 
@@ -4966,7 +4984,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
+import { RubyCheckbox } from '@reazndev/ruby-ui/checkbox';
 import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
@@ -5033,7 +5051,7 @@ drops it.
 ## Quick start
 
 ```ts
-import { RubyChip } from '@reazndev/ruby-ui/display';
+import { RubyChip } from '@reazndev/ruby-ui/chip';
 // imports: [RubyChip]
 // drop(tag) removes the tag from your list
 ```
@@ -5069,7 +5087,7 @@ import { RubyChip } from '@reazndev/ruby-ui/display';
 Additional imports for these examples
 
 ```ts
-import { RubyAvatar } from '@reazndev/ruby-ui/display';
+import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
 // imports: [RubyAvatar]
 ```
 
@@ -5127,8 +5145,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyChip, type RubyChipVariant, type RubyTone } from '@reazndev/ruby-ui/display';
-import { RubyLayout } from '@reazndev/ruby-ui/effects';
+import { RubyChip } from '@reazndev/ruby-ui/chip';
+import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
+import { type RubyChipVariant, type RubyTone } from '@reazndev/ruby-ui/display';
 
 const TAGS: Array<{ label: string; tone: RubyTone }> = [
   { label: 'Design', tone: 'accent' },
@@ -5187,8 +5206,8 @@ export class Example {
 ---
 name: Code block
 group: Data display
-classes: [RubyCodeBlock, RubyCodeFrame, RubyCodeTokens]
-selectors: [ruby-code-block, ruby-code-frame, [rubyCodeTokens]]
+classes: [RubyCodeBlock, RubyCodeFrame, RubyCodeTokens, RubyCodeTab]
+selectors: [ruby-code-block, ruby-code-frame, [rubyCodeTokens], [rubyCodeTab]]
 showcase: /code-block
 summary: Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
 layer: −1 (the well; the file name tab and copy button sit on it)
@@ -5219,7 +5238,7 @@ Long lines scroll beside the copy button so you can read the last character with
 ## Quick start
 
 ```ts
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 // imports: [RubyCodeBlock]
 ```
 
@@ -5250,6 +5269,7 @@ The block strips common indentation and preserves tabs within the code. A negati
 | `copyable` (default on) | Copy button that copies the dedented source | Commands and snippets people paste |
 | `lang` | `ts` (default), `html`, `scss`, `json`, `bash`, `text` | Pick the language that matches the code. `text` has no highlighting |
 | `[maxLines]` | Renders only the first lines; unset shows all. Copy still copies the whole source | Folded previews with a "Show more" button of your own |
+| `[rubyCodeTab]` child | Takes the file name's place in the tab. A `rubyButton` there shrinks to fit the tab | A menu that switches the code, such as bun or npm for an install command |
 
 Set an app-wide default with `provideRuby({ defaults: { codeBlock: { lineNumbers: false } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
@@ -5328,7 +5348,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 
 const TS = `
   import { clamp } from './math';
@@ -5395,7 +5415,7 @@ and the height animates through `rubyAnimateHeight`.
 ## Quick start
 
 ```ts
-import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/collapsible';
 import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 // imports: [RubyCollapsibleImports, RubyIcon]
 
@@ -5434,7 +5454,7 @@ protected readonly rubyChevronDown = rubyChevronDown;
 ## Patterns
 
 ```ts
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 // imports: [RubyCodeBlock]
 
 readonly example = 'const total = items.length;';
@@ -5507,7 +5527,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/collapsible';
 import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -5572,7 +5592,7 @@ On short screens you can scroll from the spectrum to the last swatch inside the 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyColorPicker } from '@reazndev/ruby-ui/pickers';
+import { RubyColorPicker } from '@reazndev/ruby-ui/color-picker';
 // imports: [RubyColorPicker]
 
 tint = signal('#a50f18');
@@ -5665,7 +5685,7 @@ so set `--ruby-color-picker-width` on `:root` there. See [Restyling](../restylin
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyColorPicker } from '@reazndev/ruby-ui/pickers';
+import { RubyColorPicker } from '@reazndev/ruby-ui/color-picker';
 
 @Component({
   selector: 'app-example',
@@ -5724,7 +5744,8 @@ ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyCombobox } from '@reazndev/ruby-ui/combobox';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyCombobox]
 
 people: RubyPickOption<string>[] = [
@@ -5885,7 +5906,8 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyCombobox, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyCombobox } from '@reazndev/ruby-ui/combobox';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -5983,9 +6005,10 @@ A ⌘K palette for the whole app: one search field, grouped commands, nested pag
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubySearch } from '@reazndev/ruby-ui/icons';
-import { RubyCommand, RubyCommandMenuImports } from '@reazndev/ruby-ui/patterns';
+import { RubyCommand } from '@reazndev/ruby-ui/patterns';
+import { RubyCommandMenuImports } from '@reazndev/ruby-ui/command-menu';
 // imports: [RubyCommandMenuImports, RubyButtonImports]
 
 protected readonly rubySearch = rubySearch;
@@ -6143,9 +6166,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { RubyCommandMenuImports, injectHotkey, type RubyCommand } from '@reazndev/ruby-ui/patterns';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyCommandMenuImports } from '@reazndev/ruby-ui/command-menu';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyMotion, RubyTheme, RUBY_SPEEDS, type RubyThemeMode } from '@reazndev/ruby-ui';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import {
@@ -6170,6 +6193,7 @@ import {
   rubyUser,
   rubyUserPlus,
 } from '@reazndev/ruby-ui/icons';
+import { injectHotkey, type RubyCommand } from '@reazndev/ruby-ui/patterns';
 
 function demoCommands(
   theme: RubyTheme,
@@ -6408,7 +6432,7 @@ Two images on one frame, split by a handle the user drags, clicks or moves with 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyCompareImports } from '@reazndev/ruby-ui/media';
+import { RubyCompareImports } from '@reazndev/ruby-ui/compare';
 // imports: [RubyCompareImports]
 protected readonly split = signal(50);
 ```
@@ -6489,7 +6513,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyCompareImports } from '@reazndev/ruby-ui/media';
+import { RubyCompareImports } from '@reazndev/ruby-ui/compare';
 
 @Component({
   selector: 'app-example',
@@ -6561,8 +6585,8 @@ latest old content on screen, and it leaves from wherever it was in its own entr
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyContentSwap } from '@reazndev/ruby-ui/content-swap';
 import { RubyIcon, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyContentSwap, RubyIcon]
 protected readonly rubyCheck = rubyCheck;
@@ -6647,8 +6671,8 @@ protected readonly rubyChevronRight = rubyChevronRight;
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyContentSwap } from '@reazndev/ruby-ui/content-swap';
 import { RubyIcon, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -6748,9 +6772,9 @@ submenu rules of [menu](menu.md).
 ## Quick start
 
 ```ts
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyIcon, rubyCopy } from '@reazndev/ruby-ui/icons';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 // imports: [RubyMenuImports, RubyIcon, RubyKbd]
 // in the class
 protected readonly copy = rubyCopy;
@@ -6836,8 +6860,9 @@ protected grid = false;
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import {
   RubyIcon,
   rubyChevronRight,
@@ -6846,7 +6871,7 @@ import {
   rubyShare,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 
 @Component({
   selector: 'app-example',
@@ -6952,7 +6977,7 @@ content: an icon alone is a ghost square; with text it is a quiet button whose l
 ## Quick start
 
 ```ts
-import { RubyCopyButton } from '@reazndev/ruby-ui/actions';
+import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
 // imports: [RubyCopyButton]
 ```
 
@@ -7033,8 +7058,9 @@ The face and focus ring follow the button’s CSS radius in both copy states.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCopyButton } from '@reazndev/ruby-ui/actions';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -7109,8 +7135,9 @@ trail (`ruby-cursor-trail`) of photos or icon chips that drops behind the pointe
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyCursor, RubyCursorTrail } from '@reazndev/ruby-ui/showpiece';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCursor } from '@reazndev/ruby-ui/cursor';
+import { RubyCursorTrail } from '@reazndev/ruby-ui/cursor-trail';
 // imports: [RubyCursor, RubyCursorTrail, RubyButtonImports]
 ```
 
@@ -7204,9 +7231,10 @@ Trail variants:
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import {
   RubyIcon,
   rubyArrowUpRight,
@@ -7215,8 +7243,8 @@ import {
   rubySearch,
   rubyStar,
 } from '@reazndev/ruby-ui/icons';
-import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
-import { RubyCursor } from '@reazndev/ruby-ui/showpiece';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
+import { RubyCursor } from '@reazndev/ruby-ui/cursor';
 
 @Component({
   selector: 'app-example',
@@ -7336,7 +7364,7 @@ The popover follows the field as you scroll. On short screens the calendar scrol
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyDatePicker } from '@reazndev/ruby-ui/pickers';
+import { RubyDatePicker } from '@reazndev/ruby-ui/date-picker';
 // imports: [RubyDatePicker]
 
 due = signal<Date | undefined>(undefined);
@@ -7466,7 +7494,7 @@ the days take the [calendar](calendar.md#restyling) variables. See [Restyling](.
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyDatePicker } from '@reazndev/ruby-ui/pickers';
+import { RubyDatePicker } from '@reazndev/ruby-ui/date-picker';
 import { DatePipe } from '@angular/common';
 
 const today = new Date();
@@ -7544,7 +7572,7 @@ In landscape the popover keeps the month controls and quick ranges in reach.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyDateRangePicker } from '@reazndev/ruby-ui/pickers';
+import { RubyDateRangePicker } from '@reazndev/ruby-ui/date-range-picker';
 // imports: [RubyDateRangePicker]
 
 from = signal<Date | undefined>(undefined);
@@ -7654,7 +7682,7 @@ is not before the start. Until then the form value is `null`, and the segments k
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyDateRangePicker } from '@reazndev/ruby-ui/pickers';
+import { RubyDateRangePicker } from '@reazndev/ruby-ui/date-range-picker';
 import { DatePipe } from '@angular/common';
 
 const today = new Date();
@@ -7736,7 +7764,7 @@ a responsive grid of tiles.
 ## Quick start
 
 ```ts
-import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/description-list';
 // imports: [RubyDescriptionList]
 ```
 
@@ -7771,8 +7799,8 @@ import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
 ## Patterns
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 // imports: [RubyCardImports, RubyAutoSkeleton]
 ```
 
@@ -7839,7 +7867,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/description-list';
 
 interface Pair {
   k: string;
@@ -7921,9 +7949,9 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPencil, rubyTrash } from '@reazndev/ruby-ui/icons';
-import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
+import { RubyDialogImports } from '@reazndev/ruby-ui/dialog';
 // imports: [RubyDialogImports, RubyButtonImports]
 protected readonly pencil = rubyPencil;
 protected readonly trash = rubyTrash;
@@ -8018,7 +8046,8 @@ A component reads its data and closes with `injectDialogRef<T, R>()`. Its templa
 ```ts
 import { Component } from '@angular/core';
 import { injectDialogRef } from 'ng-primitives/dialog';
-import { RubyDialogImports, RubyDialogs } from '@reazndev/ruby-ui/overlays';
+import { RubyDialogImports } from '@reazndev/ruby-ui/dialog';
+import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
 
 @Component({
   imports: [RubyDialogImports],
@@ -8110,9 +8139,9 @@ the trigger does not reach it. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyDialogImports } from '@reazndev/ruby-ui/dialog';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 import { rubyPencil, rubySettings } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -8223,7 +8252,7 @@ The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--fon
 ## Quick start
 
 ```ts
-import { RubyDiffView } from '@reazndev/ruby-ui/data';
+import { RubyDiffView } from '@reazndev/ruby-ui/diff-view';
 // imports: [RubyDiffView]
 ```
 
@@ -8308,7 +8337,7 @@ A diff does not read the code block variables. Set them on one element, a contai
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyDiffView } from '@reazndev/ruby-ui/data';
+import { RubyDiffView } from '@reazndev/ruby-ui/diff-view';
 
 const PATCH = `
   @@ -1,7 +1,8 @@
@@ -8382,7 +8411,7 @@ the theme tokens.
 ## Quick start
 
 ```ts
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 // imports: [RubyDither]
 ```
 
@@ -8415,7 +8444,7 @@ import { RubyDither } from '@reazndev/ruby-ui/pixel';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyGradient]
@@ -8481,9 +8510,9 @@ readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-700', '--ruby-bright'
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 import { notchShape } from '@reazndev/ruby-ui';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
@@ -8600,7 +8629,8 @@ between them.
 ```ts
 import { signal } from '@angular/core';
 import { rubyHouse, rubyMail, rubySettings } from '@reazndev/ruby-ui/icons';
-import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
+import { RubyDock } from '@reazndev/ruby-ui/dock';
+import { RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyDock]
 
 readonly apps = signal<RubyDockItem[]>([
@@ -8697,7 +8727,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyDock, type RubyDockItem } from '@reazndev/ruby-ui/showpiece';
+import { RubyDock } from '@reazndev/ruby-ui/dock';
 import {
   rubyCalendar,
   rubyHouse,
@@ -8707,6 +8737,7 @@ import {
   rubyMusic,
   rubySettings,
 } from '@reazndev/ruby-ui/icons';
+import { type RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 
 const APPS: RubyDockItem[] = [
   { id: 'home', label: 'Home', icon: rubyHouse },
@@ -8773,8 +8804,8 @@ slice while the others fade back. The legend beside it lists each share and togg
 ## Quick start
 
 ```ts
-import { RubyDonutChart } from '@reazndev/ruby-ui/charts';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyDonutChart } from '@reazndev/ruby-ui/donut-chart';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports, RubyDonutChart]
 
 slices = [
@@ -8860,8 +8891,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyDonutChart, type RubyChartSlice } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyDonutChart } from '@reazndev/ruby-ui/donut-chart';
+import { type RubyChartSlice } from '@reazndev/ruby-ui/charts';
 
 const NAMES = ['Opus', 'Sonnet', 'Haiku', 'Fable', 'Embed', 'Other'];
 
@@ -8948,9 +8980,9 @@ snaps to fractions of its size, or closes when dragged past the lowest point.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyMapPin } from '@reazndev/ruby-ui/icons';
-import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
+import { RubyDrawerImports } from '@reazndev/ruby-ui/drawer';
 // imports: [RubyDrawerImports, RubyButtonImports]
 // in the class: protected readonly mapPin = rubyMapPin;
 ```
@@ -9093,8 +9125,8 @@ the trigger does not reach it. See [Restyling](../restyling.md).
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyDrawerImports } from '@reazndev/ruby-ui/overlays';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyDrawerImports } from '@reazndev/ruby-ui/drawer';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyIcon, rubyCalendar, rubyClock, rubyFilter, rubyMapPin } from '@reazndev/ruby-ui/icons';
 import { NgTemplateOutlet } from '@angular/common';
 
@@ -9215,8 +9247,8 @@ stacked in a well or laid out in a row.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyEmptyState, RubyButtonImports]
 
@@ -9252,7 +9284,7 @@ Use `heading` for the main line. The original `text` input still works when you 
 ## Patterns
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports]
 ```
 
@@ -9303,8 +9335,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyEmptyState, type RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
+import { type RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
 import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -9374,7 +9407,8 @@ A row of image strips: the one under the pointer or focus widens, and the wide o
 ## Quick start
 
 ```ts
-import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
+import { RubyExpandGallery } from '@reazndev/ruby-ui/expand-gallery';
+import { RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 // imports: [RubyExpandGallery]
 protected readonly covers: RubyGalleryItem[] = [
   { src: 'cover-1.jpg', alt: 'Ruby orb', label: 'Orb' },
@@ -9484,7 +9518,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyExpandGallery, type RubyGalleryItem } from '@reazndev/ruby-ui/signature';
+import { RubyExpandGallery } from '@reazndev/ruby-ui/expand-gallery';
+import { type RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 
 const COVER_ALTS = [
   'Dolomite ridge at sunrise',
@@ -9559,7 +9594,7 @@ A `ruby-field` holds a native input or textarea in a recessed well.
 
 ```ts
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 // imports: [ReactiveFormsModule, RubyFieldImports]
 readonly email = new FormControl('', { nonNullable: true });
 ```
@@ -9606,8 +9641,8 @@ For a native menu, use `RubyNativeSelect` inside `RubyField`. Both are in `RubyF
 ```
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLabel } from '@reazndev/ruby-ui/fields';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLabel } from '@reazndev/ruby-ui/label';
 import { RubyIcon, rubyMail, rubyX } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyLabel, RubyIcon]
 
@@ -9687,7 +9722,8 @@ read them too. See [Restyling](../restyling.md).
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 import { RubyIcon, rubyFolder, rubyMail } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -9770,7 +9806,9 @@ it adds no border or surface.
 ## Quick start
 
 ```ts
-import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFieldset } from '@reazndev/ruby-ui/fieldset';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 // imports: [RubyFieldset, RubyFormFieldImports, RubyFieldImports]
 ```
 
@@ -9808,7 +9846,7 @@ There are no variants. Three inputs:
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubyNumberField } from '@reazndev/ruby-ui/number-field';
 // imports: [RubyNumberField]
 
 // In the component
@@ -9873,12 +9911,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, input } from '@angular/core';
-import {
-  RubyFieldImports,
-  RubyFormFieldImports,
-  RubyFieldset,
-  RubyNumberField,
-} from '@reazndev/ruby-ui/fields';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldset } from '@reazndev/ruby-ui/fieldset';
+import { RubyNumberField } from '@reazndev/ruby-ui/number-field';
 
 @Component({
   selector: 'sc-fieldset-demo',
@@ -9971,7 +10007,7 @@ A `ruby-dropzone` well that picks or receives files and emits them, plus a `ruby
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyFileUploadImports } from '@reazndev/ruby-ui/fields';
+import { RubyFileUploadImports } from '@reazndev/ruby-ui/file-upload';
 import type { NgpFileRejection } from 'ng-primitives/file-upload';
 // imports: [RubyFileUploadImports]
 
@@ -10165,7 +10201,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, computed, effect, input, signal } from '@angular/core';
-import { RubyFileUploadImports, type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
+import { RubyFileUploadImports } from '@reazndev/ruby-ui/file-upload';
+import { type RubyDropzoneVariant } from '@reazndev/ruby-ui/fields';
 
 interface DemoFile {
   id: number;
@@ -10315,7 +10352,7 @@ into a round icon; scroll up and it unfolds.
 ## Quick start
 
 ```ts
-import { RubyFab } from '@reazndev/ruby-ui/actions';
+import { RubyFab } from '@reazndev/ruby-ui/fab';
 import { rubyPencil } from '@reazndev/ruby-ui/icons';
 // imports: [RubyFab]
 // in the class: protected readonly pencil = rubyPencil;
@@ -10410,7 +10447,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyFab } from '@reazndev/ruby-ui/actions';
+import { RubyFab } from '@reazndev/ruby-ui/fab';
 import { rubyPencil } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -10479,7 +10516,8 @@ sit below them.
 ## Quick start
 
 ```ts
-import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
+import { RubySiteFooter } from '@reazndev/ruby-ui/site-footer';
+import { RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 // imports: [RubySiteFooter]
 
 columns: RubyFooterColumn[] = [
@@ -10571,7 +10609,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySiteFooter, type RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
+import { RubySiteFooter } from '@reazndev/ruby-ui/site-footer';
+import { type RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 
 const FOOTER: readonly RubyFooterColumn[] = [
   {
@@ -10671,7 +10710,8 @@ messages, with the ids and ARIA links wired for screen readers.
 ## Quick start
 
 ```ts
-import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 // imports: [ReactiveFormsModule, RubyFormFieldImports, RubyFieldImports]
 
@@ -10723,7 +10763,7 @@ Several `rubyError` lines can sit in one field; each shows only for its own vali
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -10859,8 +10899,9 @@ Use `commit()` for user changes so the form receives them. A programmatic
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyIcon, rubyAtSign, rubyUser } from '@reazndev/ruby-ui/icons';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 
@@ -11101,14 +11142,11 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import {
-  RubyFuse,
-  RubyInteractive,
-  RubyLayer,
-  RubyShape,
-  type RubyFuseOrientation,
-  type RubyFusePaint,
-} from '@reazndev/ruby-ui';
+import { RubyFuse } from '@reazndev/ruby-ui/fuse';
+import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
+import { type RubyFuseOrientation, type RubyFusePaint } from '@reazndev/ruby-ui';
 
 interface BoxItem {
   readonly id: number;
@@ -11306,7 +11344,7 @@ import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 ## Patterns
 
 ```ts
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 // imports: [RubyDither]
 ```
 
@@ -11360,7 +11398,7 @@ The pixel effect reads a canvas that is a direct child of its host. See [dither]
 ```ts
 import { Component } from '@angular/core';
 import { RubyGradient } from '@reazndev/ruby-ui/gradient';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
 
 const STOPS: Record<string, readonly string[]> = {
   '2': ['--page', '--ruby-700'],
@@ -11449,10 +11487,10 @@ copy, and the copy enters in order: eyebrow, title, lede, actions.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyHero } from '@reazndev/ruby-ui/blocks';
-import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
-import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyHero } from '@reazndev/ruby-ui/hero';
+import { RubyTextLoop } from '@reazndev/ruby-ui/text-loop';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/ascii-art';
 // imports: [RubyHero, RubyAsciiArt, RubyTextLoop, RubyButtonImports]
 ```
 
@@ -11540,10 +11578,11 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, input } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyHero, type RubyBlockAlign } from '@reazndev/ruby-ui/blocks';
-import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
-import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyHero } from '@reazndev/ruby-ui/hero';
+import { RubyTextLoop } from '@reazndev/ruby-ui/text-loop';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/ascii-art';
+import { type RubyBlockAlign } from '@reazndev/ruby-ui/blocks';
 import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
 
 const HERO_WORDS = ['tactile', 'quick', 'calm', 'yours'] as const;
@@ -11647,7 +11686,7 @@ Release early and the fill drains without firing.
 ## Quick start
 
 ```ts
-import { RubyHoldButton } from '@reazndev/ruby-ui/actions';
+import { RubyHoldButton } from '@reazndev/ruby-ui/hold-button';
 import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 // imports: [RubyHoldButton]
 // in the class: protected readonly trash = rubyTrash2;
@@ -11725,7 +11764,7 @@ Set an app-wide default with `provideRuby({ defaults: { holdButton: { duration: 
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyHoldButton } from '@reazndev/ruby-ui/actions';
+import { RubyHoldButton } from '@reazndev/ruby-ui/hold-button';
 import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -11791,9 +11830,10 @@ the page's while it is open.
 
 ```ts
 import { inject, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
-import { RubyHotkeyImports, RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
+import { RubyHotkeyImports } from '@reazndev/ruby-ui/hotkey';
+import { RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyHotkeyImports, RubyButtonImports]
 // Add RubyKbd to imports for the shortcut list below.
 readonly searchOpen = signal(false);
@@ -11906,7 +11946,7 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { injectHotkey, RubyHotkeys } from '@reazndev/ruby-ui/patterns';
 
@@ -11988,7 +12028,7 @@ curve pointing toward the trigger. Set `[arrow]="false"` for a straight edge.
 ## Quick start
 
 ```ts
-import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
+import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 // imports: [RubyHoverCardImports]
 ```
 
@@ -12083,7 +12123,7 @@ around the trigger does not reach it. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
+import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 import { RubyIcon, rubyCalendar, rubyExternalLink } from '@reazndev/ruby-ui/icons';
 
 function person(first: string, last: string) {
@@ -12193,7 +12233,8 @@ Use it for a short photo series, where the picture itself is the point. Pick the
 ## Quick start
 
 ```ts
-import { RubyHoverExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
+import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/hover-expand-gallery';
+import { RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 
 // Component imports: [RubyHoverExpandGallery]
 protected readonly photos: RubyGalleryItem[] = [
@@ -12212,7 +12253,7 @@ photo, add the `rubyGalleryMedia` template with the same context. It fills the f
 it, and must stay visual only: the tile is the button and `alt` is its name.
 
 ```ts
-import { RubyGalleryCaption } from '@reazndev/ruby-ui/signature';
+import { RubyGalleryCaption } from '@reazndev/ruby-ui/gallery-caption';
 // Component imports: [RubyHoverExpandGallery, RubyGalleryCaption]
 ```
 
@@ -12261,7 +12302,7 @@ Interaction inspired by [Skiper UI’s ExpandOnHover](https://skiper-ui.com/v1/s
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/signature';
+import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/hover-expand-gallery';
 
 @Component({
   selector: 'app-example',
@@ -12320,8 +12361,9 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 ## Quick start
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
-import { RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui/signature';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { RubyRoster } from '@reazndev/ruby-ui/roster';
+import { RubyRosterPerson } from '@reazndev/ruby-ui/signature';
 // imports: [RubyRoster] (add RubyAutoSkeleton for [rubySkeleton])
 
 team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
@@ -12363,7 +12405,9 @@ the person's name as its accessible name, so keep the face visual only, with no 
 Put `rubyShapeClip` on a picture to clip it to the face.
 
 ```ts
-import { RubyRoster, RubyRosterFace, RubyShapeClip } from '@reazndev/ruby-ui/signature';
+import { RubyRoster } from '@reazndev/ruby-ui/roster';
+import { RubyRosterFace } from '@reazndev/ruby-ui/roster-face';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
 // imports: [RubyRoster, RubyRosterFace, RubyShapeClip]
 ```
 
@@ -12430,7 +12474,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyRoster } from '@reazndev/ruby-ui/signature';
+import { RubyRoster } from '@reazndev/ruby-ui/roster';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -12609,7 +12653,10 @@ protected readonly hovered = signal<number | null>(null);
 
 ```ts
 import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
-import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyIndicator } from '@reazndev/ruby-ui/indicator';
+import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -12687,7 +12734,7 @@ ghost G2 square by default, or a circle with `round`.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 // in the class: protected readonly plus = rubyPlus;
@@ -12723,7 +12770,7 @@ import { rubyPlus } from '@reazndev/ruby-ui/icons';
 ## Patterns
 
 ```ts
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 import { rubyEllipsis, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTooltipTrigger]
 
@@ -12787,7 +12834,7 @@ Set them on one button, a container or `:root`. See [Restyling](../restyling.md)
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import {
   rubyBell,
   rubyCopy,
@@ -12856,8 +12903,7 @@ related: [icon, copy-button, icon-button, toast-card]
 
 ```text
 div rubyHoverZone
-  button rubyInteractive
-    ruby-icon-state
+  ruby-icon
   button rubyInteractive
     ruby-icon-state
 ```
@@ -12982,27 +13028,14 @@ notify() { this.bell().play(); }
 ## Complete example
 
 ```ts
-import {
-  Component,
-  computed,
-  DestroyRef,
-  effect,
-  type ElementRef,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { RubyHoverZone, RubyInteractive } from '@reazndev/ruby-ui';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
+import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
 import {
   RubyIconState,
+  RubyIcon,
   rubyBell,
-  rubyCopy,
   rubyHeart,
-  type RubyIconStatus,
-  rubyRefreshCw,
-  rubySave,
-  rubySend,
-  rubyUpload,
   type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 import { ActivatedRoute } from '@angular/router';
@@ -13013,140 +13046,52 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-const RUNS: ReadonlyArray<{ icon: RubyIconData; ends: RubyIconStatus; wait: number }> = [
-  { icon: rubyCopy, ends: 'done', wait: 0 },
-  { icon: rubyUpload, ends: 'done', wait: 1400 },
-  { icon: rubySave, ends: 'error', wait: 1400 },
-];
-
-const REACTS = [rubySend, rubyRefreshCw, rubyBell, rubyHeart] as const;
-
-const SETTLE_MS = 1600;
-
-const PAGE = 300;
-
-const inBoth = (i: RubyIconData) => !!(i.lucide && i.hugeicons);
-
 @Component({
   selector: 'app-example',
-  imports: [RubyHoverZone, RubyInteractive, RubyIconState],
+  imports: [RubyHoverZone, RubyInteractive, RubyIconState, RubyIcon],
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly runs = RUNS;
-  protected readonly reacts = REACTS;
   private readonly route = inject(ActivatedRoute);
-  protected readonly states = signal<RubyIconStatus[]>(RUNS.map(() => 'idle'));
+  protected readonly bell = rubyBell;
+  protected readonly heart = rubyHeart;
   protected readonly all = signal<readonly RubyIconData[]>([]);
-  protected readonly query = signal('');
-  protected readonly bothOnly = signal(false);
-  protected readonly limit = signal(PAGE);
   protected readonly selected = signal<RubyIconData | undefined>(undefined);
-  protected readonly matches = computed(() => {
-    const q = this.query().trim().toLowerCase();
-    const both = this.bothOnly();
-    return this.all().filter(
-      (i) =>
-        (!both || inBoth(i)) &&
-        (q === '' ||
-          i.name.includes(q) ||
-          i.lucide?.ref.includes(q) === true ||
-          i.hugeicons?.ref.includes(q) === true),
-    );
-  });
-  private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   constructor() {
     loadIcons()
       .then((icons) => {
         this.all.set(icons);
         const name = this.route.snapshot.queryParamMap.get('icon');
-        this.selected.set(
-          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-        );
+        // Without a link to an icon the panel keeps its intro, the morph demos.
+        this.selected.set(icons.find((i) => i.name === name));
       })
       .catch(reportError);
 
-    // Adds a page of tiles whenever the end of the grid comes near the viewport.
-    const observer =
-      typeof IntersectionObserver === 'undefined'
-        ? undefined
-        : new IntersectionObserver(
-            (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
-                this.limit.update((n) => n + PAGE);
-              }
-            },
-            { rootMargin: '600px' },
-          );
-    effect(() => {
-      const el = this.more()?.nativeElement;
-      observer?.disconnect();
-      if (el) {
-        observer?.observe(el);
-      }
-    });
-    inject(DestroyRef).onDestroy(() => {
-      observer?.disconnect();
-      this.timers.forEach(clearTimeout);
-    });
-  }
-  protected start(i: number): void {
-    if (this.states()[i] !== 'idle') {
-      return;
-    }
-    const { ends, wait } = RUNS[i];
-    const set = (state: RubyIconStatus) =>
-      this.states.update((s) => s.map((v, j) => (j === i ? state : v)));
-    if (wait !== 0) {
-      set('busy');
-    }
-    this.later(() => {
-      set(ends);
-      this.later(() => set('idle'), SETTLE_MS);
-    }, wait);
-  }
-  private later(run: () => void, ms: number): void {
-    const id = setTimeout(() => {
-      this.timers.delete(id);
-      run();
-    }, ms);
-    this.timers.add(id);
+    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
   }
 }
 ```
 
 ```html
 <div
-  class="row"
+  class="play"
   rubyHoverZone=".demo"
 >
-  @for (run of runs; track $index; let i = $index) {
-    <button
-      class="demo"
-      rubyInteractive
-      [attr.aria-label]="run.icon.name + ', ' + states()[i]"
-      (click)="start(i)"
-    >
-      <ruby-icon-state
-        [icon]="run.icon"
-        [state]="states()[i]"
-      />
-    </button>
-  }
-  @for (icon of reacts; track icon.name) {
-    <button
-      class="demo"
-      rubyInteractive
-      [attr.aria-label]="icon.name"
-      (click)="glyph.play()"
-    >
-      <ruby-icon-state
-        #glyph
-        [icon]="icon"
-      />
-    </button>
-  }
+  <ruby-icon
+    [icon]="bell"
+  />
+  <button
+    class="demo"
+    rubyInteractive
+    aria-label="Play reaction"
+    (click)="glyph.play()"
+  >
+    <ruby-icon-state
+      #glyph
+      [icon]="heart"
+    />
+  </button>
 </div>
 ```
 
@@ -13167,8 +13112,9 @@ related: [icon-state, icon-button, button]
 
 ```text
 div rubyHoverZone
+  ruby-icon
   button rubyInteractive
-    ruby-icon
+    ruby-icon-state
 ```
 
 A stroke icon from the ruby-ui set, 1em square and drawn in `currentColor`. When its `icon` changes,
@@ -13231,7 +13177,7 @@ screen into the other set.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus, rubyHouse } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 
@@ -13304,35 +13250,14 @@ Don't add the package to the library.
 ## Complete example
 
 ```ts
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
+import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
 import {
-  Component,
-  computed,
-  DestroyRef,
-  effect,
-  type ElementRef,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { RubyHoverZone, RubyInteractive } from '@reazndev/ruby-ui';
-import {
+  RubyIconState,
   RubyIcon,
   rubyBell,
-  rubyBellOff,
-  rubyCheck,
-  rubyCopy,
-  rubyEye,
-  rubyEyeOff,
-  type RubyIconMorph,
-  rubyMenu,
-  rubyMic,
-  rubyMicOff,
-  rubyPause,
-  rubyPlay,
-  rubyPlus,
-  rubyVolume2,
-  rubyVolumeX,
-  rubyX,
+  rubyHeart,
   type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
 import { ActivatedRoute } from '@angular/router';
@@ -13343,109 +13268,52 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-const PAIRS: ReadonlyArray<readonly [RubyIconData, RubyIconData]> = [
-  [rubyMenu, rubyX],
-  [rubyPlay, rubyPause],
-  [rubyPlus, rubyX],
-  [rubyCopy, rubyCheck],
-  [rubyEye, rubyEyeOff],
-  [rubyBell, rubyBellOff],
-  [rubyMic, rubyMicOff],
-  [rubyVolume2, rubyVolumeX],
-];
-
-const PAGE = 300;
-
-const inBoth = (i: RubyIconData) => !!(i.lucide && i.hugeicons);
-
 @Component({
   selector: 'app-example',
-  imports: [RubyHoverZone, RubyInteractive, RubyIcon],
+  imports: [RubyHoverZone, RubyInteractive, RubyIconState, RubyIcon],
   templateUrl: './example.html',
 })
 export class Example {
-  protected readonly pairs = PAIRS;
   private readonly route = inject(ActivatedRoute);
-  protected readonly morph = signal<RubyIconMorph>('ease');
-  protected readonly flips = signal(PAIRS.map(() => 0));
+  protected readonly bell = rubyBell;
+  protected readonly heart = rubyHeart;
   protected readonly all = signal<readonly RubyIconData[]>([]);
-  protected readonly query = signal('');
-  protected readonly bothOnly = signal(false);
-  protected readonly limit = signal(PAGE);
   protected readonly selected = signal<RubyIconData | undefined>(undefined);
-  protected readonly matches = computed(() => {
-    const q = this.query().trim().toLowerCase();
-    const both = this.bothOnly();
-    return this.all().filter(
-      (i) =>
-        (!both || inBoth(i)) &&
-        (q === '' ||
-          i.name.includes(q) ||
-          i.lucide?.ref.includes(q) === true ||
-          i.hugeicons?.ref.includes(q) === true),
-    );
-  });
-  private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   constructor() {
     loadIcons()
       .then((icons) => {
         this.all.set(icons);
         const name = this.route.snapshot.queryParamMap.get('icon');
-        this.selected.set(
-          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-        );
+        // Without a link to an icon the panel keeps its intro, the morph demos.
+        this.selected.set(icons.find((i) => i.name === name));
       })
       .catch(reportError);
 
-    // Adds a page of tiles whenever the end of the grid comes near the viewport.
-    const observer =
-      typeof IntersectionObserver === 'undefined'
-        ? undefined
-        : new IntersectionObserver(
-            (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
-                this.limit.update((n) => n + PAGE);
-              }
-            },
-            { rootMargin: '600px' },
-          );
-    effect(() => {
-      const el = this.more()?.nativeElement;
-      observer?.disconnect();
-      if (el) {
-        observer?.observe(el);
-      }
-    });
-    inject(DestroyRef).onDestroy(() => {
-      observer?.disconnect();
-      this.timers.forEach(clearTimeout);
-    });
-  }
-  protected flip(i: number): void {
-    this.flips.update((f) => f.map((n, j) => (j === i ? n + 1 : n)));
+    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
   }
 }
 ```
 
 ```html
 <div
-  class="row"
+  class="play"
   rubyHoverZone=".demo"
 >
-  @for (pair of pairs; track $index; let i = $index) {
-    <button
-      class="demo"
-      rubyInteractive
-      [attr.aria-label]="pair[flips()[i] % 2].name"
-      (click)="flip(i)"
-    >
-      <ruby-icon
-        [icon]="pair[flips()[i] % 2]"
-        [morph]="morph()"
-      />
-    </button>
-  }
+  <ruby-icon
+    [icon]="bell"
+  />
+  <button
+    class="demo"
+    rubyInteractive
+    aria-label="Play reaction"
+    (click)="glyph.play()"
+  >
+    <ruby-icon-state
+      #glyph
+      [icon]="heart"
+    />
+  </button>
 </div>
 ```
 
@@ -13484,7 +13352,7 @@ A photo in a fixed-ratio frame with G2 corners, a skeleton while it loads and a 
 ## Quick start
 
 ```ts
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 // imports: [RubyImage]
 ```
 
@@ -13566,8 +13434,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
 interface DemoPhoto {
@@ -13666,7 +13534,7 @@ enter one after another.
 
 ```ts
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
-import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
+import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
 // imports: [RubyInViewImports, RubyShape, RubyLayer]
 ```
 
@@ -13745,8 +13613,9 @@ Removing the directive cancels its entry animations, including any still waiting
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -13827,8 +13696,8 @@ and an optional action.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAlert } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAlert } from '@reazndev/ruby-ui/alert';
 // imports: [RubyAlert, RubyButtonImports]
 ```
 
@@ -13917,8 +13786,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAlert, type RubyAlertVariant, type RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAlert } from '@reazndev/ruby-ui/alert';
+import { type RubyAlertVariant, type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -14001,7 +13871,7 @@ whatever data is still on its way. It is optional and on by default once provide
 ```ts
 import { provideRouter } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
-import { withRubyInstantNav } from '@reazndev/ruby-ui/navigation';
+import { withRubyInstantNav } from '@reazndev/ruby-ui/instant-nav';
 
 providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav())];
 ```
@@ -14060,7 +13930,8 @@ parameters. Hooks may return a promise. The router does not wait for it.
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { RubyNavCache, RubyPrefetchFn } from '@reazndev/ruby-ui/navigation';
+import { RubyNavCache } from '@reazndev/ruby-ui/nav-cache';
+import { RubyPrefetchFn } from '@reazndev/ruby-ui/navigation';
 
 interface User { id: string; name: string }
 
@@ -14087,8 +13958,8 @@ there:
 
 ```ts
 import { inject, input, resource } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 import { Users } from './users';
 // imports: [RubyCardImports, RubyAutoSkeleton]
 
@@ -14113,7 +13984,7 @@ creating the component again, not the browser's work: the page is still styled a
 ```ts
 import { provideRouter } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
-import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
+import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/instant-nav';
 
 providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav(), withRubyKeepAlive())];
 ```
@@ -14334,7 +14205,9 @@ protected readonly filter = rubyFunnel;
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -14421,8 +14294,8 @@ Ctrl elsewhere, and a key pushes in while the user holds it.
 ## Quick start
 
 ```ts
-import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyButton } from '@reazndev/ruby-ui/button';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 // imports: [RubyButton, RubyKbd]
 ```
 
@@ -14458,7 +14331,7 @@ Set an app-wide default with `provideRuby({ defaults: { kbd: { platform: 'apple'
 ## Patterns
 
 ```ts
-import { RubyMenuItem } from '@reazndev/ruby-ui/overlays';
+import { RubyMenuItem } from '@reazndev/ruby-ui/menu-item';
 // imports: [RubyMenuItem]
 ```
 
@@ -14511,7 +14384,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 
 @Component({
   selector: 'app-example',
@@ -14664,7 +14537,9 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLayer, RubyShape, type RubyLayerLevel } from '@reazndev/ruby-ui';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
+import { type RubyLayerLevel } from '@reazndev/ruby-ui';
 
 interface Tile {
   layer: RubyLayerLevel;
@@ -14798,7 +14673,7 @@ it (FLIP). Reordered items glide, and a grown pill stretches without its content
 
 ```ts
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
-import { RubyLayout } from '@reazndev/ruby-ui/effects';
+import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
 // imports: [RubyLayout, RubyShape, RubyLayer]
 ```
 
@@ -14873,9 +14748,10 @@ No inputs. What moves:
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLayout } from '@reazndev/ruby-ui/effects';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import { rubyShuffle } from '@reazndev/ruby-ui/icons';
 
 const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
@@ -14957,7 +14833,7 @@ you scroll near renders first.
 ## Quick start
 
 ```ts
-import { RubyLazy } from '@reazndev/ruby-ui/layout';
+import { RubyLazy } from '@reazndev/ruby-ui/lazy';
 // imports: [RubyLazy]
 ```
 
@@ -15081,7 +14957,8 @@ A directive that turns a thumbnail into a button: the photo opens from the thumb
 ## Quick start
 
 ```ts
-import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
+import { RubyLightboxImports } from '@reazndev/ruby-ui/lightbox';
 // imports: [RubyImage, RubyLightboxImports]
 ```
 
@@ -15195,7 +15072,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLightboxImports, RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyLightboxImports } from '@reazndev/ruby-ui/lightbox';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 
 interface DemoPhoto {
   readonly src: string;
@@ -15287,8 +15165,8 @@ crosshair that snaps to the nearest point, and the legend toggles series.
 ## Quick start
 
 ```ts
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports, RubyLineChart]
 
 labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
@@ -15377,8 +15255,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyLineChart, type RubyChartSeries } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
+import { type RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 const END = new Date(2026, 10, 19);
 
@@ -15472,7 +15351,7 @@ that dip below the baseline, such as "p" and "g". The line darkens on hover.
 ## Quick start
 
 ```ts
-import { RubyLink } from '@reazndev/ruby-ui/actions';
+import { RubyLink } from '@reazndev/ruby-ui/link';
 // imports: [RubyLink]
 ```
 
@@ -15544,7 +15423,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLink } from '@reazndev/ruby-ui/actions';
+import { RubyLink } from '@reazndev/ruby-ui/link';
 
 @Component({
   selector: 'app-example',
@@ -15613,7 +15492,7 @@ light up on hover; display rows stay still.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyListImports } from '@reazndev/ruby-ui/display';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
 import { RubyIcon, rubyInbox, rubyStar } from '@reazndev/ruby-ui/icons';
 // imports: [RubyListImports, RubyIcon]
 
@@ -15657,7 +15536,7 @@ protected readonly rubyStar = rubyStar;
 ## Patterns
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 import { rubyFile, rubyChevronRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyAutoSkeleton]
 
@@ -15735,7 +15614,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyListImports, type RubyListLook } from '@reazndev/ruby-ui/display';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
 import {
   RubyIcon,
   type RubyIconData,
@@ -15744,6 +15623,7 @@ import {
   rubyUser,
   rubyUsers,
 } from '@reazndev/ruby-ui/icons';
+import { type RubyListLook } from '@reazndev/ruby-ui/display';
 
 interface Row {
   title: string;
@@ -15841,7 +15721,8 @@ that slides between rows and follows the pointer.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyListbox } from '@reazndev/ruby-ui/listbox';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
 statuses: RubyPickOption<string>[] = [
@@ -15964,7 +15845,7 @@ The [option list](option-list.md#restyling) height and radius take precedence wh
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyListboxImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyListboxImports } from '@reazndev/ruby-ui/listbox';
 import {
   rubyCircle,
   rubyCircleCheck,
@@ -15972,6 +15853,7 @@ import {
   rubyClock,
   rubyLoaderCircle,
 } from '@reazndev/ruby-ui/icons';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
@@ -16059,7 +15941,7 @@ the raw WebGL2 the other pixel effects use. The showcase grass picture comes fro
 ## Quick start
 
 ```ts
-import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyLivingAscii } from '@reazndev/ruby-ui/living-ascii';
 // imports: [RubyLivingAscii]
 ```
 
@@ -16138,8 +16020,8 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
-import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
+import { RubyLivingAscii } from '@reazndev/ruby-ui/living-ascii';
 
 const DEMO = {
   lake: 'media/lake-after.jpg',
@@ -16223,7 +16105,9 @@ block heading.
 ## Quick start
 
 ```ts
-import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
+import { RubyLogoStrip } from '@reazndev/ruby-ui/logo-strip';
+import { RubyQuotes } from '@reazndev/ruby-ui/quotes';
+import { RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyLogoStrip, RubyQuotes]
 
 clients: RubyLogo[] = [
@@ -16274,7 +16158,8 @@ The rows loop by copying their cards, and the copies are static. Keep buttons an
 template.
 
 ```ts
-import { RubyQuotes, RubyQuoteTemplate } from '@reazndev/ruby-ui/blocks';
+import { RubyQuotes } from '@reazndev/ruby-ui/quotes';
+import { RubyQuoteTemplate } from '@reazndev/ruby-ui/quote-template';
 // imports: [RubyQuotes, RubyQuoteTemplate]
 ```
 
@@ -16289,7 +16174,7 @@ import { RubyQuotes, RubyQuoteTemplate } from '@reazndev/ruby-ui/blocks';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -16339,7 +16224,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLogoStrip, type RubyLogo } from '@reazndev/ruby-ui/blocks';
+import { RubyLogoStrip } from '@reazndev/ruby-ui/logo-strip';
+import { type RubyLogo } from '@reazndev/ruby-ui/blocks';
 
 const LOGOS: readonly RubyLogo[] = [
   {
@@ -16428,7 +16314,7 @@ A row of items that loops sideways forever, copied to fill the width, and stops 
 ## Quick start
 
 ```ts
-import { RubyMarquee } from '@reazndev/ruby-ui/media';
+import { RubyMarquee } from '@reazndev/ruby-ui/marquee';
 // imports: [RubyMarquee]
 ```
 
@@ -16467,7 +16353,7 @@ Set an app-wide default with `provideRuby({ defaults: { marquee: { speed: 30 } }
 Additional imports for these examples
 
 ```ts
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 // imports: [RubyImage]
 ```
 
@@ -16525,7 +16411,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyImage, RubyMarquee } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
+import { RubyMarquee } from '@reazndev/ruby-ui/marquee';
 
 interface DemoPhoto {
   readonly src: string;
@@ -16636,10 +16523,10 @@ Menu rows are at least 40 px tall on touch screens.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyIcon, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui/icons';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 // imports: [RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd]
 // in the class
 protected readonly copy = rubyCopy;
@@ -16797,8 +16684,8 @@ trigger does not reach it. The context menu reads the same variables. See
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import {
   RubyIcon,
   rubyChevronDown,
@@ -16808,7 +16695,7 @@ import {
   rubyPencil,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 
 @Component({
   selector: 'app-example',
@@ -16924,7 +16811,8 @@ One chat turn: a recessed bubble for the user, a full-width answer on the ground
 ## Quick start
 
 ```ts
-import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui/ai';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 // imports: [RubyMessageImports, RubyStreamingText]
 ```
 
@@ -16994,7 +16882,7 @@ Keep each rating with its own reply.
 ```
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 
@@ -17073,21 +16961,21 @@ import {
   Injectable,
   type OnDestroy,
 } from '@angular/core';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import {
-  RubyMessageImports,
-  RubyPromptComposerImports,
-  RubySuggestionsImports,
-  RubyModelPicker,
-  RubyReasoning,
-  RubyToolCall,
-  RubyStreamingText,
-  RubyThread,
   type RubyComposerLayout,
   type RubyMessageActionsLook,
   type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
@@ -17523,7 +17411,7 @@ danger at `danger`.
 ## Quick start
 
 ```ts
-import { RubyMeter } from '@reazndev/ruby-ui/display';
+import { RubyMeter } from '@reazndev/ruby-ui/meter';
 // imports: [RubyMeter]
 ```
 
@@ -17605,7 +17493,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMeter } from '@reazndev/ruby-ui/display';
+import { RubyMeter } from '@reazndev/ruby-ui/meter';
 
 @Component({
   selector: 'app-example',
@@ -17695,7 +17583,7 @@ On short screens the list and effort controls scroll inside the popover.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
 import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyModelPicker]
 
@@ -17743,7 +17631,8 @@ effort = signal('high');
 
 ```ts
 import { computed, signal } from '@angular/core';
-import { RubyOptionTemplate, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionTemplate } from '@reazndev/ruby-ui/option-template';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyModelPicker, RubyOptionTemplate]
 
 interface Model { id: string; name: string; context: string }
@@ -17812,21 +17701,21 @@ import {
   Injectable,
   type OnDestroy,
 } from '@angular/core';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import {
-  RubyMessageImports,
-  RubyPromptComposerImports,
-  RubySuggestionsImports,
-  RubyModelPicker,
-  RubyReasoning,
-  RubyToolCall,
-  RubyStreamingText,
-  RubyThread,
   type RubyComposerLayout,
   type RubyMessageActionsLook,
   type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
@@ -18288,9 +18177,9 @@ travel to their places in the dialog while the page blurs behind it.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
-import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
+import { RubyMorphDialog } from '@reazndev/ruby-ui/morph-dialog';
 // imports: [RubyMorphDialog, RubyButtonImports]
 protected readonly rubyArrowUpRight = rubyArrowUpRight;
 ```
@@ -18381,8 +18270,8 @@ protected readonly rubyArrowUpRight = rubyArrowUpRight;
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyMorphDialog } from '@reazndev/ruby-ui/morph-dialog';
 import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -18477,9 +18366,9 @@ fading in after the shape has grown.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyShare, rubyPlus, rubyListChecks, rubyFolder } from '@reazndev/ruby-ui/icons';
-import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
+import { RubyMorphPopover } from '@reazndev/ruby-ui/morph-popover';
 // imports: [RubyMorphPopover, RubyButtonImports]
 // in the class
 protected readonly rubyShare = rubyShare;
@@ -18574,8 +18463,8 @@ protected readonly newOpen = signal(false);
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyMorphPopover } from '@reazndev/ruby-ui/morph-popover';
 import {
   rubyCopy,
   rubyFileText,
@@ -18715,7 +18604,8 @@ chips (the field grows to fit them), or as a rolling count.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyMultiSelect } from '@reazndev/ruby-ui/multi-select';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyMultiSelect]
 
 labels: RubyPickOption<string>[] = [
@@ -18865,7 +18755,8 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMultiSelect, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyMultiSelect } from '@reazndev/ruby-ui/multi-select';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const LABELS: Array<RubyPickOption<string>> = [
   { value: 'bug', label: 'Bug', keywords: ['defect', 'broken'] },
@@ -18961,7 +18852,7 @@ another slides and resizes that panel instead of closing and reopening it.
 ## Quick start
 
 ```ts
-import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
+import { RubyNavMenuImports } from '@reazndev/ruby-ui/nav-menu';
 // imports: [RubyNavMenuImports]
 ```
 
@@ -19065,7 +18956,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyNavMenuImports, type RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
+import { RubyNavMenuImports } from '@reazndev/ruby-ui/nav-menu';
 import {
   RubyIcon,
   rubyBox,
@@ -19078,6 +18969,7 @@ import {
   rubyUsers,
   rubyZap,
 } from '@reazndev/ruby-ui/icons';
+import { type RubyNavMenuVariant } from '@reazndev/ruby-ui/navigation';
 
 @Component({
   selector: 'app-example',
@@ -19213,7 +19105,8 @@ digits that roll to each new value when the user is not typing.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyFormFieldImports, RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyNumberField } from '@reazndev/ruby-ui/number-field';
 // imports: [RubyFormFieldImports, RubyNumberField]
 protected readonly qty = signal<number | null>(1);
 ```
@@ -19347,7 +19240,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyFormFieldImports, RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyNumberField } from '@reazndev/ruby-ui/number-field';
 import { RubyIcon, rubyUsers } from '@reazndev/ruby-ui/icons';
 import { FormControl, Validators } from '@angular/forms';
 
@@ -19482,7 +19376,8 @@ A custom select body. The primitive owns the keyboard and the active option; the
 asks the primitive to activate what the pointer is over.
 
 ```ts
-import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionListImports } from '@reazndev/ruby-ui/option-list';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { input } from '@angular/core';
 import { NgpSelectOption, injectSelectState } from 'ng-primitives/select';
 // imports: [RubyOptionListImports, NgpSelectOption]
@@ -19627,21 +19522,21 @@ import {
   LOCALE_ID,
   ViewEncapsulation,
 } from '@angular/core';
-import { RubyTableImports, RubyAutoSkeleton, type RubyColumn } from '@reazndev/ruby-ui/data';
-import {
-  RubyListImports,
-  RubyAvatarGroup,
-  RubyAvatar,
-  RubyDescriptionList,
-  type RubyAvatarPerson,
-  RubyProgress,
-} from '@reazndev/ruby-ui/display';
-import { RubyOptionListImports, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { RubyStatusDot, skeletonSamples } from '@reazndev/ruby-ui/feedback';
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyTableImports } from '@reazndev/ruby-ui/table';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
+import { RubyOptionListImports } from '@reazndev/ruby-ui/option-list';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
+import { RubyAvatarGroup } from '@reazndev/ruby-ui/avatar-group';
+import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/description-list';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { RubyImage } from '@reazndev/ruby-ui/image';
+import { type RubyColumn } from '@reazndev/ruby-ui/data';
+import { type RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { skeletonSamples } from '@reazndev/ruby-ui/feedback';
 import {
   rubyGlobe,
   rubyServer,
@@ -19649,7 +19544,9 @@ import {
   rubyArrowUpRight,
   RubyIcon,
 } from '@reazndev/ruby-ui/icons';
-import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyProgress } from '@reazndev/ruby-ui/progress';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 
 const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1 };
 
@@ -20137,7 +20034,7 @@ pasting, and separate recessed cells show each character.
 ## Quick start
 
 ```ts
-import { RubyOtp } from '@reazndev/ruby-ui/fields';
+import { RubyOtp } from '@reazndev/ruby-ui/otp';
 // imports: [RubyOtp]
 ```
 
@@ -20235,7 +20132,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyOtp } from '@reazndev/ruby-ui/fields';
+import { RubyOtp } from '@reazndev/ruby-ui/otp';
 
 @Component({
   selector: 'app-example',
@@ -20300,7 +20197,7 @@ between numbers, and gaps mark skipped pages.
 
 ```ts
 import { signal, computed } from '@angular/core';
-import { RubyPagination } from '@reazndev/ruby-ui/navigation';
+import { RubyPagination } from '@reazndev/ruby-ui/pagination';
 // imports: [RubyPagination]
 
 readonly page = signal(1);
@@ -20451,7 +20348,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyPagination } from '@reazndev/ruby-ui/navigation';
+import { RubyPagination } from '@reazndev/ruby-ui/pagination';
 
 @Component({
   selector: 'app-example',
@@ -20503,7 +20400,7 @@ eye morphs to a crossed eye, and an optional three-bar strength meter.
 ## Quick start
 
 ```ts
-import { RubyPasswordImports } from '@reazndev/ruby-ui/fields';
+import { RubyPasswordImports } from '@reazndev/ruby-ui/password';
 // imports: [RubyPasswordImports]
 ```
 
@@ -20558,7 +20455,7 @@ protected readonly score: RubyPasswordScorer = (password, minLength) =>
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyFormFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
 // imports: [RubyFormFieldImports]
 
 // In the component
@@ -20631,7 +20528,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyPasswordImports, RubyFormFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyPasswordImports } from '@reazndev/ruby-ui/password';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
 
 @Component({
   selector: 'app-example',
@@ -20711,9 +20609,9 @@ When neither side of the trigger has enough room, the panel shifts into view. Ta
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyShare, rubyCopy } from '@reazndev/ruby-ui/icons';
-import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
+import { RubyPopoverImports } from '@reazndev/ruby-ui/popover';
 // imports: [RubyButtonImports, RubyPopoverImports]
 
 protected readonly share = rubyShare;
@@ -20811,8 +20709,8 @@ the trigger does not reach it. See [Restyling](../restyling.md).
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyPopoverImports } from '@reazndev/ruby-ui/popover';
 import { rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -20926,7 +20824,7 @@ until progress reaches 1, exit, then `(done)`.
 ## Quick start
 
 ```ts
-import { RubyCounterPreloader } from '@reazndev/ruby-ui/showpiece';
+import { RubyCounterPreloader } from '@reazndev/ruby-ui/counter-preloader';
 // imports: [RubyCounterPreloader]
 ```
 
@@ -21008,16 +20906,14 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
-import {
-  RubyCounterPreloader,
-  type RubyCounterPreloaderVariant,
-  type RubyPreloader,
-} from '@reazndev/ruby-ui/showpiece';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
+import { RubyCounterPreloader } from '@reazndev/ruby-ui/counter-preloader';
 import { NgTemplateOutlet } from '@angular/common';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { type RubyCounterPreloaderVariant, type RubyPreloader } from '@reazndev/ruby-ui/showpiece';
 
 @Component({
   selector: 'app-example',
@@ -21123,7 +21019,8 @@ value when the period changes, and one tier can carry a badge cut into its top e
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
+import { RubyPricingImports } from '@reazndev/ruby-ui/pricing';
+import { RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyPricingImports]
 
 tiers: RubyPriceTier[] = [
@@ -21175,7 +21072,7 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -21209,8 +21106,8 @@ The tier keeps its heading, its call to action and its badge. Keep buttons and l
 templates, since each tier already has one action.
 
 ```ts
-import { RubyPricingImports } from '@reazndev/ruby-ui/blocks';
-import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyPricingImports } from '@reazndev/ruby-ui/pricing';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPricingImports, RubySlidingNumber, RubyIcon]
 
@@ -21277,11 +21174,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import {
-  RubyPricingImports,
-  type RubyPricingPeriod,
-  type RubyPriceTier,
-} from '@reazndev/ruby-ui/blocks';
+import { RubyPricingImports } from '@reazndev/ruby-ui/pricing';
+import { type RubyPricingPeriod, type RubyPriceTier } from '@reazndev/ruby-ui/blocks';
 
 const TIERS: readonly RubyPriceTier[] = [
   {
@@ -21367,7 +21261,7 @@ travels the track.
 ## Quick start
 
 ```ts
-import { RubyProgress } from '@reazndev/ruby-ui/display';
+import { RubyProgress } from '@reazndev/ruby-ui/progress';
 // imports: [RubyProgress]
 ```
 
@@ -21451,7 +21345,7 @@ The ring takes its size from the `size` input. Set them on one element, a contai
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyProgress } from '@reazndev/ruby-ui/display';
+import { RubyProgress } from '@reazndev/ruby-ui/progress';
 
 @Component({
   selector: 'app-example',
@@ -21513,7 +21407,7 @@ of its positioned parent.
 ## Quick start
 
 ```ts
-import { RubyProgressiveBlur } from '@reazndev/ruby-ui/effects';
+import { RubyProgressiveBlur } from '@reazndev/ruby-ui/progressive-blur';
 // imports: [RubyProgressiveBlur]
 ```
 
@@ -21589,8 +21483,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyProgressiveBlur } from '@reazndev/ruby-ui/effects';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyProgressiveBlur } from '@reazndev/ruby-ui/progressive-blur';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -21670,7 +21565,8 @@ its card. The dialog folds back into the card faster on close.
 ## Quick start
 
 ```ts
-import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { RubyProject } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyProjectGrid]
 
 projects: RubyProject[] = [
@@ -21740,9 +21636,11 @@ Four templates replace parts of each project. Each gets the project as `let-proj
   card below it.
 
 ```ts
-import {
-  RubyProjectBody, RubyProjectCover, RubyProjectGrid, RubyProjectMeta, RubyProjectTitle,
-} from '@reazndev/ruby-ui/blocks';
+import { RubyProjectBody } from '@reazndev/ruby-ui/project-body';
+import { RubyProjectCover } from '@reazndev/ruby-ui/project-cover';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { RubyProjectMeta } from '@reazndev/ruby-ui/project-meta';
+import { RubyProjectTitle } from '@reazndev/ruby-ui/project-title';
 // imports: [RubyProjectGrid, RubyProjectCover, RubyProjectTitle, RubyProjectMeta, RubyProjectBody]
 ```
 
@@ -21762,7 +21660,7 @@ import {
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -21811,7 +21709,8 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyProjectGrid, type RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { type RubyProject } from '@reazndev/ruby-ui/blocks';
 
 const PROJECTS: readonly RubyProject[] = [
   {
@@ -21934,8 +21833,8 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPromptComposerImports, RubyButtonImports]
 
@@ -21999,7 +21898,7 @@ Additional imports for these examples
 
 ```ts
 import { rubyPencil } from '@reazndev/ruby-ui/icons';
-import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
 // imports: [RubyModelPicker]
 
 // In the component
@@ -22042,8 +21941,10 @@ Mentions and commands. The composer finds the trigger and hands you the keys; yo
 
 ```ts
 import { computed, signal } from '@angular/core';
-import { type RubyComposerTrigger, type RubyPromptComposer } from '@reazndev/ruby-ui/ai';
-import { RubyListbox, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyComposerTrigger } from '@reazndev/ruby-ui/ai';
+import { type RubyPromptComposer } from '@reazndev/ruby-ui/prompt-composer';
+import { RubyListbox } from '@reazndev/ruby-ui/listbox';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
 // In the component
@@ -22162,21 +22063,21 @@ import {
   Injectable,
   type OnDestroy,
 } from '@angular/core';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import {
-  RubyMessageImports,
-  RubyPromptComposerImports,
-  RubySuggestionsImports,
-  RubyModelPicker,
-  RubyReasoning,
-  RubyToolCall,
-  RubyStreamingText,
-  RubyThread,
   type RubyComposerLayout,
   type RubyMessageActionsLook,
   type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
@@ -22633,7 +22534,7 @@ the picked well turns ruby with a dot that grows into place.
 ## Quick start
 
 ```ts
-import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyRadioGroupImports } from '@reazndev/ruby-ui/radio-group';
 // imports: [RubyRadioGroupImports]
 ```
 
@@ -22726,7 +22627,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyRadioGroupImports } from '@reazndev/ruby-ui/radio-group';
 
 @Component({
   selector: 'app-example',
@@ -22794,7 +22695,7 @@ previews a value, a click sets it.
 ```ts
 import { signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RubyRating } from '@reazndev/ruby-ui/choice';
+import { RubyRating } from '@reazndev/ruby-ui/rating';
 // imports: [RubyRating, ReactiveFormsModule]
 protected readonly effort = new FormControl(3, { nonNullable: true });
 protected readonly score = signal(3);
@@ -22880,7 +22781,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyRating } from '@reazndev/ruby-ui/choice';
+import { RubyRating } from '@reazndev/ruby-ui/rating';
 
 @Component({
   selector: 'app-example',
@@ -22942,7 +22843,9 @@ The work shown before an answer: a collapsible "Thinking" block that counts its 
 ## Quick start
 
 ```ts
-import { RubyReasoning, RubyStreamingText, RubyToolCall } from '@reazndev/ruby-ui/ai';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
 // imports: [RubyReasoning, RubyStreamingText, RubyToolCall]
 ```
 
@@ -23049,8 +22952,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal, DestroyRef, inject } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyReasoning, RubyStreamingText, type RubyToolStatus } from '@reazndev/ruby-ui/ai';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { type RubyToolStatus } from '@reazndev/ruby-ui/ai';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
 const DEMO_THOUGHTS =
@@ -23226,7 +23131,7 @@ timer.
 ## Quick start
 
 ```ts
-import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/data';
+import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/relative-time-pipe';
 // imports: [RubyRelativeTimePipe]
 ```
 
@@ -23299,8 +23204,8 @@ until [`RubyConfig.setLocale`](../configuration.md#change-the-language-live) cha
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyListImports } from '@reazndev/ruby-ui/display';
-import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/data';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
+import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/relative-time-pipe';
 
 const MINUTE = 60_000;
 
@@ -23374,7 +23279,8 @@ A floating pill at the bottom of a scroll container that shows while there are u
 ## Quick start
 
 ```ts
-import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui/patterns';
+import { RubySaveBar } from '@reazndev/ruby-ui/save-bar';
+import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 // imports: [RubySaveBar, RubySettingsImports]
 ```
 
@@ -23491,9 +23397,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, computed, inject, signal } from '@angular/core';
-import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
-import { RubySettingsImports, RubySaveBar } from '@reazndev/ruby-ui/patterns';
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
+import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
+import { RubySaveBar } from '@reazndev/ruby-ui/save-bar';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 
 interface Prefs {
@@ -23607,7 +23514,7 @@ A native scroll container with an overlay thumb, an edge fade and a focusable vi
 ## Quick start
 
 ```ts
-import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 // imports: [RubyScrollArea]
 
 readonly rows = Array.from({ length: 50 }, (_, id) => ({ id, title: `Entry ${id + 1}` }));
@@ -23641,7 +23548,7 @@ readonly rows = Array.from({ length: 50 }, (_, id) => ({ id, title: `Entry ${id 
 ## Patterns
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports]
 
 readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).join('\n');
@@ -23704,7 +23611,8 @@ readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).j
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports, RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 import { NgTemplateOutlet } from '@angular/common';
 
 const ROWS = [
@@ -23798,7 +23706,7 @@ A directive that fades the edges of a scroll container. The fade grows with the 
 ## Quick start
 
 ```ts
-import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
+import { RubyScrollFade } from '@reazndev/ruby-ui/scroll-fade';
 // imports: [RubyScrollFade]
 ```
 
@@ -23869,7 +23777,8 @@ content. Overlay scrollbars take no room and fade with it.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports, RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 import { NgTemplateOutlet } from '@angular/common';
 
 const ROWS = [
@@ -23975,7 +23884,7 @@ optional shortcut focuses it from anywhere.
 ## Quick start
 
 ```ts
-import { RubySearchImports } from '@reazndev/ruby-ui/fields';
+import { RubySearchImports } from '@reazndev/ruby-ui/search';
 // imports: [RubySearchImports]
 ```
 
@@ -24058,8 +23967,9 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySearchImports, RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubySearchImports } from '@reazndev/ruby-ui/search';
 import { RubyIcon, rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 
 @Component({
   selector: 'app-example',
@@ -24160,7 +24070,8 @@ A titled group: an `h2` heading, an optional one-line description and the conten
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubySection } from '@reazndev/ruby-ui/section';
 // imports: [RubyCardImports, RubySection]
 ```
 
@@ -24198,7 +24109,7 @@ from a CMS. Render Markdown to HTML before binding it. Angular sanitizes the nor
 `[innerHTML]` binding.
 
 ```ts
-import { RubyProse } from '@reazndev/ruby-ui/layout';
+import { RubyProse } from '@reazndev/ruby-ui/prose';
 // imports: [RubyProse]
 ```
 
@@ -24211,7 +24122,7 @@ import { RubyProse } from '@reazndev/ruby-ui/layout';
 ```
 
 ```ts
-import { RubyStack } from '@reazndev/ruby-ui/layout';
+import { RubyStack } from '@reazndev/ruby-ui/stack';
 // imports: [RubyStack]
 ```
 
@@ -24261,8 +24172,9 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
-import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/description-list';
+import { RubySection } from '@reazndev/ruby-ui/section';
 import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
@@ -24331,7 +24243,7 @@ Long labels fade at the trailing edge. The label keeps room above and below for 
 ## Quick start
 
 ```ts
-import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
 // imports: [RubySegmentedImports]
 
 range = 'day';
@@ -24456,7 +24368,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
 
 @Component({
   selector: 'app-example',
@@ -24520,7 +24432,8 @@ The combobox reports its disabled state to screen readers.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubySelect } from '@reazndev/ruby-ui/select';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubySelect]
 
 statuses: RubyPickOption<string>[] = [
@@ -24750,7 +24663,7 @@ list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySelect, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubySelect } from '@reazndev/ruby-ui/select';
 import {
   rubyCircle,
   rubyCircleCheck,
@@ -24758,6 +24671,7 @@ import {
   rubyClock,
   rubyLoaderCircle,
 } from '@reazndev/ruby-ui/icons';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const STATUSES: Array<RubyPickOption<string>> = [
   { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
@@ -24823,7 +24737,8 @@ A 1px divider in the row-line color, horizontal by default, announced to assisti
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubySeparator } from '@reazndev/ruby-ui/separator';
 // imports: [RubyCardImports, RubySeparator]
 ```
 
@@ -24853,7 +24768,7 @@ import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 
@@ -24903,7 +24818,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubySeparator } from '@reazndev/ruby-ui/separator';
 
 @Component({
   selector: 'app-example',
@@ -24962,8 +24878,9 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
-import { RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySettingsImports } from '@reazndev/ruby-ui/patterns';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
+import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 // imports: [RubySettingsImports, RubySwitch, RubySegmentedImports]
 ```
 
@@ -25006,8 +24923,8 @@ The exact width depends on the control and the translated labels. A single switc
 checkbox or button stays beside the label.
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyThemeToggle } from '@reazndev/ruby-ui/theme-toggle';
 // imports: [RubyButtonImports, RubyThemeToggle]
 ```
 
@@ -25073,9 +24990,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubySettingsImports } from '@reazndev/ruby-ui/patterns';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
+import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
 
 @Component({
   selector: 'app-example',
@@ -25169,7 +25087,7 @@ film, glitch, duotone, thermal, X-ray, sketch, oil paint, bloom, zoom blur, liqu
 ## Quick start
 
 ```ts
-import { RubyPixelFx } from '@reazndev/ruby-ui/pixel';
+import { RubyPixelFx } from '@reazndev/ruby-ui/pixel-fx';
 // imports: [RubyPixelFx]
 ```
 
@@ -25299,8 +25217,8 @@ still at Instant.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
-import { RubyPixelFx } from '@reazndev/ruby-ui/pixel';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
+import { RubyPixelFx } from '@reazndev/ruby-ui/pixel-fx';
 
 const DEMO = {
   lake: 'media/lake-after.jpg',
@@ -25398,7 +25316,7 @@ A directive that clips its element to the outline of the nearest `rubyShape` box
 
 ```ts
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
 // imports: [RubyLayer, RubyShape, RubyShapeClip]
 ```
 
@@ -25429,7 +25347,7 @@ notches with `rubyShape` (its `kind` and `target`), and the paint with `rubyLaye
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyExpand } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 
@@ -25480,9 +25398,10 @@ In the component, `notch` is `notchShape` from `@reazndev/ruby-ui`, and the figu
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import {
   RubyIcon,
   rubyArrowUpRight,
@@ -25491,8 +25410,8 @@ import {
   rubySearch,
   rubyStar,
 } from '@reazndev/ruby-ui/icons';
-import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
-import { RubyCursor } from '@reazndev/ruby-ui/showpiece';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
+import { RubyCursor } from '@reazndev/ruby-ui/cursor';
 
 @Component({
   selector: 'app-example',
@@ -25728,7 +25647,8 @@ pinch() { this.shape().animateTo({ '--neck': -12 }); }
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -25826,9 +25746,9 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyInbox, rubyMenu, rubyStar } from '@reazndev/ruby-ui/icons';
-import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
+import { RubySidebarImports } from '@reazndev/ruby-ui/sidebar';
 // imports: [RubySidebarImports, RubyButtonImports]
 
 protected readonly rubyStar = rubyStar;
@@ -25943,7 +25863,7 @@ For three or four phone destinations, keep the labels visible. Put the navigatio
 
 ```ts
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports, RouterLink, RouterLinkActive]
 ```
 
@@ -26219,9 +26139,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAvatar, RubyBadge } from '@reazndev/ruby-ui/display';
+import { RubySidebarImports } from '@reazndev/ruby-ui/sidebar';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
+import { RubyBadge } from '@reazndev/ruby-ui/badge';
 import {
   rubyBookOpen,
   rubyCalendar,
@@ -26419,7 +26340,7 @@ it. It has no size of its own: set width and height in CSS.
 ## Quick start
 
 ```ts
-import { RubySkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubySkeleton } from '@reazndev/ruby-ui/skeleton';
 // imports: [RubySkeleton]
 ```
 
@@ -26451,7 +26372,7 @@ Pick the shape of the content that will replace it, so the swap keeps the same c
 ## Patterns
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 // imports: [RubyAutoSkeleton]
 ```
 
@@ -26506,8 +26427,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubySkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubySkeleton } from '@reazndev/ruby-ui/skeleton';
 
 const FETCH_MS = 1600;
 
@@ -26582,7 +26503,7 @@ A play button that opens into a mini player: a sunken bar slides out from under 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
+import { RubySlideOutPlayer } from '@reazndev/ruby-ui/slide-out-player';
 // imports: [RubySlideOutPlayer]
 protected readonly playing = signal(false);
 ```
@@ -26655,7 +26576,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
+import { RubySlideOutPlayer } from '@reazndev/ruby-ui/slide-out-player';
 
 const LENGTH = 214;
 
@@ -26736,7 +26657,7 @@ A disabled slider exposes its disabled state on each thumb, including both ends 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubySliderImports } from '@reazndev/ruby-ui/choice';
+import { RubySliderImports } from '@reazndev/ruby-ui/slider';
 // imports: [RubySliderImports]
 protected readonly volume = signal(40);
 protected readonly price = signal<[number, number]>([20, 70]);
@@ -26844,7 +26765,7 @@ Set them on one element, a container or `:root`. They apply to the range slider 
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySliderImports } from '@reazndev/ruby-ui/choice';
+import { RubySliderImports } from '@reazndev/ruby-ui/slider';
 
 @Component({
   selector: 'app-example',
@@ -27000,7 +26921,10 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
 ```ts
 import { Component, computed, type ElementRef, signal, viewChildren } from '@angular/core';
-import { RubyIndicator, RubyHoverZone, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyIndicator } from '@reazndev/ruby-ui/indicator';
+import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 
 @Component({
   selector: 'app-example',
@@ -27079,7 +27003,7 @@ A formatted number whose digits roll to each new value, with tabular figures and
 ## Quick start
 
 ```ts
-import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 // imports: [RubySlidingNumber]
 ```
 
@@ -27159,8 +27083,8 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 import { rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -27266,7 +27190,7 @@ long moves and keeps up with fast typing. The input stays the real, accessible f
 ## Quick start
 
 ```ts
-import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
+import { RubySmoothCaret } from '@reazndev/ruby-ui/smooth-caret';
 // imports: [RubySmoothCaret]
 ```
 
@@ -27349,8 +27273,9 @@ stays visible at Instant speed and in forced colors.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubySmoothCaret } from '@reazndev/ruby-ui/smooth-caret';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import { RubyIcon, rubyAtSign } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -27421,7 +27346,7 @@ whole row lights up on hover, a mouse can drag the row from anywhere.
 ## Quick start
 
 ```ts
-import { RubySortableListImports } from '@reazndev/ruby-ui/data';
+import { RubySortableListImports } from '@reazndev/ruby-ui/sortable-list';
 // imports: [RubySortableListImports]
 ```
 
@@ -27469,7 +27394,7 @@ Either way, the dragged item lifts to the top layer and slides into its slot.
 Additional imports for these examples
 
 ```ts
-import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 // imports: [RubyEmptyState]
 ```
 
@@ -27558,7 +27483,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySortableListImports } from '@reazndev/ruby-ui/data';
+import { RubySortableListImports } from '@reazndev/ruby-ui/sortable-list';
 
 interface Task {
   title: string;
@@ -27652,7 +27577,7 @@ itself in and takes its size and color from CSS.
 ## Quick start
 
 ```ts
-import { RubySparkline } from '@reazndev/ruby-ui/data';
+import { RubySparkline } from '@reazndev/ruby-ui/sparkline';
 // imports: [RubySparkline]
 ```
 
@@ -27742,7 +27667,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySparkline } from '@reazndev/ruby-ui/data';
+import { RubySparkline } from '@reazndev/ruby-ui/sparkline';
 
 const SERIES = [
   [12, 14, 13, 17, 16, 21, 19, 24, 23, 27, 26, 31],
@@ -27816,7 +27741,7 @@ becomes still dots.
 ## Quick start
 
 ```ts
-import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+import { RubySpinner } from '@reazndev/ruby-ui/spinner';
 // imports: [RubySpinner]
 ```
 
@@ -27850,7 +27775,7 @@ There are no variants. Set the look with `size` and `color`.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -27898,7 +27823,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+import { RubySpinner } from '@reazndev/ruby-ui/spinner';
 
 @Component({
   selector: 'app-example',
@@ -27957,8 +27882,8 @@ A main action and a menu toggle joined into one pill by a hairline seam. The tog
 ## Quick start
 
 ```ts
-import { RubySplitButton } from '@reazndev/ruby-ui/actions';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { RubySplitButton } from '@reazndev/ruby-ui/split-button';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 // imports: [RubySplitButton, RubyMenuImports]
 ```
 
@@ -28035,8 +27960,8 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
-import { RubySplitButton } from '@reazndev/ruby-ui/actions';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
+import { RubySplitButton } from '@reazndev/ruby-ui/split-button';
 import { RubyIcon, rubyCalendar, rubyGlobe, rubyZap } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -28127,7 +28052,7 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 ## Quick start
 
 ```ts
-import { RubySplitPane } from '@reazndev/ruby-ui/extras';
+import { RubySplitPane } from '@reazndev/ruby-ui/split-pane';
 // imports: [RubySplitPane]
 
 split = 50;
@@ -28164,7 +28089,7 @@ split = 50;
 ## Patterns
 
 ```ts
-import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 // imports: [RubyScrollArea]
 
 collapsed = false;
@@ -28235,10 +28160,10 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubySplitPane } from '@reazndev/ruby-ui/extras';
-import { RubyShape } from '@reazndev/ruby-ui';
+import { RubySplitPane } from '@reazndev/ruby-ui/split-pane';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import { RubyIcon, rubyFileText, rubyFolder } from '@reazndev/ruby-ui/icons';
-import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 import { NgTemplateOutlet } from '@angular/common';
 
 const FILES = [
@@ -28351,7 +28276,7 @@ Three layout elements with no box of their own: a column, a wrapping row and a r
 ## Quick start
 
 ```ts
-import { RubyStackImports } from '@reazndev/ruby-ui/layout';
+import { RubyStackImports } from '@reazndev/ruby-ui/stack';
 // imports: [RubyStackImports]
 ```
 
@@ -28393,8 +28318,9 @@ import { RubyStackImports } from '@reazndev/ruby-ui/layout';
 ## Patterns
 
 ```ts
-import { RubySection, RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubySection } from '@reazndev/ruby-ui/section';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubySection, RubyCardImports, RubyButtonImports]
 ```
 
@@ -28446,7 +28372,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStackImports } from '@reazndev/ruby-ui/layout';
+import { RubyStackImports } from '@reazndev/ruby-ui/stack';
 
 @Component({
   selector: 'app-example',
@@ -28498,7 +28424,7 @@ and it can run an arc around the ring while work is in progress.
 ## Quick start
 
 ```ts
-import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
 // imports: [RubyStatusDot]
 ```
 
@@ -28573,7 +28499,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStatusDot, type RubyStatus } from '@reazndev/ruby-ui/feedback';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { type RubyStatus } from '@reazndev/ruby-ui/feedback';
 
 @Component({
   selector: 'app-example',
@@ -28640,7 +28567,8 @@ the step is done or current. It shows progress; it does not navigate.
 ## Quick start
 
 ```ts
-import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
+import { RubyStepTrack } from '@reazndev/ruby-ui/step-track';
+import { RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyStepTrack]
 
 readonly steps: RubyStepTrackStep[] = [
@@ -28728,7 +28656,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStepTrack, type RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
+import { RubyStepTrack } from '@reazndev/ruby-ui/step-track';
+import { type RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 
 const SETUP_STEPS = [
   'Create a project',
@@ -28804,7 +28733,7 @@ goes on, a "2 of 4 · Team" caption, and Back and Continue under the content.
 ## Quick start
 
 ```ts
-import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
+import { RubyStepperImports } from '@reazndev/ruby-ui/stepper';
 // imports: [RubyStepperImports]
 ```
 
@@ -28849,7 +28778,7 @@ The CDK's error and state inputs do not add icons or messages to that row.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -28938,7 +28867,7 @@ root CDK direction at its initial value.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
+import { RubyStepperImports } from '@reazndev/ruby-ui/stepper';
 
 function person(first: string, last: string) {
   const id = first.toLowerCase();
@@ -29045,7 +28974,7 @@ Text that grows while a model answers: each new word blurs in once, words alread
 ## Quick start
 
 ```ts
-import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 // imports: [RubyStreamingText]
 ```
 
@@ -29090,7 +29019,8 @@ Additional imports for these examples
 ```ts
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { RubyReasoning, type RubyStreamLinkClick } from '@reazndev/ruby-ui/ai';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { type RubyStreamLinkClick } from '@reazndev/ruby-ui/ai';
 // imports: [RubyReasoning]
 ```
 
@@ -29166,8 +29096,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, signal, DestroyRef, inject } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
 const DEMO_ANSWER = `Ground the composer on a **−1 tray** and raise the card one step, so the send button can sit in the notch.
@@ -29332,7 +29262,7 @@ A wrapping row of starter-prompt pills that stagger in. Picking one fills the th
 ## Quick start
 
 ```ts
-import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
 import { RubyIcon, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubySuggestionsImports, RubyIcon]
 
@@ -29369,7 +29299,9 @@ There are no look options; the pills are always −1.
 Additional imports for these examples
 
 ```ts
-import { RubyThread, RubyMessageImports, RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 // imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
 ```
 
@@ -29440,21 +29372,21 @@ import {
   Injectable,
   type OnDestroy,
 } from '@angular/core';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import {
-  RubyMessageImports,
-  RubyPromptComposerImports,
-  RubySuggestionsImports,
-  RubyModelPicker,
-  RubyReasoning,
-  RubyToolCall,
-  RubyStreamingText,
-  RubyThread,
   type RubyComposerLayout,
   type RubyMessageActionsLook,
   type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
@@ -29888,7 +29820,7 @@ A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` 
 Import `RubySurface` alone. Angular resolves its shape and layer directives through the layout entry point.
 
 ```ts
-import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySurface } from '@reazndev/ruby-ui/surface';
 // imports: [RubySurface]
 ```
 
@@ -29921,7 +29853,7 @@ A well inside a −1 surface steps down to −2 automatically. Set the padding i
 
 ```ts
 import { RubyIcon, rubyUpload } from '@reazndev/ruby-ui/icons';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyIcon, RubyButtonImports]
 
 // In the component
@@ -29981,7 +29913,7 @@ A well is a surface on layer −1, so the same variable shapes both. Set them on
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySurface } from '@reazndev/ruby-ui/surface';
 
 @Component({
   selector: 'app-example',
@@ -30047,7 +29979,7 @@ when on. The text is the label, placed before the track.
 ## Quick start
 
 ```ts
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
 // imports: [RubySwitch]
 ```
 
@@ -30131,7 +30063,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
 
 @Component({
   selector: 'app-example',
@@ -30194,7 +30126,8 @@ link scrolls to its heading.
 ## Quick start
 
 ```ts
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { RubyToc } from '@reazndev/ruby-ui/toc';
+import { RubyTocItem } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyToc]
 
 readonly sections: RubyTocItem[] = [
@@ -30312,7 +30245,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyToc, type RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { RubyToc } from '@reazndev/ruby-ui/toc';
+import { type RubyTocItem } from '@reazndev/ruby-ui/navigation';
 
 const sections = (prefix: string): RubyTocItem[] => [
   { id: `${prefix}-intro`, label: 'Introduction' },
@@ -30399,7 +30333,8 @@ and a loading state.
 ```ts
 import { CurrencyPipe } from '@angular/common';
 import { signal } from '@angular/core';
-import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
+import { RubyTableImports } from '@reazndev/ruby-ui/table';
+import { RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
 // imports: [RubyTableImports, CurrencyPipe]
 
 interface Usage {
@@ -30486,8 +30421,9 @@ Additional imports for the examples below
 ```ts
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyStatusDot, RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 // imports: [DecimalPipe, RouterLink, RubyButtonImports, RubyStatusDot, RubyEmptyState]
 ```
 
@@ -30636,15 +30572,15 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 
 ```ts
 import { Component, signal } from '@angular/core';
+import { RubyTableImports } from '@reazndev/ruby-ui/table';
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { NgTemplateOutlet, DecimalPipe } from '@angular/common';
 import {
-  RubyTableImports,
   type RubyColumn,
   type RubySort,
   type RubyTableLook,
   type RubyTableNarrow,
 } from '@reazndev/ruby-ui/data';
-import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
-import { NgTemplateOutlet, DecimalPipe } from '@angular/common';
 
 interface Usage {
   id: number;
@@ -30858,7 +30794,7 @@ one joined to its panel, two light.
 ## Quick start
 
 ```ts
-import { RubyTabsImports } from '@reazndev/ruby-ui/navigation';
+import { RubyTabsImports } from '@reazndev/ruby-ui/tabs';
 // imports: [RubyTabsImports]
 
 tab = 'usage';
@@ -31040,7 +30976,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTabsImports } from '@reazndev/ruby-ui/navigation';
+import { RubyTabsImports } from '@reazndev/ruby-ui/tabs';
 
 @Component({
   selector: 'app-example',
@@ -31125,7 +31061,7 @@ types, and can offer known tags as suggestions.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTagInput } from '@reazndev/ruby-ui/extras';
+import { RubyTagInput } from '@reazndev/ruby-ui/tag-input';
 // imports: [RubyTagInput]
 protected readonly tags = signal(['design', 'motion']);
 protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
@@ -31313,7 +31249,7 @@ variables. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyTagInput } from '@reazndev/ruby-ui/extras';
+import { RubyTagInput } from '@reazndev/ruby-ui/tag-input';
 
 const KNOWN = [
   'angular',
@@ -31382,7 +31318,7 @@ and the width follows each word.
 ## Quick start
 
 ```ts
-import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
+import { RubyTextLoop } from '@reazndev/ruby-ui/text-loop';
 // imports: [RubyTextLoop]
 
 protected readonly words = ['tactile', 'quick', 'quiet'];
@@ -31444,7 +31380,7 @@ Set an app-wide default with `provideRuby({ defaults: { textLoop: { interval: 40
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
+import { RubyTextLoop } from '@reazndev/ruby-ui/text-loop';
 
 @Component({
   selector: 'app-example',
@@ -31497,7 +31433,7 @@ Splits a sentence into words and reveals them in sequence, once, when the elemen
 ## Quick start
 
 ```ts
-import { RubyTextReveal } from '@reazndev/ruby-ui/effects';
+import { RubyTextReveal } from '@reazndev/ruby-ui/text-reveal';
 // imports: [RubyTextReveal]
 ```
 
@@ -31556,7 +31492,7 @@ import { RubyTextReveal } from '@reazndev/ruby-ui/effects';
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTextReveal } from '@reazndev/ruby-ui/effects';
+import { RubyTextReveal } from '@reazndev/ruby-ui/text-reveal';
 
 const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and at every speed.';
 
@@ -31611,7 +31547,7 @@ character settles at its own moment.
 ## Quick start
 
 ```ts
-import { RubyTextScramble } from '@reazndev/ruby-ui/effects';
+import { RubyTextScramble } from '@reazndev/ruby-ui/text-scramble';
 // imports: [RubyTextScramble]
 ```
 
@@ -31666,8 +31602,8 @@ Glyphs are mid-width letters and digits, so scrambled characters stay close to t
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyTextScramble } from '@reazndev/ruby-ui/effects';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyTextScramble } from '@reazndev/ruby-ui/text-scramble';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
 const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live'];
@@ -31735,7 +31671,7 @@ works in both themes.
 ## Quick start
 
 ```ts
-import { RubyTextShimmer } from '@reazndev/ruby-ui/effects';
+import { RubyTextShimmer } from '@reazndev/ruby-ui/text-shimmer';
 // imports: [RubyTextShimmer]
 ```
 
@@ -31811,7 +31747,7 @@ Set them on the element itself; the directive sets its own defaults there. See [
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTextShimmer } from '@reazndev/ruby-ui/effects';
+import { RubyTextShimmer } from '@reazndev/ruby-ui/text-shimmer';
 import { RubyIcon, rubySparkles } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -31866,7 +31802,7 @@ for the whole app.
 ## Quick start
 
 ```ts
-import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubyThemeToggle } from '@reazndev/ruby-ui/theme-toggle';
 // imports: [RubyThemeToggle]
 ```
 
@@ -31903,7 +31839,7 @@ To use the button in a sidebar or header, add these imports.
 
 ```ts
 import { RubyShape, RubyInteractive } from '@reazndev/ruby-ui';
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 // imports: [RubyShape, RubyInteractive, RubyTooltipTrigger]
 ```
 
@@ -31954,8 +31890,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
+import { RubyThemeToggle } from '@reazndev/ruby-ui/theme-toggle';
 import { RubyTheme } from '@reazndev/ruby-ui';
 
 @Component({
@@ -32028,7 +31964,9 @@ A chat's message list on the ng-primitives thread: it follows the stream, lets g
 ## Quick start
 
 ```ts
-import { RubyMessageImports, RubyPromptComposerImports, RubyThread } from '@reazndev/ruby-ui/ai';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
 // imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
 ```
 
@@ -32066,7 +32004,7 @@ For [saved reasoning](reasoning-and-tool-call.md#patterns), keep the elapsed sec
 message. Bind `[seconds]="m.seconds"` on the finished reasoning block.
 
 ```ts
-import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
 // imports: [RubySuggestionsImports]
 ```
 
@@ -32114,7 +32052,7 @@ import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
 ```
 
 ```ts
-import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+import { RubySpinner } from '@reazndev/ruby-ui/spinner';
 // imports: [RubySpinner]
 
 // In the component: ignore a second call while a page loads, and stop when the history ends
@@ -32177,21 +32115,21 @@ import {
   Injectable,
   type OnDestroy,
 } from '@angular/core';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import {
-  RubyMessageImports,
-  RubyPromptComposerImports,
-  RubySuggestionsImports,
-  RubyModelPicker,
-  RubyReasoning,
-  RubyToolCall,
-  RubyStreamingText,
-  RubyThread,
   type RubyComposerLayout,
   type RubyMessageActionsLook,
   type RubyToolStatus,
 } from '@reazndev/ruby-ui/ai';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 
 const DEMO_SHORT = `Sent. The answer streams in **word by word**, and send turns into stop until it ends.`;
@@ -32628,7 +32566,8 @@ draws a soft light that follows it.
 
 ```ts
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
-import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui/effects';
+import { RubySpotlight } from '@reazndev/ruby-ui/spotlight';
+import { RubyTilt } from '@reazndev/ruby-ui/tilt';
 // imports: [RubyTilt, RubySpotlight, RubyShape, RubyLayer]
 ```
 
@@ -32702,8 +32641,9 @@ Set it on the element itself; the directive sets its own default there. See [Res
 
 ```ts
 import { Component } from '@angular/core';
-import { RubySpotlight } from '@reazndev/ruby-ui/effects';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubySpotlight } from '@reazndev/ruby-ui/spotlight';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import { RubyIcon, rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -32765,7 +32705,7 @@ time, or `null` while incomplete.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
+import { RubyTimeField } from '@reazndev/ruby-ui/time-field';
 // imports: [RubyTimeField]
 
 start = signal<string | null>(null);
@@ -32869,7 +32809,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
+import { RubyTimeField } from '@reazndev/ruby-ui/time-field';
 
 @Component({
   selector: 'app-example',
@@ -32925,7 +32865,7 @@ time on each item.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTimelineImports } from '@reazndev/ruby-ui/data';
+import { RubyTimelineImports } from '@reazndev/ruby-ui/timeline';
 import { rubyCheck, rubyTag } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTimelineImports]
 
@@ -33026,7 +32966,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyTimelineImports, type RubyTimelineLook } from '@reazndev/ruby-ui/data';
+import { RubyTimelineImports } from '@reazndev/ruby-ui/timeline';
+import { type RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
   rubyCheck,
   rubyGitBranch,
@@ -33127,7 +33068,8 @@ providers: [provideRuby({}, withRubyToaster())]
 ```ts
 // in a component
 import { inject } from '@angular/core';
-import { RubyToastCard, RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyToastCard } from '@reazndev/ruby-ui/toast-card';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyToastCard] for the static card below
 
 private readonly toaster = inject(RubyToaster);
@@ -33236,7 +33178,8 @@ description, such as a name in bold. The context has the toast's data and `dismi
 
 ```ts
 import { viewChild } from '@angular/core';
-import { RubyToastContent, RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyToastContent } from '@reazndev/ruby-ui/toast-content';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyToastContent]
 
 private readonly shared = viewChild.required(RubyToastContent);
@@ -33301,7 +33244,7 @@ them on `:root` for toasts. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import {
   type RubyToastData,
   RubyToaster,
@@ -33443,7 +33386,7 @@ ghost; on rises into a raised control cap.
 ## Quick start
 
 ```ts
-import { RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { RubyToggleButton } from '@reazndev/ruby-ui/toggle-button';
 import { signal } from '@angular/core';
 import { rubyBell, rubyBellOff, rubyBold } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleButton]
@@ -33485,7 +33428,7 @@ Bind with `[(selected)]` so clicks update your state.
 ## Patterns
 
 ```ts
-import { RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { RubyToolbarImports } from '@reazndev/ruby-ui/toolbar';
 import { rubyItalic } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToolbarImports]
 
@@ -33535,7 +33478,7 @@ A single toggle uses CSS corners. A toolbar draws adjacent selections as one G2 
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { RubyToggleButton } from '@reazndev/ruby-ui/toggle-button';
 import {
   rubyBell,
   rubyBellOff,
@@ -33624,7 +33567,7 @@ quiet pill that stretches and splits as they change.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyToggleGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyToggleGroupImports } from '@reazndev/ruby-ui/toggle-group';
 import { RubyIcon, rubyBold, rubyItalic } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleGroupImports, RubyIcon]
 protected readonly marks = signal<string[]>(['bold']);
@@ -33741,7 +33684,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyToggleGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyToggleGroupImports } from '@reazndev/ruby-ui/toggle-group';
 import { RubyIcon, rubyBold, rubyCode, rubyItalic, rubyUnderline } from '@reazndev/ruby-ui/icons';
 
 @Component({
@@ -33820,9 +33763,11 @@ value: pick one (alignment), shown by one highlight that slides to the pick, or 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports, RubyToggleButton, RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyToggleButton } from '@reazndev/ruby-ui/toggle-button';
+import { RubyToolbarImports } from '@reazndev/ruby-ui/toolbar';
 import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
-import { RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubySeparator } from '@reazndev/ruby-ui/separator';
 // imports: [RubyToolbarImports, RubySeparator, RubyButtonImports, RubyToggleButton]
 // in the class: protected readonly bold = rubyBold; italic = rubyItalic; link = rubyLink; isBold = signal(false);
 ```
@@ -33967,8 +33912,9 @@ variables size them. See [Restyling](../restyling.md).
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyToolbarImports, RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubyToolbarImports } from '@reazndev/ruby-ui/toolbar';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubySeparator } from '@reazndev/ruby-ui/separator';
 import {
   rubyAlignCenter,
   rubyAlignLeft,
@@ -34087,9 +34033,9 @@ optional second line.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyArchive, rubyTrash, rubySend } from '@reazndev/ruby-ui/icons';
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 // imports: [RubyButtonImports, RubyTooltipTrigger]
 
 protected readonly archive = rubyArchive;
@@ -34193,9 +34139,10 @@ reach it. See [Restyling](../restyling.md).
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/navigation';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 import {
   rubyArchive,
   rubyClock,
@@ -34316,7 +34263,8 @@ selected node.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { RubyTree } from '@reazndev/ruby-ui/tree';
+import { RubyTreeNode } from '@reazndev/ruby-ui/data';
 import { rubyFileText } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTree]
 ```
@@ -34458,7 +34406,8 @@ On touch screens rows stay at least 40px tall. Set them on one element, a contai
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyTree, type RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { RubyTree } from '@reazndev/ruby-ui/tree';
+import { type RubyTreeNode } from '@reazndev/ruby-ui/data';
 import { rubyCode, rubyFileText, rubyImage } from '@reazndev/ruby-ui/icons';
 
 const FILES: RubyTreeNode[] = [
@@ -34562,7 +34511,7 @@ A `<video>` with a poster, a +1 control pill (play, scrubber, time, sound, full 
 ## Quick start
 
 ```ts
-import { RubyVideo } from '@reazndev/ruby-ui/media';
+import { RubyVideo } from '@reazndev/ruby-ui/video';
 // imports: [RubyVideo]
 ```
 
@@ -34670,7 +34619,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyVideo } from '@reazndev/ruby-ui/media';
+import { RubyVideo } from '@reazndev/ruby-ui/video';
 
 @Component({
   selector: 'app-example',
@@ -34730,7 +34679,7 @@ the effect adds a pause button for it.
 ## Quick start
 
 ```ts
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 // imports: [RubyDither]
 ```
 
@@ -34767,7 +34716,7 @@ Nothing to configure on the video source. Set these on the video itself:
 ## Patterns
 
 ```ts
-import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyAscii } from '@reazndev/ruby-ui/ascii';
 // imports: [RubyAscii]
 ```
 
@@ -34821,9 +34770,9 @@ readonly twoTone = ['--page', '--fg'];
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 import { notchShape } from '@reazndev/ruby-ui';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
@@ -35000,7 +34949,8 @@ Skip it when:
 
 ```ts
 import { provideRouter, RouterOutlet } from '@angular/router';
-import { withRubyViewTransitions, RubyViewTransitionImports } from '@reazndev/ruby-ui/effects';
+import { withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
+import { RubyViewTransitionImports } from '@reazndev/ruby-ui/view-transition';
 
 provideRouter(routes, withRubyViewTransitions());
 // imports: [RubyViewTransitionImports, RouterOutlet]
@@ -35053,7 +35003,7 @@ the primary region moves. A named outlet with no region around it cross-fades th
 
 ```ts
 import { RouterLink } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RouterLink, RubyButtonImports]
 ```
 
@@ -35130,9 +35080,10 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 ```ts
 import { Component, computed, inject } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyViewTransitionImports } from '@reazndev/ruby-ui/effects';
-import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyViewTransitionImports } from '@reazndev/ruby-ui/view-transition';
+import { RubyLayer } from '@reazndev/ruby-ui/layer';
+import { RubyShape } from '@reazndev/ruby-ui/shape';
 import {
   RouterLink,
   RouterOutlet,
@@ -35264,7 +35215,7 @@ can load the next page.
 ## Quick start
 
 ```ts
-import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
+import { RubyVirtualListImports } from '@reazndev/ruby-ui/virtual-list';
 // imports: [RubyVirtualListImports]
 ```
 
@@ -35315,7 +35266,7 @@ Supply a `rubyVirtualItem` template whenever the list has items. Its root elemen
 Additional imports for these examples
 
 ```ts
-import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 // imports: [RubyEmptyState]
 ```
 
@@ -35412,9 +35363,10 @@ Row height is the `itemSize` input, because the scroller measures with it. Set t
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { RubyVirtualListImports, type RubyVirtualListLook } from '@reazndev/ruby-ui/data';
-import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
+import { RubyVirtualListImports } from '@reazndev/ruby-ui/virtual-list';
+import { RubyScrollFade } from '@reazndev/ruby-ui/scroll-fade';
 import { NgTemplateOutlet } from '@angular/common';
+import { type RubyVirtualListLook } from '@reazndev/ruby-ui/data';
 
 const LEVELS = ['info', 'warn', 'debug', 'info', 'info'] as const;
 

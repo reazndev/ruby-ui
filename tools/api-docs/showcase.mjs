@@ -14,8 +14,8 @@ import {
 import { format } from 'prettier';
 import ts from 'typescript';
 
-import { entryOf } from './entries.cjs';
-import { showcaseRoutes } from './guides.cjs';
+import { componentEntryOf, entryOf } from './entries.cjs';
+import { parseFront, showcaseRoutes } from './guides.cjs';
 import { withoutLazy } from './lazy.mjs';
 import { fixExamples } from './lint-examples.mjs';
 import './extract.cjs';
@@ -634,6 +634,28 @@ async function addMemberExamples(api, examples) {
   }
 }
 
+const guidesDir = fileURLToPath(new URL('../../docs/components/', import.meta.url));
+
+/**
+ * The import line a page's Installation section shows: the guide's classes that live at the page's
+ * own component path, else its first class. Parts such as RubyButtonBody stay in the guide.
+ */
+function pageImport(route, guide) {
+  const file = path.join(guidesDir, guide ?? '');
+  if (!guide || !fs.existsSync(file)) {
+    return undefined;
+  }
+  const classes = parseFront(fs.readFileSync(file, 'utf8')).classes?.match(/\bRuby\w+/g) ?? [];
+  const names = groupedImports(classes);
+  const own = names.filter((name) => componentEntryOf(name).endsWith('/' + route));
+  const modules = new Map();
+  for (const name of own.length ? own : names.slice(0, 1)) {
+    addImport(modules, componentEntryOf(name), name);
+  }
+  const lines = [...modules].map(([from, ids]) => `import { ${[...ids].join(', ')} } from '${from}';`);
+  return lines.length ? lines.join('\n') : undefined;
+}
+
 const docs = {};
 const shown = [];
 const routeByFolder = showcaseRoutes();
@@ -677,7 +699,8 @@ for (const [folder, page] of documents) {
   const primary = related.filter((file) => file === route + '.md');
   const parents = route === 'prompt-composer' ? ['thread.md'] : [];
   const guides = [...new Set([...primary, ...parents, ...related, ...used])];
-  docs[route] = { examples, ...reference, guides };
+  const imports = pageImport(route, primary[0] ?? related[0]);
+  docs[route] = { examples, ...reference, guides, ...(imports && { imports }) };
 }
 fixExamples(shown);
 const output = path.join(root, 'public/component-docs.json');

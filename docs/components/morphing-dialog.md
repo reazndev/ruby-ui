@@ -24,9 +24,9 @@ travel to their places in the dialog while the page blurs behind it.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
-import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
+import { RubyMorphDialog } from '@reazndev/ruby-ui/morph-dialog';
 // imports: [RubyMorphDialog, RubyButtonImports]
 protected readonly rubyArrowUpRight = rubyArrowUpRight;
 ```

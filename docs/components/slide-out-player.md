@@ -24,7 +24,7 @@ A play button that opens into a mini player: a sunken bar slides out from under 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
+import { RubySlideOutPlayer } from '@reazndev/ruby-ui/slide-out-player';
 // imports: [RubySlideOutPlayer]
 protected readonly playing = signal(false);
 ```

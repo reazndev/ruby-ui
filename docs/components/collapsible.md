@@ -25,7 +25,7 @@ and the height animates through `rubyAnimateHeight`.
 ## Quick start
 
 ```ts
-import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/collapsible';
 import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 // imports: [RubyCollapsibleImports, RubyIcon]
 
@@ -64,7 +64,7 @@ protected readonly rubyChevronDown = rubyChevronDown;
 ## Patterns
 
 ```ts
-import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 // imports: [RubyCodeBlock]
 
 readonly example = 'const total = items.length;';

@@ -26,8 +26,8 @@ crosshair that snaps to the nearest point, and the legend toggles series.
 ## Quick start
 
 ```ts
-import { RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports, RubyLineChart]
 
 labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];

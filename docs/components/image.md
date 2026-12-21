@@ -25,7 +25,7 @@ A photo in a fixed-ratio frame with G2 corners, a skeleton while it loads and a 
 ## Quick start
 
 ```ts
-import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
 // imports: [RubyImage]
 ```
 

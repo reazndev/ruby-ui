@@ -147,6 +147,13 @@ Consumers can import a component by name or from its category. Both paths export
 the same class. Run `node tools/api-docs/component-paths.cjs` after changing public
 component exports. Keep existing import paths when moving an implementation.
 
+Since 2026-12-21 the docs show component paths (`@reazndev/ruby-ui/button`): guides, READMEs,
+generated showcase examples and the Import section on each component page. Icons stay on
+`@reazndev/ruby-ui/icons`. Ruby UI stays one npm package: tree shaking already leaves unused
+components out of an app, and one package per component would let apps load two versions of the
+foundations. Install commands appear only on the Installation page, bun by default with npm in the
+code tab's menu.
+
 Foundations own shared types, geometry and motion. Services and icons build on
 foundations. Layout and effects provide building blocks for overlays, then actions,
 fields and pickers. Navigation and composed patterns use those controls. The lint

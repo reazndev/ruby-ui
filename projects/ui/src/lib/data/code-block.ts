@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   Directive,
   effect,
   ElementRef,
@@ -12,7 +13,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 
-import { RubyCodeFrame } from './code-frame';
+import { RubyCodeFrame, RubyCodeTab } from './code-frame';
 import { canReusePrefix, highlightLines, type RubyCodeLang, type RubyToken } from './highlight';
 import { injectRubyDefaults } from '../foundations/config/defaults';
 import { nonZeroOr } from '../foundations/numeric';
@@ -82,6 +83,8 @@ export class RubyCodeTokens {
  *   <ruby-code-block lang="ts" filename="clamp.ts" [code]="source" />
  *   <ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
  *
+ * A `[rubyCodeTab]` child takes the file name's place in the tab, e.g. a menu that switches the code.
+ *
  * Languages: ts, html, scss, json, bash and text, from a small built-in highlighter.
  */
 @Component({
@@ -95,7 +98,12 @@ export class RubyCodeTokens {
       [filename]="filename()"
       [languageIcon]="languageIcon()"
       [copy]="copyable() ? source() : undefined"
+      [tab]="tab() !== undefined"
     >
+      <ng-content
+        select="[rubyCodeTab]"
+        ngProjectAs="[rubyCodeTab]"
+      />
       <pre
         class="ruby-code"
         [attr.data-numbers]="lineNumbers() ? '' : null"
@@ -117,6 +125,7 @@ export class RubyCodeBlock {
   });
   /** Renders only the first lines, for a folded preview. Copy still copies the whole source. */
   readonly maxLines = input<number>();
+  protected readonly tab = contentChild(RubyCodeTab);
 
   protected readonly source = computed(() => dedent(this.code()));
   private cached?: { source: string; lang: RubyCodeLang; lines: RubyToken[][] };

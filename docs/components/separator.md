@@ -23,7 +23,8 @@ A 1px divider in the row-line color, horizontal by default, announced to assisti
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubySeparator } from '@reazndev/ruby-ui/separator';
 // imports: [RubyCardImports, RubySeparator]
 ```
 
@@ -53,7 +54,7 @@ import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 

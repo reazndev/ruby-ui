@@ -22,7 +22,7 @@ until progress reaches 1, exit, then `(done)`.
 ## Quick start
 
 ```ts
-import { RubyCounterPreloader } from '@reazndev/ruby-ui/showpiece';
+import { RubyCounterPreloader } from '@reazndev/ruby-ui/counter-preloader';
 // imports: [RubyCounterPreloader]
 ```
 

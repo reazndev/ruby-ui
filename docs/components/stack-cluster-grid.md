@@ -26,7 +26,7 @@ Three layout elements with no box of their own: a column, a wrapping row and a r
 ## Quick start
 
 ```ts
-import { RubyStackImports } from '@reazndev/ruby-ui/layout';
+import { RubyStackImports } from '@reazndev/ruby-ui/stack';
 // imports: [RubyStackImports]
 ```
 
@@ -68,8 +68,9 @@ import { RubyStackImports } from '@reazndev/ruby-ui/layout';
 ## Patterns
 
 ```ts
-import { RubySection, RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubySection } from '@reazndev/ruby-ui/section';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubySection, RubyCardImports, RubyButtonImports]
 ```
 

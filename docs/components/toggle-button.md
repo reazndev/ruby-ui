@@ -28,7 +28,7 @@ ghost; on rises into a raised control cap.
 ## Quick start
 
 ```ts
-import { RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { RubyToggleButton } from '@reazndev/ruby-ui/toggle-button';
 import { signal } from '@angular/core';
 import { rubyBell, rubyBellOff, rubyBold } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleButton]
@@ -70,7 +70,7 @@ Bind with `[(selected)]` so clicks update your state.
 ## Patterns
 
 ```ts
-import { RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { RubyToolbarImports } from '@reazndev/ruby-ui/toolbar';
 import { rubyItalic } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToolbarImports]
 

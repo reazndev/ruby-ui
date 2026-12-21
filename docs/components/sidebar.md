@@ -30,9 +30,9 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyInbox, rubyMenu, rubyStar } from '@reazndev/ruby-ui/icons';
-import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
+import { RubySidebarImports } from '@reazndev/ruby-ui/sidebar';
 // imports: [RubySidebarImports, RubyButtonImports]
 
 protected readonly rubyStar = rubyStar;
@@ -147,7 +147,7 @@ For three or four phone destinations, keep the labels visible. Put the navigatio
 
 ```ts
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports, RouterLink, RouterLinkActive]
 ```
 

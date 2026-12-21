@@ -26,7 +26,8 @@ chips (the field grows to fit them), or as a rolling count.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyMultiSelect } from '@reazndev/ruby-ui/multi-select';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyMultiSelect]
 
 labels: RubyPickOption<string>[] = [

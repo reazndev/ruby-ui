@@ -25,7 +25,7 @@ A native scroll container with an overlay thumb, an edge fade and a focusable vi
 ## Quick start
 
 ```ts
-import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 // imports: [RubyScrollArea]
 
 readonly rows = Array.from({ length: 50 }, (_, id) => ({ id, title: `Entry ${id + 1}` }));
@@ -59,7 +59,7 @@ readonly rows = Array.from({ length: 50 }, (_, id) => ({ id, title: `Entry ${id 
 ## Patterns
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyCardImports]
 
 readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).join('\n');

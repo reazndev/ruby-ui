@@ -24,7 +24,9 @@ it adds no border or surface.
 ## Quick start
 
 ```ts
-import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
+import { RubyFieldset } from '@reazndev/ruby-ui/fieldset';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyFieldImports } from '@reazndev/ruby-ui/field';
 // imports: [RubyFieldset, RubyFormFieldImports, RubyFieldImports]
 ```
 
@@ -62,7 +64,7 @@ There are no variants. Three inputs:
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubyNumberField } from '@reazndev/ruby-ui/number-field';
 // imports: [RubyNumberField]
 
 // In the component

@@ -25,7 +25,7 @@ timer.
 ## Quick start
 
 ```ts
-import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/data';
+import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/relative-time-pipe';
 // imports: [RubyRelativeTimePipe]
 ```
 

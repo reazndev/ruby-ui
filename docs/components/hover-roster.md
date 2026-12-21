@@ -24,8 +24,9 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 ## Quick start
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
-import { RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui/signature';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { RubyRoster } from '@reazndev/ruby-ui/roster';
+import { RubyRosterPerson } from '@reazndev/ruby-ui/signature';
 // imports: [RubyRoster] (add RubyAutoSkeleton for [rubySkeleton])
 
 team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
@@ -67,7 +68,9 @@ the person's name as its accessible name, so keep the face visual only, with no 
 Put `rubyShapeClip` on a picture to clip it to the face.
 
 ```ts
-import { RubyRoster, RubyRosterFace, RubyShapeClip } from '@reazndev/ruby-ui/signature';
+import { RubyRoster } from '@reazndev/ruby-ui/roster';
+import { RubyRosterFace } from '@reazndev/ruby-ui/roster-face';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
 // imports: [RubyRoster, RubyRosterFace, RubyShapeClip]
 ```
 

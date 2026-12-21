@@ -24,7 +24,8 @@ digits that roll to each new value when the user is not typing.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyFormFieldImports, RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyNumberField } from '@reazndev/ruby-ui/number-field';
 // imports: [RubyFormFieldImports, RubyNumberField]
 protected readonly qty = signal<number | null>(1);
 ```
