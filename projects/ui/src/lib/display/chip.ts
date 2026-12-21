@@ -10,9 +10,11 @@ import {
 } from '@angular/core';
 
 import { RUBY_TONE_STYLES, type RubyTone } from './badge';
+import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { nonZeroOr } from '../foundations/numeric';
+import { layoutSize } from '../foundations/shape/box';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyX } from '../icons/icons';
@@ -46,7 +48,52 @@ export function resizeChip(
  */
 export function foldChip(chip: HTMLElement, duration: number): Animation {
   Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip', maskImage: CLIPPED_EDGE });
-  return chip.animate(foldFrames(chip), { duration, easing: RUBY_EASE.io, fill: 'forwards' });
+  const fold = chip.animate(foldFrames(chip), { duration, easing: RUBY_EASE.io, fill: 'forwards' });
+  glideWraps(chip, fold, duration);
+  return fold;
+}
+
+/**
+ * As a chip folds, its neighbours slide along in the layout until one of them fits on the line above
+ * and wraps there in a single frame, moving the rest of both lines with it. Those jumps glide.
+ */
+function glideWraps(chip: HTMLElement, fold: Animation, duration: number): void {
+  const siblings = [...(chip.parentElement?.children ?? [])].filter(
+    (el): el is HTMLElement => el instanceof HTMLElement && el !== chip,
+  );
+  const place = (el: HTMLElement) => ({ x: el.offsetLeft, y: el.offsetTop });
+  // The room the chip takes on its line. A sibling that moves further than this shrinks has wrapped.
+  const room = () =>
+    layoutSize(chip)[0] + nonZeroOr(parseFloat(getComputedStyle(chip).marginRight), 0);
+  const places = new Map(siblings.map((el) => [el, place(el)]));
+  let before = room();
+  const follow: RubyMeasure = () => {
+    const now = room();
+    const step = Math.abs(before - now) + 1;
+    before = now;
+    const jumps = siblings.flatMap((el) => {
+      const from = places.get(el)!;
+      const to = place(el);
+      places.set(el, to);
+      const jumped = Math.abs(to.x - from.x) > step || Math.abs(to.y - from.y) > step;
+      // An element with `rubyLayout` glides by itself.
+      if (!jumped || el.hasAttribute('rubylayout')) {
+        return [];
+      }
+      const at = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+      return { el, x: from.x - to.x + at.e, y: from.y - to.y + at.f };
+    });
+    return () =>
+      jumps.forEach(({ el, x, y }) =>
+        el.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
+          duration,
+          easing: RUBY_EASE.out,
+        }),
+      );
+  };
+  rubySizes.observe(chip, follow);
+  const stop = () => rubySizes.unobserve(chip, follow);
+  fold.finished.then(stop, stop);
 }
 
 /** The reverse of `foldChip`: a chip that just appeared grows from zero width into its place. */
@@ -243,8 +290,7 @@ export class RubyChip {
       }
       // The field became disabled during the fold. Keep its value and restore the chip.
       fold.cancel();
-      this.host.style.removeProperty('pointer-events');
-      this.host.style.removeProperty('overflow');
+      ['pointer-events', 'overflow', 'mask-image'].forEach((p) => this.host.style.removeProperty(p));
       this.leaving = false;
     };
     fold.finished.then(finish, finish);
