@@ -208,7 +208,8 @@ export class RubyBreadcrumbs {
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
-  private fitting = 0;
+  /** The container width each refused crumb count needs, so a resize only unfolds what has room. */
+  private readonly needs = new Map<number, number>();
   /** The `items` on screen, so enter and leave can tell navigating from refitting. */
   private rendered: readonly RubyCrumb[] | null = null;
   private drawn = new Map<string, DrawnCrumb>();
@@ -218,7 +219,9 @@ export class RubyBreadcrumbs {
   private readonly trail = computed(() => this.items().slice(0, -1));
   /** `max`, lowered while labels would be cut off in the space there is. */
   private readonly fit = signal(Infinity);
-  private readonly shown = computed(() => Math.max(2, Math.min(this.max(), this.fit())));
+  private readonly shown = computed(() => 
+    Math.max(2, Math.min(this.max(), this.fit(), this.items().length)),
+  );
   private readonly folds = computed(() => this.trail().length > this.shown() - 1);
   private readonly tailLength = computed(() => (this.folds() ? Math.max(0, this.shown() - 2) : 0));
   protected readonly hidden = computed(() =>
@@ -250,22 +253,13 @@ export class RubyBreadcrumbs {
       const zone = hoverZone(list, ':is(a, button).ruby-crumb-link:not(.ruby-crumb-page)', (item) =>
         this.hot.set(item),
       );
-      // The container, not the host: the host may shrink to fit the crumbs it shows.
-      const container = this.host.parentElement ?? this.host;
-      let width = 0;
-      const refit: RubyMeasure = () => this.refit();
-      const resized: RubyMeasure = ([entry]) => {
-        if (entry.contentRect.width === width) {
-          return;
-        }
-        width = entry.contentRect.width;
-        rubySizes.schedule(refit);
-      };
+      const container = this.container();
+      const resized: RubyMeasure = () => this.unfold(container.clientWidth);
       rubySizes.observe(container, resized);
       destroyRef.onDestroy(() => {
         zone.destroy();
         rubySizes.unobserve(container, resized);
-        rubySizes.cancel(refit);
+        rubySizes.cancel(this.refold);
       });
     });
     afterRenderEffect((cleanup) => {
@@ -291,14 +285,16 @@ export class RubyBreadcrumbs {
       const visible = this.visible();
       untracked(() => this.resize(visible));
       if (this.navigating()) {
-        this.refit(false);
+        this.needs.clear();
       }
+      rubySizes.afterLayout(this.refold);
       // Angular runs enter and leave after this effect.
       requestAnimationFrame(() => (this.rendered = items));
     });
     afterRenderEffect(() => {
       this.max();
-      untracked(() => this.refit());
+      this.needs.clear();
+      this.fit.set(Infinity);
     });
   }
 
@@ -431,35 +427,43 @@ export class RubyBreadcrumbs {
     return this.rendered !== null && this.rendered !== this.items();
   }
 
-  /** Shows as many crumbs as fit: starts from `max` and folds one more while a label is cut off. */
-  private refit(expand = true): void {
-    const win = this.host.ownerDocument.defaultView;
-    if (!win) {
+  /** The container, not the host: the host may shrink to fit the crumbs it shows. */
+  private container(): HTMLElement {
+    return this.host.parentElement ?? this.host;
+  }
+
+  /** On a resize, shows the most crumbs that were not refused for needing more than `width`. */
+  private unfold(width: number): () => void {
+    const refused = [...this.needs].filter(([, need]) => need > width).map(([count]) => count);
+    const refold = this.refold([]);
+    return () => {
+      this.fit.set(Math.min(...refused) - 1);
+      refold?.();
+    };
+  }
+
+  /** Folds one more crumb while a label is cut off. Runs again after each render of the trail. */
+  private readonly refold: RubyMeasure = () => {
+    // Crumbs folding or unfolding are narrow on purpose: measure once they have settled.
+    if (this.host.querySelector('[data-moving]')) {
+      return () => rubySizes.schedule(this.refold);
+    }
+    const missing = [
+      ...this.host.querySelectorAll<HTMLElement>(
+        '.ruby-crumb :is(.ruby-crumb-link > span, .ruby-crumb-page)',
+      ),
+    ]
+      .map((el) => el.scrollWidth - el.clientWidth)
+      .filter((cut) => cut > 1)
+      .reduce((sum, cut) => sum + cut, 0);
+    const shown = this.shown();
+    if (missing === 0 || shown <= 2) {
       return;
     }
-    const token = ++this.fitting;
-    if (expand) {
-      this.fit.set(Infinity);
-    }
-    const check = () => {
-      if (token !== this.fitting) {
-        return;
-      }
-      // Crumbs folding or unfolding are narrow on purpose: measure once they have settled.
-      if (this.host.querySelector('[data-moving]')) {
-        return void win.requestAnimationFrame(check);
-      }
-      const labels = this.host.querySelectorAll<HTMLElement>(
-        '.ruby-crumb :is(.ruby-crumb-link > span, .ruby-crumb-page)',
-      );
-      const cut = [...labels].some((el) => el.scrollWidth > el.clientWidth + 1);
-      if (!cut || this.shown() <= 2) {
-        return;
-      }
-      this.fit.set(this.shown() - 1);
-      // Two frames: one for the view to update, one to measure it.
-      win.requestAnimationFrame(() => win.requestAnimationFrame(check));
+    const need = this.container().clientWidth + missing;
+    return () => {
+      this.needs.set(shown, need);
+      this.fit.set(shown - 1);
     };
-    win.requestAnimationFrame(() => win.requestAnimationFrame(check));
-  }
+  };
 }
