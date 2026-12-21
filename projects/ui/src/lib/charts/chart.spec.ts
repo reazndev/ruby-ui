@@ -247,6 +247,27 @@ describe('Chart interaction', () => {
     expect(fixture.componentInstance.events).toHaveLength(2);
   });
 
+  it('keeps the tapped point after the finger lifts, and lets the mouse leave after a click', () => {
+    const { fixture, body } = selectFixture();
+    const chart: RubyLineChart = fixture.debugElement
+      .query(By.directive(RubyLineChart))
+      .injector.get(RubyLineChart);
+    const send = (...types: string[]) =>
+      types.forEach((type) => body.dispatchEvent(new MouseEvent(type, { clientX: 400 })));
+    chart.size.set({ w: 400, h: 240 });
+    // The order browsers use for a tap: the pointer leaves before the plot takes focus.
+    send('pointerdown', 'pointerleave', 'mousedown', 'focus');
+    expect(chart.active()).toBeNull();
+    send('click');
+    expect(chart.active()).toBe(2);
+    send('blur');
+    expect(chart.active()).toBeNull();
+    send('pointermove', 'mousedown', 'focus', 'click', 'pointerleave');
+    expect(chart.active()).toBeNull();
+    send('blur', 'focus');
+    expect(chart.active()).toBe(0);
+  });
+
   it('reports activation without selecting when the chart is not selectable', () => {
     const { fixture, body, press } = selectFixture();
     fixture.componentInstance.selectable.set(false);

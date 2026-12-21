@@ -60,7 +60,10 @@ export class RubyChartFrame {
   protected readonly srId = `ruby-chart-sr-${++uid}`;
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly tipEl = viewChild<ElementRef<HTMLElement>>('tipEl');
+  /** Keyboard focus. A press focuses the plot too, but then the pointer picks the point. */
   private readonly focused = signal(false);
+  /** A press is under way: the browser focuses the plot between `mousedown` and `click`. */
+  protected pressed = false;
   /** The tooltip's measured size, so it flips or slides before it would leave the chart. */
   private readonly tipSize = signal<{ w: number; h: number } | null>(null);
 
@@ -264,12 +267,15 @@ export class RubyChartFrame {
   }
 
   protected click(e: MouseEvent): void {
+    this.pressed = false;
     if (!this.interactive()) {
       return;
     }
     const r = this.body().nativeElement.getBoundingClientRect();
     const i = this.chart.pick(e.clientX - r.left, e.clientY - r.top);
     if (i !== null) {
+      // A finger has left the plot by now, which cleared the point it tapped.
+      this.chart.active.set(i);
       this.chart.activate(i, 'pointer');
     }
   }
@@ -281,6 +287,9 @@ export class RubyChartFrame {
   }
 
   protected focus(): void {
+    if (this.pressed) {
+      return;
+    }
     this.focused.set(true);
     if (this.chart.active() === null && this.chart.anchors().length > 0) {
       this.chart.active.set(0);
@@ -288,6 +297,7 @@ export class RubyChartFrame {
   }
 
   protected blur(): void {
+    this.pressed = false;
     this.focused.set(false);
     this.chart.active.set(null);
   }
@@ -321,6 +331,7 @@ export class RubyChartFrame {
       return;
     }
     e.preventDefault();
+    this.focused.set(true);
     this.chart.active.set(next[e.key]);
   }
 }
