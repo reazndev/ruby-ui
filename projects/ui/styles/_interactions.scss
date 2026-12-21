@@ -126,12 +126,14 @@ $touch-size: 40px;
       width var(--t-move) var(--ease-spring),
       height var(--t-move) var(--ease-spring),
       opacity var(--t-hover) var(--ease-out),
+      $push-transition,
       visibility 0s;
 
     // Snapping moves at once but still fades in, so a thumb that reappears never pops.
     &[data-still] {
       transition:
         opacity var(--t-hover) var(--ease-out),
+        $push-transition,
         visibility 0s;
     }
     &[data-empty] {

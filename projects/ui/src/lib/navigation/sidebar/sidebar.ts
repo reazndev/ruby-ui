@@ -108,13 +108,14 @@ export class RubySidebarSection {
 }
 
 /**
- * One level of nesting: the first item is the parent, a destination of its own, and the items
- * after it are its children, indented under it. A chevron at the end of the parent's row folds
- * the children away; the label still navigates. While the active child is hidden, folded or in
- * the icon rail, the parent carries the active marker for it.
+ * One level of nesting: the first item is the parent and the items after it are its children,
+ * indented beside a guide line. A parent link is a destination of its own, and the chevron at the
+ * end of its row folds the children away. A parent button is a category: the whole row folds
+ * them. While the active child is hidden, folded or in the icon rail, the parent carries the
+ * active marker for it.
  *
  *   <ruby-sidebar-group>
- *     <a rubySidebarItem label="Design system" [icon]="rubyLayers"></a>
+ *     <button rubySidebarItem label="Design system" [icon]="rubyLayers"></button>
  *     <a rubySidebarItem label="Tokens"></a>
  *   </ruby-sidebar-group>
  */
@@ -155,11 +156,13 @@ export class RubySidebarGroup {
   readonly expanded = computed(() => (this.sidebar.search() ? this.searchOpen() : this.open()));
 
   constructor() {
-    ngpCollapsible({
-      open: this.expanded,
-      onOpenChange: (open) => (this.sidebar.search() ? this.searchOpen : this.open).set(open),
-    });
+    ngpCollapsible({ open: this.expanded, onOpenChange: (open) => this.setExpanded(open) });
     persistFlag(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, this.persist, this.open);
+  }
+
+  /** @internal */
+  setExpanded(open: boolean): void {
+    (this.sidebar.search() ? this.searchOpen : this.open).set(open);
   }
 }
 
@@ -190,6 +193,8 @@ export class RubySidebarGroup {
     '[attr.data-active]': 'marked() ? "" : null',
     '[attr.data-nested]': 'nested() ? "" : null',
     '[attr.data-parent]': 'isParent() ? "" : null',
+    '[attr.aria-expanded]': 'folds() ? group!.expanded() : null',
+    '(click)': 'fold()',
     '[attr.data-filtered]': 'filtered() ? "" : null',
     '[attr.data-unread]': 'unread() ? "" : null',
     '[attr.aria-description]': 'unread() ? labels.sidebarUnread : null',
@@ -208,15 +213,29 @@ export class RubySidebarItem {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Bold label for new activity, as Slack marks unread channels; announced as a description. */
   readonly unread = input(false, { transform: booleanAttribute });
+  /**
+   * On a group's parent button: the whole row folds the children. Set false for a parent button
+   * that runs its own action, such as router navigation; it then gets a separate fold button.
+   */
+  readonly category = input(true, { transform: booleanAttribute });
   protected readonly labels = injectRubyLabels();
+  protected readonly chevron = rubyChevronDown;
   readonly el: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly section = inject(RubySidebarSection, { optional: true });
-  private readonly group = inject(RubySidebarGroup, { optional: true });
+  protected readonly group = inject(RubySidebarGroup, { optional: true });
   private readonly sidebar = inject(RubySidebar);
   /** @internal */
   readonly nested = computed(() => !!this.group && this.group.parent() !== this);
   /** @internal */
   readonly isParent = computed(() => !!this.group && this.group.parent() === this);
+  /** @internal A parent button has no page of its own, so the whole row folds its children. */
+  readonly folds = computed(
+    () =>
+      this.category() &&
+      this.isParent() &&
+      this.el instanceof HTMLButtonElement &&
+      this.group!.children().length > 0,
+  );
   /** Whether this item matches the search on its own; a child's context includes its parent. */
   private readonly matches = computed(() => {
     const search = this.sidebar.search();
@@ -249,6 +268,21 @@ export class RubySidebarItem {
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
     disabled: computed(() => this.filtered() || this.section?.visible() === false || this.hidden()),
   });
+
+  // In the rail the children can't show, so a category opens the sidebar on them instead.
+  protected fold(): void {
+    if (!this.folds() || this.disabled()) {
+      return;
+    }
+    if (this.sidebar.rail()) {
+      if (!this.sidebar.forcedRail()) {
+        this.sidebar.collapsed.set(false);
+        this.group!.setExpanded(true);
+      }
+      return;
+    }
+    this.group!.setExpanded(!this.group!.expanded());
+  }
 
   constructor() {
     const tooltip = injectTooltipTriggerState();
@@ -463,7 +497,8 @@ export class RubySidebar {
   protected readonly drawerOpen = computed(() => this.drawer() && this.open());
   protected readonly panelScroll = computed(() => this.scroll() === 'panel' && !this.drawer());
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
-  protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
+  /** @internal */
+  readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   /** @internal */
   readonly rail = computed(
@@ -744,7 +779,8 @@ export class RubySidebar {
       return;
     }
     const target = requireElement(event.target, Element);
-    if (target.closest('.ruby-side-item')) {
+    // A category only folds its children, so the drawer stays open on them.
+    if (target.closest('.ruby-side-item:not([aria-expanded])')) {
       this.setOpen(false);
       return;
     }

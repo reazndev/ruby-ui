@@ -1,19 +1,18 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyAvatar, RubyBadge } from '@reazndev/ruby-ui/display';
 import { RubySearchImports } from '@reazndev/ruby-ui/fields';
 import {
+  rubyBookOpen,
   rubyCalendar,
-  rubyComponent,
   rubyFolder,
   rubyHouse,
   type RubyIconData,
   rubyInbox,
   rubyLayers,
-  rubyLayoutGrid,
   rubyLifeBuoy,
   rubyMenu,
-  rubyPalette,
   rubySettings,
   rubyStar,
   rubyUsers,
@@ -32,7 +31,16 @@ type CollapseMode = 'rail' | 'offscreen';
 
 @Component({
   selector: 'sc-nav-sidebar-page',
-  imports: [SC_KIT, RubySidebarImports, RubySearchImports, RubyIconButton, RubySelect, RubySwitch],
+  imports: [
+    SC_KIT,
+    RubySidebarImports,
+    RubySearchImports,
+    RubyIconButton,
+    RubySelect,
+    RubySwitch,
+    RubyAvatar,
+    RubyBadge,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -41,13 +49,13 @@ type CollapseMode = 'rail' | 'offscreen';
     >
       <sc-section title="Sidebar">
         <ruby-sidebar
-          class="demo"
+          class="demo tall"
           label="Workspace"
         >
           <span
             rubySidebarHeader
             class="brand"
-            ><i></i>Ruby Labs</span
+            ><i></i>Ruby Labs<ruby-badge>Free</ruby-badge></span
           >
           <ruby-sidebar-section>
             @for (i of top; track i.label) {
@@ -69,22 +77,19 @@ type CollapseMode = 'rail' | 'offscreen';
             @for (i of projects; track i.label) {
               @if (i.children) {
                 <ruby-sidebar-group>
-                  <a
+                  <button
                     rubySidebarItem
-                    href="#"
+                    type="button"
                     [label]="i.label"
                     [icon]="i.icon"
-                    [active]="active() === i.label"
-                    (click)="go($event, i.label)"
-                  ></a>
-                  @for (c of i.children; track c.label) {
+                  ></button>
+                  @for (c of i.children; track c) {
                     <a
                       rubySidebarItem
                       href="#"
-                      [label]="c.label"
-                      [icon]="c.icon"
-                      [active]="active() === c.label"
-                      (click)="go($event, c.label)"
+                      [label]="c"
+                      [active]="active() === c"
+                      (click)="go($event, c)"
                     ></a>
                   }
                 </ruby-sidebar-group>
@@ -100,6 +105,36 @@ type CollapseMode = 'rail' | 'offscreen';
               }
             }
           </ruby-sidebar-section>
+          <div rubySidebarFooter>
+            <a
+              rubySidebarItem
+              rubySidebarRail
+              href="#"
+              label="Docs"
+              [icon]="docs"
+              [active]="active() === 'Docs'"
+              (click)="go($event, 'Docs')"
+            ></a>
+            <a
+              rubySidebarItem
+              rubySidebarRail
+              href="#"
+              label="Help"
+              [icon]="help"
+              [active]="active() === 'Help'"
+              (click)="go($event, 'Help')"
+            ></a>
+          </div>
+          <div
+            rubySidebarFooter
+            class="account"
+          >
+            <ruby-avatar
+              rubySidebarRail
+              name="Tess Ruby"
+              [size]="28"
+            /><span><b>Tess Ruby</b><small>tess&#64;rubylabs.dev</small></span>
+          </div>
           <div
             rubySidebarMain
             class="main"
@@ -156,14 +191,13 @@ type CollapseMode = 'rail' | 'offscreen';
                       [active]="active() === i.label"
                       (click)="go($event, i.label)"
                     ></a>
-                    @for (c of i.children; track c.label) {
+                    @for (c of i.children; track c) {
                       <a
                         rubySidebarItem
                         href="#"
-                        [label]="c.label"
-                        [icon]="c.icon"
-                        [active]="active() === c.label"
-                        (click)="go($event, c.label)"
+                        [label]="c"
+                        [active]="active() === c"
+                        (click)="go($event, c)"
                       ></a>
                     }
                   </ruby-sidebar-group>
@@ -327,14 +361,13 @@ type CollapseMode = 'rail' | 'offscreen';
                       [active]="active() === i.label"
                       (click)="go($event, i.label)"
                     ></a>
-                    @for (c of i.children; track c.label) {
+                    @for (c of i.children; track c) {
                       <a
                         rubySidebarItem
                         href="#"
-                        [label]="c.label"
-                        [icon]="icons() ? c.icon : undefined"
-                        [active]="active() === c.label"
-                        (click)="go($event, c.label)"
+                        [label]="c"
+                        [active]="active() === c"
+                        (click)="go($event, c)"
                       ></a>
                     }
                   </ruby-sidebar-group>
@@ -404,6 +437,28 @@ type CollapseMode = 'rail' | 'offscreen';
       font-weight: 650;
       font-size: 14px;
     }
+    .tall {
+      height: 600px;
+    }
+    .brand ruby-badge {
+      margin-inline-start: 2px;
+    }
+    .account {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      /* Centres the avatar in the icon rail, where it stays. */
+      padding-inline: 7px;
+      font-size: 13px;
+    }
+    .account span {
+      display: grid;
+      min-width: 0;
+    }
+    .account small {
+      color: var(--fg-3);
+      font-size: 12px;
+    }
     .brand i {
       width: 18px;
       height: 18px;
@@ -448,6 +503,7 @@ export class NavSidebarPage {
   protected readonly nesting = signal(true);
   protected readonly groupOpen = signal(true);
   protected readonly help = rubyLifeBuoy;
+  protected readonly docs = rubyBookOpen;
   protected readonly projectsOpen = signal(true);
   protected readonly top = [
     { label: 'Home', icon: rubyHouse, badge: undefined },
@@ -458,18 +514,10 @@ export class NavSidebarPage {
   protected readonly projects: ReadonlyArray<{
     label: string;
     icon: RubyIconData;
-    children?: ReadonlyArray<{ label: string; icon: RubyIconData }>;
+    children?: readonly string[];
   }> = [
     { label: 'Portfolio', icon: rubyStar },
-    {
-      label: 'Design system',
-      icon: rubyLayers,
-      children: [
-        { label: 'Tokens', icon: rubyPalette },
-        { label: 'Components', icon: rubyComponent },
-        { label: 'Patterns', icon: rubyLayoutGrid },
-      ],
-    },
+    { label: 'Design system', icon: rubyLayers, children: ['Tokens', 'Components', 'Patterns'] },
     { label: 'Archive', icon: rubyFolder },
     { label: 'Settings', icon: rubySettings },
   ];

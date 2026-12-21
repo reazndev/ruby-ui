@@ -1,6 +1,8 @@
 // Options a playground leaves out on purpose, as `Class.member`, with the reason.
 export const EXEMPT = {
   'RubySidebar.open': 'The phone drawer state; the drawer trigger in the demo opens it.',
+  'RubySidebarItem.category':
+    'Only turns a category row back into a plain button; the first example shows the category.',
   'RubyAccordionItem.level':
     'The heading level only changes ARIA and document structure; nothing on screen changes.',
   'RubyCheckbox.required': 'Only feeds form validation; the checkbox looks the same.',

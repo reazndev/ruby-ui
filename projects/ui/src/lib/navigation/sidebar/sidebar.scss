@@ -3,8 +3,17 @@
 @use '../../../../styles/text';
 @use '../../../../styles/tokens';
 
+@mixin side-divider {
+  content: '';
+  position: absolute;
+  inset-inline: calc(-1 * var(--side-pad));
+  height: 1px;
+  background: var(--ruby-sidebar-divider, var(--row-line));
+  pointer-events: none;
+}
+
 // Public knobs (docs/restyling.md): --ruby-sidebar-width (expanded), -row-height, -row-radius,
-// -font-size. Each is only read, with today's value as the fallback, so an unset knob changes
+// -font-size, -divider, -guide and -guide-bar. Each is only read, with today's value as the fallback, so an unset knob changes
 // nothing and a set one wins in the phone drawer too.
 
 .ruby-sidebar {
@@ -17,6 +26,11 @@
   // A row's start padding, and where its label starts after the icon: nested children line up there.
   --item-pad: 11px;
   --item-indent: calc(var(--item-pad) + 16px + 10px);
+  // A group's guide line runs under the centre of its parent's icon.
+  --guide-x: calc(var(--item-pad) + 8px);
+  // The hairlines under the header and above the last footer block, centred in the space around them.
+  --side-gap: 8px;
+  --divider-room: 6px;
   // The main panel's padding.
   --ruby-panel-pad-y: 18px;
   --ruby-panel-pad-x: 20px;
@@ -47,7 +61,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--side-gap);
   box-sizing: border-box;
   width: var(--side-w);
   padding: 10px var(--side-pad);
@@ -65,12 +79,23 @@
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
-  height: var(--item-h);
+  // Grows with a taller header, such as a two-line workspace switcher.
+  min-height: var(--item-h);
   padding-left: 10px;
   transition:
     padding-left var(--t-morph) var(--ease-io),
     padding-right var(--t-morph) var(--ease-io),
     gap var(--t-morph) var(--ease-io);
+
+  // A header gets a hairline under it, across the whole column.
+  &:has(> [rubySidebarHeader]) {
+    position: relative;
+    margin-bottom: var(--divider-room);
+    &::after {
+      @include side-divider;
+      bottom: calc(-1 * (var(--side-gap) + var(--divider-room) + 1px) / 2);
+    }
+  }
 
   // Keeps its width: the column's clip hides it as the rail closes, so the fade shows.
   > [rubySidebarHeader] {
@@ -87,6 +112,23 @@
   color: var(--fg-3);
 }
 
+// A block that keeps a `rubySidebarRail` child in the icon rail fades its other children instead
+// of the whole block.
+@mixin rail-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    visibility 0s linear var(--t-hover);
+}
+.ruby-side
+  > :is([rubySidebarTop], [rubySidebarFooter]):has(> [rubySidebarRail])
+  > :not([rubySidebarRail]) {
+  transition:
+    opacity var(--t-hover) var(--ease-out) var(--side-reveal),
+    visibility 0s;
+}
+
 // Outside the nav, so its hover zone only reaches the items.
 .ruby-side > [rubySidebarTop],
 .ruby-side > [rubySidebarFooter] {
@@ -96,8 +138,20 @@
     opacity var(--t-hover) var(--ease-out) var(--side-reveal),
     visibility 0s;
 }
-.ruby-side > [rubySidebarFooter] {
+// Footer blocks stack at the bottom. The last one, such as an account row, sits under a hairline.
+.ruby-side > :not([rubySidebarFooter]) + [rubySidebarFooter] {
   margin-top: auto;
+}
+.ruby-side > [rubySidebarFooter]:last-child {
+  position: relative;
+  &::before {
+    @include side-divider;
+    // The room is the block's own padding, so the middle of the space lies just above its top.
+    top: calc((var(--divider-room) - var(--side-gap) - 1px) / 2);
+  }
+}
+:where(.ruby-side > [rubySidebarFooter]:last-child) {
+  padding-top: var(--divider-room);
 }
 
 // The nav scrolls on its own, so the header, top and footer stay put and the shape paint behind
@@ -192,12 +246,33 @@ $item-transition:
   &[data-closed] > .ruby-side-item[data-nested] {
     @include folded-child;
   }
+
+  // The guide line beside the children. It sits under the active and hover fills, which draw
+  // their own part of it, and shrinks with the children as they fold.
+  &:has(> [data-nested])::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: calc(var(--item-h) + 2px);
+    @media (pointer: coarse) {
+      top: calc(max(var(--item-h), #{interactions.$touch-size}) + 2px);
+    }
+    bottom: 0;
+    inset-inline-start: calc(var(--guide-x) - 0.5px);
+    width: 1px;
+    background: var(--ruby-sidebar-guide, var(--row-line));
+    transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
+  }
+  &[data-closed]::before {
+    opacity: 0;
+    transition-delay: 0s;
+  }
 }
 
 // Sits over the end of the parent's row, beside the link rather than inside it.
 .ruby-side-fold {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 0;
   inset-inline-end: 0;
   display: grid;
@@ -223,20 +298,28 @@ $item-transition:
     }
   }
 
+  // Always shown, so a folded group never passes for a plain link.
   ruby-icon {
     @include fold-chevron;
+    opacity: 1;
   }
   .ruby-side-group[data-closed] > & ruby-icon {
     transform: rotate(-90deg);
   }
 }
-.ruby-side-group:has(
-    > [data-parent]:is(:hover, [data-hot], :focus-visible),
-    > .ruby-side-fold:is(:hover, :focus-visible)
-  )
-  > .ruby-side-fold
-  ruby-icon {
+
+// A category's chevron sits inside its row, so it pushes in with it. It lines up with the fold
+// button of a link parent.
+.ruby-side-item > .ruby-side-chevron {
+  margin-inline: auto calc((var(--fold-w) - 12px) / 2 - 10px);
+  @include fold-chevron;
   opacity: 1;
+}
+.ruby-side-item[data-hot] > .ruby-side-chevron {
+  color: var(--fg);
+}
+.ruby-side-group[data-closed] > .ruby-side-item > .ruby-side-chevron {
+  transform: rotate(-90deg);
 }
 
 .ruby-side-section[data-nested] {
@@ -315,7 +398,7 @@ $item-transition:
 
 .ruby-side-item {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex: none;
   align-items: center;
@@ -411,18 +494,42 @@ $item-transition:
   cursor: not-allowed;
 }
 
-// Keep the active marker above the travelling hover fill.
+// Keep the active marker above the travelling hover fill, and both above a group's guide line.
 .ruby-side-hover,
 .ruby-side-thumb {
-  z-index: 0;
+  z-index: 1;
   border-radius: var(--item-r);
 }
 .ruby-side-hover {
   --s-top: var(--hover-fill);
   --s-bot: var(--hover-fill);
 }
+// The fills sit behind the rows, so they push in with the pressed row, like a button's own body.
+.ruby-side-track:has(.ruby-side-item[data-press]:not([data-disabled])) > .ruby-side-hover,
+.ruby-side-track:has(.ruby-side-item[data-active][data-press]:not([data-disabled]))
+  > .ruby-side-thumb {
+  scale: var(--push-surface);
+}
 .ruby-side-thumb {
   @include shape.paint('n1');
+
+  // On a group's child, the guide line brightens into a short bar. It rides on the marker, so it
+  // slides from child to child with it and fades as the marker leaves the group.
+  &::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    bottom: 25%;
+    inset-inline-start: calc(var(--guide-x) - 1.5px);
+    width: 3px;
+    border-radius: 2px;
+    background: var(--ruby-sidebar-guide-bar, var(--fg-2));
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+  .ruby-side-track:has(.ruby-side-item[data-nested][data-active]) > &::after {
+    opacity: 1;
+  }
 }
 
 // The thumb sits outside the folding body, so it can't be clipped with its row. It fades in with
@@ -517,6 +624,7 @@ $item-transition:
     margin-inline-start: 0;
   }
   .ruby-side-label,
+  .ruby-side-chevron,
   .ruby-side-badge,
   .ruby-side-item > [rubySidebarItemTrailing],
   .ruby-side-heading > span,
@@ -554,13 +662,18 @@ $item-transition:
     opacity: 0;
     pointer-events: none;
   }
-  .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
+  .ruby-side-group::before {
     opacity: 0;
-    visibility: hidden;
-    overflow: hidden;
-    transition:
-      opacity var(--t-hover) var(--ease-out),
-      visibility 0s linear var(--t-hover);
+    transition-delay: 0s;
+  }
+  .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
+    // Clips content wider than the rail, but not the hairline reaching past the block's edges.
+    overflow: clip;
+    overflow-clip-margin: var(--side-pad);
+    &:not(:has(> [rubySidebarRail])),
+    &:has(> [rubySidebarRail]) > :not([rubySidebarRail]) {
+      @include rail-hidden;
+    }
   }
 }
 

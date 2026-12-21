@@ -250,6 +250,7 @@ describe('RubySidebar', () => {
           <button
             rubySidebarItem
             label="Design"
+            [category]="category()"
           ></button>
           <button
             rubySidebarItem
@@ -264,6 +265,7 @@ describe('RubySidebar', () => {
 })
 class ItemsHost {
   readonly query = signal('');
+  readonly category = signal(true);
   readonly predicate = signal<RubySidebarSearchPredicate | undefined>(undefined);
   readonly section = viewChild.required(RubySidebarSection);
   readonly group = viewChild.required(RubySidebarGroup);
@@ -304,6 +306,32 @@ describe('RubySidebar items', () => {
     host.section().open.set(true);
     fixture.detectChanges();
     expect(localStorage.getItem('work-open')).toBe('true');
+  });
+
+  it('folds a category from its own row and keeps its chevron out of the tab order', () => {
+    const fixture = TestBed.createComponent(ItemsHost);
+    fixture.detectChanges();
+    const root = fixtureHost(fixture);
+    const design = root.querySelector<HTMLElement>('[data-parent]')!;
+    expect(design.getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector('button.ruby-side-fold')).toBeNull();
+    design.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.group().open()).toBe(false);
+    expect(design.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('leaves a parent button with category off to its own click, beside a fold button', () => {
+    const fixture = TestBed.createComponent(ItemsHost);
+    fixture.componentInstance.category.set(false);
+    fixture.detectChanges();
+    const root = fixtureHost(fixture);
+    const design = root.querySelector<HTMLElement>('[data-parent]')!;
+    expect(design.hasAttribute('aria-expanded')).toBe(false);
+    expect(root.querySelector('button.ruby-side-fold')).not.toBeNull();
+    design.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.group().open()).toBe(true);
   });
 
   it('filters with a custom predicate that sees labels, keywords and context', () => {
