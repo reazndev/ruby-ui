@@ -122,7 +122,10 @@ export class RubyPickFloat {
         }
         this.slide(now, this.cup(), this.motion.ms(RUBY_DURATION.move));
       } else {
-        this.slide(now, this.measureRest(), this.motion.ms(RUBY_DURATION.enter));
+        // Mid-way the rows ride the edge, so only the height is measured again.
+        this.stop();
+        this.rest.height = this.height();
+        this.slide(now, this.rest.height, this.motion.ms(RUBY_DURATION.enter));
       }
     });
 
