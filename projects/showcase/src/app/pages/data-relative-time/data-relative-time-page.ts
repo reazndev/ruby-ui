@@ -64,6 +64,6 @@ export class DataRelativeTimePage {
     ago(3 * 60),
     ago(24 * 60),
     ago(-2 * 24 * 60),
-    ago(-45 * 24 * 60),
+    ago(-40 * 24 * 60),
   ];
 }
