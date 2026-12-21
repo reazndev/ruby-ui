@@ -54,7 +54,7 @@
 .knob {
   position: absolute;
   top: var(--pad);
-  left: var(--pad);
+  inset-inline-start: var(--pad);
   display: grid;
   place-items: center;
   width: calc(var(--kw) + var(--stretch));
@@ -65,6 +65,10 @@
   transition:
     transform var(--t-move) var(--ease-spring),
     width var(--t-move) var(--ease-spring);
+
+  &:dir(rtl) {
+    transform: translateX(calc(-1 * var(--x)));
+  }
 }
 // The knob sits centred inside a stationary track, so it brightens on hover and stretches on press
 // without sinking vertically off-centre.

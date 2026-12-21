@@ -87,6 +87,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The text is the accessible name. Without text, set `aria-label`.
 - The knob's icon morphs from cross to check with ease-out. The knob stretches while pressed.
 - The track turns ruby when on. The icon stays gray and only brightens, so the track alone carries the color.
+- In a right-to-left page the switch mirrors: on is at the left.
 
 ## Restyling
 
