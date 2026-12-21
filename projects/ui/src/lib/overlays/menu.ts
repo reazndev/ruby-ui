@@ -1,5 +1,4 @@
 import {
-  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -145,7 +144,9 @@ export class RubySubmenuTrigger {
         state().setDisabled(locked);
       });
     });
-    afterRenderEffect(() => {
+    // The submenu copies these when it first opens, and a pointer resting where the menu appears opens
+    // it at once. So set them while the row renders, not after.
+    effect(() => {
       if (inline()) {
         state().setPlacement('bottom-start');
         state().setOffset(0);
