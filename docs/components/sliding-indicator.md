@@ -64,7 +64,7 @@ readonly active = computed(() => this.buttons()[this.selected()] ?? null);
 | `[rubyIndicator]` value | Result |
 |---|---|
 | An element or `ElementRef` | The thumb moves to its box and takes its width and height |
-| `null` or `undefined` | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
+| `null`, `undefined` or a hidden element | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
 
 Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 

@@ -32,7 +32,8 @@ import { layoutSize, restingRect } from '../shape/box';
  * reappears after being empty and when the keyboard moved it (a held arrow key must not trail).
  * Otherwise it slides to the new item and blurs along its path while travelling. The slide follows
  * the item frame by frame, so it lands on an item that is moving too (a trail that folds while the
- * current page changes). Empty, it fades out. Style it like any surface (`rubyShape`, `rubyLayer`).
+ * current page changes). Empty, or while its item is hidden, it fades out. Style it like any
+ * surface (`rubyShape`, `rubyLayer`).
  */
 @Directive({
   selector: '[rubyIndicator]',
@@ -134,7 +135,7 @@ export class RubyIndicator {
     const item = unwrap(this.item());
     this.observeItem(item);
     const track = this.thumb.offsetParent;
-    if (!item || !(track instanceof HTMLElement) || !item.isConnected) {
+    if (!item || !(track instanceof HTMLElement) || !rendered(item)) {
       return () => {
         this.stopSlide();
         this.thumb.toggleAttribute('data-empty', true);
@@ -193,6 +194,10 @@ export class RubyIndicator {
       }
       if (!(track instanceof HTMLElement) || !slide.item.isConnected) {
         this.stopSlide();
+        return;
+      }
+      if (!rendered(slide.item)) {
+        this.place(false);
         return;
       }
       const to = boxIn(track, slide.item);
@@ -287,6 +292,9 @@ function boxIn(track: HTMLElement, item: HTMLElement): Box {
     h: r.height / k,
   };
 }
+
+/** Whether the element has a box; a hidden one measures 0×0 in the page's corner. */
+const rendered = (el: HTMLElement) => el.getClientRects().length > 0;
 
 const near = (a: Box, b: Box) =>
   [a.x - b.x, a.y - b.y, a.w - b.w, a.h - b.h].every((d) => Math.abs(d) < 0.5);
