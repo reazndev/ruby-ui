@@ -155,7 +155,7 @@ export class RubyTocRail {
       this.stop?.();
       this.stop = undefined;
       const from = this.shown ?? target;
-      if (!animate || from === target) {
+      if (!animate || from === target || this.motion.instant()) {
         this.paint(target);
         return;
       }
