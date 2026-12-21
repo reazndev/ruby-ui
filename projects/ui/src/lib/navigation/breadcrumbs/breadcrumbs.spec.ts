@@ -83,7 +83,12 @@ describe('RubyBreadcrumbs', () => {
     vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(100);
     vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(function (this: Element) {
       const list = this.closest('.ruby-crumbs');
-      return list ? Math.min(100, room / list.querySelectorAll('.ruby-crumb-link:not(.ruby-crumb-more)').length) : room;
+      return list
+        ? Math.min(
+            100,
+            room / list.querySelectorAll('.ruby-crumb-link:not(.ruby-crumb-more)').length,
+          )
+        : room;
     });
     const { fixture, host } = render(['A', 'B', 'C', 'D'].map((label) => ({ label })));
     const crumbs = () => host.querySelectorAll('.ruby-crumb').length;

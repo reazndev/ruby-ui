@@ -219,7 +219,7 @@ export class RubyBreadcrumbs {
   private readonly trail = computed(() => this.items().slice(0, -1));
   /** `max`, lowered while labels would be cut off in the space there is. */
   private readonly fit = signal(Infinity);
-  private readonly shown = computed(() => 
+  private readonly shown = computed(() =>
     Math.max(2, Math.min(this.max(), this.fit(), this.items().length)),
   );
   private readonly folds = computed(() => this.trail().length > this.shown() - 1);
