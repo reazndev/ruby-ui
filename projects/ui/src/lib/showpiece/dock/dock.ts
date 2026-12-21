@@ -21,6 +21,7 @@ import { NgpToolbar } from 'ng-primitives/toolbar';
 
 import { injectBarHotItem, RubyToolbarItem } from '../../actions/toolbar';
 import { RubyContentSwap } from '../../effects/content-swap';
+import { isRtl } from '../../foundations/dom';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { motionBlur } from '../../foundations/motion/effects';
@@ -255,7 +256,7 @@ export class RubyDock {
   }
 
   private readDirection(): void {
-    this.dir = getComputedStyle(this.host).direction === 'rtl' ? -1 : 1;
+    this.dir = isRtl(this.host) ? -1 : 1;
   }
 
   private onHot(hovered: HTMLElement | null): void {

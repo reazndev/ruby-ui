@@ -41,7 +41,7 @@ const EDGE = 8;
     '[style.--position.px]': 'position()',
   },
   template: `
-    @for (s of [session()]; track 'run:' + s) {
+    @for (s of [session()]; track s) {
       <ruby-content-swap
         [key]="tip().label"
         [direction]="dir()"
