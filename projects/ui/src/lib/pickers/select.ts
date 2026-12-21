@@ -518,9 +518,10 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
       return;
     }
     if (this.search()) {
-      // Typing on the closed trigger opens it and starts the search with that letter.
+      // Typing on the closed trigger opens it and starts the search. The next letters can arrive
+      // before the search field takes focus.
       if (!this.showing()) {
-        this.setQuery(event.key);
+        this.setQuery(this.query() + event.key);
         this.open.set(true);
       }
       return;
