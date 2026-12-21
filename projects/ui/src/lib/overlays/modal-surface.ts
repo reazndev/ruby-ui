@@ -79,7 +79,8 @@ export class RubyModalSurface {
       panel.setAttribute('data-ruby-modal-grow', '');
       let growth = growFloat(trigger, panel, openTiming(motion.ms(RUBY_DURATION.enter)));
       const observer = new MutationObserver(() => {
-        if (panel.hasAttribute('data-exit')) {
+        // A sheet swiped away drops the attribute and slides out instead.
+        if (panel.hasAttribute('data-exit') && panel.hasAttribute('data-ruby-modal-grow')) {
           growth = closeSurface(growth, motion.ms(RUBY_DURATION.move), (timing) =>
             growFloat(trigger, panel, timing),
           );

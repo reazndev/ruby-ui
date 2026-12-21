@@ -290,6 +290,7 @@
   // The head drags the sheet down (rubySheetDrag), so the browser must not take the gesture.
   .ruby-cmd-head {
     touch-action: none;
+    user-select: none;
   }
   // Touch has no Escape: the hint becomes a close button.
   .ruby-cmd-esc {
