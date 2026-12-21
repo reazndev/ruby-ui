@@ -21,7 +21,6 @@ export interface ShowcasePage {
 export const PAGE_GROUPS = [
   'Start',
   'Foundations',
-  'Icons',
   'Actions',
   'Form controls',
   'Pickers',
@@ -80,12 +79,6 @@ export const PAGES: ShowcasePage[] = [
     load: () => import('./layers/layers-page').then((m) => m.LayersPage),
   },
   {
-    path: 'shape',
-    title: 'Shape',
-    group: 'Foundations',
-    load: () => import('./shape/shape-page').then((m) => m.ShapePage),
-  },
-  {
     path: 'interactions',
     title: 'Interactions',
     group: 'Foundations',
@@ -113,8 +106,18 @@ export const PAGES: ShowcasePage[] = [
   {
     path: 'icons',
     title: 'Icons',
-    group: 'Icons',
+    group: 'Foundations',
     load: () => import('./icons/icons-page').then((m) => m.IconsPage),
+  },
+  // The tools for writing your own components, one entry so the everyday foundations come first.
+  {
+    path: 'shape',
+    variants: ['fuse', 'sliding-indicator', 'interactions', 'services'],
+    title: 'Shape',
+    familyTitle: 'Build your own',
+    aliases: ['custom component', 'extend', 'primitives'],
+    group: 'Foundations',
+    load: () => import('./shape/shape-page').then((m) => m.ShapePage),
   },
   {
     path: 'sliding-number',

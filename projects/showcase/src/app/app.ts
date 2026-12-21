@@ -28,12 +28,34 @@ import { filter } from 'rxjs';
 
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
-import { catalogPages, COLLECTIONS, FAMILY_BY_PATH } from './pages/catalog';
+import {
+  catalogPages,
+  COLLECTIONS,
+  FAMILY_BY_PATH,
+  sectionEntries,
+  type SidebarEntry,
+} from './pages/catalog';
 import { parseAppearance, saveAppearance, withStorage } from './preferences';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
 const COLLAPSED_KEY = 'sc-collapsed-collections';
+const CATEGORY_KEY = 'sc-category-open';
+
+/** Categories the reader folded or opened by hand; the rest follow the current page. */
+function loadCategoryChoices(): Record<string, boolean> {
+  const value: unknown = withStorage((storage): unknown =>
+    JSON.parse(storage.getItem(CATEGORY_KEY) ?? 'null'),
+  );
+  if (typeof value !== 'object' || value === null) {
+    return {};
+  }
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      (entry): entry is [string, boolean] => typeof entry[1] === 'boolean',
+    ),
+  );
+}
 
 function loadCollapsed(): string[] {
   const value: unknown = withStorage((storage): unknown =>
@@ -112,13 +134,41 @@ function isEditable(target: EventTarget | null): boolean {
           [open]="isOpen(group.name)"
           (openChange)="setGroupOpen(group.name, $event)"
         >
-          @for (page of group.pages; track page.path) {
-            <a
-              rubySidebarItem
-              [routerLink]="'/' + page.path"
-              [label]="page.title"
-              [active]="page.path === (filteringSidebar() ? current() : family()?.page?.path)"
-            ></a>
+          @for (
+            entry of group.entries;
+            track entry.kind === 'page' ? entry.page.path : entry.name
+          ) {
+            @if (entry.kind === 'category') {
+              <ruby-sidebar-group
+                [open]="isCategoryOpen(entry.name)"
+                (openChange)="setCategoryOpen(entry.name, $event)"
+              >
+                <button
+                  rubySidebarItem
+                  type="button"
+                  [label]="entry.name"
+                  [icon]="entry.icon"
+                ></button>
+                @for (page of entry.pages; track page.path) {
+                  <a
+                    rubySidebarItem
+                    [routerLink]="'/' + page.path"
+                    [label]="page.title"
+                    [active]="page.path === family()?.page?.path"
+                  ></a>
+                }
+              </ruby-sidebar-group>
+            } @else {
+              <a
+                rubySidebarItem
+                [routerLink]="'/' + entry.page.path"
+                [label]="entry.page.title"
+                [icon]="entry.icon"
+                [active]="
+                  entry.page.path === (filteringSidebar() ? current() : family()?.page?.path)
+                "
+              ></a>
+            }
           }
         </ruby-sidebar-section>
       } @empty {
@@ -355,6 +405,7 @@ export class App {
   private readonly browse = inject(BrowseState);
   protected readonly query = this.browse.query;
   private readonly collapsed = signal<string[]>(loadCollapsed());
+  private readonly categoryChoices = signal(loadCategoryChoices());
   protected readonly drawerOpen = signal(false);
   protected readonly docs = inject(DocContent);
   protected readonly current = this.docs.current;
@@ -380,10 +431,14 @@ export class App {
       ? [...new Set(items.map((item) => item.collection))]
       : ['Start', 'Foundations', ...COLLECTIONS];
     return groups
-      .map((name) => ({
-        name,
-        pages: items.filter((item) => item.collection === name).map((item) => item.page),
-      }))
+      .map((name) => {
+        const pages = items.filter((item) => item.collection === name).map((item) => item.page);
+        // Results keep their score order, so they stay one flat list.
+        const entries = searching
+          ? pages.map((page): SidebarEntry => ({ kind: 'page', page }))
+          : sectionEntries(name, pages);
+        return { name, pages, entries };
+      })
       .filter((group) => group.pages.length > 0);
   });
 
@@ -424,6 +479,20 @@ export class App {
   protected setGroupOpen(name: string, open: boolean): void {
     const others = this.collapsed().filter((n) => n !== name);
     this.setCollapsed(open ? others : [...others, name]);
+  }
+
+  /** Only the current page's category starts open; a fold or open by hand is remembered. */
+  protected isCategoryOpen(name: string): boolean {
+    return this.categoryChoices()[name] ?? name === this.family()?.page.group;
+  }
+
+  protected setCategoryOpen(name: string, open: boolean): void {
+    this.setCategoryChoices({ ...this.categoryChoices(), [name]: open });
+  }
+
+  private setCategoryChoices(choices: Record<string, boolean>): void {
+    this.categoryChoices.set(choices);
+    withStorage((storage) => storage.setItem(CATEGORY_KEY, JSON.stringify(choices)));
   }
 
   private setCollapsed(names: string[]): void {
@@ -518,6 +587,14 @@ export class App {
     const group = this.family()?.collection;
     if (group !== undefined && this.collapsed().includes(group)) {
       this.setGroupOpen(group, true);
+    }
+    const category = this.family()?.page.group;
+    if (category !== undefined && this.categoryChoices()[category] === false) {
+      this.setCategoryChoices(
+        Object.fromEntries(
+          Object.entries(this.categoryChoices()).filter(([name]) => name !== category),
+        ),
+      );
     }
     afterNextRender(
       () => {

@@ -1,9 +1,77 @@
+import {
+  rubyBell,
+  rubyBlocks,
+  rubyChartColumn,
+  rubyCompass,
+  rubyGrid3x3,
+  type RubyIconData,
+  rubyImage,
+  rubyLayers,
+  rubyLayoutDashboard,
+  rubyListChecks,
+  rubyListCollapse,
+  rubyMousePointerClick,
+  rubyPuzzle,
+  rubySparkles,
+  rubyTable,
+  rubyTextCursorInput,
+  rubyWandSparkles,
+} from '@reazndev/ruby-ui/icons';
 import { sidebarSearch } from '@reazndev/ruby-ui/sidebar';
 
 import { PAGE_GROUPS, PAGES, type ShowcasePage } from './registry';
 
 export const COLLECTIONS = ['Core', 'Showpieces', 'Experimental'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
+
+type PageGroup = ShowcasePage['group'];
+
+/** Icons for the categories that fold in the sidebar. The section's own group stays a flat list. */
+const CATEGORY_ICONS: Partial<Record<PageGroup, RubyIconData>> = {
+  Actions: rubyMousePointerClick,
+  'Form controls': rubyTextCursorInput,
+  Pickers: rubyListChecks,
+  Overlays: rubyLayers,
+  Navigation: rubyCompass,
+  'Disclosure and lists': rubyListCollapse,
+  'Data display': rubyTable,
+  Charts: rubyChartColumn,
+  Layout: rubyLayoutDashboard,
+  Feedback: rubyBell,
+  Media: rubyImage,
+  AI: rubySparkles,
+  Patterns: rubyPuzzle,
+  Blocks: rubyBlocks,
+  Effects: rubyWandSparkles,
+  'Pixel effects': rubyGrid3x3,
+};
+
+export type SidebarEntry =
+  | { kind: 'page'; page: ShowcasePage; icon?: RubyIconData }
+  | { kind: 'category'; name: PageGroup; icon?: RubyIconData; pages: ShowcasePage[] };
+
+/**
+ * A section's pages as sidebar rows: pages of the section's own group stay a plain list on top.
+ * Every other category follows in order with its icon, folding its pages under one row, or, with
+ * a single page, as a direct link.
+ */
+export function sectionEntries(section: string, pages: readonly ShowcasePage[]): SidebarEntry[] {
+  const pagesOf = (group: PageGroup) => pages.filter((page) => page.group === group);
+  return [
+    ...pages
+      .filter((page) => page.group === section)
+      .map((page): SidebarEntry => ({ kind: 'page', page })),
+    ...[...new Set(pages.map((page) => page.group))]
+      .filter((group) => group !== section)
+      .map((name): SidebarEntry => {
+        const grouped = pagesOf(name);
+        const icon = CATEGORY_ICONS[name];
+        return grouped.length === 1
+          ? { kind: 'page', page: grouped[0], icon }
+          : { kind: 'category', name, icon, pages: grouped };
+      }),
+  ];
+}
 
 function collectionOf({ group }: ShowcasePage) {
   switch (group) {
@@ -12,8 +80,6 @@ function collectionOf({ group }: ShowcasePage) {
     case 'Showpieces':
     case 'Experimental':
       return group;
-    case 'Icons':
-      return 'Foundations';
     case 'Blocks':
       return 'Showpieces';
     case 'Effects':
