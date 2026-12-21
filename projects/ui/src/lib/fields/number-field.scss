@@ -75,7 +75,13 @@
 
 .ruby-nf-roll {
   justify-self: start;
+  max-width: 100%;
   pointer-events: none;
+  // A number wider than the field fades out at the end, which is on the right in every language.
+  @include text.truncate;
+  &:dir(rtl) {
+    --truncate-side: right;
+  }
 }
 
 .ruby-nf-btn {
