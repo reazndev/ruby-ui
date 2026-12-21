@@ -192,6 +192,7 @@ canClose: ({ reason }) => !this.form.dirty() || this.confirmDiscard(reason)
 - The panel grows from its trigger and reveals the content at full size. It returns to the trigger
   faster on close. Closing partway through reverses the motion from the current frame.
   At Instant the panel appears in place.
+- A click on the trigger during the exit opens the panel again once the exit ends.
 
 ## Restyling
 

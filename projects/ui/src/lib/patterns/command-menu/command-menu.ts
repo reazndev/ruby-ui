@@ -303,6 +303,10 @@ export class RubyCommandMenu {
     .withWrap()
     .withVerticalOrientation();
   private ref: NgpDialogRef | null = null;
+  /** The palette is playing its exit. */
+  private leaving = false;
+  /** Opens the palette again after its exit, when asked to during it. */
+  private again: (() => void) | null = null;
   /** Focus that comes back to the actions button after its panel closes goes on to the search field. */
   private refocus = false;
   private destroyed = false;
@@ -411,6 +415,9 @@ export class RubyCommandMenu {
    */
   show(trigger?: HTMLElement, pageId?: string): void {
     if (this.ref) {
+      if (this.leaving) {
+        this.again = () => this.show(trigger, pageId);
+      }
       return;
     }
     const from = trigger ?? null;
@@ -425,8 +432,17 @@ export class RubyCommandMenu {
       canClose: liveCloseGuard(this.canClose),
     });
     this.open.set(true);
+    this.ref.closed.subscribe(() => {
+      this.leaving = true;
+    });
     this.ref.afterClosed.subscribe(() => {
-      this.ref = null;
+      const { again } = this;
+      this.ref = this.again = null;
+      this.leaving = false;
+      if (again && !this.destroyed) {
+        again();
+        return;
+      }
       // A menu destroyed while open still closes its dialog, but has no binding left to tell.
       if (!this.destroyed) {
         this.open.set(false);
@@ -436,6 +452,7 @@ export class RubyCommandMenu {
   }
 
   close(): void {
+    this.again = null;
     if (this.actionsOpen()) {
       this.actionsTrigger()?.hide();
     }
@@ -566,7 +583,7 @@ export class RubyCommandMenu {
     afterRenderEffect(() => {
       const open = this.open();
       untracked(() => {
-        if (open && !this.ref) {
+        if (open && (!this.ref || this.leaving)) {
           this.show();
         } else if (!open && this.ref) {
           this.close();

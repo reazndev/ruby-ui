@@ -306,6 +306,27 @@ describe('dialog dismissal guard', () => {
   });
 });
 
+describe('dialog trigger during the exit', () => {
+  afterEach(() => document.body.replaceChildren());
+
+  it.each(['#trigger', '#panel'])('opens again when %s is clicked mid-exit', async (id) => {
+    const { fixture } = setup();
+    const trigger = fixtureHost(fixture).querySelector<HTMLElement>(id)!;
+    trigger.click();
+    await settle();
+    const first = query('ruby-dialog');
+    query('#cancel').click();
+    expect(first.isConnected).toBe(true);
+    trigger.click();
+    await vi.waitFor(async () => {
+      await settle();
+      expect(first.isConnected).toBe(false);
+      expect(document.querySelector('ruby-dialog')).not.toBeNull();
+    });
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
 describe('drawer dismissal guard', () => {
   beforeEach(() => {
     // jsdom has no pointer capture.
