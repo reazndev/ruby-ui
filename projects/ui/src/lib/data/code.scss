@@ -22,6 +22,8 @@
   display: block;
   min-width: 0;
   max-width: 100%;
+  // Code reads left to right in every language.
+  direction: ltr;
 }
 
 .ruby-code-well {
