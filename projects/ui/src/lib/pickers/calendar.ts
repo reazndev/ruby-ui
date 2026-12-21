@@ -54,7 +54,7 @@ import {
 import { RubyContentSwap } from '../effects/content-swap';
 import { playSwap, snapshotSwap, type SwapSnapshot } from '../effects/swap';
 import { injectRubyLocale, rubyDateFormat, rubyNumberFormat } from '../foundations/config/locale';
-import { cancelAnimations, listen } from '../foundations/dom';
+import { cancelAnimations, isRtl, listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -463,10 +463,16 @@ export class RubyCalendarMonth {
     }
     return true;
   });
-  /** Direction of the last view change: 1 forward, -1 back. */
+  /** Where the last view change arrives from on screen: 1 the right, -1 the left. */
   protected readonly dir = linkedSignal<number, number>({
     source: this.shown,
-    computation: (view, prev) => (prev ? nonZeroOr(Math.sign(view - prev.source), prev.value) : 1),
+    computation: (view, prev) => {
+      if (!prev) {
+        return 1;
+      }
+      const time = Math.sign(view - prev.source);
+      return nonZeroOr(isRtl(this.host) ? -time : time, prev.value);
+    },
   });
 
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');

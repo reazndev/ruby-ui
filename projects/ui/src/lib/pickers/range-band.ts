@@ -20,6 +20,7 @@ import {
 } from 'ng-primitives/date-picker';
 
 import { dayKey } from './dates';
+import { isRtl } from '../foundations/dom';
 import { isNonZero } from '../foundations/numeric';
 import { stackOutline } from '../foundations/shape/joins';
 import { type ShapeBox, type ShapeKind } from '../foundations/shape/kinds';
@@ -194,6 +195,8 @@ export function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
   };
 }
 
+const mirrorSpan = ({ from, to }: RangeSpan): RangeSpan => ({ from: 6 - to, to: 6 - from });
+
 /** Marks a week row with its part of the range (or of the preview), for the band over the grid. */
 @Directive({ selector: '[rubyRangeRow]' })
 export class RubyRangeRow {
@@ -258,10 +261,18 @@ export class RubyRangeRow {
 export class RubyRangeBand {
   readonly rows = input.required<readonly RubyRangeRow[]>();
 
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   private readonly spanned = computed(() => this.rows().filter((row) => row.span()));
   protected readonly targets = computed(() => this.spanned().map((row) => row.element));
   protected readonly kind = computed(() => {
     const spans = this.spanned().map((row) => row.span()!);
-    return spans.length > 0 ? rangeBandShape(spans) : null;
+    if (spans.length === 0) {
+      return null;
+    }
+    const [ltr, rtl] = [rangeBandShape(spans), rangeBandShape(spans.map(mirrorSpan))];
+    // Read while drawing: the first column sits at the right edge in a right-to-left page.
+    const kind: ShapeKind = (ctx) => (isRtl(this.host) ? rtl : ltr)(ctx);
+    return kind;
   });
 }
