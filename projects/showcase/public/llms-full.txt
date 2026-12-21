@@ -13028,7 +13028,7 @@ notify() { this.bell().play(); }
 ## Complete example
 
 ```ts
-import { Component, DestroyRef, inject, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, DestroyRef, inject, signal, type TemplateRef, viewChild } from '@angular/core';
 import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
 import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
 import {
@@ -13041,9 +13041,9 @@ import {
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgpDialogContext } from 'ng-primitives/dialog';
-import { map } from 'rxjs';
 import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
+import { type NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
 
 let all: Promise<RubyIconData[]> | undefined;
 
@@ -13281,7 +13281,7 @@ Don't add the package to the library.
 ## Complete example
 
 ```ts
-import { Component, DestroyRef, inject, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, DestroyRef, inject, signal, type TemplateRef, viewChild } from '@angular/core';
 import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
 import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
 import {
@@ -13294,9 +13294,9 @@ import {
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgpDialogContext } from 'ng-primitives/dialog';
-import { map } from 'rxjs';
 import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
+import { type NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
 
 let all: Promise<RubyIconData[]> | undefined;
 
