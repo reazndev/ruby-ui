@@ -258,6 +258,20 @@ describe('RubyTagInput', () => {
     expect(chips()).toEqual(['a']);
   });
 
+  it('removes one chip per Backspace while earlier ones still play out', async () => {
+    expect.hasAssertions();
+    const { app, settle, input } = render(StringHost);
+    app.tags.set(['a', 'b', 'c']);
+    await settle();
+    // Two presses in one task: neither removal has reached the value yet.
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
+    await vi.waitFor(async () => {
+      await settle();
+      expect(app.tags()).toEqual(['a']);
+    });
+  });
+
   it('searches the server, shows loading and custom rows, and picks typed objects', async () => {
     expect.hasAssertions();
     const { app, settle, input, chips } = render(PeopleHost);

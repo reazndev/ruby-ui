@@ -277,7 +277,8 @@ export class RubyChip {
   protected readonly x = rubyX;
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
-  private leaving = false;
+  /** @internal True while the chip plays out, before `removed`. */
+  leaving = false;
 
   /** Plays the chip out, then emits `removed`. */
   remove(): void {

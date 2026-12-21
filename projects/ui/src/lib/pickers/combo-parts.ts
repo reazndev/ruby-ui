@@ -270,7 +270,11 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     const chips = this.chips();
     // A second Backspace can arrive before Angular renders the previous change.
     if (chips.length > 0 && chips.length === this.value().length) {
-      chips[chips.length - 1].remove();
+      // Quick presses fold one chip each, although the last ones are still in the row.
+      chips
+        .filter((chip) => !chip.leaving)
+        .at(-1)
+        ?.remove();
     } else {
       this.commit(this.value().slice(0, -1));
     }
