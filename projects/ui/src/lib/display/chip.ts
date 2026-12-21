@@ -51,7 +51,11 @@ export function resizeChip(
  * the layout. Used by the remove button and by inputs that drop a chip from elsewhere.
  */
 export function foldChip(chip: HTMLElement, duration: number): Animation {
-  Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip', maskImage: clippedEdge(chip) });
+  Object.assign(chip.style, {
+    pointerEvents: 'none',
+    overflow: 'clip',
+    maskImage: clippedEdge(chip),
+  });
   const fold = chip.animate(foldFrames(chip), { duration, easing: RUBY_EASE.io, fill: 'forwards' });
   glideWraps(chip, fold, duration);
   return fold;
@@ -117,7 +121,13 @@ function foldFrames(chip: HTMLElement): Keyframe[] {
   const width = chip.getBoundingClientRect().width;
   const gap = nonZeroOr(parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap), 0);
   return [
-    { width: `${width}px`, marginInlineEnd: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
+    {
+      width: `${width}px`,
+      marginInlineEnd: '0px',
+      opacity: 1,
+      transform: 'none',
+      filter: 'blur(0)',
+    },
     {
       width: '0px',
       paddingLeft: '0px',
@@ -294,7 +304,9 @@ export class RubyChip {
       }
       // The field became disabled during the fold. Keep its value and restore the chip.
       fold.cancel();
-      ['pointer-events', 'overflow', 'mask-image'].forEach((p) => this.host.style.removeProperty(p));
+      ['pointer-events', 'overflow', 'mask-image'].forEach((p) =>
+        this.host.style.removeProperty(p),
+      );
       this.leaving = false;
     };
     fold.finished.then(finish, finish);
