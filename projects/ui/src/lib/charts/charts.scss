@@ -435,8 +435,9 @@ ruby-donut-chart {
 .ruby-chart-message {
   position: relative;
 }
-// The message sits on the chart's own surface, hiding the rows behind it.
-.ruby-chart-message [data-layer] {
+// The message sits on the chart's own surface, hiding the rows behind it. The extra class outranks
+// the empty state's own transparent box.
+.ruby-chart-state .ruby-chart-message [data-layer] {
   --s-top: var(--chart-surface);
   --s-bot: var(--chart-surface);
   --s-hl: transparent;
