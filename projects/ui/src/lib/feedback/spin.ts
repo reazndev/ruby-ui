@@ -11,28 +11,41 @@ const angleOf = (anim: Animation) => (anim.effect?.getComputedTiming().progress 
 /**
  * Spins an element while `active()` is true and, when it turns false, eases it forward to the
  * upright position instead of snapping back. A speed change mid-spin changes the period in place.
- * Nothing turns at Instant. Call in an injection context.
+ * Turned on again while it eases, it spins on from the angle it has. Nothing turns at Instant.
+ * `turn` is the time of one turn at speed ×1, in ms. Call in an injection context.
  */
 export function spinWhile(
   target: () => ElementRef<Element> | undefined,
   active: () => boolean,
+  turn = PERIOD,
 ): void {
   const motion = inject(RubyMotion);
   let anim: Animation | undefined;
+  let settling: Animation | undefined;
+  let spun: Element | undefined;
 
   effect(() => {
     const el = target()?.nativeElement;
     const on = active() && !motion.instant();
-    const period = motion.ms(PERIOD);
+    const period = motion.ms(turn);
+    if (el !== spun) {
+      spun = el;
+      anim?.cancel();
+      anim = settling = undefined;
+    }
     if (!el) {
       return;
     }
     untracked(() => {
       if (on && !anim) {
+        const angle =
+          settling?.playState === 'running' ? parseFloat(getComputedStyle(el).rotate) : 0;
+        settling?.cancel();
         anim = el.animate([{ rotate: '0deg' }, { rotate: '360deg' }], {
           duration: period,
           iterations: Infinity,
         });
+        anim.currentTime = (angle / 360) * period;
         return;
       }
       if (on && anim) {
@@ -50,7 +63,7 @@ export function spinWhile(
       anim = undefined;
       const duration = motion.ms(RUBY_DURATION.morph);
       if (duration !== 0) {
-        el.animate([{ rotate: `${angle}deg` }, { rotate: '360deg' }], {
+        settling = el.animate([{ rotate: `${angle}deg` }, { rotate: '360deg' }], {
           duration,
           easing: RUBY_EASE.out,
         });
