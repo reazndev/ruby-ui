@@ -393,6 +393,15 @@ ruby-donut-chart {
   .ruby-btn-body {
     justify-self: stretch;
     justify-content: flex-start;
+    min-width: 0;
+  }
+  // The name gives way before the share does, so a long one never pushes its share out of line.
+  .ruby-chart-legend-name {
+    min-width: 0;
+    @include text.truncate;
+  }
+  .ruby-chart-legend-value {
+    padding-inline-start: 4px;
   }
 }
 
