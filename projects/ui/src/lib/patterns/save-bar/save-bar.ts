@@ -132,7 +132,10 @@ export class RubySaveBar {
       this.stopScroll?.();
       onCleanup(() => {
         this.setArmed(false);
-        this.closeSpace();
+        // Also runs when the bar goes with its page, which must not scroll then.
+        if (!untracked(this.dirty)) {
+          this.closeSpace();
+        }
       });
     });
     // Apart from the effect above, so moving the keys to another scope does not announce again.
