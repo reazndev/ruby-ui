@@ -41,6 +41,9 @@
   font: 400 var(--ruby-save-bar-font-size, 13px)/1.3 var(--font);
   // Centred, the bar can rest on a half pixel; this keeps its text from snapping when it lands.
   @include interactions.stable-text;
+  &:dir(rtl) {
+    padding: var(--ruby-save-bar-padding, var(--tray-pad) 18px var(--tray-pad) var(--tray-pad));
+  }
   // Sinks back out to the bottom edge, then leaves the layout.
   opacity: 0;
   transform: translateY(calc(100% + 16px)) scale(0.96);
@@ -70,7 +73,7 @@
 .ruby-save-bar-note {
   flex: 1;
   min-width: 0;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   color: var(--fg-2);
   transition: color var(--t-hover) var(--ease-out);
   @include text.truncate;
