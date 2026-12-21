@@ -14,6 +14,7 @@ import {
 import { loadEffectStyles } from './styles';
 import { cancelFrame } from '../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { graphemes } from '../foundations/text';
 
 /** Mid-width glyphs only, so a scrambled character stays close to the width it reserves. */
 const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
@@ -43,7 +44,7 @@ const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
 export class RubyTextScramble {
   readonly text = input.required<string>();
 
-  protected readonly chars = computed(() => [...this.text()]);
+  protected readonly chars = computed(() => graphemes(this.text()));
   private readonly cells = viewChildren<ElementRef<HTMLElement>>('char');
   private readonly motion = inject(RubyMotion);
   private frame = 0;

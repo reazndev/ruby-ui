@@ -25,3 +25,11 @@ it('is destroyed where there are no animation frames, as on the server', () => {
   const fixture = TestBed.createComponent(RubyTextScramble);
   expect(() => fixture.destroy()).not.toThrow();
 });
+
+it('scrambles a flag or a joined emoji as one character', () => {
+  const fixture = TestBed.createComponent(RubyTextScramble);
+  fixture.componentRef.setInput('text', '🇨🇭👨‍👩‍👧é');
+  fixture.detectChanges();
+  const cells = [...fixtureHost(fixture).querySelectorAll('.ruby-scr-ch')];
+  expect(cells.map((c) => c.textContent)).toEqual(['🇨🇭', '👨‍👩‍👧', 'é']);
+});
