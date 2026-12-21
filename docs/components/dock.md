@@ -86,6 +86,7 @@ launch(item: RubyDockItem) {
 - Use icons that read at 44px and carry the meaning without the label; the label appears only in
   the tooltip.
 - Mark only the apps that are actually open with `running`, so the dot means something.
+- Icons shrink to fit the host, and follow it when it resizes or when `items` changes.
 - The tray is centred in its host. The host reserves room above the tray for the swell and tooltip.
 
 ## Accessibility and motion

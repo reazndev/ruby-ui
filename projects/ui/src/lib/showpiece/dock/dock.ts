@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   contentChild,
@@ -21,10 +22,12 @@ import { NgpToolbar } from 'ng-primitives/toolbar';
 import { injectBarHotItem, RubyToolbarItem } from '../../actions/toolbar';
 import { RubyContentSwap } from '../../effects/content-swap';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { nonZeroOr } from '../../foundations/numeric';
 import { RubyShapeAnimator } from '../../foundations/shape/animator';
+import { layoutSize } from '../../foundations/shape/box';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { relatedNode, requireElement } from '../../foundations/targets';
@@ -197,18 +200,30 @@ export class RubyDock {
 
   constructor() {
     injectBarHotItem((el) => this.onHot(el));
-    afterNextRender(() => this.kick());
-    const win = this.host.ownerDocument.defaultView;
-    const resize = () => {
-      this.metrics = null;
-      this.kick();
-    };
-    afterNextRender(() => win?.addEventListener('resize', resize));
+    afterNextRender(() => rubySizes.observe(this.host, this.remeasure));
+    // The icon size depends on how many share the width.
+    afterRenderEffect(() => {
+      this.items();
+      rubySizes.afterLayout(this.remeasure);
+    });
     inject(DestroyRef).onDestroy(() => {
       this.stop?.();
-      win?.removeEventListener('resize', resize);
+      rubySizes.unobserve(this.host, this.remeasure);
+      rubySizes.cancel(this.remeasure);
     });
   }
+
+  private readonly remeasure: RubyMeasure = () => {
+    const metrics = this.measure();
+    return () => {
+      this.metrics = metrics;
+      this.kick();
+      // The hovered icon may have left the list.
+      if (this.pointer !== null) {
+        this.replayPointer();
+      }
+    };
+  };
 
   protected focusItem(event: FocusEvent): void {
     if (requireElement(event.target, Element).matches(':focus-visible')) {
@@ -277,10 +292,8 @@ export class RubyDock {
     const len = (name: string, fallback: number) =>
       nonZeroOr(parseFloat(cs.getPropertyValue(name)), fallback);
     // --dock-size is a min() of the container width; an item's height (never written) resolves it.
-    const size = nonZeroOr(
-      this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item')?.offsetHeight,
-      44,
-    );
+    const item = this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item');
+    const size = nonZeroOr(item ? layoutSize(item)[1] : null, 44);
     const gap = len('--dock-gap', 6);
     const n = this.items().length;
     const padX = nonZeroOr(parseFloat(cs.paddingLeft), 0);
@@ -349,11 +362,15 @@ export class RubyDock {
       const under = Math.round(centre / pitch + (n - 1) / 2);
       // The nearest-item hover only measures on pointer moves; let it measure the new layout.
       if (under !== this.hot && under >= 0 && under < n) {
-        this.host.dispatchEvent(
-          new PointerEvent('pointermove', { ...this.client, pointerType: 'mouse' }),
-        );
+        this.replayPointer();
       }
     }
+  }
+
+  private replayPointer(): void {
+    this.host.dispatchEvent(
+      new PointerEvent('pointermove', { ...this.client, pointerType: 'mouse' }),
+    );
   }
 
   /** One frame: swell, tray width and tip. Returns whether anything still moves. */
