@@ -101,7 +101,7 @@ There are no inputs. Two things control the look, both set in CSS:
   move is then a jump, as when a typed tag turns into a chip.
 - The component adds one shared style sheet on first use. You don't need to import anything else.
 
-Ruby text fields, password fields, number fields, comboboxes and tag inputs include this
-behavior. Use the directive on a plain input. To turn it off across the app,
+Ruby text fields, password fields, number fields, comboboxes, multi-selects and tag inputs
+include this behavior. Use the directive on a plain input. To turn it off across the app,
 set `preferences: { smoothCaret: false }` in `provideRuby`. The native caret
 stays visible at Instant speed and in forced colors.

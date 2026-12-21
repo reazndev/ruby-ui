@@ -354,10 +354,13 @@ export class RubySmoothCaret {
 
     const parent = el.parentElement!.getBoundingClientRect();
     const box = el.getBoundingClientRect();
-    const contentLeft = (box.left - parent.left) / k + el.clientLeft + parseFloat(cs.paddingLeft);
+    // Counted from the edge the text starts at, which stays put when the parent changes width.
+    this.caret!.style.left = rtl ? '100%' : '0';
+    const origin = rtl ? parent.right : parent.left;
+    const contentLeft = (box.left - origin) / k + el.clientLeft + parseFloat(cs.paddingLeft);
     // From the border box, not clientWidth: Firefox leaves an input's padding out of clientWidth.
     const contentRight =
-      (box.right - parent.left) / k - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+      (box.right - origin) / k - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
     const room = contentRight - contentLeft - width;
     // Text that overflows starts at the edge its direction reads from, whatever its alignment.
     const textLeft = contentLeft + room * (room > 0 ? alignment(cs.textAlign, rtl) : Number(rtl));

@@ -144,6 +144,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
   New chips scale in, removed chips fold away and their neighbours slide into place.
   Under `count` the number rolls. Reduced motion starts at Instant.
+- The input draws the [smooth caret](smooth-caret.md). A pick that clears the typed text lands the
+  caret after the new chip at once.
 
 ## Restyling
 

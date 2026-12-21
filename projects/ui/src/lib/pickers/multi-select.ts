@@ -8,6 +8,7 @@ import {
   input,
   model,
   output,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { type NgpCombobox } from 'ng-primitives/combobox';
@@ -29,6 +30,7 @@ import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { injectRubyDefaults } from '../foundations/config/defaults';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import { requireElement } from '../foundations/targets';
 import { rubyChevronsUpDown, rubySearch, rubyX } from '../icons/icons';
 import { injectLabelOr, injectRubyLabels } from '../services/labels';
@@ -59,6 +61,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
     RubyLayout,
     RubySlidingNumber,
     RubyIconButton,
+    RubySmoothCaret,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -118,10 +121,12 @@ export type RubyMultiSelectLook = 'chips' | 'count';
           }
         }
         <!-- No rubyLayout: the caret must land with a new chip, and a folding chip already carries
-             the entry along through layout. A glide hid the caret until it settled. -->
+             the entry along through layout. A glide hid the caret until it settled.
+             The entry holds the drawn caret, so it moves with the text. -->
         <div class="ruby-multi-entry">
           <input
             #input
+            rubySmoothCaret
             ngpComboboxInput
             [id]="id()"
             class="ruby-input"
@@ -292,6 +297,8 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
         : { ...o, disabled: true },
     );
   });
+  private readonly caret = viewChild.required(RubySmoothCaret);
+
   public constructor() {
     super();
     syncComboOpen(this.open, this.combobox, this.locked);
@@ -357,6 +364,9 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     this.commit(value.map(optionValue));
     // The computation is lazy. Read it before queryChange, whose handler may clear the options.
     this.known();
+    if (this.query() !== '') {
+      this.caret().land();
+    }
     this.setQuery('', this.queryChange);
   }
 }

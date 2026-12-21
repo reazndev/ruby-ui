@@ -131,6 +131,7 @@ describe('A multi-select search', () => {
       fixture.detectChanges();
       return input.value;
     };
+    expect(input.parentElement?.querySelector('.ruby-caret')).not.toBeNull();
     input.focus();
     input.value = 'de';
     input.dispatchEvent(new Event('input', { bubbles: true }));
