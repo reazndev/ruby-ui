@@ -88,7 +88,7 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
   order, so keyboard focus can reach them before they show.
 - Motion: each item rises 12 px and fades in with an ease-out. Delay is the step times its position, capped so the run fits 360 ms.
   It plays once.
-- At Instant nothing is hidden.
+- At Instant nothing is hidden, and a printed page shows every item.
 
 ## Gotchas
 
