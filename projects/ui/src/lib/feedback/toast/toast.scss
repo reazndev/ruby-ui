@@ -55,24 +55,22 @@
   --x: -50%;
 }
 
-// Enter from the edge with the spring. A keyframe animation rather than a transition: the toast
-// gets its attributes and data-enter before its first frame, so a transition has no start state.
+// Enter from the edge with the spring. The slide is a keyframe animation, because the toast's first
+// style pass can come before it knows its edge. It adds to `translate`, so it plays on under a
+// swipe or an early exit. The fade is a transition, so an early exit turns it around.
+:host([data-position-y]) {
+  animation: ruby-toast-in var(--t-enter) var(--ease-spring) backwards;
+  animation-composition: add;
+}
 :host([data-enter]) {
   opacity: 1;
-  animation:
-    ruby-toast-in var(--t-enter) var(--ease-spring) backwards,
-    ruby-toast-fade var(--t-enter) var(--ease-out) backwards;
-  // Adds to the swipe, so a toast caught while it enters follows the finger too.
-  animation-composition: add, replace;
+  @starting-style {
+    opacity: 0;
+  }
 }
 @keyframes ruby-toast-in {
   from {
     translate: 0 var(--from);
-  }
-}
-@keyframes ruby-toast-fade {
-  from {
-    opacity: 0;
   }
 }
 
