@@ -47,50 +47,20 @@ export default {
     if (request.method !== 'POST') {
       return reply(405, { error: 'method' });
     }
-    if (!env.TURNSTILE_SECRET) {
-      return reply(503, { error: 'unavailable' });
-    }
     const form = await request.formData().catch(() => null);
     const target = publicUrl(form?.get('url'));
     if (!target) {
       return reply(400, { error: 'url' });
     }
 
-    return verifyAndRender({ form, request, env, origin, target, reply });
+    const ip = request.headers.get('CF-Connecting-IP');
+    const visitor = { key: ip ?? 'unknown' };
+    if (!(await env.REQUEST_LIMITER.limit(visitor)).success) {
+      return reply(429, { error: 'rate' });
+    }
+    return cachedPalette(env, target, visitor, reply);
   },
 };
-
-async function verifyAndRender({ form, request, env, origin, target, reply }) {
-  const token = form?.get('token');
-  if (typeof token !== 'string' || !token || token.length > 2048) {
-    return reply(403, { error: 'verification' });
-  }
-  const ip = request.headers.get('CF-Connecting-IP');
-  const visitor = { key: ip ?? 'unknown' };
-  if (!(await env.VERIFY_LIMITER.limit(visitor)).success) {
-    return reply(429, { error: 'rate' });
-  }
-  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
-  if (ip) {
-    body.set('remoteip', ip);
-  }
-  const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    body,
-    signal: AbortSignal.timeout(5000),
-  })
-    .then((response) => (response.ok ? response.json() : null))
-    .catch(() => null);
-  if (
-    !verification?.success ||
-    verification.hostname !== new URL(origin).hostname ||
-    verification.action !== 'palette'
-  ) {
-    return reply(403, { error: 'verification' });
-  }
-
-  return cachedPalette(env, target, visitor, reply);
-}
 
 async function cachedPalette(env, target, visitor, reply) {
   // KV keys hold at most 512 bytes, so the key is a hash of the URL.

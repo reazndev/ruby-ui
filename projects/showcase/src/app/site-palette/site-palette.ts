@@ -51,7 +51,6 @@ function readPalette(value: unknown, url: string): SitePaletteResult | null {
 }
 
 const MESSAGES: Record<number, string> = {
-  403: 'Verification failed. Try again',
   400: 'Enter a public web address',
   429: 'Too many tries. Wait a minute',
   503: 'Busy right now. Try again in a minute',
@@ -80,7 +79,7 @@ export class SitePalette {
     effect(() => this.write(this.palette()));
   }
 
-  async apply(input: string, token: string): Promise<void> {
+  async apply(input: string): Promise<void> {
     const url = input.trim();
     this.request?.abort();
     if (!publicAddress(url)) {
@@ -93,7 +92,7 @@ export class SitePalette {
       const signal = AbortSignal.any([request.signal, AbortSignal.timeout(TIMEOUT_MS)]);
       const res = await fetch(ENDPOINT, {
         method: 'POST',
-        body: new URLSearchParams({ url, token }),
+        body: new URLSearchParams({ url }),
         signal,
       });
       if (!res.ok) {

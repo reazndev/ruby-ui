@@ -8,7 +8,7 @@
   "kv_namespaces": [{ "binding": "RESULTS", "id": "ba78c1fc0e0f4cdd9e619070ff394ad5" }],
   // The free plan allows ten browser minutes a day; a render takes at most ten seconds.
   "ratelimits": [
-    { "name": "VERIFY_LIMITER", "namespace_id": "1003", "simple": { "limit": 12, "period": 60 } },
+    { "name": "REQUEST_LIMITER", "namespace_id": "1003", "simple": { "limit": 12, "period": 60 } },
     { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } },
     { "name": "LIMITER_ALL", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } },
   ],
