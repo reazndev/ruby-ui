@@ -130,7 +130,7 @@ function sameTag<T>(a: T, b: T): boolean {
           (paste)="pasted($event)"
           (click)="offers() && !frozen() && cb.openDropdown()"
           (keydown.enter)="enter($event, cb)"
-          (keydown.backspace)="back()"
+          (keydown.backspace)="back($event)"
         />
       </div>
 
@@ -302,9 +302,9 @@ export class RubyTagInput<T = string> extends RubyChipField<T> {
       .catch((error: unknown) => reportError(error));
   }
 
-  protected override back(): void {
+  protected override back(event: Event): void {
     if (!this.readonly()) {
-      super.back();
+      super.back(event);
     }
   }
 

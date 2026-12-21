@@ -263,18 +263,17 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
     this.commit(this.value().filter((v) => !this.same(v, value)));
   }
 
-  protected back(): void {
+  protected back(event: Event): void {
     if (this.locked() || Boolean(this.query())) {
       return;
     }
     const chips = this.chips();
     // A second Backspace can arrive before Angular renders the previous change.
     if (chips.length > 0 && chips.length === this.value().length) {
-      // Quick presses fold one chip each, although the last ones are still in the row.
-      chips
-        .filter((chip) => !chip.leaving)
-        .at(-1)
-        ?.remove();
+      // Each press takes one more chip, even while the last still folds. A held key waits for it.
+      const held = event instanceof KeyboardEvent && event.repeat;
+      const staying = held ? chips : chips.filter((chip) => !chip.leaving);
+      staying.at(-1)?.remove();
     } else {
       this.commit(this.value().slice(0, -1));
     }

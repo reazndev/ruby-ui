@@ -135,7 +135,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
             (input)="typed($event)"
             (focus)="focused(cb)"
             (click)="!locked() && cb.openDropdown()"
-            (keydown.backspace)="back()"
+            (keydown.backspace)="back($event)"
           />
           @if (look() === 'count' && value().length) {
             <span
@@ -325,12 +325,12 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
   }
 
   /** Behind the "N more" chip the last value has no chip to fold, so it goes at once. */
-  protected override back(): void {
+  protected override back(event: Event): void {
     if (this.hiddenChips() > 0 && !this.locked() && this.query() === '') {
       this.commit(this.value().slice(0, -1));
       return;
     }
-    super.back();
+    super.back(event);
   }
 
   protected typed(event: Event): void {
