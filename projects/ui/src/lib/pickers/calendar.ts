@@ -16,6 +16,7 @@ import {
   Injector,
   input,
   linkedSignal,
+  type Signal,
   signal,
   TemplateRef,
   untracked,
@@ -36,7 +37,9 @@ import {
   NgpDatePickerNextMonth,
   NgpDatePickerPreviousMonth,
   NgpDatePickerRowRender,
+  NgpDatePickerStateToken,
   NgpDateRangePicker,
+  NgpDateRangePickerStateToken,
 } from 'ng-primitives/date-picker';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 
@@ -807,6 +810,10 @@ export class RubyCalendar {
   readonly jumps = input(false, { transform: booleanAttribute });
   private readonly projectedDay = contentChild(RubyCalendarDayTemplate);
   protected readonly day = computed(() => this.dayTemplate() ?? this.projectedDay()?.template);
+
+  constructor() {
+    inject(NgpDatePickerStateToken).update(wholeDayMin);
+  }
 }
 
 /**
@@ -901,6 +908,10 @@ export class RubyRangeCalendar implements RubyRangePages {
   protected readonly pageIndexes = computed(() =>
     Array.from({ length: this.count() }, (_, i) => i),
   );
+
+  constructor() {
+    inject(NgpDateRangePickerStateToken).update(wholeDayMin);
+  }
 }
 
 export const RubyCalendarImports = [
@@ -908,6 +919,21 @@ export const RubyCalendarImports = [
   RubyRangeCalendar,
   RubyCalendarDayTemplate,
 ] as const;
+
+/**
+ * ng-primitives compares `min` with each day's midnight, so a `min` with a time of day, such as
+ * `new Date()`, would block its own day.
+ */
+function wholeDayMin<S extends { readonly min: Signal<unknown> }>(state: S): S {
+  const { min } = state;
+  return {
+    ...state,
+    min: computed(() => {
+      const date = min();
+      return date instanceof Date ? startOfDay(date) : date;
+    }),
+  };
+}
 
 function periodOf(d: Date, view: RubyCalendarView, firstDayOfWeek: number): number {
   if (view !== 'week') {
