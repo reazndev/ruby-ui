@@ -40,7 +40,9 @@ describe('RubySlidingNumber', () => {
     const fixture = TestBed.createComponent(RubySlidingNumber);
     const host: HTMLElement = fixtureHost(fixture);
     const position = () =>
-      Number(host.querySelector<HTMLElement>('.ruby-num-strip')!.style.transform.match(/-([\d.]+)/)![1]);
+      Number(
+        host.querySelector<HTMLElement>('.ruby-num-strip')!.style.transform.match(/-([\d.]+)/)![1],
+      );
     let now = 0;
     vi.spyOn(performance, 'now').mockImplementation(() => now);
     vi.stubGlobal('requestAnimationFrame', () => 0);

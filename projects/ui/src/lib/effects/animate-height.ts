@@ -191,9 +191,7 @@ export class RubyAnimateHeight {
     const added = records
       .flatMap((r) => [...r.addedNodes])
       .filter((n) => !isGhost(n) && !isLayer(n));
-    const removed = [...taken].filter(
-      (n) => !isGhost(n) && !isLayer(n) && !this.host.contains(n),
-    );
+    const removed = [...taken].filter((n) => !isGhost(n) && !isLayer(n) && !this.host.contains(n));
     if (removed.length > 0) {
       this.watched.forEach((el) => this.host.contains(el) || this.forget(el));
     }

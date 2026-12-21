@@ -50,6 +50,7 @@ function setup() {
 }
 
 it('cancels an offscreen entry before its page is discarded', () => {
+  expect.hasAssertions();
   entry(({ fixture, animation, disconnect }) => {
     expect(animation.pause).toHaveBeenCalledOnce();
     fixture.destroy();
@@ -59,6 +60,7 @@ it('cancels an offscreen entry before its page is discarded', () => {
 });
 
 it('enters when a busy page reports several crossings at once', () => {
+  expect.hasAssertions();
   entry(({ animation, cross }) => {
     cross(false);
     expect(animation.play).not.toHaveBeenCalled();
