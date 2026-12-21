@@ -353,6 +353,8 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   private readonly span = new MatrixTween(easeOut);
   private readonly alphas = new MatrixTween(easeOut);
   private readonly reveal = new MatrixTween(easeOut);
+  /** The drawn `margins`, so the plot eases along when the axis labels get wider or narrower. */
+  private readonly room = new MatrixTween(easeOut);
   private started = false;
   /** The moments of the last data, to carry each drawn value over to the same moment in new data. */
   private times: readonly number[] = [];
@@ -369,25 +371,26 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       span: axisSpan(this.span.at(now).at(0)),
       alpha: this.alphas.at(now)[0] ?? [],
       reveal: this.reveal.at(now)[0]?.[0] ?? 0,
+      room: this.room.at(now).at(0),
     };
+  });
+
+  /** Room for the axis labels before the plot and for direct labels after it, in px. */
+  private readonly margins = computed<readonly number[]>(() => {
+    const labels = this.horizontal()
+      ? this.labels().map((l) => textWidth(this.categoryText(l), 12))
+      : this.domain().ticks.map((t) => textWidth(this.tickText(t)));
+    return [labels.reduce((max, w) => Math.max(max, w), 0), this.endRoom()];
   });
 
   /** @internal */
   readonly plot = computed<ChartRect>(() => {
     const { w, h } = this.size();
-    const right = this.endRoom();
+    const [labels, right] = this.frame().room ?? this.margins();
     if (this.mini()) {
       return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };
     }
-    const left = this.horizontal()
-      ? Math.min(
-          w * 0.4,
-          this.labels().reduce<number>(
-            (max, l) => Math.max(max, textWidth(this.categoryText(l), 12)),
-            0,
-          ),
-        ) + 12
-      : Math.max(0, ...this.domain().ticks.map((t) => textWidth(this.tickText(t)))) + 10;
+    const left = this.horizontal() ? Math.min(w * 0.4, labels) + 12 : labels + 10;
     const top = 8;
     const bottom = 24;
     return {
@@ -608,11 +611,12 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       const to = this.target();
       const { min, max } = this.domain();
       const vis = this.visible();
+      const margins = this.margins();
       const times = this.time() ? this.labels().map((l) => timestamp(l)) : [];
       if (!this.seen()) {
         return;
       }
-      untracked(() => this.retarget(to, min, max, vis, times));
+      untracked(() => this.retarget(to, min, max, vis, times, margins));
     });
   }
 
@@ -675,6 +679,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     max: number,
     vis: readonly boolean[],
     times: readonly number[],
+    margins: readonly number[],
   ): void {
     const now = performance.now();
     const ms = (base: number) => this.motion.ms(base);
@@ -688,6 +693,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       this.bounds.set([[min, max]], now, 0);
       this.span.set(span, now, 0);
       this.alphas.set(alpha, now, 0);
+      this.room.set([margins], now, 0);
       if (this.grow) {
         const n = Math.max(1, to[0]?.length ?? 1);
         this.values.set(to, now, ms(RUBY_DURATION.morph * 1.2), {
@@ -704,9 +710,17 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       this.bounds.set([[min, max]], now, ms(RUBY_DURATION.morph));
       this.span.set(span, now, morphSpan ? ms(RUBY_DURATION.morph) : 0);
       this.alphas.set(alpha, now, ms(RUBY_DURATION.enter));
+      this.room.set([margins], now, ms(RUBY_DURATION.morph));
     }
     this.play(
-      Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end),
+      Math.max(
+        this.values.end,
+        this.bounds.end,
+        this.span.end,
+        this.alphas.end,
+        this.reveal.end,
+        this.room.end,
+      ),
     );
   }
 
