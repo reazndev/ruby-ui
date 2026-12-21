@@ -285,6 +285,18 @@ describe('Time field options', () => {
     expect(cmp.value()).toBe('09:00');
   });
 
+  it('turns a lone 0 into the lowest hour of a 12-hour clock when focus moves on', () => {
+    const { fixture, host, cmp, segment, key } = field({ value: '09:30', hour12: true });
+    document.body.append(host);
+    segment('Hours').focus();
+    key('Hours', '0');
+    segment('Minutes').focus();
+    fixture.detectChanges();
+    expect(segment('Hours').getAttribute('aria-valuenow')).toBe('1');
+    expect(cmp.value()).toBe('01:30');
+    host.remove();
+  });
+
   it('adds seconds to the segments and the value', () => {
     const { cmp, segment, key } = field({ value: '18:05', seconds: true });
     expect(segment('Seconds').getAttribute('aria-valuenow')).toBe('0');

@@ -265,8 +265,19 @@ export class RubySegments {
     return [spec.placeholder, ...(spec.names ?? ['0'.repeat(spec.digits)])].join('\n');
   }
 
+  /** A lone 0 may start "09"; left on its own below the segment's range, it becomes the lowest value. */
+  private settle(): void {
+    const i = this.focused();
+    const value = i === null ? null : this.values()[i];
+    if (i === null || value === null || value >= this.specs()[i].min) {
+      return;
+    }
+    this.values.update((values) => values.map((v, j) => (j === i ? this.specs()[i].min : v)));
+  }
+
   protected focus(i: number): void {
     if (this.focused() !== i) {
+      this.settle();
       this.buffer = '';
     }
     this.focused.set(i);
@@ -275,6 +286,7 @@ export class RubySegments {
   protected blur(event: FocusEvent): void {
     const next = relatedNode(event.relatedTarget);
     if (!next || !requireElement(event.currentTarget, Element).contains(next)) {
+      this.settle();
       this.focused.set(null);
     }
   }

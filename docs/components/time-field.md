@@ -103,7 +103,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 ## Accessibility and motion
 
 - Each segment is a spin button. Arrows step and wrap; PageUp/PageDown step a tenth of the range;
-  Home/End jump to the ends; digits type and the focus moves on; Backspace clears; Left and Right
+  Home/End jump to the ends; digits type and the focus moves on (a lone 0 becomes 1 on a 12-hour clock); Backspace clears; Left and Right
   move between segments.
 - The field is a group. Name it with `aria-label` on the element, or with a `rubyLabel` in a form
   field, which also links the help text and errors through `aria-describedby`.
