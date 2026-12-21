@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -11,6 +12,7 @@ import {
   effect,
   ElementRef,
   inject,
+  Injector,
   input,
   model,
   output,
@@ -390,6 +392,8 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
 
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);
 
+  private readonly injector = inject(Injector);
+
   constructor() {
     super();
     afterRenderEffect(() => {
@@ -432,12 +436,14 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
    */
   private listenWhileClosing(): void {
     const opens = (event: Event) => {
-      if (!this.closing() || this.locked()) {
+      const onClear = requireElement(event.target, Element).closest('.ruby-pick-clear') !== null;
+      if (!this.closing() || this.locked() || onClear) {
         return false;
       }
-      return event instanceof KeyboardEvent
-        ? ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)
-        : requireElement(event.target, Element).closest('.ruby-pick-clear') === null;
+      return (
+        !(event instanceof KeyboardEvent) ||
+        ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)
+      );
     };
     const reopen = (event: Event) => {
       if (opens(event)) {
@@ -458,13 +464,19 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
       return;
     }
     this.state.dropdown()?.elementRef.nativeElement.querySelector('input')?.focus();
-    const manager = this.state.activeDescendantManager;
-    const picked = this.rows().findIndex((o) => this.isSelected(o.value));
-    if (picked < 0) {
-      manager.first();
-    } else {
-      manager.activateByIndex(picked);
-    }
+    // The rows held through the exit give way to the current ones in the next render.
+    afterNextRender(
+      () => {
+        const manager = this.state.activeDescendantManager;
+        const picked = this.rows().findIndex((o) => this.isSelected(o.value));
+        if (picked < 0) {
+          manager.first();
+        } else {
+          manager.activateByIndex(picked);
+        }
+      },
+      { injector: this.injector },
+    );
   }
 
   protected leaveDropdown(event: FocusEvent): void {

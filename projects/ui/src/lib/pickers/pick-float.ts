@@ -12,7 +12,7 @@ import {
 import { injectOverlay } from 'ng-primitives/portal';
 
 import { type RubyDefaultPlacement } from '../foundations/config/tokens';
-import { cancelAnimations } from '../foundations/dom';
+import { cancelAnimations, cancelFrame } from '../foundations/dom';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
@@ -136,11 +136,7 @@ export class RubyPickFloat {
     });
 
     // New rows reach the observer after Angular renders them and before the browser paints them.
-    const rows = new MutationObserver(() => {
-      if (shown && !closing) {
-        this.resize();
-      }
-    });
+    let rows: MutationObserver | undefined;
     const painted: RubyMeasure = () => {
       this.reach = this.height() - this.cup();
     };
@@ -150,11 +146,16 @@ export class RubyPickFloat {
       const track = watched?.querySelector('.ruby-option-track');
       if (watched && track) {
         rubySizes.observe(watched, painted);
+        rows = new MutationObserver(() => {
+          if (shown && !closing) {
+            this.resize();
+          }
+        });
         rows.observe(track, { childList: true });
       }
     });
     inject(DestroyRef).onDestroy(() => {
-      rows.disconnect();
+      rows?.disconnect();
       if (watched) {
         rubySizes.unobserve(watched, painted);
       }
@@ -222,7 +223,7 @@ export class RubyPickFloat {
 
   private stop(): void {
     cancelAnimations(this.running.splice(0));
-    cancelAnimationFrame(this.frame);
+    cancelFrame(this.frame);
     this.riding = false;
     this.host.style.height = '';
     this.host.removeAttribute('data-ruby-sliding');
