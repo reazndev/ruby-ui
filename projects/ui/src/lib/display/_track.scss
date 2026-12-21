@@ -39,5 +39,7 @@
   stroke-dasharray: 100;
   stroke-dashoffset: calc(100 - var(--p) * 100);
   filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
-  transition: stroke-dashoffset var(--t-morph) var(--ease-spring);
+  transition:
+    stroke-dashoffset var(--t-morph) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
 }
