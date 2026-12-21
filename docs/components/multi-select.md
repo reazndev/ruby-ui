@@ -171,5 +171,7 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
   value of `null` clears it to an empty list.
 - `value` is an array in pick order. It is never a single value.
 - The query clears after each pick, so the user can type the next label at once.
+- The query also clears when focus leaves the field, so leftover text never looks like a value. It
+  stays while the user switches to another window.
 - Chips use the option's `label` only; an option's `hint` and `icon` are not shown in the field.
 

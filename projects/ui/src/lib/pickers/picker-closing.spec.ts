@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RubyCombobox } from './combobox';
+import { RubyMultiSelect } from './multi-select';
 import { heldWhileClosing, type RubyPickOption } from './option';
 import { RubySelect } from './select';
 import { fixtureHost } from '../../fixture-host';
@@ -90,6 +91,7 @@ describe('Closing pickers', () => {
   });
 
   it('keeps every letter typed before the search field takes focus', async () => {
+    expect.hasAssertions();
     const { host, settle } = render(RubySelect, { search: true });
     press(host, 'd');
     press(host, 'e');
@@ -113,6 +115,31 @@ describe('Closing pickers', () => {
     await settle();
     expect(input.value).toBe('Ada');
     expect([input.selectionStart, input.selectionEnd]).toEqual([0, 3]);
+  });
+});
+
+describe('A multi-select search', () => {
+  it('goes when focus leaves the field, and stays while the window is away', async () => {
+    const fixture = TestBed.createComponent<RubyMultiSelect<string>>(RubyMultiSelect);
+    fixture.componentRef.setInput('options', PEOPLE);
+    fixture.detectChanges();
+    const host = fixtureHost(fixture);
+    document.body.append(host);
+    const input = host.querySelector('input')!;
+    const text = async () => {
+      await fixture.whenStable();
+      fixture.detectChanges();
+      return input.value;
+    };
+    input.focus();
+    input.value = 'de';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    // A window that loses focus keeps its active element.
+    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    expect(await text()).toBe('de');
+    input.blur();
+    expect(await text()).toBe('');
+    host.remove();
   });
 });
 

@@ -318,6 +318,14 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     }
   }
 
+  /** Text left in the field would read as picked and hide options the next time it opens. */
+  protected override focusLeft(event: FocusEvent): void {
+    if (this.hasLeft(event)) {
+      this.setQuery('', this.queryChange);
+    }
+    super.focusLeft(event);
+  }
+
   protected clear(input: HTMLInputElement): void {
     this.commit([]);
     this.setQuery('', this.queryChange);
