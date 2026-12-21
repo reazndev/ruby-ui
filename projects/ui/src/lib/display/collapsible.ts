@@ -74,14 +74,14 @@ export const RUBY_DISCLOSURE_STYLES = `
     align-items: center;
     gap: var(--ruby-collapsible-gap, 6px);
     /* The pill's padding hangs into the margin so the label lines up with the content. */
-    margin-left: calc(-1 * var(--ruby-collapsible-padding, 8px));
+    margin-inline-start: calc(-1 * var(--ruby-collapsible-padding, 8px));
     padding: 6px var(--ruby-collapsible-padding, 8px);
     border: 0;
     border-radius: var(--ruby-collapsible-radius, var(--r));
     background: transparent;
     color: var(--fg);
     font: var(--weight) var(--ruby-collapsible-font-size, 14px)/1.3 var(--font);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     outline: none;
     transition: background-color var(--t-hover) var(--ease-out);

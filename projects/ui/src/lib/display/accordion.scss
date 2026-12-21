@@ -76,7 +76,7 @@
   background: none;
   color: inherit;
   font: var(--weight) var(--title) / 1.2 var(--font);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 
@@ -139,15 +139,16 @@
 }
 
 .ruby-accordion-body {
-  // Starts at the row's left edge (inset plus trigger padding), under the icon if there is one.
-  padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px);
+  // Starts at the row's leading edge (inset plus trigger padding), under the icon if there is one.
+  padding-block: 0 14px;
+  padding-inline: calc(var(--inset) + 12px) calc(var(--inset) + 16px);
   color: var(--fg-2);
   font-size: 13px;
   line-height: 1.5;
 
   // bodyAlign="title": past the icon and its gap, so the body lines up with the title text.
   [data-body-align='title'] .ruby-accordion-item:has(.ruby-accordion-lead) & {
-    padding-left: calc(var(--inset) + 12px + var(--lead-w) + 10px);
+    padding-inline-start: calc(var(--inset) + 12px + var(--lead-w) + 10px);
   }
 }
 

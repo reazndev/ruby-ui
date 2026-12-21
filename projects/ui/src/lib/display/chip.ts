@@ -24,7 +24,10 @@ import { injectLabelOr } from '../services/labels';
  * While the width clips the content, its cut side fades out instead of ending hard. The fade sits in
  * the side padding, so at full width it touches nothing.
  */
-const CLIPPED_EDGE = 'linear-gradient(to right, black calc(100% - 6px), transparent)';
+const clippedEdge = (chip: HTMLElement) => {
+  const end = getComputedStyle(chip).direction === 'rtl' ? 'left' : 'right';
+  return `linear-gradient(to ${end}, black calc(100% - 6px), transparent)`;
+};
 
 /**
  * Eases a chip from its old width to the width of its new content, so the chips after it slide
@@ -36,8 +39,9 @@ export function resizeChip(
   to: number,
   duration: number,
 ): Animation {
+  const edge = clippedEdge(chip);
   return chip.animate(
-    { width: [`${from}px`, `${to}px`], maskImage: [CLIPPED_EDGE, CLIPPED_EDGE] },
+    { width: [`${from}px`, `${to}px`], maskImage: [edge, edge] },
     { duration, easing: RUBY_EASE.io },
   );
 }
@@ -47,7 +51,7 @@ export function resizeChip(
  * the layout. Used by the remove button and by inputs that drop a chip from elsewhere.
  */
 export function foldChip(chip: HTMLElement, duration: number): Animation {
-  Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip', maskImage: CLIPPED_EDGE });
+  Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip', maskImage: clippedEdge(chip) });
   const fold = chip.animate(foldFrames(chip), { duration, easing: RUBY_EASE.io, fill: 'forwards' });
   glideWraps(chip, fold, duration);
   return fold;
@@ -64,7 +68,7 @@ function glideWraps(chip: HTMLElement, fold: Animation, duration: number): void 
   const place = (el: HTMLElement) => ({ x: el.offsetLeft, y: el.offsetTop });
   // The room the chip takes on its line. A sibling that moves further than this shrinks has wrapped.
   const room = () =>
-    layoutSize(chip)[0] + nonZeroOr(parseFloat(getComputedStyle(chip).marginRight), 0);
+    layoutSize(chip)[0] + nonZeroOr(parseFloat(getComputedStyle(chip).marginInlineEnd), 0);
   const places = new Map(siblings.map((el) => [el, place(el)]));
   let before = room();
   const follow: RubyMeasure = () => {
@@ -98,7 +102,7 @@ function glideWraps(chip: HTMLElement, fold: Animation, duration: number): void 
 
 /** The reverse of `foldChip`: a chip that just appeared grows from zero width into its place. */
 export function unfoldChip(chip: HTMLElement, duration: number): Animation {
-  Object.assign(chip.style, { overflow: 'clip', maskImage: CLIPPED_EDGE });
+  Object.assign(chip.style, { overflow: 'clip', maskImage: clippedEdge(chip) });
   const animation = chip.animate(foldFrames(chip).reverse(), { duration, easing: RUBY_EASE.io });
   const done = () => ['overflow', 'mask-image'].forEach((p) => chip.style.removeProperty(p));
   animation.finished.then(done, done);
@@ -113,12 +117,12 @@ function foldFrames(chip: HTMLElement): Keyframe[] {
   const width = chip.getBoundingClientRect().width;
   const gap = nonZeroOr(parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap), 0);
   return [
-    { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
+    { width: `${width}px`, marginInlineEnd: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
     {
       width: '0px',
       paddingLeft: '0px',
       paddingRight: '0px',
-      marginRight: `${-gap}px`,
+      marginInlineEnd: `${-gap}px`,
       opacity: 0,
       transform: 'scale(0.85)',
       filter: 'blur(1.2px)',
@@ -183,10 +187,10 @@ export type RubyChipVariant = 'sunken' | 'tint';
         vertical-align: middle;
       }
       .ruby-chip[data-removable] {
-        padding-right: 4px;
+        padding-inline-end: 4px;
       }
       .ruby-chip:has(> [rubyLead]) {
-        padding-left: 4px;
+        padding-inline-start: 4px;
       }
       .ruby-chip[data-variant='sunken'] {
         color: var(--fg-2);

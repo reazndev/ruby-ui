@@ -74,11 +74,12 @@
   gap: var(--ruby-inline-alert-gap, 8px);
   min-height: 36px;
   --tray-pad: 4px;
-  padding: var(--tray-pad) 16px var(--tray-pad) 12px;
+  padding-block: var(--tray-pad);
+  padding-inline: 12px 16px;
   // Concentric with the action button inside: its pill corner plus the padding.
   border-radius: var(--ruby-inline-alert-radius, calc(var(--r) + var(--tray-pad)));
   &:has(.action:not(:empty)) {
-    padding-right: var(--tray-pad);
+    padding-inline-end: var(--tray-pad);
   }
   .icon {
     font-size: 16px;

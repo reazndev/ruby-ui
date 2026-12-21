@@ -65,8 +65,9 @@
   .box {
     flex-direction: row;
     gap: var(--ruby-empty-state-block-gap, 12px);
-    padding: 12px 8px 12px 12px;
-    text-align: left;
+    padding-block: 12px;
+    padding-inline: 12px 8px;
+    text-align: start;
   }
   .icon {
     font-size: var(--ruby-empty-state-block-icon-size, 16px);
