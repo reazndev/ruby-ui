@@ -44,6 +44,12 @@ export function dragVelocity(
   return t1 > t0 ? (p1 - p0) / (t1 - t0) : 0;
 }
 
+/** How far an element is moved from its place on screen right now, even in the middle of a transition. */
+export function drawnTranslate(el: Element): { x: number; y: number } {
+  const { m41, m42 } = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+  return { x: m41, y: m42 };
+}
+
 /**
  * Runs `apply` with eased progress 0..1 every frame for `duration` ms and returns a canceller.
  * At Instant (`duration` 0) it applies the end at once.

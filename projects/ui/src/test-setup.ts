@@ -5,5 +5,10 @@ browser.ResizeObserver ??= class {
   unobserve = () => undefined;
   disconnect = () => undefined;
 };
+class StillMatrix {
+  readonly m41 = 0;
+  readonly m42 = 0;
+}
+browser.DOMMatrixReadOnly ??= StillMatrix as unknown as typeof DOMMatrixReadOnly;
 const element: Partial<Element> = Element.prototype;
 element.getAnimations ??= () => [];
