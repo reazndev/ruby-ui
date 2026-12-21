@@ -296,6 +296,7 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
 
   const show = (): void => {
     if (portal) {
+      shown.set(true);
       grow();
       return;
     }
@@ -323,11 +324,15 @@ export function injectMorphLayer(config: RubyMorphLayerConfig): { shown: Signal<
       return;
     }
     const hadFocus = root.contains(doc.activeElement);
-    teardown();
     shown.set(false);
-    // The trigger can take focus once it is visible again, after this render.
+    // The layer leaves in the render that shows the trigger again, so no frame is without both. The
+    // trigger can take focus from then on.
     afterNextRender(
       () => {
+        if (config.open()) {
+          return;
+        }
+        teardown();
         if (hadFocus || doc.activeElement === doc.body) {
           config.trigger().focus();
         }
