@@ -31,8 +31,9 @@ export function dedent(code: string): string {
   return body.map((l) => l.slice(indent)).join('\n');
 }
 
-/** Appends highlighted tokens to `parent` as spans, set as text so code is never parsed as HTML. */
-function appendTokens(parent: Element, tokens: readonly RubyToken[]): void {
+/** Fills `parent` with highlighted tokens as spans, set as text so code is never parsed as HTML. */
+function drawTokens(parent: Element, tokens: readonly RubyToken[]): void {
+  parent.textContent = '';
   for (const { text, kind } of tokens) {
     const span = parent.ownerDocument.createElement('span');
     if (kind !== '') {
@@ -56,7 +57,7 @@ function codeLine(doc: Document, tokens: readonly RubyToken[], index: number): H
   no.textContent = String(index + 1);
   const text = line.appendChild(doc.createElement('span'));
   text.className = 'ruby-code-text';
-  appendTokens(text, tokens);
+  drawTokens(text, tokens);
   return line;
 }
 
@@ -70,10 +71,7 @@ export class RubyCodeTokens {
 
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    effect(() => {
-      host.textContent = '';
-      appendTokens(host, this.tokens());
-    });
+    effect(() => drawTokens(host, this.tokens()));
   }
 }
 
@@ -168,7 +166,8 @@ export class RubyCodeBlock {
       }
       [...code.children].forEach((line, i) => {
         if (!sameTokens(drawn[i], lines[i])) {
-          line.replaceWith(codeLine(code.ownerDocument, lines[i], i));
+          // The line stays, so a fade it started when it was added is not started over.
+          drawTokens(line.querySelector('.ruby-code-text')!, lines[i]);
         }
       });
       for (let i = code.childElementCount; i < count; i++) {

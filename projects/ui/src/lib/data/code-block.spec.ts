@@ -68,13 +68,14 @@ describe('RubyCodeBlock', () => {
     expect(lines().slice(0, 2)).toEqual(kept);
   });
 
-  it('keeps the lines that did not change when the code changes', () => {
+  it('keeps every line it already drew when the code changes', () => {
     const { lines, update } = render();
     const [first, second] = lines();
     update((host) => host.code.set('<b>one</b>\ntwo!\nthree\nfour'));
     expect(lines().map(text)).toEqual(['<b>one</b>', 'two!', 'three', 'four']);
     expect(lines()[0]).toBe(first);
-    expect(lines()[1]).not.toBe(second);
+    // A line that was still being written keeps the fade it started with.
+    expect(lines()[1]).toBe(second);
   });
 });
 
