@@ -22,6 +22,7 @@ import { listen } from '../foundations/dom';
 import { RubyFuse } from '../foundations/fuse/fuse';
 import { RubyIndicator } from '../foundations/indicator/indicator';
 import { type HoverZone, hoverZone } from '../foundations/interactions/hover-zone';
+import { lastModality, trackModality } from '../foundations/interactions/modality';
 import { RubyShape } from '../foundations/shape/shape';
 import { requireElement } from '../foundations/targets';
 import { RubyIcon } from '../icons/icon';
@@ -120,7 +121,9 @@ export class RubyOptionList {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    trackModality();
     afterNextRender(() => {
+      this.ignoreRestingPointer(destroyRef);
       this.viewport = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
       // The primitive owns the keyboard: a press in a gap between rows must not focus the viewport.
       if (this.viewport) {
@@ -156,6 +159,37 @@ export class RubyOptionList {
         }
       },
     });
+  }
+
+  /**
+   * The browser also reports a pointer entering a row that slid, scrolled or filtered in under it.
+   * The primitives would then activate that row over the one the keyboard is on. A real move
+   * activates through `moved`.
+   */
+  private ignoreRestingPointer(destroyRef: DestroyRef): void {
+    const ignored = new WeakSet<EventTarget>();
+    const options = { capture: true, destroyRef };
+    listen(
+      this.host,
+      'pointerenter',
+      (event) => {
+        if (event.target && event.target !== this.host && lastModality() === 'keyboard') {
+          ignored.add(event.target);
+          event.stopPropagation();
+        }
+      },
+      options,
+    );
+    listen(
+      this.host,
+      'pointerleave',
+      (event) => {
+        if (event.target && ignored.delete(event.target)) {
+          event.stopPropagation();
+        }
+      },
+      options,
+    );
   }
 
   private watchEnd(viewport: HTMLElement, destroyRef: DestroyRef): void {

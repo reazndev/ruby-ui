@@ -12,6 +12,7 @@
 // buttons. Plain Figtree gets the same overrides, so switching fonts never shifts a layout.
 
 @use 'sass:list';
+@use 'sass:math';
 
 $round-weights: 300, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900;
 
@@ -21,6 +22,27 @@ $round-weights: 300, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900;
   ascent-override: 90%;
   descent-override: 30%;
   line-gap-override: 0%;
+}
+
+// Stands in while a web font loads. It is a font most devices already have, scaled to the web
+// font's average width and given its line box, so text keeps its size and wrapping when the web font
+// arrives. Latin only: symbols the web font lacks keep the device's own font.
+@mixin fallback($family, $weights, $scale, $locals...) {
+  $src: ();
+  @each $local in $locals {
+    $src: list.append($src, local('#{$local}'), comma);
+  }
+  @font-face {
+    font-family: '#{$family} Fallback';
+    font-weight: $weights;
+    src: $src;
+    size-adjust: $scale;
+    // size-adjust scales these too, so divide it back out.
+    ascent-override: math.percentage(math.div(90%, $scale));
+    descent-override: math.percentage(math.div(30%, $scale));
+    line-gap-override: 0%;
+    unicode-range: U+0020-007E, U+00A0-024F;
+  }
 }
 
 @mixin faces {
@@ -53,4 +75,22 @@ $round-weights: 300, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900;
     font-weight: 100 800;
     @include metrics;
   }
+  @include fallback('Figtree Round', 300 599, 103%, 'Arial', 'ArialMT', 'Liberation Sans');
+  @include fallback(
+    'Figtree Round',
+    600 1000,
+    97%,
+    'Arial Bold',
+    'Arial-BoldMT',
+    'Liberation Sans Bold'
+  );
+  @include fallback(
+    'Paper Mono',
+    100 800,
+    101.5%,
+    'Menlo',
+    'Menlo-Regular',
+    'DejaVu Sans Mono',
+    'Liberation Mono'
+  );
 }

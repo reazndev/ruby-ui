@@ -122,6 +122,8 @@ export class RubySmoothCaret {
   private smear = 1;
   /** The pointer placed the caret: always a full move, whatever came before. */
   private pointer = false;
+  /** The next move lands at once: see `land()`. */
+  private landing = false;
   private shown = false;
   private frame = 0;
   private queued = 0;
@@ -216,6 +218,14 @@ export class RubySmoothCaret {
     !this.motion.instant() &&
     this.input.selectionStart != null;
 
+  /**
+   * The next move lands at once. For text the field itself takes away while it moves on, such as a
+   * typed tag that turns into a chip: there is no journey to show.
+   */
+  land(): void {
+    this.landing = true;
+  }
+
   private schedule(win: Window): void {
     if (Boolean(this.queued) || !this.caret) {
       return;
@@ -280,6 +290,11 @@ export class RubySmoothCaret {
    */
   private travel(now: number, chars: number): number {
     const full = this.motion.ms(RUBY_DURATION.move);
+    if (this.landing) {
+      this.landing = false;
+      this.smear = 0;
+      return 0;
+    }
     if (this.pointer) {
       this.smear = 1;
       return full;
@@ -296,6 +311,7 @@ export class RubySmoothCaret {
 
   private hide(): void {
     this.shown = false;
+    this.landing = false;
     this.stopBlink();
     this.doc.defaultView?.cancelAnimationFrame(this.frame);
     this.frame = 0;
@@ -325,26 +341,40 @@ export class RubySmoothCaret {
         'fontFeatureSettings',
         'fontVariantNumeric',
         'fontKerning',
+        'direction',
       ] as const
     ).forEach((prop) => (mirror.style[prop] = cs[prop]));
     const text = el.type === 'password' ? PASSWORD_DOT.repeat(el.value.length) : el.value;
-    mirror.textContent = text.slice(0, start);
+    mirror.textContent = text;
     const k = this.scale();
+    const rtl = cs.direction === 'rtl';
     const width = mirror.getBoundingClientRect().width / k;
+    const offset = caretOffset(mirror, start, rtl) / k;
     mirror.textContent = '';
 
     const parent = el.parentElement!.getBoundingClientRect();
     const box = el.getBoundingClientRect();
-    const contentLeft = (box.left - parent.left) / k + el.clientLeft + parseFloat(cs.paddingLeft);
+    // Counted from the edge the text starts at, which stays put when the parent changes width.
+    this.caret!.style.left = rtl ? '100%' : '0';
+    const origin = rtl ? parent.right : parent.left;
+    const contentLeft = (box.left - origin) / k + el.clientLeft + parseFloat(cs.paddingLeft);
     // From the border box, not clientWidth: Firefox leaves an input's padding out of clientWidth.
     const contentRight =
-      (box.right - parent.left) / k - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
-    const position = cs.direction === 'rtl' ? contentRight - width : contentLeft + width;
-    const x = Math.min(contentRight, Math.max(contentLeft, position - el.scrollLeft));
+      (box.right - origin) / k - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+    const room = contentRight - contentLeft - width;
+    // Text that overflows starts at the edge its direction reads from, whatever its alignment.
+    const textLeft = contentLeft + room * (room > 0 ? alignment(cs.textAlign, rtl) : Number(rtl));
+    const x = Math.min(contentRight, Math.max(contentLeft, textLeft + offset - el.scrollLeft));
 
     const size = parseFloat(cs.fontSize);
     const height = Math.round(size * 1.25);
-    const top = (box.top - parent.top) / k + el.offsetHeight / 2 - height / 2;
+    // The browser centres the text between the paddings, which differ under a floating label.
+    const contentTop = (box.top - parent.top) / k + el.clientTop + parseFloat(cs.paddingTop);
+    const contentBottom =
+      (box.bottom - parent.top) / k -
+      parseFloat(cs.borderBottomWidth) -
+      parseFloat(cs.paddingBottom);
+    const top = (contentTop + contentBottom - height) / 2;
     return { x, top, height, size };
   }
 
@@ -429,6 +459,43 @@ const CARET_EVENTS = [
   'compositionupdate',
   'compositionend',
 ];
+
+/** The share of the free space that sits to the left of the text. */
+function alignment(textAlign: string, rtl: boolean): number {
+  switch (textAlign) {
+    case 'center':
+      return 0.5;
+    case 'left':
+      return 0;
+    case 'right':
+      return 1;
+    case 'end':
+      return rtl ? 0 : 1;
+    default:
+      return rtl ? 1 : 0;
+  }
+}
+
+/**
+ * How far the caret before character `at` sits from the left of the mirrored text, as drawn. The
+ * ends of the line follow the field's direction; in between, the browser places it, so Latin text
+ * in a right-to-left field counts from its own start.
+ */
+function caretOffset(mirror: HTMLElement, at: number, rtl: boolean): number {
+  const line = mirror.getBoundingClientRect();
+  const text = mirror.firstChild;
+  // No text, or no layout to measure (jsdom, a hidden field).
+  if (!text || line.width === 0) {
+    return 0;
+  }
+  if (at === 0 || at === text.textContent?.length) {
+    return (at === 0) === rtl ? line.width : 0;
+  }
+  const range = mirror.ownerDocument.createRange();
+  range.setStart(text, at);
+  range.collapse(true);
+  return range.getBoundingClientRect().left - line.left;
+}
 
 function cancelCaretFrames(view: Partial<Window> | null, ...frames: number[]): void {
   for (const frame of frames) {

@@ -31,6 +31,8 @@ export interface ChartTick {
   readonly pos: number;
   readonly label: string;
   readonly anchor: 'start' | 'middle' | 'end';
+  /** Wider than its room: it starts at the chart's edge and fades out before the plot. */
+  readonly long?: boolean;
 }
 
 /** Maps `[d0, d1]` onto `[r0, r1]`. */

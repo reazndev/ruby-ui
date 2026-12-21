@@ -686,7 +686,10 @@ export class RubyTable<T> {
    */
   private glide(before: Map<HTMLElement, DOMRect>): void {
     const rows = [...before.keys()].filter((tr) => tr.isConnected);
-    rows.forEach((tr) => cancelAnimations(tr));
+    rows.forEach((tr) => {
+      cancelAnimations(tr);
+      tr.removeAttribute('data-gliding');
+    });
     const duration = this.motion.ms(RUBY_DURATION.move);
     rows
       .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))
@@ -705,7 +708,6 @@ export class RubyTable<T> {
             easing: RUBY_EASE.io,
           },
         );
-        // A cancelled glide is replaced by the next one, which clears the mark when it finishes.
         glide.onfinish = () => tr.removeAttribute('data-gliding');
         motionBlur(tr, duration, 1.2, 'y');
       });

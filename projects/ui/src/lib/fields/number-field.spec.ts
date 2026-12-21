@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { RubyNumberField } from './number-field';
 import { fixtureHost } from '../../fixture-host';
+import { RubyMotion } from '../foundations/motion/motion';
 
 beforeEach(() => {
   vi.stubGlobal(
@@ -16,7 +17,12 @@ beforeEach(() => {
     },
   );
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  localStorage.clear();
+  sessionStorage.clear();
+  document.documentElement.removeAttribute('data-speed');
+});
 
 @Component({
   imports: [ReactiveFormsModule, RubyNumberField],
@@ -105,4 +111,28 @@ it('keeps a read-only value selectable but unchanged by keys and step buttons', 
   host.seats.setValue(8);
   fixture.detectChanges();
   expect(input.getAttribute('aria-valuenow')).toBe('8');
+});
+
+it('shows the plain number while it is edited and the format again after', () => {
+  // At Instant no rolled-out character stays behind.
+  TestBed.inject(RubyMotion).setSpeed(0);
+  const fixture = TestBed.createComponent(RubyNumberField);
+  fixture.componentRef.setInput('value', 1234.5);
+  fixture.componentRef.setInput('step', 0.5);
+  fixture.componentRef.setInput('format', { style: 'currency', currency: 'EUR' });
+  fixture.detectChanges();
+  const field = fixtureHost(fixture);
+  const input = field.querySelector('input')!;
+  document.body.append(field);
+  const shown = () => {
+    fixture.detectChanges();
+    return field.querySelector('.ruby-nf-roll')?.textContent;
+  };
+  expect(shown()).toContain('€1,234.50');
+  input.focus();
+  expect(shown()).not.toContain('€');
+  expect(input.value).toBe('1234.5');
+  input.blur();
+  expect(shown()).toContain('€1,234.50');
+  field.remove();
 });

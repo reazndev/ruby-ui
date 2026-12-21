@@ -77,7 +77,7 @@ export type RubyDescriptionSurface = 'well' | 'none';
       border-top: 1px solid var(--row-line);
     }
     .ruby-dl[data-layout='rows'] dd {
-      text-align: right;
+      text-align: end;
       overflow-wrap: anywhere;
     }
     @container (max-width: 300px) {
@@ -85,7 +85,7 @@ export type RubyDescriptionSurface = 'well' | 'none';
         grid-template-columns: minmax(0, 1fr);
       }
       .ruby-dl[data-layout='rows'] dd {
-        text-align: left;
+        text-align: start;
       }
     }
 

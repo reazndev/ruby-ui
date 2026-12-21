@@ -1,3 +1,4 @@
+import { cancelAnimations } from '../foundations/dom';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlurFilter } from '../foundations/motion/effects';
 import { nonZeroOr } from '../foundations/numeric';
@@ -22,6 +23,8 @@ export function closeSurface(
     reverseSurface(growth, duration);
     return growth;
   }
+  // A panel still easing to a new content height would be measured mid-way.
+  cancelAnimations(growth.filter((animation) => animation.playState === 'running'));
   // Start at full size before any layout reads. A gentler curve spreads the
   // change in height across the return instead of rushing through the middle.
   return measure({ duration, direction: 'reverse', easing: 'ease-in-out', fill: 'forwards' });
@@ -71,11 +74,40 @@ export function growFloat(trigger: Element, host: HTMLElement, timing: SurfaceTi
     growth[0].addEventListener('finish', () => {
       if (growth[0].effect?.getComputedTiming().progress !== 0) {
         release();
+        settleHeight(growth, host, surface, height, timing.duration);
       }
     });
     growth[0].addEventListener('cancel', release);
   }
   return growth;
+}
+
+// The content can change while the panel opens at its first size, such as a command menu filtered by
+// the first keys. Ease the difference once that size is let go, and again if the content moved on.
+// Its animations join `growth`, so whoever closes or destroys the panel stops them too.
+function settleHeight(
+  growth: Animation[],
+  host: HTMLElement,
+  surface: HTMLElement,
+  from: number,
+  duration: number,
+): void {
+  const difference = from - restingSize(host)[1];
+  if (Math.abs(difference) < 1) {
+    return;
+  }
+  // Measure both before animating either: the surface fills some hosts.
+  const heights = [host, surface].map((element) => ({ element, to: restingSize(element)[1] }));
+  const settling = heights.map(({ element, to }) =>
+    element.animate([{ height: `${to + difference}px` }, { height: `${to}px` }], {
+      duration,
+      easing: RUBY_EASE.io,
+    }),
+  );
+  growth.push(...settling);
+  settling[0].addEventListener('finish', () => {
+    settleHeight(growth, host, surface, heights[0].to, duration);
+  });
 }
 
 // Anchor the content to the part of the final panel that overlaps the trigger.
@@ -119,8 +151,10 @@ export function growSurface(
   const style = getComputedStyle(surface);
   const insetX = parseFloat(style.paddingLeft);
   const insetY = parseFloat(style.paddingTop);
-  const tight =
-    w < insetX + parseFloat(style.paddingRight) || h < insetY + parseFloat(style.paddingBottom);
+  const padX = insetX + parseFloat(style.paddingRight);
+  const tight = w < padX || h < insetY + parseFloat(style.paddingBottom);
+  // What the panel still pads while it is small: how far the content moves in, and the width it keeps.
+  const [dropX, dropY, keptX] = tight ? [insetX, insetY, 0] : [0, 0, padX];
   const [clipWidth, clipHeight] = restingSize(clip);
   const horizontal = revealAxis(x, w, width, clipWidth);
   const vertical = revealAxis(y, h, height, clipHeight);
@@ -142,8 +176,14 @@ export function growSurface(
     width: `${bodyWidth}px`,
     position: position === 'static' ? 'relative' : position,
   };
-  const shiftX = horizontal.shift + (tight ? insetX : 0);
-  const shiftY = vertical.shift + (tight ? insetY : 0);
+  // Right to left, a box narrower than its container starts at the right, and its offset counts from
+  // there. The surface and the clip both start narrower, so take that distance back out.
+  const slack = (el: Element, room: number) =>
+    getComputedStyle(el).position === 'absolute' || style.direction !== 'rtl' ? 0 : room;
+  const surfaceSlack = slack(surface, width - w);
+  const bodySlack = slack(body, clipWidth - (w - keptX));
+  const shiftX = horizontal.shift + dropX + bodySlack;
+  const shiftY = vertical.shift + dropY;
   // Release the edge fades once less than a pixel of content is hidden.
   const reveal = 1 - 1 / Math.max(1, width, height);
   const paint = surface.querySelector(':scope > .ruby-shape');
@@ -157,7 +197,7 @@ export function growSurface(
           ...bounds,
           width: `${w}px`,
           height: `${h}px`,
-          left: `${x}px`,
+          left: `${x - surfaceSlack}px`,
           top: `${y}px`,
           borderRadius: `${radius}px`,
           ...(tight && { padding: '0px' }),
@@ -291,7 +331,7 @@ function blendFill(
 // icon cannot show through the panel as the two shapes separate.
 let shadeProbe: CanvasRenderingContext2D | null = null;
 
-function triggerShade(trigger: Element): string | undefined {
+export function triggerShade(trigger: Element): string | undefined {
   const face = trigger.querySelector(':scope > .ruby-shape .s-body');
   if (!face || !trigger.parentElement) {
     return undefined;

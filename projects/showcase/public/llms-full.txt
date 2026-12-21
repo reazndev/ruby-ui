@@ -162,6 +162,8 @@ Set an app-wide default with `provideRuby({ defaults: { accordion: { keepMounted
 - Pressing the heading scales the title and chevron together. Hover only changes the background.
 - The body eases open at the morph speed, the chevron rotates, the body blurs in as it
   opens, and the neighbouring cards split apart. Instant turns all of it off.
+- An open item eases to its new height when its content changes, for example when a list inside it
+  loads.
 
 ## Restyling
 
@@ -2511,7 +2513,7 @@ protected readonly rubyBell = rubyBell;
 - The badge does not say what it counts. Put that in the surrounding text or the control's label
   (for example a button's `aria-label`).
 - Colour is not the only cue: status badges also carry a word.
-- Motion: counts roll to the new value and the global speed applies.
+- Motion: counts roll to the new value and the badge eases to its new width. The global speed applies.
 
 ## Restyling
 
@@ -2816,7 +2818,8 @@ Stacked segments keep their series colors in every category. Use unique series n
 - Start the reading at zero. The axis includes zero for full charts, so bars never exaggerate a gap.
 - Use horizontal bars when the category names are long or the list is a ranking.
 - Highlight one category with `focus` to point at the answer. Don't highlight several.
-- Keep the category labels short. Long labels push the plot narrower.
+- Keep the category labels short. Long labels push the plot narrower. The names of
+  horizontal bars take at most 40% of the width, and a longer name fades out before the plot.
 - Use stacked bars for a split of one total, not for unrelated series.
 
 ## Accessibility and motion
@@ -3212,7 +3215,8 @@ readonly crumbs: RubyCrumb[] = [
 - When you go up a level, the old crumbs fold away as the new current page changes width.
   Going deeper or resetting the trail opens space for each new crumb. The sunken pill keeps
   the same inset from the end of the tray throughout. Picking a sibling keeps its separator
-  in place. The hover pill follows the nearest crumb. Resizing the window refits the trail
+  in place. A shorter trail shows as many crumbs as fit right away, so a folded trail opens up when
+  you go up. The hover pill follows the nearest crumb. Resizing the window refits the trail
   without animation.
   Long labels fade out at the edge instead of ending in "…".
 
@@ -3837,7 +3841,8 @@ calendar's. The date pickers take the same template and pass it to their calenda
 With `jumps`, the title opens a grid of the year's months, and its title opens a list of years
 (within `min` and `max`, else 100 years each side of today). Picking a year shows its months;
 picking a month shows its days. Escape goes back to the days. The grids cover the days and keep
-their room, so the card stays the same size.
+their room, so the card stays the same size. The week strip grows to a month's height while a grid is
+open, and shrinks back with it.
 
 ```html
 <ruby-calendar jumps [(date)]="birthday" />
@@ -4755,7 +4760,7 @@ import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
   which emits `pointActivate` and toggles the selection on a `selectable` chart.
 - Numbers, dates and built-in labels follow the app's locale and labels, also when the app changes
   them while the chart is on screen.
-- Pointer movement snaps to the nearest point. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
+- Pointer movement snaps to the nearest point. A tap picks a point and keeps it until focus leaves the plot. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
 - While `state` is `busy`, the marks dim, and they brighten again when the data lands.
 - Charts draw in when they scroll into view. Data changes morph with ease-out. At Instant nothing
   animates and the first draw appears at once.
@@ -5120,7 +5125,7 @@ import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
   next chip's remove button, else the previous one. With no neighbour, focus is not moved.
 - A non-removable chip is plain text: no role, no focus.
 - Motion: removal folds the chip to zero width with a fade, a slight shrink and a blur, so the chips
-  after it slide along. At Instant it removes at once. Durations follow the global speed.
+  after it slide along. A chip that moves up to another line glides there. At Instant it removes at once. Durations follow the global speed.
 
 ## Restyling
 
@@ -5875,7 +5880,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The field's focus ring hides while the list is open; the highlighted suggestion shows where
   focus is.
 - The suggestion list stays flush with the field as it opens below or above it. The highlight
-  slides between suggestions. Matching letters appear in bold. Durations follow the global speed.
+  slides between suggestions, and the list eases to its new height as you type. Matching letters appear in bold. Durations follow the global speed.
 
 ## Restyling
 
@@ -7047,6 +7052,8 @@ The face and focus ring follow the button’s CSS radius in both copy states.
 - With text, the icon follows the label’s font size. Both scale with the face on hover and press.
 - After a copy, the icon morphs into a check and back. With text, the label slides up and
   back. The 1.6 s hold is feedback time, so it does not scale with the global speed.
+- The button keeps its width while `copiedLabel` is shorter than the label, so nothing beside it
+  moves. A longer `copiedLabel` widens it.
 
 ## Gotchas
 
@@ -7456,6 +7463,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
+- The segments read in the direction the locale writes a numeric date, whatever the page direction:
+  left to right in Hebrew and Persian, right to left in Arabic.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
 - The clear button is named "Clear" and returns focus to the trigger. While there is nothing to
   clear it is hidden from assistive tech and out of the tab order.
@@ -7658,6 +7667,10 @@ is not before the start. Until then the form value is `null`, and the segments k
 - The presets form a group named "Quick ranges".
 - In `segments`, `aria-label` names the field, and each end is a group named "Start date" and
   "End date" with day, month and year spin buttons. Tab moves from the start to the end.
+- In `segments`, the end date and the buttons move to a second row together when the field is too
+  narrow for one, as on a phone.
+- The segments read in the direction the locale writes a numeric date, whatever the page direction:
+  left to right in Hebrew and Persian, right to left in Arabic.
 - The clear button is named "Clear" and returns focus to the trigger. While there is nothing to
   clear it is hidden from assistive tech and out of the tab order.
 - The band previews the range while the end is open. The ends are ruby discs.
@@ -8114,6 +8127,7 @@ canClose: ({ reason }) => !this.form.dirty() || this.confirmDiscard(reason)
 - The panel grows from its trigger and reveals the content at full size. It returns to the trigger
   faster on close. Closing partway through reverses the motion from the current frame.
   At Instant the panel appears in place.
+- A click on the trigger during the exit opens the panel again once the exit ends.
 
 ## Restyling
 
@@ -8688,6 +8702,7 @@ launch(item: RubyDockItem) {
 - Use icons that read at 44px and carry the meaning without the label; the label appears only in
   the tooltip.
 - Mark only the apps that are actually open with `running`, so the dot means something.
+- Icons shrink to fit the host, and follow it when it resizes or when `items` changes.
 - The tray is centred in its host. The host reserves room above the tray for the swell and tooltip.
 
 ## Accessibility and motion
@@ -9277,7 +9292,7 @@ protected readonly rubyPlus = rubyPlus;
 |---|---|---|
 | `well` (default) | Icon, line and action stacked and centered in a recessed −1 well | An empty panel or drop area |
 | `badge` | The same stack on the ground, with the icon in a raised disc | An empty page section without a tray |
-| `row` | Icon, line and action on one line | An empty list inside a card |
+| `row` | Icon, line and action on one line; below 480px the action takes its own line | An empty list inside a card |
 
 Use `heading` for the main line. The original `text` input still works when you omit `heading`. Add `description` for a short explanation underneath. Pass `icon` for a symbol and project a button or link for the action.
 
@@ -9329,7 +9344,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - `well` is recessed (−1), so it reads on the ground and on cards. `badge` and `row` paint nothing,
   so they take the color of the surface they sit on.
-- `row` puts the action on the same line as the text. Use one short action there.
+- `row` puts the action on the same line as the text, or under it on a phone. Use one short action
+  there. The icon stays level with the first line of text.
 
 ## Complete example
 
@@ -12961,7 +12977,7 @@ protected readonly rubyBell = rubyBell;
 | `idle` (default) | `icon` | None |
 | `busy` | Loader circle, spinning a turn every 800 ms at speed 1 | Turns until the state ends, then lands upright |
 | `done` | Check | Pops as the check lands |
-| `error` | X | Shakes (-15°, +5°, -2°, rest) |
+| `error` | X | Tilts once and straightens |
 
 `play()` runs one reaction. Its default follows the icon name: bell rings, send flies, refresh-cw
 and rotate-cw spin, anything else pops. The `reaction` input overrides that.
@@ -13659,7 +13675,7 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
   order, so keyboard focus can reach them before they show.
 - Motion: each item rises 12 px and fades in with an ease-out. Delay is the step times its position, capped so the run fits 360 ms.
   It plays once.
-- At Instant nothing is hidden.
+- At Instant nothing is hidden, and a printed page shows every item.
 
 ## Gotchas
 
@@ -15106,11 +15122,12 @@ A single image that needs actions can sit in a group of one; the pager shows onl
 
 - For a slide that opens a lightbox, put a named `<button rubyLightbox>` inside a `<div rubySlide>`. The wrapper announces the position and the button keeps its action name. A button used directly as a slide also keeps its native role and name.
 - The viewer is a dialog: focus moves in, Escape closes it, and focus returns to the thumbnail it closes on (after paging, the current one).
-- Arrow keys page. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
+- Arrow keys page. In RTL the next photo is on the left, as in the carousel. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
 - The viewer's alt text is the thumbnail's `alt`, so write real alt text on the thumbnail. A video item uses it as the player's accessible name.
 - Buttons in `rubyLightboxActions` need their own accessible names.
 - On a video, the arrow keys seek while the scrubber has focus and page the viewer otherwise. A paged video starts paused.
 - A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
+- While the full-size file loads, the thumbnail's picture stands in for it. The frame then eases to the file's own shape if the thumbnail was cropped.
 - Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. A swipe too short to close eases the photo and the backdrop back together. Pages with a different aspect ease the frame to the new size. One finger drags; a second finger is ignored by the drag, and two fingers pinch-zoom the page. At Instant everything jumps.
 
 ## Restyling
@@ -16988,6 +17005,7 @@ protected readonly rubyRefreshCw = rubyRefreshCw;
 
 - Each action is a labelled button: Copy, Retry, Edit, Good answer, Bad answer. The rating buttons are toggles with a pressed state; choosing one thumb clears the other.
 - The actions show on hover or keyboard focus within the message, and always show on touch screens.
+- In the `tray` look a tooltip opens above the actions, or below when the thread has no room above.
 - While `streaming` is on, the message is `aria-busy` and its actions are hidden (not focusable) until the answer ends.
 - Motion: a message added after the thread opens rises in; a user's bubble grows from its bottom-right corner, near the composer. Messages already there when the thread opens do not animate, and neither do older messages put before them. The actions fade in on hover; Copy shows a check after it copies. At Instant, messages appear at once.
 
@@ -17534,6 +17552,8 @@ import { RubyMeter } from '@reazndev/ruby-ui/meter';
 - The gauge's percent text is hidden from screen readers; the meter still exposes its value.
 - Motion: the fill slides to the new value and the colour eases between the levels. The global speed
   applies.
+- In a right-to-left page the bar fills from the right and its tick marks mirror with it. The gauge
+  stays as it is.
 
 ## Restyling
 
@@ -18784,6 +18804,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
   New chips scale in, removed chips fold away and their neighbours slide into place.
   Under `count` the number rolls. Reduced motion starts at Instant.
+- The input draws the [smooth caret](smooth-caret.md). A pick that clears the typed text lands the
+  caret after the new chip at once.
 
 ## Restyling
 
@@ -18811,6 +18833,8 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
   value of `null` clears it to an empty list.
 - `value` is an array in pick order. It is never a single value.
 - The query clears after each pick, so the user can type the next label at once.
+- The query also clears when focus leaves the field, so leftover text never looks like a value. It
+  stays while the user switches to another window.
 - Chips use the option's `label` only; an option's `hint` and `icon` are not shown in the field.
 
 ## Complete example
@@ -18994,7 +19018,8 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/nav-menu';
 - `showDelay` and `hideDelay` control the time in milliseconds before a panel opens or closes. The defaults are 90 and 220.
 - Both variants grow from the active trigger and shrink back into it faster.
   Returning to the same trigger as the panel closes reverses the motion. Switching
-  triggers slides the content in the direction of travel.
+  triggers slides the content in the direction of travel, and a panel that was still opening or
+  closing slides on from the size it has.
 
 ## Restyling
 
@@ -19265,7 +19290,9 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   (ng-primitives).
 - Pass `aria-label` when there is no `rubyLabel`.
 - When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
-- The field centres both the typed number and the rolling digits between the controls. Formatting returns when the value commits.
+- The field centres both the typed number and the rolling digits between the controls. While the
+  input has focus the field shows the plain number, so the caret matches the digits. Formatting
+  returns when focus leaves.
 - A held step button or arrow key repeats fast. The digits then change at once instead of rolling,
   so they never trail the value.
 - With `buttons="start"` or `"end"`, pressing a step button sinks the shared pill; the buttons
@@ -19295,7 +19322,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - The value commits on blur, Enter or a step. A step starts from the number you just typed, even before you leave the field.
 - The default `format` has no grouping, so 1234 shows as "1234". Set `format` for thousands.
-- `format` applies to the rolling display, not to the text inside the input while typing.
+- `format` applies while the input has no focus. A focused input shows the plain number, unless the
+  field is read-only.
 - The step button labels come from `provideRubyLabels` (`decrease`, `increase`); English by default.
 
 ## Complete example
@@ -19536,6 +19564,8 @@ screen readers, so give each option an `aria-label` that names its group.
 - A press in a gap between rows does not move focus out of the list.
 - The highlight slides to the active option and follows the pointer to the nearest row, so the
   gaps between rows are never dead.
+- Rows that slide, scroll or filter in under a resting pointer do not take the highlight from the
+  keyboard. The pointer takes over when it moves.
 - Near the edge the list scrolls the active option clear of the fade, but not while the pointer
   is moving.
 
@@ -21386,6 +21416,7 @@ Use `valueLabel` to describe the value to screen readers. It receives the clampe
 - Motion: the fill slides to each new value (and fades in from empty), the ring arc sweeps, and
   indeterminate shimmer loops.
   At Instant the value jumps and the indeterminate state rests in the middle.
+- In a right-to-left page the bar fills from the right. The ring keeps turning clockwise.
 
 ## Restyling
 
@@ -21755,7 +21786,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
   [morphing-dialog](morphing-dialog.md)).
 - Motion: cards stagger in on first view (60 ms apart at ×1). When the filter changes, the
   filtered-out cards fade out where they were while the rest glide to their new places, and cards
-  that come back scale in. Cards tilt under the pointer in `covers`. In the gallery, the current
+  that come back scale in. What follows the grid slides along as its height changes. Cards tilt under the pointer in `covers`. In the gallery, the current
   card slides in from the side of the strip you picked. All scale with the global speed; at
   Instant the change is immediate.
 
@@ -22085,7 +22116,7 @@ insert(value: string | undefined, composer: RubyPromptComposer): void {
 - Pasted and dropped files go to `(attach)`; pasted text still pastes. While files are dragged over it the card shows its focus ring.
 - The mic is a toggle button ("Dictate", then "Stop dictation", with `aria-pressed`). A second press or Escape stops. Words appear in the text as they are spoken; typing during dictation wins over the transcript.
 - The level meter asks for the microphone a second time through `getUserMedia` (the browser keeps one permission per site). If that is refused, dictation still works and the bars rest at their low height.
-- Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. An attachment you drop from your list (after sending, for example) shrinks away too. The send button morphs into stop. Dictating, the mic grows into a pill with five bars in one move; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
+- Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. An attachment you drop from your list (after sending, for example) shrinks away too. After a send, the box eases back to one line. The send button morphs into stop. Dictating, the mic grows into a pill with five bars in one move; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
 
 ## Restyling
 
@@ -22821,7 +22852,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   host.
 - The component has no visible label. Pass `aria-label`, or the control is unnamed.
 - Hover is a preview only. The value changes on click or on a key.
-- Motion: the fused fill grows from the left and eases as the value changes. On hover it pushes in a little and
+- Motion: the fused fill grows from the leading edge and eases as the value changes. On hover it pushes in a little and
   turns lighter until a value is picked. Timings follow the global speed.
 
 ## Restyling
@@ -23369,6 +23400,7 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 |---|---|
 | `dirty` | Shows the bar while true. It rises from the bottom edge |
 | `saving` | Save shows a spinner; Discard is disabled; the shortcuts stop working |
+| `failed` | The note says "Save failed" in the danger colour while true. Set it when a save fails and clear it on the next save. The bar stays up, because the changes are still unsaved |
 | `note` | The text on the left. Default "Unsaved changes" |
 | `confirmDiscard` | On by default. The first Escape asks "Discard changes?"; a second Escape within four seconds discards. Off: the first Escape discards |
 | `saveDisabled` | Save is disabled and ⌘S does nothing, for example while a field is invalid. ⌘S still stays with the bar, so the browser's Save page dialog does not open. Discard keeps working |
@@ -23379,6 +23411,33 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 | `(discard)` | Discard pressed, by the button, or Escape once confirmed |
 
 ## Patterns
+
+### A save that can fail
+
+```html
+<ruby-save-bar
+  [dirty]="dirty()"
+  [saving]="saving()"
+  [failed]="failed()"
+  (save)="save()"
+  (discard)="reset()"
+/>
+```
+
+```ts
+async save(): Promise<void> {
+  this.failed.set(false);
+  this.saving.set(true);
+  try {
+    await this.api.save(this.values());
+    this.dirty.set(false);
+  } catch {
+    this.failed.set(true);
+  } finally {
+    this.saving.set(false);
+  }
+}
+```
 
 ### Template-driven forms
 
@@ -23432,6 +23491,7 @@ Keep a copy of the saved values in `original`. After a successful save, update t
 ## Accessibility and motion
 
 - The bar is a region labelled "Unsaved changes". When it appears, the note is announced politely.
+- `failed` announces "Save failed" politely. Say why it failed next to the field or in a [toast](toast-card.md).
 - Escape with confirmation asks "Discard changes?" in the note and turns Discard into the danger style. It disarms after four seconds.
 - The shortcuts are active while the bar shows: ⌘S or Ctrl+S saves, Escape discards (or asks first).
 - Motion: the pill rises from the bottom edge with ease-out and sinks out when it is clean. Undoing a change while it rises turns it around where it is. "Discard changes?" cross-fades with the note, and a note too long for the pill fades out at the edge. At Instant, it appears at once.
@@ -23658,6 +23718,7 @@ readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).j
   ignores the speed setting.
 - With `orientation="both"`, the wheel keeps its native direction. Use the arrow keys or drag either thumb.
 - On a horizontal area, a mouse wheel scrolls sideways until the end, then the page scrolls.
+- In a right-to-left page the vertical scrollbar sits on the left.
 
 ## Gotchas
 
@@ -26926,7 +26987,7 @@ readonly active = computed(() => this.buttons()[this.selected()] ?? null);
 | `[rubyIndicator]` value | Result |
 |---|---|
 | An element or `ElementRef` | The thumb moves to its box and takes its width and height |
-| `null` or `undefined` | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
+| `null`, `undefined` or a hidden element | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
 
 Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
@@ -26966,7 +27027,8 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
   `aria-current`).
 - The directive handles no keys. Use a roving focus group (as toggle group and tabs do) so arrow
   keys move the selection.
-- The thumb slides to a new selection and blurs along the travel axis. The slide aims at the
+- The thumb slides to a new selection and blurs along the travel axis, more the
+  faster it moves. The slide aims at the
   item on every frame, so it lands on an item that is moving too, for example when the selection
   changes while the track resizes. It snaps on first layout and at Instant. When only the track
   changes size, it follows the item in the same frame.
@@ -27087,7 +27149,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 |---|---|
 | `format` | Any `Intl.NumberFormatOptions`: currency, percent, compact, unit. Unset shows plain digits. |
 | `locale` | Unset follows the app's locale: Angular's `LOCALE_ID` until [`RubyConfig.setLocale`](../configuration.md#change-the-language-live) changes it. A locale you set wins. The columns use the locale's digits. Set `format.numberingSystem` to override them. |
-| `direction` | Forces the roll: 1 up, -1 down, 0 jump with no roll. Unset follows the value. |
+| `direction` | Forces the roll: 1 up, -1 down, 0 jump with no roll. Unset follows the value; below zero the digits follow its size, so -5 to -4 rolls one step down. |
 | `max` | The largest value. Caps the leading digit so minutes (max 59) roll 5 to 0 in one step. |
 | `announce` | Polite screen reader announcement on each change. Default true. |
 | `centered` | Centres the digits' capitals in their window, for a number alone in a pill or box: a badge, a count chip, a readout. Leave it off when the number lines up with text beside it. Default false. |
@@ -27324,10 +27386,12 @@ There are no inputs. Two things control the look, both set in CSS:
 - Only `input` elements match. A textarea or a contenteditable keeps the native caret.
 - The drawn caret is positioned inside the input's parent. Put the input directly inside the
   element that frames it (a `label` or a wrapper) so the caret lines up.
+- If your code takes the text away while the user types, call `land()` on the directive. The next
+  move is then a jump, as when a typed tag turns into a chip.
 - The component adds one shared style sheet on first use. You don't need to import anything else.
 
-Ruby text fields, password fields, number fields and comboboxes include this
-behavior. Use the directive on a plain input. To turn it off across the app,
+Ruby text fields, password fields, number fields, comboboxes, multi-selects and tag inputs
+include this behavior. Use the directive on a plain input. To turn it off across the app,
 set `preferences: { smoothCaret: false }` in `provideRuby`. The native caret
 stays visible at Instant speed and in forced colors.
 
@@ -29144,7 +29208,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- A single `*` holds back at the very end of a streaming text, since it may be the first half of `**`. Underscores inside a word, as in `snake_case`, stay text.
+- A single `*` holds back at the very end of a streaming text, since it may be the first half of `**`. So does a list, heading or code fence marker until its first word arrives. Underscores inside a word, as in `snake_case`, stay text.
 - A `|` row with no divider under it shows as a table only while it is the last line of a stream; once more text follows, it reads as a paragraph.
 - Unknown languages render as plain text. Highlighting also turns off for blocks over 65,536 characters or lines over 4,096 characters.
 
@@ -30076,7 +30140,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/switch';
 <!-- No visible label: the setting is named by its row -->
 <ruby-switch [(checked)]="sync" aria-label="Sync" />
 
-<!-- Long label wraps beside the track -->
+<!-- Long label wraps; the track stays level with its first line -->
 <ruby-switch [(checked)]="deploy">Deploy every push to the main branch after checks pass</ruby-switch>
 ```
 
@@ -30103,6 +30167,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The text is the accessible name. Without text, set `aria-label`.
 - The knob's icon morphs from cross to check with ease-out. The knob stretches while pressed.
 - The track turns ruby when on. The icon stays gray and only brightens, so the track alone carries the color.
+- In a right-to-left page the switch mirrors: on is at the left.
 
 ## Restyling
 
@@ -31018,6 +31083,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 | `--ruby-tabs-padding` | Left and right padding of each tab | 14px |
 | `--ruby-tabs-radius` | Frame corner radius in the `well` variant | `--r-card` capped at 18px |
 | `--ruby-tabs-font-size` | Label size | 13px |
+| `--ruby-tabs-panel-padding` | Padding around the panel content | 0; `6px 10px 10px` in `well` |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
@@ -31276,6 +31342,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   New chips scale in, removed chips fold away and their neighbours slide into place.
   A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
+- The input draws the [smooth caret](smooth-caret.md). When typed text turns into a tag, the caret
+  lands after the new chip at once.
 
 ## Restyling
 
@@ -32141,7 +32209,7 @@ loadOlder(): void {
 ## Accessibility and motion
 
 - The list is a `log` region with `aria-live="off"`, so screen readers do not read every streamed token. Announce the finished answer with the streaming text's own "Reply ready" (it fires when `streaming` turns off).
-- When the reader is scrolled up, the jump button appears. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
+- When the reader scrolls up, even by a little, the thread stops following the answer and the jump button appears. It follows again once they scroll to the bottom, press the button or send a prompt. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
 - Older messages put before the first one keep the reader's place: ng-primitives moves the scroll by their height, so the message being read does not move. They appear without motion.
 - Motion: new messages rise in (see [message](message.md)). The thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at Instant.
 
@@ -32844,7 +32912,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 ## Accessibility and motion
 
 - Each segment is a spin button. Arrows step and wrap; PageUp/PageDown step a tenth of the range;
-  Home/End jump to the ends; digits type and the focus moves on; Backspace clears; Left and Right
+  Home/End jump to the ends; digits type and the focus moves on (a lone 0 becomes 1 on a 12-hour clock); Backspace clears; Left and Right
   move between segments.
 - The field is a group. Name it with `aria-label` on the element, or with a `rubyLabel` in a form
   field, which also links the help text and errors through `aria-describedby`.
@@ -33271,7 +33339,7 @@ share(name: string): void {
   (WCAG 2.2.1). Hover does the same.
 - Motion: a new toast enters from its edge with ease-out. Older toasts tuck behind
   the newest one, and their outline shrinks to its height as they go; on hover they fan out and grow
-  back. A toast leaves toward its edge, or along the swipe.
+  back. A toast leaves toward its edge, or along the swipe. A toast updated in place eases to its new height.
 - The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts. On touch screens, which cannot hover, it always shows.
 
 ## Restyling
@@ -33938,6 +34006,10 @@ protected readonly code = rubyCode;
 - Give each group an `aria-label`.
 - Icon-only items need an `aria-label`.
 - The item nearest the pointer is hot, and keyboard focus moves the hot item too.
+- With `tooltips`, a row's tooltip stays at least 8px inside the viewport's sides and inside
+  the container the bar scrolls in. It opens above the bar, or below when that container or the
+  window has no room above. If a button's
+  `aria-label` changes while its tooltip is open, the tooltip changes with it.
 - Motion: in a `single` group the highlight slides to the new pick at full size, along the row or
   column, and blurs while it travels. It snaps when the keyboard picks and at Instant speed. A new
   pick during a slide turns the highlight around from where it is.
@@ -34655,7 +34727,7 @@ Set an app-wide default with `provideRuby({ defaults: { video: { loop: false } }
 ## Accessibility and motion
 
 - `label` becomes the video's accessible name. Required, so it cannot be left empty.
-- Keyboard: play, sound and full screen are buttons. The scrubber is a slider; arrow keys seek. Focus inside keeps the controls visible.
+- Keyboard: play, sound and full screen are buttons. In full screen the last one changes to "Exit full screen", with its own icon. The scrubber is a slider; arrow keys seek. Focus inside keeps the controls visible.
 - With `[controls]="false"` the player has no keyboard controls. Give users another way to pause a clip that plays for more than five seconds.
 - A click on the picture plays or pauses it (mouse and touch only; keyboard uses the play button). On touch, when the controls have faded, the first tap brings them back instead of pausing.
 - Motion: the play button morphs into pause. While playing, controls fade after `idleDelay` (1.8 seconds) of rest and come back when the pointer moves or focus enters. Fade and morph follow the global speed; at Instant they switch at once.

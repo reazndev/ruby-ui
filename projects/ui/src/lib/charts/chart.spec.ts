@@ -247,6 +247,27 @@ describe('Chart interaction', () => {
     expect(fixture.componentInstance.events).toHaveLength(2);
   });
 
+  it('keeps the tapped point after the finger lifts, and lets the mouse leave after a click', () => {
+    const { fixture, body } = selectFixture();
+    const chart: RubyLineChart = fixture.debugElement
+      .query(By.directive(RubyLineChart))
+      .injector.get(RubyLineChart);
+    const send = (...types: string[]) =>
+      types.forEach((type) => body.dispatchEvent(new MouseEvent(type, { clientX: 400 })));
+    chart.size.set({ w: 400, h: 240 });
+    // The order browsers use for a tap: the pointer leaves before the plot takes focus.
+    send('pointerdown', 'pointerleave', 'mousedown', 'focus');
+    expect(chart.active()).toBeNull();
+    send('click');
+    expect(chart.active()).toBe(2);
+    send('blur');
+    expect(chart.active()).toBeNull();
+    send('pointermove', 'mousedown', 'focus', 'click', 'pointerleave');
+    expect(chart.active()).toBeNull();
+    send('blur', 'focus');
+    expect(chart.active()).toBe(0);
+  });
+
   it('reports activation without selecting when the chart is not selectable', () => {
     const { fixture, body, press } = selectFixture();
     fixture.componentInstance.selectable.set(false);
@@ -297,6 +318,37 @@ describe('Chart interaction', () => {
     const chart = fixture.componentInstance;
     expect(chart.domain().max).toBe(100);
     expect(chart.categoryTicks().map((t) => t.label)).toEqual(['A', 'B']);
+  });
+
+  it('picks the date ticks from the new range while the axis still moves', async () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const line = TestBed.createComponent(RubyLineChart);
+    const days = (n: number) =>
+      Array.from({ length: n }, (_, i) => new Date(2026, 2, 31 - i)).reverse();
+    line.componentRef.setInput('labels', days(8));
+    line.componentRef.setInput('series', [{ name: 'Visits', values: Array(60).fill(1) }]);
+    line.componentInstance.size.set({ w: 600, h: 240 });
+    line.detectChanges();
+    line.componentRef.setInput('labels', days(60));
+    const dates = () => line.componentInstance.categoryTicks().map((t) => t.value);
+    // The axis still shows the old week here; its ticks already belong to the new range.
+    const during = dates();
+    line.detectChanges();
+    await new Promise((done) => setTimeout(done, 60));
+    expect(during.length).toBeGreaterThan(0);
+    expect(dates().length).toBeGreaterThan(during.length);
+    expect(dates()).toEqual(expect.arrayContaining(during));
+  });
+
+  it('starts a bar name that is too long at the edge', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const bars = TestBed.createComponent(RubyBarChart);
+    bars.componentRef.setInput('orientation', 'horizontal');
+    bars.componentRef.setInput('labels', ['Enterprise customers in Europe', 'EU']);
+    bars.componentRef.setInput('series', [{ name: 'Sales', values: [3, 2] }]);
+    bars.componentInstance.size.set({ w: 300, h: 240 });
+    bars.detectChanges();
+    expect(bars.componentInstance.categoryTicks().map((t) => t.anchor)).toEqual(['start', 'end']);
   });
 
   it('formats again when the app changes the locale while the chart is mounted', () => {

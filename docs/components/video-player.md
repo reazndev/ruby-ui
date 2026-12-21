@@ -106,7 +106,7 @@ Set an app-wide default with `provideRuby({ defaults: { video: { loop: false } }
 ## Accessibility and motion
 
 - `label` becomes the video's accessible name. Required, so it cannot be left empty.
-- Keyboard: play, sound and full screen are buttons. The scrubber is a slider; arrow keys seek. Focus inside keeps the controls visible.
+- Keyboard: play, sound and full screen are buttons. In full screen the last one changes to "Exit full screen", with its own icon. The scrubber is a slider; arrow keys seek. Focus inside keeps the controls visible.
 - With `[controls]="false"` the player has no keyboard controls. Give users another way to pause a clip that plays for more than five seconds.
 - A click on the picture plays or pauses it (mouse and touch only; keyboard uses the play button). On touch, when the controls have faded, the first tap brings them back instead of pausing.
 - Motion: the play button morphs into pause. While playing, controls fade after `idleDelay` (1.8 seconds) of rest and come back when the pointer moves or focus enters. Fade and morph follow the global speed; at Instant they switch at once.

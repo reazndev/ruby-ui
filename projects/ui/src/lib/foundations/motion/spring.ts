@@ -22,6 +22,11 @@ export class RubySpring {
     this.start = now;
   }
 
+  /** Moves the target without restarting the move: it still lands when it was going to. */
+  aim(target: number): void {
+    this.goal = target;
+  }
+
   at(now: number): number {
     if (this.settled(now)) {
       return this.goal;

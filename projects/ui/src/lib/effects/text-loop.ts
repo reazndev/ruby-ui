@@ -14,6 +14,7 @@ import { onScreen } from './on-screen';
 import { loadEffectStyles } from './styles';
 import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyMotion } from '../foundations/motion/motion';
+import { graphemes } from '../foundations/text';
 
 /**
  * Cycles through `words` in place: the old word blurs out while the next one's letters rise one
@@ -52,7 +53,7 @@ export class RubyTextLoop {
   protected readonly index = signal(0);
   protected readonly word = computed(() => this.words()[this.index() % this.words().length] ?? '');
   protected readonly letters = computed(() =>
-    [...this.word()].map((char, i) => ({ char, id: `${this.index()}:${i}` })),
+    graphemes(this.word()).map((char, i) => ({ char, id: `${this.index()}:${i}` })),
   );
 
   constructor() {

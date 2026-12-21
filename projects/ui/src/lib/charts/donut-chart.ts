@@ -68,7 +68,7 @@ const TAU = Math.PI * 2;
           <svg:path
             class="ruby-donut-arc"
             [attr.d]="a.d"
-            [attr.stroke-width]="ring().thickness"
+            [attr.stroke-width]="a.width"
             [attr.data-active]="a.active || null"
             [style.--c]="a.color"
           />
@@ -140,6 +140,8 @@ export class RubyDonutChart extends RubyChartBase {
   private readonly total = computed(() => this.target().reduce((n, v) => n + v, 0));
 
   private readonly values = new MatrixTween(easeOut);
+  /** 1 for a slice that shows, 0 for a hidden one, so its round ends and air ease in and out too. */
+  private readonly presence = new MatrixTween(easeOut);
   private readonly reveal = new MatrixTween(easeOut);
   private started = false;
 
@@ -175,11 +177,12 @@ export class RubyDonutChart extends RubyChartBase {
     // Round ends reach half the stroke past each end, so the gap is padded by the stroke. A mini
     // ring has square ends (round ones would turn its slices into dots).
     const pad = r > 0 ? (gap + (this.mini() ? 0 : thickness)) / r / 2 : 0;
-    const count = this.target().filter((v) => v > 0).length;
+    const presence = this.presence.at(this.clock())[0] ?? [];
+    // A lone slice is a closed ring; the air opens as a second one comes in.
+    const air = pad * Math.min(1, Math.max(0, presence.reduce((n, v) => n + v, 0) - 1));
     const active = this.marked();
     return this.angles().map(([a0, a1], i) => {
-      const full = count === 1;
-      const [s, e] = full ? [a0, a1] : [a0 + pad, a1 - pad];
+      const [s, e] = [a0 + air, a1 - air];
       // A slice too thin for its round ends is drawn as a dot at its middle.
       let d;
       if (a1 - a0 < 1e-3) {
@@ -194,6 +197,8 @@ export class RubyDonutChart extends RubyChartBase {
       return {
         name: this.normalized()[i].name,
         d,
+        // A slice on its way out ends as a dot, which shrinks to nothing instead of popping off.
+        width: Math.min(thickness, (a1 - a0) * r + thickness * (presence[i] ?? 1)),
         color: chartColor(this.slots()[i]),
         active: active === i,
       };
@@ -251,12 +256,15 @@ export class RubyDonutChart extends RubyChartBase {
       }
       untracked(() => {
         const now = performance.now();
+        const presence = [to.map((v) => (v > 0 ? 1 : 0))];
         if (!this.started) {
           this.started = true;
           this.values.set([to], now, 0);
+          this.presence.set(presence, now, 0);
           this.reveal.set([[1]], now, this.motion.ms(RUBY_DURATION.morph * 2), { from: [[0]] });
         } else {
           this.values.set([to], now, this.motion.ms(RUBY_DURATION.morph));
+          this.presence.set(presence, now, this.motion.ms(RUBY_DURATION.morph));
         }
         this.play(Math.max(this.values.end, this.reveal.end));
       });

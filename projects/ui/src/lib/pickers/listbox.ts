@@ -114,6 +114,8 @@ export type RubyListboxLook = 'thumb' | 'pill';
   ],
   host: {
     class: 'ruby-listbox',
+    // The primitive sets this after a popover's focus trap has looked for something to focus.
+    '[attr.tabindex]': 'state().disabled() ? -1 : 0',
     '[attr.data-look]': 'look()',
     '[attr.data-layer]': 'bare() ? null : -1',
     '[attr.data-bare]': 'bare() ? "" : null',

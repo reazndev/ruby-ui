@@ -75,7 +75,13 @@
 
 .ruby-nf-roll {
   justify-self: start;
+  max-width: 100%;
   pointer-events: none;
+  // A number wider than the field fades out at the end, which is on the right in every language.
+  @include text.truncate;
+  &:dir(rtl) {
+    --truncate-side: right;
+  }
 }
 
 .ruby-nf-btn {
@@ -128,10 +134,10 @@
 // ── Start / end: both buttons fused into one raised pill ────────────────
 
 .ruby-number-field:is([data-buttons='start'], [data-buttons='end']) .ruby-nf {
-  padding-left: var(--pad);
+  padding-inline-start: var(--pad);
 }
 .ruby-number-field[data-buttons='start'] .ruby-nf {
-  padding: 0 var(--pad) 0 var(--inset);
+  padding-inline: var(--inset) var(--pad);
   > .ruby-nf-pair {
     order: -1;
   }
@@ -170,13 +176,17 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--btn-r) 6px 6px var(--btn-r);
+    border-radius: 6px;
+    border-start-start-radius: var(--btn-r);
+    border-end-start-radius: var(--btn-r);
     background: var(--hover-fill);
     opacity: 0;
     transition: opacity var(--t-hover) var(--ease-out);
   }
   & + &::before {
-    border-radius: 6px var(--btn-r) var(--btn-r) 6px;
+    border-radius: 6px;
+    border-start-end-radius: var(--btn-r);
+    border-end-end-radius: var(--btn-r);
   }
   &:is([data-hover], [data-press]):not([data-disabled])::before {
     opacity: 1;

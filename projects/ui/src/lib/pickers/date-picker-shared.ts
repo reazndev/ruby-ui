@@ -130,13 +130,25 @@ export class RubyPickSheet {
   }
 }
 
+/** How the locale writes a numeric date. */
+const numericDate = (locale: string): Intl.DateTimeFormatPart[] =>
+  rubyDateFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(
+    new Date(2026, 10, 19),
+  );
+
+/** Forces the parts of an Arabic date to read from the right. */
+const RIGHT_TO_LEFT_MARK = '\u200f';
+
+/**
+ * Which way the locale reads a numeric date. Hebrew and Persian write one left to right inside
+ * right-to-left text; Arabic marks it to read from the right.
+ */
+export const dateDirection = (locale: string): 'ltr' | 'rtl' =>
+  numericDate(locale).some((p) => p.value.includes(RIGHT_TO_LEFT_MARK)) ? 'rtl' : 'ltr';
+
 /** Day, month and year segments in the locale's order. */
 export function dateSpecs(locale: string, labels: RubyLabels): RubySegmentSpec[] {
-  const parts = rubyDateFormat(locale, {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).formatToParts(new Date(2026, 10, 19));
+  const parts = numericDate(locale);
   const order = parts
     .filter((p) => p.type === 'day' || p.type === 'month' || p.type === 'year')
     .map((p) => p.type);

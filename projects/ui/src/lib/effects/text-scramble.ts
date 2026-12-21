@@ -12,7 +12,9 @@ import {
 } from '@angular/core';
 
 import { loadEffectStyles } from './styles';
+import { cancelFrame } from '../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { graphemes } from '../foundations/text';
 
 /** Mid-width glyphs only, so a scrambled character stays close to the width it reserves. */
 const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
@@ -42,14 +44,14 @@ const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
 export class RubyTextScramble {
   readonly text = input.required<string>();
 
-  protected readonly chars = computed(() => [...this.text()]);
+  protected readonly chars = computed(() => graphemes(this.text()));
   private readonly cells = viewChildren<ElementRef<HTMLElement>>('char');
   private readonly motion = inject(RubyMotion);
   private frame = 0;
 
   constructor() {
     loadEffectStyles();
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    inject(DestroyRef).onDestroy(() => cancelFrame(this.frame));
     afterRenderEffect({
       write: () => {
         const cells = this.cells().map((c) => c.nativeElement);
@@ -60,11 +62,12 @@ export class RubyTextScramble {
   }
 
   private play(cells: HTMLElement[]): void {
-    cancelAnimationFrame(this.frame);
+    cancelFrame(this.frame);
+    // Also off the characters the new text turned into spaces, which do not scramble.
+    cells.forEach((c) => c.removeAttribute('data-glyph'));
     const duration = this.motion.ms(RUBY_DURATION.morph * 1.8);
     const active = cells.filter((c) => c.textContent.trim() !== '');
     if (duration === 0 || active.length === 0) {
-      cells.forEach((c) => c.removeAttribute('data-glyph'));
       return;
     }
     // Each character settles at its own moment; the first 30% of the time everything scrambles.

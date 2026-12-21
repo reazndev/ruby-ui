@@ -85,6 +85,8 @@ import { RubyMeter } from '@reazndev/ruby-ui/meter';
 - The gauge's percent text is hidden from screen readers; the meter still exposes its value.
 - Motion: the fill slides to the new value and the colour eases between the levels. The global speed
   applies.
+- In a right-to-left page the bar fills from the right and its tick marks mirror with it. The gauge
+  stays as it is.
 
 ## Restyling
 

@@ -79,6 +79,14 @@ export class Footprint {
     this.crossInset.to(inset, duration, now);
   }
 
+  /** Follows a layout change without restarting the move under way. */
+  aim(a0: number, a1: number, b0: number, b1: number): void {
+    this.aStart.aim(a0);
+    this.aEnd.aim(a1);
+    this.bStart.aim(b0);
+    this.bEnd.aim(b1);
+  }
+
   settled(now: number): boolean {
     return (
       this.aStart.settled(now) &&
@@ -124,6 +132,9 @@ export class Footprint {
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
+/** `RubyFuseOrigin` resolved against the reading direction: a right-to-left meter starts at its end. */
+export type FoldOrigin = RubyFuseOrigin | 'end';
+
 /** Where an item's two halves fold to (leaving) or grow out of (arriving), and its cross-axis inset. */
 interface Fold {
   readonly a: number;
@@ -136,7 +147,7 @@ interface Fold {
  * the edges of the neighbours that stay on (null when there is none). A run between two neighbours
  * splits at its centre, each side folding into its own neighbour; a run with one neighbour folds into
  * it; a lone run folds into its own centre, thinning on the cross axis too, or with `origin` `start`
- * into its leading edge at full thickness.
+ * or `end` into that edge at full thickness.
  */
 function foldPoint(
   k: number,
@@ -146,7 +157,7 @@ function foldPoint(
   right: number | null,
   run: Span,
   edgeInset: number,
-  origin: RubyFuseOrigin,
+  origin: FoldOrigin,
 ): Fold {
   const mid = (i + j) / 2;
   if (left !== null && right !== null) {
@@ -160,8 +171,9 @@ function foldPoint(
   if (edge !== null) {
     return { a: edge, b: edge, inset: edgeInset };
   }
-  if (origin === 'start') {
-    return { a: run.start, b: run.start, inset: edgeInset };
+  if (origin !== 'centre') {
+    const lead = origin === 'start' ? run.start : run.end;
+    return { a: lead, b: lead, inset: edgeInset };
   }
   const centre = (run.start + run.end) / 2;
   return { a: centre, b: centre, inset: run.crossSize / 2 };
@@ -254,7 +266,7 @@ interface FuseTargets {
   readonly tStart: readonly number[];
   readonly tEnd: readonly number[];
   readonly edgeInset: number;
-  readonly origin: RubyFuseOrigin;
+  readonly origin: FoldOrigin;
 }
 
 type Prints = Map<HTMLElement, Footprint>;
@@ -373,25 +385,22 @@ function shrink(prints: Prints, transition: Transition, wasOn: readonly boolean[
   }
 }
 
-function durationFor(
-  i: number,
-  print: Footprint,
-  transition: Transition,
-  wasOn: readonly boolean[],
-): number {
-  const { slots, joinable, now, ms, lastIndex } = transition;
-  const n = slots.length;
-  const s = slots[i];
-  const neighbourChanged =
+/**
+ * State changes and reorders (a sorted table) spring. A pure layout resize is followed as it comes,
+ * also during a move: restarting it on every frame of the resize would leave the surface behind.
+ */
+function springs(i: number, transition: Transition, wasOn: readonly boolean[]): boolean {
+  const { slots, joinable, lastIndex } = transition;
+  const before = lastIndex.get(slots[i].el);
+  return (
     (i > 0 && joinable[i - 1] && slots[i - 1].on !== wasOn[i - 1]) ||
-    (i < n - 1 && joinable[i] && slots[i + 1].on !== wasOn[i + 1]);
-  // State changes and reorders (a sorted table) spring; pure layout resizes follow immediately.
-  const moved = lastIndex.has(s.el) && lastIndex.get(s.el) !== i;
-  return neighbourChanged || moved || !print.settled(now) ? ms : 0;
+    (i < slots.length - 1 && joinable[i] && slots[i + 1].on !== wasOn[i + 1]) ||
+    (before !== undefined && before !== i)
+  );
 }
 
 function retain(prints: Prints, transition: Transition, wasOn: readonly boolean[]): void {
-  const { slots, tStart, tEnd, now, edgeInset, origin } = transition;
+  const { slots, tStart, tEnd, now, ms, edgeInset, origin } = transition;
   const n = slots.length;
   // 3. Items staying ON or staying OFF.
   for (let i = 0; i < n; i++) {
@@ -399,10 +408,13 @@ function retain(prints: Prints, transition: Transition, wasOn: readonly boolean[
     if (s.on && wasOn[i]) {
       const print = prints.get(s.el)!;
       const tMid = (tStart[i] + tEnd[i]) / 2;
-      const dur = durationFor(i, print, transition, wasOn);
       print.slot = s;
       print.leaving = false;
-      print.to(tStart[i], tMid, tMid, tEnd[i], 0, dur, now);
+      if (springs(i, transition, wasOn)) {
+        print.to(tStart[i], tMid, tMid, tEnd[i], 0, ms, now);
+      } else {
+        print.aim(tStart[i], tMid, tMid, tEnd[i]);
+      }
     } else if (!s.on && !wasOn[i]) {
       const print = prints.get(s.el);
       if (print) {

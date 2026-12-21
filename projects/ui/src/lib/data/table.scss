@@ -74,7 +74,7 @@
   color: var(--fg-3);
   font-size: 12px;
   font-weight: var(--weight);
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -87,12 +87,12 @@
 }
 
 .ruby-table :is(th, td)[data-numeric] {
-  text-align: right;
+  text-align: end;
 }
 
 .ruby-table :is(th, td).ruby-table-select {
   width: 1px;
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 
 // Sort button: the label plus an icon that morphs between unsorted, ascending and descending.
@@ -225,10 +225,12 @@
     box-shadow: none;
   }
   .ruby-table-row > td:first-child {
-    border-radius: var(--row-r) 0 0 var(--row-r);
+    border-start-start-radius: var(--row-r);
+    border-end-start-radius: var(--row-r);
   }
   .ruby-table-row > td:last-child {
-    border-radius: 0 var(--row-r) var(--row-r) 0;
+    border-start-end-radius: var(--row-r);
+    border-end-end-radius: var(--row-r);
   }
   tr:first-child > td {
     border-top: 4px solid transparent;
@@ -250,10 +252,12 @@
     border-spacing: 0 1px;
   }
   .ruby-table-row > td:first-child {
-    border-radius: var(--row-r) 0 0 var(--row-r);
+    border-start-start-radius: var(--row-r);
+    border-end-start-radius: var(--row-r);
   }
   .ruby-table-row > td:last-child {
-    border-radius: 0 var(--row-r) var(--row-r) 0;
+    border-start-end-radius: var(--row-r);
+    border-end-end-radius: var(--row-r);
   }
   td {
     color: var(--fg-2);
@@ -266,6 +270,14 @@
   }
   .ruby-table-row[data-selected][data-hot] > td {
     background: var(--hover-fill);
+  }
+  // A gliding row covers the fused tint behind it, so it carries its own until it lands. An image,
+  // because the cells' colour transition would fade it in late and out on top of the fused one.
+  .ruby-table-row[data-selected][data-gliding] > td {
+    background-image: linear-gradient(var(--selected-fill), var(--selected-fill));
+  }
+  .ruby-table-inner:has([data-gliding]) > ruby-fuse {
+    opacity: 0;
   }
 }
 
@@ -330,6 +342,10 @@
       align-items: center;
       width: auto !important;
     }
+    // The sort buttons wrap in a row here, so numeric ones keep their icon at the end like the rest.
+    .ruby-table-sort {
+      flex-direction: row;
+    }
     .ruby-table-row {
       position: relative;
       padding: 10px 12px;
@@ -356,27 +372,27 @@
         box-shadow: none !important;
         border: 0 !important;
         white-space: normal;
-        text-align: right;
+        text-align: end;
       }
       > td[data-label]::before {
         content: attr(data-label);
         margin-inline-end: auto;
         padding-inline-end: 10px;
         color: var(--fg-3);
-        text-align: left;
+        text-align: start;
       }
       > td.ruby-table-select {
         position: absolute !important;
         top: 10px;
-        right: 12px;
+        inset-inline-end: 12px;
         width: auto;
         padding: 0;
       }
       > td:nth-child(1 of [data-label]) {
-        padding-right: 32px;
+        padding-inline-end: 32px;
         font-size: 14px;
         font-weight: 600;
-        text-align: left;
+        text-align: start;
         &::before {
           content: none;
         }

@@ -20,6 +20,7 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 import { RubyCalendarDayTemplate, type RubyCalendarMonths, RubyRangeCalendar } from './calendar';
 import {
   blocked,
+  dateDirection,
   dateParts,
   dateSpecs,
   displayFormat,
@@ -166,6 +167,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field' | 'segments';
       >
         <ruby-segments
           [attr.aria-label]="labels.startDate"
+          [attr.dir]="direction()"
           [specs]="specs()"
           [values]="startParts()"
           (valuesChange)="typedStart($event)"
@@ -177,44 +179,47 @@ export type RubyDateRangePickerLook = 'presets' | 'field' | 'segments';
           aria-hidden="true"
           >–</span
         >
-        <ruby-segments
-          [attr.aria-label]="labels.endDate"
-          [specs]="specs()"
-          [values]="endParts()"
-          (valuesChange)="typedEnd($event)"
-          [disabled]="isDisabled()"
-          [readonly]="readonly()"
-        />
-        <ng-container [ngTemplateOutlet]="clearButton" />
-        @if (narrow()) {
-          <button
-            type="button"
-            class="ruby-date-open"
-            rubyInteractive
-            [rubyInteractiveDisabled]="isDisabled()"
-            [attr.aria-label]="calendarLabel()"
+        <span class="ruby-date-end">
+          <ruby-segments
+            [attr.aria-label]="labels.endDate"
+            [attr.dir]="direction()"
+            [specs]="specs()"
+            [values]="endParts()"
+            (valuesChange)="typedEnd($event)"
             [disabled]="isDisabled()"
-            [rubyDialogTrigger]="sheet"
-            (rubyDialogTriggerOpened)="setShown(true)"
-            (rubyDialogTriggerClosed)="setShown(false)"
-          >
-            <ng-container [ngTemplateOutlet]="face" />
-          </button>
-        } @else {
-          <button
-            type="button"
-            class="ruby-date-open"
-            rubyInteractive
-            [rubyInteractiveDisabled]="isDisabled()"
-            [attr.aria-label]="calendarLabel()"
-            [disabled]="isDisabled()"
-            [rubyPopoverTrigger]="pop"
-            (rubyPopoverTriggerOpenChange)="setShown($event)"
-            [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-end'"
-          >
-            <ng-container [ngTemplateOutlet]="face" />
-          </button>
-        }
+            [readonly]="readonly()"
+          />
+          <ng-container [ngTemplateOutlet]="clearButton" />
+          @if (narrow()) {
+            <button
+              type="button"
+              class="ruby-date-open"
+              rubyInteractive
+              [rubyInteractiveDisabled]="isDisabled()"
+              [attr.aria-label]="calendarLabel()"
+              [disabled]="isDisabled()"
+              [rubyDialogTrigger]="sheet"
+              (rubyDialogTriggerOpened)="setShown(true)"
+              (rubyDialogTriggerClosed)="setShown(false)"
+            >
+              <ng-container [ngTemplateOutlet]="face" />
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="ruby-date-open"
+              rubyInteractive
+              [rubyInteractiveDisabled]="isDisabled()"
+              [attr.aria-label]="calendarLabel()"
+              [disabled]="isDisabled()"
+              [rubyPopoverTrigger]="pop"
+              (rubyPopoverTriggerOpenChange)="setShown($event)"
+              [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-end'"
+            >
+              <ng-container [ngTemplateOutlet]="face" />
+            </button>
+          }
+        </span>
       </ruby-field>
     } @else if (look() === 'presets') {
       @if (narrow()) {
@@ -454,6 +459,7 @@ export class RubyDateRangePicker extends RubyFormControl<RubyDateRange | null> {
 
   /** Day, month and year segments in the locale's order, for each end. */
   protected readonly specs = computed(() => dateSpecs(this.locale(), this.labels));
+  protected readonly direction = computed(() => dateDirection(this.locale()));
   protected readonly startParts = linkedSignal(() =>
     dateParts(this.specs(), formDate(this.start())),
   );

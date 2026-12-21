@@ -16,20 +16,21 @@
   @include track.slide;
 }
 
-// Indeterminate: a short fill travels the track. With no speed it rests in the middle.
+// Indeterminate: a short fill travels the track. With no speed it rests in the middle. It waits
+// off the start of the track, so the first value fills from empty.
 .ruby-progress[data-indeterminate] .ruby-progress-fill {
-  inset: 0 auto 0 0;
+  inset-inline-end: auto;
   width: 34%;
-  translate: none;
-  transform: translateX(97%);
+  translate: calc(var(--way) * -100%) 0;
+  transform: translateX(calc(var(--way) * 197%));
   animation: ruby-progress-travel calc(var(--t-morph) * 3.4) var(--ease-io) infinite;
 }
 @keyframes ruby-progress-travel {
   from {
-    transform: translateX(-100%);
+    transform: translateX(0);
   }
   to {
-    transform: translateX(300%);
+    transform: translateX(calc(var(--way) * 400%));
   }
 }
 
@@ -46,7 +47,8 @@
   grid-area: 1 / 1;
   width: 100%;
   height: 100%;
-  rotate: -90deg;
+  // The arc starts at the top. `rotate` is free for the indeterminate spin (spinWhile).
+  transform: rotate(-90deg);
   overflow: visible;
 
   circle {
@@ -63,16 +65,8 @@
   stroke-linecap: round;
 }
 
-.ruby-progress[data-variant='ring'][data-indeterminate] .ruby-progress-ring {
-  animation: ruby-progress-spin calc(var(--t-morph) * 2.4) linear infinite;
-}
 .ruby-progress[data-variant='ring'][data-indeterminate] .ruby-ring-fill {
   stroke-dashoffset: 72;
-}
-@keyframes ruby-progress-spin {
-  to {
-    rotate: 270deg;
-  }
 }
 .ruby-progress-value {
   grid-area: 1 / 1;

@@ -131,7 +131,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- A single `*` holds back at the very end of a streaming text, since it may be the first half of `**`. Underscores inside a word, as in `snake_case`, stay text.
+- A single `*` holds back at the very end of a streaming text, since it may be the first half of `**`. So does a list, heading or code fence marker until its first word arrives. Underscores inside a word, as in `snake_case`, stay text.
 - A `|` row with no divider under it shows as a table only while it is the last line of a stream; once more text follows, it reads as a paragraph.
 - Unknown languages render as plain text. Highlighting also turns off for blocks over 65,536 characters or lines over 4,096 characters.
 

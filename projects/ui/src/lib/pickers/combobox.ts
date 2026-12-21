@@ -276,7 +276,7 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   }
 
   /**
-   * Focus and a pick select the picked label, so typing replaces it. A frame later: the click
+   * Focus, a pick and dropping a search select the picked label, so typing replaces it. A frame later: the click
    * that focused the input places its caret after the focus event.
    */
   protected selectLabel(): void {
@@ -358,6 +358,9 @@ export class RubyCombobox<T> extends RubyComboField<T | undefined> {
     this.open.set(open);
     if (open) {
       return;
+    }
+    if (this.typing()) {
+      this.selectLabel();
     }
     this.typing.set(false);
     this.setQuery('', this.queryChange);

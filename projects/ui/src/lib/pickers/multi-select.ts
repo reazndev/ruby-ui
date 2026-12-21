@@ -8,6 +8,7 @@ import {
   input,
   model,
   output,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { type NgpCombobox } from 'ng-primitives/combobox';
@@ -29,6 +30,7 @@ import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { injectRubyDefaults } from '../foundations/config/defaults';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
 import { requireElement } from '../foundations/targets';
 import { rubyChevronsUpDown, rubySearch, rubyX } from '../icons/icons';
 import { injectLabelOr, injectRubyLabels } from '../services/labels';
@@ -59,6 +61,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
     RubyLayout,
     RubySlidingNumber,
     RubyIconButton,
+    RubySmoothCaret,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -118,10 +121,12 @@ export type RubyMultiSelectLook = 'chips' | 'count';
           }
         }
         <!-- No rubyLayout: the caret must land with a new chip, and a folding chip already carries
-             the entry along through layout. A glide hid the caret until it settled. -->
+             the entry along through layout. A glide hid the caret until it settled.
+             The entry holds the drawn caret, so it moves with the text. -->
         <div class="ruby-multi-entry">
           <input
             #input
+            rubySmoothCaret
             ngpComboboxInput
             [id]="id()"
             class="ruby-input"
@@ -135,7 +140,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
             (input)="typed($event)"
             (focus)="focused(cb)"
             (click)="!locked() && cb.openDropdown()"
-            (keydown.backspace)="back()"
+            (keydown.backspace)="back($event)"
           />
           @if (look() === 'count' && value().length) {
             <span
@@ -292,6 +297,8 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
         : { ...o, disabled: true },
     );
   });
+  private readonly caret = viewChild.required(RubySmoothCaret);
+
   public constructor() {
     super();
     syncComboOpen(this.open, this.combobox, this.locked);
@@ -318,6 +325,14 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     }
   }
 
+  /** Text left in the field would read as picked and hide options the next time it opens. */
+  protected override focusLeft(event: FocusEvent): void {
+    if (this.hasLeft(event)) {
+      this.setQuery('', this.queryChange);
+    }
+    super.focusLeft(event);
+  }
+
   protected clear(input: HTMLInputElement): void {
     this.commit([]);
     this.setQuery('', this.queryChange);
@@ -325,12 +340,12 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
   }
 
   /** Behind the "N more" chip the last value has no chip to fold, so it goes at once. */
-  protected override back(): void {
+  protected override back(event: Event): void {
     if (this.hiddenChips() > 0 && !this.locked() && this.query() === '') {
       this.commit(this.value().slice(0, -1));
       return;
     }
-    super.back();
+    super.back(event);
   }
 
   protected typed(event: Event): void {
@@ -349,6 +364,9 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
     this.commit(value.map(optionValue));
     // The computation is lazy. Read it before queryChange, whose handler may clear the options.
     this.known();
+    if (this.query() !== '') {
+      this.caret().land();
+    }
     this.setQuery('', this.queryChange);
   }
 }

@@ -64,7 +64,7 @@ protected readonly rubyBell = rubyBell;
 | `idle` (default) | `icon` | None |
 | `busy` | Loader circle, spinning a turn every 800 ms at speed 1 | Turns until the state ends, then lands upright |
 | `done` | Check | Pops as the check lands |
-| `error` | X | Shakes (-15°, +5°, -2°, rest) |
+| `error` | X | Tilts once and straightens |
 
 `play()` runs one reaction. Its default follows the icon name: bell rings, send flies, refresh-cw
 and rotate-cw spin, anything else pops. The `reaction` input overrides that.

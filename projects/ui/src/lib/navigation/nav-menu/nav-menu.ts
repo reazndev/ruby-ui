@@ -63,6 +63,9 @@ import { shapeFollower } from '../shared/follow';
  */
 export type RubyNavMenuVariant = 'slide' | 'morph';
 
+/** The panel's box: offset from the bar and from its resting top, and its size. */
+type NavPanelBox = Record<'x' | 'y' | 'w' | 'h', number>;
+
 /** A link inside a nav panel; arrow keys move between them. */
 @Directive({
   selector: '[rubyNavLink]',
@@ -282,14 +285,16 @@ export class RubyNavMenu {
         this.hot.set(item),
       );
       const links = hoverZone(this.body().nativeElement, '.ruby-nav-link');
-      // The bar resized (window, container): place the panel again, a frame later.
+      // The bar resized (window, container) or the panel's content did (late data): place the panel
+      // again, a frame later.
       const relayout: RubyMeasure = () => this.layout(this.open());
       const resized: RubyMeasure = () => rubySizes.schedule(relayout);
-      rubySizes.observe(this.host, resized);
+      const watched = [this.host, this.body().nativeElement];
+      watched.forEach((el) => rubySizes.observe(el, resized));
       destroyRef.onDestroy(() => {
         zone.destroy();
         links.destroy();
-        rubySizes.unobserve(this.host, resized);
+        watched.forEach((el) => rubySizes.unobserve(el, resized));
         rubySizes.cancel(relayout);
       });
     });
@@ -345,13 +350,18 @@ export class RubyNavMenu {
     const keys = this.items().map((i) => i.key());
     const dir = Math.sign(keys.indexOf(next) - keys.indexOf(prev ?? ''));
     const swap = wasOpen && prev !== null && prev !== next && !this.motion.instant();
+    const snap = swap ? snapshotSwap(this.clip().nativeElement, this.body().nativeElement) : null;
     if (prev !== next || !wasOpen) {
+      // Partway through growing or shrinking, the panel is smaller than its box: slide on from there.
+      const drawn = swap ? this.drawnBox() : null;
       cancelAnimations(this.growth);
       this.growth = [];
+      if (drawn) {
+        this.place(drawn, !vp.hasAttribute('data-open'));
+      }
     } else {
       reverseSurface(this.growth, this.motion.ms(RUBY_DURATION.enter));
     }
-    const snap = swap ? snapshotSwap(this.clip().nativeElement, this.body().nativeElement) : null;
     this.shown.set(next);
     afterNextRender(
       {
@@ -400,15 +410,31 @@ export class RubyNavMenu {
       x = Math.min(Math.max(x, t.right + reach - w), t.left - reach);
     }
     x = Math.min(Math.max(x, margin), page - margin - w) - host.left;
-    vp.toggleAttribute('data-still', !animate || this.motion.instant());
-    Object.entries({ '--x': x, '--w': w, '--h': h, '--band': band }).forEach(([k, v]) =>
-      vp.style.setProperty(k, `${v}px`),
-    );
-    if (vp.hasAttribute('data-still')) {
-      void vp.offsetWidth;
-      vp.removeAttribute('data-still');
-    }
+    vp.style.setProperty('--band', `${band}px`);
+    this.place({ x, y: 0, w, h }, animate && !this.motion.instant());
     this.follow();
+  }
+
+  /** The panel as it is drawn now, in the coordinates `place` takes. */
+  private drawnBox(): NavPanelBox {
+    const vp = this.viewport().nativeElement;
+    const drawn = this.surface().nativeElement.getBoundingClientRect();
+    const shift = parseFloat(getComputedStyle(vp).marginTop);
+    return {
+      x: drawn.left - this.host.getBoundingClientRect().left,
+      y: drawn.top - vp.getBoundingClientRect().top + shift,
+      w: drawn.width,
+      h: drawn.height,
+    };
+  }
+
+  /** Gives the panel its box; `animate` false snaps it there. A closed panel has no box transition. */
+  private place(box: NavPanelBox, animate: boolean): void {
+    const vp = this.viewport().nativeElement;
+    vp.toggleAttribute('data-still', !animate);
+    Object.entries(box).forEach(([k, v]) => vp.style.setProperty(`--${k}`, `${v}px`));
+    void vp.offsetWidth;
+    vp.removeAttribute('data-still');
   }
 
   private leave(): void {

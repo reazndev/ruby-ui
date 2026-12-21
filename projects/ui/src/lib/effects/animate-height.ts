@@ -1,6 +1,7 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
 
 import { resumeAnimation } from './resume-animation';
+import { inertCopy } from './swap';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -110,7 +111,7 @@ export class RubyAnimateHeight {
         // Nothing is read here: during a page build that would lay the page out before the browser
         // does. The resting size comes from the shared observer's first delivery, which every
         // element gets, hidden ones included, before the first paint.
-        rubySizes.observe(this.host, this.boot);
+        rubySizes.observe(this.host, this.hostResized);
         mutations.observe(this.host, {
           childList: true,
           characterData: true,
@@ -124,20 +125,29 @@ export class RubyAnimateHeight {
       rubySizes.cancel(this.retarget);
       this.anim?.cancel();
       mutations?.disconnect();
-      rubySizes.unobserve(this.host, this.boot);
+      rubySizes.unobserve(this.host, this.hostResized);
       this.watched.forEach((el) => this.forget(el));
     });
   }
 
   /**
-   * Layout is clean in the observer's delivery, so the size and styles cost nothing to read. The
-   * children's first delivery, right after, records their boxes.
+   * The first delivery takes the resting size: layout is clean there, so the size and styles cost
+   * nothing to read. The children's first delivery, right after, records their boxes.
+   *
+   * Later ones report a new width. An empty host has no children to tell it that its column
+   * changed, and the next child added would look like part of a window resize and appear without a
+   * tween. The tween's own height changes arrive here too and are ignored.
+   *
+   * One job does both: observing the host again from inside a delivery is a ResizeObserver loop.
    */
-  private readonly boot: RubyMeasure = () => {
-    rubySizes.unobserve(this.host, this.boot);
-    this.booted = true;
-    this.follow();
-    this.watch(this.host.children);
+  private readonly hostResized: RubyMeasure = () => {
+    if (!this.booted) {
+      this.booted = true;
+      this.follow();
+      this.watch(this.host.children);
+    } else if (!this.running() && Math.abs(layoutSize(this.host)[0] - this.width) > 0.5) {
+      this.follow();
+    }
   };
 
   /**
@@ -186,12 +196,11 @@ export class RubyAnimateHeight {
     ) {
       return;
     }
+    const taken = new Set(records.flatMap((r) => [...r.removedNodes]));
     const added = records
       .flatMap((r) => [...r.addedNodes])
       .filter((n) => !isGhost(n) && !isLayer(n));
-    const removed = records
-      .flatMap((r) => [...r.removedNodes])
-      .filter((n) => !isGhost(n) && !isLayer(n));
+    const removed = [...taken].filter((n) => !isGhost(n) && !isLayer(n) && !this.host.contains(n));
     if (removed.length > 0) {
       this.watched.forEach((el) => this.host.contains(el) || this.forget(el));
     }
@@ -207,8 +216,9 @@ export class RubyAnimateHeight {
     );
     const tween = this.update();
     this.record();
-    this.fadeOut(records.filter((r) => r.target === this.host).flatMap((r) => [...r.removedNodes]));
-    this.fadeIn(added);
+    // A child that only changed place was taken out and added again: it neither leaves nor enters.
+    this.fadeOut(removed);
+    this.fadeIn(added.filter((n) => !taken.has(n)));
     tween?.();
   }
 
@@ -291,16 +301,15 @@ export class RubyAnimateHeight {
       return;
     }
     for (const node of nodes) {
-      const box = node instanceof HTMLElement && !isGhost(node) ? this.boxes.get(node) : undefined;
+      if (!(node instanceof HTMLElement)) {
+        continue;
+      }
+      const box = this.boxes.get(node);
       if (!box || box.height === 0) {
         continue;
       }
-      const ghost = requireElement(node.cloneNode(true), HTMLElement);
+      const ghost = inertCopy(node);
       ghost.classList.add(GHOST);
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.inert = true;
-      // The original may come back while its copy fades: ids must stay unique.
-      [ghost, ...ghost.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
       Object.assign(ghost.style, {
         position: 'absolute',
         boxSizing: 'border-box',

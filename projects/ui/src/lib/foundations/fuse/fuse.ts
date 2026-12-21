@@ -17,6 +17,7 @@ import {
 
 import {
   crossOverlaps,
+  type FoldOrigin,
   type Footprint,
   initializePrints,
   runs,
@@ -28,7 +29,7 @@ import {
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { nonZeroOr } from '../numeric';
 import { RubyShapeAnimator } from '../shape/animator';
-import { layoutSize } from '../shape/box';
+import { layoutSize, restingRect } from '../shape/box';
 import { groupShape } from '../shape/joins';
 import { type ShapeBox, type ShapeKind } from '../shape/kinds';
 import { type RubyPaint } from '../shape/layer';
@@ -74,15 +75,6 @@ const resolvePx = (value: string | undefined, size: number): number => {
   }
   return nonZeroOr(parseFloat(value), 0);
 };
-
-/** An element's own `scale` per axis: the push-in of motion rule 6, or 1 at rest. */
-function ownScale(cs: CSSStyleDeclaration): [number, number] {
-  if (cs.scale === '' || cs.scale === 'none') {
-    return [1, 1];
-  }
-  const [sx, sy = sx] = cs.scale.split(' ').map((v) => nonZeroOr(parseFloat(v), 1));
-  return [sx, sy];
-}
 
 /** Extracts an element's own CSS translation (from `transform` and `translate`), in layout px. */
 function ownOffset(cs: CSSStyleDeclaration, w: number, h: number): [number, number] {
@@ -406,19 +398,16 @@ export class RubyFuse {
       nonZeroOr(parseFloat(hostCs.getPropertyValue('--fuse-inset')), 0),
     );
     const maxGap = this.maxGap();
-    const origin = this.origin();
     const showSeam = this.seam();
 
     const rawBoxes = els.map((el) => {
       const cs = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-      // A pushed item is scaled about its centre: measure it at rest, around the same centre.
-      const [sx, sy] = ownScale(cs);
-      const w = r.width / k / sx;
-      const h = r.height / k / sy;
+      const r = restingRect(el, cs);
+      const w = r.width / k;
+      const h = r.height / k;
       const [ex, ey] = ownOffset(cs, w, h);
-      const x = (r.left + r.width / 2 - frameLeft) / k - w / 2 - this.host.clientLeft - ex;
-      const y = (r.top + r.height / 2 - frameTop) / k - h / 2 - this.host.clientTop - ey;
+      const x = (r.left - frameLeft) / k - this.host.clientLeft - ex;
+      const y = (r.top - frameTop) / k - this.host.clientTop - ey;
       const radius =
         rawRadius !== ''
           ? resolvePx(rawRadius, Math.min(w, h))
@@ -427,6 +416,8 @@ export class RubyFuse {
     });
 
     const vertical = this.detectVertical(rawBoxes);
+    const rtl = !vertical && hostCs.direction === 'rtl';
+    const origin: FoldOrigin = rtl && this.origin() === 'start' ? 'end' : this.origin();
     const onInput = this.on();
     const slots: Slot[] = rawBoxes.map((b, i) => {
       const [start, size, cross, crossSize] = vertical
@@ -440,6 +431,10 @@ export class RubyFuse {
       }
       return { el: b.el, start, end: start + size, cross, crossSize, radius: b.radius, on };
     });
+    // Neighbours are joined from left to right, whichever way the items read.
+    if (rtl) {
+      slots.reverse();
+    }
 
     return { slots, vertical, edgeInset, showSeam, maxGap, origin };
   }
@@ -544,19 +539,17 @@ export class RubyFuse {
       ms: this.motion.ms(this.duration()),
     });
 
-    if (this.running) {
+    // Drawn at once also during a move: the layout may have changed in the frame about to be shown.
+    this.step(now);
+    this.surface().redraw();
+    if (this.running || [...this.prints.values()].every((p) => p.settled(now))) {
       return;
     }
-    if ([...this.prints.values()].some((p) => !p.settled(now))) {
-      this.running = true;
-      this.stop = this.animator.drive(
-        (t) => (this.running = this.step(t)),
-        () => [this.surface()],
-      );
-    } else {
-      this.step(now);
-      this.surface().redraw();
-    }
+    this.running = true;
+    this.stop = this.animator.drive(
+      (t) => (this.running = this.step(t)),
+      () => [this.surface()],
+    );
   }
 
   private detectVertical(

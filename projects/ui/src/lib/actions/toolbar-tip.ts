@@ -1,14 +1,17 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
   inject,
   signal,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
 import { RubyContentSwap } from '../effects/content-swap';
+import { scrollerOf } from '../foundations/dom';
 import { lastModality, trackModality } from '../foundations/interactions/modality';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape/shape';
@@ -22,6 +25,10 @@ interface TipText {
 const SHOW_DELAY = 450;
 /** After the tip hides, a new hot item within this window shows it at once. */
 const GRACE = 300;
+/** The space between the tip and its bar, as in toolbar-tip.scss. */
+const GAP = 8;
+/** The least space between the tip and the side of the viewport. */
+const EDGE = 8;
 
 @Component({
   selector: 'ruby-toolbar-tip',
@@ -43,7 +50,10 @@ const GRACE = 300;
         [direction]="dir()"
         [axis]="axis()"
       >
-        <span class="ruby-action-tip-body">
+        <span
+          #body
+          class="ruby-action-tip-body"
+        >
           {{ tip().label }}
           @if (tip().keys) {
             <kbd
@@ -59,6 +69,7 @@ const GRACE = 300;
 export class RubyToolbarTip {
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
+  private readonly body = viewChild<ElementRef<HTMLElement>>('body');
   /** The tip keeps its last text while it fades out. */
   protected readonly tip = signal<TipText>({ label: '', keys: '' });
   protected readonly tipOn = signal(false);
@@ -72,10 +83,27 @@ export class RubyToolbarTip {
   private pending: HTMLElement | null = null;
   private openTimer?: ReturnType<typeof setTimeout>;
   private hiddenAt = -Infinity;
+  /** The item the open tip names, watched because a toggle can rename itself while it is hot. */
+  private shown: HTMLElement | null = null;
+  private renames?: MutationObserver;
 
   constructor() {
     trackModality();
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.openTimer));
+    afterRenderEffect({
+      earlyRead: () => (this.tipOn() ? { shift: this.edgeShift(), below: this.below() } : null),
+      write: (read) => {
+        const place = read();
+        // A tip that is fading out keeps its place.
+        if (place) {
+          this.host.style.setProperty('--shift', `${place.shift}px`);
+          this.host.toggleAttribute('data-below', place.below);
+        }
+      },
+    });
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.openTimer);
+      this.watch(null);
+    });
   }
 
   onHot(el: HTMLElement | null): void {
@@ -85,6 +113,7 @@ export class RubyToolbarTip {
         this.hiddenAt = performance.now();
       }
       this.tipOn.set(false);
+      this.watch(null);
       return;
     }
     const delay = this.motion.ms(SHOW_DELAY);
@@ -113,7 +142,59 @@ export class RubyToolbarTip {
     this.pending = null;
   }
 
+  /** The part of the screen the bar's scroller leaves visible. The tip has to fit in it. */
+  private visible(bar: HTMLElement): { left: number; right: number; top: number; bottom: number } {
+    const view = this.host.ownerDocument.documentElement;
+    const scroller = scrollerOf(bar).getBoundingClientRect();
+    return {
+      left: Math.max(EDGE, scroller.left),
+      right: Math.min(view.clientWidth - EDGE, scroller.right),
+      top: Math.max(0, scroller.top),
+      bottom: Math.min(view.clientHeight, scroller.bottom),
+    };
+  }
+
+  /** How far a row's tip moves off its item's centre to stay in sight. */
+  private edgeShift(): number {
+    this.tip();
+    const position = this.position();
+    const bar = this.host.parentElement;
+    const width = this.body()?.nativeElement.offsetWidth ?? 0;
+    if (this.axis() === 'y' || !bar) {
+      return 0;
+    }
+    const left = bar.getBoundingClientRect().left + bar.clientLeft + position - width / 2;
+    const visible = this.visible(bar);
+    return Math.max(visible.left, Math.min(left, visible.right - width)) - left;
+  }
+
+  /** Whether a row's tip opens below: the bar's scroller or the window would cut it off above. */
+  private below(): boolean {
+    this.position();
+    const bar = this.host.parentElement;
+    if (this.axis() === 'y' || !bar) {
+      return false;
+    }
+    const visible = this.visible(bar);
+    const { top, bottom } = bar.getBoundingClientRect();
+    const need = this.host.offsetHeight + GAP;
+    return top - visible.top < need && visible.bottom - bottom >= need;
+  }
+
+  private watch(el: HTMLElement | null): void {
+    if (el === this.shown) {
+      return;
+    }
+    this.renames?.disconnect();
+    this.shown = el;
+    if (el) {
+      this.renames ??= new MutationObserver(() => this.onHot(this.shown));
+      this.renames.observe(el, { attributeFilter: ['aria-label', 'aria-keyshortcuts'] });
+    }
+  }
+
   private show(el: HTMLElement): void {
+    this.watch(el);
     const label = el.getAttribute('aria-label') ?? '';
     const vertical = this.host.parentElement?.dataset['orientation'] === 'vertical';
     const position = vertical

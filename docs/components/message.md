@@ -138,6 +138,7 @@ protected readonly rubyRefreshCw = rubyRefreshCw;
 
 - Each action is a labelled button: Copy, Retry, Edit, Good answer, Bad answer. The rating buttons are toggles with a pressed state; choosing one thumb clears the other.
 - The actions show on hover or keyboard focus within the message, and always show on touch screens.
+- In the `tray` look a tooltip opens above the actions, or below when the thread has no room above.
 - While `streaming` is on, the message is `aria-busy` and its actions are hidden (not focusable) until the answer ends.
 - Motion: a message added after the thread opens rises in; a user's bubble grows from its bottom-right corner, near the composer. Messages already there when the thread opens do not animate, and neither do older messages put before them. The actions fade in on hover; Copy shows a check after it copies. At Instant, messages appear at once.
 

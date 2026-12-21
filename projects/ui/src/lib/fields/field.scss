@@ -19,13 +19,13 @@
   // the end so it looks centred in the pill's round cap, and a text button there keeps its corners
   // concentric with the field's.
   &:has(> :is(button, .ruby-kbd):last-child) {
-    padding-right: var(--trail-inset);
+    padding-inline-end: var(--trail-inset);
   }
   > button.ruby-btn:last-child:not(.ruby-btn-only-icon) {
     border-radius: max(0px, calc(var(--r) - var(--trail-inset)));
   }
   &:has(> .ruby-kbd:last-child) {
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
 
   // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
@@ -42,7 +42,8 @@
   }
   &:has(> .ruby-field-footer) {
     --footer-pad: 8px;
-    padding: 12px var(--footer-pad) var(--footer-pad) 16px;
+    padding-block: 12px var(--footer-pad);
+    padding-inline: 16px var(--footer-pad);
   }
   // Square icon buttons in the footer sit in the field's corner, so their corners stay concentric
   // with it; round ones stay circles.
@@ -157,6 +158,10 @@
       transform var(--t-move) var(--ease-spring),
       color var(--t-hover) var(--ease-out);
     @include text.truncate;
+
+    &:dir(rtl) {
+      transform-origin: right center;
+    }
   }
 
   // The placeholder leaves fast so the returning label never lands on it.
@@ -191,10 +196,10 @@
 
   // A trailing button or Kbd sits concentric in the pill's round end, as in the well.
   &:has(> :is(button, .ruby-kbd):last-child) {
-    padding-right: 10px;
+    padding-inline-end: 10px;
   }
   &:has(> .ruby-kbd:last-child) {
-    padding-right: 13px;
+    padding-inline-end: 13px;
   }
 }
 
@@ -205,7 +210,7 @@
     @include interactions.hit-area;
     position: absolute;
     top: 50%;
-    right: 5px;
+    inset-inline-end: 5px;
     translate: 0 -50%;
     // The empty state shrinks with `transform`, leaving `scale` to the shared hover and press push.
     transition:
@@ -221,7 +226,7 @@
     }
   }
   &:not(:has(> .ruby-kbd)) > .ruby-input {
-    padding-right: 26px;
+    padding-inline-end: 26px;
   }
 
   > .ruby-kbd {
@@ -236,6 +241,10 @@
   @media (hover: none) and (pointer: coarse) {
     > .ruby-kbd {
       display: none;
+    }
+    // Without the hint's space, the text would run under the clear button.
+    > .ruby-input {
+      padding-inline-end: 26px;
     }
   }
 }

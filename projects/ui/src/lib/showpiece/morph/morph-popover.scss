@@ -50,12 +50,14 @@
   align-items: center;
   gap: 8px;
   height: var(--h-md);
-  padding: 0 14px 0 12px;
+  padding-inline: 12px 14px;
   font: var(--weight) 14px/1 var(--font);
   white-space: nowrap;
 
+  // The trigger's own icon, so it keeps its weight as the shell takes over.
   ruby-icon {
     font-size: 16px;
+    --icon-stroke: var(--icon-stroke-mark);
   }
 }
 

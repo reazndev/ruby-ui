@@ -17,6 +17,7 @@ import { RubyNotice, RubyNoticeBody } from './notice';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { nonZeroOr } from '../foundations/numeric';
+import { layoutSize } from '../foundations/shape/box';
 import { rubyX } from '../icons';
 import { injectRubyLabels } from '../services/labels';
 
@@ -163,7 +164,7 @@ export class RubyBanner extends RubyNotice {
     this.anim?.cancel();
     this.host.hidden = false;
     const base = getComputedStyle(this.host);
-    const full = frame(base, `${this.host.offsetHeight}px`, '1');
+    const full = frame(base, `${layoutSize(this.host)[1]}px`, '1');
     const gap = collapseGap(this.host);
     const gone = {
       height: '0px',
@@ -172,8 +173,14 @@ export class RubyBanner extends RubyNotice {
       opacity: '0',
     };
     const duration = this.motion.ms(RUBY_DURATION.move);
-    if (duration === 0) {
+    const settle = () => {
       this.host.hidden = !open;
+      this.host.style.overflowX = '';
+      this.host.style.overflowY = '';
+      this.anim = undefined;
+    };
+    if (duration === 0) {
+      settle();
       return;
     }
     this.host.style.overflowX = 'visible';
@@ -182,11 +189,6 @@ export class RubyBanner extends RubyNotice {
       duration,
       easing: RUBY_EASE.out,
     });
-    this.anim.onfinish = () => {
-      this.host.hidden = !open;
-      this.host.style.overflowX = '';
-      this.host.style.overflowY = '';
-      this.anim = undefined;
-    };
+    this.anim.onfinish = settle;
   }
 }

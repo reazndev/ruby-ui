@@ -64,7 +64,7 @@ readonly active = computed(() => this.buttons()[this.selected()] ?? null);
 | `[rubyIndicator]` value | Result |
 |---|---|
 | An element or `ElementRef` | The thumb moves to its box and takes its width and height |
-| `null` or `undefined` | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
+| `null`, `undefined` or a hidden element | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
 
 Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
@@ -104,7 +104,8 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
   `aria-current`).
 - The directive handles no keys. Use a roving focus group (as toggle group and tabs do) so arrow
   keys move the selection.
-- The thumb slides to a new selection and blurs along the travel axis. The slide aims at the
+- The thumb slides to a new selection and blurs along the travel axis, more the
+  faster it moves. The slide aims at the
   item on every frame, so it lands on an item that is moving too, for example when the selection
   changes while the track resizes. It snaps on first layout and at Instant. When only the track
   changes size, it follows the item in the same frame.

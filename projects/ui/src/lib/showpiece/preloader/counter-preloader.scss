@@ -113,6 +113,13 @@ $exit: calc(var(--t-morph) * 1.6);
 // ── Rise ─────────────────────────────────────────────────────────────────
 
 :host([data-variant='rise']) {
+  // Over the dark count and under the light one: the two roll on their own clocks, so a dark digit
+  // left in view would show beside its light copy.
+  .fill,
+  .lit {
+    z-index: 1;
+  }
+
   .fill {
     position: absolute;
     inset: 0;

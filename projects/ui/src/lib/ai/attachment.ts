@@ -200,7 +200,7 @@ export class RubyAttachment {
             width: '0px',
             paddingLeft: '0px',
             paddingRight: '0px',
-            marginRight: `${-gap}px`,
+            marginInlineEnd: `${-gap}px`,
             opacity: 0,
             transform: 'scale(0.85)',
             filter: 'blur(1.2px)',
@@ -208,7 +208,7 @@ export class RubyAttachment {
           },
           {
             width: `${width}px`,
-            marginRight: '0px',
+            marginInlineEnd: '0px',
             opacity: 1,
             transform: 'none',
             filter: 'blur(0)',

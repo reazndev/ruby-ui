@@ -61,8 +61,12 @@
 }
 
 .ruby-accordion-trigger {
-  display: flex;
-  align-items: center;
+  // A long title wraps downward: the icon and the chevron stay level with its first line. A grid,
+  // so `align-content` centres a one-line row in the minimum height.
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  align-content: center;
   gap: 10px;
   width: 100%;
   min-height: var(--row-h);
@@ -72,9 +76,16 @@
   background: none;
   color: inherit;
   font: var(--weight) var(--title) / 1.2 var(--font);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+
+  &:has(> .ruby-accordion-lead) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  > :is(.ruby-accordion-lead, .ruby-accordion-chevron) {
+    margin-top: calc((1.2 * var(--title) - 1em) / 2);
+  }
 
   // Nearest-row hover (no dead zones across the gaps), painted by the shape engine.
   &[data-hot]:not([data-disabled]) {
@@ -100,7 +111,6 @@
 }
 
 .ruby-accordion-title {
-  flex: 1;
   min-width: 0;
   // Questions in an FAQ run long: titles wrap instead of hiding words.
   overflow-wrap: anywhere;
@@ -129,15 +139,16 @@
 }
 
 .ruby-accordion-body {
-  // Starts at the row's left edge (inset plus trigger padding), under the icon if there is one.
-  padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px);
+  // Starts at the row's leading edge (inset plus trigger padding), under the icon if there is one.
+  padding-block: 0 14px;
+  padding-inline: calc(var(--inset) + 12px) calc(var(--inset) + 16px);
   color: var(--fg-2);
   font-size: 13px;
   line-height: 1.5;
 
   // bodyAlign="title": past the icon and its gap, so the body lines up with the title text.
   [data-body-align='title'] .ruby-accordion-item:has(.ruby-accordion-lead) & {
-    padding-left: calc(var(--inset) + 12px + var(--lead-w) + 10px);
+    padding-inline-start: calc(var(--inset) + 12px + var(--lead-w) + 10px);
   }
 }
 

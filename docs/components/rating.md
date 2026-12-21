@@ -90,7 +90,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   host.
 - The component has no visible label. Pass `aria-label`, or the control is unnamed.
 - Hover is a preview only. The value changes on click or on a key.
-- Motion: the fused fill grows from the left and eases as the value changes. On hover it pushes in a little and
+- Motion: the fused fill grows from the leading edge and eases as the value changes. On hover it pushes in a little and
   turns lighter until a value is picked. Timings follow the global speed.
 
 ## Restyling

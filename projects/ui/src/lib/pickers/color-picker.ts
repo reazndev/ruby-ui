@@ -28,6 +28,7 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 
 import { provideValueAccessor, RubyFormControl } from '../choice/form-control';
 import { RubyField } from '../fields/field';
+import { dragFromTrack } from '../foundations/interactions/drag-from-track';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -58,6 +59,13 @@ const SWATCHES = [
  * - `swatches`: swatches first; the plus swatch unfolds the area and hue for a custom color.
  */
 export type RubyColorPickerLook = 'popover' | 'inline' | 'swatches';
+
+/** The value as `#rrggbb`, or null when it is not a color. */
+const hexOf = (value: string) =>
+  withFallback(
+    () => Color.parse(value).toHex(),
+    () => null,
+  );
 
 const parse = (hex: string) => {
   return withFallback(
@@ -128,6 +136,7 @@ const parse = (hex: string) => {
           <div class="ruby-color-mixer-clip">
             <div
               class="ruby-color-area"
+              dir="ltr"
               ngpColorArea
               [attr.aria-label]="labels.colorArea"
             >
@@ -139,6 +148,7 @@ const parse = (hex: string) => {
             </div>
             <div
               class="ruby-color-slider"
+              dir="ltr"
               ngpColorSlider
               ngpColorSliderChannel="hue"
               [attr.aria-label]="labels.hue"
@@ -146,6 +156,7 @@ const parse = (hex: string) => {
               <div
                 class="ruby-color-track"
                 ngpColorSliderTrack
+                (pointerdown)="dragFromTrack($event)"
               ></div>
               <span
                 class="ruby-color-thumb"
@@ -253,6 +264,7 @@ export class RubyColorPicker extends RubyFormControl<string> {
   readonly swatches = input<readonly string[]>(SWATCHES);
 
   protected readonly plus = rubyPlus;
+  protected readonly dragFromTrack = dragFromTrack;
   private readonly injector = inject(Injector);
   protected readonly custom = signal(false);
   /**
@@ -288,8 +300,15 @@ export class RubyColorPicker extends RubyFormControl<string> {
     if (this.isDisabled() || this.readonly()) {
       return;
     }
-    this.color.set(color);
-    this.emitted = color.toHex();
-    this.commit(this.emitted);
+    const hex = color.toHex();
+    const shown = this.color();
+    // The hex field commits its text on every blur. Unchanged, it would only lose the hue of a grey.
+    if (hex !== shown.toHex() || color.getColorSpace() !== 'rgb') {
+      this.color.set(color.getChannelValue('alpha') < 1 ? Color.parse(hex) : color);
+    }
+    if (hex !== hexOf(this.value())) {
+      this.emitted = hex;
+      this.commit(hex);
+    }
   }
 }

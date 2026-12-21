@@ -126,6 +126,8 @@ screen readers, so give each option an `aria-label` that names its group.
 - A press in a gap between rows does not move focus out of the list.
 - The highlight slides to the active option and follows the pointer to the nearest row, so the
   gaps between rows are never dead.
+- Rows that slide, scroll or filter in under a resting pointer do not take the highlight from the
+  keyboard. The pointer takes over when it moves.
 - Near the edge the list scrolls the active option clear of the fade, but not while the pointer
   is moving.
 

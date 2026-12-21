@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NgpOverlayRegistry } from 'ng-primitives/portal';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -170,6 +170,17 @@ class HotkeyHost {
   soft = 0;
 }
 
+@Component({
+  imports: [RubyHotkey],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <button rubyHotkey="esc">Close</button>
+    <button rubyHotkey="ctrl+up">Move up</button>
+    <button rubyHotkey="shift+a">Add</button>
+  `,
+})
+class NamedKeysHost {}
+
 describe('RubyHotkey', () => {
   it('labels the binding, skips aria-disabled hosts and turns off with its input', () => {
     const fixture = TestBed.createComponent(HotkeyHost);
@@ -192,6 +203,16 @@ describe('RubyHotkey', () => {
     key('Enter', document.body, mod);
     expect(fixture.componentInstance.sent).toBe(1);
     expect(send.hasAttribute('aria-keyshortcuts')).toBe(false);
+    fixture.destroy();
+  });
+
+  it('names keys the way aria-keyshortcuts expects', () => {
+    const fixture = TestBed.createComponent(NamedKeysHost);
+    fixture.detectChanges();
+    const shortcuts = [...fixtureHost(fixture).querySelectorAll('button')].map((b) =>
+      b.getAttribute('aria-keyshortcuts'),
+    );
+    expect(shortcuts).toEqual(['Escape', 'Control+ArrowUp', 'Shift+A']);
     fixture.destroy();
   });
 });

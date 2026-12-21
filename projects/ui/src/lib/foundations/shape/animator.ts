@@ -34,8 +34,6 @@ export class RubyShapeAnimator {
   private refreshLayout = false;
   private readonly drivers = new Set<Driver>();
   private readonly queued = new Set<RubyDrawable>();
-  /** Shapes painted by the latest frame, so their ResizeObservers can skip the same redraw. */
-  private readonly painted = new Set<RubyDrawable>();
   private frame = 0;
   /** One ResizeObserver for every shape: the shapes to redraw when each element resizes. */
   private observer: ResizeObserver | null = null;
@@ -76,9 +74,10 @@ export class RubyShapeAnimator {
     this.watched.set(el, new Set([shape]));
     this.observer ??= new this.win.ResizeObserver((entries) => {
       const resized = new Set<RubyDrawable>();
-      // A shape the animator painted this frame is already up to date.
+      // Also the shapes this frame already painted: something may have resized them since, and an
+      // observer reports each size only once.
       for (const entry of entries) {
-        this.watched.get(entry.target)?.forEach((s) => this.painted.has(s) || resized.add(s));
+        this.watched.get(entry.target)?.forEach((s) => resized.add(s));
       }
       this.paint(resized);
     });
@@ -168,10 +167,6 @@ export class RubyShapeAnimator {
     });
     // Reads, then writes.
     this.paint(shapes);
-    // ResizeObservers fire after this frame's layout; timers run after it.
-    this.painted.clear();
-    shapes.forEach((s) => this.painted.add(s));
-    this.win?.setTimeout(() => this.painted.clear());
     if (Boolean(this.drivers.size) || Boolean(this.queued.size)) {
       this.schedule();
     }

@@ -73,6 +73,10 @@ describe('Lightbox group', () => {
       '/dunes-full.jpg',
     );
     expect(viewer()?.querySelector('.download')?.getAttribute('href')).toBe('/dunes-full.jpg');
+    // The thumbnail's picture stands in until the full-size file has loaded.
+    expect(viewer()?.querySelector('.ruby-lightbox-preview')?.getAttribute('src')).toContain(
+      '/dunes.jpg',
+    );
 
     app.open.set(1);
     fixture.detectChanges();

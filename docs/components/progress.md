@@ -87,6 +87,7 @@ Use `valueLabel` to describe the value to screen readers. It receives the clampe
 - Motion: the fill slides to each new value (and fades in from empty), the ring arc sweeps, and
   indeterminate shimmer loops.
   At Instant the value jumps and the indeterminate state rests in the middle.
+- In a right-to-left page the bar fills from the right. The ring keeps turning clockwise.
 
 ## Restyling
 

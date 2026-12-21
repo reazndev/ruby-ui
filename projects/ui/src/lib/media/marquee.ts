@@ -16,8 +16,10 @@ import {
 
 import { onScreen } from '../effects/on-screen';
 import { injectRubyDefaults } from '../foundations/config/defaults';
+import { isRtl } from '../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { isNonZero, nonZeroOr } from '../foundations/numeric';
+import { layoutSize } from '../foundations/shape/box';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { requireElement } from '../foundations/targets';
@@ -28,6 +30,10 @@ import { requireElement } from '../foundations/targets';
  * - `tray`: items in a −1 well, faded inside it.
  */
 export type RubyMarqueeLook = 'strip' | 'rail' | 'tray';
+
+/** A click also focuses a link, but only the keyboard needs the row to wait for it. */
+const isKeyboardFocus = (event: FocusEvent) =>
+  requireElement(event.target, Element).matches(':focus-visible');
 
 /**
  * A row of items that loops sideways. The items are copied as often as needed to fill the row;
@@ -48,11 +54,11 @@ export type RubyMarqueeLook = 'strip' | 'rail' | 'tray';
   host: {
     class: 'ruby-marquee',
     '[attr.data-look]': 'look()',
-    '(pointerenter)': '$event.pointerType === "mouse" && hold(true)',
-    '(pointerleave)': 'hold(false)',
+    '(pointerenter)': '$event.pointerType === "mouse" && still("pointer", true)',
+    '(pointerleave)': 'still("pointer", false)',
     '(pointerup)': '$event.pointerType !== "mouse" && toggleLatch()',
-    '(focusin)': 'hold(true)',
-    '(focusout)': 'hold(false)',
+    '(focusin)': 'still("focus", isKeyboardFocus($event))',
+    '(focusout)': 'still("focus", false)',
   },
   template: `
     @if (look() === 'tray') {
@@ -91,12 +97,15 @@ export class RubyMarquee {
   private readonly motion = inject(RubyMotion);
   /** Off screen or in a hidden tab the loop pauses, so it never runs where nobody sees it. */
   private readonly visible = onScreen(this.host);
+  protected readonly isKeyboardFocus = isKeyboardFocus;
   private anim: Animation | null = null;
   private rate = 1;
   private raf = 0;
   private ready = false;
-  /** Stopped by a tap; hover and focus leaving do not restart it. */
-  private latched = false;
+  /** The width of one lap at the last build. */
+  private span = 0;
+  /** What holds the row still. It moves again once the last of them lets go. */
+  private readonly holds = new Set<'pointer' | 'focus' | 'tap' | 'call'>();
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -138,26 +147,30 @@ export class RubyMarquee {
 
   /** A tap stops the loop until the next tap. */
   protected toggleLatch(): void {
-    this.latched = !this.latched;
-    this.hold(this.latched);
+    this.still('tap', !this.holds.has('tap'));
   }
 
   /** Eases the loop to a stop (`true`) or back to full speed. */
   hold(on: boolean): void {
-    const anim = this.anim;
-    if (!anim) {
-      return;
+    this.still('call', on);
+  }
+
+  protected still(by: 'pointer' | 'focus' | 'tap' | 'call', on: boolean): void {
+    if (on) {
+      this.holds.add(by);
+    } else {
+      this.holds.delete(by);
     }
     cancelAnimationFrame(this.raf);
     const from = this.rate;
-    const to = on || this.latched ? 0 : 1;
+    const to = this.holds.size > 0 ? 0 : 1;
     const duration = this.motion.ms(RUBY_DURATION.enter * 1.5);
     const t0 = performance.now();
     const step = (now: number) => {
       const t = isNonZero(duration) ? Math.min(1, (now - t0) / duration) : 1;
       // Ease out: quick to react, soft to settle.
       this.rate = from + (to - from) * (1 - (1 - t) ** 3);
-      anim.updatePlaybackRate(Math.max(0.0001, this.rate));
+      this.anim?.updatePlaybackRate(Math.max(0.0001, this.rate));
       if (t < 1) {
         this.raf = requestAnimationFrame(step);
       }
@@ -170,7 +183,7 @@ export class RubyMarquee {
     const track = this.track().nativeElement;
     const group = this.group().nativeElement;
     const gap = nonZeroOr(parseFloat(getComputedStyle(track).columnGap), 0);
-    const span = group.offsetWidth + gap;
+    const span = layoutSize(group)[0] + gap;
     if (span <= gap) {
       return;
     }
@@ -188,22 +201,28 @@ export class RubyMarquee {
         .forEach((image) => image.setAttribute('data-loaded', ''));
       return copy;
     }).forEach((copy) => track.append(copy));
-    const progress = this.anim?.effect?.getComputedTiming().progress ?? 0;
+    // How far the row has travelled, in px: it stays put whatever changed, also the direction.
+    const travelled = (this.anim?.effect?.getComputedTiming().progress ?? 0) * this.span;
+    this.span = span;
     this.anim?.cancel();
     this.anim = null;
     const duration = (span / this.speed()) * 1000 * this.motion.factor();
     if (!Number.isFinite(duration) || duration <= 0) {
       return;
     }
+    // Right to left, the copies continue the row to the left, so the lap runs on that side.
+    const rtl = isRtl(track);
+    const backwards = this.reverse() !== rtl;
     this.anim = track.animate(
-      [{ transform: 'translateX(0)' }, { transform: `translateX(${-span}px)` }],
+      [{ transform: 'translateX(0)' }, { transform: `translateX(${rtl ? span : -span}px)` }],
       {
         duration,
         iterations: Infinity,
-        direction: this.reverse() ? 'reverse' : 'normal',
+        direction: backwards ? 'reverse' : 'normal',
       },
     );
-    this.anim.currentTime = progress * duration;
+    const lap = (travelled % span) / span;
+    this.anim.currentTime = (backwards ? 1 - lap : lap) * duration;
     this.anim.updatePlaybackRate(Math.max(0.0001, this.rate));
     if (!untracked(this.visible)) {
       this.anim.pause();

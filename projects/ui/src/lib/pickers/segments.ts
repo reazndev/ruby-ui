@@ -13,6 +13,7 @@ import {
 
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { isRtl } from '../foundations/dom';
 import { RubyIndicator } from '../foundations/indicator/indicator';
 import { RubyShape } from '../foundations/shape/shape';
 import { relatedNode, requireElement } from '../foundations/targets';
@@ -191,6 +192,7 @@ export function segmentKey(
         [attr.aria-valuenow]="values()[i]"
         [attr.aria-valuetext]="text(spec, values()[i])"
         [attr.aria-readonly]="readonly() || null"
+        [attr.data-texts]="texts(spec)"
         [attr.data-empty]="values()[i] === null ? '' : null"
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
@@ -259,8 +261,23 @@ export class RubySegments {
     return String(value).padStart(spec.digits, '0');
   }
 
+  protected texts(spec: RubySegmentSpec): string {
+    return [spec.placeholder, ...(spec.names ?? ['0'.repeat(spec.digits)])].join('\n');
+  }
+
+  /** A lone 0 may start "09"; left on its own below the segment's range, it becomes the lowest value. */
+  private settle(): void {
+    const i = this.focused();
+    const value = i === null ? null : this.values()[i];
+    if (i === null || value === null || value >= this.specs()[i].min) {
+      return;
+    }
+    this.values.update((values) => values.map((v, j) => (j === i ? this.specs()[i].min : v)));
+  }
+
   protected focus(i: number): void {
     if (this.focused() !== i) {
+      this.settle();
       this.buffer = '';
     }
     this.focused.set(i);
@@ -269,6 +286,7 @@ export class RubySegments {
   protected blur(event: FocusEvent): void {
     const next = relatedNode(event.relatedTarget);
     if (!next || !requireElement(event.currentTarget, Element).contains(next)) {
+      this.settle();
       this.focused.set(null);
     }
   }
@@ -279,7 +297,10 @@ export class RubySegments {
     }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      this.move(i + (event.key === 'ArrowRight' ? 1 : -1));
+      const forward = isRtl(requireElement(event.currentTarget, Element))
+        ? 'ArrowLeft'
+        : 'ArrowRight';
+      this.move(i + (event.key === forward ? 1 : -1));
       return;
     }
     if (this.readonly() || withModifier(event)) {

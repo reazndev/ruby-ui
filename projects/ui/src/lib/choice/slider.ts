@@ -28,6 +28,7 @@ import {
 
 import { provideValueAccessor, RubyFormControl } from './form-control';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { dragFromTrack } from '../foundations/interactions/drag-from-track';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { nonZeroOr } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -54,7 +55,7 @@ interface Metrics {
     '[attr.data-dragging]': 'scrubbing() ? "" : null',
     '(keydown)': 'repeating.set($event.repeat)',
     '(keyup)': 'repeating.set(false); commitGesture()',
-    '(focusout)': 'commitGesture()',
+    '(focusout)': 'repeating.set(false); commitGesture()',
   },
 })
 export abstract class RubySliderBase<T> extends RubyFormControl<T> {
@@ -82,6 +83,8 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
 
   private readonly dragFrom = signal<string | null>(null);
   protected readonly repeating = signal(false);
+  /** How far from its value a grip was grabbed, in px, so a drag moves the grip and never jumps to the pointer. */
+  private grabbedAt = 0;
   /**
    * The value follows the pointer or a held key: transitions stop and numbers jump instead of
    * rolling, so nothing trails behind. A press or a single key still springs and rolls.
@@ -98,10 +101,9 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
     const destroyRef = inject(DestroyRef);
     afterNextRender({
       write: () => {
-        const watched = [
-          this.trackRef().nativeElement,
-          ...this.host.querySelectorAll('[data-measure]'),
-        ];
+        const track = this.trackRef().nativeElement;
+        track.getBoundingClientRect = () => this.scaleBox(track);
+        const watched = [track, ...this.host.querySelectorAll('[data-measure]')];
         watched.forEach((el) => rubySizes.observe(el, this.measure));
         destroyRef.onDestroy(() => watched.forEach((el) => rubySizes.unobserve(el, this.measure)));
       },
@@ -129,31 +131,41 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   }
   protected dragEnd(): void {
     this.dragFrom.set(null);
+    this.grabbedAt = 0;
     this.commitGesture();
   }
 
+  /** `dragFromTrack` passes presses on without bubbling; those drag from the pointer itself. */
+  protected grab(event: PointerEvent): void {
+    if (this.isDisabled() || !event.bubbles) {
+      return;
+    }
+    const thumb = requireElement(event.currentTarget, HTMLElement);
+    this.grabbedAt = 0;
+    const { left, width } = this.trackRef().nativeElement.getBoundingClientRect();
+    const share = this.percent(Number(thumb.getAttribute('aria-valuenow'))) / 100;
+    this.grabbedAt = event.clientX - (left + share * width);
+  }
+
   /**
-   * ng-primitives' track only sets the value on press; passing the press on to the thumb it
-   * focused lets the pointer keep dragging from anywhere on the bar, as on a value bar it should.
+   * The box ng-primitives turns a pointer position into a value with: `(clientX - left) / width`.
+   * It ignores the reading direction and where in the grip a drag began. Measuring from the right
+   * edge with a negative width mirrors the scale, and moving `left` keeps the grabbed point.
    */
+  private scaleBox(track: HTMLElement): DOMRect {
+    const box = Element.prototype.getBoundingClientRect.call(track);
+    const rtl = track.matches(':dir(rtl)');
+    return Object.defineProperties(box, {
+      left: { value: (rtl ? box.right : box.left) + this.grabbedAt },
+      width: { value: rtl ? -box.width : box.width },
+    });
+  }
+
   protected pressTrack(event: PointerEvent): void {
     if (this.isDisabled() || requireElement(event.target, Element).closest('.thumb')) {
       return;
     }
-    queueMicrotask(() =>
-      this.host.querySelector('.thumb:focus')?.dispatchEvent(
-        new PointerEvent('pointerdown', {
-          pointerId: event.pointerId,
-          pointerType: event.pointerType,
-          isPrimary: event.isPrimary,
-          button: event.button,
-          buttons: event.buttons,
-          clientX: event.clientX,
-          clientY: event.clientY,
-          cancelable: true,
-        }),
-      ),
-    );
+    dragFromTrack(event);
   }
 
   /** Where a value sits on the track, in percent of its length. */
@@ -258,6 +270,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
           [attr.aria-invalid]="showInvalid() || null"
           [attr.aria-label]="label()"
           [attr.aria-valuetext]="valueText()?.(value())"
+          (pointerdown)="grab($event)"
           (ngpSliderThumbDragStart)="dragStart()"
           (ngpSliderThumbDragEnd)="dragEnd()"
         ></span>
@@ -272,9 +285,12 @@ export class RubySlider extends RubySliderBase<number> {
   protected readonly control = this.value;
   protected readonly empty = 0;
 
-  /** Past the fill's end when the value would run into the grip, unset while it fits inside. */
+  /** Past the fill's end when the value would run into the grip, unset while it fits inside or is unmeasured. */
   protected readonly readoutX = computed(() => {
-    const { rail, gripInset, gripWidth, readoutInset, parts } = this.metrics();
+    const { track, rail, gripInset, gripWidth, readoutInset, parts } = this.metrics();
+    if (track === 0) {
+      return null;
+    }
     const fill = Math.max(rail, this.position(this.value()));
     const fits = readoutInset + (parts[0] ?? 0) + GAP + gripWidth + gripInset <= fill;
     return fits ? null : `${fill + GAP}px`;
@@ -341,6 +357,7 @@ export class RubySlider extends RubySliderBase<number> {
             [attr.data-upper]="end.index === 0 && upper() ? '' : null"
             [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
             [attr.aria-valuetext]="valueText()?.(value()[end.index])"
+            (pointerdown)="grab($event)"
             (ngpRangeSliderThumbDragStart)="dragStart()"
             (ngpRangeSliderThumbDragEnd)="dragEnd()"
           >

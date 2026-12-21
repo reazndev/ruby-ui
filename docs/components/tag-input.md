@@ -180,6 +180,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   New chips scale in, removed chips fold away and their neighbours slide into place.
   A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
+- The input draws the [smooth caret](smooth-caret.md). When typed text turns into a tag, the caret
+  lands after the new chip at once.
 
 ## Restyling
 

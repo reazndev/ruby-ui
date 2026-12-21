@@ -117,15 +117,22 @@ export class RubyLayout {
         this.anim = undefined;
         this.flight = undefined;
         this.box = undefined;
+        rubySizes.schedule(this.settle);
       };
       win.addEventListener('resize', resync);
       destroyRef.onDestroy(() => {
         this.anim?.cancel();
         this.leave?.();
+        rubySizes.cancel(this.settle);
         win.removeEventListener('resize', resync);
       });
     });
   }
+
+  /** Where a window resize left the element: the next change still glides from there. */
+  private readonly settle: RubyMeasure = () => {
+    this.box ??= layoutBox(this.host);
+  };
 
   /**
    * A neighbour resized between renders, so this element may have moved. A step no larger than

@@ -204,14 +204,13 @@ function toSegments(
     }
     .ruby-time-field > .ruby-field {
       gap: 6px;
-      padding-left: 12px;
-      padding-right: 5px;
+      padding-inline: 12px 5px;
       cursor: default;
     }
     .ruby-time-clear[data-size] {
       --h: calc(22px * var(--density));
       flex: none;
-      margin-left: auto;
+      margin-inline-start: auto;
       transition:
         opacity var(--t-hover) var(--ease-out),
         transform var(--t-hover) var(--ease-spring);

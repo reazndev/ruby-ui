@@ -162,6 +162,9 @@ heavier.
   centres beside icons. Single-line control labels use `text-box: trim-both cap alphabetic`
   to centre capitals. Native inputs use a 0.1em top inset to offset the 0.05em shift. Masked
   password dots and multiline text keep their original positions.
+- **While fonts load.** `Figtree Round Fallback` and `Paper Mono Fallback` scale a font the device
+  already has to our widths and line box, so text doesn't move when the web fonts arrive. A device
+  with none of the listed fonts, such as Android, shows its own font at its own size.
 - **No italics.** Figtree Round has none; the browser slants the upright where italic is set.
 
 ## Layers

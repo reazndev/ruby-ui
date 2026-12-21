@@ -441,6 +441,7 @@ type CollapseMode = 'rail' | 'offscreen';
       height: 600px;
     }
     .brand ruby-badge {
+      flex: none;
       margin-inline-start: 2px;
     }
     .account {
@@ -460,6 +461,7 @@ type CollapseMode = 'rail' | 'offscreen';
       font-size: 12px;
     }
     .brand i {
+      flex: none;
       width: 18px;
       height: 18px;
       border-radius: 6px;

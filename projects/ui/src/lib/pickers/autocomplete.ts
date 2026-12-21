@@ -157,7 +157,10 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
     <div
       rubyAnimateHeight
       class="ruby-auto-tray"
-      ><div #tray></div
+      ><div
+        #tray
+        [attr.data-closed]="presenting() ? null : ''"
+      ></div
     ></div>
   `,
   styleUrls: ['./autocomplete.scss', './combobox.scss', './pick-panel.scss'],
@@ -241,7 +244,7 @@ export class RubyAutocomplete extends RubyFormControl<string> {
   });
   // A pick changes the query before the portal closes. Keep the last visible
   // results during exit, including when typing removes the final match.
-  private readonly presenting = signal(false);
+  protected readonly presenting = signal(false);
   protected readonly visiblePanel = linkedSignal({
     source: this.presenting,
     computation: (open, previous): ReturnType<typeof this.panel> => {

@@ -60,7 +60,7 @@ export function nameFromWrappingLabel(): void {
         event.pointerType === 'touch' ||
         host.hasAttribute('data-disabled');
       host.toggleAttribute('data-hover', !off);
-      label.style.cursor = host.hasAttribute('data-disabled') ? 'not-allowed' : 'pointer';
+      label.style.cursor = getComputedStyle(host).cursor;
     };
     label.addEventListener('click', click);
     label.addEventListener('pointermove', hover);

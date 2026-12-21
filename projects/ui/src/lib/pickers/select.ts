@@ -1,15 +1,18 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
+  DestroyRef,
   Directive,
   effect,
   ElementRef,
   inject,
+  Injector,
   input,
   model,
   output,
@@ -31,6 +34,7 @@ import { uniqueId } from 'ng-primitives/utils';
 
 import {
   compareValues,
+  heldWhileClosing,
   isTypingKey,
   listOf,
   optionName,
@@ -56,6 +60,7 @@ import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField, RubyInput } from '../fields/field';
 import { RubySearch, RubySearchClear } from '../fields/search';
 import { injectRubyDefaults } from '../foundations/config/defaults';
+import { listen } from '../foundations/dom';
 import { cupShape } from '../foundations/shape/kinds';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
@@ -223,14 +228,14 @@ export class RubySelectValueTemplate<T = any> {
               ngpSelectInput
               [id]="searchId"
               [placeholder]="searchPlaceholder()"
-              [value]="query()"
+              [value]="view().query"
               (input)="searched($event)"
             />
             <button rubySearchClear></button>
           </ruby-field>
           <ruby-option-list
             ngpSelectList
-            [rubySkeleton]="loading()"
+            [rubySkeleton]="view().loading"
             [attr.aria-label]="host.getAttribute('aria-label')"
             [active]="state.activeDescendantManager.id()"
             (activate)="activate($event)"
@@ -240,7 +245,7 @@ export class RubySelectValueTemplate<T = any> {
           </ruby-option-list>
         } @else {
           <ruby-option-list
-            [rubySkeleton]="loading()"
+            [rubySkeleton]="view().loading"
             [active]="state.activeDescendantManager.id()"
             (activate)="activate($event)"
             (scrollEnd)="scrollEnd.emit()"
@@ -249,8 +254,8 @@ export class RubySelectValueTemplate<T = any> {
           </ruby-option-list>
         }
         <ng-template #optionRows>
-          @for (o of rows(); track o.value) {
-            @if (o.group && o.group !== rows()[$index - 1]?.group) {
+          @for (o of view().rows; track o.value) {
+            @if (o.group && o.group !== view().rows[$index - 1]?.group) {
               <ruby-option-group
                 [name]="o.group"
                 [template]="groupTemplate()"
@@ -260,21 +265,21 @@ export class RubySelectValueTemplate<T = any> {
               class="ruby-option"
               ngpSelectOption
               [ngpSelectOptionValue]="o.value"
-              [attr.aria-label]="optionName(o, !!optionTemplate() && !loading())"
+              [attr.aria-label]="optionName(o, !!optionTemplate() && !view().loading)"
               [ngpSelectOptionDisabled]="!!o.disabled"
             >
               <ruby-option-content
-                [row]="loading() ? undefined : optionTemplate()"
+                [row]="view().loading ? undefined : optionTemplate()"
                 [option]="o"
                 [selected]="isSelected(o.value)"
-                [query]="query()"
+                [query]="view().query"
               />
             </div>
           } @empty {
             <ruby-option-empty
               [text]="emptyText()"
               [template]="emptyTemplate()"
-              [query]="query()"
+              [query]="view().query"
             />
           }
         </ng-template>
@@ -377,7 +382,17 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     optionRows(this.options(), this.search() && this.filter() ? this.query() : '', this.loading()),
   );
 
+  /** ng-primitives still counts a closing list as open. */
+  private readonly closing = computed(() => this.state.overlay()?.isClosing() === true);
+  private readonly showing = computed(() => this.state.open() && !this.closing());
+  protected readonly view = heldWhileClosing(
+    () => ({ rows: this.rows(), query: this.query(), loading: this.loading() }),
+    this.closing,
+  );
+
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);
+
+  private readonly injector = inject(Injector);
 
   constructor() {
     super();
@@ -387,13 +402,16 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
         return;
       }
       untracked(() => {
-        if (requested) {
+        if (requested && this.closing()) {
+          this.reopen().catch((error: unknown) => reportError(error));
+        } else if (requested) {
           this.state.openDropdown().catch((error: unknown) => reportError(error));
         } else {
           this.state.closeDropdown();
         }
       });
     });
+    this.listenWhileClosing();
     // Read only keeps focus and ARIA (unlike disabled), so ng-primitives still opens on click and
     // keys. Close at once, before the list paints; this also closes a list open when readonly turns on.
     effect(() => {
@@ -404,12 +422,61 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     // A closed search list starts empty next time.
     let wasOpen = false;
     effect(() => {
-      const open = this.state.open();
+      const open = this.showing();
       if (wasOpen && !open) {
         untracked(() => this.setQuery(''));
       }
       wasOpen = open;
     });
+  }
+
+  /**
+   * Input that arrives during the exit opens the list again. The primitive would treat it as input
+   * to an open list and drop it, so it is caught on the way down.
+   */
+  private listenWhileClosing(): void {
+    const opens = (event: Event) => {
+      const onClear = requireElement(event.target, Element).closest('.ruby-pick-clear') !== null;
+      if (!this.closing() || this.locked() || onClear) {
+        return false;
+      }
+      return (
+        !(event instanceof KeyboardEvent) ||
+        ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)
+      );
+    };
+    const reopen = (event: Event) => {
+      if (opens(event)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.open.set(true);
+      }
+    };
+    const options = { capture: true, destroyRef: inject(DestroyRef) };
+    listen(this.host, 'click', reopen, options);
+    listen(this.host, 'keydown', reopen, options);
+  }
+
+  /** Cancels the exit, then activates the picked or first option as the primitive's open does. */
+  private async reopen(): Promise<void> {
+    await this.state.portal()?.show();
+    if (!this.showing()) {
+      return;
+    }
+    this.state.dropdown()?.elementRef.nativeElement.querySelector('input')?.focus();
+    // The rows held through the exit give way to the current ones in the next render.
+    afterNextRender(
+      () => {
+        const manager = this.state.activeDescendantManager;
+        const picked = this.rows().findIndex((o) => this.isSelected(o.value));
+        if (picked < 0) {
+          manager.first();
+        } else {
+          manager.activateByIndex(picked);
+        }
+      },
+      { injector: this.injector },
+    );
   }
 
   protected leaveDropdown(event: FocusEvent): void {
@@ -436,7 +503,7 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   /** The clear button, or Delete and Backspace on the closed trigger (`key`). */
   protected clear(key?: Event): void {
     const ignored =
-      key !== undefined && (!this.clearable() || this.state.open() || key.target !== this.host);
+      key !== undefined && (!this.clearable() || this.showing() || key.target !== this.host);
     if (ignored || this.locked() || !this.selected()) {
       return;
     }
@@ -463,10 +530,11 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
       return;
     }
     if (this.search()) {
-      // Typing on the closed trigger opens it and starts the search with that letter.
-      if (!this.state.open()) {
-        this.setQuery(event.key);
-        this.state.openDropdown().catch((error: unknown) => reportError(error));
+      // Typing on the closed trigger opens it and starts the search. The next letters can arrive
+      // before the search field takes focus.
+      if (!this.showing()) {
+        this.setQuery(this.query() + event.key);
+        this.open.set(true);
       }
       return;
     }
@@ -474,7 +542,7 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     if (!match) {
       return;
     }
-    if (this.state.open()) {
+    if (this.showing()) {
       this.state.activeDescendantManager.activateByIndex(this.rows().indexOf(match), {
         origin: 'keyboard',
       });
@@ -485,7 +553,7 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
 
   /** The value of the highlighted option while open. */
   private activeValue(): T | undefined {
-    return this.state.open()
+    return this.showing()
       ? this.rows()[this.state.activeDescendantManager.index()]?.value
       : undefined;
   }

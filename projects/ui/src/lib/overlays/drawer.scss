@@ -41,7 +41,7 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 
-  .ruby-drawer {
+  &:not([data-exit]) .ruby-drawer {
     pointer-events: auto;
   }
 }

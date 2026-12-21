@@ -733,7 +733,7 @@ export class RubySidebar {
       if (!swipe) {
         return;
       }
-      const velocity = sign * dragVelocity(samples);
+      const velocity = sign * dragVelocity(samples, e.timeStamp);
       // Both land in one render, so the drawer eases on from where the finger let go.
       this.swipe.set(null);
       if (-swipe.x > width * CLOSE_AT || velocity < -FLICK) {

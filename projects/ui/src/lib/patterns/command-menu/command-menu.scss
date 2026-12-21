@@ -74,7 +74,7 @@
   align-items: center;
   gap: 10px;
   height: 52px;
-  padding: 0 14px 0 16px;
+  padding-inline: 16px 14px;
   border-bottom: 1px solid var(--row-line);
 
   > ruby-icon {
@@ -112,7 +112,7 @@
 .ruby-cmd-crumb {
   flex: none;
   max-width: 45%;
-  margin-left: -8px;
+  margin-inline-start: -8px;
   animation: ruby-cmd-crumb-in var(--t-enter) var(--ease-spring);
 
   // `safe` keeps a long name start-aligned, so the back icon is never cut on the left.
@@ -203,7 +203,7 @@
   flex: none;
   align-items: center;
   gap: 4px;
-  margin-right: -6px;
+  margin-inline-end: -6px;
   color: var(--fg-3);
 
   > ruby-icon {
@@ -214,6 +214,14 @@
   flex: none;
   font-size: 15px;
   color: var(--fg-3);
+}
+// Back, the path and the way in all point along the reading direction.
+.ruby-cmd-chevron,
+.ruby-cmd-path > ruby-icon,
+.ruby-cmd-crumb ruby-icon {
+  &:dir(rtl) {
+    scale: -1 1;
+  }
 }
 
 .ruby-cmd-options .ruby-option-empty {
@@ -228,7 +236,7 @@
   --cmd-foot-h: 42px;
   height: var(--cmd-foot-h);
   // The Actions button sits as far in from the card's edge as from its bottom.
-  padding: 0 calc((var(--cmd-foot-h) - var(--h-sm)) / 2) 0 14px;
+  padding-inline: 14px calc((var(--cmd-foot-h) - var(--h-sm)) / 2);
   border-top: 1px solid var(--row-line);
   color: var(--fg-3);
   font: 500 12px var(--font);
@@ -243,12 +251,12 @@
     gap: 6px;
   }
   .ruby-kbd + .ruby-kbd {
-    margin-left: -3px;
+    margin-inline-start: -3px;
   }
 }
 .ruby-cmd-actions {
-  margin-left: auto;
-  padding-right: 4px;
+  margin-inline-start: auto;
+  padding-inline-end: 4px;
 }
 
 // The action panel: a menu that floats above the command menu.
@@ -290,6 +298,7 @@
   // The head drags the sheet down (rubySheetDrag), so the browser must not take the gesture.
   .ruby-cmd-head {
     touch-action: none;
+    user-select: none;
   }
   // Touch has no Escape: the hint becomes a close button.
   .ruby-cmd-esc {
@@ -297,7 +306,7 @@
   }
   .ruby-cmd-close.ruby-btn {
     display: inline-flex;
-    margin-right: -8px;
+    margin-inline-end: -8px;
   }
   // A thumb-sized Actions button, without the shortcut hint.
   .ruby-cmd-foot {

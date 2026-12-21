@@ -36,6 +36,7 @@ export interface RubyLabels {
   unmute: string;
   seek: string;
   fullScreen: string;
+  exitFullScreen: string;
   playVideo: string;
   pauseVideo: string;
   // Media: compare slider
@@ -59,6 +60,7 @@ export interface RubyLabels {
   // Save bar
   unsavedChanges: string;
   changesSaved: string;
+  saveFailed: string;
   changesDiscarded: string;
   discard: string;
   save: string;

@@ -90,4 +90,20 @@ describe('RubyCalendar current-period shortcut', () => {
     fixture.detectChanges();
     expect(todayBtn()).toBeNull();
   });
+
+  it('keeps the day of a min that has a time open', () => {
+    const { fixture } = render();
+    const now = new Date();
+    fixture.componentInstance.min.set(
+      new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59),
+    );
+    fixture.detectChanges();
+    const today = fixtureHost(fixture).querySelector<HTMLButtonElement>(
+      '.ruby-cal-day[data-today]',
+    )!;
+    expect(today.hasAttribute('data-disabled')).toBe(false);
+
+    today.click();
+    expect(fixture.componentInstance.date()?.getDate()).toBe(now.getDate());
+  });
 });

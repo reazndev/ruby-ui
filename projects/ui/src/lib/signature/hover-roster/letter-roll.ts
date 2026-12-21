@@ -10,6 +10,7 @@ import {
 
 import { staggerStep } from '../../effects/enter';
 import { cancelAnimations } from '../../foundations/dom';
+import { drawnTranslate } from '../../foundations/motion/drag';
 import { RUBY_EASE } from '../../foundations/motion/easing';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
@@ -68,6 +69,8 @@ export class RubyLetterRoll {
     const line = this.host.ownerDocument.createElement('span');
     line.className = 'ruby-roll-line';
     line.dataset['text'] = text;
+    // Each letter is a box of its own, so the page's direction would lay a Latin name out backwards.
+    line.dir = 'auto';
     // A space alone in an inline-block collapses to nothing wherever white-space isn't preserved
     // (a copied or restyled preview), so words would run together: draw it as a no-break space.
     line.append(
@@ -102,13 +105,13 @@ export class RubyLetterRoll {
       to: string,
       duration: number,
       easing: string,
-      fade: [number, number],
+      opacity: [from: (ch: HTMLElement) => string, to: number],
     ) =>
       chars.map((ch, i) =>
         ch.animate(
           [
-            { transform: from(ch), opacity: fade[0] },
-            { transform: to, opacity: fade[1] },
+            { transform: from(ch), opacity: opacity[0](ch) },
+            { transform: to, opacity: opacity[1] },
           ],
           {
             duration,
@@ -122,7 +125,9 @@ export class RubyLetterRoll {
     const incoming = Array.from(line.querySelectorAll<HTMLElement>(':scope > *'));
     // A leaving letter starts from where its own animation left it, so interrupted rolls never jump.
     outgoing.forEach((ch) => {
-      const y = new DOMMatrixReadOnly(getComputedStyle(ch).transform).f;
+      const { opacity } = getComputedStyle(ch);
+      const { y } = drawnTranslate(ch);
+      ch.style.setProperty('opacity', opacity);
       cancelAnimations(ch);
       ch.style.setProperty('transform', `translateY(${y}px)`);
     });
@@ -132,7 +137,7 @@ export class RubyLetterRoll {
       'translateY(-110%)',
       this.motion.ms(RUBY_DURATION.move),
       RUBY_EASE.io,
-      [1, 0],
+      [(ch) => ch.style.opacity, 0],
     );
     play(
       incoming,
@@ -140,7 +145,7 @@ export class RubyLetterRoll {
       'none',
       this.motion.ms(RUBY_DURATION.enter),
       RUBY_EASE.out,
-      [0.4, 1],
+      [() => '0.4', 1],
     );
     motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1, 'y');
     Promise.all(leaving.map((a) => a.finished)).then(

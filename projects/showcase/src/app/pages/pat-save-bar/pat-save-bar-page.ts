@@ -66,6 +66,7 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
         [values]="{
           barDirty: barDirty(),
           barSaving: barSaving(),
+          barFailed: barFailed(),
           barConfirm: barConfirm(),
           barSaveDisabled: barSaveDisabled(),
         }"
@@ -76,6 +77,7 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
         >
           <ruby-switch [(checked)]="barDirty">Dirty</ruby-switch>
           <ruby-switch [(checked)]="barSaving">Saving</ruby-switch>
+          <ruby-switch [(checked)]="barFailed">Save failed</ruby-switch>
           <ruby-switch [(checked)]="barConfirm">Ask before discarding</ruby-switch>
           @if (barDirty()) {
             <ruby-switch [(checked)]="barSaveOff">Disable save</ruby-switch>
@@ -86,6 +88,7 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
             <ruby-save-bar
               [dirty]="barDirty()"
               [saving]="barSaving()"
+              [failed]="barFailed()"
               [confirmDiscard]="barConfirm()"
               [saveDisabled]="barSaveDisabled()"
               (save)="barDirty.set(false)"
@@ -120,6 +123,7 @@ export class PatSaveBarPage {
   protected readonly saving = signal(false);
   protected readonly barDirty = signal(true);
   protected readonly barSaving = signal(false);
+  protected readonly barFailed = signal(false);
   protected readonly barConfirm = signal(true);
   protected readonly barSaveOff = signal(false);
   // The bar hides while clean, so the code drops the setting until it shows.

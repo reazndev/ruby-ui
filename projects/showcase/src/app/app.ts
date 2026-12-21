@@ -1,6 +1,7 @@
 import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
+  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -298,7 +299,7 @@ function isEditable(target: EventTarget | null): boolean {
           @if (narrow()) {
             <ng-container [ngTemplateOutlet]="variants" />
           }
-          <router-outlet />
+          <router-outlet (activate)="pages.tick()" />
         </main>
       </div>
     </ruby-sidebar>
@@ -377,6 +378,8 @@ export class App {
   protected readonly motion = inject(RubyMotion);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
+  /** Renders a page the moment the router creates it. Angular's own render can come after the browser has drawn a frame of the page without its text. */
+  protected readonly pages = inject(ApplicationRef);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly speeds: Array<RubyPickOption<number>> = RUBY_SPEEDS.map((s, i) => ({
@@ -458,6 +461,8 @@ export class App {
       return [0, Number.isNaN(padding) ? 0 : padding];
     });
     effect(() => !this.narrow() && this.drawerOpen.set(false));
+    // Before the first render, so the sidebar doesn't fold open under the reader after it.
+    this.openActiveGroup();
 
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
       this.drawerOpen.set(false);
@@ -582,12 +587,16 @@ export class App {
     }
   }
 
-  /** Expands the active page's group and scrolls its link into view in the sidebar. */
-  private revealActive(): void {
+  private openActiveGroup(): void {
     const group = this.family()?.collection;
     if (group !== undefined && this.collapsed().includes(group)) {
       this.setGroupOpen(group, true);
     }
+  }
+
+  /** Expands the active page's group and scrolls its link into view in the sidebar. */
+  private revealActive(): void {
+    this.openActiveGroup();
     const category = this.family()?.page.group;
     if (category !== undefined && this.categoryChoices()[category] === false) {
       this.setCategoryChoices(

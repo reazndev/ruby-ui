@@ -184,7 +184,7 @@ import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
   which emits `pointActivate` and toggles the selection on a `selectable` chart.
 - Numbers, dates and built-in labels follow the app's locale and labels, also when the app changes
   them while the chart is on screen.
-- Pointer movement snaps to the nearest point. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
+- Pointer movement snaps to the nearest point. A tap picks a point and keeps it until focus leaves the plot. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
 - While `state` is `busy`, the marks dim, and they brighten again when the data lands.
 - Charts draw in when they scroll into view. Data changes morph with ease-out. At Instant nothing
   animates and the first draw appears at once.

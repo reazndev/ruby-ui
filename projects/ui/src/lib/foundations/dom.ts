@@ -42,3 +42,16 @@ export function cancelFrame(frame: number): void {
     cancelAnimationFrame(frame);
   }
 }
+
+/** Whether the element lays its content out right to left. */
+export const isRtl = (el: Element): boolean => getComputedStyle(el).direction === 'rtl';
+
+/** The nearest ancestor that scrolls vertically, or the page. */
+export function scrollerOf(el: HTMLElement): Element {
+  for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+    if (/auto|scroll/.test(getComputedStyle(parent).overflowY)) {
+      return parent;
+    }
+  }
+  return el.ownerDocument.scrollingElement ?? el.ownerDocument.documentElement;
+}

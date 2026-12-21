@@ -1,6 +1,5 @@
 @use 'trigger';
 @use '../../../styles/shape';
-@use '../../../styles/text';
 @use '../../../styles/interactions';
 @use '../../../styles/tokens';
 // Date and date range pickers: the triggers and the panel inside the popover or sheet.
@@ -22,9 +21,8 @@
 // The field trigger: a −1 field with a chevron, like the select.
 .ruby-date-field {
   @include trigger.field(date-picker, 12px, 14px);
-  padding-block-start: text.$cap-inset;
   width: var(--ruby-date-picker-width, 220px);
-  text-align: left;
+  text-align: start;
 }
 .ruby-date-text {
   @include trigger.value;
@@ -39,7 +37,7 @@
 // Typed segments with a calendar button at the end of the field.
 .ruby-date-segments {
   gap: 4px;
-  padding-right: 4px;
+  padding-inline-end: var(--trail-inset);
   cursor: default;
 }
 .ruby-date-open {
@@ -49,7 +47,7 @@
   place-items: center;
   width: #{tokens.dense(28px)};
   height: #{tokens.dense(28px)};
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -74,7 +72,28 @@
   }
 }
 
-// Typed range: start, a dash, end.
+// Typed range: start, a dash, end. Where both dates do not fit side by side, such as on the narrowest
+// phones, the end and the buttons take a second row; the corners stay those of a one-row field.
+.ruby-date-range-picker > .ruby-date-segments {
+  --row: var(--ruby-field-height, var(--h-md));
+  @media (pointer: coarse) {
+    --row: max(var(--ruby-field-height, var(--h-md)), #{interactions.$touch-size});
+  }
+  flex-wrap: wrap;
+  row-gap: 0;
+  height: auto;
+  border-radius: min(var(--ruby-field-radius, var(--r)), var(--row) / 2);
+
+  > :is(.ruby-segments, .ruby-date-end) {
+    min-height: var(--row);
+  }
+}
+.ruby-date-end {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+}
 .ruby-date-range-sep {
   flex: none;
   color: var(--fg-3);
@@ -135,8 +154,8 @@
   --row-r: 10px;
   flex: none;
   min-width: 120px;
-  padding-right: 10px;
-  border-right: 1px solid var(--row-line);
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid var(--row-line);
 
   // Keep the selected preset one step below the raised panel.
   > .ruby-list-thumb {
@@ -167,7 +186,7 @@
     width: calc(var(--sheet-day) * 7 + 12px);
     max-width: 100%;
     padding: 0 0 8px;
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--row-line);
   }
   .ruby-cal {
