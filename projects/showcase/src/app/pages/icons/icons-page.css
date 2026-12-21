@@ -173,6 +173,11 @@
   color: var(--fg-3);
 }
 
+/* The grid is always taller than the window, so what follows it starts below the fold already. */
+.loading {
+  min-height: 100dvh;
+}
+
 /* Stretches to the library's height, so the panel inside sticks for the whole grid. */
 .side {
   align-self: stretch;
