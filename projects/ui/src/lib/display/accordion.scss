@@ -61,8 +61,12 @@
 }
 
 .ruby-accordion-trigger {
-  display: flex;
-  align-items: center;
+  // A long title wraps downward: the icon and the chevron stay level with its first line. A grid,
+  // so `align-content` centres a one-line row in the minimum height.
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  align-content: center;
   gap: 10px;
   width: 100%;
   min-height: var(--row-h);
@@ -75,6 +79,13 @@
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+
+  &:has(> .ruby-accordion-lead) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  > :is(.ruby-accordion-lead, .ruby-accordion-chevron) {
+    margin-top: calc((1.2 * var(--title) - 1em) / 2);
+  }
 
   // Nearest-row hover (no dead zones across the gaps), painted by the shape engine.
   &[data-hot]:not([data-disabled]) {
@@ -100,7 +111,6 @@
 }
 
 .ruby-accordion-title {
-  flex: 1;
   min-width: 0;
   // Questions in an FAQ run long: titles wrap instead of hiding words.
   overflow-wrap: anywhere;
