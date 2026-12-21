@@ -107,6 +107,7 @@ readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).j
   ignores the speed setting.
 - With `orientation="both"`, the wheel keeps its native direction. Use the arrow keys or drag either thumb.
 - On a horizontal area, a mouse wheel scrolls sideways until the end, then the page scrolls.
+- In a right-to-left page the vertical scrollbar sits on the left.
 
 ## Gotchas
 
