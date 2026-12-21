@@ -46,10 +46,13 @@ function stillCopy(el: HTMLElement): HTMLElement {
  * floating-ui has placed it, a frame or two later. A still copy of the old one bridges that gap, so
  * the glide never starts from an empty frame.
  */
-function leaveGhost(host: HTMLElement): HTMLElement {
+function leaveGhost(host: HTMLElement, at: { left: number; top: number }): HTMLElement {
   const ghost = stillCopy(host);
   ghost.removeAttribute('id');
   ghost.setAttribute('aria-hidden', 'true');
+  // The CSS anchor goes away with the old float, so the copy keeps its place by coordinates.
+  ghost.removeAttribute('data-ruby-anchored');
+  Object.assign(ghost.style, { left: `${at.left}px`, top: `${at.top}px` });
   host.ownerDocument.body.append(ghost);
   // Nothing may follow (the pointer left the group), so it never outlives a short swap.
   setTimeout(() => ghost.remove(), 300);
@@ -97,7 +100,7 @@ export class RubyFloatGlide {
       clearTimeout(this.expiry);
       this.expiry = setTimeout(() => (this.last = null), 500);
       const body = parts.body();
-      const ghost = overlay.instantTransition() && !motion.instant() ? leaveGhost(host) : null;
+      const ghost = overlay.instantTransition() && !motion.instant() ? leaveGhost(host, placed) : null;
       this.last = {
         ...placed,
         body: stillCopy(body),
