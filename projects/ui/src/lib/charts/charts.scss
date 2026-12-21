@@ -120,6 +120,8 @@ ruby-donut-chart {
   inset: 0;
   display: block;
   overflow: visible;
+  // The marks are placed from the left, and `text-anchor` follows the direction.
+  direction: ltr;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -269,6 +271,10 @@ ruby-donut-chart {
   position: absolute;
   top: 0;
   left: 0;
+  display: flex;
+  // The surface hangs off the anchor to the right, also in a right-to-left page.
+  justify-content: left;
+  align-items: flex-start;
   width: 0;
   height: 0;
   z-index: var(--z-tooltip);
@@ -283,6 +289,7 @@ ruby-donut-chart {
     drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
   position: relative;
   display: grid;
+  flex: none;
   gap: 2px;
   width: max-content;
   padding: 7px 11px 8px;
