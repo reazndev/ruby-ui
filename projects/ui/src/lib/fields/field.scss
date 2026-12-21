@@ -242,6 +242,10 @@
     > .ruby-kbd {
       display: none;
     }
+    // Without the hint's space, the text would run under the clear button.
+    > .ruby-input {
+      padding-inline-end: 26px;
+    }
   }
 }
 
