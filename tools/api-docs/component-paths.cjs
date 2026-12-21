@@ -4,7 +4,7 @@ const path = require('node:path');
 
 require('./extract.cjs');
 const { groups } = require('./api.json');
-const { declarations, owner } = require('./entries.cjs');
+const { declarations, hostDirectives, owner } = require('./entries.cjs');
 const { parseFront } = require('./guides.cjs');
 const root = path.resolve(__dirname, '../../projects/ui');
 const manifest = path.join(root, 'package.json');
@@ -32,11 +32,17 @@ function include(slug, name) {
   if (!entries.has(slug)) {
     entries.set(slug, new Set());
   }
-  entries.get(slug).add(name);
-  for (const member of groups[name] ?? []) {
-    if (owner.has(member)) {
-      entries.get(slug).add(member);
-    }
+  for (const member of [name, ...(groups[name] ?? [])].filter((m) => owner.has(m))) {
+    addWithHostDirectives(entries.get(slug), member);
+  }
+}
+function addWithHostDirectives(names, name) {
+  if (names.has(name)) {
+    return;
+  }
+  names.add(name);
+  for (const directive of hostDirectives.get(name) ?? []) {
+    addWithHostDirectives(names, directive);
   }
 }
 for (const file of fs

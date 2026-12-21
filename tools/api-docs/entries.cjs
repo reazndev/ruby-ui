@@ -42,6 +42,46 @@ const owner = new Map(
   ),
 );
 
+/** The class a `hostDirectives` entry names: `X`, `{ directive: X }` or a constant holding either. */
+function directiveOf(node) {
+  if (ts.isObjectLiteralExpression(node)) {
+    const prop = node.properties.find((p) => p.name?.getText() === 'directive');
+    return prop && ts.isPropertyAssignment(prop) ? directiveOf(prop.initializer) : undefined;
+  }
+  return ts.isIdentifier(node) ? directiveOfSymbol(checker.getSymbolAtLocation(node)) : undefined;
+}
+
+function directiveOfSymbol(found) {
+  const symbol =
+    found && found.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(found) : found;
+  const declaration = symbol?.valueDeclaration;
+  if (declaration && ts.isClassDeclaration(declaration)) {
+    return symbol.name;
+  }
+  return declaration && ts.isVariableDeclaration(declaration) && declaration.initializer
+    ? directiveOf(declaration.initializer)
+    : undefined;
+}
+
+/**
+ * Each public class's host directives. A component entry point exports them with the class:
+ * Angular imports a host directive from the entry point of the component that declares it (NG3004).
+ */
+const hostDirectives = new Map(
+  [...declarations].map(([name, fileName]) => {
+    const source = program.getSourceFile(fileName);
+    const node = source?.statements.find((s) => ts.isClassDeclaration(s) && s.name?.text === name);
+    const list = (node ? (ts.getDecorators(node) ?? []) : [])
+      .map((d) => d.expression)
+      .filter(ts.isCallExpression)
+      .flatMap((call) => call.arguments.filter(ts.isObjectLiteralExpression))
+      .flatMap((config) => config.properties)
+      .filter((p) => ts.isPropertyAssignment(p) && p.name.getText() === 'hostDirectives')
+      .flatMap((p) => (ts.isArrayLiteralExpression(p.initializer) ? p.initializer.elements : []));
+    return [name, list.map(directiveOf).filter((d) => d !== undefined && owner.has(d))];
+  }),
+);
+
 /** The entry point that exports `name`, or the root entry for a name the library does not export. */
 const entryOf = (name) => owner.get(name) ?? pkg.name;
 
@@ -82,4 +122,4 @@ function componentEntryOf(name, fallback = entryOf(name)) {
   return (own ?? family)?.spec ?? fallback;
 }
 
-module.exports = { componentEntryOf, declarations, entryOf, owner };
+module.exports = { componentEntryOf, declarations, entryOf, hostDirectives, owner };
