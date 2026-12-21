@@ -1,12 +1,17 @@
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { RubySlidingNumber } from './sliding-number';
 import { fixtureHost } from '../../fixture-host';
 import { RubyConfig } from '../foundations/config/config';
 
 describe('RubySlidingNumber', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
   it('rolls to the formatted digits on initial render, updates and numbering system changes', () => {
     expect.hasAssertions();
     const fixture = TestBed.createComponent(RubySlidingNumber);
@@ -29,6 +34,29 @@ describe('RubySlidingNumber', () => {
         expect(visible).toEqual(expected);
       }
     }
+  });
+
+  it('rolls a negative number the short way, in the direction its digits change', () => {
+    const fixture = TestBed.createComponent(RubySlidingNumber);
+    const host: HTMLElement = fixtureHost(fixture);
+    const position = () =>
+      Number(host.querySelector<HTMLElement>('.ruby-num-strip')!.style.transform.match(/-([\d.]+)/)![1]);
+    let now = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    vi.stubGlobal('requestAnimationFrame', () => 0);
+    fixture.componentRef.setInput('announce', false);
+    fixture.componentRef.setInput('value', -5);
+    fixture.detectChanges();
+    fixture.componentRef.setInput('value', -4);
+    fixture.detectChanges();
+    expect(position()).toBe(15);
+
+    // Interrupting mid-roll draws the column where it has got to: between 5 and 4.
+    now = 60;
+    fixture.componentRef.setInput('value', -3);
+    fixture.detectChanges();
+    expect(position()).toBeGreaterThan(14);
+    expect(position()).toBeLessThan(15);
   });
 
   it("follows the app's locale unless the locale input names one", async () => {

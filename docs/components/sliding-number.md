@@ -45,7 +45,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 |---|---|
 | `format` | Any `Intl.NumberFormatOptions`: currency, percent, compact, unit. Unset shows plain digits. |
 | `locale` | Unset follows the app's locale: Angular's `LOCALE_ID` until [`RubyConfig.setLocale`](../configuration.md#change-the-language-live) changes it. A locale you set wins. The columns use the locale's digits. Set `format.numberingSystem` to override them. |
-| `direction` | Forces the roll: 1 up, -1 down, 0 jump with no roll. Unset follows the value. |
+| `direction` | Forces the roll: 1 up, -1 down, 0 jump with no roll. Unset follows the value; below zero the digits follow its size, so -5 to -4 rolls one step down. |
 | `max` | The largest value. Caps the leading digit so minutes (max 59) roll 5 to 0 in one step. |
 | `announce` | Polite screen reader announcement on each change. Default true. |
 | `centered` | Centres the digits' capitals in their window, for a number alone in a pill or box: a badge, a count chip, a readout. Leave it off when the number lines up with text beside it. Default false. |

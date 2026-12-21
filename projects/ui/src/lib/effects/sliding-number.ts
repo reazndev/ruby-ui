@@ -31,6 +31,13 @@ const stripY = (index: number) => `translateY(calc(${-index} * var(--ruby-num-h)
 const BLUR_MAX = 1.6;
 const BLUR_SPEED = 1.4;
 
+/**
+ * Digits show the size of a number, so below zero they count down as the value rises: −5 to −4
+ * rolls one step back, not nine forward. Equal sizes (−5 to 5) follow the value.
+ */
+const rollDirection = (from: number, to: number) =>
+  nonZeroOr(Math.sign(Math.abs(to) - Math.abs(from)), Math.sign(to - from));
+
 let filterId = 0;
 
 /** One formatted piece: a digit, or a symbol (sign, group, decimal, currency, unit, compact suffix). */
@@ -215,7 +222,7 @@ export class RubySlidingNumber {
     if (prev !== undefined && this.announce()) {
       this.announcer.announce(next, 'polite').catch((error: unknown) => reportError(error));
     }
-    const dir = this.direction() ?? Math.sign(value - (prevValue ?? value));
+    const dir = this.direction() ?? rollDirection(prevValue ?? value, value);
     const animate = prev !== undefined && !this.motion.instant() && this.direction() !== 0;
     this.update(this.cellsRef().nativeElement, tokens, dir, animate);
   }
