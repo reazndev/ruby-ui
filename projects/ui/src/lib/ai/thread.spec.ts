@@ -102,6 +102,17 @@ describe('following the newest message', () => {
     expect(following()).toBe(true);
   });
 
+  it('keeps following when content shrinks after a press between two messages', () => {
+    const { fixture, log, following } = chat();
+    scrollTo(log, 700);
+    log.dispatchEvent(new Event('scrollend'));
+    log.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+    log.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    scrollTo(log, 660);
+    fixture.detectChanges();
+    expect(following()).toBe(true);
+  });
+
   it('scrolls on to the message a send adds', () => {
     const { fixture, host, log, size, scrolled } = chat();
     scrollTo(log, 100);

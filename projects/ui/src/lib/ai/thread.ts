@@ -29,7 +29,8 @@ const START_THRESHOLD = 70;
 const END_THRESHOLD = 70;
 /** The most that rounding can leave below a list scrolled all the way down. */
 const ROUNDING = 1;
-const SCROLL_UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home', ' ']);
+const SCROLL_UP_KEYS = new Set(['ArrowUp', 'PageUp', 'Home']);
+const scrollsUp = (e: KeyboardEvent) => SCROLL_UP_KEYS.has(e.key) || (e.key === ' ' && e.shiftKey);
 
 /**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
@@ -219,23 +220,43 @@ export class RubyThread {
 
   private followReader(log: HTMLElement, destroyRef: DestroyRef): void {
     const options = { destroyRef, passive: true };
+    let scrolling = false;
     const read = (started: boolean) => {
-      if (started) {
+      // At the top there is nowhere to scroll up to, so no `scrollend` would follow.
+      if (started && log.scrollTop > 0) {
         this.reading = true;
         this.heading = null;
       }
     };
     listen<WheelEvent>(log, 'wheel', (e) => read(e.deltaY < 0), options);
     listen(log, 'touchmove', () => read(true), options);
-    listen<KeyboardEvent>(log, 'keydown', (e) => read(SCROLL_UP_KEYS.has(e.key)), options);
-    // Only a press on the scrollbar lands on the list itself.
+    listen<KeyboardEvent>(log, 'keydown', (e) => read(scrollsUp(e)), options);
+    // A press on the scrollbar lands on the list itself, and so does one between two messages.
     listen(log, 'pointerdown', (e) => read(e.target === log), options);
-    listen(log, 'scrollend', () => (this.reading = false), options);
+    listen(
+      log,
+      'scrollend',
+      () => {
+        scrolling = false;
+        this.reading = false;
+      },
+      options,
+    );
+    // A press or a swipe that scrolled nothing is over once it lifts. Momentum goes on to `scrollend`.
+    const lifted = () => {
+      if (!scrolling) {
+        this.reading = false;
+      }
+    };
+    ['pointerup', 'touchend', 'touchcancel'].forEach((type) =>
+      listen(log.ownerDocument, type, lifted, options),
+    );
     let last = log.scrollTop;
     listen(
       log,
       'scroll',
       () => {
+        scrolling = true;
         const top = log.scrollTop;
         const below = log.scrollHeight - top - log.clientHeight;
         if (below <= END_THRESHOLD) {
