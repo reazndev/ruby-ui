@@ -2,6 +2,7 @@ import { DestroyRef, effect, type ElementRef, inject, untracked } from '@angular
 
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { nonZeroOr } from '../foundations/numeric';
 
 const PERIOD = 800;
 
@@ -23,6 +24,11 @@ export function spinWhile(
   let anim: Animation | undefined;
   let settling: Animation | undefined;
   let spun: Element | undefined;
+  const stop = () => {
+    anim?.cancel();
+    settling?.cancel();
+    anim = settling = undefined;
+  };
 
   effect(() => {
     const el = target()?.nativeElement;
@@ -30,16 +36,18 @@ export function spinWhile(
     const period = motion.ms(turn);
     if (el !== spun) {
       spun = el;
-      anim?.cancel();
-      anim = settling = undefined;
+      stop();
     }
-    if (!el) {
+    // jsdom has no Web Animations.
+    if (typeof el?.animate !== 'function') {
       return;
     }
     untracked(() => {
       if (on && !anim) {
         const angle =
-          settling?.playState === 'running' ? parseFloat(getComputedStyle(el).rotate) : 0;
+          settling?.playState === 'running'
+            ? nonZeroOr(parseFloat(getComputedStyle(el).rotate), 0)
+            : 0;
         settling?.cancel();
         anim = el.animate([{ rotate: '0deg' }, { rotate: '360deg' }], {
           duration: period,
@@ -56,6 +64,9 @@ export function spinWhile(
         return;
       }
       if (!anim) {
+        if (motion.instant()) {
+          stop();
+        }
         return;
       }
       const angle = angleOf(anim);
@@ -71,5 +82,5 @@ export function spinWhile(
     });
   });
 
-  inject(DestroyRef).onDestroy(() => anim?.cancel());
+  inject(DestroyRef).onDestroy(stop);
 }

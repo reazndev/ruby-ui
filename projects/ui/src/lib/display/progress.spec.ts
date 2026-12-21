@@ -20,3 +20,10 @@ it('passes the clamped value and range to the progress label and clears it when 
   fixture.detectChanges();
   expect(host.hasAttribute('aria-valuetext')).toBe(false);
 });
+
+it('renders an indeterminate ring without Web Animations', () => {
+  const fixture = TestBed.createComponent(RubyProgress);
+  fixture.componentRef.setInput('variant', 'ring');
+  expect(() => fixture.detectChanges()).not.toThrow();
+  expect(fixtureHost(fixture).getAttribute('data-variant')).toBe('ring');
+});
