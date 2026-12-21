@@ -173,8 +173,14 @@ export class RubyBanner extends RubyNotice {
       opacity: '0',
     };
     const duration = this.motion.ms(RUBY_DURATION.move);
-    if (duration === 0) {
+    const settle = () => {
       this.host.hidden = !open;
+      this.host.style.overflowX = '';
+      this.host.style.overflowY = '';
+      this.anim = undefined;
+    };
+    if (duration === 0) {
+      settle();
       return;
     }
     this.host.style.overflowX = 'visible';
@@ -183,11 +189,6 @@ export class RubyBanner extends RubyNotice {
       duration,
       easing: RUBY_EASE.out,
     });
-    this.anim.onfinish = () => {
-      this.host.hidden = !open;
-      this.host.style.overflowX = '';
-      this.host.style.overflowY = '';
-      this.anim = undefined;
-    };
+    this.anim.onfinish = settle;
   }
 }
