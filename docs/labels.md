@@ -109,6 +109,7 @@ interface RubyLabels {
   unmute: string;
   seek: string;
   fullScreen: string;
+  exitFullScreen: string;
   playVideo: string;
   pauseVideo: string;
   // Media: compare slider

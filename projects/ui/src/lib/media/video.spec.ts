@@ -59,6 +59,22 @@ describe('Video player', () => {
     expect(video.querySelector('track')?.getAttribute('srclang')).toBe('en');
   });
 
+  it('names the full screen button for what it does next', () => {
+    const { fixture, host } = render();
+    const player = host.querySelector('ruby-video')!;
+    const button = [...player.querySelectorAll('button')].at(-1)!;
+    const change = (element: Element | null) => {
+      Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: element });
+      document.dispatchEvent(new Event('fullscreenchange'));
+      fixture.detectChanges();
+      return button.getAttribute('aria-label');
+    };
+    expect(button.getAttribute('aria-label')).toBe('Full screen');
+    expect(change(player)).toBe('Exit full screen');
+    expect(change(null)).toBe('Full screen');
+    Reflect.deleteProperty(document, 'fullscreenElement');
+  });
+
   it('plays when the binding turns on and writes element playback back', () => {
     const { fixture, video, app } = render();
     app.playing.set(true);

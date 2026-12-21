@@ -22,7 +22,14 @@ import { injectRubyDefaults } from '../foundations/config/defaults';
 import { isNonZero } from '../foundations/numeric';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
-import { rubyMaximize2, rubyPause, rubyPlay, rubyVolume2, rubyVolumeX } from '../icons/icons';
+import {
+  rubyMaximize2,
+  rubyMinimize2,
+  rubyPause,
+  rubyPlay,
+  rubyVolume2,
+  rubyVolumeX,
+} from '../icons/icons';
 import { RubyAspectFrame } from '../layout/aspect-frame';
 import { injectRubyLabels } from '../services/labels';
 
@@ -71,6 +78,7 @@ const clock = (s: number) => {
     '(pointerdown)': 'wake()',
     '(pointerleave)': 'leave($event)',
     '(focusin)': 'wake()',
+    '(document:fullscreenchange)': 'full.set(isFull())',
   },
   template: `
     <ruby-aspect-frame [ratio]="ratio()">
@@ -159,8 +167,8 @@ const clock = (s: number) => {
             rubyIconButton
             round
             size="sm"
-            [icon]="fullIcon"
-            [aria-label]="labels.fullScreen"
+            [icon]="full() ? exitFullIcon : fullIcon"
+            [aria-label]="full() ? labels.exitFullScreen : labels.fullScreen"
             (click)="fullscreen()"
           ></button>
         </div>
@@ -202,6 +210,7 @@ export class RubyVideo {
   protected readonly time = signal(0);
   protected readonly duration = signal(0);
   protected readonly idle = signal(false);
+  protected readonly full = signal(false);
   /** Arrow keys seek after a click focused the thumb: the slider still counts it as pointer focus. */
   protected readonly keyed = signal(false);
   protected readonly clock = clock;
@@ -210,6 +219,7 @@ export class RubyVideo {
   protected readonly soundIcon = rubyVolume2;
   protected readonly mutedIcon = rubyVolumeX;
   protected readonly fullIcon = rubyMaximize2;
+  protected readonly exitFullIcon = rubyMinimize2;
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -309,12 +319,15 @@ export class RubyVideo {
 
   protected fullscreen(): void {
     const host: Partial<HTMLElement> = this.host;
-    const doc = this.host.ownerDocument;
-    if (doc.fullscreenElement === this.host) {
-      doc.exitFullscreen().catch(() => undefined);
+    if (this.isFull()) {
+      this.host.ownerDocument.exitFullscreen().catch(() => undefined);
       return;
     }
     host.requestFullscreen?.().catch(() => undefined);
+  }
+
+  protected isFull(): boolean {
+    return this.host.ownerDocument.fullscreenElement === this.host;
   }
 
   /**

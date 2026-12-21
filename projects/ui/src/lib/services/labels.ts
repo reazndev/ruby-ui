@@ -32,6 +32,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   unmute: 'Unmute',
   seek: 'Seek',
   fullScreen: 'Full screen',
+  exitFullScreen: 'Exit full screen',
   playVideo: 'Play video',
   pauseVideo: 'Pause video',
   compare: 'Compare',
