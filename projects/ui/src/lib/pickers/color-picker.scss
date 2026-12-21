@@ -101,7 +101,6 @@
 }
 .ruby-color-slider .ruby-color-thumb {
   top: 50%;
-  background: transparent;
 }
 
 .ruby-color-hex {
@@ -215,9 +214,9 @@
   gap: 12px;
   min-width: 0;
   min-height: 0;
-  // Clip while folding, with room for the thumbs' rings at the edges.
+  // Clip while folding, with room for half a thumb and its focus ring at the edges.
   overflow: clip;
-  overflow-clip-margin: 8px;
+  overflow-clip-margin: 12px;
   transition: opacity var(--t-hover) var(--ease-out);
 
   .ruby-color-mixer:not([data-open]) > & {
