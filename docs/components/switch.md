@@ -60,7 +60,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/switch';
 <!-- No visible label: the setting is named by its row -->
 <ruby-switch [(checked)]="sync" aria-label="Sync" />
 
-<!-- Long label wraps beside the track -->
+<!-- Long label wraps; the track stays level with its first line -->
 <ruby-switch [(checked)]="deploy">Deploy every push to the main branch after checks pass</ruby-switch>
 ```
 

@@ -17,7 +17,7 @@
   --stretch: 0px;
   --x: 0px;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--ruby-switch-gap, 12px);
   min-height: 24px;
@@ -30,9 +30,14 @@
   --stretch: calc(var(--kw) * 0.3);
 }
 
+// The track sits centred on the label's first line, so a wrapping label hangs from it.
+.label {
+  margin-block: max(0px, (var(--th) - 1lh) / 2);
+}
 .track {
   position: relative;
   flex: none;
+  margin-block: max(0px, (1lh - var(--th)) / 2);
   width: var(--tw);
   height: var(--th);
   border-radius: var(--track-r);
