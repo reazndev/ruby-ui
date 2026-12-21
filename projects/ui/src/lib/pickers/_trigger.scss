@@ -13,8 +13,9 @@
   gap: var(--ruby-#{$knob}-gap, 8px);
   max-width: 100%;
   height: var(--ruby-#{$knob}-height, var(--h-md));
-  padding: 0 var(--ruby-#{$knob}-padding, $padding-end) 0
-    var(--ruby-#{$knob}-padding, $padding-start);
+  padding-block: 0;
+  padding-inline: var(--ruby-#{$knob}-padding, $padding-start)
+    var(--ruby-#{$knob}-padding, $padding-end);
   border: 0;
   border-radius: var(--ruby-#{$knob}-radius, var(--r));
   color: var(--fg);

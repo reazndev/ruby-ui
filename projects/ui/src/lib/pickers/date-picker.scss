@@ -24,7 +24,7 @@
   @include trigger.field(date-picker, 12px, 14px);
   padding-block-start: text.$cap-inset;
   width: var(--ruby-date-picker-width, 220px);
-  text-align: left;
+  text-align: start;
 }
 .ruby-date-text {
   @include trigger.value;
@@ -39,7 +39,7 @@
 // Typed segments with a calendar button at the end of the field.
 .ruby-date-segments {
   gap: 4px;
-  padding-right: 4px;
+  padding-inline-end: 4px;
   cursor: default;
 }
 .ruby-date-open {
@@ -49,7 +49,7 @@
   place-items: center;
   width: #{tokens.dense(28px)};
   height: #{tokens.dense(28px)};
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -135,8 +135,8 @@
   --row-r: 10px;
   flex: none;
   min-width: 120px;
-  padding-right: 10px;
-  border-right: 1px solid var(--row-line);
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid var(--row-line);
 
   // Keep the selected preset one step below the raised panel.
   > .ruby-list-thumb {
@@ -167,7 +167,7 @@
     width: calc(var(--sheet-day) * 7 + 12px);
     max-width: 100%;
     padding: 0 0 8px;
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--row-line);
   }
   .ruby-cal {

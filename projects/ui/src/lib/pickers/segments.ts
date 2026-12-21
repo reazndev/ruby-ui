@@ -13,6 +13,7 @@ import {
 
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { isRtl } from '../foundations/dom';
 import { RubyIndicator } from '../foundations/indicator/indicator';
 import { RubyShape } from '../foundations/shape/shape';
 import { relatedNode, requireElement } from '../foundations/targets';
@@ -279,7 +280,10 @@ export class RubySegments {
     }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      this.move(i + (event.key === 'ArrowRight' ? 1 : -1));
+      const forward = isRtl(requireElement(event.currentTarget, Element))
+        ? 'ArrowLeft'
+        : 'ArrowRight';
+      this.move(i + (event.key === forward ? 1 : -1));
       return;
     }
     if (this.readonly() || withModifier(event)) {
