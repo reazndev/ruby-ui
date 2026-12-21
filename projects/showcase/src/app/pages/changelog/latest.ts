@@ -4,9 +4,14 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "save-bar": {
-    "id": "f94fd23",
+    "id": "ea61376",
     "date": "2026-12-21",
-    "title": "Keep the save bar's text still when it lands"
+    "title": "Drop the motion blur from the save bar and toasts"
+  },
+  "toast": {
+    "id": "ea61376",
+    "date": "2026-12-21",
+    "title": "Drop the motion blur from the save bar and toasts"
   },
   "sidebar": {
     "id": "78a33b9",
@@ -334,11 +339,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Set component defaults and change languages while the app runs"
   },
   "timeline": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "toast": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
