@@ -186,12 +186,13 @@ export class RubyAnimateHeight {
     ) {
       return;
     }
+    const taken = new Set(records.flatMap((r) => [...r.removedNodes]));
     const added = records
       .flatMap((r) => [...r.addedNodes])
       .filter((n) => !isGhost(n) && !isLayer(n));
-    const removed = records
-      .flatMap((r) => [...r.removedNodes])
-      .filter((n) => !isGhost(n) && !isLayer(n));
+    const removed = [...taken].filter(
+      (n) => !isGhost(n) && !isLayer(n) && !this.host.contains(n),
+    );
     if (removed.length > 0) {
       this.watched.forEach((el) => this.host.contains(el) || this.forget(el));
     }
@@ -207,8 +208,9 @@ export class RubyAnimateHeight {
     );
     const tween = this.update();
     this.record();
-    this.fadeOut(records.filter((r) => r.target === this.host).flatMap((r) => [...r.removedNodes]));
-    this.fadeIn(added);
+    // A child that only changed place was taken out and added again: it neither leaves nor enters.
+    this.fadeOut(removed);
+    this.fadeIn(added.filter((n) => !taken.has(n)));
     tween?.();
   }
 
