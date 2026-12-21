@@ -1,10 +1,12 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
   inject,
   signal,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
@@ -22,6 +24,8 @@ interface TipText {
 const SHOW_DELAY = 450;
 /** After the tip hides, a new hot item within this window shows it at once. */
 const GRACE = 300;
+/** The least space between the tip and the side of the viewport. */
+const EDGE = 8;
 
 @Component({
   selector: 'ruby-toolbar-tip',
@@ -43,7 +47,10 @@ const GRACE = 300;
         [direction]="dir()"
         [axis]="axis()"
       >
-        <span class="ruby-action-tip-body">
+        <span
+          #body
+          class="ruby-action-tip-body"
+        >
           {{ tip().label }}
           @if (tip().keys) {
             <kbd
@@ -59,6 +66,7 @@ const GRACE = 300;
 export class RubyToolbarTip {
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
+  private readonly body = viewChild<ElementRef<HTMLElement>>('body');
   /** The tip keeps its last text while it fades out. */
   protected readonly tip = signal<TipText>({ label: '', keys: '' });
   protected readonly tipOn = signal(false);
@@ -78,6 +86,15 @@ export class RubyToolbarTip {
 
   constructor() {
     trackModality();
+    afterRenderEffect({
+      earlyRead: () => (this.tipOn() ? this.edgeShift() : null),
+      write: (shift) => {
+        // A tip that is fading out keeps its place.
+        if (shift() !== null) {
+          this.host.style.setProperty('--shift', `${shift()}px`);
+        }
+      },
+    });
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.openTimer);
       this.watch(null);
@@ -118,6 +135,20 @@ export class RubyToolbarTip {
     clearTimeout(this.openTimer);
     this.openTimer = undefined;
     this.pending = null;
+  }
+
+  /** How far a row's tip moves off its item's centre to stay inside the viewport. */
+  private edgeShift(): number {
+    this.tip();
+    const position = this.position();
+    const bar = this.host.parentElement;
+    const width = this.body()?.nativeElement.offsetWidth ?? 0;
+    if (this.axis() === 'y' || !bar) {
+      return 0;
+    }
+    const left = bar.getBoundingClientRect().left + bar.clientLeft + position - width / 2;
+    const room = this.host.ownerDocument.documentElement.clientWidth - EDGE - width;
+    return Math.max(EDGE, Math.min(left, room)) - left;
   }
 
   private watch(el: HTMLElement | null): void {
