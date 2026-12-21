@@ -1,3 +1,4 @@
+import { type FocusTrap, FocusTrapFactory } from '@angular/cdk/a11y';
 import {
   afterNextRender,
   afterRenderEffect,
@@ -256,6 +257,7 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
   });
 
   alignFloat(host, overlay);
+  refocusOnReopen(host, overlay);
 
   let closingSince: number | null = null;
   afterRenderEffect(() => {
@@ -309,6 +311,38 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
   });
 
   inject(DestroyRef).onDestroy(() => cancelAnimations([...running, ...growth]));
+}
+
+/**
+ * The primitive drops its focus trap when a close begins and sets it again only on a fresh open. A
+ * float that comes back during its exit would leave the keyboard outside, so it gets one here.
+ */
+function refocusOnReopen(host: HTMLElement, overlay: ReturnType<typeof injectOverlay>): void {
+  const traps = inject(FocusTrapFactory);
+  let trap: FocusTrap | null = null;
+  let closing = false;
+  const release = () => {
+    trap?.destroy();
+    trap = null;
+  };
+  afterRenderEffect(() => {
+    if (overlay.isClosing() === closing) {
+      return;
+    }
+    closing = !closing;
+    release();
+    if (closing || !host.hasAttribute('data-focus-trap')) {
+      return;
+    }
+    trap = traps.create(host);
+    const preferred = host.querySelector<HTMLElement>('[autofocus]:not(:disabled)');
+    if (preferred) {
+      preferred.focus({ preventScroll: true });
+    } else if (!trap.focusFirstTabbableElement({ preventScroll: true })) {
+      host.focus({ preventScroll: true });
+    }
+  });
+  inject(DestroyRef).onDestroy(release);
 }
 
 function isGrowable(trigger: unknown, host: HTMLElement): trigger is Element {
