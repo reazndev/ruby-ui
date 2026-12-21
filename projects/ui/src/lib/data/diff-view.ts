@@ -218,7 +218,16 @@ export class RubyDiffView {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     const resized: RubyMeasure = ([entry]) => this.wide.set(entry.contentRect.width >= SPLIT_MIN);
-    afterNextRender({ write: () => rubySizes.observe(host, resized) });
+    afterNextRender({
+      // The shared observer's first report re-renders after the first paint. A narrow split view
+      // would flash its two columns, so it takes its own first measure.
+      earlyRead: () => {
+        if (this.view() === 'split') {
+          this.wide.set(host.clientWidth >= SPLIT_MIN);
+        }
+      },
+      write: () => rubySizes.observe(host, resized),
+    });
     destroyRef.onDestroy(() => rubySizes.unobserve(host, resized));
   }
 
