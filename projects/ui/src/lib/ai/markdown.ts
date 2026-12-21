@@ -55,6 +55,12 @@ export type RubyBlock =
       readonly open: boolean;
     };
 
+/**
+ * A last line that holds only the start of a marker: `-`, `1.`, `##` or part of a code fence. Until
+ * its first word arrives it could be any of them, so it is held back instead of flashing as text.
+ */
+const MARKER_ARRIVING = /(^|\n)[ \t]*(?:[-*]|\d+[.)]?|#{1,4}|`{1,2})[ \t]*$/;
+
 const LANGS: Record<string, RubyCodeLang> = {
   ts: 'ts',
   typescript: 'ts',
@@ -351,7 +357,8 @@ function targetEnd(text: string, from: number): number {
  */
 function linkAt(text: string, at: number, open: boolean): LinkSpan | null {
   const close = labelEnd(text, at + 1);
-  if (close < 0 || close === at + 1) {
+  // A `[` at the very end may still get its label.
+  if (close < 0 || (close === at + 1 && close < text.length)) {
     return null;
   }
   const pending = { labelEnd: close, end: text.length, href: null };
@@ -668,7 +675,8 @@ export function answerParser() {
    * Parses everything received so far. Pass `complete` once the stream has ended, so a link or
    * marker left unfinished at the very end reads as text.
    */
-  return (text: string, complete = false): RubyBlock[] => {
+  return (received: string, complete = false): RubyBlock[] => {
+    const text = complete ? received : received.replace(MARKER_ARRIVING, '$1');
     // Appending can extend only the last block, including an unfinished list or code fence.
     const append = source !== undefined && text.startsWith(source);
     if (!append) {
