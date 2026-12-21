@@ -143,7 +143,9 @@ protected readonly code = rubyCode;
 - Give each group an `aria-label`.
 - Icon-only items need an `aria-label`.
 - The item nearest the pointer is hot, and keyboard focus moves the hot item too.
-- With `tooltips`, a row's tooltip stays at least 8px inside the viewport's sides. If a button's
+- With `tooltips`, a row's tooltip stays at least 8px inside the viewport's sides and inside
+  the container the bar scrolls in. It opens above the bar, or below when that container or the
+  window has no room above. If a button's
   `aria-label` changes while its tooltip is open, the tooltip changes with it.
 - Motion: in a `single` group the highlight slides to the new pick at full size, along the row or
   column, and blurs while it travels. It snaps when the keyboard picks and at Instant speed. A new

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 
 import { RubyContentSwap } from '../effects/content-swap';
+import { scrollerOf } from '../foundations/dom';
 import { lastModality, trackModality } from '../foundations/interactions/modality';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape/shape';
@@ -24,6 +25,8 @@ interface TipText {
 const SHOW_DELAY = 450;
 /** After the tip hides, a new hot item within this window shows it at once. */
 const GRACE = 300;
+/** The space between the tip and its bar, as in toolbar-tip.scss. */
+const GAP = 8;
 /** The least space between the tip and the side of the viewport. */
 const EDGE = 8;
 
@@ -87,12 +90,13 @@ export class RubyToolbarTip {
   constructor() {
     trackModality();
     afterRenderEffect({
-      earlyRead: () => (this.tipOn() ? this.edgeShift() : null),
-      write: (shift) => {
-        const by = shift();
+      earlyRead: () => (this.tipOn() ? { shift: this.edgeShift(), below: this.below() } : null),
+      write: (read) => {
+        const place = read();
         // A tip that is fading out keeps its place.
-        if (by !== null) {
-          this.host.style.setProperty('--shift', `${by}px`);
+        if (place) {
+          this.host.style.setProperty('--shift', `${place.shift}px`);
+          this.host.toggleAttribute('data-below', place.below);
         }
       },
     });
@@ -138,7 +142,19 @@ export class RubyToolbarTip {
     this.pending = null;
   }
 
-  /** How far a row's tip moves off its item's centre to stay inside the viewport. */
+  /** The part of the screen the bar's scroller leaves visible. The tip has to fit in it. */
+  private visible(bar: HTMLElement): { left: number; right: number; top: number; bottom: number } {
+    const view = this.host.ownerDocument.documentElement;
+    const scroller = scrollerOf(bar).getBoundingClientRect();
+    return {
+      left: Math.max(EDGE, scroller.left),
+      right: Math.min(view.clientWidth - EDGE, scroller.right),
+      top: Math.max(0, scroller.top),
+      bottom: Math.min(view.clientHeight, scroller.bottom),
+    };
+  }
+
+  /** How far a row's tip moves off its item's centre to stay in sight. */
   private edgeShift(): number {
     this.tip();
     const position = this.position();
@@ -148,8 +164,21 @@ export class RubyToolbarTip {
       return 0;
     }
     const left = bar.getBoundingClientRect().left + bar.clientLeft + position - width / 2;
-    const room = this.host.ownerDocument.documentElement.clientWidth - EDGE - width;
-    return Math.max(EDGE, Math.min(left, room)) - left;
+    const visible = this.visible(bar);
+    return Math.max(visible.left, Math.min(left, visible.right - width)) - left;
+  }
+
+  /** Whether a row's tip opens below: the bar's scroller or the window would cut it off above. */
+  private below(): boolean {
+    this.position();
+    const bar = this.host.parentElement;
+    if (this.axis() === 'y' || !bar) {
+      return false;
+    }
+    const visible = this.visible(bar);
+    const { top, bottom } = bar.getBoundingClientRect();
+    const need = this.host.offsetHeight + GAP;
+    return top - visible.top < need && visible.bottom - bottom >= need;
   }
 
   private watch(el: HTMLElement | null): void {
