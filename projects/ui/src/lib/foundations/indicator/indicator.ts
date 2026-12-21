@@ -16,7 +16,7 @@ import { motionBlur } from '../motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { nonZeroOr } from '../numeric';
 import { RubyShapeAnimator } from '../shape/animator';
-import { layoutSize } from '../shape/box';
+import { layoutSize, restingRect } from '../shape/box';
 
 /**
  * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
@@ -275,10 +275,10 @@ interface Box {
   readonly h: number;
 }
 
-/** The item's box in the track's coordinates, divided by the track's live scale. */
+/** The item's resting box in the track's coordinates, divided by the track's live scale. */
 function boxIn(track: HTMLElement, item: HTMLElement): Box {
   const t = track.getBoundingClientRect();
-  const r = item.getBoundingClientRect();
+  const r = restingRect(item);
   const k = nonZeroOr(t.width / layoutSize(track)[0], 1);
   return {
     x: (r.left - t.left) / k - track.clientLeft + track.scrollLeft,
