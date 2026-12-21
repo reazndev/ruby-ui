@@ -70,6 +70,11 @@
   .ruby-content-swap {
     grid-template-columns: minmax(0, 1fr);
     overflow-x: clip;
+    // Full height, so a label with a key cap and one without share a line while they swap.
+    align-self: stretch;
+    .ruby-swap-body {
+      height: 100%;
+    }
     // The masks use only the alpha channel, so black stays opaque in both themes.
     --tip-edges: linear-gradient(
       to right,
