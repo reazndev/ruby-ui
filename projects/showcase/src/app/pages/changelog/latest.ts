@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "code-block": {
+    "id": "d8a392e",
+    "date": "2026-12-21",
+    "title": "Show each component's own import path, and bun by default"
+  },
   "save-bar": {
     "id": "ea61376",
     "date": "2026-12-21",
@@ -84,11 +89,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Set component defaults and change languages while the app runs"
   },
   "checkbox": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "code-block": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
