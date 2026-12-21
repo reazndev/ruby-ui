@@ -93,18 +93,19 @@
 }
 
 .ruby-nav-viewport {
+  // Offsets, not a transform: script redraws the outline, and a transform on the compositor runs
+  // ahead of it and pulls the join away from its trigger.
   position: absolute;
-  left: 0;
+  left: var(--x, 0);
   top: calc(100% + 6px);
   z-index: 1;
   width: var(--w, 0);
   height: var(--h, 0);
-  transform: translateX(var(--x, 0));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    transform var(--t-move) var(--ease-io),
+    left var(--t-move) var(--ease-io),
     width var(--t-move) var(--ease-io),
     height var(--t-move) var(--ease-io),
     opacity var(--t-hover) var(--ease-out),
