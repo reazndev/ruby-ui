@@ -185,6 +185,8 @@ export class RubyDock {
   private readonly motion = inject(RubyMotion);
   private readonly animator = inject(RubyShapeAnimator);
 
+  /** 1, or -1 in RTL, where the first icon is on the right. Every x here runs from the first icon to the last. */
+  private dir = 1;
   /** Pointer x from the dock's centre, or null when the pointer is away. */
   private pointer: number | null = null;
   /** The last pointer position, replayed when icons slide under a pointer that holds still. */
@@ -243,7 +245,8 @@ export class RubyDock {
     }
     if (e) {
       const r = this.host.getBoundingClientRect();
-      this.pointer = e.clientX - (r.left + r.width / 2);
+      this.readDirection();
+      this.pointer = this.dir * (e.clientX - (r.left + r.width / 2));
       this.client = { clientX: e.clientX, clientY: e.clientY };
     } else {
       this.pointer = null;
@@ -251,14 +254,19 @@ export class RubyDock {
     this.kick();
   }
 
+  private readDirection(): void {
+    this.dir = getComputedStyle(this.host).direction === 'rtl' ? -1 : 1;
+  }
+
   private onHot(hovered: HTMLElement | null): void {
+    this.readDirection();
     const items = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
     const focused = this.host.querySelector<HTMLElement>('.ruby-dock-item:focus-visible');
     const el = hovered ?? focused;
     const index = el ? items.indexOf(el) : -1;
     const wasOn = this.tipOn();
     const sliding = wasOn && index >= 0 && this.hot >= 0;
-    this.tipDir.set(sliding ? Math.sign(index - this.hot) : 0);
+    this.tipDir.set(sliding ? this.dir * Math.sign(index - this.hot) : 0);
     if (sliding && this.hot !== index) {
       motionBlur(this.tipEl().nativeElement, this.motion.ms(RUBY_DURATION.move), 1.2, 'x');
     }
@@ -317,7 +325,7 @@ export class RubyDock {
     const scales = this.scales.length === n ? this.scales : Array<number>(n).fill(1);
     const widths = scales.map((s) => s * m.size);
     const total = sum(widths) + m.gap * (n - 1);
-    // From the left edge of the first icon (the tray is centred on the host).
+    // From the outer edge of the first icon (the tray is centred on the host).
     let at = x + total / 2;
     const rest = (n * m.size + m.gap * (n - 1)) / 2;
     for (let i = 0; i < n; i++) {
@@ -409,13 +417,13 @@ export class RubyDock {
     });
 
     // The hot icon's centre from the widths just written (no layout read).
-    const lefts = this.scales.map(
+    const starts = this.scales.map(
       (_, i) => m.padX + sum(this.scales.slice(0, i).map((s) => s * m.size)) + i * m.gap,
     );
     this.refreshHover(centre, pitch, n);
     const f = this.follow;
     if (this.hot >= 0) {
-      const x = lefts[this.hot] + (m.size * this.scales[this.hot]) / 2;
+      const x = starts[this.hot] + (m.size * this.scales[this.hot]) / 2;
       const s = this.scales[this.hot];
       if (Number.isNaN(f.x)) {
         Object.assign(f, { x, s });
@@ -429,7 +437,8 @@ export class RubyDock {
 
     const lift = m.size * (f.s - 1);
     const tip = this.tipEl().nativeElement.style;
-    tip.setProperty('--x', `${f.x}px`);
+    const width = 2 * m.padX + sum(this.scales) * m.size + (n - 1) * m.gap;
+    tip.setProperty('--x', `${this.dir < 0 ? width - f.x : f.x}px`);
     tip.setProperty('--lift', `${lift}px`);
     return busy;
   }
