@@ -84,7 +84,7 @@
   }
 }
 // The rows ride the edge by scrolling, which would wake the scrollbar; it stays out of the reveal.
-.ruby-pick-float[data-ruby-sliding] .ruby-scroll-area .ruby-scroll-thumb {
+.ruby-pick-float[data-ruby-sliding] .ruby-scroll-area > .ruby-scroll-track > .ruby-scroll-thumb {
   opacity: 0;
   transition: none;
 }
