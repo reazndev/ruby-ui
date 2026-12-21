@@ -24,7 +24,7 @@
   align-items: flex-start;
   gap: var(--ruby-toast-card-gap, 12px);
   min-height: calc(var(--row) + 2 * var(--toast-pad));
-  height: var(--ruby-toast-h, var(--ruby-toast-h, auto));
+  height: var(--ruby-toast-h, auto);
   box-sizing: border-box;
   padding: var(--toast-pad) 8px var(--toast-pad) 18px;
   border-radius: var(
@@ -58,6 +58,8 @@
 }
 
 .text {
+  // Holds a removed description in place while it fades out (rubyAnimateHeight).
+  position: relative;
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
