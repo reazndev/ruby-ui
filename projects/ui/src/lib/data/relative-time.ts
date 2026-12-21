@@ -38,7 +38,12 @@ export function relativeTime(
   if (!Number.isFinite(seconds)) {
     return '';
   }
-  const [unit, size] = UNITS.find(([, s]) => Math.abs(seconds) >= s) ?? UNITS[UNITS.length - 1];
+  const fits = UNITS.findIndex(([, s]) => Math.abs(seconds) >= s);
+  const index = fits < 0 ? UNITS.length - 1 : fits;
+  // 59.6 minutes rounds to 60, which reads as one hour: a full larger unit takes over.
+  const larger = UNITS[index - 1];
+  const rounded = Math.round(Math.abs(seconds) / UNITS[index][1]) * UNITS[index][1];
+  const [unit, size] = index > 0 && rounded >= larger[1] ? larger : UNITS[index];
   const amount = Math.abs(seconds) < 45 ? 0 : Math.round(seconds / size);
   const key = locale + ':' + style;
   let formatter = formatters.get(key);
