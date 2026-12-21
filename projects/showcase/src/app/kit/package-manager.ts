@@ -44,7 +44,7 @@ export class ScPackageManager {
 
   set(value: unknown): void {
     const manager = parsePackageManager(value);
-    if (manager) {
+    if (manager !== null) {
       this.current.set(manager);
       savePackageManager(manager);
     }

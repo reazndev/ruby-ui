@@ -269,21 +269,6 @@ export class RubySidebarItem {
     disabled: computed(() => this.filtered() || this.section?.visible() === false || this.hidden()),
   });
 
-  // In the rail the children can't show, so a category opens the sidebar on them instead.
-  protected fold(): void {
-    if (!this.folds() || this.disabled()) {
-      return;
-    }
-    if (this.sidebar.rail()) {
-      if (!this.sidebar.forcedRail()) {
-        this.sidebar.collapsed.set(false);
-        this.group!.setExpanded(true);
-      }
-      return;
-    }
-    this.group!.setExpanded(!this.group!.expanded());
-  }
-
   constructor() {
     const tooltip = injectTooltipTriggerState();
     tooltip().setPlacement('right');
@@ -304,6 +289,21 @@ export class RubySidebarItem {
         this.el.removeEventListener(type, block, { capture: true });
       }
     });
+  }
+
+  // In the rail the children can't show, so a category opens the sidebar on them instead.
+  protected fold(): void {
+    if (!this.folds() || this.disabled()) {
+      return;
+    }
+    if (this.sidebar.rail()) {
+      if (!this.sidebar.forcedRail()) {
+        this.sidebar.collapsed.set(false);
+        this.group!.setExpanded(true);
+      }
+      return;
+    }
+    this.group!.setExpanded(!this.group!.expanded());
   }
 }
 

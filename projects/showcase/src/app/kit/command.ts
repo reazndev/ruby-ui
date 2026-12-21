@@ -9,7 +9,7 @@ import { COMMANDS, ScManagerLabel, ScPackageManager } from './package-manager';
 
 function commandFor(
   manager: PackageManager,
-  { add, exec }: { add?: string; exec?: string },
+  { add, exec = '' }: { add?: string; exec?: string },
 ): string {
   return add !== undefined
     ? `${COMMANDS[manager].add} ${add}`

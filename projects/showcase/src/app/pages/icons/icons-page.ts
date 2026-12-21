@@ -1,3 +1,5 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,15 +7,11 @@ import {
   DestroyRef,
   inject,
   signal,
-  TemplateRef,
+  type TemplateRef,
   viewChild,
 } from '@angular/core';
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import type { NgpDialogContext } from 'ng-primitives/dialog';
-import { map } from 'rxjs';
 import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton, RubyToggleButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
@@ -54,6 +52,8 @@ import { RubyDialogs, RubyDrawer } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
+import { type NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
 
 import { drawingPaths, exportName, loadIcons } from './icon-data';
 
