@@ -136,12 +136,16 @@ export class RubyIconState {
   });
   private readonly motion = inject(RubyMotion);
   private spinning?: Animation;
+  /** The spinner easing to rest after `busy`. */
+  private landing?: Animation;
   private reacting?: Animation;
 
   constructor() {
     let previous: RubyIconStatus | undefined;
     effect(() => {
       const state = this.state();
+      // A spinner under way takes on a new speed, and stops at Instant.
+      this.motion.factor();
       untracked(() => {
         if (previous !== undefined && state !== previous) {
           this.enter(state, previous);
@@ -153,6 +157,7 @@ export class RubyIconState {
     });
     inject(DestroyRef).onDestroy(() => {
       this.spinning?.cancel();
+      this.landing?.cancel();
       this.reacting?.cancel();
     });
   }
@@ -190,14 +195,30 @@ export class RubyIconState {
   private startSpin(): void {
     const period = this.motion.ms(SPIN);
     const el = this.glyph().nativeElement;
+    const angle = this.angle();
+    this.spinning?.cancel();
+    this.landing?.cancel();
+    this.spinning = undefined;
     if (!isNonZero(period) || typeof el.animate !== 'function') {
       return;
     }
-    this.spinning?.cancel();
-    this.spinning = el.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], {
-      duration: period,
-      iterations: Infinity,
-    });
+    this.spinning = el.animate(
+      [{ transform: `rotate(${angle}deg)` }, { transform: `rotate(${angle + 360}deg)` }],
+      { duration: period, iterations: Infinity },
+    );
+  }
+
+  /** How far the spinner is turned on screen, in degrees from 0 to 360. */
+  private angle(): number {
+    if (!this.spinning && this.landing?.playState !== 'running') {
+      return 0;
+    }
+    const { transform } = getComputedStyle(this.glyph().nativeElement);
+    if (transform === 'none') {
+      return 0;
+    }
+    const { a, b } = new DOMMatrixReadOnly(transform);
+    return ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360;
   }
 
   /**
@@ -209,9 +230,9 @@ export class RubyIconState {
     if (!spin) {
       return;
     }
-    this.spinning = undefined;
     const period = nonZeroOr(Number(spin.effect?.getTiming().duration), 1);
-    const angle = ((Number(spin.currentTime) % period) / period) * 360;
+    const angle = this.angle();
+    this.spinning = undefined;
     spin.cancel();
     const duration = this.motion.ms(RUBY_DURATION.morph);
     if (!isNonZero(duration)) {
@@ -220,7 +241,7 @@ export class RubyIconState {
     const end = angle < 180 ? 360 : 720;
     // Initial slope of the curve = spin speed × duration / distance, so the speed carries over.
     const slope = ((360 / period) * duration) / (end - angle);
-    this.glyph().nativeElement.animate(
+    this.landing = this.glyph().nativeElement.animate(
       [{ transform: `rotate(${angle}deg)` }, { transform: `rotate(${end}deg)` }],
       {
         duration,
