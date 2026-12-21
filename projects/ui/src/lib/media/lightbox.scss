@@ -29,12 +29,21 @@
   position: absolute;
   cursor: grab;
 }
-.ruby-lightbox-img {
+.ruby-lightbox-img,
+.ruby-lightbox-preview {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   -webkit-user-drag: none;
+}
+.ruby-lightbox-preview {
+  position: absolute;
+  inset: 0;
+}
+// Over the preview, which it replaces.
+.ruby-lightbox-img {
+  position: relative;
 }
 // The box morphs its own corners, so the player inside stays square and fills it.
 .ruby-lightbox-video {
@@ -66,6 +75,11 @@
   --tray-pad: 4px;
   padding: var(--tray-pad);
   border-radius: var(--ruby-lightbox-radius, calc(var(--r) + var(--tray-pad)));
+
+  // Previous and next trade sides, so their arrows turn round.
+  &:dir(rtl) ruby-icon {
+    scale: -1 1;
+  }
 }
 .ruby-lightbox-count {
   display: inline-flex;

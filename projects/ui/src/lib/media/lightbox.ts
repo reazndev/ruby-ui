@@ -14,6 +14,7 @@ import {
   inject,
   Injector,
   input,
+  linkedSignal,
   model,
   signal,
   TemplateRef,
@@ -34,6 +35,7 @@ import { roundedClip } from './kinds';
 import { RubyVideo } from './video';
 import { RubyIconButton } from '../actions/button';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { cancelAnimations } from '../foundations/dom';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -85,11 +87,15 @@ function sizeOf(box: HTMLElement): [number, number] | null {
   if (video) {
     return isNonZero(video.videoWidth) ? [video.videoWidth, video.videoHeight] : null;
   }
-  const img = box.querySelector('img');
+  const img = box.querySelector<HTMLImageElement>('.ruby-lightbox-img');
   return img?.complete === true && isNonZero(img.naturalWidth)
     ? [img.naturalWidth, img.naturalHeight]
     : null;
 }
+
+/** Two boxes less than a pixel apart: there is no move between them worth animating. */
+const sameBox = (a: Box, b: Box) =>
+  Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.w - b.w), Math.abs(a.h - b.h)) < 1;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -268,9 +274,9 @@ export class RubyLightboxGroup {
         #media
         class="ruby-lightbox-media"
       >
-        @if (current().kind() === 'video') {
-          <!-- One player per item, so paging never carries playback over to the next video. -->
-          @for (item of [current()]; track item) {
+        <!-- New elements per item, so paging never carries playback or the last photo over to the next. -->
+        @for (item of [current()]; track item) {
+          @if (item.kind() === 'video') {
             <ruby-video
               class="ruby-lightbox-video"
               [referrerPolicy]="item.referrerPolicy() || undefined"
@@ -280,18 +286,29 @@ export class RubyLightboxGroup {
               [label]="name()"
               [loop]="false"
             />
+          } @else {
+            <!-- The thumbnail's picture, already loaded, until the full-size file can be drawn. -->
+            @if (!drawable() && item.image(); as thumb) {
+              <img
+                class="ruby-lightbox-preview"
+                [attr.referrerpolicy]="thumb.referrerPolicy || null"
+                [attr.crossorigin]="thumb.crossOrigin"
+                [src]="thumb.currentSrc || thumb.src"
+                alt=""
+                decoding="sync"
+                draggable="false"
+              />
+            }
+            <img
+              class="ruby-lightbox-img"
+              [attr.referrerpolicy]="item.referrerPolicy() || item.image()?.referrerPolicy || null"
+              [attr.crossorigin]="item.crossOrigin() ?? item.image()?.crossOrigin ?? null"
+              [src]="item.fullSrc()"
+              [alt]="alt()"
+              draggable="false"
+              (load)="reveal($event)"
+            />
           }
-        } @else {
-          <img
-            class="ruby-lightbox-img"
-            [attr.referrerpolicy]="
-              current().referrerPolicy() || current().image()?.referrerPolicy || null
-            "
-            [attr.crossorigin]="current().crossOrigin() ?? current().image()?.crossOrigin ?? null"
-            [src]="current().fullSrc()"
-            [alt]="alt()"
-            draggable="false"
-          />
         }
       </div>
       <div class="ruby-lightbox-actions">
@@ -357,6 +374,8 @@ export class RubyLightboxView {
     }
     return this.current().kind() === 'video' ? this.labels.video : this.labels.image;
   });
+  /** The full-size photo on show is decoded, so it covers its preview without a blank frame. */
+  protected readonly drawable = linkedSignal({ source: this.current, computation: () => false });
   protected readonly actionsContext = computed<RubyLightboxActionsContext>(() => ({
     $implicit: this.current().fullSrc(),
     index: this.data.index(),
@@ -372,6 +391,10 @@ export class RubyLightboxView {
   private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
   private readonly motion = inject(RubyMotion);
   private smooth = 0.6;
+  /** The box the photo is drawn in now, and the one it is heading for. */
+  private drawn: Box = { x: 0, y: 0, w: 0, h: 0, r: 0 };
+  private goal: Box = this.drawn;
+  private closing = false;
   private readonly injector = inject(Injector);
   private stop: (() => void) | null = null;
   /** Cancels the wait for a paged-to photo's size, so a late load can't override a close. */
@@ -388,10 +411,9 @@ export class RubyLightboxView {
       );
       this.hideThumb(this.current(), true);
       this.morph(this.thumbBox(this.current()), this.fitBox(this.current()), [0, 1]);
-      // A video's shape is known only from its metadata; the poster may be cropped differently.
-      if (this.current().kind() === 'video') {
-        this.fitWhenSized();
-      }
+      // The full-size file may have another shape than its thumbnail: the poster of a video, or a
+      // photo cropped for the grid.
+      this.fitWhenSized();
     });
     if (this.data.group) {
       this.data.group.viewer = this;
@@ -403,7 +425,14 @@ export class RubyLightboxView {
       }
       this.morphBack();
     });
-    const onResize = () => this.place(this.fitBox(this.current()), 1);
+    const onResize = () => {
+      if (this.closing) {
+        return;
+      }
+      this.stop?.();
+      this.goal = this.fitBox(this.current());
+      this.place(this.goal, 1);
+    };
     window.addEventListener('resize', onResize);
     inject(DestroyRef).onDestroy(() => {
       window.removeEventListener('resize', onResize);
@@ -419,9 +448,23 @@ export class RubyLightboxView {
   }
 
   /** Shows the next (`1`) or previous (`-1`) photo; the old one leaves the other way. */
-  page(dir: 1 | -1, fromOffset = 0): void {
+  page(dir: 1 | -1): void {
     const n = this.data.items.length;
-    this.slide((this.data.index() + dir + n) % n, dir, fromOffset);
+    this.slide((this.data.index() + dir + n) % n, dir);
+  }
+
+  /** Which way the next photo lies: to the right (`1`), or to the left in RTL, as in the carousel. */
+  private forward(): 1 | -1 {
+    return this.host.matches(':dir(rtl)') ? -1 : 1;
+  }
+
+  /** Marks the full-size photo as ready to cover its preview. */
+  protected reveal(event: Event): void {
+    const img = requireElement(event.target, HTMLImageElement);
+    const item = this.current();
+    const show = () => item === this.current() && this.drawable.set(true);
+    // A photo that cannot be decoded ahead still draws itself.
+    img.decode().then(show, show);
   }
 
   /** Shows item `index` of the group, sliding in the direction of travel. */
@@ -432,7 +475,7 @@ export class RubyLightboxView {
     }
   }
 
-  private slide(to: number, dir: 1 | -1, fromOffset = 0): void {
+  private slide(to: number, dir: 1 | -1): void {
     if (this.data.items.length < 2 || to === this.data.index()) {
       return;
     }
@@ -446,13 +489,17 @@ export class RubyLightboxView {
       // A cloned video would load its file again; without a source it shows its poster.
       ghost.querySelectorAll('video').forEach((v) => v.removeAttribute('src'));
       el.after(ghost);
-      const shift = window.innerWidth * 0.35;
+      const shift = window.innerWidth * 0.35 * this.forward();
+      // The old photo leaves from where a swipe or an unfinished slide has it.
+      const { transform, opacity } = getComputedStyle(el);
+      const at = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).e;
+      cancelAnimations(el);
       ghost
         .animate(
           [
-            { transform: `translateX(${fromOffset}px)`, opacity: 1 },
+            { transform: `translateX(${at}px)`, opacity },
             {
-              transform: `translateX(${-dir * shift + fromOffset}px)`,
+              transform: `translateX(${at - dir * shift}px)`,
               opacity: 0,
             },
           ],
@@ -489,13 +536,15 @@ export class RubyLightboxView {
     this.cancelFit?.();
     const el = this.media().nativeElement;
     const fit = () => {
+      // The preview loads too, before the photo itself has a size.
+      if (!sizeOf(el)) {
+        return;
+      }
       cancel();
       const backdrop = parseFloat(nonEmpty(this.backdrop().nativeElement.style.opacity) ?? '1');
-      const [from, to] = [this.placedBox(), this.fitBox(this.current())];
-      if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) {
-        this.place(to, 1);
-      } else {
-        this.morph(from, to, [backdrop, 1]);
+      const to = this.fitBox(this.current());
+      if (!sameBox(this.goal, to)) {
+        this.morph(this.drawn, to, [backdrop, 1]);
       }
     };
     // Checked after render: until then the box still holds the previous, already loaded media.
@@ -527,9 +576,10 @@ export class RubyLightboxView {
     if (event.defaultPrevented) {
       return;
     }
+    const forward = this.forward();
     const dir = new Map<string, 1 | -1>([
-      ['ArrowRight', 1],
-      ['ArrowLeft', -1],
+      ['ArrowRight', forward],
+      ['ArrowLeft', forward === 1 ? -1 : 1],
     ]).get(event.key);
     if (dir === undefined || this.data.items.length < 2) {
       return;
@@ -614,7 +664,7 @@ export class RubyLightboxView {
         return;
       }
       if (axis === 'x' && (Math.abs(dx) > 70 || Math.abs(vx) > 0.45)) {
-        this.page(dx < 0 ? 1 : -1, dx);
+        this.page(dx < 0 === (this.forward() === 1) ? 1 : -1);
         return;
       }
       // Not far enough: the photo and the backdrop ease back together.
@@ -642,11 +692,15 @@ export class RubyLightboxView {
 
   /** Back into the thumbnail the viewer shows now. Holds the dialog open until it lands. */
   private morphBack(): void {
+    this.closing = true;
     this.cancelFit?.();
     const el = this.media().nativeElement;
+    // Measured with its drag or slide, which then ends: the morph carries on from what is on screen.
     const r = el.getBoundingClientRect();
+    const { opacity } = getComputedStyle(el);
+    cancelAnimations(el);
     el.style.transform = '';
-    const from: Box = { x: r.left, y: r.top, w: r.width, h: r.height, r: 0 };
+    const from: Box = { x: r.left, y: r.top, w: r.width, h: r.height, r: this.drawn.r };
     const backdrop = this.backdrop().nativeElement;
     const fade = parseFloat(nonEmpty(backdrop.style.opacity) ?? '1');
     const item = this.current();
@@ -655,6 +709,9 @@ export class RubyLightboxView {
     );
     // ng-primitives waits for the overlay's animations before it removes the viewer.
     if (isNonZero(duration)) {
+      if (Number(opacity) < 1) {
+        el.animate([{ opacity }, { opacity: 1 }], { duration, easing: this.motion.spring });
+      }
       this.host.animate([{ opacity: 1 }, { opacity: 1 }], { duration });
     }
   }
@@ -670,6 +727,7 @@ export class RubyLightboxView {
     done?: () => void,
   ): number {
     this.stop?.();
+    this.goal = to;
     const duration = this.motion.ms(RUBY_DURATION.morph * 1.1);
     if (!isNonZero(duration)) {
       this.place(to, fadeTo);
@@ -713,6 +771,7 @@ export class RubyLightboxView {
   }
 
   private place(box: Box, fade: number): void {
+    this.drawn = box;
     const el = this.media().nativeElement;
     Object.assign(el.style, {
       left: `${box.x}px`,
@@ -722,18 +781,6 @@ export class RubyLightboxView {
     });
     el.style.clipPath = box.r > 0.5 ? roundedClip(box.w, box.h, box.r, this.smooth) : '';
     this.backdrop().nativeElement.style.opacity = `${Math.max(0, Math.min(1, fade))}`;
-  }
-
-  /** Where the photo is placed now, before any drag or slide transform. */
-  private placedBox(): Box {
-    const el = this.media().nativeElement;
-    return {
-      x: el.offsetLeft,
-      y: el.offsetTop,
-      w: el.offsetWidth,
-      h: el.offsetHeight,
-      r: 0,
-    };
   }
 
   private thumbBox(item: RubyLightbox): Box {

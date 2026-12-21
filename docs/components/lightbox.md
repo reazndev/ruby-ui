@@ -112,11 +112,12 @@ A single image that needs actions can sit in a group of one; the pager shows onl
 
 - For a slide that opens a lightbox, put a named `<button rubyLightbox>` inside a `<div rubySlide>`. The wrapper announces the position and the button keeps its action name. A button used directly as a slide also keeps its native role and name.
 - The viewer is a dialog: focus moves in, Escape closes it, and focus returns to the thumbnail it closes on (after paging, the current one).
-- Arrow keys page. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
+- Arrow keys page. In RTL the next photo is on the left, as in the carousel. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
 - The viewer's alt text is the thumbnail's `alt`, so write real alt text on the thumbnail. A video item uses it as the player's accessible name.
 - Buttons in `rubyLightboxActions` need their own accessible names.
 - On a video, the arrow keys seek while the scrubber has focus and page the viewer otherwise. A paged video starts paused.
 - A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
+- While the full-size file loads, the thumbnail's picture stands in for it. The frame then eases to the file's own shape if the thumbnail was cropped.
 - Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. A swipe too short to close eases the photo and the backdrop back together. Pages with a different aspect ease the frame to the new size. One finger drags; a second finger is ignored by the drag, and two fingers pinch-zoom the page. At Instant everything jumps.
 
 ## Restyling
