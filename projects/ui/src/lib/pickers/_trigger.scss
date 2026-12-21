@@ -38,5 +38,6 @@
   @include text.center-label;
   flex: 1;
   min-width: 0;
+  text-align: start;
   @include text.truncate;
 }
