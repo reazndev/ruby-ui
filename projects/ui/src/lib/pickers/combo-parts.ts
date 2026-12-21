@@ -28,7 +28,7 @@ import {
   NgpComboboxPortal,
 } from 'ng-primitives/combobox';
 
-import { optionName, type RubyPickOption, updateQuery } from './option';
+import { heldWhileClosing, optionName, type RubyPickOption, updateQuery } from './option';
 import {
   RubyOptionContent,
   RubyOptionEmpty,
@@ -300,7 +300,7 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-option-list
-      [rubySkeleton]="loading()"
+      [rubySkeleton]="view().loading"
       [look]="look()"
       [multiple]="multiple()"
       [active]="combo().activeDescendantManager.id()"
@@ -310,8 +310,8 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
       (scrollEnd)="scrollEnd.emit()"
     >
       <!-- Ranking can move a row without changing its identity. Keep keyboard order in sync. -->
-      @for (o of rows(); track o.value) {
-        @if (o.group && o.group !== rows()[$index - 1]?.group) {
+      @for (o of view().rows; track o.value) {
+        @if (o.group && o.group !== view().rows[$index - 1]?.group) {
           <ruby-option-group
             [name]="o.group"
             [template]="groupTemplate()"
@@ -322,32 +322,32 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
           ngpComboboxOption
           [ngpComboboxOptionIndex]="$index"
           [ngpComboboxOptionValue]="comboValue(o.value)"
-          [attr.aria-label]="optionName(o, !!row() && !loading())"
+          [attr.aria-label]="optionName(o, !!row() && !view().loading)"
           [ngpComboboxOptionDisabled]="!!o.disabled"
         >
           <ruby-option-content
-            [row]="loading() ? undefined : row()"
+            [row]="view().loading ? undefined : row()"
             [option]="o"
             [selected]="selected(o.value)"
-            [query]="query()"
+            [query]="view().query"
           />
         </div>
       }
-      @if (create(); as c) {
+      @if (view().create; as c) {
         <!-- Always the default row: a custom row template expects a real option. -->
         <div
           class="ruby-option"
           ngpComboboxOption
-          [ngpComboboxOptionIndex]="rows().length"
+          [ngpComboboxOptionIndex]="view().rows.length"
           [ngpComboboxOptionValue]="c.value"
         >
           <ruby-option-content [option]="c" />
         </div>
-      } @else if (rows().length === 0) {
+      } @else if (view().rows.length === 0) {
         <ruby-option-empty
           [text]="emptyText()"
           [template]="emptyTemplate()"
-          [query]="query()"
+          [query]="view().query"
         />
       }
     </ruby-option-list>
@@ -373,9 +373,19 @@ export class RubyComboPanel<T> {
   /** The list reached its last rows (see RubyOptionList). */
   readonly scrollEnd = output<void>();
 
+  protected readonly view = heldWhileClosing(
+    () => ({
+      rows: this.rows(),
+      query: this.query(),
+      loading: this.loading(),
+      create: this.create(),
+    }),
+    () => !this.combo().open(),
+  );
+
   protected selected(value: T): boolean {
     return (
-      !this.loading() &&
+      !this.view().loading &&
       this.selection().some(
         (v) => v !== undefined && this.combo().compareWith()(comboValue(v), comboValue(value)),
       )

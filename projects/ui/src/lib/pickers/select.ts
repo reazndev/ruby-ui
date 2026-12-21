@@ -31,6 +31,7 @@ import { uniqueId } from 'ng-primitives/utils';
 
 import {
   compareValues,
+  heldWhileClosing,
   isTypingKey,
   listOf,
   optionName,
@@ -223,14 +224,14 @@ export class RubySelectValueTemplate<T = any> {
               ngpSelectInput
               [id]="searchId"
               [placeholder]="searchPlaceholder()"
-              [value]="query()"
+              [value]="view().query"
               (input)="searched($event)"
             />
             <button rubySearchClear></button>
           </ruby-field>
           <ruby-option-list
             ngpSelectList
-            [rubySkeleton]="loading()"
+            [rubySkeleton]="view().loading"
             [attr.aria-label]="host.getAttribute('aria-label')"
             [active]="state.activeDescendantManager.id()"
             (activate)="activate($event)"
@@ -240,7 +241,7 @@ export class RubySelectValueTemplate<T = any> {
           </ruby-option-list>
         } @else {
           <ruby-option-list
-            [rubySkeleton]="loading()"
+            [rubySkeleton]="view().loading"
             [active]="state.activeDescendantManager.id()"
             (activate)="activate($event)"
             (scrollEnd)="scrollEnd.emit()"
@@ -249,8 +250,8 @@ export class RubySelectValueTemplate<T = any> {
           </ruby-option-list>
         }
         <ng-template #optionRows>
-          @for (o of rows(); track o.value) {
-            @if (o.group && o.group !== rows()[$index - 1]?.group) {
+          @for (o of view().rows; track o.value) {
+            @if (o.group && o.group !== view().rows[$index - 1]?.group) {
               <ruby-option-group
                 [name]="o.group"
                 [template]="groupTemplate()"
@@ -260,21 +261,21 @@ export class RubySelectValueTemplate<T = any> {
               class="ruby-option"
               ngpSelectOption
               [ngpSelectOptionValue]="o.value"
-              [attr.aria-label]="optionName(o, !!optionTemplate() && !loading())"
+              [attr.aria-label]="optionName(o, !!optionTemplate() && !view().loading)"
               [ngpSelectOptionDisabled]="!!o.disabled"
             >
               <ruby-option-content
-                [row]="loading() ? undefined : optionTemplate()"
+                [row]="view().loading ? undefined : optionTemplate()"
                 [option]="o"
                 [selected]="isSelected(o.value)"
-                [query]="query()"
+                [query]="view().query"
               />
             </div>
           } @empty {
             <ruby-option-empty
               [text]="emptyText()"
               [template]="emptyTemplate()"
-              [query]="query()"
+              [query]="view().query"
             />
           }
         </ng-template>
@@ -375,6 +376,13 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   protected readonly selected = computed(() => this.known()[0] ?? null);
   protected readonly rows = computed(() =>
     optionRows(this.options(), this.search() && this.filter() ? this.query() : '', this.loading()),
+  );
+
+  /** ng-primitives still counts a closing list as open. */
+  private readonly closing = computed(() => this.state.overlay()?.isClosing() === true);
+  protected readonly view = heldWhileClosing(
+    () => ({ rows: this.rows(), query: this.query(), loading: this.loading() }),
+    this.closing,
   );
 
   private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);
