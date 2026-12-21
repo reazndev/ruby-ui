@@ -54,7 +54,7 @@ interface Metrics {
     '[attr.data-dragging]': 'scrubbing() ? "" : null',
     '(keydown)': 'repeating.set($event.repeat)',
     '(keyup)': 'repeating.set(false); commitGesture()',
-    '(focusout)': 'commitGesture()',
+    '(focusout)': 'repeating.set(false); commitGesture()',
   },
 })
 export abstract class RubySliderBase<T> extends RubyFormControl<T> {

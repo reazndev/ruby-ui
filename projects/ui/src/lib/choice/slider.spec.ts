@@ -75,3 +75,16 @@ it('measures presses from the right edge in right-to-left text', () => {
   pointer(find('.track'), 'pointerdown', 140);
   expect(value()).toBe(80);
 });
+
+it('leaves its dragging state when focus goes while an arrow key is held', () => {
+  const { fixture, find } = render();
+  const thumb = find('.thumb');
+  thumb.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'ArrowRight', repeat: true, bubbles: true }),
+  );
+  fixture.detectChanges();
+  expect(find('ruby-slider').hasAttribute('data-dragging')).toBe(true);
+  thumb.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+  fixture.detectChanges();
+  expect(find('ruby-slider').hasAttribute('data-dragging')).toBe(false);
+});
