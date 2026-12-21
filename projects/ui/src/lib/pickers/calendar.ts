@@ -913,5 +913,7 @@ function periodOf(d: Date, view: RubyCalendarView, firstDayOfWeek: number): numb
   if (view !== 'week') {
     return d.getFullYear() * 12 + d.getMonth();
   }
-  return Math.round(startOfWeek(d, firstDayOfWeek).getTime() / 864e5 / 7);
+  // Counted in UTC days, which are all 24 hours long; a local week that changes the clocks is not.
+  const start = startOfWeek(d, firstDayOfWeek);
+  return Math.floor(Date.UTC(start.getFullYear(), start.getMonth(), start.getDate()) / 864e5 / 7);
 }
