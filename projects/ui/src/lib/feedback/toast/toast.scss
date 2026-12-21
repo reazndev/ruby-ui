@@ -111,16 +111,16 @@
   --sy: var(--ngp-toast-swipe-amount-y, 0px);
   transition: none;
 }
-:host([data-swiping='true'][data-swipe-direction='left']) {
+:host([data-swiping='true'][data-swipe-direction='left']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (-1 * var(--ngp-toast-swipe-x, 0) - 45) / 70, 1));
 }
-:host([data-swiping='true'][data-swipe-direction='right']) {
+:host([data-swiping='true'][data-swipe-direction='right']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (var(--ngp-toast-swipe-x, 0) - 45) / 70, 1));
 }
-:host([data-swiping='true'][data-swipe-direction='top']) {
+:host([data-swiping='true'][data-swipe-direction='top']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (-1 * var(--ngp-toast-swipe-y, 0) - 45) / 70, 1));
 }
-:host([data-swiping='true'][data-swipe-direction='bottom']) {
+:host([data-swiping='true'][data-swipe-direction='bottom']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (var(--ngp-toast-swipe-y, 0) - 45) / 70, 1));
 }
 
