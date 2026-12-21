@@ -19,17 +19,17 @@ function entry(test: (parts: ReturnType<typeof setup>) => void): void {
 }
 
 function setup() {
-  let deliver: IntersectionObserverCallback | undefined;
+  let deliver: ((entries: ReadonlyArray<{ isIntersecting: boolean }>) => void) | undefined;
   const disconnect = vi.fn();
   const animation = { pause: vi.fn(), play: vi.fn(), cancel: vi.fn() };
   vi.stubGlobal(
     'IntersectionObserver',
     class {
-      constructor(callback: IntersectionObserverCallback) {
-        deliver = callback;
-      }
       observe = vi.fn();
       disconnect = disconnect;
+      constructor(callback: NonNullable<typeof deliver>) {
+        deliver = callback;
+      }
     },
   );
   TestBed.configureTestingModule({
@@ -40,12 +40,7 @@ function setup() {
   Object.defineProperty(host.querySelector('section'), 'animate', { value: () => animation });
   fixture.detectChanges();
   const cross = (...states: boolean[]) =>
-    deliver!(
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The entry reads only isIntersecting.
-      states.map((isIntersecting) => ({ isIntersecting }) as IntersectionObserverEntry),
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The callback ignores the observer.
-      {} as IntersectionObserver,
-    );
+    deliver!(states.map((isIntersecting) => ({ isIntersecting })));
   return { fixture, animation, disconnect, cross };
 }
 

@@ -6,17 +6,17 @@ import { RubyShapeAnimator } from './animator';
 afterEach(() => vi.unstubAllGlobals());
 
 it('draws a shape again when its box resizes after the frame painted it', () => {
-  let resized: ResizeObserverCallback | undefined;
+  let resized: ((entries: ReadonlyArray<{ target: Element }>) => void) | undefined;
   let frame: FrameRequestCallback | undefined;
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      constructor(callback: ResizeObserverCallback) {
-        resized = callback;
-      }
       observe = vi.fn();
       unobserve = vi.fn();
       disconnect = vi.fn();
+      constructor(callback: NonNullable<typeof resized>) {
+        resized = callback;
+      }
     },
   );
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
@@ -33,7 +33,6 @@ it('draws a shape again when its box resizes after the frame painted it', () => 
   frame!(0);
   expect(measure).toHaveBeenCalledTimes(1);
 
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The animator reads only the target of an entry.
-  resized!([{ target: el } as unknown as ResizeObserverEntry], {} as ResizeObserver);
+  resized!([{ target: el }]);
   expect(measure).toHaveBeenCalledTimes(2);
 });
