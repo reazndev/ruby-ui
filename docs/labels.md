@@ -133,6 +133,7 @@ interface RubyLabels {
   // Save bar
   unsavedChanges: string;
   changesSaved: string;
+  saveFailed: string;
   changesDiscarded: string;
   discard: string;
   save: string;

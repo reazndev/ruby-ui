@@ -51,6 +51,7 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 |---|---|
 | `dirty` | Shows the bar while true. It rises from the bottom edge |
 | `saving` | Save shows a spinner; Discard is disabled; the shortcuts stop working |
+| `failed` | The note says "Save failed" in the danger colour while true. Set it when a save fails and clear it on the next save. The bar stays up, because the changes are still unsaved |
 | `note` | The text on the left. Default "Unsaved changes" |
 | `confirmDiscard` | On by default. The first Escape asks "Discard changes?"; a second Escape within four seconds discards. Off: the first Escape discards |
 | `saveDisabled` | Save is disabled and ⌘S does nothing, for example while a field is invalid. ⌘S still stays with the bar, so the browser's Save page dialog does not open. Discard keeps working |
@@ -61,6 +62,33 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 | `(discard)` | Discard pressed, by the button, or Escape once confirmed |
 
 ## Patterns
+
+### A save that can fail
+
+```html
+<ruby-save-bar
+  [dirty]="dirty()"
+  [saving]="saving()"
+  [failed]="failed()"
+  (save)="save()"
+  (discard)="reset()"
+/>
+```
+
+```ts
+async save(): Promise<void> {
+  this.failed.set(false);
+  this.saving.set(true);
+  try {
+    await this.api.save(this.values());
+    this.dirty.set(false);
+  } catch {
+    this.failed.set(true);
+  } finally {
+    this.saving.set(false);
+  }
+}
+```
 
 ### Template-driven forms
 
@@ -114,6 +142,7 @@ Keep a copy of the saved values in `original`. After a successful save, update t
 ## Accessibility and motion
 
 - The bar is a region labelled "Unsaved changes". When it appears, the note is announced politely.
+- `failed` announces "Save failed" politely. Say why it failed next to the field or in a [toast](toast-card.md).
 - Escape with confirmation asks "Discard changes?" in the note and turns Discard into the danger style. It disarms after four seconds.
 - The shortcuts are active while the bar shows: ⌘S or Ctrl+S saves, Escape discards (or asks first).
 - Motion: the pill rises from the bottom edge with ease-out and sinks out when it is clean. Undoing a change while it rises turns it around where it is. "Discard changes?" cross-fades with the note, and a note too long for the pill fades out at the edge. At Instant, it appears at once.

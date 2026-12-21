@@ -52,6 +52,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
 
   unsavedChanges: 'Unsaved changes',
   changesSaved: 'Changes saved',
+  saveFailed: 'Save failed',
   changesDiscarded: 'Changes discarded',
   discard: 'Discard',
   save: 'Save',

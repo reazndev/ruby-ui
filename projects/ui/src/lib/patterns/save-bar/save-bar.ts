@@ -2,6 +2,7 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   ElementRef,
@@ -15,6 +16,7 @@ import {
 
 import { RubyButton } from '../../actions/button';
 import { RubyContentSwap } from '../../effects/content-swap';
+import { scrollerOf } from '../../foundations/dom';
 import { tween } from '../../foundations/motion/drag';
 import { easeIo } from '../../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
@@ -33,7 +35,8 @@ const ARM_MS = 4000;
  * the form: it rises from the bottom while `dirty` is true and sticks to the bottom of the scroll
  * container, floating over long content. While it shows, ⌘S / Ctrl+S saves and Escape discards.
  * With `confirmDiscard` (the default) the first Escape only asks, and a second one within a few
- * seconds discards. Extra buttons with the `rubySaveBarAction` attribute sit before Discard.
+ * seconds discards. `failed` turns the note into an error. Extra buttons with the
+ * `rubySaveBarAction` attribute sit before Discard.
  *
  *   <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
  */
@@ -61,12 +64,12 @@ const ARM_MS = 4000;
     >
       <span
         class="ruby-save-bar-note"
-        [attr.data-armed]="armed() ? '' : null"
+        [attr.data-alert]="armed() || failed() ? '' : null"
       >
         <ruby-content-swap
-          [key]="armed()"
+          [key]="message()"
           [direction]="0"
-          >{{ armed() ? labels.discardAsk : note() }}</ruby-content-swap
+          >{{ message() }}</ruby-content-swap
         >
       </span>
       <ng-content select="[rubySaveBarAction]" />
@@ -92,6 +95,8 @@ export class RubySaveBar {
   protected readonly labels = injectRubyLabels();
   readonly dirty = input(false, { transform: booleanAttribute });
   readonly saving = input(false, { transform: booleanAttribute });
+  /** The last save failed: the note says so until this turns false. Clear it on the next save. */
+  readonly failed = input(false, { transform: booleanAttribute });
   readonly noteOverride = input<string>(undefined, { alias: 'note' });
   readonly note = injectLabelOr(this.noteOverride, 'unsavedChanges');
   /** The first Escape asks before discarding. */
@@ -108,6 +113,12 @@ export class RubySaveBar {
   readonly discard = output<void>();
 
   protected readonly armed = signal(false);
+  protected readonly message = computed(() => {
+    if (this.armed()) {
+      return this.labels.discardAsk;
+    }
+    return this.failed() ? this.labels.saveFailed : this.note();
+  });
   private readonly announcer = inject(RubyAnnouncer);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
@@ -138,7 +149,15 @@ export class RubySaveBar {
         }
       });
     });
-    // Apart from the effect above, so moving the keys to another scope does not announce again.
+    effect(() => {
+      if (!this.dirty() || !this.failed()) {
+        return;
+      }
+      // Undoing the changes by hand later must not announce this save as done.
+      this.outcome = undefined;
+      this.announcer.polite(this.labels.saveFailed).catch((error: unknown) => reportError(error));
+    });
+    // Apart from the first effect, so moving the keys to another scope does not announce again.
     effect((onCleanup) => {
       if (!this.dirty()) {
         return;
@@ -234,14 +253,4 @@ export class RubySaveBar {
       this.disarm = setTimeout(() => this.armed.set(false), ARM_MS);
     }
   }
-}
-
-/** The container the bar sticks to: the nearest ancestor that scrolls, or the page. */
-function scrollerOf(host: HTMLElement): Element {
-  for (let el = host.parentElement; el; el = el.parentElement) {
-    if (/auto|scroll/.test(getComputedStyle(el).overflowY)) {
-      return el;
-    }
-  }
-  return host.ownerDocument.scrollingElement ?? host.ownerDocument.documentElement;
 }
