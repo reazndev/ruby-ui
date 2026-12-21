@@ -52,8 +52,8 @@ interface Flight {
   from: RubyBox;
   /** Its box in the dialog, relative to the dialog's top-left corner. */
   to: RubyBox;
-  /** Text is moved and scaled; the cover is resized so it never stretches. */
-  scale: boolean;
+  /** Text is moved and scaled: its size on the card over its size in the dialog. The cover is resized. */
+  scale?: number;
 }
 
 /**
@@ -224,6 +224,8 @@ export class RubyMorphDialog {
   private readonly motion = inject(RubyMotion);
   private root: HTMLElement | null = null;
   private flights: Flight[] = [];
+  /** How far the dialog's content is scrolled; the shared parts leave from where they are on screen. */
+  private scrolled = 0;
   /** How far (px) the sheet is dragged down from its place; negative is a stretch upwards. */
   private drop = 0;
   /** The scrim's share left by the drag, held while a dismissed sheet folds back. */
@@ -262,7 +264,7 @@ export class RubyMorphDialog {
         this.dropFade = this.scrimLeft(this.drop, nonZeroOr(this.shell()?.offsetHeight, 1));
       }
       root.removeAttribute('data-settled');
-      root.querySelector('.ruby-md-inner')?.scrollTo({ top: 0 });
+      this.scrolled = root.querySelector('.ruby-md-inner')?.scrollTop ?? 0;
     },
     detached: () => {
       this.scroll.disable();
@@ -271,6 +273,7 @@ export class RubyMorphDialog {
       this.stopDrop = null;
       this.root = null;
       this.flights = [];
+      this.scrolled = 0;
       this.drop = 0;
       this.dropFade = 1;
     },
@@ -285,6 +288,7 @@ export class RubyMorphDialog {
     const inner = root.querySelector<HTMLElement>('.ruby-md-inner')!;
     const shell = root.querySelector<HTMLElement>('.ruby-md-shell')!;
     const flying = [...root.querySelectorAll<HTMLElement>('.ruby-md-fly')];
+    const { scrollTop } = inner;
     // Read the resting layout, not wherever the last frame left the parts.
     inner.style.height = '';
     inner.style.width = sheet ? `${vw}px` : '';
@@ -293,6 +297,9 @@ export class RubyMorphDialog {
     const width = inner.offsetWidth;
     const height = sheet ? vh - SHEET_TOP : Math.min(inner.offsetHeight, vh - MARGIN * 2);
     inner.style.height = `${height}px`;
+    // Measuring at full height dropped the scroll position.
+    inner.scrollTop = scrollTop;
+    this.scrolled = inner.scrollTop;
 
     const card = this.card().nativeElement;
     const local = (
@@ -314,28 +321,40 @@ export class RubyMorphDialog {
         radius(cs.borderBottomLeftRadius),
       ];
     };
+    /** `local`, in the dialog's scrolled content rather than in the part of it on screen. */
+    const inContent = (el: Element, r?: RubyBox['radii']): RubyBox => {
+      const box = local(el, inner, r);
+      return { ...box, y: box.y + this.scrolled };
+    };
     const cover = card.querySelector('.ruby-md-cover')!;
     this.flights = [
       {
         el: root.querySelector<HTMLElement>('.ruby-md-cover.ruby-md-fly')!,
         from: local(cover, card, radii(cover)),
-        to: local(
+        to: inContent(
           root.querySelector('.ruby-md-cover-slot')!,
-          inner,
           radii(root.querySelector('.ruby-md-cover-slot')!),
         ),
-        scale: false,
       },
-      ...['.ruby-md-title', '.ruby-md-meta']
-        .map(
-          (cls) =>
-            [
-              card.querySelector(cls),
-              root.querySelector<HTMLElement>(`${cls}.ruby-md-fly`),
-            ] as const,
-        )
-        .filter((pair): pair is readonly [Element, HTMLElement] => !!pair[0] && !!pair[1])
-        .map(([from, el]) => ({ el, from: local(from, card), to: local(el, inner), scale: true })),
+      ...(
+        [
+          ['.ruby-md-title', this.titleTemplate()],
+          ['.ruby-md-meta', this.metaTemplate()],
+        ] as const
+      ).flatMap(([cls, template]) => {
+        const small = card.querySelector(cls);
+        const el = root.querySelector<HTMLElement>(`${cls}.ruby-md-fly`);
+        if (!small || !el) {
+          return [];
+        }
+        const from = local(small, card);
+        const to = inContent(el);
+        // A template sets its own text sizes, so only its box can tell how much it shrinks.
+        const { scale, inset } = template
+          ? { scale: from.height / nonZeroOr(to.height, 1), inset: 0 }
+          : textFit(small, el);
+        return [{ el, from: { ...from, y: from.y + inset }, to, scale }];
+      }),
     ];
     return sheet
       ? { x: 0, y: SHEET_TOP, width, height, radii: [r, r, 0, 0] }
@@ -447,18 +466,20 @@ export class RubyMorphDialog {
       // shell's top-left corner, so it is written relative to where the shell is this frame.
       const want = mixBox(
         { ...f.from, x: from.x + f.from.x, y: from.y + f.from.y },
-        { ...f.to, x: to.x + f.to.x, y: to.y + f.to.y },
+        { ...f.to, x: to.x + f.to.x, y: to.y + f.to.y - this.scrolled },
         p,
       );
-      if (f.scale) {
-        const k = want.height / f.to.height;
+      const x = want.x - box.x;
+      const y = want.y - box.y + this.scrolled;
+      if (f.scale !== undefined) {
+        const k = f.scale + (1 - f.scale) * p;
         f.el.style.setProperty(
           'transform',
-          `translate(${want.x - box.x - f.to.x}px, ${want.y - box.y - f.to.y}px) scale(${k})`,
+          `translate(${x - f.to.x}px, ${y - f.to.y}px) scale(${k})`,
         );
         return;
       }
-      placeBox(f.el, { ...want, x: want.x - box.x, y: want.y - box.y });
+      placeBox(f.el, { ...want, x, y });
     });
   }
 
@@ -466,4 +487,17 @@ export class RubyMorphDialog {
     const shape = this.shape();
     return shape ? [shape] : [];
   }
+}
+
+/**
+ * How text in the dialog shrinks to the same text on the card, by font size: a box that wraps on the
+ * card says nothing about its letters. `inset` centres the shrunk line in the card's first line.
+ */
+function textFit(card: Element, dialog: Element): { scale: number; inset: number } {
+  const [small, large] = [card, dialog].map((el) => {
+    const { fontSize, lineHeight } = getComputedStyle(el);
+    return { font: parseFloat(fontSize), line: parseFloat(lineHeight) };
+  });
+  const scale = nonZeroOr(small.font / large.font, 1);
+  return { scale, inset: nonZeroOr((small.line - large.line * scale) / 2, 0) };
 }
