@@ -275,16 +275,18 @@ export class DitherEffect {
     this.rows = rows;
     this.cell = cell;
     this.dirty = true;
-    this.mask = null;
     this.luminance.values = new Float32Array(cols * rows);
     this.index = new Uint8Array(cols * rows);
     this.small.width = cols;
     this.small.height = rows;
     this.image = this.smallCtx.createImageData(cols, rows);
-    // A resize keeps the revealed state instead of replaying the entrance.
-    if (this.entered) {
-      this.mask = new RevealMask(cols, rows, thresholdMapFor(this.options.algorithm), 1);
-    }
+    // A resize keeps what shows: an entrance doesn't replay and a hovered picture stays clean.
+    this.mask &&= new RevealMask(
+      cols,
+      rows,
+      thresholdMapFor(this.options.algorithm),
+      this.mask.target,
+    );
   }
 
   private loadPalette(theme: number): void {
