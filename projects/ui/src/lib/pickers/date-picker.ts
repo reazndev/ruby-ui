@@ -136,6 +136,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       <ruby-field class="ruby-date-segments">
         <ruby-segments
           ngpFormControl
+          [ngpFormControlDisabled]="isDisabled()"
           [attr.aria-label]="label()"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"

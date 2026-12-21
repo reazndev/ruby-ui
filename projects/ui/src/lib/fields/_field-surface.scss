@@ -24,7 +24,7 @@
   &:focus-within > ruby-icon:first-of-type {
     color: var(--fg-2);
   }
-  $disabled: ':has(:is(.ruby-input, .ruby-textarea, .ruby-native-select, .ruby-nf-input):disabled)';
+  $disabled: ':has(:is(:is(.ruby-input, .ruby-textarea, .ruby-native-select, .ruby-nf-input):disabled, .ruby-segments[data-disabled]))';
   &#{$disabled} {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;

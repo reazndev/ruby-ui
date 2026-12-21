@@ -30,6 +30,10 @@
   gap: 12px;
   width: var(--ruby-color-picker-width, 232px);
   max-width: calc(100vw - 56px);
+
+  &[inert] {
+    opacity: var(--disabled-opacity);
+  }
 }
 
 @mixin well {
