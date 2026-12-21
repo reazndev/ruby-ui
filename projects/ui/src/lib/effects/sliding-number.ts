@@ -15,6 +15,7 @@ import {
 
 import { loadEffectStyles } from './styles';
 import { injectRubyLocale, rubyNumberFormat } from '../foundations/config/locale';
+import { cancelAnimations } from '../foundations/dom';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubySpring } from '../foundations/motion/spring';
@@ -308,6 +309,7 @@ export class RubySlidingNumber {
     if (!animate) {
       order.filter((c) => !current.has(c)).forEach((c) => c.el.remove());
       this.cells = next;
+      kept.forEach((c) => c && cancelAnimations(c.el));
       for (const c of symbols) {
         c.el.textContent = c.text;
       }
@@ -334,6 +336,8 @@ export class RubySlidingNumber {
   private changeSymbol(cell: Cell, duration: number, easing: string): void {
     const { el, text } = cell;
     const from = layoutSize(el)[0];
+    // A swap still running would hold the new text at its own width while it is measured.
+    cancelAnimations(el);
     el.textContent = text;
     const to = layoutSize(el)[0];
     el.animate(
@@ -358,6 +362,8 @@ export class RubySlidingNumber {
 
   private leave(cell: Cell, dir: number, duration: number): void {
     const width = layoutSize(cell.el)[0];
+    // A cell that was still entering leaves from where it had got to.
+    const { opacity, transform } = getComputedStyle(cell.el);
     const done = () => {
       cell.el.remove();
       this.cells = this.cells.filter((c) => c !== cell);
@@ -365,7 +371,7 @@ export class RubySlidingNumber {
     cell.el
       .animate(
         [
-          { width: `${width}px`, opacity: 1, transform: 'none' },
+          { width: `${width}px`, opacity, transform },
           { width: '0px', opacity: 0, transform: `translateY(${-dir * 45}%) scale(0.85)` },
         ],
         { duration: duration * 0.7, easing: RUBY_EASE.out, fill: 'forwards' },
