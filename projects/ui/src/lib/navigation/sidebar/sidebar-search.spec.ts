@@ -1,11 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { RubySidebarImports } from './sidebar';
 import { sidebarSearch } from './sidebar-search';
 import { fixtureHost } from '../../../fixture-host';
-import { RubyMotion } from '../../foundations/motion/motion';
 
 @Component({
   imports: [RubySidebarImports],
@@ -39,14 +38,6 @@ class SidebarHost {
   readonly query = signal('');
   readonly account = signal(false);
 }
-
-// setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
-beforeEach(() => TestBed.inject(RubyMotion).setSpeed(0));
-afterEach(() => {
-  localStorage.clear();
-  sessionStorage.clear();
-  document.documentElement.removeAttribute('data-speed');
-});
 
 describe('Sidebar search', () => {
   it('ranks exact labels over related destinations and keeps unrelated words out', () => {

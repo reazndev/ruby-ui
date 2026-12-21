@@ -192,9 +192,10 @@ export class RubyCollapsibleContent {
       const { opacity, filter } = getComputedStyle(inner);
       const from = fade?.playState === 'running' ? { opacity, filter } : open ? CLOSED : OPEN;
       fade?.cancel();
-      fade = isNonZero(duration)
-        ? inner.animate([from, open ? OPEN : CLOSED], { duration, easing: RUBY_EASE.out })
-        : undefined;
+      fade =
+        isNonZero(duration) && typeof inner.animate === 'function'
+          ? inner.animate([from, open ? OPEN : CLOSED], { duration, easing: RUBY_EASE.out })
+          : undefined;
     });
     watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
     inject(DestroyRef).onDestroy(() => {
