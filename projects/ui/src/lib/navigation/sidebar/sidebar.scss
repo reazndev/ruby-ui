@@ -81,10 +81,9 @@
   min-width: 0;
   // Grows with a taller header, such as a two-line workspace switcher.
   min-height: var(--item-h);
-  padding-left: 10px;
+  padding-inline-start: 10px;
   transition:
-    padding-left var(--t-morph) var(--ease-io),
-    padding-right var(--t-morph) var(--ease-io),
+    padding-inline var(--t-morph) var(--ease-io),
     gap var(--t-morph) var(--ease-io);
 
   // A header gets a hairline under it, across the whole column.
@@ -107,7 +106,7 @@
 
 .ruby-side-toggle {
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--fg-3);
 }
 
@@ -195,6 +194,14 @@ $item-transition:
     opacity var(--t-hover) var(--ease-out);
   @media (hover: none) {
     opacity: 1;
+  }
+}
+
+// Closed, the chevron points along the row, towards its end.
+@mixin closed-chevron {
+  transform: rotate(-90deg);
+  &:dir(rtl) {
+    transform: rotate(90deg);
   }
 }
 
@@ -307,7 +314,7 @@ $item-transition:
     opacity: 1;
   }
   .ruby-side-group[data-closed] > & ruby-icon {
-    transform: rotate(-90deg);
+    @include closed-chevron;
   }
 }
 
@@ -322,7 +329,7 @@ $item-transition:
   color: var(--fg);
 }
 .ruby-side-group[data-closed] > .ruby-side-item > .ruby-side-chevron {
-  transform: rotate(-90deg);
+  @include closed-chevron;
 }
 
 .ruby-side-section[data-nested] {
@@ -413,13 +420,14 @@ $item-transition:
   @media (pointer: coarse) {
     min-height: interactions.$touch-size;
   }
-  padding: 0 10px 0 var(--item-pad);
+  padding-block: 0;
+  padding-inline: var(--item-pad) 10px;
   border: 0;
   border-radius: var(--item-r);
   background: none;
   color: var(--fg-2);
   font: var(--weight) var(--ruby-sidebar-font-size, 13px) var(--font);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   white-space: nowrap;
   overflow: clip;
@@ -609,10 +617,9 @@ $item-transition:
 
 // Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
 .ruby-sidebar[data-collapsed] {
-  // The toggle keeps to the right; the padding slides it to the rail's centre.
+  // The toggle keeps to the end; the padding slides it to the rail's centre.
   .ruby-side-top {
-    padding-left: 0;
-    padding-right: calc((var(--side-rail) - 2 * var(--side-pad) - var(--h-sm)) / 2);
+    padding-inline: 0 calc((var(--side-rail) - 2 * var(--side-pad) - var(--h-sm)) / 2);
     gap: 0;
   }
   .ruby-side-top > [rubySidebarHeader] {
@@ -705,7 +712,7 @@ $item-transition:
 
 // Rail on phones: no expand toggle, so the header has nothing to hold.
 .ruby-sidebar[data-mobile='rail'] .ruby-side-top {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 // Drawer (phones): the main panel is the whole screen; the sidebar slides in from the inline start
