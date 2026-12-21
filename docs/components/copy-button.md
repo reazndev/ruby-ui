@@ -96,6 +96,8 @@ The face and focus ring follow the button’s CSS radius in both copy states.
 - With text, the icon follows the label’s font size. Both scale with the face on hover and press.
 - After a copy, the icon morphs into a check and back. With text, the label slides up and
   back. The 1.6 s hold is feedback time, so it does not scale with the global speed.
+- The button keeps its width while `copiedLabel` is shorter than the label, so nothing beside it
+  moves. A longer `copiedLabel` widens it.
 
 ## Gotchas
 

@@ -6,7 +6,7 @@ import {
   Component,
   computed,
   DestroyRef,
-  type ElementRef,
+  ElementRef,
   inject,
   input,
   output,
@@ -18,6 +18,8 @@ import { NgpButton } from 'ng-primitives/button';
 
 import { RubyContentSwap } from '../effects';
 import { RubyButtonBody, RubyButtonSurface, type RubyButtonVariant } from './button-surface';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { layoutSize } from '../foundations/shape/box';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyCheck, rubyCopy } from '../icons';
 import { injectLabelOr } from '../services/labels';
@@ -48,6 +50,7 @@ const COPIED_MS = 1600;
     type: 'button',
     '[class.ruby-btn-only-icon]': '!hasText()',
     '[attr.data-copied]': 'copied() ? "" : null',
+    '[style.min-width.px]': 'held()',
     '(click)': 'copy()',
   },
   template: `
@@ -90,6 +93,8 @@ export class RubyCopyButton extends RubyButtonSurface {
 
   readonly copied = signal(false);
   protected readonly hasText = signal(false);
+  /** The button's width before the copy. "Copied" is often shorter, and must not pull neighbours in. */
+  protected readonly held = signal<number | null>(null);
   protected readonly faceVariant = computed(
     () => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'),
   );
@@ -99,6 +104,8 @@ export class RubyCopyButton extends RubyButtonSurface {
   private readonly text = viewChild.required<ElementRef<HTMLElement>>('text');
   private readonly clipboard = inject(Clipboard);
   private readonly announcer = inject(LiveAnnouncer);
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly motion = inject(RubyMotion);
   private timer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -111,12 +118,17 @@ export class RubyCopyButton extends RubyButtonSurface {
     if (!this.clipboard.copy(this.value())) {
       return;
     }
+    this.held.update((width) => width ?? layoutSize(this.host)[0]);
     this.set(true);
     this.announcer
       .announce(this.announce(), 'polite')
       .catch((error: unknown) => reportError(error));
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.set(false), COPIED_MS);
+    this.timer = setTimeout(() => {
+      this.set(false);
+      // The label eases back to its own width first.
+      this.timer = setTimeout(() => this.held.set(null), this.motion.ms(RUBY_DURATION.move));
+    }, COPIED_MS);
   }
 
   private set(copied: boolean): void {
