@@ -205,11 +205,21 @@ export abstract class RubyChipField<T> extends RubyComboField<T[]> {
         if (rows.height === previous?.height && rows.width === previous.width) {
           return;
         }
-        const animate = previous?.width === rows.width && rows.height > 0 && !this.motion.instant();
+        const instant = this.motion.instant();
+        const animate = previous?.width === rows.width && rows.height > 0 && !instant;
+        // Without the variable the field already has its new height, so take the change back out.
+        const held = field.style.getPropertyValue('--chip-rows') !== '';
+        const grown = held || !previous ? 0 : rows.height - previous.height;
+        const from = layoutSize(field)[1] - grown;
         previous = rows;
-        const [, from] = layoutSize(field);
         return () => {
           resize?.cancel();
+          // At Instant the field follows its rows in CSS. Resizing it here, inside the delivery,
+          // makes the browser report a ResizeObserver loop.
+          if (instant) {
+            field.style.removeProperty('--chip-rows');
+            return;
+          }
           field.style.setProperty('--chip-rows', `${rows.height}px`);
           if (!animate) {
             return;
