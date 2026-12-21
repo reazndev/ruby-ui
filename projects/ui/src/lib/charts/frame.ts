@@ -214,8 +214,9 @@ export class RubyChartFrame {
         return;
       }
       const io = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) {
+        (entries) => {
+          // A busy page can deliver several crossings at once.
+          if (!entries.some((entry) => entry.isIntersecting)) {
             return;
           }
           io.disconnect();
