@@ -220,6 +220,9 @@ export class RubyDock {
     const metrics = this.measure();
     return () => {
       this.metrics = metrics;
+      if (this.hot >= this.items().length) {
+        this.onHot(null);
+      }
       this.kick();
       // The hovered icon may have left the list.
       if (this.pointer !== null) {
