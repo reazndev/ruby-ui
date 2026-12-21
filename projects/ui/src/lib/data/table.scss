@@ -338,6 +338,10 @@
       align-items: center;
       width: auto !important;
     }
+    // The sort buttons wrap in a row here, so numeric ones keep their icon at the end like the rest.
+    .ruby-table-sort {
+      flex-direction: row;
+    }
     .ruby-table-row {
       position: relative;
       padding: 10px 12px;
