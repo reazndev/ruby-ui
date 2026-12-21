@@ -33,7 +33,6 @@ export const PAGE_GROUPS = [
   'Feedback',
   'Media',
   'AI',
-  'Patterns',
   'Effects',
   'Pixel effects',
   'Experimental',
@@ -803,7 +802,7 @@ export const PAGES: ShowcasePage[] = [
   {
     path: 'command-menu',
     title: 'Command menu',
-    group: 'Patterns',
+    group: 'Overlays',
     load: () =>
       import('./pat-command-menu/pat-command-menu-page').then((m) => m.PatCommandMenuPage),
   },
@@ -904,19 +903,19 @@ export const PAGES: ShowcasePage[] = [
   {
     path: 'settings-section',
     title: 'Settings section',
-    group: 'Patterns',
+    group: 'Layout',
     load: () => import('./pat-settings/pat-settings-page').then((m) => m.PatSettingsPage),
   },
   {
     path: 'save-bar',
     title: 'Save bar',
-    group: 'Patterns',
+    group: 'Feedback',
     load: () => import('./pat-save-bar/pat-save-bar-page').then((m) => m.PatSaveBarPage),
   },
   {
     path: 'theme-toggle',
     title: 'Theme toggle',
-    group: 'Patterns',
+    group: 'Actions',
     load: () =>
       import('./pat-theme-toggle/pat-theme-toggle-page').then((m) => m.PatThemeTogglePage),
   },

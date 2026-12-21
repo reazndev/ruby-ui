@@ -11,7 +11,6 @@ import {
   rubyListChecks,
   rubyListCollapse,
   rubyMousePointerClick,
-  rubyPuzzle,
   rubySparkles,
   rubyTable,
   rubyTextCursorInput,
@@ -40,7 +39,6 @@ const CATEGORY_ICONS: Partial<Record<PageGroup, RubyIconData>> = {
   Feedback: rubyBell,
   Media: rubyImage,
   AI: rubySparkles,
-  Patterns: rubyPuzzle,
   Blocks: rubyBlocks,
   Effects: rubyWandSparkles,
   'Pixel effects': rubyGrid3x3,
@@ -97,7 +95,6 @@ function collectionOf({ group }: ShowcasePage) {
     case 'Feedback':
     case 'Media':
     case 'AI':
-    case 'Patterns':
       return 'Core';
   }
 }
