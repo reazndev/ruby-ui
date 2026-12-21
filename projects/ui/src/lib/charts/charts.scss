@@ -103,6 +103,10 @@ ruby-donut-chart {
     outline-offset: var(--focus-offset);
   }
 }
+// The first size arrives after the first paint; until then every part sits in the top left corner.
+.ruby-chart-body[data-unmeasured] > * {
+  visibility: hidden;
+}
 .ruby-donut .ruby-chart-body {
   height: var(--chart-k-height, var(--chart-h, 200px));
 }

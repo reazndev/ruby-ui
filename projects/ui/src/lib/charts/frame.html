@@ -40,6 +40,7 @@
   class="ruby-chart-body"
   role="img"
   [attr.data-status]="status()"
+  [attr.data-unmeasured]="size().w ? null : ''"
   [attr.tabindex]="interactive() ? 0 : null"
   [attr.aria-label]="chart.ariaLabel() ?? chart.kind"
   [attr.aria-describedby]="srId"
