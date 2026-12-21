@@ -11,7 +11,7 @@ import {
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
 import { type RubyMeasure, rubySizes } from '../../foundations/layout/sizes';
 import { tween } from '../../foundations/motion/drag';
-import { easeIo } from '../../foundations/motion/easing';
+import { easeIo, easeOut } from '../../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 
 /** One link as the rail sees it: its box in the list and its depth. */
@@ -101,6 +101,7 @@ export class RubyTocRail {
   private ends: number[] = [];
   /** The fill length on screen, or null before the first layout. */
   private shown: number | null = null;
+  /** Stops the fill's move; unset while it rests. */
   private stop?: () => void;
 
   constructor() {
@@ -149,14 +150,20 @@ export class RubyTocRail {
       this.svg.setAttribute('height', String(height));
       this.svg.querySelectorAll('path').forEach((path) => path.setAttribute('d', d));
       const target = this.ends[this.current()] ?? 0;
+      // Easing in again at every section of a fast scroll would hold the fill almost still.
+      const ease = this.stop ? easeOut : easeIo;
       this.stop?.();
+      this.stop = undefined;
       const from = this.shown ?? target;
       if (!animate || from === target) {
         this.paint(target);
         return;
       }
-      this.stop = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) =>
-        this.paint(from + (target - from) * p),
+      this.stop = tween(
+        this.motion.ms(RUBY_DURATION.move),
+        ease,
+        (p) => this.paint(from + (target - from) * p),
+        () => (this.stop = undefined),
       );
     };
   }
