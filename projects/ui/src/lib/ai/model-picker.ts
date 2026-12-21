@@ -5,12 +5,13 @@ import {
   Component,
   computed,
   contentChild,
+  Directive,
   input,
   model,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { NgpPopoverTrigger } from 'ng-primitives/popover';
+import { NgpPopoverTrigger, NgpPopoverTriggerStateToken } from 'ng-primitives/popover';
 import type { NgpPlacement } from 'ng-primitives/portal';
 
 import { RubyButton } from '../actions/button';
@@ -24,6 +25,16 @@ import { RubyListbox, RubyOption } from '../pickers/listbox';
 import { compareValues, optionName, optionRows, type RubyPickOption } from '../pickers/option';
 import { RubyOptionTemplate } from '../pickers/option-list';
 import { injectLabelOr, injectRubyLabels } from '../services/labels';
+
+/**
+ * Hides the popover from the listbox inside it, which would close it on every pick. The picker
+ * decides that itself: the panel stays open while there is an effort to set.
+ */
+@Directive({
+  selector: 'ruby-listbox[rubyKeepOpen]',
+  providers: [{ provide: NgpPopoverTriggerStateToken, useValue: null }],
+})
+class RubyKeepOpen {}
 
 /**
  * Picks the model of a chat, and how hard it thinks (effort), from one quiet trigger in the
@@ -45,6 +56,7 @@ import { injectLabelOr, injectRubyLabels } from '../services/labels';
     RubyPopover,
     RubyPopoverTrigger,
     RubyListbox,
+    RubyKeepOpen,
     RubySegmented,
     RubyToggle,
     RubyContentSwap,
@@ -89,6 +101,7 @@ import { injectLabelOr, injectRubyLabels } from '../services/labels';
       <ruby-popover class="ruby-model-panel">
         <ruby-listbox
           autofocus
+          rubyKeepOpen
           bare
           look="pill"
           [rubySkeleton]="loading()"
