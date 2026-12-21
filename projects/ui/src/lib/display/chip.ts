@@ -10,7 +10,9 @@ import {
 } from '@angular/core';
 
 import { RUBY_TONE_STYLES, type RubyTone } from './badge';
+import { isRtl } from '../foundations/dom';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { drawnTranslate } from '../foundations/motion/drag';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { nonZeroOr } from '../foundations/numeric';
@@ -25,7 +27,7 @@ import { injectLabelOr } from '../services/labels';
  * the side padding, so at full width it touches nothing.
  */
 const clippedEdge = (chip: HTMLElement) => {
-  const end = getComputedStyle(chip).direction === 'rtl' ? 'left' : 'right';
+  const end = isRtl(chip) ? 'left' : 'right';
   return `linear-gradient(to ${end}, black calc(100% - 6px), transparent)`;
 };
 
@@ -61,6 +63,9 @@ export function foldChip(chip: HTMLElement, duration: number): Animation {
   return fold;
 }
 
+/** The chips folding right now: several in one row move their neighbours together. */
+const folding = new Set<HTMLElement>();
+
 /**
  * As a chip folds, its neighbours slide along in the layout until one of them fits on the line above
  * and wraps there in a single frame, moving the rest of both lines with it. Those jumps glide.
@@ -70,9 +75,15 @@ function glideWraps(chip: HTMLElement, fold: Animation, duration: number): void 
     (el): el is HTMLElement => el instanceof HTMLElement && el !== chip,
   );
   const place = (el: HTMLElement) => ({ x: el.offsetLeft, y: el.offsetTop });
-  // The room the chip takes on its line. A sibling that moves further than this shrinks has wrapped.
+  // The room the folding chips take. A sibling that moves further than this shrinks has wrapped.
   const room = () =>
-    layoutSize(chip)[0] + nonZeroOr(parseFloat(getComputedStyle(chip).marginInlineEnd), 0);
+    [...folding]
+      .filter((el) => el.parentElement === chip.parentElement)
+      .map(
+        (el) => layoutSize(el)[0] + nonZeroOr(parseFloat(getComputedStyle(el).marginInlineEnd), 0),
+      )
+      .reduce((sum, width) => sum + width, 0);
+  folding.add(chip);
   const places = new Map(siblings.map((el) => [el, place(el)]));
   let before = room();
   const follow: RubyMeasure = () => {
@@ -88,8 +99,8 @@ function glideWraps(chip: HTMLElement, fold: Animation, duration: number): void 
       if (!jumped || el.hasAttribute('rubylayout')) {
         return [];
       }
-      const at = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-      return { el, x: from.x - to.x + at.e, y: from.y - to.y + at.f };
+      const at = drawnTranslate(el);
+      return { el, x: from.x - to.x + at.x, y: from.y - to.y + at.y };
     });
     return () =>
       jumps.forEach(({ el, x, y }) =>
@@ -100,7 +111,10 @@ function glideWraps(chip: HTMLElement, fold: Animation, duration: number): void 
       );
   };
   rubySizes.observe(chip, follow);
-  const stop = () => rubySizes.unobserve(chip, follow);
+  const stop = () => {
+    folding.delete(chip);
+    rubySizes.unobserve(chip, follow);
+  };
   fold.finished.then(stop, stop);
 }
 
