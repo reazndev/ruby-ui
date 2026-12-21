@@ -175,10 +175,10 @@
 // hairline, so the two dividers join in a T instead of stopping half a handle short.
 .ruby-split[data-orientation='horizontal'] > .ruby-split[data-orientation='vertical'] {
   &[rubyEnd] > .ruby-split-bar > .ruby-split-handle::before {
-    left: calc(var(--handle) / -2);
+    inset-inline-start: calc(var(--handle) / -2);
   }
   &[rubyStart] > .ruby-split-bar > .ruby-split-handle::before {
-    right: calc(var(--handle) / -2);
+    inset-inline-end: calc(var(--handle) / -2);
   }
 }
 .ruby-split[data-orientation='vertical'] > .ruby-split[data-orientation='horizontal'] {
