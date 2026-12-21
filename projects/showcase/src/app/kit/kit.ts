@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 import { RubyLazy } from '@reazndev/ruby-ui/layout';
 import { RubyToc, type RubyTocItem } from '@reazndev/ruby-ui/navigation';
 import { LATEST_CHANGES } from '@showcase/pages/changelog/latest';
@@ -54,7 +55,7 @@ function sectionId(title: string): string {
     '[style.--toc-space.px]': 'tocSpace()',
     '[class.expand]': 'expand()',
   },
-  imports: [ScDocApi, RubyToc, ScPageChanges, RubyLazy],
+  imports: [ScDocApi, RubyToc, ScPageChanges, RubyLazy, RubyCodeBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (wide() && tocItems().length >= 2) {
@@ -73,6 +74,19 @@ function sectionId(title: string): string {
       }
     </header>
     <ng-content />
+    @if (doc()?.imports; as imports) {
+      <section
+        class="import"
+        [id]="importId"
+      >
+        <h2>{{ importTitle }}</h2>
+        <ruby-code-block
+          lang="ts"
+          [lineNumbers]="false"
+          [code]="imports"
+        />
+      </section>
+    }
     @let api = doc()?.api;
     @if (api && api.length) {
       <section
@@ -164,6 +178,9 @@ function sectionId(title: string): string {
     .api {
       min-width: 0;
     }
+    .import {
+      min-width: 0;
+    }
     :host ::ng-deep > :is(sc-section, sc-versions):first-of-type {
       --preview-height: 276px;
     }
@@ -190,6 +207,8 @@ export class ScPage {
     this.reference.hasValue() ? this.reference.value()[this.path] : undefined,
   );
 
+  protected readonly importTitle = 'Import';
+  protected readonly importId = sectionId(this.importTitle);
   protected readonly apiTitle = 'API reference';
   protected readonly apiId = sectionId(this.apiTitle);
   protected readonly wide = toSignal(
@@ -209,6 +228,7 @@ export class ScPage {
       const label = section.title();
       return label !== undefined && label !== '' ? [{ id: sectionId(label), label }] : [];
     }),
+    ...(this.doc()?.imports !== undefined ? [{ id: this.importId, label: this.importTitle }] : []),
     ...((this.doc()?.api?.length ?? 0) > 0 ? [{ id: this.apiId, label: this.apiTitle }] : []),
   ]);
   private readonly toc = viewChild<unknown, ElementRef<HTMLElement>>('toc', { read: ElementRef });

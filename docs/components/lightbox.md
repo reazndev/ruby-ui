@@ -25,7 +25,8 @@ A directive that turns a thumbnail into a button: the photo opens from the thumb
 ## Quick start
 
 ```ts
-import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui/media';
+import { RubyImage } from '@reazndev/ruby-ui/image';
+import { RubyLightboxImports } from '@reazndev/ruby-ui/lightbox';
 // imports: [RubyImage, RubyLightboxImports]
 ```
 

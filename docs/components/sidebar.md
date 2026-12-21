@@ -30,9 +30,9 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyInbox, rubyMenu, rubyStar } from '@reazndev/ruby-ui/icons';
-import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
+import { RubySidebarImports } from '@reazndev/ruby-ui/sidebar';
 // imports: [RubySidebarImports, RubyButtonImports]
 
 protected readonly rubyStar = rubyStar;
@@ -63,7 +63,7 @@ readonly collapsed = signal(false);
 | `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`side: 'start' \| 'end' \| 'left' \| 'right' = 'start'`<br>`collapseMode: 'rail' \| 'offscreen' = 'rail'`<br>`persist: string = ''`<br>`shortcut: string = ''`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`searchPredicate: RubySidebarSearchPredicate = –`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true`<br>`persist: string = ''` |
 | `ruby-sidebar-group` (RubySidebarGroup) | `[(open)]: boolean = true`<br>`persist: string = ''` |
-| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>`disabled: boolean = false`<br>`unread: boolean = false`<br>from primitive: label |
+| `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false`<br>`disabled: boolean = false`<br>`unread: boolean = false`<br>`category: boolean = true`<br>from primitive: label |
 | `button[rubySidebarItemAction]` (RubySidebarItemAction) | – |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
 <!-- api:end -->
@@ -90,9 +90,14 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
   the rail would be empty.
 - `label` (default `Sidebar`): names the navigation landmark, and the drawer dialog when it is open.
 - `open` (two-way, default false): the drawer state on phones.
+- `[rubySidebarHeader]` slot: shares the top row with the collapse toggle, for a workspace name or
+  logo. The row grows to fit a taller header. When it is there, a hairline runs under the row
+  across the whole column.
 - `[rubySidebarTop]` slot: sits under the header and stays put while the nav scrolls. Use it for a
   filter or search field, or a compose button.
 - `[rubySidebarFooter]` slot: pinned to the bottom of the sidebar, for secondary links and settings.
+  Several footer blocks stack in order. The last one sits under a hairline across the whole
+  column, which suits an account row. See [Header and footer](#header-and-footer).
 - `[rubySidebarBar]` slot: page actions above the main panel's content. See [Page actions bar](#page-actions-bar).
 - `ruby-sidebar-section` `label` sets a folding heading. Without a label the section has no heading and
   stays open. `open` (two-way, default true) folds it. The heading's chevron shows on hover and
@@ -105,6 +110,7 @@ The phone drawer always scrolls the page, so the address bar can still collapse.
 |---|---|
 | `disabled` | The item stays in the arrow-key order and screen readers read it as dimmed (`aria-disabled`), but a click, Enter or a middle click does nothing, and the pointer highlight skips it |
 | `unread` | Shows the label in bold, as Slack marks unread channels, and describes the item as unread to screen readers |
+| `category` | On by default. On a group's parent button, the whole row folds the children. Set it to false when the parent button runs its own action, such as `router.navigate`: it then gets a separate fold button like a link parent |
 
 Put an element with the `rubySidebarItemTrailing` attribute inside an item to add content at the end
 of its row, after the count, such as a status dot. It fades out in the icon rail with the label.
@@ -141,7 +147,7 @@ For three or four phone destinations, keep the labels visible. Put the navigatio
 
 ```ts
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports, RouterLink, RouterLinkActive]
 ```
 
@@ -246,22 +252,64 @@ To filter a second list with the same rules, import `sidebarSearch` and call
 
 ### Nested items
 
-Wrap a parent and its children in `ruby-sidebar-group`. The first item is the parent: a destination
-of its own, with its icon. The items after it are its children. They start under the parent's
-label and may have an icon of their own. Nesting goes one level deep.
+Wrap a parent and its children in `ruby-sidebar-group`. The first item is the parent, with its icon.
+The items after it are its children, without icons. They start under the parent's label, beside a
+thin guide line that runs down from the parent's icon. On the current child the line brightens into
+a short bar, which slides along with the active marker. Nesting goes one level deep.
 
-A chevron at the end of the parent's row folds the children away. Like a section heading's, it
-shows when the pointer or focus reaches the row, and always on touch screens. The parent's label
-still navigates. Groups start open; bind `[(open)]` to start one folded or to remember the choice.
+The parent's element decides what its row does:
+
+| Parent | Clicking its row | Use it for |
+|---|---|---|
+| `button` | Folds and unfolds the children. In the icon rail it opens the sidebar with the children shown. With `[category]="false"` it runs only its own click, like a link parent | A category with no page of its own, such as Network or Settings |
+| `a` | Opens the parent's page. The chevron at the end of the row folds the children | A page that also has subpages |
+
+The chevron always shows, pointing down while the children show and to the side while they are
+folded. Groups start open; bind `[(open)]` to start one folded or to remember the choice.
 
 ```html
 <ruby-sidebar-section label="Projects">
   <ruby-sidebar-group [(open)]="designOpen">
-    <a rubySidebarItem href="/design" label="Design system" [icon]="rubyLayers"></a>
+    <button rubySidebarItem type="button" label="Design system" [icon]="rubyLayers"></button>
     <a rubySidebarItem href="/design/tokens" label="Tokens"></a>
     <a rubySidebarItem href="/design/components" label="Components" active></a>
   </ruby-sidebar-group>
 </ruby-sidebar-section>
+```
+
+### Header and footer
+
+The header, top and footer slots take any content, so you can build a workspace switcher, a plan
+tag or an account row from your own markup or other components. Hairlines separate the header
+and the last footer block from the nav. Give each footer block its own element.
+
+```html
+<ruby-sidebar label="Workspace">
+  <span rubySidebarHeader class="brand">Ruby Labs <ruby-badge>Free</ruby-badge></span>
+  …
+  <div rubySidebarFooter>
+    <a rubySidebarItem href="/docs" label="Docs" [icon]="rubyBookOpen"></a>
+    <a rubySidebarItem href="/help" label="Help" [icon]="rubyLifeBuoy"></a>
+  </div>
+  <div rubySidebarFooter class="account">
+    <ruby-avatar name="Tess Ruby" [size]="28" />
+    <span><b>Tess Ruby</b><small>tess&#64;rubylabs.dev</small></span>
+  </div>
+  <div rubySidebarMain>…</div>
+</ruby-sidebar>
+```
+
+In the icon rail the header, top and footer slots fade out. To keep part of a top or footer block,
+such as the avatar of an account row or a footer link, put the `rubySidebarRail` attribute on a
+direct child of the block. That child stays and its siblings fade. A `rubySidebarItem` keeps its
+icon there, like the items in the nav. Other content stays at the start of the rail, so pad it to
+sit in the middle of the rail's 42px content width: a 28px avatar needs 7px.
+
+```html
+<div rubySidebarFooter class="account">
+  <ruby-avatar rubySidebarRail name="Tess Ruby" [size]="28" />
+  <span><b>Tess Ruby</b><small>tess&#64;rubylabs.dev</small></span>
+</div>
 ```
 
 In the icon rail the children fold away too. While the current page is a hidden child, folded or in
@@ -308,14 +356,15 @@ the children, and a matching child keeps its parent in the results.
 - Put the page's cards inside `rubySidebarMain`. The chrome behind the sidebar is −1 and the main
   panel is ground, so −1 cards sink one step again. Don't restyle those layers.
 - Give every item the same icon style. The rail is icons only when collapsed.
-- Give a group's parent an icon: in the rail it stands for the whole group. When it has one, give
-  the children icons too, so every row keeps the same rhythm.
+- Give a group's parent an icon: in the rail it stands for the whole group. Leave the children
+  without icons. The guide line already ties them to the parent.
 
 ## Accessibility and motion
 
-- A group is a `role="group"` named after its parent. The chevron is a button beside the parent's
-  link with `aria-expanded`, named "<parent> subitems" (`sidebarChildren` in the labels). Folded or
-  in the rail, the children leave the tab order.
+- A group is a `role="group"` named after its parent. A button parent carries `aria-expanded`
+  itself, and its chevron is only decoration. A link parent gets the chevron as a separate button
+  with `aria-expanded`, named "<parent> subitems" (`sidebarChildren` in the labels). Folded or in
+  the rail, the children leave the tab order.
 - Arrow keys, Home and End move between visible links in the labelled `nav`. If you fold the
   section that holds the current tab stop, Tab can still reach the first visible link.
 - When the drawer opens on a phone it becomes a modal dialog (`role="dialog"`, `aria-modal`, named by
@@ -340,6 +389,9 @@ the children, and a matching child keeps its parent in the results.
 | `--ruby-sidebar-row-height` | Item height, also in the phone drawer | 34px; `--h-lg` (40px) in the drawer |
 | `--ruby-sidebar-row-radius` | Item corner radius; the active pill follows it | 11px |
 | `--ruby-sidebar-font-size` | Item label size | 13px |
+| `--ruby-sidebar-divider` | Hairlines under the header and above the last footer block; `transparent` hides them | `--row-line` |
+| `--ruby-sidebar-guide` | Guide line beside a group's children | `--row-line` |
+| `--ruby-sidebar-guide-bar` | Bar on the guide line at the current child | `--fg-2` |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
@@ -363,4 +415,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
   There it shows in a tooltip to the right of the icon. The tooltip glides from item to item as the
   pointer moves down the rail.
 
-- The mobile drawer closes when someone picks a `rubySidebarItem` or a link or action button in `rubySidebarTop` or `rubySidebarFooter`. Popup triggers, toggle buttons and field controls keep it open.
+- A footer block with `overflow: hidden` clips its own hairline, which reaches past its edges.
+- To drop the guide marks, set both `--ruby-sidebar-guide` and `--ruby-sidebar-guide-bar` to `transparent`.
+- The mobile drawer stays open when someone folds a category, and closes when they pick any other `rubySidebarItem` or a link or action button in `rubySidebarTop` or `rubySidebarFooter`. Popup triggers, toggle buttons and field controls keep it open.

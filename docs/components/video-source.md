@@ -24,7 +24,7 @@ the effect adds a pause button for it.
 ## Quick start
 
 ```ts
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 // imports: [RubyDither]
 ```
 
@@ -61,7 +61,7 @@ Nothing to configure on the video source. Set these on the video itself:
 ## Patterns
 
 ```ts
-import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyAscii } from '@reazndev/ruby-ui/ascii';
 // imports: [RubyAscii]
 ```
 

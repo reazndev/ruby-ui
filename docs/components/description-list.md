@@ -25,7 +25,7 @@ a responsive grid of tiles.
 ## Quick start
 
 ```ts
-import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/description-list';
 // imports: [RubyDescriptionList]
 ```
 
@@ -60,8 +60,8 @@ import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
 ## Patterns
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 // imports: [RubyCardImports, RubyAutoSkeleton]
 ```
 

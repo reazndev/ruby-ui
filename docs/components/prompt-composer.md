@@ -23,8 +23,8 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPromptComposerImports, RubyButtonImports]
 
@@ -88,7 +88,7 @@ Additional imports for these examples
 
 ```ts
 import { rubyPencil } from '@reazndev/ruby-ui/icons';
-import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
 // imports: [RubyModelPicker]
 
 // In the component
@@ -131,8 +131,10 @@ Mentions and commands. The composer finds the trigger and hands you the keys; yo
 
 ```ts
 import { computed, signal } from '@angular/core';
-import { type RubyComposerTrigger, type RubyPromptComposer } from '@reazndev/ruby-ui/ai';
-import { RubyListbox, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { type RubyComposerTrigger } from '@reazndev/ruby-ui/ai';
+import { type RubyPromptComposer } from '@reazndev/ruby-ui/prompt-composer';
+import { RubyListbox } from '@reazndev/ruby-ui/listbox';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
 // In the component

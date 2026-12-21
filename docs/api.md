@@ -9,8 +9,8 @@ import a component from `@reazndev/ruby-ui/<folder>`, such as `@reazndev/ruby-ui
 `@reazndev/ruby-ui`, holds the foundations: motion speed, theme, shape engine and interactions.
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyButtonImports, RubyCardImports]
 ```
 

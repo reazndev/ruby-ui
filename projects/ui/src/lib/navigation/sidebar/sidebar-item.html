@@ -6,3 +6,9 @@
   <span class="ruby-side-badge">{{ badge() }}</span>
 }
 <ng-content select="[rubySidebarItemTrailing]" />
+@if (folds()) {
+  <ruby-icon
+    class="ruby-side-chevron"
+    [icon]="chevron"
+  />
+}

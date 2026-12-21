@@ -53,7 +53,9 @@ bounce arguments have no effect.
    (`motionBlur`, an SVG `feGaussianBlur` with `stdDeviation="x 0"`). Keep it a smear: about
    1.2px on text and up to 1.8px on moving surfaces. A surface that eases out on its own, such as
    the phone drawer, passes `follow` so the blur tracks its real speed: strongest at the start,
-   gone as it settles. A mid-way peak there blurs the surface while it is almost still.
+   gone as it settles. A mid-way peak there blurs the surface while it is almost still. A bar or
+   card that rises into view, such as the save bar or a toast, stays sharp: a vertical blur smears
+   its lines of text into each other, and with no start point in view it reads as bad focus.
 4. **Easing.** Item-to-item moves use `--ease-io`. Entrances and reactions use `--ease-out`.
    Moves the keyboard started land at once (`lastModality()` in `foundations/interactions`): a
    held arrow key must never trail behind a sliding highlight.

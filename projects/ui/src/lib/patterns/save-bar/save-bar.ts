@@ -1,5 +1,4 @@
 import {
-  afterNextRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -7,19 +6,15 @@ import {
   effect,
   ElementRef,
   inject,
-  Injector,
   input,
   output,
   signal,
   untracked,
-  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
 import { RubyButton } from '../../actions/button';
 import { RubyContentSwap } from '../../effects/content-swap';
-import { motionBlur } from '../../foundations/motion/effects';
-import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RUBY_GLOBAL_SCOPE, RubyHotkeys } from '../../overlays/hotkeys';
@@ -52,7 +47,6 @@ const ARM_MS = 4000;
   // The bar stays mounted and moves by transition, so a quick undo turns it around mid-flight.
   template: `
     <div
-      #body
       class="ruby-save-bar-body"
       rubyShape
       rubyLayer="1"
@@ -110,10 +104,7 @@ export class RubySaveBar {
   readonly discard = output<void>();
 
   protected readonly armed = signal(false);
-  private readonly body = viewChild<ElementRef<HTMLElement>>('body');
-  private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
-  private readonly injector = inject(Injector);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private returnTo?: HTMLElement;
   private outcome?: string;
@@ -131,15 +122,6 @@ export class RubySaveBar {
       }
       untracked(() => this.announcer.polite(this.note())).catch((error: unknown) =>
         reportError(error),
-      );
-      afterNextRender(
-        () => {
-          const el = this.body()?.nativeElement;
-          if (el) {
-            motionBlur(el, this.motion.ms(RUBY_DURATION.enter), 1.8, 'y');
-          }
-        },
-        { injector: this.injector },
       );
       onCleanup(() => this.setArmed(false));
     });

@@ -81,7 +81,8 @@ Skip it when:
 
 ```ts
 import { provideRouter, RouterOutlet } from '@angular/router';
-import { withRubyViewTransitions, RubyViewTransitionImports } from '@reazndev/ruby-ui/effects';
+import { withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
+import { RubyViewTransitionImports } from '@reazndev/ruby-ui/view-transition';
 
 provideRouter(routes, withRubyViewTransitions());
 // imports: [RubyViewTransitionImports, RouterOutlet]
@@ -134,7 +135,7 @@ the primary region moves. A named outlet with no region around it cross-fades th
 
 ```ts
 import { RouterLink } from '@angular/router';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RouterLink, RubyButtonImports]
 ```
 

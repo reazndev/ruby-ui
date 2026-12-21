@@ -1,15 +1,4 @@
-import {
-  afterNextRender,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  DestroyRef,
-  DOCUMENT,
-  type ElementRef,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { RubySpinner } from '@reazndev/ruby-ui/feedback';
@@ -17,16 +6,6 @@ import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
 import { RubyIcon, rubyLink, rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 
 import { SitePalette } from './site-palette';
-
-declare global {
-  interface Window {
-    turnstile?: {
-      render(element: HTMLElement, options: Record<string, unknown>): string;
-      reset(id: string): void;
-      remove(id: string): void;
-    };
-  }
-}
 
 /**
  * The link field in the palette popover. Enter applies; while a site's palette is on, its ground
@@ -75,9 +54,6 @@ declare global {
           ></button>
         }
       </ruby-field>
-      @if (siteKey) {
-        <div #challenge></div>
-      }
     </form>
     <div
       rubyAnimateHeight
@@ -135,61 +111,8 @@ export class SitePaletteForm {
     return state.kind === 'error' || state.kind === 'note' ? state : null;
   });
 
-  private readonly doc = inject(DOCUMENT);
-  protected readonly siteKey =
-    this.doc.location.hostname === 'ui.rubylabs.design'
-      ? this.doc.querySelector<HTMLMetaElement>('meta[name="turnstile-site-key"]')?.content
-      : undefined;
-  private readonly challenge = viewChild<ElementRef<HTMLElement>>('challenge');
-  private token?: string;
-  private resetChallenge?: () => void;
-
   constructor() {
     this.site.dismissMessage();
-    const destroy = inject(DestroyRef);
-    afterNextRender(() => {
-      const element = this.challenge()?.nativeElement;
-      if (!element || (this.siteKey ?? '') === '') {
-        return;
-      }
-      const win = this.doc.defaultView;
-      if (!win) {
-        return;
-      }
-      const render = () => {
-        const api = win.turnstile;
-        if (!api || destroy.destroyed) {
-          return;
-        }
-        const id = api.render(element, {
-          sitekey: this.siteKey,
-          action: 'palette',
-          size: 'flexible',
-          callback: (token: string) => {
-            this.token = token;
-          },
-          'expired-callback': () => {
-            this.token = undefined;
-          },
-        });
-        this.resetChallenge = () => {
-          this.token = undefined;
-          api.reset(id);
-        };
-        destroy.onDestroy(() => api.remove(id));
-      };
-      if (win.turnstile) {
-        render();
-        return;
-      }
-      const script = this.doc.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.onload = render;
-      script.onerror = () =>
-        this.site.state.set({ kind: 'error', message: 'Could not load verification' });
-      this.doc.head.append(script);
-      destroy.onDestroy(() => script.remove());
-    });
   }
 
   protected submit(event: Event): void {
@@ -197,18 +120,7 @@ export class SitePaletteForm {
     if (this.draft().trim() === '' || this.loading()) {
       return;
     }
-    if (this.token === undefined || this.token === '') {
-      this.site.state.set({
-        kind: 'error',
-        message:
-          (this.siteKey ?? '') !== ''
-            ? 'Complete verification to continue'
-            : 'Could not load verification',
-      });
-      return;
-    }
-    this.site.apply(this.draft(), this.token).catch(reportError);
-    this.resetChallenge?.();
+    this.site.apply(this.draft()).catch(reportError);
   }
 
   protected reset(): void {

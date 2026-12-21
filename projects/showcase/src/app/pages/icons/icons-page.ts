@@ -3,15 +3,19 @@ import {
   Component,
   computed,
   DestroyRef,
-  effect,
-  type ElementRef,
   inject,
   signal,
+  TemplateRef,
   viewChild,
 } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import type { NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
 import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { RubyCopyButton, RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { RubyButton, RubyCopyButton, RubyToggleButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 import { RubyField, RubyInput, RubySearch, RubySearchClear } from '@reazndev/ruby-ui/fields';
@@ -46,6 +50,7 @@ import {
   rubyVolumeX,
   rubyX,
 } from '@reazndev/ruby-ui/icons';
+import { RubyDialogs, RubyDrawer } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
@@ -73,10 +78,12 @@ const REACTS = [rubySend, rubyRefreshCw, rubyBell, rubyHeart] as const;
 
 /** How long a finished state shows before the icon returns to idle. */
 const SETTLE_MS = 1600;
-/** Tiles drawn at first, and added each time the end of the grid scrolls into view. */
+/** Tiles drawn at first, and added by each press of the button that ends the grid. */
 const PAGE = 300;
 /** `ruby-icon`'s own stroke width; the usage snippet only names a stroke that differs from it. */
 const DEFAULT_STROKE = 1.5;
+/** Matches the CSS breakpoint where the panel moves above the grid. */
+const NARROW = '(max-width: 860px)';
 
 const inBoth = (i: RubyIconData) => !!(i.lucide && i.hugeicons);
 
@@ -86,15 +93,18 @@ const SOURCES: ReadonlyArray<{ key: RubyIconSource; label: string; short: string
 ];
 
 /**
- * The icon set in one place: the morph and state demos on top, then every icon with its Lucide
- * and Hugeicons drawings side by side, and a panel for the selected one. The panel's set, stroke
- * and morph style reach every icon on the page. The selected icon is in the
+ * The icon set in one place: every icon with its Lucide and Hugeicons drawings side by side, and a
+ * panel that shows the morph and state demos until an icon is picked, then that icon (in a sheet on
+ * phones). The panel's set, stroke and morph style reach every icon on the page. The selected icon is in the
  * URL (`?icon=house`), so each icon has a link of its own.
  */
 @Component({
   selector: 'sc-icons-page',
   imports: [
     SC_KIT,
+    NgTemplateOutlet,
+    RubyDrawer,
+    RubyButton,
     RubyCodeBlock,
     RubyCopyButton,
     RubyField,
@@ -128,6 +138,15 @@ export class IconsPage {
 
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialogs = inject(RubyDialogs);
+  /** Phones show the picked icon in a sheet; the panel above the grid keeps its intro. */
+  protected readonly narrow = toSignal(
+    inject(BreakpointObserver)
+      .observe(NARROW)
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  private readonly sheet = viewChild.required<TemplateRef<NgpDialogContext>>('sheet');
   protected readonly iconSet = inject(RubyIconSet);
 
   protected readonly stroke = signal(DEFAULT_STROKE);
@@ -179,6 +198,11 @@ export class IconsPage {
     );
   });
   protected readonly shown = computed(() => this.matches().slice(0, this.limit()));
+  protected readonly lede = computed(() => {
+    const count = this.all().length;
+    const what = count > 0 ? `${count.toLocaleString('en')} icons` : 'Icons';
+    return `${what} from Lucide (L) and Hugeicons (H), each able to morph into any other. Search, pick one and copy its import.`;
+  });
   /** The page's set, or the other one when the selected icon has no drawing there. */
   protected readonly shownSet = computed<RubyIconSource>(() => {
     const icon = this.selected();
@@ -210,7 +234,6 @@ export class IconsPage {
       : `<ruby-icon\n${attrs.map((a) => `  ${a}`).join('\n')}\n/>`;
   });
 
-  private readonly more = viewChild<ElementRef<HTMLElement>>('more');
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor() {
@@ -218,35 +241,16 @@ export class IconsPage {
       .then((icons) => {
         this.all.set(icons);
         const name = this.route.snapshot.queryParamMap.get('icon');
-        this.selected.set(
-          icons.find((i) => i.name === name) ?? icons.find((i) => i.name === 'house'),
-        );
+        // Without a link to an icon the panel keeps its intro, the morph demos.
+        const icon = icons.find((i) => i.name === name);
+        this.selected.set(icon);
+        if (icon && this.narrow()) {
+          this.openSheet();
+        }
       })
       .catch(reportError);
 
-    // Adds a page of tiles whenever the end of the grid comes near the viewport.
-    const observer =
-      typeof IntersectionObserver === 'undefined'
-        ? undefined
-        : new IntersectionObserver(
-            (entries) => {
-              if (entries.some((e) => e.isIntersecting) && this.limit() < this.matches().length) {
-                this.limit.update((n) => n + PAGE);
-              }
-            },
-            { rootMargin: '600px' },
-          );
-    effect(() => {
-      const el = this.more()?.nativeElement;
-      observer?.disconnect();
-      if (el) {
-        observer?.observe(el);
-      }
-    });
-    inject(DestroyRef).onDestroy(() => {
-      observer?.disconnect();
-      this.timers.forEach(clearTimeout);
-    });
+    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
   }
   protected readonly exportOf = (icon: RubyIconData): string => exportName(icon.name);
   protected readonly importOf = (icon: RubyIconData): string =>
@@ -281,10 +285,25 @@ export class IconsPage {
     this.timers.add(id);
   }
 
-  protected select(icon: RubyIconData): void {
+  protected select(icon: RubyIconData, origin: HTMLElement): void {
     this.selected.set(icon);
+    this.setIconParam(icon.name);
+    if (this.narrow()) {
+      this.openSheet(origin);
+    }
+  }
+
+  /** Closing the sheet unpicks the icon, so the URL names only an icon that is on screen. */
+  private openSheet(origin?: HTMLElement): void {
+    this.dialogs.open(this.sheet(), { origin }).afterClosed.subscribe(() => {
+      this.selected.set(undefined);
+      this.setIconParam(null);
+    });
+  }
+
+  private setIconParam(icon: string | null): void {
     this.router
-      .navigate([], { queryParams: { icon: icon.name }, replaceUrl: true })
+      .navigate([], { queryParams: { icon }, replaceUrl: true, scroll: 'manual' })
       .catch(reportError);
   }
 
@@ -293,6 +312,10 @@ export class IconsPage {
     if (value === 'lucide' || value === 'hugeicons') {
       this.iconSet.set.set(value);
     }
+  }
+
+  protected showMore(): void {
+    this.limit.update((n) => n + PAGE);
   }
 
   protected setQuery(value: string): void {

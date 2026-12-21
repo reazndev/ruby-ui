@@ -30,9 +30,11 @@ value: pick one (alignment), shown by one highlight that slides to the pick, or 
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports, RubyToggleButton, RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyToggleButton } from '@reazndev/ruby-ui/toggle-button';
+import { RubyToolbarImports } from '@reazndev/ruby-ui/toolbar';
 import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
-import { RubySeparator } from '@reazndev/ruby-ui/layout';
+import { RubySeparator } from '@reazndev/ruby-ui/separator';
 // imports: [RubyToolbarImports, RubySeparator, RubyButtonImports, RubyToggleButton]
 // in the class: protected readonly bold = rubyBold; italic = rubyItalic; link = rubyLink; isBold = signal(false);
 ```

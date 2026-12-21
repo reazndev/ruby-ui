@@ -71,7 +71,7 @@ screen into the other set.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus, rubyHouse } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 

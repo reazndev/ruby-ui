@@ -20,11 +20,13 @@ Image shaders use Canvas 2D when WebGL 2 is unavailable. Living ASCII shows the 
 Use Angular 22.3 with Angular Router 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.
 
 ```bash
+bun add @reazndev/ruby-ui@0.1.0
+# or
 npm install @reazndev/ruby-ui@0.1.0
 ```
 
 **Upgrading from 0.0.1?** The examples use the new names and entry points in 0.1.0.
-Import `RubyButton` from `@reazndev/ruby-ui/actions` and change `ruButton` to `rubyButton`
+Import `RubyButton` from `@reazndev/ruby-ui/button` and change `ruButton` to `rubyButton`
 in your templates. See the [migration guide](https://github.com/reazndev/ruby-ui/blob/main/docs/README.md#migrating-existing-apps)
 for the other changes.
 
@@ -34,11 +36,12 @@ Add the global styles once, at the top of your app's `styles.scss`.
 @use '@reazndev/ruby-ui/styles/ruby';
 ```
 
-Import the components you use in each template.
+Import the components you use in each template. Each component has its own path, such as
+`@reazndev/ruby-ui/button`, and an app bundles only the components it imports.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 
 @Component({
   selector: 'app-save',

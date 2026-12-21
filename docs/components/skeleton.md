@@ -27,7 +27,7 @@ it. It has no size of its own: set width and height in CSS.
 ## Quick start
 
 ```ts
-import { RubySkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubySkeleton } from '@reazndev/ruby-ui/skeleton';
 // imports: [RubySkeleton]
 ```
 
@@ -59,7 +59,7 @@ Pick the shape of the content that will replace it, so the swap keeps the same c
 ## Patterns
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 // imports: [RubyAutoSkeleton]
 ```
 

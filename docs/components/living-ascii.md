@@ -30,7 +30,7 @@ the raw WebGL2 the other pixel effects use. The showcase grass picture comes fro
 ## Quick start
 
 ```ts
-import { RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyLivingAscii } from '@reazndev/ruby-ui/living-ascii';
 // imports: [RubyLivingAscii]
 ```
 

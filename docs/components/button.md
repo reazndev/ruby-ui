@@ -28,7 +28,7 @@ either side and a loading state.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -65,7 +65,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 ## Patterns
 
 ```ts
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 import { rubyUpload, rubyArrowRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTooltipTrigger]
 
@@ -98,7 +98,8 @@ positions the label and icons.
 
 ```ts
 import { Component } from '@angular/core';
-import { RubyButtonBody, RubyButtonStyle } from '@reazndev/ruby-ui/actions';
+import { RubyButtonBody } from '@reazndev/ruby-ui/button-body';
+import { RubyButtonStyle } from '@reazndev/ruby-ui/button-style';
 
 @Component({
   selector: 'button[appButton]',

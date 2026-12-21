@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import ts from 'typescript';
 
+import { componentEntryOf } from './entries.cjs';
+
 const root = fileURLToPath(new URL('../../projects/showcase/', import.meta.url));
 const nameOf = (node) => node.name?.text ?? node.declarationList?.declarations[0]?.name?.text;
 
@@ -19,8 +21,12 @@ function readSource(file) {
   return sources.get(file);
 }
 
-// A value import also provides the type used by a shared fixture.
-function addImport(modules, from, id) {
+// A value import also provides the type used by a shared fixture. Library names move to their
+// component entry point, so readers copy the narrowest import.
+function addImport(modules, library, id) {
+  const from = library.startsWith('@reazndev/ruby-ui')
+    ? componentEntryOf(id.replace(/^type /, ''), library)
+    : library;
   if (!modules.has(from)) {
     modules.set(from, new Set());
   }

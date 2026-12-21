@@ -3,6 +3,26 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "code-block": {
+    "id": "d8a392e",
+    "date": "2026-12-21",
+    "title": "Show each component's own import path, and bun by default"
+  },
+  "save-bar": {
+    "id": "ea61376",
+    "date": "2026-12-21",
+    "title": "Drop the motion blur from the save bar and toasts"
+  },
+  "toast": {
+    "id": "ea61376",
+    "date": "2026-12-21",
+    "title": "Drop the motion blur from the save bar and toasts"
+  },
+  "sidebar": {
+    "id": "78a33b9",
+    "date": "2026-12-21",
+    "title": "Fold sidebar categories and mark their children with a guide line"
+  },
   "pagination": {
     "id": "95ca390",
     "date": "2026-12-20",
@@ -69,11 +89,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Set component defaults and change languages while the app runs"
   },
   "checkbox": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "code-block": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
@@ -258,22 +273,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
-  "save-bar": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
   "segmented-control": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
   },
   "select": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "sidebar": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"
@@ -334,11 +339,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Set component defaults and change languages while the app runs"
   },
   "timeline": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "toast": {
     "id": "27fb4bf",
     "date": "2026-12-20",
     "title": "Set component defaults and change languages while the app runs"

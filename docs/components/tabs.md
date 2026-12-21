@@ -26,7 +26,7 @@ one joined to its panel, two light.
 ## Quick start
 
 ```ts
-import { RubyTabsImports } from '@reazndev/ruby-ui/navigation';
+import { RubyTabsImports } from '@reazndev/ruby-ui/tabs';
 // imports: [RubyTabsImports]
 
 tab = 'usage';

@@ -27,7 +27,7 @@ A directive that fades the edges of a scroll container. The fade grows with the 
 ## Quick start
 
 ```ts
-import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
+import { RubyScrollFade } from '@reazndev/ruby-ui/scroll-fade';
 // imports: [RubyScrollFade]
 ```
 

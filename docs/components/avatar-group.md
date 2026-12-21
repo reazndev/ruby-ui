@@ -24,7 +24,8 @@ show a "+n" count for the rest.
 ## Quick start
 
 ```ts
-import { RubyAvatarGroup, RubyAvatarPerson } from '@reazndev/ruby-ui/display';
+import { RubyAvatarGroup } from '@reazndev/ruby-ui/avatar-group';
+import { RubyAvatarPerson } from '@reazndev/ruby-ui/display';
 // imports: [RubyAvatarGroup], plus RubyAvatarGroupItem or RubyAvatarGroupMore for custom faces
 
 protected readonly team: RubyAvatarPerson[] = [

@@ -25,7 +25,7 @@ time on each item.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTimelineImports } from '@reazndev/ruby-ui/data';
+import { RubyTimelineImports } from '@reazndev/ruby-ui/timeline';
 import { rubyCheck, rubyTag } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTimelineImports]
 

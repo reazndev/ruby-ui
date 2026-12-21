@@ -26,7 +26,7 @@ whole row lights up on hover, a mouse can drag the row from anywhere.
 ## Quick start
 
 ```ts
-import { RubySortableListImports } from '@reazndev/ruby-ui/data';
+import { RubySortableListImports } from '@reazndev/ruby-ui/sortable-list';
 // imports: [RubySortableListImports]
 ```
 
@@ -74,7 +74,7 @@ Either way, the dragged item lifts to the top layer and slides into its slot.
 Additional imports for these examples
 
 ```ts
-import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 // imports: [RubyEmptyState]
 ```
 

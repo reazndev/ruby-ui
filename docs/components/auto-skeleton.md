@@ -28,8 +28,9 @@ turns false, the bones dissolve and the content sharpens in.
 
 ```ts
 import { signal, computed } from '@angular/core';
-import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { skeletonSamples } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyAutoSkeleton, RubyCardImports]
 
 data = signal<{ name: string; role: string }[] | null>(null);
@@ -75,7 +76,7 @@ Set an app-wide default with `provideRuby({ defaults: { autoSkeleton: { delay: 2
 ## Patterns
 
 ```ts
-import { RubyListImports } from '@reazndev/ruby-ui/display';
+import { RubyListImports } from '@reazndev/ruby-ui/list';
 // imports: [RubyListImports]
 ```
 

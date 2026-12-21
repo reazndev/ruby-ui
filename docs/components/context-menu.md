@@ -25,9 +25,9 @@ submenu rules of [menu](menu.md).
 ## Quick start
 
 ```ts
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyIcon, rubyCopy } from '@reazndev/ruby-ui/icons';
-import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 // imports: [RubyMenuImports, RubyIcon, RubyKbd]
 // in the class
 protected readonly copy = rubyCopy;

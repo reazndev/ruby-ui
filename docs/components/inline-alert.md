@@ -26,8 +26,8 @@ and an optional action.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyAlert } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyAlert } from '@reazndev/ruby-ui/alert';
 // imports: [RubyAlert, RubyButtonImports]
 ```
 

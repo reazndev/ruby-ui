@@ -25,7 +25,7 @@ goes on, a "2 of 4 · Team" caption, and Back and Continue under the content.
 ## Quick start
 
 ```ts
-import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
+import { RubyStepperImports } from '@reazndev/ruby-ui/stepper';
 // imports: [RubyStepperImports]
 ```
 
@@ -70,7 +70,7 @@ The CDK's error and state inputs do not add icons or messages to that row.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 

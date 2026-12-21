@@ -26,7 +26,8 @@ link scrolls to its heading.
 ## Quick start
 
 ```ts
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
+import { RubyToc } from '@reazndev/ruby-ui/toc';
+import { RubyTocItem } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyToc]
 
 readonly sections: RubyTocItem[] = [

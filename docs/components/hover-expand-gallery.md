@@ -19,7 +19,8 @@ Use it for a short photo series, where the picture itself is the point. Pick the
 ## Quick start
 
 ```ts
-import { RubyHoverExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
+import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/hover-expand-gallery';
+import { RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 
 // Component imports: [RubyHoverExpandGallery]
 protected readonly photos: RubyGalleryItem[] = [
@@ -38,7 +39,7 @@ photo, add the `rubyGalleryMedia` template with the same context. It fills the f
 it, and must stay visual only: the tile is the button and `alt` is its name.
 
 ```ts
-import { RubyGalleryCaption } from '@reazndev/ruby-ui/signature';
+import { RubyGalleryCaption } from '@reazndev/ruby-ui/gallery-caption';
 // Component imports: [RubyHoverExpandGallery, RubyGalleryCaption]
 ```
 

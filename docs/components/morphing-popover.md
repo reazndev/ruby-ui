@@ -25,9 +25,9 @@ fading in after the shape has grown.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyShare, rubyPlus, rubyListChecks, rubyFolder } from '@reazndev/ruby-ui/icons';
-import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
+import { RubyMorphPopover } from '@reazndev/ruby-ui/morph-popover';
 // imports: [RubyMorphPopover, RubyButtonImports]
 // in the class
 protected readonly rubyShare = rubyShare;

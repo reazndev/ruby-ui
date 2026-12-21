@@ -23,7 +23,7 @@ pasting, and separate recessed cells show each character.
 ## Quick start
 
 ```ts
-import { RubyOtp } from '@reazndev/ruby-ui/fields';
+import { RubyOtp } from '@reazndev/ruby-ui/otp';
 // imports: [RubyOtp]
 ```
 

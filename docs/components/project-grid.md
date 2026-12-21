@@ -24,7 +24,8 @@ its card. The dialog folds back into the card faster on close.
 ## Quick start
 
 ```ts
-import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { RubyProject } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyProjectGrid]
 
 projects: RubyProject[] = [
@@ -94,9 +95,11 @@ Four templates replace parts of each project. Each gets the project as `let-proj
   card below it.
 
 ```ts
-import {
-  RubyProjectBody, RubyProjectCover, RubyProjectGrid, RubyProjectMeta, RubyProjectTitle,
-} from '@reazndev/ruby-ui/blocks';
+import { RubyProjectBody } from '@reazndev/ruby-ui/project-body';
+import { RubyProjectCover } from '@reazndev/ruby-ui/project-cover';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { RubyProjectMeta } from '@reazndev/ruby-ui/project-meta';
+import { RubyProjectTitle } from '@reazndev/ruby-ui/project-title';
 // imports: [RubyProjectGrid, RubyProjectCover, RubyProjectTitle, RubyProjectMeta, RubyProjectBody]
 ```
 
@@ -116,7 +119,7 @@ import {
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 

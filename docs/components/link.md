@@ -28,7 +28,7 @@ that dip below the baseline, such as "p" and "g". The line darkens on hover.
 ## Quick start
 
 ```ts
-import { RubyLink } from '@reazndev/ruby-ui/actions';
+import { RubyLink } from '@reazndev/ruby-ui/link';
 // imports: [RubyLink]
 ```
 

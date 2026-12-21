@@ -24,7 +24,7 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 ## Quick start
 
 ```ts
-import { RubySplitPane } from '@reazndev/ruby-ui/extras';
+import { RubySplitPane } from '@reazndev/ruby-ui/split-pane';
 // imports: [RubySplitPane]
 
 split = 50;
@@ -61,7 +61,7 @@ split = 50;
 ## Patterns
 
 ```ts
-import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { RubyScrollArea } from '@reazndev/ruby-ui/scroll-area';
 // imports: [RubyScrollArea]
 
 collapsed = false;

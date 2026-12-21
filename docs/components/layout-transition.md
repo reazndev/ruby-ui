@@ -26,7 +26,7 @@ it (FLIP). Reordered items glide, and a grown pill stretches without its content
 
 ```ts
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
-import { RubyLayout } from '@reazndev/ruby-ui/effects';
+import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
 // imports: [RubyLayout, RubyShape, RubyLayer]
 ```
 

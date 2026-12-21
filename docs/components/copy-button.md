@@ -26,7 +26,7 @@ content: an icon alone is a ghost square; with text it is a quiet button whose l
 ## Quick start
 
 ```ts
-import { RubyCopyButton } from '@reazndev/ruby-ui/actions';
+import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
 // imports: [RubyCopyButton]
 ```
 

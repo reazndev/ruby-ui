@@ -27,9 +27,9 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPencil, rubyTrash } from '@reazndev/ruby-ui/icons';
-import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
+import { RubyDialogImports } from '@reazndev/ruby-ui/dialog';
 // imports: [RubyDialogImports, RubyButtonImports]
 protected readonly pencil = rubyPencil;
 protected readonly trash = rubyTrash;
@@ -124,7 +124,8 @@ A component reads its data and closes with `injectDialogRef<T, R>()`. Its templa
 ```ts
 import { Component } from '@angular/core';
 import { injectDialogRef } from 'ng-primitives/dialog';
-import { RubyDialogImports, RubyDialogs } from '@reazndev/ruby-ui/overlays';
+import { RubyDialogImports } from '@reazndev/ruby-ui/dialog';
+import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
 
 @Component({
   imports: [RubyDialogImports],

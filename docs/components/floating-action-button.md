@@ -24,7 +24,7 @@ into a round icon; scroll up and it unfolds.
 ## Quick start
 
 ```ts
-import { RubyFab } from '@reazndev/ruby-ui/actions';
+import { RubyFab } from '@reazndev/ruby-ui/fab';
 import { rubyPencil } from '@reazndev/ruby-ui/icons';
 // imports: [RubyFab]
 // in the class: protected readonly pencil = rubyPencil;

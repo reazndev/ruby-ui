@@ -40,7 +40,8 @@ providers: [provideRuby({}, withRubyToaster())]
 ```ts
 // in a component
 import { inject } from '@angular/core';
-import { RubyToastCard, RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyToastCard } from '@reazndev/ruby-ui/toast-card';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyToastCard] for the static card below
 
 private readonly toaster = inject(RubyToaster);
@@ -149,7 +150,8 @@ description, such as a name in bold. The context has the toast's data and `dismi
 
 ```ts
 import { viewChild } from '@angular/core';
-import { RubyToastContent, RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyToastContent } from '@reazndev/ruby-ui/toast-content';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyToastContent]
 
 private readonly shared = viewChild.required(RubyToastContent);
@@ -177,7 +179,7 @@ share(name: string): void {
 - The toast region is a polite live region. `danger` is announced assertively.
 - Keyboard focus inside a toast opens the stack and pauses the timers, so every message can be read
   (WCAG 2.2.1). Hover does the same.
-- Motion: a new toast enters from its edge with ease-out, with a short blur. Older toasts tuck behind
+- Motion: a new toast enters from its edge with ease-out. Older toasts tuck behind
   the newest one, and their outline shrinks to its height as they go; on hover they fan out and grow
   back. A toast leaves toward its edge, or along the swipe.
 - The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts. On touch screens, which cannot hover, it always shows.

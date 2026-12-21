@@ -1,6 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -15,8 +14,6 @@ import { injectToastContextSignal, NgpToast, NgpToastManager } from 'ng-primitiv
 
 import { RubyToastCard } from './toast-card';
 import type { RubyToastData } from './toaster';
-import { motionBlur } from '../../foundations/motion/effects';
-import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { relatedNode } from '../../foundations/targets';
 
 export interface RubyToastContext {
@@ -53,7 +50,7 @@ export class RubyToastContent {
  * One toast in the toaster's stack. `RubyToaster.show()` creates it; it is not used in templates.
  * ng-primitives runs the stack (order, offsets, timers, swipe); this adds the look and the motion:
  * enter from the edge with the spring, tuck behind when collapsed, leave toward the edge or along
- * the swipe, with a short motion blur on the way.
+ * the swipe.
  */
 @Component({
   selector: 'ruby-toast',
@@ -92,7 +89,6 @@ export class RubyToast {
   protected readonly toast = inject(NgpToast);
   protected readonly context = injectToastContextSignal<RubyToastContext>();
   private readonly manager = inject(NgpToastManager);
-  private readonly motion = inject(RubyMotion);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly contentContext = computed<RubyToastContentContext>(() => ({
     $implicit: this.context().data,
@@ -109,26 +105,10 @@ export class RubyToast {
     if (!this.host.ownerDocument.defaultView?.MutationObserver) {
       return;
     }
-    afterNextRender(() => motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1.6, 'y'));
     const spread = new MutationObserver(() =>
       this.expanded.set(this.host.getAttribute('data-expanded') === 'true'),
     );
     spread.observe(this.host, { attributes: true, attributeFilter: ['data-expanded'] });
-    // Blur along the way out: sideways after a sideways swipe, otherwise toward the edge.
-    const exits = new MutationObserver(() => {
-      if (!this.host.hasAttribute('data-exit')) {
-        return;
-      }
-      exits.disconnect();
-      const dir = this.host.getAttribute('data-swipe-direction');
-      motionBlur(
-        this.host,
-        this.motion.ms(RUBY_DURATION.move),
-        1.6,
-        dir === 'left' || dir === 'right' ? 'x' : 'y',
-      );
-    });
-    exits.observe(this.host, { attributes: true, attributeFilter: ['data-exit'] });
     // Keyboard focus inside a toast spreads the stack like hover does, which shows every toast's
     // text and pauses the timers (WCAG 2.2.1). ng-primitives only listens to the pointer, so we
     // send its container the same events.
@@ -148,7 +128,6 @@ export class RubyToast {
     this.host.addEventListener('focusout', onFocusOut);
     inject(DestroyRef).onDestroy(() => {
       spread.disconnect();
-      exits.disconnect();
       this.host.removeEventListener('focusin', onFocusIn);
       this.host.removeEventListener('focusout', onFocusOut);
     });

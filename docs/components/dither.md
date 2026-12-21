@@ -26,7 +26,7 @@ the theme tokens.
 ## Quick start
 
 ```ts
-import { RubyDither } from '@reazndev/ruby-ui/pixel';
+import { RubyDither } from '@reazndev/ruby-ui/dither';
 // imports: [RubyDither]
 ```
 
@@ -59,7 +59,7 @@ import { RubyDither } from '@reazndev/ruby-ui/pixel';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyGradient]

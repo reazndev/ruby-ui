@@ -23,7 +23,9 @@ A chat's message list on the ng-primitives thread: it follows the stream, lets g
 ## Quick start
 
 ```ts
-import { RubyMessageImports, RubyPromptComposerImports, RubyThread } from '@reazndev/ruby-ui/ai';
+import { RubyMessageImports } from '@reazndev/ruby-ui/message';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
 // imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
 ```
 
@@ -61,7 +63,7 @@ For [saved reasoning](reasoning-and-tool-call.md#patterns), keep the elapsed sec
 message. Bind `[seconds]="m.seconds"` on the finished reasoning block.
 
 ```ts
-import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
+import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
 // imports: [RubySuggestionsImports]
 ```
 
@@ -109,7 +111,7 @@ import { RubySuggestionsImports } from '@reazndev/ruby-ui/ai';
 ```
 
 ```ts
-import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+import { RubySpinner } from '@reazndev/ruby-ui/spinner';
 // imports: [RubySpinner]
 
 // In the component: ignore a second call while a page loads, and stop when the history ends

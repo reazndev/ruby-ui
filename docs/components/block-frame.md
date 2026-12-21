@@ -24,8 +24,8 @@ page block (pricing, project grid, quotes, CTA band) is built on it.
 ## Quick start
 
 ```ts
-import { RubyBlock } from '@reazndev/ruby-ui/blocks';
-import { RubyGrid } from '@reazndev/ruby-ui/layout';
+import { RubyBlock } from '@reazndev/ruby-ui/block';
+import { RubyGrid } from '@reazndev/ruby-ui/grid';
 // imports: [RubyBlock, RubyGrid]
 ```
 
@@ -60,8 +60,8 @@ same options and pass them to their inner `ruby-block`.
 ## Patterns
 
 ```ts
-import { RubyProjectGrid } from '@reazndev/ruby-ui/blocks';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyProjectGrid } from '@reazndev/ruby-ui/project-grid';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyProjectGrid, RubyButtonImports]
 ```
 

@@ -25,7 +25,7 @@ and the width follows each word.
 ## Quick start
 
 ```ts
-import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
+import { RubyTextLoop } from '@reazndev/ruby-ui/text-loop';
 // imports: [RubyTextLoop]
 
 protected readonly words = ['tactile', 'quick', 'quiet'];

@@ -28,7 +28,7 @@ can load the next page.
 ## Quick start
 
 ```ts
-import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
+import { RubyVirtualListImports } from '@reazndev/ruby-ui/virtual-list';
 // imports: [RubyVirtualListImports]
 ```
 
@@ -79,7 +79,7 @@ Supply a `rubyVirtualItem` template whenever the list has items. Its root elemen
 Additional imports for these examples
 
 ```ts
-import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 // imports: [RubyEmptyState]
 ```
 

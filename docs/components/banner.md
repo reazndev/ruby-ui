@@ -26,8 +26,8 @@ optional action and an optional dismiss that collapses its height.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyBanner } from '@reazndev/ruby-ui/feedback';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyBanner } from '@reazndev/ruby-ui/banner';
 // imports: [RubyBanner, RubyButtonImports]
 ```
 

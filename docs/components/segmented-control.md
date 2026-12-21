@@ -29,7 +29,7 @@ Long labels fade at the trailing edge. The label keeps room above and below for 
 ## Quick start
 
 ```ts
-import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
 // imports: [RubySegmentedImports]
 
 range = 'day';

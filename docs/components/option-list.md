@@ -28,7 +28,8 @@ A custom select body. The primitive owns the keyboard and the active option; the
 asks the primitive to activate what the pointer is over.
 
 ```ts
-import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionListImports } from '@reazndev/ruby-ui/option-list';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { input } from '@angular/core';
 import { NgpSelectOption, injectSelectState } from 'ng-primitives/select';
 // imports: [RubyOptionListImports, NgpSelectOption]

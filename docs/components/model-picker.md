@@ -25,7 +25,7 @@ On short screens the list and effort controls scroll inside the popover.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+import { RubyModelPicker } from '@reazndev/ruby-ui/model-picker';
 import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyModelPicker]
 
@@ -73,7 +73,8 @@ effort = signal('high');
 
 ```ts
 import { computed, signal } from '@angular/core';
-import { RubyOptionTemplate, type RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionTemplate } from '@reazndev/ruby-ui/option-template';
+import { type RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyModelPicker, RubyOptionTemplate]
 
 interface Model { id: string; name: string; context: string }

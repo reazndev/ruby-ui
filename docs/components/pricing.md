@@ -26,7 +26,8 @@ value when the period changes, and one tier can carry a badge cut into its top e
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
+import { RubyPricingImports } from '@reazndev/ruby-ui/pricing';
+import { RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyPricingImports]
 
 tiers: RubyPriceTier[] = [
@@ -78,7 +79,7 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 
@@ -112,8 +113,8 @@ The tier keeps its heading, its call to action and its badge. Keep buttons and l
 templates, since each tier already has one action.
 
 ```ts
-import { RubyPricingImports } from '@reazndev/ruby-ui/blocks';
-import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyPricingImports } from '@reazndev/ruby-ui/pricing';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 import { RubyIcon, rubyCheck } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPricingImports, RubySlidingNumber, RubyIcon]
 

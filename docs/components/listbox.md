@@ -28,7 +28,8 @@ that slides between rows and follows the pointer.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyListbox } from '@reazndev/ruby-ui/listbox';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
 statuses: RubyPickOption<string>[] = [

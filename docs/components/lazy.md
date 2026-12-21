@@ -28,7 +28,7 @@ you scroll near renders first.
 ## Quick start
 
 ```ts
-import { RubyLazy } from '@reazndev/ruby-ui/layout';
+import { RubyLazy } from '@reazndev/ruby-ui/lazy';
 // imports: [RubyLazy]
 ```
 

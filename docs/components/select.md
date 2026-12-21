@@ -31,7 +31,8 @@ The combobox reports its disabled state to screen readers.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubySelect } from '@reazndev/ruby-ui/select';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubySelect]
 
 statuses: RubyPickOption<string>[] = [

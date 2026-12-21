@@ -25,7 +25,7 @@ enter one after another.
 
 ```ts
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
-import { RubyInViewImports } from '@reazndev/ruby-ui/effects';
+import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
 // imports: [RubyInViewImports, RubyShape, RubyLayer]
 ```
 

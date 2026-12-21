@@ -27,7 +27,7 @@ whatever data is still on its way. It is optional and on by default once provide
 ```ts
 import { provideRouter } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
-import { withRubyInstantNav } from '@reazndev/ruby-ui/navigation';
+import { withRubyInstantNav } from '@reazndev/ruby-ui/instant-nav';
 
 providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav())];
 ```
@@ -86,7 +86,8 @@ parameters. Hooks may return a promise. The router does not wait for it.
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { RubyNavCache, RubyPrefetchFn } from '@reazndev/ruby-ui/navigation';
+import { RubyNavCache } from '@reazndev/ruby-ui/nav-cache';
+import { RubyPrefetchFn } from '@reazndev/ruby-ui/navigation';
 
 interface User { id: string; name: string }
 
@@ -113,8 +114,8 @@ there:
 
 ```ts
 import { inject, input, resource } from '@angular/core';
-import { RubyCardImports } from '@reazndev/ruby-ui/layout';
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/card';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 import { Users } from './users';
 // imports: [RubyCardImports, RubyAutoSkeleton]
 
@@ -139,7 +140,7 @@ creating the component again, not the browser's work: the page is still styled a
 ```ts
 import { provideRouter } from '@angular/router';
 import { provideRuby } from '@reazndev/ruby-ui';
-import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/navigation';
+import { withRubyInstantNav, withRubyKeepAlive } from '@reazndev/ruby-ui/instant-nav';
 
 providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav(), withRubyKeepAlive())];
 ```

@@ -27,7 +27,7 @@ The popover follows the field as you scroll. On short screens the calendar scrol
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyDatePicker } from '@reazndev/ruby-ui/pickers';
+import { RubyDatePicker } from '@reazndev/ruby-ui/date-picker';
 // imports: [RubyDatePicker]
 
 due = signal<Date | undefined>(undefined);

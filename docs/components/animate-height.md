@@ -24,7 +24,7 @@ fades new children in.
 ## Quick start
 
 ```ts
-import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
+import { RubyAnimateHeight } from '@reazndev/ruby-ui/animate-height';
 // imports: [RubyAnimateHeight]
 ```
 

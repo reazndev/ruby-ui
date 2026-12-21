@@ -74,6 +74,16 @@
   }
 }
 
+// A control in the tab ([rubyCodeTab]) fills it with an even inset, at the file name's type size.
+.ruby-code-name:has(> .ruby-code-tab) {
+  --tab-inset: 3px;
+  padding-inline: var(--tab-inset);
+}
+.ruby-code-tab {
+  --ruby-button-height: calc(var(--tab-h) - 2 * var(--tab-inset, 3px));
+  --ruby-button-font-size: 12px;
+}
+
 // Tucked into the well's corner, so its corners stay concentric with the well's.
 .ruby-code-well > .ruby-code-copy {
   --r-btn: max(0px, calc(var(--well-r) - var(--copy-inset)));

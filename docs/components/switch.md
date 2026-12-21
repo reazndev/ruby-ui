@@ -25,7 +25,7 @@ when on. The text is the label, placed before the track.
 ## Quick start
 
 ```ts
-import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
 // imports: [RubySwitch]
 ```
 

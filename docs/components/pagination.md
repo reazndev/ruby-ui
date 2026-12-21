@@ -26,7 +26,7 @@ between numbers, and gaps mark skipped pages.
 
 ```ts
 import { signal, computed } from '@angular/core';
-import { RubyPagination } from '@reazndev/ruby-ui/navigation';
+import { RubyPagination } from '@reazndev/ruby-ui/pagination';
 // imports: [RubyPagination]
 
 readonly page = signal(1);

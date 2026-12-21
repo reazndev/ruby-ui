@@ -25,7 +25,7 @@ bright that part of the picture is.
 ## Quick start
 
 ```ts
-import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyAscii } from '@reazndev/ruby-ui/ascii';
 // imports: [RubyAscii]
 ```
 
@@ -59,7 +59,7 @@ import { RubyAscii } from '@reazndev/ruby-ui/pixel';
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 

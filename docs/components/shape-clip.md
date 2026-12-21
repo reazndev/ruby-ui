@@ -24,7 +24,7 @@ A directive that clips its element to the outline of the nearest `rubyShape` box
 
 ```ts
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
-import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
+import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
 // imports: [RubyLayer, RubyShape, RubyShapeClip]
 ```
 
@@ -55,7 +55,7 @@ notches with `rubyShape` (its `kind` and `target`), and the paint with `rubyLaye
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyExpand } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 

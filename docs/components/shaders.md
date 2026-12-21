@@ -26,7 +26,7 @@ film, glitch, duotone, thermal, X-ray, sketch, oil paint, bloom, zoom blur, liqu
 ## Quick start
 
 ```ts
-import { RubyPixelFx } from '@reazndev/ruby-ui/pixel';
+import { RubyPixelFx } from '@reazndev/ruby-ui/pixel-fx';
 // imports: [RubyPixelFx]
 ```
 

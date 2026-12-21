@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RubyConfig } from '@reazndev/ruby-ui';
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
-import { INSTALL, INSTALL_EXAMPLE, REQUIREMENTS, STYLES } from '@showcase/kit/doc-content';
+import { ScCommand } from '@showcase/kit/command';
+import { INSTALL_EXAMPLE, PACKAGE, REQUIREMENTS, STYLES } from '@showcase/kit/doc-content';
 import { ScPage } from '@showcase/kit/kit';
 
 @Component({
   selector: 'sc-installation-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ScPage, RubyCodeBlock, RubyButtonImports],
+  imports: [ScPage, RubyCodeBlock, RubyButtonImports, ScCommand],
   template: `
     <sc-page
       title="Installation"
@@ -16,11 +17,7 @@ import { ScPage } from '@showcase/kit/kit';
     >
       <section>
         <h2>Set up Ruby UI</h2>
-        <ruby-code-block
-          lang="bash"
-          [lineNumbers]="false"
-          code="ng add @reazndev/ruby-ui"
-        />
+        <sc-command exec="ng add @reazndev/ruby-ui" />
         <h2>Install manually</h2>
         <p
           >Ruby UI 0.1.0 uses the
@@ -28,15 +25,11 @@ import { ScPage } from '@showcase/kit/kit';
           {{ requirements }}</p
         >
         <p
-          >If npm only lists 0.0.1,
+          >If the registry only lists 0.0.1,
           <a href="https://github.com/reazndev/ruby-ui#install">build the package locally</a> for
           these examples.</p
         >
-        <ruby-code-block
-          lang="bash"
-          [lineNumbers]="false"
-          [code]="install"
-        />
+        <sc-command [add]="packageSpec" />
         <p
           >If the initial bundle exceeds Angular’s budget,
           <a
@@ -75,7 +68,10 @@ import { ScPage } from '@showcase/kit/kit';
       </section>
       <section>
         <h2>Use a component</h2>
-        <p>Add RubyButtonImports to the imports array, then put rubyButton on a native button.</p>
+        <p
+          >Each component has its own import path. Add RubyButtonImports to the imports array, then
+          put rubyButton on a native button.</p
+        >
         <div class="sample"
           ><button
             rubyButton
@@ -119,7 +115,7 @@ import { ScPage } from '@showcase/kit/kit';
   `,
 })
 export class InstallationPage {
-  protected readonly install = INSTALL;
+  protected readonly packageSpec = PACKAGE;
   protected readonly styles = STYLES;
   private readonly appearance = inject(RubyConfig).appearance;
   protected readonly config = computed(() =>

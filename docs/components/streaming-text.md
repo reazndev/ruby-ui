@@ -23,7 +23,7 @@ Text that grows while a model answers: each new word blurs in once, words alread
 ## Quick start
 
 ```ts
-import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
+import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 // imports: [RubyStreamingText]
 ```
 
@@ -68,7 +68,8 @@ Additional imports for these examples
 ```ts
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { RubyReasoning, type RubyStreamLinkClick } from '@reazndev/ruby-ui/ai';
+import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
+import { type RubyStreamLinkClick } from '@reazndev/ruby-ui/ai';
 // imports: [RubyReasoning]
 ```
 

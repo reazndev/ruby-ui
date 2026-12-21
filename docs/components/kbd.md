@@ -24,8 +24,8 @@ Ctrl elsewhere, and a key pushes in while the user holds it.
 ## Quick start
 
 ```ts
-import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyButton } from '@reazndev/ruby-ui/button';
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 // imports: [RubyButton, RubyKbd]
 ```
 
@@ -61,7 +61,7 @@ Set an app-wide default with `provideRuby({ defaults: { kbd: { platform: 'apple'
 ## Patterns
 
 ```ts
-import { RubyMenuItem } from '@reazndev/ruby-ui/overlays';
+import { RubyMenuItem } from '@reazndev/ruby-ui/menu-item';
 // imports: [RubyMenuItem]
 ```
 

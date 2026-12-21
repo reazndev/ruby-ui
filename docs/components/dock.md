@@ -27,7 +27,8 @@ between them.
 ```ts
 import { signal } from '@angular/core';
 import { rubyHouse, rubyMail, rubySettings } from '@reazndev/ruby-ui/icons';
-import { RubyDock, RubyDockItem } from '@reazndev/ruby-ui/showpiece';
+import { RubyDock } from '@reazndev/ruby-ui/dock';
+import { RubyDockItem } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyDock]
 
 readonly apps = signal<RubyDockItem[]>([

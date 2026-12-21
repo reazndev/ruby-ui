@@ -21,7 +21,6 @@ export interface ShowcasePage {
 export const PAGE_GROUPS = [
   'Start',
   'Foundations',
-  'Icons',
   'Actions',
   'Form controls',
   'Pickers',
@@ -34,7 +33,6 @@ export const PAGE_GROUPS = [
   'Feedback',
   'Media',
   'AI',
-  'Patterns',
   'Effects',
   'Pixel effects',
   'Experimental',
@@ -80,12 +78,6 @@ export const PAGES: ShowcasePage[] = [
     load: () => import('./layers/layers-page').then((m) => m.LayersPage),
   },
   {
-    path: 'shape',
-    title: 'Shape',
-    group: 'Foundations',
-    load: () => import('./shape/shape-page').then((m) => m.ShapePage),
-  },
-  {
     path: 'interactions',
     title: 'Interactions',
     group: 'Foundations',
@@ -113,8 +105,18 @@ export const PAGES: ShowcasePage[] = [
   {
     path: 'icons',
     title: 'Icons',
-    group: 'Icons',
+    group: 'Foundations',
     load: () => import('./icons/icons-page').then((m) => m.IconsPage),
+  },
+  // The tools for writing your own components, one entry so the everyday foundations come first.
+  {
+    path: 'shape',
+    variants: ['fuse', 'sliding-indicator', 'interactions', 'services'],
+    title: 'Shape',
+    familyTitle: 'Build your own',
+    aliases: ['custom component', 'extend', 'primitives'],
+    group: 'Foundations',
+    load: () => import('./shape/shape-page').then((m) => m.ShapePage),
   },
   {
     path: 'sliding-number',
@@ -800,7 +802,7 @@ export const PAGES: ShowcasePage[] = [
   {
     path: 'command-menu',
     title: 'Command menu',
-    group: 'Patterns',
+    group: 'Overlays',
     load: () =>
       import('./pat-command-menu/pat-command-menu-page').then((m) => m.PatCommandMenuPage),
   },
@@ -901,19 +903,19 @@ export const PAGES: ShowcasePage[] = [
   {
     path: 'settings-section',
     title: 'Settings section',
-    group: 'Patterns',
+    group: 'Layout',
     load: () => import('./pat-settings/pat-settings-page').then((m) => m.PatSettingsPage),
   },
   {
     path: 'save-bar',
     title: 'Save bar',
-    group: 'Patterns',
+    group: 'Feedback',
     load: () => import('./pat-save-bar/pat-save-bar-page').then((m) => m.PatSaveBarPage),
   },
   {
     path: 'theme-toggle',
     title: 'Theme toggle',
-    group: 'Patterns',
+    group: 'Actions',
     load: () =>
       import('./pat-theme-toggle/pat-theme-toggle-page').then((m) => m.PatThemeTogglePage),
   },

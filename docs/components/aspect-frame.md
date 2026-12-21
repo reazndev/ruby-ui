@@ -25,7 +25,7 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 Import `RubyAspectFrame` alone, even when you bind `shape` and `shapeTarget`.
 
 ```ts
-import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/aspect-frame';
 // imports: [RubyAspectFrame]
 ```
 
@@ -57,8 +57,8 @@ a `rubyFrameAction` element.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
-import { RubyLayout } from '@reazndev/ruby-ui/effects';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
 import { rubyExpand } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyLayout]
 

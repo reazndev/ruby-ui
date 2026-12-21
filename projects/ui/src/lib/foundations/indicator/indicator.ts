@@ -229,6 +229,9 @@ export class RubyIndicator {
       width: `${box.w}px`,
       height: `${box.h}px`,
       transform: `translate(${box.x}px, ${box.y}px)`,
+      // `scale` applies after `transform`, so a press push must scale about the box where it is
+      // drawn, not where it would sit untranslated.
+      transformOrigin: `${box.x + box.w / 2}px ${box.y + box.h / 2}px`,
     });
     this.drawn = box;
   }

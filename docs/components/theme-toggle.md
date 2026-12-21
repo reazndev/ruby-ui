@@ -24,7 +24,7 @@ for the whole app.
 ## Quick start
 
 ```ts
-import { RubyThemeToggle } from '@reazndev/ruby-ui/patterns';
+import { RubyThemeToggle } from '@reazndev/ruby-ui/theme-toggle';
 // imports: [RubyThemeToggle]
 ```
 
@@ -61,7 +61,7 @@ To use the button in a sidebar or header, add these imports.
 
 ```ts
 import { RubyShape, RubyInteractive } from '@reazndev/ruby-ui';
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 // imports: [RubyShape, RubyInteractive, RubyTooltipTrigger]
 ```
 

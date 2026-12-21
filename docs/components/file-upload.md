@@ -25,7 +25,7 @@ A `ruby-dropzone` well that picks or receives files and emits them, plus a `ruby
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyFileUploadImports } from '@reazndev/ruby-ui/fields';
+import { RubyFileUploadImports } from '@reazndev/ruby-ui/file-upload';
 import type { NgpFileRejection } from 'ng-primitives/file-upload';
 // imports: [RubyFileUploadImports]
 

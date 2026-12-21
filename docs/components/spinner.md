@@ -25,7 +25,7 @@ becomes still dots.
 ## Quick start
 
 ```ts
-import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+import { RubySpinner } from '@reazndev/ruby-ui/spinner';
 // imports: [RubySpinner]
 ```
 
@@ -59,7 +59,7 @@ There are no variants. Set the look with `size` and `color`.
 ## Patterns
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 // imports: [RubyButtonImports]
 ```
 

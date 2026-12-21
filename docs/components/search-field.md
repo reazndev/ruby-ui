@@ -24,7 +24,7 @@ optional shortcut focuses it from anywhere.
 ## Quick start
 
 ```ts
-import { RubySearchImports } from '@reazndev/ruby-ui/fields';
+import { RubySearchImports } from '@reazndev/ruby-ui/search';
 // imports: [RubySearchImports]
 ```
 
