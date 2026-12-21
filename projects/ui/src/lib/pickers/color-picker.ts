@@ -128,6 +128,7 @@ const parse = (hex: string) => {
           <div class="ruby-color-mixer-clip">
             <div
               class="ruby-color-area"
+              dir="ltr"
               ngpColorArea
               [attr.aria-label]="labels.colorArea"
             >
@@ -139,6 +140,7 @@ const parse = (hex: string) => {
             </div>
             <div
               class="ruby-color-slider"
+              dir="ltr"
               ngpColorSlider
               ngpColorSliderChannel="hue"
               [attr.aria-label]="labels.hue"
