@@ -17,9 +17,14 @@
     flex: none;
     min-width: 0;
     min-height: 0;
+    // Hiding waits until the pane has closed, and a reopening pane clips until it is open.
+    --clip-easing: step-end;
     transition:
       width var(--t-morph) var(--ease-spring),
-      height var(--t-morph) var(--ease-spring);
+      height var(--t-morph) var(--ease-spring),
+      padding var(--t-morph) var(--ease-spring),
+      visibility var(--t-morph),
+      overflow var(--t-morph) var(--clip-easing) allow-discrete;
   }
   // Arrow keys repeat fast: each step lands quickly so the pane keeps up with the readout.
   &[data-keyed] > [rubyStart] {
@@ -83,6 +88,7 @@
 
 .ruby-split[data-collapsed] {
   > [rubyStart] {
+    --clip-easing: step-start;
     visibility: hidden;
     overflow: clip;
   }
@@ -129,6 +135,7 @@
   user-select: none;
   outline: none;
   cursor: col-resize;
+  transition: visibility var(--t-morph);
   -webkit-tap-highlight-color: transparent;
 
   // ::before draws the hairline, so the hit area takes ::after; fingers get a wider one.
