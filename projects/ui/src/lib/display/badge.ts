@@ -40,9 +40,11 @@ export const RUBY_TONE_STYLES = `
           centered
           [value]="shown()"
         />
-        @if (over()) {
-          <span>+</span>
-        }
+        <span
+          class="ruby-badge-over"
+          [attr.data-shown]="over() ? '' : null"
+          >+</span
+        >
       </span>
     }
     <span class="ruby-badge-label"><ng-content /></span>
@@ -84,6 +86,22 @@ export const RUBY_TONE_STYLES = `
       }
       .ruby-badge-count > span {
         text-box: trim-both cap alphabetic;
+      }
+      /* The + eases its width with the digits, so the badge never changes size in one step. */
+      .ruby-badge-over {
+        interpolate-size: allow-keywords;
+        width: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          width var(--t-morph) var(--ease-spring),
+          opacity var(--t-morph) var(--ease-spring),
+          visibility var(--t-morph);
+      }
+      .ruby-badge-over[data-shown] {
+        width: auto;
+        opacity: 1;
+        visibility: inherit;
       }
       /* Trim to cap height so the capitals sit centred in the pill whatever ascent and descent the
          loaded font reports. Without it a fallback font (Figtree blocked) sits 1.5px high. */
