@@ -68,7 +68,8 @@ const clock = (s: number) => {
     '[attr.data-controls]': 'controls() ? "" : null',
     '[attr.data-idle]': 'idle() ? "" : null',
     '(pointermove)': 'wake()',
-    '(pointerleave)': 'playing() && idle.set(true)',
+    '(pointerdown)': 'wake()',
+    '(pointerleave)': 'leave($event)',
     '(focusin)': 'wake()',
   },
   template: `
@@ -308,6 +309,11 @@ export class RubyVideo {
 
   protected fullscreen(): void {
     const host: Partial<HTMLElement> = this.host;
+    const doc = this.host.ownerDocument;
+    if (doc.fullscreenElement === this.host) {
+      doc.exitFullscreen().catch(() => undefined);
+      return;
+    }
     host.requestFullscreen?.().catch(() => undefined);
   }
 
@@ -320,9 +326,20 @@ export class RubyVideo {
     clearTimeout(this.timer);
     if (this.playing()) {
       this.timer = setTimeout(
-        () => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true),
+        () => this.keyboardInside() || this.idle.set(true),
         idleMs(this.idleDelay()),
       );
     }
+  }
+
+  /** The controls go with the pointer. A lifted finger also "leaves", but it has only just tapped. */
+  protected leave(event: PointerEvent): void {
+    if (event.pointerType !== 'touch' && this.playing() && !this.keyboardInside()) {
+      this.idle.set(true);
+    }
+  }
+
+  private keyboardInside(): boolean {
+    return this.host.matches(':has(:focus-visible, [data-keyed])');
   }
 }

@@ -120,6 +120,30 @@ describe('Video player', () => {
     expect(app.errors).toBe(1);
   });
 
+  it('keeps the controls after a tap lifts the finger, and drops them when a mouse leaves', () => {
+    const { fixture, host, video } = render();
+    const player = host.querySelector('ruby-video')!;
+    video.dispatchEvent(new Event('play'));
+    player.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'touch' }));
+    fixture.detectChanges();
+    expect(player.hasAttribute('data-idle')).toBe(false);
+    player.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+    fixture.detectChanges();
+    expect(player.hasAttribute('data-idle')).toBe(true);
+  });
+
+  it('leaves full screen from the same button', () => {
+    const { host } = render();
+    const player = host.querySelector<HTMLElement>('ruby-video')!;
+    const exit = vi.fn(() => Promise.resolve());
+    Object.assign(document, { exitFullscreen: exit });
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: player });
+    host.querySelectorAll<HTMLButtonElement>('.ruby-video-pill button')[2].click();
+    expect(exit).toHaveBeenCalledOnce();
+    Reflect.deleteProperty(document, 'fullscreenElement');
+    Reflect.deleteProperty(document, 'exitFullscreen');
+  });
+
   it('hides the controls and the picture click without controls', () => {
     const { fixture, host, video } = render();
     fixture.componentInstance.controls.set(false);
