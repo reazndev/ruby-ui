@@ -15,13 +15,13 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding-left: 4px;
+  padding-inline-start: 4px;
 
-  // A −1 groove on the left; the ruby thumb rides in it.
+  // A −1 groove at the start; the ruby thumb rides in it.
   &::before {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0;
     bottom: 0;
     width: 3px;
@@ -46,7 +46,7 @@
   transition: color var(--t-hover) var(--ease-out);
 
   &[data-level='2'] {
-    padding-left: 24px;
+    padding-inline-start: 24px;
     font-size: 12px;
   }
   &[data-hot] {
@@ -80,7 +80,7 @@
   &::before {
     content: '';
     position: absolute;
-    left: -4px;
+    inset-inline-start: -4px;
     top: 4px;
     bottom: 4px;
     width: 3px;
@@ -94,7 +94,7 @@
 // subsections. Read links and the current one light up; links below stay muted.
 .ruby-toc[data-look='progress'] {
   .ruby-toc-list {
-    padding-left: 0;
+    padding-inline-start: 0;
     &::before {
       content: none;
     }
@@ -104,8 +104,8 @@
   // still lights the link (hover zone), so a hit area reaches back over it to keep it clickable.
   .ruby-toc-link {
     --gutter: 8px;
-    margin-left: var(--gutter);
-    padding-left: var(--ruby-table-of-contents-padding, 12px);
+    margin-inline-start: var(--gutter);
+    padding-inline-start: var(--ruby-table-of-contents-padding, 12px);
     &[data-level='2'] {
       --gutter: 20px;
     }
@@ -117,7 +117,7 @@
       content: '';
       position: absolute;
       inset-block: 0;
-      right: 100%;
+      inset-inline-end: 100%;
       width: var(--gutter);
     }
   }
@@ -126,12 +126,15 @@
 .ruby-toc-rail {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   overflow: visible;
   pointer-events: none;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+  &:dir(rtl) {
+    scale: -1 1;
+  }
 }
 
 // A −1 groove like the thumb look's rail: a 1px ring around a sunken core.
