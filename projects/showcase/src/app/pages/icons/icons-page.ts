@@ -5,8 +5,15 @@ import {
   DestroyRef,
   inject,
   signal,
+  TemplateRef,
+  viewChild,
 } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import type { NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
 import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton, RubyToggleButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
@@ -43,6 +50,7 @@ import {
   rubyVolumeX,
   rubyX,
 } from '@reazndev/ruby-ui/icons';
+import { RubyDialogs, RubyDrawer } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '@showcase/kit/kit';
 import { pickOptions } from '@showcase/pages/pixel-shared/pixel-shared';
@@ -74,6 +82,8 @@ const SETTLE_MS = 1600;
 const PAGE = 300;
 /** `ruby-icon`'s own stroke width; the usage snippet only names a stroke that differs from it. */
 const DEFAULT_STROKE = 1.5;
+/** Matches the CSS breakpoint where the panel moves above the grid. */
+const NARROW = '(max-width: 860px)';
 
 const inBoth = (i: RubyIconData) => !!(i.lucide && i.hugeicons);
 
@@ -84,14 +94,16 @@ const SOURCES: ReadonlyArray<{ key: RubyIconSource; label: string; short: string
 
 /**
  * The icon set in one place: every icon with its Lucide and Hugeicons drawings side by side, and a
- * panel that shows the morph and state demos until an icon is picked, then that icon. The panel's set, stroke
- * and morph style reach every icon on the page. The selected icon is in the
+ * panel that shows the morph and state demos until an icon is picked, then that icon (in a sheet on
+ * phones). The panel's set, stroke and morph style reach every icon on the page. The selected icon is in the
  * URL (`?icon=house`), so each icon has a link of its own.
  */
 @Component({
   selector: 'sc-icons-page',
   imports: [
     SC_KIT,
+    NgTemplateOutlet,
+    RubyDrawer,
     RubyButton,
     RubyCodeBlock,
     RubyCopyButton,
@@ -126,6 +138,15 @@ export class IconsPage {
 
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialogs = inject(RubyDialogs);
+  /** Phones show the picked icon in a sheet; the panel above the grid keeps its intro. */
+  protected readonly narrow = toSignal(
+    inject(BreakpointObserver)
+      .observe(NARROW)
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  private readonly sheet = viewChild.required<TemplateRef<NgpDialogContext>>('sheet');
   protected readonly iconSet = inject(RubyIconSet);
 
   protected readonly stroke = signal(DEFAULT_STROKE);
@@ -221,7 +242,11 @@ export class IconsPage {
         this.all.set(icons);
         const name = this.route.snapshot.queryParamMap.get('icon');
         // Without a link to an icon the panel keeps its intro, the morph demos.
-        this.selected.set(icons.find((i) => i.name === name));
+        const icon = icons.find((i) => i.name === name);
+        this.selected.set(icon);
+        if (icon && this.narrow()) {
+          this.openSheet();
+        }
       })
       .catch(reportError);
 
@@ -260,10 +285,25 @@ export class IconsPage {
     this.timers.add(id);
   }
 
-  protected select(icon: RubyIconData): void {
+  protected select(icon: RubyIconData, origin: HTMLElement): void {
     this.selected.set(icon);
+    this.setIconParam(icon.name);
+    if (this.narrow()) {
+      this.openSheet(origin);
+    }
+  }
+
+  /** Closing the sheet unpicks the icon, so the URL names only an icon that is on screen. */
+  private openSheet(origin?: HTMLElement): void {
+    this.dialogs.open(this.sheet(), { origin }).afterClosed.subscribe(() => {
+      this.selected.set(undefined);
+      this.setIconParam(null);
+    });
+  }
+
+  private setIconParam(icon: string | null): void {
     this.router
-      .navigate([], { queryParams: { icon: icon.name }, replaceUrl: true })
+      .navigate([], { queryParams: { icon }, replaceUrl: true, scroll: 'manual' })
       .catch(reportError);
   }
 
