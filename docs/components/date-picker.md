@@ -119,6 +119,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
+- The segments read in the direction the locale writes a numeric date, whatever the page direction:
+  left to right in Hebrew and Persian, right to left in Arabic.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
 - The clear button is named "Clear" and returns focus to the trigger. While there is nothing to
   clear it is hidden from assistive tech and out of the tab order.

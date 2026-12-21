@@ -113,6 +113,10 @@ is not before the start. Until then the form value is `null`, and the segments k
 - The presets form a group named "Quick ranges".
 - In `segments`, `aria-label` names the field, and each end is a group named "Start date" and
   "End date" with day, month and year spin buttons. Tab moves from the start to the end.
+- In `segments`, the end date and the buttons move to a second row together when the field is too
+  narrow for one, as on a phone.
+- The segments read in the direction the locale writes a numeric date, whatever the page direction:
+  left to right in Hebrew and Persian, right to left in Arabic.
 - The clear button is named "Clear" and returns focus to the trigger. While there is nothing to
   clear it is hidden from assistive tech and out of the tab order.
 - The band previews the range while the end is open. The ends are ruby discs.

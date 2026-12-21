@@ -19,6 +19,7 @@ import type { NgpPlacement } from 'ng-primitives/portal';
 import { RubyCalendar, RubyCalendarDayTemplate } from './calendar';
 import {
   blocked,
+  dateDirection,
   dateParts,
   dateSpecs,
   displayFormat,
@@ -140,6 +141,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-label]="label()"
           [attr.aria-required]="formRequired()"
           [attr.aria-invalid]="showInvalid() || null"
+          [attr.dir]="direction()"
           [specs]="specs()"
           [values]="parts()"
           (valuesChange)="typed($event)"
@@ -390,6 +392,7 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
 
   /** Day, month and year segments in the locale's order. */
   protected readonly specs = computed(() => dateSpecs(this.locale(), this.labels));
+  protected readonly direction = computed(() => dateDirection(this.locale()));
   protected readonly parts = linkedSignal(() => dateParts(this.specs(), this.validDate()));
   protected readonly hasValue = computed(
     () => !!this.validDate() || this.parts().some((p) => p !== null),

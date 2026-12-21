@@ -151,6 +151,18 @@ describe('Date range picker typed entry', () => {
     expect(cmp.trip.value).toEqual({ start: NOV_19, end: NOV_24 });
   });
 
+  it("reads the segments in the locale's own direction", () => {
+    const { fixture, group } = render();
+    const direction = (locale: string) => {
+      TestBed.inject(RubyConfig).setLocale(locale);
+      fixture.detectChanges();
+      return ['Start date', 'End date'].map((name) => group(name).getAttribute('dir'));
+    };
+    expect(direction('en')).toEqual(['ltr', 'ltr']);
+    expect(direction('he')).toEqual(['ltr', 'ltr']);
+    expect(direction('ar-EG')).toEqual(['rtl', 'rtl']);
+  });
+
   it('keeps the value null while the end is before the start, then clears both', () => {
     const { fixture, host, cmp, type } = render();
     type('Start date', '11242026');
