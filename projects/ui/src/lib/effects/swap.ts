@@ -111,9 +111,9 @@ export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot
  * Eases the host from its size before the swap to its new one: the width always, the height when
  * asked. Measures with the running tween gone, or it reads the tween's current size.
  */
-function animateHostSize(
+export function animateHostSize(
   host: HTMLElement,
-  snap: SwapSnapshot,
+  snap: Pick<SwapSnapshot, 'hostWidth' | 'hostHeight'>,
   duration: number,
   animateHeight: boolean,
 ): void {

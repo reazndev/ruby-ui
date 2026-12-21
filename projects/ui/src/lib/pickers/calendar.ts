@@ -55,7 +55,7 @@ import {
   RubyRangeRow,
 } from './range-band';
 import { RubyContentSwap } from '../effects/content-swap';
-import { playSwap, snapshotSwap, type SwapSnapshot } from '../effects/swap';
+import { animateHostSize, playSwap, snapshotSwap, type SwapSnapshot } from '../effects/swap';
 import { injectRubyLocale, rubyDateFormat, rubyNumberFormat } from '../foundations/config/locale';
 import { cancelAnimations, isRtl, listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
@@ -567,20 +567,22 @@ export class RubyCalendarMonth {
             viewport.getAnimations().length > 0 ? layoutSize(viewport)[1] : snap?.hostHeight;
           cancelAnimations(viewport);
           const nextSnap = snapshotSwap(viewport, grid);
-          if (days && shown !== undefined && page !== shown && snap && !this.motion.instant()) {
-            playSwap(
-              viewport,
-              grid,
-              fromHeight === undefined ? snap : { ...snap, hostHeight: fromHeight },
-              {
+          if (snap && fromHeight !== undefined && !this.motion.instant()) {
+            const from = { ...snap, hostHeight: fromHeight };
+            const duration = this.motion.ms(RUBY_DURATION.move);
+            if (days && page !== shown) {
+              playSwap(viewport, grid, from, {
                 dir: this.dir(),
                 axis: 'x',
                 distance: '40%',
-                duration: this.motion.ms(RUBY_DURATION.move),
+                duration,
                 easing: RUBY_EASE.io,
                 animateHeight: true,
-              },
-            );
+              });
+            } else {
+              // Another year in the jump grid, or a pick while the last swap still resizes.
+              animateHostSize(viewport, from, duration, true);
+            }
           }
           shown = page;
           snap = nextSnap;

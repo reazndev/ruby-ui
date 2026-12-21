@@ -291,7 +291,8 @@
 
 // Week strip: only the row that holds the focused day.
 .ruby-cal[data-view='week'] {
-  .ruby-cal-row:not([data-current]) {
+  // The month and year grids need more room than one week, so all rows come back behind them.
+  &[data-level='days'] .ruby-cal-row:not([data-current]) {
     display: none;
   }
   .ruby-cal-head {
@@ -362,6 +363,9 @@
 
   &[data-level='months'] {
     grid-template-columns: repeat(3, 1fr);
+    // Keeps the rows inside the card while its height eases to fit them.
+    overflow: clip;
+    overflow-clip-margin: 8px;
   }
   &[data-level='years'] {
     grid-template-columns: repeat(4, 1fr);

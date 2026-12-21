@@ -102,7 +102,8 @@ calendar's. The date pickers take the same template and pass it to their calenda
 With `jumps`, the title opens a grid of the year's months, and its title opens a list of years
 (within `min` and `max`, else 100 years each side of today). Picking a year shows its months;
 picking a month shows its days. Escape goes back to the days. The grids cover the days and keep
-their room, so the card stays the same size.
+their room, so the card stays the same size. The week strip grows to a month's height while a grid is
+open, and shrinks back with it.
 
 ```html
 <ruby-calendar jumps [(date)]="birthday" />
