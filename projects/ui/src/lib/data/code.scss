@@ -22,6 +22,8 @@
   display: block;
   min-width: 0;
   max-width: 100%;
+  // Code reads left to right in every language.
+  direction: ltr;
 }
 
 .ruby-code-well {
@@ -135,7 +137,8 @@
 }
 
 .ruby-code-no {
-  min-width: 2ch;
+  // Each line is its own grid, so the longest number sets the width for all of them.
+  min-width: calc(max(2, var(--code-digits, 2)) * 1ch);
   padding-right: 16px;
   color: var(--fg-3);
   text-align: right;

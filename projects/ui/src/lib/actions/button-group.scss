@@ -39,12 +39,12 @@
     // scale every corner down (CSS radius scaling), squaring off the seam side.
     --end-r: min(var(--ruby-button-group-radius, var(--r)), var(--h) / 2);
     &:nth-child(1 of .ruby-btn) {
-      border-top-left-radius: var(--end-r);
-      border-bottom-left-radius: var(--end-r);
+      border-start-start-radius: var(--end-r);
+      border-end-start-radius: var(--end-r);
     }
     &:nth-last-child(1 of .ruby-btn) {
-      border-top-right-radius: var(--end-r);
-      border-bottom-right-radius: var(--end-r);
+      border-start-end-radius: var(--end-r);
+      border-end-end-radius: var(--end-r);
     }
     &#{interactions.$hover} {
       --s-top: var(--seg-hover);
@@ -63,7 +63,7 @@
     & + .ruby-btn::before {
       content: '';
       position: absolute;
-      left: -0.5px;
+      inset-inline-start: -0.5px;
       top: 8px;
       bottom: 8px;
       width: 1px;

@@ -55,7 +55,7 @@ protected readonly rubyPlus = rubyPlus;
 |---|---|---|
 | `well` (default) | Icon, line and action stacked and centered in a recessed −1 well | An empty panel or drop area |
 | `badge` | The same stack on the ground, with the icon in a raised disc | An empty page section without a tray |
-| `row` | Icon, line and action on one line | An empty list inside a card |
+| `row` | Icon, line and action on one line; below 480px the action takes its own line | An empty list inside a card |
 
 Use `heading` for the main line. The original `text` input still works when you omit `heading`. Add `description` for a short explanation underneath. Pass `icon` for a symbol and project a button or link for the action.
 
@@ -107,4 +107,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - `well` is recessed (−1), so it reads on the ground and on cards. `badge` and `row` paint nothing,
   so they take the color of the surface they sit on.
-- `row` puts the action on the same line as the text. Use one short action there.
+- `row` puts the action on the same line as the text, or under it on a phone. Use one short action
+  there. The icon stays level with the first line of text.

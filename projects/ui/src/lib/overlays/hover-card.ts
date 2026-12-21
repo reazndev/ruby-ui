@@ -92,6 +92,13 @@ const glide = new RubyFloatGlide();
   hostDirectives: [NgpPreviewCard],
   host: { class: 'ruby-hover-card ruby-float', '[class.ruby-float-arrowed]': 'arrow()' },
   template: `
+    @if (arrow()) {
+      <span
+        #marker
+        class="ruby-float-arrow"
+        ngpPreviewCardArrow
+      ></span>
+    }
     <div
       #surfaceEl
       class="ruby-float-surface"
@@ -99,13 +106,6 @@ const glide = new RubyFloatGlide();
       [rubyShapeTarget]="marker()?.nativeElement"
       rubyLayer="1"
     >
-      @if (arrow()) {
-        <span
-          #marker
-          class="ruby-float-arrow"
-          ngpPreviewCardArrow
-        ></span>
-      }
       <div
         #clip
         class="ruby-float-clip ruby-hover-card-clip"

@@ -12,7 +12,8 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 10px 6px 10px 14px;
+  padding-block: 10px;
+  padding-inline: 14px 6px;
   border-radius: 14px;
 }
 
@@ -83,6 +84,9 @@
     transform-origin: left;
     transition: transform var(--t-move) var(--ease-out);
   }
+  &:dir(rtl)::after {
+    transform-origin: right;
+  }
 }
 
 .ruby-file-item[data-state='done'] {
@@ -118,5 +122,5 @@
 
 // Retry and your own actions sit close to the remove button, as one group.
 .ruby-file > button + button {
-  margin-left: -8px;
+  margin-inline-start: -8px;
 }

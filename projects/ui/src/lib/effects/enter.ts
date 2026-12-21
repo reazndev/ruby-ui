@@ -1,6 +1,6 @@
 import { afterNextRender, DestroyRef, inject } from '@angular/core';
 
-import { cancelAnimations } from '../foundations/dom';
+import { cancelAnimations, listen } from '../foundations/dom';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 
@@ -53,8 +53,9 @@ export function enterOnView(
       return anim;
     });
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (destroyRef.destroyed || !entry.isIntersecting) {
+      (entries) => {
+        // A busy page can deliver several crossings at once.
+        if (destroyRef.destroyed || !entries.some((entry) => entry.isIntersecting)) {
           return;
         }
         io.disconnect();
@@ -64,6 +65,16 @@ export function enterOnView(
       { threshold: 0 },
     );
     io.observe(host);
+    // Paper has no scrolling: whatever still waits below the fold prints as it is at rest.
+    listen(
+      window,
+      'beforeprint',
+      () => {
+        io.disconnect();
+        cancelAnimations(anims);
+      },
+      { destroyRef, once: true },
+    );
     destroyRef.onDestroy(() => {
       io.disconnect();
       // A paused animation keeps its target on the document timeline even after the page leaves.

@@ -81,10 +81,9 @@
   min-width: 0;
   // Grows with a taller header, such as a two-line workspace switcher.
   min-height: var(--item-h);
-  padding-left: 10px;
+  padding-inline-start: 10px;
   transition:
-    padding-left var(--t-morph) var(--ease-io),
-    padding-right var(--t-morph) var(--ease-io),
+    padding-inline var(--t-morph) var(--ease-io),
     gap var(--t-morph) var(--ease-io);
 
   // A header gets a hairline under it, across the whole column.
@@ -97,18 +96,17 @@
     }
   }
 
-  // Keeps its width: the column's clip hides it as the rail closes, so the fade shows.
+  // Narrow until the column has opened: the cut edge fades, as on the labels below.
   > [rubySidebarHeader] {
     min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
+    @include text.truncate;
     transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
   }
 }
 
 .ruby-side-toggle {
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--fg-3);
 }
 
@@ -134,6 +132,10 @@
 .ruby-side > [rubySidebarFooter] {
   flex: none;
   min-width: 0;
+  // Clips content wider than the column, which is narrow until it has opened, but not the hairline
+  // and focus rings reaching past the block's edges.
+  overflow: clip;
+  overflow-clip-margin: var(--side-pad);
   transition:
     opacity var(--t-hover) var(--ease-out) var(--side-reveal),
     visibility 0s;
@@ -192,6 +194,14 @@ $item-transition:
     opacity var(--t-hover) var(--ease-out);
   @media (hover: none) {
     opacity: 1;
+  }
+}
+
+// Closed, the chevron points along the row, towards its end.
+@mixin closed-chevron {
+  transform: rotate(-90deg);
+  &:dir(rtl) {
+    transform: rotate(90deg);
   }
 }
 
@@ -304,7 +314,7 @@ $item-transition:
     opacity: 1;
   }
   .ruby-side-group[data-closed] > & ruby-icon {
-    transform: rotate(-90deg);
+    @include closed-chevron;
   }
 }
 
@@ -319,11 +329,12 @@ $item-transition:
   color: var(--fg);
 }
 .ruby-side-group[data-closed] > .ruby-side-item > .ruby-side-chevron {
-  transform: rotate(-90deg);
+  @include closed-chevron;
 }
 
 .ruby-side-section[data-nested] {
   margin-inline-start: 14px;
+  transition: margin-inline-start var(--t-morph) var(--ease-io);
 }
 
 .ruby-side-track div:has(> .ruby-side-item-action) {
@@ -409,13 +420,14 @@ $item-transition:
   @media (pointer: coarse) {
     min-height: interactions.$touch-size;
   }
-  padding: 0 10px 0 var(--item-pad);
+  padding-block: 0;
+  padding-inline: var(--item-pad) 10px;
   border: 0;
   border-radius: var(--item-r);
   background: none;
   color: var(--fg-2);
   font: var(--weight) var(--ruby-sidebar-font-size, 13px) var(--font);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   white-space: nowrap;
   overflow: clip;
@@ -605,10 +617,9 @@ $item-transition:
 
 // Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
 .ruby-sidebar[data-collapsed] {
-  // The toggle keeps to the right; the padding slides it to the rail's centre.
+  // The toggle keeps to the end; the padding slides it to the rail's centre.
   .ruby-side-top {
-    padding-left: 0;
-    padding-right: calc((var(--side-rail) - 2 * var(--side-pad) - var(--h-sm)) / 2);
+    padding-inline: 0 calc((var(--side-rail) - 2 * var(--side-pad) - var(--h-sm)) / 2);
     gap: 0;
   }
   .ruby-side-top > [rubySidebarHeader] {
@@ -631,25 +642,6 @@ $item-transition:
   .ruby-side-heading ruby-icon {
     opacity: 0;
   }
-  .ruby-side-section[data-nested] {
-    margin-inline-start: 14px;
-  }
-
-  .ruby-side-track div:has(> .ruby-side-item-action) {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    > .ruby-side-item {
-      flex: 1;
-      min-width: 0;
-    }
-    > .ruby-side-item-action {
-      flex: none;
-    }
-    &:has(> .ruby-side-item[data-filtered]) {
-      display: none;
-    }
-  }
 
   .ruby-side-heading {
     height: 10px;
@@ -667,9 +659,6 @@ $item-transition:
     transition-delay: 0s;
   }
   .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
-    // Clips content wider than the rail, but not the hairline reaching past the block's edges.
-    overflow: clip;
-    overflow-clip-margin: var(--side-pad);
     &:not(:has(> [rubySidebarRail])),
     &:has(> [rubySidebarRail]) > :not([rubySidebarRail]) {
       @include rail-hidden;
@@ -723,7 +712,7 @@ $item-transition:
 
 // Rail on phones: no expand toggle, so the header has nothing to hold.
 .ruby-sidebar[data-mobile='rail'] .ruby-side-top {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 // Drawer (phones): the main panel is the whole screen; the sidebar slides in from the inline start

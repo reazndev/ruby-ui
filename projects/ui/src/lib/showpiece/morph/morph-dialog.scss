@@ -24,7 +24,7 @@
   border-radius: var(--r-card);
   color: var(--fg);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   @include interactions.still-on-hover;
 
@@ -175,7 +175,7 @@
 .ruby-md-close {
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   z-index: 2;
 }
 
@@ -213,13 +213,14 @@
   .ruby-md-cover-slot {
     height: auto;
     min-height: 400px;
-    margin: var(--md-gap) 0 var(--md-gap) var(--md-gap);
+    margin-block: var(--md-gap);
+    margin-inline: var(--md-gap) 0;
   }
   .ruby-md-text {
     padding: 28px 26px;
   }
   .ruby-md-title.ruby-md-fly {
-    margin-right: 40px;
+    margin-inline-end: 40px;
   }
 }
 

@@ -158,7 +158,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The field's focus ring hides while the list is open; the highlighted suggestion shows where
   focus is.
 - The suggestion list stays flush with the field as it opens below or above it. The highlight
-  slides between suggestions. Matching letters appear in bold. Durations follow the global speed.
+  slides between suggestions, and the list eases to its new height as you type. Matching letters appear in bold. Durations follow the global speed.
 
 ## Restyling
 

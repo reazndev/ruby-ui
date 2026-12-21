@@ -23,10 +23,12 @@
   // A drag that starts on the text is a swipe; a text selection would swallow it.
   user-select: none;
   opacity: 0;
-  transform: translate(calc(var(--x) + var(--sx)), calc(var(--y) + var(--dy) + var(--sy)))
-    scale(var(--s));
+  // The swipe has its own property, so it follows the finger while a move in the stack plays on.
+  translate: var(--sx) var(--sy);
+  transform: translate(var(--x), calc(var(--y) + var(--dy))) scale(var(--s));
   transition:
     transform var(--t-enter) var(--ease-spring),
+    translate var(--t-enter) var(--ease-spring),
     opacity var(--t-enter) var(--ease-out);
 }
 
@@ -53,35 +55,36 @@
   --x: -50%;
 }
 
-// Enter from the edge with the spring. A keyframe animation rather than a transition: the toast
-// gets its attributes and data-enter before its first frame, so a transition has no start state.
+// Enter from the edge with the spring. The slide is a keyframe animation, because the toast's first
+// style pass can come before it knows its edge. It adds to `translate`, so it plays on under a
+// swipe or an early exit. The fade is a transition, so an early exit turns it around.
+:host([data-position-y]) {
+  animation: ruby-toast-in var(--t-enter) var(--ease-spring) backwards;
+  animation-composition: add;
+}
 :host([data-enter]) {
   opacity: 1;
-  animation:
-    ruby-toast-in var(--t-enter) var(--ease-spring) backwards,
-    ruby-toast-fade var(--t-enter) var(--ease-out) backwards;
+  @starting-style {
+    opacity: 0;
+  }
 }
 @keyframes ruby-toast-in {
   from {
     translate: 0 var(--from);
   }
 }
-@keyframes ruby-toast-fade {
-  from {
-    opacity: 0;
-  }
-}
 
 // Collapsed: older toasts tuck behind the front one, 10px further out and 5% smaller each, at
-// the front toast's height so only their edge shows.
-:host([data-enter][data-expanded='false'][data-front='false']) {
+// the front toast's height so only their edge shows. A leaving toast has data-exit instead of
+// data-enter; it keeps its place in the stack and leaves from there.
+:host(:is([data-enter], [data-exit])[data-expanded='false'][data-front='false']) {
   --y: calc(var(--lift) * var(--i) * 10px);
   --s: calc(1 - var(--i) * 0.05);
   --ruby-toast-h: var(--ngp-toast-front-height);
   --ruby-toast-content: 0;
 }
 // Expanded (hover): every toast at its own offset; a bridge fills the gap so hover holds.
-:host([data-enter][data-expanded='true']) {
+:host(:is([data-enter], [data-exit])[data-expanded='true']) {
   --y: calc(var(--lift) * var(--ngp-toast-offset));
 }
 :host([data-expanded='true'])::after {
@@ -108,18 +111,18 @@
 :host([data-swiping='true']) {
   --sx: var(--ngp-toast-swipe-amount-x, 0px);
   --sy: var(--ngp-toast-swipe-amount-y, 0px);
-  transition: none;
+  transition: transform var(--t-enter) var(--ease-spring);
 }
-:host([data-swiping='true'][data-swipe-direction='left']) {
+:host([data-swiping='true'][data-swipe-direction='left']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (-1 * var(--ngp-toast-swipe-x, 0) - 45) / 70, 1));
 }
-:host([data-swiping='true'][data-swipe-direction='right']) {
+:host([data-swiping='true'][data-swipe-direction='right']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (var(--ngp-toast-swipe-x, 0) - 45) / 70, 1));
 }
-:host([data-swiping='true'][data-swipe-direction='top']) {
+:host([data-swiping='true'][data-swipe-direction='top']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (-1 * var(--ngp-toast-swipe-y, 0) - 45) / 70, 1));
 }
-:host([data-swiping='true'][data-swipe-direction='bottom']) {
+:host([data-swiping='true'][data-swipe-direction='bottom']:not([data-exit])) {
   opacity: calc(1 - clamp(0, (var(--ngp-toast-swipe-y, 0) - 45) / 70, 1));
 }
 
@@ -130,6 +133,7 @@
   --s: 0.96;
   transition:
     transform var(--t-move) var(--ease-out),
+    translate var(--t-move) var(--ease-out),
     opacity var(--t-move) var(--ease-out);
 }
 :host([data-exit][data-swipe-direction='right']) {

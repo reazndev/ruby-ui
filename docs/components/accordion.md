@@ -135,6 +135,8 @@ Set an app-wide default with `provideRuby({ defaults: { accordion: { keepMounted
 - Pressing the heading scales the title and chevron together. Hover only changes the background.
 - The body eases open at the morph speed, the chevron rotates, the body blurs in as it
   opens, and the neighbouring cards split apart. Instant turns all of it off.
+- An open item eases to its new height when its content changes, for example when a list inside it
+  loads.
 
 ## Restyling
 

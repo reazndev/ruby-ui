@@ -60,6 +60,8 @@ it('keeps the template in the heading and mounts the body only while expanded', 
   expect(host.querySelector('button')?.textContent).not.toContain('Fallback');
   expect(host.querySelector('input')).toBeNull();
   expect(host.querySelector('p')?.textContent).toBe('Details');
+  // Content that changes while its item is open eases to its new height.
+  expect(host.querySelector('p')?.closest('[rubyAnimateHeight]')).not.toBeNull();
   fixture.componentInstance.expanded.set('billing');
   fixture.detectChanges();
   expect(host.querySelector('input')).not.toBeNull();

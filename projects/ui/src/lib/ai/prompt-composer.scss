@@ -83,7 +83,7 @@
 // The model picker (look="quiet") is slimmed to sit among the tool buttons.
 .ruby-composer-tools .ruby-select {
   min-width: 0;
-  padding: 0 8px 0 10px;
+  padding-inline: 10px 8px;
   font-size: 13px;
 }
 
@@ -133,12 +133,12 @@
   gap: 2px;
   height: 16px;
   max-width: 0;
-  margin-right: 0;
+  margin-inline-end: 0;
   overflow: hidden;
   opacity: 0;
   transition:
     max-width var(--t-morph) var(--ease-spring),
-    margin-right var(--t-morph) var(--ease-spring),
+    margin-inline-end var(--t-morph) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out);
 
   span {
@@ -163,7 +163,7 @@
   }
   .ruby-composer-level {
     max-width: 40px;
-    margin-right: 6px;
+    margin-inline-end: 6px;
     opacity: 1;
   }
   // The card's ring takes the accent while listening, so the whole composer says "recording".
@@ -205,20 +205,21 @@
   .ruby-composer-tools {
     grid-area: tools;
     min-height: 34px;
-    margin: 8px 0 0 -8px;
+    margin-block-start: 8px;
+    margin-inline-start: -8px;
   }
   .ruby-composer-mic {
     margin-top: 8px;
     // Keep clear of the notch.
-    margin-right: var(--notch-room);
+    margin-inline-end: var(--notch-room);
   }
   // Without a mic the tools keep clear of the notch themselves.
   .ruby-composer-frame:not(:has(.ruby-composer-mic)) .ruby-composer-tools {
-    padding-right: var(--notch-room);
+    padding-inline-end: var(--notch-room);
   }
   .ruby-composer-send {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     bottom: 0;
   }
 }
@@ -252,7 +253,7 @@
     padding: calc((var(--h-md) - 22px) / 2) 4px;
   }
   .ruby-composer-frame:has(.ruby-composer-tools:empty) .ruby-composer-text {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
   .ruby-composer-send {
     grid-area: send;

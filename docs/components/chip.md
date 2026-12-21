@@ -94,7 +94,7 @@ import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
   next chip's remove button, else the previous one. With no neighbour, focus is not moved.
 - A non-removable chip is plain text: no role, no focus.
 - Motion: removal folds the chip to zero width with a fade, a slight shrink and a blur, so the chips
-  after it slide along. At Instant it removes at once. Durations follow the global speed.
+  after it slide along. A chip that moves up to another line glides there. At Instant it removes at once. Durations follow the global speed.
 
 ## Restyling
 

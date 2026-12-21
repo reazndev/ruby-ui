@@ -19,6 +19,7 @@ import { fixtureHost } from '../../fixture-host';
       [autoplay]="1000"
       [autoplayPause]="pause()"
       [(index)]="index"
+      [loop]="loop()"
     >
       <div rubySlide>One</div>
       <div rubySlide>Two</div>
@@ -54,6 +55,7 @@ class CarouselHost {
   readonly pause = signal<RubyCarouselAutoplayPause>('hover');
   readonly indicator = signal(false);
   readonly controls = signal(false);
+  readonly loop = signal(true);
 }
 
 function flight(): Animation {
@@ -136,6 +138,36 @@ describe('Carousel', () => {
     expect(host.querySelector('.custom-count')?.textContent).toBe('1 of 3');
     expect(host.querySelector('.ruby-carousel-prev')).not.toBeNull();
     expect(host.querySelector('.ruby-carousel-count')).toBeNull();
+  });
+
+  it('keeps keyboard focus on a button that reaches the last slide', () => {
+    const { host, app, fixture } = render((a) => a.loop.set(false));
+    document.body.append(host);
+    const next = host.querySelector<HTMLButtonElement>('.ruby-carousel-next')!;
+    next.focus();
+    next.click();
+    fixture.detectChanges();
+    next.click();
+    fixture.detectChanges();
+    expect(app.index()).toBe(2);
+    expect(next.getAttribute('aria-disabled')).toBe('true');
+    expect(document.activeElement).toBe(next);
+  });
+
+  it('ignores a second finger while a card is dragged', () => {
+    const { host, app, fixture } = render();
+    const card = host.querySelector<HTMLElement>('.ruby-slide')!;
+    const track = host.querySelector<HTMLElement>('.ruby-carousel-track')!;
+    track.setPointerCapture = () => undefined;
+    const send = (type: string, pointerId: number, clientX: number) =>
+      card.dispatchEvent(new PointerEvent(type, { pointerId, clientX, bubbles: true }));
+    send('pointerdown', 1, 100);
+    send('pointermove', 1, 110);
+    send('pointermove', 2, 400);
+    expect(card.style.transform).toContain('translateX(10px)');
+    send('pointercancel', 1, 110);
+    fixture.detectChanges();
+    expect(app.index()).toBe(0);
   });
 
   it('replaces the bar with custom controls', () => {

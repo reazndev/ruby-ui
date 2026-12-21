@@ -106,7 +106,8 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/nav-menu';
 - `showDelay` and `hideDelay` control the time in milliseconds before a panel opens or closes. The defaults are 90 and 220.
 - Both variants grow from the active trigger and shrink back into it faster.
   Returning to the same trigger as the panel closes reverses the motion. Switching
-  triggers slides the content in the direction of travel.
+  triggers slides the content in the direction of travel, and a panel that was still opening or
+  closing slides on from the size it has.
 
 ## Restyling
 

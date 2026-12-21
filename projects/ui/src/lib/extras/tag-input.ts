@@ -23,7 +23,8 @@ import { RubyLayout } from '../effects/layout';
 import { itemAt } from '../foundations/indexed';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION } from '../foundations/motion/motion';
-import { relatedNode, requireElement } from '../foundations/targets';
+import { RubySmoothCaret } from '../foundations/motion/smooth-caret';
+import { requireElement } from '../foundations/targets';
 import { rubyPlus } from '../icons/icons';
 import { comboValue, optionValue, RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
 import {
@@ -77,7 +78,7 @@ function sameTag<T>(a: T, b: T): boolean {
  */
 @Component({
   selector: 'ruby-tag-input',
-  imports: [RUBY_COMBO_IMPORTS, RubyChip, RubyLayout],
+  imports: [RUBY_COMBO_IMPORTS, RubyChip, RubyLayout, RubySmoothCaret],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RubyTagInput)],
@@ -112,26 +113,30 @@ function sameTag<T>(a: T, b: T): boolean {
           >
         }
         <!-- No rubyLayout: the caret must land with the new chip, and a folding chip already
-             carries the input along through layout. A glide hid the caret until it settled. -->
-        <input
-          #input
-          ngpComboboxInput
-          [id]="id()"
-          class="ruby-input"
-          enterkeyhint="enter"
-          [value]="query()"
-          [readOnly]="readonly()"
-          [placeholder]="value().length || readonly() ? '' : placeholder()"
-          [attr.aria-label]="label()"
-          [attr.aria-readonly]="readonly() || null"
-          [attr.aria-required]="formRequired()"
-          [attr.aria-invalid]="showInvalid() || null"
-          (input)="typed($event)"
-          (paste)="pasted($event)"
-          (click)="offers() && !frozen() && cb.openDropdown()"
-          (keydown.enter)="enter($event, cb)"
-          (keydown.backspace)="back()"
-        />
+             carries the entry along through layout. A glide hid the caret until it settled.
+             The entry holds the drawn caret, so it moves with the text. -->
+        <span class="ruby-tag-entry">
+          <input
+            #input
+            rubySmoothCaret
+            ngpComboboxInput
+            [id]="id()"
+            class="ruby-input"
+            enterkeyhint="enter"
+            [value]="query()"
+            [readOnly]="readonly()"
+            [placeholder]="value().length || readonly() ? '' : placeholder()"
+            [attr.aria-label]="label()"
+            [attr.aria-readonly]="readonly() || null"
+            [attr.aria-required]="formRequired()"
+            [attr.aria-invalid]="showInvalid() || null"
+            (input)="typed($event)"
+            (paste)="pasted($event)"
+            (click)="offers() && !frozen() && cb.openDropdown()"
+            (keydown.enter)="enter($event, cb)"
+            (keydown.backspace)="back($event)"
+          />
+        </span>
       </div>
 
       <div
@@ -258,6 +263,7 @@ export class RubyTagInput<T = string> extends RubyChipField<T> {
   private readonly inputEl = viewChild.required<unknown, ElementRef<HTMLInputElement>>('input', {
     read: ElementRef,
   });
+  private readonly caret = viewChild.required(RubySmoothCaret);
   private readonly chipEls = viewChildren<unknown, ElementRef<HTMLElement>>(RubyChip, {
     read: ElementRef<HTMLElement>,
   });
@@ -302,9 +308,9 @@ export class RubyTagInput<T = string> extends RubyChipField<T> {
       .catch((error: unknown) => reportError(error));
   }
 
-  protected override back(): void {
+  protected override back(event: Event): void {
     if (!this.readonly()) {
-      super.back();
+      super.back(event);
     }
   }
 
@@ -374,14 +380,8 @@ export class RubyTagInput<T = string> extends RubyChipField<T> {
     this.setInput(this.addTexts(this.split(this.query())));
   }
 
-  /** Focus moving into the suggestion list is still inside the field. */
   protected override focusLeft(event: FocusEvent): void {
-    const to = relatedNode(event.relatedTarget);
-    const inside = (el: HTMLElement | undefined) => to !== null && el?.contains(to) === true;
-    const left =
-      !inside(requireElement(event.currentTarget, HTMLElement)) &&
-      !inside(this.combobox().dropdown()?.elementRef.nativeElement);
-    if (left && this.addOnBlur() && !this.frozen() && this.query().trim() !== '') {
+    if (this.addOnBlur() && !this.frozen() && this.query().trim() !== '' && this.hasLeft(event)) {
       this.setInput(this.addTexts(this.split(this.query())));
     }
     super.focusLeft(event);
@@ -482,8 +482,12 @@ export class RubyTagInput<T = string> extends RubyChipField<T> {
   }
 
   private setInput(text: string): void {
+    const input = this.inputEl().nativeElement;
     this.setQuery(text, this.queryChange);
-    this.inputEl().nativeElement.value = text;
+    if (input.value !== text) {
+      input.value = text;
+      this.caret().land();
+    }
   }
 
   /** Highlight the existing chip when a tag repeats. */

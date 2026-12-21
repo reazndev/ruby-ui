@@ -58,7 +58,7 @@ export type RubyMeterVariant = 'bar' | 'gauge';
       @for (t of ticks(); track $index) {
         <span
           class="ruby-meter-tick"
-          [style.left.%]="t * 100"
+          [style.inset-inline-start.%]="t * 100"
         ></span>
       }
     }

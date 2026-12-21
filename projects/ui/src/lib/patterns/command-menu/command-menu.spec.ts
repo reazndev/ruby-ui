@@ -128,6 +128,22 @@ function press(key: string, init: KeyboardEventInit = {}): void {
 describe('Command menu', () => {
   beforeEach(() => TestBed.inject(RubyMotion).setSpeed(0));
 
+  it('opens again when asked to during its exit', async () => {
+    expect.hasAssertions();
+    const { app, settle } = await render((h) => h.commands.set(LOCAL));
+    app.menu().show();
+    await settle();
+    const first = field();
+    app.menu().close();
+    app.menu().show();
+    await vi.waitFor(async () => {
+      await settle();
+      expect(first?.isConnected).toBe(false);
+      expect(field()).not.toBeNull();
+    });
+    expect(app.open()).toBe(true);
+  });
+
   it('opens and closes through [(open)]', async () => {
     expect.hasAssertions();
     const { app, settle } = await render((h) => h.commands.set(LOCAL));

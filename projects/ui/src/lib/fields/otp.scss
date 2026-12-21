@@ -18,6 +18,8 @@
   --spread: calc(var(--gaps) * var(--gap) + var(--seps) * (var(--sep-w) + var(--gap)));
   position: relative;
   isolation: isolate;
+  // A code reads left to right in every language, like the digits in it.
+  direction: ltr;
   display: inline-flex;
   align-items: center;
   gap: var(--gap);

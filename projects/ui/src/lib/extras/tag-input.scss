@@ -32,13 +32,18 @@
 .ruby-tag-track {
   gap: var(--ruby-tag-input-gap, 4px);
 
-  > :is(.ruby-input, .ruby-chip) {
+  > :is(.ruby-tag-entry, .ruby-chip) {
     height: calc(var(--ruby-tag-input-height, var(--h-md)) - 2 * var(--tray-pad));
   }
-  > .ruby-input {
+  > .ruby-tag-entry {
+    display: flex;
     flex: 1 1 64px;
     min-width: 64px;
-    padding-inline: 8px;
+
+    > .ruby-input {
+      height: 100%;
+      padding-inline: 8px;
+    }
   }
   > .ruby-chip {
     flex: none;

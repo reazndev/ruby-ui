@@ -163,6 +163,8 @@ export class RubyMorphPopover {
     open: this.open,
     measure: (shell, from) => this.target(shell, from),
     shapes: () => this.shapes(),
+    // The corner button stays on top of the shell, so the shell never stands in for it.
+    paintFrom: () => (this.variant() === 'corner' ? null : this.trigger().nativeElement),
     contentAt: CONTENT_AT,
     frame: (p) => {
       if (this.variant() !== 'corner') {

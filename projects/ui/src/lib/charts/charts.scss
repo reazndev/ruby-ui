@@ -103,6 +103,10 @@ ruby-donut-chart {
     outline-offset: var(--focus-offset);
   }
 }
+// The first size arrives after the first paint; until then every part sits in the top left corner.
+.ruby-chart-body[data-unmeasured] > * {
+  visibility: hidden;
+}
 .ruby-donut .ruby-chart-body {
   height: var(--chart-k-height, var(--chart-h, 200px));
 }
@@ -116,6 +120,8 @@ ruby-donut-chart {
   inset: 0;
   display: block;
   overflow: visible;
+  // The marks are placed from the left, and `text-anchor` follows the direction.
+  direction: ltr;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -139,6 +145,10 @@ ruby-donut-chart {
     fill: var(--fg-2);
     font-size: 12px;
   }
+}
+
+.ruby-chart-cat-stop {
+  stop-color: var(--fg-2);
 }
 
 .ruby-chart-end-label,
@@ -265,6 +275,10 @@ ruby-donut-chart {
   position: absolute;
   top: 0;
   left: 0;
+  display: flex;
+  // The surface hangs off the anchor to the right, also in a right-to-left page.
+  justify-content: left;
+  align-items: flex-start;
   width: 0;
   height: 0;
   z-index: var(--z-tooltip);
@@ -279,6 +293,7 @@ ruby-donut-chart {
     drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
   position: relative;
   display: grid;
+  flex: none;
   gap: 2px;
   width: max-content;
   padding: 7px 11px 8px;
@@ -389,6 +404,15 @@ ruby-donut-chart {
   .ruby-btn-body {
     justify-self: stretch;
     justify-content: flex-start;
+    min-width: 0;
+  }
+  // The name gives way before the share does, so a long one never pushes its share out of line.
+  .ruby-chart-legend-name {
+    min-width: 0;
+    @include text.truncate;
+  }
+  .ruby-chart-legend-value {
+    padding-inline-start: 4px;
   }
 }
 
@@ -431,8 +455,9 @@ ruby-donut-chart {
 .ruby-chart-message {
   position: relative;
 }
-// The message sits on the chart's own surface, hiding the rows behind it.
-.ruby-chart-message [data-layer] {
+// The message sits on the chart's own surface, hiding the rows behind it. The extra class outranks
+// the empty state's own transparent box.
+.ruby-chart-state .ruby-chart-message [data-layer] {
   --s-top: var(--chart-surface);
   --s-bot: var(--chart-surface);
   --s-hl: transparent;

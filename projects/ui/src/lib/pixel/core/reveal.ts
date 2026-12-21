@@ -70,7 +70,8 @@ export class RevealMask {
   /** 1 where the effect shows, 0 where the clean picture shows. */
   readonly state: Uint8Array;
   private readonly keys: Float32Array;
-  private target: 0 | 1;
+  /** The state the last front sweeps to, or swept to. */
+  target: 0 | 1;
   private elapsed = 0;
   private duration = 0;
   private sweeping = false;

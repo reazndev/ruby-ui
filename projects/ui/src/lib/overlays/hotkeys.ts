@@ -62,6 +62,16 @@ interface Scope {
 const MODIFIED = ['mod', 'ctrl', 'alt'];
 const MODIFIER_KEYS = ['Shift', 'Control', 'Alt', 'Meta', 'AltGraph', 'CapsLock'];
 
+/** `aria-keyshortcuts` names keys as `KeyboardEvent.key` does, where the shortcut name differs. */
+const ARIA_KEYS: Partial<Record<string, string>> = {
+  ctrl: 'Control',
+  esc: 'Escape',
+  up: 'ArrowUp',
+  down: 'ArrowDown',
+  left: 'ArrowLeft',
+  right: 'ArrowRight',
+};
+
 /** How long a sequence such as `g o` waits for its next key. */
 const SEQUENCE_MS = 1000;
 
@@ -362,10 +372,7 @@ export class RubyHotkey {
           }
           return 'Control';
         }
-        if (k.length === 1) {
-          return k.toUpperCase();
-        }
-        return k[0].toUpperCase() + k.slice(1);
+        return ARIA_KEYS[k] ?? k[0].toUpperCase() + k.slice(1);
       })
       .join('+');
   });

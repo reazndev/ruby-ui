@@ -80,7 +80,8 @@ Stacked segments keep their series colors in every category. Use unique series n
 - Start the reading at zero. The axis includes zero for full charts, so bars never exaggerate a gap.
 - Use horizontal bars when the category names are long or the list is a ranking.
 - Highlight one category with `focus` to point at the answer. Don't highlight several.
-- Keep the category labels short. Long labels push the plot narrower.
+- Keep the category labels short. Long labels push the plot narrower. The names of
+  horizontal bars take at most 40% of the width, and a longer name fades out before the plot.
 - Use stacked bars for a split of one total, not for unrelated series.
 
 ## Accessibility and motion

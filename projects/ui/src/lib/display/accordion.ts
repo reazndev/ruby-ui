@@ -28,6 +28,7 @@ import {
   provideAccordionConfig,
 } from 'ng-primitives/accordion';
 
+import { RubyAnimateHeight } from '../effects/animate-height';
 import { injectRubyDefaults } from '../foundations/config/defaults';
 import { RubyHoverZone } from '../foundations/interactions/hover-zone';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
@@ -204,6 +205,7 @@ export class RubyAccordionBody {
     NgTemplateOutlet,
     NgpAccordionTrigger,
     NgpAccordionContent,
+    RubyAnimateHeight,
     RubyIcon,
     RubyShape,
     RubyLayer,
@@ -265,9 +267,11 @@ export class RubyAccordionBody {
         #body
         class="ruby-accordion-body"
       >
-        <ng-content />
+        <div rubyAnimateHeight><ng-content /></div>
         @if ((keepMounted() || open() || closing()) && bodyTemplate(); as content) {
-          <ng-container [ngTemplateOutlet]="content.template" />
+          <div rubyAnimateHeight>
+            <ng-container [ngTemplateOutlet]="content.template" />
+          </div>
         }
       </div>
     </div>

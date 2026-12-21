@@ -6,6 +6,10 @@
 @mixin float($z: var(--z-popover)) {
   @include interactions.stable-text;
   position: absolute;
+  // Until it is placed. Left where it lands at the end of the body, it makes a page that fits the
+  // screen look scrollable, and the scroll lock then adds a scrollbar that shifts everything.
+  top: 0;
+  left: 0;
   z-index: $z;
   box-sizing: border-box;
   outline: none;
@@ -89,7 +93,8 @@
       padding-right: var(--arrow-h);
     }
   }
-  // An invisible marker that floating-ui slides along the edge; the shape reads its centre.
+  // An invisible marker that floating-ui slides along the edge; the shape reads its centre. It sits
+  // on the host, which keeps its size: floating-ui would measure a surface that is still growing.
   .ruby-float-arrow {
     position: absolute;
     width: 18px;
@@ -97,16 +102,16 @@
     pointer-events: none;
     visibility: hidden;
   }
-  [data-placement^='bottom'] > * > .ruby-float-arrow {
-    top: -9px;
+  [data-placement^='bottom'] > .ruby-float-arrow {
+    top: calc(var(--arrow-h) - 9px);
   }
-  [data-placement^='top'] > * > .ruby-float-arrow {
-    bottom: -9px;
+  [data-placement^='top'] > .ruby-float-arrow {
+    bottom: calc(var(--arrow-h) - 9px);
   }
-  [data-placement^='right'] > * > .ruby-float-arrow {
-    left: -9px;
+  [data-placement^='right'] > .ruby-float-arrow {
+    left: calc(var(--arrow-h) - 9px);
   }
-  [data-placement^='left'] > * > .ruby-float-arrow {
-    right: -9px;
+  [data-placement^='left'] > .ruby-float-arrow {
+    right: calc(var(--arrow-h) - 9px);
   }
 }

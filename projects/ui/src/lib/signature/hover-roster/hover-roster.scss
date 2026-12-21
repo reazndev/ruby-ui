@@ -91,12 +91,21 @@
   --grow: 56px;
   --face-r: var(--ruby-hover-roster-radius, 11px);
   --tray-pad: 6px;
+  // Room for the hot face, so growing moves nothing around the group: the tray grows up from its
+  // bottom edge, and at rest its side margins hold the width it will take.
+  min-height: calc(var(--grow) + 2 * var(--tray-pad) + 12px + 14px * 1.3);
+  justify-content: flex-end;
 
   .row {
     gap: var(--ruby-hover-roster-gap, 6px);
+    margin-inline: calc((var(--grow) - var(--size)) / 2);
     padding: var(--tray-pad);
+    transition: margin var(--t-move) var(--ease-spring);
     // Concentric with the faces.
     border-radius: calc(var(--face-r) + var(--tray-pad));
+  }
+  .row:has([data-active]) {
+    margin-inline: 0;
   }
   .item[data-active] .face {
     width: var(--grow);

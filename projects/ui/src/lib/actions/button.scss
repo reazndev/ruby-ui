@@ -133,10 +133,10 @@ $hover: interactions.$hover;
   // Use the icons actually rendered, including those supplied by specialized actions.
   &:where([data-size]:not(.ruby-btn-only-icon)) {
     &:has(> :where(.ruby-btn-body)[data-leading]) {
-      padding-left: calc(var(--pad) - 2px);
+      padding-inline-start: calc(var(--pad) - 2px);
     }
     &:has(> :where(.ruby-btn-body)[data-trailing]) {
-      padding-right: calc(var(--pad) - 2px);
+      padding-inline-end: calc(var(--pad) - 2px);
     }
   }
 
@@ -175,6 +175,8 @@ $hover: interactions.$hover;
     }
     &:has(> *) {
       display: contents;
+      // For a content swap in the label, which takes its gap from its parent.
+      gap: inherit;
     }
   }
 

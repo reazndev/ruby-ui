@@ -231,9 +231,10 @@ export class PixelFx {
     const rows = Math.ceil(f.height / cell);
     if (cell !== this.cell || this.mask?.cols !== cols || this.mask.rows !== rows) {
       this.cell = cell;
-      this.mask = null;
+      // A resize keeps what shows, so a hovered picture stays clean.
+      this.mask = new RevealMask(cols, rows, blueNoise(), this.mask?.target ?? 1);
     }
-    const mask = (this.mask ??= new RevealMask(cols, rows, blueNoise(), 1));
+    const { mask } = this;
     if (trigger === 'scroll' && !this.gl) {
       mask.scrub(edgeAmount(f), null);
     } else {

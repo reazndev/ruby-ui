@@ -150,6 +150,9 @@ export interface ChartTable {
   readonly rows: ReadonlyArray<readonly string[]>;
 }
 
+/** The most of the chart's width that the names of horizontal bars may take. */
+const LABEL_SHARE = 0.4;
+
 /** The color of a palette slot (1–8): `--chart-1` … `--chart-8`, ruby first. */
 export const chartColor = (slot: number): string =>
   `var(--chart-${((((slot - 1) % 8) + 8) % 8) + 1})`;
@@ -198,7 +201,8 @@ export abstract class RubyChartBase {
   protected readonly locale = injectRubyLocale();
   private readonly animator = inject(RubyShapeAnimator);
   /** Ticks every frame while something moves. */
-  protected readonly clock = signal(0);
+  // Data and size can change twice within one timestamp; the second change still needs a redraw.
+  protected readonly clock = signal(0, { equal: () => false });
   private until = 0;
   private running = false;
 
@@ -353,6 +357,8 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   private readonly span = new MatrixTween(easeOut);
   private readonly alphas = new MatrixTween(easeOut);
   private readonly reveal = new MatrixTween(easeOut);
+  /** The drawn `margins`, so the plot eases along when the axis labels get wider or narrower. */
+  private readonly room = new MatrixTween(easeOut);
   private started = false;
   /** The moments of the last data, to carry each drawn value over to the same moment in new data. */
   private times: readonly number[] = [];
@@ -369,25 +375,26 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       span: axisSpan(this.span.at(now).at(0)),
       alpha: this.alphas.at(now)[0] ?? [],
       reveal: this.reveal.at(now)[0]?.[0] ?? 0,
+      room: this.room.at(now).at(0),
     };
+  });
+
+  /** Room for the axis labels before the plot and for direct labels after it, in px. */
+  private readonly margins = computed<readonly number[]>(() => {
+    const labels = this.horizontal()
+      ? this.labels().map((l) => textWidth(this.categoryText(l), 12))
+      : this.domain().ticks.map((t) => textWidth(this.tickText(t)));
+    return [labels.reduce((max, w) => Math.max(max, w), 0), this.endRoom()];
   });
 
   /** @internal */
   readonly plot = computed<ChartRect>(() => {
     const { w, h } = this.size();
-    const right = this.endRoom();
+    const [labels, right] = this.frame().room ?? this.margins();
     if (this.mini()) {
       return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };
     }
-    const left = this.horizontal()
-      ? Math.min(
-          w * 0.4,
-          this.labels().reduce<number>(
-            (max, l) => Math.max(max, textWidth(this.categoryText(l), 12)),
-            0,
-          ),
-        ) + 12
-      : Math.max(0, ...this.domain().ticks.map((t) => textWidth(this.tickText(t)))) + 10;
+    const left = this.horizontal() ? Math.min(w * LABEL_SHARE, labels) + 12 : labels + 10;
     const top = 8;
     const bottom = 24;
     return {
@@ -478,21 +485,27 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       const [t0, t1] = this.timeSpan();
       const toX = linearMap(t0, t1, p.x, p.x + p.w);
       const custom = this.categoryFormat();
-      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22)), this.locale()).map(
-        ({ t, label: text }) => {
+      // The ticks of the new range, sliding in with the axis. Picking them from the range as drawn
+      // would rewrite the dates on every frame of the morph.
+      return timeTicks(
+        timestamp(labels[0]),
+        timestamp(labels.at(-1)),
+        Math.floor(p.w / (textWidth('Mar 30') + 22)),
+        this.locale(),
+      )
+        .map(({ t, label: text }) => {
           const label = custom ? custom(new Date(t)) : text;
-          return { pos: toX(t), label, anchor: edge(toX(t), label) };
-        },
-      );
+          return { value: t, pos: toX(t), label, anchor: edge(toX(t), label) };
+        })
+        .filter((t) => t.pos >= p.x - 1 && t.pos <= p.x + p.w + 1);
     }
     const texts = labels.map((l) => this.categoryText(l));
     const pos = this.positions();
     if (this.horizontal()) {
-      return categoryTicks(labels.length, p.h, 0).map((i) => ({
-        pos: pos[i],
-        label: texts[i],
-        anchor: 'end',
-      }));
+      return categoryTicks(labels.length, p.h, 0).map((i) => {
+        const long = textWidth(texts[i], 12) > w * LABEL_SHARE;
+        return { pos: pos[i], label: texts[i], anchor: long ? 'start' : 'end', long };
+      });
     }
     const widest = texts.reduce((max, t) => Math.max(max, textWidth(t)), 0);
     return categoryTicks(labels.length, p.w, widest).map((i) => ({
@@ -608,11 +621,12 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       const to = this.target();
       const { min, max } = this.domain();
       const vis = this.visible();
+      const margins = this.margins();
       const times = this.time() ? this.labels().map((l) => timestamp(l)) : [];
       if (!this.seen()) {
         return;
       }
-      untracked(() => this.retarget(to, min, max, vis, times));
+      untracked(() => this.retarget(to, min, max, vis, times, margins));
     });
   }
 
@@ -675,6 +689,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     max: number,
     vis: readonly boolean[],
     times: readonly number[],
+    margins: readonly number[],
   ): void {
     const now = performance.now();
     const ms = (base: number) => this.motion.ms(base);
@@ -688,6 +703,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       this.bounds.set([[min, max]], now, 0);
       this.span.set(span, now, 0);
       this.alphas.set(alpha, now, 0);
+      this.room.set([margins], now, 0);
       if (this.grow) {
         const n = Math.max(1, to[0]?.length ?? 1);
         this.values.set(to, now, ms(RUBY_DURATION.morph * 1.2), {
@@ -704,9 +720,17 @@ export abstract class RubyCartesianChart extends RubyChartBase {
       this.bounds.set([[min, max]], now, ms(RUBY_DURATION.morph));
       this.span.set(span, now, morphSpan ? ms(RUBY_DURATION.morph) : 0);
       this.alphas.set(alpha, now, ms(RUBY_DURATION.enter));
+      this.room.set([margins], now, ms(RUBY_DURATION.morph));
     }
     this.play(
-      Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end),
+      Math.max(
+        this.values.end,
+        this.bounds.end,
+        this.span.end,
+        this.alphas.end,
+        this.reveal.end,
+        this.room.end,
+      ),
     );
   }
 

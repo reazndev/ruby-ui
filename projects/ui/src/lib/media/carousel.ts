@@ -206,7 +206,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           variant="float"
           [icon]="prevIcon"
           [aria-label]="labels.previousSlide"
-          [disabled]="!loops() && index() <= 0"
+          [disabled]="!loops() && index() <= 0 ? 'soft' : false"
           (click)="go(index() - 1)"
         ></button>
         @if (indicatorTemplate(); as indicator) {
@@ -256,7 +256,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
           variant="float"
           [icon]="nextIcon"
           [aria-label]="labels.nextSlide"
-          [disabled]="!loops() && index() >= slides().length - 1"
+          [disabled]="!loops() && index() >= slides().length - 1 ? 'soft' : false"
           (click)="go(index() + 1)"
         ></button>
       </div>

@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 
 import { RubyButton, RubyIconButton } from '../../actions/button';
+import { RubyAnimateHeight } from '../../effects/animate-height';
 import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { rubyCircleAlert, RubyIcon, rubyX } from '../../icons';
@@ -32,7 +33,7 @@ export type RubyToastStatus = RubyStatus | 'loading';
  */
 @Component({
   selector: 'ruby-toast-card',
-  imports: [RubyShape, RubyLayer, RubyIcon, RubyButton, RubyIconButton],
+  imports: [RubyShape, RubyLayer, RubyIcon, RubyButton, RubyIconButton, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -46,7 +47,9 @@ export type RubyToastStatus = RubyStatus | 'loading';
         [icon]="glyphIcon()"
         aria-hidden="true"
       />
-      <span class="text"
+      <span
+        class="text"
+        rubyAnimateHeight
         ><ng-content
           >{{ heading() }}
           @if (description(); as detail) {

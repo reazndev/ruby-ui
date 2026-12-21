@@ -1,4 +1,5 @@
 import {
+  afterNextRender,
   afterRenderEffect,
   contentChild,
   DestroyRef,
@@ -11,7 +12,7 @@ import {
 import { injectOverlay } from 'ng-primitives/portal';
 
 import { type RubyDefaultPlacement } from '../foundations/config/tokens';
-import { cancelAnimations } from '../foundations/dom';
+import { cancelAnimations, cancelFrame } from '../foundations/dom';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
@@ -43,7 +44,8 @@ const ROW_BLUR = 1.2;
  * rest, grows the well from the cut to its full height when it opens, and shrinks it back under the
  * trigger when it closes (the host's CSS exit, which ng-primitives waits for, fades the last of it).
  * The rows ride the moving edge like the contents of a drawer: they come out from under the trigger
- * through the list's scroll fade, and go back the same way.
+ * through the list's scroll fade, and go back the same way. While it is open, filtering eases the
+ * well to the height of the new rows.
  * The primitives open these panels from a template, so the trigger cannot be read from the
  * overlay's injector; pass it in.
  */
@@ -63,8 +65,12 @@ export class RubyPickFloat {
   protected readonly placement = this.overlay.finalPlacement;
   private readonly running: Animation[] = [];
   private frame = 0;
+  /** The rows are riding the edge of an opening or closing well, so their scroll is not at rest. */
+  private riding = false;
   /** The well at full height: how tall it is and where its list was scrolled. */
   private rest = { height: 0, scroll: 0 };
+  /** How far the well last reached past the cut, as painted. */
+  private reach = 0;
 
   constructor() {
     const overlay = this.overlay;
@@ -117,16 +123,44 @@ export class RubyPickFloat {
       const now = this.height();
       if (isClosing) {
         // Open and still, the well may have changed since it opened (a filtered list).
-        if (!this.host.hasAttribute('data-ruby-sliding')) {
+        if (!this.riding) {
           this.measureRest();
         }
         this.slide(now, this.cup(), this.motion.ms(RUBY_DURATION.move));
       } else {
-        this.slide(now, this.measureRest(), this.motion.ms(RUBY_DURATION.enter));
+        // Mid-way the rows ride the edge, so only the height is measured again.
+        this.stop();
+        this.rest.height = this.height();
+        this.slide(now, this.rest.height, this.motion.ms(RUBY_DURATION.enter));
       }
     });
 
-    inject(DestroyRef).onDestroy(() => this.stop());
+    // New rows reach the observer after Angular renders them and before the browser paints them.
+    let rows: MutationObserver | undefined;
+    const painted: RubyMeasure = () => {
+      this.reach = this.height() - this.cup();
+    };
+    let watched: HTMLElement | null = null;
+    afterNextRender(() => {
+      watched = this.surface();
+      const track = watched?.querySelector('.ruby-option-track');
+      if (watched && track) {
+        rubySizes.observe(watched, painted);
+        rows = new MutationObserver(() => {
+          if (shown && !closing) {
+            this.resize();
+          }
+        });
+        rows.observe(track, { childList: true });
+      }
+    });
+    inject(DestroyRef).onDestroy(() => {
+      rows?.disconnect();
+      if (watched) {
+        rubySizes.unobserve(watched, painted);
+      }
+      this.stop();
+    });
   }
 
   private surface(): HTMLElement | null {
@@ -151,7 +185,8 @@ export class RubyPickFloat {
   }
 
   private height(): number {
-    return this.surface()?.offsetHeight ?? 0;
+    const surface = this.surface();
+    return surface ? layoutSize(surface)[1] : 0;
   }
 
   /** Stops any slide and measures the well at full height. Returns the height. */
@@ -161,26 +196,55 @@ export class RubyPickFloat {
     return this.rest.height;
   }
 
+  /** Filtering, or a page of results, changed the rows: eases to their height. */
+  private resize(): void {
+    const from = this.cup() + this.reach;
+    if (this.riding) {
+      this.stop();
+      this.scrollTo(this.rest.scroll);
+    }
+    const to = this.measureRest();
+    if (!this.motion.instant()) {
+      this.grow(from, to, this.motion.ms(RUBY_DURATION.move))?.finished.then(
+        () => this.stop(),
+        () => {
+          /* A cancelled animation has no completion work. */
+        },
+      );
+    }
+  }
+
+  private scrollTo(top: number): void {
+    const viewport = this.viewport();
+    if (viewport) {
+      viewport.scrollTop = top;
+    }
+  }
+
   private stop(): void {
     cancelAnimations(this.running.splice(0));
-    cancelAnimationFrame(this.frame);
+    cancelFrame(this.frame);
+    this.riding = false;
     this.host.style.height = '';
     this.host.removeAttribute('data-ruby-sliding');
   }
 
   /**
    * Animates the well's height. The host holds the taller of the two heights meanwhile, so
-   * floating-ui never re-places a well that opens upward while it grows.
+   * floating-ui never re-places a well that opens upward while it grows. The heights count from the
+   * cut, which can deepen on the way: a pick adds a row of chips to the field.
    */
-  private slide(from: number, to: number, duration: number): void {
+  private grow(from: number, to: number, duration: number): Animation | null {
     const surface = this.surface();
     this.stop();
     if (!surface || !isNonZero(duration) || Math.abs(to - from) < 0.5) {
-      return;
+      return null;
     }
-    this.host.style.height = `${Math.max(from, to)}px`;
+    const cup = this.cup();
+    const height = (value: number) => `calc(var(--cup) + ${value - cup}px)`;
+    this.host.style.height = height(Math.max(from, to));
     this.host.setAttribute('data-ruby-sliding', '');
-    const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+    const grow = surface.animate([{ height: height(from) }, { height: height(to) }], {
       duration,
       easing: RUBY_EASE.out,
       fill: 'both',
@@ -190,7 +254,16 @@ export class RubyPickFloat {
     if (to > from) {
       grow.startTime = performance.now();
     }
-    this.ride(surface, duration);
+    return grow;
+  }
+
+  /** Opens or closes the well, with the rows riding its edge. */
+  private slide(from: number, to: number, duration: number): void {
+    const grow = this.grow(from, to, duration);
+    if (!grow) {
+      return;
+    }
+    this.ride(duration);
     grow.finished.then(
       () => {
         if (to < from) {
@@ -213,12 +286,9 @@ export class RubyPickFloat {
    * instead of fading in.
    */
   private settle(): void {
-    const viewport = this.viewport();
-    if (viewport) {
-      viewport.scrollTop = this.rest.scroll;
-    }
+    this.scrollTo(this.rest.scroll);
     this.frame = requestAnimationFrame(() => {
-      viewport?.closest('.ruby-scroll-area')?.removeAttribute('data-scrolling');
+      this.viewport()?.closest('.ruby-scroll-area')?.removeAttribute('data-scrolling');
       this.frame = requestAnimationFrame(() => this.stop());
     });
   }
@@ -228,14 +298,15 @@ export class RubyPickFloat {
    * of the well is still under the trigger; opening upward the rows already ride the top edge, and
    * holding the scroll keeps the primitive's scroll-into-view on open from pulling them along.
    */
-  private ride(surface: HTMLElement, duration: number): void {
+  private ride(duration: number): void {
     const viewport = this.viewport();
     if (!viewport) {
       return;
     }
+    this.riding = true;
     const down = !this.host.matches('[data-placement^="top"]');
     const follow = () => {
-      const hidden = down ? Math.max(0, this.rest.height - surface.offsetHeight) : 0;
+      const hidden = down ? Math.max(0, this.rest.height - this.height()) : 0;
       viewport.scrollTop = this.rest.scroll + hidden;
       this.frame = requestAnimationFrame(follow);
     };

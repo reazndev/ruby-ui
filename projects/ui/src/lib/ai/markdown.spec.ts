@@ -255,3 +255,27 @@ describe('blocks', () => {
     expect(quote.paragraphs.map(shape)).toEqual([['text:one', 'text:continued'], ['text:two']]);
   });
 });
+
+describe('markers that are still arriving', () => {
+  it.each(['-', '- ', '*', '1', '1.', '2)', '#', '## ', '`', '``'])(
+    'holds back %j on a line of its own',
+    (marker) => {
+      expect(parseAnswer(`Intro\n\n${marker}`)).toEqual(parseAnswer('Intro\n\n'));
+    },
+  );
+
+  it('shows a marker the finished answer ends with', () => {
+    expect(first('1.', true)).toEqual(['text:1.']);
+    expect(first('#', true)).toEqual(['text:#']);
+  });
+
+  it('shows the marker as soon as its first word arrives', () => {
+    expect(parseAnswer('Intro\n\n- a').map((b) => b.kind)).toEqual(['p', 'ul']);
+    expect(parseAnswer('In 2024')).toEqual(parseAnswer('In 2024', true));
+  });
+
+  it('holds back a bracket at the very end until its label starts', () => {
+    expect(first('see [')).toEqual(['text:see']);
+    expect(first('see []')).toEqual(['text:see', 'text:[]']);
+  });
+});

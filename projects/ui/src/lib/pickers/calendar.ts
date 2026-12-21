@@ -16,6 +16,7 @@ import {
   Injector,
   input,
   linkedSignal,
+  type Signal,
   signal,
   TemplateRef,
   untracked,
@@ -36,7 +37,9 @@ import {
   NgpDatePickerNextMonth,
   NgpDatePickerPreviousMonth,
   NgpDatePickerRowRender,
+  NgpDatePickerStateToken,
   NgpDateRangePicker,
+  NgpDateRangePickerStateToken,
 } from 'ng-primitives/date-picker';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 
@@ -52,9 +55,9 @@ import {
   RubyRangeRow,
 } from './range-band';
 import { RubyContentSwap } from '../effects/content-swap';
-import { playSwap, snapshotSwap, type SwapSnapshot } from '../effects/swap';
+import { animateHostSize, playSwap, snapshotSwap, type SwapSnapshot } from '../effects/swap';
 import { injectRubyLocale, rubyDateFormat, rubyNumberFormat } from '../foundations/config/locale';
-import { cancelAnimations, listen } from '../foundations/dom';
+import { cancelAnimations, isRtl, listen } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
@@ -463,10 +466,16 @@ export class RubyCalendarMonth {
     }
     return true;
   });
-  /** Direction of the last view change: 1 forward, -1 back. */
+  /** Where the last view change arrives from on screen: 1 the right, -1 the left. */
   protected readonly dir = linkedSignal<number, number>({
     source: this.shown,
-    computation: (view, prev) => (prev ? nonZeroOr(Math.sign(view - prev.source), prev.value) : 1),
+    computation: (view, prev) => {
+      if (!prev) {
+        return 1;
+      }
+      const time = Math.sign(view - prev.source);
+      return nonZeroOr(isRtl(this.host) ? -time : time, prev.value);
+    },
   });
 
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
@@ -558,20 +567,22 @@ export class RubyCalendarMonth {
             viewport.getAnimations().length > 0 ? layoutSize(viewport)[1] : snap?.hostHeight;
           cancelAnimations(viewport);
           const nextSnap = snapshotSwap(viewport, grid);
-          if (days && shown !== undefined && page !== shown && snap && !this.motion.instant()) {
-            playSwap(
-              viewport,
-              grid,
-              fromHeight === undefined ? snap : { ...snap, hostHeight: fromHeight },
-              {
+          if (snap && fromHeight !== undefined && !this.motion.instant()) {
+            const from = { ...snap, hostHeight: fromHeight };
+            const duration = this.motion.ms(RUBY_DURATION.move);
+            if (days && page !== shown) {
+              playSwap(viewport, grid, from, {
                 dir: this.dir(),
                 axis: 'x',
                 distance: '40%',
-                duration: this.motion.ms(RUBY_DURATION.move),
+                duration,
                 easing: RUBY_EASE.io,
                 animateHeight: true,
-              },
-            );
+              });
+            } else {
+              // Another year in the jump grid, or a pick while the last swap still resizes.
+              animateHostSize(viewport, from, duration, true);
+            }
           }
           shown = page;
           snap = nextSnap;
@@ -801,6 +812,10 @@ export class RubyCalendar {
   readonly jumps = input(false, { transform: booleanAttribute });
   private readonly projectedDay = contentChild(RubyCalendarDayTemplate);
   protected readonly day = computed(() => this.dayTemplate() ?? this.projectedDay()?.template);
+
+  constructor() {
+    inject(NgpDatePickerStateToken).update(wholeDayMin);
+  }
 }
 
 /**
@@ -895,6 +910,10 @@ export class RubyRangeCalendar implements RubyRangePages {
   protected readonly pageIndexes = computed(() =>
     Array.from({ length: this.count() }, (_, i) => i),
   );
+
+  constructor() {
+    inject(NgpDateRangePickerStateToken).update(wholeDayMin);
+  }
 }
 
 export const RubyCalendarImports = [
@@ -903,9 +922,26 @@ export const RubyCalendarImports = [
   RubyCalendarDayTemplate,
 ] as const;
 
+/**
+ * ng-primitives compares `min` with each day's midnight, so a `min` with a time of day, such as
+ * `new Date()`, would block its own day.
+ */
+function wholeDayMin<S extends { readonly min: Signal<unknown> }>(state: S): S {
+  const { min } = state;
+  return {
+    ...state,
+    min: computed(() => {
+      const date = min();
+      return date instanceof Date ? startOfDay(date) : date;
+    }),
+  };
+}
+
 function periodOf(d: Date, view: RubyCalendarView, firstDayOfWeek: number): number {
   if (view !== 'week') {
     return d.getFullYear() * 12 + d.getMonth();
   }
-  return Math.round(startOfWeek(d, firstDayOfWeek).getTime() / 864e5 / 7);
+  // Counted in UTC days, which are all 24 hours long; a local week that changes the clocks is not.
+  const start = startOfWeek(d, firstDayOfWeek);
+  return Math.floor(Date.UTC(start.getFullYear(), start.getMonth(), start.getDate()) / 864e5 / 7);
 }

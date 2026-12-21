@@ -4,7 +4,7 @@
 // Save bar. The host sits after the content and sticks to the bottom of the scroll container. It
 // takes no space while nothing is dirty; while the bar shows it adds its height below the content,
 // so the bar never covers the last row and nothing above it moves. The space goes only once the bar
-// has sunk out.
+// has sunk out; by then a page scrolled to its end has slid back (`closeSpace`).
 //
 // Public knobs (docs/restyling.md): --ruby-save-bar-radius, -padding, -gap, -font-size. Each is
 // only read, with today's value as the fallback, so an unset knob changes nothing.
@@ -41,6 +41,9 @@
   font: 400 var(--ruby-save-bar-font-size, 13px)/1.3 var(--font);
   // Centred, the bar can rest on a half pixel; this keeps its text from snapping when it lands.
   @include interactions.stable-text;
+  &:dir(rtl) {
+    padding: var(--ruby-save-bar-padding, var(--tray-pad) 18px var(--tray-pad) var(--tray-pad));
+  }
   // Sinks back out to the bottom edge, then leaves the layout.
   opacity: 0;
   transform: translateY(calc(100% + 16px)) scale(0.96);
@@ -70,12 +73,12 @@
 .ruby-save-bar-note {
   flex: 1;
   min-width: 0;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   color: var(--fg-2);
   transition: color var(--t-hover) var(--ease-out);
   @include text.truncate;
 
-  &[data-armed] {
+  &[data-alert] {
     color: var(--danger-fg);
   }
 }

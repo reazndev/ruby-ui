@@ -17,7 +17,7 @@
   --stretch: 0px;
   --x: 0px;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--ruby-switch-gap, 12px);
   min-height: 24px;
@@ -30,9 +30,14 @@
   --stretch: calc(var(--kw) * 0.3);
 }
 
+// The track sits centred on the label's first line, so a wrapping label hangs from it.
+.label {
+  margin-block: max(0px, (var(--th) - 1lh) / 2);
+}
 .track {
   position: relative;
   flex: none;
+  margin-block: max(0px, (1lh - var(--th)) / 2);
   width: var(--tw);
   height: var(--th);
   border-radius: var(--track-r);
@@ -49,7 +54,7 @@
 .knob {
   position: absolute;
   top: var(--pad);
-  left: var(--pad);
+  inset-inline-start: var(--pad);
   display: grid;
   place-items: center;
   width: calc(var(--kw) + var(--stretch));
@@ -60,6 +65,10 @@
   transition:
     transform var(--t-move) var(--ease-spring),
     width var(--t-move) var(--ease-spring);
+
+  &:dir(rtl) {
+    transform: translateX(calc(-1 * var(--x)));
+  }
 }
 // The knob sits centred inside a stationary track, so it brightens on hover and stretches on press
 // without sinking vertically off-centre.

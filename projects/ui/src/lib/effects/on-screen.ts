@@ -11,7 +11,8 @@ export function onScreen(host: HTMLElement): Signal<boolean> {
   const inView = signal(false);
   const tabShown = signal(doc.visibilityState !== 'hidden');
   afterNextRender(() => {
-    const io = new IntersectionObserver(([entry]) => inView.set(entry.isIntersecting));
+    // A busy page can deliver several crossings at once: the last one holds.
+    const io = new IntersectionObserver((entries) => inView.set(entries.at(-1)!.isIntersecting));
     const onVisibility = () => tabShown.set(doc.visibilityState !== 'hidden');
     io.observe(host);
     doc.addEventListener('visibilitychange', onVisibility);

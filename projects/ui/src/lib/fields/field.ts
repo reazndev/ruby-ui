@@ -119,8 +119,9 @@ export class RubyInput {
 /**
  * A native textarea inside `ruby-field` that grows with its content. `rows` sets the minimum height;
  * a CSS `max-height` caps it, after which it scrolls. The height change animates at the global
- * speed (the field's outline follows it frame by frame). It fits again when its text width
- * changes, since the same text then wraps to a different number of lines.
+ * speed, whether the user or the app changed the text, and the field's outline follows it frame by
+ * frame. It fits again when its text width changes, since the same text then wraps to a different
+ * number of lines.
  */
 @Directive({
   selector: 'textarea[rubyTextarea]',
@@ -139,6 +140,8 @@ export class RubyTextarea {
   private readonly motion = inject(RubyMotion);
   private measuredRows = 0;
   private measuredValue = '';
+  /** Off until the first layout, so a form that fills in its value right after the render does not animate it. */
+  private shown = false;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -149,6 +152,7 @@ export class RubyTextarea {
       // Fits a frame later: fitting inside the delivery resizes the observed element again, which
       // the browser reports as a ResizeObserver loop.
       const resized: RubyMeasure = () => {
+        this.shown = true;
         if (this.el.clientWidth === width) {
           return;
         }
@@ -163,8 +167,9 @@ export class RubyTextarea {
     });
     afterEveryRender({
       read: () => {
-        if (this.el.rows !== this.measuredRows || this.el.value !== this.measuredValue) {
-          this.fit(false);
+        const valueSet = this.el.value !== this.measuredValue;
+        if (valueSet || this.el.rows !== this.measuredRows) {
+          this.fit(valueSet && this.shown);
         }
       },
     });
@@ -178,10 +183,16 @@ export class RubyTextarea {
     // A running height animation overrides the inline height, so the measure below would read
     // the animated box instead of the text.
     cancelAnimations(el);
+    // Hold the space around the measure. A page scrolled to its end would otherwise get shorter
+    // for a moment, and the browser would scroll it up.
+    const frame = el.parentElement;
+    const minHeight = frame?.style.minHeight ?? '';
+    frame?.style.setProperty('min-height', `${frame.offsetHeight}px`);
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;
     const to = el.offsetHeight;
+    frame?.style.setProperty('min-height', minHeight);
     if (!animate || Math.abs(to - from) < 1 || this.motion.instant()) {
       return;
     }

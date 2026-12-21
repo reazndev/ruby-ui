@@ -465,9 +465,11 @@ export class RubyFileItem {
     }
     const gap = nonZeroOr(parseFloat(getComputedStyle(el.parentElement ?? el).rowGap), 0);
     el.style.overflow = 'clip';
+    // A row removed while it still fades in leaves from the opacity it has reached.
+    const { opacity } = getComputedStyle(el);
     el.animate(
       [
-        { height: `${el.offsetHeight}px`, marginBottom: '0px', opacity: 1 },
+        { height: `${el.offsetHeight}px`, marginBottom: '0px', opacity },
         { height: '0px', marginBottom: `${-gap}px`, opacity: 0, filter: 'blur(1.2px)' },
       ],
       { duration, easing: RUBY_EASE.io },

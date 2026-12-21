@@ -131,6 +131,14 @@ export function segments(
   return path + draw(end);
 }
 
+/** Where each line of the label starts and ends, relative to its first line. */
+function rows(label: HTMLElement): string {
+  const rects = [...label.getClientRects()];
+  return rects
+    .map((r) => [r.left - rects[0].left, r.top - rects[0].top, r.width].map(Math.round).join())
+    .join(' ');
+}
+
 export function watchUnderline(
   label: HTMLElement,
   line: SVGPathElement,
@@ -140,13 +148,19 @@ export function watchUnderline(
     return;
   }
   const svg = line.ownerSVGElement!;
+  let drawnRows = '';
   const measure = () => {
+    drawnRows = rows(label);
     const d = underline(label, svg);
     return () => (d !== '' ? line.setAttribute('d', d) : line.removeAttribute('d'));
   };
   // Inline boxes do not report resizes. Watch the wrapping container and the 1em SVG.
   const container = label.closest('a')!.parentElement!;
   const refresh = () => rubySizes.schedule(measure);
+  // Text before the link can move its line breaks without resizing anything.
+  const rewrap = () => (rows(label) === drawnRows ? undefined : measure());
+  const nearby = new MutationObserver(() => rubySizes.schedule(rewrap));
+  nearby.observe(container, { childList: true, characterData: true, subtree: true });
   const changes = new MutationObserver(refresh);
   changes.observe(label, { childList: true, characterData: true, subtree: true });
   if (typeof document.fonts !== 'undefined') {
@@ -156,8 +170,10 @@ export function watchUnderline(
   rubySizes.observe(svg, measure);
   destroyRef.onDestroy(() => {
     changes.disconnect();
+    nearby.disconnect();
     rubySizes.unobserve(container, measure);
     rubySizes.unobserve(svg, measure);
     rubySizes.cancel(measure);
+    rubySizes.cancel(rewrap);
   });
 }

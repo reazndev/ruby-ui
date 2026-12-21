@@ -144,6 +144,8 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
   New chips scale in, removed chips fold away and their neighbours slide into place.
   Under `count` the number rolls. Reduced motion starts at Instant.
+- The input draws the [smooth caret](smooth-caret.md). A pick that clears the typed text lands the
+  caret after the new chip at once.
 
 ## Restyling
 
@@ -171,5 +173,7 @@ and the panel and rows the [option list](option-list.md#restyling) variables. Se
   value of `null` clears it to an empty list.
 - `value` is an array in pick order. It is never a single value.
 - The query clears after each pick, so the user can type the next label at once.
+- The query also clears when focus leaves the field, so leftover text never looks like a value. It
+  stays while the user switches to another window.
 - Chips use the option's `label` only; an option's `hint` and `icon` are not shown in the field.
 

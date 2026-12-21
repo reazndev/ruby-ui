@@ -151,6 +151,18 @@ describe('Date range picker typed entry', () => {
     expect(cmp.trip.value).toEqual({ start: NOV_19, end: NOV_24 });
   });
 
+  it("reads the segments in the locale's own direction", () => {
+    const { fixture, group } = render();
+    const direction = (locale: string) => {
+      TestBed.inject(RubyConfig).setLocale(locale);
+      fixture.detectChanges();
+      return ['Start date', 'End date'].map((name) => group(name).getAttribute('dir'));
+    };
+    expect(direction('en')).toEqual(['ltr', 'ltr']);
+    expect(direction('he')).toEqual(['ltr', 'ltr']);
+    expect(direction('ar-EG')).toEqual(['rtl', 'rtl']);
+  });
+
   it('keeps the value null while the end is before the start, then clears both', () => {
     const { fixture, host, cmp, type } = render();
     type('Start date', '11242026');
@@ -283,6 +295,18 @@ describe('Time field options', () => {
     expect(cmp.value()).toBeNull();
     key('Hours', 'ArrowUp');
     expect(cmp.value()).toBe('09:00');
+  });
+
+  it('turns a lone 0 into the lowest hour of a 12-hour clock when focus moves on', () => {
+    const { fixture, host, cmp, segment, key } = field({ value: '09:30', hour12: true });
+    document.body.append(host);
+    segment('Hours').focus();
+    key('Hours', '0');
+    segment('Minutes').focus();
+    fixture.detectChanges();
+    expect(segment('Hours').getAttribute('aria-valuenow')).toBe('1');
+    expect(cmp.value()).toBe('01:30');
+    host.remove();
   });
 
   it('adds seconds to the segments and the value', () => {

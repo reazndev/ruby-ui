@@ -31,16 +31,18 @@ export function dedent(code: string): string {
   return body.map((l) => l.slice(indent)).join('\n');
 }
 
-/** Appends highlighted tokens to `parent` as spans, set as text so code is never parsed as HTML. */
-function appendTokens(parent: Element, tokens: readonly RubyToken[]): void {
-  for (const { text, kind } of tokens) {
-    const span = parent.ownerDocument.createElement('span');
-    if (kind !== '') {
-      span.className = `t-${kind}`;
-    }
-    span.textContent = text;
-    parent.appendChild(span);
-  }
+/** Fills `parent` with highlighted tokens as spans, set as text so code is never parsed as HTML. */
+function drawTokens(parent: Element, tokens: readonly RubyToken[]): void {
+  parent.replaceChildren(
+    ...tokens.map(({ text, kind }) => {
+      const span = parent.ownerDocument.createElement('span');
+      if (kind !== '') {
+        span.className = `t-${kind}`;
+      }
+      span.textContent = text;
+      return span;
+    }),
+  );
 }
 
 const sameTokens = (a: readonly RubyToken[] | undefined, b: readonly RubyToken[]) =>
@@ -56,7 +58,7 @@ function codeLine(doc: Document, tokens: readonly RubyToken[], index: number): H
   no.textContent = String(index + 1);
   const text = line.appendChild(doc.createElement('span'));
   text.className = 'ruby-code-text';
-  appendTokens(text, tokens);
+  drawTokens(text, tokens);
   return line;
 }
 
@@ -70,10 +72,7 @@ export class RubyCodeTokens {
 
   constructor() {
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    effect(() => {
-      host.textContent = '';
-      appendTokens(host, this.tokens());
-    });
+    effect(() => drawTokens(host, this.tokens()));
   }
 }
 
@@ -107,6 +106,7 @@ export class RubyCodeTokens {
       <pre
         class="ruby-code"
         [attr.data-numbers]="lineNumbers() ? '' : null"
+        [style.--code-digits]="digits()"
       ><code #code></code></pre>
     </ruby-code-frame>
   `,
@@ -147,6 +147,8 @@ export class RubyCodeBlock {
     this.cached = { source, lang, lines };
     return lines;
   });
+  /** Digits of the last line number, folded lines included, so every line reserves the same gutter. */
+  protected readonly digits = computed(() => String(this.lines().length).length);
   private readonly codeEl = viewChild.required<ElementRef<HTMLElement>>('code');
 
   constructor() {
@@ -165,7 +167,8 @@ export class RubyCodeBlock {
       }
       [...code.children].forEach((line, i) => {
         if (!sameTokens(drawn[i], lines[i])) {
-          line.replaceWith(codeLine(code.ownerDocument, lines[i], i));
+          // The line stays, so a fade it started when it was added is not started over.
+          drawTokens(line.querySelector('.ruby-code-text')!, lines[i]);
         }
       });
       for (let i = code.childElementCount; i < count; i++) {

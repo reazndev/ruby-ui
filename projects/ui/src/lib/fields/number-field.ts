@@ -40,6 +40,9 @@ import { injectLabelOr } from '../services/labels';
  */
 export type RubyNumberFieldButtons = 'split' | 'start' | 'end';
 
+/** The digits as typed, without grouping or rounding. */
+const PLAIN: Intl.NumberFormatOptions = { useGrouping: false, maximumFractionDigits: 20 };
+
 /** How long ng-primitives waits before a held step button starts repeating. */
 const REPEAT_DELAY = 400;
 
@@ -112,7 +115,8 @@ const REPEAT_DELAY = 400;
           [attr.aria-label]="ariaLabel()"
           [attr.aria-required]="formRequired()"
           (input)="typing.set(true)"
-          (blur)="typing.set(false)"
+          (focus)="focused.set(true)"
+          (blur)="typing.set(false); focused.set(false)"
           (keydown.enter)="typing.set(false)"
         />
         @if (rolling()) {
@@ -177,7 +181,7 @@ export class RubyNumberField extends RubyFormControl<number | null> {
   readonly largeStep = input(injectRubyDefaults('numberField').largeStep ?? 10, {
     transform: numberAttribute,
   });
-  /** How the value shows while not being edited. Defaults to the plain number. */
+  /** How the value shows while the input has no focus. Defaults to the plain number. */
   readonly format = input<Intl.NumberFormatOptions>();
   readonly buttons = input<RubyNumberFieldButtons>('split');
   readonly placeholder = input('');
@@ -206,8 +210,10 @@ export class RubyNumberField extends RubyFormControl<number | null> {
   /** True between the first keystroke and the commit (blur, Enter, a step). */
   protected readonly typing = signal(false);
   protected readonly rolling = computed(() => !this.typing() && this.value() !== null);
+  protected readonly focused = signal(false);
+  /** While focused, the plain number: it lies over the text being edited, so the caret fits it. */
   protected readonly displayFormat = computed(
-    () => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 },
+    () => (this.focused() && !this.readonly() ? undefined : this.format()) ?? PLAIN,
   );
   /**
    * A held key or step button repeats fast. The digits then jump instead of rolling, so they never

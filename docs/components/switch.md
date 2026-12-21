@@ -60,7 +60,7 @@ import { RubySwitch } from '@reazndev/ruby-ui/switch';
 <!-- No visible label: the setting is named by its row -->
 <ruby-switch [(checked)]="sync" aria-label="Sync" />
 
-<!-- Long label wraps beside the track -->
+<!-- Long label wraps; the track stays level with its first line -->
 <ruby-switch [(checked)]="deploy">Deploy every push to the main branch after checks pass</ruby-switch>
 ```
 
@@ -87,6 +87,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The text is the accessible name. Without text, set `aria-label`.
 - The knob's icon morphs from cross to check with ease-out. The knob stretches while pressed.
 - The track turns ruby when on. The icon stays gray and only brightens, so the track alone carries the color.
+- In a right-to-left page the switch mirrors: on is at the left.
 
 ## Restyling
 

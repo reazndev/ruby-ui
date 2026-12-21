@@ -36,11 +36,15 @@
 .ruby-compare-media {
   overflow: hidden;
 }
+// Each tile gives up half the gap, but closes it as the split reaches the far edge, so a photo shown
+// alone fills the frame.
 .ruby-compare-before {
-  right: calc(100% - var(--pos) * 1% + var(--gap) / 2);
+  --half: min(var(--gap) / 2, 100cqw - var(--pos) * 1cqw);
+  right: calc(100% - var(--pos) * 1% + var(--half));
 }
 .ruby-compare-after {
-  left: calc(var(--pos) * 1% + var(--gap) / 2);
+  --half: min(var(--gap) / 2, var(--pos) * 1cqw);
+  left: calc(var(--pos) * 1% + var(--half));
 }
 
 .ruby-compare-img {
@@ -54,7 +58,7 @@
   -webkit-user-drag: none;
 }
 .ruby-compare-after .ruby-compare-img {
-  left: calc(-1 * (var(--pos) * 1cqw + var(--gap) / 2));
+  left: calc(-1 * (var(--pos) * 1cqw + var(--half)));
 }
 
 .ruby-compare-handle {

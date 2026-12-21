@@ -3,19 +3,25 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  type ElementRef,
   input,
   numberAttribute,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { ngpProgress, type NgpProgressValueTextFn } from 'ng-primitives/progress';
 
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { spinWhile } from '../feedback/spin';
 
 /**
  * - `bar`: a −1 well track with a raised ruby fill that springs to each value.
  * - `ring`: a circular track with a ruby arc; `showValue` puts the percent in the middle.
  */
 export type RubyProgressVariant = 'bar' | 'ring';
+
+/** One turn of the indeterminate ring at speed ×1, in ms. */
+const RING_TURN = 1150;
 
 const nullableNumber = (v: unknown) =>
   v === null || v === undefined || v === '' ? null : numberAttribute(v, 0);
@@ -42,6 +48,7 @@ export function rangeFraction(value: number | null, min: number, max: number): n
     @switch (variant()) {
       @case ('ring') {
         <svg
+          #ring
           class="ruby-progress-ring"
           viewBox="0 0 48 48"
           aria-hidden="true"
@@ -104,7 +111,10 @@ export class RubyProgress {
     maximumFractionDigits: 0,
   };
 
+  private readonly ring = viewChild<ElementRef<SVGElement>>('ring');
+
   constructor() {
     ngpProgress({ valueLabel: this.valueLabel, value: this.value, min: this.min, max: this.max });
+    spinWhile(this.ring, () => this.fraction() === null, RING_TURN);
   }
 }

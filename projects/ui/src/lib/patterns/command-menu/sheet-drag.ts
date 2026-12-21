@@ -1,6 +1,14 @@
 import { DestroyRef, Directive, ElementRef, inject, input, output } from '@angular/core';
 
-import { dragVelocity, NO_DRAG, rubberBand } from '../../foundations/motion/drag';
+import {
+  dragVelocity,
+  drawnTranslate,
+  NO_DRAG,
+  rubberBand,
+  undoRubberBand,
+} from '../../foundations/motion/drag';
+import { RUBY_EASE } from '../../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { requireElement } from '../../foundations/targets';
 import { whenAllowed } from '../../overlays/modal-surface';
 
@@ -41,11 +49,17 @@ export class RubySheetDrag {
   readonly dismissed = output<void>();
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly motion = inject(RubyMotion);
+  /** The sheet easing back to its place. */
+  private homing?: Animation;
   /** Stops following the pointer of a press in progress. */
   private endPress?: () => void;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.endPress?.());
+    inject(DestroyRef).onDestroy(() => {
+      this.endPress?.();
+      this.homing?.cancel();
+    });
   }
 
   protected press(down: PointerEvent): void {
@@ -63,6 +77,7 @@ export class RubySheetDrag {
     }
     const { pointerId, clientX: x0, clientY: y0 } = down;
     let dragging = false;
+    let from = 0;
     let offset = 0;
     let samples: Array<readonly [number, number]> = [[down.timeStamp, y0]];
 
@@ -87,10 +102,15 @@ export class RubySheetDrag {
         if (this.host.isConnected) {
           this.host.setPointerCapture(pointerId);
         }
+        // Grabbed while it still moves, the sheet goes on from where it is drawn.
+        const { y } = drawnTranslate(this.sheet());
+        from = y < 0 ? undoRubberBand(y, STRETCH) : y;
+        this.homing?.cancel();
         this.sheet().style.transition = 'none';
       }
       // Above its resting place the sheet resists, never past STRETCH.
-      offset = dy >= 0 ? dy : rubberBand(dy, STRETCH);
+      const pull = from + dy;
+      offset = pull >= 0 ? pull : rubberBand(pull, STRETCH);
       samples = [
         ...samples.filter(([t]) => e.timeStamp - t < SAMPLE_WINDOW),
         [e.timeStamp, e.clientY],
@@ -107,7 +127,8 @@ export class RubySheetDrag {
       }
       if (
         e.type === 'pointerup' &&
-        (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)
+        (offset > this.sheet().offsetHeight * CLOSE_AT ||
+          dragVelocity(samples, e.timeStamp) > FLICK)
       ) {
         this.release();
       } else {
@@ -139,14 +160,36 @@ export class RubySheetDrag {
     }
   }
 
-  /** Back to the stylesheet, which eases the sheet home from where it was let go. */
+  /** Eases the sheet home from where it was let go. */
   private settle(): void {
-    Object.assign(this.sheet().style, { transition: '', transform: '' });
+    const sheet = this.sheet();
+    const { transform } = sheet.style;
+    Object.assign(sheet.style, { transition: '', transform: '' });
+    if (this.motion.instant()) {
+      return;
+    }
+    // A sheet that grew from its trigger has no transition of its own to ease it.
+    this.homing = sheet.animate([{ transform }, { transform: 'none' }], {
+      duration: this.motion.ms(RUBY_DURATION.enter),
+      easing: RUBY_EASE.out,
+    });
   }
 
   /** Slides out from where it was let go. The dialog waits for this transition before it closes. */
   private dismiss(): void {
-    Object.assign(this.sheet().style, {
+    const sheet = this.sheet();
+    // It leaves the way it was dragged, not back into the trigger it grew from.
+    sheet.removeAttribute('data-ruby-modal-grow');
+    if (this.homing?.playState === 'running') {
+      // A late yes catches the sheet on its way home: it turns around from where it is drawn.
+      Object.assign(sheet.style, {
+        transition: 'none',
+        transform: `translateY(${drawnTranslate(sheet).y}px)`,
+      });
+      this.homing.cancel();
+      void sheet.offsetHeight;
+    }
+    Object.assign(sheet.style, {
       transition: 'transform var(--t-move) var(--ease-out)',
       transform: 'translateY(100%)',
     });

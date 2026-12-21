@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { RubyModelPicker } from './model-picker';
 import { fixtureHost } from '../../fixture-host';
@@ -23,6 +23,8 @@ interface Model {
       [(model)]="model"
       [compareWith]="byId"
       [loading]="loading()"
+      [efforts]="efforts()"
+      [(effort)]="effort"
     >
       <ng-template
         [rubyOption]="models"
@@ -44,6 +46,8 @@ class Host {
   // A fresh object, as a server response gives: only compareWith ties it to the option.
   readonly model = signal<Model | null>({ id: 'deep', context: '1M' });
   readonly loading = signal(false);
+  readonly efforts = signal<ReadonlyArray<RubyPickOption<string>>>([]);
+  readonly effort = signal<string | null>('low');
   /** Every value compareWith saw that was not a model: skeleton rows must never reach it. */
   readonly strays: unknown[] = [];
   readonly byId = (a: Model, b: Model) => {
@@ -81,6 +85,28 @@ describe('RubyModelPicker', () => {
     expect(rows).toEqual(['Fast 200K', 'Deep 1M *']);
     const options = [...document.querySelectorAll('.ruby-model-panel [role="option"]')];
     expect(options.map((o) => o.getAttribute('aria-label'))).toEqual(['Fast', 'Deep']);
+    fixture.destroy();
+  });
+
+  it('stays open after a pick while there is an effort to set, and closes without one', async () => {
+    expect.hasAssertions();
+    const { fixture, trigger, app } = await open();
+    const pick = async (index: number) => {
+      document.querySelectorAll<HTMLElement>('.ruby-model-panel [role="option"]')[index].click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+    app.efforts.set([{ value: 'low', label: 'Low' }]);
+    fixture.detectChanges();
+    await pick(0);
+    expect(app.model()?.id).toBe('fast');
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+
+    app.efforts.set([]);
+    fixture.detectChanges();
+    await pick(1);
+    expect(app.model()?.id).toBe('deep');
+    await vi.waitFor(() => expect(trigger.getAttribute('aria-expanded')).toBe('false'));
     fixture.destroy();
   });
 

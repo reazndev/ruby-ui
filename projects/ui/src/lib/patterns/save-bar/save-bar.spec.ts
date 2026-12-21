@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { RubySaveBar } from './save-bar';
 import { fixtureHost } from '../../../fixture-host';
 import { RubyHotkeys } from '../../overlays/hotkeys';
+import { RubyAnnouncer } from '../../services/announcer';
 
 @Component({
   imports: [RubySaveBar],
@@ -73,5 +74,28 @@ describe('RubySaveBar', () => {
     save();
     expect(fixture.componentInstance.saves).toBe(1);
     leave();
+  });
+
+  it('says a save failed until the app clears it, and never calls it saved', () => {
+    const polite = vi.spyOn(TestBed.inject(RubyAnnouncer), 'polite').mockResolvedValue(undefined);
+    const fixture = TestBed.createComponent(RubySaveBar);
+    const set = (name: string, value: boolean) => {
+      fixture.componentRef.setInput(name, value);
+      fixture.detectChanges();
+    };
+    const note = () => fixtureHost(fixture).querySelector('.ruby-save-bar-note')!;
+    const text = () => note().querySelector('.ruby-swap-body:not(.ruby-swap-ghost)')?.textContent;
+    set('dirty', true);
+    save();
+    set('failed', true);
+    expect(text()?.trim()).toBe('Save failed');
+    expect(note().hasAttribute('data-alert')).toBe(true);
+    expect(polite).toHaveBeenLastCalledWith('Save failed');
+
+    set('failed', false);
+    expect(text()?.trim()).toBe('Unsaved changes');
+    // The person puts the old values back by hand.
+    set('dirty', false);
+    expect(polite).toHaveBeenLastCalledWith('Save failed');
   });
 });

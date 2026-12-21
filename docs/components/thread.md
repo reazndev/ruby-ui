@@ -138,7 +138,7 @@ loadOlder(): void {
 ## Accessibility and motion
 
 - The list is a `log` region with `aria-live="off"`, so screen readers do not read every streamed token. Announce the finished answer with the streaming text's own "Reply ready" (it fires when `streaming` turns off).
-- When the reader is scrolled up, the jump button appears. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
+- When the reader scrolls up, even by a little, the thread stops following the answer and the jump button appears. It follows again once they scroll to the bottom, press the button or send a prompt. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
 - Older messages put before the first one keep the reader's place: ng-primitives moves the scroll by their height, so the message being read does not move. They appear without motion.
 - Motion: new messages rise in (see [message](message.md)). The thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at Instant.
 

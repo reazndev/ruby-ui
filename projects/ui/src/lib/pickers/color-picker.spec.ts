@@ -70,4 +70,37 @@ describe('RubyColorPicker', () => {
     expect(host.hasAttribute('data-readonly')).toBe(true);
     host.remove();
   });
+
+  it('leaves the form and the hue of a grey alone when the hex field only loses focus', () => {
+    const { fixture, host, cmp } = render(false);
+    fixture.componentRef.setInput('value', '#808080');
+    fixture.detectChanges();
+    const changes: string[] = [];
+    cmp.registerOnChange((value) => changes.push(value));
+    const hue = host.querySelector<HTMLElement>('.ruby-color-slider .ruby-color-thumb')!;
+    hue.focus();
+    key(hue, 'End');
+    fixture.detectChanges();
+    expect(hue.getAttribute('aria-valuenow')).toBe('360');
+
+    const hex = host.querySelector<HTMLInputElement>('.ruby-color-hex input')!;
+    hex.focus();
+    hex.blur();
+    fixture.detectChanges();
+    expect(hue.getAttribute('aria-valuenow')).toBe('360');
+    expect(changes).toStrictEqual([]);
+    host.remove();
+  });
+
+  it('drops the alpha of a typed hex from the field too', () => {
+    const { fixture, host, cmp } = render(false);
+    const hex = host.querySelector<HTMLInputElement>('.ruby-color-hex input')!;
+    hex.focus();
+    hex.value = '#44556680';
+    hex.blur();
+    fixture.detectChanges();
+    expect(cmp.value()).toBe('#445566');
+    expect(hex.value).toBe('#445566');
+    host.remove();
+  });
 });

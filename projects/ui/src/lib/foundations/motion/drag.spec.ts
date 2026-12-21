@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { dragVelocity, rubberBand, tween } from './drag';
+import { dragVelocity, rubberBand, tween, undoRubberBand } from './drag';
 import { easeOut } from './easing';
 
 describe('Drag helpers', () => {
@@ -13,22 +13,45 @@ describe('Drag helpers', () => {
     expect(rubberBand(0, 0)).toBe(0);
   });
 
+  it('finds the drag distance behind a rubber band', () => {
+    expect.hasAssertions();
+    [0, 30, -80, 400].forEach((over) =>
+      expect(undoRubberBand(rubberBand(over, 100), 100)).toBeCloseTo(over),
+    );
+    expect(undoRubberBand(0, 0)).toBe(0);
+  });
+
   it('reads the speed from the first and last sample', () => {
-    expect(dragVelocity([])).toBe(0);
-    expect(dragVelocity([[0, 0]])).toBe(0);
+    expect(dragVelocity([], 0)).toBe(0);
+    expect(dragVelocity([[0, 0]], 0)).toBe(0);
     expect(
-      dragVelocity([
-        [0, 10],
-        [40, 30],
-        [80, 50],
-      ]),
+      dragVelocity(
+        [
+          [0, 10],
+          [40, 30],
+          [80, 50],
+        ],
+        80,
+      ),
     ).toBe(0.5);
     expect(
-      dragVelocity([
-        [0, 50],
-        [50, 0],
-      ]),
+      dragVelocity(
+        [
+          [0, 50],
+          [50, 0],
+        ],
+        50,
+      ),
     ).toBe(-1);
+  });
+
+  it('has no speed left once the pointer rested before the release', () => {
+    const fast = [
+      [0, 0],
+      [40, 80],
+    ] as const;
+    expect(dragVelocity(fast, 50)).toBe(2);
+    expect(dragVelocity(fast, 600)).toBe(0);
   });
 
   it('lands at once at Instant', () => {

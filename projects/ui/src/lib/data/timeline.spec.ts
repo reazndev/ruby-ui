@@ -38,3 +38,13 @@ describe('RubyTimeline', () => {
     expect(time.title).toBe(full('de-DE'));
   });
 });
+
+it('moves up to the larger unit when rounding fills it', () => {
+  const ago = (seconds: number) => relativeTime(-seconds * 1000, 0, 'long', 'en');
+  expect(ago(59.7)).toBe('1 minute ago');
+  expect(ago(59.6 * 60)).toBe('1 hour ago');
+  expect(ago(23.7 * 3600)).toBe('yesterday');
+  expect(ago(6.8 * 86400)).toBe('last week');
+  expect(ago(59 * 60)).toBe('59 minutes ago');
+  expect(ago(10 * 365 * 86400)).toBe('10 years ago');
+});

@@ -79,6 +79,13 @@ export type RubyMessageFrom = 'user' | 'assistant';
       gap: 6px;
       min-width: 0;
       flex: none;
+      z-index: 0;
+      transition: z-index 0s var(--t-hover);
+    }
+    /* The next message would paint over a tooltip that opens below the actions. */
+    .ruby-message:is(:hover, :focus-within) {
+      z-index: 1;
+      transition-delay: 0s;
     }
     .ruby-message-body {
       box-sizing: border-box;

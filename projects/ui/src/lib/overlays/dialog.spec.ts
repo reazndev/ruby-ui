@@ -148,11 +148,11 @@ function pointer(type: string, clientY: number): PointerEvent {
 }
 
 /** Drags the drawer panel down past its lowest snap point. */
-function swipeDown(): void {
+function swipeDown(end: 'pointerup' | 'pointercancel' = 'pointerup'): void {
   const panel = query('.ruby-drawer');
   panel.dispatchEvent(pointer('pointerdown', 0));
   window.dispatchEvent(pointer('pointermove', 400));
-  window.dispatchEvent(pointer('pointerup', 400));
+  window.dispatchEvent(pointer(end, 400));
 }
 
 function deferred(): { promise: Promise<boolean>; resolve: (allowed: boolean) => void } {
@@ -306,6 +306,28 @@ describe('dialog dismissal guard', () => {
   });
 });
 
+describe('dialog trigger during the exit', () => {
+  afterEach(() => document.body.replaceChildren());
+
+  it.each(['#trigger', '#panel'])('opens again when %s is clicked mid-exit', async (id) => {
+    expect.hasAssertions();
+    const { fixture } = setup();
+    const trigger = fixtureHost(fixture).querySelector<HTMLElement>(id)!;
+    trigger.click();
+    await settle();
+    const first = query('ruby-dialog');
+    query('#cancel').click();
+    expect(first.isConnected).toBe(true);
+    trigger.click();
+    await vi.waitFor(async () => {
+      await settle();
+      expect(first.isConnected).toBe(false);
+      expect(document.querySelector('ruby-dialog')).not.toBeNull();
+    });
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
 describe('drawer dismissal guard', () => {
   beforeEach(() => {
     // jsdom has no pointer capture.
@@ -326,6 +348,18 @@ describe('drawer dismissal guard', () => {
     await settle();
     expect(guard).toHaveBeenCalledWith({ reason: 'swipe' });
     expect(closed()).toBe(false);
+  });
+
+  it('stays open when the browser takes the gesture over', async () => {
+    const { host, dialogs } = setup();
+    const closed = isClosed(dialogs.open(host.drawer()));
+    await settle();
+    swipeDown('pointercancel');
+    await settle();
+    expect(closed()).toBe(false);
+    swipeDown();
+    await settle();
+    expect(closed()).toBe(true);
   });
 
   it('settles back while the app decides, ignores repeated swipes and closes when allowed', async () => {

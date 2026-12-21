@@ -130,17 +130,21 @@ export class DeckStack implements CarouselEngine {
       return;
     }
     const stack = this.host.stage;
+    const id = event.pointerId;
     const x0 = event.clientX;
     let samples: Array<[number, number]> = [[event.timeStamp, x0]];
     let dx = 0;
     const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) {
+        return;
+      }
       dx = e.clientX - x0;
       if (!this.dragging && Math.abs(dx) < 4) {
         return;
       }
       if (!this.dragging) {
         this.dragging = true;
-        stack.setPointerCapture(e.pointerId);
+        stack.setPointerCapture(id);
         card.setAttribute('data-dragging', '');
       }
       card.style.transform = dragged(dx);
@@ -148,7 +152,10 @@ export class DeckStack implements CarouselEngine {
         ([t]) => e.timeStamp - t < 90,
       );
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) {
+        return;
+      }
       stack.removeEventListener('pointermove', move);
       stack.removeEventListener('pointerup', up);
       stack.removeEventListener('pointercancel', up);
@@ -157,8 +164,10 @@ export class DeckStack implements CarouselEngine {
       }
       this.dragging = false;
       card.removeAttribute('data-dragging');
-      const v = dragVelocity(samples);
-      if (Math.abs(dx) > card.offsetWidth * 0.25 || Math.abs(v) > 0.5) {
+      const v = dragVelocity(samples, e.timeStamp);
+      // A cancelled drag (the browser took the touch) throws nothing.
+      const thrown = Math.abs(dx) > card.offsetWidth * 0.25 || Math.abs(v) > 0.5;
+      if (thrown && e.type === 'pointerup') {
         this.step(1, dx < 0 ? -1 : 1, dragged(dx));
       } else {
         card.style.transform = rest(0);

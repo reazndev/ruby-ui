@@ -122,7 +122,8 @@ export class PixelSurface {
       doc.addEventListener('scroll', onScroll, { passive: true, capture: true });
       this.cleanups.push(() => doc.removeEventListener('scroll', onScroll, { capture: true }));
     }
-    this.resize();
+    this.fit();
+    this.invalidate();
   }
 
   /** Asks for one more frame (it runs when the host is on screen). */
@@ -184,8 +185,14 @@ export class PixelSurface {
     this.last = 0;
   }
 
+  /**
+   * Sizing the backing store clears it, so a drawn canvas keeps its old picture, stretched, until the
+   * next frame fits and draws in one go. Only an empty one, or a host with no width, is fitted here.
+   */
   private resize(): void {
-    this.fit();
+    if (this.canvas.width === 0 || this.host.clientWidth === 0) {
+      this.fit();
+    }
     this.invalidate();
   }
 

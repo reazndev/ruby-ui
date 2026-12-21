@@ -1,5 +1,4 @@
 import {
-  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -145,7 +144,9 @@ export class RubySubmenuTrigger {
         state().setDisabled(locked);
       });
     });
-    afterRenderEffect(() => {
+    // The submenu copies these when it first opens, and a pointer resting where the menu appears opens
+    // it at once. So set them while the row renders, not after.
+    effect(() => {
       if (inline()) {
         state().setPlacement('bottom-start');
         state().setOffset(0);
@@ -173,7 +174,7 @@ export class RubySubmenuTrigger {
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
   selector: '[rubyContextMenuTrigger]',
-  host: { '(pointerup)': 'onRelease($event)' },
+  host: { '(contextmenu)': 'onRequest()', '(pointerup)': 'onRelease($event)' },
   exportAs: 'rubyContextMenuTrigger',
   providers: [floatConfig(provideContextMenuConfig, { offset: 2, shift: { crossAxis: true } })],
   hostDirectives: [
@@ -195,10 +196,18 @@ export class RubySubmenuTrigger {
 export class RubyContextMenuTrigger {
   readonly openChange = output<boolean>({ alias: 'rubyContextMenuTriggerOpenChange' });
   private readonly state = injectContextMenuTriggerState();
+  private readonly trigger = inject(NgpContextMenuTrigger);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     watchFloatOpen(() => this.state().open(), this.openChange);
+  }
+
+  /** The primitive only moves a menu that is still open. One on its way out has to come back too. */
+  protected onRequest(): void {
+    if (this.state().open() && !this.trigger.disabled()) {
+      this.state().show(this.state().openOrigin());
+    }
   }
 
   protected onRelease(event: PointerEvent): void {

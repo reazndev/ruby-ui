@@ -188,6 +188,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 | `--ruby-tabs-padding` | Left and right padding of each tab | 14px |
 | `--ruby-tabs-radius` | Frame corner radius in the `well` variant | `--r-card` capped at 18px |
 | `--ruby-tabs-font-size` | Label size | 13px |
+| `--ruby-tabs-panel-padding` | Padding around the panel content | 0; `6px 10px 10px` in `well` |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 

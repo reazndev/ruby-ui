@@ -228,11 +228,19 @@ export class RubyDialogTrigger<R = unknown> {
   private readonly vcr = inject(ViewContainerRef);
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
+  private readonly destroyRef = inject(DestroyRef);
+
   private ref?: NgpDialogRef<unknown, R>;
+  /** The panel is playing its exit. */
+  private leaving = false;
+  /** Asked to open again during the exit. */
+  private again = false;
 
   show(): void {
     if (this.ref) {
-      if (this.ref.config.modal === false) {
+      if (this.leaving) {
+        this.again = true;
+      } else if (this.ref.config.modal === false) {
         this.dialogs.dismiss(this.ref, { reason: 'trigger' });
       }
       return;
@@ -250,10 +258,18 @@ export class RubyDialogTrigger<R = unknown> {
     this.ref = ref;
     this.open.set(true);
     this.opened.emit();
+    ref.closed.subscribe(() => {
+      this.leaving = true;
+    });
     ref.afterClosed.subscribe((result) => {
+      const { again } = this;
       this.ref = undefined;
+      this.leaving = this.again = false;
       this.open.set(false);
       this.closed.emit(result);
+      if (again && !this.destroyRef.destroyed) {
+        this.show();
+      }
     });
   }
 }

@@ -32,6 +32,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   unmute: 'Unmute',
   seek: 'Seek',
   fullScreen: 'Full screen',
+  exitFullScreen: 'Exit full screen',
   playVideo: 'Play video',
   pauseVideo: 'Pause video',
   compare: 'Compare',
@@ -51,6 +52,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
 
   unsavedChanges: 'Unsaved changes',
   changesSaved: 'Changes saved',
+  saveFailed: 'Save failed',
   changesDiscarded: 'Changes discarded',
   discard: 'Discard',
   save: 'Save',

@@ -74,14 +74,14 @@ export const RUBY_DISCLOSURE_STYLES = `
     align-items: center;
     gap: var(--ruby-collapsible-gap, 6px);
     /* The pill's padding hangs into the margin so the label lines up with the content. */
-    margin-left: calc(-1 * var(--ruby-collapsible-padding, 8px));
+    margin-inline-start: calc(-1 * var(--ruby-collapsible-padding, 8px));
     padding: 6px var(--ruby-collapsible-padding, 8px);
     border: 0;
     border-radius: var(--ruby-collapsible-radius, var(--r));
     background: transparent;
     color: var(--fg);
     font: var(--weight) var(--ruby-collapsible-font-size, 14px)/1.3 var(--font);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     outline: none;
     transition: background-color var(--t-hover) var(--ease-out);
@@ -110,17 +110,14 @@ export const RUBY_DISCLOSURE_STYLES = `
   }
   .ruby-disclosure-inner {
     display: flow-root;
-    transition:
-      opacity var(--t-enter) var(--ease-out),
-      filter var(--t-enter) var(--ease-out);
   }
   /* Closed: the inner box drops to zero height but its content still overflows, so the clipped
-     host shrinks over it while rubyAnimateHeight runs, then ng-primitives hides it (until-found). */
+     host shrinks over it while rubyAnimateHeight runs, then ng-primitives hides it (until-found).
+     The fade between the two states runs from code (RubyCollapsibleContent). */
   .ruby-disclosure-content[data-closed] > .ruby-disclosure-inner {
     height: 0;
     opacity: 0;
     filter: blur(1.2px);
-    transition-duration: var(--t-move);
   }
   .ruby-chevron {
     transition: rotate var(--t-morph) var(--ease-spring);
@@ -141,6 +138,10 @@ export const RUBY_DISCLOSURE_STYLES = `
 export class RubyCollapsibleLazy {
   readonly template = inject(TemplateRef);
 }
+
+/** The ends of the content's fade. */
+const OPEN = { opacity: 1, filter: 'blur(0px)' };
+const CLOSED = { opacity: 0, filter: 'blur(1.2px)' };
 
 /** The part that opens. Its height follows `rubyAnimateHeight`. */
 @Component({
@@ -174,21 +175,28 @@ export class RubyCollapsibleContent {
     }
     const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const motion = inject(RubyMotion);
-    // Content that starts closed is hidden (until-found) before it is ever drawn, so its CSS
-    // transition has no closed style to start from on the first open: fade it in from code.
+    // Content that starts closed is hidden (until-found) before it is ever drawn, so a CSS
+    // transition would have no closed style to start from on the first open: fade it from code.
     let frame = 0;
+    let fade: Animation | undefined;
     const watch = new MutationObserver(() => {
       cancelFrame(frame);
       frame = requestAnimationFrame(() => settled(host));
       const inner = host.firstElementChild;
-      const duration = motion.ms(RUBY_DURATION.enter);
-      if (host.hasAttribute('data-closed') || !inner || !isNonZero(duration)) {
+      const open = !host.hasAttribute('data-closed');
+      const duration = motion.ms(open ? RUBY_DURATION.enter : RUBY_DURATION.move);
+      if (!inner) {
         return;
       }
-      inner.animate([{ opacity: 0, filter: 'blur(1.2px)' }, {}], {
-        duration,
-        easing: RUBY_EASE.out,
-      });
+      // Turned around midway: go on from what is on screen.
+      const { opacity, filter } = getComputedStyle(inner);
+      const rest = open ? CLOSED : OPEN;
+      const from = fade?.playState === 'running' ? { opacity, filter } : rest;
+      fade?.cancel();
+      fade =
+        isNonZero(duration) && typeof inner.animate === 'function'
+          ? inner.animate([from, open ? OPEN : CLOSED], { duration, easing: RUBY_EASE.out })
+          : undefined;
     });
     watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
     inject(DestroyRef).onDestroy(() => {

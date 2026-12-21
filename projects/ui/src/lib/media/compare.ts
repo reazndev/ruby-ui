@@ -145,6 +145,8 @@ export class RubyCompare {
   private readonly motion = inject(RubyMotion);
   private readonly spring = new RubySpring(this.value());
   private frame = 0;
+  /** When the last glide lands; a drag that starts before then joins it instead of cutting it off. */
+  private landing = 0;
 
   constructor() {
     let first = true;
@@ -216,11 +218,17 @@ export class RubyCompare {
     );
   }
 
-  /** Springs the drawn split to `to` (or jumps there), keeping its speed when retargeted mid-glide. */
+  /**
+   * Springs the drawn split to `to` (or jumps there), keeping its speed when retargeted mid-glide.
+   * A drag follows the pointer exactly, once the glide its press started has caught up with it.
+   */
   private glide(to: number, jump: boolean): void {
     cancelAnimationFrame(this.frame);
     const now = performance.now();
-    this.spring.to(to, jump || this.dragging ? 0 : this.motion.ms(RUBY_DURATION.move), now);
+    if (jump || !this.dragging) {
+      this.landing = now + (jump ? 0 : this.motion.ms(RUBY_DURATION.move));
+    }
+    this.spring.to(to, Math.max(0, this.landing - now), now);
     const step = (t: number) => {
       this.shown.set(this.spring.at(t));
       if (!this.spring.settled(t)) {

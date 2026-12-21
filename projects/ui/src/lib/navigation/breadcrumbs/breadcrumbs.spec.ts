@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RubyBreadcrumbs, type RubyCrumb, RubyCrumbTemplate } from './breadcrumbs';
 import { fixtureHost } from '../../../fixture-host';
 import { provideRubyDefaults } from '../../foundations/config/defaults';
+import { rubySizes } from '../../foundations/layout/sizes';
 import { RubyMotion } from '../../foundations/motion/motion';
 import { rubyChevronRight } from '../../icons/icons';
 
@@ -26,6 +27,7 @@ describe('RubyBreadcrumbs', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
     localStorage.clear();
     sessionStorage.clear();
     document.documentElement.removeAttribute('data-speed');
@@ -71,6 +73,75 @@ describe('RubyBreadcrumbs', () => {
       .map((el) => el.injector.get(RubyBreadcrumbs));
     expect(shared.max()).toBe(3);
     expect(own.max()).toBe(6);
+  });
+
+  it('stays folded while its container resizes and unfolds once there is room', () => {
+    const after = vi.spyOn(rubySizes, 'afterLayout').mockImplementation(() => undefined);
+    const observe = vi.spyOn(rubySizes, 'observe').mockImplementation(() => undefined);
+    let room = 240;
+    // Every label wants 100px and gets an equal share of the container.
+    vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(100);
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(function (this: Element) {
+      const list = this.closest('.ruby-crumbs');
+      return list
+        ? Math.min(
+            100,
+            room / list.querySelectorAll('.ruby-crumb-link:not(.ruby-crumb-more)').length,
+          )
+        : room;
+    });
+    const { fixture, host } = render(['A', 'B', 'C', 'D'].map((label) => ({ label })));
+    const crumbs = () => host.querySelectorAll('.ruby-crumb').length;
+    const settle = () => {
+      while (after.mock.calls.length > 0) {
+        after.mock.calls.pop()?.[0]([])?.();
+        fixture.detectChanges();
+      }
+    };
+    settle();
+    expect(crumbs()).toBe(3);
+
+    const resized = observe.mock.calls.find(([target]) => target === host.parentElement)?.[1];
+    const resize = (width: number) => {
+      room = width;
+      resized?.([])?.();
+      fixture.detectChanges();
+      return crumbs();
+    };
+    expect([250, 280, 299].map(resize)).toEqual([3, 3, 3]);
+    expect(resize(300)).toBe(4);
+    settle();
+    expect(crumbs()).toBe(4);
+  });
+
+  it('unfolds at once for a shorter trail that fits', async () => {
+    const after = vi.spyOn(rubySizes, 'afterLayout').mockImplementation(() => undefined);
+    // 100px for each crumb, in the trail and in the copy it measures.
+    vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(100);
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(function (this: Element) {
+      const links = this.closest('.ruby-crumbs')?.querySelectorAll('.ruby-crumb-link').length;
+      return links === undefined ? 320 : Math.min(100, 320 / links);
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.querySelectorAll('.ruby-crumb-link').length * 100;
+    });
+    const trail = (...labels: string[]) => labels.map((label) => ({ label }));
+    const { fixture, host } = render(trail('A', 'B', 'C', 'D', 'E'));
+    const labels = () =>
+      [...host.querySelectorAll('.ruby-crumb-link')].map((el) => el.textContent.trim());
+    while (after.mock.calls.length > 0) {
+      after.mock.calls.pop()?.[0]([])?.();
+      fixture.detectChanges();
+    }
+    expect(labels()).toEqual(['A', '', 'E']);
+    // The trail counts as on screen from the next frame.
+    await new Promise(requestAnimationFrame);
+
+    fixture.componentRef.setInput('items', trail('A', 'B', 'C'));
+    fixture.detectChanges();
+    expect(labels()).toEqual(['A', 'B', 'C']);
   });
 
   it('draws a rubyCrumb template inside the trail links, the page and the fold menu', async () => {

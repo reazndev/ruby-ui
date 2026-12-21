@@ -218,7 +218,7 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
 
 $surface-transition:
   filter var(--t-hover) var(--ease-out),
-  visibility var(--t-morph);
+  visibility 0s var(--s-hide-delay, 0s);
 $ring-transition: opacity var(--t-hover) var(--ease-out);
 
 @mixin engine {
@@ -245,8 +245,6 @@ $ring-transition: opacity var(--t-hover) var(--ease-out);
   }
   .ruby-shape {
     filter: var(--s-drop);
-    // Visibility (see the unpainted query below) shows at once and hides only after the slowest
-    // paint fade, so fading out to no paint still plays.
     transition: $surface-transition;
 
     .s-top {
@@ -300,11 +298,14 @@ $ring-transition: opacity var(--t-hover) var(--ease-out);
     }
   }
   // A surface with no paint at all (a ghost control at rest) is hidden, not removed, so its stop
-  // and stroke transitions keep running and hover fades in and out as before.
+  // and stroke transitions keep running and hover fades in and out as before. It hides only after
+  // the slowest paint fade, so fading out to no paint still plays. Any other visibility change,
+  // such as a hidden trigger coming back, applies at once, together with the element's text.
   @container style(--s-top: transparent) and style(--s-bot: transparent) and style(--s-ring: transparent) and
     style(--s-hl: transparent) and style(--s-shade: transparent) and style(--s-inset: transparent) {
     .ruby-shape {
       visibility: hidden;
+      --s-hide-delay: var(--t-morph);
     }
   }
 

@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { dedent, RubyCodeBlock } from './code-block';
+import { RubyDiffView } from './diff-view';
 import { fixtureHost } from '../../fixture-host';
 import { RubyMotion } from '../foundations/motion/motion';
 
@@ -67,13 +68,14 @@ describe('RubyCodeBlock', () => {
     expect(lines().slice(0, 2)).toEqual(kept);
   });
 
-  it('keeps the lines that did not change when the code changes', () => {
+  it('keeps every line it already drew when the code changes', () => {
     const { lines, update } = render();
     const [first, second] = lines();
     update((host) => host.code.set('<b>one</b>\ntwo!\nthree\nfour'));
     expect(lines().map(text)).toEqual(['<b>one</b>', 'two!', 'three', 'four']);
     expect(lines()[0]).toBe(first);
-    expect(lines()[1]).not.toBe(second);
+    // A line that was still being written keeps the fade it started with.
+    expect(lines()[1]).toBe(second);
   });
 });
 
@@ -83,4 +85,20 @@ it('preserves nested tabs, handles large inputs and clamps negative previews', (
   const { lines, update } = render();
   update((host) => host.maxLines.set(-2));
   expect(lines()).toHaveLength(0);
+});
+
+it('reserves the gutter of the longest line number on every line, folded ones included', () => {
+  const code = Array.from({ length: 120 }, (_, i) => `line ${i}`).join('\n');
+  const block = TestBed.createComponent(RubyCodeBlock);
+  block.componentRef.setInput('code', code);
+  block.componentRef.setInput('maxLines', 5);
+  block.detectChanges();
+  const digits = (host: HTMLElement) =>
+    host.querySelector<HTMLElement>('.ruby-code')?.style.getPropertyValue('--code-digits');
+  expect(digits(fixtureHost(block))).toBe('3');
+
+  const diff = TestBed.createComponent(RubyDiffView);
+  diff.componentRef.setInput('diff', '@@ -98,2 +998,3 @@\n a\n-b\n+c\n+d');
+  diff.detectChanges();
+  expect(digits(fixtureHost(diff))).toBe('4');
 });

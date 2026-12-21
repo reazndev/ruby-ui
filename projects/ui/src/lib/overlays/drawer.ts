@@ -29,7 +29,7 @@ import {
 import { isolateModalHotkeys, whenAllowed } from './modal-surface';
 import { injectRubyDefaults } from '../foundations/config/defaults';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
-import { NO_DRAG } from '../foundations/motion/drag';
+import { dragVelocity, drawnTranslate, NO_DRAG } from '../foundations/motion/drag';
 import { nonZeroOr } from '../foundations/numeric';
 import { handleShape } from '../foundations/shape/joins';
 import { RubyLayer } from '../foundations/shape/layer';
@@ -44,6 +44,8 @@ export type RubyDrawerSide = 'bottom' | 'top' | 'right' | 'left' | 'start' | 'en
 const DRAG_SLOP = 6;
 /** A flick faster than this (px/ms) moves one snap point in its direction. */
 const FLICK = 0.45;
+/** How stiff the panel is past fully open: it gives this much times the root of the pull. */
+const STIFFNESS = 2.2;
 
 /**
  * A sheet that follows the finger and snaps, reimplementing Vaul's drag on top of the ng-primitives
@@ -245,8 +247,8 @@ export class RubyDrawer {
     const axis = (ev: PointerEvent) =>
       (reverse ? -1 : 1) * (this.vertical ? ev.clientY : ev.clientX);
     const start = axis(e);
-    const from = this.offset();
-    let samples: Array<{ t: number; at: number }> = [{ t: e.timeStamp, at: start }];
+    let from = 0;
+    let samples: Array<readonly [number, number]> = [[e.timeStamp, start]];
     this.pointer = e.pointerId;
 
     const move = (ev: PointerEvent) => {
@@ -258,19 +260,17 @@ export class RubyDrawer {
         if (Math.abs(delta) < DRAG_SLOP) {
           return;
         }
+        // Grabbed while it still moves, the panel goes on from where it is drawn, not from its target.
+        const { x, y } = drawnTranslate(panel);
+        from = unstretch((reverse ? -1 : 1) * (this.vertical ? y : x));
         this.dragging.set(true);
         // Captured only once it drags: capturing on press would retarget a tap's click to the panel.
         if (panel.isConnected) {
           panel.setPointerCapture(ev.pointerId);
         }
       }
-      const raw = from + delta;
-      // Past fully open the panel resists, like pulling a rubber band.
-      this.offset.set(raw < 0 ? -Math.sqrt(-raw) * 2.2 : raw);
-      samples = [
-        ...samples.filter((s) => ev.timeStamp - s.t < 90),
-        { t: ev.timeStamp, at: axis(ev) },
-      ];
+      this.offset.set(stretch(from + delta));
+      samples = [...samples.filter(([t]) => ev.timeStamp - t < 90), [ev.timeStamp, axis(ev)]];
     };
     // The finger leaves the panel as soon as it drags, so follow it on the window.
     const win = panel.ownerDocument.defaultView ?? window;
@@ -290,14 +290,15 @@ export class RubyDrawer {
         return;
       }
       this.dragging.set(false);
+      // The browser took the gesture over: nobody let go, so the panel returns to its snap point.
+      if (ev.type === 'pointercancel') {
+        return;
+      }
       // A drag that ends off the panel would land as an outside click and close the drawer.
       const swallow = (ev: Event) => ev.stopPropagation();
       win.addEventListener('click', swallow, { capture: true, once: true });
       setTimeout(() => win.removeEventListener('click', swallow, { capture: true }));
-      const first = samples[0];
-      const last = samples[samples.length - 1];
-      const velocity = (last.at - first.at) / Math.max(1, last.t - first.t);
-      this.release(velocity);
+      this.release(dragVelocity(samples, ev.timeStamp));
     };
     win.addEventListener('pointermove', move);
     win.addEventListener('pointerup', up);
@@ -362,6 +363,14 @@ export const RubyDrawerImports = [
   RubyDialogClose,
 ] as const;
 
+/** Where a panel pulled to `raw` is drawn: past fully open it resists, like a rubber band. */
+function stretch(raw: number): number {
+  return raw < 0 ? -Math.sqrt(-raw) * STIFFNESS : raw;
+}
+/** The pull that draws a panel at `drawn`. */
+function unstretch(drawn: number): number {
+  return drawn < 0 ? -((drawn / STIFFNESS) ** 2) : drawn;
+}
 function canScroll(scroller: Element, top: boolean): boolean {
   if (top) {
     return scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1;

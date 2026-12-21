@@ -69,7 +69,7 @@ $march-lap: 700ms;
   min-height: var(--ruby-file-upload-height, #{tokens.dense(44px)});
   padding: 0 var(--ruby-file-upload-padding, 18px);
   border-radius: var(--ruby-file-upload-radius, var(--r));
-  text-align: left;
+  text-align: start;
 
   .ruby-dropzone-icon {
     font-size: 18px;

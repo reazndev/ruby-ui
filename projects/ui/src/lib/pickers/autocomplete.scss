@@ -15,6 +15,13 @@
 
   > .ruby-auto-tray {
     overflow: clip;
+
+    // ng-primitives keeps the live panel mounted for its exit. Release its height
+    // immediately so the tray can shrink around the fading rows. The mark sits on the
+    // tray's own child, where rubyAnimateHeight sees it change.
+    > [data-closed] {
+      height: 0;
+    }
   }
 
   .ruby-auto-suggestions {
@@ -29,10 +36,7 @@
       filter: blur(2px);
     }
 
-    // ng-primitives keeps the live panel mounted for its exit. Release its height
-    // immediately so the tray can shrink around the fading rows.
     &[data-exit] {
-      height: 0;
       opacity: 0;
       filter: blur(2px);
       pointer-events: none;

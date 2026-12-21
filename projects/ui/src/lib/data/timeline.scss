@@ -36,7 +36,7 @@
   &:not(:last-child)::before {
     content: '';
     position: absolute;
-    left: calc(10px - 0.5px);
+    inset-inline-start: calc(10px - 0.5px);
     top: calc(var(--mc) + var(--mark) / 2 + var(--line-gap));
     bottom: calc(-1 * (var(--mc) - var(--mark) / 2 - var(--line-gap)));
     width: 1px;
@@ -92,7 +92,7 @@
     grid-template-areas: 'mark body' 'mark time';
     column-gap: 12px;
     &::before {
-      left: calc(14px - 0.5px);
+      inset-inline-start: calc(14px - 0.5px);
     }
   }
   .ruby-tl-marker {

@@ -152,7 +152,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
   [morphing-dialog](morphing-dialog.md)).
 - Motion: cards stagger in on first view (60 ms apart at ×1). When the filter changes, the
   filtered-out cards fade out where they were while the rest glide to their new places, and cards
-  that come back scale in. Cards tilt under the pointer in `covers`. In the gallery, the current
+  that come back scale in. What follows the grid slides along as its height changes. Cards tilt under the pointer in `covers`. In the gallery, the current
   card slides in from the side of the strip you picked. All scale with the global speed; at
   Instant the change is immediate.
 

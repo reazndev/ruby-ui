@@ -8,6 +8,7 @@ import {
   effect,
   ElementRef,
   inject,
+  Injector,
   input,
   model,
   output,
@@ -31,8 +32,12 @@ import { listen } from '../foundations/dom';
 import { rubyArrowUp, rubyMic, rubySquare } from '../icons';
 import { RubyAttachment } from './attachment';
 import { watchMicLevel } from './mic-level';
+import { RubyThread } from './thread';
 import { RubyAnimateHeight } from '../effects/animate-height';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
+import { RUBY_EASE } from '../foundations/motion/easing';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import type { ShapeKind } from '../foundations/shape/kinds';
 import { RubyShape } from '../foundations/shape/shape';
 import { relatedNode, requireElement } from '../foundations/targets';
 import { cornerNotchShape } from '../layout/kinds';
@@ -40,7 +45,7 @@ import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
 /**
  * - `tray`: a −1 card that sinks one step deeper in a −1 tray; the send button sits in a notch
- *   cut from the card's bottom-right corner, tools along the card's bottom.
+ *   cut from the card's bottom corner at the end of the row, tools along the card's bottom.
  * - `pill`: one −1 pill with tools, text and send in a row; as the text wraps it grows into a
  *   20px card.
  */
@@ -116,7 +121,13 @@ const LEVEL_BARS = 5;
 /** Below this width (the container step in docs/design.md) the composer lays out as a pill. */
 const PILL_BELOW = 440;
 
-const NOTCH = cornerNotchShape('bottom-right');
+const notchRight = cornerNotchShape('bottom-right');
+const notchLeft = cornerNotchShape('bottom-left');
+/** The notch goes where the send button sits: at the end of the row, on the left in RTL. */
+const NOTCH: ShapeKind = (ctx) =>
+  ctx.target && ctx.target.x + ctx.target.width / 2 < ctx.width / 2
+    ? notchLeft(ctx)
+    : notchRight(ctx);
 
 /**
  * The prompt box of a chat, on ng-primitives prompt composer: Enter sends, Shift+Enter adds a
@@ -299,6 +310,10 @@ export class RubyPromptComposer {
   });
 
   protected readonly composer = injectPromptComposerState();
+  private readonly thread = inject(RubyThread, { optional: true });
+  private readonly motion = inject(RubyMotion);
+  private readonly injector = inject(Injector);
+  private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly sendButton = computed(() => this.sendRef().nativeElement);
   protected readonly notch = NOTCH;
   protected readonly sendIcon = rubyArrowUp;
@@ -321,7 +336,7 @@ export class RubyPromptComposer {
   });
 
   constructor() {
-    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const host = this.host;
     const destroyRef = inject(DestroyRef);
 
     // Runs before the primitive's own Enter handler on the textarea, which only knows plain Enter.
@@ -466,13 +481,41 @@ export class RubyPromptComposer {
       return;
     }
     const text = composer.prompt();
-    // The primitive emits `send`, clears the text and scrolls the thread to the bottom.
+    const height = this.textRef().nativeElement.offsetHeight;
+    // The primitive emits `send` and clears the text. It scrolls to where the bottom is now; the
+    // thread goes on to the message this send adds.
     composer.submitPrompt();
+    if (this.thread) {
+      this.thread.toLatest();
+      this.shrinkOverThread(height);
+    }
     if (this.clearOnSend()) {
       this.setTrigger(null);
     } else {
       composer.setPrompt(text);
     }
+  }
+
+  /**
+   * The text box eases down to one line after a send. The thread takes its final height at once and
+   * the composer shrinks over it: a list that grew along would slide back down under the new message.
+   */
+  private shrinkOverThread(from: number): void {
+    afterNextRender(
+      {
+        // The text box fits itself in this phase too, before this runs.
+        read: () => {
+          const shrunk = from - parseFloat(this.textRef().nativeElement.style.height);
+          if (shrunk >= 1 && !this.motion.instant()) {
+            this.host.animate([{ marginTop: `${-shrunk}px` }, { marginTop: '0px' }], {
+              duration: this.motion.ms(RUBY_DURATION.move),
+              easing: RUBY_EASE.out,
+            });
+          }
+        },
+      },
+      { injector: this.injector },
+    );
   }
 
   private readTrigger(): void {

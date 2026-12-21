@@ -24,7 +24,7 @@
     font: 500 var(--ruby-tooltip-font-size, 12px)/18px var(--font);
   }
   &:has(.ruby-kbd) .ruby-float-surface {
-    padding-right: var(--ruby-tooltip-padding-y, 5px);
+    padding-inline-end: var(--ruby-tooltip-padding-y, 5px);
   }
   // Key chips turn translucent on the inverted paint.
   .ruby-kbd-key {
@@ -68,7 +68,7 @@
     border-radius: var(--ruby-tooltip-radius, var(--r-float));
   }
   &:has(.ruby-kbd) .ruby-float-surface {
-    padding-right: var(--ruby-tooltip-padding-y, 8px);
+    padding-inline-end: var(--ruby-tooltip-padding-y, 8px);
   }
   .ruby-tooltip-body {
     align-items: flex-start;

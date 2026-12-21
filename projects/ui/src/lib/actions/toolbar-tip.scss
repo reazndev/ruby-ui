@@ -1,5 +1,5 @@
-// Toolbar: a dark bubble above the bar that slides to the hot item and swaps its label in the direction
-// of travel. It jumps (no slide) when it appears and when the keyboard moves it.
+// Toolbar: a dark bubble above the bar (below it without room above) that slides to the hot item and
+// swaps its label in the direction of travel. It jumps (no slide) when it appears and when the keyboard moves it.
 //
 // Public knobs (docs/restyling.md): --ruby-toolbar-tip-height, -tip-radius, -tip-font-size.
 
@@ -25,7 +25,8 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  translate: calc(var(--position, 0px) - 50%) 0;
+  // `--shift` keeps the tip in sight.
+  translate: calc(var(--position, 0px) + var(--shift, 0px) - 50%) 0;
   transform: translateY(4px) scale(0.96);
   transform-origin: 50% 100%;
   // The fade: quicker out than in.
@@ -42,6 +43,16 @@
     translate: 0 calc(var(--position, 0px) - 50%);
     transform-origin: left center;
     transform: translateX(-4px) scale(0.96);
+  }
+  // Content after the bar would paint over a tip below it.
+  .ruby-toolbar:has(> &[data-below]) {
+    z-index: 1;
+  }
+  &[data-below] {
+    top: calc(100% + 8px);
+    bottom: auto;
+    transform: translateY(-4px) scale(0.96);
+    transform-origin: 50% 0;
   }
   &.on {
     --tip-fade: var(--t-hover);
@@ -70,6 +81,11 @@
   .ruby-content-swap {
     grid-template-columns: minmax(0, 1fr);
     overflow-x: clip;
+    // Full height, so a label with a key cap and one without share a line while they swap.
+    align-self: stretch;
+    .ruby-swap-body {
+      height: 100%;
+    }
     // The masks use only the alpha channel, so black stays opaque in both themes.
     --tip-edges: linear-gradient(
       to right,

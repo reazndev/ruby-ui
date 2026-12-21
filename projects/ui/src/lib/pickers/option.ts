@@ -118,6 +118,17 @@ export function pickedOptions<T>(
   }).asReadonly();
 }
 
+/**
+ * What a picker's list draws: `live` while it is open, and what it last drew while it closes.
+ * Closing clears the search text, which would bring every row back for the exit.
+ */
+export function heldWhileClosing<V>(live: () => V, closing: () => boolean): Signal<V> {
+  return linkedSignal<{ live: V; closing: boolean }, V>({
+    source: () => ({ live: live(), closing: closing() }),
+    computation: (now, previous) => (now.closing && previous ? previous.value : now.live),
+  }).asReadonly();
+}
+
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */
 export function rankOptions<T>(
   options: ReadonlyArray<RubyPickOption<T>>,

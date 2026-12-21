@@ -365,8 +365,12 @@ export class RubyProjectGrid {
     { left: number; top: number; width: number; height: number }
   >();
 
+  private height = 0;
+  private closing?: Animation;
+
   constructor() {
     const record: RubyMeasure = () => {
+      this.height = this.grid()?.nativeElement.offsetHeight ?? 0;
       for (const card of this.grid()?.nativeElement.children ?? []) {
         if (card instanceof HTMLElement && card.style.position !== 'absolute') {
           this.boxes.set(card, {
@@ -378,7 +382,16 @@ export class RubyProjectGrid {
         }
       }
     };
-    afterEveryRender({ read: () => record([]) });
+    let drawn: readonly RubyProject[] | undefined;
+    afterEveryRender({
+      read: () => {
+        if (drawn !== this.shown()) {
+          drawn = this.shown();
+          this.easeBelow();
+        }
+        record([]);
+      },
+    });
     // A resize reflows the columns without a render, so the boxes are read again then too.
     afterRenderEffect((onCleanup) => {
       const grid = this.grid()?.nativeElement;
@@ -388,6 +401,30 @@ export class RubyProjectGrid {
       rubySizes.observe(grid, record);
       onCleanup(() => rubySizes.unobserve(grid, record));
     });
+  }
+
+  /**
+   * What follows the grid slides along when a filter changes its height. The margin moves and not the
+   * height, which would stretch the rows and clip the cards' shadows.
+   */
+  private easeBelow(): void {
+    const grid = this.grid()?.nativeElement;
+    if (!grid || !isNonZero(this.height) || this.motion.instant()) {
+      return;
+    }
+    const left = this.closing ? parseFloat(getComputedStyle(grid).marginBottom) : 0;
+    const from = left + this.height - grid.offsetHeight;
+    this.closing?.cancel();
+    this.closing = undefined;
+    if (Math.abs(from) < 1) {
+      return;
+    }
+    const closing = grid.animate([{ marginBottom: `${from}px` }, { marginBottom: '0px' }], {
+      duration: this.motion.ms(RUBY_DURATION.move),
+      easing: RUBY_EASE.out,
+    });
+    closing.onfinish = () => (this.closing = undefined);
+    this.closing = closing;
   }
 
   /**

@@ -57,20 +57,19 @@
 }
 .ruby-scroll-track[data-axis='y'] {
   top: 4px;
-  right: 2px;
+  inset-inline-end: 2px;
   bottom: 4px;
   width: 10px;
 }
 .ruby-scroll-track[data-axis='x'] {
-  left: 4px;
-  right: 4px;
+  inset-inline: 4px;
   bottom: 2px;
   height: 10px;
 }
 
 .ruby-scroll-area[data-orientation='both'] {
   > .ruby-scroll-track[data-axis='x'] {
-    right: 12px;
+    inset-inline-end: 12px;
   }
   > .ruby-scroll-track[data-axis='y'] {
     bottom: 12px;
@@ -90,7 +89,7 @@
     height var(--t-hover) var(--ease-out);
 }
 .ruby-scroll-track[data-axis='y'] > .ruby-scroll-thumb {
-  right: 0;
+  inset-inline-end: 0;
   top: 0;
   width: var(--thumb-w);
   height: var(--thumb-size);
