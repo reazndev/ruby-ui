@@ -324,6 +324,7 @@ $item-transition:
 
 .ruby-side-section[data-nested] {
   margin-inline-start: 14px;
+  transition: margin-inline-start var(--t-morph) var(--ease-io);
 }
 
 .ruby-side-track div:has(> .ruby-side-item-action) {
@@ -630,25 +631,6 @@ $item-transition:
   .ruby-side-heading > span,
   .ruby-side-heading ruby-icon {
     opacity: 0;
-  }
-  .ruby-side-section[data-nested] {
-    margin-inline-start: 14px;
-  }
-
-  .ruby-side-track div:has(> .ruby-side-item-action) {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    > .ruby-side-item {
-      flex: 1;
-      min-width: 0;
-    }
-    > .ruby-side-item-action {
-      flex: none;
-    }
-    &:has(> .ruby-side-item[data-filtered]) {
-      display: none;
-    }
   }
 
   .ruby-side-heading {
