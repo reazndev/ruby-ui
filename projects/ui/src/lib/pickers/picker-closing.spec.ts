@@ -93,8 +93,10 @@ describe('Closing pickers', () => {
     const { host, settle } = render(RubySelect, { search: true });
     press(host, 'd');
     press(host, 'e');
-    await settle();
-    expect(document.querySelector<HTMLInputElement>('.ruby-pick-search input')?.value).toBe('de');
+    await vi.waitFor(async () => {
+      await settle();
+      expect(document.querySelector<HTMLInputElement>('.ruby-pick-search input')?.value).toBe('de');
+    });
     expect(rows()).toHaveLength(1);
   });
 
