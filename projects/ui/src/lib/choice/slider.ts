@@ -301,9 +301,12 @@ export class RubySlider extends RubySliderBase<number> {
   protected readonly control = this.value;
   protected readonly empty = 0;
 
-  /** Past the fill's end when the value would run into the grip, unset while it fits inside. */
+  /** Past the fill's end when the value would run into the grip, unset while it fits inside or is unmeasured. */
   protected readonly readoutX = computed(() => {
-    const { rail, gripInset, gripWidth, readoutInset, parts } = this.metrics();
+    const { track, rail, gripInset, gripWidth, readoutInset, parts } = this.metrics();
+    if (track === 0) {
+      return null;
+    }
     const fill = Math.max(rail, this.position(this.value()));
     const fits = readoutInset + (parts[0] ?? 0) + GAP + gripWidth + gripInset <= fill;
     return fits ? null : `${fill + GAP}px`;
