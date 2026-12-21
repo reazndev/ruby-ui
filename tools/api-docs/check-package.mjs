@@ -68,13 +68,15 @@ try {
   }
   assert.equal(read(path.join(app, 'node_modules/@reazndev/ruby-ui/LICENSE')), read('LICENSE'));
   const install = `npm install ${pkg.name}@${pkg.version}`;
-  for (const file of [
-    'README.md',
-    'projects/ui/README.md',
-    'projects/showcase/src/app/kit/doc-content.ts',
-  ]) {
+  for (const file of ['README.md', 'projects/ui/README.md']) {
     assert.ok(read(file).includes(install), `${file} must document ${install}`);
   }
+  // The showcase builds each package manager's command from this one spec.
+  const spec = `PACKAGE = '${pkg.name}@${pkg.version}'`;
+  assert.ok(
+    read('projects/showcase/src/app/kit/doc-content.ts').includes(spec),
+    `doc-content.ts must set ${spec}`,
+  );
   assert.ok(pkg.peerDependencies['@angular/router']);
 
   const sample = (file) => read(file).split('```ts\n')[1].split('\n```')[0];

@@ -25,7 +25,7 @@ export function saveAppearance(appearance: RubyAppearance): void {
   withStorage((storage) => storage.setItem(APPEARANCE_KEY, appearance));
 }
 
-export const PACKAGE_MANAGER_KEY = 'sc-package-manager';
+const PACKAGE_MANAGER_KEY = 'sc-package-manager';
 export const PACKAGE_MANAGERS = ['bun', 'npm'] as const;
 export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 
