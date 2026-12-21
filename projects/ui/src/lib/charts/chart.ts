@@ -150,6 +150,9 @@ export interface ChartTable {
   readonly rows: ReadonlyArray<readonly string[]>;
 }
 
+/** The most of the chart's width that the names of horizontal bars may take. */
+const LABEL_SHARE = 0.4;
+
 /** The color of a palette slot (1–8): `--chart-1` … `--chart-8`, ruby first. */
 export const chartColor = (slot: number): string =>
   `var(--chart-${((((slot - 1) % 8) + 8) % 8) + 1})`;
@@ -390,7 +393,7 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     if (this.mini()) {
       return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };
     }
-    const left = this.horizontal() ? Math.min(w * 0.4, labels) + 12 : labels + 10;
+    const left = this.horizontal() ? Math.min(w * LABEL_SHARE, labels) + 12 : labels + 10;
     const top = 8;
     const bottom = 24;
     return {
@@ -498,11 +501,10 @@ export abstract class RubyCartesianChart extends RubyChartBase {
     const texts = labels.map((l) => this.categoryText(l));
     const pos = this.positions();
     if (this.horizontal()) {
-      return categoryTicks(labels.length, p.h, 0).map((i) => ({
-        pos: pos[i],
-        label: texts[i],
-        anchor: 'end',
-      }));
+      return categoryTicks(labels.length, p.h, 0).map((i) => {
+        const long = textWidth(texts[i], 12) > w * LABEL_SHARE;
+        return { pos: pos[i], label: texts[i], anchor: long ? 'start' : 'end', long };
+      });
     }
     const widest = texts.reduce((max, t) => Math.max(max, textWidth(t)), 0);
     return categoryTicks(labels.length, p.w, widest).map((i) => ({

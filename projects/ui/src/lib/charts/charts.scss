@@ -147,6 +147,10 @@ ruby-donut-chart {
   }
 }
 
+.ruby-chart-cat-stop {
+  stop-color: var(--fg-2);
+}
+
 .ruby-chart-end-label,
 .ruby-chart-value {
   fill: var(--fg-2);

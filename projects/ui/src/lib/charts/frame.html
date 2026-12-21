@@ -61,6 +61,21 @@
     focusable="false"
   >
     @if (!chart.mini()) {
+      @if (chart.horizontal()) {
+        <linearGradient
+          [attr.id]="srId + '-fade'"
+          gradientUnits="userSpaceOnUse"
+          [attr.x1]="plot().x - 36"
+          [attr.x2]="plot().x - 12"
+        >
+          <stop class="ruby-chart-cat-stop" />
+          <stop
+            class="ruby-chart-cat-stop"
+            offset="1"
+            stop-opacity="0"
+          />
+        </linearGradient>
+      }
       <g class="ruby-chart-grid">
         @for (t of valueTicks(); track t.value) {
           @if (chart.horizontal()) {
@@ -98,10 +113,11 @@
           @if (chart.horizontal()) {
             <text
               class="ruby-chart-cat"
-              [attr.x]="plot().x - 12"
+              [attr.x]="t.long ? 0 : plot().x - 12"
               [attr.y]="t.pos"
               dy=".34em"
-              text-anchor="end"
+              [attr.text-anchor]="t.anchor"
+              [style.fill]="t.long ? 'url(#' + srId + '-fade)' : null"
             >
               {{ t.label }}
             </text>

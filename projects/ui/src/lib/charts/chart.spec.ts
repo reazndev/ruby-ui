@@ -340,6 +340,17 @@ describe('Chart interaction', () => {
     expect(dates()).toEqual(expect.arrayContaining(during));
   });
 
+  it('starts a bar name that is too long at the edge', () => {
+    TestBed.inject(RubyMotion).setSpeed(0);
+    const bars = TestBed.createComponent(RubyBarChart);
+    bars.componentRef.setInput('orientation', 'horizontal');
+    bars.componentRef.setInput('labels', ['Enterprise customers in Europe', 'EU']);
+    bars.componentRef.setInput('series', [{ name: 'Sales', values: [3, 2] }]);
+    bars.componentInstance.size.set({ w: 300, h: 240 });
+    bars.detectChanges();
+    expect(bars.componentInstance.categoryTicks().map((t) => t.anchor)).toEqual(['start', 'end']);
+  });
+
   it('formats again when the app changes the locale while the chart is mounted', () => {
     TestBed.inject(RubyMotion).setSpeed(0);
     const fixture = TestBed.createComponent(RubyLineChart);
