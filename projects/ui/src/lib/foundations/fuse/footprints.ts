@@ -124,6 +124,9 @@ export class Footprint {
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
+/** `RubyFuseOrigin` resolved against the reading direction: a right-to-left meter starts at its end. */
+export type FoldOrigin = RubyFuseOrigin | 'end';
+
 /** Where an item's two halves fold to (leaving) or grow out of (arriving), and its cross-axis inset. */
 interface Fold {
   readonly a: number;
@@ -136,7 +139,7 @@ interface Fold {
  * the edges of the neighbours that stay on (null when there is none). A run between two neighbours
  * splits at its centre, each side folding into its own neighbour; a run with one neighbour folds into
  * it; a lone run folds into its own centre, thinning on the cross axis too, or with `origin` `start`
- * into its leading edge at full thickness.
+ * or `end` into that edge at full thickness.
  */
 function foldPoint(
   k: number,
@@ -146,7 +149,7 @@ function foldPoint(
   right: number | null,
   run: Span,
   edgeInset: number,
-  origin: RubyFuseOrigin,
+  origin: FoldOrigin,
 ): Fold {
   const mid = (i + j) / 2;
   if (left !== null && right !== null) {
@@ -160,8 +163,9 @@ function foldPoint(
   if (edge !== null) {
     return { a: edge, b: edge, inset: edgeInset };
   }
-  if (origin === 'start') {
-    return { a: run.start, b: run.start, inset: edgeInset };
+  if (origin !== 'centre') {
+    const lead = origin === 'start' ? run.start : run.end;
+    return { a: lead, b: lead, inset: edgeInset };
   }
   const centre = (run.start + run.end) / 2;
   return { a: centre, b: centre, inset: run.crossSize / 2 };
@@ -254,7 +258,7 @@ interface FuseTargets {
   readonly tStart: readonly number[];
   readonly tEnd: readonly number[];
   readonly edgeInset: number;
-  readonly origin: RubyFuseOrigin;
+  readonly origin: FoldOrigin;
 }
 
 type Prints = Map<HTMLElement, Footprint>;

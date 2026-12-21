@@ -17,6 +17,7 @@ import {
 
 import {
   crossOverlaps,
+  type FoldOrigin,
   type Footprint,
   initializePrints,
   runs,
@@ -406,7 +407,6 @@ export class RubyFuse {
       nonZeroOr(parseFloat(hostCs.getPropertyValue('--fuse-inset')), 0),
     );
     const maxGap = this.maxGap();
-    const origin = this.origin();
     const showSeam = this.seam();
 
     const rawBoxes = els.map((el) => {
@@ -427,6 +427,8 @@ export class RubyFuse {
     });
 
     const vertical = this.detectVertical(rawBoxes);
+    const rtl = !vertical && hostCs.direction === 'rtl';
+    const origin: FoldOrigin = rtl && this.origin() === 'start' ? 'end' : this.origin();
     const onInput = this.on();
     const slots: Slot[] = rawBoxes.map((b, i) => {
       const [start, size, cross, crossSize] = vertical
@@ -440,6 +442,10 @@ export class RubyFuse {
       }
       return { el: b.el, start, end: start + size, cross, crossSize, radius: b.radius, on };
     });
+    // Neighbours are joined from left to right, whichever way the items read.
+    if (rtl) {
+      slots.reverse();
+    }
 
     return { slots, vertical, edgeInset, showSeam, maxGap, origin };
   }
