@@ -19,10 +19,10 @@
 // Indeterminate: a short fill travels the track. With no speed it rests in the middle. It waits
 // off the start of the track, so the first value fills from empty.
 .ruby-progress[data-indeterminate] .ruby-progress-fill {
-  inset: 0 auto 0 0;
+  inset-inline-end: auto;
   width: 34%;
-  translate: -100% 0;
-  transform: translateX(197%);
+  translate: calc(var(--way) * -100%) 0;
+  transform: translateX(calc(var(--way) * 197%));
   animation: ruby-progress-travel calc(var(--t-morph) * 3.4) var(--ease-io) infinite;
 }
 @keyframes ruby-progress-travel {
@@ -30,7 +30,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(400%);
+    transform: translateX(calc(var(--way) * 400%));
   }
 }
 

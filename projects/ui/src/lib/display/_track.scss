@@ -21,17 +21,23 @@
   border-radius: var(--ruby-#{$name}-radius, var(--r));
 }
 
-// A full-width fill slid in from the left to `--p`, so it moves on the compositor instead of
-// laying out every frame. The well clips it, which keeps the round leading cap.
+// A full-width fill slid in from the reading start to `--p`, so it moves on the compositor instead
+// of laying out every frame. The well clips it, which keeps the round leading cap. `--way` is 1
+// left to right and -1 right to left.
 @mixin slide {
   @include fill;
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  translate: calc(max(var(--track-h), var(--p) * 100%) - 100%) 0;
+  --way: 1;
+  translate: calc(var(--way) * (max(var(--track-h), var(--p) * 100%) - 100%)) 0;
   transition:
     translate var(--t-morph) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out);
+
+  &:dir(rtl) {
+    --way: -1;
+  }
 }
 
 @mixin arc {
