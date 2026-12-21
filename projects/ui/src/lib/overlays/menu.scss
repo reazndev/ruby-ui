@@ -72,11 +72,15 @@
 .ruby-menu[data-inline] > .ruby-menu-surface {
   min-width: 0;
   width: var(--menu-inline-width);
-  padding: 0 0 0 26px;
+  padding: 0;
+  padding-inline-start: 26px;
 }
 // The trailing chevron points where the submenu opens: down under its row on phones, up once open.
 .ruby-menu-sub > ruby-icon:last-child:not(:first-child) {
   transition: transform var(--t-move) var(--ease-spring);
+  &:dir(rtl) {
+    scale: -1 1;
+  }
 }
 @media (max-width: 639.98px) {
   .ruby-menu-sub > ruby-icon:last-child:not(:first-child) {
@@ -102,7 +106,7 @@
   background: none;
   color: var(--fg);
   font: var(--row-font);
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   cursor: pointer;
   outline: none;
@@ -122,7 +126,7 @@
   }
   > .ruby-kbd,
   > ruby-icon:last-child:not(:first-child) {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   // Shortcuts read as quiet text, not keycaps: a menu row is already the thing you press.
   > .ruby-kbd {

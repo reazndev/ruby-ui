@@ -7,7 +7,7 @@
   --pick-width: var(--ruby-multi-select-width, 300px);
 
   &[data-look='count'] > .ruby-field {
-    padding-right: var(--trail-inset);
+    padding-inline-end: var(--trail-inset);
   }
 }
 
@@ -38,7 +38,8 @@
 .ruby-multi-select[data-look='chips'] > .ruby-field {
   --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--h-md) / 2));
   min-height: var(--h-md);
-  padding: var(--tray-pad) 5px var(--tray-pad) var(--tray-pad);
+  padding-block: var(--tray-pad);
+  padding-inline: var(--tray-pad) 5px;
   border-radius: var(--tray-r);
 }
 
@@ -59,7 +60,7 @@
     flex: 1 1 calc(56px + var(--combo-button-size) + var(--chip-gap));
     min-width: 0;
     > .ruby-input {
-      padding-left: 6px;
+      padding-inline-start: 6px;
     }
   }
 }

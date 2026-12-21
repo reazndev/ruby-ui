@@ -37,6 +37,7 @@ import { RubyAnimateHeight } from '../effects/animate-height';
 import { type RubyMeasure, rubySizes } from '../foundations/layout/sizes';
 import { RUBY_EASE } from '../foundations/motion/easing';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import type { ShapeKind } from '../foundations/shape/kinds';
 import { RubyShape } from '../foundations/shape/shape';
 import { relatedNode, requireElement } from '../foundations/targets';
 import { cornerNotchShape } from '../layout/kinds';
@@ -44,7 +45,7 @@ import { injectLabelOr, injectRubyLabels } from '../services/labels';
 
 /**
  * - `tray`: a −1 card that sinks one step deeper in a −1 tray; the send button sits in a notch
- *   cut from the card's bottom-right corner, tools along the card's bottom.
+ *   cut from the card's bottom corner at the end of the row, tools along the card's bottom.
  * - `pill`: one −1 pill with tools, text and send in a row; as the text wraps it grows into a
  *   20px card.
  */
@@ -120,7 +121,13 @@ const LEVEL_BARS = 5;
 /** Below this width (the container step in docs/design.md) the composer lays out as a pill. */
 const PILL_BELOW = 440;
 
-const NOTCH = cornerNotchShape('bottom-right');
+const notchRight = cornerNotchShape('bottom-right');
+const notchLeft = cornerNotchShape('bottom-left');
+/** The notch goes where the send button sits: at the end of the row, on the left in RTL. */
+const NOTCH: ShapeKind = (ctx) =>
+  ctx.target && ctx.target.x + ctx.target.width / 2 < ctx.width / 2
+    ? notchLeft(ctx)
+    : notchRight(ctx);
 
 /**
  * The prompt box of a chat, on ng-primitives prompt composer: Enter sends, Shift+Enter adds a
