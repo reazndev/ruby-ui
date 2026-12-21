@@ -652,7 +652,9 @@ function pageImport(route, guide) {
   for (const name of own.length ? own : names.slice(0, 1)) {
     addImport(modules, componentEntryOf(name), name);
   }
-  const lines = [...modules].map(([from, ids]) => `import { ${[...ids].join(', ')} } from '${from}';`);
+  const lines = [...modules].map(
+    ([from, ids]) => `import { ${[...ids].join(', ')} } from '${from}';`,
+  );
   return lines.length ? lines.join('\n') : undefined;
 }
 

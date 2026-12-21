@@ -13028,7 +13028,7 @@ notify() { this.bell().play(); }
 ## Complete example
 
 ```ts
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, TemplateRef, viewChild } from '@angular/core';
 import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
 import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
 import {
@@ -13038,7 +13038,12 @@ import {
   rubyHeart,
   type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
-import { ActivatedRoute } from '@angular/router';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
+import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
 
 let all: Promise<RubyIconData[]> | undefined;
 
@@ -13046,13 +13051,24 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
+const NARROW = '(max-width: 860px)';
+
 @Component({
   selector: 'app-example',
   imports: [RubyHoverZone, RubyInteractive, RubyIconState, RubyIcon],
   templateUrl: './example.html',
 })
 export class Example {
+  private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialogs = inject(RubyDialogs);
+  protected readonly narrow = toSignal(
+    inject(BreakpointObserver)
+      .observe(NARROW)
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  private readonly sheet = viewChild.required<TemplateRef<NgpDialogContext>>('sheet');
   protected readonly bell = rubyBell;
   protected readonly heart = rubyHeart;
   protected readonly all = signal<readonly RubyIconData[]>([]);
@@ -13064,11 +13080,26 @@ export class Example {
         this.all.set(icons);
         const name = this.route.snapshot.queryParamMap.get('icon');
         // Without a link to an icon the panel keeps its intro, the morph demos.
-        this.selected.set(icons.find((i) => i.name === name));
+        const icon = icons.find((i) => i.name === name);
+        this.selected.set(icon);
+        if (icon && this.narrow()) {
+          this.openSheet();
+        }
       })
       .catch(reportError);
 
     inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
+  }
+  private openSheet(origin?: HTMLElement): void {
+    this.dialogs.open(this.sheet(), { origin }).afterClosed.subscribe(() => {
+      this.selected.set(undefined);
+      this.setIconParam(null);
+    });
+  }
+  private setIconParam(icon: string | null): void {
+    this.router
+      .navigate([], { queryParams: { icon }, replaceUrl: true, scroll: 'manual' })
+      .catch(reportError);
   }
 }
 ```
@@ -13250,7 +13281,7 @@ Don't add the package to the library.
 ## Complete example
 
 ```ts
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, TemplateRef, viewChild } from '@angular/core';
 import { RubyHoverZone } from '@reazndev/ruby-ui/hover-zone';
 import { RubyInteractive } from '@reazndev/ruby-ui/interactive';
 import {
@@ -13260,7 +13291,12 @@ import {
   rubyHeart,
   type RubyIconData,
 } from '@reazndev/ruby-ui/icons';
-import { ActivatedRoute } from '@angular/router';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgpDialogContext } from 'ng-primitives/dialog';
+import { map } from 'rxjs';
+import { RubyDialogs } from '@reazndev/ruby-ui/overlays';
 
 let all: Promise<RubyIconData[]> | undefined;
 
@@ -13268,13 +13304,24 @@ function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
+const NARROW = '(max-width: 860px)';
+
 @Component({
   selector: 'app-example',
   imports: [RubyHoverZone, RubyInteractive, RubyIconState, RubyIcon],
   templateUrl: './example.html',
 })
 export class Example {
+  private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialogs = inject(RubyDialogs);
+  protected readonly narrow = toSignal(
+    inject(BreakpointObserver)
+      .observe(NARROW)
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  private readonly sheet = viewChild.required<TemplateRef<NgpDialogContext>>('sheet');
   protected readonly bell = rubyBell;
   protected readonly heart = rubyHeart;
   protected readonly all = signal<readonly RubyIconData[]>([]);
@@ -13286,11 +13333,26 @@ export class Example {
         this.all.set(icons);
         const name = this.route.snapshot.queryParamMap.get('icon');
         // Without a link to an icon the panel keeps its intro, the morph demos.
-        this.selected.set(icons.find((i) => i.name === name));
+        const icon = icons.find((i) => i.name === name);
+        this.selected.set(icon);
+        if (icon && this.narrow()) {
+          this.openSheet();
+        }
       })
       .catch(reportError);
 
     inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
+  }
+  private openSheet(origin?: HTMLElement): void {
+    this.dialogs.open(this.sheet(), { origin }).afterClosed.subscribe(() => {
+      this.selected.set(undefined);
+      this.setIconParam(null);
+    });
+  }
+  private setIconParam(icon: string | null): void {
+    this.router
+      .navigate([], { queryParams: { icon }, replaceUrl: true, scroll: 'manual' })
+      .catch(reportError);
   }
 }
 ```

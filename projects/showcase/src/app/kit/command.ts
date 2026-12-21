@@ -11,7 +11,9 @@ function commandFor(
   manager: PackageManager,
   { add, exec }: { add?: string; exec?: string },
 ): string {
-  return add !== undefined ? `${COMMANDS[manager].add} ${add}` : `${COMMANDS[manager].exec} ${exec}`;
+  return add !== undefined
+    ? `${COMMANDS[manager].add} ${add}`
+    : `${COMMANDS[manager].exec} ${exec}`;
 }
 
 /**
