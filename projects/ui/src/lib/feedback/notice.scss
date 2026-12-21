@@ -12,6 +12,38 @@
   padding: 12px 18px 12px 14px;
   border-radius: var(--ruby-inline-alert-radius, min(var(--r-card), 14px));
 }
+// Registered so its line heights resolve on the host, not in the icon's larger font.
+@property --ruby-notice-row {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+// Text that wraps grows downward: the icon and the buttons stay level with its first line, or with
+// the heading and the first line under it. A grid, so `align-content` centres that row in the
+// minimum height.
+:host(:not([data-variant='compact'])) {
+  --ruby-notice-row: max(28px, 1lh);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  align-content: center;
+  &:has(.heading) {
+    --ruby-notice-row: calc(2lh + 2px);
+  }
+  .icon {
+    margin-top: calc((var(--ruby-notice-row) - 1em) / 2);
+  }
+  .text:not(:has(> .heading)) {
+    padding-block: calc((var(--ruby-notice-row) - 1lh) / 2);
+  }
+  .action {
+    align-self: start;
+    align-items: center;
+    min-height: var(--ruby-notice-row);
+  }
+}
 .icon {
   flex: none;
   font-size: 24px;
@@ -62,7 +94,6 @@
   padding: 8px var(--ruby-banner-padding, 10px);
   border-radius: var(--ruby-banner-radius, min(var(--r-card), 16px));
   .text {
-    padding-block: 4px;
     overflow-wrap: anywhere;
   }
 }
