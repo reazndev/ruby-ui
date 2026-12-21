@@ -201,7 +201,8 @@ export abstract class RubyChartBase {
   protected readonly locale = injectRubyLocale();
   private readonly animator = inject(RubyShapeAnimator);
   /** Ticks every frame while something moves. */
-  protected readonly clock = signal(0);
+  // Data and size can change twice within one timestamp; the second change still needs a redraw.
+  protected readonly clock = signal(0, { equal: () => false });
   private until = 0;
   private running = false;
 
