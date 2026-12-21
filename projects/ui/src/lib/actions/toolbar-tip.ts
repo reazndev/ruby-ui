@@ -37,7 +37,7 @@ const GRACE = 300;
     '[style.--position.px]': 'position()',
   },
   template: `
-    @for (s of [session()]; track s) {
+    @for (s of [session()]; track 'run:' + s) {
       <ruby-content-swap
         [key]="tip().label"
         [direction]="dir()"
@@ -72,10 +72,16 @@ export class RubyToolbarTip {
   private pending: HTMLElement | null = null;
   private openTimer?: ReturnType<typeof setTimeout>;
   private hiddenAt = -Infinity;
+  /** The item the open tip names, watched because a toggle can rename itself while it is hot. */
+  private shown: HTMLElement | null = null;
+  private renames?: MutationObserver;
 
   constructor() {
     trackModality();
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.openTimer));
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.openTimer);
+      this.watch(null);
+    });
   }
 
   onHot(el: HTMLElement | null): void {
@@ -85,6 +91,7 @@ export class RubyToolbarTip {
         this.hiddenAt = performance.now();
       }
       this.tipOn.set(false);
+      this.watch(null);
       return;
     }
     const delay = this.motion.ms(SHOW_DELAY);
@@ -113,7 +120,20 @@ export class RubyToolbarTip {
     this.pending = null;
   }
 
+  private watch(el: HTMLElement | null): void {
+    if (el === this.shown) {
+      return;
+    }
+    this.renames?.disconnect();
+    this.shown = el;
+    if (el) {
+      this.renames ??= new MutationObserver(() => this.onHot(this.shown));
+      this.renames.observe(el, { attributeFilter: ['aria-label', 'aria-keyshortcuts'] });
+    }
+  }
+
   private show(el: HTMLElement): void {
+    this.watch(el);
     const label = el.getAttribute('aria-label') ?? '';
     const vertical = this.host.parentElement?.dataset['orientation'] === 'vertical';
     const position = vertical
