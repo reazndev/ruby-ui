@@ -290,14 +290,16 @@ export class RubyNavMenu {
         this.hot.set(item),
       );
       const links = hoverZone(this.body().nativeElement, '.ruby-nav-link');
-      // The bar resized (window, container): place the panel again, a frame later.
+      // The bar resized (window, container) or the panel's content did (late data): place the panel
+      // again, a frame later.
       const relayout: RubyMeasure = () => this.layout(this.open());
       const resized: RubyMeasure = () => rubySizes.schedule(relayout);
-      rubySizes.observe(this.host, resized);
+      const watched = [this.host, this.body().nativeElement];
+      watched.forEach((el) => rubySizes.observe(el, resized));
       destroyRef.onDestroy(() => {
         zone.destroy();
         links.destroy();
-        rubySizes.unobserve(this.host, resized);
+        watched.forEach((el) => rubySizes.unobserve(el, resized));
         rubySizes.cancel(relayout);
       });
     });
