@@ -38,6 +38,8 @@ const KEY_ICONS: Record<string, RubyIconData> = { backspace: rubyDelete };
 @Injectable({ providedIn: 'root' })
 class HeldKeys {
   readonly held = signal<readonly string[]>([]);
+  /** Key names by physical key: letting go of Shift first turns `?` into `/` before its keyup. */
+  private readonly down = new Map<string, string>();
 
   constructor() {
     const document = inject(DOCUMENT);
@@ -48,17 +50,36 @@ class HeldKeys {
       });
       listen<KeyboardEvent>(document, 'keyup', (event) => this.press(event, false), { destroyRef });
       if (document.defaultView) {
-        listen(document.defaultView, 'blur', () => this.held.set([]), { destroyRef });
+        listen(document.defaultView, 'blur', () => this.clear(), { destroyRef });
       }
     });
   }
 
   private press(event: KeyboardEvent, down: boolean): void {
-    const name = eventKeyName(event);
-    if (name === null || name === '' || this.held().includes(name) === down) {
+    // macOS sends no keyup for keys let go while ⌘ is held.
+    if (!down && event.key === 'Meta') {
+      this.clear();
       return;
     }
-    this.held.update((held) => (down ? [...held, name] : held.filter((key) => key !== name)));
+    const name = eventKeyName(event);
+    if (name === null || name === '') {
+      return;
+    }
+    const code = event.code === '' ? name : event.code;
+    if (down ? this.down.get(code) === name : !this.down.has(code)) {
+      return;
+    }
+    if (down) {
+      this.down.set(code, name);
+    } else {
+      this.down.delete(code);
+    }
+    this.held.set([...new Set(this.down.values())]);
+  }
+
+  private clear(): void {
+    this.down.clear();
+    this.held.set([]);
   }
 }
 
