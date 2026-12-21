@@ -169,7 +169,7 @@ export class RubyIndicator {
       const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
       const distance = Math.abs(axis === 'x' ? dx : dy);
       const duration = this.motion.ms(RUBY_DURATION.move);
-      motionBlur(this.thumb, duration, Math.min(1.6, distance / 25), axis);
+      motionBlur(this.thumb, duration, Math.min(1.6, distance / 25), axis, true);
       this.at = to;
       this.startSlide(from, item, duration);
       return;
