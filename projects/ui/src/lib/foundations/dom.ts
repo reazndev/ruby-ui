@@ -42,3 +42,6 @@ export function cancelFrame(frame: number): void {
     cancelAnimationFrame(frame);
   }
 }
+
+/** Whether the element lays its content out right to left. */
+export const isRtl = (el: Element): boolean => getComputedStyle(el).direction === 'rtl';
