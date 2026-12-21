@@ -111,7 +111,7 @@ export class RubyAnimateHeight {
         // Nothing is read here: during a page build that would lay the page out before the browser
         // does. The resting size comes from the shared observer's first delivery, which every
         // element gets, hidden ones included, before the first paint.
-        rubySizes.observe(this.host, this.boot);
+        rubySizes.observe(this.host, this.hostResized);
         mutations.observe(this.host, {
           childList: true,
           characterData: true,
@@ -125,31 +125,27 @@ export class RubyAnimateHeight {
       rubySizes.cancel(this.retarget);
       this.anim?.cancel();
       mutations?.disconnect();
-      rubySizes.unobserve(this.host, this.boot);
-      rubySizes.unobserve(this.host, this.widened);
+      rubySizes.unobserve(this.host, this.hostResized);
       this.watched.forEach((el) => this.forget(el));
     });
   }
 
   /**
-   * Layout is clean in the observer's delivery, so the size and styles cost nothing to read. The
-   * children's first delivery, right after, records their boxes.
+   * The first delivery takes the resting size: layout is clean there, so the size and styles cost
+   * nothing to read. The children's first delivery, right after, records their boxes.
+   *
+   * Later ones report a new width. An empty host has no children to tell it that its column
+   * changed, and the next child added would look like part of a window resize and appear without a
+   * tween. The tween's own height changes arrive here too and are ignored.
+   *
+   * One job does both: observing the host again from inside a delivery is a ResizeObserver loop.
    */
-  private readonly boot: RubyMeasure = () => {
-    rubySizes.unobserve(this.host, this.boot);
-    this.booted = true;
-    this.follow();
-    this.watch(this.host.children);
-    rubySizes.observe(this.host, this.widened);
-  };
-
-  /**
-   * An empty host has no children to report that its column changed width. Without this, the next
-   * child added would look like part of a window resize and appear without a tween. The tween's own
-   * height changes arrive here too and are ignored.
-   */
-  private readonly widened: RubyMeasure = () => {
-    if (!this.running() && Math.abs(layoutSize(this.host)[0] - this.width) > 0.5) {
+  private readonly hostResized: RubyMeasure = () => {
+    if (!this.booted) {
+      this.booted = true;
+      this.follow();
+      this.watch(this.host.children);
+    } else if (!this.running() && Math.abs(layoutSize(this.host)[0] - this.width) > 0.5) {
       this.follow();
     }
   };

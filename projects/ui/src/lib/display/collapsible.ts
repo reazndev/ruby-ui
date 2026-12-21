@@ -190,7 +190,8 @@ export class RubyCollapsibleContent {
       }
       // Turned around midway: go on from what is on screen.
       const { opacity, filter } = getComputedStyle(inner);
-      const from = fade?.playState === 'running' ? { opacity, filter } : open ? CLOSED : OPEN;
+      const rest = open ? CLOSED : OPEN;
+      const from = fade?.playState === 'running' ? { opacity, filter } : rest;
       fade?.cancel();
       fade =
         isNonZero(duration) && typeof inner.animate === 'function'

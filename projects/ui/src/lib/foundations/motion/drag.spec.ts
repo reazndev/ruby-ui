@@ -14,6 +14,7 @@ describe('Drag helpers', () => {
   });
 
   it('finds the drag distance behind a rubber band', () => {
+    expect.hasAssertions();
     [0, 30, -80, 400].forEach((over) =>
       expect(undoRubberBand(rubberBand(over, 100), 100)).toBeCloseTo(over),
     );

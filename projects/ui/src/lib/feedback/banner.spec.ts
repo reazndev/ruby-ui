@@ -18,7 +18,7 @@ it('stops clipping when the speed changes to Instant while it closes', () => {
   fixture.detectChanges();
   const host = fixtureHost(fixture);
   // jsdom has no Web Animations.
-  host.animate = vi.fn(() => ({ cancel: vi.fn() }) as Partial<Animation> as Animation);
+  Object.defineProperty(host, 'animate', { value: () => ({ cancel: vi.fn() }) });
 
   fixture.componentRef.setInput('open', false);
   fixture.detectChanges();

@@ -14,9 +14,14 @@ const PEOPLE: Array<RubyPickOption<string>> = [
   { value: 'deniz', label: 'Deniz' },
 ];
 
+const { getAnimations } = Element.prototype;
+
 // setSpeed stores the pick and writes data-speed; specs share one window, so put both back.
 afterEach(() => {
-  vi.restoreAllMocks();
+  Object.defineProperty(Element.prototype, 'getAnimations', {
+    configurable: true,
+    value: getAnimations,
+  });
   localStorage.clear();
   sessionStorage.clear();
   document.documentElement.removeAttribute('data-speed');
@@ -42,14 +47,11 @@ function render(picker: typeof RubySelect<string> | typeof RubyCombobox<string>,
 
 /** Keeps every exit animation running until the test ends. */
 function holdExit(): void {
-  Element.prototype.getAnimations ??= () => [];
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The portal reads only these members of an exit animation.
-  const running = {
-    playState: 'running',
-    finished: new Promise(() => {}),
-    cancel: () => {},
-  } as unknown as Animation;
-  vi.spyOn(Element.prototype, 'getAnimations').mockReturnValue([running]);
+  const running = { playState: 'running', finished: new Promise(() => undefined), cancel: vi.fn() };
+  Object.defineProperty(Element.prototype, 'getAnimations', {
+    configurable: true,
+    value: () => [running],
+  });
 }
 
 describe('Closing pickers', () => {

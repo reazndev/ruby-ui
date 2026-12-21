@@ -147,6 +147,8 @@ export function growSurface(
   const insetY = parseFloat(style.paddingTop);
   const padX = insetX + parseFloat(style.paddingRight);
   const tight = w < padX || h < insetY + parseFloat(style.paddingBottom);
+  // What the panel still pads while it is small: how far the content moves in, and the width it keeps.
+  const [dropX, dropY, keptX] = tight ? [insetX, insetY, 0] : [0, 0, padX];
   const [clipWidth, clipHeight] = restingSize(clip);
   const horizontal = revealAxis(x, w, width, clipWidth);
   const vertical = revealAxis(y, h, height, clipHeight);
@@ -173,9 +175,9 @@ export function growSurface(
   const slack = (el: Element, room: number) =>
     getComputedStyle(el).position === 'absolute' || style.direction !== 'rtl' ? 0 : room;
   const surfaceSlack = slack(surface, width - w);
-  const bodySlack = slack(body, clipWidth - (tight ? w : w - padX));
-  const shiftX = horizontal.shift + (tight ? insetX : 0) + bodySlack;
-  const shiftY = vertical.shift + (tight ? insetY : 0);
+  const bodySlack = slack(body, clipWidth - (w - keptX));
+  const shiftX = horizontal.shift + dropX + bodySlack;
+  const shiftY = vertical.shift + dropY;
   // Release the edge fades once less than a pixel of content is hidden.
   const reveal = 1 - 1 / Math.max(1, width, height);
   const paint = surface.querySelector(':scope > .ruby-shape');

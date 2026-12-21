@@ -33,15 +33,16 @@ export function dedent(code: string): string {
 
 /** Fills `parent` with highlighted tokens as spans, set as text so code is never parsed as HTML. */
 function drawTokens(parent: Element, tokens: readonly RubyToken[]): void {
-  parent.textContent = '';
-  for (const { text, kind } of tokens) {
-    const span = parent.ownerDocument.createElement('span');
-    if (kind !== '') {
-      span.className = `t-${kind}`;
-    }
-    span.textContent = text;
-    parent.appendChild(span);
-  }
+  parent.replaceChildren(
+    ...tokens.map(({ text, kind }) => {
+      const span = parent.ownerDocument.createElement('span');
+      if (kind !== '') {
+        span.className = `t-${kind}`;
+      }
+      span.textContent = text;
+      return span;
+    }),
+  );
 }
 
 const sameTokens = (a: readonly RubyToken[] | undefined, b: readonly RubyToken[]) =>

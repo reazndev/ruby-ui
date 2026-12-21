@@ -89,6 +89,7 @@ describe('RubyModelPicker', () => {
   });
 
   it('stays open after a pick while there is an effort to set, and closes without one', async () => {
+    expect.hasAssertions();
     const { fixture, trigger, app } = await open();
     const pick = async (index: number) => {
       document.querySelectorAll<HTMLElement>('.ruby-model-panel [role="option"]')[index].click();

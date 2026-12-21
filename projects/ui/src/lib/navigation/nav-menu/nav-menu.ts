@@ -64,12 +64,7 @@ import { shapeFollower } from '../shared/follow';
 export type RubyNavMenuVariant = 'slide' | 'morph';
 
 /** The panel's box: offset from the bar and from its resting top, and its size. */
-interface NavPanelBox {
-  readonly x: number;
-  readonly y: number;
-  readonly w: number;
-  readonly h: number;
-}
+type NavPanelBox = Record<'x' | 'y' | 'w' | 'h', number>;
 
 /** A link inside a nav panel; arrow keys move between them. */
 @Directive({

@@ -89,9 +89,10 @@ export class RubyToolbarTip {
     afterRenderEffect({
       earlyRead: () => (this.tipOn() ? this.edgeShift() : null),
       write: (shift) => {
+        const by = shift();
         // A tip that is fading out keeps its place.
-        if (shift() !== null) {
-          this.host.style.setProperty('--shift', `${shift()}px`);
+        if (by !== null) {
+          this.host.style.setProperty('--shift', `${by}px`);
         }
       },
     });

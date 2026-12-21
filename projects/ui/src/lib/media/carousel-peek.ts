@@ -36,21 +36,6 @@ export class PeekTrack implements CarouselEngine {
   private readonly listeners = new AbortController();
   /** The track's width at the last render, so a resize can be told from the first delivery. */
   private width: number;
-  /** The browser re-snaps a resized row to whichever slide is nearest: keep the active one centred. */
-  private readonly resized: RubyMeasure = () => {
-    const width = this.host.stage.clientWidth;
-    if (width === this.width) {
-      return;
-    }
-    this.width = width;
-    if (this.host.stage.hasAttribute('data-dragging')) {
-      return;
-    }
-    return () => {
-      this.scrollTo(this.snapLeft(this.shown), 0, easeOut);
-      this.update();
-    };
-  };
 
   constructor(private readonly host: CarouselHost) {
     const track = host.stage;
@@ -74,6 +59,22 @@ export class PeekTrack implements CarouselEngine {
     );
     track.addEventListener('pointerdown', (e) => this.onPointerDown(e), { signal });
   }
+
+  /** The browser re-snaps a resized row to whichever slide is nearest: keep the active one centred. */
+  private readonly resized: RubyMeasure = () => {
+    const width = this.host.stage.clientWidth;
+    if (width === this.width) {
+      return;
+    }
+    this.width = width;
+    if (this.host.stage.hasAttribute('data-dragging')) {
+      return;
+    }
+    return () => {
+      this.scrollTo(this.snapLeft(this.shown), 0, easeOut);
+      this.update();
+    };
+  };
 
   go(to: number): void {
     const distance = Math.abs(to - this.nearest(this.host.stage.scrollLeft));
