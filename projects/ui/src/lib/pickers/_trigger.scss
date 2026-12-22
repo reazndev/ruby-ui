@@ -28,6 +28,10 @@
     --s-focus: 1;
     outline: none;
   }
+  &[aria-invalid='true'] {
+    --s-ring: var(--danger-line);
+    --focus: var(--danger);
+  }
   &:is(:disabled, [data-disabled]) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
