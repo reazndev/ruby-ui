@@ -789,7 +789,7 @@ export class RubySidebar {
     if (
       action &&
       !action.closest(
-        '.ruby-side-nav, .ruby-side-top, [aria-haspopup], [aria-pressed], [aria-checked], [rubySearchClear], ruby-field',
+        '.ruby-side-nav, .ruby-side-top :is(button, [role="button"]), [aria-haspopup], [aria-pressed], [aria-checked], [rubySearchClear], ruby-field',
       )
     ) {
       this.setOpen(false);

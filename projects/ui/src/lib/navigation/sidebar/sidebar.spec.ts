@@ -122,8 +122,42 @@ function setupSidebar(): void {
   });
 }
 
+@Component({
+  imports: [RubySidebarImports],
+  template: `
+    <ruby-sidebar>
+      <div rubySidebarHeader>
+        <button id="switcher">Workspace</button>
+        <a
+          id="home"
+          href="#home"
+          >Home</a
+        >
+      </div>
+      <div rubySidebarMain></div>
+    </ruby-sidebar>
+  `,
+})
+class HeaderHost {
+  readonly sidebar = viewChild.required(RubySidebar);
+}
+
 describe('RubySidebar', () => {
   setupSidebar();
+
+  it('closes the drawer on a link in the header, not on its buttons', () => {
+    narrow.set(true);
+    const fixture = TestBed.createComponent(HeaderHost);
+    const root = fixtureHost(fixture);
+    fixture.detectChanges();
+    const sidebar = fixture.componentInstance.sidebar();
+    sidebar.setOpen(true);
+    fixture.detectChanges();
+    root.querySelector<HTMLElement>('#switcher')!.click();
+    expect(sidebar.open()).toBe(true);
+    root.querySelector<HTMLElement>('#home')!.click();
+    expect(sidebar.open()).toBe(false);
+  });
   it('removes nested items from roving focus when an ancestor closes', () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
