@@ -55,3 +55,7 @@ export function scrollerOf(el: HTMLElement): Element {
   }
   return el.ownerDocument.scrollingElement ?? el.ownerDocument.documentElement;
 }
+
+/** The key of a keyboard event, or '' for the keydown without one that Chrome fires on autofill. */
+export const keyOf = (event: Event): string =>
+  'key' in event && typeof event.key === 'string' ? event.key : '';
