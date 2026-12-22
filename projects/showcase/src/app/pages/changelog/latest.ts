@@ -3,6 +3,191 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "button": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "toolbar": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "chart-states": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "slider": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "diff-view": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "relative-time": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "avatar": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "collapsible": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "shape": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "skeleton": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "ascii": {
+    "id": "8a93b1f",
+    "date": "2026-12-22",
+    "title": "Stop exporting internal helpers"
+  },
+  "layers": {
+    "id": "4e3ef46",
+    "date": "2026-12-22",
+    "title": "Use the default layer for a bare rubyLayer attribute"
+  },
+  "card": {
+    "id": "4e3ef46",
+    "date": "2026-12-22",
+    "title": "Use the default layer for a bare rubyLayer attribute"
+  },
+  "marquee": {
+    "id": "412f725",
+    "date": "2026-12-22",
+    "title": "Allow repeated names in quotes, logos, prices and footer links"
+  },
+  "pricing": {
+    "id": "412f725",
+    "date": "2026-12-22",
+    "title": "Allow repeated names in quotes, logos, prices and footer links"
+  },
+  "footer": {
+    "id": "412f725",
+    "date": "2026-12-22",
+    "title": "Allow repeated names in quotes, logos, prices and footer links"
+  },
+  "hover-roster": {
+    "id": "412f725",
+    "date": "2026-12-22",
+    "title": "Allow repeated names in quotes, logos, prices and footer links"
+  },
+  "sidebar": {
+    "id": "8b35280",
+    "date": "2026-12-22",
+    "title": "Close the sidebar drawer on a link in its header"
+  },
+  "command-menu": {
+    "id": "12b9d7f",
+    "date": "2026-12-22",
+    "title": "Ignore autofill keydowns in shortcuts and pickers"
+  },
+  "search-field": {
+    "id": "12b9d7f",
+    "date": "2026-12-22",
+    "title": "Ignore autofill keydowns in shortcuts and pickers"
+  },
+  "otp-input": {
+    "id": "f90660e",
+    "date": "2026-12-22",
+    "title": "Tie a one-time code to its form field"
+  },
+  "form-field": {
+    "id": "f90660e",
+    "date": "2026-12-22",
+    "title": "Tie a one-time code to its form field"
+  },
+  "input": {
+    "id": "7edf0ea",
+    "date": "2026-12-22",
+    "title": "Stop iOS from zooming in on text fields"
+  },
+  "number-field": {
+    "id": "7edf0ea",
+    "date": "2026-12-22",
+    "title": "Stop iOS from zooming in on text fields"
+  },
+  "prompt-composer": {
+    "id": "7edf0ea",
+    "date": "2026-12-22",
+    "title": "Stop iOS from zooming in on text fields"
+  },
+  "select": {
+    "id": "7cb1d8e",
+    "date": "2026-12-22",
+    "title": "Show the error border on an invalid select"
+  },
+  "date-picker": {
+    "id": "7cb1d8e",
+    "date": "2026-12-22",
+    "title": "Show the error border on an invalid select"
+  },
+  "icons": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "table": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "code-block": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "compare-slider": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "cursor": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "morphing-dialog": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "morphing-popover": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "project-grid": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "reasoning": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
+  "table-of-contents": {
+    "id": "193c85a",
+    "date": "2026-12-22",
+    "title": "Fix server rendering of icons, code blocks and loading regions"
+  },
   "multi-select": {
     "id": "721b6a4",
     "date": "2026-12-21",
@@ -28,11 +213,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Say Exit full screen in the video player"
   },
-  "toolbar": {
-    "id": "ee8b138",
-    "date": "2026-12-21",
-    "title": "Open a toolbar tooltip below when there is no room above"
-  },
   "message": {
     "id": "ee8b138",
     "date": "2026-12-21",
@@ -47,11 +227,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "cf3ae70",
     "date": "2026-12-21",
     "title": "Draw the smooth caret in the tag input"
-  },
-  "number-field": {
-    "id": "122b1d6",
-    "date": "2026-12-21",
-    "title": "Show the plain number while a formatted number field is edited"
   },
   "breadcrumbs": {
     "id": "81a2a74",
@@ -72,11 +247,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "183430a",
     "date": "2026-12-21",
     "title": "Give the empty row's action its own line on phones"
-  },
-  "date-picker": {
-    "id": "8205d18",
-    "date": "2026-12-21",
-    "title": "Fit typed dates to the locale and to phones"
   },
   "date-range-picker": {
     "id": "8205d18",
@@ -103,16 +273,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Mirror the switch in right-to-left pages"
   },
-  "table-of-contents": {
-    "id": "6648605",
-    "date": "2026-12-21",
-    "title": "Keep the progress outline's easing after a move at Instant"
-  },
-  "select": {
-    "id": "1492809",
-    "date": "2026-12-21",
-    "title": "Clear a select from the keyboard while its list closes"
-  },
   "listbox": {
     "id": "1492809",
     "date": "2026-12-21",
@@ -128,11 +288,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Close a panel cleanly while it is still easing to a new height"
   },
-  "command-menu": {
-    "id": "9096942",
-    "date": "2026-12-21",
-    "title": "Close a panel cleanly while it is still easing to a new height"
-  },
   "context-menu": {
     "id": "9096942",
     "date": "2026-12-21",
@@ -142,16 +297,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "2afa585",
     "date": "2026-12-21",
     "title": "Hide a dock's label when its icon leaves the list"
-  },
-  "morphing-dialog": {
-    "id": "bcadead",
-    "date": "2026-12-21",
-    "title": "Start a morph dialog's title on the card's own words right to left"
-  },
-  "morphing-popover": {
-    "id": "bcadead",
-    "date": "2026-12-21",
-    "title": "Start a morph dialog's title on the card's own words right to left"
   },
   "spinner": {
     "id": "580218c",
@@ -183,16 +328,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Center a banner's close button on its first line"
   },
-  "form-field": {
-    "id": "280ee5e",
-    "date": "2026-12-21",
-    "title": "Settle an animated-height box without a resize loop"
-  },
-  "prompt-composer": {
-    "id": "235d503",
-    "date": "2026-12-21",
-    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
-  },
   "menu": {
     "id": "235d503",
     "date": "2026-12-21",
@@ -204,11 +339,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
   },
   "settings-section": {
-    "id": "235d503",
-    "date": "2026-12-21",
-    "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
-  },
-  "pricing": {
     "id": "235d503",
     "date": "2026-12-21",
     "title": "Mirror the prompt composer, command menu and menus in right-to-left pages"
@@ -228,11 +358,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Reopen a dialog when its trigger is clicked during the exit"
   },
-  "sidebar": {
-    "id": "af3835d",
-    "date": "2026-12-21",
-    "title": "Stop a held drag from closing or flicking on release"
-  },
   "carousel": {
     "id": "af3835d",
     "date": "2026-12-21",
@@ -247,11 +372,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "4bdc43c",
     "date": "2026-12-21",
     "title": "Start picker labels at the edge inside centred text"
-  },
-  "skeleton": {
-    "id": "153b1d8",
-    "date": "2026-12-21",
-    "title": "Keep the highlight with the keyboard under a resting pointer"
   },
   "navigation-menu": {
     "id": "4aff6aa",
@@ -273,25 +393,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Point pagination arrows and breadcrumb separators the reading way"
   },
-  "footer": {
-    "id": "cdd7993",
-    "date": "2026-12-21",
-    "title": "Give a link in the footer's brand slot the brand's look"
-  },
-  "project-grid": {
-    "id": "c0708b1",
-    "date": "2026-12-21",
-    "title": "Slide what follows a project grid when a filter changes its height"
-  },
   "streaming-text": {
     "id": "f7d0641",
     "date": "2026-12-21",
     "title": "Hold back markdown markers until their text arrives"
-  },
-  "code-block": {
-    "id": "298f009",
-    "date": "2026-12-21",
-    "title": "Keep a code line while it is still being written"
   },
   "animate-height": {
     "id": "643240c",
@@ -303,11 +408,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Stop dark digits showing through the rising fill preloader"
   },
-  "cursor": {
-    "id": "d4a8956",
-    "date": "2026-12-21",
-    "title": "Keep the custom cursor on the pointer"
-  },
   "dither": {
     "id": "d5b82b7",
     "date": "2026-12-21",
@@ -317,11 +417,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "d5b82b7",
     "date": "2026-12-21",
     "title": "Keep a hovered picture clear of its effect when it resizes"
-  },
-  "ascii": {
-    "id": "a25c120",
-    "date": "2026-12-21",
-    "title": "Keep pixel effects drawn while they resize"
   },
   "ascii-art": {
     "id": "a25c120",
@@ -333,50 +428,20 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Keep pixel effects drawn while they resize"
   },
-  "hover-roster": {
-    "id": "8c2907f",
-    "date": "2026-12-21",
-    "title": "Keep the page still when the tray roster grows a face"
-  },
   "lightbox": {
     "id": "5306cf4",
     "date": "2026-12-21",
     "title": "Open, page and close the lightbox without blank frames or jumps"
-  },
-  "marquee": {
-    "id": "1c099f6",
-    "date": "2026-12-21",
-    "title": "Keep the marquee moving without jumps"
-  },
-  "compare-slider": {
-    "id": "05f077b",
-    "date": "2026-12-21",
-    "title": "Stop the compare slider jumping when a press turns into a drag"
   },
   "file-upload": {
     "id": "c473d3c",
     "date": "2026-12-21",
     "title": "Fade a file row out from where its entrance stopped"
   },
-  "input": {
-    "id": "f09f555",
-    "date": "2026-12-21",
-    "title": "Stop the page from scrolling up while typing in a textarea"
-  },
   "split-pane": {
     "id": "dd2409d",
     "date": "2026-12-21",
     "title": "Keep a split pane's content visible while it collapses"
-  },
-  "otp-input": {
-    "id": "bfef6f7",
-    "date": "2026-12-21",
-    "title": "Copy the whole one-time code"
-  },
-  "search-field": {
-    "id": "8b56b5e",
-    "date": "2026-12-21",
-    "title": "Keep search text clear of the clear button on phones"
   },
   "password-field": {
     "id": "827d0d0",
@@ -398,30 +463,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Mirror the data components in right-to-left pages"
   },
-  "table": {
-    "id": "90713bc",
-    "date": "2026-12-21",
-    "title": "Mirror the data components in right-to-left pages"
-  },
   "sortable-list": {
     "id": "90713bc",
     "date": "2026-12-21",
     "title": "Mirror the data components in right-to-left pages"
-  },
-  "diff-view": {
-    "id": "90713bc",
-    "date": "2026-12-21",
-    "title": "Mirror the data components in right-to-left pages"
-  },
-  "relative-time": {
-    "id": "f693293",
-    "date": "2026-12-21",
-    "title": "Round relative times up to the larger unit"
-  },
-  "collapsible": {
-    "id": "309f35d",
-    "date": "2026-12-21",
-    "title": "Mirror disclosure, chip and notice layouts right to left"
   },
   "description-list": {
     "id": "309f35d",
@@ -442,11 +487,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "6150b3f",
     "date": "2026-12-21",
     "title": "Ease the badge's width when its count passes the maximum"
-  },
-  "button": {
-    "id": "dc9588f",
-    "date": "2026-12-21",
-    "title": "Space the icon from the text in a button's content swap"
   },
   "content-swap": {
     "id": "dc9588f",
@@ -473,11 +513,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Glide the first layout change after a window resize"
   },
-  "icons": {
-    "id": "e29724e",
-    "date": "2026-12-21",
-    "title": "Keep the busy icon's turn when its state or the speed changes"
-  },
   "sliding-number": {
     "id": "5ac4364",
     "date": "2026-12-21",
@@ -487,11 +522,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "cdc9dc0",
     "date": "2026-12-21",
     "title": "Keep a fused surface on its items while they resize"
-  },
-  "shape": {
-    "id": "263c506",
-    "date": "2026-12-21",
-    "title": "Redraw a shape that resizes after it was drawn in the same frame"
   },
   "kbd": {
     "id": "f2fa301",
@@ -523,11 +553,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-21",
     "title": "Give the month and year grids room in every calendar"
   },
-  "slider": {
-    "id": "fdc1cee",
-    "date": "2026-12-21",
-    "title": "Animate the slider again after focus leaves during a held key"
-  },
   "rating": {
     "id": "736b7a4",
     "date": "2026-12-21",
@@ -552,16 +577,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "b819d3f",
     "date": "2026-12-21",
     "title": "Make the height variables of segmented controls and toggle groups work"
-  },
-  "avatar": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
-  },
-  "chart-states": {
-    "id": "27fb4bf",
-    "date": "2026-12-20",
-    "title": "Set component defaults and change languages while the app runs"
   },
   "gallery": {
     "id": "27fb4bf",
@@ -613,11 +628,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-18",
     "title": "Export host directives from the entry points that use them"
   },
-  "card": {
-    "id": "436ee3c",
-    "date": "2026-12-18",
-    "title": "Correct the configuration docs for card padding, prefetch and icon sets"
-  },
   "gradient": {
     "id": "55b727a",
     "date": "2026-12-18",
@@ -642,11 +652,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "953b719",
     "date": "2026-12-14",
     "title": "Render icons, buttons and code blocks with far fewer elements"
-  },
-  "reasoning": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
   },
   "call-to-action": {
     "id": "42bea1a",
@@ -714,11 +719,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "interactions": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "layers": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
