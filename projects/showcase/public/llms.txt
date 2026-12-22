@@ -1,9 +1,9 @@
-# Ruby UI 0.1.0
+# Ruby UI 1.0.0
 
 Run `ng add @reazndev/ruby-ui` in an Angular app. For manual setup:
 
 ```sh
-npm install @reazndev/ruby-ui@0.1.0
+npm install @reazndev/ruby-ui@1.0.0
 ```
 
 ```scss
@@ -14,6 +14,7 @@ The stylesheet sets body text to var(--fg), the background to var(--page)
 and the font to var(--font). Import standalone components in the template owner.
 Elements use ruby-* names and attributes use rubyName. Icons use camel-cased
 Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-ui/icons.
+Guides marked Experimental can change in a minor release. Everything else follows semantic versioning.
 [API reference](api.md)
 
 - [Accordion](components/accordion.md): A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see

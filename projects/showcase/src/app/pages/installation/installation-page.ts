@@ -20,14 +20,9 @@ import { ScPage } from '@showcase/kit/kit';
         <sc-command exec="ng add @reazndev/ruby-ui" />
         <h2>Install manually</h2>
         <p
-          >Ruby UI 0.1.0 uses the
+          >Ruby UI 1.0.0 uses the
           <a href="https://github.com/reazndev/ruby-ui/blob/main/LICENSE">MIT license</a>.
           {{ requirements }}</p
-        >
-        <p
-          >If the registry only lists 0.0.1,
-          <a href="https://github.com/reazndev/ruby-ui#install">build the package locally</a> for
-          these examples.</p
         >
         <sc-command [add]="packageSpec" />
         <p

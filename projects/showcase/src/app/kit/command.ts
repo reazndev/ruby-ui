@@ -77,7 +77,7 @@ function commandFor(
   `,
 })
 export class ScCommand {
-  /** Package to install, e.g. `@reazndev/ruby-ui@0.1.0`. */
+  /** Package to install, e.g. `@reazndev/ruby-ui@1.0.0`. */
   readonly add = input<string>();
   /** Binary and arguments to run, e.g. `ng add @reazndev/ruby-ui`. */
   readonly exec = input<string>();
