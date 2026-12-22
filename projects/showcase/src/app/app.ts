@@ -201,9 +201,10 @@ function isEditable(target: EventTarget | null): boolean {
                 rubyInteractive
                 [rubyPopoverTrigger]="palettePanel"
                 rubyPopoverTriggerPlacement="top-start"
+                [attr.aria-label]="siteDomain() ? 'Site colors from ' + siteDomain() : null"
               >
                 <ruby-icon [icon]="paletteIcon" />
-                <span>Try your site's colors</span>
+                <span class="ruby-truncate">{{ siteDomain() ?? "Try your site's colors" }}</span>
               </button>
               <button
                 rubyThemeToggle
@@ -376,6 +377,8 @@ function isEditable(target: EventTarget | null): boolean {
 export class App {
   protected readonly config = inject(RubyConfig);
   protected readonly motion = inject(RubyMotion);
+  // Created at start so a palette picked on an earlier visit applies before the popover opens.
+  protected readonly siteDomain = inject(SitePalette).domain;
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
   /** Renders a page the moment the router creates it. Angular's own render can come after the browser has drawn a frame of the page without its text. */
@@ -450,8 +453,6 @@ export class App {
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
-    // Created at start so a palette picked on an earlier visit applies before the popover opens.
-    inject(SitePalette);
     // Router fragment jumps bypass the document's scroll padding.
     this.scroller.setOffset(() => {
       const root = this.host.ownerDocument.documentElement;

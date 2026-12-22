@@ -1,4 +1,4 @@
-import { effect, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { RubyPalette } from '@reazndev/ruby-ui';
 import { withStorage } from '@showcase/preferences';
 
@@ -23,8 +23,12 @@ export type SitePaletteState =
 const isHex = (value: unknown): value is `#${string}` =>
   typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
 
+function parseAddress(url: string): URL | null {
+  return URL.parse(/^[a-z][a-z\d+.-]*:\/\//i.test(url) ? url : 'https://' + url);
+}
+
 function publicAddress(url: string): boolean {
-  const address = URL.parse(/^[a-z][a-z\d+.-]*:\/\//i.test(url) ? url : 'https://' + url);
+  const address = parseAddress(url);
   return !(
     !address ||
     !/^https?:$/.test(address.protocol) ||
@@ -73,6 +77,10 @@ export class SitePalette {
 
   /** The applied palette, or null for the active appearance. */
   readonly palette = signal<SitePaletteResult | null>(this.stored());
+  /** The domain the applied palette came from, or null without one. */
+  readonly domain = computed(
+    () => parseAddress(this.palette()?.url ?? '')?.hostname.replace(/^www\./, '') ?? null,
+  );
   readonly state = signal<SitePaletteState>({ kind: 'idle' });
 
   constructor() {

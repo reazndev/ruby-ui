@@ -111,6 +111,10 @@ $bar-height: 56px;
   ruby-icon {
     font-size: 16px;
   }
+  // Truncation clips the text box, so leave room for descenders.
+  .ruby-truncate {
+    line-height: 1.5;
+  }
   .brand-icon {
     width: 16px;
     height: 16px;
