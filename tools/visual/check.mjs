@@ -81,6 +81,8 @@ const CLOCK_START = new Date('2026-06-01T10:00:00Z');
 const BOOT_MS = 3000;
 /** Logical time each example gets after it scrolls into view, long enough for demo streams to finish. */
 const SETTLE_MS = 4000;
+/** Routes whose demo streams for longer than SETTLE_MS. */
+const LONG_SETTLE_MS = { chat: 12_000 };
 /** Canvas and video frames depend on the GPU and real playback, so the shots cover them with this color. */
 const MASK = '#ff00ff';
 
@@ -284,8 +286,11 @@ async function shootExamples(page, route, keys, theme) {
       record.status = 'missing';
       continue;
     }
-    await page.clock.runFor(SETTLE_MS);
+    await page.clock.runFor(LONG_SETTLE_MS[route] ?? SETTLE_MS);
     const host = page.locator('[data-visual-host]');
+    // The router's scroll to the top can land after revealExample scrolled here. The edge fade depends
+    // on the scroll position, so scroll again; imagesLoaded gives the fade time to update.
+    await host.evaluate((el) => el.scrollIntoView({ block: 'start' }));
     const preview = host.locator('sc-doc-example .preview').first();
     // Versions have no heading to keep the preview clear of the scroll area's edge fade.
     if (key === '@versions') {
