@@ -52,8 +52,6 @@ export interface RubyStyleConfig {
   readonly gradient?: number;
   /** 1px ring strength (`--ring`). Default `1.15`. */
   readonly ring?: number;
-  /** Frosted floating layer strength (`--glass`). Default `0`. */
-  readonly glass?: number;
   /** UI font stack (`--font`). System UI in Base, Figtree Round in Ruby. */
   readonly font?: string;
   /** Monospace font stack (`--font-mono`). Default Paper Mono stack. */

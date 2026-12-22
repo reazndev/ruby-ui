@@ -87,8 +87,8 @@ $accent-fg-dark: (
 
 // Selected rows and pressed toggles: a neutral tint of --fg, one step above --hover-fill, so ruby
 // stays for the primary action and the controls. `-hot` is the selected row under the pointer.
-// Modal scrims: --scrim behind dialogs, drawers and the command palette, --scrim-soft for
-// overlays that open in place (spotlight), --scrim-chrome behind the phone sidebar drawer. The
+// Modal scrims: --scrim behind dialogs, drawers and the command palette,
+// --scrim-chrome behind the phone sidebar drawer. The
 // drawer wears the −1 chrome, which in dark is darker than the ground, so its scrim is heavier
 // there: a lighter one would dim the page to the drawer's own color.
 $roles-shared: (
@@ -104,12 +104,10 @@ $selection-dark: (
 );
 $scrim-light: (
   'scrim': 'color-mix(in oklab, var(--gray-1000) 18%, transparent)',
-  'scrim-soft': 'color-mix(in oklab, var(--gray-1000) 6%, transparent)',
   'scrim-chrome': 'var(--scrim)',
 );
 $scrim-dark: (
   'scrim': 'rgb(0 0 0 / 0.45)',
-  'scrim-soft': 'rgb(0 0 0 / 0.2)',
   'scrim-chrome': 'rgb(0 0 0 / 0.7)',
 );
 
