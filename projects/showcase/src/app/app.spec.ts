@@ -240,6 +240,24 @@ describe('Showcase appearance switch', () => {
     expect(root.querySelector('ruby-sidebar')?.hasAttribute('data-open')).toBe(true);
   });
 
+  it('names the site whose colors are in use on the palette button', async () => {
+    localStorage.setItem(
+      'sc-site-palette',
+      JSON.stringify({ url: 'https://www.example.com/pricing', bg: '#102030', accent: null }),
+    );
+    const fixture = await mountApp();
+    const button = queryRequired(fixtureHost(fixture), '.side-row .side-field', HTMLButtonElement);
+
+    expect(button.textContent.trim()).toBe('example.com');
+    expect(button.getAttribute('aria-label')).toBe('Site colors from example.com');
+
+    TestBed.inject(SitePalette).reset();
+    fixture.detectChanges();
+
+    expect(button.textContent.trim()).toBe("Try your site's colors");
+    expect(button.hasAttribute('aria-label')).toBe(false);
+  });
+
   it('keeps site palette across switches and restores the active appearance on reset', async () => {
     localStorage.setItem(
       'sc-site-palette',
