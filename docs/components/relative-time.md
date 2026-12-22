@@ -19,14 +19,16 @@ timer.
 - Use it for a time people act on soon: last update, last run, time left, expiry in days.
 - A record people cite or compare: show the absolute date, with the relative time next to it if
   useful.
-- A time you need to format as a string outside a template: call `relativeTime()` from the same file
-  instead of the pipe.
+- A time you need to format as a string outside a template: call `relativeTime()` from
+  `@reazndev/ruby-ui/data` instead of the pipe.
 
 ## Quick start
 
 ```ts
 import { RubyRelativeTimePipe } from '@reazndev/ruby-ui/relative-time-pipe';
 // imports: [RubyRelativeTimePipe]
+protected readonly updated = new Date(Date.now() - 2 * 60 * 60 * 1000);
+protected readonly invite = { expires: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) };
 ```
 
 ```html

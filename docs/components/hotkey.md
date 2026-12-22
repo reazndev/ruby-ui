@@ -27,14 +27,14 @@ the page's while it is open.
 ## Quick start
 
 ```ts
-import { inject, signal } from '@angular/core';
+import { signal } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/button';
-import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyHotkeyImports } from '@reazndev/ruby-ui/hotkey';
-import { RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
+import { injectHotkey } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyHotkeyImports, RubyButtonImports]
-// Add RubyKbd to imports for the shortcut list below.
-readonly searchOpen = signal(false);
+
+protected readonly searchOpen = signal(false);
+protected readonly sent = signal(false);
 
 constructor() {
   injectHotkey('mod+k', () => this.searchOpen.set(true));
@@ -42,7 +42,7 @@ constructor() {
 ```
 
 ```html
-<button rubyButton variant="primary" rubyHotkey="mod+enter">Send</button>
+<button rubyButton variant="primary" rubyHotkey="mod+enter" (click)="sent.set(true)">Send</button>
 ```
 
 ## API
@@ -70,6 +70,11 @@ constructor() {
 `RubyHotkeys` (inject it) also offers `bind()`, which returns the function that unbinds, `enter()`, which
 pushes a scope, `active()`, the bindings that can fire now, and `text('mod+k')`, which returns `⌘K`
 on Apple and `Ctrl+K` elsewhere. `text('g o')` returns `G O`.
+
+For your own key handling, `@reazndev/ruby-ui/fields` exports two functions.
+`shortcutLabels('mod+k')` returns what each key shows, `['⌘', 'K']` or `['Ctrl', 'K']`.
+`matchesShortcut(event, 'mod+k')` tells you whether a `keydown` is exactly that shortcut, modifiers
+included. It takes one step, not a sequence. Both accept a last `apple` boolean to force a platform.
 
 ## Patterns
 
@@ -101,7 +106,8 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
   <input (keydown.enter)="save()" />
 </div>
 
-<!-- Shortcut list from the bindings that can fire right now -->
+<!-- Shortcut list from the bindings that can fire right now.
+     Needs RubyKbd from '@reazndev/ruby-ui/kbd' -->
 @for (b of hotkeys.active(); track b.shortcut) {
   <div class="key"><ruby-kbd [keys]="b.shortcut" />{{ b.label }}</div>
 }
@@ -138,4 +144,3 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
   a [kbd](kbd.md) or in a shortcut list.
 - `bind()` returns an unbind function you must call yourself. `injectHotkey()` unbinds with the
   component's lifetime.
-- There is no page of its own. The command menu page shows it in use.

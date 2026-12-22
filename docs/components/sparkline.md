@@ -26,6 +26,8 @@ itself in and takes its size and color from CSS.
 ```ts
 import { RubySparkline } from '@reazndev/ruby-ui/sparkline';
 // imports: [RubySparkline]
+
+protected readonly daily = [12, 18, 15, 22, 27, 24, 31];
 ```
 
 ```html
@@ -79,7 +81,7 @@ ruby-sparkline.down { color: var(--fg-3); }
 
 - Do pair it with its number. A sparkline has no axes or labels, so the value must say what it is.
 - Do keep one series per sparkline and the same size for every one in a row.
-- Don't put a border or a well around it. The soft fill is its whole frame.
+- Don't put a border or a [well](../terms.md#well) around it. The soft fill is its whole frame.
 - Don't read exact values from it. Each line scales to its own range, so a small change can fill
   the height.
 - Don't use it for a bad-trend color alone. Dim it and say "down" in the label as well.
@@ -91,7 +93,7 @@ ruby-sparkline.down { color: var(--fg-3); }
 - Motion: the line draws in from left to right on first render. When `values` changes, the line
   eases into its new shape and the end dot moves with it. Safari, and a change in the number of
   values, show the new shape at once. The draw takes twice the morph duration and scales with the
-  global speed. At Instant the chart shows finished at once.
+  [global speed](../terms.md#speed-and-instant). At Instant the chart shows finished at once.
 
 ## Restyling
 

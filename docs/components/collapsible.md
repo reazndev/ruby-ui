@@ -111,9 +111,8 @@ readonly example = 'const total = items.length;';
   content (`rubyCollapsibleLazy`) is not in the page until the first open, so find-in-page cannot
   reach it before then.
 - Motion: height animates with `rubyAnimateHeight`, the content fades and unblurs on open and
-  blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
-  is instant at speed 0. An initially open or closed disclosure has no enter or exit marker to
-  settle; the library only checks for finished animations when a state change sets one.
+  blurs out on close, the chevron turns with ease-out. All of it follows the [global speed](../terms.md#speed-and-instant).
+  At Instant it opens and closes at once.
 
 ## Restyling
 

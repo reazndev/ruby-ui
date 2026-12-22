@@ -11,10 +11,13 @@ related: [prompt-composer, thread, button, chip]
 
 # Suggestions
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A wrapping row of starter-prompt pills that stagger in. Picking one fills the thread's composer with the full prompt and focuses it, so the user can edit it before sending.
 
 ## Use it when / not when
 
+- Suggestions need a [thread](thread.md) around them, with a composer to fill.
 - Use it in an empty or early chat, above the composer, with a few starter prompts.
 - Navigation or actions on the page: [button](button.md) or [menu](menu.md).
 - A choice that sets a value: [segmented-control](segmented-control.md) or [select](select.md).
@@ -24,18 +27,28 @@ A wrapping row of starter-prompt pills that stagger in. Picking one fills the th
 
 ```ts
 import { RubySuggestionsImports } from '@reazndev/ruby-ui/suggestions';
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 import { RubyIcon, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui/icons';
-// imports: [RubySuggestionsImports, RubyIcon]
+// imports: [RubySuggestionsImports, RubyIcon, RubyThread, RubyPromptComposerImports]
 
 protected readonly rubyCode = rubyCode;
 protected readonly rubyPaperclip = rubyPaperclip;
+
+protected ask(prompt: string): void {}
 ```
 
 ```html
-<ruby-suggestions aria-label="Starter prompts">
-  <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="rubyPaperclip" />Attachments</button>
-  <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="rubyCode" />API</button>
-</ruby-suggestions>
+<!-- Suggestions need a ruby-thread around them: a pick fills its composer -->
+<ruby-thread>
+  <div rubyThreadFooter>
+    <ruby-suggestions aria-label="Starter prompts">
+      <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="rubyPaperclip" />Attachments</button>
+      <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="rubyCode" />API</button>
+    </ruby-suggestions>
+    <ruby-prompt-composer (send)="ask($event)" />
+  </div>
+</ruby-thread>
 ```
 
 ## API
@@ -49,7 +62,7 @@ protected readonly rubyPaperclip = rubyPaperclip;
 
 ## Options
 
-There are no look options; the pills are always −1.
+There are no look options; the pills are always [−1](../terms.md#layers).
 
 - The label is what the user sees (`<button>` content). Keep it to a word or two.
 - `rubySuggestion="…"` is the full prompt that goes into the composer.
@@ -97,7 +110,7 @@ import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 - Each pill is a real button. Tab reaches it, and Enter or Space picks it, with a focus ring.
 - `ruby-suggestions` is a group with no name by default. Give it an `aria-label` such as "Starter prompts".
 - Picking a suggestion moves focus to the composer's text box, so typing continues the prompt.
-- The pills appear in sequence the first time the group comes into view. At Instant they appear
+- The pills appear in sequence the first time the group comes into view. At [Instant](../terms.md#speed-and-instant) they appear
   together. The icon and label scale with the pill on hover and press.
 - A label too long for its pill fades out at the edge.
 
@@ -115,5 +128,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- A pick fills the composer of the `ruby-thread` it sits in. Put suggestions inside a thread with a composer, or they have nothing to fill.
+- `button[rubySuggestion]` only works inside a `ruby-thread`: outside one it throws `NG0201`. A pick
+  fills that thread's composer, so put a `ruby-prompt-composer` in the thread too.
 - Do not wrap the pills in a button group. The group already spaces them 8px apart.

@@ -11,7 +11,7 @@ related: [auto-skeleton, spinner, empty-state-block, card-and-notch-card]
 
 # Skeleton
 
-A −1 field block with the corner radius of the content it replaces, and a soft light sweeping across
+A [−1 field](../terms.md#layers) block with the corner radius of the content it replaces, and a soft light sweeping across
 it. It has no size of its own: set width and height in CSS.
 
 ## Use it when / not when
@@ -94,7 +94,7 @@ import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 
 - The block is `aria-hidden="true"`. Tell assistive tech about the wait on the parent with
   `aria-busy="true"`, and name it with visible text or a [spinner](spinner.md) label.
-- The sweep runs at the global speed. At Instant it stays still (`data-still`).
+- The sweep runs at the [global speed](../terms.md#speed-and-instant). At Instant it stays still (`data-still`).
 
 ## Restyling
 

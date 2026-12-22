@@ -11,7 +11,7 @@ related: [banner, toast-card, status-dot, empty-state-block, dialog-and-alert-di
 
 # Inline alert
 
-A message box inside a form, card or section, in a −1 field with a status icon, an optional heading
+A message box inside a form, card or section, in a [−1 field](../terms.md#layers) with a status icon, an optional heading
 and an optional action.
 
 ## Use it when / not when
@@ -101,7 +101,7 @@ protected readonly rubyInbox = rubyInbox;
 | Variable | Changes | Default |
 |---|---|---|
 | `--ruby-inline-alert-gap` | Space between the icon, text and action | 14px (8px compact) |
-| `--ruby-inline-alert-radius` | Corner radius; the G2 shape follows it | `min(--r-card, 14px)`, `--r` (pill) compact |
+| `--ruby-inline-alert-radius` | Corner radius; the [G2](../terms.md#g2-corners) shape follows it | `min(--r-card, 14px)`, `--r` (pill) compact |
 | `--ruby-inline-alert-font-size` | Text size | 13px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

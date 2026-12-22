@@ -193,8 +193,3 @@
     --day: var(--sheet-day);
   }
 }
-
-.ruby-date-picker > button[aria-invalid='true'] {
-  --s-ring: var(--danger-line);
-  --focus: var(--danger);
-}

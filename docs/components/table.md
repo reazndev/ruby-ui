@@ -106,8 +106,7 @@ Bind `[rubyCellOf]="rows"` to let Angular check `let-row` against the row type. 
   A sticky start column keeps the checkbox column pinned too. Stacked rows ignore it.
 - `expanded`: the `rowKey` of each row that shows its `rubyExpandedRow` detail. The app owns the
   keys; see [Expandable rows](#expandable-rows).
-- `loading`: keeps the column labels and sort buttons visible while the rows load. Bind `[loading]` to the request state when you
-  import the table from `@reazndev/ruby-ui/data`; no separate skeleton import is needed. The
+- `loading`: keeps the column labels and sort buttons visible while the rows load. Bind `[loading]` to the request state. The
   `--table-max-h` CSS variable caps the height and scrolls the body under a sticky header.
 
 ## Patterns
@@ -238,7 +237,7 @@ loading hides it. With the default `rowKey`, the keys are the row objects themse
 - Keyboard and focus come from the native buttons and checkboxes. Shift+Space on a row checkbox
   extends a range.
 - Motion: after a sort, rows glide to their new places, blurred along the way. Hover follows the
-  nearest row. Loading shows bones. All of it follows the global speed.
+  nearest row. Loading shows bones. All of it follows the [global speed](../terms.md#speed-and-instant).
 
 ## Restyling
 

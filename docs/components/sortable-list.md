@@ -28,6 +28,15 @@ whole row lights up on hover, a mouse can drag the row from anywhere.
 ```ts
 import { RubySortableListImports } from '@reazndev/ruby-ui/sortable-list';
 // imports: [RubySortableListImports]
+
+interface Task { title: string; due: string }
+
+// In the component
+protected tasks: Task[] = [
+  { title: 'Review designs', due: 'Today' },
+  { title: 'Ship changes', due: 'Friday' },
+];
+protected readonly taskName = (task: Task) => task.title;
 ```
 
 ```html
@@ -36,17 +45,6 @@ import { RubySortableListImports } from '@reazndev/ruby-ui/sortable-list';
     <span class="row">{{ task.title }}<span class="due">{{ task.due }}</span></span>
   </ng-template>
 </ruby-sortable-list>
-```
-
-```ts
-interface Task { title: string; due: string }
-
-// In the component
-tasks: Task[] = [
-  { title: 'Review designs', due: 'Today' },
-  { title: 'Ship changes', due: 'Friday' },
-];
-taskName = (task: Task) => task.title;
 ```
 
 ## API
@@ -133,9 +131,10 @@ Arrow keys reorder within the current list.
   focus stays on the moved item and the new position is announced.
 - Escape cancels a pointer drag: the item returns to its place and "Move cancelled" is announced.
   Escape does nothing to keyboard moves.
-- Drag is limited to the vertical axis and to the list's own box.
+- Drag is limited to the vertical axis and to the list's own box. Grouped lists are the exception:
+  an item can also be dragged into another list of the group.
 - Motion: the moved item lifts to the top layer; the others glide to their new places with a short
-  blur. Instant jumps them straight to place.
+  blur. [Instant](../terms.md#speed-and-instant) jumps them straight to place.
 
 ## Restyling
 

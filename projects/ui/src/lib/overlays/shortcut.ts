@@ -1,3 +1,4 @@
+import { keyOf } from '../foundations/dom';
 import { nonEmpty } from '../foundations/text';
 /*
  * Keyboard shortcuts written as `mod+k`, `shift+enter`, `esc`. `mod` is ⌘ on Apple platforms and
@@ -86,7 +87,7 @@ export function shortcutSpoken(shortcut: string, apple = isApplePlatform()): str
 
 /** The shortcut key a keyboard event is about (`Meta` → `mod` on Apple), or null. */
 export function eventKeyName(event: KeyboardEvent, apple = isApplePlatform()): string | null {
-  const key = event.key;
+  const key = keyOf(event);
   if (key === '') {
     return null;
   }
@@ -114,7 +115,7 @@ export function matchesShortcut(
 ): boolean {
   const keys = shortcutKeys(shortcut);
   const key = keys.find((k) => !MODIFIERS.includes(k));
-  if (key === undefined || key === '' || event.key.toLowerCase() !== (EVENT_KEYS[key] ?? key)) {
+  if (key === undefined || key === '' || keyOf(event).toLowerCase() !== (EVENT_KEYS[key] ?? key)) {
     return false;
   }
   const wants = (m: string) => keys.includes(m);

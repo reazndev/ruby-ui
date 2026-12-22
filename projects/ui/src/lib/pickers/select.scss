@@ -53,4 +53,7 @@
     --s-bot: var(--hover-fill);
     color: var(--fg);
   }
+  &[aria-invalid='true'] {
+    --s-ring: var(--danger-line);
+  }
 }

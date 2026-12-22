@@ -11,7 +11,7 @@ related: [accordion, table, card-and-notch-card, settings]
 
 # Description list
 
-A semantic `<dl>` of label and value pairs, drawn on a recessed well as rows with hairlines or as
+A semantic `<dl>` of label and value pairs, drawn on a recessed [well](../terms.md#well) as rows with hairlines or as
 a responsive grid of tiles.
 
 ## Use it when / not when
@@ -69,7 +69,7 @@ import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
 <!-- Details inside a card: no second surface -->
 <ruby-card>
   <ruby-description-list surface="none">
-    @for (p of pairs; track p.label) {
+    @for (p of details; track p.label) {
       <div><dt>{{ p.label }}</dt><dd>{{ p.value }}</dd></div>
     }
   </ruby-description-list>

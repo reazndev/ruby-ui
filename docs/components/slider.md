@@ -11,7 +11,7 @@ related: [number-field, rating, compare-slider]
 
 # Slider
 
-A tall −1 well with a ruby fill and a grip; `ruby-slider` picks one number, `ruby-range-slider` picks
+A tall [−1](../terms.md#layers) [well](../terms.md#well) with a ruby fill and a grip; `ruby-slider` picks one number, `ruby-range-slider` picks
 a low and a high.
 
 With `dir="rtl"`, the scale starts at the right. The fill, grips and value tips follow the thumbs.
@@ -93,6 +93,27 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-range-slider name="price" [(ngModel)]="price" label="Price" />
 ```
 
+### Error state
+
+Put the control in a [form field](form-field.md) to show a message once it has been touched or
+changed. On submit, call `markAllAsTouched()` so untouched controls show theirs too.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubySliderImports } from '@reazndev/ruby-ui/slider';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubySliderImports]
+
+protected readonly seats = new FormControl(5, { nonNullable: true, validators: Validators.max(20) });
+```
+
+```html
+<ruby-form-field>
+  <ruby-slider [formControl]="seats" label="Seats" max="50" />
+  <p rubyError="max">Your plan allows up to 20 seats.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Use `ruby-slider` for one value and `ruby-range-slider` for a span such as price or date range
@@ -112,7 +133,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Pressing the bar anywhere starts a drag on the grip, so the pointer can keep going.
 - Motion: a pressed grip grows taller. The value rolls digit by digit after a single press or key.
   While dragging, or holding a key, the number jumps, so it never trails the pointer.
-- All timings follow the global speed. At Instant, the number jumps.
+- All timings follow the [global speed](../terms.md#speed-and-instant). At Instant, the number jumps.
 
 ## Restyling
 

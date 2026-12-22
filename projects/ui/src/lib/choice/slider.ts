@@ -58,7 +58,7 @@ interface Metrics {
     '(focusout)': 'repeating.set(false); commitGesture()',
   },
 })
-export abstract class RubySliderBase<T> extends RubyFormControl<T> {
+abstract class RubySliderBase<T> extends RubyFormControl<T> {
   readonly valueCommit = output<T>();
   private changedByUser = false;
 

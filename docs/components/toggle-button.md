@@ -12,7 +12,7 @@ related: [button, icon-button, toolbar, toggle-group, segmented-control, switch]
 # Toggle button
 
 A button that stays pressed (ng-primitives toggle: `aria-pressed`, `data-selected`). Off is a
-ghost; on rises into a raised control cap.
+ghost; on rises into a raised control [cap](../terms.md#cap).
 
 ## Use it when / not when
 
@@ -20,7 +20,7 @@ ghost; on rises into a raised control cap.
 - An action that fires once and does not stay on: [button](button.md) or
   [icon-button](icon-button.md).
 - Several independent toggles that belong together, such as formatting marks:
-  [toolbar](toolbar.md), where adjacent selected toggles fuse.
+  [toolbar](toolbar.md), where adjacent selected toggles [fuse](../terms.md#fused-shapes).
 - Several toggles where any number can be on: [toggle-group](toggle-group.md).
 - One choice among options: [segmented-control](segmented-control.md).
 - A setting in a form with its own label: [switch](switch.md).
@@ -92,7 +92,7 @@ protected readonly isItalic = signal(false);
 
 ## Design advice
 
-A single toggle uses CSS corners. A toolbar draws adjacent selections as one G2 outline.
+A single toggle uses CSS corners. A toolbar draws adjacent selections as one [G2](../terms.md#g2-corners) outline.
 
 - Use the on look only for state that persists. A toggle that fires an action once is a button.
 - Name the control, not the state: "Bold" and "Mute", never "Bold on" or "Muted". The pressed state

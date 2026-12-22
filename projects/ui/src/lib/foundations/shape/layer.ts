@@ -33,8 +33,13 @@ export type RubyPaint = 'float' | 'control' | 'quiet' | 'primary';
 export class RubyLayer {
   readonly layer = input<RubyLayerLevel, unknown>(-1, {
     alias: 'rubyLayer',
+    // A bare `rubyLayer` attribute binds an empty string: it means the default field.
     transform: (v) =>
-      ([-2, -1, 0, 1] as const)[Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) + 2],
+      v === ''
+        ? -1
+        : ([-2, -1, 0, 1] as const)[
+            Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) + 2
+          ],
   });
   readonly paint = input<RubyPaint>('float', { alias: 'rubyPaint' });
 }

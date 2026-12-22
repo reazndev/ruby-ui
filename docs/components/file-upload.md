@@ -11,7 +11,7 @@ related: [progress, inline-alert, button, field]
 
 # File upload
 
-A `ruby-dropzone` well that picks or receives files and emits them, plus a `ruby-file-list` of
+A `ruby-dropzone` [well](../terms.md#well) that picks or receives files and emits them, plus a `ruby-file-list` of
 `ruby-file-item` rows that you fill in and drive with progress and errors.
 
 ## Use it when / not when
@@ -34,14 +34,14 @@ readonly files = signal<{ id: number; name: string; size: number; error?: string
 
 add(list: FileList | null) {
   const rows = Array.from(list ?? [], ({ name, size }) => ({ id: this.nextId++, name, size }));
-  this.files.update((files) => [...files, ...rows]);
+  this.files.update((files) => files.concat(rows));
 }
 
 reject(items: NgpFileRejection[]) {
   const rows = items.map(({ file, reasons }) => ({
     id: this.nextId++, name: file.name, size: file.size, error: reasons.join(', '),
   }));
-  this.files.update((files) => [...files, ...rows]);
+  this.files.update((files) => files.concat(rows));
 }
 
 remove(id: number) {
@@ -95,7 +95,8 @@ can bind (see [In a form](#in-a-form)).
 - `value` (model): the files taken so far. A dropzone without `multiple` holds one file, and a new
   pick replaces it.
 - `label`: the text under the icon. Projected content replaces the icon and label.
-- `size` on a file item is in bytes and shows as "4.2 MB". `progress` runs from 0 to 1; `null`
+- `size` on a file item is in bytes and shows as "4.2 MB". To format a size the same way in your own
+  text, call `formatFileSize(bytes, locale)` from `@reazndev/ruby-ui/fields`. `progress` runs from 0 to 1; `null`
   or 1 means done.
 - `error` replaces the size with a message and turns the row red.
 - `retryable` on a file item adds a retry button while it has an `error`. It emits `(retry)`.
@@ -155,6 +156,22 @@ remove(file: File) {
 ```
 
 Disabling the form control disables the dropzone, and focus leaving it marks the control touched.
+
+### Require a file
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyFileUploadImports]
+
+readonly contract = new FormControl<File[]>([], { nonNullable: true, validators: Validators.required });
+```
+
+```html
+<ruby-dropzone accept=".pdf" [formControl]="contract" />
+@if (contract.touched && contract.invalid) {
+  <p role="alert">Add the signed contract.</p>
+}
+```
 
 ## Design advice
 

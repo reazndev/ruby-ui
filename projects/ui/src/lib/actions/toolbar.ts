@@ -23,7 +23,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { relatedNode, requireElement } from '../foundations/targets';
 
 /** Items of a toolbar. A group's toggles are items too. */
-export const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem], .ruby-toolbar-toggle';
+const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem], .ruby-toolbar-toggle';
 // The pick of a single group rides that group's sliding highlight instead.
 const RUBY_FUSED_ITEM =
   "[data-layer='1'][data-paint='control']:not([data-disabled], .ruby-toolbar-group[data-type='single'] *)";
@@ -33,13 +33,13 @@ const RUBY_FUSED_ITEM =
  * the nearest ancestor's state, so bars side by side (one per message) would share one tab stop.
  * The bar still joins a ring that already exists above it; a tab panel starts a fresh one.
  */
-export const RUBY_BAR_FOCUS_RING = provideRovingFocusGroupState({ inherit: false });
+const RUBY_BAR_FOCUS_RING = provideRovingFocusGroupState({ inherit: false });
 
 /**
  * No dead zones in a bar: the item nearest the pointer is hot, and keyboard focus moves the hot
  * item too, so hover and focus share one visual. Calls `onHot` whenever the hot item changes.
  */
-export function barHotItem(
+function barHotItem(
   bar: HTMLElement,
   onHot?: (item: HTMLElement | null, prev: HTMLElement | null) => void,
 ): () => void {

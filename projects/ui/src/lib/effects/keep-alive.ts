@@ -27,7 +27,7 @@ export interface RubyKeepAliveOptions {
 }
 
 /** The route `data` key. Set `data: { rubyKeepAlive: false }` to rebuild a route on every visit. */
-export const RUBY_KEEP_ALIVE = 'rubyKeepAlive';
+const RUBY_KEEP_ALIVE = 'rubyKeepAlive';
 
 const KEEP_ALIVE_MAX = new InjectionToken<number>('RUBY_KEEP_ALIVE_MAX', {
   providedIn: 'root',

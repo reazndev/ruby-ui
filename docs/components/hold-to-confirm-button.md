@@ -26,14 +26,16 @@ Release early and the fill drains without firing.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyHoldButton } from '@reazndev/ruby-ui/hold-button';
 import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 // imports: [RubyHoldButton]
-// in the class: protected readonly trash = rubyTrash2;
+protected readonly trash = rubyTrash2;
+protected readonly deleted = signal(false);
 ```
 
 ```html
-<button rubyHoldButton [icon]="trash" (confirm)="delete()">Delete project</button>
+<button rubyHoldButton [icon]="trash" (confirm)="deleted.set(true)">Delete project</button>
 ```
 
 ## API
@@ -48,7 +50,7 @@ import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
 
 | Input | Default | Effect |
 |---|---|---|
-| `duration` | `1200` | Hold time in ms at ×1 speed. Scales with the global speed |
+| `duration` | `1200` | Hold time in ms at ×1 speed. Scales with the [global speed](../terms.md#speed-and-instant) |
 | `confirmLabel` | `Confirm` | Label of the second press at Instant speed |
 | `icon` | `null` | Leading icon sized to match the label |
 | `size` | `md` | `sm`, `md`, `lg` |

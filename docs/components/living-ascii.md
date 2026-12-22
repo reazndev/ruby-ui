@@ -11,13 +11,14 @@ related: [ascii, shaders, dither]
 
 # Living ASCII
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A directive that brings a still picture to life. It reads which way the picture's texture runs,
 rebuilds it as thousands of strands that sway in a seamless 12-second loop, then draws each 5×7
 cell as a stroke glyph turned to the strands under it. Up close it is moving characters; from a
 step back it is wind through grass.
 
-Ported from [living-ascii](https://github.com/yusen-dev/living-ascii) by Yusen (MIT), from three.js to
-the raw WebGL2 the other pixel effects use. The showcase grass picture comes from the same repo.
+Ported from [living-ascii](https://github.com/yusen-dev/living-ascii) by Yusen (MIT).
 
 ## Use it when / not when
 
@@ -84,7 +85,7 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/living-ascii';
 ## Accessibility and motion
 
 - The effect is visual only. The image stays in the DOM, so its `alt` is what a screen reader hears.
-- Motion follows the global speed. At Instant the effect draws one still frame, and the pointer
+- Motion follows the [global speed](../terms.md#speed-and-instant). At Instant the effect draws one still frame, and the pointer
   bends the strands without easing.
 - The effect stops drawing when it is off screen or the tab is hidden.
 - The pointer brush is decoration; nothing depends on it, so keyboard and touch users miss nothing.
@@ -96,11 +97,8 @@ import { RubyLivingAscii } from '@reazndev/ruby-ui/living-ascii';
 - The original picture stays visible if WebGL2 is unavailable or the browser reports a major performance penalty, such as software rendering.
 - The image must be a direct child of the host, and the host needs a size, as for the other pixel
   effects.
-- A cross-origin image without CORS headers cannot be read: the strands then follow the wind with
-  no texture direction, and the browser may refuse the image texture altogether. Serve the image
-  from the same origin or with `crossorigin`.
 - The picture is analysed once when it loads (a few milliseconds). A video works, but the strands
   keep the direction read from its first frame; only their colors follow the video.
 - Glyphs are a fixed 5×7 grid of whole device pixels, so they stay crisp; the grid does not scale
-  with an input. On a very large host the effect draws many strands (about 0.08 per CSS pixel²).
+  with an input. A very large host draws many more strands, so it costs more to run.
 - Each host is one WebGL context. Browsers keep about 16, so don't put a grid of them on one page.

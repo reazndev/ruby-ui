@@ -11,6 +11,8 @@ related: [field, search-field, password-field]
 
 # Smooth caret
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A directive that hides the native caret of an `input` and draws its own, which glides, smears on
 long moves and keeps up with fast typing. The input stays the real, accessible field.
 
@@ -30,9 +32,7 @@ import { RubySmoothCaret } from '@reazndev/ruby-ui/smooth-caret';
 ```
 
 ```html
-<label class="field">
-  <input rubySmoothCaret />
-</label>
+<input rubySmoothCaret aria-label="Name" />
 ```
 
 ## API
@@ -48,10 +48,11 @@ import { RubySmoothCaret } from '@reazndev/ruby-ui/smooth-caret';
 There are no inputs. Two things control the look, both set in CSS:
 
 - `--caret`: the colour of the drawn caret. Default `--focus`.
-- Speed: at Instant the native caret comes back, and the drawn one is off.
+- Speed: at [Instant](../terms.md#speed-and-instant) the native caret comes back, and the drawn one is off.
 
 ```html
-<label class="field" [style.--caret]="'var(--accent)'">
+<label [style.--caret]="'var(--accent)'">
+  Name
   <input rubySmoothCaret />
 </label>
 ```

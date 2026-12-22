@@ -11,7 +11,7 @@ related: [layer, interactive, fuse, sliding-indicator, card-and-notch-card, shap
 
 # Shape
 
-`rubyShape` draws SVG outlines with G2 corners and inverted joins. Cards, notches and joined items
+`rubyShape` draws SVG outlines with [G2 corners](../terms.md#g2-corners) and inverted joins. Cards, notches and joined items
 use it in every browser. Square controls such as checkboxes and icon buttons follow `--smooth`.
 Circles and pills such as switches keep their round ends.
 
@@ -130,7 +130,7 @@ pinch() { this.shape().animateTo({ '--neck': -12 }); }
 - Shapes with the same outline, smoothing and focus offset share a drawing. When a tab moves
   or a card resizes, the engine can reuse individual corners that stayed in place.
 - Lengths set with `animateTo()` ease to each new target from their current value.
-  At Instant they jump.
+  At [Instant](../terms.md#speed-and-instant) they jump.
 
 ## Gotchas
 

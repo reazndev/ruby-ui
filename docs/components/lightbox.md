@@ -28,6 +28,10 @@ A directive that turns a thumbnail into a button: the photo opens from the thumb
 import { RubyImage } from '@reazndev/ruby-ui/image';
 import { RubyLightboxImports } from '@reazndev/ruby-ui/lightbox';
 // imports: [RubyImage, RubyLightboxImports]
+protected readonly covers = [
+  { src: 'ridge.jpg', alt: 'Ridge at sunrise' },
+  { src: 'lake.jpg', alt: 'Glacier lake' },
+];
 ```
 
 ```html
@@ -80,6 +84,9 @@ A single image that needs actions can sit in a group of one; the pager shows onl
 </button>
 ```
 
+The next example also needs `RubyButtonImports` from `@reazndev/ruby-ui/button`, and
+`downloadIcon = rubyDownload` with `rubyDownload` from `@reazndev/ruby-ui/icons`.
+
 ```html
 <!-- Photos and a video in one gallery, opened from the URL and with a download action -->
 <div rubyLightboxGroup [(rubyLightboxGroupIndex)]="openItem">
@@ -100,8 +107,8 @@ A single image that needs actions can sit in a group of one; the pager shows onl
 ## Design advice
 
 - Put the trigger on the thumbnail itself, with the card's radius. The photo morphs out of the thumbnail's corners, so a mismatch is visible.
-- Reset the trigger's button styles (padding, border, background) so it looks like the thumbnail, as the showcase does.
-- Show focus on the thumbnail: set `--s-focus: 1` on its shape under `:focus-visible`, as the showcase does.
+- Reset the trigger's button styles (padding, border, background) so it looks like the thumbnail.
+- Show focus on the thumbnail: set `--s-focus: 1` on its shape under `:focus-visible`.
 - Group only related images. The viewer pages through the whole group.
 - Do not put other buttons or links inside the trigger.
 - The viewer is always dark, in both themes, so photos read well on any page.
@@ -118,7 +125,7 @@ A single image that needs actions can sit in a group of one; the pager shows onl
 - On a video, the arrow keys seek while the scrubber has focus and page the viewer otherwise. A paged video starts paused.
 - A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
 - While the full-size file loads, the thumbnail's picture stands in for it. The frame then eases to the file's own shape if the thumbnail was cropped.
-- Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. A swipe too short to close eases the photo and the backdrop back together. Pages with a different aspect ease the frame to the new size. One finger drags; a second finger is ignored by the drag, and two fingers pinch-zoom the page. At Instant everything jumps.
+- Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. A swipe too short to close eases the photo and the backdrop back together. Pages with a different aspect ease the frame to the new size. One finger drags; a second finger is ignored by the drag, and two fingers pinch-zoom the page. At [Instant](../terms.md#speed-and-instant) everything jumps.
 
 ## Restyling
 

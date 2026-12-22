@@ -78,7 +78,7 @@ The showcase starts in Ruby and remembers its own selection. Apps choose their p
 | Ruby on gray | `--accent-fg` for every ruby text, icon and mark on a neutral surface; `--accent` only for ruby fills |
 | Layer stacking in apps | App chrome behind a sidebar is −1, the main panel is ground (0), cards inside it are −1 |
 | Contrast | Text roles pass 4.5:1 in both themes (`--fg-3` darkened in light); checkbox, radio and switch outlines reach 3:1 everywhere (the edge is their only cue); soft field wells stay soft by default and get 3:1 edges under `prefers-contrast: more` |
-| Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose; countdown rings hold still; timers pause on hover and focus |
+| Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose, unless the app sets `respectReducedMotion: false`; countdown rings hold still; timers pause on hover and focus |
 | Icon buttons | A ghost G2 square is the default; `round` gives a circle. Superseded on 2026-12-11: the `raised` variant is gone; over photos and video use `variant="float"` |
 | Buttons | 2026-12-11: only primary and danger are raised; secondary is a quiet flat fill; the `raised` variants of button, button group, copy button, chip, tabs and auth form are removed, and `raised` looks of select, listbox, option list and selectable list are renamed (`field`, `thumb`) |
 | Selection | 2026-12-11: the marker on the current item in lists and nav (sidebar, breadcrumbs, pagination, listbox, option list, selectable list, list, accordion tray) is a sunken −1 pill, never raised. Knobs and thumbs of switches, sliders, segmented controls, pill tabs and toolbar toggles stay raised |
@@ -95,11 +95,11 @@ The showcase starts in Ruby and remembers its own selection. Apps choose their p
 | --- | --- |
 | Picks | Every component has its picked version. Losing versions, their inputs and the version-switch classes are deleted; the `/picks` page and the ★ inputs are gone. `picks.md` is the record. |
 | Kept options | Where several versions were kept they are named options of one component (`look="tray"`, not `look="B"`), on a shared base, never a second copy. The picked version is the default. |
-| Button paint | `secondary` (the default) is the quiet neutral fill everywhere; `primary` and `danger` wear the pillow cap and are the call to action; `raised` is the +1 control cap for triggers, toolbars and icon buttons on a tray. Use these names, not new paints. |
+| Button paint | `secondary` (the default) is the quiet neutral fill everywhere; `primary` and `danger` wear the pillow cap and are the call to action; Use these names, not new paints. The `raised` variant was removed on 2026-12-11. |
 | Fused shapes | One primitive, `ruby-fuse` in `foundations/fuse`, fuses neighbouring "on" items with concave joins (toggle group, rating, toolbar, selectable list, number field, table pills). Do not hand-roll fused groups with `groupShape`. |
 | Submenus | An open submenu is part of the parent menu's surface, joined with a concave corner. On phones it opens under its row inside the menu. |
 | Accordion | One accordion: `ruby-accordion` with `look` stack (default) or tray, on the split-stack engine. The separate split accordion is gone. |
-| Key-value inline | One component (`ruby-meta`) and one page (`/disp-meta`). |
+| Key-value inline | Superseded: `ruby-meta` and its page were removed. |
 | Loading | The auto skeleton (`[rubySkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
 | Instant navigation | `provideRubyInstantNav()` is the prefetch layer: a preloading strategy that hands Angular's own route loaders to a document-wide link watcher (viewport in idle time, hover/focus/press). Optional, on by default once provided; the showcase uses it. Data prefetch is opt-in per route (`rubyPrefetch` + `RubyNavCache`), and pages render at once with `[rubySkeleton]` instead of blocking on resolvers. |
 | Scroll fade | One directive, `[rubyScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs, drawers). |
@@ -137,8 +137,7 @@ An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/
 ## Open questions
 
 1. **v1 scope:** keep all 157 rows in `components-v1.md` or drop the 38 P2 rows (→ 119)?
-6. **SSR:** how shaped elements look before hydration (CSS fallback paint).
-8. **Themes:** ship only light and dark, or also the portfolio's other themes (sakura, mocha,
+2. **Themes:** ship only light and dark, or also the portfolio's other themes (sakura, mocha,
    evergreen)?
 
 ## Package imports and dependencies
@@ -151,8 +150,8 @@ Since 2026-12-21 the docs show component paths (`@reazndev/ruby-ui/button`): gui
 generated showcase examples and the Import section on each component page. Icons stay on
 `@reazndev/ruby-ui/icons`. Ruby UI stays one npm package: tree shaking already leaves unused
 components out of an app, and one package per component would let apps load two versions of the
-foundations. Install commands appear only on the Installation page, bun by default with npm in the
-code tab's menu.
+foundations. In the showcase, the Installation page shows install commands, bun by default with npm in the
+code tab's menu. The homepage's copy button copies the npm command.
 
 Foundations own shared types, geometry and motion. Services and icons build on
 foundations. Layout and effects provide building blocks for overlays, then actions,

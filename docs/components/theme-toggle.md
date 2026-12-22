@@ -89,7 +89,7 @@ import { RubyTooltipTrigger } from '@reazndev/ruby-ui/tooltip-trigger';
 - A toggle button named "Dark", from the labels service (`themeDark`). `aria-pressed` is true in
   the dark theme.
 - The sun and moon morph on the spring. Hover brightens the icon and pushes the button back a
-  little, press pushes further. At Instant the icon swaps at once.
+  little, press pushes further. At [Instant](../terms.md#speed-and-instant) the icon swaps at once.
 - On touch screens the pointer target grows to 40px without changing the look.
 
 ## Restyling

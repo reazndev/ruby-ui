@@ -11,6 +11,8 @@ related: [avatar-group, hover-zone, auto-skeleton]
 
 # Hover roster
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 An avatar group where the nearest avatar is always the hot one, and its name rolls in the direction
 of travel. Three looks: a display name, a tray and a fanning stack.
 
@@ -24,16 +26,17 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 ## Quick start
 
 ```ts
-import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { signal } from '@angular/core';
 import { RubyRoster } from '@reazndev/ruby-ui/roster';
 import { RubyRosterPerson } from '@reazndev/ruby-ui/signature';
-// imports: [RubyRoster] (add RubyAutoSkeleton for [rubySkeleton])
+// imports: [RubyRoster]
 
-team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
+protected readonly team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
+protected readonly lead = signal('');
 ```
 
 ```html
-<ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
+<ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="lead.set($event.name)" />
 ```
 
 ## API
@@ -51,8 +54,8 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 
 | Variant | Looks like | Use it for |
 |---|---|---|
-| `display` (default) | A hero-sized name that rolls, with a ruby dot that slides to the hot avatar | A header or section where one name at a time is the point |
-| `tray` | Round-square avatars in a −1 well; the hot one grows and the name rolls below | Dense panels, sidebars, cards with several people |
+| `display` (default) | A hero-sized name that rolls, with a [ruby](../terms.md#base-and-ruby) dot that slides to the hot avatar | A header or section where one name at a time is the point |
+| `tray` | Round-square avatars in a [−1 well](../terms.md#layers); the hot one grows and the name rolls below | Dense panels, sidebars, cards with several people |
 | `stack` | Overlapping circles that fan apart on hover, with a tooltip that slides between them | Rows and cards where the faces should read as a group |
 
 - `max` shows that many avatars; the rest gather in a `+N` chip. The default shows all.
@@ -83,6 +86,8 @@ import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
 ```
 
 ## Patterns
+
+The loading example needs `RubyAutoSkeleton` from `@reazndev/ruby-ui/auto-skeleton`.
 
 ```html
 <!-- Header: one name at a time -->
@@ -121,7 +126,7 @@ import { RubyShapeClip } from '@reazndev/ruby-ui/shape-clip';
 |---|---|---|
 | `--ruby-hover-roster-size` | Avatar size, in every variant | 30px (display), 32px (tray), 40px (stack) |
 | `--ruby-hover-roster-gap` | Space between avatars; in `stack`, the space once fanned out | 10px (display), 6px (tray, stack) |
-| `--ruby-hover-roster-radius` | Corner radius of the avatars in `tray`; the well follows it. `display` and `stack` stay circles | 11px |
+| `--ruby-hover-roster-radius` | Corner radius of the avatars in `tray`; the [well](../terms.md#well) follows it. `display` and `stack` stay circles | 11px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
@@ -131,4 +136,11 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Photos get `alt=""`: the avatar's button carries the name, so the photo is decoration.
 - `picked` emits the person object, not an index.
 - Loading needs `RubyAutoSkeleton` in `imports`; `[rubySkeleton]` is its input, not the roster's.
-- `ruby-letter-roll` is the rolling text on its own. It is decorative (`aria-hidden`); put the accessible text on the control that drives it.
+- `ruby-letter-roll` (`RubyLetterRoll`) is the rolling text on its own, from
+  `@reazndev/ruby-ui/signature`. It is decorative (`aria-hidden`), so put the accessible text on the
+  control that drives it.
+- `[rubyAutoFit]` (`RubyAutoFit`, same import) shrinks the font so one line always fits, as the
+  `display` name does. Pass it the text. `rubyAutoFitMax` and `rubyAutoFitMin` set the size range in
+  px, 44 and 18 by default. An input fits its own box and any other element fits its parent. To
+  glide when the text grows, give the element a `font-size` transition and turn it off under
+  `[data-fit='snap']`.

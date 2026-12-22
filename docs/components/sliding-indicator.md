@@ -37,10 +37,10 @@ readonly active = computed(() => this.buttons()[this.selected()] ?? null);
 ```
 
 ```html
-<div class="track" rubyShape rubyLayer="-1" role="radiogroup">
+<div class="track" rubyShape rubyLayer="-1" role="group" aria-label="Range">
   <span class="thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="control"></span>
   @for (o of options; track o; let i = $index) {
-    <button #opt role="radio" [attr.aria-checked]="selected() === i" (click)="selected.set(i)">{{ o }}</button>
+    <button #opt type="button" [attr.aria-pressed]="selected() === i" (click)="selected.set(i)">{{ o }}</button>
   }
 </div>
 ```
@@ -70,10 +70,17 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
 | `rubyPaint` | Use it for |
 |---|---|
-| `control` | The raised pill thumb the showcase uses |
+| `control` | The raised pill thumb |
 | `primary` | A ruby thumb |
 
 ## Patterns
+
+The hover highlight also needs `RubyHoverZone`:
+
+```ts
+import { RubyHoverZone, RubyIndicator, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyHoverZone, RubyIndicator, RubyShape, RubyLayer]
+```
 
 ```html
 <!-- Hover highlight in a tab bar: a second thumb follows the pointer -->
@@ -94,7 +101,7 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
 - One thumb per row. Two rows, two thumbs.
 - Keep the items the same height; the thumb takes each item's full box.
-- The track is the field (-1) and the thumb is raised (+1 control). Don't make the thumb a card.
+- The track is the field (-1) and the thumb is raised ([+1](../terms.md#layers) control). Don't make the thumb a card.
 - Put the thumb first in the DOM and the items after it, with `position: relative; z-index: 1` on
   each item.
 
@@ -107,7 +114,7 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 - The thumb slides to a new selection and blurs along the travel axis, more the
   faster it moves. The slide aims at the
   item on every frame, so it lands on an item that is moving too, for example when the selection
-  changes while the track resizes. It snaps on first layout and at Instant. When only the track
+  changes while the track resizes. It snaps on first layout and at [Instant](../terms.md#speed-and-instant). When only the track
   changes size, it follows the item in the same frame.
 - Keyboard changes and the first selection after an empty state snap into place.
 

@@ -69,6 +69,25 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 <ruby-color-picker look="inline" [(value)]="accent" />
 ```
 
+### Validation in a form
+
+```ts
+import { type AbstractControl, FormControl, ReactiveFormsModule } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyColorPicker]
+
+readonly accent = new FormControl('#ffffff', {
+  nonNullable: true,
+  validators: (control: AbstractControl<string>) => (control.value === '#ffffff' ? { white: true } : null),
+});
+```
+
+```html
+<ruby-color-picker [formControl]="accent" />
+@if (accent.invalid) {
+  <p role="alert">Pick a color other than white.</p>
+}
+```
+
 ## Design advice
 
 - Use `popover` in forms and toolbars; `inline` only where the picker is the whole panel.
@@ -97,7 +116,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 | `--ruby-color-picker-height` | Height of the trigger | `--h-md` (34px) |
 | `--ruby-color-picker-padding` | Left and right padding of the trigger | 8px left, 14px right |
 | `--ruby-color-picker-gap` | Space between the trigger's icon, value and chevron | 8px |
-| `--ruby-color-picker-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
+| `--ruby-color-picker-radius` | Corner radius of the trigger; the [G2 shape](../terms.md#g2-corners) follows it | `--r` (pill) |
 | `--ruby-color-picker-font-size` | Size of the trigger's text | 14px |
 | `--ruby-color-picker-width` | Panel width, including the mixer when text is enlarged | 232px |
 

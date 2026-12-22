@@ -103,7 +103,7 @@ readonly log = this.rows.map(row => row.title + ' ' + 'completed '.repeat(12)).j
   focus ring is drawn on the host.
 - The thumb is `aria-hidden`. It shows while scrolling, stays about 0.9 s after the last scroll and
   appears while the pointer is over its track. It can be dragged.
-- The thumb fades in and widens on hover at the global speed. The idle timer is not motion and
+- The thumb fades in and widens on hover at the [global speed](../terms.md#speed-and-instant). The idle timer is not motion and
   ignores the speed setting.
 - With `orientation="both"`, the wheel keeps its native direction. Use the arrow keys or drag either thumb.
 - On a horizontal area, a mouse wheel scrolls sideways until the end, then the page scrolls.

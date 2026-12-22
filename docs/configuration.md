@@ -51,6 +51,10 @@ Call `provideRuby` once, in the root providers. A second call replaces the first
 | `dates.hour12` | `boolean` | `false` | 12-hour clock with AM/PM in time fields. |
 | `dates.currency` | ISO 4217 code | `'EUR'` | Currency of `ruby-pricing`. |
 | `dates.displayFormat` | `Intl.DateTimeFormatOptions` | each component's format | How date fields show a date, in the current locale. |
+| `preferences.smoothCaret` | `boolean` | `true` | Draw the sliding text caret, see [Appearance preferences](#appearance-preferences). |
+| `preferences.moreContrast` | `boolean` | `false` | Stronger edges and text. |
+| `preferences.reduceTransparency` | `boolean` | `false` | Turn off translucent effects. |
+| `preferences.persist` | `boolean` | `false` | Remember changes to the three preferences in localStorage. |
 | `transitions.enabled` | `boolean` | `true` | Turn route transitions off without removing `withRubyViewTransitions()`. |
 | `transitions.defaultAxis` | `'x' \| 'y' \| 'morph'` | `'x'` | The mode of a `rubyRouteTransition` region that names none. |
 | `transitions.shift` | `number` | `24` | How far sliding pages travel, in px. |
@@ -206,7 +210,6 @@ style options on the selected preset.
 | `highlight` | `--hl` | 0.34 in Base, 0.6 in Ruby |
 | `gradient` | `--grad` | 0.16 in Base, 0.35 in Ruby |
 | `ring` | `--ring` | `1.15` |
-| `glass` | `--glass` | `0` |
 | `font` | `--font` | System UI in Base, Figtree Round in Ruby |
 | `fontMono` | `--font-mono` | Paper Mono stack |
 | `focusWidth` | `--focus-width` | `2px` |
@@ -311,6 +314,7 @@ The `provideRuby*` functions stay, with no deprecation. They still work at the r
 
 - In a route or component subtree, `provideRubyLabels`, `provideRubyOverlays`,
   `provideRubyDefaults`, `provideDatePickerConfig` and `provideShapeKinds` win inside it.
+  `provideDatePickerConfig` comes from ng-primitives. Import it from `ng-primitives/date-picker`.
 - `provideRubyIconSet` works at the root only. Icons read the app-wide `RubyIconSet`, so in a
   subtree it has no effect.
 - At the root, in either order:
@@ -369,7 +373,7 @@ What still goes outside `app.config.ts`:
 | Route table (`app.routes.ts`) | `data: { rubyKeepAlive: false }` to rebuild a route on every visit, such as a form. `data: { rubyPrefetch: false }` to skip prefetching, or `data: { rubyPrefetch: ({ params }) => ... }` to warm `RubyNavCache`. | Route policy sits next to the route. |
 | Templates | `data-ruby-prefetch="off"` or `"intent"` on an `<a href>` or any ancestor. | A per-link or per-region override. |
 | `styles.scss` | `@use '@reazndev/ruby-ui/styles/ruby';` | The stylesheet is bundled at build time. |
-| `index.html` | The optional script and font preloads below. | They must run before scripts load. |
+| `index.html` | The optional [theme script and font preloads](ssr.md). | They must run before scripts load. |
 
 ## Stylesheet settings
 
@@ -386,8 +390,7 @@ theme. A `body` rule in your own stylesheet can override each one.
   container in CSS. The control heights and radii built from them (`--h-sm`, `--h-md`, `--h-lg`,
   `--h-row`, `--r-icon`, `--row-r`) are worked out on `:root`. A container that changes
   `--density`, `--r`, `--r-float` or `--float-pad` needs `data-ruby-scope` to work them out
-  again. In your own SCSS, `@use '@reazndev/ruby-ui/styles/tokens';` and
-  `@include tokens.derived;` in the container's rule do the same.
+  again.
 
   ```html
   <section data-ruby-scope style="--density: 0.85">…</section>
@@ -395,45 +398,8 @@ theme. A `body` rule in your own stylesheet can override each one.
 
 ## Server rendering
 
-`provideRuby` renders on the server. The `ruby-config` and `ruby-palette` style tags are written
-during bootstrap, so the server HTML carries them and the first frame has your radii, density,
-fonts and colors. On hydration the library reuses the tags instead of adding new ones.
-
-- A server that knows the user's theme and speed from a cookie can pass them per request:
-  `theme: { mode: cookieTheme, persist: false }` and `motion: { speed: cookieSpeed, persist: false }`.
-- An app that keeps picks in the browser can copy them onto `<html>` before the first paint with
-  a small script in `index.html`. Under a strict CSP, give it the page's nonce.
-
-  ```html
-  <script>
-    try {
-      var html = document.documentElement;
-      var theme = localStorage.getItem('ru-theme');
-      if (theme === 'light' || theme === 'dark') html.setAttribute('data-theme', theme);
-      var speed = localStorage.getItem('ru-speed');
-      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('ru-speed-chosen') !== '1';
-      if (/^[0-3]$/.test(speed || '') && !reduce) html.setAttribute('data-speed', speed);
-    } catch (e) {}
-  </script>
-  ```
-
-- Before hydration, shaped elements paint a CSS fallback with plain rounded corners and read the
-  server-written `--r` and `--r-card`. They switch to G2 outlines once the app runs.
-
-### Font preloads
-
-Preloads help only when the browser sees them in `index.html` before the CSS. The bundled
-`@font-face` rules point at files the build renames with a hash, so a preload cannot name them.
-To preload, self-host the fonts: copy the `.woff2` files from
-`node_modules/@reazndev/ruby-ui/fonts/figtree-round` with an `assets` entry, write your own
-`@font-face` rules, load the styles `with ($fonts: false)`, and preload the weights most pages
-use first:
-
-```html
-<link rel="preload" href="fonts/FigtreeRound-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/FigtreeRound-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/FigtreeRound-600.woff2" as="font" type="font/woff2" crossorigin>
-```
+`provideRuby` renders on the server. See [server rendering](ssr.md) for hydration, the theme and
+speed before hydration, and font preloads.
 
 ## Content security policy
 
@@ -478,7 +444,7 @@ provideRuby({
 })
 ```
 
-Bind your own controls to the signals on `RubyPreferences` to let users change
+Bind your own controls to the signals on `RubyPreferences`, from `@reazndev/ruby-ui`, to let users change
 these settings. The system can also request more contrast and reduced transparency.
 Density stays under app control.
 The table uses the app density unless you set its own density.
@@ -497,22 +463,6 @@ form body in a drawer. When the keyboard opens, measure the visible region with
 Set `dir="rtl"` on the document so overlays inherit it too. Prefer inline start
 and end for padding and drawer placement. A physical left edge stays on the left.
 Check the order of arrow keys and the position of the focused field with a keyboard.
-
-## Server rendering and fonts
-
-Use Angular hydration and render the same data on the server and the first client
-pass. Defer browser measurements to `afterNextRender`. Keep the preference script
-ahead of the first paint and give it your CSP nonce. Use a shared locale and time
-zone for dates. Check the HTML with scripts disabled before inspecting hydration.
-
-The global stylesheet loads self-hosted fonts with `font-display: swap`.
-Preload only the weight used above the fold. For example, if you serve the
-regular face at the URL below, put this in the document head. Use the exact URL
-from your built CSS so the browser can reuse the download.
-
-```html
-<link rel="preload" href="/fonts/FigtreeRound-400.woff2" as="font" type="font/woff2" crossorigin>
-```
 
 ## Bundle budgets
 

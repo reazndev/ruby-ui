@@ -27,12 +27,14 @@ goes on, a "2 of 4 · Team" caption, and Back and Continue under the content.
 ```ts
 import { RubyStepperImports } from '@reazndev/ruby-ui/stepper';
 // imports: [RubyStepperImports]
+
+protected save(): void {}
 ```
 
 ```html
 <ruby-stepper (finish)="save()">
-  <ruby-step label="Account">…</ruby-step>
-  <ruby-step label="Details">…</ruby-step>
+  <ruby-step label="Account">Create your account.</ruby-step>
+  <ruby-step label="Details">Tell us about your team.</ruby-step>
 </ruby-stepper>
 ```
 
@@ -56,9 +58,9 @@ The CDK's error and state inputs do not add icons or messages to that row.
 - `controls` (default true): shows Back and Continue under the content. Set it to false to provide
   your own buttons; call `next()`, `previous()` or `reset()` on the stepper (a template reference).
 - `backLabel` (default `Back`), `nextLabel` (default `Continue`), `finishLabel` (default `Finish`):
-  the button texts. The showcase's deploy set is Previous, Next, Deploy.
+  the button texts.
 - `label` (default `Steps`): names the row of steps for screen readers.
-- `linear` (CDK stepper input, used in the showcase): the user cannot move past a step that is not
+- `linear` (CDK stepper input): the user cannot move past a step that is not
   completed.
 - `(finish)`: fires when Continue is pressed on the last step.
 - `ng-template rubyStepLabel` (`RubyStepLabelTemplate`, in `RubyStepperImports`) inside a

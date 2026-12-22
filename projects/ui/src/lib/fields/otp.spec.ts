@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
+import { RubyFormFieldImports } from './form-field';
 import { RubyOtp } from './otp';
 import { fixtureHost } from '../../fixture-host';
 
@@ -104,4 +105,29 @@ it('accepts a paste again once read-only turns off', () => {
   paste(input, '987654');
   fixture.detectChanges();
   expect(host.code.value).toBe('987654');
+});
+
+@Component({
+  imports: [ReactiveFormsModule, RubyOtp, RubyFormFieldImports],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ruby-form-field>
+      <ruby-otp [formControl]="code" />
+      <span rubyDescription>Sent by email</span>
+    </ruby-form-field>
+  `,
+})
+class FieldHost {
+  readonly code = new FormControl('');
+}
+
+it('is described by its form field', async () => {
+  const fixture = TestBed.createComponent(FieldHost);
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+  const root = fixtureHost(fixture);
+  const id = root.querySelector('[rubyDescription]')!.id;
+  expect(id).not.toBe('');
+  expect(root.querySelector('input')!.getAttribute('aria-describedby')).toContain(id);
 });

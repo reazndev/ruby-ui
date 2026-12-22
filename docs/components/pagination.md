@@ -25,7 +25,7 @@ between numbers, and gaps mark skipped pages.
 ## Quick start
 
 ```ts
-import { signal, computed } from '@angular/core';
+import { signal } from '@angular/core';
 import { RubyPagination } from '@reazndev/ruby-ui/pagination';
 // imports: [RubyPagination]
 
@@ -47,7 +47,7 @@ readonly page = signal(1);
 ## Options
 
 - `pageCount`: the number of pages. Values below 1 show one page.
-- `size` (default 7): the most slots shown, gaps included. The showcase uses odd sizes (5, 7, 9).
+- `size` (default 7): the most slots shown, gaps included. Odd sizes such as 5, 7 and 9 work well.
   On narrow containers the component shows fewer slots by itself so the tray stays inside the width.
 - Set `size` and `edges` for an app or a route with
   `provideRubyDefaults({ pagination: { size: 5, edges: true } })` ([configuration](../configuration.md));
@@ -166,7 +166,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Page numbers start at 1. For server rendering, pass the same initial `page` on the server
   and in the browser so the current page stays selected during hydration.
 - The component doesn't clamp `page`. When `pageCount` shrinks below the current page, set `page` to
-  the new last page yourself (the showcase does).
+  the new last page yourself.
 - Gaps (`…`) are plain text, not buttons. The component hides them from screen readers.
 - Set `edges` to show first and last buttons when seven page slots fit. With an unknown total only
   First shows.

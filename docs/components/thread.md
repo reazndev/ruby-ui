@@ -11,6 +11,8 @@ related: [message, prompt-composer, suggestions, streaming-text]
 
 # Thread
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A chat's message list on the ng-primitives thread: it follows the stream, lets go when the reader scrolls up, and offers a jump-to-latest button.
 
 ## Use it when / not when
@@ -23,10 +25,30 @@ A chat's message list on the ng-primitives thread: it follows the stream, lets g
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyMessageImports } from '@reazndev/ruby-ui/message';
 import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 import { RubyThread } from '@reazndev/ruby-ui/thread';
 // imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
+
+interface Message {
+  id: number;
+  from: 'user' | 'assistant';
+  text: string;
+  streaming: boolean;
+}
+
+// In the component
+protected readonly messages = signal<Message[]>([
+  { id: 1, from: 'assistant', text: 'How can I help?', streaming: false },
+]);
+protected readonly busy = signal(false); // true while an answer streams
+
+protected ask(text: string): void {
+  this.messages.update((all) => [...all, { id: all.length + 1, from: 'user', text, streaming: false }]);
+}
+protected retry(id: number): void {}
+protected cancel(): void {}
 ```
 
 ```html
@@ -58,6 +80,22 @@ The look comes from [message](message.md) and the composer.
 - Anything you put inside that is not a message or the footer scrolls with the messages, such as an unread line between two messages.
 
 ## Patterns
+
+`toLatest()` scrolls to the newest message and follows the stream again. If focus was on the jump
+button, it moves to the message list. Call it from your own control through the `rubyThread`
+export:
+
+```html
+<ruby-thread #thread="rubyThread">
+  @for (m of messages(); track m.id) {
+    <ruby-message [from]="m.from">{{ m.text }}</ruby-message>
+  }
+  <div rubyThreadFooter>
+    <button type="button" (click)="thread.toLatest()">Go to latest</button>
+    <ruby-prompt-composer (send)="ask($event)" />
+  </div>
+</ruby-thread>
+```
 
 For [saved reasoning](reasoning-and-tool-call.md#patterns), keep the elapsed seconds with each
 message. Bind `[seconds]="m.seconds"` on the finished reasoning block.
@@ -139,8 +177,8 @@ loadOlder(): void {
 
 - The list is a `log` region with `aria-live="off"`, so screen readers do not read every streamed token. Announce the finished answer with the streaming text's own "Reply ready" (it fires when `streaming` turns off).
 - When the reader scrolls up, even by a little, the thread stops following the answer and the jump button appears. It follows again once they scroll to the bottom, press the button or send a prompt. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
-- Older messages put before the first one keep the reader's place: ng-primitives moves the scroll by their height, so the message being read does not move. They appear without motion.
-- Motion: new messages rise in (see [message](message.md)). The thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at Instant.
+- Older messages put before the first one keep the reader's place: the message being read does not move. They appear without motion.
+- Motion: new messages rise in (see [message](message.md)). The thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at [Instant](../terms.md#speed-and-instant).
 
 ## Restyling
 
@@ -155,6 +193,6 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Without a height the thread grows with its content and never scrolls. Give the thread, or a parent it fills, a height.
 - Anything that is not marked `rubyThreadFooter` goes into the scrolling list. Mark the composer and suggestions as footer.
-- Outside a thread a `ruby-message` does not keep the newest message in view; always put messages inside a thread.
+- `ruby-message` only works inside a `ruby-thread`: outside one it throws `NG0201`.
 - `(reachedStart)` comes from scrolling only. If the first page does not fill the thread, the reader cannot scroll, so load enough messages to fill it.
 - Put older messages as direct children of the thread (an `@for` straight inside it). Wrapped in an extra element, they no longer keep the reader's place.

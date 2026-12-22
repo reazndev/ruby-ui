@@ -56,7 +56,7 @@ protected readonly send = rubySend;
 | `rubyTooltip` (required) | string | The label. Short, sentence case, no full stop |
 | `rubyTooltipKbd` | `ruby-kbd` syntax: `e`, `mod+k` | A real shortcut. Shows ⌘ or Ctrl by platform |
 | `rubyTooltipDescription` | string | The rich form: a bold label over a quieter line that wraps at 220px |
-| `rubyTooltipPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side of the trigger |
+| `rubyTooltipPlacement` | `top`, `right`, `bottom`, `left` | The side of the trigger |
 | `rubyTooltipDisabled` | boolean | Turns the tooltip off for this trigger |
 | `rubyTooltipShowDelay` | ms, 450ms by default | How long the pointer or focus rests before the tooltip shows |
 
@@ -96,13 +96,12 @@ The app-wide timing (show 450ms, hide 60ms, cooldown 450ms) and the 8px edge pad
 
 - The tooltip keeps its label on the same layer as it moves between triggers.
 - Shows on hover and on keyboard focus.
-- A tooltip is not a name for screen readers. Set `aria-label` on every icon-only trigger, as the
-  showcase does.
+- A tooltip is not a name for screen readers. Set `aria-label` on every icon-only trigger.
 - Touch has no hover: a long press shows the tooltip, it stays about 1.5s after the finger lifts,
   and a plain tap shows nothing. Put anything a touch user needs in the UI itself.
 - The tooltip grows from the trigger and shrinks back into it faster. Hover again as it closes
   to reverse the motion. Inside a delay group, the tooltip glides between triggers and swaps
-  labels in the direction the pointer travels. Instant skips both animations.
+  labels in the direction the pointer travels. [Instant](../terms.md#speed-and-instant) skips both animations.
 
 ## Restyling
 

@@ -89,7 +89,7 @@ time and the full date in its tooltip update with a change. An invalid date leav
 
 ## Design advice
 
-- Do sort newest first, as the showcase does, and say so in the heading when the order matters.
+- Do sort newest first, and say so in the heading when the order matters.
 - Do keep each item to one line of text. The text is the only description; there is no second line.
 - Do choose `badges` when the icons carry meaning and `rail` when the list is long.
 - Don't give the list a surface of its own. It has none; put it on the ground or inside a card.
@@ -115,9 +115,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- `time` must be a valid date. An invalid value throws, because the item formats it with
-  `toISOString()` and the relative pipe.
+- `time` must be a valid date. An invalid value leaves the time blank.
 - Without `icon`, the marker is an empty badge or dot. Use `look="rail"` for a list with no icons.
 - `loading` shows sample rows only while there are no items. Once items exist, the bones cover them.
-- `step` is in milliseconds at the default speed and scales with the global speed. You can bind it
-  along with `[loading]` when importing Timeline from `@reazndev/ruby-ui/data`.
+- `step` is in milliseconds at the default speed and scales with the [global speed](../terms.md#speed-and-instant).

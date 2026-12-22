@@ -289,7 +289,7 @@ Both are decorative (`aria-hidden`). The control around them carries the accessi
 should name the state too (for example "Copied").
 
 Exports: `RubyIcon` and `RubyIconState` (the components), the types `RubyIconMorph`, `RubyIconStatus` and
-`RubyIconReaction`, one `ru<Name>` constant per icon (`rubyChevronDown` for `chevron-down`, plus
+`RubyIconReaction`, one `ruby<Name>` constant per icon (`rubyChevronDown` for `chevron-down`, plus
 Lucide's aliases), `RUBY_ICONS` (every icon, for pickers and docs; it pulls in the whole set, see
 Packing), `RubyIconData`, `RubyIconDrawing` and `RubyIconSource`, the set (`RubyIconSet`,
 `provideRubyIconSet`, `RUBY_ICON_SET`, and `iconDrawing(icon, set)` for the drawing an icon shows),

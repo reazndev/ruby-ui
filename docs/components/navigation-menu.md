@@ -58,7 +58,7 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui/nav-menu';
 
 | `variant` | Looks like | Use it for |
 |---|---|---|
-| `slide` (default) | One floating +1 panel under the bar; it slides and resizes between triggers | Most bars |
+| `slide` (default) | One floating [+1 panel](../terms.md#layers) under the bar; it slides and resizes between triggers | Most bars |
 | `morph` | The panel grows out of the open trigger, joined to it by concave corners; the join travels with the panel | When the trigger that opened the panel should read as its source |
 
 - `value` / `valueChange` opens an item from code. The value matches an item's `value`, or its

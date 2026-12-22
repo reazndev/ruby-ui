@@ -11,7 +11,7 @@ related: [image, lightbox, dither, aspect-frame, slider]
 
 # Video player
 
-A `<video>` with a poster, a +1 control pill (play, scrubber, time, sound, full screen) that fades while the video plays and the pointer rests.
+A `<video>` with a poster, a [+1](../terms.md#layers) control pill (play, scrubber, time, sound, full screen) that fades while the video plays and the pointer rests.
 
 ## Use it when / not when
 
@@ -61,7 +61,7 @@ Set `crossOrigin` for CORS requests. Ruby forwards `referrerPolicy` as a video a
 | `errored` | The file fails to load or play. `playing` turns `false`. |
 | `finished` | The clip reaches its end. Never fires while `loop` is on. |
 
-The clip starts paused and muted. The sound button turns the sound on. Reading `playing()` and `muted()` on the component still works.
+The clip starts paused and muted. The sound button turns the sound on. You can also read `playing()` and `muted()` on the component.
 
 ### Captions
 
@@ -99,7 +99,7 @@ Set an app-wide default with `provideRuby({ defaults: { video: { loop: false } }
 ## Design advice
 
 - Use a poster from a clear frame of the clip. Users see it before they press play.
-- Match `ratio` to the file. The video fills the frame and is not letterboxed, so a mismatch stretches it.
+- Match `ratio` to the file. The video fills the frame and is not letterboxed, so a mismatch crops it.
 - The frame clips the video to its corners (`--r-card`). Put it straight on the page or in a card; do not add a second pill over it.
 - The controls are the component's own +1 pill. Do not restyle them per page.
 
@@ -109,7 +109,7 @@ Set an app-wide default with `provideRuby({ defaults: { video: { loop: false } }
 - Keyboard: play, sound and full screen are buttons. In full screen the last one changes to "Exit full screen", with its own icon. The scrubber is a slider; arrow keys seek. Focus inside keeps the controls visible.
 - With `[controls]="false"` the player has no keyboard controls. Give users another way to pause a clip that plays for more than five seconds.
 - A click on the picture plays or pauses it (mouse and touch only; keyboard uses the play button). On touch, when the controls have faded, the first tap brings them back instead of pausing.
-- Motion: the play button morphs into pause. While playing, controls fade after `idleDelay` (1.8 seconds) of rest and come back when the pointer moves or focus enters. Fade and morph follow the global speed; at Instant they switch at once.
+- Motion: the play button morphs into pause. While playing, controls fade after `idleDelay` (1.8 seconds) of rest and come back when the pointer moves or focus enters. Fade and morph follow the [global speed](../terms.md#speed-and-instant); at Instant they switch at once.
 - Captions come from projected `<track>` elements. Add them for any clip with speech.
 
 ## Restyling
@@ -126,4 +126,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - No `autoplay` input. Bind `[playing]="true"` and keep it muted; browsers block unmuted playback that the user did not start, and `playing` then turns back to `false`.
 - Only one `src`. Pick a format every target browser plays (MP4 with H.264 is the safe choice).
 - Full screen asks the browser for the component's host element. If the browser refuses, nothing happens.
-- A `ratio` that differs from the file stretches it (see design advice).
+- A `ratio` that differs from the file crops it (see design advice).

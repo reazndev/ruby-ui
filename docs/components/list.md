@@ -64,7 +64,7 @@ protected readonly rubyStar = rubyStar;
 | Look | Looks like | Use it for |
 |---|---|---|
 | `plain` (default) | Rows on the surrounding surface; the selected row is a sunken thumb | Sidebars, navigation columns, anything on a card or ground |
-| `tray` | Rows in a recessed well; the selected row sits one layer deeper | Lists inside a panel, or where the list needs its own edge |
+| `tray` | Rows in a recessed [well](../terms.md#well); the selected row sits one layer deeper | Lists inside a panel, or where the list needs its own edge |
 
 - Slots on each row: `rubyLead` (icon or avatar before the title), the default slot (title),
   `rubyMeta` (a quiet value such as a count) and `rubyTrail` (an action or chevron at the end).
@@ -113,8 +113,9 @@ protected readonly rubyChevronRight = rubyChevronRight;
 - Use one `ruby-list` per group. Put a small label above each group rather than one long list.
 - Keep row titles short; long titles push the meta out of view.
 - Use `rubyMeta` for counts and timestamps, not for a second line of text.
-- Don't nest buttons inside a row. One row is one element; put the action in `rubyTrail` or make
-  the row itself the action.
+- Don't nest buttons inside a row. A `button` or `a` row is one control, so make the row itself the
+  action. For a row with its own button, use a display row (a plain element with `rubyListItem`)
+  and put the button in `rubyTrail`.
 - Pick `plain` unless the list sits in a panel with its own surface; then `tray` keeps it readable.
 
 ## Accessibility and motion
@@ -125,7 +126,7 @@ protected readonly rubyChevronRight = rubyChevronRight;
 - `selected` only paints the row. Set `aria-current` on the active link yourself.
 - Motion: the hover fill goes to the nearest row with no gaps between rows. The selected thumb
   slides to the new row, and link and button rows push in a little when pressed. Long titles fade
-  out at the edge instead of ending in "…". Everything follows the global speed.
+  out at the edge instead of ending in "…". Everything follows the [global speed](../terms.md#speed-and-instant).
 
 ## Restyling
 

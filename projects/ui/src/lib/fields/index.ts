@@ -1,4 +1,4 @@
-export * from '../overlays/shortcut';
+export { matchesShortcut, shortcutLabels } from '../overlays/shortcut';
 export * from '../overlays/kbd';
 export * from './form-field';
 export * from './field';

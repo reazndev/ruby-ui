@@ -7,6 +7,7 @@ import {
 
 import { skeletonSamples } from '../feedback/auto-skeleton/auto-skeleton';
 import { commandScore } from '../foundations/command-score';
+import { keyOf } from '../foundations/dom';
 import { nonEmpty } from '../foundations/text';
 import { type RubyIconData } from '../icons/format';
 
@@ -177,7 +178,7 @@ export const sameText = (a: string, b: string): boolean =>
 
 /** A printable key without modifiers, i.e. one that types a character. */
 export const isTypingKey = (e: KeyboardEvent): boolean =>
-  e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
+  keyOf(e).length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
 
 /** Sets a picker's search text and reports it, once per change. */
 export function updateQuery(

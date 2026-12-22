@@ -54,6 +54,22 @@ import { RubySearchImports } from '@reazndev/ruby-ui/search';
 
 ## Patterns
 
+A shortcut hint needs `RubyKbd`:
+
+```ts
+import { RubyKbd } from '@reazndev/ruby-ui/kbd';
+import { RubySearchImports } from '@reazndev/ruby-ui/search';
+// imports: [RubySearchImports, RubyKbd]
+```
+
+```html
+<ruby-field rubySearch="mod+k">
+  <input rubyInput type="search" placeholder="Search" aria-label="Search" />
+  <ruby-kbd keys="mod+k" />
+  <button rubySearchClear></button>
+</ruby-field>
+```
+
 ```html
 <!-- Filter a list live, bound to a FormControl -->
 <ruby-field rubySearch="mod+k">

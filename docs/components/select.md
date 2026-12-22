@@ -11,11 +11,9 @@ related: [listbox, combobox, multi-select, date-picker, segmented-control]
 
 # Select
 
-A −1 field with a chevron that opens a list to pick one value, on the ng-primitives select, with an optional
-search field and skeleton rows while options load. The list is a sunken well as wide as the trigger. It
+A [−1 field](../terms.md#layers) with a chevron that opens a list to pick one value, on the ng-primitives select, with an optional
+search field and skeleton rows while options load. The list is a sunken [well](../terms.md#well) as wide as the trigger. It
 slides up or down from under the trigger. The edge next to the trigger stays in place.
-
-The combobox reports its disabled state to screen readers.
 
 ## Use it when / not when
 
@@ -207,6 +205,28 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-select [options]="statuses" name="status" [(ngModel)]="status" aria-label="Status" />
 ```
 
+### Error state
+
+Put the control in a [form field](form-field.md) to show a message once it has been touched or
+changed. On submit, call `markAllAsTouched()` so untouched controls show theirs too.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubySelect } from '@reazndev/ruby-ui/select';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubySelect]
+
+protected readonly status = new FormControl<string | null>(null, Validators.required);
+```
+
+```html
+<ruby-form-field>
+  <label rubyLabel>Status</label>
+  <ruby-select [formControl]="status" [options]="statuses" placeholder="Status" />
+  <p rubyError="required">Pick a status.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Use `field` in forms and dialogs. Use `quiet` only in toolbars and other dense rows.
@@ -216,6 +236,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ## Accessibility and motion
 
+- The select reports its disabled state to screen readers.
 - In forced colors a system outline marks the edge of the trigger.
 - The field keeps its focus ring while the list is open. On touchscreens the trigger has a minimum target height of 40px.
 - Enter, Space, arrows, Home/End and Escape come from ng-primitives; focus returns to the trigger on
@@ -229,7 +250,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The trigger's focus ring hides while the list is open; the highlighted row shows where focus is.
 - Motion: the well grows out from under the trigger and slides back under it on close; rows past
   its growing edge fade instead of being cut. One highlight slides between rows; the picked row
-  shows its label in bold, with no check mark. Durations follow the global speed; at Instant the list appears at once.
+  shows its label in bold, with no check mark. Durations follow the [global speed](../terms.md#speed-and-instant); at Instant the list appears at once.
 
 ## Restyling
 

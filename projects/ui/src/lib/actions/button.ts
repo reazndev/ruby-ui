@@ -16,7 +16,6 @@ import {
 import { NgpButton } from 'ng-primitives/button';
 
 import {
-  BUTTON_SURFACE_HOST,
   LEADING_ICON_HOST,
   RubyButtonBody,
   type RubyButtonSize,
@@ -37,13 +36,6 @@ const SPINNER_SIZE: Record<RubyButtonSize, number> = { sm: 14, md: 16, lg: 18 };
 const LOADING_BUTTON_HOST = {
   '[attr.type]': 'isButton ? type() : null',
   '[attr.aria-busy]': 'ngp.pending() || null',
-};
-
-/** All host bindings for consumers that compose their own loading buttons. */
-export const RUBY_BUTTON_HOST = {
-  ...BUTTON_SURFACE_HOST,
-  ...LOADING_BUTTON_HOST,
-  '[attr.data-variant]': 'variant()',
 };
 
 // Both slots stay in the grid so the label keeps the button's width and accessible name.
@@ -96,7 +88,7 @@ export class RubyButtonStyle extends RubyButtonHost {
 
 /** Inputs shared by RubyButton and RubyIconButton. */
 @Directive()
-export abstract class RubyButtonBase extends RubyButtonHost {
+abstract class RubyButtonBase extends RubyButtonHost {
   /** The spinner mounts on the first `loading` and stays, so idle buttons carry no spinner. */
   protected readonly hasSpinner = linkedSignal<boolean, boolean>({
     source: () => this.ngp.pending(),

@@ -11,6 +11,8 @@ related: [image, carousel, lightbox, slide-out-player]
 
 # Expand gallery
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A row of image strips: the one under the pointer or focus widens, and the wide one opens on a second press.
 
 ## Use it when / not when
@@ -31,6 +33,10 @@ protected readonly covers: RubyGalleryItem[] = [
   { src: 'cover-1.jpg', alt: 'Ruby orb', label: 'Orb' },
   { src: 'cover-2.jpg', alt: 'Teal stripes' },
 ];
+
+open(item: RubyGalleryItem) {
+  console.log(item.alt);
+}
 ```
 
 ```html
@@ -100,9 +106,9 @@ strip's key, and the template may use it.
 
 ## Design advice
 
-- Use three to eight items. The showcase demos three and eight.
+- Use three to eight items.
 - Make `alt` the full name, since it is what a screen reader hears. Keep `label` to one short word.
-- Use covers that work cropped to a strip: the image is clipped to the strip's G2 outline and covers it.
+- Use covers that work cropped to a strip: the image is clipped to the strip's [G2](../terms.md#g2-corners) outline and covers it.
 - One gallery, one action: `opened` should mean one thing, such as open this project.
 
 ## Accessibility and motion
@@ -112,7 +118,7 @@ strip's key, and the template may use it.
 - Keyboard: arrow keys move focus between strips (up and down in the vertical orientation) through ng-primitives' roving focus. Focus widens the strip, and Enter or Space opens it.
 - Pointer: entering a strip widens it; the wide strip is the one under the pointer. A click on a narrow strip widens it; a click on the wide one opens it.
 - Strips change width while their shared edges stay aligned, even during a press. The last strip
-  stays wide when the pointer leaves. At Instant the widths change immediately.
+  stays wide when the pointer leaves. At [Instant](../terms.md#speed-and-instant) the widths change immediately.
 
 ## Restyling
 

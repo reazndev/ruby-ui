@@ -29,6 +29,10 @@ A main action and a menu toggle joined into one pill by a hairline seam. The tog
 import { RubySplitButton } from '@reazndev/ruby-ui/split-button';
 import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 // imports: [RubySplitButton, RubyMenuImports]
+
+protected deploy(): void {}
+protected deployProd(): void {}
+protected schedule(): void {}
 ```
 
 ```html
@@ -88,7 +92,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 
 - The toggle is a real button named by `menuLabel`. Its keyboard, focus and dismissal come from the
   ng-primitives menu trigger.
-- The menu uses the shared overlay stack (6px offset, +1 float paint), so it sits above sibling surfaces.
+- The menu uses the shared overlay stack (6px offset, [+1](../terms.md#layers) float paint), so it sits above sibling surfaces.
 - The chevron turns 180° with ease-out while the menu is open.
 - Only the main half emits `(action)`. The toggle does not.
 - On primary buttons, hovering either half expands the shared highlight.

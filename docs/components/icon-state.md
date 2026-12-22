@@ -117,7 +117,7 @@ notify() { this.bell().play(); }
 - The host is `aria-hidden`. The wrapping control needs an `aria-label` that names the action, not
   the state.
 - Announce results that are not otherwise visible (a toast, or a live region).
-- Motion follows the global speed. Reduced motion starts at Instant, where states change without
+- Motion follows the [global speed](../terms.md#speed-and-instant). Reduced motion starts at Instant, where states change without
   any movement.
 
 ## Gotchas

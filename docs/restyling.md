@@ -80,10 +80,12 @@ For a full custom scale, set all ten steps and the extra colors below.
 
 ## Hooks for anything else
 
-Each component has a stable `ruby-*` class on its host and `data-*` attributes for its state and
-options (`data-variant`, `data-size`, `data-open`, `data-disabled`). Target those for changes the
-variables do not cover. Class names inside a component can change between releases; the host class,
-the documented `data-*` attributes and the `--ruby-*` variables are the stable surface.
+Target a component by the selector in its API table, such as `ruby-alert` or `[rubyButton]`, and
+its state and options by `data-*` attributes (`data-variant`, `data-size`, `data-open`,
+`data-disabled`). Use these for changes the variables do not cover. Class names, including the
+`ruby-*` classes on host elements, and the markup inside a component can change between releases.
+The selectors, the documented `data-*` attributes and the `--ruby-*` variables are the stable
+surface.
 
 ## Neutral surfaces
 
@@ -99,10 +101,38 @@ single ground color, use `withRubyPalette` instead.
 );
 ```
 
+## SCSS entry points
+
+The package exports four stylesheets.
+
+| Path | Use |
+| --- | --- |
+| `@reazndev/ruby-ui/styles/ruby` | Tokens, themes and global classes. Load it once, in your global stylesheet. It takes `$fonts`, `$neutrals-light` and `$neutrals-dark`. |
+| `@reazndev/ruby-ui/styles/interactions` | Push, hover and touch targets for your own controls. |
+| `@reazndev/ruby-ui/styles/text` | Text that does not fit. |
+| `@reazndev/ruby-ui/styles/shape` | Cap paint in one color. |
+
+For a custom component, use these:
+
+| Member | What it does |
+| --- | --- |
+| `interactions.push` | Pushes the control back on hover and press. |
+| `interactions.$push-transition` | Add it to your own `transition` list so the push still eases. |
+| `interactions.still` | Keeps a control from pushing. |
+| `interactions.still-on-hover` | Pushes a large surface only on press. |
+| `interactions.hover` | Wraps `:hover` rules so touch screens do not keep them. |
+| `interactions.touch-target` | Grows the hit area to 40px on touch screens. The element must be positioned and leave `::after` free. |
+| `interactions.hit-area($size)` | Grows the hit area to at least `$size` with every pointer. |
+| `interactions.stable-text` | Keeps text on the same pixels when an animation ends. |
+| `text.truncate` | Fades out a line that does not fit. |
+| `shape.solid-cap($color)` | Sets the `--s-*` paint of a shaped element to a [cap](terms.md#cap) in one color. |
+| `shape.solid-cap-css($color)` | The same cap as CSS backgrounds, for small unshaped fills. |
+
+Every other mixin, function and variable in these files is internal and can change in any release.
+
 ## Building a control
 
-Load the global stylesheet once. Inside a component stylesheet, import just the
-mixins it uses. The button needs a positioned host for the larger touch target.
+Load the global stylesheet once. Inside a component stylesheet, import just the mixins it uses.
 
 ```scss
 @use '@reazndev/ruby-ui/styles/interactions';
@@ -119,16 +149,13 @@ button {
 }
 ```
 
-Use `interactions.still` on controls that should stay still and
-`interactions.indicator` for the moving selection surface. The shape partial
-supplies the library's paint rules. For a new Angular surface, compose
-`RubyShape` and `RubyLayer` from the root in `hostDirectives`. The default
-layer is −1. Expose `rubyLayer` in the directive's `inputs` to allow overrides.
-For a custom float, put the trigger on a native button with a template reference
-and put your content inside [ruby-popover](components/popover.md). This keeps
-positioning, keyboard dismissal and focus return together.
+For a new Angular surface, compose `RubyShape` and `RubyLayer` from `@reazndev/ruby-ui` in
+`hostDirectives`. The default [layer](terms.md#layers) is −1. Expose `rubyLayer` in the
+directive's `inputs` to allow overrides. For a custom [float](terms.md#layers), put the trigger on
+a native button with a template reference and put your content inside
+[ruby-popover](components/popover.md). This keeps positioning, keyboard dismissal and focus return
+together.
 
-The `body` rule uses `var(--font)`, `var(--fg)` and `var(--page)`. If Angular
-reports NG3004 on the first line of a consumer file, check that the library's
-entry point exports each directive used by the component. Import from the
-documented public path and keep the Angular peer versions aligned.
+The `body` rule uses `var(--font)`, `var(--fg)` and `var(--page)`. If Angular reports NG3004 on the
+first line of a consumer file, check that the library's entry point exports each directive used by
+the component. Import from the documented public path and keep the Angular peer versions aligned.

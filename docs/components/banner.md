@@ -93,7 +93,7 @@ import { RubyBanner } from '@reazndev/ruby-ui/banner';
 - Dismissing moves focus to the next tabbable element after the banner, or the previous one if there
   is none after it. Focus never drops to the page body.
 - Opening and dismissing animate the height with the content fading along. The content below moves
-  up with it. At Instant the change is immediate.
+  up with it. At [Instant](../terms.md#speed-and-instant) the change is immediate.
 
 ## Restyling
 
@@ -102,7 +102,7 @@ import { RubyBanner } from '@reazndev/ruby-ui/banner';
 | `--ruby-banner-height` | Minimum height | 52px |
 | `--ruby-banner-padding` | Left and right padding | 10px |
 | `--ruby-banner-gap` | Space between the icon, text and actions | 10px |
-| `--ruby-banner-radius` | Corner radius; the G2 shape follows it | `min(--r-card, 16px)` |
+| `--ruby-banner-radius` | Corner radius; the [G2 shape](../terms.md#g2-corners) follows it | `min(--r-card, 16px)` |
 | `--ruby-banner-font-size` | Text size | 13px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

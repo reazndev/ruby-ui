@@ -18,7 +18,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 })
 export class SaveButton {}`;
 /** The package spec install commands add, with the package manager's own verb in front. */
-export const PACKAGE = '@reazndev/ruby-ui@0.1.0';
+export const PACKAGE = '@reazndev/ruby-ui@1.0.0';
 export const INSTALL = 'bun add ' + PACKAGE;
 export const STYLES = "@use '@reazndev/ruby-ui/styles/ruby';";
 export const REQUIREMENTS =

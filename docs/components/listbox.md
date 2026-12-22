@@ -59,8 +59,8 @@ picked = signal<string[]>([]);
 
 | Option | Looks like | Use it for |
 |---|---|---|
-| `look="thumb"` (default) | A sunken pill in a −1 well that slides to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
-| `look="pill"` | A soft fill that slides between rows, in a −1 well | A list on the ground or in a popover |
+| `look="thumb"` (default) | A sunken pill in a [−1 well](../terms.md#layers) that slides to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
+| `look="pill"` | A soft fill that slides between rows, in a −1 [well](../terms.md#well) | A list on the ground or in a popover |
 | `mode="multiple"` | Adjacent selections share one continuous fill | Several values; `value` holds all of them |
 | `bare` | No surface of its own | A listbox inside another surface |
 
@@ -87,16 +87,6 @@ For avatars, import `RubyAvatar` from `@reazndev/ruby-ui/display` and add it to 
 component imports alongside `RubyListboxImports`. Put `rubyOptionLead` on the avatar. Typeahead matches `rubyOptionLabel` and ignores
 the lead, hint and trailing metadata. Keep buttons and links outside options.
 
-### Migrating from Selectable list
-
-Replace `RubySelectableListImports` from `/data` with `RubyListboxImports` from `/pickers`.
-Change `ruby-selectable-list` to `ruby-listbox bare` and keep the existing `rubyOption` rows.
-Add `mode="multiple"` for the old default. For `[multiple]="false"`, omit `mode`.
-Use `look="pill"` for the old tint and `look="thumb"` for the sunken highlight.
-For a dynamic mode, bind `[mode]="multiple() ? 'multiple' : 'single'"`. Replace
-`RubySelectableLook` with `RubyListboxLook`.
-Replace the `--ruby-selectable-list-*` prefix with `--ruby-list-*` for row styles.
-
 ## Patterns
 
 ```html
@@ -110,9 +100,20 @@ Replace the `--ruby-selectable-list-*` prefix with `--ruby-list-*` for row style
 <ruby-listbox disabled [options]="statuses" [value]="status()" aria-label="Status" />
 ```
 
+### Show an error
+
+The listbox is not a form control, so check the value yourself and show the message.
+
+```html
+<ruby-listbox mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
+@if (picked().length === 0) {
+  <p role="alert">Pick at least one label.</p>
+}
+```
+
 ## Design advice
 
-- Use `thumb` on the ground, in a card or in a dialog. Use `pill` on the ground too.
+- Use `thumb` in a panel, a card or a dialog. Use `pill` on the ground or in a popover.
 - Keep labels short. Put quiet trailing text (a count, a shortcut) in `hint`, not in the label.
 - Give the list one job per view. Two listboxes side by side compete; use one with clear groups.
 - Pick one look per page. Do not mix `thumb` and `pill` lists in the same section.
@@ -126,14 +127,14 @@ Replace the `--ruby-selectable-list-*` prefix with `--ruby-list-*` for row style
 - Name the list yourself with `aria-label` (or `aria-labelledby`). It has no default name.
 - The highlight follows the pointer to the nearest row, so gaps between rows are never dead.
 - Motion: the highlight slides from row to row; the sunken thumb moves with the picked value.
-  Durations follow the global speed; nothing to configure.
+  Durations follow the [global speed](../terms.md#speed-and-instant); nothing to configure.
 
 ## Restyling
 
 | Variable | Changes | Default |
 |---|---|---|
 | `--ruby-listbox-padding` | Padding around the rows | 4px (3px with `look="thumb"`) |
-| `--ruby-listbox-radius` | Corner radius of the surface; the G2 shape follows it | `--r-float` (14px), 15px with `look="thumb"` |
+| `--ruby-listbox-radius` | Corner radius of the surface; the [G2](../terms.md#g2-corners) shape follows it | `--r-float` (14px), 15px with `look="thumb"` |
 
 Set them on one element, a container or `:root`. Rows share the [List](list.md#restyling) spacing and type variables.
 The [option list](option-list.md#restyling) height and radius take precedence when set. See [Restyling](../restyling.md).
@@ -144,6 +145,6 @@ The [option list](option-list.md#restyling) height and radius take precedence wh
 
 - `value` is always an array, even for a single choice. Use `signal<string[]>`, not a string.
 - A listbox is not a form control: there is no `formControl` or `ngModel`. Bind `[(value)]`.
-- `aria-label` is not an input; pass it as a plain attribute, as the showcase does.
+- `aria-label` is not an input. Pass it as a plain attribute.
 - With `thumb`, the thumb is drawn from the picked row when idle. A value that matches no option
   shows no thumb.

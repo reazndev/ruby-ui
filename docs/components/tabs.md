@@ -29,7 +29,7 @@ one joined to its panel, two light.
 import { RubyTabsImports } from '@reazndev/ruby-ui/tabs';
 // imports: [RubyTabsImports]
 
-tab = 'usage';
+protected tab: string | undefined = 'usage';
 ```
 
 ```html
@@ -39,9 +39,9 @@ tab = 'usage';
     <button rubyTab value="readme">Readme</button>
     <button rubyTab value="diff">Changes</button>
   </ruby-tab-list>
-  <div rubyTabPanel value="usage">…</div>
-  <div rubyTabPanel value="readme">…</div>
-  <div rubyTabPanel value="diff">…</div>
+  <div rubyTabPanel value="usage">Requests this month</div>
+  <div rubyTabPanel value="readme">How to set up the project</div>
+  <div rubyTabPanel value="diff">Files changed</div>
 </ruby-tabs>
 ```
 
@@ -173,12 +173,12 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   Enter follows one, and the active link has `aria-current="page"`. Give it an `aria-label`.
 - Content in `rubyTabContent` is created before the swap measures the new panel, so the panel
   height still animates to it.
-- Give `ruby-tab-list` an `aria-label`. The showcase sets one on every list.
+- Give `ruby-tab-list` an `aria-label`.
 - The thumb slides to the active tab. Panel content swaps in the direction of travel with a
   motion blur. The frame resizes with the content unless `fill` is set. Switching again midway
   starts at the current height.
 - The row scrolls to show the active tab in either text direction, with up to 24px of space at the edge. The row scrolls
-  smoothly, or instantly at Instant speed.
+  smoothly, or instantly at [Instant](../terms.md#speed-and-instant) speed.
 
 ## Restyling
 

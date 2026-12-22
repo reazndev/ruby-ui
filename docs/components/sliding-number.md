@@ -10,6 +10,8 @@ related: [badge, number-field, meter]
 ---
 # Sliding number
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A formatted number whose digits roll to each new value, with tabular figures and the formatted text read by screen readers. Signs and symbols (+ to −, K to M) cross-fade in place.
 
 ## Use it when / not when
@@ -23,8 +25,11 @@ A formatted number whose digits roll to each new value, with tabular figures and
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 // imports: [RubySlidingNumber]
+
+protected readonly credits = signal(1250);
 ```
 
 ```html
@@ -87,7 +92,7 @@ import { RubySlidingNumber } from '@reazndev/ruby-ui/sliding-number';
 - Motion: each changed digit rolls with ease-out over the morph duration, in the direction of
   the change. Moving columns get a short vertical blur. Digits that appear or disappear grow and
   shrink in width. Symbols that change in place (sign, K to M, currency) swap through a short blur
-  while the width eases. At Instant the new value shows at once.
+  while the width eases. At [Instant](../terms.md#speed-and-instant) the new value shows at once.
 
 ## Gotchas
 

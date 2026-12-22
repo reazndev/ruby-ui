@@ -19,7 +19,7 @@ the strokes morph point by point into the new one.
 - Use it for any glyph: in buttons, menus, fields, chips, list rows and headings.
 - An action that shows busy, done or error: [icon-state](icon-state.md).
 - An icon-only control: [icon-button](icon-button.md), which needs a label and a tooltip.
-- To find an icon name, open the Icons page (`/icons`).
+- Icon names follow Lucide's, so Lucide's `trash-2` is `rubyTrash2`.
 - A brand logo (GitHub, npm, Figma): the set has no filled marks. Use [Simple Icons](#brand-logos).
 
 ## Quick start
@@ -61,7 +61,7 @@ protected readonly rubyBell = rubyBell;
 
 | Input | Default | What it does |
 |---|---|---|
-| `badge` | `false` | Draws the glyph inside a raised +1 circle, 2em across |
+| `badge` | `false` | Draws the glyph inside a raised [+1 circle](../terms.md#layers), 2em across |
 | `set` | app-wide `RubyIconSet` | Draws from `lucide` or `hugeicons`. An icon missing from that set uses the other drawing |
 
 Set the app default with `provideRuby({ iconSet: 'hugeicons' })`, or with `provideRubyIconSet('hugeicons')`,
@@ -97,8 +97,8 @@ protected readonly rubyHouse = rubyHouse;
 
 The set holds stroke icons that morph, so it has no filled brand marks. For a logo, take its
 path from [Simple Icons](https://simpleicons.org) (CC0, no attribution needed) and draw it inline.
-Read the path from `simple-icons/icons/<slug>.svg` and the color from `data/simple-icons.json`.
-Don't add the package to the library.
+In the Simple Icons package, the path is in `icons/<slug>.svg` and the color in
+`data/simple-icons.json`.
 
 ```html
 <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" [style.color]="link.color">
@@ -115,8 +115,6 @@ Don't add the package to the library.
 - Size it like `ruby-icon`, next to the same text. Keep the logo decorative; the link or button
   carries the name.
 - Keep each logo's path and color next to its label and link in one list, not in the template.
-- The showcase sidebar's GitHub and npm links are the reference
-  (`projects/showcase/src/app/app.ts`).
 
 ## Design advice
 
@@ -132,7 +130,7 @@ Don't add the package to the library.
   `aria-label`, or visible text).
 - A morph runs when `icon` changes and ends on the new icon at rest. Bindings never fight the
   animation.
-- Morph timing follows the global speed. At Instant the swap is immediate.
+- Morph timing follows the [global speed](../terms.md#speed-and-instant). At Instant the swap is immediate.
 
 ## Gotchas
 

@@ -81,7 +81,8 @@ picked = signal<string[]>(['bug']);
 
 ### Custom chips
 
-A `rubySelectValue` template replaces the text of each chip. The chip keeps its shape and its
+A `rubySelectValue` template replaces the text of each chip. Add `RubySelectValueTemplate` from
+`@reazndev/ruby-ui/multi-select` to your imports. The chip keeps its shape and its
 remove button, named "Remove <label>". Pass the options to type the variable.
 
 ```html
@@ -125,6 +126,25 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-multi-select [options]="labels" name="labels" [(ngModel)]="picked" aria-label="Labels" />
 ```
 
+### Show an error
+
+The field marks itself invalid once touched. Put the message in a form field.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyMultiSelect]
+
+protected readonly tags = new FormControl<string[]>([], { nonNullable: true, validators: Validators.required });
+```
+
+```html
+<ruby-form-field>
+  <ruby-multi-select [options]="labels" [formControl]="tags" aria-label="Labels" />
+  <p rubyError="required">Pick at least one label.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Use chips when the picks are worth reading in place. Switch to `count` when the chips would push
@@ -143,7 +163,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Name the field with `aria-label`.
 - The field grows as chips wrap and shrinks as rows empty. The open list follows its edge.
   New chips scale in, removed chips fold away and their neighbours slide into place.
-  Under `count` the number rolls. Reduced motion starts at Instant.
+  Under `count` the number rolls. Reduced motion starts at [Instant](../terms.md#speed-and-instant).
 - The input draws the [smooth caret](smooth-caret.md). A pick that clears the typed text lands the
   caret after the new chip at once.
 

@@ -86,7 +86,7 @@ function snapStep(spec: RubySegmentSpec, value: number | null, dir: 1 | -1): Seg
  * segment moves on once no further digit could fit), Backspace clears. Returns null for keys the
  * segment does not handle.
  */
-export function segmentKey(
+function segmentKey(
   spec: RubySegmentSpec,
   value: number | null,
   buffer: string,

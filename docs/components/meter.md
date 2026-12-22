@@ -24,8 +24,10 @@ danger at `danger`.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyMeter } from '@reazndev/ruby-ui/meter';
 // imports: [RubyMeter]
+protected readonly used = signal(12);
 ```
 
 ```html
@@ -69,7 +71,7 @@ import { RubyMeter } from '@reazndev/ruby-ui/meter';
 
 ## Design advice
 
-- Place `warn` and `danger` where the decision changes. The showcase uses 75% and 90% of the range.
+- Place `warn` and `danger` where the decision changes, for example at 75% and 90% of the range.
 - Show the raw numbers as text beside the bar; the bar shows only the level.
 - Use `danger` for "act now", not as a decoration on a normal state.
 - Leave thresholds off when a high value is good. Warn and danger colours read as bad.
@@ -79,11 +81,11 @@ import { RubyMeter } from '@reazndev/ruby-ui/meter';
 
 - At the minimum value the bar and gauge show only the track. The first positive fraction reveals the fill.
 - ARIA comes from ng-primitives (`role="meter"` with value, min and max). Give each instance an
-  `aria-label`; the showcase does.
-- Colour is not the only cue: tick marks show the thresholds and the text says the value. Add a
-  word when the level is at danger.
+  `aria-label`.
+- Colour is not the only cue: tick marks show the thresholds. The bar has no text, so write the
+  value beside it and add a word when the level is at danger.
 - The gauge's percent text is hidden from screen readers; the meter still exposes its value.
-- Motion: the fill slides to the new value and the colour eases between the levels. The global speed
+- Motion: the fill slides to the new value and the colour eases between the levels. The [global speed](../terms.md#speed-and-instant)
   applies.
 - In a right-to-left page the bar fills from the right and its tick marks mirror with it. The gauge
   stays as it is.

@@ -11,7 +11,7 @@ related: [icon-button, toggle-button, button, button-group, toggle-group]
 
 # Toolbar
 
-A well of controls with one tab stop and arrow-key movement. Adjacent selected toggles fuse into
+A [well](../terms.md#well) of controls with one tab stop and arrow-key movement. Adjacent selected toggles [fuse](../terms.md#fused-shapes) into
 one shape. A separator or a gap ends the run. A `ruby-toolbar-group` gives a set of toggles one
 value: pick one (alignment), shown by one highlight that slides to the pick, or any number (marks).
 
@@ -36,7 +36,11 @@ import { RubyToolbarImports } from '@reazndev/ruby-ui/toolbar';
 import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
 import { RubySeparator } from '@reazndev/ruby-ui/separator';
 // imports: [RubyToolbarImports, RubySeparator, RubyButtonImports, RubyToggleButton]
-// in the class: protected readonly bold = rubyBold; italic = rubyItalic; link = rubyLink; isBold = signal(false);
+
+protected readonly bold = rubyBold;
+protected readonly italic = rubyItalic;
+protected readonly link = rubyLink;
+protected readonly isBold = signal(false);
 ```
 
 ```html
@@ -148,7 +152,7 @@ protected readonly code = rubyCode;
   window has no room above. If a button's
   `aria-label` changes while its tooltip is open, the tooltip changes with it.
 - Motion: in a `single` group the highlight slides to the new pick at full size, along the row or
-  column, and blurs while it travels. It snaps when the keyboard picks and at Instant speed. A new
+  column, and blurs while it travels. It snaps when the keyboard picks and at [Instant](../terms.md#speed-and-instant) speed. A new
   pick during a slide turns the highlight around from where it is.
 - Fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
   and Toggle rules, except that toggles do not push on hover or press, on or off: they tint. The

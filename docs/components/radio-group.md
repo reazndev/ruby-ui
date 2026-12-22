@@ -12,7 +12,7 @@ related: [checkbox, switch, segmented-control, select, fieldset]
 # Radio group
 
 A group of `ruby-radio` options with roving focus: one pick at a time, arrow keys move the pick, and
-the picked well turns ruby with a dot that grows into place.
+the picked [well](../terms.md#well) turns [ruby](../terms.md#base-and-ruby) with a dot that grows into place.
 
 ## Use it when / not when
 
@@ -25,8 +25,10 @@ the picked well turns ruby with a dot that grows into place.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyRadioGroupImports } from '@reazndev/ruby-ui/radio-group';
 // imports: [RubyRadioGroupImports]
+protected readonly plan = signal<string | null>(null);
 ```
 
 ```html
@@ -79,6 +81,28 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui/radio-group';
 
 Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms from
 `@angular/forms`. Signal forms use `FormField` from `@angular/forms/signals`.
+
+### Show an error
+
+The radios mark the group invalid once it is touched. Put the message in a form field.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyRadioGroupImports]
+
+protected readonly billing = new FormControl<string | null>(null, Validators.required);
+```
+
+```html
+<ruby-form-field>
+  <ruby-radio-group [formControl]="billing" aria-label="Billing">
+    <ruby-radio value="month">Monthly</ruby-radio>
+    <ruby-radio value="year">Yearly</ruby-radio>
+  </ruby-radio-group>
+  <p rubyError="required">Pick how you want to pay.</p>
+</ruby-form-field>
+```
 
 ## Design advice
 

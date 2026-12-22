@@ -63,6 +63,7 @@
   background: none;
   color: inherit;
   font: 400 var(--ruby-field-font-size, 0.875rem)/1.45 var(--font);
+  @include text.touch-size(var(--ruby-field-font-size, 0.875rem));
   outline: none;
 
   &:focus-visible {
@@ -258,6 +259,7 @@
   color: inherit;
   font: var(--weight) var(--ruby-field-font-size, 0.875rem) var(--font);
   outline: none;
+  @include text.touch-size(var(--ruby-field-font-size, 0.875rem));
   cursor: pointer;
   &:disabled {
     cursor: not-allowed;

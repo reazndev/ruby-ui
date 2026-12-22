@@ -23,15 +23,31 @@ A floating pill at the bottom of a scroll container that shows while there are u
 ## Quick start
 
 ```ts
+import { computed, signal } from '@angular/core';
 import { RubySaveBar } from '@reazndev/ruby-ui/save-bar';
 import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
-// imports: [RubySaveBar, RubySettingsImports]
+import { RubySwitch } from '@reazndev/ruby-ui/switch';
+// imports: [RubySaveBar, RubySettingsImports, RubySwitch]
+
+private readonly saved = signal(false);
+protected readonly digest = signal(false);
+protected readonly dirty = computed(() => this.digest() !== this.saved());
+protected readonly saving = signal(false); // true while your request runs
+
+protected save(): void {
+  this.saved.set(this.digest());
+}
+protected reset(): void {
+  this.digest.set(this.saved());
+}
 ```
 
 ```html
 <!-- The bar goes after the form, inside the same scroll container -->
 <ruby-settings-section heading="Workspace">
-  <ruby-settings-row label="Name">…</ruby-settings-row>
+  <ruby-settings-row label="Email digest">
+    <ruby-switch [(checked)]="digest" aria-label="Email digest" />
+  </ruby-settings-row>
 </ruby-settings-section>
 
 <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="reset()" />
@@ -42,7 +58,7 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`saveDisabled: boolean = false`<br>`shortcutScope = RUBY_GLOBAL_SCOPE`<br>`saveLabel: string = 'Save'`<br>`discardLabel: string = 'Discard'`<br>`(save): void`<br>`(discard): void` |
+| `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`failed: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`saveDisabled: boolean = false`<br>`shortcutScope = RUBY_GLOBAL_SCOPE`<br>`saveLabel: string = 'Save'`<br>`discardLabel: string = 'Discard'`<br>`(save): void`<br>`(discard): void` |
 <!-- api:end -->
 
 ## Options
@@ -145,7 +161,7 @@ Keep a copy of the saved values in `original`. After a successful save, update t
 - `failed` announces "Save failed" politely. Say why it failed next to the field or in a [toast](toast-card.md).
 - Escape with confirmation asks "Discard changes?" in the note and turns Discard into the danger style. It disarms after four seconds.
 - The shortcuts are active while the bar shows: ⌘S or Ctrl+S saves, Escape discards (or asks first).
-- Motion: the pill rises from the bottom edge with ease-out and sinks out when it is clean. Undoing a change while it rises turns it around where it is. "Discard changes?" cross-fades with the note, and a note too long for the pill fades out at the edge. At Instant, it appears at once.
+- Motion: the pill rises from the bottom edge with ease-out and sinks out when it is clean. Undoing a change while it rises turns it around where it is. "Discard changes?" cross-fades with the note, and a note too long for the pill fades out at the edge. At [Instant](../terms.md#speed-and-instant), it appears at once.
 
 ## Restyling
 

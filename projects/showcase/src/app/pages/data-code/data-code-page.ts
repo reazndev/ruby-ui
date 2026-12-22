@@ -35,7 +35,7 @@ const SCSS = `
 const JSON_SRC = `
   {
     "name": "@reazndev/ruby-ui",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "private": false,
     "peerDependencies": { "@angular/core": "^22.0.0" }
   }

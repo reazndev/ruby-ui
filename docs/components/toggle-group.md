@@ -11,7 +11,7 @@ related: [segmented-control, toggle-button, checkbox, multi-select, chip]
 
 # Toggle group
 
-A −1 tray of `rubyToggle` options that holds an array of picks; picked neighbours fuse into one
+A [−1](../terms.md#layers) tray of `rubyToggle` options that holds an array of picks; picked neighbours [fuse into one](../terms.md#fused-shapes)
 quiet pill that stretches and splits as they change.
 
 ## Use it when / not when
@@ -105,6 +105,30 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 </ruby-toggle-group>
 ```
 
+### Error state
+
+Put the control in a [form field](form-field.md) to show a message once it has been touched or
+changed. On submit, call `markAllAsTouched()` so untouched controls show theirs too.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyToggleGroupImports } from '@reazndev/ruby-ui/toggle-group';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyToggleGroupImports]
+
+protected readonly days = new FormControl<string[]>([], { nonNullable: true, validators: Validators.required });
+```
+
+```html
+<ruby-form-field>
+  <ruby-toggle-group [formControl]="days" aria-label="Days">
+    <button rubyToggle="mon">Mon</button>
+    <button rubyToggle="tue">Tue</button>
+  </ruby-toggle-group>
+  <p rubyError="required">Pick at least one day.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Keep the options that belong together in one row, and only as many as fit a toolbar row.
@@ -122,7 +146,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The caller names the group with `aria-label` and names icon-only options.
 - The nearest option is always hovered, so there are no dead zones between options.
 - Labels stay still as adjacent selected options join into one pill. Turning an option off
-  splits the pill. Timings follow the global speed.
+  splits the pill. Timings follow the [global speed](../terms.md#speed-and-instant).
 
 ## Restyling
 

@@ -56,7 +56,7 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
   mark or `icon` for a library icon. The path uses a 24 × 24 viewBox and fills with the text colour.
   If you set both, the path wins. Screen readers announce the name once.
 - `RubyQuote`: `text`, `name`, `role`, optional `avatar` (image URL, shown beside the name).
-- `speed`: pixels per second at the default speed, scaled by the global speed (see
+- `speed`: pixels per second at the default speed, scaled by the [global speed](../terms.md#speed-and-instant) (see
   [marquee](marquee.md)). Logo default 32, quotes default 24.
 - Both take the block heading (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 

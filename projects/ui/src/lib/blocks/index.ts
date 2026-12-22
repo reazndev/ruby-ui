@@ -1,4 +1,4 @@
-export * from './block';
+export { RubyBlock, type RubyBlockAlign, type RubyBlockLayout, RubyBlockOptions } from './block';
 export * from './hero';
 export * from './project-grid';
 export * from './pricing';

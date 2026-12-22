@@ -30,20 +30,18 @@ import { RubyTree } from '@reazndev/ruby-ui/tree';
 import { RubyTreeNode } from '@reazndev/ruby-ui/data';
 import { rubyFileText } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTree]
-```
 
-```html
-<ruby-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
-```
-
-```ts
-files: RubyTreeNode[] = [
+protected readonly files: RubyTreeNode[] = [
   { label: 'src', open: true, children: [
     { label: 'app.ts', meta: '2 KB' },
     { label: 'README.md', icon: rubyFileText },
   ] },
 ];
-file = signal<RubyTreeNode | null>(null);
+protected readonly file = signal<RubyTreeNode | null>(null);
+```
+
+```html
+<ruby-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
 ```
 
 ## API
@@ -82,6 +80,14 @@ meta; the chevron, indent guide, keyboard and selection stay. The context is typ
 `RubyTreeNodeContext`: the node as `let-node`, plus `open` and `selected`.
 
 ## Patterns
+
+The custom row example needs these imports:
+
+```ts
+import { RubyStatusDot } from '@reazndev/ruby-ui/status-dot';
+import { RubyTree, RubyTreeNodeTemplate } from '@reazndev/ruby-ui/tree';
+// imports: [RubyTree, RubyTreeNodeTemplate, RubyStatusDot]
+```
 
 ```html
 <!-- Preselect a node: the same object reference from the nodes array -->
@@ -142,7 +148,7 @@ only for the user's own opens, not for `open` or `expandedKeys`.
   `aria-selected="true"`.
 - Disabled rows get `aria-disabled` and the arrow keys skip them. A loading folder gets
   `aria-busy`.
-- Motion: opening animates the height at the global speed, and an indent guide runs down each
+- Motion: opening animates the height at the [global speed](../terms.md#speed-and-instant), and an indent guide runs down each
   open folder. Instant drops both. Rows push in a little when pressed, and long labels fade out at
   the edge instead of ending in "…".
 

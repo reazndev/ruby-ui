@@ -6,10 +6,33 @@ components it touched. Every component page shows its latest change under its ti
 
 ## Release policy
 
-During 0.x, a minor release can change or remove public APIs. Patch releases keep them
-compatible. A deprecated API stays available until at least the next minor release.
-The [peer dependencies](../projects/ui/package.json) define supported Angular versions.
-For 0.1.0, use Angular 22.3 or later within Angular 22 and CDK 22.
+From 1.0.0, Ruby UI follows [semantic versioning](https://semver.org). A major release can change
+or remove public APIs, a minor release adds to them, and a patch release fixes bugs.
+
+The public API is:
+
+- Everything exported from `@reazndev/ruby-ui` and its entry points, except names marked
+  `@internal`.
+- Selectors, inputs, outputs, slots, `exportAs` names and the default of each input.
+- The `--ruby-<component>-<knob>` variables and global tokens in [restyling.md](restyling.md), and
+  the SCSS entry points and mixins listed there.
+- The keys of `RubyLabels`. A minor release can add a key, so type your own labels as
+  `Partial<RubyLabels>`.
+
+These can change in any release: the elements and `data-*` attributes inside a component unless
+restyling.md lists them, pixel-level visual changes, and the wording of default labels.
+
+**Experimental.** The `pixel`, `effects`, `showpiece`, `signature`, `gradient` and `ai` entry
+points, and `RubyChartBase`, can change in a minor release. Each change is
+in the changelog, and each guide says so at the top.
+
+**Deprecation.** A public API is marked `@deprecated`, with its replacement, for at least one minor
+release before a major release removes it.
+
+**Angular and ng-primitives.** The [peer dependencies](../projects/ui/package.json) define the
+supported versions. Support for a new Angular major arrives in a Ruby UI major. ng-primitives is
+still at 0.x, so a minor release of Ruby UI can move to its next minor version. Update both
+together.
 
 The changelog groups entries by version and date. Add a `Breaking: yes` trailer to any
 commit that requires an app change. Describe the migration in the commit body.

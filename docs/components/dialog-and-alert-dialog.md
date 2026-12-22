@@ -11,7 +11,7 @@ related: [drawer, popover, inline-alert, toast-card, morphing-dialog, button]
 
 # Dialog and alert dialog
 
-A modal +1 panel with 20px corners over a scrim, with a focus trap and actions pinned at the foot.
+A modal [+1](../terms.md#layers) panel with 20px corners over a scrim, with a focus trap and actions pinned at the foot.
 An alert dialog is the same panel with `role="alertdialog"`, used to confirm a risky action.
 
 ## Use it when / not when
@@ -183,15 +183,14 @@ canClose: ({ reason }) => !this.form.dirty() || this.confirmDiscard(reason)
 
 ## Accessibility and motion
 
-- The dialog keeps its text on the same layer as it finishes opening.
 - Modal dialogs and alert dialogs suspend page shortcuts until they close. To bind shortcuts inside a dialog, give it a `rubyHotkeyScope` and use that name with `rubyHotkeyIn`.
 - When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
-- Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
-  locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
+- Focus trap, Escape, focus return and outside clicks come from ng-primitives. The page does not
+  scroll behind it, the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.
 - The panel grows from its trigger and reveals the content at full size. It returns to the trigger
   faster on close. Closing partway through reverses the motion from the current frame.
-  At Instant the panel appears in place.
+  At [Instant](../terms.md#speed-and-instant) the panel appears in place.
 - A click on the trigger during the exit opens the panel again once the exit ends.
 
 ## Restyling

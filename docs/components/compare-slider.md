@@ -75,9 +75,9 @@ protected readonly split = signal(50);
 ## Design advice
 
 - Use the same subject, crop and angle on both sides. Different framing defeats the comparison.
-- Start at 50 unless one side matters more. The showcase starts a grade at 40 to show more of the result.
+- Start at 50 unless one side matters more. A colour grade can start at 40 to show more of the result.
 - Keep the caption outside the frame. The frame is the photo; the handle is the only control.
-- Pick a ratio that matches the photos. The images fill the frame, so a mismatch crops or stretches them.
+- Pick a ratio that matches the photos. The images fill the frame, so a mismatch crops them.
 
 ## Accessibility and motion
 
@@ -85,7 +85,7 @@ protected readonly split = signal(50);
 - Set `label` on the handle. The default "Compare" says nothing about the photos.
 - Both images need `alt`; the before and after are both in the reading order.
 - Pointer: drag anywhere on the photo. On touch, tap to move the split or drag sideways to follow your finger. Swiping vertically on the photo scrolls the page without moving the split.
-- Motion: a click or key press glides the split with ease-out, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
+- Motion: a click or key press glides the split with ease-out, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At [Instant](../terms.md#speed-and-instant) it jumps.
 
 ## Restyling
 

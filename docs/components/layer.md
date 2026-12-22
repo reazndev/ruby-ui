@@ -16,7 +16,7 @@ comes from shared tokens instead of hand-picked colors.
 
 ## Use it when / not when
 
-- Use it on every surface to say how deep it sits: a card, panel, tray or input is -1, the page is
+- Use it on every surface to say how deep it sits: a card, panel, tray or input is [-1](../terms.md#layers), the page is
   0, a menu, popover, dialog, toast, knob or primary button is +1. A -1 inside a -1 paints as -2 on
   its own.
 - Pair it with [shape](shape.md) (`rubyShape`) on the same element. On its own it gives a plain CSS
@@ -49,7 +49,7 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 | `rubyLayer` | Name | Use it for |
 |---|---|---|
-| `-2` | Deep | A well that must sit deeper than its context. A -1 inside a -1 gets this on its own |
+| `-2` | Deep | A [well](../terms.md#well) that must sit deeper than its context. A -1 inside a -1 gets this on its own |
 | `-1` | Field | Cards, panels, trays, inputs, tracks, code blocks, drop zones |
 | `0` | Ground | The page and stages |
 | `1` | Raised | Floats, knobs and primary buttons (see `rubyPaint`) |
@@ -59,7 +59,8 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 | `rubyPaint` | Looks like | Use it for |
 |---|---|---|
 | `float` (default) | Float fill | Menus, popovers, dialogs, toasts |
-| `control` | Raised control cap | Knobs, thumbs, keys and selected toolbar toggles |
+| `control` | Raised control [cap](../terms.md#cap) | Knobs you drag and selected toolbar toggles |
+| `quiet` | Flat tint | Secondary buttons, selection thumbs and keys |
 | `primary` | Ruby cap | The one brand-filled element, such as a Go chip |
 
 ## Patterns
@@ -77,7 +78,7 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 </div>
 
 <!-- Layer from data -->
-<div rubyShape [rubyLayer]="item.layer" [rubyPaint]="item.paint ?? 'float'">…</div>
+<div rubyShape [rubyLayer]="item.layer" [rubyPaint]="item.paint ?? 'float'">{{ item.name }}</div>
 ```
 
 ## Design advice
@@ -91,11 +92,11 @@ import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 ## Accessibility and motion
 
 - Purely visual: the directive only sets `data-layer` and `data-paint`. Nothing to announce.
-- Layer changes are immediate. Hover and press color changes follow the global speed; at Instant
+- Layer changes are immediate. Hover and press color changes follow the [global speed](../terms.md#speed-and-instant); at Instant
   they are immediate too.
 
 ## Gotchas
 
-- `rubyLayer` is required. The value is rounded and clamped to -2 to 1, so `2` becomes `1`.
+- Always give `rubyLayer` a value. It is rounded and clamped to -2 to 1, so `2` becomes `1`.
 - `rubyPaint` does nothing off `+1`; `data-paint` is only set there.
 - Without `rubyShape` the element has square corners unless you set `border-radius` yourself.

@@ -43,6 +43,10 @@ copies in `projects/showcase/public/components/`. Git ignores those copies. If y
 `--ignore-scripts`, run `bun run docs:guides` before using the Angular CLI directly or running
 `bun run ui verify` or `bun run ui show <id> --example`.
 
+`docs:check` also compiles the Quick start of every guide. It reads the first `ts` fence with an
+`// imports: [...]` line and the first `html` fence. The lines after `// imports:` become class
+members. Types go right after it, before a `// In the component` line.
+
 For consumer checks, build the library first with `bun run ng build ui`. Run
 `bun run check:consumers <path-to-fastfm-web> <path-to-daily-guess>` with trusted checkouts.
 It builds disposable copies against the pinned package and the candidate. Keep any failures
@@ -68,6 +72,28 @@ manifest. The packed consumer check verifies both the runtime and type files.
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at
 https://claude.ai/artifact/PDoz7TD9XFhgpc9cigMCNK. The repo docs here are now the source of truth.
+
+## Showcase behaviour
+
+Try the controls on the homepage. Select a component name to open its examples. The Template and
+TypeScript tabs show the first 12 lines of each file. Choose **Show more** to reveal the remaining
+lines. Copy takes the entire selected file, even when the example is collapsed. The settings above
+each preview stay out of the code.
+
+Under API reference, a `?` marks an optional input. Expand a property to see its full type, default
+value and a copyable Angular example when one is available.
+
+Use **Copy for AI** at the top of a component page to copy setup instructions, the matching
+Markdown guides when available and the first Angular example. The button only writes to your
+clipboard. Motion speed, theme and site colors are at the bottom of the sidebar.
+
+Press `/` to search and Enter to open the first result. On phones the search field stays above the
+grid. Click the npm command at the bottom to copy it.
+
+Core groups related controls under one entry. Use the switcher above a demo to see other versions.
+Showpieces includes full examples such as the landing page and sign-up flow, plus Hover roster.
+Experimental collects motion and pixel effects. The sidebar lists Foundations separately. Search
+covers all collections and opens matching variants directly.
 
 ## Release permissions
 

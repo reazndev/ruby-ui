@@ -61,7 +61,7 @@ readonly crumbs: RubyCrumb[] = [
 - Set `link` to Angular router commands, a URL string or a `UrlTree`. The crumb remains a link
   that opens in a new tab on middle-click. Use `href` for native navigation. Without either,
   the crumb is a button. If both are set, `link` wins.
-- `RubyCrumb` `icon`: an icon before the label; the showcase uses it on Home.
+- `RubyCrumb` `icon`: an icon before the label.
 - `RubyCrumb` `siblings`: the other places at that level, such as the other projects next to the one
   in the trail. Hovering the crumb lists them in a menu; picking one emits `(navigate)` with it. The
   crumb's own click still navigates. Leave the crumb itself out of the list.
@@ -127,13 +127,8 @@ readonly crumbs: RubyCrumb[] = [
   so on phones the siblings are not reachable from the crumb.
 - The overflow button is labelled with how many crumbs it hides ("Show 2 more") and opens a menu,
   which the keyboard can use.
-- When you go up a level, the old crumbs fold away as the new current page changes width.
-  Going deeper or resetting the trail opens space for each new crumb. The sunken pill keeps
-  the same inset from the end of the tray throughout. Picking a sibling keeps its separator
-  in place. A shorter trail shows as many crumbs as fit right away, so a folded trail opens up when
-  you go up. The hover pill follows the nearest crumb. Resizing the window refits the trail
-  without animation.
-  Long labels fade out at the edge instead of ending in "…".
+- When the trail changes, crumbs fold away or open into place, and the hover highlight follows the
+  nearest crumb. Long labels fade out at the edge.
 
 ## Restyling
 

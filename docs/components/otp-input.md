@@ -23,12 +23,15 @@ pasting, and separate recessed cells show each character.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyOtp } from '@reazndev/ruby-ui/otp';
 // imports: [RubyOtp]
+protected readonly code = signal('');
+protected readonly sent = signal('');
 ```
 
 ```html
-<ruby-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
+<ruby-otp [(value)]="code" (complete)="sent.set($event)" aria-label="Verification code" />
 ```
 
 ## API
@@ -64,10 +67,36 @@ import { RubyOtp } from '@reazndev/ruby-ui/otp';
   (complete)="verify($event)"
   aria-label="Verification code"
 />
-<p class="hint">That code did not match. Try again.</p>
+@if (rejected()) {
+  <p role="alert">That code did not match. Try again.</p>
+}
 
 <!-- Letters, four cells, no groups -->
 <ruby-otp [length]="4" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
+```
+
+### In a form
+
+`ruby-otp` works with `[formControl]`, `formControlName` and `ngModel`. It does not turn red on its
+own, so bind `invalid`. A form field shows the message once focus has left the code.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyOtp]
+
+protected readonly otp = new FormControl('', {
+  nonNullable: true,
+  validators: [Validators.required, Validators.minLength(6)],
+});
+```
+
+```html
+<ruby-form-field>
+  <ruby-otp [formControl]="otp" [invalid]="otp.touched && otp.invalid" aria-label="Verification code" />
+  <p rubyError="required">Enter the code.</p>
+  <p rubyError="minlength">Enter all six digits.</p>
+</ruby-form-field>
 ```
 
 ## Design advice
@@ -88,7 +117,7 @@ import { RubyOtp } from '@reazndev/ruby-ui/otp';
   gets `data-readonly`. The input keeps focus and the thumb's focus ring; a form can still write
   the value.
 - The quiet thumb slides to the next cell and returns to the first when you clear the code. A filled cell grows to full size.
-- While `busy`, the cells slide toward the middle until they touch and one well replaces theirs,
+- While `busy`, the cells slide toward the middle until they touch and one [well](../terms.md#well) replaces theirs,
   with the skeleton's light sweep across it. Transforms only, so nothing around the cells moves.
   The hidden input turns `readonly`, so it keeps focus and the next try can start at once, and
   the host sets `aria-busy`. The thumb returns once the cells are back in place.

@@ -19,7 +19,7 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 - An app shell whose sidebar collapses: [sidebar](sidebar.md).
 - A fixed two-column layout that never resizes: [stack-cluster-grid](stack-cluster-grid.md).
 - A line between two items that do not resize: [separator](separator.md).
-- More than two panes: nest split panes, as the showcase does.
+- More than two panes: nest split panes.
 
 ## Quick start
 
@@ -32,8 +32,8 @@ split = 50;
 
 ```html
 <ruby-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]" style="height: 320px">
-  <nav rubyStart>…</nav>
-  <main rubyEnd>…</main>
+  <nav rubyStart>Files</nav>
+  <main rubyEnd>Editor</main>
 </ruby-split-pane>
 ```
 
@@ -96,7 +96,7 @@ inner = 50;
 - Set `min` to the narrowest width at which each pane still works.
 - Give the host a height, or the panes' own height. The host only sets its width.
 - Store `size` yourself if the user's layout should survive a reload.
-- The divider is a −1 pill. Put a surface inside a pane when that pane needs its own paint.
+- The divider is a [−1](../terms.md#layers) pill. Put a surface inside a pane when that pane needs its own paint.
 
 ## Accessibility and motion
 

@@ -11,7 +11,7 @@ related: [slider, segmented-control, toggle-group, number-field]
 
 # Rating
 
-A row of pills, the filled ones fused into one ruby pill that stretches with the value; hover
+A row of pills, the filled ones [fused](../terms.md#fused-shapes) into one [ruby](../terms.md#base-and-ruby) pill that stretches with the value; hover
 previews a value, a click sets it.
 
 ## Use it when / not when
@@ -78,6 +78,25 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-rating name="effort" [(ngModel)]="score" aria-label="Effort" />
 ```
 
+### Show an error
+
+An unrated score is `0`, which passes `Validators.required`. Use `Validators.min(1)`.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyRating]
+
+protected readonly stars = new FormControl(0, { nonNullable: true, validators: Validators.min(1) });
+```
+
+```html
+<ruby-form-field>
+  <ruby-rating [formControl]="stars" aria-label="Rating" />
+  <p rubyError="min">Pick a rating.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Name the scale in the label ("Effort, 1 to 6"). The pills alone don't say what the number means.
@@ -91,7 +110,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The component has no visible label. Pass `aria-label`, or the control is unnamed.
 - Hover is a preview only. The value changes on click or on a key.
 - Motion: the fused fill grows from the leading edge and eases as the value changes. On hover it pushes in a little and
-  turns lighter until a value is picked. Timings follow the global speed.
+  turns lighter until a value is picked. Timings follow the [global speed](../terms.md#speed-and-instant).
 
 ## Restyling
 

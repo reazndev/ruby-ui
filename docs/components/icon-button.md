@@ -12,7 +12,7 @@ related: [button, toolbar, copy-button, toggle-button, tooltip]
 # Icon button
 
 A button that shows only an icon, on the same ng-primitives button and shape engine as Button: a
-ghost G2 square by default, or a circle with `round`.
+ghost [G2 square](../terms.md#g2-corners) by default, or a circle with `round`.
 
 ## Use it when / not when
 
@@ -29,7 +29,7 @@ ghost G2 square by default, or a circle with `round`.
 import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
-// in the class: protected readonly plus = rubyPlus;
+protected readonly plus = rubyPlus;
 ```
 
 ```html
@@ -51,8 +51,8 @@ import { rubyPlus } from '@reazndev/ruby-ui/icons';
 |---|---|---|
 | `ghost` (default) | No fill until hover | Headers, dense rows, tools inside cards and lists |
 | `secondary` | Quiet neutral fill | A control that must read as a button on a busy surface |
-| `float` | +1 popup paint | Controls over photos and video, so they stay readable |
-| `primary` | Ruby cap lit from the top center | The one icon action of a view, such as compose or add |
+| `float` | [+1 popup](../terms.md#layers) paint | Controls over photos and video, so they stay readable |
+| `primary` | Ruby [cap](../terms.md#cap) lit from the top center | The one icon action of a view, such as compose or add |
 | `danger` | Red cap with the same highlight | A destructive icon inside a confirming dialog |
 
 - `round`: a circle instead of the G2 square. Use it for a single standalone action; keep squares
@@ -104,7 +104,7 @@ protected readonly copy = rubyCopy;
 - The face, icon and focus ring scale together on hover and press. The hit area stays fixed.
   On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
   and shifts the light to the lower rim.
-  The icon and spinner both enter from below and exit through the top. At Instant they swap in place.
+  The icon and spinner both enter from below and exit through the top. At [Instant](../terms.md#speed-and-instant) they swap in place.
 
 ## Restyling
 

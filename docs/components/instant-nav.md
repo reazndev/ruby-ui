@@ -17,7 +17,7 @@ whatever data is still on its way. It is optional and on by default once provide
 
 ## Use it when / not when
 
-- Any app with lazy routes (`loadComponent`, `loadChildren`). This is the default; the showcase uses it.
+- Any app with lazy routes (`loadComponent`, `loadChildren`). This is the usual setup.
 - Not needed when every route is eager: there is no code to fetch.
 - It replaces `withPreloading(...)`. Don't use both: with another strategy provided after it, it
   switches itself off and warns in dev mode.
@@ -32,7 +32,19 @@ import { withRubyInstantNav } from '@reazndev/ruby-ui/instant-nav';
 providers: [provideRouter(routes), provideRuby({}, withRubyInstantNav())];
 ```
 
-`provideRubyInstantNav()` on its own does the same. See [configuration.md](../configuration.md)
+Then link as usual:
+
+```ts
+import { RouterLink } from '@angular/router';
+// imports: [RouterLink]
+```
+
+```html
+<a routerLink="/users/1">Ada</a>
+```
+
+`provideRubyInstantNav()` on its own does the same. Import it, and `provideRubyKeepAlive`, from
+`@reazndev/ruby-ui/navigation`. See [configuration.md](../configuration.md)
 for the whole app setup in one call.
 
 Every same-origin `<a href>` in the document takes part: `routerLink`, `rubyButton` anchors, sidebar
@@ -176,19 +188,6 @@ While a page is detached:
 - The router restores the scroll position on back and forward, and scrolls to the top on a link, as
   for any page. The page title comes from the route, as before.
 
-## How close to Next.js
-
-| Next.js | Here |
-|---|---|
-| Prefetch route code for links in view | Same (`viewport`), in idle time, throttled |
-| Prefetch on hover | Same, plus focus and press (`intent`) |
-| Partial prefetching / cached static shell | The page component's code is the shell. It renders at once and `[rubySkeleton]` covers the dynamic parts |
-| Prefetch route data (RSC payload) | Opt-in per route with `rubyPrefetch` and `RubyNavCache` |
-| Server-rendered shell streamed from the edge | Not covered: the showcase is client-rendered. With `@angular/ssr`, prerendered routes come close |
-
-Measured in the showcase dev server with 400ms added latency: from click to the new page went from
-about 865ms cold to about 90ms when prefetched.
-
 ## Accessibility and motion
 
 No visuals and no motion of its own. Focusing a link with the keyboard prefetches it like hover does.
@@ -199,9 +198,9 @@ No visuals and no motion of its own. Focusing a link with the keyboard prefetche
   Data hooks skip guarded chains and path parameters containing separators, query or fragment
   markers, or dot segments. Validate identifiers and encode each segment. Use read-only requests
   and authorize them on the server. A hover or focus can run a hook without navigation.
-- Nested lazy routes are matched one level per load. Lazy children are found through a
-  router-internal field; if a future Angular renames it, prefetching stops at that boundary
-  instead of breaking.
+- Nested lazy routes are matched one level per load.
+- Instant navigation does not stream a server-rendered shell. With `@angular/ssr`, prerendered
+  routes come close.
 - `rubyPrefetch` runs with the root injector; providers declared on the route are not visible to it.
 - Keep-alive needs to be the app's only `RouteReuseStrategy`. A strategy provided after it wins, and
   keep-alive stays off.

@@ -12,9 +12,7 @@ related: [toggle-group, toolbar, rating, listbox, sliding-indicator, shape]
 # Fuse
 
 Draws one shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar
-buttons reads as one piece that stretches and splits with ease-out.
-
-When the appearance changes, the surface reads each item's corner radius again, even if the item keeps its size.
+buttons reads as [one piece](../terms.md#fused-shapes) that stretches and splits with ease-out.
 
 ## Use it when / not when
 
@@ -39,7 +37,7 @@ readonly boxEls = viewChildren<ElementRef<HTMLElement>>('box');
 readonly boxOn = computed(() => this.boxes().map(item => item.on));
 
 toggle(id: string) {
-  this.boxes.update(items => items.map(item => item.id === id ? { ...item, on: !item.on } : item));
+  this.boxes.update(items => items.map(item => item.id === id ? Object.assign({}, item, { on: !item.on }) : item));
 }
 ```
 
@@ -68,8 +66,8 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 
 | Input | Values | What it does |
 |---|---|---|
-| `paint` | `control` (default), `float`, `primary` | A +1 paint: a control cap, the float fill, or the ruby cap |
-| `paint` | `well` | A −1 sunken fill, such as selected rows in a list |
+| `paint` | `control` (default), `float`, `primary` | A [+1](../terms.md#layers) paint: a control cap, the float fill, or the ruby cap |
+| `paint` | `well` | A [−1](../terms.md#layers) sunken fill, such as selected rows in a list |
 | `paint` | `tint` | A soft selected fill (`--selected-fill`), no layer |
 | `paint` | `none` | No paint; style the surface with CSS |
 | `orientation` | `auto` (default), `horizontal`, `vertical` | The axis items fuse along. `auto` reads the layout |
@@ -112,9 +110,7 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 - `ruby-fuse` is `aria-hidden`. The items carry the state: `aria-pressed`, `aria-checked` or
   `aria-selected`.
 - Items turn on and off, and neighbours stretch and fold back with ease-out. A lone item blooms from
-  its centre; with `origin="start"` a lone run fills from its leading edge instead. At Instant it snaps.
-- The items' own hover and press push (their `scale`) is removed from the measurement, so the
-  surface does not wobble with them.
+  its centre; with `origin="start"` a lone run fills from its leading edge instead. At [Instant](../terms.md#speed-and-instant) it snaps.
 
 ## Gotchas
 
@@ -123,5 +119,4 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 - `on` must have one entry per item, in the same order. A mismatch draws the wrong run.
 - `items` and `on` are your state. Fuse does not handle clicks.
 - `tint` and `none` set no `data-layer`, so the layer's hover paint does not apply to the surface.
-- The `primary` look also needs the items to be styled: the showcase adds a `primary` class to the
-  on item.
+- With `paint="primary"`, give the items that are on a text color that reads on the ruby fill.

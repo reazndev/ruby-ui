@@ -151,7 +151,7 @@ export interface RangeSpan {
  * of its first and last day. Rows that share at least one column join across the gap into one
  * outline, with concave `--join-radius` corners where they step; rows that don't stay apart.
  */
-export function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
+function rangeBandShape(spans: readonly RangeSpan[]): ShapeKind {
   return (ctx) => {
     const boxes = ctx.targets
       .map((row, i): ShapeBox | null => {

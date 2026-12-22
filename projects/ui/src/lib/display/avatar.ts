@@ -66,7 +66,7 @@ const squareNotch = cornerNotchShape('bottom-right');
  *   <ruby-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
  *   <ruby-avatar name="Deniz" shape="square" [size]="48" />
  *   <ruby-avatar label="+4" />                       a count in the same shape
- *   <ruby-avatar name="Build bot"><ruby-icon name="bot" /></ruby-avatar>
+ *   <ruby-avatar name="Build bot"><ruby-icon [icon]="rubyBot" /></ruby-avatar>
  */
 @Component({
   selector: 'ruby-avatar',

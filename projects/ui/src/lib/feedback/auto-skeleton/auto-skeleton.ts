@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   afterRenderEffect,
   ApplicationRef,
@@ -6,12 +7,14 @@ import {
   createComponent,
   DestroyRef,
   Directive,
+  effect,
   ElementRef,
   EnvironmentInjector,
   inject,
   Injector,
   input,
   numberAttribute,
+  PLATFORM_ID,
   untracked,
 } from '@angular/core';
 
@@ -140,6 +143,10 @@ export class RubyAutoSkeleton {
       },
     });
     inject(DestroyRef).onDestroy(() => this.finish());
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
+      // The server draws no bones: hide the sample content until the browser takes over.
+      effect(() => this.setState(this.loading() ? 'pending' : null));
+    }
   }
 
   private get state(): string | null {
@@ -221,6 +228,10 @@ export class RubyAutoSkeleton {
       return;
     }
     if (!this.boned) {
+      // The server rendered it loading, but the data is here on the first run in the browser.
+      if (this.state === 'pending') {
+        this.setState(null);
+      }
       return;
     }
     const min = Math.max(0, this.minDuration());

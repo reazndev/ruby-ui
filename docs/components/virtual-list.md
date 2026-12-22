@@ -11,7 +11,7 @@ related: [list, listbox, table, sortable-list]
 
 # Virtual list
 
-A list on the CDK virtual scroll viewport: it draws only the rows in view, and its well fades at
+A list on the CDK virtual scroll viewport: it draws only the rows in view, and its [well](../terms.md#well) fades at
 the top and bottom edges while it scrolls. It tells the app when the user nears an edge, so the app
 can load the next page.
 
@@ -30,6 +30,11 @@ can load the next page.
 ```ts
 import { RubyVirtualListImports } from '@reazndev/ruby-ui/virtual-list';
 // imports: [RubyVirtualListImports]
+
+protected readonly logs = Array.from({ length: 500 }, (_, i) => ({
+  at: `12:${String(i % 60).padStart(2, '0')}`,
+  message: `Request ${i + 1} finished`,
+}));
 ```
 
 ```html
@@ -60,7 +65,7 @@ Supply a `rubyVirtualItem` template whenever the list has items. Its root elemen
 | `lines` | Rows on the surrounding ground, with a hairline under each | Dense logs and tables without a panel |
 
 - `itemSize` is the row height in px. The rows take it as their height, so it must match what the
-  row template draws (the showcase uses 28, 34 and 44).
+  row template draws.
 - The list's height comes from `--vlist-h` (default 320px). Set it on the element:
   `style="--vlist-h: 480px"`, or in CSS on a wrapper.
 - `(reachedEnd)` and `(reachedStart)` fire when the user scrolls within `reachThreshold` px
@@ -85,7 +90,6 @@ import { RubyEmptyState } from '@reazndev/ruby-ui/empty-state';
 
 ```html
 <!-- Loading: bones over sample rows until the first items arrive -->
-<!-- Bind loading directly when using the Virtual List import from @reazndev/ruby-ui/data. -->
 <ruby-virtual-list [items]="rows()" [loading]="loading()" [itemSize]="36">
   <ng-template rubyVirtualItem let-row>{{ row.name }}</ng-template>
 </ruby-virtual-list>
@@ -133,7 +137,8 @@ none for varying heights. Ignore `reachedEnd` while a page is loading or when th
 - Keep every row the same height unless you pass a `strategy`. A row taller than `itemSize` is
   clipped; a shorter one leaves a gap.
 - Use `well` in a card or panel, and `lines` for dense data that sits on the page.
-- Keep rows to one line. Truncate the long part with an ellipsis instead of wrapping.
+- Keep rows to one line. Fade a long part out at the edge (a `mask-image` gradient) instead of
+  wrapping or ending it in an ellipsis.
 - Give the list a clear empty state with `ruby-empty-state` when a filter can return nothing.
 - Put the column labels above the list, not inside it; the rows scroll and the labels must not.
 

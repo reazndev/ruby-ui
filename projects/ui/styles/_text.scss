@@ -2,6 +2,13 @@
 // remaining space, so twice that inset centres the capitals and the caret.
 $cap-inset: 0.1em;
 
+// iOS zooms the page when a field with text under 16px takes focus, so touch screens get 16px.
+@mixin touch-size($size) {
+  @media (pointer: coarse) {
+    font-size: max(16px, $size);
+  }
+}
+
 // Clipped labels need room for accents and descenders outside the cap box.
 @mixin center-label {
   @supports (text-box: trim-both cap alphabetic) {

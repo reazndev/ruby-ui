@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -11,6 +11,7 @@ import {
   ElementRef,
   inject,
   input,
+  PLATFORM_ID,
   signal,
   TemplateRef,
   viewChild,
@@ -162,11 +163,13 @@ export class RubyToc {
       destroyRef.onDestroy(() => zone.destroy());
     });
     destroyRef.onDestroy(() => this.release?.());
+    // The server has no layout to read the current section from.
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
     effect((onCleanup) => {
       const root = this.root();
       const items = this.items();
       const win = this.doc.defaultView;
-      if (!win) {
+      if (!win || !browser) {
         return;
       }
       const target: HTMLElement | Window = root ?? win;

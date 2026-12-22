@@ -1,8 +1,21 @@
-export * from './float';
-export * from './arrow';
+export { type FloatMotionOptions, provideRubyOverlays, type RubyOverlayConfig } from './float';
 export * from './popover';
 export * from './tooltip';
-export * from './menu';
+export {
+  RubyContextMenu,
+  RubyContextMenuTrigger,
+  RubyMenu,
+  RubyMenubar,
+  RubyMenuGroup,
+  RubyMenuImports,
+  RubyMenuItem,
+  RubyMenuItemCheckbox,
+  RubyMenuItemRadio,
+  RubyMenuItemRadioGroup,
+  RubyMenuLabel,
+  RubyMenuTrigger,
+  RubySubmenuTrigger,
+} from './menu';
 export {
   RubyDialog,
   RubyDialogActions,

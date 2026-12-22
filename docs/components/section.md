@@ -30,7 +30,7 @@ import { RubySection } from '@reazndev/ruby-ui/section';
 
 ```html
 <ruby-section heading="Billing" description="Plan, seats and invoices.">
-  <ruby-card>…</ruby-card>
+  <ruby-card>Team plan, 8 seats</ruby-card>
 </ruby-section>
 ```
 
@@ -52,7 +52,7 @@ import { RubySection } from '@reazndev/ruby-ui/section';
 | `layout` | `stacked` (default), `aside` | `aside` puts the heading in a left column when the section is at least 720px wide, and stacks below that |
 | `size` | `md` (default), `sm` | `sm` is the smaller group heading for sections inside a page section |
 
-CSS: `--sec-gap` is the space between heading and content.
+CSS: `--ruby-section-gap` is the space between heading and content.
 
 ## Patterns
 

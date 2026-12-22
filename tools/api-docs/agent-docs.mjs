@@ -23,6 +23,7 @@ The stylesheet sets body text to var(--fg), the background to var(--page)
 and the font to var(--font). Import standalone components in the template owner.
 Elements use ruby-* names and attributes use rubyName. Icons use camel-cased
 Lucide names with the ruby prefix, such as rubyArrowUpRight from @reazndev/ruby-ui/icons.
+Guides marked Experimental can change in a minor release. Everything else follows semantic versioning.
 [API reference](api.md)
 `;
 

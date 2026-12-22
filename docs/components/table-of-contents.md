@@ -41,9 +41,9 @@ readonly sections: RubyTocItem[] = [
   <ruby-toc [items]="sections" />
   <article>
     <h2 id="intro">Introduction</h2>
-    …
+    <p>What the engine draws.</p>
     <h3 id="paint">Paint</h3>
-    …
+    <p>Where the fill comes from.</p>
   </article>
 </div>
 ```
@@ -110,7 +110,7 @@ readonly sections: RubyTocItem[] = [
 
 - The list is a `nav` named by `label`. The current entry gets `aria-current="location"`.
 - Links are real anchors to `#id`. Clicking one moves the thumb or fill straight to it and scrolls the
-  heading to the top of the scroll area (smoothly, or instantly at Instant speed). The mark stays
+  heading to the top of the scroll area (smoothly, or instantly at [Instant](../terms.md#speed-and-instant) speed). The mark stays
   on the clicked entry until that scroll ends. An article with its own scroll root scrolls independently of the page.
 - The progress fill eases between links at move speed and is instant at Instant speed. A scroll by
   keyboard lands the fill at once, so it never trails a held key. The rail is decoration and hidden

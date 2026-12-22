@@ -66,7 +66,7 @@ export class RubyCollapsibleTrigger {}
  * Shared CSS of collapsible and accordion content and of turning chevrons. The inline-row trigger
  * look sits at zero specificity so a component with its own trigger (reasoning) restyles it freely.
  */
-export const RUBY_DISCLOSURE_STYLES = `
+const RUBY_DISCLOSURE_STYLES = `
   /* Public knobs (docs/restyling.md): --ruby-collapsible-padding, -gap, -radius, -font-size, on the
      trigger. Each is only read, with today's value as the fallback, so an unset knob changes nothing. */
   :where(.ruby-collapsible-trigger) {

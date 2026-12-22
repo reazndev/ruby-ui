@@ -11,6 +11,8 @@ related: [dither, shaders, ascii-art, video-source, gradient]
 
 # ASCII
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A directive that renders the media inside a host as a grid of characters, each one picked by how
 bright that part of the picture is.
 
@@ -95,7 +97,7 @@ readonly blocks = ' .·:░▒▓█';
 
 - The effect is visual only. The media stays in the DOM, hidden, so its `alt` is what a screen reader
   hears. Write a real `alt` for art that means something; `alt=""` for decoration.
-- The `view` scramble and the `hover` wave animate on the global speed. At Instant the effect draws
+- The `view` scramble and the `hover` wave animate on the [global speed](../terms.md#speed-and-instant). At Instant the effect draws
   one still frame.
 - The pointer ripple moves with the mouse. Set `pointer` to false for anything that should not move
   under the cursor.

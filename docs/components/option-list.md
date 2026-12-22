@@ -24,21 +24,22 @@ are for a new picker.
 
 ## Quick start
 
-A custom select body. The primitive owns the keyboard and the active option; the list shows it and
-asks the primitive to activate what the pointer is over.
+A custom select body. The select primitive owns the keyboard and the active option. The list shows
+it and asks the primitive to activate what the pointer is over. Render this component inside the
+dropdown of an ng-primitives select.
 
 ```ts
+import { input } from '@angular/core';
 import { RubyOptionListImports } from '@reazndev/ruby-ui/option-list';
 import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
-import { input } from '@angular/core';
 import { NgpSelectOption, injectSelectState } from 'ng-primitives/select';
 // imports: [RubyOptionListImports, NgpSelectOption]
 
-readonly state = injectSelectState<string>();
+protected readonly state = injectSelectState<string>();
 readonly options = input.required<readonly RubyPickOption<string>[]>();
 readonly value = input<string>();
 
-activate(id: string) {
+protected activate(id: string) {
   this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
 }
 ```
@@ -101,12 +102,32 @@ screen readers, so give each option an `aria-label` that names its group.
 
 ```html
 <!-- A list in the page: quiet until the pointer or focus is in it -->
-<ruby-option-list [quiet]="!focused()" [active]="active()" (activate)="activate($event)">…</ruby-option-list>
+<ruby-option-list [quiet]="!focused()" [active]="active()" (activate)="activate($event)">
+  <ng-content />
+</ruby-option-list>
 
 <!-- Several picks: picked rows are tinted -->
 <ruby-option-list multiple [active]="active()" (activate)="activate($event)">
-  <div ngpComboboxOption …><ruby-option-content [option]="o" [selected]="picked.includes(o.value)" /></div>
+  @for (o of options(); track o.value) {
+    <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value">
+      <ruby-option-content [option]="o" [selected]="picked().includes(o.value)" />
+    </div>
+  }
 </ruby-option-list>
+```
+
+### Rank options by a search
+
+`rankOptions(options, query)` from `@reazndev/ruby-ui/pickers` returns the options that match,
+best first, using each option's `label` and `keywords`. An empty query returns them all in order.
+Pass the same `query` to `ruby-option-content` to bold the matching letters.
+
+```ts
+import { computed, signal } from '@angular/core';
+import { rankOptions } from '@reazndev/ruby-ui/pickers';
+
+protected readonly query = signal('');
+protected readonly matches = computed(() => rankOptions(this.options(), this.query()));
 ```
 
 ## Design advice
@@ -122,7 +143,6 @@ screen readers, so give each option an `aria-label` that names its group.
 
 - The primitive owns the keyboard, the active option and `role="option"`. Do not add key handlers to
   the list.
-- With `reposition`, the open panel follows its field as the page scrolls.
 - A press in a gap between rows does not move focus out of the list.
 - The highlight slides to the active option and follows the pointer to the nearest row, so the
   gaps between rows are never dead.
@@ -138,7 +158,7 @@ screen readers, so give each option an `aria-label` that names its group.
 | `--ruby-option-list-row-height` | Minimum height of an option row | `--h-row` (32px) |
 | `--ruby-option-list-row-radius` | Corner radius of the rows and the highlight | `--row-r` (10px) |
 | `--ruby-option-list-panel-padding` | Padding of the select, combobox and multi-select panel | 4px |
-| `--ruby-option-list-panel-radius` | Corner radius of that panel; the G2 shape follows it | `--r-float` (14px) |
+| `--ruby-option-list-panel-radius` | Corner radius of that panel; the [G2](../terms.md#g2-corners) shape follows it | `--r-float` (14px) |
 
 Set them on one element, a container or `:root`. The select, combobox and multi-select panels open
 in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md).
@@ -146,19 +166,8 @@ in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md
 ## Gotchas
 
 - Custom row, group and empty templates use `RubyOptionTemplate`, `RubyOptionGroupTemplate` and
-  `RubyOptionEmptyTemplate` from `@reazndev/ruby-ui/pickers`. See [Select](select.md#grouped-options-and-custom-rows).
-
-- Rows must carry the primitive's option directive (`ngpSelectOption`, `ngpListboxOption` or
+  `RubyOptionEmptyTemplate` from `@reazndev/ruby-ui/pickers`. See
+  [Select](select.md#grouped-options-and-custom-rows).
+- Each row needs the primitive's option directive (`ngpSelectOption`, `ngpListboxOption` or
   `ngpComboboxOption`). A row without `role="option"` gets no pointer following.
-- The `rubySkeleton` demo on the showcase adds `role="option"` by hand. Real pickers get it from
-  ng-primitives; a `loading` input on the picker is the supported skeleton.
-- `rubyPickFloat` turns a picker's dropdown into the well that slides out from under its trigger.
-  It needs `cupShape` and `rubyLayer="-2"` on the `.ruby-pick-surface` inside, and the picker's
-  primitive must use `PICK_OFFSET` (select config) or `RUBY_COMBO_PROVIDERS` (combobox config), so
-  the well's edge sits on the trigger's centre line. Reserve the overlap and row padding before
-  the overlay measures the list, even before the shape SVGs appear.
-  The list can flip above or below the field. When you zoom in and pan, the list moves
-  with the field, even if part of it goes off screen.
-- Not exported from the package index: `rubyPickFloat` (`RubyPickFloat`) and `ruby-range-band`. Use them
-  only inside the library.
-
+- For a loading list in a ready picker, use the picker's `loading` input.

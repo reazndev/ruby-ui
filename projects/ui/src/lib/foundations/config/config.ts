@@ -85,7 +85,6 @@ const STYLE_TOKENS: Readonly<Record<keyof RubyStyleConfig, string>> = {
   highlight: '--hl',
   gradient: '--grad',
   ring: '--ring',
-  glass: '--glass',
   font: '--font',
   fontMono: '--font-mono',
   focusWidth: '--focus-width',

@@ -10,6 +10,8 @@ related: [text-reveal, animate-height, layout-transition, pricing]
 ---
 # In view and stagger
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Plays a rise-and-fade entrance once, when an element first scrolls into view. A list's children can
 enter one after another.
 
@@ -27,10 +29,11 @@ enter one after another.
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
 import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
 // imports: [RubyInViewImports, RubyShape, RubyLayer]
+protected readonly items = [{ id: 1, name: 'Design' }, { id: 2, name: 'Build' }];
 ```
 
 ```html
-<section rubyInView>…</section>
+<section rubyInView>What we do</section>
 
 <ul rubyStagger [rubyStaggerStep]="70">
   @for (item of items; track item.id) {
@@ -54,7 +57,7 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
 |---|---|
 | `rubyInView` | Attribute only. One entrance for the host. |
 | `rubyStagger` | Attribute. The items are the host's element children. SVG shape layers are skipped. |
-| `rubyStaggerStep` | Milliseconds between items at the default speed. Default 50. The block and pricing use 70, the project grid 60. |
+| `rubyStaggerStep` | Milliseconds between items at the default speed. Default 50. |
 | `rubyStaggerTarget` | A selector for the items when they sit deeper, for example `.card`. |
 
 ## Patterns
@@ -88,7 +91,7 @@ import { RubyInViewImports } from '@reazndev/ruby-ui/in-view';
   order, so keyboard focus can reach them before they show.
 - Motion: each item rises 12 px and fades in with an ease-out. Delay is the step times its position, capped so the run fits 360 ms.
   It plays once.
-- At Instant nothing is hidden, and a printed page shows every item.
+- At [Instant](../terms.md#speed-and-instant) nothing is hidden, and a printed page shows every item.
 
 ## Gotchas
 
@@ -97,5 +100,5 @@ Removing the directive cancels its entry animations, including any still waiting
 - The animation starts as soon as the element touches the viewport, even on a page too short to scroll.
 
 - Items are collected once, after the first render. Items added later do not animate.
-- To replay the entrance, re-create the element. The showcase re-keys its block with `@for`.
+- To replay the entrance, re-create the element, for example by putting it in a `@for` and changing its `track` key.
 - `rubyStaggerTarget` takes a selector, not a template reference.

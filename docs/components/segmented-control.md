@@ -11,7 +11,7 @@ related: [toggle-group, toggle-button, tabs, radio-group, select]
 
 # Segmented control
 
-A −1 tray of `rubyToggle` options with one flat quiet thumb that slides to the picked option; single
+A [−1](../terms.md#layers) tray of `rubyToggle` options with one flat quiet thumb that slides to the picked option; single
 choice, with form support.
 
 Long labels fade at the trailing edge. The label keeps room above and below for accents and descenders.
@@ -32,7 +32,7 @@ Long labels fade at the trailing edge. The label keeps room above and below for 
 import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
 // imports: [RubySegmentedImports]
 
-range = 'day';
+range: string | null = 'day';
 ```
 
 ```html
@@ -107,6 +107,30 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   <button rubyToggle="day">Day</button>
   <button rubyToggle="week">Week</button>
 </ruby-segmented>
+```
+
+### Error state
+
+Put the control in a [form field](form-field.md) to show a message once it has been touched or
+changed. On submit, call `markAllAsTouched()` so untouched controls show theirs too.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubySegmentedImports]
+
+protected readonly billing = new FormControl<string | null>(null, Validators.required);
+```
+
+```html
+<ruby-form-field>
+  <ruby-segmented [formControl]="billing" aria-label="Billing">
+    <button rubyToggle="month">Monthly</button>
+    <button rubyToggle="year">Yearly</button>
+  </ruby-segmented>
+  <p rubyError="required">Pick how you want to pay.</p>
+</ruby-form-field>
 ```
 
 ## Design advice

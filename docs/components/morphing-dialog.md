@@ -11,6 +11,8 @@ related: [morphing-popover, dialog-and-alert-dialog, lightbox]
 
 # Morphing dialog
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A card with a cover, title and meta that expands into a modal dialog: the cover, title and meta
 travel to their places in the dialog while the page blurs behind it.
 
@@ -103,7 +105,7 @@ protected readonly rubyArrowUpRight = rubyArrowUpRight;
 - Pressing scales the cover and text with the card.
 - The card surface, cover, title and meta travel to their places in the dialog (the body
   and close button fade in once there is room), the page scrim fades in, and the dialog returns
-  to the card faster along the same path. Everything scales with the global speed; at Instant it opens at once.
+  to the card faster along the same path. Everything scales with the [global speed](../terms.md#speed-and-instant); at Instant it opens at once.
 
 ## Gotchas
 

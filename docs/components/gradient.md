@@ -11,6 +11,8 @@ related: [hero, dither, ascii, shaders, image]
 
 # Gradient
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 An animated, decorative color field drawn into a canvas, with folds that rise from the ground
 color and melt back into it.
 
@@ -87,8 +89,8 @@ The pixel effect reads a canvas that is a direct child of its host. See [dither]
 
 ## Design advice
 
-- Pick stops that keep their value in both themes. The showcase's 8-stop set uses only steps that
-  do not flip; the light end of some color scales flips in dark mode.
+- Pick stops that keep their value in both themes. The light end of some color scales
+  flips in dark mode, so check a set in both themes.
 - Keep the first stop as the page ground, so the field melts into the surface around it.
 - Put text on a gradient only where the contrast holds at the brightest stop.
 - Use the default 5 stops for most backdrops. Use more stops for a richer look, not for more motion.
@@ -98,13 +100,13 @@ The pixel effect reads a canvas that is a direct child of its host. See [dither]
 
 - The canvas is `aria-hidden="true"`. It is decoration; give the text on top its own name and
   contrast.
-- It animates on the global speed. At Instant, and under reduced motion, it draws one still frame.
+- It animates on the [global speed](../terms.md#speed-and-instant). At Instant, and under reduced motion, it draws one still frame.
 - It pauses when it is off screen, so a long page does not keep it running.
 
 ## Gotchas
 
 - The host is 100% by 100%, so the parent must have a size; the canvas takes its size from it.
-- As a pixel-effect source, set `[grain]="0"`, as the showcase does.
+- As a pixel-effect source, set `[grain]="0"`.
 - `resolution` caps the canvas's backing pixels. Leave it unset for a hero that must look sharp on a
   high-DPI screen.
 - Colors are tokens or CSS colors. A hex value does not follow the theme.

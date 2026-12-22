@@ -52,9 +52,9 @@ i = 0;
 
 ## Options
 
-Set `[autoplay]="5000"` to advance every five seconds. Hover, keyboard focus and Instant motion pause it. Use `loop` or `[loop]="false"` to override the default.
+Set `[autoplay]="5000"` to advance every five seconds. Hover, focus inside and [Instant](../terms.md#speed-and-instant) motion pause it. Use `loop` or `[loop]="false"` to override the default.
 
-`autoplayPause` sets what pauses autoplay. Keyboard focus inside always pauses it, and Instant motion, which `prefers-reduced-motion` starts at, turns it off.
+`autoplayPause` sets what pauses autoplay. Focus inside, from the keyboard or a click, always pauses it, and Instant motion, which `prefers-reduced-motion` starts at, turns it off.
 
 | `autoplayPause` | Pauses on | Use it for |
 |---|---|---|
@@ -133,7 +133,7 @@ readonly current = signal(0);
 - Use `peek` by default. Use `deck` only for a few cards where the stacking is the design.
 - Keep slides to a handful. Twenty slides is a list problem: use a grid or a table.
 - Give slides one ratio so the row does not jump in height as it moves.
-- The buttons and dots are +1 controls in a −1 tray.
+- The buttons and dots are [+1](../terms.md#layers) controls in a −1 tray.
 - Build custom controls from library buttons, so they match the rest of the page. Keep the default bar unless the design needs something it cannot show.
 
 ## Accessibility and motion

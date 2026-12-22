@@ -18,6 +18,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NgpFormControl } from 'ng-primitives/form-field';
 import {
   ngpInputOtp,
   NgpInputOtpInput,
@@ -45,7 +46,7 @@ import { injectLabelOr } from '../services/labels';
  */
 @Component({
   selector: 'ruby-otp',
-  imports: [NgpInputOtpInput, NgpInputOtpSlot, RubyShape, RubyLayer, RubyIndicator],
+  imports: [NgpFormControl, NgpInputOtpInput, NgpInputOtpSlot, RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
@@ -70,6 +71,8 @@ import { injectLabelOr } from '../services/labels';
     <input
       #code
       ngpInputOtpInput
+      ngpFormControl
+      [ngpFormControlDisabled]="busy() || disabled() || formDisabled()"
       [readOnly]="busy() || readonly()"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-invalid]="invalid() || null"
@@ -160,7 +163,7 @@ export class RubyOtp implements ControlValueAccessor {
   });
   protected readonly separators = computed(() => this.separatorsBefore(this.length() - 1));
   private readonly slots = viewChildren<ElementRef<HTMLElement>>('slot');
-  private readonly formDisabled = signal(false);
+  protected readonly formDisabled = signal(false);
   private readonly motion = inject(RubyMotion);
 
   private readonly state = ngpInputOtp({

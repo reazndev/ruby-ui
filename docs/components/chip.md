@@ -25,13 +25,21 @@ drops it.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyChip } from '@reazndev/ruby-ui/chip';
 // imports: [RubyChip]
-// drop(tag) removes the tag from your list
+
+readonly tags = signal(['Design', 'Docs']);
+
+drop(tag: string) {
+  this.tags.update((tags) => tags.filter((t) => t !== tag));
+}
 ```
 
 ```html
-<ruby-chip variant="tint" tone="info" removable [removeLabel]="'Remove ' + tag" (removed)="drop(tag)">{{ tag }}</ruby-chip>
+@for (tag of tags(); track tag) {
+  <ruby-chip variant="tint" tone="info" removable [removeLabel]="'Remove ' + tag" (removed)="drop(tag)">{{ tag }}</ruby-chip>
+}
 <ruby-chip>Draft</ruby-chip>
 ```
 
@@ -47,7 +55,7 @@ import { RubyChip } from '@reazndev/ruby-ui/chip';
 
 | Variant | Looks like | Use it for |
 |---|---|---|
-| `sunken` (default) | −1 field pill, quiet text | Filters, tags, neutral labels |
+| `sunken` (default) | [−1 field](../terms.md#layers) pill, quiet text | Filters, tags, neutral labels |
 | `tint` | Pill tinted in `tone` | Categories and statuses where colour helps: Bug, Ready |
 
 - `tone`: only `tint` uses it. `sunken` ignores it.
@@ -82,7 +90,7 @@ import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
 
 ## Design advice
 
-- Put chips in a wrapping flex row with a gap (the showcase uses 8px).
+- Put chips in a wrapping flex row with a gap (8px works well).
 - Use `tint` for categories and statuses, and `sunken` for tags and filters.
 - The label lines up with the leading icon and remove button. A long label fades at the edge.
 - Make `removable` true only when the data really can drop the item.
@@ -94,7 +102,7 @@ import { RubyAvatar } from '@reazndev/ruby-ui/avatar';
   next chip's remove button, else the previous one. With no neighbour, focus is not moved.
 - A non-removable chip is plain text: no role, no focus.
 - Motion: removal folds the chip to zero width with a fade, a slight shrink and a blur, so the chips
-  after it slide along. A chip that moves up to another line glides there. At Instant it removes at once. Durations follow the global speed.
+  after it slide along. A chip that moves up to another line glides there. At [Instant](../terms.md#speed-and-instant) it removes at once. Durations follow the global speed.
 
 ## Restyling
 
@@ -111,6 +119,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - The chip does not remove itself. `removed` fires after the animation; if the handler does not drop
-  the item, the chip stays, with pointer events off.
+  the item, the chip stays in the page, folded to zero width and invisible. At Instant it stays visible,
+  and its remove button does nothing more.
 - `tone` has no effect on `sunken` chips.
 - The default `removeLabel` is generic ("Remove"); set a name per chip for screen readers.

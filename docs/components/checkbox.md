@@ -24,8 +24,11 @@ control, and its text is the label.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyCheckbox } from '@reazndev/ruby-ui/checkbox';
 // imports: [RubyCheckbox]
+
+readonly terms = signal(false);
 ```
 
 ```html
@@ -72,11 +75,34 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-checkbox name="news" [(ngModel)]="news">Newsletter</ruby-checkbox>
 ```
 
+### Required checkbox with an error
+
+A checkbox carries its own label, so put the message under it instead of using a form field.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyCheckbox]
+
+readonly accept = new FormControl(false, { nonNullable: true, validators: Validators.requiredTrue });
+
+submit() {
+  this.accept.markAsTouched();
+}
+```
+
+```html
+<ruby-checkbox [formControl]="accept">Accept terms</ruby-checkbox>
+@if (accept.touched && accept.invalid) {
+  <p role="alert">Accept the terms to continue.</p>
+}
+<button type="button" (click)="submit()">Continue</button>
+```
+
 ## Design advice
 
 - Keep labels short. A long label wraps beside the box; don't put links or buttons inside it.
 - Indent the children under a select-all, so the parent reads as the group.
-- A checkbox that must be ticked (terms) gets a form field error on submit, so the reason is shown.
+- A checkbox that must be ticked (terms) shows a message under it on submit, so the reason is clear.
 - Don't use a checkbox for an action that fires at once; that is a switch or a button.
 
 ## Accessibility and motion
@@ -86,7 +112,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Keyboard (Space), checked state and the mixed state for indeterminate come from ng-primitives.
 - The text content is the accessible name. Don't add a `rubyLabel`; there is no label element to link.
 - The whole element is the hit target, not just the box.
-- The tick (and the dash) draws in as the box turns ruby. The draw scales with the global speed.
+- The tick (and the dash) draws in as the box turns ruby. The draw scales with the [global speed](../terms.md#speed-and-instant).
 
 ## Restyling
 
@@ -101,4 +127,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- With one-way `[checked]`, the box cannot change on its own. Add `(checkedChange)` or use `[(checked)]`.
+- With one-way `[checked]`, a click still toggles the box, and your value does not follow. Add
+  `(checkedChange)` or use `[(checked)]`.

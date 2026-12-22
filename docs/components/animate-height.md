@@ -10,6 +10,8 @@ related: [collapsible, form-field, layout-transition, banner]
 ---
 # Animate height
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Eases the host's height to its new size whenever its children are added, removed or resized, and
 fades new children in.
 
@@ -24,8 +26,11 @@ fades new children in.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/animate-height';
 // imports: [RubyAnimateHeight]
+
+readonly error = signal(false);
 ```
 
 ```html
@@ -90,9 +95,9 @@ import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
 - The directive hides nothing and announces nothing. For messages that appear, set `aria-live` on
   the host, as the form field does.
 - The clip during the tween keeps a focused field's ring inside the box while it grows.
-- Motion: the height eases out over the move duration. New children fade and rise. A removed
+- Motion: the height eases out over the move duration. New children fade and drop in. A removed
   child leaves a copy in its place that fades out at hover speed while the space closes over it.
-  At Instant every change applies at once.
+  At [Instant](../terms.md#speed-and-instant) every change applies at once.
 
 ## Gotchas
 
@@ -100,9 +105,8 @@ import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
   placed, and an unpositioned host does not clip it, so it paints over what slides up below.
 
 - The first layout sets the starting height. Later changes animate.
-- Only direct children are watched for resizing. Children and text added or removed anywhere
-  inside, and attribute changes on the host or a direct child, start the tween before the frame is
-  drawn. An attribute change deeper down reaches it through the size of the direct child it changes.
+- Only direct children are watched for resizing. The host also animates when content is
+  added or removed anywhere inside it.
 - A child with its own CSS transition or its own `rubyAnimateHeight` moves itself; the host follows.
   If the host is already moving, it adjusts its target on the next frame.
 - Set no `height` in CSS on the host.

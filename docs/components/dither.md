@@ -11,6 +11,8 @@ related: [ascii, shaders, gradient, video-source, image]
 
 # Dither
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A directive that turns the media inside a host into a dithered picture of 2 to 4 colors taken from
 the theme tokens.
 
@@ -106,7 +108,7 @@ readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-700', '--ruby-bright'
 - The effect is visual only. The media stays in the DOM, so its `alt` is what a screen reader
   hears. Write a real `alt` for art that means something; `alt=""` for decoration.
 - `hover` needs a pointer. Do not rely on it for anything a keyboard or touch user must see.
-- The `view` entrance and the hover wipe animate on the global speed. At Instant the effect draws
+- The `view` entrance and the hover wipe animate on the [global speed](../terms.md#speed-and-instant). At Instant the effect draws
   one still frame.
 - The effect stops drawing when it is off screen.
 

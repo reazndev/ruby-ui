@@ -64,7 +64,14 @@ function reference(file) {
     }
     parts.push('## Complete example', fence('ts', example.ts), fence('html', example.html));
   }
-  const content = parts.join('\n\n') + '\n';
+  // The site and the package ship the guides and api.md, not the rest of docs/.
+  const content =
+    parts
+      .join('\n\n')
+      .replace(
+        /\]\(\.\.\/(?!api\.md)([\w-]+\.md)/g,
+        '](https://github.com/reazndev/ruby-ui/blob/main/docs/$1',
+      ) + '\n';
   return { file, meta, page, names, guide, example, content };
 }
 

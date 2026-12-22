@@ -23,7 +23,7 @@ import { RUBY_DURATION } from '../../foundations/motion/motion';
 import { nonZeroOr } from '../../foundations/numeric';
 
 /** Character ramp from empty to dense. The first character should be a space. */
-export const ASCII_RAMP = ' .:-=+*#%@';
+const ASCII_RAMP = ' .:-=+*#%@';
 
 /** `--token`, any CSS color, or `sampled` (the source's own colors). */
 type AsciiColor = string;
@@ -471,7 +471,7 @@ const wavePattern: AsciiPattern = (out, cols, rows, t, aspect) => {
   }
 };
 
-export const ASCII_PATTERNS = {
+const ASCII_PATTERNS = {
   torus: torusPattern,
   noise: noisePattern,
   wave: wavePattern,

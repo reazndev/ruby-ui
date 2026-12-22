@@ -293,7 +293,9 @@ export class RubyToolCall {
 
   constructor() {
     // When the spinner stops, it finishes its turn instead of snapping back to upright.
-    let was = this.status();
+    // Unset until the first run: a call that is already done when it appears has nothing to settle
+    // or announce.
+    let was: ReturnType<typeof this.status> | undefined;
     effect(() => {
       const status = this.status();
       untracked(() => {

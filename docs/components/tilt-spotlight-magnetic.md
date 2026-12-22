@@ -10,6 +10,8 @@ related: [project-grid, shape, in-view-and-stagger]
 ---
 # Tilt and spotlight
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Two pointer effects for surfaces. `rubyTilt` tilts the element toward the pointer, and `rubySpotlight`
 draws a soft light that follows it.
 
@@ -32,7 +34,7 @@ import { RubyTilt } from '@reazndev/ruby-ui/tilt';
 ```
 
 ```html
-<article class="card" rubyShape rubyLayer="1" rubySpotlight [rubyTilt]="3">…</article>
+<article class="card" rubyShape rubyLayer="1" rubySpotlight [rubyTilt]="3">Project cover</article>
 ```
 
 ## API
@@ -48,7 +50,7 @@ import { RubyTilt } from '@reazndev/ruby-ui/tilt';
 
 | Input | Use it for |
 |---|---|
-| `[rubyTilt]` | Largest tilt in degrees. Default 8. `0` turns tilt off. The project grid uses 3 for its cover look. |
+| `[rubyTilt]` | Largest tilt in degrees. Default 8. `0` turns tilt off. Use about 3 for cover art. |
 | `rubySpotlight` | No input. Set the glow size under [Restyling](#restyling). |
 
 ## Patterns
@@ -80,7 +82,7 @@ import { RubyTilt } from '@reazndev/ruby-ui/tilt';
 - Touch input is ignored. Pen counts as a pointer.
 - Tilt follows the pointer on a quick ease-out and eases back when it leaves.
 - The spotlight fades in over the hover duration.
-- At Instant tilt does not move. The spotlight still follows the pointer and appears at once.
+- At [Instant](../terms.md#speed-and-instant) tilt does not move. The spotlight still follows the pointer and appears at once.
 
 ## Restyling
 

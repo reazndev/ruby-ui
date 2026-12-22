@@ -11,6 +11,8 @@ related: [aspect-frame, surface-and-well, card-and-notch-card]
 
 # Shape clip
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A directive that clips its element to the outline of the nearest `rubyShape` box, so media takes the same corners and notches as the box.
 
 ## Use it when / not when

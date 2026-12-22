@@ -11,7 +11,7 @@ related: [button, skeleton, auto-skeleton, progress, status-dot, preloaders]
 
 # Spinner
 
-A small loading arc drawn in the current text color, for a short wait on one element. At Instant it
+A small loading arc drawn in the current text color, for a short wait on one element. At [Instant](../terms.md#speed-and-instant) it
 becomes still dots.
 
 ## Use it when / not when

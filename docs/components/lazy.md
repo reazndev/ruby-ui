@@ -18,7 +18,7 @@ you scroll near renders first.
 ## Use it when / not when
 
 - A long page whose sections below the first screen cost more to build than the first screen:
-  wrap each of those sections' bodies in `*rubyLazy`. Every showcase page does this.
+  wrap each of those sections' bodies in `*rubyLazy`.
 - Content that waits for data: [auto skeleton](auto-skeleton.md). Lazy only spreads out the work
   of building templates that can render now.
 - Content the user opens, such as a tab panel, a dialog or a collapsed section: those already
@@ -36,7 +36,7 @@ import { RubyLazy } from '@reazndev/ruby-ui/lazy';
 <section>
   <h2>Pricing</h2>
   <ng-container *rubyLazy>
-    <app-price-table />
+    <p>Three plans, billed monthly or yearly.</p>
   </ng-container>
 </section>
 ```
@@ -83,7 +83,7 @@ links find them before the content renders.
 - Placeholders are `aria-hidden` and empty. Text that has not rendered yet is missing from find in
   page and from screen readers for that moment, usually a few hundred milliseconds.
 - Content that renders while its placeholder is on screen fades in over the enter duration with
-  `--ease-out`. At Instant speed it appears at once. Content rendered before the first paint or
+  `--ease-out`. At [Instant speed](../terms.md#speed-and-instant) it appears at once. Content rendered before the first paint or
   off screen does not animate.
 
 ## Gotchas
