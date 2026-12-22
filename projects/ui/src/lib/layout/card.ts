@@ -86,7 +86,7 @@ export class RubyCard {
   readonly notch = input<RubyCorner>('top-right');
   readonly notchTarget = input<HTMLElement | null>(null);
 
-  private readonly action = contentChild(RubyCardAction);
+  private readonly action = contentChild(RubyCardAction, { descendants: false });
   protected readonly target = computed(() => this.notchTarget() ?? this.action()?.el ?? null);
   protected readonly kind = computed(() => NOTCH[this.notch()]);
 
