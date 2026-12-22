@@ -99,6 +99,7 @@
   background: none;
   color: var(--fg);
   font: 400 var(--ruby-command-menu-font-size, 15px) var(--font);
+  @include text.touch-size(var(--ruby-command-menu-font-size, 15px));
   outline: none;
 
   &::placeholder {

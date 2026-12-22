@@ -1,3 +1,4 @@
+@use '../../../styles/text';
 @use '../../../styles/interactions';
 
 // Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
@@ -39,6 +40,7 @@
   background: transparent;
   color: var(--fg);
   font: 400 var(--ruby-prompt-composer-font-size, 15px)/22px var(--font);
+  @include text.touch-size(var(--ruby-prompt-composer-font-size, 15px));
   resize: none;
   overflow-y: auto;
   scrollbar-width: thin;
