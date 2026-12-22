@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fixtureHost } from '../../fixture-host';
 import { RubyViewTransitionImports, withRubyViewTransitions } from '../effects/view-transitions';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { type RubyIconData } from '../icons/format';
 import { RubyIcon } from '../icons/icon';
 import { rubyCheck, rubyEyeOff } from '../icons/icons';
@@ -24,6 +25,15 @@ import { RubyTheme } from './theme/theme';
 })
 class IconHost {
   readonly icon = signal<RubyIconData>(rubyCheck);
+}
+
+@Component({
+  imports: [RubyAutoSkeleton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<section [rubySkeleton]="loading()"><p>Sample row</p></section>`,
+})
+class SkeletonHost {
+  readonly loading = signal(true);
 }
 
 @Component({ changeDetection: ChangeDetectionStrategy.OnPush, template: '' })
@@ -110,6 +120,25 @@ describe('On the server', () => {
     fixture.detectChanges();
     expect(paths().every((p) => Boolean(p.getAttribute('d')))).toBe(true);
     expect(() => fixture.destroy()).not.toThrow();
+  });
+
+  it('RubyIcon ends on a DOM that counts no element children', () => {
+    vi.spyOn(Element.prototype, 'childElementCount', 'get').mockReturnValue(0);
+    const fixture = TestBed.createComponent(IconHost);
+    fixture.detectChanges();
+    expect(fixtureHost(fixture).querySelectorAll('ruby-icon path').length).toBeGreaterThan(0);
+  });
+
+  it('RubyAutoSkeleton hides the sample content while it loads', () => {
+    const fixture = TestBed.createComponent(SkeletonHost);
+    fixture.detectChanges();
+    const region = fixtureHost(fixture).querySelector('section')!;
+    expect(region.getAttribute('data-ruby-skeleton')).toBe('pending');
+    expect(region.getAttribute('aria-busy')).toBe('true');
+
+    fixture.componentInstance.loading.set(false);
+    fixture.detectChanges();
+    expect(region.hasAttribute('data-ruby-skeleton')).toBe(false);
   });
 
   it('RubyViewTransitions navigates without touching the page', async () => {

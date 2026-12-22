@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 
 import { cursorOutline } from './g2';
-import { listen } from '../../foundations/dom';
+import { cancelFrame, listen } from '../../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubySpring } from '../../foundations/motion/spring';
 import { nonZeroOr } from '../../foundations/numeric';
@@ -115,7 +115,7 @@ export class RubyCursor {
       }
     });
     destroyRef.onDestroy(() => {
-      cancelAnimationFrame(this.raf);
+      cancelFrame(this.raf);
       this.region.removeAttribute('data-ruby-cursor');
       this.layer?.destroy();
     });

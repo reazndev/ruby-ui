@@ -33,16 +33,17 @@ export function dedent(code: string): string {
 
 /** Fills `parent` with highlighted tokens as spans, set as text so code is never parsed as HTML. */
 function drawTokens(parent: Element, tokens: readonly RubyToken[]): void {
-  parent.replaceChildren(
-    ...tokens.map(({ text, kind }) => {
-      const span = parent.ownerDocument.createElement('span');
-      if (kind !== '') {
-        span.className = `t-${kind}`;
-      }
-      span.textContent = text;
-      return span;
-    }),
-  );
+  // The server DOM has no replaceChildren or append.
+  while (parent.firstChild) {
+    parent.removeChild(parent.firstChild);
+  }
+  tokens.forEach(({ text, kind }) => {
+    const span = parent.appendChild(parent.ownerDocument.createElement('span'));
+    if (kind !== '') {
+      span.className = `t-${kind}`;
+    }
+    span.textContent = text;
+  });
 }
 
 const sameTokens = (a: readonly RubyToken[] | undefined, b: readonly RubyToken[]) =>
@@ -165,7 +166,8 @@ export class RubyCodeBlock {
       while (code.childElementCount > count) {
         code.lastElementChild!.remove();
       }
-      [...code.children].forEach((line, i) => {
+      // Array.from, not spread: the server DOM's children list is not iterable.
+      Array.from(code.children).forEach((line, i) => {
         if (!sameTokens(drawn[i], lines[i])) {
           // The line stays, so a fade it started when it was added is not started over.
           drawTokens(line.querySelector('.ruby-code-text')!, lines[i]);

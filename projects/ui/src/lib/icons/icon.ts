@@ -177,16 +177,18 @@ export class RubyIcon {
    */
   private draw(shape: Shape, count = shape.length): void {
     const svg = this.svg().nativeElement;
-    while (svg.childElementCount > count) {
-      svg.lastElementChild!.remove();
+    // childNodes, not children: the server DOM counts no element children in an icon that is not on
+    // the page, such as one projected into a slot that is not shown, so this would never end.
+    while (svg.childNodes.length > count) {
+      svg.lastChild!.remove();
     }
-    while (svg.childElementCount < count) {
+    while (svg.childNodes.length < count) {
       const path = svg.ownerDocument.createElementNS(SVG_NS, 'path');
       path.setAttribute('pathLength', '1');
       svg.appendChild(path);
     }
-    // Array.from, not spread: the server DOM's children list is not iterable.
-    Array.from(svg.children).forEach((el, i) => {
+    // Array.from, not spread: the server DOM's node lists are not iterable.
+    Array.from(svg.childNodes).forEach((el, i) => {
       if (!(el instanceof SVGElement)) {
         return;
       }

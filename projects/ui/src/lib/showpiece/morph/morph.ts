@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { createPortal, type NgpPortal } from 'ng-primitives/portal';
 
-import { cancelAnimations } from '../../foundations/dom';
+import { cancelAnimations, cancelFrame } from '../../foundations/dom';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubySpring } from '../../foundations/motion/spring';
 import { nonZeroOr } from '../../foundations/numeric';
@@ -34,7 +34,7 @@ export interface RubyBox {
 const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 
 /** The element's viewport box, with one radius on every corner (default: its computed top-left radius). */
-export function boxOf(el: Element, radius?: number): RubyBox {
+function boxOf(el: Element, radius?: number): RubyBox {
   const r = el.getBoundingClientRect();
   const R =
     radius ??
@@ -54,11 +54,6 @@ export function mixBox(a: RubyBox, b: RubyBox, p: number): RubyBox {
   const radius = (i: number) => Math.min(cap, Math.max(0, mix(a.radii[i], b.radii[i], p)));
   const radii: RubyBox['radii'] = [radius(0), radius(1), radius(2), radius(3)];
   return { x: mix(a.x, b.x, p), y: mix(a.y, b.y, p), width, height, radii };
-}
-
-/** `box` relative to `origin`'s top-left corner. */
-export function boxIn(box: RubyBox, origin: RubyBox): RubyBox {
-  return { ...box, x: box.x - origin.x, y: box.y - origin.y };
 }
 
 /**
@@ -286,7 +281,7 @@ function observeLayer(config: RubyMorphLayerConfig, layer: LayerLifecycle): void
   let resizing = 0;
   const resize = (): void => {
     const until = performance.now() + FOLLOW_RESIZE;
-    cancelAnimationFrame(resizing);
+    cancelFrame(resizing);
     const follow = (now: number) => {
       if (!layer.follow()) {
         return;
@@ -307,7 +302,7 @@ function observeLayer(config: RubyMorphLayerConfig, layer: LayerLifecycle): void
   const win = inject(DOCUMENT).defaultView;
   afterNextRender(() => win?.addEventListener('resize', resize));
   inject(DestroyRef).onDestroy(() => {
-    cancelAnimationFrame(resizing);
+    cancelFrame(resizing);
     win?.removeEventListener('resize', resize);
     layer.destroy();
   });

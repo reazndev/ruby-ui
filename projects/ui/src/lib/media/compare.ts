@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { NgpSlider, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
 
+import { cancelFrame } from '../foundations/dom';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubySpring } from '../foundations/motion/spring';
@@ -160,7 +161,7 @@ export class RubyCompare {
       this.shown();
       this.layers().forEach((s) => s.redraw());
     });
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    inject(DestroyRef).onDestroy(() => cancelFrame(this.frame));
   }
 
   // The primitive handles the grip. On the photos a touch can still turn into a page scroll.
@@ -223,7 +224,7 @@ export class RubyCompare {
    * A drag follows the pointer exactly, once the glide its press started has caught up with it.
    */
   private glide(to: number, jump: boolean): void {
-    cancelAnimationFrame(this.frame);
+    cancelFrame(this.frame);
     const now = performance.now();
     if (jump || !this.dragging) {
       this.landing = now + (jump ? 0 : this.motion.ms(RUBY_DURATION.move));

@@ -23,6 +23,9 @@ const routes = [
   'pickers',
   'blocks',
   'feedback',
+  'data',
+  'media',
+  'ai',
   'effects',
   'animate-height',
   'navigation',
@@ -56,6 +59,9 @@ const pageFailures = routes.flatMap((route) => {
     /<path[^>]* d="/.test(html) ? '' : `${name}: no resting icon path`,
     html.includes('<style id="ruby-config"') ? '' : `${name}: no ruby-config style tag`,
     html.includes('<style id="ruby-palette"') ? '' : `${name}: no ruby-palette style tag`,
+    name !== 'data' || html.includes('data-ruby-skeleton="pending"')
+      ? ''
+      : `${name}: the loading table shows its sample rows`,
   ].filter(Boolean);
 });
 const failures = [
