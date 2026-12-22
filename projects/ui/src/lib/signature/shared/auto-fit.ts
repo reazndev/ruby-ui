@@ -107,7 +107,7 @@ export class RubyAutoFit {
       this.mirror = this.doc.createElement('span');
       this.mirror.setAttribute('aria-hidden', 'true');
       this.mirror.style.cssText =
-        'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none';
+        'position:fixed;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
       this.doc.body.append(this.mirror);
     }
     const cs = getComputedStyle(this.el);

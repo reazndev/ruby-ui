@@ -78,7 +78,7 @@ export interface RubyLogo {
         ><ng-content select="[rubyBlockHead]"
       /></ng-container>
       <ruby-marquee [speed]="speed()">
-        @for (logo of logos(); track logo.label) {
+        @for (logo of logos(); track $index) {
           <span class="ruby-logo">
             @if (logo.path) {
               <svg
@@ -135,7 +135,7 @@ export class RubyLogoStrip {
             [speed]="speed()"
             [reverse]="$odd"
           >
-            @for (q of row; track q.name) {
+            @for (q of row; track $index) {
               <ruby-card class="ruby-quote-card">
                 @if (quoteSlot(); as custom) {
                   <ng-container

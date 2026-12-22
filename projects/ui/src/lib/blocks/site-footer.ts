@@ -78,11 +78,11 @@ export class RubyFooterLinkTemplate {
           class="ruby-footer-cols"
           [attr.aria-label]="labels.footer"
         >
-          @for (col of columns(); track col.heading) {
+          @for (col of columns(); track $index) {
             <div class="ruby-footer-col">
               <h3>{{ col.heading }}</h3>
               <ul>
-                @for (link of col.links; track link.label) {
+                @for (link of col.links; track $index) {
                   <li
                     ><a
                       rubyLink

@@ -276,7 +276,7 @@ export class RubyPriceTierCard {
           rubyStagger
           [rubyStaggerStep]="70"
         >
-          @for (t of tiers(); track t.name) {
+          @for (t of tiers(); track $index) {
             <ruby-price-tier
               [tier]="t"
               [period]="shownPeriod()"
