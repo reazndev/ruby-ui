@@ -232,6 +232,11 @@ async function imagesLoaded(page, preview) {
     await document.fonts.ready;
     document.fonts.dispatchEvent(new Event('loadingdone'));
   });
+  // Resize observers report only when the browser draws a frame, which a busy machine can put off
+  // until the clock has stopped. Wait for one, so the run below renders what they changed.
+  await page.evaluate(
+    () => new Promise((resolve) => new ResizeObserver(resolve).observe(document.documentElement)),
+  );
   // Let fade-ins that start on load finish.
   await page.clock.runFor(600);
 }
@@ -250,7 +255,8 @@ async function shootRoute({ route, keys }, theme) {
 }
 
 async function prepareRoute(page, route) {
-  await page.clock.install({ time: CLOCK_START });
+  // The clock runs until pauseAt, which throws once the time has passed. Start early to leave room.
+  await page.clock.install({ time: CLOCK_START.getTime() - 60_000 });
   // Demos that scatter dots or glyphs at random draw the same ones every run.
   await page.addInitScript(() => {
     let seed = 0x9e3779b9;
