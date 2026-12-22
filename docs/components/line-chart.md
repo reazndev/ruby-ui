@@ -94,7 +94,7 @@ Only the first visible series gets the faint fill. Lines stay bare so they don't
   ends; Escape clears it.
 - Screen readers get a summary sentence and a data table with every value.
 - Lines reveal from left to right on first view, a little faster than a full morph. Data changes and legend toggles morph the points with
-  ease-out. At Instant the chart appears at once.
+  ease-out. At [Instant](../terms.md#speed-and-instant) the chart appears at once.
 
 ## Restyling
 

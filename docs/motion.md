@@ -40,6 +40,34 @@ The legacy tokens `--ease-spring` and `--ease-bounce` both use `--ease-out`. The
 `spring()` function, `RubyMotion.spring` and `RubyMotion.bouncy` use the same curve. Existing
 bounce arguments have no effect.
 
+### RubySpring
+
+`RubySpring`, from `@reazndev/ruby-ui`, holds one number that moves with the ease-out curve. You
+pass the clock in, usually the `now` of an animation frame.
+
+| Member | What it does |
+| --- | --- |
+| `new RubySpring(value)` | Starts at rest at `value`. |
+| `to(target, duration, now)` | Starts a move from the value at `now` to `target`. A duration of 0 lands at once. |
+| `aim(target)` | Changes the target of the running move without restarting it, so it still lands on time. |
+| `at(now)` | The value at `now`. |
+| `settled(now)` | `true` once the move is over. Stop your animation loop here. |
+| `target` | Where the move ends. |
+
+Use `aim` when the destination shifts during a move, for example when the item you are sliding to
+resizes. `aim` on a settled spring jumps to the new value. Use `to` to animate there.
+
+```ts
+const spring = new RubySpring(0);
+spring.to(120, inject(RubyMotion).ms(260), performance.now());
+
+const frame = (now: number) => {
+  element.style.translate = `${spring.at(now)}px`;
+  if (!spring.settled(now)) requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+```
+
 ## Rules for every component
 
 1. **Origin.** Motion starts where the user acted. A +1 popup with a trigger starts inside its trigger's
@@ -124,8 +152,8 @@ reads (for example "Slow" for 5); unset, it reads the number.
 
 ## Using motion in an app
 
-The implementation notes mention internal helpers. `swapContent`, `RubyFloatGlide`,
-`RUBY_STAGGER_BUDGET` and `staggerStep` may change between builds. For app code use
+The rules above mention `swapContent`, `RubyFloatGlide`, `RUBY_STAGGER_BUDGET` and `staggerStep`.
+These are internal and not exported. For app code use
 [content swap](components/content-swap.md), [popover](components/popover.md)
 and [in-view and stagger](components/in-view-and-stagger.md).
 

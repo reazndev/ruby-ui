@@ -45,7 +45,7 @@ import { RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 
 ## Options
 
-| State | Attribute | Motion | Look on a shaped +1 element |
+| State | Attribute | Motion | Look on a shaped [+1](../terms.md#layers) element |
 |---|---|---|---|
 | Hover | `data-hover` (or `data-hot` from a hover zone) | Scales to `--push-hover` | Hover paint, tighter shadow |
 | Press | `data-press` | Scales to `--push` | Drop shadow goes, inner shadow appears |
@@ -91,11 +91,11 @@ protected readonly filter = rubyFunnel;
   shows only for keyboard use.
 - The element keeps its own role and name. Give icon-only elements an `aria-label`.
 - Hover scales the control down slightly. Pressing scales it down further. The label scales with
-  the control and keeps its alignment on release. Instant turns the easing off.
+  the control and keeps its alignment on release. [Instant](../terms.md#speed-and-instant) turns the easing off.
 
 ## Gotchas
 
 - Native `disabled` alone may not turn off the hover and press styles. Set `rubyInteractiveDisabled`
-  too, as the showcase does.
+  too.
 - If the element already has ng-primitives interactions (such as a `rubyButton`), those are reused.
 - Without a focusable element there is no focus ring at all.

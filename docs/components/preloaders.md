@@ -11,6 +11,8 @@ related: [cursor]
 
 # Preloaders
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A full-cover loading screen with a count, in three looks. It runs one lifecycle: intro, hold
 until progress reaches 1, exit, then `(done)`.
 
@@ -22,8 +24,11 @@ until progress reaches 1, exit, then `(done)`.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyCounterPreloader } from '@reazndev/ruby-ui/counter-preloader';
 // imports: [RubyCounterPreloader]
+protected readonly loaded = signal(0.4);
+protected readonly ready = signal(false);
 ```
 
 ```html
@@ -76,7 +81,7 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 - The host is `role="progressbar"` with `aria-label="Loading"` and `aria-valuenow` from progress.
   Add a more specific label on the host if the load has a name.
 - The count is decorative (`aria-hidden`); the host's `aria-valuenow` carries the value.
-- Motion: the intro and exit scale with the global speed. At Instant there is no motion: with no
+- Motion: the intro and exit scale with the [global speed](../terms.md#speed-and-instant). At Instant there is no motion: with no
   bound progress it emits `done` at once, otherwise it stays still until progress reaches 1.
 - The exit leaves a motion blur on the moving element; it is part of the look, not configurable.
 
@@ -85,7 +90,7 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 | Variable | Changes | Default |
 |---|---|---|
 | `--ruby-preloaders-color` | Color of the panel | `--page` |
-| `--ruby-preloaders-font-size` | Size of the word or the count, in every variant | Scales with the box: 28 to 64px (words), 44 to 128px (corner, rise), 28 to 52px (ring) |
+| `--ruby-preloaders-font-size` | Size of the word or the count, in every variant | Scales with the box: 44 to 128px (corner, rise), 28 to 52px (ring) |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 

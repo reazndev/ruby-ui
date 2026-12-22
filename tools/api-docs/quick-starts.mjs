@@ -2,19 +2,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// These guides give the component imports and class members alongside a template.
-// Compile the actual fences so a missing import cannot be supplied by the showcase.
+// Every guide gives its imports and class members alongside a template. Compile the actual fences,
+// so a missing import or member cannot be supplied by the showcase.
+const components = new URL('../../docs/components/', import.meta.url);
+/** Guides whose quick start is not a component template, such as app configuration. */
+const setupOnly = new Set([]);
 const guides = [
-  'call-to-action',
-  'dock',
-  'form-field',
-  'hotkey',
-  'morphing-dialog',
-  'number-field',
-  'rating',
-  'table',
-  'theme-toggle',
-  'toast-card',
+  ...fs
+    .readdirSync(components)
+    .filter((file) => file.endsWith('.md') && file !== 'README.md')
+    .map((file) => file.slice(0, -3))
+    .filter((guide) => !setupOnly.has(guide)),
   'icons',
 ];
 
@@ -28,7 +26,7 @@ export function quickStarts(dir) {
     const example = snippets.find((snippet) => snippet.includes('// imports:'));
     const template = section.match(/^```html\n([\s\S]*?)^```/m)?.[1];
     assert.ok(example && template, 'Missing quick start in ' + file);
-    const [imports, components, declarations] = example.split(/\/\/ imports: (\[[^\]]+\]).*\n/);
+    const [imports, used, declarations] = example.split(/\/\/ imports: (\[[^\]]+\]).*\n/);
     const [types, fields] = declarations.includes('// In the component')
       ? declarations.split('// In the component')
       : ['', declarations];
@@ -39,7 +37,7 @@ export function quickStarts(dir) {
       import { Component } from '@angular/core';
       ${imports}
       ${types}
-      @Component({imports: ${components}, template: ${JSON.stringify(template)}})
+      @Component({imports: ${used}, template: ${JSON.stringify(template)}})
       export class QuickStart { ${fields} }
     `,
     );

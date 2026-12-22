@@ -52,7 +52,7 @@ to = signal<Date | undefined>(undefined);
 | `look` | Looks like | Use it for |
 |---|---|---|
 | `presets` (default) | A button; the popover adds quick ranges beside the calendar | Reports and filters with common periods |
-| `field` | A −1 field with a chevron, showing the range as text, in the locale's short format | A range that should read like a value in a form |
+| `field` | A [−1 field](../terms.md#layers) with a chevron, showing the range as text, in the locale's short format | A range that should read like a value in a form |
 | `segments` | Start and end typed in place as day, month and year, with a calendar button at the end | Users who type dates, or ranges far from today |
 
 - Quick ranges: Last 7 days, Last 30 days, This month, Next 2 weeks. A preset sets both ends and closes.
@@ -96,6 +96,23 @@ shortcuts. Presets respect the calendar limits. Both endpoints must be available
 
 In `segments`, the range is set once both ends are whole, valid dates inside the limits and the end
 is not before the start. Until then the form value is `null`, and the segments keep what was typed.
+
+### Required range with an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import type { RubyDateRange } from '@reazndev/ruby-ui/pickers';
+// imports: [ReactiveFormsModule, RubyDateRangePicker]
+
+readonly stay = new FormControl<RubyDateRange | null>(null, Validators.required);
+```
+
+```html
+<ruby-date-range-picker [formControl]="stay" aria-label="Stay" />
+@if (stay.touched && stay.invalid) {
+  <p role="alert">Pick a start and an end date.</p>
+}
+```
 
 ## Design advice
 

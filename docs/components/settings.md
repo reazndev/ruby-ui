@@ -23,16 +23,20 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/segmented';
 import { RubySwitch } from '@reazndev/ruby-ui/switch';
 import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 // imports: [RubySettingsImports, RubySwitch, RubySegmentedImports]
+
+protected readonly mail = signal(true);
+protected readonly density = signal<string | null>('compact');
 ```
 
 ```html
 <ruby-settings-section heading="Notifications" description="Where we reach you.">
   <ruby-settings-row label="Email" description="A daily digest.">
-    <ruby-switch [(checked)]="mail" />
+    <ruby-switch [(checked)]="mail" aria-label="Email" />
   </ruby-settings-row>
   <ruby-settings-row label="Density">
     <ruby-segmented [(value)]="density" aria-label="Density">
@@ -54,7 +58,7 @@ import { RubySettingsImports } from '@reazndev/ruby-ui/settings';
 
 ## Options
 
-| Input | On | Meaning |
+| Input | Values | Meaning |
 |---|---|---|
 | `layout` (section) | `stacked` (default), `aside` | Stacked: heading and description above the card. Aside: heading in a left column on wide containers; stacks when narrow |
 | `loading` (section) | `false` (default) | Draws the controls as skeleton bones; labels stay readable |
@@ -129,4 +133,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - `label` is required on every row. Without it the control has no name.
 - Put `loading` on the section, not on each row. The row labels are exempt from the skeleton on purpose.
-- The card is −1. A second wrapper inside it sinks another step to −2 and reads as a nested well.
+- The card is [−1](../terms.md#layers). A second wrapper inside it sinks another step to −2 and reads as a nested [well](../terms.md#well).

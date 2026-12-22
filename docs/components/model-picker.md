@@ -11,6 +11,8 @@ related: [prompt-composer, listbox, segmented-control, popover]
 
 # Model picker
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A quiet text trigger, "Deep" plus a small gauge that fills one bar per effort level, opening a popover with the model list and an effort row.
 
 On short screens the list and effort controls scroll inside the popover.

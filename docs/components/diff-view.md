@@ -11,7 +11,7 @@ related: [code-block, copy-button]
 
 # Diff view
 
-Added and removed lines in the code block's −1 well, with gutters and a +/− mark on each changed row.
+Added and removed lines in the code block's [−1](../terms.md#layers) [well](../terms.md#well), with gutters and a +/− mark on each changed row.
 
 The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--font-mono` to use your own typeface.
 
@@ -26,6 +26,14 @@ The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--fon
 ```ts
 import { RubyDiffView } from '@reazndev/ruby-ui/diff-view';
 // imports: [RubyDiffView]
+
+readonly patch = [
+  '@@ -1,3 +1,3 @@',
+  ' export function clamp(value: number) {',
+  '-  return Math.max(0, value);',
+  '+  return Math.min(1, Math.max(0, value));',
+  ' }',
+].join('\n');
 ```
 
 ```html

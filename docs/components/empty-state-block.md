@@ -12,7 +12,7 @@ related: [line-chart, list, table, card-and-notch-card, surface-and-well, button
 # Empty state block
 
 What an empty list, panel or drop area shows: a message with an optional icon and action,
-stacked in a well or laid out in a row.
+stacked in a [well](../terms.md#well) or laid out in a row.
 
 ## Use it when / not when
 

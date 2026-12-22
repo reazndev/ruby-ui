@@ -11,7 +11,7 @@ related: [chip, status-dot, avatar, sliding-number]
 
 # Badge
 
-A small raised pill for a count or a short status, with a gradient cap and a top highlight; counts
+A small raised pill for a count or a short status, with a [gradient cap](../terms.md#cap) and a top highlight; counts
 roll to their new value.
 
 ## Use it when / not when
@@ -25,8 +25,11 @@ roll to their new value.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyBadge } from '@reazndev/ruby-ui/badge';
 // imports: [RubyBadge]
+
+readonly unread = signal(3);
 ```
 
 ```html
@@ -96,7 +99,7 @@ protected readonly rubyBell = rubyBell;
 - The badge does not say what it counts. Put that in the surrounding text or the control's label
   (for example a button's `aria-label`).
 - Colour is not the only cue: status badges also carry a word.
-- Motion: counts roll to the new value and the badge eases to its new width. The global speed applies.
+- Motion: counts roll to the new value and the badge eases to its new width. The [global speed](../terms.md#speed-and-instant) applies.
 
 ## Restyling
 

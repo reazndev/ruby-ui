@@ -68,9 +68,10 @@ protected readonly hot = signal<HTMLElement | null>(null);
   <button>Usage</button>
 </div>
 
-<!-- Hover roster: a list of items where the hot one is shown elsewhere -->
+<!-- A list where the hot item is shown elsewhere -->
 <div class="row" rubyShape rubyHoverZone=".item" (rubyHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)">
-  …
+  <button class="item" data-i="0">Ada</button>
+  <button class="item" data-i="1">Alan</button>
 </div>
 ```
 
@@ -91,7 +92,7 @@ protected readonly hovered = signal<number | null>(null);
 ## Accessibility and motion
 
 - Pointer only. Keyboard movement and focus belong to the items; in a toolbar or tab bar pair it
-  with a roving focus group, as the hover roster does.
+  with a roving focus group.
 - The hot state is not announced. Announce changes the user needs through the item's own text or
   a live region.
 - Motion rule 5: the nearest item is always hovered, and gaps stay visible. The hot item sinks

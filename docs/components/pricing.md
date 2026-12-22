@@ -30,6 +30,7 @@ import { RubyPricingImports } from '@reazndev/ruby-ui/pricing';
 import { RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyPricingImports]
 
+protected readonly picked = signal('');
 tiers: RubyPriceTier[] = [
   { name: 'Starter', monthly: 0, yearly: 0, features: ['Five projects'], cta: 'Start free' },
   { name: 'Team', monthly: 24, yearly: 19, features: ['Unlimited projects', 'SSO'], cta: 'Start trial', badge: 'Popular' },
@@ -43,7 +44,7 @@ period = signal<RubyPricingPeriod>('month');
   [tiers]="tiers"
   [(period)]="period"
   yearlyNote="−20%"
-  (choose)="start($event)" />
+  (choose)="picked.set($event.name)" />
 ```
 
 ## API
@@ -72,8 +73,8 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 - `href` on a tier makes its call to action a link, for a sales form or a checkout page. `(choose)`
   still fires on click.
 - `currency`: ISO code for the price format (default `EUR`).
-- `badge` on a tier: sets that tier on a −1 card with the badge on its top edge, cut into the card. The
-  badged tier's button becomes a primary (ruby) button; the others are secondary.
+- `badge` on a tier: sets that tier on a [−1 card](../terms.md#layers) with the badge on its top edge, cut into the card. The
+  badged tier's button becomes a primary ([ruby](../terms.md#base-and-ruby)) button; the others are secondary.
 - `(choose)` on `ruby-pricing` emits the tier; on `ruby-price-tier` it emits with no payload.
 
 ## Patterns
@@ -156,13 +157,13 @@ protected readonly check = rubyCheck;
 - Each tier's button is a normal button; `(choose)` is the only action the block adds.
 - The badge is visible text on the tier. Do not rely on its colour to mark the recommendation.
 - Motion: prices roll to the new value (number flow), tiers stagger in (70 ms at ×1), the badged
-  tier sits on its own card. All scale with the global speed; at Instant the change is immediate.
+  tier sits on its own card. All scale with the [global speed](../terms.md#speed-and-instant); at Instant the change is immediate.
 
 ## Restyling
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-pricing-radius` | Corner radius of each tier card; the G2 shape and badge notch follow it | `--r-card` (20px) |
+| `--ruby-pricing-radius` | Corner radius of each tier card; the [G2](../terms.md#g2-corners) shape and badge notch follow it | `--r-card` (20px) |
 | `--ruby-pricing-padding` | Padding inside each tier card | `24px 22px 22px` |
 | `--ruby-pricing-gap` | Space between tiers side by side | 16px |
 | `--ruby-pricing-font-size` | Size of the price | 40px |

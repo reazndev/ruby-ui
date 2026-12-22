@@ -31,7 +31,7 @@ import { RubyGrid } from '@reazndev/ruby-ui/grid';
 
 ```html
 <ruby-block id="features" eyebrow="Features" heading="Small parts you feel everywhere">
-  <ruby-grid>…</ruby-grid>
+  <ruby-grid><p>Shape engine</p></ruby-grid>
 </ruby-block>
 ```
 
@@ -89,7 +89,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 
 - The eyebrow is a paragraph, the heading is an `h2`.
 - The heading parts enter in sequence (stagger) and the content rises in the first time the block
-  scrolls into view. Both scale with the global speed; at Instant everything shows at once.
+  scrolls into view. Both scale with the global speed; at [Instant](../terms.md#speed-and-instant) everything shows at once.
 
 ## Restyling
 

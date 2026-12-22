@@ -11,11 +11,14 @@ related: [thread, streaming-text, reasoning-and-tool-call, prompt-composer]
 
 # Message
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 One chat turn: a recessed bubble for the user, a full-width answer on the ground for the assistant, and an action row that appears on hover or focus.
 
 ## Use it when / not when
 
-- Use it for each turn inside a [thread](thread.md).
+- Use it for each turn inside a [thread](thread.md). A message needs a `ruby-thread` around it, and
+  throws `NG0201` without one.
 - Answer text that streams: put [streaming-text](streaming-text.md) inside the message.
 - A notice about the app, not the conversation: [banner](banner.md) or [inline-alert](inline-alert.md).
 - `ruby-message-buttons` is the shared button list the actions use. Use `ruby-message-actions` instead.
@@ -23,18 +26,26 @@ One chat turn: a recessed bubble for the user, a full-width answer on the ground
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyMessageImports } from '@reazndev/ruby-ui/message';
 import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
-// imports: [RubyMessageImports, RubyStreamingText]
+import { RubyThread } from '@reazndev/ruby-ui/thread';
+// imports: [RubyThread, RubyMessageImports, RubyStreamingText]
+
+protected readonly busy = signal(false);
+protected readonly answer = signal('This release adds a time field and a file upload.');
+protected readonly rating = signal<'up' | 'down' | null>(null);
 ```
 
 ```html
-<ruby-message from="user">Summarize the release notes.</ruby-message>
+<ruby-thread>
+  <ruby-message from="user">Summarize the release notes.</ruby-message>
 
-<ruby-message [streaming]="busy()">
-  <ruby-streaming-text [text]="answer()" [streaming]="busy()" />
-  <ruby-message-actions [text]="answer()" [(rating)]="rating" (retry)="ask()" />
-</ruby-message>
+  <ruby-message [streaming]="busy()">
+    <ruby-streaming-text [text]="answer()" [streaming]="busy()" />
+    <ruby-message-actions [text]="answer()" [(rating)]="rating" (retry)="busy.set(true)" />
+  </ruby-message>
+</ruby-thread>
 ```
 
 ## API
@@ -51,7 +62,7 @@ import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 
 | Input | Values | Use it for |
 |---|---|---|
-| `from` | `assistant` (default), `user` | User: a −1 bubble on the right, actions beside it on hover screens. Assistant: full width on the ground |
+| `from` | `assistant` (default), `user` | User: a [−1](../terms.md#layers) bubble on the right, actions beside it on hover screens. Assistant: full width on the ground |
 | `look` (actions) | `tray` (default), `quiet` | Both use [Toolbar](toolbar.md). The tray adds a recessed background and a sliding tooltip. The quiet row keeps only the buttons. |
 | `actions` (actions) | any of `copy`, `retry`, `rate`, `edit` | Defaults to `copy`, `retry`, `rate`. A user message usually gets `copy`, `edit` |
 
@@ -63,6 +74,8 @@ Two slots sit outside the body, in quiet 12px text. Both stay visible, unlike th
 The message has no author or status inputs. Your data decides what goes in the slots.
 
 ## Patterns
+
+The examples below show messages only. Put each inside a `ruby-thread`.
 
 Keep each rating with its own reply.
 
@@ -140,13 +153,13 @@ protected readonly rubyRefreshCw = rubyRefreshCw;
 - The actions show on hover or keyboard focus within the message, and always show on touch screens.
 - In the `tray` look a tooltip opens above the actions, or below when the thread has no room above.
 - While `streaming` is on, the message is `aria-busy` and its actions are hidden (not focusable) until the answer ends.
-- Motion: a message added after the thread opens rises in; a user's bubble grows from its bottom-right corner, near the composer. Messages already there when the thread opens do not animate, and neither do older messages put before them. The actions fade in on hover; Copy shows a check after it copies. At Instant, messages appear at once.
+- Motion: a message added after the thread opens rises in; a user's bubble grows from its bottom-right corner, near the composer. Messages already there when the thread opens do not animate, and neither do older messages put before them. The actions fade in on hover; Copy shows a check after it copies. At [Instant](../terms.md#speed-and-instant), messages appear at once.
 
 ## Restyling
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-message-radius` | Corner radius of the user bubble; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-message-radius` | Corner radius of the user bubble; the [G2](../terms.md#g2-corners) shape follows it | `--r-card` (20px) |
 | `--ruby-message-padding` | Padding inside the user bubble | `9px 15px 10px` |
 | `--ruby-message-font-size` | Text size of the user bubble | 14.5px |
 

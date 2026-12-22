@@ -10,6 +10,8 @@ related: [text-reveal, text-shimmer, content-swap, hero]
 ---
 # Text loop
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Cycles through a list of words in one spot: the old word blurs out, the next one's letters rise in,
 and the width follows each word.
 
@@ -48,7 +50,7 @@ protected readonly words = ['tactile', 'quick', 'quiet'];
 | Input | Use it for |
 |---|---|
 | `words` | Required. The words to cycle through, in order. |
-| `interval` | Milliseconds each word stays. Default 2600. Not scaled by motion speed, because it is reading time. The showcase offers 1400, 2600 and 4000. |
+| `interval` | Milliseconds each word stays. Default 2600. Not scaled by motion speed, because it is reading time. |
 
 Set an app-wide default with `provideRuby({ defaults: { textLoop: { interval: 4000 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
 
@@ -67,7 +69,7 @@ Set an app-wide default with `provideRuby({ defaults: { textLoop: { interval: 40
 - Keep the words close in length and part of speech, so the sentence reads the same at every step.
 - Put the loop at the end of a line. Its width follows each word, so text after it moves.
 - Give the static words the same font, size and weight: the loop inherits the surrounding type.
-- Keep the list short. The showcase uses three words.
+- Keep the list short.
 
 ## Accessibility and motion
 
@@ -75,7 +77,7 @@ Set an app-wide default with `provideRuby({ defaults: { textLoop: { interval: 40
 - Motion: the old word blurs out while the new letters rise one after another, 28 ms apart at the
   default speed. The width eases to the new word.
 - The loop pauses while it is off screen or the tab is hidden.
-- At Instant (and with reduced motion) it does not start: the first word stays.
+- At [Instant](../terms.md#speed-and-instant) (and with reduced motion) it does not start: the first word stays.
 
 ## Gotchas
 

@@ -50,7 +50,7 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 
 | `look` | Surface | Use it for |
 | --- | --- | --- |
-| `well` (default) | Recessed band (−1) | Most pages; the band stays quiet |
+| `well` (default) | Recessed band ([−1](../terms.md#layers)) | Most pages; the band stays quiet |
 | `ruby` | Raised ruby band (+1) with light text | The one strong closing moment of a page |
 
 - `layout="aside"`: the heading takes the left and the actions sit on the right.
@@ -77,7 +77,7 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 - Use one band per page. Two closing bands in a row dilute the ask.
 - Make the lede one line that says what the visitor gets or what it costs ("No card needed").
 - Keep the action label a verb ("Get started", "Book a demo").
-- On the `well` band use `primary`. On the `ruby` band the showcase uses `secondary`.
+- On the `well` band use `primary`. On the `ruby` band use `secondary`.
 
 ## Accessibility and motion
 

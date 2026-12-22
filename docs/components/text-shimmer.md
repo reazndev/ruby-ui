@@ -10,6 +10,8 @@ related: [text-loop, skeleton, reasoning-and-tool-call, spinner]
 ---
 # Text shimmer
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A soft light band sweeps across text without a break. Its colours come from the text tokens, so it
 works in both themes.
 
@@ -61,7 +63,7 @@ protected readonly rubySparkles = rubySparkles;
 <span class="status"><ruby-icon [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
 
 <!-- A sentence inside a card -->
-<div class="fx-card" rubyShape rubyLayer="1">
+<div class="card" rubyShape rubyLayer="1">
   <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
 </div>
 ```
@@ -78,9 +80,8 @@ protected readonly rubySparkles = rubySparkles;
 - The directive adds no ARIA. The label must say what is happening. If the status changes, put it in
   a live region yourself.
 - Motion: a 2.2 s sweep that loops. The speed scales the loop.
-- At Instant it stops and the label shows in its resting colour.
-- It is a CSS animation, so the browser skips it off screen; unlike the text loop it needs no
-  observer. Still keep the number of shimmering labels in a long list small.
+- At [Instant](../terms.md#speed-and-instant) it stops and the label shows in its resting colour.
+- Keep the number of shimmering labels in a long list small.
 
 ## Restyling
 
@@ -94,4 +95,5 @@ Set them on the element itself; the directive sets its own defaults there. See [
 ## Gotchas
 
 - It only works on inline text. An icon or other element inside the span is not shimmered.
-- It loops forever. To stop it, remove the directive.
+- It loops forever. A directive can't be removed at runtime, so switch between two elements:
+  `@if (busy()) { <span rubyTextShimmer>Thinking</span> } @else { <span>Done</span> }`.

@@ -41,7 +41,10 @@ import { RubyStackImports } from '@reazndev/ruby-ui/stack';
   <span>Motion</span>
 </ruby-cluster>
 
-<ruby-grid min="220px" gap="4">…</ruby-grid>
+<ruby-grid min="220px" gap="4">
+  <div>Usage</div>
+  <div>Invoices</div>
+</ruby-grid>
 ```
 
 ## API

@@ -11,7 +11,7 @@ related: [icon-button, split-button, button-group, toggle-button, hold-to-confir
 
 # Button
 
-A button with rounded corners in Base and pill ends in Ruby, built on ng-primitives, drawn by the shape engine, with an optional icon on
+A button with rounded corners in [Base and pill ends in Ruby](../terms.md#base-and-ruby), built on ng-primitives, drawn by the shape engine, with an optional icon on
 either side and a loading state.
 
 ## Use it when / not when
@@ -51,7 +51,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 | Variant | Looks like | Use it for |
 |---|---|---|
 | `secondary` (default) | Quiet neutral fill, does not stand out | Most buttons: Cancel, Duplicate, Export |
-| `primary` | Ruby cap with a soft highlight at the top center | The one call to action of a view or dialog |
+| `primary` | [Ruby cap](../terms.md#cap) with a soft highlight at the top center | The one call to action of a view or dialog |
 | `danger` | Red cap with the same soft highlight | The confirming step of a destructive action |
 | `float` | +1 popup paint | Controls over photos and video, so they stay readable |
 | `ghost` | No fill until hover | Dense rows, tertiary actions, inside cards and lists |
@@ -123,24 +123,20 @@ On a regular button, `#action="rubyButton"` exposes the native button or link as
 - Put the call to action on the trailing side (right in LTR), with the quiet button before it.
 - Use `danger` only on the button that actually destroys, usually inside a confirming dialog; the
   button that opens that dialog stays `secondary` or `ghost`.
-- The quiet `secondary` reads correctly on every layer (−2, −1, 0, +1 dialog). Don't wrap
+- The quiet `secondary` reads correctly on every layer ([−2, −1, 0, +1](../terms.md#layers) dialog). Don't wrap
   buttons in an extra surface just to make them stand out.
 - Labels are short verbs in sentence case ("Save changes", not "OK" or "SAVE").
 - Keep sizes consistent within a row; mix variants, not sizes.
 
 ## Accessibility and motion
 
-- Copy, toggle and hold buttons use the same spacing between the leading icon and the label.
 - Keyboard, focus ring and pressed state come from ng-primitives; nothing to add.
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. Announce the result yourself (for
   example with a toast or the live announcer) if it is not visible.
 - An `<a rubyButton>` keeps link semantics; use it for navigation, `<button>` for actions.
-- The face, label, icon and focus ring scale together on hover and press. The label keeps its position
-  relative to the icon when the button returns to rest. The hit area stays fixed.
-  On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
-  and shifts the light to the lower rim.
-  The label and spinner both enter from below and exit through the top. At Instant they swap in place.
-  The spinner is added the first time a button loads, so idle buttons carry no spinner.
+- The whole button scales on hover and press, and the hit area stays fixed. On primary and danger
+  buttons the highlight spreads on hover. The label and spinner enter from below and leave through
+  the top. At [Instant](../terms.md#speed-and-instant) they swap in place.
 
 ## Restyling
 

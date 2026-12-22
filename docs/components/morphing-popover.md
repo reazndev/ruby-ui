@@ -11,6 +11,8 @@ related: [morphing-dialog, popover]
 
 # Morphing popover
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A pill or round button that eases open into a card anchored at its own corner, with the content
 fading in after the shape has grown.
 
@@ -29,7 +31,6 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyShare, rubyPlus, rubyListChecks, rubyFolder } from '@reazndev/ruby-ui/icons';
 import { RubyMorphPopover } from '@reazndev/ruby-ui/morph-popover';
 // imports: [RubyMorphPopover, RubyButtonImports]
-// in the class
 protected readonly rubyShare = rubyShare;
 protected readonly rubyPlus = rubyPlus;
 protected readonly rubyListChecks = rubyListChecks;
@@ -40,11 +41,11 @@ protected readonly newOpen = signal(false);
 
 ```html
 <ruby-morph-popover label="Share" [icon]="rubyShare">
-  <div class="share">…share targets…</div>
+  <div class="share">Copy link, email or embed</div>
 </ruby-morph-popover>
 
 <ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus" [(open)]="open">
-  <div class="menu">…items…</div>
+  <div class="menu">New issue or project</div>
 </ruby-morph-popover>
 ```
 
@@ -83,7 +84,7 @@ protected readonly newOpen = signal(false);
 
 <!-- A pill at the end of a toolbar: the card opens toward the roomier side of the viewport -->
 <div class="stage-row end">
-  <ruby-morph-popover label="Share" [icon]="rubyShare">…</ruby-morph-popover>
+  <ruby-morph-popover label="Share" [icon]="rubyShare">Copy link</ruby-morph-popover>
 </div>
 ```
 
@@ -103,10 +104,10 @@ protected readonly newOpen = signal(false);
   `role="dialog"` labelled by `label`.
 - Focus moves into the card and is trapped (CDK). Escape, an outside pointer press or the close
   button fold it back and return focus to the trigger.
-- Give icon-only content its own labels (`aria-label` on each icon button), as the showcase does.
+- Give icon-only content its own labels (`aria-label` on each icon button).
 - Motion: the shell slides from the trigger's box to the card (corner radius goes from pill to the
   card radius). The content fades in at 55% of the way and fades out as the card returns
-  to the trigger. The return trip takes less time. At Instant the card appears at once.
+  to the trigger. The return trip takes less time. At [Instant](../terms.md#speed-and-instant) the card appears at once.
 
 ## Gotchas
 

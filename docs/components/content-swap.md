@@ -10,6 +10,8 @@ related: [copy-button, button, calendar, text-loop, animate-height]
 ---
 # Content swap
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Swaps the content of one slot when `key` changes. The old content leaves and the new content arrives
 in the direction of travel, and the slot's width follows. A fast run of swaps keeps only the
 latest old content on screen, and it leaves from wherever it was in its own entrance.
@@ -21,17 +23,24 @@ latest old content on screen, and it leaves from wherever it was in its own entr
 - A label or panel with two states of the same slot.
 - Content that is a whole panel opening or closing: [collapsible](collapsible.md) or [animate-height](animate-height.md).
 - A number: [sliding-number](sliding-number.md).
-- Words cycling on their own: [text-loop](text-loop.md), which uses this internally.
+- Words cycling on their own: [text-loop](text-loop.md).
 
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyContentSwap } from '@reazndev/ruby-ui/content-swap';
 import { RubyIcon, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyContentSwap, RubyIcon]
+
 protected readonly rubyCheck = rubyCheck;
 protected readonly rubyCopy = rubyCopy;
+readonly copied = signal(false);
+
+copy() {
+  this.copied.update((copied) => !copied);
+}
 ```
 
 ```html
@@ -93,16 +102,12 @@ protected readonly rubyChevronRight = rubyChevronRight;
 
 ## Accessibility and motion
 
-- The swap uses the unscaled width, even when a parent control shrinks on press.
-- During the move the old content is a cloned, inert copy hidden from assistive tech. Screen readers
-  see the new content.
+- Screen readers get only the new content, also while the old content is still moving out.
 - The component announces nothing. If the change matters (copied, saved), announce it yourself.
 - Motion: a move eases in and out over the move duration. A cross-fade (`direction="0"`) eases out
-  over the enter duration. Blur runs along the axis. At Instant the swap happens at once.
+  over the enter duration. Blur runs along the axis. At [Instant](../terms.md#speed-and-instant) the swap happens at once.
 
 ## Gotchas
-
-- The outgoing copy omits embedded media, IDs and form names so it cannot reload a frame or change a radio selection.
 
 - The first key does not animate; only later changes do.
 - Only the content projected inside the component swaps. Anything outside it stays put.

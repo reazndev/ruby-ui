@@ -27,11 +27,12 @@ into a round icon; scroll up and it unfolds.
 import { RubyFab } from '@reazndev/ruby-ui/fab';
 import { rubyPencil } from '@reazndev/ruby-ui/icons';
 // imports: [RubyFab]
-// in the class: protected readonly pencil = rubyPencil;
+
+protected readonly pencil = rubyPencil;
 ```
 
 ```html
-<div class="feed" #feed>...</div>
+<div class="feed" #feed>Your list</div>
 <button rubyFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
 ```
 

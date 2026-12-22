@@ -19,7 +19,7 @@ A 20px panel with header, body and footer slots. Put a `rubyCardAction` button i
 - A card whose main verb sits in a corner (add, open): `rubyCardAction`, which notches the card.
 - For mixed tile sizes, set the spans in CSS Grid.
 - A box with no header, footer or corner action (a custom tile, a tray): [surface-and-well](surface-and-well.md).
-- A floating panel such as a menu or dialog is not a card. It sits on +1.
+- A floating panel such as a menu or dialog is not a card. It sits on [+1](../terms.md#layers).
 
 ## Quick start
 
@@ -113,7 +113,7 @@ For a stat card, put a [sliding number](sliding-number.md) inside the card. Add 
 
 ## Design advice
 
-- Cards sink to −1 by default. A card or well inside a card steps down to −2 on its own.
+- Cards sink to [−1](../terms.md#layers) by default. A card or [well](../terms.md#well) inside a card steps down to −2 on its own.
 - For inset content, import [RubySurface](surface-and-well.md) and set `rubySurface="-1"`.
 - Use a corner action only for the card's main verb. Other actions go in the footer.
 - Keep the header to one line. A top corner action takes room from it.
@@ -124,7 +124,7 @@ For a stat card, put a [sliding number](sliding-number.md) inside the card. Add 
 - A card is a `div` with no role. Make the target a real link or button: `<a rubyCard interactive>`
   keeps link semantics; `interactive` on a `div` gives hover and press but no role or key action.
 - Icon-only corner actions need an `aria-label` (the icon button requires it).
-- Keyboard focus draws the card's G2 ring on the surface.
+- Keyboard focus draws the card's [G2](../terms.md#g2-corners) ring on the surface.
 - Hover brightens an `interactive` card. Pressing scales the card and its contents together.
   The text keeps its alignment on release.
 
@@ -144,8 +144,8 @@ The notch card is the same component, so these variables cover it too. `--notch-
   [surface-and-well](surface-and-well.md).
 - No notch without a target. The corner stays plain unless there is a `rubyCardAction` child or a
   `notchTarget`.
-- `rubyCardAction` must be a direct child of `<ruby-card>`. A button nested in a `div` is not projected
-  and does not notch the card.
+- Put `rubyCardAction` on a direct child of `<ruby-card>`. A button nested in a `div` still cuts the
+  notch, but the card does not move it into that corner.
 - The header keeps `--card-action` (38px by default) of room on a top corner, so long header text
   stops early. Shorten it.
 - The card fills its height and its footer sits at the bottom only when the card is taller than its

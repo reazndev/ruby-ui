@@ -11,7 +11,7 @@ related: [dialog-and-alert-dialog, popover, morphing-dialog, sidebar]
 
 # Drawer
 
-A +1 sheet that slides in from any edge, follows the finger with a rubber band and
+A [+1](../terms.md#layers) sheet that slides in from any edge, follows the finger with a rubber band and
 snaps to fractions of its size, or closes when dragged past the lowest point.
 
 ## Use it when / not when
@@ -30,7 +30,8 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { rubyMapPin } from '@reazndev/ruby-ui/icons';
 import { RubyDrawerImports } from '@reazndev/ruby-ui/drawer';
 // imports: [RubyDrawerImports, RubyButtonImports]
-// in the class: protected readonly mapPin = rubyMapPin;
+
+protected readonly mapPin = rubyMapPin;
 ```
 
 ```html
@@ -140,9 +141,8 @@ See [Keep unsaved work open](dialog-and-alert-dialog.md#keep-unsaved-work-open).
 - Motion: the panel follows the finger and pulls back like a rubber band past fully open. On
   release it snaps to the nearest point, or moves one point on a quick flick, and closes past the
   lowest point. The backdrop fades as the panel is dragged down.
-- The handle shows where the sheet can go. Fully open, it has a small bump on its lower side,
-  because the sheet can only go down. At a lower snap point it can go both ways, so the handle is
-  a plain pill. The bump grows and shrinks with ease-out when the snap point changes.
+- The handle shows where the sheet can go. Fully open, it has a small bump on its lower side.
+  At a lower snap point it is a plain pill.
 
 ## Restyling
 

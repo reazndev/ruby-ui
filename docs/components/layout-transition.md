@@ -10,6 +10,8 @@ related: [animate-height, content-swap, in-view-and-stagger, chip, tag-input, mo
 ---
 # Layout transition
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Animates an element from its last layout box to its new one after every render that moves or resizes
 it (FLIP). Reordered items glide, and a grown pill stretches without its content squashing.
 
@@ -25,9 +27,11 @@ it (FLIP). Reordered items glide, and a grown pill stretches without its content
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyShape, RubyLayer } from '@reazndev/ruby-ui';
 import { RubyLayout } from '@reazndev/ruby-ui/layout-transition';
 // imports: [RubyLayout, RubyShape, RubyLayer]
+protected readonly chips = signal(['Design', 'Docs']);
 ```
 
 ```html
@@ -88,7 +92,7 @@ No inputs. What moves:
 - Motion: ease-out over the morph duration. The motion blur peaks at 1.2 px on
   text and 1.8 px on bare surfaces.
 - Rendering the same layout again keeps the current animation running.
-- A window resize applies at once. At Instant nothing animates.
+- A window resize applies at once. At [Instant](../terms.md#speed-and-instant) nothing animates.
 
 ## Gotchas
 

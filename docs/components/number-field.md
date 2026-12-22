@@ -50,7 +50,7 @@ protected readonly qty = signal<number | null>(1);
 | `buttons` | Looks like | Use it for |
 |---|---|---|
 | `split` (default) | − at the start, + at the end, each its own raised button, value centred | A standalone quantity |
-| `start` | − and + fused together at the start, one raised pill | A count with a leading icon |
+| `start` | − and + [fused](../terms.md#fused-shapes) together at the start, one raised pill | A count with a leading icon |
 | `end` | − and + fused together at the end | A value with a unit, such as a percentage |
 
 - `min`, `max`, `step` (1), `largeStep` (10): bounds and step sizes. Shift and Page keys step by
@@ -79,8 +79,6 @@ readonly rubyUsers = rubyUsers;
 readonly seats = signal<number | null>(12);
 ```
 
-The Currency conversion example pairs a number field with a swap button and a [sliding number](sliding-number.md). Format the field with `style: 'currency'` and keep the exchange rate in the app.
-
 ```html
 <!-- Currency with half steps -->
 <ruby-number-field [value]="12.5" [step]="0.5" [min]="0" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Price" />
@@ -106,6 +104,23 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-number-field name="days" [(ngModel)]="days" aria-label="Days" />
 ```
 
+### Show an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyNumberField]
+
+protected readonly seats = new FormControl<number | null>(null, Validators.required);
+```
+
+```html
+<ruby-form-field>
+  <label rubyLabel>Seats</label>
+  <ruby-number-field [formControl]="seats" />
+  <p rubyError="required">Enter the number of seats.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Use `split` for a standalone quantity, `end` when a unit follows the number, `start` for a count
@@ -121,7 +136,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Arrow keys step; Shift and Page keys take large steps; Home and End go to the bounds
   (ng-primitives).
 - Pass `aria-label` when there is no `rubyLabel`.
-- When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
+- When the user is not typing, the digits roll to each new value (sliding number). At [Instant](../terms.md#speed-and-instant) they change at once.
 - The field centres both the typed number and the rolling digits between the controls. While the
   input has focus the field shows the plain number, so the caret matches the digits. Formatting
   returns when focus leaves.
@@ -137,7 +152,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 | `--ruby-number-field-height` | Height; the step buttons follow it | `--h-md` (34px) |
 | `--ruby-number-field-padding` | Space beside the value when both buttons sit at one end | 12px |
 | `--ruby-number-field-gap` | Space between the value and the buttons | 8px |
-| `--ruby-number-field-radius` | Corner radius of the well; the G2 shape follows it | `--r` (pill) |
+| `--ruby-number-field-radius` | Corner radius of the [well](../terms.md#well); the [G2](../terms.md#g2-corners) shape follows it | `--r` (pill) |
 | `--ruby-number-field-font-size` | Value size | 14px |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).

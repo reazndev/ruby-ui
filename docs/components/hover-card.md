@@ -11,7 +11,7 @@ related: [popover, tooltip, avatar, link, avatar-group]
 
 # Hover card
 
-A +1 preview card that grows from a link or avatar after the pointer rests on it, with a shallow
+A [+1](../terms.md#layers) preview card that grows from a link or avatar after the pointer rests on it, with a shallow
 curve pointing toward the trigger. Set `[arrow]="false"` for a straight edge.
 
 ## Use it when / not when
@@ -55,7 +55,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 | Input | Values | Use it for |
 | --- | --- | --- |
 | `arrow` on `ruby-hover-card` | boolean, default true | Keep the bump for a mention in running text. `[arrow]="false"` for a plain card |
-| `rubyHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side the card opens on |
+| `rubyHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` | The side the card opens on |
 
 - The card opens after 500ms and closes after 200ms. Change it app-wide with
   `provideRuby({ overlays: { hoverCard: { showDelay, hideDelay } } })`. Set `rubyHoverCardTriggerShowDelay` or `rubyHoverCardTriggerHideDelay` on one trigger to override those defaults.
@@ -67,7 +67,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 <p>Reviewed by <a href="/people/deniz" [rubyHoverCardTrigger]="profile">&#64;deniz</a> today.</p>
 
 <!-- Avatar: an icon-free trigger needs a name for screen readers -->
-<button class="avatar" [attr.aria-label]="'Deniz Wiker, bottom'" [rubyHoverCardTrigger]="profile" rubyHoverCardTriggerPlacement="bottom">DW</button>
+<button class="avatar" aria-label="Deniz Wiker" [rubyHoverCardTrigger]="profile" rubyHoverCardTriggerPlacement="bottom">DW</button>
 
 <!-- Link preview, no arrow -->
 <a href="/motion" [rubyHoverCardTrigger]="preview">Motion rules</a>
@@ -90,7 +90,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 
 - When the card moves between triggers, its size follows the new content down to fractional pixels.
 - Opens on pointer rest and on keyboard focus.
-- A link keeps its own name. An avatar with no text needs `aria-label`, as the showcase does.
+- A link keeps its own name. An avatar with no text needs `aria-label`.
 - The card grows from the trigger and shrinks back into it faster. Content nearest the trigger
   appears first and disappears last.
 
@@ -100,7 +100,7 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui/hover-card';
 |---|---|---|
 | `--ruby-hover-card-width` | Width of the card | 300px |
 | `--ruby-hover-card-padding` | Padding inside the card | 16px |
-| `--ruby-hover-card-radius` | Corner radius; the G2 shape follows it | `--r-float` (14px) |
+| `--ruby-hover-card-radius` | Corner radius; the [G2](../terms.md#g2-corners) shape follows it | `--r-float` (14px) |
 
 Set them on the `ruby-hover-card` element or on `:root`. It opens in an overlay, so a container
 around the trigger does not reach it. See [Restyling](../restyling.md).

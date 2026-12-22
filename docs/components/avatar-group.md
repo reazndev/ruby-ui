@@ -26,7 +26,7 @@ show a "+n" count for the rest.
 ```ts
 import { RubyAvatarGroup } from '@reazndev/ruby-ui/avatar-group';
 import { RubyAvatarPerson } from '@reazndev/ruby-ui/display';
-// imports: [RubyAvatarGroup], plus RubyAvatarGroupItem or RubyAvatarGroupMore for custom faces
+// imports: [RubyAvatarGroup]
 
 protected readonly team: RubyAvatarPerson[] = [
   { name: 'Tess Ruby' },
@@ -56,7 +56,7 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
   person gets initials.
 - `total`: everyone in the group. The difference from `people` becomes the "+n" avatar. Leave it at
   the default (0) to show no count.
-- `size` (36): px, shared by every avatar in the group. The showcase uses 24, 28, 32, 40 and 56.
+- `size` (36): px, shared by every avatar in the group.
 - `(picked)`: a person's avatar was clicked or pressed with Enter or Space. Listening to it turns
   every person's avatar into a button. Use it to open a profile.
 - `(pickedMore)`: the "+n" count was clicked or pressed. Listening to it turns the count into a
@@ -82,7 +82,7 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
     @if (person.src) {
       <img rubyShapeClip [src]="person.src" alt="" />
     } @else {
-      <ruby-icon name="user" />
+      <ruby-icon [icon]="rubyUser" />
     }
   </ng-template>
   <ng-template rubyAvatarGroupMore let-rest>{{ rest > 99 ? '99+' : rest }}</ng-template>
@@ -95,9 +95,14 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 </div>
 ```
 
+The custom faces need more imports: `RubyAvatarGroupItem` and `RubyAvatarGroupMore` from
+`@reazndev/ruby-ui/avatar-group`, `RubyShapeClip` from `@reazndev/ruby-ui/shape-clip` (without it the
+photo is not clipped), and `RubyIcon` and `rubyUser` from `@reazndev/ruby-ui/icons`. Declare
+`protected readonly rubyUser = rubyUser;` in your component.
+
 ## Design advice
 
-- Show a few faces and put the rest in `total`. The showcase shows 12 faces out of 40.
+- Show a few faces and put the rest in `total`.
 - Use sizes 24 to 32 in rows and 40 or more in headers. Keep one size per row.
 - Names appear only in tooltips and on the fan. If people must read the names, list them.
 - Give each person a unique `name`; the names are the tooltips and the list keys.
@@ -111,7 +116,7 @@ Set `referrerPolicy` and `crossOrigin` on the group to apply the same request po
 - Keyboard focus fans the stack. A click's focus does not.
 - The component sets no name for the group: give it an `aria-label`, such as "Assignees".
 - Motion: the stack fans with ease-out, one avatar a beat after the other, and the tooltip glides
-  between them. The global speed applies.
+  between them. The [global speed](../terms.md#speed-and-instant) applies.
 
 ## Gotchas
 

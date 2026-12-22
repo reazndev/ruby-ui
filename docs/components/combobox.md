@@ -136,6 +136,23 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-combobox [options]="people" name="owner" [(ngModel)]="owner" aria-label="Owner" />
 ```
 
+### Required choice with an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyCombobox]
+
+readonly people = [{ value: 'tess', label: 'Tess Ruby' }];
+readonly assignee = new FormControl<string | null>(null, Validators.required);
+```
+
+```html
+<ruby-combobox [options]="people" [formControl]="assignee" aria-label="Assignee" />
+@if (assignee.touched && assignee.invalid) {
+  <p role="alert">Pick an assignee.</p>
+}
+```
+
 ## Design advice
 
 - Use a combobox when the user knows what they are looking for. For a short static list, a select
@@ -143,7 +160,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - Add `keywords` for aliases and old names the label does not contain ("dw" for Deniz Wiker).
 - Keep the picked label as the field's text: after a pick the field shows it, so the user sees the
   value without opening the list.
-- The field is a −1 well. It reads on the ground and in a card.
+- The field is a [−1](../terms.md#layers) [well](../terms.md#well). It reads on the ground and in a card.
 
 ## Accessibility and motion
 

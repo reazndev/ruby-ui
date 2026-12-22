@@ -67,8 +67,8 @@ For a richer heading, project `<ng-template rubyAccordionTitle>Billing</ng-templ
 
 | Look | Looks like | Use it for |
 |---|---|---|
-| `stack` (default) | Split cards: the open item breaks away, closed runs fuse into one card | Most cases: FAQs, grouped settings |
-| `tray` | Flat rows in a recessed well; the open item sinks into a recessed card | Sections that belong to one panel or settings group |
+| `stack` (default) | Split cards: the open item breaks away, closed runs [fuse](../terms.md#fused-shapes) into one card | Most cases: FAQs, grouped settings |
+| `tray` | Flat rows in a recessed [well](../terms.md#well); the open item sinks into a recessed card | Sections that belong to one panel or settings group |
 
 - `type="single"` (default) opens one item at a time. `type="multiple"` lets several stay open.
 - `collapsible` (default true) lets the open item close again. Set `[collapsible]="false"` to
@@ -134,7 +134,7 @@ Set an app-wide default with `provideRuby({ defaults: { accordion: { keepMounted
 - Each title sits in a heading. `level` (default 3) sets its heading level; match the page outline.
 - Pressing the heading scales the title and chevron together. Hover only changes the background.
 - The body eases open at the morph speed, the chevron rotates, the body blurs in as it
-  opens, and the neighbouring cards split apart. Instant turns all of it off.
+  opens, and the neighbouring cards split apart. [Instant](../terms.md#speed-and-instant) turns all of it off.
 - An open item eases to its new height when its content changes, for example when a list inside it
   loads.
 

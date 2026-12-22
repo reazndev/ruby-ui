@@ -14,40 +14,33 @@ Ruby UI is an Angular component library with smooth SVG corners, layered control
 ## Install
 
 In an Angular app, run `ng add @reazndev/ruby-ui` to add the global stylesheet,
-app defaults and missing peer packages. For manual setup, follow the steps below.
+`provideRuby()` and the missing peer packages. In a workspace with more than one application,
+add `--project <name>`. For manual setup, follow the steps below.
 
-These docs target 0.1.0. Until it reaches npm, run `npm ci`, `npm run ng -- build ui`
-and `npm pack ./dist/ui` in the repository. Install the resulting tarball in your app.
-Version 0.0.1 uses the old selectors and imports.
-
-Ruby UI 0.1.0 uses the [MIT license](https://github.com/reazndev/ruby-ui/blob/main/LICENSE).
+Ruby UI 1.0.0 uses the [MIT license](https://github.com/reazndev/ruby-ui/blob/main/LICENSE).
 Keep the copyright and license notice with copies. Bundled fonts and icons retain their own licenses.
 
-CI tests rendering in Chromium. Firefox and Safari have no automated visual coverage.
-Image shaders use Canvas 2D when WebGL 2 is unavailable. Living ASCII shows the original image.
+Use Angular 22.3 with Angular Router 22.3, Angular Forms 22.3, Angular CDK 22, ng-primitives 0.132
+and RxJS 7.8.
 
-Use Angular 22.3 with Angular Router 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.
+Ruby UI supports the browsers that
+[Angular 22 supports](https://angular.dev/reference/versions#browser-support). CI runs Chromium
+only, so Firefox and Safari have no automated coverage. Image shaders use Canvas 2D when WebGL 2 is
+unavailable. Living ASCII shows the original image.
 
 ```bash
-bun add @reazndev/ruby-ui@0.1.0
+bun add @reazndev/ruby-ui@1.0.0
 # or
-npm install @reazndev/ruby-ui@0.1.0
+npm install @reazndev/ruby-ui@1.0.0
 ```
 
-**Upgrading from 0.0.1?** The examples use the new names and entry points in 0.1.0.
-Import `RubyButton` from `@reazndev/ruby-ui/button` and change `ruButton` to `rubyButton`
-in your templates. See the [migration guide](https://github.com/reazndev/ruby-ui/blob/main/docs/README.md#migrating-existing-apps)
-for the other changes.
+**Upgrading?** See the [upgrade guide](docs/upgrading.md).
 
 Add the global styles once, at the top of your app's `styles.scss`.
 
 ```scss
 @use '@reazndev/ruby-ui/styles/ruby';
 ```
-
-Base is the default appearance. To keep the original Ruby design, set
-`provideRuby({ appearance: 'ruby' })` in your app providers. Both appearances share the
-same components and motion. See [configuration](docs/configuration.md) for live changes.
 
 Import the components you use in each template. Each component has its own path, such as
 `@reazndev/ruby-ui/button`, and an app bundles only the components it imports.
@@ -63,6 +56,35 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 })
 export class SaveButton {}
 ```
+
+Set up the app once in `app.config.ts`:
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { provideRuby } from '@reazndev/ruby-ui';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideRuby({ appearance: 'base' })],
+};
+```
+
+Ruby UI has two appearances. [Base](docs/terms.md#base-and-ruby), the default, uses neutral
+colors, the system font and 8px corners. [Ruby](docs/terms.md#base-and-ruby) is the original
+design with warm colors, pill controls and Figtree Round. Pick it with
+`provideRuby({ appearance: 'ruby' })`. Both share the same components and motion.
+
+## Guides
+
+- [Theming](docs/theming.md): appearance, light and dark, colors, radius and density
+- [Configuration](docs/configuration.md): every `provideRuby` option
+- [Forms](docs/forms.md) and [server rendering](docs/ssr.md)
+- [Labels and languages](docs/labels.md)
+- [Component guides](docs/components/README.md)
+
+## Experimental entry points
+
+`pixel`, `effects`, `showpiece`, `signature`, `gradient` and `ai` are experimental. This covers the
+component paths that export from them too. A minor release can change their APIs.
 
 ## Opinions
 

@@ -28,6 +28,9 @@ content: an icon alone is a ghost square; with text it is a quiet button whose l
 ```ts
 import { RubyCopyButton } from '@reazndev/ruby-ui/copy-button';
 // imports: [RubyCopyButton]
+
+readonly installCommand = 'npm i @reazndev/ruby-ui';
+readonly link = 'https://example.com/invite';
 ```
 
 ```html
@@ -95,7 +98,7 @@ The face and focus ring follow the button’s CSS radius in both copy states.
 - `disabled` comes from ng-primitives.
 - With text, the icon follows the label’s font size. Both scale with the face on hover and press.
 - After a copy, the icon morphs into a check and back. With text, the label slides up and
-  back. The 1.6 s hold is feedback time, so it does not scale with the global speed.
+  back. The 1.6 s hold is feedback time, so it does not scale with the [global speed](../terms.md#speed-and-instant).
 - The button keeps its width while `copiedLabel` is shorter than the label, so nothing beside it
   moves. A longer `copiedLabel` widens it.
 

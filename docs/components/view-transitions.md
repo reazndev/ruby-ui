@@ -10,6 +10,8 @@ related: [instant-nav, layout-transition, morphing-dialog, content-swap, tabs]
 ---
 # View transitions
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 `withRubyViewTransitions()` animates router navigations with the library's motion. Content inside a
 `rubyRouteTransition` region slides in the direction of travel, and elements with the same
 `rubyTransitionName` on both pages morph into each other. A `morph` region moves every shared element
@@ -80,16 +82,22 @@ Skip it when:
 ## Quick start
 
 ```ts
-import { provideRouter, RouterOutlet } from '@angular/router';
-import { withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
+import { RouterOutlet } from '@angular/router';
 import { RubyViewTransitionImports } from '@reazndev/ruby-ui/view-transition';
-
-provideRouter(routes, withRubyViewTransitions());
 // imports: [RubyViewTransitionImports, RouterOutlet]
 ```
 
 ```html
 <main rubyRouteTransition><router-outlet /></main>
+```
+
+Turn the router feature on where you provide the router:
+
+```ts
+import { provideRouter } from '@angular/router';
+import { withRubyViewTransitions } from '@reazndev/ruby-ui/effects';
+
+providers: [provideRouter(routes, withRubyViewTransitions())]
 ```
 
 Set the app-wide options in `provideRuby({ transitions })` (see
@@ -176,7 +184,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
   eases over the morph duration.
 - Travel gets a short motion blur along its axis (motion rule 3). An element that stays put does
   not blur, and the page itself never blurs.
-- Instant speed and `prefers-reduced-motion` swap at once, with no extra work before the new page.
+- [Instant](../terms.md#speed-and-instant) speed and `prefers-reduced-motion` swap at once, with no extra work before the new page.
   The browser's own swipe-back animation also swaps at once.
 - Swaps animate in every browser. Morphs need view transitions; browsers without them swap a morph
   with no animation.

@@ -29,7 +29,10 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyButtonGroup } from '@reazndev/ruby-ui/button-group';
 import { rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyButtonGroup]
-// in the class: protected readonly left = rubyAlignLeft; center = rubyAlignCenter; right = rubyAlignRight;
+
+protected readonly left = rubyAlignLeft;
+protected readonly center = rubyAlignCenter;
+protected readonly right = rubyAlignRight;
 ```
 
 ```html
@@ -53,7 +56,7 @@ import { rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-u
 | Variant | Surface | Use it for |
 |---|---|---|
 | `secondary` (default) | Quiet neutral fill | Toolbars, forms, dialogs and dense rows |
-| `primary` | One ruby cap with a single highlight across the group | A pager or pair where one button is the main action |
+| `primary` | One [ruby cap](../terms.md#cap) with a single highlight across the group | A pager or pair where one button is the main action |
 
 - The group has only `variant`. Set `size` and `disabled` on each child button.
 - Icon-only children work: `<button rubyIconButton ...>` inside the group.

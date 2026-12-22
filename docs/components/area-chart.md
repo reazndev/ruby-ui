@@ -28,6 +28,12 @@ rather than stack, so the shape of each series stays readable against the others
 import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
 import { RubyCardImports } from '@reazndev/ruby-ui/card';
 // imports: [RubyAreaChart, RubyCardImports]
+
+readonly labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+readonly series = [
+  { name: 'Model A', values: [4200, 5100, 4800, 5300, 3900] },
+  { name: 'Model B', values: [2100, 2600, 3000, 2800, 2400] },
+];
 ```
 
 ```html

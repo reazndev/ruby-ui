@@ -11,12 +11,11 @@ related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialo
 
 # Popover
 
-A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
+A [+1 panel](../terms.md#layers) that opens from any trigger element and holds any content, placed by ng-primitives and
 opening from the trigger.
 
-With `reposition`, the panel follows its trigger as you scroll. Browsers with CSS anchor positioning
-can move both together before the next scroll event. Floating UI still decides when to flip or shift
-the panel and handles scrolling in other browsers.
+With `rubyPopoverTriggerScrollBehavior="reposition"`, the panel follows its trigger as you scroll.
+The other values are `block` and `close`.
 When neither side of the trigger has enough room, the panel shifts into view. Tall content scrolls inside the panel.
 
 ## Use it when / not when
@@ -64,7 +63,7 @@ protected readonly copy = rubyCopy;
 
 | Setting | Values | Use it for |
 | --- | --- | --- |
-| `rubyPopoverTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side of the trigger; pick the side with room |
+| `rubyPopoverTriggerPlacement` | `top`, `right`, `bottom`, `left` | The side of the trigger; pick the side with room |
 | `rubyPopoverTriggerOffset` | number, 8px by default | Gap between trigger and panel |
 | `rubyPopoverTriggerDisabled` | boolean | Stops it opening without removing the trigger |
 
@@ -111,7 +110,7 @@ protected readonly copy = rubyCopy;
 | Variable | Changes | Default |
 |---|---|---|
 | `--ruby-popover-padding` | Padding inside the panel | 14px |
-| `--ruby-popover-radius` | Corner radius; the G2 shape follows it | `--r-float` (14px) |
+| `--ruby-popover-radius` | Corner radius; the [G2](../terms.md#g2-corners) shape follows it | `--r-float` (14px) |
 
 Set them on the `ruby-popover` element or on `:root`. It opens in an overlay, so a container around
 the trigger does not reach it. See [Restyling](../restyling.md).

@@ -10,6 +10,8 @@ related: [text-reveal, text-loop, sliding-number]
 ---
 # Text scramble
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Shows random glyphs in each character's place before it settles on `text`, left to right. Each
 character settles at its own moment.
 
@@ -25,8 +27,11 @@ character settles at its own moment.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyTextScramble } from '@reazndev/ruby-ui/text-scramble';
 // imports: [RubyTextScramble]
+
+protected readonly title = signal('Deployments');
 ```
 
 ```html
@@ -69,7 +74,7 @@ Glyphs are mid-width letters and digits, so scrambled characters stay close to t
   hidden from screen readers.
 - Motion: for the first 30% of the duration every character scrambles. Then each character settles
   in turn, left to right. Glyphs swap about every 45 ms.
-- At Instant the text shows at once.
+- At [Instant](../terms.md#speed-and-instant) the text shows at once.
 
 ## Gotchas
 

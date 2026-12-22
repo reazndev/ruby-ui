@@ -26,13 +26,21 @@ error states. You use it through the charts, not directly.
 There is no frame to place. The chart's `state` input drives the frame:
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import type { RubyChartState } from '@reazndev/ruby-ui/charts';
 import { RubyLineChart } from '@reazndev/ruby-ui/line-chart';
 import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLineChart, RubyButtonImports]
 
-// In the component
-readonly rubyRefreshCw = rubyRefreshCw;
+protected readonly rubyRefreshCw = rubyRefreshCw;
+readonly state = signal<RubyChartState>('error');
+readonly days = ['Mon', 'Tue', 'Wed'];
+readonly series = signal([{ name: 'Requests', values: [120, 180, 150] }]);
+
+reload() {
+  this.state.set('ready');
+}
 ```
 
 ```html
@@ -168,10 +176,116 @@ import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
 <ruby-line-chart state="empty" [labels]="[]" [series]="[]" aria-label="Requests per day" />
 ```
 
+## Build your own chart
+
+Extend `RubyChartBase`, provide your class as `RubyChartBase`, and draw your marks inside
+`ruby-chart-frame`. The frame adds the tooltip, keyboard focus, loading, empty and error states, and
+the hidden data table. Give the host the `ruby-chart` class.
+
+```ts
+import { ChangeDetectionStrategy, Component, computed, forwardRef, input, signal } from '@angular/core';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/auto-skeleton';
+import { chartColor, type ChartTip, RubyChartBase, RubyChartFrame } from '@reazndev/ruby-ui/charts';
+
+@Component({
+  selector: 'app-column-chart',
+  imports: [RubyChartFrame, RubyAutoSkeleton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: RubyChartBase, useExisting: forwardRef(() => ColumnChart) }],
+  host: { class: 'ruby-chart' },
+  template: `
+    <ruby-chart-frame [rubySkeleton]="bones()">
+      <svg:g rubyChartMarks>
+        @for (bar of bars(); track $index) {
+          <svg:rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.w" [attr.height]="bar.h" [style.fill]="color" />
+        }
+      </svg:g>
+      <ng-content />
+    </ruby-chart-frame>
+  `,
+})
+export class ColumnChart extends RubyChartBase {
+  readonly values = input.required<readonly number[]>();
+  protected readonly color = chartColor(1);
+
+  readonly kind = 'Column chart';
+  readonly key = 'box';
+  readonly hover = 'band';
+  readonly horizontal = signal(false);
+  readonly empty = computed(() => this.values().length === 0);
+  readonly plot = computed(() => ({ x: 8, y: 8, w: Math.max(0, this.size().w - 16), h: Math.max(0, this.size().h - 16) }));
+
+  private readonly slotWidth = computed(() => this.plot().w / Math.max(1, this.values().length));
+  protected readonly bars = computed(() => {
+    const { x, y, h } = this.plot();
+    const step = this.slotWidth();
+    const max = Math.max(1, ...this.values());
+    return this.values().map((value, i) => {
+      const height = (Math.max(0, value) / max) * h;
+      return { x: x + i * step + step * 0.2, y: y + h - height, w: step * 0.6, h: height };
+    });
+  });
+
+  readonly valueTicks = signal([]);
+  readonly categoryTicks = signal([]);
+  readonly cursor = signal([]);
+  readonly legendItems = signal([]);
+  readonly anchors = computed(() => this.bars().map((bar): [number, number] => [bar.x + bar.w / 2, bar.y]));
+  readonly band = computed(() => {
+    const i = this.marked();
+    const { x, y, h } = this.plot();
+    const w = this.slotWidth();
+    return i === null ? null : { x: x + i * w, y, w, h };
+  });
+  readonly table = computed(() => ({
+    head: ['Item', 'Value'],
+    rows: this.values().map((value, i) => [String(i + 1), String(value)]),
+  }));
+  readonly summary = computed(() => `${this.values().length} values`);
+
+  tip(index: number): ChartTip {
+    return { title: `Item ${index + 1}`, rows: [{ name: 'Value', value: String(this.values()[index]), slot: 1 }] };
+  }
+
+  pick(x: number): number | null {
+    const count = this.values().length;
+    const i = Math.floor((x - this.plot().x) / this.slotWidth());
+    return count === 0 ? null : Math.min(count - 1, Math.max(0, i));
+  }
+}
+```
+
+```html
+<app-column-chart [values]="[3, 7, 5]" aria-label="Builds per day" />
+```
+
+The base class gives you the inputs every chart has (`aria-label`, `state`, `mini`, `format`,
+`legend`, `active`, `selectable`, `selected`, `pointActivate`), the measured `size()`, `bones()` for
+the loading skeleton and `marked()` for the hovered or selected point.
+
+| Required member | What it gives the frame |
+|---|---|
+| `kind` | The spoken chart type, used when there is no `aria-label` |
+| `key` | The legend key: `'line'` or `'box'` |
+| `hover` | `'x'` (crosshair), `'band'` or `'none'` (no tooltip) |
+| `horizontal`, `empty` | Signals: whether categories run down the side, and whether there is no data |
+| `plot` | Signal with the plot box `{ x, y, w, h }` in px |
+| `valueTicks`, `categoryTicks` | Signals of ticks `{ value?, pos, label, anchor }` |
+| `anchors` | Signal of `[x, y]` tooltip positions, one for each point |
+| `cursor`, `band` | Signals: dots `{ x, y, slot }` for `'x'`, and a box or `null` for `'band'` |
+| `legendItems` | Signal of `{ name, slot, hidden, value? }` |
+| `table`, `summary` | Signals: `{ head, rows }` and a sentence, both read by screen readers |
+| `tip(index)` | The `ChartTip`: a `title` and `rows` of `{ name, value, slot }` |
+| `pick(x, y)` | The index of the point nearest the pointer, or `null` |
+
+`state` is a `RubyChartState`: `'ready'`, `'loading'`, `'empty'` or `'error'`. The frame has two
+slots: `[rubyChartMarks]` for SVG inside the plot, and `[rubyChartOverlay]` for HTML positioned over
+it, such as a total in the middle of a ring.
+
 ## Design advice
 
 - Let `state` drive the look. Don't put your own spinner or "No data" text over a chart.
-- Put exactly one retry action in the error projection. It is the only content shown in that state.
+- Put exactly one retry action in the error projection. Other projected elements show only in that state.
 - Give every chart an `aria-label`. Without one, the chart is announced by its kind ("Line chart").
 - Set the height with `--chart-h`. Defaults: 240 px for cartesian charts, 200 px for the donut,
   32 px for `mini`.
@@ -185,14 +299,16 @@ import { RubyAreaChart } from '@reazndev/ruby-ui/area-chart';
 - Numbers, dates and built-in labels follow the app's locale and labels, also when the app changes
   them while the chart is on screen.
 - Pointer movement snaps to the nearest point. A tap picks a point and keeps it until focus leaves the plot. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
-- While `state` is `busy`, the marks dim, and they brighten again when the data lands.
-- Charts draw in when they scroll into view. Data changes morph with ease-out. At Instant nothing
+- While new data loads (`state="loading"` with data on screen), the marks dim, and they brighten again
+  when the data lands.
+- Charts draw in when they scroll into view. Data changes morph with ease-out. At [Instant](../terms.md#speed-and-instant) nothing
   animates and the first draw appears at once.
 
 ## Gotchas
 
-- Not exported. Use the charts.
+- You never place `ruby-chart-frame` to show data. Use a chart, or [build your own](#build-your-own-chart).
 - Empty is decided from the data, not only from `state`: an empty `labels` or `series` shows "No data"
   even with `state="ready"`.
-- The projected content goes only into the error state. Anything else you project is not shown.
+- Apart from the `rubyChartTip`, `rubyChartLegend` and `rubyChartPoint` templates, content you project
+  into a chart shows only in the error state.
 - `loading` shows bones only when there is no data yet. With data on screen it dims instead.

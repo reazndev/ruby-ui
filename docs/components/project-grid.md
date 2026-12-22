@@ -153,12 +153,13 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 - Motion: cards stagger in on first view (60 ms apart at ×1). When the filter changes, the
   filtered-out cards fade out where they were while the rest glide to their new places, and cards
   that come back scale in. What follows the grid slides along as its height changes. Cards tilt under the pointer in `covers`. In the gallery, the current
-  card slides in from the side of the strip you picked. All scale with the global speed; at
+  card slides in from the side of the strip you picked. All scale with the [global speed](../terms.md#speed-and-instant); at
   Instant the change is immediate.
 
 ## Gotchas
 
-- `projects` is required and must not be empty; with no projects the grid renders nothing.
+- `projects` is required. With an empty list the block heading still renders and no projects show,
+  so add your own empty state.
 - The dialog's `text` and `href` are only shown in the dialog, not on the card.
 - A picked filter that matches no project shows an empty grid, not "no results". Add an empty
   state yourself if that can happen.

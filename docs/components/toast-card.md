@@ -11,7 +11,7 @@ related: [inline-alert, banner, dialog-and-alert-dialog, button]
 
 # Toast card
 
-A +1 pill with a small status glyph, one short line and an optional action, shown as a stack by
+A [+1](../terms.md#layers) pill with a small status glyph, one short line and an optional action, shown as a stack by
 the `RubyToaster` service, or drawn on its own as a static card. The glyph morphs when the status
 changes and spins while loading.
 
@@ -79,8 +79,9 @@ save(): void {
 | `id` | a stable string | One toast per id: showing the same id again replaces the open toast and returns its ref |
 | `content` | a `rubyToastContent` template | Your own text in the pill. The glyph, the one action and the dismiss button stay |
 
-The static `ruby-toast-card` has the same `status` and `heading`, plus `actionLabel`
-(outputs `action`), and `closable` (outputs `dismiss`). Content you project into it replaces the
+The static `ruby-toast-card` has the same `status` and `heading`, plus `description`,
+`actionLabel` (outputs `action`) and `closable` (outputs `dismiss`). `closable` is off by default
+on a static card and on for toasts from the toaster. Content you project into it replaces the
 heading and description.
 
 ## Load the toaster on demand
@@ -167,8 +168,8 @@ share(name: string): void {
 
 ## Design advice
 
-- One short line in sentence case, no full stop ("Link copied"). There is no body: put a long
-  detail behind an action such as Logs. A longer line wraps and the pill grows into a rounded card.
+- One short line in sentence case, no full stop ("Link copied"). Put a long
+  detail behind an action such as Logs, and use `description` only when a second line helps. A longer line wraps and the pill grows into a rounded card.
 - Use `danger` only for a failure. It is announced assertively, so it interrupts.
 - Add an action only when the user can use it. Undo is the common case.
 - A loading toast never leaves by itself. Always update it or dismiss it.

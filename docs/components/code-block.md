@@ -11,7 +11,7 @@ related: [diff-view, copy-button, surface-and-well]
 
 # Code block
 
-Highlighted code in a −1 well, with line numbers, an optional file name tab and a copy button.
+Highlighted code in a [−1](../terms.md#layers) [well](../terms.md#well), with line numbers, an optional file name tab and a copy button.
 
 The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--font-mono` to use your own typeface.
 
@@ -29,6 +29,10 @@ Long lines scroll beside the copy button so you can read the last character with
 ```ts
 import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 // imports: [RubyCodeBlock]
+
+readonly source = `export function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}`;
 ```
 
 ```html
@@ -42,7 +46,7 @@ import { RubyCodeBlock } from '@reazndev/ruby-ui/code-block';
 | Selector | Inputs, models, outputs |
 |---|---|
 | `ruby-code-block` (RubyCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true`<br>`maxLines: number = –` |
-| `ruby-code-frame` (RubyCodeFrame) | `filename: string = –`<br>`copy: string = –`<br>`languageIcon: boolean = true` |
+| `ruby-code-frame` (RubyCodeFrame) | `filename: string = –`<br>`copy: string = –`<br>`languageIcon: boolean = true`<br>`tab: boolean = false` |
 | `[rubyCodeTokens]` (RubyCodeTokens) | `rubyCodeTokens: readonly RubyToken[] = required` |
 <!-- api:end -->
 
@@ -91,6 +95,51 @@ readonly source = `
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
 ```
 
+### Switch the code from the file tab
+
+An element with `rubyCodeTab` takes the file name's place in the tab. Import `RubyCodeTab` with the
+block, or the tab does not appear.
+
+```ts
+import { signal } from '@angular/core';
+import { RubyButtonImports } from '@reazndev/ruby-ui/button';
+import { RubyCodeBlock, RubyCodeTab } from '@reazndev/ruby-ui/code-block';
+// imports: [RubyCodeBlock, RubyCodeTab, RubyButtonImports]
+
+readonly command = signal('bun add @reazndev/ruby-ui');
+
+useNpm() {
+  this.command.set('npm i @reazndev/ruby-ui');
+}
+```
+
+```html
+<ruby-code-block lang="bash" [lineNumbers]="false" [code]="command()">
+  <button rubyCodeTab rubyButton size="sm" variant="ghost" (click)="useNpm()">Use npm</button>
+</ruby-code-block>
+```
+
+### Frame your own content
+
+`RubyCodeFrame` (`ruby-code-frame`) is the well, file tab, copy button and scrolling body without the
+highlighter. Set `copy` to the text the button copies, or leave it unset to hide the button.
+
+```ts
+import { RubyCodeFrame } from '@reazndev/ruby-ui/code-block';
+// imports: [RubyCodeFrame]
+
+readonly log = 'Compiled 42 files.';
+```
+
+```html
+<ruby-code-frame filename="build.log" [copy]="log">
+  <pre>{{ log }}</pre>
+</ruby-code-frame>
+```
+
+To highlight lines yourself, `highlightLines(code, lang)` from `@reazndev/ruby-ui/data` returns one
+array of tokens for each line.
+
 ## Design advice
 
 - Do show the file name whenever the snippet comes from a file; the tab tells the reader where it goes.
@@ -121,7 +170,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Unknown languages render as plain text. Highlighting also turns off for blocks over 65,536 characters or lines over 4,096 characters.
 
-- Indentation is normalised: the indent shared by every line is removed, and tabs become two spaces.
+- The block removes the indent that every line shares. Tabs stay tabs and show two spaces wide.
 - The copy button copies the dedented source, not the raw string you passed in.
 - Lines past `maxLines` are not in the page at all, so find in page cannot reach them until you
   unfold. Count lines after dedenting (`dedent(code).split('\n').length`) to decide whether to

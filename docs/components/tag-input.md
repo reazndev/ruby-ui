@@ -11,7 +11,7 @@ related: [multi-select, combobox, chip, field]
 
 # Tag input
 
-A −1 field whose entries become removable chips in front of the text cursor; it takes what the user
+A [−1 field](../terms.md#layers) whose entries become removable chips in front of the text cursor; it takes what the user
 types, and can offer known tags as suggestions.
 
 ## Use it when / not when
@@ -122,6 +122,11 @@ The app fetches; the field reports the text and shows what comes back. Picked pe
 chip labels when the results change.
 
 ```ts
+import { signal } from '@angular/core';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionTemplate, RubyTagInput } from '@reazndev/ruby-ui/tag-input';
+// imports: [RubyTagInput, RubyOptionTemplate]
+
 interface Person { id: number; name: string }
 protected readonly people = signal<Person[]>([]);
 protected readonly found = signal<Array<RubyPickOption<Person>>>([]);
@@ -157,6 +162,28 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-tag-input name="tags" [(ngModel)]="tags" aria-label="Tags" />
 ```
 
+### Error state
+
+Put the control in a [form field](form-field.md) to show a message once it has been touched or
+changed. On submit, call `markAllAsTouched()` so untouched controls show theirs too.
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+import { RubyTagInput } from '@reazndev/ruby-ui/tag-input';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyTagInput]
+
+protected readonly labels = new FormControl<string[]>([], { nonNullable: true, validators: Validators.required });
+```
+
+```html
+<ruby-form-field>
+  <label rubyLabel>Labels</label>
+  <ruby-tag-input [formControl]="labels" />
+  <p rubyError="required">Add at least one label.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - The input lines up with the chip labels. Keep tags short so more fit on each row.
@@ -179,7 +206,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The field grows as tags wrap and shrinks as rows empty. Suggestions follow the field.
   New chips scale in, removed chips fold away and their neighbours slide into place.
   A tag that already exists briefly dims its chip instead of being added twice. Timings
-  follow the global speed.
+  follow the [global speed](../terms.md#speed-and-instant).
 - The input draws the [smooth caret](smooth-caret.md). When typed text turns into a tag, the caret
   lands after the new chip at once.
 

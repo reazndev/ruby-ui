@@ -29,11 +29,22 @@ A directive that fades the edges of a scroll container. The fade grows with the 
 ```ts
 import { RubyScrollFade } from '@reazndev/ruby-ui/scroll-fade';
 // imports: [RubyScrollFade]
+
+protected readonly tabs = ['Usage', 'Readme', 'Changes', 'Settings'];
+protected readonly items = Array.from({ length: 30 }, (_, i) => `Item ${i + 1}`);
 ```
 
 ```html
-<div class="tabs" rubyScrollFade>…tabs…</div>
-<div class="list" rubyScrollFade="y">…items…</div>
+<div class="tabs" rubyScrollFade>
+  @for (tab of tabs; track tab) {
+    <button type="button">{{ tab }}</button>
+  }
+</div>
+<div class="list" rubyScrollFade="y">
+  @for (item of items; track item) {
+    <div>{{ item }}</div>
+  }
+</div>
 ```
 
 ```css

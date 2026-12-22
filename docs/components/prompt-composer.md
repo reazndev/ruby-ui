@@ -11,6 +11,8 @@ related: [thread, message, suggestions, streaming-text, model-picker]
 
 # Prompt composer
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A growing prompt box on the ng-primitives prompt composer: a text area, a row of attachments above it, a tools slot, a mic for dictation and a notched send button.
 
 ## Use it when / not when
@@ -23,6 +25,7 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyPromptComposerImports } from '@reazndev/ruby-ui/prompt-composer';
 import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
@@ -30,14 +33,17 @@ import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 
 // In the component
 protected readonly rubyPaperclip = rubyPaperclip;
+protected readonly busy = signal(false);
+protected readonly files = signal(['brief.pdf']);
+protected readonly sent = signal('');
 ```
 
 ```html
-<ruby-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()">
+<ruby-prompt-composer [streaming]="busy()" (send)="sent.set($event)" (stop)="busy.set(false)">
   @for (f of files(); track f) {
-    <ruby-attachment [name]="f" (removed)="drop(f)" />
+    <ruby-attachment [name]="f" (removed)="files.set([])" />
   }
-  <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file" (click)="pick()"></button>
+  <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file" (click)="files.set(['brief.pdf'])"></button>
 </ruby-prompt-composer>
 ```
 
@@ -64,7 +70,7 @@ protected readonly rubyPaperclip = rubyPaperclip;
 | `look` | Looks like | Use it for |
 |---|---|---|
 | `auto` (default) | Tray at 440px and wider, pill below | Most places: the composer follows its own width |
-| `tray` | A card one step deeper in a −1 tray, send button notched into its corner, tools along the bottom | Desktop, and when a model picker should sit beside the text |
+| `tray` | A card one step deeper in a [−1 tray](../terms.md#layers), send button notched into its corner, tools along the bottom | Desktop, and when a model picker should sit beside the text |
 | `pill` | One −1 pill with tools, text and send in a row; grows into a card as text wraps, its corners concentric with the send button | Phones and narrow side panels |
 
 - `streaming`: send becomes stop and Enter does nothing until the answer ends.
@@ -229,7 +235,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Revoke an object URL you passed as `thumbnail` once the attachment is gone.
 - The component keeps no file list. Render one `ruby-attachment` per file yourself; `(attach)` only reports pasted and dropped files, so the attach button needs its own file picker.
 - Chrome's speech recognition sends audio to a server, so it needs a network connection; turn `dictation` off where audio must stay on the device.
-- A model picker in the pill layout is cramped. Hide it with `@if (composer.layout() === 'tray')`, as the showcase does.
+- A model picker in the pill layout is cramped. Hide it with `@if (composer.layout() === 'tray')`.
 - Sending clears the text box unless `clearOnSend` is off, so keep the text from `(send)` if you need it.
 - The composer owns Enter in the text box: a `(keydown)` listener on the element does not see it. Use `submitOn` and `(triggerKeydown)` instead.
 - A trigger only starts at the beginning of the text or after a space, so `ada@example.com` opens nothing. The composer keeps no list of people or commands, and it does not close the trigger on blur, so a click in your list can still pick.

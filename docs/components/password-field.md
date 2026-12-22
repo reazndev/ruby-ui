@@ -57,7 +57,7 @@ import { RubyPasswordImports } from '@reazndev/ruby-ui/password';
 | `ruby-password-strength` `scorer` | Your own rating, such as a dictionary check. A function `(password, minLength) => [required, extra, extra]` that returns each bar's fill from 0 to 1. Defaults to `passwordBars`. |
 
 The first bar fills one step per character up to `minLength`, while the hint counts down "At least
-4 more characters." Once the minimum is met the bars turn ruby and the other two show extra
+4 more characters." Once the minimum is met the bars turn [ruby](../terms.md#base-and-ruby) and the other two show extra
 strength: a digit and a symbol fill half of them, and length up to the larger of 16 or `minLength + 4` fills the other
 half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, not a policy check; enforce rules with validators.
 
@@ -115,6 +115,31 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
   <input rubyPasswordInput name="password" [(ngModel)]="password" type="password" aria-label="Password" />
   <button rubyPasswordToggle></button>
 </ruby-field>
+```
+
+### Show an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+// imports: [ReactiveFormsModule, RubyFormFieldImports, RubyPasswordImports]
+
+protected readonly password = new FormControl('', {
+  nonNullable: true,
+  validators: [Validators.required, Validators.minLength(12)],
+});
+```
+
+```html
+<ruby-form-field>
+  <label rubyLabel>New password</label>
+  <ruby-field rubyPassword>
+    <input rubyPasswordInput type="password" autocomplete="new-password" [formControl]="password" />
+    <button rubyPasswordToggle></button>
+  </ruby-field>
+  <p rubyError="required">Enter a password.</p>
+  <p rubyError="minlength">Use at least 12 characters.</p>
+</ruby-form-field>
 ```
 
 ## Design advice

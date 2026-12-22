@@ -10,6 +10,8 @@ related: [scroll-area, scroll-fade]
 ---
 # Progressive blur
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Stacks six backdrop blurs, each masked to its own band, so the blur grows smoothly toward one edge
 of its positioned parent.
 
@@ -30,7 +32,7 @@ import { RubyProgressiveBlur } from '@reazndev/ruby-ui/progressive-blur';
 
 ```html
 <div class="frame">
-  <div class="scroll" tabindex="0">…</div>
+  <div class="scroll" tabindex="0">Long content that scrolls</div>
   <ruby-progressive-blur side="bottom" [blur]="12" />
 </div>
 ```
@@ -51,7 +53,7 @@ positioned inside it.
 | Input | Use it for |
 |---|---|
 | `side` | The edge the blur grows toward: `bottom` (default), `top`, `left`, `right`. |
-| `blur` | Strongest blur, at the edge, in px. Default 12. The showcase offers 6, 12 and 20; the scroll area uses 6. |
+| `blur` | Strongest blur, at the edge, in px. Default 12. 6 is subtle and 20 is strong. |
 
 ## Patterns
 

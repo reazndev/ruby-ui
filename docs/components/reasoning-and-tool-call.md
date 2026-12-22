@@ -11,6 +11,8 @@ related: [streaming-text, message, thread, stepper]
 
 # Reasoning and tool call
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 The work shown before an answer: a collapsible "Thinking" block that counts its seconds, and one row per tool call that spins, then settles into a check or a cross.
 
 ## Use it when / not when
@@ -24,10 +26,14 @@ The work shown before an answer: a collapsible "Thinking" block that counts its 
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyReasoning } from '@reazndev/ruby-ui/reasoning';
 import { RubyStreamingText } from '@reazndev/ruby-ui/streaming-text';
 import { RubyToolCall } from '@reazndev/ruby-ui/tool-call';
 // imports: [RubyReasoning, RubyStreamingText, RubyToolCall]
+protected readonly thinking = signal(true);
+protected readonly thoughts = signal('Reading the release notes.');
+protected readonly searchStatus = signal<'running' | 'done' | 'error'>('done');
 ```
 
 ```html
@@ -109,7 +115,7 @@ readonly message = { seconds: 4, notes: 'Checked the build and unit tests.' };
 
 - Each tool row has `role="status"`. When it goes from running to done or error, the component announces "Done: label" or "Failed: label" politely.
 - The reasoning trigger is a real button: Enter and Space toggle it, with the focus ring.
-- Motion: the reasoning trigger brightens on hover and pushes in when pressed. When thinking ends the label slides up to "Thought for Ns". A finished tool spinner slows down over the rest of its turn and morphs into the check or cross. At Instant nothing spins: a running tool shows a still loader icon, and the rest is immediate.
+- Motion: the reasoning trigger brightens on hover and pushes in when pressed. When thinking ends the label slides up to "Thought for Ns". A finished tool spinner slows down over the rest of its turn and morphs into the check or cross. At [Instant](../terms.md#speed-and-instant) nothing spins: a running tool shows a still loader icon, and the rest is immediate.
 - A tool label too long for its row fades out at the edge.
 
 ## Restyling

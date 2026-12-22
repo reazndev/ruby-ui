@@ -125,7 +125,7 @@ neighbours, so no day shows twice. Where the row has no room for both, the month
 
 - Use the month view by default. Use the week strip only where a month would not fit.
 - The picked day is a ruby disc; today is marked with a dot. Do not add a second highlight.
-- Inside a popover, use `bare`: the popover already provides the +1 surface.
+- Inside a popover, use `bare`: the popover already provides the [+1](../terms.md#layers) surface.
 - Set `firstDayOfWeek` only when the audience needs it; the default is Monday.
 - Use `[months]="2"` for ranges that often cross a month, such as stays and trips. Keep one month for short ranges.
 - Turn on `jumps` for dates years away, such as a birth date. Leave it off for scheduling near today.
@@ -173,6 +173,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - `firstDayOfWeek` is a number, not a weekday name. `7` is Sunday.
 - `ruby-range-calendar` takes `startDate` and `endDate`. The date range picker uses `start` and `end`.
 - `ruby-range-calendar` has no `view` input; the week strip is for the single-date calendar only.
-- A range calendar shows one month. Two months side by side are not available yet.
 - The calendar is a card. Put it on the ground or in a dialog, not on another card.
 

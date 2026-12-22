@@ -11,7 +11,7 @@ related: [context-menu, popover, split-button, select, command-menu, button, ico
 
 # Menu
 
-A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
+A [+1](../terms.md#layers) dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
 submenus that grow out of the same surface. A row shows `ruby-kbd` as quiet text. The Backspace icon matches the height of the capital letters.
 
 Menu rows are at least 40 px tall on touch screens.
@@ -34,7 +34,6 @@ import { RubyKbd } from '@reazndev/ruby-ui/kbd';
 import { RubyIcon, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui/icons';
 import { RubyMenuImports } from '@reazndev/ruby-ui/menu';
 // imports: [RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd]
-// in the class
 protected readonly copy = rubyCopy;
 protected readonly chevronDown = rubyChevronDown;
 protected readonly pencil = rubyPencil;
@@ -78,8 +77,8 @@ protected readonly trash = rubyTrash2;
 | `rubyMenuItem` | `closeOnSelect` (false for dialog triggers, true otherwise), `disabled` (`true` or `'soft'`) | A command. `closeOnSelect="false"` keeps the menu open after it runs |
 | `rubyMenuItemCheckbox` `[(checked)]` | boolean | A toggle row. The menu stays open |
 | `rubyMenuItemRadioGroup` `[(value)]` with `rubyMenuItemRadio value="…"` | any value | One choice among several |
-| `rubySubmenuTrigger` `[rubySubmenuTrigger]="sub"` | `rubySubmenuTriggerPlacement`: default `right-start`; `left-start` in the showcase | A row that opens a nested list |
-| `danger` (attribute, not an input) | none | Red text for a destructive row |
+| `rubySubmenuTrigger` `[rubySubmenuTrigger]="sub"` | `rubySubmenuTriggerPlacement`, `right-start` by default | A row that opens a nested list |
+| `danger` on `rubyMenuItem` | boolean, `false` | Red text for a destructive row |
 | `rubyMenuLabel` (attribute on a `div`) | none | A group heading inside the menu |
 
 ## Patterns
@@ -93,7 +92,7 @@ protected readonly chevronRight = rubyChevronRight;
 ```
 
 Put `[rubyDialogTrigger]="confirm"` on a menu item to keep the menu behind the scrim while the dialog
-is open. The menu ignores clicks until the dialog closes. Escape returns focus to the item. Press Escape again to return to the menu trigger.
+is open (import `RubyDialogImports` from `@reazndev/ruby-ui/dialog`). The menu ignores clicks until the dialog closes. Escape returns focus to the item. Press Escape again to return to the menu trigger.
 To close the menu first, open the dialog from a persistent trigger outside the menu.
 
 Set `disabled="soft"` on a `rubyMenuItem` that is unavailable for a reason the user should find,
@@ -163,7 +162,7 @@ On short screens the menu shifts to fit. Long menus scroll to keep keyboard focu
 |---|---|---|
 | `--ruby-menu-min-width` | Narrowest the surface gets; `0` fits it to its rows | 224px |
 | `--ruby-menu-padding` | Padding around the rows | 4px |
-| `--ruby-menu-radius` | Corner radius of the surface; the G2 shape follows it | `--r-float` (14px) |
+| `--ruby-menu-radius` | Corner radius of the surface; the [G2](../terms.md#g2-corners) shape follows it | `--r-float` (14px) |
 | `--ruby-menu-row-height` | Height of a row | `--h-row` (32px) |
 | `--ruby-menu-row-radius` | Corner radius of the rows and the highlight | `--row-r` (10px) |
 
@@ -183,5 +182,5 @@ trigger does not reach it. The context menu reads the same variables. See
   Enter do nothing. A soft one stays focusable and is announced as unavailable. Disabling the row
   while its submenu is open closes the submenu.
 - Escape in a submenu closes the whole menu. Use Left Arrow to return to the parent menu.
-- Put `[rubySubmenuTrigger]` on the `rubyMenuItem` row itself, as the showcase does. A submenu that
+- Put `[rubySubmenuTrigger]` on the `rubyMenuItem` row itself. A submenu that
   has no room beside the menu floats as its own card instead of fusing.

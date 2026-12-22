@@ -30,8 +30,6 @@ the global ones in `provideRuby({ style })` and its brand and ground colors with
 | `--card-pad-default` | 16px 18px 18px | Card padding, on `:root`; each card reads it into its local `--card-pad`, and `--ruby-card-padding` still wins per card |
 | `--weight` | 500 | Control labels: buttons, tabs, nav items, choice labels |
 | `--weight-content` | 400 | Reading text: list, tree, table and menu rows, timeline, meta |
-| `--glass` | 0 | Frosted floating layers |
-| primary | ruby | Primary fill (`ruby`, `gloss` or `neutral`) |
 
 ## Colors
 
@@ -75,13 +73,13 @@ every layer), `--accent` (ruby 700), `--focus`, `--page`,
 themes that subtree.
 
 `--accent-fg` is ruby for marks, icons and text on neutral surfaces: a radio dot, a switch icon,
-a chart line. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
-dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.0:1 at the top of +1 floats, more on the darker wells. Light
-mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
+a chart line. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.3:1 on the ground), so
+dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground and 4.4:1 at the top of +1 floats. Light
+mode uses ruby 700 (6.5:1 on the ground). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
 
 `--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--fg` at 8% /
 11%, one step above `--hover-fill`). `--scrim` dims the page behind dialogs, drawers and the command
-palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version. `--scrim-chrome` sits behind the phone sidebar drawer: the same as `--scrim` in light, 70% black in dark, because the drawer's −1 chrome is darker than the ground there.
+palette (gray 1000 at 18% light, black 45% dark). `--scrim-chrome` sits behind the phone sidebar drawer: the same as `--scrim` in light, 70% black in dark, because the drawer's −1 chrome is darker than the ground there.
 
 `--selection-bg` / `--selection-fg` paint `::selection` on the whole page: `--accent-fg` at 22%
 (light) or 32% (dark) behind `--fg` text, so selected text reads in both themes.
@@ -214,7 +212,7 @@ the same numbers.
 | `mobile` | < 640px | Components switch to their phone form: sheets, full-width dialogs, command menu sheet |
 | `narrowShell` | < 760px | App shells switch to their phone layout: sidebar drawer, one pane at a time (`isNarrowShell`) |
 | `tablet` | 640–1023px | Two-column layouts that tighten |
-| container 440px | < 440px container | Rows inside a component: settings rows, stepper, page header actions |
+| container 440px | < 440px container | Rows inside a component: settings rows, stepper |
 
 ## Shape engine
 

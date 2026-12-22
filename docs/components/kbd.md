@@ -65,8 +65,6 @@ import { RubyMenuItem } from '@reazndev/ruby-ui/menu-item';
 // imports: [RubyMenuItem]
 ```
 
-Key hints in the same app share the document keyboard listeners.
-
 ```html
 <!-- Trailing shortcut in a menu item -->
 <button rubyMenuItem>Rename<ruby-kbd keys="r" /></button>
@@ -108,4 +106,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Kbd does not bind anything. Pair it with [hotkey](hotkey.md) or your own handler.
 - It listens for keys on the whole document, so a held key lights up even when focus is in a field.
-- `keys` is case-insensitive, but keep the lower-case form used in the showcase.
+- `keys` is case-insensitive, but write it in lower case, as the examples do.

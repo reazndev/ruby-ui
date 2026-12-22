@@ -11,7 +11,7 @@ related: [card-and-notch-card, aspect-frame, stack-cluster-grid, scroll-area]
 
 # Surface and well
 
-A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` to make a well.
+A layered box drawn by the shape engine with [G2 corners](../terms.md#g2-corners). Set `rubySurface="-1"` to make a [well](../terms.md#well).
 
 ## Use it when / not when
 
@@ -45,7 +45,7 @@ import { RubySurface } from '@reazndev/ruby-ui/surface';
 
 ## Options
 
-`rubySurface` takes the layer, −2 to +1. `paint` only applies on +1.
+`rubySurface` takes the layer, [−2](../terms.md#layers) to +1. `paint` only applies on +1.
 
 | `paint` | Looks like | Use it for |
 |---|---|---|

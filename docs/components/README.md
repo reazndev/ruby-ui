@@ -44,6 +44,28 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 | A number in a range by dragging | [slider](slider.md) | [number-field](number-field.md) (exact typed values) |
 | A date in a form | [date-picker](date-picker.md) | [calendar](calendar.md) (inline, the date is the whole question) |
 
+### Type text or send a file
+
+| Need | Use | Not |
+|---|---|---|
+| A line or more of typed text | [field](field.md) | [autocomplete](autocomplete.md) (suggests values) |
+| A password | [password-field](password-field.md) | [field](field.md) |
+| A one-time code | [otp-input](otp-input.md) | [password-field](password-field.md) |
+| Search text | [search-field](search-field.md) | [command-menu](command-menu.md) (runs commands from anywhere) |
+| Files to upload | [file-upload](file-upload.md) | [field](field.md) |
+| A time of day | [time-field](time-field.md) | [date-picker](date-picker.md) |
+
+### Show media or a chat
+
+| Need | Use | Not |
+|---|---|---|
+| One photo | [image](image.md) | [carousel](carousel.md) |
+| A photo full screen | [lightbox](lightbox.md) | [morphing-dialog](morphing-dialog.md) |
+| Photos or slides to step through | [carousel](carousel.md) | [marquee](marquee.md) (scrolls by itself) |
+| A video | [video-player](video-player.md) | [lightbox](lightbox.md) |
+| A chat conversation | [thread](thread.md) with [message](message.md) | [list](list.md) |
+| A prompt field | [prompt-composer](prompt-composer.md) | [field](field.md) |
+
 ### Run an action
 
 | Need | Use | Not |
@@ -82,7 +104,7 @@ For template-driven forms use `[(ngModel)]` with a `name` instead. See [form fie
 
 | Need | Use | Not |
 |---|---|---|
-| A region loading real content | [auto-skeleton](auto-skeleton.md) (`[loading]` on most components) | [spinner](spinner.md) |
+| A region loading real content | [auto-skeleton](auto-skeleton.md) (`[rubySkeleton]`) | [spinner](spinner.md) |
 | Placeholder with no markup yet | [skeleton](skeleton.md) | [auto-skeleton](auto-skeleton.md) |
 | A button doing work | `loading` on [button](button.md) | a [spinner](spinner.md) next to it |
 | A short wait on one small element | [spinner](spinner.md) | [progress](progress.md) |

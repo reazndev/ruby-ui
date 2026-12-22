@@ -11,7 +11,7 @@ related: [form-field, search-field, password-field, number-field, otp-input, fie
 
 # Field (text input, textarea)
 
-A `ruby-field` holds a native input or textarea in a recessed well.
+A `ruby-field` holds a native input or textarea in a recessed [well](../terms.md#well).
 
 ## Use it when / not when
 
@@ -112,6 +112,24 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-field><input rubyInput name="email" [(ngModel)]="email" type="email" aria-label="Email" /></ruby-field>
 ```
 
+### Show an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyFormFieldImports } from '@reazndev/ruby-ui/form-field';
+// imports: [ReactiveFormsModule, RubyFieldImports, RubyFormFieldImports]
+
+readonly work = new FormControl('', { nonNullable: true, validators: Validators.required });
+```
+
+```html
+<ruby-form-field>
+  <label rubyLabel>Work email</label>
+  <ruby-field><input rubyInput type="email" [formControl]="work" /></ruby-field>
+  <p rubyError="required">Enter your work email.</p>
+</ruby-form-field>
+```
+
 ## Design advice
 
 - Default to `well`. Use `floating` only where a single field needs its label inside.
@@ -122,7 +140,6 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 ## Accessibility and motion
 
 - In forced colors a system outline marks the edge of the field.
-- A floating label keeps its position when it finishes returning to an empty field.
 - The caret shows focus in text and number fields. With increased contrast, the field also gets an outline.
   Tabbing to a button inside the field gives that button its own outline.
 - The native input or textarea provides typing, keyboard and form behaviour; nothing to add.

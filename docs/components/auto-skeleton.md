@@ -111,7 +111,7 @@ import { RubyListImports } from '@reazndev/ruby-ui/list';
 - Announce the result when it matters (a toast, or a live region), since bones say nothing aloud.
 - Reloads with data on screen fade the bones in over the content. Ending the load makes the bones
   dissolve from the `rubySkeletonFrom` side (top by default, or out from `center`) while the content
-  sharpens in. A single light sweep crosses all bones; it holds still at Instant.
+  sharpens in. A single light sweep crosses all bones; it holds still at [Instant](../terms.md#speed-and-instant).
 
 ## Gotchas
 

@@ -96,7 +96,7 @@ columns: RubyFooterColumn[] = [
 - Links use the link component; focus rings come from it.
 - With a `rubyFooterLink` template, each link takes `label` as its accessible name, whatever the
   template shows.
-- The theme button switches the site between light and dark. At Instant, the icon changes
+- The theme button switches the site between light and dark. At [Instant](../terms.md#speed-and-instant), the icon changes
   without animation.
 
 ## Restyling

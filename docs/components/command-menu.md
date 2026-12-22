@@ -34,6 +34,14 @@ readonly commands: RubyCommand[] = [
   { id: 'new', label: 'New issue', group: 'Create', shortcut: 'mod+shift+n', run: () => this.newIssue() },
   { id: 'go', label: 'Go to', group: 'Navigate', children: [{ id: 'inbox', label: 'Inbox', run: () => this.go('/inbox') }] },
 ];
+
+newIssue() {
+  console.log('new issue');
+}
+
+go(path: string) {
+  console.log(path);
+}
 ```
 
 ```html
@@ -118,6 +126,9 @@ this.menu().show(button, 'theme');
   </ng-template>
 </ruby-command-menu>
 ```
+
+The custom row uses `ruby-avatar`, so add `RubyAvatar` from `@reazndev/ruby-ui/avatar` to your
+component's `imports`.
 
 The row template gets the listed `RubyCommandHit` as `$implicit` (with `path`, the pages above a command found by a search) and its `command`. Each custom row's accessible name stays the command's label.
 

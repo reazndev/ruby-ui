@@ -11,6 +11,8 @@ related: [dither, ascii, gradient, video-source, image]
 
 # Shaders
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A directive that draws a shader look over the media inside its host, reacting to the pointer or the
 scroll position. It covers the treatments people reach for in video tools: pixel art, CRT, VHS,
 film, glitch, duotone, thermal, X-ray, sketch, oil paint, bloom, zoom blur, liquid and kaleidoscope.
@@ -31,10 +33,15 @@ import { RubyPixelFx } from '@reazndev/ruby-ui/pixel-fx';
 ```
 
 ```html
-<!-- Give the figure a size, and let the media fill it (see Dither, Patterns) -->
+<!-- Give the figure a size, and let the media fill it -->
 <figure rubyPixelFx class="fill">
   <img src="ring.jpg" alt="A ring around a red sphere" width="800" height="800" />
 </figure>
+```
+
+```css
+.fill { width: 320px; aspect-ratio: 1; }
+.fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
 ```
 
 ## API
@@ -58,7 +65,7 @@ import { RubyPixelFx } from '@reazndev/ruby-ui/pixel-fx';
 ## Looks
 
 `PIXEL_FX_MODES` lists them all in this order. Animated looks keep drawing while on screen and stand
-still at Instant.
+still at [Instant](../terms.md#speed-and-instant).
 
 | Look | What it does | `cell` scales | Suggested `cell` | Pointer | Animated |
 |---|---|---|---|---|---|

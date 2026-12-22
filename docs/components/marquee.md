@@ -50,10 +50,13 @@ A speed of zero or less holds the row still.
 |---|---|---|
 | `strip` (default) | Items spaced wide (32px gap), faded at both ends | Logo strips and short phrases |
 | `rail` | Items packed close (10px gap), faded at the ends | Card and photo rails |
-| `tray` | Items in a −1 well, faded inside it (22px gap) | Short labels on a shared background |
+| `tray` | Items in a [−1 well](../terms.md#layers), faded inside it (22px gap) | Short labels on a shared background |
 
-- `speed` is pixels per second at the default speed; the global speed scales it.
+- `speed` is pixels per second at the default speed; the [global speed](../terms.md#speed-and-instant) scales it.
 - `reverse` travels right instead of left. It does not change the speed.
+- `hold(on)` is a method on `RubyMarquee` for holding the row from code, for example while a dialog
+  is open. `hold(true)` eases it to a stop and `hold(false)` releases your hold. The row moves again
+  only when no pointer, focus, tap or `hold` call is holding it.
 - The gap and fade are `--marquee-gap` and `--marquee-fade` on the element. Each look sets its own.
 
 Set an app-wide default with `provideRuby({ defaults: { marquee: { speed: 30 } } })`, or with `provideRubyDefaults` for one part of the app. An input on the element wins. See [component defaults](../configuration.md#component-defaults).
@@ -83,7 +86,7 @@ import { RubyImage } from '@reazndev/ruby-ui/image';
 </ruby-marquee>
 ```
 
-Size the items in your own CSS: the host is a block that fills its parent, so give it a width, and set the card width on the items (the showcase uses 116px).
+Size the items in your own CSS: the host is a block that fills its parent, so give it a width, and set the card width on the items.
 
 ## Design advice
 

@@ -24,8 +24,11 @@ travels the track.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubyProgress } from '@reazndev/ruby-ui/progress';
 // imports: [RubyProgress]
+protected readonly done = signal(3);
+protected readonly total = signal(8);
 ```
 
 ```html
@@ -47,13 +50,13 @@ Use `valueLabel` to describe the value to screen readers. It receives the clampe
 
 | Variant | Looks like | Use it for |
 |---|---|---|
-| `bar` (default) | Well track with a ruby fill that slides to each value | Most progress: uploads, tasks, inside cards |
+| `bar` (default) | Well track with a [ruby](../terms.md#base-and-ruby) fill that slides to each value | Most progress: uploads, tasks, inside cards |
 | `ring` | Circular track with a ruby arc | Tight spots, such as a card header, with the percent in the middle |
 
 - `value`: a number in the `min`..`max` range (default 0 to 100), not a fraction. `null` is indeterminate.
 - `size`: the ring's diameter in px (default 48). Ignored by `bar`.
 - `showValue`: puts the percent in the middle of a ring. A bar never shows text.
-- `--track-h` (CSS variable, 8px default): bar height. The showcase uses 4px for a thin one.
+- `--track-h` (CSS variable, 8px default): bar height. Use 4px for a thin one.
 
 ## Patterns
 
@@ -86,7 +89,7 @@ Use `valueLabel` to describe the value to screen readers. It receives the clampe
 - The ring's percent text is hidden from screen readers; the progressbar still exposes the value.
 - Motion: the fill slides to each new value (and fades in from empty), the ring arc sweeps, and
   indeterminate shimmer loops.
-  At Instant the value jumps and the indeterminate state rests in the middle.
+  At [Instant](../terms.md#speed-and-instant) the value jumps and the indeterminate state rests in the middle.
 - In a right-to-left page the bar fills from the right. The ring keeps turning clockwise.
 
 ## Restyling

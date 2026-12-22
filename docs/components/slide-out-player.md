@@ -11,6 +11,8 @@ related: [video-player, button, toggle-button, progress]
 
 # Slide-out player
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A play button that opens into a mini player: a sunken bar slides out from under the button, and on pause it slides back in. The button keeps its place and covers the bar's round end, so the two read as one piece.
 
 ## Use it when / not when
@@ -59,7 +61,7 @@ Size is set with CSS variables, not inputs: see [Restyling](#restyling). Both ca
 <ruby-slide-out-player buttonPaint="control" [(playing)]="playing" [progress]="progress()" [time]="time()" />
 
 <!-- Longer bar -->
-<ruby-slide-out-player [style.--bar.px]="300" [(playing)]="playing" [progress]="progress()" [time]="time()" />
+<ruby-slide-out-player [style.--ruby-slide-out-player-width.px]="300" [(playing)]="playing" [progress]="progress()" [time]="time()" />
 ```
 
 `progress` and `time` come from your player; the component only draws them.
@@ -69,14 +71,14 @@ Size is set with CSS variables, not inputs: see [Restyling](#restyling). Both ca
 - Use `primary` for the one call to action in a view. Use `control` next to other buttons or inside a card.
 - Keep the default 220px bar where it fits. The host shrinks to the container width, so a narrow column still works.
 - Drive `progress` and `time` from the real media. A player that shows a made-up position misleads.
-- The bar is a −1 well and the button a +1 cap. Put it on the ground or on a card, not inside another well.
+- The bar is a [−1](../terms.md#layers) [well](../terms.md#well) and the button a +1 [cap](../terms.md#cap). Put it on the ground or on a card, not inside another well.
 
 ## Accessibility and motion
 
 - The button is a native `<button>`: Enter and Space toggle it.
 - It names itself: the label flips between Play and Pause and `aria-pressed` carries the state. Do not add a label of your own.
 - The bar and the time are `aria-hidden`. Progress is visual only; give the position in text elsewhere if it matters.
-- Motion: play slides the bar out from under the button with a spring, and the content appears once it is open. Play morphs into pause. Pause hides the content first, then draws the bar back under the button. At Instant it jumps.
+- Motion: play slides the bar out from under the button with a spring, and the content appears once it is open. Play morphs into pause. Pause hides the content first, then draws the bar back under the button. At [Instant](../terms.md#speed-and-instant) it jumps.
 
 ## Restyling
 
@@ -90,5 +92,4 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 ## Gotchas
 
 - Progress and time show only while the bar is open and playing. Once paused, the player is the button alone.
-- `--size` and `--bar` are CSS variables, not inputs. Set them with `[style]` or a class on the element.
 - The component plays nothing. Connect `playing` to your audio or video element yourself.

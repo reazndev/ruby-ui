@@ -88,7 +88,7 @@ Stacked segments keep their series colors in every category. Use unique series n
 
 - Same as the other charts: a focusable plot, arrow keys to move the focus between categories, a
   summary sentence and a data table.
-- Bars grow in sequence from the baseline on first view, then morph when the data changes. At Instant
+- Bars grow in sequence from the baseline on first view, then morph when the data changes. At [Instant](../terms.md#speed-and-instant)
   they appear at once.
 
 ## Restyling

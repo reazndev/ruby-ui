@@ -11,7 +11,9 @@ related: [floating-action-button, toolbar, tooltip]
 
 # Dock
 
-A toolbar of app icons on a +1 tray: the icons nearest the pointer grow and a single tooltip slides
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
+A toolbar of app icons on a [+1](../terms.md#layers) tray: the icons nearest the pointer grow and a single tooltip slides
 between them.
 
 ## Use it when / not when
@@ -38,7 +40,7 @@ readonly apps = signal<RubyDockItem[]>([
 ]);
 
 launch(item: RubyDockItem) {
-  this.apps.update((apps) => apps.map((a) => (a.id === item.id ? { ...a, running: true } : a)));
+  this.apps.update((apps) => apps.map((a) => (a.id === item.id ? Object.assign({}, a, { running: true }) : a)));
 }
 ```
 
@@ -97,7 +99,7 @@ launch(item: RubyDockItem) {
 - Each item is a button named by its `label`.
 - Pointer swell is for mouse and pen only. On touch the icons stay at their usual size.
 - Icons grow with the pointer and keep their size when pressed. The tray widens to fit them.
-  The tooltip slides between icons. At Instant the icons stay at their usual size.
+  The tooltip slides between icons. At [Instant](../terms.md#speed-and-instant) the icons stay at their usual size.
 
 ## Restyling
 

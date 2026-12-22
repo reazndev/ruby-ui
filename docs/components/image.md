@@ -11,7 +11,7 @@ related: [video-player, carousel, lightbox, compare-slider, aspect-frame, skelet
 
 # Image
 
-A photo in a fixed-ratio frame with G2 corners, a skeleton while it loads and a short fade-in when it does.
+A photo in a fixed-ratio frame with [G2 corners](../terms.md#g2-corners), a skeleton while it loads and a short fade-in when it does.
 
 ## Use it when / not when
 
@@ -78,15 +78,15 @@ Set an app-wide default with `provideRuby({ defaults: { image: { lazy: false } }
 
 - Give every image in one row or grid the same ratio. Mixed ratios make a grid look ragged.
 - Pick the ratio from the content: `1` or `4/5` for covers and avatars, `16/9` or `3/2` for banners.
-- Match `ratio` to the file. The photo fills the frame and is not letterboxed, so a mismatch stretches it.
-- The photo takes its corners from the frame, so set the radius with `--r-card` (20px) rather than by hand. Dense grids can use a smaller one (the showcase uses 14px).
-- A photo has no border or shadow of its own. If it needs a surface, put it on a card (+1).
+- Match `ratio` to the file. The photo fills the frame and is not letterboxed, so a mismatch crops it.
+- The photo takes its corners from the frame, so set the radius with `--r-card` (20px) rather than by hand. Dense grids can use a smaller one, such as 14px.
+- A photo has no border or shadow of its own. If it needs a surface, put it on a card ([+1](../terms.md#layers)).
 
 ## Accessibility and motion
 
 - `alt` is required. Describe what the photo shows; pass `""` for decoration so it is skipped.
 - Nothing else to wire up: loading and the skeleton are internal.
-- Motion: while loading the skeleton shows. On load the photo fades in over the skeleton and settles from 104% over the enter duration; the skeleton goes once the photo covers it. Changing `src` brings the skeleton back until the new photo loads. At Instant it appears at once.
+- Motion: while loading the skeleton shows. On load the photo fades in over the skeleton and settles from 104% over the enter duration; the skeleton goes once the photo covers it. Changing `src` brings the skeleton back until the new photo loads. At [Instant](../terms.md#speed-and-instant) it appears at once.
 
 ## Restyling
 
@@ -100,5 +100,5 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Changing `src` resets the frame to the skeleton. Do not swap `src` just to show the same photo again.
 - An empty `src` shows only the skeleton.
-- A `ratio` that does not match the file stretches the photo (see design advice).
+- A `ratio` that does not match the file crops the photo (`object-fit: cover`).
 - `lazy` is on by default. Photos visible on load, such as a marquee row, should set `[lazy]="false"` so they start at once.

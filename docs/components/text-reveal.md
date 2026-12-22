@@ -10,6 +10,8 @@ related: [text-scramble, in-view-and-stagger, text-loop]
 ---
 # Text reveal
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 Splits a sentence into words and reveals them in sequence, once, when the element scrolls into view.
 
 ## Use it when / not when
@@ -45,7 +47,7 @@ import { RubyTextReveal } from '@reazndev/ruby-ui/text-reveal';
 | Input | Use it for |
 |---|---|
 | `text` | Required. Plain text, split on whitespace. Markup and links are not rendered. |
-| `step` | Milliseconds between words at the default speed. Default 60. The showcase offers 30, 60 and 110. |
+| `step` | Milliseconds between words at the default speed. Default 60. |
 
 ## Patterns
 
@@ -70,7 +72,7 @@ import { RubyTextReveal } from '@reazndev/ruby-ui/text-reveal';
 - The reveal starts when the element enters the viewport, ignoring its bottom 15%.
 - Motion: each word fades in from a 6 px blur and a 4 px drop, with an ease-out. The delay is the
   step times the word's position. It plays once.
-- At Instant nothing is hidden and nothing animates.
+- At [Instant](../terms.md#speed-and-instant) nothing is hidden and nothing animates.
 
 ## Gotchas
 

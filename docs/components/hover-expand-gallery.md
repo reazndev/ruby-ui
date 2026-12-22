@@ -11,6 +11,8 @@ related: [expand-gallery, image, carousel]
 
 # Hover expand gallery
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 ## Use it when / not when
 
 Use it for a short photo series, where the picture itself is the point. Pick the
@@ -22,7 +24,7 @@ Use it for a short photo series, where the picture itself is the point. Pick the
 import { RubyHoverExpandGallery } from '@reazndev/ruby-ui/hover-expand-gallery';
 import { RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 
-// Component imports: [RubyHoverExpandGallery]
+// imports: [RubyHoverExpandGallery]
 protected readonly photos: RubyGalleryItem[] = [
   { src: 'ridge.jpg', alt: 'Dolomite ridge at sunrise', label: '# 01' },
   { src: 'lake.jpg', alt: 'Glacier lake in a valley', label: '# 02' },
@@ -35,12 +37,13 @@ protected readonly photos: RubyGalleryItem[] = [
 
 To draw your own caption, add the `rubyGalleryCaption` template from
 [expand-gallery](expand-gallery.md). Its context has the item, `index` and `active`. To replace the
-photo, add the `rubyGalleryMedia` template with the same context. It fills the frame, is clipped to
+photo, add the `rubyGalleryMedia` template (`RubyGalleryMedia` from
+`@reazndev/ruby-ui/gallery-media`) with the same context. It fills the frame, is clipped to
 it, and must stay visual only: the tile is the button and `alt` is its name.
 
 ```ts
 import { RubyGalleryCaption } from '@reazndev/ruby-ui/gallery-caption';
-// Component imports: [RubyHoverExpandGallery, RubyGalleryCaption]
+// imports: [RubyHoverExpandGallery, RubyGalleryCaption]
 ```
 
 ```html
@@ -75,7 +78,7 @@ import { RubyGalleryCaption } from '@reazndev/ruby-ui/gallery-caption';
 - Tab enters the strip; use the arrow keys to move between tiles. Below 640px the
   strip stacks vertically, and Up/Down take over from Left/Right.
 - Pointer moves follow Ruby UI’s global motion speed. Keyboard focus snaps to
-  the new image. The component uses G2 shapes and does not change the strip height.
+  the new image. The component uses [G2 shapes](../terms.md#g2-corners) and does not change the strip height.
 
 ## Restyling
 

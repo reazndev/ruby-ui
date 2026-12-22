@@ -11,6 +11,8 @@ related: [preloaders, dock]
 
 # Cursor
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A region-scoped custom cursor (`[rubyCursor]`) that snaps to controls, shows labels and carets, and a
 trail (`ruby-cursor-trail`) of photos or icon chips that drops behind the pointer.
 
@@ -29,6 +31,8 @@ import { RubyButtonImports } from '@reazndev/ruby-ui/button';
 import { RubyCursor } from '@reazndev/ruby-ui/cursor';
 import { RubyCursorTrail } from '@reazndev/ruby-ui/cursor-trail';
 // imports: [RubyCursor, RubyCursorTrail, RubyButtonImports]
+
+readonly covers = ['cover-1.jpg', 'cover-2.jpg', 'cover-3.jpg'];
 ```
 
 ```html
@@ -37,7 +41,7 @@ import { RubyCursorTrail } from '@reazndev/ruby-ui/cursor-trail';
   <button rubyButton variant="primary">Add</button>
 </section>
 
-<section class="hero" style="position: relative">
+<section style="position: relative; height: 420px">
   <ruby-cursor-trail [images]="covers" />
 </section>
 ```
@@ -70,7 +74,7 @@ Trail variants:
 
 | `variant` | Items | Use it for |
 | --- | --- | --- |
-| `photo` (default) | G2-clipped photos, tilted toward the travel | Portfolio hero, cover art |
+| `photo` (default) | [G2](../terms.md#g2-corners)-clipped photos, tilted toward the travel | Portfolio hero, cover art |
 | `icon` | Raised round chips with icons (`icons` input) | Product or playful pages |
 
 ## Patterns
@@ -82,7 +86,7 @@ Trail variants:
 </section>
 
 <!-- Opt in a non-control element to the highlight state -->
-<div class="card" data-cursor rubyCursor>Card you can open</div>
+<div class="card" data-cursor>Card you can open</div>
 
 <!-- Icon trail: the parent must be positioned -->
 <div class="pad" style="position: relative">
@@ -101,8 +105,7 @@ Trail variants:
   custom one is drawn instead. Keep the region to the showpiece, not a whole form.
 - The layer and the trail are `aria-hidden`. Keyboard focus is unchanged: focus rings come from
   the controls.
-- It is mouse and pen only. Touch, devices without hover and Instant keep the native cursor.
-- Moving or pressing the cursor updates its transform. The SVG outline changes only when the width, height or corner radius changes.
+- It is mouse and pen only. Touch, devices without hover and [Instant](../terms.md#speed-and-instant) keep the native cursor.
 - Motion: the dot tracks the pointer 1:1, with no lag; the highlight, label and caret ease into place; labels fade in after half a hover; trail items
   pop, hold and shrink over 2.4 morph durations. All scale with the global speed. At Instant
   the cursor never appears.
@@ -110,8 +113,8 @@ Trail variants:
 ## Gotchas
 
 - The region needs `rubyCursor` on the element that contains the targets, not on each target.
-- `ruby-cursor-trail` needs a positioned parent (`position: relative`); its items are absolutely
-  placed in it.
+- `ruby-cursor-trail` needs a positioned parent (`position: relative`) with a height. The trail
+  fills that parent and adds no size of its own.
 - `images` is a list of URLs for `photo`; without them the trail has empty tiles. `icons` is for
   `icon` only.
 - The trail drops an item every 84px of travel (photo) or 52px (icon). It is decoration; it does

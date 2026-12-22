@@ -124,5 +124,4 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 - The value is a string, "HH:mm" (or "HH:mm:ss") in 24-hour time. It is `null` while any segment
   is empty or the time is outside `min` and `max`.
 - Partial input (an hour with no minutes) is kept in the segments, but the value stays `null`.
-- There is no `aria-label` input; pass it as an attribute, as the showcase does.
 

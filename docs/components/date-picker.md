@@ -52,7 +52,7 @@ due = signal<Date | undefined>(undefined);
 | `look` | Looks like | Use it for |
 |---|---|---|
 | `presets` (default) | A button with the date text; the popover adds Today, Tomorrow, Next week and No date | Due dates and other common picks |
-| `field` | A −1 field with a chevron, showing the date as text | A date that should read like a value in a row of inputs |
+| `field` | A [−1 field](../terms.md#layers) with a chevron, showing the date as text | A date that should read like a value in a row of inputs |
 | `segments` | Day, month and year typed in place, with a calendar button at the end | Users who type dates, or dates far from today |
 
 - `placeholder` defaults to "Pick a date". `aria-label` names the trigger.
@@ -88,8 +88,8 @@ shortcuts. Presets respect the calendar limits. The same limits apply to dates t
 <!-- Opened from code -->
 <ruby-date-picker look="field" [(open)]="choosing" [(date)]="due" aria-label="Due date" />
 
-<!-- Read-only -->
-<ruby-date-picker [disabled]="true" [(date)]="signedOn" aria-label="Signed on" />
+<!-- Read-only: keeps focus and its form value, but the user cannot change it -->
+<ruby-date-picker readonly [(date)]="signedOn" aria-label="Signed on" />
 ```
 
 ### Angular forms
@@ -99,6 +99,22 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 
 ```html
 <ruby-date-picker name="due" [(ngModel)]="due" aria-label="Due" />
+```
+
+### Required date with an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyDatePicker]
+
+readonly dueDate = new FormControl<Date | null>(null, Validators.required);
+```
+
+```html
+<ruby-date-picker [formControl]="dueDate" aria-label="Due date" />
+@if (dueDate.touched && dueDate.invalid) {
+  <p role="alert">Pick a due date.</p>
+}
 ```
 
 ## Design advice

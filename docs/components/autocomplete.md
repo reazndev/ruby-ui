@@ -81,6 +81,23 @@ Append the next page to `options` on `(scrollEnd)`, which fires when the user sc
 suggestions. Bind `[(open)]` to open or close the suggestions from code. A request to open with
 no suggestions to show sets it back to `false`.
 
+### Required field with an error
+
+```ts
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+// imports: [ReactiveFormsModule, RubyAutocomplete]
+
+readonly cities = ['Lisbon', 'London', 'Paris'];
+readonly city = new FormControl('', { nonNullable: true, validators: Validators.required });
+```
+
+```html
+<ruby-autocomplete [options]="cities" [formControl]="city" aria-label="Destination city" />
+@if (city.touched && city.invalid) {
+  <p role="alert">Enter a destination.</p>
+}
+```
+
 ## Accessibility and motion
 
 Give the input a label. The list opens on focus unless you set `[openOnFocus]="false"`. Use the arrow keys to highlight a suggestion and Enter to accept it. While you compose text with an input method editor, it handles these keys. Escape and Tab preserve the text. Clear empties the field and returns focus to it.
@@ -91,7 +108,7 @@ The list closes when nothing matches. Set `emptyText`, or add a `rubyOptionEmpty
 
 `openOnFocus` and `clearable` can start from app defaults. See [Component defaults](../configuration.md#component-defaults).
 
-Options with a `group` show a heading. The `rubyOption`, `rubyOptionGroup` and `rubyOptionEmpty` templates work as in [Select](select.md#grouped-options-and-custom-rows). A `rubyOption` row receives the suggestion as you passed it, so `value` is its string. Pass `RubyPickOption<string>` objects to type it:
+Options with a `group` show a heading. The `rubyOption`, `rubyOptionGroup` and `rubyOptionEmpty` templates work as in [Select](select.md#grouped-options-and-custom-rows). A `rubyOption` row receives an option object, so read `command.value`. A string suggestion arrives as `{ value, label }`, both set to that string. Pass `RubyPickOption<string>` objects to type the row. Add `RubyOptionTemplate` from `@reazndev/ruby-ui/autocomplete` to your component's `imports`:
 
 ```html
 <ruby-autocomplete [options]="commands" [(value)]="command" aria-label="Command">

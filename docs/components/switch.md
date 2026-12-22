@@ -25,8 +25,11 @@ when on. The text is the label, placed before the track.
 ## Quick start
 
 ```ts
+import { signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/switch';
 // imports: [RubySwitch]
+
+protected readonly autoDeploy = signal(true);
 ```
 
 ```html
@@ -73,12 +76,39 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 <ruby-switch name="sync" [(ngModel)]="sync">Sync</ruby-switch>
 ```
 
+### Failed save
+
+A switch that applies at once should flip back and say why when the request fails.
+
+```ts
+import { inject, signal } from '@angular/core';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
+
+protected readonly sync = signal(false);
+private readonly toaster = inject(RubyToaster);
+
+protected async setSync(on: boolean): Promise<void> {
+  this.sync.set(on);
+  try {
+    await this.api.setSync(on); // your request
+  } catch {
+    this.sync.set(!on);
+    this.toaster.show({ title: "Couldn't change sync", status: 'danger' });
+  }
+}
+```
+
+```html
+<ruby-switch [checked]="sync()" (checkedChange)="setSync($event)">Sync</ruby-switch>
+```
+
 ## Design advice
 
 - Name the setting by what is on when it is on: "Auto-deploy", not "Deploy mode".
-- Apply the change at once. If the change needs a Save step, use a checkbox.
+- On a settings page, a switch is fine, whether it applies at once or with the
+  [save bar](save-bar.md).
 - Keep the switch on the trailing side of a settings row, with the label on the other side.
-- Don't use a switch for a yes/no answer that is submitted with a form; use a checkbox.
+- In a form the user submits, use a [checkbox](checkbox.md).
 
 ## Accessibility and motion
 
@@ -96,7 +126,7 @@ Import `FormsModule` for `ngModel` or `ReactiveFormsModule` for reactive forms f
 | `--ruby-switch-width` | Width of the track | 46px |
 | `--ruby-switch-height` | Height of the track; the knob follows it | 26px |
 | `--ruby-switch-padding` | Space between track and knob | 3px |
-| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | Pill in Base, `--r` in Ruby |
+| `--ruby-switch-radius` | CSS radius of track and knob, up to half their height | Pill in [Base](../terms.md#base-and-ruby), `--r` in Ruby |
 | `--ruby-switch-gap` | Space between label and track | 12px |
 | `--ruby-switch-font-size` | Label size | 14px |
 

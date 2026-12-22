@@ -11,6 +11,8 @@ related: [ascii, spinner, preloaders, hero]
 
 # ASCII art
 
+> **Experimental.** This API can change in a minor release. See the [release policy](../changelog.md#release-policy).
+
 A component that draws a generated character pattern (noise, a spinning torus or a wave) that loops
 until you remove it.
 
@@ -96,7 +98,7 @@ readonly heat = ['--fg-3', '--fg', '--ruby-900'];
 - The host is `role="img"` and `aria-label` is `label`. `label` is required: set it to what the
   picture shows ("Loading", "Spinning ring").
 - For a loader, say what it waits for in `label`, and announce the result in text.
-- The pattern animates on the global speed. At Instant each pattern holds one still frame, so a
+- The pattern animates on the [global speed](../terms.md#speed-and-instant). At Instant each pattern holds one still frame, so a
   loader stays visible without moving.
 - It stops drawing when it is off screen.
 

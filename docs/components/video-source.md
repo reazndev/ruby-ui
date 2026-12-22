@@ -53,7 +53,7 @@ Nothing to configure on the video source. Set these on the video itself:
 | Attribute | Why it matters |
 |---|---|
 | `autoplay` | Without it the video does not resume by itself after a speed change |
-| `muted` | Lets the browser autoplay it. The showcase sets it |
+| `muted` | Lets the browser autoplay it |
 | `loop` | A short loop reads as a texture |
 | `playsinline` | Keeps it inline on phones |
 | `aria-label` | Names the video, which the effect does not do for you |
@@ -95,7 +95,7 @@ readonly twoTone = ['--page', '--fg'];
   the tab order and reflects the video's real state.
 - A moving video that runs more than five seconds needs a way to pause (WCAG 2.2.2). The button is
   that way, so keep it on every looping video in a pixel effect.
-- At Instant, and under reduced motion, the video pauses on its current frame and waits for the user
+- At [Instant](../terms.md#speed-and-instant), and under reduced motion, the video pauses on its current frame and waits for the user
   to press play. A video the user paused stays paused when the speed changes.
 - The effect stops drawing when it is off screen.
 

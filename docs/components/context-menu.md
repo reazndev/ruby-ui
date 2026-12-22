@@ -11,7 +11,7 @@ related: [menu, command-menu, dialog-and-alert-dialog, popover]
 
 # Context menu
 
-A +1 menu that opens at the pointer on right-click or long press, sharing the row, shortcut and
+A [+1](../terms.md#layers) menu that opens at the pointer on right-click or long press, sharing the row, shortcut and
 submenu rules of [menu](menu.md).
 
 ## Use it when / not when
