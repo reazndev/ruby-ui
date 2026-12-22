@@ -65,7 +65,7 @@ const TICK_MS = 30_000;
  * reads it, and each tick re-renders only the views that read it.
  */
 @Injectable({ providedIn: 'root' })
-export class RubyRelativeClock {
+class RubyRelativeClock {
   private readonly tick = signal(0);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private timer?: ReturnType<typeof setInterval>;

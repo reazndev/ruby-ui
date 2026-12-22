@@ -46,7 +46,7 @@ export type RubyDiffLayout = 'unified' | 'split';
 const MARK: Partial<Record<string, RubyDiffKind>> = { '+': 'add', '-': 'del', ' ': 'ctx' };
 
 /** Parses a unified diff body: `+`, `-` and space prefixes, `@@ -a,b +c,d @@` hunk headers. */
-export function parseDiff(diff: string, lang: RubyCodeLang): RubyDiffLine[] {
+function parseDiff(diff: string, lang: RubyCodeLang): RubyDiffLine[] {
   let oldNo = 1;
   let newNo = 1;
   return dedent(diff)
@@ -71,7 +71,7 @@ export function parseDiff(diff: string, lang: RubyCodeLang): RubyDiffLine[] {
 }
 
 /** Pairs removed and added runs side by side; context lines sit on both sides. */
-export function pairDiff(lines: readonly RubyDiffLine[]): RubyDiffPair[] {
+function pairDiff(lines: readonly RubyDiffLine[]): RubyDiffPair[] {
   const pairs: RubyDiffPair[] = [];
   let dels: RubyDiffLine[] = [];
   let adds: RubyDiffLine[] = [];

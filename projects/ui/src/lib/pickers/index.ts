@@ -1,4 +1,3 @@
-export { commandScore } from '../foundations/command-score';
 export { rankOptions, type RubyPickOption } from './option';
 export { type RubyPickPlacement } from './pick-float';
 export * from './option-list';
@@ -7,10 +6,10 @@ export * from './select';
 export * from './autocomplete';
 export * from './combobox';
 export * from './multi-select';
-export { rangeBandShape, type RangeSpan } from './range-band';
+export type { RangeSpan } from './range-band';
 export * from './calendar';
 export * from './date-picker';
-export { RubySegments, type RubySegmentsLook, type RubySegmentSpec, segmentKey } from './segments';
+export { RubySegments, type RubySegmentsLook, type RubySegmentSpec } from './segments';
 export * from './time-field';
 export * from './color-picker';
 export * from './date-range-picker';

@@ -39,13 +39,6 @@ const LOADING_BUTTON_HOST = {
   '[attr.aria-busy]': 'ngp.pending() || null',
 };
 
-/** All host bindings for consumers that compose their own loading buttons. */
-export const RUBY_BUTTON_HOST = {
-  ...BUTTON_SURFACE_HOST,
-  ...LOADING_BUTTON_HOST,
-  '[attr.data-variant]': 'variant()',
-};
-
 // Both slots stay in the grid so the label keeps the button's width and accessible name.
 function swapLoading(host: HTMLElement, pending: boolean, duration: number): Animation[] {
   const body = host.querySelector<HTMLElement>(':scope > .ruby-btn-body')!;
@@ -96,7 +89,7 @@ export class RubyButtonStyle extends RubyButtonHost {
 
 /** Inputs shared by RubyButton and RubyIconButton. */
 @Directive()
-export abstract class RubyButtonBase extends RubyButtonHost {
+abstract class RubyButtonBase extends RubyButtonHost {
   /** The spinner mounts on the first `loading` and stays, so idle buttons carry no spinner. */
   protected readonly hasSpinner = linkedSignal<boolean, boolean>({
     source: () => this.ngp.pending(),

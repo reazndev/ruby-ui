@@ -62,7 +62,7 @@ function isRectangle(points: readonly Point[]): boolean {
 }
 
 /** Merges repeated points and drops points on a straight line, keeping the larger radius. */
-export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
+function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
   const P: Point[] = [];
   const R: number[] = [];
   points.forEach((p, i) => {

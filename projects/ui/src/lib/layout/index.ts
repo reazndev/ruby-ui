@@ -1,4 +1,4 @@
-export * from './kinds';
+export { cornerNotchShape, type RubyCorner } from './kinds';
 export * from './surface';
 export * from './card';
 export * from './stack';

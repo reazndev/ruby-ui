@@ -161,6 +161,8 @@ export const chartColor = (slot: number): string =>
  * What every chart shares: state, size, first-view and motion clock, the legend's hidden series,
  * and the hooks the frame (`ruby-chart-frame`) reads to draw axes, the crosshair, the tooltip, the
  * legend and the data table.
+ *
+ * @experimental Its members can change in a minor release.
  */
 @Directive()
 export abstract class RubyChartBase {

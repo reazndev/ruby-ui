@@ -1,4 +1,3 @@
-export * from './kinds';
 export * from './image';
 export * from './carousel';
 export * from './lightbox';

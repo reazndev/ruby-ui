@@ -78,7 +78,7 @@ export interface RubyPrefetchContext {
 export type RubyPrefetchFn = (ctx: RubyPrefetchContext) => unknown;
 
 /** The route `data` key for the hook. */
-export const RUBY_PREFETCH = 'rubyPrefetch';
+const RUBY_PREFETCH = 'rubyPrefetch';
 
 /** The options the link watcher reads; `cacheMaxAge` goes to `RubyNavCache`. */
 type NavOptions = Required<Omit<RubyInstantNavOptions, 'cacheMaxAge'>>;

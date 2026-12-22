@@ -1,4 +1,4 @@
-export * from './button';
+export { RubyButton, RubyButtonImports, RubyButtonStyle, RubyIconButton } from './button';
 export { buttonPaint, RubyButtonBody } from './button-surface';
 export type { RubyButtonSize, RubyButtonVariant } from './button-surface';
 export * from './button-group';
@@ -6,7 +6,7 @@ export * from './split-button';
 export { RubyToggleButton } from './toggle-button';
 export * from './copy-button';
 export * from './link';
-export * from './toolbar';
+export { type RubyBarSurface, RubyToolbar, RubyToolbarImports, RubyToolbarItem } from './toolbar';
 export * from './toolbar-group';
 export * from './hold-button';
 export * from './fab';

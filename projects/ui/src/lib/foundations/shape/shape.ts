@@ -21,7 +21,7 @@ import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { RubySpring } from '../motion/spring';
 
 /** Named kinds, for templates that pick a kind by string. Add them with `provideShapeKinds()`. */
-export const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>(
+const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>(
   'RUBY_SHAPE_KINDS',
   {
     factory: () => ({ rect: rectShape }),

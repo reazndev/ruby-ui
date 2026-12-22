@@ -55,7 +55,7 @@ const EXIT_SCALE = 0.96;
  * Space floating-ui keeps between a shifted float and the screen edge, unless
  * `provideRuby({ overlays: { edgePadding } })` sets another.
  */
-export const EDGE_PADDING = 8;
+const EDGE_PADDING = 8;
 
 /** The part of floating-ui's middleware state that `restingOffset` reads. */
 interface OffsetState {
