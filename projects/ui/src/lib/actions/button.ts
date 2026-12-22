@@ -16,7 +16,6 @@ import {
 import { NgpButton } from 'ng-primitives/button';
 
 import {
-  BUTTON_SURFACE_HOST,
   LEADING_ICON_HOST,
   RubyButtonBody,
   type RubyButtonSize,

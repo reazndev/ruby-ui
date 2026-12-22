@@ -26,7 +26,7 @@ const PAINT: Record<RubyButtonVariant, string | null> = {
 
 export const buttonPaint = (variant: RubyButtonVariant): string | null => PAINT[variant];
 
-export const BUTTON_SURFACE_HOST = {
+const BUTTON_SURFACE_HOST = {
   class: 'ruby-btn ruby-interactive',
   '[attr.data-size]': 'size()',
   '[attr.data-layer]': 'paint() ? 1 : null',
