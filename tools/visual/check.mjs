@@ -81,6 +81,8 @@ const CLOCK_START = new Date('2026-06-01T10:00:00Z');
 const BOOT_MS = 3000;
 /** Logical time each example gets after it scrolls into view, long enough for demo streams to finish. */
 const SETTLE_MS = 4000;
+/** Routes whose demo streams for longer than SETTLE_MS. */
+const LONG_SETTLE_MS = { chat: 12_000 };
 /** Canvas and video frames depend on the GPU and real playback, so the shots cover them with this color. */
 const MASK = '#ff00ff';
 
@@ -230,6 +232,11 @@ async function imagesLoaded(page, preview) {
     await document.fonts.ready;
     document.fonts.dispatchEvent(new Event('loadingdone'));
   });
+  // Resize observers report only when the browser draws a frame, which a busy machine can put off
+  // until the clock has stopped. Wait for one, so the run below renders what they changed.
+  await page.evaluate(
+    () => new Promise((resolve) => new ResizeObserver(resolve).observe(document.documentElement)),
+  );
   // Let fade-ins that start on load finish.
   await page.clock.runFor(600);
 }
@@ -248,7 +255,8 @@ async function shootRoute({ route, keys }, theme) {
 }
 
 async function prepareRoute(page, route) {
-  await page.clock.install({ time: CLOCK_START });
+  // The clock runs until pauseAt, which throws once the time has passed. Start early to leave room.
+  await page.clock.install({ time: CLOCK_START.getTime() - 60_000 });
   // Demos that scatter dots or glyphs at random draw the same ones every run.
   await page.addInitScript(() => {
     let seed = 0x9e3779b9;
@@ -284,8 +292,11 @@ async function shootExamples(page, route, keys, theme) {
       record.status = 'missing';
       continue;
     }
-    await page.clock.runFor(SETTLE_MS);
+    await page.clock.runFor(LONG_SETTLE_MS[route] ?? SETTLE_MS);
     const host = page.locator('[data-visual-host]');
+    // The router's scroll to the top can land after revealExample scrolled here. The edge fade depends
+    // on the scroll position, so scroll again; imagesLoaded gives the fade time to update.
+    await host.evaluate((el) => el.scrollIntoView({ block: 'start' }));
     const preview = host.locator('sc-doc-example .preview').first();
     // Versions have no heading to keep the preview clear of the scroll area's edge fade.
     if (key === '@versions') {
