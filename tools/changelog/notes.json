@@ -1,7 +1,8 @@
 {
   "releases": {
     "0.0.1": "6e82fb4e29c31ab51f153512a261547a8843aa9b",
-    "0.1.0": "753dd0256d242446f4037ecedeaaacc1b024cd22"
+    "0.1.0": "753dd0256d242446f4037ecedeaaacc1b024cd22",
+    "1.0.0": "68c2c11fc5b6a8c9648f36c7f24de3654d730232"
   },
   "breaking": [],
   "retired": {
