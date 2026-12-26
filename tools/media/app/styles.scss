@@ -1,0 +1,21 @@
+@use '../../../projects/ui/styles/ruby';
+
+html {
+  --font-ascii: ui-monospace, monospace;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+/* The README images sit on GitHub's own page colour. */
+:root[data-transparent],
+:root[data-transparent] body {
+  background: transparent;
+}
+:focus-visible {
+  outline: none !important;
+}
