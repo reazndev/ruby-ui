@@ -73,6 +73,28 @@ History: the direction was chosen in a long design session on 2026-11-19 that tr
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at
 https://claude.ai/artifact/PDoz7TD9XFhgpc9cigMCNK. The repo docs here are now the source of truth.
 
+## README images and films
+
+`tools/media/app` is a small Angular app that shows real components in the Ruby appearance. Its
+scenes make the pictures in the README and the trailer films. Build it first, then run what you
+need:
+
+```bash
+bun run ng build media
+node tools/media/readme.mjs images                  # buttons, headings and cards
+node tools/media/readme.mjs banner                  # the looping gears
+node tools/media/film.mjs take dark dist/media/take.mp4 --stills   # one PNG per second to check
+node tools/media/film.mjs take dark dist/media/take.mp4            # 1080p at 60 frames a second
+```
+
+`readme.mjs` writes a light and a dark file of each picture to `.github/readme`. Run it again after
+a visible change to a component it shows. The film scenes are `take`, `held` and `deck`. `flood.mjs`
+joins a dark and a light recording of `take` where the film presses the theme button. Keep the
+films in `dist/`, which Git ignores.
+
+The recorder replaces the page's clock and moves it by a fixed step per frame. A slow machine
+takes longer to record, but the film stays the same.
+
 ## Showcase behaviour
 
 Try the controls on the homepage. Select a component name to open its examples. The Template and

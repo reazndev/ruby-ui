@@ -70,6 +70,26 @@
         }
       }
     },
+    "media": {
+      "projectType": "application",
+      "root": "tools/media/app",
+      "sourceRoot": "tools/media/app",
+      "prefix": "media",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/media-app",
+            "browser": "tools/media/app/main.ts",
+            "index": "tools/media/app/index.html",
+            "tsConfig": "tools/media/app/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [{ "glob": "**/*", "input": "projects/showcase/public" }],
+            "styles": ["tools/media/app/styles.scss"]
+          }
+        }
+      }
+    },
     "showcase": {
       "projectType": "application",
       "schematics": {

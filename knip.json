@@ -18,6 +18,8 @@
         "tools/perf/*-bench.mjs",
         "tools/perf/overlay-scroll.mjs",
         "tools/tokens/{export-scss,layers,palette}.js",
+        "tools/media/{film,flood,readme}.mjs",
+        "tools/media/clock.js",
         "tools/visual/affected.mjs",
         "tools/consumer/app/{full,lean}.ts"
       ],
@@ -28,7 +30,7 @@
         "!projects/ui/src/components/**"
       ],
       "ignore": ["tools/bun-angular/vendor/rules.mjs"],
-      "ignoreBinaries": ["compile", "verify-archive.mjs"],
+      "ignoreBinaries": ["compile", "ffmpeg", "verify-archive.mjs"],
       "ignoreDependencies": ["project-design-tokens"]
     },
     "tools/site-palette": { "ignoreBinaries": ["wrangler"], "ignoreDependencies": ["wrangler"] }
